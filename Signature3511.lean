@@ -26,7 +26,8 @@ Eleven splits in K. The two coefficient reductions of a fixed Frobenius trace
 must come from the same algebraic number. A rational trace repeats. For a
 quadratic trace the two residues have its prescribed sum and product.
 
-Signature3511.md gives the global argument and the remaining divisibility case.
+Signature3511.md gives the local argument. CuspExclusion.md uses the resulting
+residual lines and divisibilities to exclude the full level-(45) branch.
 This file checks the valuations, matrix arguments, orbit identifications and
 trace comparisons. The Frey representation, local type and modularity theorems,
 the twisting theorem and the completeness of the Hecke catalogue are external

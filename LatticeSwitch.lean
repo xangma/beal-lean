@@ -1,5 +1,9 @@
-import Mathlib.LinearAlgebra.Matrix.Notation
+module
+
+public import Mathlib.LinearAlgebra.Matrix.Notation
 import Mathlib.Tactic.FinCases
+
+public section
 
 namespace Beal.LatticeSwitch
 
