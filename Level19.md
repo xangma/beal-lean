@@ -53,3 +53,10 @@ uv run --python 3.12 verify_cover19_monodromy.py
 uv run --python 3.12 verify_cover19_reduction.py
 lake build
 ~~~
+
+To regenerate all 756 coefficients from the original archive, run the modular factor reconstruction. Its output matches the stored file byte for byte.
+
+~~~sh
+uv run --python 3.12 recover_cover19.py /tmp/PolQ5Gundlach-19.tar.gz > /tmp/recovered-cover19.json
+cmp /tmp/recovered-cover19.json IsogenyCover19.json
+~~~

@@ -262,18 +262,27 @@ def check_frobenius(rows):
     return counts
 
 
+def coefficient_rows(coefficients):
+    return [tuple(fmpz_poly(list(part)) for part in zip(*row)) for row in coefficients]
+
+
+def conjugate_product(rows):
+    norm = [fmpz_poly() for _ in range(2 * len(rows) - 1)]
+    for j, (a, b) in enumerate(rows):
+        for k, (c, d) in enumerate(rows):
+            norm[j + k] += a * c - 5 * b * d
+    return norm
+
+
 def verify(data, archive=None):
     assert data["field"] == "w^2 = 5" and data["variables"] == ["s", "Y"]
-    rows = [tuple(fmpz_poly(list(x)) for x in zip(*row)) for row in data["coefficients"]]
+    rows = coefficient_rows(data["coefficients"])
     assert len(rows) == 21 and max(max(a.degree(), b.degree()) for a, b in rows) == 40
     assert (
         sum(1 for j, row in enumerate(data["coefficients"]) for i, pair in enumerate(row) if any(pair))
         == 756
     )
-    norm = [fmpz_poly() for _ in range(41)]
-    for j, (a, b) in enumerate(rows):
-        for k, (c, d) in enumerate(rows):
-            norm[j + k] += a * c - 5 * b * d
+    norm = conjugate_product(rows)
     if archive is not None:
         assert norm == [4 * f for f in primitive_norm(archive)]
         print("All 41 archive coefficients agree exactly.")
