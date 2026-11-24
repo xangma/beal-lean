@@ -27,10 +27,15 @@ def compose(left, right):
     return tuple(left[v] for v in right)
 
 
+def inverse(permutation):
+    return tuple(permutation.index(i) for i in range(len(permutation)))
+
+
 def relabelings(source, target):
     """Equivariant bijections, propagated from each possible image of sheet 0."""
     matches = []
-    for y in IDENTITY:
+    sheets = range(len(source[0]))
+    for y in sheets:
         mapping = {0:y}
         queue = deque([0])
         valid = True
@@ -45,17 +50,17 @@ def relabelings(source, target):
                 else:
                     mapping[z] = t
                     queue.append(z)
-        if valid and len(set(mapping.values())) == DEGREE:
-            matches.append(tuple(mapping[x] for x in IDENTITY))
+        if valid and len(set(mapping.values())) == len(sheets):
+            matches.append(tuple(mapping[x] for x in sheets))
     return matches
 
 
-def frey_pair(u):
-    # Finite slopes are 0,...,10 and index 11 denotes infinity.
-    zero = tuple(11 if (x+u)%11 == 0 else -pow(x+u,-1,11)%11 for x in range(11)) + (0,)
-    unipotent = tuple((x-1-u)%11 for x in range(11)) + (11,)
-    product = compose(zero,unipotent)
-    return zero, tuple(product.index(i) for i in IDENTITY)
+def frey_pair(u, prime=11):
+    # Finite slopes are 0,...,prime-1 and index prime denotes infinity.
+    zero = tuple(prime if (x+u)%prime == 0 else -pow(x+u,-1,prime)%prime
+                 for x in range(prime)) + (0,)
+    unipotent = tuple((x-1-u)%prime for x in range(prime)) + (prime,)
+    return zero, inverse(compose(zero,unipotent))
 
 
 def point(z):

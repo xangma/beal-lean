@@ -3,10 +3,9 @@ module
 public import Mathlib.Algebra.Field.ZMod
 import Mathlib.Tactic
 
-/-! Branch cycles of the two covers parametrizing an invariant line in
-the mod-11 factors of the (3,5,11) Frey family. A finite slope is x/y;
-the point at infinity is `none`. The traces at zero are the two roots of
-u²+u−1 in 𝔽₁₁. The common trace at infinity is −1. -/
+/-! Branch cycles of the invariant-line covers for the (3,5,p) Frey family
+at p=11 and p=19. A finite slope is x/y and infinity is `none`.
+The traces at zero satisfy u²+u−1 = 0. The trace at infinity is −1. -/
 
 public section
 
@@ -17,17 +16,21 @@ abbrev Line := Option F
 abbrev LinePair := Line × Line
 local instance : Fact (Nat.Prime 11) := ⟨by decide⟩
 
-def atZero (u : F) : Line → Line
+def lineAtZero {k : Type} [Field k] [DecidableEq k] (u : k) : Option k → Option k
   | none => some 0
   | some z => if z+u = 0 then none else some (-(z+u)⁻¹)
 
-def atOne (u : F) : Line → Line
+def lineAtOne {k : Type} [Field k] (u : k) : Option k → Option k
   | none => none
   | some z => some (z-1-u)
 
-def atInfinity : Line → Line
+def lineAtInfinity {k : Type} [Field k] [DecidableEq k] : Option k → Option k
   | none => some 1
   | some z => if z = 0 then none else some (1-z⁻¹)
+
+abbrev atZero (u : F) : Line → Line := lineAtZero u
+abbrev atOne (u : F) : Line → Line := lineAtOne u
+abbrev atInfinity : Line → Line := lineAtInfinity
 
 def fixed {α : Type} [Fintype α] [DecidableEq α] (f : α → α) : ℕ :=
   (Finset.univ.filter fun x => f x = x).card
@@ -142,13 +145,53 @@ theorem gundlachCoordinates (t : ℚ) (ht : t ≠ 0) (ht₁ : t ≠ 1) :
     ring
   constructor <;> field_simp [ht, sub_ne_zero.mpr ht₁] <;> ring
 
-/-! The rank certificate bounds the squareclass of the quintic coordinate u
-by (φ−1) times the products below. A solution reduces to one of the two
-cusps at each of the two places above 19, 31 and 59. -/
+local instance : Fact (Nat.Prime 19) := ⟨by decide⟩
+
+/-- At either coefficient prime over 19 the line cover is transitive:
+the orbit of ∞ includes 0, and translation from 0 reaches every finite slope. -/
+theorem levelNineteenBranchCycles :
+    (∀ u : ZMod 19, u^2+u-1 = 0 ↔ u=4 ∨ u=14) ∧
+    ∀ u : ZMod 19, u=4 ∨ u=14 →
+      (∀ x : Option (ZMod 19), lineAtZero u (lineAtOne u (lineAtInfinity x)) = x ∧
+        (lineAtZero u)^[5] x = x ∧ (lineAtOne u)^[19] x = x ∧ lineAtInfinity^[3] x = x) ∧
+      fixed (lineAtZero u) = 0 ∧ fixed (lineAtOne u) = 1 ∧
+      fixed (lineAtInfinity (k := ZMod 19)) = 2 ∧
+      (∀ z : ZMod 19, ∃ n : Fin 19, (lineAtOne u)^[n.val] (lineAtZero u none) = some z) := by
+  decide +kernel
+
+theorem levelNineteenGenus :
+    (cycles 20 5 0, cycles 20 19 1, cycles 20 3 2) = (4,2,8) ∧
+    2*(4:ℤ)-2 = 20-4-2-8 := by decide
+
+-- Ordered root permutations from the certified loops in verify_cover19_monodromy.py.
+def sheets19AtZero (pos : Bool) : Fin 20 → Fin 20 :=
+  if pos then ![1,2,19,0,7,17,10,8,18,5,14,13,16,9,12,4,6,11,15,3]
+  else ![2,0,19,1,10,11,4,8,5,15,9,14,13,16,7,6,18,12,17,3]
+
+def sheets19AtOne (pos : Bool) : Fin 20 → Fin 20 :=
+  if pos then ![19,0,16,4,17,15,5,12,10,7,11,8,9,13,14,6,18,3,2,1]
+  else ![1,19,14,17,7,10,11,8,4,5,9,18,12,13,16,3,2,15,6,0]
+
+def line19 (pos : Bool) (i : Fin 20) : Option (ZMod 19) :=
+  let labels : Fin 20 → Fin 20 :=
+    if pos then ![19,0,14,15,6,10,2,17,9,13,3,7,11,12,8,18,5,4,16,1]
+    else ![0,19,4,5,13,3,2,17,11,9,7,10,12,8,15,14,6,16,18,1]
+  if labels i = 19 then none else some ((labels i).val : ZMod 19)
+
+theorem levelNineteenSheetIdentification : ∀ pos : Bool,
+    (∀ x : Option (ZMod 19), ∃ i : Fin 20, line19 pos i = x) ∧
+    (∀ i j : Fin 20, line19 pos i = line19 pos j → i = j) ∧
+    (∀ i : Fin 20,
+      line19 pos (sheets19AtZero pos i) = lineAtZero (if pos then 4 else 14) (line19 pos i) ∧
+      line19 pos (sheets19AtOne pos i) = lineAtInfinity (line19 pos i)) := by
+  decide +kernel
+
+/-! The level-11 rank certificate bounds the squareclass of the quintic
+coordinate by (φ−1) times the products below. A solution reduces to one
+of the two cusps at each of the two places above 19, 31 and 59. -/
 
 abbrev Exponents := Fin 2 × Fin 2 × Fin 2
 
-local instance : Fact (Nat.Prime 19) := ⟨by decide⟩
 local instance : Fact (Nat.Prime 31) := ⟨by decide⟩
 local instance : Fact (Nat.Prime 59) := ⟨by decide⟩
 
@@ -181,6 +224,9 @@ end Beal.IsogenyCover
 #print axioms Beal.IsogenyCover.pairedTransitivity
 #print axioms Beal.IsogenyCover.freySheetIdentification
 #print axioms Beal.IsogenyCover.genera
+#print axioms Beal.IsogenyCover.levelNineteenBranchCycles
+#print axioms Beal.IsogenyCover.levelNineteenGenus
+#print axioms Beal.IsogenyCover.levelNineteenSheetIdentification
 #print axioms Beal.IsogenyCover.humbertCoordinates
 #print axioms Beal.IsogenyCover.gundlachCoordinates
 #print axioms Beal.IsogenyCover.sameCuspAboveNineteen

@@ -1,0 +1,55 @@
+# A genus-four curve for exponent 19
+
+Consider a positive primitive solution of $A^3+B^5=C^{19}$ with $3\mid BC$ and $5\mid AC$. Put $K=\mathbb Q(\sqrt5)$, $t=-B^5/A^3$ and $s=t/(t-1)=B^5/C^{19}$. Such a solution would give a $K$-point on the explicit genus-four curve $X$ below. At **both** primes of $K$ above 11 it must lie near the same known cusp. We give a sufficient test for excluding this point. The Mordell–Weil calculation needed for that test is open. [Divisibility and the cyclotomic line](EvenRightBase.md)
+
+## Which exponent gives the smallest next curve?
+
+At a coefficient prime above $p$ the geometric line cover acts on $\mathbb P^1(k)$, where $k$ is the residue field. In the coordinate $t$ its generators at $0,1,\infty$ act by
+
+$$D(z)=-1/(z+u),\qquad U(z)=z-1-u,\qquad W(z)=1-1/z,\qquad u^2+u-1=0.$$
+
+The traces and the fixed-vector basis argument determine this triple. At 13 and 17 the residue field is quadratic. The orbits on its projective line contain all 170 and 290 sheets, respectively, and the three cycle counts are $(34,14,58)$ and $(58,18,98)$. Riemann–Hurwitz gives genera 33 and 59. At 19 the coefficient prime splits, with $u=4,14$. Each action has 20 sheets. The orbit of $\infty$ contains $D(\infty)=0$ and $U$ translates this to every finite slope. In the coordinate $s$ the cycle lengths over $0,1,\infty$ are $5^4$, $3^6 1^2$ and $19\cdot1$, giving $2g-2=20-4-8-2=6$. [Frey monodromy](https://arxiv.org/html/2512.17845v1#S2.SS1) · [Matrix argument](IsogenyCover.md) · [Inert-prime orbits](verify_cover19.py) · [Lean certificates](IsogenyCover.lean)
+
+## The equation and its identification
+
+Substituting $x=253125s^2$, $y=375s$ into Milio’s level-19 Gundlach equation gives a primitive polynomial $P\in\mathbb Z[s,Y]$. The stored $G$ has bidegree $(40,20)$. Entry $[a,b]$ in row $j$, column $i$ gives $(a+b\sqrt5)s^iY^j$. Exact multiplication verifies $G G^\sigma=4P$ in all 41 coefficients. At $\sqrt5=244\bmod1009$ the reduction of $G$ retains its total degree, is irreducible and has a smooth rational point $(2,412)$. It follows that $G$ is geometrically irreducible in characteristic zero. We take $X$ to be its smooth projective normalization. [Coefficients](IsogenyCover19.json) · [Archive and model check](verify_cover19.py) · [Milio’s original archive](https://members.loria.fr/EMilio/files/PolQ5Gundlach-19.tar.gz) · [Milio–Robert](https://www.math.u-bordeaux.fr/~damienrobert/pro/publications/articles/modular_hilbert.pdf)
+
+At $s=0$ the fibre is an irreducible quartic to the fifth power, with four smooth branches. At $s=1$ there are six smooth branches of index three and an ordinary node at $Y=253125$. Its two branches are defined over $K(\sqrt{-3})$. The sextic of the six other points is irreducible over $K$. At infinity the lower Newton polygon has vertices $(0,-40),(19,-32),(20,-24)$. The first edge gives total ramification of degree 19 and the second a degree-one branch. Both cusps are $K$-rational.
+
+After scaling $F(s,Y)=G(s,253125Y)/253125^{20}$, its binary $Y$-discriminant is $c\,s^{16}(s-1)^{14}H(s)^2$ for a squarefree polynomial $H$ of degree 665 coprime to $s(s-1)$. The verifier reconstructs the discriminant at both embeddings modulo 311 split primes. Their product exceeds twice the Sylvester determinant coefficient bound $38!(20M)^{38}$, where $M$ bounds the coefficient row norms in both embeddings. It then verifies the square identity over $K$. At every root of the reduction of $H$ modulo 1009 the binary fibre has exactly one double root and otherwise simple roots. Full degree and squarefreeness are preserved in this reduction. The same Sylvester rank bound holds in characteristic zero, so the sole double root at each collision has discriminant valuation two. Its two branches are unramified over the strictly henselian base. This accounts for every possible branch value. [Discriminant certificate](verify_cover19_discriminant.py)
+
+To distinguish covers with these same cycle lengths, we continued the roots along positive loops around $s=0,1$ with rigorous complex balls. A Rouché inequality certifies containment along every segment in one of the two fibre charts. The two real embeddings required 567 and 785 outward segments. The ordered permutations have a unique simultaneous relabeling to $(D_4,W)$ and $(D_{14},W)$, respectively. These are the Frey generators for the same ordered loops. Riemann existence identifies the covers geometrically. Any deck transformation fixes the unique fixed sheet of the order-19 generator, hence all sheets by transitivity. The unique isomorphism therefore descends to $K$. As an independent check, both factors have the expected projective Frobenius cycle patterns on 183 separable fibres over five finite fields. [Certified continuation](verify_cover19_monodromy.py) · [Lean relabelings](IsogenyCover.lean) · [Frey generator ordering](IsogenyCover.md) · [Riemann existence, Corollary 2.1.2](https://www2.math.upenn.edu/~harbater/patch35a.pdf)
+
+## The Jacobian of the line cover
+
+At each prime above 11 the reduction of $G$ has vertical content $(s-1)^4$ and one reduced irreducible horizontal component. Resolving its plane branches gives the same tame indices as in characteristic zero. The binary discriminant and fibre gcds exclude other ramification. The normalization has rational points, so this irreducible component is geometrically irreducible. Riemann–Hurwitz gives genus four. The normalized point counts are as follows. [Normalization and Frobenius certificate](verify_cover19_reduction.py)
+
+| $\sqrt5\bmod11$ | $\#X(\mathbb F_{11})$ | $\#X(\mathbb F_{11^2})$ | $\#X(\mathbb F_{11^3})$ | $\#X(\mathbb F_{11^4})$ | $\#\operatorname{Jac}(X)(\mathbb F_{11})$ |
+|---|---:|---:|---:|---:|---:|
+| 4 | 17 | 167 | 1340 | 14411 | 27720 |
+| 7 | 11 | 119 | 1304 | 14363 | 13032 |
+
+To identify this normalization with the stable fibre, pass to a finite extension giving semistable reduction and take a regular model dominating the plane and semistable models. The plane model is smooth over the valuation ring at the generic point of the horizontal component, since $G_Y$ is generically a unit there. Its geometric component survives base extension and resolution. A positive-genus component survives stabilization, and its genus already equals the generic genus. The genus formula leaves only rational trees, which contract. Inertia fixes the residue functions $s,Y$ generating the function field, hence acts trivially on the entire smooth stable fibre. Smooth proper base change and the good reduction criterion identify the Jacobian reductions with the Jacobians of the two normalizations, with Frobenius acting on these same residue functions. [Serre–Tate, good reduction criterion](https://annals.math.princeton.edu/1968/88-3/p05)
+
+Newton’s identities give an irreducible degree-eight Frobenius polynomial $P_v$ at each place. The only cyclotomic factor of $\operatorname{Res}_y(P_v(y),P_v(Zy))$ is $(Z-1)^8$. Distinct roots therefore remain distinct under every positive power. The powered roots give eight conjugates, so the reduction stays simple over every finite extension. A geometric isogeny decomposition in characteristic zero would specialize after a finite extension. Consequently **$\operatorname{Jac}(X)$ is absolutely simple**. In particular $X$ admits no nonconstant map to a curve of genus one, two or three. Good reduction also bounds the order of its $K$-rational torsion by $\gcd(27720,13032)=72$. The reduction kernels are torsion-free because the formal logarithm is injective on $11\mathbb Z_{11}^{4}$. [Frobenius and resultant calculation](verify_cover19_reduction.py)
+
+## The remaining one-parameter test
+
+Let $O$ be the width-one cusp at infinity. The toric line is the unique sheet fixed by the local unipotent monodromy. Twisted toric uniformization supplies this sheet near $t=1$, and its Frobenius eigencharacter distinguishes it from the quotient at 11. Thus the forced cyclotomic line specializes to $O$ at both places. Write $\tau=1/s=C^{19}/B^5$. In the chart $W=\tau^8Y$ the integral equation $\tau^{184}G(1/\tau,W/\tau^8)$ at $\tau=0$ reduces to $W^{19}(a+7W)$ with $a=1,3$ at the respective places. The simple roots $W=3,9$ give integral expansions at $O$ with uniformizer $\tau$. A solution has the **same rational value** of $\tau$ at both places, with $v_{11}(\tau)=19v_{11}(C)\ge19$. [Toric line at 11](EvenRightBase.md#the-line-that-remains) · [Cusp chart](verify_cover19_reduction.py)
+
+Embed $X$ in $J_X=\operatorname{Jac}(X)$ using $O$. Let $L$ be the $\mathbb Q_{11}$-span of the paired logarithms of $J_X(K)$ in the two four-dimensional Lie algebras. Suppose a pair of differentials annihilates $L$ and its pullback to the common $\tau$ parameter is $(b_0+b_1\tau+\cdots)\,d\tau$ with $b_i\in\mathbb Z_{11}$ and $v_{11}(b_0)<19$. A $K$-point in the prescribed disks must have integral from $O$ equal to zero. At nonzero $\tau$ of valuation $m\ge19$ the first term $b_0\tau$ has strictly smaller valuation than every higher term, since $(n-1)m-v_{11}(n)\ge m$ for $n\ge2$. Its integral cannot vanish. **One such differential pair would exclude the entire residual branch at $p=19$.** [Number-field Chabauty framework, Siksek](https://arxiv.org/abs/1010.2603)
+
+A certified Mordell–Weil rank upper bound of seven would guarantee an annihilator in this eight-dimensional space. One must also control the global logarithms and certify the displayed tangent condition. The finite-field point counts and torsion bound do not determine this rank.
+
+## Reproduce
+
+The following checks use python-flint 0.8.0. The archive verifier checks the download’s SHA-256 before reading its coefficients. The Lean theorems check the finite branch cycles, their genus arithmetic and the two simultaneous relabelings.
+
+~~~sh
+curl -fL https://members.loria.fr/EMilio/files/PolQ5Gundlach-19.tar.gz -o /tmp/PolQ5Gundlach-19.tar.gz
+uv run --python 3.12 verify_cover19.py --archive /tmp/PolQ5Gundlach-19.tar.gz --frobenius
+uv run --python 3.12 verify_cover19_discriminant.py
+uv run --python 3.12 verify_cover19_monodromy.py
+uv run --python 3.12 verify_cover19_reduction.py
+lake build
+~~~
