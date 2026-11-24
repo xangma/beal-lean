@@ -143,6 +143,41 @@ theorem rightBaseAfterSplitPrimes {C : ℕ} (h870 : 870 ∣ C) (h19 : 19 ∣ C)
 theorem rightBaseAfterEleven {C : ℕ} (h : 75613658370 ∣ C) (h11 : 11 ∣ C) :
     831750242070 ∣ C := Nat.lcm_dvd h h11
 
+theorem rightBaseAfterInertPrimes {C : ℕ} (h : 831750242070 ∣ C)
+    (h7 : 7 ∣ C) (h13 : 13 ∣ C) (h23 : 23 ∣ C) : 1740853256652510 ∣ C :=
+  Nat.lcm_dvd (Nat.lcm_dvd (Nat.lcm_dvd h h7) h13) h23
+
+/-- A negative parameter in lowest terms recovers the two powers exactly.
+The imposed divisor of C gives an eleventh-power modulus for their sum. -/
+theorem reducedParameter {A B C m n D : ℕ} (hA : A ≠ 0) (hn : n ≠ 0)
+    (hab : A.Coprime B) (hmn : m.Coprime n) (hsol : A^3 + B^5 = C^11) (hd : D ∣ C)
+    (ht : -(m : ℚ) / n = -(B : ℚ)^5 / (A : ℚ)^3) :
+    m = B^5 ∧ n = A^3 ∧ m+n = C^11 ∧ D^11 ∣ m+n ∧ D^11 ≤ 2*max m n := by
+  have haQ : (A : ℚ) ≠ 0 := by exact_mod_cast hA
+  have hnQ : (n : ℚ) ≠ 0 := by exact_mod_cast hn
+  have he := (div_eq_div_iff hnQ (pow_ne_zero 3 haQ)).mp ht
+  have hQ : (m : ℚ)*(A : ℚ)^3 = (n : ℚ)*(B : ℚ)^5 := by linarith
+  have h : m*A^3 = n*B^5 := by exact_mod_cast hQ
+  have hc := (hab.symm.pow_left 5).pow_right 3
+  have hm : m = B^5 := Nat.dvd_antisymm
+    (hmn.dvd_of_dvd_mul_left (h ▸ dvd_mul_right m (A^3)))
+    (hc.dvd_of_dvd_mul_right (h.symm ▸ dvd_mul_left (B^5) n))
+  have hden : n = A^3 := Nat.dvd_antisymm
+    (hmn.symm.dvd_of_dvd_mul_left (h.symm ▸ dvd_mul_right n (B^5)))
+    (hc.symm.dvd_of_dvd_mul_right (h ▸ dvd_mul_left (A^3) m))
+  have hsum : m+n = C^11 := by rw [hm, hden, add_comm, hsol]
+  have hdvd : D^11 ∣ m+n := hsum ▸ pow_dvd_pow_of_dvd hd 11
+  have hle := Nat.le_of_dvd (by omega : 0 < m+n) hdvd
+  exact ⟨hm, hden, hsum, hdvd, by
+    have := Nat.le_max_left m n
+    have := Nat.le_max_right m n
+    omega⟩
+
+theorem candidateHeight {m n : ℕ} (h : 1740853256652510^11 ≤ 2*max m n) :
+    10^167 < max m n := by
+  have : (2*10^167 : ℕ) < 1740853256652510^11 := by decide +kernel
+  omega
+
 /-- At 11 the Weil polynomial is X⁴−sX³+cX²−11sX+121. If a subgroup
 of order 121 is killed by Frobenius plus 1 and by Frobenius minus 10,
 the two degrees give a double root −1 modulo 11. -/
@@ -905,6 +940,9 @@ end Beal.Signature3511
 #print axioms Beal.Signature3511.rightBaseAfterPrime29
 #print axioms Beal.Signature3511.rightBaseAfterSplitPrimes
 #print axioms Beal.Signature3511.rightBaseAfterEleven
+#print axioms Beal.Signature3511.rightBaseAfterInertPrimes
+#print axioms Beal.Signature3511.reducedParameter
+#print axioms Beal.Signature3511.candidateHeight
 #print axioms Beal.Signature3511.signedDegreesAtEleven
 #print axioms Beal.Signature3511.atPrimesOfFifteen
 #print axioms Beal.Signature3511.parameterValuation

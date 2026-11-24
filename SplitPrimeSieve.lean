@@ -1,7 +1,7 @@
 import Std
 
 /-!
-# Point counts at the split primes for the signature (3,5,11)
+# Point counts at split and inert primes for the signature (3,5,11)
 
 For a monic sextic over an odd finite field, the Frobenius trace is
 −1 minus the sum of quadratic characters of its values. We compute this
@@ -45,7 +45,7 @@ private def representatives (p : Nat) : List (Nat × Nat) :=
   let ordinary := (List.range' 1 (p-2)).map fun s => (s^3%p, s^2%p)
   ordinary ++ (axis 3).map (fun b => (0,b)) ++ (axis 5).map (fun a => (a,0))
 
-private def excludes (p d r : Nat) : Bool :=
+private def excludesTraces (p d : Nat) (traceAtP : Option Nat) (traceAtPSquared : Nat) : Bool :=
   let squares := squareMask p
   let xs := List.range p
   let base := xs.map fun x => powers p d (x,0)
@@ -53,8 +53,9 @@ private def excludes (p d r : Nat) : Bool :=
   let half := (List.range' 1 ((p-1)/2)).flatMap fun y => xs.map fun x => powers p d (x,y)
   character squares d == 10 && (representatives p).all fun (a,b) => Id.run do
     let vals := base.map fun x => (sextic p a b x).1
-    let first := 10 - (vals.foldl (fun n t => n + character squares t) 0)%11
-    if first != 2*r%11 then return true
+    if let some expected := traceAtP then
+      let first := 10 - (vals.foldl (fun n t => n + character squares t) 0)%11
+      if first != expected then return true
     -- Each nonzero prime-field value is a square over the quadratic field.
     let baseSum := vals.countP (· != 0)
     let halfSum := half.foldl (fun n x =>
@@ -62,7 +63,16 @@ private def excludes (p d r : Nat) : Bool :=
       let norm := (u*u+p-(d*v*v)%p)%p
       n + character squares norm) 0
     let second := 10 - (baseSum+2*halfSum)%11
-    return second != (2*r*r+7*p)%11
+    return second != traceAtPSquared
+
+private def excludes (p d r : Nat) : Bool :=
+  excludesTraces p d (some (2*r%11)) ((2*r*r+7*p)%11)
+
+/-- At an inert prime p>5, Frobenius over the residue field of ℚ(√5)
+has norm p². Its sign on the two quadratic character lines is −1.
+The required total trace is therefore −2(p²+1) modulo 11. -/
+private def excludesInert (p d : Nat) : Bool :=
+  excludesTraces p d none ((20*(p*p+1))%11)
 
 set_option maxRecDepth 32768
 set_option maxHeartbeats 4000000
@@ -79,6 +89,9 @@ Frobenius eigenvalues −1. For p=11 this requires traces −2 and 2 of
 Frobenius and its square modulo 11. -/
 theorem coefficientPrimePointCount : excludes 11 2 10 := by decide +kernel
 
+theorem inertPrimePointCounts : excludesInert 7 3 ∧ excludesInert 13 2 ∧ excludesInert 23 5 := by
+  decide +kernel
+
 theorem splitPrimePointCounts :
     excludes 19 2 2 ∧ excludes 29 2 8 ∧ excludes 31 3 10 ∧
     excludes 41 3 2 ∧ excludes 59 2 5 ∧ excludes 61 2 7 :=
@@ -88,3 +101,4 @@ end Beal.SplitPrimeSieve
 
 #print axioms Beal.SplitPrimeSieve.splitPrimePointCounts
 #print axioms Beal.SplitPrimeSieve.coefficientPrimePointCount
+#print axioms Beal.SplitPrimeSieve.inertPrimePointCounts

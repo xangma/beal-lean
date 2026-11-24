@@ -96,6 +96,15 @@ def verify_local_sextics():
               f"and {expected[1]} over F{p*p}")
 
 
+def monic_sextic_points(field, a, b, order, square_counts, cubes, sixths):
+    count = 2  # Both points at infinity on the monic sextic.
+    for x in range(order):
+        rhs = field.add(sixths[x], field.scale(10*b, cubes[x]))
+        rhs = field.add(rhs, field.add(field.scale(12*a, x), 5*b*b % field.p))
+        count += square_counts[rhs]
+    return count
+
+
 def verify_split_prime(field, signs):
     """Test the proposed traces on every good pair of residues at a split prime."""
     p = field.p
@@ -114,14 +123,8 @@ def verify_split_prime(field, signs):
         # Scaling u by h and v by h³ multiplies A by h⁵ and B by h³.
         covered.update((a*h**5 % p, b*h**3 % p) for h in range(1, p))
         orbits += 1
-        counts = []
-        for order, square_counts in squares.items():
-            n = 2  # Both points at infinity on the monic sextic.
-            for x in range(order):
-                rhs = field.add(sixths[x], field.scale(10*b, cubes[x]))
-                rhs = field.add(rhs, field.add(field.scale(12*a, x), 5*b*b % p))
-                n += square_counts[rhs]
-            counts.append(n)
+        counts = [monic_sextic_points(field, a, b, order, squares[order], cubes, sixths)
+                  for order in (p, p*p)]
         total = p+1-counts[0]
         twice_middle = total**2 - (p*p+1-counts[1])
         if twice_middle % 2 or (total % 11, (twice_middle//2 - 2*p) % 11) in allowed:
@@ -130,6 +133,27 @@ def verify_split_prime(field, signs):
         raise ArithmeticError(f"Incomplete parameter coverage at {p}")
     print(f"{p}: all {len(covered)} good residue pairs in {orbits} scaling orbits "
           f"exclude the proposed traces {sorted(traces)} modulo 11")
+
+
+def verify_inert_prime(field):
+    """Test all good pairs directly over the single residue field of Q(√5)."""
+    p, q = field.p, field.size
+    if q != p*p or q % 3 != 1 or q % 5 != 4:
+        raise ValueError("Expected norm p² and quadratic character −1")
+    squares = Counter(field.mul(y, y) for y in range(q))
+    cubes = [field.mul(field.mul(x, x), x) for x in range(q)]
+    sixths = [field.mul(cube, cube) for cube in cubes]
+    required = -2*(1+q) % 11
+    pairs = 0
+    for a in range(p):
+        for b in range(p):
+            if (a**3 + b**5) % p == 0:
+                continue
+            points = monic_sextic_points(field, a, b, q, squares, cubes, sixths)
+            if (q+1-points) % 11 == required:
+                raise ArithmeticError(f"Matching inert-prime trace at {p} for {(a,b)}")
+            pairs += 1
+    print(f"{p}: all {pairs} good residue pairs exclude trace {required} modulo 11 over F{q}")
 
 
 def generic_polynomials(field):
@@ -321,6 +345,8 @@ def verify(lmfdb=False):
         raise ArithmeticError("Unexpected traces above 2")
     print("2: exact boundary traces -8 and -7")
     verify_local_sextics()
+    for p, modulus in [(7, (3, 1)), (13, (2, 1)), (23, (5, 2))]:
+        verify_inert_prime(FiniteField(p, modulus))
     # At the coefficient prime the degree argument forces a double root −1.
     verify_split_prime(FiniteField(11, (2, 4)), [-1])
     # The comparison at 29 precedes identification of the quadratic character.

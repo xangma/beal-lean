@@ -63,6 +63,30 @@ def lineIndex : Line → ℕ
   | none => 11
   | some z => z.val
 
+/-- A certified continuation of the twelve roots around s=0 and s=1.
+The flag selects the sign of the real embedding of √5. -/
+def sheetsAtZero (positive : Bool) : Fin 12 → Fin 12 :=
+  if positive then ![0,1,5,6,3,4,2,10,9,7,11,8] else ![3,0,4,2,1,5,6,9,11,10,8,7]
+
+def sheetsAtOne (positive : Bool) : Fin 12 → Fin 12 :=
+  if positive then ![2,0,1,7,6,3,8,5,4,11,9,10] else ![2,0,1,8,5,7,3,4,6,11,9,10]
+
+def sheetToLine (positive : Bool) (i : Fin 12) : Line :=
+  let labels : Fin 12 → Fin 12 := if positive then ![6,2,10,3,4,5,9,8,7,1,11,0]
+    else ![6,2,10,5,9,7,8,4,3,11,0,1]
+  if labels i = 11 then none else some ((labels i).val : F)
+
+/-- The same bijection intertwines both generators. Under s=t/(t-1)
+the loop at s=1 acts by the order-three generator at t=∞. -/
+theorem freySheetIdentification : ∀ (positive : Bool),
+    (∀ z : Line, ∃ i : Fin 12, sheetToLine positive i = z) ∧
+    (∀ i j : Fin 12, sheetToLine positive i = sheetToLine positive j → i = j) ∧
+    (∀ i : Fin 12,
+      sheetToLine positive (sheetsAtZero positive i) =
+        atZero (if positive then 3 else 7) (sheetToLine positive i) ∧
+      sheetToLine positive (sheetsAtOne positive i) = atInfinity (sheetToLine positive i)) := by
+  decide +kernel
+
 -- The 144 pairs have distinct indices 12i+j. Bit k is set exactly when
 -- a word reaches the pair with index k.
 def recordPair (bits : ℕ) (p : LinePair) : ℕ :=
@@ -118,10 +142,46 @@ theorem gundlachCoordinates (t : ℚ) (ht : t ≠ 0) (ht₁ : t ≠ 1) :
     ring
   constructor <;> field_simp [ht, sub_ne_zero.mpr ht₁] <;> ring
 
+/-! The rank certificate bounds the squareclass of the quintic coordinate u
+by (φ−1) times the products below. A solution reduces to one of the two
+cusps at each of the two places above 19, 31 and 59. -/
+
+abbrev Exponents := Fin 2 × Fin 2 × Fin 2
+
+local instance : Fact (Nat.Prime 19) := ⟨by decide⟩
+local instance : Fact (Nat.Prime 31) := ⟨by decide⟩
+local instance : Fact (Nat.Prime 59) := ⟨by decide⟩
+
+def classMatchesCusp {p : ℕ} [Fact p.Prime] (w : ZMod p) (e : Exponents) (ramified : Bool) :
+    Bool := Id.run do
+  let φ := (1+w)/2
+  let value := (φ-1)*(-3*φ*(3+φ))^e.1.val*(3*w*(3+φ))^e.2.1.val*(-11)^e.2.2.val
+  let cusp := if ramified then φ-1 else (-31-17*w)/110
+  return value != 0 && cusp != 0 && (List.range p).any (fun y => (y : ZMod p)^2 == value*cusp)
+
+def matchesEitherCusp {p : ℕ} [Fact p.Prime] (w : ZMod p) (e : Exponents) : Bool :=
+  classMatchesCusp w e false || classMatchesCusp w e true
+
+theorem sameCuspAboveNineteen : ∀ (e : Exponents) (a b : Bool),
+    matchesEitherCusp (6 : ZMod 31) e → matchesEitherCusp (25 : ZMod 31) e →
+    matchesEitherCusp (8 : ZMod 59) e → matchesEitherCusp (51 : ZMod 59) e →
+    classMatchesCusp (9 : ZMod 19) e a → classMatchesCusp (10 : ZMod 19) e b →
+    e.1 = 0 ∧ e.2.1 = 0 ∧ a = b := by decide +kernel
+
+/-- The logarithm columns of the two cusp classes have independent
+projections normal to each diagonal pair of cusp tangents. -/
+theorem cuspTransversality : ∀ a b : ZMod 19,
+    ((a+17*b = 12*(7*a+16*b) ∧ 13*a+9*b = 3*(4*a+15*b)) ∨
+     (a+17*b = 6*(7*a+16*b) ∧ 13*a+9*b = 17*(4*a+15*b))) → a=0 ∧ b=0 := by
+  decide +kernel
+
 end Beal.IsogenyCover
 
 #print axioms Beal.IsogenyCover.branchCycles
 #print axioms Beal.IsogenyCover.pairedTransitivity
+#print axioms Beal.IsogenyCover.freySheetIdentification
 #print axioms Beal.IsogenyCover.genera
 #print axioms Beal.IsogenyCover.humbertCoordinates
 #print axioms Beal.IsogenyCover.gundlachCoordinates
+#print axioms Beal.IsogenyCover.sameCuspAboveNineteen
+#print axioms Beal.IsogenyCover.cuspTransversality

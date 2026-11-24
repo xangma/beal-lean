@@ -4,9 +4,10 @@ Beal’s conjecture says that if positive integers satisfy $A^x+B^y=C^z$ with $x
 
 ## Results
 
+- **There are no positive coprime solutions to $A^3+B^5=C^{11}$ with $3\mid BC$ and $5\mid AC$.** This includes $10\mid A$ and $3\mid B$. The computer-assisted proof uses the Frey representation, an explicit genus-two curve, a 2-descent and Chabauty over $\mathbb Q(\sqrt5)$. The remaining divisibility cases of this signature and the unrestricted conjecture are open in this project. [Proof and certificates](CuspExclusion.md)
 - Lean proves the conjecture for $A,B,C\leq 6$ with unbounded exponents. It also proves that if an odd prime $q$ divides both left exponents and $A,B$ are coprime, then $C$ has two distinct prime factors, one congruent to $1\bmod 2q$. [General theorems](Beal.lean)
-- For a positive coprime solution of $A^3+B^5=C^{11}$ with $3\mid BC$ and $5\mid AC$, a computer-assisted argument forces $831{,}750{,}242{,}070$ to divide $C$. In particular, it rules out $10\mid A$ and $3\mid B$. It also determines the two residual Frey representations up to semisimplification. The argument uses exact point counts, published theorems on Galois representations and class field theory, and the LMFDB Hecke catalogue. [Local exclusions and form e](Signature3511.md) · [Why 11 divides $C$](IsogenyCover.md#why-11-divides-c) · [Lean point-count certificates](SplitPrimeSieve.lean)
-- The same solution would give a $\mathbb Q(\sqrt5)$-point on an explicit genus-two curve above $t=-B^5/A^3$. An exact sieve excludes all 608,383 negative rational parameters of height at most 1,000. The simultaneous cover for both isogenies is connected of genus 26. [Argument and reproduction](IsogenyCover.md) · [Plane equation](IsogenyCover.json) · [Lean monodromy calculation](IsogenyCover.lean)
+- For $A^3+B^5=C^{11}$ with $3\mid BC$ and $5\mid AC$, the Frey representations attached to a primitive solution would both have a stable line, and $1{,}740{,}853{,}256{,}652{,}510$ would divide $C$. The signed trace at 2 already excludes form **e** when $10\mid A$ and $3\mid B$. These deductions use the Pacetti–Villagra Torcomian level-lowering theorem, the LMFDB Hecke catalogue and exact point counts. [Local exclusions](Signature3511.md) · [Coefficient prime 11](IsogenyCover.md#why-11-divides-c) · [Lean point counts](SplitPrimeSieve.lean)
+- On the explicit genus-two curve over $\mathbb Q(\sqrt5)$ the Jacobian has rank 2 and torsion of order 2. The denominator conditions at 19, 31 and 59 force a point into two pairs of residue disks. Each pair contains exactly its known cusp, and both cusps map to $s=\infty$. This excludes every finite Beal parameter on this curve, without a height bound. [Proof](CuspExclusion.md) · [Model and map](HyperellipticModel.md) · [2-descent](JacobianDescent.md)
 - An exact search of bases 1 through 256 and exponents 3 through 1024 found 2,535 distinct equalities between power values and zero primitive solutions. The search counts each equality once across different representations of the same power. [Search program](Search.lean) · [Search result](search.log)
 
 ## Reproduce
@@ -24,6 +25,20 @@ The Python check recomputes the local trace tables offline. The second invocatio
 python3 -B verify_signature3511.py
 python3 -B verify_signature3511.py --lmfdb
 ```
+
+The following commands check the birational map, identification with the Frey cover, cusp restrictions, rank bound and the two logarithm matrices. The FLINT scripts declare their dependencies for `uv`. The descent and the independent Coleman integration were run with SageMath 10.10. Lean checks the finite permutation, trace, residue and matrix calculations. The global arithmetic geometry is given as a written proof.
+
+```sh
+uv run --python 3.12 verify_hyperelliptic.py
+sage -python verify_belyi_ramification.py
+uv run --python 3.12 verify_monodromy.py
+python3 -B verify_cusp_classes.py
+sage -python rank_certificate.py
+uv run --python 3.12 chabauty_certificate.py
+sage -python verify_coleman.py
+```
+
+Two independent computations also restrict the corresponding degree-11 number field and find all quintic points through coordinate height 1,000. [Degree-11 field](DegreeEleven.md) · [Bounded quintic-point search](CuspClasses.md#small-points-and-their-images)
 
 To repeat the bounded search with the same Lean environment, run
 

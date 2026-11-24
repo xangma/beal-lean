@@ -1,6 +1,6 @@
 # Local exclusions for $A^3+B^5=C^{11}$
 
-**Result.** Suppose positive integers satisfy $A^3+B^5=C^{11}$, $\gcd(A,B)=1$, $3\mid BC$, and $5\mid AC$. Then **$2\cdot3\cdot5\cdot11\cdot19\cdot29\cdot31\cdot41\cdot59\cdot61 = 831{,}750{,}242{,}070$ divides $C$**. Both residual Frey representations above 11 have the same semisimplification $\eta_3\eta_5\otimes(1\oplus\bar\chi_{11})$. Here $\bar\chi_{11}$ is the mod-11 cyclotomic character and $\eta_q$ is the quadratic character of $\mathbb Q(\sqrt5,\zeta_q)/\mathbb Q(\sqrt5)$. Whether a solution with these properties exists remains open here. [Argument at the coefficient prime and the isogeny curves](IsogenyCover.md)
+Suppose positive integers satisfy $A^3+B^5=C^{11}$, $\gcd(A,B)=1$, $3\mid BC$, and $5\mid AC$. Local tests force **$1{,}740{,}853{,}256{,}652{,}510\mid C$**. Both residual Frey representations above 11 have the same semisimplification $\eta_3\eta_5\otimes(1\oplus\bar\chi_{11})$. Here $\bar\chi_{11}$ is the mod-11 cyclotomic character and $\eta_q$ is the quadratic character of $\mathbb Q(\sqrt5,\zeta_q)/\mathbb Q(\sqrt5)$. The genus-two argument uses the stable lines and just three of the forced divisors. [Argument at 11](IsogenyCover.md#why-11-divides-c) · [Genus-two exclusion](CuspExclusion.md)
 
 The result includes these earlier exclusions.
 
@@ -139,7 +139,17 @@ The Lean computation independently uses quadratic character sums. The trace of a
 
 These are all the split primes in $11<p\le61$. At 29 the earlier test already excluded either sign independently. Each prime in the table must divide $C$. Including $2,3,5$ gives $75{,}613{,}658{,}370\mid C$.
 
-At the coefficient prime 11, the two characters give two independent lines of unramified character $\theta$ on a $K$-isogenous surface. Torsion reduction and point counts then force $11\mid C$, completing the stated divisor. The two isogenies also impose a global condition on $t=-B^5/A^3$. Each invariant line is parametrized by a genus-two curve with an explicit equation over $K$. Its $K$-points above negative rational $t$ remain to be determined beyond the height-1,000 sieve. [Coefficient prime, equations and sieve](IsogenyCover.md)
+At the coefficient prime 11, the two characters give two independent lines of unramified character $\theta$ on a $K$-isogenous surface. Torsion reduction and point counts force $11\mid C$, giving $831{,}750{,}242{,}070\mid C$. [Coefficient-prime argument](IsogenyCover.md#why-11-divides-c)
+
+At the inert primes $p=7,13,23$ the residue field of $K$ has size $q=p^2$. Here $q\equiv1\bmod3$ and $q\equiv4\bmod5$, so $\eta_3\eta_5=-1$ on Frobenius. If $p\nmid C$, the total trace on the smooth sextic is $-2(q+1)\bmod11$. Direct enumeration gives the following exclusions. The Lean certificate uses the scaling orbits of the rational residues of $(A,B)$, and the independent Python count visits every good pair.
+
+| Inert prime $p$ | Required total trace mod 11 | Good pairs | Scaling orbits | Matching pairs |
+| ---: | ---: | ---: | ---: | ---: |
+| 7 | 10 | 42 | 9 | 0 |
+| 13 | 1 | 156 | 15 | 0 |
+| 23 | 7 | 506 | 23 | 0 |
+
+Consequently $D=2\cdot3\cdot5\cdot7\cdot11\cdot13\cdot19\cdot23\cdot29\cdot31\cdot41\cdot59\cdot61=1{,}740{,}853{,}256{,}652{,}510$ divides $C$. In lowest terms $t=-m/n$ has $m=B^5$, $n=A^3$ and $D^{11}\mid m+n$. Thus $\max(m,n)\ge D^{11}/2>10^{167}$. The genus-two argument works at all heights. [Lean trace counts](SplitPrimeSieve.lean) · [Lean divisibility and height](Signature3511.lean) · [Genus-two argument](CuspExclusion.md)
 
 ## Reproduction
 
