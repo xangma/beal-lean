@@ -1,6 +1,6 @@
 # Local exclusions for $A^3+B^5=C^{11}$
 
-**Result.** Suppose positive integers satisfy $A^3+B^5=C^{11}$, $\gcd(A,B)=1$, $3\mid BC$, and $5\mid AC$. Then **$2\cdot3\cdot5\cdot19\cdot29\cdot31\cdot41\cdot59\cdot61 = 75{,}613{,}658{,}370$ divides $C$**. Both residual Frey representations above 11 have the same semisimplification $\eta_3\eta_5\otimes(1\oplus\bar\chi_{11})$. Here $\bar\chi_{11}$ is the mod-11 cyclotomic character and $\eta_q$ is the quadratic character of $\mathbb Q(\sqrt5,\zeta_q)/\mathbb Q(\sqrt5)$. Whether a solution with these properties exists remains open here.
+**Result.** Suppose positive integers satisfy $A^3+B^5=C^{11}$, $\gcd(A,B)=1$, $3\mid BC$, and $5\mid AC$. Then **$2\cdot3\cdot5\cdot11\cdot19\cdot29\cdot31\cdot41\cdot59\cdot61 = 831{,}750{,}242{,}070$ divides $C$**. Both residual Frey representations above 11 have the same semisimplification $\eta_3\eta_5\otimes(1\oplus\bar\chi_{11})$. Here $\bar\chi_{11}$ is the mod-11 cyclotomic character and $\eta_q$ is the quadratic character of $\mathbb Q(\sqrt5,\zeta_q)/\mathbb Q(\sqrt5)$. Whether a solution with these properties exists remains open here. [Argument at the coefficient prime and the isogeny curves](IsogenyCover.md)
 
 The result includes these earlier exclusions.
 
@@ -137,9 +137,9 @@ The Lean computation independently uses quadratic character sums. The trace of a
 | 59 | 5 | 3422 | 59 | 0 |
 | 61 | 7 | 3660 | 67 | 0 |
 
-These are all the split primes in $11<p\le61$. At 29 the earlier test already excluded either sign independently. Each prime in the table must divide $C$. Including $2,3,5$ gives the stated divisor $75{,}613{,}658{,}370$.
+These are all the split primes in $11<p\le61$. At 29 the earlier test already excluded either sign independently. Each prime in the table must divide $C$. Including $2,3,5$ gives $75{,}613{,}658{,}370\mid C$.
 
-A global question remains. For $t=-B^5/A^3<0$, both rank-two representations would have a Galois-stable line over $K$. On a $K$-isogenous model of the Jacobian with integral real multiplication, these give a degree-11 isogeny over $K$ at each of the two primes above 11. Determining which negative rational parameters admit both isogenies could exclude solutions even when $C$ contains every prime in the table.
+At the coefficient prime 11, the two characters give two independent lines of unramified character $\theta$ on a $K$-isogenous surface. Torsion reduction and point counts then force $11\mid C$, completing the stated divisor. The two isogenies also impose a global condition on $t=-B^5/A^3$. Each invariant line is parametrized by a genus-two curve with an explicit equation over $K$. Its $K$-points above negative rational $t$ remain to be determined beyond the height-1,000 sieve. [Coefficient prime, equations and sieve](IsogenyCover.md)
 
 ## Reproduction
 

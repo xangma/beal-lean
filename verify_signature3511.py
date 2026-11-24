@@ -321,6 +321,8 @@ def verify(lmfdb=False):
         raise ArithmeticError("Unexpected traces above 2")
     print("2: exact boundary traces -8 and -7")
     verify_local_sextics()
+    # At the coefficient prime the degree argument forces a double root −1.
+    verify_split_prime(FiniteField(11, (2, 4)), [-1])
     # The comparison at 29 precedes identification of the quadratic character.
     verify_split_prime(FiniteField(29, (2, 5)), [-1, 1])
     for p, modulus in [(19, (2, 1)), (31, (3, 2)), (41, (6, 3)),

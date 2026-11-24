@@ -140,6 +140,20 @@ theorem rightBaseAfterSplitPrimes {C : ℕ} (h870 : 870 ∣ C) (h19 : 19 ∣ C)
     h31) h41) h59) h61
   exact h
 
+theorem rightBaseAfterEleven {C : ℕ} (h : 75613658370 ∣ C) (h11 : 11 ∣ C) :
+    831750242070 ∣ C := Nat.lcm_dvd h h11
+
+/-- At 11 the Weil polynomial is X⁴−sX³+cX²−11sX+121. If a subgroup
+of order 121 is killed by Frobenius plus 1 and by Frobenius minus 10,
+the two degrees give a double root −1 modulo 11. -/
+theorem signedDegreesAtEleven (s c : ℤ) (hneg : 121 ∣ 122 + 12*s + c)
+    (hten : 121 ∣ 10121 - 1110*s + 100*c) : 11 ∣ s+2 ∧ 11 ∣ c-1 := by
+  obtain ⟨a, ha⟩ := hneg
+  obtain ⟨b, hb⟩ := hten
+  let d := 100*a-b-17-19*s
+  have hs : s+2 = 11*d := by dsimp [d]; omega
+  exact ⟨⟨d, hs⟩, ⟨11*a-9-12*d, by omega⟩⟩
+
 /-- Valuation threshold in Proposition 7.4 at a prime dividing C. -/
 theorem parameterValuation {A B C q : ℕ} [hq : Fact q.Prime] (hA : A ≠ 0) (hC : C ≠ 0)
     (h : A^3 + B^5 = C^11) (hab : A.Coprime B) (hc : q ∣ C) :
@@ -890,6 +904,8 @@ end Beal.Signature3511
 #print axioms Beal.Signature3511.remainingRightBase
 #print axioms Beal.Signature3511.rightBaseAfterPrime29
 #print axioms Beal.Signature3511.rightBaseAfterSplitPrimes
+#print axioms Beal.Signature3511.rightBaseAfterEleven
+#print axioms Beal.Signature3511.signedDegreesAtEleven
 #print axioms Beal.Signature3511.atPrimesOfFifteen
 #print axioms Beal.Signature3511.parameterValuation
 #print axioms Beal.Signature3511.nonzeroFieldElementsAtTwo

@@ -74,6 +74,11 @@ private theorem at41 : excludes 41 3 2 := by decide +kernel
 private theorem at59 : excludes 59 2 5 := by decide +kernel
 private theorem at61 : excludes 61 2 7 := by decide +kernel
 
+/-- Good reduction at the coefficient prime would force two étale
+Frobenius eigenvalues −1. For p=11 this requires traces −2 and 2 of
+Frobenius and its square modulo 11. -/
+theorem coefficientPrimePointCount : excludes 11 2 10 := by decide +kernel
+
 theorem splitPrimePointCounts :
     excludes 19 2 2 ∧ excludes 29 2 8 ∧ excludes 31 3 10 ∧
     excludes 41 3 2 ∧ excludes 59 2 5 ∧ excludes 61 2 7 :=
@@ -82,3 +87,4 @@ theorem splitPrimePointCounts :
 end Beal.SplitPrimeSieve
 
 #print axioms Beal.SplitPrimeSieve.splitPrimePointCounts
+#print axioms Beal.SplitPrimeSieve.coefficientPrimePointCount
