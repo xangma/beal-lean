@@ -224,6 +224,19 @@ theorem nonzeroFieldElementsAtTwo :
     (∀ k : Fin 15, k.val + 1 ∈ powers) ∧ powers.length = 15 ∧ powerOfX 15 = 1 := by
   decide +kernel
 
+/-- Point count of y² + x³y = x, using the multiplicative subgroup of
+order 3 or 15 in the polynomial basis above, and both points at infinity. -/
+private def quinticEvenPoints (stride : ℕ) : ℕ :=
+  let elements := 0 :: (List.range (15 / stride)).map fun i => powerOfX (stride * i)
+  let mul := fun x y => if x = 0 ∨ y = 0 then 0
+    else powerOfX ((powers.idxOf x + powers.idxOf y) % 15)
+  2 + (elements.map fun x =>
+    let cube := mul (mul x x) x
+    elements.countP fun y => (mul y y ^^^ mul cube y) == x).sum
+
+theorem quinticEvenPointCounts : quinticEvenPoints 5 = 5 ∧ quinticEvenPoints 1 = 33 := by
+  decide +kernel
+
 /-- Exponents of ζ for χᵃ(x) χᵇ(1−x), with x running over 𝔽₁₆ minus 0 and 1. -/
 private def jacobiExponents (a b : ℕ) : List ℕ :=
   (List.range' 1 14).map fun k => (a*k + b * powers.idxOf (powerOfX k ^^^ 1)) % 15
@@ -423,6 +436,44 @@ theorem splitNodesAt29 : ∀ x : ZMod 29, x^2-x-1 = 0 ↔ x = 6 ∨ x = 24 := by
 theorem branchesAt29 : ∀ x z : ZMod 29, x^2-x-1 = 0 →
     (z^2 = 5*x^2-2*x+1 ↔
      (x=6 ∧ (z=13 ∨ z=16)) ∨ (x=24 ∧ (z=7 ∨ z=22))) := by decide +kernel
+
+/-- The two node branches at t=1 have the same square class. The last
+identity identifies it after multiplication by the class of −3. -/
+theorem toricBranchClasses {R : Type*} [CommRing R] {w : R} (hw : w^2-w-1 = 0) :
+    5*w^2-2*w+1 = 3*(w+2) ∧ (3*(w+2))*(3*(1-w+2)) = 45 ∧
+    (w-1)^2-4 = -(w+2) := by
+  refine ⟨?_, ?_, ?_⟩
+  · linear_combination 5*hw
+  · linear_combination -9*hw
+  · linear_combination hw
+
+private def blockSumAtFive (r : ℕ) (weighted : Bool) : ℤ :=
+  let x : ℤ := 5*r
+  let sign : ℤ := if weighted then -1 else 1
+  (x+1) + sign*(x+2) + sign*(x+3) + (x+4)
+
+private theorem initialBlockSums (n : ℕ) :
+    (∑ i ∈ Finset.range n, blockSumAtFive i false) = 10*(n : ℤ)^2 ∧
+    (∑ i ∈ Finset.range n, blockSumAtFive i true) = 0 := by
+  induction n with
+  | zero => simp
+  | succ n ih =>
+    rw [Finset.sum_range_succ, Finset.sum_range_succ, ih.1, ih.2]
+    constructor <;> simp [blockSumAtFive] <;> ring
+
+/-- In the upper half of the residues modulo 5p, p=2m+1, the incomplete
+block consists of 5m+3, 5m+4. Multiples of p have zero contribution mod p.
+Twice the ordinary sum is −1 mod p; the quadratic-character sum is 1. -/
+theorem stickelbergerHalfIntervalSums (m : ℕ) :
+    let full := fun b => (∑ i ∈ Finset.range (2*m+1), blockSumAtFive i b) -
+                         (∑ i ∈ Finset.range (m+1), blockSumAtFive i b)
+    2 * ((5*(m : ℤ)+3)+(5*m+4)+full false) + 1 = 15*(2*(m : ℤ)+1)^2 ∧
+    -(5*(m : ℤ)+3)+(5*m+4)+full true = 1 := by
+  dsimp only
+  rw [(initialBlockSums _).1, (initialBlockSums _).1,
+    (initialBlockSums _).2, (initialBlockSums _).2]
+  push_cast
+  constructor <;> ring
 
 /-- For even A and odd B the affine reduction is y² + (x³+1)y = 1.
 If its y derivative vanishes, its x derivative is nonzero. The reciprocal
@@ -792,6 +843,15 @@ theorem noEvenRightCandidateAtTwo :
     orbitMatches (fun row => row.levelNorm == 2025 && levelLoweringTrace 4 (row.atTwo : F)) = [] := by
   decide +kernel
 
+/-- For variable exponent the comparisons at 2 and 11 use the exact integers. -/
+theorem uniformHeckeTraces :
+    (divisorLevelCatalogue.filter (·.levelNorm == 2025)).all
+      (fun row => row.atTwo.natAbs ≤ 4 && row.atTwo != -1) = true ∧
+    orbitMatches (fun row => row.levelNorm == 2025 && row.atTwo == 0) =
+      [(2025, .a), (2025, .f), (2025, .h), (2025, .l)] ∧
+    orbitMatches (fun row => row.levelNorm == 2025 && row.atEleven == .integer (-2)) =
+      [(2025, .a), (2025, .f)] := by decide +kernel
+
 /-- Twisting by K(ζ₅)/K fixes the actual coefficient at the selected prime
 over 11. Its minimal polynomial identifies the orbit. Since the coefficient
 generates the field, fixing it also identifies the individual eigenform. -/
@@ -969,8 +1029,12 @@ end Beal.Signature3511
 #print axioms Beal.Signature3511.nodalFactorizationAtOne
 #print axioms Beal.Signature3511.splitNodesAt29
 #print axioms Beal.Signature3511.branchesAt29
+#print axioms Beal.Signature3511.toricBranchClasses
+#print axioms Beal.Signature3511.stickelbergerHalfIntervalSums
 #print axioms Beal.Signature3511.smoothCubicEvenFibreAtTwo
 #print axioms Beal.Signature3511.cubicEvenPointCount
+#print axioms Beal.Signature3511.quinticEvenPointCounts
+#print axioms Beal.Signature3511.uniformHeckeTraces
 #print axioms Beal.Signature3511.signedTracesAtTwo
 #print axioms Beal.Signature3511.noSignedCandidateAtTwo
 #print axioms Beal.Signature3511.freySexticScale

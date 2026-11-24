@@ -74,8 +74,44 @@ The required total trace is therefore −2(p²+1) modulo 11. -/
 private def excludesInert (p d : Nat) : Bool :=
   excludesTraces p d none ((20*(p*p+1))%11)
 
+/-- Exact quadratic characters for traces over ℤ, before reducing at an exponent. -/
+private def signedCharacter (squares a : Nat) : Int :=
+  if a = 0 then 0 else if squares.testBit a then 1 else -1
+
+/-- Test the trace pairs (−2,−2) and (−12,−12) at a fixed prime above 11.
+The second character sum uses χ(z) = χ₁₁(N(z)) in 𝔽₁₁(√2). -/
+private def uniformGcdsAtEleven : List (Nat × Nat) := Id.run do
+  let xs := List.range 11
+  let squares := squareMask 11
+  let base := xs.map fun x => powers 11 2 (x,0)
+  let quadratic := xs.flatMap fun y => xs.map fun x => powers 11 2 (x,y)
+  let mut result := []
+  for a in xs do
+    for b in xs do
+      if (a^3 + b^5) % 11 != 0 then
+        let s := -1 - (base.map fun x => signedCharacter squares (sextic 11 a b x).1).sum
+        let s₂ := -1 - (quadratic.map fun x =>
+          let (u,v) := sextic 11 a b x
+          signedCharacter squares ((u*u + 11 - 2*v*v%11)%11)).sum
+        let twiceMiddle := s*s - s₂
+        let product := twiceMiddle / 2 - 22
+        let obstruction := fun (r : Int) => Nat.gcd (s-2*r).natAbs (product-r*r).natAbs
+        -- A failed Newton divisibility gives an invalid pair in both columns.
+        result := (if twiceMiddle % 2 == 0 then (obstruction (-2), obstruction (-12))
+                   else (0,0)) :: result
+  return result
+
 set_option maxRecDepth 32768
 set_option maxHeartbeats 4000000
+
+/-- All 110 good residue pairs, with exact gcd support for the newform and
+reducible traces. Neither column has any prime factor greater than 7. -/
+theorem uniformPointCountsAtEleven :
+    let counts := uniformGcdsAtEleven
+    counts.length = 110 ∧
+    ([1,3,4,5,8].map fun g => counts.countP (fun v => v.1 == g)) = [48,20,12,20,10] ∧
+    ([1,4,5,7,24,28].map fun g => counts.countP (fun v => v.2 == g)) = [58,2,20,10,10,10] := by
+  decide +kernel
 
 private theorem at19 : excludes 19 2 2 := by decide +kernel
 private theorem at29 : excludes 29 2 8 := by decide +kernel
@@ -102,3 +138,4 @@ end Beal.SplitPrimeSieve
 #print axioms Beal.SplitPrimeSieve.splitPrimePointCounts
 #print axioms Beal.SplitPrimeSieve.coefficientPrimePointCount
 #print axioms Beal.SplitPrimeSieve.inertPrimePointCounts
+#print axioms Beal.SplitPrimeSieve.uniformPointCountsAtEleven

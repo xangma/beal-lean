@@ -12,6 +12,7 @@ import re
 import subprocess
 from collections import Counter
 from fractions import Fraction
+from math import gcd
 from pathlib import Path
 
 
@@ -66,12 +67,13 @@ def curve_counts(field, elements):
     return counts
 
 
-def cubic_even_points(field):
-    """Count y² + (x³ + 1)y = 1 in characteristic two, including infinity."""
+def parity_points_at_two(field, *, even_b):
+    """Count the smooth characteristic-two fibre, including infinity."""
     points = 2  # w² + w = 0 on the reciprocal chart at infinity.
     for x in range(field.size):
-        h = field.add(field.mul(x, field.mul(x, x)), 1)
-        points += sum(field.add(field.mul(y, y), field.mul(h, y)) == 1
+        cube = field.mul(x, field.mul(x, x))
+        h, rhs = (cube, x) if even_b else (field.add(cube, 1), 1)
+        points += sum(field.add(field.mul(y, y), field.mul(h, y)) == rhs
                       for y in range(field.size))
     return points
 
@@ -103,6 +105,34 @@ def monic_sextic_points(field, a, b, order, square_counts, cubes, sixths):
         rhs = field.add(rhs, field.add(field.scale(12*a, x), 5*b*b % field.p))
         count += square_counts[rhs]
     return count
+
+
+def verify_uniform_eleven():
+    """Exact trace/norm obstructions for the two rational candidate traces."""
+    field = FiniteField(11, (2, 4))
+    orders = (11, 121)
+    squares = {q: Counter(field.mul(y, y) for y in range(q)) for q in orders}
+    cubes = [field.mul(x, field.mul(x, x)) for x in range(121)]
+    sixths = [field.mul(c, c) for c in cubes]
+    expected = {-2: {1: 48, 3: 20, 4: 12, 5: 20, 8: 10},
+                -12: {1: 58, 4: 2, 5: 20, 7: 10, 24: 10, 28: 10}}
+    counts = {r: Counter() for r in expected}
+    for a in range(11):
+        for b in range(11):
+            if (a**3 + b**5) % 11 == 0:
+                continue
+            n1, n2 = (monic_sextic_points(field, a, b, q, squares[q], cubes, sixths)
+                      for q in orders)
+            trace = 12 - n1
+            twice_middle = trace**2 - (122 - n2)
+            if twice_middle % 2:
+                raise ArithmeticError(f"Nonintegral Frobenius coefficient at {(a, b)}")
+            product = twice_middle // 2 - 22
+            for r in counts:
+                counts[r][gcd(trace - 2*r, product - r*r)] += 1
+    if counts != expected:
+        raise ArithmeticError(f"Unexpected exact gcds at 11: {counts}")
+    print("11: all 110 good pairs exclude repeated traces -2 and -12 for primes >= 13")
 
 
 def verify_split_prime(field, signs):
@@ -342,9 +372,12 @@ def verify(lmfdb=False):
     source = Path(__file__).with_name("Signature3511.lean").read_text()
     f4 = FiniteField(2, (1, 1))
     f16 = FiniteField(2, (1, 1, 0, 0))
-    if (cubic_even_points(f4), cubic_even_points(f16)) != (7, 31):
-        raise ArithmeticError("Unexpected point counts for even A at 2")
-    print("2: for even A, 7 points over F4 and 31 over F16, giving total traces -2 and -14")
+    for even_b, base, expected in [(False, "A", (7, 31)), (True, "B", (5, 33))]:
+        counts = tuple(parity_points_at_two(f, even_b=even_b) for f in (f4, f16))
+        if counts != expected:
+            raise ArithmeticError(f"Unexpected point counts at 2 for even {base}: {counts}")
+        print(f"2: for even {base}, {counts[0]} points over F4 and {counts[1]} over F16")
+    verify_uniform_eleven()
     if boundary_polynomials(f16) != [{(16, 64)}, {(14, 49)}]:
         raise ArithmeticError("Unexpected traces above 2")
     print("2: exact boundary traces -8 and -7")
