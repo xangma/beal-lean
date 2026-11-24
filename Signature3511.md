@@ -1,6 +1,6 @@
 # Local exclusions for $A^3+B^5=C^{11}$
 
-**Result.** Suppose positive integers satisfy $A^3+B^5=C^{11}$, $\gcd(A,B)=1$, $3\mid BC$, and $5\mid AC$. Then **$870=2\cdot3\cdot5\cdot29$ divides $C$**. The semisimplification of each residual Frey representation above 11 is a quadratic twist (possibly trivial) of $1\oplus\bar\chi_{11}$, where $\bar\chi_{11}$ is the mod-11 cyclotomic character. Whether a solution with these properties exists remains open here.
+**Result.** Suppose positive integers satisfy $A^3+B^5=C^{11}$, $\gcd(A,B)=1$, $3\mid BC$, and $5\mid AC$. Then **$2\cdot3\cdot5\cdot19\cdot29\cdot31\cdot41\cdot59\cdot61 = 75{,}613{,}658{,}370$ divides $C$**. Both residual Frey representations above 11 have the same semisimplification $\eta_3\eta_5\otimes(1\oplus\bar\chi_{11})$. Here $\bar\chi_{11}$ is the mod-11 cyclotomic character and $\eta_q$ is the quadratic character of $\mathbb Q(\sqrt5,\zeta_q)/\mathbb Q(\sqrt5)$. Whether a solution with these properties exists remains open here.
 
 The result includes these earlier exclusions.
 
@@ -109,11 +109,44 @@ At each prime $\mathfrak p_i\mid11$ the local field is $\mathbb Q_{11}$. The fla
 
 Fix a prime of $K$ above 29. Its norm is 29, so each residual trace must be $\pm30$, giving 8 or 3 modulo 11. The two coefficient factors can have independent signs. If $29\nmid C$, there are three cases for the parameter. At an ordinary parameter the required sum and product of the two residues are $(5,9)$, $(6,9)$, or $(0,2)$ modulo 11. None of the 27 ordinary parameters has any of these pairs. At zero or infinity, Frobenius over $\mathbb Q(\zeta_{15})$ is squared. The required trace there is $30^2-2\cdot29=6\bmod11$, whereas the boundary trace is $-58=8\bmod11$. Lean checks all these comparisons. The Python check also counts points directly on the integral sextic for every one of the 812 residue pairs with $A^3+B^5\ne0\bmod29$, using 29 scaling orbits. Thus $29\mid C$, giving $870\mid C$. [PVT, §7.4](https://arxiv.org/html/2512.17845v1#S7.SS4) · [Point-count verification](verify_signature3511.py)
 
+## Identifying the quadratic character
+
+Write $\theta$ for either of the two characters obtained above. At the primes above 11 the local formula for $\lambda$ shows that $\theta=\lambda\omega^{-e}$ is unramified. It is also unramified outside 3, 5 and 11. At each of 3 and 5, the residue characteristic is odd, so there is only one possible nontrivial quadratic character on inertia. The characters $\eta_3,\eta_5$ realize these two inertia characters separately. Multiplying $\theta$ by suitable powers of them therefore gives a quadratic character unramified at every finite prime. The narrow class number of $K$ is 1. Indeed, the ordinary class number is 1 and the units $-1,(1+\sqrt5)/2$ realize all four sign patterns at the real places. Global reciprocity now gives $\theta=\eta_3^i\eta_5^j$ for $i,j\in\{0,1\}$. [Field and unit data](https://www.lmfdb.org/NumberField/2.2.5.1)
+
+The signs of $\theta$ at 2 and 29 determine the exponents. At each prime the special fibre of the curve has genus-zero normalization and two rational ordinary double points. Its dual graph has one vertex and two loops. Frobenius acts by $+1$ on a loop when its two branches are rational and by $-1$ when they are exchanged. Resolving a node of greater thickness only subdivides the loop. The semistable Tate-module filtration has graph homology and its cyclotomic-twisted dual as the two nonzero graded pieces. If both loops have sign $s$, the Frobenius polynomial on the full Tate module is $(T-s)^2(T-sq)^2$ for residue field size $q$. [Dokchitser, Dokchitser and Morgan, equation (1.2) and Theorem 1.5](https://discovery.ucl.ac.uk/id/eprint/10094210/1/skew.pdf)
+
+- **At 2**, $A,B$ are odd, so the integral fibre above is $Y^2+(u^3+1)Y=u+1$ over $\mathbb F_4$. Put $D=u^2+u+1$ and $Y=u+DZ$. Cancelling $D^2$ gives $Z^2+(u+1)Z+1=0$, hence $u=Z+Z^{-1}+1$. This parametrizes the rational normalization. The two roots of $D$ are the nodes, both with $Y=u$. The branches have distinct slopes because $D$ has simple roots and the quadratic in $Z$ has derivative $u+1\ne0$ there. For $Z\in\mathbb F_4^\times$, the value $Z+Z^{-1}+1$ is 0 or 1, so neither branch at either node is rational. The two points above infinity are smooth by the reciprocal chart. Thus both loops have sign $-1$.
+- **At 29**, $29\mid C$ gives $t=1$ in the residue field. The original sextic factors as $(x^2-x-1)^2(5x^2-2x+1)$. Its normalization is the smooth conic $z^2=5x^2-2x+1$. The two nodes have $x=6,24$. Above them, $z^2$ equals $24=13^2$ and $20=7^2$ respectively in $\mathbb F_{29}$. Both nodes have two distinct rational branches, so both loops have sign $+1$.
+
+At $q=4$ and $q=29$, the eigenvalue sets $\{1,q\}$ and $\{-1,-q\}$ are disjoint modulo 11. The signs therefore apply to each of the two rank-two representations. Cyclotomic Frobenius acts on $\zeta_m$ by raising it to $q$. At 2 the signs of $(\eta_3,\eta_5)$ are $(+,-)$, and at 29 they are $(-,-)$. Thus $(-1)^j=-1$ and $(-1)^{i+j}=+1$, giving $i=j=1$ for both representations.
+
+## Further forced prime divisors
+
+For any rational prime $p>11$ split in $K$, a prime of $K$ above $p$ has norm $p$. If $p\nmid C$, both rank-two Frobenius traces must therefore be $r=\eta_3(p)\eta_5(p)(p+1)\bmod11$. This fixes their signs even when $p\mid A$ or $p\mid B$.
+
+Use the monic sextic $v^2=u^6+10Bu^3+12Au+5B^2$ for all residue pairs $(A,B)$ with $A^3+B^5\ne0\bmod p$. A common root of the sextic and its derivative would force $A^3+B^5=0$, as certified in Lean. The two points at infinity are smooth. For each such pair the Python verification counts points over $\mathbb F_p$ and $\mathbb F_{p^2}$. The required sum and product of factor traces are $2r$ and $r^2$ modulo 11. Scaling $(u,v)$ by $(h,h^3)$ identifies the curves for $(A,B)$ and $(h^5 A,h^3 B)$, where $h\ne0$. The program checks that its orbits cover exactly the admissible pairs. [Exact point-count verification](verify_signature3511.py)
+
+The Lean computation independently uses quadratic character sums. The trace of a monic sextic over either field is $-1-\sum_x\chi(f(x))$, with $\chi(0)=0$. In $\mathbb F_{p^2}=\mathbb F_p(\sqrt d)$, the character of $u+v\sqrt d$ equals the prime-field character of $u^2-dv^2$. The required traces of Frobenius and its square are $2r$ and $2r^2-4p$. For unit pairs, $s=B^5/A^3$ gives the representative $(s^3,s^2)$, with $s=-1$ excluded. On the axes the computation uses one representative per power coset. [Lean point-count certificates](SplitPrimeSieve.lean) · [Scaling identities](Signature3511.lean)
+
+| Split prime $p$ | Required $r\bmod11$ | Good residue pairs | Scaling orbits | Orbits matching both tests |
+| ---: | ---: | ---: | ---: | ---: |
+| 19 | 2 | 342 | 21 | 0 |
+| 29 | 8 | 812 | 29 | 0 |
+| 31 | 10 | 930 | 37 | 0 |
+| 41 | 2 | 1640 | 45 | 0 |
+| 59 | 5 | 3422 | 59 | 0 |
+| 61 | 7 | 3660 | 67 | 0 |
+
+These are all the split primes in $11<p\le61$. At 29 the earlier test already excluded either sign independently. Each prime in the table must divide $C$. Including $2,3,5$ gives the stated divisor $75{,}613{,}658{,}370$.
+
+A global question remains. For $t=-B^5/A^3<0$, both rank-two representations would have a Galois-stable line over $K$. On a $K$-isogenous model of the Jacobian with integral real multiplication, these give a degree-11 isogeny over $K$ at each of the two primes above 11. Determining which negative rational parameters admit both isogenies could exclude solutions even when $C$ contains every prime in the table.
+
 ## Reproduction
 
-The first command checks the Lean proofs. The second recomputes the local trace tables and compares every catalogue and sieve input with the public SQL mirror. The mirror check uses the PostgreSQL client $\texttt{psql}$. [LMFDB access information](https://www.lmfdb.org/api/options)
+The two Lean commands check the local proofs and the split-prime sieve. The Python command independently counts the points and compares the Hecke data with the public SQL mirror using the PostgreSQL client `psql`. A clone with the pinned dependencies can run both Lean checks with `lake build`. [LMFDB access information](https://www.lmfdb.org/api/options)
 
 ```sh
 ssh -T len 'cd /opt/lean/physlib && /opt/lean/bin/lake env /opt/lean/bin/lean -DwarningAsError=true -j1 --stdin' < Signature3511.lean
+ssh -T len '/opt/lean/bin/lean -DwarningAsError=true -j1 --stdin' < SplitPrimeSieve.lean
 python3 -B verify_signature3511.py --lmfdb
 ```

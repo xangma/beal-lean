@@ -96,39 +96,40 @@ def verify_local_sextics():
               f"and {expected[1]} over F{p*p}")
 
 
-def verify_reducible_at_29():
-    """Check the integral sextics directly when 29 does not divide C."""
-    p = 29
-    field = FiniteField(p, (2, 5))
-    # Scaling u by h and v by h³ multiplies A by h⁵ and B by h³.
-    # Both power maps are bijective on F29*. Check orbit coverage explicitly.
-    reps = [(1, b) for b in range(p) if (1 + b**5) % p] + [(0, 1)]
-    covered = {(a*h**5 % p, b*h**3 % p)
-               for a, b in reps for h in range(1, p)}
+def verify_split_prime(field, signs):
+    """Test the proposed traces on every good pair of residues at a split prime."""
+    p = field.p
     admissible = {(a, b) for a in range(p) for b in range(p) if (a**3 + b**5) % p}
-    if covered != admissible:
-        raise ArithmeticError("Incomplete parameter coverage at 29")
-
-    target = (p+1) % 11
+    traces = [sign*(p+1) % 11 for sign in signs]
     allowed = {((r+s) % 11, r*s % 11)
-               for r in [target, -target] for s in [target, -target]}
+               for r in traces for s in traces}
     squares = {q: Counter(field.mul(y, y) for y in range(q)) for q in [p, p*p]}
-    for a, b in reps:
+    cubes = [field.mul(x, field.mul(x, x)) for x in range(p*p)]
+    sixths = [field.mul(cube, cube) for cube in cubes]
+    covered = set()
+    orbits = 0
+    for a, b in sorted(admissible):
+        if (a, b) in covered:
+            continue
+        # Scaling u by h and v by h³ multiplies A by h⁵ and B by h³.
+        covered.update((a*h**5 % p, b*h**3 % p) for h in range(1, p))
+        orbits += 1
         counts = []
         for order, square_counts in squares.items():
-            n = 2
+            n = 2  # Both points at infinity on the monic sextic.
             for x in range(order):
-                x3 = field.mul(x, field.mul(x, x))
-                rhs = field.add(field.mul(x3, x3), field.scale(10*b, x3))
+                rhs = field.add(sixths[x], field.scale(10*b, cubes[x]))
                 rhs = field.add(rhs, field.add(field.scale(12*a, x), 5*b*b % p))
                 n += square_counts[rhs]
             counts.append(n)
         total = p+1-counts[0]
         twice_middle = total**2 - (p*p+1-counts[1])
         if twice_middle % 2 or (total % 11, (twice_middle//2 - 2*p) % 11) in allowed:
-            raise ArithmeticError(f"Unexpected Frobenius polynomial at 29 for {(a, b)}")
-    print(f"29: all {len(covered)} good residue pairs in {len(reps)} scaling orbits "
-          "exclude the reducible traces")
+            raise ArithmeticError(f"Unexpected Frobenius polynomial at {p} for {(a, b)}")
+    if covered != admissible:
+        raise ArithmeticError(f"Incomplete parameter coverage at {p}")
+    print(f"{p}: all {len(covered)} good residue pairs in {orbits} scaling orbits "
+          f"exclude the proposed traces {sorted(traces)} modulo 11")
 
 
 def generic_polynomials(field):
@@ -320,7 +321,13 @@ def verify(lmfdb=False):
         raise ArithmeticError("Unexpected traces above 2")
     print("2: exact boundary traces -8 and -7")
     verify_local_sextics()
-    verify_reducible_at_29()
+    # The comparison at 29 precedes identification of the quadratic character.
+    verify_split_prime(FiniteField(29, (2, 5)), [-1, 1])
+    for p, modulus in [(19, (2, 1)), (31, (3, 2)), (41, (6, 3)),
+                       (59, (2, 1)), (61, (2, 1))]:
+        eta3 = 1 if p % 3 == 1 else -1
+        eta5 = 1 if p % 5 == 1 else -1
+        verify_split_prime(FiniteField(p, modulus), [eta3 * eta5])
     for p, modulus in [(17, (3, 1)), (29, (2, 5)), (41, (6, 3))]:
         field = FiniteField(p, modulus)
         generic = generic_polynomials(field)

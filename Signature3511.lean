@@ -20,12 +20,13 @@ extension at 3, where the quadratic self-twist of form e stays ramified.
 More generally, if 3 ∣ B*C and 5 ∣ A*C then every odd C is excluded.
 For even C, point counts over small local extensions give irreducibility
 whenever 3 ∣ B or 5 ∣ A. In the remaining reducible case a unit relation
-above 11 and the joint trace comparison at 29 force 870 ∣ C.
+above 11 and the joint trace comparison at 29 force 870 ∣ C. The branches
+of the two nodal fibres at 2 and 29 then identify the quadratic character.
 Eleven splits in K. The two coefficient reductions of a fixed Frobenius trace
 must come from the same algebraic number. A rational trace repeats. For a
 quadratic trace the two residues have its prescribed sum and product.
 
-Signature3511.md gives the argument from a primitive solution to a contradiction.
+Signature3511.md gives the global argument and the remaining divisibility case.
 This file checks the valuations, matrix arguments, orbit identifications and
 trace comparisons. The Frey representation, local type and modularity theorems,
 the twisting theorem and the completeness of the Hecke catalogue are external
@@ -133,6 +134,12 @@ theorem remainingRightBase {A B C : ℕ} (hc : Even C)
 theorem rightBaseAfterPrime29 {C : ℕ} (h30 : 30 ∣ C) (h29 : 29 ∣ C) : 870 ∣ C :=
   (by decide : Nat.Coprime 30 29).mul_dvd_of_dvd_of_dvd h30 h29
 
+theorem rightBaseAfterSplitPrimes {C : ℕ} (h870 : 870 ∣ C) (h19 : 19 ∣ C)
+    (h31 : 31 ∣ C) (h41 : 41 ∣ C) (h59 : 59 ∣ C) (h61 : 61 ∣ C) : 75613658370 ∣ C := by
+  have h := Nat.lcm_dvd (Nat.lcm_dvd (Nat.lcm_dvd (Nat.lcm_dvd (Nat.lcm_dvd h870 h19)
+    h31) h41) h59) h61
+  exact h
+
 /-- Valuation threshold in Proposition 7.4 at a prime dividing C. -/
 theorem parameterValuation {A B C q : ℕ} [hq : Fact q.Prime] (hA : A ≠ 0) (hC : C ≠ 0)
     (h : A^3 + B^5 = C^11) (hab : A.Coprime B) (hc : q ∣ C) :
@@ -208,6 +215,11 @@ theorem reducibleUnitConstraint :
 theorem reducibleCharacterTrace : ∀ a d : F, a ≠ 0 → d ≠ 0 → a^2 = 1 ∨ a^2 = d^2 →
     a + d/a = d+1 ∨ a + d/a = -(d+1) := by decide +kernel
 
+/-- At 2 the cyclotomic quadratic characters have signs (+,−), and at 29
+they have signs (−,−). The two nodal Frobenius signs determine their product. -/
+theorem nodalSignsDetermineTwist : ∀ i j : Fin 2, (-1 : F)^j.val = -1 →
+    (-1 : F)^i.val * (-1 : F)^j.val = 1 → i = 1 ∧ j = 1 := by decide +kernel
+
 /-- If Frobenius over 𝔽₄ has trace r and determinant 4, its square has
 trace r²−8. Either allowed trace over 𝔽₁₆ forces irreducibility of the
 quadratic Frobenius polynomial over 𝔽₁₁. -/
@@ -280,6 +292,35 @@ The resulting monic sextic has integral coefficients. -/
 private def freySextic {R : Type*} [CommRing R] (a b x : R) : R :=
   x^6 + 10*b*x^3 + 12*a*x + 5*b^2
 
+theorem sexticScaling {R : Type*} [CommRing R] (a b h x : R) :
+    freySextic (h^5*a) (h^3*b) (h*x) = h^6*freySextic a b x := by
+  unfold freySextic
+  ring
+
+/-- Each nonzero residue pair comes from the representative (s³,s²). -/
+theorem nonzeroSexticRepresentative {k : Type*} [Field k] {a b : k} (ha : a ≠ 0) (hb : b ≠ 0) :
+    let s := b^5/a^3
+    let h := a^2/b^3
+    h^5*s^3 = a ∧ h^3*s^2 = b := by
+  dsimp
+  constructor <;> field_simp [ha,hb]
+
+/-- Outside characteristics 2, 3, 5, every repeated root of the monic
+sextic forces a³+b⁵=0. The implication holds over any field extension. -/
+theorem repeatedRootForcesBadParameter {k : Type*} [Field k] {a b x : k}
+    (h2 : (2 : k) ≠ 0) (h5 : (5 : k) ≠ 0) (h6 : (6 : k) ≠ 0)
+    (hf : freySextic a b x = 0) (hd : 6*x^5+30*b*x^2+12*a = 0) : a^3+b^5=0 := by
+  unfold freySextic at hf
+  have hcrit : (6 : k)*(x^5+5*b*x^2+2*a) = 0 := by linear_combination hd
+  have ha : 2*a = -(x^2*(x^3+5*b)) := by
+    linear_combination (mul_eq_zero.mp hcrit).resolve_left h6
+  have hquad : (5 : k)*(x^6+4*b*x^3-b^2) = 0 := by linear_combination x*hd - hf
+  have hc := (mul_eq_zero.mp hquad).resolve_left h5
+  have hpow := congrArg (fun t : k => t^3) ha
+  have h : (2 : k)^3*(a^3+b^5) = 0 := by
+    linear_combination hpow - ((x^3)^3+11*b*(x^3)^2+32*b^2*x^3+8*b^3)*hc
+  exact (mul_eq_zero.mp h).resolve_left (pow_ne_zero _ h2)
+
 theorem freySexticChange {k : Type*} [Field k] {a b u : k}
     (ha : a ≠ 0) (hb : b ≠ 0) (hu : u ≠ 0) :
     let t := -b^5/a^3
@@ -295,6 +336,43 @@ theorem freyIntegralModel {R : Type*} [CommRing R] (a b u y : R) :
       4 * (y^2 + (u^3+b)*y - (2*b*u^3 + 3*a*u + b^2)) := by
   unfold freySextic
   ring
+
+/-- For odd A and B, the special fibre at 2 normalizes by
+y = u + (u²+u+1)z. The two branches over a node are indexed by
+the roots of z²+(u+1)z+1. -/
+theorem nodalNormalizationAtTwo {k : Type*} [Field k] [CharP k 2] (u z : k) :
+    let d := u^2+u+1
+    let y := u+d*z
+    y^2+(u^3+1)*y-(u+1) = d^2*(z^2+(u+1)*z+1) := by
+  dsimp
+  linear_combination -(u^3+u^2+u+1+u^2*(u^2+u+1)*z) * (CharP.cast_eq_zero k 2)
+
+theorem nonsplitNodesAtTwo {k : Type*} [Field k] [Fintype k] [CharP k 2]
+    (h4 : Fintype.card k = 4) {u : k} (hu : u^2+u+1=0) (z : k) :
+    z^2+(u+1)*z+1 ≠ 0 := by
+  intro hz
+  have hz0 : z ≠ 0 := fun h => by simp [h] at hz
+  by_cases h1 : z = 1
+  · subst z
+    have hu1 : u = -1 := by linear_combination hz - (CharP.cast_eq_zero k 2)
+    norm_num [hu1] at hu
+  · have hc : z^3 = 1 := by simpa [h4] using FiniteField.pow_card_sub_one_eq_one z hz0
+    have hprod : (z-1)*(z^2+z+1) = 0 := by linear_combination hc
+    have hquad := (mul_eq_zero.mp hprod).resolve_left (sub_ne_zero.mpr h1)
+    have huz : u*z = 0 := by linear_combination hz - hquad
+    simp [(mul_eq_zero.mp huz).resolve_right hz0] at hu
+
+/-- The t=1 sextic has two double roots. Its normalization is the conic
+z²=5x²−2x+1. At 29 its four branches above the nodes are rational. -/
+theorem nodalFactorizationAtOne {R : Type*} [CommRing R] (x : R) :
+    5*x^6-12*x^5+10*x^3+1 = (x^2-x-1)^2*(5*x^2-2*x+1) := by ring
+
+theorem splitNodesAt29 : ∀ x : ZMod 29, x^2-x-1 = 0 ↔ x = 6 ∨ x = 24 := by
+  decide +kernel
+
+theorem branchesAt29 : ∀ x z : ZMod 29, x^2-x-1 = 0 →
+    (z^2 = 5*x^2-2*x+1 ↔
+     (x=6 ∧ (z=13 ∨ z=16)) ∨ (x=24 ∧ (z=7 ∨ z=22))) := by decide +kernel
 
 /-- For even A and odd B the affine reduction is y² + (x³+1)y = 1.
 If its y derivative vanishes, its x derivative is nonzero. The reciprocal
@@ -811,6 +889,7 @@ end Beal.Signature3511
 #print axioms Beal.Signature3511.unitsForLocalModels
 #print axioms Beal.Signature3511.remainingRightBase
 #print axioms Beal.Signature3511.rightBaseAfterPrime29
+#print axioms Beal.Signature3511.rightBaseAfterSplitPrimes
 #print axioms Beal.Signature3511.atPrimesOfFifteen
 #print axioms Beal.Signature3511.parameterValuation
 #print axioms Beal.Signature3511.nonzeroFieldElementsAtTwo
@@ -818,6 +897,7 @@ end Beal.Signature3511
 #print axioms Beal.Signature3511.pairedCoefficientReductions
 #print axioms Beal.Signature3511.reducibleUnitConstraint
 #print axioms Beal.Signature3511.reducibleCharacterTrace
+#print axioms Beal.Signature3511.nodalSignsDetermineTwist
 #print axioms Beal.Signature3511.reducibleForcesBadReductionAt29
 #print axioms Beal.Signature3511.noFrobeniusEigenvalueAtTwo
 #print axioms Beal.Signature3511.traceSquare
@@ -825,7 +905,15 @@ end Beal.Signature3511
 #print axioms Beal.Signature3511.noCommonEigenvectorOfNonsplit
 #print axioms Beal.Signature3511.specialInertiaExcludesSelfTwist
 #print axioms Beal.Signature3511.freySexticChange
+#print axioms Beal.Signature3511.sexticScaling
+#print axioms Beal.Signature3511.nonzeroSexticRepresentative
+#print axioms Beal.Signature3511.repeatedRootForcesBadParameter
 #print axioms Beal.Signature3511.freyIntegralModel
+#print axioms Beal.Signature3511.nodalNormalizationAtTwo
+#print axioms Beal.Signature3511.nonsplitNodesAtTwo
+#print axioms Beal.Signature3511.nodalFactorizationAtOne
+#print axioms Beal.Signature3511.splitNodesAt29
+#print axioms Beal.Signature3511.branchesAt29
 #print axioms Beal.Signature3511.smoothCubicEvenFibreAtTwo
 #print axioms Beal.Signature3511.cubicEvenPointCount
 #print axioms Beal.Signature3511.signedTracesAtTwo
