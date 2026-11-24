@@ -1,0 +1,284 @@
+"""Recompute the trace tables in Signature3511.lean with integer arithmetic.
+
+Uses the genus-two curve (32) and the Jacobi sums (38) and (39) of
+Pacetti–Villagra Torcomian. Run with Python 3 and no additional packages.
+Pass --lmfdb to also check every Hecke input against the public SQL mirror
+using psql. The default point-count and Jacobi-sum checks run offline.
+"""
+
+import argparse
+import json
+import re
+import subprocess
+from collections import Counter
+from fractions import Fraction
+from pathlib import Path
+
+
+class FiniteField:
+    """Polynomial-basis elements encoded by their little-endian base-p digits."""
+
+    def __init__(self, p, modulus):
+        self.p = p
+        self.size = p ** len(modulus)
+        self.places = [p**j for j in range(len(modulus))]
+        self.digits = [tuple(n // place % p for place in self.places) for n in range(self.size)]
+        self.powers = []
+        self.log = [-1] * self.size
+        value = 1
+        while self.log[value] == -1 and value != 0:
+            self.log[value] = len(self.powers)
+            self.powers.append(value)
+            digits = self.digits[value]
+            shifted = (0,) + digits[:-1]
+            value = self.encode(a - digits[-1] * b for a, b in zip(shifted, modulus))
+        if value != 1 or len(self.powers) != self.size - 1:
+            raise ValueError("X must generate every nonzero residue of the chosen modulus")
+
+    def encode(self, digits):
+        return sum(place * (a % self.p) for place, a in zip(self.places, digits))
+
+    def add(self, a, b):
+        return self.encode(x + y for x, y in zip(self.digits[a], self.digits[b]))
+
+    def scale(self, k, a):
+        return self.encode(k * x for x in self.digits[a])
+
+    def mul(self, a, b):
+        if a == 0 or b == 0:
+            return 0
+        return self.powers[(self.log[a] + self.log[b]) % (self.size - 1)]
+
+
+def curve_counts(field, elements):
+    """#C_t for t=2,...,p-1, including the points above infinity."""
+    squares = Counter(field.mul(y, y) for y in elements)
+    counts = [squares[5]] * (field.p - 2)
+    for x in elements:
+        x2 = field.mul(x, x)
+        x3 = field.mul(x2, x)
+        x5 = field.mul(x3, x2)
+        x6 = field.mul(x3, x3)
+        constant = field.add(field.scale(5, x6), field.scale(-12, x5))
+        for t in range(2, field.p):
+            rhs = field.add(field.add(constant, field.scale(10 * t, x3)), t*t % field.p)
+            counts[t - 2] += squares[rhs]
+    return counts
+
+
+def cubic_even_points(field):
+    """Count y² + (x³ + 1)y = 1 in characteristic two, including infinity."""
+    points = 2  # w² + w = 0 on the reciprocal chart at infinity.
+    for x in range(field.size):
+        h = field.add(field.mul(x, field.mul(x, x)), 1)
+        points += sum(field.add(field.mul(y, y), field.mul(h, y)) == 1
+                      for y in range(field.size))
+    return points
+
+
+def generic_polynomials(field):
+    """X²−(r+s)X+rs for the two real-multiplication traces."""
+    p = field.p
+    counts1 = curve_counts(field, range(p))
+    counts2 = curve_counts(field, range(field.size))
+    result = []
+    for n1, n2 in zip(counts1, counts2):
+        trace = p + 1 - n1
+        twice_middle = trace**2 - (p**2 + 1 - n2)
+        if twice_middle % 2:
+            raise ArithmeticError("Nonintegral Euler factor")
+        product = twice_middle // 2 - 2*p
+        if p == 17:  # Inert in K, so Frobenius is squared.
+            trace, product = (trace**2 - 2*product - 4*p,
+                              product**2 - 2*p*(trace**2 - 2*product) + 4*p**2)
+        result.append((-trace, product))
+    return result
+
+
+def cyclotomic_reduce(coeffs):
+    """Canonical coordinates in Z[zeta_15], reduced by Phi_15."""
+    coeffs = list(coeffs)
+    phi = [1, -1, 0, 1, -1, 1, 0, -1, 1]
+    for k in reversed(range(8, len(coeffs))):
+        leading = coeffs[k]
+        for j, a in enumerate(phi):
+            coeffs[k - 8 + j] -= leading * a
+    return coeffs[:8]
+
+
+def trace_polynomial(value):
+    # zeta -> zeta² acts nontrivially on Q(sqrt(5)).
+    image = [0] * 15
+    for i, a in enumerate(value):
+        image[2*i] = a
+    conjugate = cyclotomic_reduce(image)
+    trace = [a + b for a, b in zip(value, conjugate)]
+    product = [0] * 15
+    for i, a in enumerate(value):
+        for j, b in enumerate(conjugate):
+            product[i+j] += a*b
+    norm = cyclotomic_reduce(product)
+    if any(trace[1:]) or any(norm[1:]):
+        raise ArithmeticError("The trace polynomial must be rational")
+    return -trace[0], norm[0]
+
+
+def boundary_polynomials(field):
+    """Return the distinct trace polynomials at zero and infinity."""
+    logs = [(field.log[x], field.log[field.add(1, field.scale(-1, x))])
+            for x in range(2, field.size)]
+
+    def jacobi(a, b):
+        return Counter((a*i + b*j) % 15 for i, j in logs)
+
+    results = []
+    for left, right, k in [((2, -8), (-6, 8), 3), ((2, 8), (10, -8), 5)]:
+        first, second = jacobi(*left), jacobi(*right)
+        polys = set()
+        for u in range(1, field.p):
+            exponent = k * field.log[u]
+            coeffs = [-first[(i + exponent) % 15] - second[(i - exponent) % 15]
+                      for i in range(15)]
+            polys.add(trace_polynomial(cyclotomic_reduce(coeffs)))
+        results.append(polys)
+    return results
+
+
+def lean_table(source, name):
+    # Expand each rational trace into its repeated-root polynomial.
+    body = re.search(rf'private def {name} : List TracePoly :=\s*\[([^\]]*)\]', source)[1]
+    result = []
+    for item in body.split(','):
+        tag, *coeffs = item.split()
+        coeffs = [int(x.strip('()')) for x in coeffs]
+        if tag == 'lin' and len(coeffs) == 1:
+            b, = coeffs
+            result.append((2*b, b*b))
+        elif tag == 'quad' and len(coeffs) == 2:
+            result.append(tuple(coeffs))
+        else:
+            raise ValueError(f"Unrecognized polynomial {item}")
+    return result
+
+
+def coefficients(expression, variable):
+    """Read a polynomial of degree at most two in the LMFDB text format."""
+    result = [Fraction(0) for _ in range(3)]
+    for term in str(expression).replace(" ", "").replace("-", "+-").split("+"):
+        if not term:
+            continue
+        factor, symbol, exponent = term.partition(variable)
+        degree = {"": 1, "^2": 2}[exponent] if symbol else 0
+        factor = factor.removesuffix("*")
+        result[degree] += Fraction({"": "1", "-": "-1"}.get(factor, factor))
+    return result
+
+
+def rational_square(eigenvalue, generator_polynomial):
+    u, v, w = coefficients(eigenvalue, "e")
+    if w:
+        raise ValueError("Expected a linear expression in the Hecke generator")
+    if not v:
+        return u*u
+    c, b, leading = generator_polynomial
+    if leading != 1:
+        raise ValueError("Expected a monic quadratic Hecke field polynomial")
+    return u*u - c*v*v if 2*u*v == b*v*v else None
+
+
+def verify_catalogue(source):
+    # The public connection parameters are supplied at https://www.lmfdb.org/api/options.
+    dsn = "postgresql://lmfdb:lmfdb@devmirror.lmfdb.xyz/lmfdb?sslmode=require&connect_timeout=8"
+    query = """
+        SELECT json_build_object('primes',
+            (SELECT primes FROM hmf_fields WHERE label = '2.2.5.1'),
+            'forms', (SELECT json_agg(t ORDER BY level_norm, label) FROM (
+                SELECT label, level_norm, dimension, hecke_polynomial, hecke_eigenvalues
+                FROM hmf_forms JOIN hmf_hecke USING (label)
+                WHERE field_label = '2.2.5.1' AND parallel_weight = 2
+                AND level_norm IN (1,5,9,25,45,81,225,405,2025)
+            ) t))
+    """
+    result = subprocess.run(["psql", "-XqAtw", "-v", "ON_ERROR_STOP=1", "-d", dsn],
+                            input=query, text=True, stdout=subprocess.PIPE, check=True, timeout=30)
+    data = json.loads(result.stdout)
+    primes = data["primes"]
+    norms = [int(ideal[1:].split(",")[0]) for ideal in primes]
+    at2, = [i for i, norm in enumerate(norms) if norm == 4]
+    at17, = [i for i, norm in enumerate(norms) if norm == 289]
+    at11 = primes.index("[11, 11, -3*w + 1]")
+    at29 = [i for i, n in enumerate(norms) if n == 29]
+    at41 = [i for i, n in enumerate(norms) if n == 41]
+    if len(at29) != 2 or len(at41) != 2:
+        raise ValueError("Expected two primes above 29 and above 41")
+
+    body = source.split("private def divisorLevelCatalogue :", 1)[1].split("\n\n", 1)[0]
+    catalogue = []
+    for entry in re.findall(r"⟨([^⟩]+)⟩", body):
+        level, orbit, a2, value = entry.split(", ")
+        kind, *args = value.split()
+        catalogue.append((int(level), orbit[1:], int(a2), kind,
+                          tuple(int(a.strip("()")) for a in args)))
+    body = source.split("private def sieveTraces :", 1)[1].split("\n\n", 1)[0]
+    sieve = {orbit: (int(a), int(d) if d else None) for orbit, a, d in
+             re.findall(r"\| \.(\w+) => \((-?\d+), (?:some (-?\d+)|none)\)", body)}
+    body = source.split("def survivorsWithTrace41 :", 1)[1].split("\n\n", 1)[0]
+    survivors = {orbit: int(a) for orbit, a in re.findall(r"\(\.(\w+), (-?\d+)\)", body)}
+
+    actual = []
+    checked_sieve = set()
+    checked_41 = set()
+    for row in data["forms"]:
+        level, suffix = row["level_norm"], row["label"].split("-")[-1]
+        eig = row["hecke_eigenvalues"]
+        poly = coefficients(row["hecke_polynomial"], "x")
+        if row["dimension"] == 1:
+            kind, args = ".integer", (int(eig[at11]),)
+        elif row["dimension"] == 2 and eig[at11] == "e" and poly[2] == 1:
+            kind, args = ".quadratic", (poly[1], poly[0])
+        else:
+            raise ValueError(f"Unexpected coefficient field or generator in {row['label']}")
+        actual.append((level, suffix, int(eig[at2]), kind, args))
+        if level == 2025:
+            trace, square = sieve[suffix]
+            if int(eig[at17]) != trace or any(rational_square(eig[i], poly) != square for i in at29):
+                raise ValueError(f"Incorrect sieve inputs in {row['label']}")
+            checked_sieve.add(suffix)
+            if suffix in survivors:
+                if any(int(eig[i]) != survivors[suffix] for i in at41):
+                    raise ValueError(f"Incorrect trace at 41 in {row['label']}")
+                checked_41.add(suffix)
+    if actual != catalogue or checked_sieve != set(sieve) or checked_41 != set(survivors):
+        raise ValueError("The catalogue or sieve in Lean differs from the LMFDB")
+    print(f"LMFDB: all {len(actual)} divisor-level orbits, {len(sieve)} sieve rows, "
+          f"and both primes over 41 for all {len(survivors)} survivors agree")
+
+
+def verify(lmfdb=False):
+    source = Path(__file__).with_name("Signature3511.lean").read_text()
+    f4 = FiniteField(2, (1, 1))
+    f16 = FiniteField(2, (1, 1, 0, 0))
+    if (cubic_even_points(f4), cubic_even_points(f16)) != (7, 31):
+        raise ArithmeticError("Unexpected point counts for even A at 2")
+    print("2: for even A, 7 points over F4 and 31 over F16, giving total traces -2 and -14")
+    if boundary_polynomials(f16) != [{(16, 64)}, {(14, 49)}]:
+        raise ArithmeticError("Unexpected traces above 2")
+    print("2: exact boundary traces -8 and -7")
+    for p, modulus in [(17, (3, 1)), (29, (2, 5)), (41, (6, 3))]:
+        field = FiniteField(p, modulus)
+        generic = generic_polynomials(field)
+        if Counter(generic) != Counter(lean_table(source, f"generic{p}")):
+            raise ArithmeticError(f"Point counts disagree with the generic table at {p}")
+        boundary_field = FiniteField(17, (6, 2, 0, 0)) if p == 17 else field
+        for name, polys in zip(("zero", "infinity"), boundary_polynomials(boundary_field)):
+            if polys != set(lean_table(source, f"{name}{p}")):
+                raise ArithmeticError(f"Jacobi sums disagree with the {name} table at {p}")
+        print(f"{p}: all {len(generic)} generic parameters and both boundary tables agree")
+    if lmfdb:
+        verify_catalogue(source)
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--lmfdb", action="store_true", help="check Hecke data using the public SQL mirror")
+    verify(lmfdb=parser.parse_args().lmfdb)

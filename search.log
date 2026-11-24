@@ -1,0 +1,8 @@
+remote host len
+remote cwd /tmp
+Lean 4.36.0
+local command ssh -T -o BatchMode=yes len 'cd /tmp && /usr/bin/time -f "Elapsed %e s, peak RSS %M KiB" /opt/lean/bin/lean -j1 --stdin --run /dev/stdin 256 3 1024' < Search.lean
+remote PID 3658767
+exit 0
+{ powers := 249006, candidatePairs := 8266536, equalities := 2535, primitive := 0, firstWitness := none }
+Elapsed 118.41 s, peak RSS 887112 KiB

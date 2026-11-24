@@ -1,0 +1,350 @@
+import Mathlib.NumberTheory.FLT.Three
+import Mathlib.NumberTheory.FLT.Four
+import Mathlib.NumberTheory.Multiplicity
+import Mathlib.FieldTheory.Finite.Basic
+
+/-!
+# Partial results on Beal's conjecture
+
+The unrestricted statement is the proposition `Beal.Conjecture`.
+For a shared odd prime exponent q, write the summands as u^q and v^q. In a
+primitive solution the cofactor (u^q + v^q)/(u + v) exceeds the right base c.
+A prime shared by the cofactor and u + v can only be q and occurs just once in
+the cofactor. A different prime r must therefore divide the cofactor. The
+residue -u/v modulo r has order q, forcing r to be 1 modulo 2q.
+
+A separate modular argument covers all positive bases at most six for every
+choice of exponents greater than two. The last theorem explains the limitation
+of using a fixed finite set of moduli with unbounded bases.
+
+Check on len with Lean 4.36.0 and mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842.
+
+    ssh len 'cd /opt/lean/physlib && /opt/lean/bin/lake env /opt/lean/bin/lean -j1 --stdin' < Beal.lean
+-/
+
+namespace Beal
+
+def CommonPrime (a b c : ℕ) : Prop :=
+  ∃ p : ℕ, p.Prime ∧ p ∣ a ∧ p ∣ b ∧ p ∣ c
+
+def Conjecture : Prop :=
+  ∀ a b c x y z : ℕ, 0 < a → 0 < b → 0 < c → 2 < x → 2 < y → 2 < z →
+    a ^ x + b ^ y = c ^ z → CommonPrime a b c
+
+/-- A prime shared by the summands' bases must also divide the right-hand base. -/
+theorem commonPrime_iff {a b c x y z : ℕ} (hx : x ≠ 0) (hy : y ≠ 0)
+    (h : a ^ x + b ^ y = c ^ z) : CommonPrime a b c ↔ ¬a.Coprime b := by
+  constructor
+  · rintro ⟨p, hp, ha, hb, _⟩
+    exact Nat.Prime.not_coprime_iff_dvd.mpr ⟨p, hp, ha, hb⟩
+  · intro hab
+    obtain ⟨p, hp, ha, hb⟩ := Nat.Prime.not_coprime_iff_dvd.mp hab
+    refine ⟨p, hp, ha, hb, hp.dvd_of_dvd_pow (n := z) ?_⟩
+    rw [← h]
+    exact dvd_add (ha.trans (dvd_pow_self a hx)) (hb.trans (dvd_pow_self b hy))
+
+def ReducedExponent (n : ℕ) : Prop := n = 4 ∨ n.Prime ∧ Odd n
+
+private theorem ReducedExponent.gt_two {n : ℕ} (hn : ReducedExponent n) : 2 < n := by
+  rcases hn with rfl | ⟨hp, k, hk⟩
+  · decide
+  · have := hp.two_le
+    omega
+
+private theorem reduced_divisor {n : ℕ} (hn : 2 < n) : ∃ d, ReducedExponent d ∧ d ∣ n := by
+  obtain h | ⟨p, hp, hd, ho⟩ := Nat.four_dvd_or_exists_odd_prime_and_dvd_of_two_lt hn
+  · exact ⟨4, Or.inl rfl, h⟩
+  · exact ⟨p, Or.inr ⟨hp, ho⟩, hd⟩
+
+/-- The order of the three exponents and the possibility of a unit base are preserved. -/
+theorem conjecture_iff_reduced : Conjecture ↔
+    ∀ a b c p q r : ℕ, 0 < a → 0 < b → 0 < c →
+      ReducedExponent p → ReducedExponent q → ReducedExponent r →
+      a.Coprime b → a ^ p + b ^ q ≠ c ^ r := by
+  constructor
+  · intro h a b c p q r ha hb hc hp hq hr hab eqn
+    have hcommon := h a b c p q r ha hb hc hp.gt_two hq.gt_two hr.gt_two eqn
+    exact ((commonPrime_iff (by have := hp.gt_two; omega)
+      (by have := hq.gt_two; omega) eqn).mp hcommon) hab
+  · intro h a b c x y z ha hb hc hx hy hz eqn
+    apply (commonPrime_iff (by omega) (by omega) eqn).mpr
+    intro hab
+    obtain ⟨p, hp, i, rfl⟩ := reduced_divisor hx
+    obtain ⟨q, hq, j, rfl⟩ := reduced_divisor hy
+    obtain ⟨r, hr, k, rfl⟩ := reduced_divisor hz
+    exact h _ _ _ p q r (pow_pos ha i) (pow_pos hb j) (pow_pos hc k) hp hq hr
+      (hab.pow i j) (by simpa only [pow_mul'] using eqn)
+
+theorem no_solution_three_dvd {a b c x y z : ℕ} (ha : 0 < a) (hb : 0 < b) (hc : 0 < c)
+    (hx : 3 ∣ x) (hy : 3 ∣ y) (hz : 3 ∣ z) : a ^ x + b ^ y ≠ c ^ z := by
+  obtain ⟨i, rfl⟩ := hx
+  obtain ⟨j, rfl⟩ := hy
+  obtain ⟨k, rfl⟩ := hz
+  simpa only [pow_mul'] using fermatLastTheoremThree (a ^ i) (b ^ j) (c ^ k)
+    (pow_pos ha _).ne' (pow_pos hb _).ne' (pow_pos hc _).ne'
+
+theorem no_solution_four_four_even {a b c x y z : ℕ} (ha : 0 < a) (hb : 0 < b)
+    (hx : 4 ∣ x) (hy : 4 ∣ y) (hz : 2 ∣ z) : a ^ x + b ^ y ≠ c ^ z := by
+  obtain ⟨i, rfl⟩ := hx
+  obtain ⟨j, rfl⟩ := hy
+  obtain ⟨k, rfl⟩ := hz
+  intro h
+  have h' : ((a ^ i : ℕ) : ℤ) ^ 4 + ((b ^ j : ℕ) : ℤ) ^ 4 = ((c ^ k : ℕ) : ℤ) ^ 2 := by
+    exact_mod_cast (by simpa only [pow_mul'] using h : (a ^ i) ^ 4 + (b ^ j) ^ 4 = (c ^ k) ^ 2)
+  exact not_fermat_42 (by exact_mod_cast (pow_pos ha i).ne') (by exact_mod_cast (pow_pos hb j).ne') h'
+
+/- For primes dividing u+v, the quotient (u^q+v^q)/(u+v) has only one
+   possible prime divisor, q itself, and its multiplicity there is one. -/
+private theorem cofactor_multiplicity {u v p q n : ℕ} (hu : 0 < u) (hn : 0 < n)
+    (hab : u.Coprime v) (hp : p.Prime) (hq : q.Prime) (ho : Odd q)
+    (hs : p ∣ u + v) (hf : u ^ q + v ^ q = (u + v) * n) :
+    multiplicity p n = if p = q then 1 else 0 := by
+  let : Fact p.Prime := ⟨hp⟩
+  have hpu : ¬p ∣ u := fun h => (Nat.Prime.not_coprime_iff_dvd.mpr
+    ⟨p, hp, h, (Nat.dvd_add_iff_right h).mpr hs⟩) hab
+  have hmul := multiplicity_mul hp.prime
+    (Nat.finiteMultiplicity_iff.mpr ⟨hp.ne_one, mul_pos (by omega : 0 < u + v) hn⟩)
+  by_cases hpq : p = q
+  · subst q
+    have hm := Nat.multiplicity_pow_add_pow ho hs hpu ho
+    rw [hf, hmul, multiplicity_self (Nat.finiteMultiplicity_iff.mpr ⟨hp.ne_one, hp.pos⟩)] at hm
+    simpa using Nat.add_left_cancel hm
+  · have hz := Nat.prime_iff_prime_int.mp hp
+    have hd : ¬p ∣ q := fun h => ((Nat.dvd_prime hq).mp h).elim hp.ne_one hpq
+    have hs' : (p : ℤ) ∣ (u : ℤ) - -(v : ℤ) := by
+      rw [sub_neg_eq_add]
+      exact_mod_cast hs
+    have hm := emultiplicity_pow_sub_pow_of_prime hz hs' (by exact_mod_cast hpu)
+      (n := q) (by exact_mod_cast hd)
+    have hval : emultiplicity p (u ^ q + v ^ q) = emultiplicity p (u + v) := by
+      simpa only [ho.neg_pow, sub_neg_eq_add, ← Nat.cast_pow, ← Nat.cast_add,
+        Int.natCast_emultiplicity] using hm
+    rw [← multiplicity_eq_emultiplicity (by positivity : u ^ q + v ^ q ≠ 0),
+      ← multiplicity_eq_emultiplicity (by omega : u + v ≠ 0)] at hval
+    have he : multiplicity p (u ^ q + v ^ q) = multiplicity p (u + v) := by exact_mod_cast hval
+    rw [hf, hmul] at he
+    have : multiplicity p n = 0 := by omega
+    simpa [hpq] using this
+
+private theorem mul_sum_lt_sum_pow {u v p q : ℕ} (hu : 0 < u) (hv : 0 < v)
+    (hp : 2 ≤ p) (hq : 3 ≤ q) (hs : p ^ 2 ≤ u + v) :
+    p * (u + v) < u ^ q + v ^ q := by
+  wlog huv : u ≤ v generalizing u v
+  · simpa only [add_comm v u, add_comm (v ^ q) (u ^ q)] using
+      this hv hu (by omega : p ^ 2 ≤ v + u) (by omega : v ≤ u)
+  have hpp : 2 * p ≤ p * p := Nat.mul_le_mul_right p hp
+  have hpv : p ≤ v := by nlinarith
+  have hsq : 2 * p ≤ v * v := hpp.trans (Nat.mul_le_mul hpv hpv)
+  calc
+    p * (u + v) ≤ (2 * p) * v := by nlinarith [Nat.mul_le_mul_left p huv]
+    _ ≤ v ^ 3 := by simpa [pow_succ] using Nat.mul_le_mul_right v hsq
+    _ ≤ v ^ q := Nat.pow_le_pow_right hv hq
+    _ < u ^ q + v ^ q := by have := pow_pos hu q; omega
+
+private theorem two_mul_dvd_prime_sub_one {u v q r : ℕ} (hq : q.Prime) (ho : Odd q)
+    (hr : r.Prime) (hd : r ∣ u ^ q + v ^ q) (hs : ¬r ∣ u + v) : 2 * q ∣ r - 1 := by
+  let : Fact r.Prime := ⟨hr⟩
+  have he : (u : ZMod r) ^ q + (v : ZMod r) ^ q = 0 := by
+    simpa only [Nat.cast_add, Nat.cast_pow] using (ZMod.natCast_eq_zero_iff _ _).mpr hd
+  have hne : (u : ZMod r) + (v : ZMod r) ≠ 0 := by
+    intro h
+    exact hs ((ZMod.natCast_eq_zero_iff _ _).mp (by simpa only [Nat.cast_add] using h))
+  have hv : (v : ZMod r) ≠ 0 := by
+    intro h
+    simp [h, hq.ne_zero] at he
+    simp [h, he] at hne
+  let w := (u : ZMod r) / -(v : ZMod r)
+  have hw : w ^ q = 1 := by
+    have he' : (u : ZMod r) ^ q = (-(v : ZMod r)) ^ q := by
+      rw [ho.neg_pow]
+      exact eq_neg_of_add_eq_zero_left he
+    dsimp only [w]
+    rw [div_pow, he', div_self (pow_ne_zero _ (neg_ne_zero.mpr hv))]
+  have hw0 : w ≠ 0 := by intro h; simp [h, hq.ne_zero] at hw
+  have hw1 : w ≠ 1 := fun h => hne
+    (add_eq_zero_iff_eq_neg.mpr ((div_eq_one_iff_eq (neg_ne_zero.mpr hv)).mp h))
+  have horder : orderOf w = q := ((Nat.dvd_prime hq).mp (orderOf_dvd_of_pow_eq_one hw)).resolve_left
+    (fun h => hw1 (orderOf_eq_one_iff.mp h))
+  have hqr : q ∣ r - 1 := horder ▸ orderOf_dvd_of_pow_eq_one (ZMod.pow_card_sub_one_eq_one hw0)
+  have hr2 : r ≠ 2 := by rintro rfl; exact hq.not_dvd_one hqr
+  exact ho.coprime_two_left.mul_dvd_of_dvd_of_dvd
+    (Nat.Odd.sub_odd (hr.odd_of_ne_two hr2) odd_one).two_dvd hqr
+
+/-- In a primitive equation u^q + v^q = c^t, for q an odd prime and t ≥ 3,
+two distinct primes divide c, and one is 1 modulo 2q. -/
+theorem two_prime_divisors_of_odd_prime_sum {u v c q t : ℕ} (hu : 0 < u) (hv : 0 < v)
+    (hab : u.Coprime v) (hq : q.Prime) (ho : Odd q) (ht : 3 ≤ t)
+    (heq : u ^ q + v ^ q = c ^ t) :
+    ∃ r s : ℕ, r.Prime ∧ s.Prime ∧ r ∣ c ∧ s ∣ c ∧ r ≠ s ∧ 2 * q ∣ r - 1 := by
+  have hdiv : u + v ∣ u ^ q + v ^ q := by
+    exact_mod_cast ho.add_dvd_pow_add_pow (u : ℤ) (v : ℤ)
+  obtain ⟨n, hf⟩ := hdiv
+  have hc : 1 < c := by
+    apply (one_lt_pow_iff_of_nonneg c.zero_le (by omega : t ≠ 0)).mp
+    rw [← heq]
+    have := pow_pos hu q
+    have := pow_pos hv q
+    omega
+  have hn : c < n := by
+    by_contra! h
+    have hsmall : c ^ t ≤ c * (u + v) := by
+      rw [← heq, hf, mul_comm c]
+      exact Nat.mul_le_mul_left _ h
+    have hlarge : c ^ 2 ≤ u + v := Nat.le_of_mul_le_mul_left (calc
+      c * c ^ 2 = c ^ 3 := by ring
+      _ ≤ c ^ t := Nat.pow_le_pow_right (by omega) ht
+      _ ≤ c * (u + v) := hsmall) (by omega)
+    exact (mul_sum_lt_sum_pow hu hv hc (ReducedExponent.gt_two (Or.inr ⟨hq, ho⟩)) hlarge).not_ge
+      (heq ▸ hsmall)
+  have hnsum : n ∣ u ^ q + v ^ q := hf ▸ dvd_mul_left n (u + v)
+  have hnew : ∃ r : ℕ, r.Prime ∧ r ∣ n ∧ ¬r ∣ u + v := by
+    by_contra! hall
+    have only_q (r : ℕ) (hr : r.Prime) (hrn : r ∣ n) : r = q := by
+      by_contra hne
+      have hm := cofactor_multiplicity hu (by omega) hab hr hq ho (hall r hr hrn) hf
+      have hfin : FiniteMultiplicity r n := Nat.finiteMultiplicity_iff.mpr ⟨hr.ne_one, by omega⟩
+      exact ((multiplicity_eq_zero hfin).mp (by simpa [hne] using hm)) hrn
+    obtain ⟨p, hp, hpn⟩ := Nat.exists_prime_and_dvd (by omega : n ≠ 1)
+    have hpq := only_q p hp hpn
+    subst p
+    have hqc : q ∣ c := hq.dvd_of_dvd_pow (heq ▸ hpn.trans hnsum)
+    obtain ⟨k, hk⟩ := hpn
+    have hk1 : k ≠ 1 := by
+      rintro rfl
+      have := Nat.le_of_dvd (by omega : 0 < c) hqc
+      simp at hk
+      omega
+    obtain ⟨r, hr, hrk⟩ := Nat.exists_prime_and_dvd hk1
+    have hrq := only_q r hr (hrk.trans (hk ▸ dvd_mul_left k q))
+    have hq2 : q ^ 2 ∣ n := by rw [hk, pow_two]; exact Nat.mul_dvd_mul_left q (hrq ▸ hrk)
+    let : Fact q.Prime := ⟨hq⟩
+    have hval := (multiplicity_dvd_iff_le (by omega : n ≠ 0)).mp hq2
+    have hm := cofactor_multiplicity hu (by omega) hab hq hq ho (hall q hq (hk ▸ dvd_mul_right q k)) hf
+    simp at hm
+    omega
+  obtain ⟨r, hr, hrn, hrs⟩ := hnew
+  obtain ⟨s, hs, hsd⟩ := Nat.exists_prime_and_dvd (by omega : u + v ≠ 1)
+  have hrpow := hrn.trans hnsum
+  exact ⟨r, s, hr, hs, hr.dvd_of_dvd_pow (heq ▸ hrpow),
+    hs.dvd_of_dvd_pow (heq ▸ hsd.trans ⟨n, hf⟩), fun h => hrs (h ▸ hsd),
+    two_mul_dvd_prime_sub_one hq ho hr hrpow hrs⟩
+
+theorem two_prime_divisors_of_common_exponent {a b c x y z q : ℕ} (ha : 0 < a) (hb : 0 < b)
+    (hab : a.Coprime b) (hq : q.Prime) (ho : Odd q) (hdx : q ∣ x) (hdy : q ∣ y) (hz : 2 < z)
+    (heq : a ^ x + b ^ y = c ^ z) :
+    ∃ r s : ℕ, r.Prime ∧ s.Prime ∧ r ∣ c ∧ s ∣ c ∧ r ≠ s ∧ 2 * q ∣ r - 1 := by
+  obtain ⟨i, rfl⟩ := hdx
+  obtain ⟨j, rfl⟩ := hdy
+  exact two_prime_divisors_of_odd_prime_sum (pow_pos ha i) (pow_pos hb j) (hab.pow i j) hq ho hz
+    (by simpa only [pow_mul'] using heq)
+
+/-- Beal's conclusion when the right base is a prime power and an odd prime
+divides both left exponents. All bases and exponents are unbounded. -/
+theorem commonPrime_of_prime_power_rhs {a b p k x y z q : ℕ} (ha : 0 < a) (hb : 0 < b)
+    (hp : p.Prime) (hx : 2 < x) (hy : 2 < y) (hz : 2 < z)
+    (hq : q.Prime) (ho : Odd q) (hdx : q ∣ x) (hdy : q ∣ y)
+    (heq : a ^ x + b ^ y = (p ^ k) ^ z) : CommonPrime a b (p ^ k) := by
+  apply (commonPrime_iff (by omega) (by omega) heq).mpr
+  intro hab
+  obtain ⟨r, s, hr, hs, hrC, hsC, hrs, _⟩ :=
+    two_prime_divisors_of_common_exponent ha hb hab hq ho hdx hdy hz heq
+  have hrp := ((Nat.dvd_prime hp).mp (hr.dvd_of_dvd_pow hrC)).resolve_left hr.ne_one
+  have hsp := ((Nat.dvd_prime hp).mp (hs.dvd_of_dvd_pow hsC)).resolve_left hs.ne_one
+  exact hrs (hrp.trans hsp.symm)
+
+/- A finite list of residues accounts for every exponent ≥ 3 if it contains the
+   cube and is closed under multiplication by the base, modulo m. -/
+private abbrev ClosedPowers (a m : ℕ) (s : List ℕ) : Prop :=
+  a ^ 3 % m ∈ s ∧ ∀ v ∈ s, v * a % m ∈ s
+
+private theorem pow_mem_of_closed {a m : ℕ} {s : List ℕ} (hs : ClosedPowers a m s)
+    (e : ℕ) (he : 3 ≤ e) : a ^ e % m ∈ s := by
+  induction e, he using Nat.le_induction with
+  | base => exact hs.1
+  | succ n _ ih => simpa only [pow_succ, Nat.mod_mul_mod] using hs.2 _ ih
+
+private def residues (a m : ℕ) : List ℕ := collect 60 (a ^ 3 % m) []
+where
+  collect : ℕ → ℕ → List ℕ → List ℕ
+    | 0, _, seen => seen
+    | k + 1, v, seen =>
+      if v ∈ seen then seen else collect k (v * a % m) (v :: seen)
+
+private abbrev Blocks (a b c m : ℕ) : Prop :=
+  let sa := residues a m
+  let sb := residues b m
+  let sc := residues c m
+  ClosedPowers a m sa ∧ ClosedPowers b m sb ∧ ClosedPowers c m sc ∧
+    ∀ u ∈ sa, ∀ v ∈ sb, (u + v) % m ∉ sc
+
+private theorem ne_of_blocks {a b c x y z m : ℕ} (h : Blocks a b c m)
+    (hx : 3 ≤ x) (hy : 3 ≤ y) (hz : 3 ≤ z) : a ^ x + b ^ y ≠ c ^ z := by
+  intro heq
+  obtain ⟨ha, hb, hc, hsum⟩ := h
+  apply hsum _ (pow_mem_of_closed ha x hx) _ (pow_mem_of_closed hb y hy)
+  rw [← Nat.add_mod, heq]
+  exact pow_mem_of_closed hc z hz
+
+private def smallModulus (a b c : ℕ) : ℕ :=
+  match a, b, c with
+  | 1, 2, 3 => 513
+  | 2, 3, 5 | 3, 4, 5 => 7992
+  | 3, 5, 2 => 48825
+  | _, _, _ => 120
+
+-- The kernel checks each finite certificate, including closure of the residue lists.
+private theorem small_certificates : ∀ a b c : Fin 7, 0 < a.val → a.val ≤ b.val →
+    1 < c.val → a.val.Coprime b.val → Blocks a.val b.val c.val (smallModulus a b c) := by
+  decide +kernel
+
+/-- For bases at most six, all exponents greater than two are covered. -/
+theorem commonPrime_of_bases_le_six {a b c x y z : ℕ} (ha : 0 < a) (hb : 0 < b)
+    (ha6 : a ≤ 6) (hb6 : b ≤ 6) (hc6 : c ≤ 6)
+    (hx : 2 < x) (hy : 2 < y) (hz : 2 < z) (heq : a ^ x + b ^ y = c ^ z) :
+    CommonPrime a b c := by
+  apply (commonPrime_iff (by omega) (by omega) heq).mpr
+  intro hab
+  have hc : 1 < c := by
+    apply (one_lt_pow_iff_of_nonneg c.zero_le (by omega : z ≠ 0)).mp
+    rw [← heq]
+    have := pow_pos ha x
+    have := pow_pos hb y
+    omega
+  let A : Fin 7 := ⟨a, by omega⟩
+  let B : Fin 7 := ⟨b, by omega⟩
+  let C : Fin 7 := ⟨c, by omega⟩
+  rcases le_total a b with h | h
+  · exact ne_of_blocks (small_certificates A B C ha h hc hab) hx hy hz heq
+  · exact ne_of_blocks (small_certificates B A C hb h hc hab.symm) hy hx hz
+      (by rwa [add_comm])
+
+/-- Every positive modulus admits arbitrarily large pairwise coprime bases satisfying
+the congruence for any Beal signature. The modulus can be the product of a finite
+set of proposed tests. -/
+theorem primitive_congruence_witness (m bound x y z : ℕ) (hm : 0 < m) (hx : x ≠ 0) :
+    ∃ a b c : ℕ, bound < a ∧ bound < b ∧ bound < c ∧
+      a.Coprime b ∧ a.Coprime c ∧ b.Coprime c ∧ a ^ x + b ^ y ≡ c ^ z [MOD m] := by
+  let a := m * (bound + 1)
+  let b := a + 1
+  let c := a * b + 1
+  have ha : bound < a := Nat.le_mul_of_pos_left _ hm
+  have hb : 0 < b := by dsimp [b]; omega
+  have hac : a ≤ a * b := Nat.le_mul_of_pos_right _ hb
+  have h0 : a ≡ 0 [MOD m] := Nat.modEq_zero_iff_dvd.mpr (dvd_mul_right m _)
+  have h1 : b ≡ 1 [MOD m] := by simpa [b] using h0.add (Nat.ModEq.rfl (a := 1))
+  have hc1 : c ≡ 1 [MOD m] := by
+    simpa [c] using (h0.mul_right b).add (Nat.ModEq.rfl (a := 1))
+  refine ⟨a, b, c, ha, by dsimp [b]; omega, by dsimp [c]; omega, by simp [b],
+    by simp [c, Nat.coprime_iff_gcd_eq_one], by simp [c, Nat.coprime_iff_gcd_eq_one], ?_⟩
+  have hleft : a ^ x + b ^ y ≡ 1 [MOD m] := by simpa [hx] using (h0.pow x).add (h1.pow y)
+  exact hleft.trans (by simpa using (hc1.pow z).symm)
+
+#print axioms conjecture_iff_reduced
+#print axioms no_solution_three_dvd
+#print axioms no_solution_four_four_even
+#print axioms two_prime_divisors_of_common_exponent
+#print axioms commonPrime_of_prime_power_rhs
+#print axioms commonPrime_of_bases_le_six
+#print axioms primitive_congruence_witness
+
+end Beal
