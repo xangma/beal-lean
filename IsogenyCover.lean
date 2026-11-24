@@ -1,6 +1,7 @@
 module
 
 public import Mathlib.Algebra.Field.ZMod
+public import Mathlib.LinearAlgebra.Matrix.Notation
 import Mathlib.Tactic
 
 /-! Branch cycles of the invariant-line covers for the (3,5,p) Frey family
@@ -186,6 +187,34 @@ theorem levelNineteenSheetIdentification : ∀ pos : Bool,
       line19 pos (sheets19AtOne pos i) = lineAtInfinity (line19 pos i)) := by
   decide +kernel
 
+/-- The first three Taylor coefficients at the width-19 cusp on the
+three-dimensional space of pairs of cubics in `verify_cusps19.py`. -/
+def levelNineteenCuspJets : Matrix (Fin 3) (Fin 3) (ZMod 1009) :=
+  !![967,832,598; 772,158,346; 849,537,924]
+
+theorem levelNineteenCuspJetKernel (v : Fin 3 → ZMod 1009)
+    (h : levelNineteenCuspJets.mulVec v = 0) : v = 0 := by
+  let B : Matrix (Fin 3) (Fin 3) (ZMod 1009) := !![151,820,934; 542,556,699; 932,509,723]
+  have inverse : B * levelNineteenCuspJets = 1 := by decide +kernel
+  calc
+    v = (1 : Matrix (Fin 3) (Fin 3) (ZMod 1009)).mulVec v := (Matrix.one_mulVec v).symm
+    _ = (B * levelNineteenCuspJets).mulVec v := by rw [inverse]
+    _ = B.mulVec (levelNineteenCuspJets.mulVec v) := (Matrix.mulVec_mulVec v B _).symm
+    _ = 0 := by rw [h, Matrix.mulVec_zero]
+
+/-- The order of any torsion point divides the three good-reduction orders.
+Once the cusp jets exclude 6P=0, this implies infinite order. -/
+theorem levelNineteenCuspInfiniteOrder {G : Type*} [AddCommGroup G] (P : G)
+    (jets : (6 : ℕ) • P ≠ 0)
+    (reduction : IsOfFinAddOrder P →
+      addOrderOf P ∣ 27720 ∧ addOrderOf P ∣ 13032 ∧ addOrderOf P ∣ 663558) :
+    ¬ IsOfFinAddOrder P := by
+  intro finite
+  obtain ⟨h₁, h₂, h₃⟩ := reduction finite
+  have bound := Nat.dvd_gcd (Nat.dvd_gcd h₁ h₂) h₃
+  have value : Nat.gcd (Nat.gcd 27720 13032) 663558 = 6 := by decide
+  exact jets (addOrderOf_dvd_iff_nsmul_eq_zero.mp (value ▸ bound))
+
 /-! The level-11 rank certificate bounds the squareclass of the quintic
 coordinate by (φ−1) times the products below. A solution reduces to one
 of the two cusps at each of the two places above 19, 31 and 59. -/
@@ -227,6 +256,8 @@ end Beal.IsogenyCover
 #print axioms Beal.IsogenyCover.levelNineteenBranchCycles
 #print axioms Beal.IsogenyCover.levelNineteenGenus
 #print axioms Beal.IsogenyCover.levelNineteenSheetIdentification
+#print axioms Beal.IsogenyCover.levelNineteenCuspJetKernel
+#print axioms Beal.IsogenyCover.levelNineteenCuspInfiniteOrder
 #print axioms Beal.IsogenyCover.humbertCoordinates
 #print axioms Beal.IsogenyCover.gundlachCoordinates
 #print axioms Beal.IsogenyCover.sameCuspAboveNineteen

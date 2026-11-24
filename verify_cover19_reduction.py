@@ -2,8 +2,9 @@
 # requires-python = ">=3.10"
 # dependencies = ["python-flint==0.8.0"]
 # ///
-"""Normalize the two reductions at 11 and compute their Jacobian Frobenius polynomials."""
+"""Count points on the normalized level-19 curve at the marked primes over 11 and 31."""
 
+import argparse
 import json
 from functools import reduce
 from math import gcd
@@ -25,19 +26,30 @@ def check(condition, message):
         raise ArithmeticError(message)
 
 
-def horizontal_component(model, w):
-    rows = [nmod_poly([(a + w * b) % 11 for a, b in row], 11) for row in model]
+POINT_COUNTS = {
+    (11, 4): [17, 167, 1340, 14411],
+    (11, 7): [11, 119, 1304, 14363],
+    (31, 6): [22, 942, 30028, 923170],
+}
+
+
+def horizontal_component(model, w, p=11):
+    rows = [nmod_poly([(a + w * b) % p for a, b in row], p) for row in model]
     content = reduce(nmod_poly.gcd, rows)
-    check(content == nmod_poly([-1, 1], 11) ** 4, "Unexpected vertical content")
+    degree = 4 if p == 11 else 0
+    check(content == nmod_poly([-1, 1], p) ** degree, "Unexpected vertical content")
     rows = [h // content for h in rows]
-    ctx = nmod_mpoly_ctx.get(["Y", "s"], 11)
-    curve = ctx.from_dict(
-        {(j, i): int(c) for j, h in enumerate(rows) for i, c in enumerate(h) if int(c)}
-    )
+    ctx = nmod_mpoly_ctx.get(["Y", "s"], p)
+    curve = ctx.from_dict({(j, i): int(c) for j, h in enumerate(rows) for i, c in enumerate(h) if int(c)})
     check(
-        curve.degrees() == (20, 36) and curve.factor()[1] == [(curve / curve.leading_coefficient(), 1)],
+        curve.degrees() == (20, 40 - degree)
+        and curve.factor()[1] == [(curve / curve.leading_coefficient(), 1)],
         "Unexpected factorization of the horizontal component",
     )
+    if p == 31:
+        # The three marked fibres give genus at least four by Riemann–Hurwitz.
+        # The generic genus bounds the genus of this component from above.
+        return rows
     # Compute the discriminant of the binary form, including roots at infinity.
     resultant = curve.resultant(curve.derivative(0), 0)
     coeffs = [int(resultant[(0, i)]) for i in range(resultant.degrees()[1] + 1)]
@@ -96,9 +108,7 @@ def branch_indices(terms, ring, orders=(1, 0)):
     for m in tangent.roots(multiplicities=False):
         # y = x(m+z), with x^e removed from the strict transform.
         z = ring([m, 1])
-        germ = {
-            (i, j): c for i, h in homogeneous.items() for j, c in enumerate(h(z)) if not c.is_zero()
-        }
+        germ = {(i, j): c for i, h in homogeneous.items() for j, c in enumerate(h(z)) if not c.is_zero()}
         branches.extend(branch_indices(germ, ring, (a + b, b if m.is_zero() else 0)))
     if tangent.degree() < e:
         # The vertical direction uses old x = new x * new y, old y = new x.
@@ -107,8 +117,8 @@ def branch_indices(terms, ring, orders=(1, 0)):
     return branches
 
 
-def ramification(rows):
-    field = fq_default_ctx(11, 12, "a")
+def ramification(rows, p=11):
+    field = fq_default_ctx(p, 12, "a")
     ring = fq_default_poly_ctx(field)
     finite, reciprocal = charts(rows, ring)
     for a, chart, expected in [
@@ -127,11 +137,11 @@ def ramification(rows):
         check(sorted(indices) == expected, "Unexpected normalized ramification indices")
 
 
-def count_points(rows, n):
-    field = fq_default_ctx(11, n, "a")
+def count_points(rows, n, p=11):
+    field = fq_default_ctx(p, n, "a", fq_type="FQ_ZECH") if n > 1 else fq_default_ctx(p, n, "a")
     ring = fq_default_poly_ctx(field)
     finite, reciprocal = charts(rows, ring)
-    q = 11**n
+    q = p**n
 
     def fibre(a, chart):
         h = ring([row(a) for row in chart])
@@ -149,10 +159,10 @@ def count_points(rows, n):
     for i in range(q):
         if seen[i]:
             continue
-        a = field([(i // 11**e) % 11 for e in range(n)])
+        a = field([(i // p**e) % p for e in range(n)])
         b, size = a, 0
         while True:
-            j = sum(int(c) * 11**e for e, c in enumerate(b.to_list()))
+            j = sum(int(c) * p**e for e, c in enumerate(b.to_list()))
             if seen[j]:
                 break
             seen[j] = 1
@@ -162,14 +172,14 @@ def count_points(rows, n):
     return total
 
 
-def frobenius(counts):
-    traces = [0] + [11**i + 1 - n for i, n in enumerate(counts, 1)]
+def frobenius(counts, p=11):
+    traces = [0] + [p**i + 1 - n for i, n in enumerate(counts, 1)]
     coeffs = [1]
     for i in range(1, 5):
         numerator = -sum(coeffs[i - j] * traces[j] for j in range(1, i + 1))
         check(numerator % i == 0, "Nonintegral Newton coefficient")
         coeffs.append(numerator // i)
-    coeffs.extend(11**j * coeffs[4 - j] for j in range(1, 5))
+    coeffs.extend(p**j * coeffs[4 - j] for j in range(1, 5))
     return fmpz_poly(coeffs[::-1])
 
 
@@ -184,30 +194,37 @@ def absolute_simplicity(poly):
     check(orders == [(1, 8)], "Distinct Frobenius eigenvalues have a root-of-unity ratio")
 
 
-def main():
+def main(prime):
     model = json.loads(Path(__file__).with_name("IsogenyCover19.json").read_text())["coefficients"]
     orders = []
-    for w, expected in [(4, [17, 167, 1340, 14411]), (7, [11, 119, 1304, 14363])]:
-        # With tau=1/s and W=tau^8 Y, reduce tau^184 G(1/tau,W/tau^8).
-        terms = {
-            (j, 184 - i - 8 * j): (a + w * b) % 11
-            for j, row in enumerate(model)
-            for i, (a, b) in enumerate(row)
-            if (a + w * b) % 11
-        }
-        check(min(d for _, d in terms) == 0, "Nonintegral cusp chart")
-        at_zero = {j: c for (j, d), c in terms.items() if d == 0}
-        check(at_zero == {19: (1 if w == 4 else 3), 20: 7}, "Unexpected unramified cusp")
-        rows = horizontal_component(model, w)
-        ramification(rows)
-        counts = [count_points(rows, n) for n in range(1, 5)]
+    for (p, w), expected in POINT_COUNTS.items():
+        if p != prime:
+            continue
+        if p == 11:
+            # With tau=1/s and W=tau^8 Y, reduce tau^184 G(1/tau,W/tau^8).
+            terms = {
+                (j, 184 - i - 8 * j): (a + w * b) % p
+                for j, row in enumerate(model)
+                for i, (a, b) in enumerate(row)
+                if (a + w * b) % p
+            }
+            check(min(d for _, d in terms) == 0, "Nonintegral cusp chart")
+            at_zero = {j: c for (j, d), c in terms.items() if d == 0}
+            check(at_zero == {19: (1 if w == 4 else 3), 20: 7}, "Unexpected unramified cusp")
+        rows = horizontal_component(model, w, p)
+        ramification(rows, p)
+        counts = [count_points(rows, n, p) for n in range(1, 5)]
         check(counts == expected, "Point counts changed")
-        poly = frobenius(counts)
-        absolute_simplicity(poly)
+        poly = frobenius(counts, p)
+        if p == 11:
+            absolute_simplicity(poly)
         orders.append(int(poly(1)))
-        print(f"sqrt(5) = {w}: genus 4, counts {counts}, Frobenius {poly}, #Jac = {orders[-1]}")
-    print(f"Both finite-field Jacobians are absolutely simple; gcd of their orders = {gcd(*orders)}")
+        print(f"sqrt(5) = {w} mod {p}: genus 4, counts {counts}, Frobenius {poly}, #Jac = {orders[-1]}")
+    if prime == 11:
+        print(f"Both finite-field Jacobians are absolutely simple; gcd of their orders = {gcd(*orders)}")
 
 
 if __name__ == "__main__":
-    main()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--prime", type=int, choices=[11, 31], default=11)
+    main(parser.parse_args().prime)

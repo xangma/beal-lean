@@ -39,7 +39,23 @@ Let $O$ be the width-one cusp at infinity. The toric line is the unique sheet fi
 
 Embed $X$ in $J_X=\operatorname{Jac}(X)$ using $O$. Let $L$ be the $\mathbb Q_{11}$-span of the paired logarithms of $J_X(K)$ in the two four-dimensional Lie algebras. Suppose a pair of differentials annihilates $L$ and its pullback to the common $\tau$ parameter is $(b_0+b_1\tau+\cdots)\,d\tau$ with $b_i\in\mathbb Z_{11}$ and $v_{11}(b_0)<19$. A $K$-point in the prescribed disks must have integral from $O$ equal to zero. At nonzero $\tau$ of valuation $m\ge19$ the first term $b_0\tau$ has strictly smaller valuation than every higher term, since $(n-1)m-v_{11}(n)\ge m$ for $n\ge2$. Its integral cannot vanish. **One such differential pair would exclude the entire residual branch at $p=19$.** [Number-field Chabauty framework, Siksek](https://arxiv.org/abs/1010.2603)
 
-A certified Mordell–Weil rank upper bound of seven would guarantee an annihilator in this eight-dimensional space. One must also control the global logarithms and certify the displayed tangent condition. The finite-field point counts and torsion bound do not determine this rank.
+A certified Mordell–Weil rank upper bound of seven would guarantee an annihilator in this eight-dimensional space. The rank is at least one by the cusp calculation below. Since the rational 2-torsion has dimension one, a global 2-Selmer dimension of at most eight would supply the upper bound. In the explicit integral differential bases, the tangent test for a global annihilator is the single congruence $a_{4,3}+a_{7,3}\not\equiv0\bmod 11^{19}$. The coefficients are those of the fourth basis differential at each place. The global logarithm space remains to be determined. [Integral bases and cusp tangent](Canonical19Local.md) · [Rational 2-torsion and descent](Descent19.md)
+
+## A global point of infinite order
+
+Let $R$ be the width-19 cusp and $D=[O-R]\in J_X(K)$. The two Jacobian orders above 11 are 27720 and 13032. At $\sqrt5=6\bmod31$ the canonical model is smooth. The reduced plane model has one irreducible horizontal component. Its normalization has rational points, so it is geometrically irreducible. The marked fibres have the same three partitions as in characteristic zero, which forces genus at least four by Riemann–Hurwitz. The generic genus bounds the component genus from above, as in the stable-fibre argument above. Thus the normalized point counts $22,942,30028,923170$ give the order $663558$ of the Jacobian over $\mathbb F_{31}$. Torsion injects at these unramified places, so the order of $J_X(K)_{\rm tors}$ divides $\gcd(27720,13032,663558)=6$. [Point counts](verify_cover19_reduction.py) · [Smooth model at 31](Canonical19.md)
+
+We check $6D\ne0$ in the smooth reduction at $\sqrt5=244\bmod1009$. Write $Q,C$ for the canonical quadric and cubic, and $H,L$ for their tangent planes at $O$. Both linear forms vanish there to order at least two. If a function $f$ had divisor $6R-6O$, then $g=fH^3$ and $h=fL^3$ would be nonzero global sections of $\mathcal O_X(3)$ with
+
+$$gL^3=hH^3,\qquad \operatorname{ord}_R(g)\ge6.$$
+
+The space of cubics modulo $(Q,C)$ has dimension 15 and that of sextics dimension 33. The linear equation for the pair $(g,h)$ has a three-dimensional kernel over $\mathbb F_{1009}$. In the computed basis, the constant, linear and quadratic coefficients of $g$ at $R$ give the matrix
+
+$$\begin{pmatrix}967&832&598\\772&158&346\\849&537&924\end{pmatrix},\qquad \det=879\bmod1009.$$
+
+Those three coefficients can all vanish only for the zero pair. Consequently $6D$ is nonzero on the special fibre, hence also over $K$. **The cusp difference has infinite order.** The Python certificate computes the canonical ring pieces, kernel and Taylor expansions. Lean checks the inverse matrix and the inference from the three reduction orders. [Cusp calculation](verify_cusps19.py) · [Lean certificate](IsogenyCover.lean)
+
+The fibre of $s=0$ gives a fifth root of this class. If $Z_0$ is its reduced degree-four divisor, then $(s)=5Z_0-19R-O$, so $5[Z_0-4R]=D$. Evaluation of the ratio of the two rational tritangent planes on $D$ gives squareclass $-19$. Thus $D$ is nonzero modulo $2J_X(K)$. The 2-torsion and rank results together give $\dim\operatorname{Sel}_2(J_X/K)\ge2$. Its upper bound remains open. [Tritangent functions and evaluation](verify_tritangent19.py) · [Descent argument](Descent19.md)
 
 ## Reproduce
 
@@ -51,6 +67,12 @@ uv run --python 3.12 verify_cover19.py --archive /tmp/PolQ5Gundlach-19.tar.gz --
 uv run --python 3.12 verify_cover19_discriminant.py
 uv run --python 3.12 verify_cover19_monodromy.py
 uv run --python 3.12 verify_cover19_reduction.py
+uv run --python 3.12 verify_cover19_reduction.py --prime 31
+uv run --python 3.12 verify_canonical19.py
+uv run --python 3.12 verify_canonical19_local.py
+uv run --python 3.12 verify_cusps19.py
+uv run --python 3.12 verify_tritangent19.py
+uv run --python 3.12 verify_descent19.py
 lake build
 ~~~
 
