@@ -1,6 +1,7 @@
 module
 
 public import Mathlib.Algebra.Field.ZMod
+public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 public import Mathlib.LinearAlgebra.Matrix.Notation
 import Mathlib.Tactic
 
@@ -215,6 +216,25 @@ theorem levelNineteenCuspInfiniteOrder {G : Type*} [AddCommGroup G] (P : G)
   have value : Nat.gcd (Nat.gcd 27720 13032) 663558 = 6 := by decide
   exact jets (addOrderOf_dvd_iff_nsmul_eq_zero.mp (value ▸ bound))
 
+/-- At the place where √5 reduces to 7, the columns are the first, second
+and fourth coordinates of the normalized logarithms of D, H and a point
+with leading cusp parameter u. -/
+theorem levelNineteenCuspLogDet (u : ZMod 11) :
+    (!![1,9,0; 3,1,0; 1,2,2*u] : Matrix (Fin 3) (Fin 3) (ZMod 11)).det = 3*u := by
+  rw [Matrix.det_fin_three]
+  revert u
+  decide +kernel
+
+/-- Any integral lift of the three columns has nonzero determinant. -/
+theorem levelNineteenCuspLogIndependent {S : Type*} [CommRing S]
+    (ρ : S →+* ZMod 11) (M : Matrix (Fin 3) (Fin 3) S)
+    (u : ZMod 11) (hu : u ≠ 0) (h : ρ.mapMatrix M = !![1,9,0; 3,1,0; 1,2,2*u]) :
+    M.det ≠ 0 := by
+  intro hz
+  have hm := ρ.map_det M
+  rw [hz, map_zero, h, levelNineteenCuspLogDet] at hm
+  exact (mul_ne_zero (by decide : (3 : ZMod 11) ≠ 0) hu) hm.symm
+
 /-! The level-11 rank certificate bounds the squareclass of the quintic
 coordinate by (φ−1) times the products below. A solution reduces to one
 of the two cusps at each of the two places above 19, 31 and 59. -/
@@ -257,6 +277,7 @@ end Beal.IsogenyCover
 #print axioms Beal.IsogenyCover.levelNineteenGenus
 #print axioms Beal.IsogenyCover.levelNineteenSheetIdentification
 #print axioms Beal.IsogenyCover.levelNineteenCuspJetKernel
+#print axioms Beal.IsogenyCover.levelNineteenCuspLogIndependent
 #print axioms Beal.IsogenyCover.levelNineteenCuspInfiniteOrder
 #print axioms Beal.IsogenyCover.humbertCoordinates
 #print axioms Beal.IsogenyCover.gundlachCoordinates

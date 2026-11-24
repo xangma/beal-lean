@@ -1,6 +1,6 @@
 # A genus-four curve for exponent 19
 
-Consider a positive primitive solution of $A^3+B^5=C^{19}$ with $3\mid BC$ and $5\mid AC$. Put $K=\mathbb Q(\sqrt5)$, $t=-B^5/A^3$ and $s=t/(t-1)=B^5/C^{19}$. Such a solution would give a $K$-point on the explicit genus-four curve $X$ below. At **both** primes of $K$ above 11 it must lie near the same known cusp. We give a sufficient test for excluding this point. The Mordell–Weil calculation needed for that test is open. [Divisibility and the cyclotomic line](EvenRightBase.md)
+Consider a positive primitive solution of $A^3+B^5=C^{19}$ with $3\mid BC$ and $5\mid AC$. Put $K=\mathbb Q(\sqrt5)$, $t=-B^5/A^3$ and $s=t/(t-1)=B^5/C^{19}$. Such a solution would give a $K$-point on the explicit genus-four curve $X$ below. At **both** primes of $K$ above 11 it must lie near the same known cusp. We give a sufficient test for excluding this point. The local calculation now shows that any solution would require Mordell–Weil rank at least three. A global rank upper bound remains open. [Logarithm certificate](CuspLog19.md) [Divisibility and the cyclotomic line](EvenRightBase.md)
 
 ## Which exponent gives the smallest next curve?
 
@@ -39,7 +39,7 @@ Let $O$ be the width-one cusp at infinity. The toric line is the unique sheet fi
 
 Embed $X$ in $J_X=\operatorname{Jac}(X)$ using $O$. Let $L$ be the $\mathbb Q_{11}$-span of the paired logarithms of $J_X(K)$ in the two four-dimensional Lie algebras. Suppose a pair of differentials annihilates $L$ and its pullback to the common $\tau$ parameter is $(b_0+b_1\tau+\cdots)\,d\tau$ with $b_i\in\mathbb Z_{11}$ and $v_{11}(b_0)<19$. A $K$-point in the prescribed disks must have integral from $O$ equal to zero. At nonzero $\tau$ of valuation $m\ge19$ the first term $b_0\tau$ has strictly smaller valuation than every higher term, since $(n-1)m-v_{11}(n)\ge m$ for $n\ge2$. Its integral cannot vanish. **One such differential pair would exclude the entire residual branch at $p=19$.** [Number-field Chabauty framework, Siksek](https://arxiv.org/abs/1010.2603)
 
-A certified Mordell–Weil rank upper bound of seven would guarantee an annihilator in this eight-dimensional space. The rank is at least one by the cusp calculation below. Since the rational 2-torsion has dimension one, a global 2-Selmer dimension of at most eight would supply the upper bound. In the explicit integral differential bases, the tangent test for a global annihilator is the single congruence $a_{4,3}+a_{7,3}\not\equiv0\bmod 11^{19}$. The coefficients are those of the fourth basis differential at each place. The global logarithm space remains to be determined. [Integral bases and cusp tangent](Canonical19Local.md) · [Rational 2-torsion and descent](Descent19.md)
+A certified Mordell–Weil rank upper bound of seven would guarantee an annihilator in this eight-dimensional space. The two marked divisor classes give rank at least two. Since the rational 2-torsion has dimension one, a global 2-Selmer dimension of at most eight would supply the upper bound. In the explicit integral differential bases, the tangent test for a global annihilator is the single congruence $a_{4,3}+a_{7,3}\not\equiv0\bmod 11^{19}$. The coefficients are those of the fourth basis differential at each place. At the place where $\sqrt5\equiv7$, the two known classes already span a plane transverse to the cusp. A rank upper bound of two would therefore finish this case. [Logarithms and determinant](CuspLog19.md) [Integral bases and cusp tangent](Canonical19Local.md) · [Rational 2-torsion and descent](Descent19.md)
 
 ## A global point of infinite order
 
@@ -73,6 +73,10 @@ uv run --python 3.12 verify_canonical19_local.py
 uv run --python 3.12 verify_cusps19.py
 uv run --python 3.12 verify_tritangent19.py
 uv run --python 3.12 verify_descent19.py
+uv run --python 3.12 verify_tritangent19_classes.py
+uv run --python 3.12 verify_logs19.py
+uv run --python 3.12 verify_prym19.py
+uv run --python 3.12 verify_bitangent19_field.py
 lake build
 ~~~
 

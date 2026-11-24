@@ -52,7 +52,8 @@ def restricted_equations(model, plane):
     return result
 
 
-def verify_plane(model, plane, p, w):
+def plane_eliminant(model, plane):
+    """Return u,v and the unscaled eliminant, with u(x)y+v(x)=0 on the section."""
     (c, b, a), (i, k, e, d) = restricted_equations(model, plane)
     check(any(a) and all(f.degree() <= 0 for f in a), "The coefficient of y² must be a nonzero constant")
     # Removing the cubic and quadratic terms of the second equation gives u(x)y+v(x).
@@ -60,12 +61,16 @@ def verify_plane(model, plane, p, w):
     leading = subtract(product(a, e), product(b, d))
     u = subtract(subtract(product(a2, k), product(product(a, d), c)), product(leading, b))
     v = subtract(product(a2, i), product(leading, c))
-    eliminant = normalise(
-        add(
-            subtract(product(a, product(v, v)), product(b, product(v, u))),
-            product(c, product(u, u)),
-        )
+    eliminant = add(
+        subtract(product(a, product(v, v)), product(b, product(v, u))),
+        product(c, product(u, u)),
     )
+    return u, v, eliminant
+
+
+def contact_cubic(eliminant):
+    """The monic cubic whose square gives the normalized contact sextic."""
+    eliminant = normalise(eliminant)
     check(eliminant[0].degree() == 6, "Expected the full plane section of degree six")
     root = (fmpq_poly([0, 0, 0, 1]), fmpq_poly())
     for j in (2, 1, 0):
@@ -73,6 +78,19 @@ def verify_plane(model, plane, p, w):
         for t in (0, 1):
             root[t][j] = (eliminant[t][3 + j] - square[t][3 + j]) / 2
     check(product(root, root) == eliminant, "The section eliminant must be a square over K")
+    return root
+
+
+def cubic_remainder(poly, cubic):
+    for i in range(max(p.degree() for p in poly), 2, -1):
+        term = product((poly[0][i], poly[1][i]), cubic)
+        poly = subtract(poly, tuple(p.left_shift(i - 3) for p in term))
+    return poly
+
+
+def verify_plane(model, plane, p, w):
+    u, _, eliminant = plane_eliminant(model, plane)
+    root = contact_cubic(eliminant)
     h, residue_u = (reduction(f, p, w) for f in (root, u))
     check(h.degree() == 3 and h.factor()[1] == [(h, 1)], "The three contacts must form one cubic orbit")
     check(h.gcd(residue_u).degree() == 0, "Each projected root must have a unique y-coordinate")
