@@ -330,8 +330,12 @@ def verify_catalogue(source):
                 checked_41.add(suffix)
     if actual != catalogue or checked_sieve != set(sieve) or checked_41 != set(survivors):
         raise ValueError("The catalogue or sieve in Lean differs from the LMFDB")
+    two_traces = [trace for level, _, trace, _, _ in actual if level == 2025]
+    if len(two_traces) != 14 or {abs(trace + 1) for trace in two_traces} != {1, 2, 3, 4, 5}:
+        raise ValueError("The exact-level trace differences do not give the uniform bound at 2")
     print(f"LMFDB: all {len(actual)} divisor-level orbits, {len(sieve)} sieve rows, "
           f"and both primes over 41 for all {len(survivors)} survivors agree")
+    print("At (2), every exact-level Hecke coefficient differs from -1 by 1 to 5 in absolute value.")
 
 
 def verify(lmfdb=False):

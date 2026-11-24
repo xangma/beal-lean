@@ -37,6 +37,14 @@ There are **seven points** over $\mathbb F_4$. At $u=0$, the two elements of $\m
 
 The two rank-two coefficient factors of the Jacobian each have trace with square 1 modulo 11 by the calculation over $\mathbb F_{16}$ above. Their traces sum to $-2$, so each is $-1\bmod 11$. The independent point count over $\mathbb F_{16}$ gives 31 points, consistent with the full Frobenius polynomial $(T^2+T+4)^2$ over $\mathbb F_4$. Among the 14 exact-level orbits, the earlier square test left only **e**, whose signed coefficient at $(2)$ is $+1$. Thus **every even-$A$ case with lowered level $(45)$ is excluded**, including case 4. This argument uses the exact coefficients in the catalogue. [LMFDB level of norm 2025 over $\mathbb Q(\sqrt5)$](https://www.lmfdb.org/ModularForm/GL2/TotallyReal/?field_label=2.2.5.1&level_norm=2025)
 
+### The same trace for every prime exponent greater than 13
+
+Suppose $A,B,C>0$, $\gcd(A,B)=1$, $2\mid A$, $3\mid BC$ and $5\mid AC$. Then **$A^3+B^5=C^p$ has no solution for any prime $p>13$**. In particular this applies whenever $10\mid A$ and $3\mid B$.
+
+Indeed, $B$ and $C$ are odd. In the notation $(a,b,c)=(B,-C,A)$, Corollary 7.7 with $\ell=2$ gives absolute irreducibility at every coefficient prime over $p>13$. Since $3\mid ab$ and $5\mid bc$, Theorem 7.8 gives a congruence to a weight-two newform of exact level $(45)$. Both results apply to varying $p$. [Pacetti–Villagra Torcomian, Corollary 7.7](https://arxiv.org/html/2512.17845v1#S7.Thmprop7) · [Theorem 7.8](https://arxiv.org/html/2512.17845v1#S7.Thmprop8)
+
+The good fibre at $(2)$ computed above depends only on $A$ being even and $B$ odd. Its point counts $7,31$ give the characteristic-zero Frobenius polynomial $(T^2+T+4)^2$. Both rank-two factors have determinant 4. Comparing the coefficients of $(T^2-rT+4)(T^2-sT+4)$ gives $r+s=-2$ and $rs=1$, so $r=s=-1$. The fourteen exact-level newform orbits have rational coefficients at $(2)$ in the set $\{-4,-3,-2,0,1,2,3,4\}$. A congruence at a prime above $p$ would imply $p\mid a_{(2)}+1$ in $\mathbb Z$, yet $1\le |a_{(2)}+1|\le5$ in every orbit. This proves the claim. The cutoff $13$ enters through irreducibility. [Lean point counts and Hecke table](Signature3511.lean) · [Catalogue verification](verify_signature3511.py)
+
 ## Five quadratic self-twists
 
 At any $q\in\{3,5\}$ dividing $C$, primitivity gives $q\nmid A B$ and $v_q(t-1)=11v_q(C)\ge11$. PVT Proposition 7.4 and the local-type argument in the proof of their Theorem B give special local type at the place of $K$ above $q$. On inertia a special representation is a character times a unipotent matrix. Every inertia trace is twice a unit and remains nonzero modulo 11, including when the unipotent part reduces to the identity. [PVT, Proposition 7.4](https://arxiv.org/html/2512.17845v1#S7.Thmprop4) · [PVT, proof of Theorem B](https://arxiv.org/html/2512.17845v1#S7.SS4)
