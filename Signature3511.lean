@@ -1,4 +1,5 @@
 import Mathlib.Algebra.Field.ZMod
+import Mathlib.Algebra.QuadraticAlgebra.Basic
 import Mathlib.FieldTheory.Finite.Basic
 import Mathlib.FieldTheory.Separable
 import Mathlib.LinearAlgebra.Matrix.Trace
@@ -16,6 +17,10 @@ once residual irreducibility is established. The same level applies when
 10 ∣ A and 3 ∣ C, when 6 ∣ B and 5 ∣ C, and when 10 ∣ A and 3 ∣ B.
 In the last case the Frey curve acquires good reduction over a quintic
 extension at 3, where the quadratic self-twist of form e stays ramified.
+More generally, if 3 ∣ B*C and 5 ∣ A*C then every odd C is excluded.
+For even C, point counts over small local extensions give irreducibility
+whenever 3 ∣ B or 5 ∣ A. In the remaining reducible case a unit relation
+above 11 and the joint trace comparison at 29 force 870 ∣ C.
 Eleven splits in K. The two coefficient reductions of a fixed Frobenius trace
 must come from the same algebraic number. A rational trace repeats. For a
 quadratic trace the two residues have its prescribed sum and product.
@@ -107,6 +112,27 @@ theorem inputsForFormE {A B C : ℕ} (h : A^3 + B^5 = C^11) (hab : A.Coprime B)
   exact (Nat.Prime.not_coprime_iff_dvd.mpr
     ⟨3, by decide, (ZMod.natCast_eq_zero_iff _ _).mp ha, h3⟩) hab
 
+/-- The residue units required by the two smooth models follow from primitivity. -/
+theorem unitsForLocalModels {A B : ℕ} (hab : A.Coprime B) :
+    (3 ∣ B → (A : ZMod 3) ≠ 0) ∧ (5 ∣ A → (B : ZMod 5) ≠ 0) := by
+  constructor
+  · intro hb ha
+    exact (Nat.Prime.not_coprime_iff_dvd.mpr
+      ⟨3, Nat.prime_three, (ZMod.natCast_eq_zero_iff _ _).mp ha, hb⟩) hab
+  · intro ha hb
+    exact (Nat.Prime.not_coprime_iff_dvd.mpr
+      ⟨5, Nat.prime_five, ha, (ZMod.natCast_eq_zero_iff _ _).mp hb⟩) hab
+
+theorem remainingRightBase {A B C : ℕ} (hc : Even C)
+    (h3 : 3 ∣ B*C) (h5 : 5 ∣ A*C) (hb : ¬ 3 ∣ B) (ha : ¬ 5 ∣ A) : 30 ∣ C := by
+  have h3c := (Nat.prime_three.dvd_mul.mp h3).resolve_left hb
+  have h5c := (Nat.prime_five.dvd_mul.mp h5).resolve_left ha
+  have h6 := (by decide : Nat.Coprime 2 3).mul_dvd_of_dvd_of_dvd (even_iff_two_dvd.mp hc) h3c
+  exact (by decide : Nat.Coprime 6 5).mul_dvd_of_dvd_of_dvd h6 h5c
+
+theorem rightBaseAfterPrime29 {C : ℕ} (h30 : 30 ∣ C) (h29 : 29 ∣ C) : 870 ∣ C :=
+  (by decide : Nat.Coprime 30 29).mul_dvd_of_dvd_of_dvd h30 h29
+
 /-- Valuation threshold in Proposition 7.4 at a prime dividing C. -/
 theorem parameterValuation {A B C q : ℕ} [hq : Fact q.Prime] (hA : A ≠ 0) (hC : C ≠ 0)
     (h : A^3 + B^5 = C^11) (hab : A.Coprime B) (hc : q ∣ C) :
@@ -172,6 +198,16 @@ theorem pairedCoefficientReductions :
     ∀ u v : F, (u + 4*v) + (u + 8*v) = 2*u + v ∧
       (u + 4*v) * (u + 8*v) = u^2 + u*v - v^2 := by decide +kernel
 
+/-- The totally positive unit ((1+√5)/2)² reduces to 5 and 9 above 11.
+Reciprocity for the square of a finite-flat line character forces its
+two inertia exponents to agree. -/
+theorem reducibleUnitConstraint :
+    ((4 : F)^2 = 5 ∧ (8 : F)^2 = 9) ∧
+    ∀ i j : Fin 2, (5 : F)^(2*i.val) * 9^(2*j.val) = 1 → i = j := by decide +kernel
+
+theorem reducibleCharacterTrace : ∀ a d : F, a ≠ 0 → d ≠ 0 → a^2 = 1 ∨ a^2 = d^2 →
+    a + d/a = d+1 ∨ a + d/a = -(d+1) := by decide +kernel
+
 /-- If Frobenius over 𝔽₄ has trace r and determinant 4, its square has
 trace r²−8. Either allowed trace over 𝔽₁₆ forces irreducibility of the
 quadratic Frobenius polynomial over 𝔽₁₁. -/
@@ -189,15 +225,15 @@ theorem traceSquare {k : Type*} [CommRing k] (M : Mat₂ k) :
 /-- In a rational eigenbasis for complex conjugation, its diagonal is (1,−1).
 A common invariant line over an extension would give the equations below.
 The nonsplit Frobenius polynomial over 𝔽₁₁ rules out both coordinate lines. -/
-theorem noCommonEigenvectorAtTwo {L : Type*} [Field L] [Algebra F L] (M : Mat₂ F)
-    (hdet : M.det = 4) (ht : M.trace^2 - 8 = -8 ∨ M.trace^2 - 8 = -7)
+theorem noCommonEigenvectorOfNonsplit {L : Type*} [Field L] [Algebra F L] (M : Mat₂ F)
+    (hns : ∀ z : F, z^2 - M.trace*z + M.det ≠ 0)
     {x y s t : L} (hne : x ≠ 0 ∨ y ≠ 0) (hc₀ : x = s*x) (hc₁ : -y = s*y)
     (hf₀ : algebraMap F L (M 0 0)*x + algebraMap F L (M 0 1)*y = t*x)
     (hf₁ : algebraMap F L (M 1 0)*x + algebraMap F L (M 1 1)*y = t*y) : False := by
   have hbc : M 0 1 * M 1 0 ≠ 0 := by
     intro hzero
-    apply noFrobeniusEigenvalueAtTwo M.trace ht (M 0 0)
-    rw [← hdet, Matrix.det_fin_two, Matrix.trace_fin_two, hzero]
+    apply hns (M 0 0)
+    rw [Matrix.det_fin_two, Matrix.trace_fin_two, hzero]
     ring
   have htwo : (2 : L) ≠ 0 := by
     simpa only [map_ofNat] using (map_ne_zero (algebraMap F L)).mpr (by decide : (2 : F) ≠ 0)
@@ -211,6 +247,14 @@ theorem noCommonEigenvectorAtTwo {L : Type*} [Field L] [Algebra F L] (M : Mat₂
       (mul_eq_zero.mp (show (2 : L)*y = 0 by linear_combination -hc₁)).resolve_left htwo
     have hc := (map_ne_zero (algebraMap F L)).mpr (right_ne_zero_of_mul hbc)
     exact (mul_ne_zero hc hx) (by simpa [hy] using hf₁)
+
+theorem noCommonEigenvectorAtTwo {L : Type*} [Field L] [Algebra F L] (M : Mat₂ F)
+    (hdet : M.det = 4) (ht : M.trace^2 - 8 = -8 ∨ M.trace^2 - 8 = -7)
+    {x y s t : L} (hne : x ≠ 0 ∨ y ≠ 0) (hc₀ : x = s*x) (hc₁ : -y = s*y)
+    (hf₀ : algebraMap F L (M 0 0)*x + algebraMap F L (M 0 1)*y = t*x)
+    (hf₁ : algebraMap F L (M 1 0)*x + algebraMap F L (M 1 1)*y = t*y) : False :=
+  noCommonEigenvectorOfNonsplit M (by rw [hdet]; exact noFrobeniusEigenvalueAtTwo M.trace ht)
+    hne hc₀ hc₁ hf₀ hf₁
 
 /-- On inertia, a special representation has trace twice a unit. Conjugacy
 to a quadratic twist would force trace zero wherever the twist takes value −1.
@@ -373,6 +417,97 @@ theorem noUnramifiedRootMinusThree {k : Type*} [Field k] (v : kˣ →* Multiplic
   simp [hπ] at val
   omega
 
+/-! At 5, write A = 5a and adjoin π³ = √5 to K, so π⁶ = 5. -/
+private def scaledSexticAtFive {R : Type*} [CommRing R] (π a b x : R) : R :=
+  x^6 + 2*π^3*b*x^3 + 12*π*a*x + b^2
+
+theorem freySexticScaleAtFive {R : Type*} [CommRing R] (π a b x : R) (hπ : π^6 = 5) :
+    freySextic (5*a) b (π*x) = (π^3)^2 * scaledSexticAtFive π a b x := by
+  unfold freySextic scaledSexticAtFive
+  rw [show (10 : R) = 2*5 by norm_num, ← hπ]
+  ring
+
+theorem reduceScaledSexticAtFive {R k : Type*} [CommRing R] [Field k]
+    (φ : R →+* k) (π a b x : R) (hπ : φ π = 0) :
+    φ (scaledSexticAtFive π a b x) = (φ x)^6 + (φ b)^2 := by
+  simp [scaledSexticAtFive, hπ]
+
+theorem smoothFibreAtFive {k : Type*} [Field k] [CharP k 5] {b : k} (hb : b ≠ 0) :
+    (Polynomial.X^6 + Polynomial.C (b^2)).Separable ∧
+      ∀ w : k, w^2 = 1 → 2*w ≠ 0 := by
+  have h5 : (5 : k) = 0 := CharP.cast_eq_zero k 5
+  have h6 : (6 : k) = 1 := by linear_combination h5
+  constructor
+  · rw [Polynomial.separable_def, Polynomial.derivative_add, Polynomial.derivative_X_pow,
+      Polynomial.derivative_C]
+    change IsCoprime _ (Polynomial.C (6 : k) * Polynomial.X^5 + 0)
+    rw [h6, map_one, one_mul, add_zero]
+    have hu : Polynomial.C ((b^2)⁻¹) * Polynomial.C (b^2) = 1 := by
+      rw [← map_mul, inv_mul_cancel₀ (pow_ne_zero _ hb), map_one]
+    refine ⟨Polynomial.C ((b^2)⁻¹), -Polynomial.C ((b^2)⁻¹)*Polynomial.X, ?_⟩
+    linear_combination hu
+  · intro w hw
+    have h2 : (2 : k) ≠ 0 := fun hz => one_ne_zero (by linear_combination h5 - 2*hz : (1 : k) = 0)
+    exact mul_ne_zero h2 (fun hz => by simp [hz] at hw)
+
+/-- With d = √5, four times the discriminant of the quadratic for ζ₅
+over K is −2d(d+1). The factor −2(d+1) is a unit at 5. -/
+theorem cyclotomicDiscriminantAtFive {R : Type*} [CommRing R] {d : R} (hd : d^2 = 5) :
+    (d-1)^2 - 16 = -2*d*(d+1) := by linear_combination 3*hd
+
+/-- Over the cubic extension and its unramified extensions, the discriminant
+has odd valuation since d = π³. -/
+theorem noUnramifiedCyclotomicRootAtFive {k : Type*} [Field k] (v : kˣ →* Multiplicative ℤ)
+    (π u z : kˣ) (hπ : (v π).toAdd = 1) (hu : (v u).toAdd = 0) : z^2 ≠ π^3*u := by
+  intro hz
+  have hv := congrArg (fun y : kˣ => (v y).toAdd) hz
+  simp [hπ, hu] at hv
+  omega
+
+/-! Count points of the two smooth monic sextics over their prime fields and
+quadratic extensions. In both residue characteristics, 2 is a nonsquare. -/
+private abbrev QuadResidue (p : ℕ) := QuadraticAlgebra (ZMod p) 2 0
+
+private instance quadResidueFintype (p : ℕ) [NeZero p] : Fintype (QuadResidue p) :=
+  Fintype.ofEquiv (ZMod p × ZMod p) (QuadraticAlgebra.equivProd (2 : ZMod p) 0).symm
+
+local instance : Fact (Nat.Prime 5) := ⟨Nat.prime_five⟩
+private instance : Fact (∀ r : ZMod 3, r^2 ≠ 2 + 0*r) := ⟨by decide +kernel⟩
+private instance : Fact (∀ r : ZMod 5, r^2 ≠ 2 + 0*r) := ⟨by decide +kernel⟩
+
+private def monicSexticPoints {k : Type*} [Field k] [Fintype k] [DecidableEq k]
+    (rhs : k → k) : ℕ :=
+  2 + (Finset.univ.filter fun xy : k × k => xy.2^2 = rhs xy.1).card
+
+theorem localPointCountsAtThree : ∀ a : ZMod 3, a ≠ 0 →
+    monicSexticPoints (fun x : ZMod 3 => x^6 + a*x) = 4 ∧
+    monicSexticPoints (fun x : QuadResidue 3 => x^6 + QuadraticAlgebra.C a*x) = 10 := by
+  decide +kernel
+
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 2000000 in
+theorem localPointCountsAtFive : ∀ b : ZMod 5, b ≠ 0 →
+    monicSexticPoints (fun x : ZMod 5 => x^6 + b^2) = 6 ∧
+    monicSexticPoints (fun x : QuadResidue 5 => x^6 + (QuadraticAlgebra.C b)^2) = 46 := by
+  decide +kernel
+
+/-- The genus-two monic Frobenius polynomial from the counts over q and q². -/
+private def genusTwoFrobenius {R : Type*} [CommRing R] (q n₁ n₂ : ℤ) (x : R) : R :=
+  let s : ℤ := q + 1 - n₁
+  let c : ℤ := (s^2 - (q^2 + 1 - n₂)) / 2
+  x^4 - (s : R)*x^3 + (c : R)*x^2 - ((q*s : ℤ) : R)*x + ((q^2 : ℤ) : R)
+
+theorem localFrobeniusPolynomials {R : Type*} [CommRing R] (x : R) :
+    genusTwoFrobenius 3 4 10 x = x^4 + 9 ∧
+    genusTwoFrobenius 5 6 46 x = (x^2+5)^2 := by
+  constructor <;> norm_num [genusTwoFrobenius]
+  ring
+
+/-- At 3, K has residue degree two, so the relevant Frobenius is squared.
+Its square is −9 by Cayley–Hamilton. At 5, the residue degree is one. -/
+theorem noLocalFrobeniusRoot : ∀ x : F, x^2 + 9 ≠ 0 ∧ (x^2 + 5)^2 ≠ 0 := by
+  decide +kernel
+
 /-! The three rows below are the monic trace polynomials in the authors'
 Data.txt. Each list is in its published order. -/
 private inductive TracePoly
@@ -437,6 +572,14 @@ private def hasRootPair (r s : F) : TracePoly → Bool
 
 private def levelLoweringTrace (n r : F) : Bool :=
   r == n + 1 || r == -(n + 1)
+
+/-- At a fixed prime above 29 the two characters can have independent signs.
+Every ordinary parameter and both good boundary specializations fail. -/
+theorem reducibleForcesBadReductionAt29 : ∀ r s : F,
+    (r = 29+1 ∨ r = -(29+1)) → (s = 29+1 ∨ s = -(29+1)) →
+    generic29.any (hasRootPair r s) = false ∧
+    (zero29 ++ infinity29).any (hasRootPair (r^2-2*29) (s^2-2*29)) = false := by
+  decide +kernel
 
 -- At all three auxiliary primes the residue degree of ℚ(ζ₁₅)/K is two.
 private def at17 (r : F) : Bool :=
@@ -516,6 +659,11 @@ theorem noSignedCandidateAtTwo :
     orbitMatches (fun row => row.levelNorm == 2025 && (row.atTwo : F) == -1) = [] := by
   decide +kernel
 
+/-- If 2 divides C, equation (40) requires the trace ±(4+1) modulo 11. -/
+theorem noEvenRightCandidateAtTwo :
+    orbitMatches (fun row => row.levelNorm == 2025 && levelLoweringTrace 4 (row.atTwo : F)) = [] := by
+  decide +kernel
+
 /-- Twisting by K(ζ₅)/K fixes the actual coefficient at the selected prime
 over 11. Its minimal polynomial identifies the orbit. Since the coefficient
 generates the field, fixing it also identifies the individual eigenform. -/
@@ -547,22 +695,39 @@ theorem candidatesAtTwoByParity :
     candidatesAtTwo .cubic = [.e] ∧ candidatesAtTwo .quintic = [.a, .f, .h, .l] := by
   decide +kernel
 
-/-- The candidate selected at 2 self-twists by η₃. On the inertia group of
-the quintic extension the Frey representation is trivial, while η₃ is ramified. -/
-theorem noFormEOverQuintic {G : Type*} [Group G] {orbit : Form} (hf : orbit ∈ candidatesAtTwo .cubic)
+/-- A representation unramified on I has trace 2 there. A ramified quadratic
+self-twist forces trace zero at an element with character −1. -/
+theorem unramifiedExcludesTraceTwist {G : Type*} [Group G]
     (ρ : G →* (Mat₂ F)ˣ) (η : G →* Fˣ) (I : Subgroup G)
-    (hgood : ∀ g ∈ I, ρ g = 1) (hram : ∃ g ∈ I, (η g : F) = -1)
-    (hform : orbit = .e → ∀ g, (ρ g : Mat₂ F).trace = (η g : F) * (ρ g : Mat₂ F).trace) :
-    False := by
-  have he : orbit = .e := by simpa [candidatesAtTwoByParity.1] using hf
+    (hgood : ∀ g ∈ I, ρ g = 1) (hram : ∃ g ∈ I, (η g : F) = -1) :
+    ¬ ∀ g, (ρ g : Mat₂ F).trace = (η g : F) * (ρ g : Mat₂ F).trace := by
+  intro hform
   obtain ⟨g, hg, hη⟩ := hram
-  have ht := hform he g
+  have ht := hform g
   rw [hgood g hg, hη] at ht
   norm_num [Matrix.trace_fin_two] at ht
   exact (by decide : (2 : F) ≠ -2) ht
 
-/-- The cubic-even branch uses special inertia at 3, the quintic-even branch
-uses special inertia at 5. Each removes the orbits with its verified self-twist. -/
+/-- The candidate selected at 2 self-twists by η₃. -/
+theorem noFormEOverQuintic {G : Type*} [Group G] {orbit : Form} (hf : orbit ∈ candidatesAtTwo .cubic)
+    (ρ : G →* (Mat₂ F)ˣ) (η : G →* Fˣ) (I : Subgroup G)
+    (hgood : ∀ g ∈ I, ρ g = 1) (hram : ∃ g ∈ I, (η g : F) = -1)
+    (hform : orbit = .e → ∀ g, (ρ g : Mat₂ F).trace = (η g : F) * (ρ g : Mat₂ F).trace) :
+    False :=
+  unramifiedExcludesTraceTwist ρ η I hgood hram (hform (by simpa [candidatesAtTwoByParity.1] using hf))
+
+/-- After excluding the η₅ self-twists over the cubic extension, a and f
+are the only candidates with B even. -/
+theorem candidatesOverCubicAtFive {G : Type*} [Group G] {orbit : Form}
+    (hf : orbit ∈ candidatesAtTwo .quintic) (ρ : G →* (Mat₂ F)ˣ) (η : G →* Fˣ) (I : Subgroup G)
+    (hgood : ∀ g ∈ I, ρ g = 1) (hram : ∃ g ∈ I, (η g : F) = -1)
+    (hform : orbit = .h ∨ orbit = .l → ∀ g, (ρ g : Mat₂ F).trace = (η g : F) * (ρ g : Mat₂ F).trace) :
+    orbit = .a ∨ orbit = .f := by
+  have hno := fun h => unramifiedExcludesTraceTwist ρ η I hgood hram (hform h)
+  simp only [candidatesAtTwoByParity.2, List.mem_cons, List.not_mem_nil, or_false] at hf
+  tauto
+
+/-- Remove the verified ramified self-twists for the corresponding parity. -/
 def candidatesAfterInertia (side : EvenBase) : List Form :=
   let selfTwists : List Form := match side with
     | .cubic => [.c, .d, .e]
@@ -643,14 +808,21 @@ end Beal.Signature3511
 #print axioms Beal.Signature3511.oddRightOfEvenBase
 #print axioms Beal.Signature3511.inputsForThreeExclusions
 #print axioms Beal.Signature3511.inputsForFormE
+#print axioms Beal.Signature3511.unitsForLocalModels
+#print axioms Beal.Signature3511.remainingRightBase
+#print axioms Beal.Signature3511.rightBaseAfterPrime29
 #print axioms Beal.Signature3511.atPrimesOfFifteen
 #print axioms Beal.Signature3511.parameterValuation
 #print axioms Beal.Signature3511.nonzeroFieldElementsAtTwo
 #print axioms Beal.Signature3511.jacobiAtTwo
 #print axioms Beal.Signature3511.pairedCoefficientReductions
+#print axioms Beal.Signature3511.reducibleUnitConstraint
+#print axioms Beal.Signature3511.reducibleCharacterTrace
+#print axioms Beal.Signature3511.reducibleForcesBadReductionAt29
 #print axioms Beal.Signature3511.noFrobeniusEigenvalueAtTwo
 #print axioms Beal.Signature3511.traceSquare
 #print axioms Beal.Signature3511.noCommonEigenvectorAtTwo
+#print axioms Beal.Signature3511.noCommonEigenvectorOfNonsplit
 #print axioms Beal.Signature3511.specialInertiaExcludesSelfTwist
 #print axioms Beal.Signature3511.freySexticChange
 #print axioms Beal.Signature3511.freyIntegralModel
@@ -663,6 +835,17 @@ end Beal.Signature3511
 #print axioms Beal.Signature3511.smoothFibreAtThree
 #print axioms Beal.Signature3511.noUnramifiedRootMinusThree
 #print axioms Beal.Signature3511.noFormEOverQuintic
+#print axioms Beal.Signature3511.freySexticScaleAtFive
+#print axioms Beal.Signature3511.reduceScaledSexticAtFive
+#print axioms Beal.Signature3511.smoothFibreAtFive
+#print axioms Beal.Signature3511.cyclotomicDiscriminantAtFive
+#print axioms Beal.Signature3511.noUnramifiedCyclotomicRootAtFive
+#print axioms Beal.Signature3511.localPointCountsAtThree
+#print axioms Beal.Signature3511.localPointCountsAtFive
+#print axioms Beal.Signature3511.localFrobeniusPolynomials
+#print axioms Beal.Signature3511.noLocalFrobeniusRoot
+#print axioms Beal.Signature3511.noEvenRightCandidateAtTwo
+#print axioms Beal.Signature3511.candidatesOverCubicAtFive
 #print axioms Beal.Signature3511.uniqueOrbitsAtTwo
 #print axioms Beal.Signature3511.uniqueOrbitsAtEleven
 #print axioms Beal.Signature3511.remainingAfterSelfTwists

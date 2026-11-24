@@ -76,6 +76,61 @@ def cubic_even_points(field):
     return points
 
 
+def verify_local_sextics():
+    """Count smooth fibres at 3 and 5 over both residue-field degrees."""
+    for p, expected in [(3, (4, 10)), (5, (6, 46))]:
+        field = FiniteField(p, (2, 1))  # X² + X + 2 is primitive at both primes.
+        for unit in range(1, p):
+            counts = []
+            for order in [p, p*p]:
+                squares = Counter(field.mul(y, y) for y in range(order))
+                total = 2  # The two points at infinity on the monic sextic.
+                for x in range(order):
+                    x3 = field.mul(x, field.mul(x, x))
+                    low = field.scale(unit, x) if p == 3 else unit*unit % p
+                    total += squares[field.add(field.mul(x3, x3), low)]
+                counts.append(total)
+            if tuple(counts) != expected:
+                raise ArithmeticError(f"Unexpected point counts at {p} for unit {unit}: {counts}")
+        print(f"{p}: all unit residues give {expected[0]} points over F{p} "
+              f"and {expected[1]} over F{p*p}")
+
+
+def verify_reducible_at_29():
+    """Check the integral sextics directly when 29 does not divide C."""
+    p = 29
+    field = FiniteField(p, (2, 5))
+    # Scaling u by h and v by h³ multiplies A by h⁵ and B by h³.
+    # Both power maps are bijective on F29*. Check orbit coverage explicitly.
+    reps = [(1, b) for b in range(p) if (1 + b**5) % p] + [(0, 1)]
+    covered = {(a*h**5 % p, b*h**3 % p)
+               for a, b in reps for h in range(1, p)}
+    admissible = {(a, b) for a in range(p) for b in range(p) if (a**3 + b**5) % p}
+    if covered != admissible:
+        raise ArithmeticError("Incomplete parameter coverage at 29")
+
+    target = (p+1) % 11
+    allowed = {((r+s) % 11, r*s % 11)
+               for r in [target, -target] for s in [target, -target]}
+    squares = {q: Counter(field.mul(y, y) for y in range(q)) for q in [p, p*p]}
+    for a, b in reps:
+        counts = []
+        for order, square_counts in squares.items():
+            n = 2
+            for x in range(order):
+                x3 = field.mul(x, field.mul(x, x))
+                rhs = field.add(field.mul(x3, x3), field.scale(10*b, x3))
+                rhs = field.add(rhs, field.add(field.scale(12*a, x), 5*b*b % p))
+                n += square_counts[rhs]
+            counts.append(n)
+        total = p+1-counts[0]
+        twice_middle = total**2 - (p*p+1-counts[1])
+        if twice_middle % 2 or (total % 11, (twice_middle//2 - 2*p) % 11) in allowed:
+            raise ArithmeticError(f"Unexpected Frobenius polynomial at 29 for {(a, b)}")
+    print(f"29: all {len(covered)} good residue pairs in {len(reps)} scaling orbits "
+          "exclude the reducible traces")
+
+
 def generic_polynomials(field):
     """X²−(r+s)X+rs for the two real-multiplication traces."""
     p = field.p
@@ -264,6 +319,8 @@ def verify(lmfdb=False):
     if boundary_polynomials(f16) != [{(16, 64)}, {(14, 49)}]:
         raise ArithmeticError("Unexpected traces above 2")
     print("2: exact boundary traces -8 and -7")
+    verify_local_sextics()
+    verify_reducible_at_29()
     for p, modulus in [(17, (3, 1)), (29, (2, 5)), (41, (6, 3))]:
         field = FiniteField(p, modulus)
         generic = generic_polynomials(field)
