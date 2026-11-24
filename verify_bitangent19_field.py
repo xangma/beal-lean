@@ -68,15 +68,20 @@ def translate(p, shift):
     return q
 
 
-def verify(rows):
-    p = [(a - b, 2 * b) for a, b in rows]
-    check(len(p) == 28 and p[-1][1] == 0, "Unexpected input bitangent polynomial")
-    # If s is the input slope, y=s/d and theta=mu*y-center.
+def slope_generator_change():
+    """Return the scales and center in y=s/d and theta=mu*y-center."""
     d = (fmpq(-141900826946887119911338, 1029298166646981), fmpq(87699534084916163192086, 1029298166646981))
     balanced = (253091619753200313353561232, -232107055867721798610420480)
     leading = integral(multiply(balanced, power(PHI, -727)))
     mu = integral(multiply(balanced, power(PHI, -26)))
     center = (1305060372997289149509697277361129, -3201984205674007148421871331400223)
+    return d, leading, mu, center
+
+
+def verify(rows):
+    p = [(a - b, 2 * b) for a, b in rows]
+    check(len(p) == 28 and p[-1][1] == 0, "Unexpected input bitangent polynomial")
+    d, leading, mu, center = slope_generator_change()
     # Q(Y)/leading = P(dY)/(P_27 d^27).
     q = [
         integral(multiply(multiply(a, leading), multiply(inverse(p[-1]), power(d, i - 27))))

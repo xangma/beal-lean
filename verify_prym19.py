@@ -208,7 +208,8 @@ def sylvester_det(matrix):
     return product((sign, 0), m[-1][-1])
 
 
-def bitangent_resultant(quartic):
+def bitangent_conditions(quartic):
+    """Lead coefficient and square conditions for the restricted binary quartic."""
     ring = fmpz_mpoly_ctx.get(("s", "t"), "lex")
     s, t = ring.gens()
     zero = ring.constant(0)
@@ -237,7 +238,11 @@ def bitangent_resultant(quartic):
         ]
 
     (lead,) = in_t(a, 0)
-    g, h = in_t(g, 3), in_t(h, 4)
+    return lead, in_t(g, 3), in_t(h, 4)
+
+
+def bitangent_resultant(quartic):
+    lead, g, h = bitangent_conditions(quartic)
     zero_pair = (fmpq_poly(), fmpq_poly())
     matrix = [[zero_pair] * i + g + [zero_pair] * (3 - i) for i in range(4)]
     matrix += [[zero_pair] * i + h + [zero_pair] * (2 - i) for i in range(3)]

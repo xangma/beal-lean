@@ -1,6 +1,6 @@
 # A genus-four curve for exponent 19
 
-Consider a positive primitive solution of $A^3+B^5=C^{19}$ with $3\mid BC$ and $5\mid AC$. Put $K=\mathbb Q(\sqrt5)$, $t=-B^5/A^3$ and $s=t/(t-1)=B^5/C^{19}$. Such a solution would give a $K$-point on the explicit genus-four curve $X$ below. At **both** primes of $K$ above 11 it must lie near the same known cusp. We give a sufficient test for excluding this point. The local calculation now shows that any solution would require Mordell–Weil rank at least three. A global rank upper bound remains open. [Logarithm certificate](CuspLog19.md) [Divisibility and the cyclotomic line](EvenRightBase.md)
+Consider a positive primitive solution of $A^3+B^5=C^{19}$ with $3\mid BC$ and $5\mid AC$. Put $K=\mathbb Q(\sqrt5)$, $t=-B^5/A^3$ and $s=t/(t-1)=B^5/C^{19}$. Such a solution would give a $K$-point on the explicit genus-four curve $X$ below. At **both** primes of $K$ above 11 it must lie near the same known cusp. We give a sufficient test for excluding this point. The local calculation now shows that any solution would require Mordell–Weil rank at least three. A global rank upper bound remains open. A sharp 2-Selmer bound amounts to two explicit tests. [Selmer lift criterion](SelmerLift19.md) · [Logarithm certificate](CuspLog19.md) [Divisibility and the cyclotomic line](EvenRightBase.md)
 
 ## Which exponent gives the smallest next curve?
 
@@ -55,7 +55,7 @@ $$\begin{pmatrix}967&832&598\\772&158&346\\849&537&924\end{pmatrix},\qquad \det=
 
 Those three coefficients can all vanish only for the zero pair. Consequently $6D$ is nonzero on the special fibre, hence also over $K$. **The cusp difference has infinite order.** The Python certificate computes the canonical ring pieces, kernel and Taylor expansions. Lean checks the inverse matrix and the inference from the three reduction orders. [Cusp calculation](verify_cusps19.py) · [Lean certificate](IsogenyCover.lean)
 
-The fibre of $s=0$ gives a fifth root of this class. If $Z_0$ is its reduced degree-four divisor, then $(s)=5Z_0-19R-O$, so $5[Z_0-4R]=D$. Evaluation of the ratio of the two rational tritangent planes on $D$ gives squareclass $-19$. Thus $D$ is nonzero modulo $2J_X(K)$. The 2-torsion and rank results together give $\dim\operatorname{Sel}_2(J_X/K)\ge2$. Its upper bound remains open. [Tritangent functions and evaluation](verify_tritangent19.py) · [Descent argument](Descent19.md)
+The fibre of $s=0$ gives a fifth root of this class. If $Z_0$ is its reduced degree-four divisor, then $(s)=5Z_0-19R-O$, so $5[Z_0-4R]=D$. Evaluation of the ratio of the two rational tritangent planes on $D$ gives squareclass $-19$. Thus $D$ is nonzero modulo $2J_X(K)$. The independent class $H=[E_1-3O]$ raises the lower bound to $\dim\operatorname{Sel}_2(J_X/K)\ge3$. The upper bound remains open. [Tritangent functions and evaluation](verify_tritangent19.py) · [Descent argument](Descent19.md)
 
 ## Reproduce
 
@@ -77,6 +77,10 @@ uv run --python 3.12 verify_tritangent19_classes.py
 uv run --python 3.12 verify_logs19.py
 uv run --python 3.12 verify_prym19.py
 uv run --python 3.12 verify_bitangent19_field.py
+uv run --python 3.12 verify_connecting19.py
+uv run --python 3.12 verify_bitangent19_tower.py
+uv run --python 3.12 verify_dyadic19.py
+python3 -B verify_middle19.py
 lake build
 ~~~
 

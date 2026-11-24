@@ -235,6 +235,69 @@ theorem levelNineteenCuspLogIndependent {S : Type*} [CommRing S]
   rw [hz, map_zero, h, levelNineteenCuspLogDet] at hm
   exact (mul_ne_zero (by decide : (3 : ZMod 11) ≠ 0) hu) hm.symm
 
+/-! At the unique dyadic prime of Q(√5), write units modulo 8 in the
+basis (1,φ), with φ²=φ+1. The scalar test allows the squareclasses of
+1 and 1+4φ. Bits index the seven global generators −1,φ,2,3,√5,4+φ,5−φ. -/
+
+abbrev DyadicUnitPair := Fin 8 × Fin 8
+
+def dyadicProduct (a b : DyadicUnitPair) : DyadicUnitPair :=
+  (a.1*b.1+a.2*b.2, a.1*b.2+a.2*b.1+a.2*b.2)
+
+def scalarUnitModEight (a : BitVec 7) : DyadicUnitPair :=
+  let generators : List DyadicUnitPair := [(7,0),(0,1),(1,0),(3,0),(7,2),(4,1),(5,7)]
+  generators.zipIdx.foldl (fun acc item =>
+    if a.getLsbD item.2 then dyadicProduct acc item.1 else acc) (1,0)
+
+def isSquareModEight (v : DyadicUnitPair) : Bool :=
+  decide (∃ x : DyadicUnitPair, dyadicProduct x x = v)
+
+def allowedDyadicScalar (a : BitVec 7) : Bool :=
+  let v := scalarUnitModEight a
+  !a.getLsbD 2 && (isSquareModEight v || isSquareModEight (dyadicProduct v (1,4)))
+
+def knownLevelNineteenScalar (e : BitVec 3) : BitVec 7 :=
+  (if e.getLsbD 0 then 97 else 0) ^^^ (if e.getLsbD 1 then 9 else 0) ^^^
+    (if e.getLsbD 2 then 56 else 0)
+
+/-- The allowed classes are the eight known combinations and their translates by κ. -/
+theorem levelNineteenScalarCosets : ∀ a : BitVec 7,
+    allowedDyadicScalar a = true ↔ ∃ e : BitVec 3,
+      a = knownLevelNineteenScalar e ∨ a = knownLevelNineteenScalar e ^^^ 43 := by
+  decide +kernel
+
+/-- Evaluate the seven global generators at either prime over 11. -/
+def scalarModEleven (a : BitVec 7) (φ : Fin 11) : Fin 11 :=
+  let generators : List (Fin 11) := [-1, φ, 2, 3, 2*φ-1, 4+φ, 5-φ]
+  generators.zipIdx.foldl (fun acc item =>
+    if a.getLsbD item.2 then acc * item.1 else acc) 1
+
+/-- Among the sixteen scalar candidates, exactly the combinations of D, T, κ
+survive the two cusp conditions. The bit for H is zero. -/
+theorem levelNineteenCuspScalarCosets : ∀ a : BitVec 7,
+    (allowedDyadicScalar a = true ∧ IsSquare (scalarModEleven a 4) ∧
+      IsSquare (scalarModEleven a 8)) ↔ ∃ e : BitVec 3, e.getLsbD 1 = false ∧
+      (a = knownLevelNineteenScalar e ∨ a = knownLevelNineteenScalar e ^^^ 43) := by
+  decide +kernel
+
+/-- An alternating pairing vanishes if its radical and one translate cover the group. -/
+theorem alternatingVanishesOnTwoCosets {G A : Type*} [AddCommGroup G] [AddCommGroup A]
+    (b : G →+ G →+ A) (P : G → Prop) (g : G)
+    (left : ∀ x, P x → ∀ y, b x y = 0) (right : ∀ y, P y → ∀ x, b x y = 0)
+    (alt : ∀ x, b x x = 0) (cover : ∀ x, P x ∨ ∃ z, P z ∧ x = z+g) :
+    ∀ x y, b x y = 0 := by
+  intro x y
+  rcases cover x with hx | ⟨u, hu, rfl⟩
+  · exact left _ hx _
+  rcases cover y with hy | ⟨v, hv, rfl⟩
+  · exact right _ hy _
+  simp [map_add, left _ hu, right _ hv, alt g]
+
+/-- The dimension formula from the two isogeny sequences, with the known
+boundary class in the right radical, has exactly one way to give dimension three. -/
+theorem levelNineteenSharpSelmerBound {m r n : ℕ} (row : r ≤ 1) (boundary : r+1 ≤ m)
+    (dimensions : n+2*r = m+3) : n = 3 ↔ m = 2 ∧ r = 1 := by omega
+
 /-! The level-11 rank certificate bounds the squareclass of the quintic
 coordinate by (φ−1) times the products below. A solution reduces to one
 of the two cusps at each of the two places above 19, 31 and 59. -/
@@ -278,6 +341,10 @@ end Beal.IsogenyCover
 #print axioms Beal.IsogenyCover.levelNineteenSheetIdentification
 #print axioms Beal.IsogenyCover.levelNineteenCuspJetKernel
 #print axioms Beal.IsogenyCover.levelNineteenCuspLogIndependent
+#print axioms Beal.IsogenyCover.levelNineteenScalarCosets
+#print axioms Beal.IsogenyCover.levelNineteenCuspScalarCosets
+#print axioms Beal.IsogenyCover.alternatingVanishesOnTwoCosets
+#print axioms Beal.IsogenyCover.levelNineteenSharpSelmerBound
 #print axioms Beal.IsogenyCover.levelNineteenCuspInfiniteOrder
 #print axioms Beal.IsogenyCover.humbertCoordinates
 #print axioms Beal.IsogenyCover.gundlachCoordinates
