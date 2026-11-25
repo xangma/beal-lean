@@ -36,6 +36,8 @@ For the third bound, imposing even valuations at the primes above 19 costs at mo
 
 ## A finite modulus for the remaining characters
 
+The two norms also isolate the unramified contribution in a quotient of the ideal class group. Its dimension gives a lower bound for $m$ and an early test of the sharp rank-two route. [Ideal class quotient](StrictClasses19.md)
+
 Let $T_{19}$ consist of the two possible primes above $+9$ and the three degree-six primes above the degree-six block at $-9$. Every candidate from $M$ gives a quadratic ray class character of $E$ of conductor dividing
 
 $$4\mathcal O_E\prod_{\mathfrak q\in T_{19}}\mathfrak q.$$

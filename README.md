@@ -12,6 +12,8 @@ Beal’s conjecture says that if positive integers satisfy $A^x+B^y=C^z$ with $x
 - On the explicit genus-two curve over $\mathbb Q(\sqrt5)$ the Jacobian has rank 2 and torsion of order 2. The denominator conditions at 19, 31 and 59 force a point into two pairs of residue disks. Each pair contains exactly its known cusp, and both cusps map to $s=\infty$. This excludes every finite Beal parameter on this curve, without a height bound. [Proof](CuspExclusion.md) · [Model and map](HyperellipticModel.md) · [2-descent](JacobianDescent.md)
 - An exact search of bases 1 through 256 and exponents 3 through 1024 found 2,535 distinct equalities between power values and zero primitive solutions. The search counts each equality once across different representations of the same power. [Search program](Search.lean) · [Search result](search.log)
 
+The next exponent-19 calculation is the dimension of an ideal class quotient. Three independent characters in that quotient would rule out the sharp 2-Selmer strategy for this branch. The first 148 independent ideal relations are reproducible, and seven of the eight dimensions of the local Kummer group at 2 now have explicit representatives. [Class-group test](StrictClasses19.md) · [Dyadic generators](DyadicMiddle19.md)
+
 ## Reproduce
 
 The repository pins Lean 4.36.0 and mathlib revision `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`. With Elan installed, run from the repository root.

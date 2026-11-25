@@ -16,6 +16,19 @@ SPREAD = tuple(
 IDENTITY = bytes(range(64))
 
 
+def binary_basis(rows):
+    """Highest pivots first, so retaining rows of length <=k eliminates all later columns."""
+    pivots = {}
+    for row in rows:
+        while row:
+            j = row.bit_length()
+            if j not in pivots:
+                pivots[j] = row
+                break
+            row ^= pivots[j]
+    return [pivots[j] for j in sorted(pivots)]
+
+
 def pairing(x, y):
     return quadratic(x) ^ quadratic(y) ^ quadratic(x ^ y)
 

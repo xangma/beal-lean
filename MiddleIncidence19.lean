@@ -105,7 +105,17 @@ theorem incidenceKernel (f : V → Bool) :
 theorem residualNormWitness : (93 * 4 * 105 * 60 * 156 * 78 : ZMod 181) = 130 ∧
     ¬ IsSquare (130 : ZMod 181) := by decide +kernel
 
+/-- At 23 the columns are the nine prime ideals of the compact bitangent
+field, ordered by polynomial degree and then by ascending coefficient tuple. -/
+def evenOn (w mask : BitVec 9) : Bool :=
+  !(List.range 9).foldl (fun parity i => parity ^^ (w.getLsbD i && mask.getLsbD i)) false
+
+theorem frobeniusAtTwentyThree : ∀ w : BitVec 9,
+    ([7,104,400,64,256,32,16,128,8,224,88,280,208,416,296].all (evenOn w) = true ↔
+      w = 0 ∨ w = 3 ∨ w = 5 ∨ w = 6) := by decide +kernel
+
 end Beal.MiddleIncidence19
 
 #print axioms Beal.MiddleIncidence19.incidenceKernel
 #print axioms Beal.MiddleIncidence19.residualNormWitness
+#print axioms Beal.MiddleIncidence19.frobeniusAtTwentyThree
