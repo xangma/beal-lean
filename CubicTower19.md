@@ -54,3 +54,16 @@ There are 12 primes of $F$ and 27 of $E$ over $\Sigma=\{2,3,5,19\}$. The square-
 uv run --python 3.12 verify_bitangent19_tower.py --pari-input /tmp/beal19-fields.gp
 gp -fq /tmp/beal19-fields.gp verify_bitangent19_arithmetic.gp </dev/null
 ~~~
+
+## A compact bitangent field
+
+The integral generator $\xi$ gives an absolute monic degree-54 equation with largest coefficient of **70 bits**. The earlier monic equation for $\theta$ needed 5,913 bits. The data express both the reduced generator $y$ of $F$ and $\theta$ as rational polynomials in $\xi$. Substitution checks the equation of $y$ and the cubic of $\theta$ over that particular copy of $F$. The two tower degrees give $[F(\theta):\mathbb Q]=54$, so this is an isomorphism. Summing the three conjugates of $\xi$ on each of the other syzygetic triples gives an irreducible degree-72 incidence equation with 141-bit coefficients. [Field data](CompactBitangent19.json) · [Exact substitution](verify_compact19.py) · [Incidence equations](MiddleIncidence19.md)
+
+To find $\xi$, use $b_i\theta^j$ for an integral basis $(b_i)$ of $F$ and $0\le j<3$. Express the certified absolute maximal order in these 54 coordinates by reducing powers of $\theta$ with its cubic. Its index over $\mathcal O_F[\theta]$ has 5,906 bits. Hermite reduction followed by lattice reduction, first weighting the three powers by $1,2^{110},2^{220}$ and then using the archimedean embeddings, gives short integral elements. The smallest coefficient height among the primitive elements in the resulting basis was 70 bits. In the $\xi$ power basis the order index has 2,200 bits. Its maximal order can be rebuilt from the compact equation and the field discriminant.
+
+The cubic discriminant satisfies $\Delta=-19h^2$, with $h\in F^\times$ given in the same certificate. Since $F$ has a real embedding, its quadratic resolvent is $F(\sqrt{-19})$. The Galois closure of the cubic is a cyclic cubic extension of this resolvent, unramified everywhere. Indeed the only ramified primes of $E/F$ lie above 19. The degree-one and degree-three places of $F$ there each have one unramified linear factor and one ramified quadratic factor, by the table above. These exhaust the relative discriminant of norm $19^2$. Their tame inertia acts as a transposition, which intersects the alternating subgroup trivially. The resolvent has no real places. Global class field theory therefore gives $3\mid h(F(\sqrt{-19}))$. The outstanding Selmer bound uses the **2**-parts of the ideal class groups of $E$ and $F$. [Hilbert class field theorem, Milne, Chapter V](https://www.jmilne.org/math/CourseNotes/CFT.pdf)
+
+~~~sh
+uv run --python 3.12 verify_compact19.py --pari-input /tmp/beal19-compact.gp
+gp -fq /tmp/beal19-compact.gp verify_bitangent19_arithmetic.gp </dev/null
+~~~

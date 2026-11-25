@@ -49,6 +49,8 @@ Consequently **the dimension is three exactly when $m=2$ and $r=1$**. It suffice
 
 ## The local middle conditions
 
+The global module now has an exact description by two square-norm equations. The Selmer group satisfying these equations and the local Kummer conditions has codimension at least 21 in the original supported candidate space. The surviving dimension $m$ and the pairing row on it remain to be computed. [Both norm equations](MiddleIncidence19.md) · [Global bounds and conductor](MiddleValuations19.md)
+
 At each exceptional place the dimensions for the actual middle isogeny are now known. The two orbit columns give the lengths on the 27 nonzero singular vectors and their nine syzygetic triples. Superscripts denote multiplicities. [Local field factorizations](CubicTower19.md#maximal-orders-and-primes-above-the-support) · [Spread enumeration](verify_middle19.py)
 
 | Place of $K$ | Singular vectors | Triples | $\dim W(K_v)$ | $\dim H^1(K_v,W)$ | $\dim M_v$ |

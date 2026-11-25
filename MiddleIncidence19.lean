@@ -1,0 +1,111 @@
+module
+
+public import Mathlib.Algebra.Field.ZMod
+import Mathlib.Tactic
+
+/-! The 27 nonzero singular vectors of the six-dimensional minus-type space over
+𝔽₂ carry 45 totally singular triples. A function on the points has zero sum on
+every triple exactly when it is the restriction of a binary linear functional. -/
+
+public section
+
+namespace Beal.MiddleIncidence19
+
+abbrev V := BitVec 6
+
+def singular (x : V) : Bool :=
+  let b := x.getLsbD
+  let q := (b 0 && b 1) ^^ (b 2 && b 3) ^^ b 4 ^^ (b 4 && b 5) ^^ b 5
+  x != 0 && !q
+
+private def dotBits (x y : V) : ℕ → Bool
+  | 0 => false
+  | n+1 => dotBits x y n ^^ (x.getLsbD n && y.getLsbD n)
+
+def dot (x y : V) : Bool := dotBits x y 6
+
+def tripleSums (f : V → Bool) : Prop :=
+  ∀ a b, singular a → singular b → singular (a ^^^ b) → f (a ^^^ b) = (f a ^^ f b)
+
+private def seeds : List V := [1, 2, 4, 8, 19, 35]
+
+private def steps : List (V × V) :=
+  [(1,4), (1,8), (2,4), (2,8), (4,19), (4,35), (5,10), (8,19), (5,27), (2,30),
+   (1,28), (8,35), (5,43), (2,46), (1,44), (19,45), (2,62), (1,60), (5,62),
+   (8,59), (4,51)]
+
+private def extend (known : List V) (p : V × V) : List V :=
+  let (a,b) := p
+  if a ∈ known ∧ b ∈ known ∧ singular a ∧ singular b ∧ singular (a ^^^ b) then
+    (a ^^^ b) :: known
+  else known
+
+private theorem cover : ∀ x : V, singular x → x ∈ steps.foldl extend seeds := by decide +kernel
+
+private theorem propagate {f g : V → Bool} (hf : tripleSums f) (hg : tripleSums g)
+    (pairs : List (V × V)) (known : List V) (agree : ∀ v ∈ known, f v = g v) :
+    ∀ v ∈ pairs.foldl extend known, f v = g v := by
+  induction pairs generalizing known with
+  | nil => exact agree
+  | cons p tail ih =>
+    apply ih
+    rcases p with ⟨a,b⟩
+    simp only [extend]
+    split
+    · rename_i h
+      obtain ⟨ha,hb,hsa,hsb,hs⟩ := h
+      intro v hv
+      rcases List.mem_cons.mp hv with rfl | hm
+      · rw [hf _ _ hsa hsb hs, hg _ _ hsa hsb hs, agree a ha, agree b hb]
+      · exact agree v hm
+    · exact agree
+
+private theorem regroup (a b c d : Bool) : ((a ^^ b) ^^ (c ^^ d)) = ((a ^^ c) ^^ (b ^^ d)) := by
+  cases a <;> cases b <;> cases c <;> cases d <;> rfl
+
+private theorem dotBits_add (u a b : V) (n : ℕ) :
+    dotBits u (a ^^^ b) n = (dotBits u a n ^^ dotBits u b n) := by
+  induction n with
+  | zero => rfl
+  | succ n ih =>
+    simp only [dotBits, ih, BitVec.getLsbD_xor, Bool.and_xor_distrib_left]
+    exact regroup _ _ _ _
+
+private theorem dot_add (u a b : V) : dot u (a ^^^ b) = (dot u a ^^ dot u b) :=
+  dotBits_add u a b 6
+
+private theorem seedValues : ∀ a b c d e f : Bool, ∃ u : V,
+    dot u 1 = a ∧ dot u 2 = b ∧ dot u 4 = c ∧ dot u 8 = d ∧ dot u 19 = e ∧ dot u 35 = f := by
+  intro a b c d e f
+  refine ⟨BitVec.ofBool (f ^^ a ^^ b) ++ BitVec.ofBool (e ^^ a ^^ b) ++
+    BitVec.ofBool d ++ BitVec.ofBool c ++ BitVec.ofBool b ++ BitVec.ofBool a, ?_⟩
+  cases a <;> cases b <;> cases c <;> cases d <;> cases e <;> cases f <;> decide +kernel
+
+private theorem separates : ∀ u v : V, dot u 1 = dot v 1 → dot u 2 = dot v 2 →
+    dot u 4 = dot v 4 → dot u 8 = dot v 8 → dot u 19 = dot v 19 → dot u 35 = dot v 35 → u = v := by
+  decide +kernel
+
+theorem incidenceKernel (f : V → Bool) :
+    tripleSums f ↔ ∃! u : V, ∀ v, singular v → f v = dot u v := by
+  constructor
+  · intro hf
+    obtain ⟨u,a,b,c,d,e,h⟩ := seedValues (f 1) (f 2) (f 4) (f 8) (f 19) (f 35)
+    have onSeeds : ∀ x ∈ seeds, f x = dot u x := by
+      intro x hx
+      simp only [seeds, List.mem_cons, List.not_mem_nil, or_false] at hx
+      rcases hx with rfl | rfl | rfl | rfl | rfl | rfl <;> symm <;> assumption
+    have hu := propagate hf (fun x y _ _ _ => dot_add u x y) steps seeds onSeeds
+    refine ⟨u, fun v hv => hu v (cover v hv), ?_⟩
+    intro v hv
+    apply separates <;> exact (hv _ (by decide)).symm.trans (onSeeds _ (by decide))
+  · rintro ⟨u,h,_⟩ a b ha hb hab
+    rw [h _ hab, h _ ha, h _ hb, dot_add]
+
+/-- The second norm of the certified cubic-norm example has nonsquare residue. -/
+theorem residualNormWitness : (93 * 4 * 105 * 60 * 156 * 78 : ZMod 181) = 130 ∧
+    ¬ IsSquare (130 : ZMod 181) := by decide +kernel
+
+end Beal.MiddleIncidence19
+
+#print axioms Beal.MiddleIncidence19.incidenceKernel
+#print axioms Beal.MiddleIncidence19.residualNormWitness

@@ -4,6 +4,26 @@ Let $V=J[2]$, $U=\langle T\rangle$, $W=U^\perp/U$ and $E=K[s]/P_{27}$. In the in
 
 Run `uv run --python 3.12 verify_connecting19.py`. Add `--output /tmp/connecting19.json` to export the integral coefficients in the original slope generator. The largest coefficient has 12,238 bits. The squareclass is also given by the following smaller expression. [Arithmetic verifier](verify_connecting19.py)
 
+## The boundary at every exceptional prime of the bitangent field
+
+The quadratic extension of $E$ defined by $\beta$ splits at **all 21 primes over 3, 5 and 19**. Its behaviour at the six dyadic primes is as follows. Degrees are over $\mathbb Q_2$. [Compact field](CubicTower19.md#a-compact-bitangent-field) · [PARI verifier](verify_bitangent19_arithmetic.gp)
+
+| Degree | Primes | Quadratic algebra given by $\beta$ |
+|---:|---:|---|
+| 2 | 1 | Split |
+| 2 | 2 | Unramified quadratic field |
+| 16 | 3 | Ramified quadratic field |
+
+At the odd primes the representative has even valuation and square unit residue. At 2 all six residue fields are $\mathbf F_4$. The reduction of $\phi=(1+\sqrt5)/2$ has trace one to $\mathbf F_2$. Thus $X^2-X-\phi$ gives the unramified quadratic extension, whose squareclass is $d=1+4\phi=3+2\sqrt5$. Testing $\beta$ and $d\beta$ for local squareness distinguishes the three rows. In particular $\beta$ is detected in the dyadic Kummer image. The table describes squareclasses in $E_w$. At $\sqrt5\equiv9\pmod{19}$ the map from local $W$-cohomology has a one-dimensional kernel. [Local image dimensions](MiddleValuations19.md) · [PARI local power tests](https://pari.math.u-bordeaux.fr/dochtml/html-stable/General_number_fields.html#nfislocalpower)
+
+~~~sh
+uv run --python 3.12 verify_connecting19.py --output /tmp/beal19-boundary.json
+uv run --python 3.12 verify_compact19.py --boundary /tmp/beal19-boundary.json --pari-input /tmp/beal19-boundary.gp
+gp -fq /tmp/beal19-boundary.gp verify_bitangent19_arithmetic.gp </dev/null
+~~~
+
+The local $W$-class $\beta_v$ vanishes above 3 and at $\sqrt5\equiv-9\pmod{19}$, since the coordinate map there is injective. At $\sqrt5\equiv9\pmod{19}$ it is unramified. Indeed the one-dimensional unramified subgroup maps to zero and exhausts the kernel. The place above 5 already has $H^1(K_v,W)=0$. [Tame cocycle calculation](MiddleValuations19.md#odd-place-calculation)
+
 ## The pair of tritangents
 
 Let $D_1,D_2$ be the reference tritangent contacts. A nonzero singular $u\in W$ corresponds to two odd theta characteristics $D_1+z$ and $D_1+z+T$, where $z\in U^\perp$ lifts $u$. Choose $e\in V$ with $\langle e,T\rangle=1$. The connecting cocycle is $\sigma e-e$ modulo $U$. For any $\sigma$ fixing $u$ we have
