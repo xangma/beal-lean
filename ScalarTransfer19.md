@@ -90,7 +90,7 @@ $$
  [\mathfrak P]= j_{E,E'}v+j_{F',E'}t+N_{I'/E'}j_{R',I'}u
  \qquad\text{in }C(E').
 $$
-**Any verified instance of this one relation gives the Cassels–Tate sign $-\chi_\beta(v)$.** A value $\chi_\beta(v)=+1$ excludes the branch under $q=0$. This is equivalent to splitting of $\mathfrak P$ in $E'(\sqrt z)$. Inertia degree two gives full 2-Selmer dimension five and leaves the rank unresolved. Computing the class $v$ in a relation for this prime, or exhibiting an admissible $z$ and evaluating its residue character, remains open.
+**Any verified instance of this one relation gives the Cassels–Tate sign $-\chi_\beta(v)$.** A value $\chi_\beta(v)=+1$ excludes the branch under $q=0$. This is equivalent to splitting of $\mathfrak P$ in $E'(\sqrt z)$. Inertia degree two gives full 2-Selmer dimension five and leaves the rank unresolved. The sign can also be obtained from an arbitrary global point on either of two explicit conics over $E$. The conic formulas compute the corrections for an unrestricted point. [Conic reduction](NormConic19.md)
 
 Run the full arithmetic and Lean checks from the repository root.
 

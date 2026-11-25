@@ -75,16 +75,22 @@ transfer_section(raw,P) = {
   sum(a=1,4,sum(b=a,4,i++;minus_base(raw[i])*P[a]*P[b]));
 };
 
-transfer_reference_two(n,M) = {
+transfer_reference_terms(n,M) = {
   my(P=apply(transfer_phi,point2),O=[0,0,0,1],ref=apply(minus_base,lref));
   if(vecmin(vector(16,i,denominator(nfalgtobasis(n,M[(i-1)\4+1,(i-1)%4+1]))==1))!=1,error("Nonintegral pencil"));
   my(an=P*M*O~*ref[4],ad=M[4,4]*(ref*P~));
   my(line=[1,-slope,-ordn/ordd]);line*=lcm(vector(3,i,denominator(nfalgtobasis(n,line[i]))));
   my(sp=apply(row->transfer_section(row,P),sectionsraw),so=apply(row->transfer_section(row,O),sectionsraw));
   my(bn=(line*sp~)*so[1],bd=(line*so~)*sp[1],lambda=transfer_phi(lambdaphi));
-  my(u=3+2*rootfive,disc=9-12*transfer_phi([0,1]),nr=rho_norm(adjointc,adjointy));
   my(precision=min(digits2,lambdadigits),modulus=2^precision);
   my(red=z->transfer_reduce(n,z,modulus),den=red(ad*bd),an0=red(an*bd),tn0=red(bn*ad*lambda));
+  [den,an0,tn0,precision];
+};
+
+transfer_reference_two(n,M) = {
+  my(terms=transfer_reference_terms(n,M),den=terms[1],an0=terms[2],tn0=terms[3],precision=terms[4]);
+  my(u=3+2*rootfive,disc=9-12*transfer_phi([0,1]),nr=rho_norm(adjointc,adjointy));
+  my(lambda=transfer_phi(lambdaphi),modulus=2^precision,red=z->transfer_reduce(n,z,modulus));
   my(total=1,conjtotal=1,negative=0);
   foreach(idealprimedec(n,2),pr,
     my(e=pr.e,bid=idealstar(n,idealpow(n,pr,2*e+1),2));
@@ -129,4 +135,4 @@ verify_scalar_transfer(n) = {
   transfer_reference_two(n,M);
   print("VERIFIED SCALAR TRANSFER");
 };
-iferr(verify_scalar_transfer(compactnf),failure,print(failure);quit(1));
+if(beal19_conic_helpers!=1,iferr(verify_scalar_transfer(compactnf),failure,print(failure);quit(1)));

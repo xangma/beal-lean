@@ -106,15 +106,16 @@ rho_symbol(n,pr,a,b) = {
   (-1)^hammingweight(bitand(word,character));
 };
 rho_norm(u,v) = u^2 + u*v - (2-3*(1+rootfive)/2)*v^2;
-rho_hilbert(n,pr,x0,x1) = {
-  my(c=adjointc,y=adjointy,nr=rho_norm(c,y),nx=rho_norm(x0,x1));
-  if(!nx,error("The restricted value must be nonzero"));
+rho_relative_symbol(n,pr,x0,x1,c,y) = {
+  my(nr=rho_norm(c,y),nx=rho_norm(x0,x1));
+  if(!nx || !nr,error("Both Hilbert arguments must be nonzero"));
   if(!x1,return(rho_symbol(n,pr,x0,nr)));
   if(!y,return(rho_symbol(n,pr,nx,c)));
-  my(a=y/x1,b=c-a*x0);
-  if(!b,return(rho_symbol(n,pr,nx,-a)));
-  rho_symbol(n,pr,nx,b)*rho_symbol(n,pr,-a/b,nr);
+  my(d=c*x1-y*x0);
+  if(!d,return(rho_symbol(n,pr,nx,-y*x1)));
+  rho_symbol(n,pr,nx,d*x1)*rho_symbol(n,pr,-y*d,nr);
 };
+rho_hilbert(n,pr,x0,x1) = rho_relative_symbol(n,pr,x0,x1,adjointc,adjointy);
 """
 
 
