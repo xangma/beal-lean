@@ -38,6 +38,31 @@ def verify():
     orders = {g: len(cyclic(g)) for g in stabilizer}
     quaternion = [g for g, n in orders.items() if n.bit_count() == 1]
     assert len(stabilizer) == 24
+    # The kernel of the action on the nine blocks rotates each triple.
+    rotations = [g for g, action in full.items() if action == list(range(9))]
+    assert len(rotations) == 3
+    r, s = (g for g in rotations if len(cyclic(g)) == 3)
+    assert all(compose(r, g) == compose(g, r) for g in stabilizer)
+    assert all((x ^ r[x] ^ s[x]) == 0 for x in range(64))
+    assert all({i, r[i], s[i]} == line for line in SPREAD for i in line)
+    perpendicular = {x for x in range(64) if all(pairing(x, a) == 0 for a in block)}
+    assert {r[x] for x in perpendicular} == perpendicular
+    # Identify the two matrices in the Lean certificate and check generation.
+    def columns(g):
+        return tuple(g[1 << i] for i in range(6))
+
+    assert (29, 44, 23, 35, 53, 26) in (columns(r), columns(s))
+    generators = [g for g in stabilizer if columns(g) in {(1, 2, 60, 4, 36, 20), (1, 43, 60, 45, 13, 25)}]
+    assert len(generators) == 2
+    subgroup = set(cyclic(generators[0]))
+    todo = list(subgroup)
+    for g in todo:
+        for h in generators:
+            gh = compose(g, h)
+            if gh not in subgroup:
+                subgroup.add(gh)
+                todo.append(gh)
+    assert subgroup == set(stabilizer)
     assert Counter(orders[g] for g in quaternion) == {1: 1, 2: 1, 4: 6}
     assert all(compose(g, h) in quaternion for g in quaternion for h in quaternion)
     # An eight-point orbit forces group order divisible by eight. Every subgroup

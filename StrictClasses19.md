@@ -1,6 +1,6 @@
 # A class-group test for the exponent-19 rank calculation
 
-Let $M=\operatorname{Sel}^{\lambda}(B)$ and $m=\dim_{\mathbf F_2}M$. The sharp 2-Selmer argument requires $m=2$ and a nonzero pairing row. One can test a necessary condition first by computing the dimension $q$ of an explicit ideal class quotient. **If $q\ge3$, then $m\ge3$ and this sharp bound is impossible.** The value of $q$ remains open. [Rank criterion](SelmerLift19.md) · [Two global norm equations](MiddleIncidence19.md)
+Let $M=\operatorname{Sel}^{\lambda}(B)$ and $m=\dim_{\mathbf F_2}M$. The sharp 2-Selmer argument requires $m=2$ and a nonzero pairing row. One can test a necessary condition first by computing the dimension $q$ of an explicit ideal class quotient. **If $q\ge3$, then $m\ge3$ and this sharp bound is impossible.** The value of $q$ remains open. The explicit formula gives $q\le11$ under GRH for the Dedekind zeta function of $E$ and the nontrivial quadratic characters of $Q$. [Rank criterion](SelmerLift19.md) · [Two global norm equations](MiddleIncidence19.md)
 
 ## The quotient
 
@@ -24,6 +24,23 @@ For a rational prime $p$ where the compact point and both compact trace polynomi
 
 At 23 there are three degree-two and six degree-eight primes of $E$. Every character in $Q^\vee$ is trivial on all six octic primes, and its values on the three quadratic primes have even parity. At 73 it is trivial on all five primes. Lean checks the four possible sign patterns at 23 from the 15 verified relations. [Lean certificate](MiddleIncidence19.lean)
 
-The previous PARI trial used the norm bound 4,314. Within that bound the separable models cover 534 prime ideals at 189 rational primes outside $\Sigma$. Cubic relations alone have binary rank 81 on these columns. Both norm maps together give rank 148 after eliminating the primes of larger norm. Hence the images of these 534 prime ideals in $Q$ span a space of dimension at most 386. These counts give relations on a finite sample. An upper bound on $q$ from this computation requires principal ideal relations and a certificate that the ideal classes used generate the quotient. For an early exit in the opposite direction it suffices to exhibit three independent unramified characters satisfying the stated splitting and norm conditions.
+At norm bound 4,314 the separable models cover 534 prime ideals at 189 rational primes outside $\Sigma$. On these columns the cubic relations alone have binary rank 81. Both norm maps together give rank 148 after eliminating primes of higher norm. A separate explicit-formula argument shows that the 416 sampled primes of norm at most 3,500 generate $Q$ under GRH for its nontrivial quadratic Hecke characters. The averaged explicit formula gives $q\le17$ under that assumption and $q\le11$ when GRH is also assumed for $\zeta_E$. [Generator certificate](ClassGenerators19.md) · [Dimension bound](ClassAverage19.md)
 
-Run `uv run --python 3.12 verify_class_relations19.py --output /tmp/beal19-relations.json` to reproduce the calculation. The export identifies each prime by its irreducible factor in increasing coefficient order, records the binary relations, and lists primes skipped because two roots coincide in a model.
+## Principal ideal relations
+
+Eleven integral elements supply eleven further independent relations across rational primes. Each element is encoded as $G(\xi)/f'(\xi)$, where $f$ is the compact defining polynomial and $G$ is the stored integer polynomial in ascending coefficient order. PARI verifies integrality in the certified maximal order. It factors the absolute norm and computes the valuation at every prime above each factor outside $\Sigma$. The residue-degree-weighted valuations recover the exponent in the absolute norm. Every resulting parity row vanishes on characters of $Q$, since the ideal is principal. [Field elements](Principal19.json) · [Arithmetic verifier](verify_bitangent19_arithmetic.gp)
+
+For example, let $P_{p,a}=(p,\xi+a)$ at a simple linear factor $X+a$ of $f\bmod p$. One witness gives the following relation in $Q$.
+
+$$[P_{109,72}]+[P_{229,45}]+[P_{619,459}]+[P_{881,184}]+[P_{991,715}]+[P_{1669,1598}]=0.$$
+
+Its absolute norm is $2^8\,3^2\,19\cdot109\cdot229\cdot619\cdot881\cdot991\cdot1181^2\cdot1669$. The prime $P_{1181,818}$ occurs twice and the primes above $2,3,19$ are inverted.
+
+The combined matrix has 534 sampled columns and ten additional prime ideals occurring in the principal factorizations. Its rank is 159. Eliminating the ten additional columns leaves **151 independent relations** on the original 534 primes, whose images therefore span a space of dimension at most 383. The 416-column subset has 113 supported relations and span dimension at most 303. These relations and sample bounds are unconditional. Three independent characters of $Q$ would suffice to rule out the sharp rank argument.
+
+```sh
+uv run --python 3.12 verify_class_relations19.py --output /tmp/beal19-relations.json
+python3 -B verify_principal19.py /tmp/beal19-relations.json
+```
+
+The second command uses PARI/GP. At the separable sample primes it identifies each ideal by the residue polynomial of $\xi$. Other primes are identified within the same decomposition throughout the verification. Their ordering does not affect any reported rank.

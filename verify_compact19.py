@@ -36,7 +36,7 @@ def pari_poly(value):
     return f"Polrev([{','.join(map(str, value.numer().coeffs()))}])/{value.denom()}"
 
 
-def boundary_polynomial(path, phi, theta, modulus):
+def boundary_data(path, phi, modulus):
     boundary = json.loads(path.read_text())
     check(
         boundary["basis"] == ["1", "sqrt(5)"] and boundary["generator"] == "s from Bitangents19.json",
@@ -47,12 +47,33 @@ def boundary_polynomial(path, phi, theta, modulus):
     def at_phi(pair):
         return pair[0] + pair[1] * phi
 
-    slope = (at_phi(d) * (theta + at_phi(center)) * inverse(at_phi(mu), modulus)) % modulus
-    b0, b1 = [fmpq_poly(list(col)) for col in zip(*boundary["coefficients"], strict=True)]
-    return (evaluate(b0, slope, modulus) + (2 * phi - 1) * evaluate(b1, slope, modulus)) % modulus
+    scale = at_phi(d) * inverse(at_phi(mu), modulus) % modulus
+    coeffs = [a + (2 * phi - 1) * b for a, b in boundary["coefficients"]]
+    return scale, at_phi(center), coeffs
 
 
-def verify(pari_input=None, boundary=None):
+def rotated_boundary(theta, z, c, n, h, scale, center, coeffs, modulus):
+    # In E[v]/(v²+19) the other cubic roots are u ± v*w.
+    u = (z - theta) / 2
+    w = (h * inverse((3 * theta - 2 * z) * theta + c, modulus) % modulus) / 2
+    product = (u**2 + 19 * w**2) % modulus
+    check(
+        w != 0 and (product + 2 * theta * u - c) % modulus == 0 and (product * theta - n) % modulus == 0,
+        "Incorrect conjugate cubic roots",
+    )
+    slope0 = scale * (u + center) % modulus
+    slope1 = scale * w % modulus
+    real = imag = fmpq_poly()
+    for coefficient in reversed(coeffs):
+        real, imag = (
+            (real * slope0 - 19 * imag * slope1 + coefficient) % modulus,
+            (real * slope1 + imag * slope0) % modulus,
+        )
+    check(imag != 0, "The rotated representatives coincide")
+    return real, imag
+
+
+def verify(pari_input=None, boundary=None, rotation=False):
     data = json.loads((HERE / "CompactBitangent19.json").read_text())
     tower = json.loads((HERE / "CubicTower19.json").read_text())
     g = fmpz_poly(data["polynomial"])
@@ -84,9 +105,19 @@ def verify(pari_input=None, boundary=None):
         source = f"compactbit=Polrev({data['polynomial']});\n"
         if boundary is not None:
             phi_e = evaluate(phi, y, modulus)
-            beta = boundary_polynomial(boundary, phi_e, theta, modulus)
+            scale, center, coeffs = boundary_data(boundary, phi_e, modulus)
+            slope = scale * (theta + center) % modulus
+            beta = fmpq_poly()
+            for coefficient in reversed(coeffs):
+                beta = (beta * slope + coefficient) % modulus
             source += f"rootfive=Mod({pari_poly(2 * phi_e - 1)},compactbit);\n"
             source += f"beta=Mod({pari_poly(beta)},compactbit);\n"
+            if rotation:
+                u, v = rotated_boundary(
+                    theta, ze, ae, be, evaluate(root, y, modulus), scale, center, coeffs, modulus
+                )
+                source += f"gamma0=Mod({pari_poly(u)},compactbit);\n"
+                source += f"gamma1=Mod({pari_poly(v)},compactbit);\n"
         pari_input.write_text(source)
     print("Verified the 70-bit degree-54 equation, both tower embeddings and the discriminant squareclass -19.")
 
@@ -95,7 +126,10 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--pari-input", type=Path, help="export the compact absolute polynomial to PARI/GP")
     parser.add_argument("--boundary", type=Path, help="include a verify_connecting19.py export in the PARI file")
+    parser.add_argument("--rotation", action="store_true", help="also export both conjugate dyadic boundary classes")
     args = parser.parse_args()
     if args.boundary and not args.pari_input:
         parser.error("--boundary requires --pari-input")
-    verify(args.pari_input, args.boundary)
+    if args.rotation and not args.boundary:
+        parser.error("--rotation requires --boundary")
+    verify(args.pari_input, args.boundary, args.rotation)

@@ -114,8 +114,25 @@ theorem frobeniusAtTwentyThree : ∀ w : BitVec 9,
     ([7,104,400,64,256,32,16,128,8,224,88,280,208,416,296].all (evenOn w) = true ↔
       w = 0 ∨ w = 3 ∨ w = 5 ∨ w = 6) := by decide +kernel
 
+def fromColumns (a b c d e f x : V) : V :=
+  (if x.getLsbD 0 then a else 0) ^^^ (if x.getLsbD 1 then b else 0) ^^^
+  (if x.getLsbD 2 then c else 0) ^^^ (if x.getLsbD 3 then d else 0) ^^^
+  (if x.getLsbD 4 then e else 0) ^^^ (if x.getLsbD 5 then f else 0)
+
+def spreadRotation : V → V := fromColumns 29 44 23 35 53 26
+
+/-- The two column matrices generate the dyadic stabilizer. The rotation
+commutes with both, satisfies T² + T + 1 = 0 and cycles the fixed bitangents. -/
+theorem dyadicRotation :
+    (∀ x : V, spreadRotation (spreadRotation x) = x ^^^ spreadRotation x ∧
+      spreadRotation (fromColumns 1 2 60 4 36 20 x) = fromColumns 1 2 60 4 36 20 (spreadRotation x) ∧
+      spreadRotation (fromColumns 1 43 60 45 13 25 x) = fromColumns 1 43 60 45 13 25 (spreadRotation x)) ∧
+    spreadRotation 1 = 29 ∧ spreadRotation 29 = 28 ∧ spreadRotation 28 = 1 := by
+  decide +kernel
+
 end Beal.MiddleIncidence19
 
 #print axioms Beal.MiddleIncidence19.incidenceKernel
 #print axioms Beal.MiddleIncidence19.residualNormWitness
 #print axioms Beal.MiddleIncidence19.frobeniusAtTwentyThree
+#print axioms Beal.MiddleIncidence19.dyadicRotation

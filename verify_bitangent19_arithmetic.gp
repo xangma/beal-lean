@@ -68,12 +68,64 @@ check_boundary(n) = {
   print("Boundary verified at all 27 exceptional primes. Over 2: one split, two unramified quadratic, three ramified quadratic.");
 };
 
+check_rotation(n) = {
+  my(u=lift(sqrt(-19/5+O(2^128))), digits=valuation(5*u^2+19,2)-1);
+  my(a=nfalgtobasis(n,gamma0), b=nfalgtobasis(n,rootfive*gamma1));
+  my(twist=nfalgtobasis(n,3+2*rootfive), classes=[nfalgtobasis(n,beta),a+u*b,a-u*b]);
+  my(rational=List(), octic=0);
+  foreach(idealprimedec(n,2),pr,
+    my(bound=nfeltval(n,b,pr)+pr.e*digits);
+    for(i=2,3, if(bound<=nfeltval(n,classes[i],pr)+2*pr.e, error("Insufficient dyadic precision")));
+    my(split=vector(3,i,nfislocalpower(n,pr,classes[i],2)));
+    my(unram=vector(3,i,nfislocalpower(n,pr,nfeltmul(n,classes[i],twist),2)));
+    if(pr.e==1,
+      if(split+unram!=[1,1,1],error("Unexpected ramification at a rational bitangent"));
+      listput(rational,split),
+      if(pr.e!=8 || split!=[0,0,0] || unram!=[0,0,0],error("Unexpected octic squareclasses"));
+      octic++;
+    );
+    if(!nfislocalpower(n,pr,nfeltmul(n,classes[1],nfeltmul(n,classes[2],classes[3])),2),
+      error("The three conjugate classes must multiply to a square"));
+  );
+  if(octic!=3 || vecsort(Vec(rational))!=[[0,0,1],[0,1,0],[1,0,0]],error("Dependent rational evaluations"));
+  print("Verified three distinct split coordinates, three ramified octic factors and the conjugate product at 2.");
+};
+
+check_principals(n,nums) = {
+  my(xi=Mod(x,n.pol), der=Mod(deriv(n.pol),n.pol), decompositions=Map());
+  foreach(nums,g,
+    my(a=nfalgtobasis(n,Mod(Polrev(g),n.pol)/der), row=List());
+    if(denominator(a)!=1,error("Nonintegral principal-ideal witness"));
+    my(norm=abs(nfeltnorm(n,a)));
+    if(!norm,error("Zero principal-ideal witness"));
+    my(factors=factor(norm));
+    for(i=1,matsize(factors)[1],
+      my(p=factors[i,1], primes, weight=0);
+      if(setsearch([2,3,5,19],p),next);
+      if(!mapisdefined(decompositions,p,&primes),
+        primes=idealprimedec(n,p); mapput(decompositions,p,primes));
+      for(j=1,#primes,
+        my(pr=primes[j], v=nfeltval(n,a,pr));
+        weight+=pr.f*v;
+        if(v,
+          my(label=Vecrev(liftall(minpoly(nfmodpr(n,xi,pr),'t))));
+          listput(row,[p,j,label,v]);
+        );
+      );
+      if(weight!=factors[i,2],error("Incomplete principal-ideal factorization at ",p));
+    );
+    print("PRINCIPAL ",[norm,Vec(row)]);
+  );
+};
+
 check_compact() = {
   my(d=2^72*3^24*5^27*19^44, basis=maximal_basis(compactbit,d,[2,3,5,19]));
   compactnf=nfinit([compactbit,basis]);
   if(compactnf.disc!=d, error("Compact field discriminant mismatch"));
   print("Verified the maximal order in the compact bitangent field.");
   if(type(beta)=="t_POLMOD", check_boundary(compactnf));
+  if(type(gamma0)=="t_POLMOD", check_rotation(compactnf));
+  if(type(principalnums)=="t_VEC", check_principals(compactnf,principalnums));
 };
 
 iferr(if(poldegree(compactbit)==54,check_compact(),check_fields()),failure,print(failure);quit(1));
