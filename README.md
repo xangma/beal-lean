@@ -6,7 +6,7 @@ Beal’s conjecture says that if positive integers satisfy $A^x+B^y=C^z$ with $x
 
 - **There are no positive coprime solutions to $A^3+B^5=C^{11}$ with $3\mid BC$ and $5\mid AC$.** This includes $10\mid A$ and $3\mid B$. The computer-assisted proof uses the Frey representation, an explicit genus-two curve, a 2-descent and Chabauty over $\mathbb Q(\sqrt5)$. The remaining divisibility cases of this signature and the unrestricted conjecture are open in this project. [Proof and certificates](CuspExclusion.md)
 - For every prime $p\ge13$, a positive coprime solution of $A^3+B^5=C^p$ with $3\mid BC$ and $5\mid AC$ would require **$330\mid C$** and a further prime divisor $\ell\ge2p-1$ with $\ell\equiv\pm1\bmod p$. In particular either left base being even excludes a solution. The proof uses PVT level lowering, Jaswal's reducibility criterion and exact computations at 2 and 11. The remaining case with those divisors of $C$ is open. [Parity and the factor 330](UniformParity.md) · [Global prime-divisor argument](EvenRightBase.md)
-- For $p=19$, any such primitive solution would force **Mordell–Weil rank at least three** on the genus-four Jacobian over $\mathbb Q(\sqrt5)$. Two independent classes are known. If the strict class quotient has dimension $q=0$, a single Cassels–Tate sign decides whether the full 2-Selmer bound gives rank two. **A point on any of three explicit conics over the degree-54 bitangent field computes that sign.** All three have global points. On every one, the coordinate ratio $u/v$ must generate the whole bitangent field. Constructing a point and evaluating the sign remain open. A negative sign excludes the branch. A positive sign leaves the rank unresolved. [Rank obstruction](CuspLog19.md) · [Three conics and the sign evaluator](NormConic19.md) · [Marked-prime splitting test](ScalarTransfer19.md)
+- For $p=19$, a primitive solution in this family would force **Mordell–Weil rank at least three**. Two independent classes are known. When the strict class quotient has dimension $q=0$, a negative Cassels–Tate sign proves rank two and excludes the branch. The sign can be computed from an element with a specified norm in a degree-72 field. The field norm exists unconditionally. Its target has absolute norm $-171$, and an integral solution would generate one of twelve explicit ideals. An element and the sign remain to be found. [Rank obstruction](CuspLog19.md) · [Quartic equation and twelve ideals](QuarticNorm19.md) · [Conic sign formula](NormConic19.md)
 - Lean proves the conjecture for $A,B,C\leq 6$ with unbounded exponents. It also proves that if an odd prime $q$ divides both left exponents and $A,B$ are coprime, then $C$ has two distinct prime factors, one congruent to $1\bmod 2q$. [General theorems](Beal.lean)
 - For $A^3+B^5=C^{11}$ with $3\mid BC$ and $5\mid AC$, the Frey representations attached to a primitive solution would both have a stable line, and $1{,}740{,}853{,}256{,}652{,}510$ would divide $C$. The signed trace at 2 already excludes form **e** when $10\mid A$ and $3\mid B$. These deductions use the Pacetti–Villagra Torcomian level-lowering theorem, the LMFDB Hecke catalogue and exact point counts. [Local exclusions](Signature3511.md) · [Coefficient prime 11](IsogenyCover.md#why-11-divides-c) · [Lean point counts](SplitPrimeSieve.lean)
 - On the explicit genus-two curve over $\mathbb Q(\sqrt5)$ the Jacobian has rank 2 and torsion of order 2. The denominator conditions at 19, 31 and 59 force a point into two pairs of residue disks. Each pair contains exactly its known cusp, and both cusps map to $s=\infty$. This excludes every finite Beal parameter on this curve, without a height bound. [Proof](CuspExclusion.md) · [Model and map](HyperellipticModel.md) · [2-descent](JacobianDescent.md)
@@ -19,25 +19,18 @@ For exponent 19 the strict ideal quotient has **$q=0$ under GRH for its nontrivi
 ```mermaid
 flowchart TD
     accTitle: Paths to resolving Beal’s conjecture
-    accDescr: One primitive solution would disprove the conjecture. A proof must cover all reduced exponent triples. The current descent treats one family and has two outstanding steps at exponent 19.
-    B["Beal’s conjecture"] -->|Disprove| X["Find one primitive solution"]
-    X --> S["Bounded search completed<br/>Bases 1–256, exponents 3–1024<br/>None found"]
-    B -->|Prove| T["Exclude every exponent triple<br/>drawn from 4 and the odd primes"]
-    T --> F["Project focus<br/>A³ + B⁵ = Cᵖ<br/>3 divides BC and 5 divides AC"]
-    T -.-> G["Beyond this descent<br/>Other triples and divisibility cases"]
-    F --> J["p = 11<br/>This branch is excluded"]
-    F --> U["Prime p ≥ 13<br/>330 divides C<br/>Both left bases must be odd"]
-    U -.-> O["Other primes p ≥ 13<br/>Even-C cases remain in this approach"]
-    U --> H["p = 19<br/>A solution would force rank ≥ 3"]
-    H --> Q["Establish q = 0<br/>Known under GRH for the relevant characters"]
-    H --> C["Find a point on any of three conics<br/>The slope must generate the degree-54 field"]
-    Q --> P{"Pairing sign"}
-    C --> P
-    P -->|−1| L["Rank 2 would exclude this branch"]
-    P -->|+1| V["Rank remains unresolved"]
+    accDescr: A primitive counterexample would disprove Beal. The proof route covers one exponent family. At exponent 19 it needs a strict class condition and a pairing sign.
+    B["Beal’s conjecture"] -->|Disprove| X["Find a primitive equality<br/>None in the bounded search"]
+    B -->|Prove| R["Cover every exponent triple<br/>from 4 and the odd primes"]
+    R -.-> O["Other triples and divisibility cases<br/>beyond this descent"]
+    R --> F["A³ + B⁵ = Cᵖ<br/>3 ∣ BC and 5 ∣ AC"]
+    F --> K["p = 11 excluded<br/>Prime p ≥ 13 forces 330 ∣ C"]
+    K --> H["p = 19<br/>A solution would force rank ≥ 3"]
+    H --> P["Prove q = 0<br/>Compute the sign using a degree-72 norm"]
+    P --> V["−1 excludes this branch<br/>+1 leaves its rank unresolved"]
 ```
 
-The exponent reduction applies to arbitrary positive bases. The two rank outcomes in the diagram require both an exponent-19 conic point and the strict class-group condition. [Exponent reduction](Beal.lean) · [Bounded search](search.log) · [Strict class-group condition](StrictZeros19.md) · [Conic criterion](NormConic19.md)
+The bounded search covers bases 1–256 and exponents 3–1024. For exponent 19, the search begins with twelve ideals of norm 171. If the bitangent field has odd class number, a second route uses a prime of norm nine in degree 108 and three unit tests. Both approaches still require an explicit witness. The strict class condition holds under the GRH stated above. [Exponent reduction](Beal.lean) · [Bounded search](search.log) · [Strict class condition](StrictZeros19.md) · [Quartic norm](QuarticNorm19.md) · [Alternative norm-nine criterion](VariableNorm19.md)
 
 ## Reproduce
 

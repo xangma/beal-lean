@@ -51,6 +51,22 @@ theorem switched_square {R : Type*} [CommRing R] {a t h : R}
     (a + t) * (2 * (a + h)) = (a + t + h) ^ 2 := by
   linear_combination hn
 
+/-- The four signed sums of three square roots split into two complementary pairs. -/
+theorem quartic_pair_factors {R : Type*} [CommRing R] (x a b c : R) :
+    ((x - a) ^ 2 - (b + c) ^ 2) * ((x + a) ^ 2 - (b - c) ^ 2) =
+      x ^ 4 - 2 * (a ^ 2 + b ^ 2 + c ^ 2) * x ^ 2 - 8 * (a * b * c) * x +
+      (a ^ 2 + b ^ 2 + c ^ 2) ^ 2 -
+      4 * (a ^ 2 * b ^ 2 + b ^ 2 * c ^ 2 + c ^ 2 * a ^ 2) := by
+  ring
+
+/-- A norm from the quartic resolvent gives integral-basis coordinates on the unit conic. -/
+theorem quartic_norm_point {R : Type*} [CommRing R] {u v t φ ν κ ε : R}
+    (hn : u ^ 2 - ε * v ^ 2 = κ * t ^ 2) (hκ : κ = (1 + 4 * ν) * φ ^ 2) :
+    (u - φ * t) ^ 2 + (u - φ * t) * (2 * φ * t) - ν * (2 * φ * t) ^ 2 =
+      ε * v ^ 2 := by
+  rw [hκ] at hn
+  linear_combination hn
+
 /-- At a split good prime an even norm makes the content parity valid at either factor. -/
 theorem split_content_parity (a b : ℤ) (hn : (a + b) % 2 = 0) :
     a % 2 = min a b % 2 ∧ b % 2 = min a b % 2 := by
