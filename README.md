@@ -14,6 +14,31 @@ Beal’s conjecture says that if positive integers satisfy $A^x+B^y=C^z$ with $x
 
 For exponent 19 the strict ideal quotient has **$q=0$ under GRH for its nontrivial quadratic Hecke characters**. Unconditionally, in the degree-54 field all 587 primes outside $2,3,5,19$ of norm at most 4,314 and all 27 primes above $2,3,5,19$ are individually principal. Their principal divisors span the full integer lattice. A nontrivial strict character would force a zero with $5/8<\operatorname{Re}s<1$ and $|\operatorname{Im}s|<110$. The two classes in the quotient of the middle Selmer group by its strict characters are distinguished by Frobenius values at 23 and 71. [Principal ideals and the unit norm equation](NormUnits19.md) · [Class quotient](StrictClasses19.md) · [Finite zero test](StrictZeros19.md) · [Reciprocity and duality](MiddleReciprocity19.md)
 
+## Pathways to resolving the conjecture
+
+```mermaid
+flowchart TD
+    accTitle: Paths to resolving Beal’s conjecture
+    accDescr: One primitive solution would disprove the conjecture. A proof must cover all reduced exponent triples. The current descent treats one family and has two outstanding steps at exponent 19.
+    B["Beal’s conjecture"] -->|Disprove| X["Find one primitive solution"]
+    X --> S["Bounded search completed<br/>Bases 1–256, exponents 3–1024<br/>None found"]
+    B -->|Prove| T["Exclude every exponent triple<br/>drawn from 4 and the odd primes"]
+    T --> F["Project focus<br/>A³ + B⁵ = Cᵖ<br/>3 divides BC and 5 divides AC"]
+    T -.-> G["Beyond this descent<br/>Other triples and divisibility cases"]
+    F --> J["p = 11<br/>This branch is excluded"]
+    F --> U["Prime p ≥ 13<br/>330 divides C<br/>Both left bases must be odd"]
+    U -.-> O["Other primes p ≥ 13<br/>Even-C cases remain in this approach"]
+    U --> H["p = 19<br/>A solution would force rank ≥ 3"]
+    H --> Q["Establish q = 0<br/>Known under GRH for the relevant characters"]
+    H --> C["Find a point on any of three conics<br/>The slope must generate the degree-54 field"]
+    Q --> P{"Pairing sign"}
+    C --> P
+    P -->|−1| L["Rank 2 would exclude this branch"]
+    P -->|+1| V["Rank remains unresolved"]
+```
+
+The exponent reduction applies to arbitrary positive bases. The two rank outcomes in the diagram require both an exponent-19 conic point and the strict class-group condition. [Exponent reduction](Beal.lean) · [Bounded search](search.log) · [Strict class-group condition](StrictZeros19.md) · [Conic criterion](NormConic19.md)
+
 ## Reproduce
 
 The repository pins Lean 4.36.0 and mathlib revision `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`. With Elan installed, run from the repository root.
