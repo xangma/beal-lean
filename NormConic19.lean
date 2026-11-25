@@ -10,7 +10,7 @@ public section
 
 namespace NormConic19
 
-/-- The quadratic norm in the integral coordinates used by the two conics. -/
+/-- The quadratic norm in the integral coordinates used by the two conics over the scalar extension. -/
 theorem theta_norm {F : Type*} [CommRing F] {θ ν : F} (hθ : θ ^ 2 - θ = ν)
     (u v : F) : (u + v * θ) * (u + v * (1 - θ)) = u ^ 2 + u * v - ν * v ^ 2 := by
   linear_combination -v ^ 2 * hθ
@@ -38,6 +38,18 @@ theorem fixed_representative {L : Type*} [Field L] (σ : L ≃+* L)
     refine ⟨t, x / (x + h), ht, ht0, ?_⟩
     rw [div_pow, ← prod]
     field_simp [hx, ht0]
+
+/-- Changing the quadratic extension exchanges the two coefficients of a norm equation. -/
+theorem switched_norm {R : Type*} [CommRing R] {a b j κ ε : R}
+    (hn : a ^ 2 - κ * b ^ 2 = ε * j ^ 2) :
+    (2 * a) ^ 2 - ε * (2 * j) ^ 2 = κ * (2 * b) ^ 2 := by
+  linear_combination 4 * hn
+
+/-- In the compositum the original and switched elements represent the same squareclass. -/
+theorem switched_square {R : Type*} [CommRing R] {a t h : R}
+    (hn : a ^ 2 - t ^ 2 = h ^ 2) :
+    (a + t) * (2 * (a + h)) = (a + t + h) ^ 2 := by
+  linear_combination hn
 
 /-- At a split good prime an even norm makes the content parity valid at either factor. -/
 theorem split_content_parity (a b : ℤ) (hn : (a + b) % 2 = 0) :

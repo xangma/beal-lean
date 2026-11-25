@@ -106,8 +106,8 @@ rho_symbol(n,pr,a,b) = {
   (-1)^hammingweight(bitand(word,character));
 };
 rho_norm(u,v) = u^2 + u*v - (2-3*(1+rootfive)/2)*v^2;
-rho_relative_symbol(n,pr,x0,x1,c,y) = {
-  my(nr=rho_norm(c,y),nx=rho_norm(x0,x1));
+\\ Steinberg and corestriction only use the two norms in a common quadratic algebra.
+rho_symbol_with_norms(n,pr,x0,x1,c,y,nx,nr) = {
   if(!nx || !nr,error("Both Hilbert arguments must be nonzero"));
   if(!x1,return(rho_symbol(n,pr,x0,nr)));
   if(!y,return(rho_symbol(n,pr,nx,c)));
@@ -115,6 +115,7 @@ rho_relative_symbol(n,pr,x0,x1,c,y) = {
   if(!d,return(rho_symbol(n,pr,nx,-y*x1)));
   rho_symbol(n,pr,nx,d*x1)*rho_symbol(n,pr,-y*d,nr);
 };
+rho_relative_symbol(n,pr,x0,x1,c,y) = rho_symbol_with_norms(n,pr,x0,x1,c,y,rho_norm(x0,x1),rho_norm(c,y));
 rho_hilbert(n,pr,x0,x1) = rho_relative_symbol(n,pr,x0,x1,adjointc,adjointy);
 """
 

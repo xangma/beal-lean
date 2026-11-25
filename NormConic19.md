@@ -1,14 +1,16 @@
-# Two conics for the last exponent-19 pairing
+# Three norm conics for the last exponent-19 pairing
 
-Assume the strict class quotient has dimension $q=0$. An arbitrary global point on **either** of the following conics determines the remaining Cassels–Tate sign for the branch $A^3+B^5=C^{19}$, $3\mid BC,\ 5\mid AC$.
+Assume the strict class quotient has dimension $q=0$. An arbitrary global point on any of three norm conics determines the remaining Cassels–Tate sign for the branch $A^3+B^5=C^{19}$, $3\mid BC,\ 5\mid AC$. Over the degree-54 bitangent field $E$, the first two have equations
 $$
  u^2+uv-(2-3\phi)v^2=d\,w^2,\qquad d\in\{\alpha,\beta\},\qquad [u:v:w]\in\mathbf P^2(E).
 $$
-Here $E$ is the degree-54 bitangent field, $\phi=(1+\sqrt5)/2$, and $\beta$ is the connecting class. Both conics have a point over $E$ unconditionally. Each point has $w\ne0$ because $L=E(\theta)$ is a field, where $\theta^2-\theta=2-3\phi$. A negative sign gives rank two on the genus-four Jacobian and excludes a primitive solution in this branch. A positive sign gives full 2-Selmer dimension five and leaves the rank unresolved. The sign has yet to be evaluated on a global point. [Rank obstruction](CuspLog19.md) · [Selmer dimensions](SelmerLift19.md) · [Finite zero condition for $q=0$](StrictZeros19.md)
+The third conic is $u^2-\epsilon v^2=\alpha w^2$, where $\epsilon$ is the stored ordinary unit representing $\beta$. Its sign formula uses the quadratic field $E(\sqrt\epsilon)$. [Third-conic formula and proof](ThirdConic19.md)
+
+Here $\phi=(1+\sqrt5)/2$ and $\beta$ is the connecting class. All three conics have a point over $E$ unconditionally. Each point has $w\ne0$ because its norm algebra is a field. For the first two the field is $L=E(\theta)$, where $\theta^2-\theta=2-3\phi$. A negative sign gives rank two on the genus-four Jacobian and excludes a primitive solution in this branch. A positive sign gives full 2-Selmer dimension five and leaves the rank unresolved. The sign has yet to be evaluated on a global point. [Rank obstruction](CuspLog19.md) · [Selmer dimensions](SelmerLift19.md) · [Finite zero condition for $q=0$](StrictZeros19.md)
 
 ## The coefficient $\alpha$
 
-Fix $S=\{2,3,5,19,\infty\}$ and $\kappa=-3(1+5\phi)$, so $L=E(\sqrt\kappa)$. The 54 integral coordinates of $\alpha$ range from $-15$ to $9$. Its only odd valuations occur at two primes above 3 and four above 19. The two quaternion algebras $(\kappa,\alpha)$ and $(\beta,\alpha)$ split everywhere. At good odd primes this follows from even valuations and the unramified extensions. At $3,5,19$ the verifier checks the first symbol and the local squareness of $\beta$. At real places $\beta$ is positive and $\alpha$ is positive wherever $\kappa<0$. At the six dyadic factors a stored $r\in L$ has norm $\alpha$ modulo local squares, and the verifier computes the symbol with $\beta$. The previous certificate gives $(\kappa,\beta)=1$ everywhere as well. The cyclic Hasse norm theorem proves solubility for both conics. [Coordinates of $\alpha,r$ and the geometric reference $X$](NormConic19.json) · [Connecting class and the scalar field](ScalarTransfer19.md) · [Milne, Class Field Theory, VIII.3](https://www.jmilne.org/math/CourseNotes/CFT.pdf)
+Fix $S=\{2,3,5,19,\infty\}$ and $\kappa=-3(1+5\phi)$, so $L=E(\sqrt\kappa)$. The 54 integral coordinates of $\alpha$ range from $-15$ to $9$. Its only odd valuations occur at two primes above 3 and four above 19. The two quaternion algebras $(\kappa,\alpha)$ and $(\beta,\alpha)$ split everywhere. At good odd primes this follows from even valuations and the unramified extensions. At $3,5,19$ the verifier checks the first symbol and the local squareness of $\beta$. At real places $\beta$ is positive and $\alpha$ is positive wherever $\kappa<0$. At the six dyadic factors a stored $r\in L$ has norm $\alpha$ modulo local squares, and the verifier computes the symbol with $\beta$. The previous certificate gives $(\kappa,\beta)=1$ everywhere as well. The cyclic Hasse norm theorem applied to these three pairs proves solubility of all three conics. [Coordinates of $\alpha,r$ and the geometric reference $X$](NormConic19.json) · [Connecting class and the scalar field](ScalarTransfer19.md) · [Milne, Class Field Theory, VIII.3](https://www.jmilne.org/math/CourseNotes/CFT.pdf)
 
 Let $j$ be the map from the six-dimensional middle module $W$ to bitangent coordinates, and $j^*$ its adjoint. The coefficient satisfies $j^*\alpha_2=\eta_2$ for the normalized middle Selmer class. To verify this, take the product of $\alpha$ with the previous adjoint preimage $a_{49}a_{504}a_{547}$. The operator $jj^*$ multiplies its 16 nonorthogonal neighbors at each bitangent. Certified interpolation computes the result as an exact field element. It is square at all six dyadic primes, where $j$ is injective. Globally $j^*\alpha$ is unramified away from $S$. Its difference from $\eta$ has zero dyadic localization. The rank-27 odd localization test forces zero visible odd profile. The only hidden local line is Kummer at $19^+$, hence the difference belongs to the strict kernel $Q^\vee$. [Previous adjoint preimage](ScalarTransfer19.md#the-normalized-dyadic-functional) · [Localization and the strict kernel](MiddleReciprocity19.md)
 
@@ -42,6 +44,24 @@ To justify the correction factors, $z/x$ has square norm, so $z=x\,t$ modulo squ
 
 The $\beta$-conic also has an explicit totally positive ordinary unit $\epsilon=\beta t^2$ as its right-hand side after rescaling $w$. A point found with $d=\epsilon$ can therefore be passed directly to the evaluator with norm label `beta`. [Unit coordinates and a certified trace search](NormUnits19.md)
 
+## Fields of definition of the three points
+
+For each of the three specified equations, every point has $v\ne0$ and its slope $u/v$ generates $E$ over $\mathbf Q$. The corresponding norm element $u+v\theta$ or $u+v\sqrt\epsilon$ generates its degree-108 field. These restrictions hold independently of $q$.
+
+Let $K=\mathbf Q(\sqrt5)$, $F\subset E$ be the degree-18 field, $L=E(\sqrt\kappa)$, $F'=F(\sqrt\kappa)$, and $M=E(\sqrt\epsilon)$. The verifier enumerates the subfields of the three absolute equations, including the ground field and the entire field. Each listed degree occurs once. [Compact cubic tower](CubicTower19.md) · [Quadratic field equations](NormFields19.json) · [PARI subfield enumeration](https://pari.math.u-bordeaux.fr/dochtml/html/General_number_fields.html#nfsubfields)
+
+| Field | Degrees of its subfields over $\mathbf Q$ |
+|---|---|
+| $E$ | 1, 2, 18, 54 |
+| $L$ | 1, 2, 4, 18, 36, 54, 108 |
+| $M$ | 1, 2, 18, 54, 108 |
+
+In $E$ the proper subfields lie in $F$. In $L$ they lie in $E$ or in $F'$, since $K(\sqrt\kappa)$ has degree four and $F'$ has degree 36. All proper subfields of $M$ lie in $E$.
+
+Both target classes $[\alpha]$ and $[\beta]$ lie outside the image of $F^\times$ in $E^\times/E^{\times2}$. Every prime of $F$ over 3 splits into three primes of $E$. The local degrees over $\mathbf Q_3$ are 2 or 8 in each field. Any ratio of these degrees greater than one is at least four, exceeding the relative degree three. Thus a class from $F$ has its odd valuations in triples above 3, whereas $\alpha$ has exactly two. If $[\beta]=[b]$ with $b\in F^\times$, then $F(\sqrt b)\subset M$ would have degree 36, since $\beta$ is nonsquare in $E$. The subfield list excludes that degree.
+
+For the first two conics, $v=0$ would make the target a square. If $u/v\in F$, then $N_{L/E}(u+v\theta)/v^2=(u/v)^2+u/v-(2-3\phi)$ lies in $F$. More generally every element of $E^\times F'^\times$ has norm in $E^{\times2}F^\times$. This excludes all products of elements from proper subfields as witnesses for either target. On the third conic two incompatible residues above the same prime of $F$ force $u/v\notin F$. Its norm element lies outside $E$ and hence generates $M$. [Obstruction at 19 and explicit slope restrictions](ThirdConic19.md#the-slope-at-19)
+
 ## Verification
 
 Run the arithmetic certificate and the Lean target from the repository root.
@@ -51,4 +71,4 @@ uv run --python 3.12 verify_norm_conic19.py --gp gp
 lake build NormConic19
 ~~~
 
-To evaluate a proposed point, add the option `--point point.json` to the arithmetic command. Supply a JSON object with keys `norm`, `u` and `v`. The norm label is `alpha` or `beta`. Each coordinate is a vector of 54 rational numbers in the ordered integral basis of `StrictClassSpan19.json`, using strings for fractions. The verifier checks that $N(u+v\theta)/d$ is a nonzero square in $E$ before returning a sign. Its built-in scalar-twist checks have known product $+1$ and do not supply points on the two target conics. [Arithmetic verifier](verify_norm_conic19.py)
+To evaluate a proposed point, add the option `--point point.json` to the arithmetic command. Supply a JSON object with keys `norm`, `u` and `v`. For the original two conics the norm label is `alpha` or `beta`. For the conic $u^2-\epsilon v^2=\alpha w^2$, use `alpha_from_sqrt_epsilon`. Each coordinate is a vector of 54 rational numbers in the ordered integral basis of `StrictClassSpan19.json`, using strings for fractions. The verifier checks that the norm of the input divided by the chosen target is a nonzero square in $E$ before returning a sign. The scalar-twist calibrations have known product $+1$. Add `--subfields` to reproduce the field enumeration and verify the slope restrictions. [Arithmetic verifier](verify_norm_conic19.py)

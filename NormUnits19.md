@@ -1,6 +1,6 @@
 # An ordinary unit for the first scalar norm
 
-Let $L=E(\sqrt\kappa)$. There is an explicit totally positive ordinary unit $\epsilon=\beta t^2$ in the degree-54 bitangent field $E$. Its 54 integral coordinates range from −476 to 428. The denominator of $t$ in the same basis is 3,099,530,407,018,642. The verifier checks the field identity and $N_{E/\mathbb Q}\epsilon=1$ exactly. A preimage under the relative norm computes the branch pairing under $q=0$. [Two conics for the pairing](NormConic19.md) · [Coordinates and multiplier](NormUnit19.json) · [Scalar field and norm equations](ScalarTransfer19.md)
+Let $L=E(\sqrt\kappa)$. There is an explicit totally positive ordinary unit $\epsilon=\beta t^2$ in the degree-54 bitangent field $E$. Its 54 integral coordinates range from −476 to 428. The denominator of $t$ in the same basis is 3,099,530,407,018,642. The verifier checks the field identity and $N_{E/\mathbb Q}\epsilon=1$ exactly. A preimage under the relative norm computes the branch pairing under $q=0$. [Norm conics for the pairing](NormConic19.md) · [Coordinates and multiplier](NormUnit19.json) · [Scalar field and norm equations](ScalarTransfer19.md)
 
 ## Principal ideals
 

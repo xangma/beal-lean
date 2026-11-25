@@ -32,7 +32,41 @@ conic_odd_real_sign(n,u,v) = {
   for(i=1,#a,if(a[i]<0 && t[i]<0,out=-out));out;
 };
 
+conic_switched_factors(n,u,v) = {
+  my(k=-3*(1+5*(1+rootfive)/2),eps=conicepsilon,nv=u^2-eps*v^2);
+  if(!nv,error("The switched argument must be nonzero"));
+  my(a=2*referencec+referencey,b=2*switchroot,nx=a^2-eps*b^2,two=1,odd=1);
+  foreach(idealprimedec(n,2),pr,two*=rho_symbol_with_norms(n,pr,a,b,u,v,nx,nv));
+  foreach([3,5,19],p,foreach(idealprimedec(n,p),pr,
+    \\ Either u+v*sqrt(eps) or its conjugate has minimal valuation.
+    my(s=if(v,conic_odd_scalar(n,pr,u,eps*v^2/4),u));
+    odd*=nfhilbert(n,k,s,pr);
+  ));
+  my(ks=nfeltsign(n,k),ns=nfeltsign(n,nv),us=nfeltsign(n,u));
+  for(i=1,#ks,if(ks[i]<0,
+    if(ns[i]<=0,error("Switched norm fails the real scalar test"));
+    if(us[i]<0,odd=-odd);
+  ));
+  [two,odd,conic_content(n,u,v,k)];
+};
+
+conic_switched_check(n) = {
+  my(eps=conicepsilon,h=switchroot,d=rho_norm(referencec,referencey)/eps);
+  my(k=-3*(1+5*(1+rootfive)/2),a=2*referencec+referencey,b=2*h);
+  if(denominator(nfalgtobasis(n,eps))!=1 || nfeltnorm(n,eps)!=1 || vecmin(nfeltsign(n,eps))!=1 ||
+     !nfeltispower(n,nfeltdiv(n,eps,smallbeta),2),error("Incorrect unit representative of beta"));
+  if(denominator(nfalgtobasis(n,h))!=1 || denominator(nfalgtobasis(n,(h^2-d)/16))!=1,
+     error("Incorrect dyadic square-root congruence"));
+  foreach(idealprimedec(n,2),pr,
+    if(nfeltval(n,h,pr)!=0 || nfeltval(n,a,pr)!=0 || nfeltval(n,referencey,pr)!=0 ||
+       !nfislocalpower(n,pr,(a^2-eps*b^2)*k,2),
+       error("Incorrect switched dyadic reference"));
+  );
+  print("Verified the switched reference at all six dyadic primes.");
+};
+
 conic_factors(n,mode,u,v) = {
+  if(mode==3,return(conic_switched_factors(n,u,v)));
   my(two=1);
   if(mode==1,
     foreach(idealprimedec(n,2),pr,two*=rho_relative_symbol(n,pr,u,v,conicc,conicy));
@@ -43,11 +77,54 @@ conic_factors(n,mode,u,v) = {
 };
 
 conic_point_sign(n,mode,u,v) = {
-  if(mode!=1 && mode!=2,error("Unknown conic"));
-  my(target=if(mode==1,smallbeta,dualalpha),nx=rho_norm(u,v),r);
+  if(mode<1 || mode>3,error("Unknown conic"));
+  my(target=if(mode==1,smallbeta,dualalpha),nx=if(mode==3,u^2-conicepsilon*v^2,rho_norm(u,v)),r);
   if(!nx || !nfeltispower(n,nfeltdiv(n,nx,target),2,&r),error("Point fails its global norm equation"));
   my(factors=conic_factors(n,mode,u,v));print("Point factors ",factors);
   print("CASSELS-TATE SIGN ",vecprod(factors));
+};
+
+conic_slope_residues(n,f) = {
+  my(q=select(pr->pr.e==6 && pr.f==1,idealprimedec(f,19)));
+  if(#q!=1,error("Expected one subfield prime with e=6 and f=1"));
+  \\ The two-generator representation q=(19,a) identifies its extensions to E.
+  my(a=subst(lift(nfbasistoalg(f,q[1][2])),x,conicfy),over_q=List(),all19=List());
+  foreach(idealprimedec(n,19),pr,if(pr.f==1,
+    my(res=lift(-polcoeff(minpoly(nfmodpr(n,conicepsilon,pr),'t),0)),v=nfeltval(n,dualalpha,pr));
+    listput(all19,[pr.e,res,nfeltval(n,conicepsilon-res,pr),v]);
+    if(nfeltval(n,a,pr)>0,
+      if(pr.e!=6,error("Wrong ramification above the subfield prime"));
+      listput(over_q,[lift(-polcoeff(minpoly(nfmodpr(n,Mod(x,n.pol),pr),'t),0)),v,res]);
+    );
+  ));
+  if(vecsort(Vec(over_q))!=[[6,0,7],[8,1,5],[8,1,6]],error("Incorrect residues above the same prime"));
+  my(needed=[[6,5,1,1],[6,6,1,0],[6,6,2,1],[2,11,1,1]]);
+  if(#setminus(Set(needed),Set(Vec(all19))),error("Incorrect order of vanishing at 19"));
+  print("Verified the residues at 19 and the fourth-order condition at epsilon = 6.");
+};
+
+conic_subfields(n) = {
+  my(k=-3*(1+5*(1+rootfive)/2));
+  if(minpoly(conicfy)!=conicfpol || poldegree(conicfpol)!=18,error("Incorrect cubic base field"));
+  my(localtypes=(nf)->vecsort(apply(pr->[pr.e,pr.f],idealprimedec(nf,3))));
+  my(f=nfinit(conicfpol));
+  if(localtypes(f)!=[[1,2],[2,4],[2,4]] ||
+     localtypes(n)!=concat(vector(3,i,[1,2]),vector(6,i,[2,4])),error("Incorrect splitting above 3"));
+  conic_slope_residues(n,f);
+  if(!nfeltispower(n,smallkappa/k,2),error("Incorrect scalar squareclass"));
+  my(models=[[n.pol,[1,2,18,54]]]);
+  foreach([[smallkappa,smallkappapoly,[1,2,4,18,36,54,108]],
+           [smallbeta,smallbetapoly,[1,2,18,54,108]]],item,
+    my(p=Polrev(item[2]));
+    if(minpoly(item[1])!=p || poldegree(p)!=54,error("Incorrect quadratic extension equation"));
+    my(g=subst(p,x,x^2));if(!polisirreducible(g),error("Expected degree 108"));
+    models=concat(models,[[g,item[3]]]);
+  );
+  foreach(models,m,
+    my(degrees=vecsort(apply(poldegree,nfsubfields(m[1],0,1))));
+    if(degrees!=m[2],error("Incorrect or repeated subfield degree: ",degrees));
+    print("Verified subfield degrees ",degrees);
+  );
 };
 
 conic_check(n) = {
@@ -70,6 +147,7 @@ conic_check(n) = {
   );
   if(pos!=1 || neg!=1,error("Wrong conic reference sign"));
   reference_conductors(n);
+  conic_switched_check(n);
   print("Verified the six exceptional valuations, both global norm symbols and the adjoint.");
   print("Verified the compact reference squareclasses ",rows," and both calibrations +1.");
   my(xi=Mod(x,n.pol),nu=2-3*(1+rootfive)/2);
@@ -79,6 +157,13 @@ conic_check(n) = {
     if(vecprod(test)!=1 || (offset==8 && test[3]!=-1),error("Wrong factors for a scalar twist"));
     print("Calibration ",mode," at xi+",offset," ",test);
   ));
+  \\ In the switched algebra t*(1+sqrt(epsilon))^2 has the base squareclass t.
+  foreach([3,8],offset,
+    my(t=xi+offset,test=conic_switched_factors(n,t*(1+conicepsilon),2*t));
+    if(test!=if(offset==3,[1,-1,-1],[-1,-1,1]),error("Wrong switched scalar-twist factors"));
+    print("Calibration 3 at xi+",offset," ",test);
+  );
+  if(checksubfields,conic_subfields(n));
   if(pointmode,conic_point_sign(n,pointmode,pointu,pointv));
   print("VERIFIED NORM CONIC REDUCTION");
 };
