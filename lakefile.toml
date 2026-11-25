@@ -1,5 +1,5 @@
 name = "beal"
-defaultTargets = ["Beal", "Signature3511", "SplitPrimeSieve", "IsogenyCover", "LatticeSwitch", "MiddleIncidence19"]
+defaultTargets = ["Beal", "Signature3511", "SplitPrimeSieve", "IsogenyCover", "LatticeSwitch", "MiddleIncidence19", "ScalarTransfer19"]
 
 [[require]]
 name = "mathlib"
@@ -23,3 +23,6 @@ name = "LatticeSwitch"
 
 [[lean_lib]]
 name = "MiddleIncidence19"
+
+[[lean_lib]]
+name = "ScalarTransfer19"

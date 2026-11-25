@@ -11,7 +11,7 @@ Write $\beta$ for the boundary class. There is a unique coset $\eta\bmod Q^\vee$
 | $\beta$ | $+$ | $+$ | $+$ | $-$ |
 | $\eta$ | $-$ | $+$ | $-$ | $+$ |
 
-In particular, $M/Q^\vee$ maps isomorphically to $\mathbf F_2^2$ by the first and last columns. The two directions also differ at 3. The boundary is locally zero there, while $\eta$ gives the nonsquare unit in four of the six relative degree-four factors. Their images at 2 are independent as well. In particular the global middle characters are split at all primes over 19 and their finite conductors divide $4\mathcal O_E$. [Dyadic conductor bound](MiddleValuations19.md#a-finite-modulus-for-the-remaining-characters)
+In particular, $M/Q^\vee$ maps isomorphically to $\mathbf F_2^2$ by the first and last columns. At 2, with the rotation specified by $\sqrt{-19}=\sqrt5\,v$ and $v=1\bmod4$, the normalized class is the rotated boundary times $-1$ at the two octics with $\xi=0,\phi$ in the residue field. The two directions also differ at 3. The boundary is locally zero there, while $\eta$ gives the nonsquare unit in four of the six relative degree-four factors. Their images at 2 are independent as well. In particular the global middle characters are split at all primes over 19 and their finite conductors divide $4\mathcal O_E$. [Dyadic conductor bound](MiddleValuations19.md#a-finite-modulus-for-the-remaining-characters)
 
 ## Principal divisors and the 93 local signs
 
@@ -76,4 +76,4 @@ An odd-place Kummer correction pairs trivially with the local middle Selmer clas
 
 Concretely, choose $e\in J[2]/\langle T\rangle$ above $1\in\mathbf F_2$. The boundary $b_\sigma=\sigma e-e$ represents $\beta$. Writing $x_\sigma=c_\sigma+\kappa(\sigma)e$ gives the equation
 $$c_{\sigma\tau}=c_\sigma+\sigma c_\tau+\kappa(\tau)b_\sigma,\qquad c_\sigma\in W.$$
-The remaining computation is to construct a solution on $G_{K,S}$ satisfying the odd-place conditions and evaluate the displayed dyadic pairing. The sign remains open. [Cassels–Tate cochain formula, Morgan–Smith, Definition 3.2](https://arxiv.org/pdf/2103.08530)
+The scalar transfer now identifies this equation with three squareclass norm tests, with explicit odd-place restrictions. Its dyadic reference sign is $-1$. The global factor remains open. [Scalar transfer and reference evaluation](ScalarTransfer19.md) [Cassels–Tate cochain formula, Morgan–Smith, Definition 3.2](https://arxiv.org/pdf/2103.08530)

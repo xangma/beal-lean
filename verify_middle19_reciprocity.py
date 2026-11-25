@@ -166,16 +166,26 @@ def certify(lines, table, scratch, lean):
     if (eta & restrict_dyadic(local_primes[probes[-1]])).bit_count() % 2:
         eta ^= 64
 
+    # Compare the normalized class in intrinsic residue coordinates across PARI prime orderings.
+    [(octic_labels, root_mod_four)] = read("DYADIC LABELS ")
+    mask = eta & 255
+    check(sorted(octic_labels) == [0, 2, 3] and root_mod_four in (1, 3), "Wrong dyadic labels")
+    negatives = {label for j, label in enumerate(octic_labels, 1) if ((mask & 3) & j).bit_count() % 2}
+    check(mask & 60 == 0 and mask >> 6 == 2 + int(root_mod_four == 3) and negatives == {0, 2},
+          "The 23/71-normalized eta has a different intrinsic dyadic representative")
+
     arrays = {"principal": [support(r) for r in principal], "localWords": local, "substitution": substitution,
               "localPrimes": local_primes, "incidences": incidences, "generators": generators}
     proofs = [
         "checkPrincipal principal localWords substitution",
+        "(oddRows == relations.map (fun r => r >>> 66))",
         f"checkSubspaces incidences substitution localPrimes generators relations restricted at3 {rational3}",
         f"checkLocal localPrimes generators restricted at3 {plus_mask} {minus_mask} {minus_line} "
         f"{plus_witness} {basis3} {probes} {eta}",
     ]
     for name, rows, width, rank in [("relations", relations, 93, 81), ("restricted", restricted, 35, 30),
-                                    ("at3", restricted + rational3, 35, 32)]:
+                                    ("at3", restricted + rational3, 35, 32),
+                                    ("oddRows", [r >> 66 for r in relations], 27, 27)]:
         arrays[name] = rows
         echelon, forward, backward = (name + s for s in ("Basis", "Forward", "Backward"))
         arrays[echelon], arrays[forward], arrays[backward] = span_certificate(rows)
@@ -190,6 +200,7 @@ def certify(lines, table, scratch, lean):
     source.write_text("\n".join(lines) + "\n")
     subprocess.run([lean, "-j1", str(source)], check=True)
     print("Lean verified the 587 principal substitutions and the local dimensions 12, 5, 3.")
+    print("The 27 odd columns have full rank. The relaxed visible profiles inject at 2.")
     print("The visible 19+ projection at the last stage is zero. The 19− projection has dimension one.")
     print("Its ramified character evaluates to +1 on xi-8 at both primes. The surviving kernel has dimension two.")
     print("At the three quadratic primes above 23 and the linear prime above 71 the two profiles are 0001 and 1010.")

@@ -27,7 +27,7 @@ minus_integral_mod(n,x,modulus) = {
 minus_product_mod(n,x,y,modulus) = lift(Mod(nfeltmul(n,x,y),modulus));
 
 minus_unit_root(n,pr,modpr,D,precision) = {
-  my(modulus=19^precision, one=nfalgtobasis(n,1), localprec=pr.e*precision);
+  my(modulus=pr.p^precision, one=nfalgtobasis(n,1), localprec=pr.e*precision);
   if(nfeltval(n,D,pr)!=0,error("The normalized pencil discriminant must be a unit"));
   my(res=nfmodpr(n,D,modpr));
   if(!issquare(res),error("The local tritangent pair failed to split"));
@@ -88,4 +88,5 @@ verify_middle_minus(n) = {
   );
 };
 
-iferr(verify_middle_minus(compactnf),failure,print(failure);quit(1));
+\\ Set beal19_helpers_only=1 to reuse the field arithmetic in another certificate.
+if(beal19_helpers_only!=1,iferr(verify_middle_minus(compactnf),failure,print(failure);quit(1)));

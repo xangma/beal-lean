@@ -58,7 +58,7 @@ dyadic_coordinates(n) = {
   my(one=nfalgtobasis(n,1),phi=nfalgtobasis(n,(1+rootfive)/2));
   my(c=lift(sqrt(-19/5+O(2^128))),precision=valuation(5*c^2+19,2)-1);
   my(b=nfalgtobasis(n,rootfive*gamma1),g=nfalgtobasis(n,gamma0)+c*b);
-  my(reps=[-1,phi,3+2*rootfive,beta,g],gens=vector(8),off=0,oct=0,rat=0,ctx=List());
+  my(reps=[-1,phi,3+2*rootfive,beta,g],gens=vector(8),off=0,oct=0,rat=0,ctx=List(),labels=List());
   foreach(idealprimedec(n,2),pr,
     my(e=pr.e,d=2+e*pr.f,modulus=idealpow(n,pr,2*e+1),bid=idealstar(n,modulus,2));
     if(pr.f!=2 || (e!=1 && e!=8) || #bid.cyc!=d-1 || sum(j=1,d-1,bid.cyc[j]%2),
@@ -67,6 +67,10 @@ dyadic_coordinates(n) = {
     my(unit,v=nfeltval(n,pr[2],pr,&unit));
     if(v!=1,error("Expected a uniformizer"));
     my(t=nfeltdiv(n,unit,pr[2]),masks);
+    if(e==8,
+      my(label=select(j->nfeltval(n,Mod(x,n.pol)-[0,1,(1+rootfive)/2,(3+rootfive)/2][j+1],pr)>0,[0..3]));
+      if(#label!=1,error("Ambiguous octic residue"));listput(labels,label[1]);
+    );
     if(e==1,rat++;masks=[0,0,0,64,128],oct++;masks=[oct,4*oct,16*oct,64,128]);
     for(j=1,5,if(masks[j],
       my(s=small_unit(n,pr,modulus,reps[j]),ch=norm_character(n,pr,bid,s,t,one,phi));
@@ -76,6 +80,7 @@ dyadic_coordinates(n) = {
   );
   if([rat,oct,off]!=[3,3,66],error("Unexpected dyadic decomposition"));
   print("GENERATORS ",gens);
+  print("DYADIC LABELS ",[Vec(labels),c%4]);
   Vec(ctx);
 };
 
@@ -106,4 +111,5 @@ local_rows(n) = {
   print("LOCAL ELEMENTS ",#certelements);
 };
 
-iferr(local_rows(compactnf),failure,print(failure);quit(1));
+\\ Set beal19_helpers_only=1 to reuse the field arithmetic in another certificate.
+if(beal19_helpers_only!=1,iferr(local_rows(compactnf),failure,print(failure);quit(1)));
