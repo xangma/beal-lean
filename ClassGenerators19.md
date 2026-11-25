@@ -1,6 +1,6 @@
 # A conditional generation certificate for the strict ideal quotient
 
-Assume the Riemann hypothesis for the Hecke $L$-functions of nontrivial characters of $Q$, viewed as ordinary ideal class characters of the degree-54 field $E$. The 416 prime ideals of norm at most 3,500 in the existing relation export generate $Q$. The incidence relations alone have rank 110 on these columns. The principal ideals raise the supported rank to 113. The 534-column factor base of norm at most 4,314 therefore also generates $Q$ under this hypothesis. [Principal ideal relations](StrictClasses19.md#principal-ideal-relations)
+Assume the Riemann hypothesis for the Hecke $L$-functions of nontrivial characters of $Q$, viewed as ordinary ideal class characters of the degree-54 field $E$. The 416 prime ideals of norm at most 3,500 in the incidence relation export generate $Q$. The unconditional principal-ideal certificate proves that each of these generators has zero class modulo 2, so $q=0$ under this hypothesis. [Principal-ideal certificate](StrictClasses19.md#the-full-rank-principal-ideal-certificate)
 
 To prove generation, suppose a nontrivial quadratic character $\chi$ of $Q$ splits at the selected primes. It splits above $2,3,5,19$ and at the real places by definition. Put $T=20000$ and $F(x)=\max(1-|x|/\log T,0)$. For $n=54,r_1=6,D=2^{72}3^{24}5^{27}19^{44}$, Weil’s explicit formula and the Riemann hypothesis for $L(s,\chi)$ give
 
@@ -18,4 +18,4 @@ This follows by evaluating the cocycle on $g^{|C|}$ and using the equivariant pa
 
 For each rational prime the verifier takes the smallest possible signed contribution consistent with the selected split primes. Outward rounding gives a global lower bound of $39994610377/1250000000=31.9956883016$, a contradiction. The local minimization allows independent choices at different places and makes no assumption that the full spread stabilizer is the actual Galois image.
 
-Run `uv run --python 3.12 verify_class_relations19.py --output /tmp/relations19.json` and then `uv run --python 3.12 verify_class_generators19.py /tmp/relations19.json`. The generator proof certifies the quotient under the stated hypothesis. An unconditional class-group calculation and the Selmer rank calculation remain open.
+Run `uv run --python 3.12 verify_class_relations19.py --output /tmp/relations19.json` and then `uv run --python 3.12 verify_class_generators19.py /tmp/relations19.json`. The reported rank 110 uses only the incidence rows in this export. The principal-ideal certificate verifies the vanishing of the generators separately.

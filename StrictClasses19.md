@@ -1,6 +1,6 @@
 # A class-group test for the exponent-19 rank calculation
 
-Let $M=\operatorname{Sel}^{\lambda}(B)$ and $m=\dim_{\mathbf F_2}M$. The sharp 2-Selmer argument requires $m=2$ and a nonzero pairing row. One can test a necessary condition first by computing the dimension $q$ of an explicit ideal class quotient. **If $q\ge3$, then $m\ge3$ and this sharp bound is impossible.** The value of $q$ remains open. The explicit formula gives $q\le11$ under GRH for the Dedekind zeta function of $E$ and the nontrivial quadratic characters of $Q$. [Rank criterion](SelmerLift19.md) · [Two global norm equations](MiddleIncidence19.md)
+**The strict ideal quotient has dimension $q=0$ under GRH for the Hecke $L$-functions of its nontrivial characters.** Unconditionally, 587 explicit principal ideals prove that every prime ideal of the bitangent field $E$ of norm at most 4,314 outside $2,3,5,19$ has zero image in the ordinary $S$-class group modulo 2. These include all 416 conditional generators of $Q$. An unconditional determination of $q$ remains open. [Full-rank certificate](#the-full-rank-principal-ideal-certificate) · [Generation theorem](ClassGenerators19.md) · [Finite zero-free condition](StrictZeros19.md)
 
 ## The quotient
 
@@ -10,13 +10,35 @@ $$Q= C_E\big/\big(2C_E+j_{F,E}C_F+N_{I/E}j_{R,I}C_R\big),\qquad q=\dim_{\mathbf 
 
 An unramified quadratic character of $E$ split at the real places and above $\Sigma$ is a character of $C_E$. For such characters corestriction to $F$ is dual to extension of ideals. Restriction to $I$ followed by corestriction to $R$ is dual to $N_{I/E}j_{R,I}$. Thus $Q^\vee$ is exactly the subgroup of $H^1(K,W)$ whose bitangent coordinates are everywhere unramified and split at all these places. This uses the global equality with the simultaneous kernel of both norms. [Global norm proof](MiddleIncidence19.md#the-global-cohomology-argument) · [Artin reciprocity and transfer, Milne, Chapter V §3](https://www.jmilne.org/math/CourseNotes/CFT.pdf)
 
-Let $M_0$ denote the elements of $M$ with zero $W$-localization above $\Sigma$. Away from $\Sigma$ the isogeny has good reduction in odd residue characteristic, so the Kummer subgroup consists of the unramified classes. Inertia acts trivially on $W$ and on the permutation module $P$. The injection $W\hookrightarrow P$ stays injective on homomorphisms from inertia, so unramified coordinates imply an unramified $W$-class there.
+Let $M=\operatorname{Sel}^{\lambda}(B)$, $m=\dim_{\mathbf F_2}M$, and $M_0$ its subgroup with zero $W$-localization above $\Sigma$. Away from $\Sigma$ the isogeny has good reduction in odd residue characteristic, so the Kummer subgroup consists of the unramified classes. Inertia acts trivially on $W$ and on the permutation module $P$. The injection $W\hookrightarrow P$ stays injective on homomorphisms from inertia, so unramified coordinates imply an unramified $W$-class there.
 
 At 2, 3 and the place $\sqrt5\equiv-9\pmod{19}$, the map on local cohomology into bitangent coordinates is injective. The local group at 5 and the real local groups vanish. At the other place above 19 the kernel is an unramified line. Consequently $M_0$ is the kernel of the localization of $Q^\vee$ to that one line. In particular
 
 $$\dim M_0=q-\epsilon,\quad \epsilon\in\{0,1\},\qquad \max(1,q)\le m\le q+12.$$
 
-For the lower bound, the known class $\beta\in M$ is detected at 2 and is independent of $M_0$. The upper bound uses the local Kummer dimensions $8+2+1+1$. A small value of $q$ would leave the ramified classes and the Cassels–Tate pairing to compute. [Dyadic injectivity](DyadicMiddle19.md) · [Odd-place kernels](MiddleValuations19.md) · [Boundary at 2](Connecting19.md#the-boundary-at-every-exceptional-prime-of-the-bitangent-field)
+For the lower bound, the known class $\beta\in M$ is detected at 2 and is independent of $M_0$. The upper bound uses the local Kummer dimensions $8+2+1+1$. With $q=0$ we have $M_0=0$, so localization embeds $M$ into this 12-dimensional space. Computing its image and the Cassels–Tate pairing on it would test the sharp criterion $m=2$ and a nonzero pairing row. [Rank criterion](SelmerLift19.md) · [Dyadic injectivity](DyadicMiddle19.md) · [Odd-place kernels](MiddleValuations19.md) · [Boundary at 2](Connecting19.md#the-boundary-at-every-exceptional-prime-of-the-bitangent-field)
+
+## The full-rank principal-ideal certificate
+
+Let $\mathcal P$ be all prime ideals $P$ outside $\Sigma$ with $NP\le4314$. For each rational prime $p\le4314$ outside $\Sigma$, PARI decomposes $p$ in the certified maximal order of $E$, keeping precisely those residue degrees $f$ with $p^f\le4314$. This gives $|\mathcal P|=587$, including primes where the defining polynomial has repeated factors modulo $p$. [Compact field](MiddleIncidence19.md) · [Maximal orders](CubicTower19.md#maximal-orders-and-primes-above-the-support) · [PARI verification](verify_strict_class_span19.gp)
+
+The certificate stores 587 nonzero integral elements $a_i$ in a common basis with first vector 1. Its reference matrix $D$ represents multiplication by the compact generator $\xi$, one column per basis element. To interpret it in PARI’s basis, form $P(D)=[e_1,De_1,\ldots,D^{53}e_1]$ and the same matrix $P(D')$ for PARI’s multiplication matrix $D'$. Both matrices express the powers of $\xi$ in the respective bases. The verifier checks the characteristic polynomial and verifies that $P(D')P(D)^{-1}$ is integral with determinant $\pm1$. This makes the elements independent of PARI’s choice of integral basis. [Field elements and basis](StrictClassSpan19.json)
+
+For each $a_i$, remove the rational prime factors in $\Sigma$ from its absolute norm. At every remaining factor $p$, the verifier computes $v_P(a_i)$ for all $P\in\mathcal P$ above $p$ and checks
+
+$$\sum_{P\in\mathcal P,\ P\mid p} f(P/p)\, v_P(a_i)=v_p(|N_{E/\mathbb Q}a_i|).$$
+
+Integrality makes all valuations nonnegative, so the equality accounts for the entire ideal outside $\Sigma$. Let $A_{iP}=v_P(a_i)\bmod2$. Each row gives $\sum_P A_{iP}[P]=0$ in $C_E/2C_E$. The verifier constructs a binary matrix $B$ and Lean’s kernel checks that $AB=I_{587}$. Since $A$ is square, its rows span the entire coordinate space and each $[P]$ is zero. This proves the asserted vanishing using principal ideals alone. Under the generation theorem, the image of these classes is all of $Q$, so $q=0$. [PARI and Lean driver](verify_strict_class_span19.py) · [The 416 generators](ClassGenerators19.md)
+
+Run the following from the repository root with PARI/GP and the pinned Lean toolchain on the path. The driver accepts `--gp` and `--lean` for explicit executable paths.
+
+```sh
+python3 -B verify_strict_class_span19.py
+```
+
+## The ambient squareclass space
+
+The finite zero test applies to every nontrivial quadratic character of $C_E$. Assuming zero-freeness in its stated rectangle for this larger family, the entire finite group $C_E$ has odd order. Under that hypothesis, every $a\in E^\times$ with even valuations outside $\Sigma$ is an $S$-unit times a square. Indeed its ideal outside $\Sigma$ is $\mathfrak a^2$, and $[\mathfrak a]\in C_E[2]=0$. Dirichlet’s $S$-unit theorem then gives dimension $6+24+27=57$ for this space modulo squares, using six real places, 24 complex pairs and 27 inverted primes. These 57 dimensions precede the two norm tests and the local Selmer conditions. [Hecke zero test](StrictZeros19.md) · [Places above the support](CubicTower19.md#maximal-orders-and-primes-above-the-support) · [Selmer conditions](MiddleValuations19.md)
 
 ## Computing the ideal relations
 
@@ -36,7 +58,7 @@ $$[P_{109,72}]+[P_{229,45}]+[P_{619,459}]+[P_{881,184}]+[P_{991,715}]+[P_{1669,1
 
 Its absolute norm is $2^8\,3^2\,19\cdot109\cdot229\cdot619\cdot881\cdot991\cdot1181^2\cdot1669$. The prime $P_{1181,818}$ occurs twice and the primes above $2,3,19$ are inverted.
 
-The combined matrix has 534 sampled columns and ten additional prime ideals occurring in the principal factorizations. Its rank is 159. Eliminating the ten additional columns leaves **151 independent relations** on the original 534 primes, whose images therefore span a space of dimension at most 383. The 416-column subset has 113 supported relations and span dimension at most 303. These relations and sample bounds are unconditional. Three independent characters of $Q$ would suffice to rule out the sharp rank argument.
+With these eleven witnesses, the combined matrix has 534 sampled columns and ten additional prime ideals occurring in the principal factorizations. Its rank is 159. Eliminating the ten additional columns leaves 151 independent relations on the original 534 primes, with 113 supported on the 416-column subset.
 
 ```sh
 uv run --python 3.12 verify_class_relations19.py --output /tmp/beal19-relations.json
