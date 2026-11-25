@@ -55,3 +55,15 @@ In particular, a quotient of two polynomials in $\epsilon$ of degrees at most tw
 Indeed $H(\epsilon)$ has the squareclass of $\alpha$. The verifier checks odd valuations of $\alpha$ at primes with residues $\epsilon=5,6,11$. This gives the three distinct roots. At one prime with residue 6, the normalized valuations of $19,\epsilon-6,\alpha$ are $(6,2,1)$. If $m$ is the multiplicity of 6 in $\bar H$ and $m\le2$, Taylor expansion around 6 gives $v_P(H(\epsilon))=2m$ because the coefficients of the lower powers are multiples of 19. At another prime these three valuations are $(6,1,0)$. Here $m=3$ would give $v_P(H(\epsilon))=3$. Both conclusions contradict the required parity, so $m\ge4$. [Arithmetic checks](verify_norm_conic19.gp)
 
 For the first degrees allowed by this divisibility, the verifier also excludes every ratio of cubics $P,Q$ with integer coefficients of absolute value at most 9, including common factors and fractional slopes. The nonzero polynomials give 65,160 choices for each of $P,Q$ up to sign. Matching $P^2$ to $TQ^2$ modulo the degree-six divisor leaves 1,638 pairs. At eight good degree-one primes the additional condition that $\alpha H(\epsilon)$ reduce to a square, allowing zero, excludes every pair. The verifier checks each prime by reducing at a simple root of the defining polynomial of $E$. Run with `--subfields` to reproduce the enumeration. [Cubic slope sieve](verify_norm_conic19.py)
+
+## Search in the full integral basis
+
+At each of the six primes $P$ where $v_P(\alpha)$ is odd, the slope is a local unit and $t^2\equiv\epsilon\bmod P$. At the two primes above 3 the residue field is $\mathbf F_9$ and $\epsilon$ reduces to 2. At the four above 19 the residue field is $\mathbf F_{19}$ and the residues are $5,6,11,11$. There are therefore 64 choices for $t$ modulo the product of the six primes, whose norm is $9^2\,19^4=10{,}556{,}001$. The Chinese remainder theorem gives all 64 residue classes. For integral projective coordinates the necessary conditions are $u\equiv\pm\sqrt{\epsilon}\,v\bmod P$, including the case where both reduce to zero.
+
+In the ordered integral basis of $E$, let each of $u,v$ use at most two nonzero coefficients, each of absolute value at most eight. Both coordinates are nonzero by the odd valuations. Independent signs preserve the conic equation, giving $54\cdot8+\binom{54}{2}\cdot8\cdot16=183{,}600$ choices per coordinate. Of the resulting **33,708,960,000 coordinate pairs**, 160,717 satisfy the six residue tests. These counts include proportional pairs. The thirty previously stored good primes exclude all survivors by testing whether $\alpha(u^2-\epsilon v^2)$ reduces to a square, allowing zero.
+
+The verifier computes every basis residue in PARI. For each coordinate it records the unordered pair of opposite residues at each exceptional prime. Matching these records for $u$ and $\sqrt\epsilon\,v$ selects the eligible pairs directly. [Full-field verifier](verify_switched_slopes19.py) · [Residue maps](switched_slope_residues19.gp) · [Thirty good primes](NormUnit19.json)
+
+~~~sh
+uv run --python 3.12 verify_switched_slopes19.py --gp gp
+~~~
