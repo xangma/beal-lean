@@ -13,7 +13,7 @@ from tempfile import TemporaryDirectory
 from flint import fmpq, fmpq_poly
 
 from verify_canonical19 import HERE, check
-from verify_dyadic19_adjoint import HILBERT_GP, WITNESSES, adjoint_numerator, modpoly, reference_basis_map
+from verify_dyadic19_adjoint import HILBERT_GP, RHO_C, RHO_Y, WITNESSES, adjoint_numerator, modpoly, reference_basis_map
 from verify_scalar_transfer19 import export, load
 
 
@@ -27,7 +27,8 @@ def conic_input(path, point=None):
     for i in WITNESSES:
         ratio = ratio * polynomial(cert["elements"][i-1]) % modulus
     definitions = ["beal19_helpers_only=1;", "beal19_conic_helpers=1;", HILBERT_GP,
-                   f"adjratio={adjoint_numerator(ratio)};", f"dualalpha={modpoly(alpha)};"]
+                   f"adjratio={adjoint_numerator(ratio)};", f"dualalpha={modpoly(alpha)};",
+                   f"markedc={modpoly(polynomial(RHO_C))};", f"markedy={modpoly(polynomial(RHO_Y))};"]
     for key, names in (("dyadic_norm_lift", ("conicc", "conicy")),
                        ("dyadic_reference", ("referencec", "referencey"))):
         for name, coords in zip(names, data[key], strict=True):

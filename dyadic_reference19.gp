@@ -76,3 +76,24 @@ reference_verify(n,c,y)={
   );
   rows=vecsort(rows);if(#rows!=6 || apply(z->z[1],rows)!=[1,1,1,8,8,8],error("Incomplete dyadic prime list"));rows;
 };
+
+\\ Conductors of the full scalar Kummer reference and the obstruction at the marked prime.
+reference_conductors(n)={
+  my(phi=(1+rootfive)/2,nu=nfalgtobasis(n,2-3*phi),xi=Mod(x,n.pol),one=nfalgtobasis(n,1),ph=nfalgtobasis(n,phi));
+  my(X=[nfalgtobasis(n,referencec),nfalgtobasis(n,referencey),3],c=rho_norm(markedc+8*(2*phi-1),markedy+24));
+  if(abs(nfeltnorm(n,c))!=pairingprime[1],error("Wrong marked-prime generator"));
+  my(linear=0,octics=List());
+  foreach(idealprimedec(n,2),pr,
+    my(d=minimal_reference_defect(n,pr,X,phi,nu),s=rho_symbol(n,pr,c,smallbeta));
+    if(pr.e==1,if(d<2 || s!=1,error("Incorrect linear conductor or Hilbert symbol"));linear++;next);
+    if(pr.e!=8 || d!=13,error("Incorrect octic conductor"));
+    my(modulus=idealpow(n,pr,17),digits=[one,ph,one+ph],base=[2,-1,phi,1+4*phi,smallbeta]);
+    my(defects=apply(z->quadratic_defect(n,pr,modulus,small_unit(n,pr,modulus,z),digits)[1],base));
+    if(apply(h->if(h>=16,0,17-h),defects)!=[12,2,4,0,4],error("Wrong conductors of base classes"));
+    my(labels=select(i->nfeltval(n,xi-[0,phi,1+phi][i],pr)>0,[1,2,3]));
+    if(#labels!=1,error("Ambiguous octic residue"));
+    listput(octics,[labels[1],s,rho_symbol(n,pr,2,c)]);
+  );
+  if(linear!=3 || vecsort(Vec(octics))!=[[1,1,1],[2,-1,-1],[3,-1,1]],error("Incorrect marked-prime obstructions"));
+  print("Verified the minimal scalar conductors 0,0,0,4,4,4 and the two marked-prime norm obstructions.");
+};

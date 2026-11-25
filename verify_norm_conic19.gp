@@ -69,6 +69,7 @@ conic_check(n) = {
     neg*=rho_relative_symbol(n,pr,referencec+referencey,-referencey,conicc,conicy);
   );
   if(pos!=1 || neg!=1,error("Wrong conic reference sign"));
+  reference_conductors(n);
   print("Verified the six exceptional valuations, both global norm symbols and the adjoint.");
   print("Verified the compact reference squareclasses ",rows," and both calibrations +1.");
   my(xi=Mod(x,n.pol),nu=2-3*(1+rootfive)/2);
