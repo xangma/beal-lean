@@ -16,7 +16,7 @@ At 2, 3 and the place $\sqrt5\equiv-9\pmod{19}$, the map on local cohomology int
 
 $$\dim M_0=q-\epsilon,\quad \epsilon\in\{0,1\},\qquad \max(1,q)\le m\le q+12.$$
 
-For the lower bound, the known class $\beta\in M$ is detected at 2 and is independent of $M_0$. The upper bound uses the local Kummer dimensions $8+2+1+1$. With $q=0$ we have $M_0=0$, so localization embeds $M$ into this 12-dimensional space. Computing its image and the Cassels–Tate pairing on it would test the sharp criterion $m=2$ and a nonzero pairing row. [Rank criterion](SelmerLift19.md) · [Dyadic injectivity](DyadicMiddle19.md) · [Odd-place kernels](MiddleValuations19.md) · [Boundary at 2](Connecting19.md#the-boundary-at-every-exceptional-prime-of-the-bitangent-field)
+For the lower bound, the known class $\beta\in M$ is detected at 2 and is independent of $M_0$. The upper bound uses the local Kummer dimensions $8+2+1+1$. The reciprocity calculation sharpens these bounds to $m=q+2$ by determining the quotient of $M$ by $Q^\vee$. [Exact dimension](MiddleReciprocity19.md) · [Dyadic injectivity](DyadicMiddle19.md) · [Odd-place kernels](MiddleValuations19.md)
 
 ## The full-rank principal-ideal certificate
 

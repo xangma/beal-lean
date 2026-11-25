@@ -6,7 +6,7 @@ $$m\le\min\{12+c_{E,\Sigma}-c_{F,\Sigma},\;8+c_{E,\{5,19\}}-c_{F,\{5,19\}},\;20+
 
 Every squareclass in the image of $M$ in $E^\times/E^{\times2}$ has even valuations away from 19. The parity vectors at the two places above 19 each span at most a line. At $\sqrt5=9\bmod19$, the only possible nonzero vector is supported on the degree-one and degree-two primes. At $\sqrt5=-9\bmod19$, the only possible nonzero vector is supported on two of the three degree-six primes over the degree-six triple-field prime.
 
-The previous norm-square candidate space had dimension exactly $33+c_{E,\Sigma}-c_{F,\Sigma}$. Thus the Selmer group has **codimension at least 21** inside that space, for every value of the unknown class ranks. To exclude the exponent-19 branch by the sharp 2-Selmer bound we still need $m=2$ and a nonzero pairing with $\kappa$. [Original candidate dimension](CubicTower19.md#maximal-orders-and-primes-above-the-support) · [Pairing criterion](SelmerLift19.md) · [Exact cohomology test](MiddleIncidence19.md)
+The previous norm-square candidate space had dimension exactly $33+c_{E,\Sigma}-c_{F,\Sigma}$. Thus the Selmer group has **codimension at least 21** inside that space, for every value of the unknown class ranks. The subsequent reciprocity calculation gives $m=q+2$ and shows that the global middle classes have square coordinates at every prime above 19. [Exact middle dimension](MiddleReciprocity19.md) [Original candidate dimension](CubicTower19.md#maximal-orders-and-primes-above-the-support) · [Pairing criterion](SelmerLift19.md) · [Exact cohomology test](MiddleIncidence19.md)
 
 ## Odd-place calculation
 

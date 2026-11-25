@@ -15,11 +15,13 @@ change_of_basis(n,cols) = {
   u;
 };
 
-check_span(n,bound,cols,elements) = {
-  my(u=change_of_basis(n,cols), places=Map(), count=0, inverted=[2,3,5,19]);
+check_span(n,bound,cols,elements,{labels=0}) = {
+  my(u=change_of_basis(n,cols), places=Map(), count=0, inverted=[2,3,5,19],xi=Mod(x,n.pol));
   forprime(p=2,bound,
     if(setsearch(inverted,p), next);
     my(primes=idealprimedec(n,p,logint(bound,p)));
+    if(labels, for(j=1,#primes,
+      print("PLACE ",[count+j-1,p,Vecrev(liftall(minpoly(nfmodpr(n,xi,primes[j]),'t)))])));
     if(#primes, mapput(places,p,[count,primes]); count+=#primes);
   );
   print("COLUMNS ",count);
@@ -43,4 +45,4 @@ check_span(n,bound,cols,elements) = {
   print("ELEMENTS ",#elements);
 };
 
-iferr(check_span(compactnf,certbound,certbasis,certelements),failure,print(failure);quit(1));
+iferr(check_span(compactnf,certbound,certbasis,certelements,certlabels==1),failure,print(failure);quit(1));

@@ -1,6 +1,6 @@
 # The last scalar class at exponent 19
 
-For a positive coprime solution of $A^3+B^5=C^{19}$ with $3\mid BC$ and $5\mid AC$, the forced point on the level-19 curve would give a third independent direction on its Jacobian $J$ over $K=\mathbb Q(\sqrt5)$. Two independent rational classes $D,H$ and one nonzero rational 2-torsion class $T$ are known. A full 2-Selmer dimension of three would therefore exclude every such solution. The two finite tests below are equivalent to that Selmer dimension. Both tests remain open. [Forced rank of three](CuspLog19.md) · [Rational classes and torsion](Descent19.md)
+For a positive coprime solution of $A^3+B^5=C^{19}$ with $3\mid BC$ and $5\mid AC$, the forced point on the level-19 curve would give a third independent direction on its Jacobian $J$ over $K=\mathbb Q(\sqrt5)$. Two independent rational classes $D,H$ and one nonzero rational 2-torsion class $T$ are known. A full 2-Selmer dimension of three would therefore exclude every such solution. This Selmer dimension occurs exactly when $q=0$ and the Cassels–Tate row is nonzero. The first condition follows from a finite zero-free hypothesis, and under it one pairing entry decides the second. [Middle Selmer calculation](MiddleReciprocity19.md) [Forced rank of three](CuspLog19.md) · [Rational classes and torsion](Descent19.md)
 
 ## The dyadic scalar image is one-dimensional
 
@@ -45,11 +45,11 @@ The incoming isogeny has $\operatorname{Sel}^{\pi}(J)=0$ by the local Hilbert-sy
 
 $$\boxed{\dim\operatorname{Sel}_2(J/K)=m+3-2r,\qquad m\ge1+r.}$$
 
-Consequently **the dimension is three exactly when $m=2$ and $r=1$**. It suffices to bound $m\le2$ and exhibit one $\eta\in M$ with $P_1(\kappa,\eta)\ne0$. If $m=1$, the row vanishes and the full dimension is four. A dimension above three can still be compatible with rank two because of $\Sha(J)[2]$. The dyadic calculation, the field norm and the boundary class below are inputs to these two tests. [Vanishing of the incoming line](Descent19.md#the-rational-2-torsion-line-contributes-no-selmer-classes) · [Lean dimension inference](IsogenyCover.lean) · [Explicit boundary](Connecting19.md) · [Cubic norm constraint](CubicTower19.md)
+Consequently **the dimension is three exactly when $m=2$ and $r=1$**. The identity $m=q+2$ gives full dimension $q+5-2r$. Under $q=0$ the sole undecided entry is $P_1(\kappa,\eta)$, with $\eta$ normalized by its Frobenius values at 23 and 71. A zero entry gives dimension five and the Mordell–Weil rank can still be two because of $\Sha(J)[2]$. [Exact dimension and class labels](MiddleReciprocity19.md) · [Zero-free condition for $q=0$](StrictZeros19.md)
 
 ## The local middle conditions
 
-The global module now has an exact description by two square-norm equations. The Selmer group satisfying these equations and the local Kummer conditions has codimension at least 21 in the original supported candidate space. The surviving dimension $m$ and the pairing row on it remain to be computed. [Both norm equations](MiddleIncidence19.md) · [Global bounds and conductor](MiddleValuations19.md)
+The global module now has an exact description by two square-norm equations. The Selmer group satisfying these equations and the local Kummer conditions has codimension at least 21 in the original supported candidate space. The reciprocity calculation determines $m$ in terms of $q$. [Exact middle dimension](MiddleReciprocity19.md) [Both norm equations](MiddleIncidence19.md) · [Global bounds and conductor](MiddleValuations19.md)
 
 At each exceptional place the dimensions for the actual middle isogeny are now known. The two orbit columns give the lengths on the 27 nonzero singular vectors and their nine syzygetic triples. Superscripts denote multiplicities. [Local field factorizations](CubicTower19.md#maximal-orders-and-primes-above-the-support) · [Spread enumeration](verify_middle19.py)
 
