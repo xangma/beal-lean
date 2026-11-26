@@ -261,6 +261,45 @@ theorem levelNineteenQuinticPrimeSupport : ∀ r : Fin 95,
     ((q % 5 = 1 ∧ q % 19 = 1) ∨ (q % 5 = 4 ∧ q % 19 = 18)) ↔
       a = 1 ∨ a = 94 := by decide +kernel
 
+/-- The two elementary unipotent groups generate every determinant-one matrix. -/
+theorem detOneOfUnipotents {k : Type*} [Field k]
+    (G : Submonoid (Matrix (Fin 2) (Fin 2) k))
+    (hu : ∀ t : k, !![1,t;0,1] ∈ G) (hl : ∀ t : k, !![1,0;t,1] ∈ G)
+    (a b c d : k) (hd : a*d-b*c = 1) : !![a,b;c,d] ∈ G := by
+  have step (a b c d : k) (hc : c ≠ 0) (hd : a*d-b*c = 1) : !![a,b;c,d] ∈ G := by
+    have eq : (!![1,(a-1)/c;0,1] : Matrix (Fin 2) (Fin 2) k) *
+        !![1,0;c,1] * !![1,(d-1)/c;0,1] = !![a,b;c,d] := by
+      ext i j
+      fin_cases i <;> fin_cases j <;>
+        simp [Matrix.mul_apply, Fin.sum_univ_two] <;> field_simp <;> first | ring1 | linear_combination hd
+    rw [← eq]
+    exact G.mul_mem (G.mul_mem (hu _) (hl _)) (hu _)
+  by_cases hc : c = 0
+  · subst c
+    have hn : d ≠ 0 := by intro hz; simp [hz] at hd
+    have mem := step (a+b) b d d hn (by linear_combination hd)
+    have eq : (!![a+b,b;d,d] : Matrix (Fin 2) (Fin 2) k) * !![1,0;-1,1] = !![a,b;0,d] := by
+      ext i j
+      fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
+    rw [← eq]
+    exact G.mul_mem mem (hl _)
+  · exact step a b c d hc hd
+
+/-- Evaluate a product of the four scalar generators at √5 = w modulo q. -/
+def scalarSquareAt (q w : Nat) (d h t k : Fin 2) : Bool :=
+  let invTwo := (q+1)/2
+  let φ := (1+w)*invTwo % q
+  let v := (q-19)^d.val * (q-3)^h.val * (3*w*(9+w)*invTwo)^t.val *
+    ((q-3)*(1+5*φ))^k.val % q
+  w*w % q == 5 && (List.range q).any (fun z => z*z % q == v)
+
+/-- A scalar in the known four-dimensional group that is square in the six forced
+cusp disks is the trivial global squareclass. The exponents refer to D,H,T,κ. -/
+theorem levelNineteenPointScalar : ∀ d h t k : Fin 2,
+    ([(29,11),(29,18),(41,13),(41,28),(79,20),(79,59)] : List (Nat × Nat)).all
+      (fun (q,w) => scalarSquareAt q w d h t k) = true ↔
+    d = 0 ∧ h = 0 ∧ t = 0 ∧ k = 0 := by decide +kernel
+
 /-- Equal Frobenius scalars on a perfect dual pair have square q. -/
 theorem pairedFrobeniusScalar {k : Type*} [Field k] {q e : k}
     (hq : q ≠ 0) (he : e = 1 ∨ e = q) (hpair : e^2 = q) : q = 1 := by
@@ -508,6 +547,8 @@ end Beal.IsogenyCover
 #print axioms Beal.IsogenyCover.levelNineteenDeckNorm
 #print axioms Beal.IsogenyCover.levelNineteenDescentArithmetic
 #print axioms Beal.IsogenyCover.levelNineteenQuinticPrimeSupport
+#print axioms Beal.IsogenyCover.detOneOfUnipotents
+#print axioms Beal.IsogenyCover.levelNineteenPointScalar
 #print axioms Beal.IsogenyCover.pairedFrobeniusScalar
 #print axioms Beal.IsogenyCover.levelNineteenQuinticPrimeTwist
 #print axioms Beal.IsogenyCover.levelNineteenFifthPowerTransfer

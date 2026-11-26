@@ -18,7 +18,7 @@ Let $S=\operatorname{Sel}^b(B^\vee)$ and let $S_0$ be the span of the scalar val
 
 $$S=S_0\oplus\langle\kappa\rangle,\qquad \kappa=-3(1+5\phi),\qquad \dim S=4.$$
 
-At both primes over 11 a Beal point must have square scalar value. Of these four generators, only the value of $H$ is nonsquare there. Exactly eight scalar candidates for the forced point survive, namely the products of the values of $D,T,\kappa$ with exponents zero or one. The Lean theorems enumerate the 128 supported squareclasses at 2 and their residues at 11. [Scalar values and support](Descent19.md) · [Lean checks](IsogenyCover.lean)
+At both primes over 11 a Beal point must have square scalar value. Of these four generators, only the value of $H$ is nonsquare there. These two places leave eight scalar candidates for the forced point, namely the products of the values of $D,T,\kappa$ with exponents zero or one. For an eligible joint point the forced disks at 29, 41 and 79 cut this list to the trivial class. [Global double-cover lift](JointPoints19.md#a-single-global-double-cover-for-every-eligible-point) [Scalar values and support](Descent19.md) · [Lean checks](IsogenyCover.lean)
 
 ## An unrestricted global lift exists
 
@@ -46,6 +46,20 @@ The incoming isogeny has $\operatorname{Sel}^{\pi}(J)=0$ by the local Hilbert-sy
 $$\boxed{\dim\operatorname{Sel}_2(J/K)=m+3-2r,\qquad m\ge1+r.}$$
 
 Consequently **the dimension is three exactly when $m=2$ and $r=1$**. The identity $m=q+2$ gives full dimension $q+5-2r$. Under $q=0$ the sole undecided entry is $P_1(\kappa,\eta)$, with $\eta$ normalized by its Frobenius values at 23 and 71. A zero entry gives dimension five and the Mordell–Weil rank can still be two because of $\Sha(J)[2]$. [Exact dimension and class labels](MiddleReciprocity19.md) · [Zero-free condition for $q=0$](StrictZeros19.md)
+
+For an eligible joint point the forced disk at 23 eliminates the $\eta$ component of its 2-Kummer class. When $q=0$ the point difference is therefore divisible by two in $J(K)$, irrespective of $r$. [Pointwise descent at 23](JointPoints19.md#the-remaining-2-kummer-class-at-23)
+
+## A second pairing test when the first entry vanishes
+
+Assume $q=0$. A primitive solution in this branch would force **every full 2-Selmer class of $J$ to lift to the 4-Selmer group**, and in fact
+
+$$\operatorname{Sel}_{2^n}(J/K)\simeq(\mathbb Z/2^n)^4\oplus\mathbb Z/2\qquad(n\ge1).$$
+
+Thus an upper bound below 512 for the 4-Selmer order would exclude a solution. This test also applies when $P_1(\kappa,\eta)=0$.
+
+Indeed a solution forces rank at least three, full 2-Selmer dimension five and $P_1(\kappa,\eta)=0$. The classes $D,H,T$ have independent scalar images and are in the radical of the ordinary Cassels–Tate pairing on the full 2-Selmer group. The pairing is alternating since $3O$ defines a theta divisor over $K$. On the two-dimensional quotient by their span, choose $y$ to be the unique nonzero element of the full scalar kernel before quotienting, and $x$ any full lift of $\kappa$. They give a basis by the scalar image and kernel dimensions above. The single entry $\langle x,y\rangle$ is independent of the choice of lift. If it is nonzero, the radical has dimension three and equals the span of $D,H,T$. The Mordell–Weil rank is then exactly two. The radical is also the image of $\operatorname{Sel}_4\to\operatorname{Sel}_2$. [Independent scalar images](Descent19.md#a-second-independent-class) · [Exact sequences and the pairing](https://arxiv.org/abs/2103.08530)
+
+For the displayed group structure, the Kummer sequence and $J(K)_{\rm tors}=\mathbb Z/2$ leave two cases. Rank four gives $\Sha(J)[2]=0$. Rank three gives $\dim\Sha(J)[2]=1$. The finite quotient of $\Sha(J)[2^\infty]$ by its divisible subgroup carries a perfect alternating pairing, so a nonzero quotient contributes at least two independent 2-torsion directions. Here the divisible subgroup splits off as an abelian group. Hence in rank three the full 2-primary group is $\mathbb Q_2/\mathbb Z_2$. In the $2^n$-Kummer sequence the quotient in this case is free of rank one over $\mathbb Z/2^n$, giving the stated splitting. Finiteness of $\Sha(J)[2^\infty]$ would force rank four for a candidate. Both the first sign and the 4-Selmer order remain open. [Rational torsion](JointPoints19.md#two-cyclic-cubic-descents) · [Poonen–Stoll, Theorem 5 and Corollary 7](https://arxiv.org/abs/math/9911267)
 
 ## The local middle conditions
 

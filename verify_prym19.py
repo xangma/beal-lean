@@ -6,9 +6,12 @@
 
 import json
 from itertools import combinations, combinations_with_replacement, permutations
-from math import comb
+from math import comb, gcd
 
-from flint import fmpq_mat, fmpq_poly, fmpz_mpoly_ctx, fmpz_poly, nmod_mat, nmod_poly
+from flint import (
+    fmpq_mat, fmpq_poly, fmpz_mpoly_ctx, fmpz_poly,
+    fq_default_ctx, fq_default_poly_ctx, nmod_mat, nmod_poly,
+)
 
 from verify_canonical19 import HERE, add, check, forms_at, indices
 from verify_cover19 import product, reduction
@@ -100,6 +103,10 @@ def determinant(matrix):
 
 def verify_geometry(model, data):
     sections, conics, quartic = [data[key] for key in ("theta_quadrics", "symmetroid", "prym_quartic")]
+    at_cusp = forms_at(model["cusps"]["O"])
+    values = [at_cusp(s, indices(2)) for s in sections]
+    check(values[1:] == [ZERO, ZERO] and (values[0][0]+17*values[0][1]) % 71 == 25,
+          "Wrong Prym-canonical tangent at the selected cusp")
     rows = contact_rows(model, TRITANGENT, 29, 18) + contact_rows(model, SECOND_TRITANGENT, 41, 13)
 
     # Six independent rows at this place certify rank six over K.
@@ -179,6 +186,41 @@ def smooth_mod(quartic, p, w):
                     )
             rows.append(row)
     check(w * w % p == 5 and nmod_mat(rows, p).rank() == len(columns), "The quartic smoothness check failed")
+
+
+def quartic_count(coeffs, p, degree):
+    """Count the smooth quartic in the charts [y:x:1], [y:1:0] and [1:0:0]."""
+    size = p**degree
+    field = fq_default_ctx(p, degree, "u")
+    ring = fq_default_poly_ctx(field)
+    y = ring.gen()
+
+    def roots(f):
+        check(not f.is_zero(), "The quartic has a line component")
+        return f.gcd(y.pow_mod(size, f) - y).degree() if f.degree() > 0 else 0
+
+    rows = [ring([coeffs[i, j] for j in range(5-i)]) for i in range(5)]
+    total = int(coeffs[4, 0] == 0) + roots(ring([coeffs[i, 4-i] for i in range(5)]))
+    for n in range(size):
+        x = field([(n // p**j) % p for j in range(degree)])
+        total += roots(ring([row(x) for row in rows]))
+    return total
+
+
+def verify_prym_torsion(quartic):
+    orders = []
+    for p, w, expected in [(29, 18, [30, 808, 24390]), (31, 6, [32, 1004, 29792])]:
+        smooth_mod(quartic, p, w)
+        coeffs = {(m.count(0), m.count(1)): (a+w*b) % p
+                  for m, (a, b) in zip(mons(3, 4), quartic, strict=True)}
+        counts = [quartic_count(coeffs, p, degree) for degree in (1, 2, 3)]
+        check(counts == expected and counts[0] == p+1 and counts[2] == p**3+1,
+              "Wrong Prym quartic counts or nonzero odd Frobenius traces")
+        middle, remainder = divmod(counts[1] - (p*p+1), 2)
+        check(remainder == 0, "Nonintegral second coefficient")
+        orders.append(1 + p**3 + (p+1)*middle)
+    check(orders == [23880, 30464] and gcd(*orders) == 8, "Wrong Prym torsion bound")
+    print(f"Verified the two twist-independent Prym reduction orders {orders}.")
 
 
 def exact_div(numerator, denominator):
@@ -312,6 +354,7 @@ def verify():
     data = json.loads((HERE / "Prym19.json").read_text())
     field = json.loads((HERE / "Bitangents19.json").read_text())
     quartic = verify_geometry(model, data)
+    verify_prym_torsion(quartic)
     verify_field(quartic, field)
     verify_incidence()
     print("Verified the Prym-canonical system, its cubic symmetroid and a smooth plane quartic.")

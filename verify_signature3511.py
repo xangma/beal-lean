@@ -155,7 +155,7 @@ def verify_uniform_eleven():
 
 
 def verify_split_prime(field, signs):
-    """Test the proposed traces on every good pair of residues at a split prime."""
+    """Enumerate all good orbits and check any supplied exponent-eleven traces."""
     p = field.p
     admissible = {(a, b) for a in range(p) for b in range(p) if (a**3 + b**5) % p}
     traces = [sign*(p+1) % 11 for sign in signs]
@@ -183,8 +183,8 @@ def verify_split_prime(field, signs):
             common_line_rows.append((a, b, *counts))
     if covered != admissible:
         raise ArithmeticError(f"Incomplete parameter coverage at {p}")
-    print(f"{p}: all {len(covered)} good residue pairs in {orbits} scaling orbits "
-          f"exclude the proposed traces {sorted(traces)} modulo 11")
+    detail = f" exclude the proposed traces {sorted(traces)} modulo 11" if traces else ""
+    print(f"{p}: all {len(covered)} good residue pairs in {orbits} scaling orbits{detail}")
     if p in (31, 61):
         verify_common_lines(field, common_line_rows)
     elif common_line_rows:
@@ -318,12 +318,16 @@ def verify_additional_common_lines(field, rows):
     expected = {19: {}, 41: {},
                 29: {(19, 31): (961, 801, 981), (9, 31): (961, 821, 941)},
                 59: {(19, 61): (3721, 3595, 3595), (17, 29): (3364, 3580, 3580),
-                     (16, 17): (2601, 3131, 4091)}}
+                     (16, 17): (2601, 3131, 4091)},
+                79: {(75, 23): (4761, 6039, 6679), (41, 17): (7225, 4895, 8095),
+                     (34, 19): (5776, 4624, 8464), (32, 73): (5329, 4351, 8831),
+                     (31, 17): (4624, 5696, 6976), (30, 71): (5041, 6079, 6719),
+                     (26, 89): (7921, 5839, 6479)}}
     minus1 = companion_curve_counts(field, range(q))
     minus2 = companion_curve_counts(field, range(q*q))
     actual = {}
     for a, b, n1, n2 in rows:
-        if q in (19, 41):
+        if q in (19, 41, 79):
             n1 = 2*(q+1)-n1
         order = (n1*n1+n2)//2-q
         for p in range(13, isqrt(order)+1):
@@ -539,6 +543,7 @@ def verify(lmfdb=False):
         eta3 = 1 if p % 3 == 1 else -1
         eta5 = 1 if p % 5 == 1 else -1
         verify_split_prime(FiniteField(p, modulus), [eta3 * eta5])
+    verify_split_prime(FiniteField(79, (3, 1)), ())
     for p, modulus in [(17, (3, 1)), (29, (2, 5)), (41, (6, 3))]:
         field = FiniteField(p, modulus)
         generic = generic_polynomials(field)

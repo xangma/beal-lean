@@ -4,7 +4,7 @@ Under the hypotheses of the [uniform parity argument](UniformParity.md), let $p\
 
 $$330\mid C,\qquad J[\lambda]^{\rm ss}=\theta\oplus\theta\omega,$$
 
-where $\theta$ cuts out $\mathbb Q(\zeta_{15})^+/K$ and $\omega$ is the mod-$p$ cyclotomic character. The two Frey representations together force **$831750242070=2\cdot3\cdot5\cdot11\cdot19\cdot29\cdot31\cdot41\cdot59\cdot61\mid C$** and **$A\bmod220\in\{1,89,131,219\}$**. Some prime $\ell\mid C$ has $Nv\equiv1\bmod p$ for a place $v\mid\ell$ of $K$. Hence $\ell\equiv\pm1\bmod p$ and $\ell\ge2p-1$. It is distinct from all ten primes except for the possibility $(p,\ell)=(29,59)$. [Joint order tests](#testing-the-companion-jacobian-at-19-29-41-and-59) · [Restriction on the cubic base](#toric-splitting-at-a-common-parameter) · [Prime divisor](#the-unramified-alternative)
+where $\theta$ cuts out $\mathbb Q(\zeta_{15})^+/K$ and $\omega$ is the mod-$p$ cyclotomic character. The two Frey representations together force **$65708269123530=2\cdot3\cdot5\cdot11\cdot19\cdot29\cdot31\cdot41\cdot59\cdot61\cdot79\mid C$** and **$A\bmod220\in\{1,89,131,219\}$**. Some prime $\ell\mid C$ has $Nv\equiv1\bmod p$ for a place $v\mid\ell$ of $K$. Hence $\ell\equiv\pm1\bmod p$ and $\ell\ge2p-1$. It is distinct from these eleven primes except when $(p,\ell)=(13,79)$ or $(29,59)$. [Joint order test at 79](#the-forced-prime-79) · [Restriction on the cubic base](#toric-splitting-at-a-common-parameter) · [Prime divisor](#the-unramified-alternative)
 
 The companion minus motive is modular on this branch. **Any such solution forces both Frey representations to be reducible at every $\lambda\mid p$.** After their respective quadratic twists, both have semisimplification $\mathbf1\oplus\omega$. For the minus representation the decisive comparison is at 11. Lean checks the final congruence for every prime $p\ge13$. [Modularity](#modularity-of-the-minus-motive) · [Proof of reducibility](#the-minus-representation-at-the-varying-prime) · [Lean checks](Signature3511.lean)
 
@@ -180,6 +180,24 @@ For $q=19,29,41,59$, choose a place of $K$ above $q$. All four primes split. A p
 
 In every row both companion orders fail divisibility by $p^2$. Thus **every primitive common lift on this branch has $t\equiv1\bmod q$ at all four primes**. This conclusion uses the prescribed global lines before requiring an integral $p$th root. For a solution, $19\cdot29\cdot41\cdot59\mid C$. Together with the previous six primes this gives the ten-prime divisor above. The four new primes split in $K$ and among $18,28,40,58$ only $58$ has a prime divisor at least 13, namely 29. This gives $C\ge831750242070(2p-1)$ for $p\ne29$. [Lean kernel order calculations](SplitPrimeSieve.lean) · [Independent point counts](verify_signature3511.py)
 
+## The forced prime 79
+
+**Every primitive common lift in this branch has $t\equiv1\bmod79$, for every prime exponent $p\ge13$.** Hence $79\mid C$ in any solution. Together with the preceding ten primes this gives $65708269123530\mid C$. Since 79 splits in $K$ and $79-1=2\cdot3\cdot13$, it can supply the further divisor of residue norm $1\bmod p$ only when $p=13$. At $p=19$ the primes 23 and 71 are also forced. The further divisor is distinct from all thirteen and at least 37. Thus $107301603478724490\mid C$ and $C\ge3970159328712806130$ at this exponent. [Inert prime 23](JointPoints19.md#the-remaining-2-kummer-class-at-23) · [Split prime 71](JointPoints19.md#selecting-the-global-lift-at-71)
+
+Suppose $79\nmid A^3+B^5$. The normalized first Jacobian has good reduction. As in the order test at 31, its order over $\mathbb F_{79}$ must be divisible by $p^2$, including when $p=79$. Its twist is nonsquare, since $79=1\bmod3$ and $79=-1\bmod5$. There are 6162 good residue pairs in 81 scaling orbits, including both axes. For the 77 ordinary orbits use $(A,B)=(s^3,s^2)$ with $s=-t$. The remaining orbits come from the three cube classes on $A=0$ and the single fifth-power class on $B=0$. Point counts over $\mathbb F_{79}$ and $\mathbb F_{79^2}$ give exactly the following first-Jacobian orders admitting such a prime square. At each surviving $t$ both possible quadratic twists of the companion are smooth.
+
+| $t\bmod79$ | $p$ | First order | Two companion orders |
+| ---: | ---: | ---: | ---: |
+| 75 | 23 | 4761 | 6039, 6679 |
+| 41 | 17 | 7225 | 4895, 8095 |
+| 34 | 19 | 5776 | 4624, 8464 |
+| 32 | 73 | 5329 | 4351, 8831 |
+| 31 | 17 | 4624 | 5696, 6976 |
+| 30 | 71 | 5041 | 6079, 6719 |
+| 26 | 89 | 7921 | 5839, 6479 |
+
+In every row $p^2$ divides neither companion order. This rules out all 81 orbits and proves the claim before imposing a global $p$th power. At exponent 19 the first cover by itself leaves one ordinary residue, $t=34$. [Lean kernel enumeration](SplitPrimeSieve.lean) · [Independent finite-field counts](verify_signature3511.py) · [Effect on the joint cover at 19](JointPoints19.md#the-forced-residue-disk-at-79)
+
 ## Finitely many global parameters for each exponent
 
 **For each fixed prime $p\ge13$ there are only finitely many $t\in K\setminus\{0,1\}$ for which the twisted plus representation has a trivial quotient at even one $\lambda\mid p$.** This bounds the set of common parameters before imposing any power conditions on $t$ or $1-t$.
@@ -216,7 +234,7 @@ For $v\mid C$ with $v\nmid p$, write $s=\eta_{D_A}(\mathrm{Frob}_v)$. The two lo
 
 ## Common parameters at finitely many places
 
-**For every fixed prime $p\ge13$ and every finite set $S$ of rational primes, there are positive coprime $A,B>1$ with one parameter $t=-B^5/A^3$ satisfying the power equation locally and carrying both prescribed local cyclotomic lines at all places over $S$.** Choose $M>0$ divisible by $9,831750242070,p$ and every prime of $S$. Set
+**For every fixed prime $p\ge13$ and every finite set $S$ of rational primes, there are positive coprime $A,B>1$ with one parameter $t=-B^5/A^3$ satisfying the power equation locally and carrying both prescribed local cyclotomic lines at all places over $S$.** Choose $M>0$ divisible by $9$, $65708269123530$, $p$ and every prime of $S$. Set
 
 $$ A=M^p/3-1,\qquad B=1+A M^{2p}. $$
 

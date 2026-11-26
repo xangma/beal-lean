@@ -202,6 +202,41 @@ theorem companionOrderExclusion :
       a % (p*p) != 0 && b % (p*p) != 0) := by
   decide +kernel
 
+/-- All seven plus candidates at the split prime 79 fail on both companion twists. -/
+private def plusAt79 : List (Nat × Nat × Nat) :=
+  [(75,23,4761), (41,17,7225), (34,19,5776), (32,73,5329),
+   (31,17,4624), (30,71,5041), (26,89,7921)]
+
+theorem jointOrderExclusionAt79 :
+    squareDivisorCandidates 79 3 true = plusAt79 ∧
+    plusAt79.map (fun (t,_,_) => companionOrders 79 3 t) =
+      [(6039,6679), (4895,8095), (4624,8464), (4351,8831),
+       (5696,6976), (6079,6719), (5839,6479)] ∧
+    plusAt79.all (fun (t,p,_) =>
+      let (a,b) := companionOrders 79 3 t
+      a % (p*p) != 0 && b % (p*p) != 0) := by
+  decide +kernel
+
+/-- Ordinary parameters whose twisted plus trace over 𝔽₂₃² equals 2(1+23²) mod 19. -/
+private def plusTraceCandidatesAt23 : List Nat :=
+  let squares := squareMask 23
+  let xs := List.range 23
+  let field := xs.flatMap fun y => xs.map fun x => powers 23 5 (x,y)
+  (List.range' 1 21).filterMap fun s =>
+    let trace := 1 + (field.map fun w =>
+      let (u,v) := sextic 23 (s^3%23) (s^2%23) w
+      signedCharacter squares ((u*u+23-5*v*v%23)%23)).sum
+    if trace % 19 == 15 then some (23-s) else none
+
+/-- The two companion twist orders coincide over 𝔽₂₃, so the raw trace is zero
+and the middle coefficient is the order minus (23²+1). The twisted trace over
+𝔽₂₃² is twice that coefficient and fails the required congruence in both cases. -/
+theorem jointTraceExclusionAt23 :
+    let orders := plusTraceCandidatesAt23.map (companionOrders 23 5)
+    plusTraceCandidatesAt23 = [18,17] ∧ orders = [(500,500),(560,560)] ∧
+      orders.all (fun (a,b) => a == b && (2*((a : Int)-530))%19 != 15) := by
+  decide +kernel
+
 /-- Tr(τ τ̄) for the primitive degree-30 Euler character at a good parameter.
 For d = 2, 3, 5, the sum over nontrivial d-th characters on a quotient
 R(x)/R(y) is d−1 if it is a d-th power and −1 otherwise. -/
@@ -235,3 +270,5 @@ end Beal.SplitPrimeSieve
 #print axioms Beal.SplitPrimeSieve.jointCompanionTraceExclusion
 #print axioms Beal.SplitPrimeSieve.additionalSquareDivisorCandidates
 #print axioms Beal.SplitPrimeSieve.companionOrderExclusion
+#print axioms Beal.SplitPrimeSieve.jointOrderExclusionAt79
+#print axioms Beal.SplitPrimeSieve.jointTraceExclusionAt23
