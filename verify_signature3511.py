@@ -10,6 +10,7 @@ import argparse
 import json
 import re
 import subprocess
+from ast import literal_eval
 from collections import Counter
 from fractions import Fraction
 from math import gcd
@@ -299,14 +300,17 @@ def rational_square(eigenvalue, generator_polynomial):
 def verify_catalogue(source):
     # The public connection parameters are supplied at https://www.lmfdb.org/api/options.
     dsn = "postgresql://lmfdb:lmfdb@devmirror.lmfdb.xyz/lmfdb?sslmode=require&connect_timeout=8"
-    query = """
+    plus_levels = {1, 5, 9, 25, 45, 81, 225, 405, 2025}
+    minus_levels = {1, 4, 5, 9, 20, 36, 45, 180}
+    level_filter = ", ".join(map(str, sorted(plus_levels | minus_levels)))
+    query = f"""
         SELECT json_build_object('primes',
             (SELECT primes FROM hmf_fields WHERE label = '2.2.5.1'),
             'forms', (SELECT json_agg(t ORDER BY level_norm, label) FROM (
                 SELECT label, level_norm, dimension, hecke_polynomial, hecke_eigenvalues
-                FROM hmf_forms JOIN hmf_hecke USING (label)
+                FROM hmf_forms LEFT JOIN hmf_hecke USING (label)
                 WHERE field_label = '2.2.5.1' AND parallel_weight = 2
-                AND level_norm IN (1,5,9,25,45,81,225,405,2025)
+                AND level_norm IN ({level_filter})
             ) t))
     """
     result = subprocess.run(["psql", "-XqAtw", "-v", "ON_ERROR_STOP=1", "-d", dsn],
@@ -317,10 +321,11 @@ def verify_catalogue(source):
     at2, = [i for i, norm in enumerate(norms) if norm == 4]
     at17, = [i for i, norm in enumerate(norms) if norm == 289]
     at11 = primes.index("[11, 11, -3*w + 1]")
+    primes_over_11 = [i for i, n in enumerate(norms) if n == 11]
     at29 = [i for i, n in enumerate(norms) if n == 29]
     at41 = [i for i, n in enumerate(norms) if n == 41]
-    if len(at29) != 2 or len(at41) != 2:
-        raise ValueError("Expected two primes above 29 and above 41")
+    if any(len(indices) != 2 for indices in (primes_over_11, at29, at41)):
+        raise ValueError("Expected two primes above each of 11, 29 and 41")
 
     body = source.split("private def divisorLevelCatalogue :", 1)[1].split("\n\n", 1)[0]
     catalogue = []
@@ -335,12 +340,24 @@ def verify_catalogue(source):
     body = source.split("def survivorsWithTrace41 :", 1)[1].split("\n\n", 1)[0]
     survivors = {orbit: int(a) for orbit, a in re.findall(r"\(\.(\w+), (-?\d+)\)", body)}
 
+    body = source.split("def companionLevelsAtEleven :", 1)[1].split("\n\n", 1)[0]
+    minus_catalogue = literal_eval(body.split(":=", 1)[1].strip())
+    actual_minus = []
     actual = []
     checked_sieve = set()
     checked_41 = set()
     for row in data["forms"]:
         level, suffix = row["level_norm"], row["label"].split("-")[-1]
         eig = row["hecke_eigenvalues"]
+        if level in minus_levels:
+            if row["dimension"] != 1 or eig is None:
+                raise ValueError(f"Missing rational companion Hecke data for {row['label']}")
+            traces = [int(eig[i]) for i in primes_over_11]
+            if traces[0] != traces[1]:
+                raise ValueError(f"Distinct traces above 11 in {row['label']}: {traces}")
+            actual_minus.append((level, traces[0]))
+        if level not in plus_levels:
+            continue
         poly = coefficients(row["hecke_polynomial"], "x")
         if row["dimension"] == 1:
             kind, args = ".integer", (int(eig[at11]),)
@@ -360,12 +377,16 @@ def verify_catalogue(source):
                 checked_41.add(suffix)
     if actual != catalogue or checked_sieve != set(sieve) or checked_41 != set(survivors):
         raise ValueError("The catalogue or sieve in Lean differs from the LMFDB")
+    if actual_minus != minus_catalogue:
+        raise ValueError(f"Companion levels or traces differ from Lean: {actual_minus}")
     two_traces = [trace for level, _, trace, _, _ in actual if level == 2025]
     if len(two_traces) != 14 or {abs(trace + 1) for trace in two_traces} != {1, 2, 3, 4, 5}:
         raise ValueError("The exact-level trace differences do not give the uniform bound at 2")
     print(f"LMFDB: all {len(actual)} divisor-level orbits, {len(sieve)} sieve rows, "
           f"and both primes over 41 for all {len(survivors)} survivors agree")
     print("At (2), every exact-level Hecke coefficient differs from -1 by 1 to 5 in absolute value.")
+    print(f"Companion levels: all eight divisors checked, "
+          f"(level norm, trace at either prime over 11) = {actual_minus}")
 
 
 def verify(lmfdb=False):

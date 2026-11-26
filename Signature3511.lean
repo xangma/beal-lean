@@ -1,6 +1,7 @@
 import Mathlib.Algebra.Field.ZMod
 import Mathlib.Algebra.QuadraticAlgebra.Basic
 import Mathlib.AlgebraicGeometry.EllipticCurve.Weierstrass
+import Mathlib.Data.Nat.Prime.Factorial
 import Mathlib.FieldTheory.Finite.Basic
 import Mathlib.FieldTheory.Separable
 import Mathlib.LinearAlgebra.Matrix.Trace
@@ -234,6 +235,26 @@ theorem companionIsogenyQuartic {s t : ℚ} (hr : s^2 + 4*s - 1 ≠ 0)
       (s^2 + 10*s + 5)*(s^2 + 22*s + 125) := by
   rw [div_pow, div_eq_iff (pow_ne_zero 2 hr)]
   linear_combination -4*(s^2 + 10*s + 5)*h
+
+/-- Exact level norms and Hecke traces at either prime over 11 for the
+weight-two newforms of level dividing (2)(3)(√5) over ℚ(√5). -/
+def companionLevelsAtEleven : List (ℕ × ℤ) := [(36, 2), (45, -4), (180, 0)]
+
+/-- Multiplicative reduction at 11 rules out every companion form modulo
+every prime p ≥ 13. The two possible Frobenius traces are 12 and −12. -/
+theorem noCompanionFormAtEleven {p level : ℕ} (hp : p.Prime) (hlarge : 13 ≤ p)
+    {a s : ℤ} (ha : (level, a) ∈ companionLevelsAtEleven) (hs : s = 12 ∨ s = -12) :
+    ¬ a ≡ s [ZMOD (p : ℤ)] := by
+  intro h
+  have hd : (p : ℤ) ∣ (Nat.factorial 8 : ℕ) := by
+    apply h.dvd.trans
+    simp only [companionLevelsAtEleven, List.mem_cons, List.not_mem_nil, or_false,
+      Prod.mk.injEq] at ha
+    rcases ha with ⟨_, rfl⟩ | ⟨_, rfl⟩ | ⟨_, rfl⟩ <;>
+      rcases hs with rfl | rfl <;> decide
+  have hd' : p ∣ Nat.factorial 8 := by exact_mod_cast hd
+  have hsmall : p ≤ 8 := (Nat.Prime.dvd_factorial hp).mp hd'
+  omega
 
 /-! At 2, the residue of the unit part of the parameter is 1. We evaluate
 the two Jacobi sums in (38) and (39) over 𝔽₁₆. A four-bit integer represents
@@ -1039,6 +1060,7 @@ end Beal.Signature3511
 #print axioms Beal.Signature3511.companionInvariants
 #print axioms Beal.Signature3511.companionIsogenyFactorization
 #print axioms Beal.Signature3511.companionIsogenyQuartic
+#print axioms Beal.Signature3511.noCompanionFormAtEleven
 #print axioms Beal.Signature3511.nonzeroFieldElementsAtTwo
 #print axioms Beal.Signature3511.jacobiAtTwo
 #print axioms Beal.Signature3511.pairedCoefficientReductions
