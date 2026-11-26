@@ -39,6 +39,13 @@ theorem fixed_representative {L : Type*} [Field L] (σ : L ≃+* L)
     rw [div_pow, ← prod]
     field_simp [hx, ht0]
 
+/-- A square of a traceless quaternion gives homogeneous coordinates on the unit norm conic. -/
+theorem quaternion_square_norm {R : Type*} [CommRing R] {d ε Y U V s : R}
+    (hs : s ^ 2 = d * Y ^ 2 + ε * (U ^ 2 - d * V ^ 2)) :
+    (s * U - d * Y * V) ^ 2 - d * (Y * U - s * V) ^ 2 =
+      ε * (U ^ 2 - d * V ^ 2) ^ 2 := by
+  linear_combination (U ^ 2 - d * V ^ 2) * hs
+
 /-- Changing the quadratic extension exchanges the two coefficients of a norm equation. -/
 theorem switched_norm {R : Type*} [CommRing R] {a b j κ ε : R}
     (hn : a ^ 2 - κ * b ^ 2 = ε * j ^ 2) :

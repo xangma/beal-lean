@@ -46,6 +46,26 @@ To justify the correction factors, $z/x$ has square norm, so $z=x\,t$ modulo squ
 
 The $\beta$-conic also has an explicit totally positive ordinary unit $\epsilon=\beta t^2$ as its right-hand side after rescaling $w$. A point found with $d=\epsilon$ can therefore be passed directly to the evaluator with norm label `beta`. [Unit coordinates and a certified trace search](NormUnits19.md)
 
+## Integral coordinates for a norm witness
+
+There are exactly **sixteen maximal quaternion orders containing the natural crossed-product order** for the unit conic. Each gives a ternary quadratic equation that represents $1$ integrally in the lattice described below, independently of $q$. A representation of $1$, or of any square with nonzero quaternion $j$-coordinate, gives a point accepted by the existing sign evaluator.
+
+Write $O=\mathcal O_E$, $T=\mathcal O_L$, $i=2\theta-1$, $d=i^2=9-12\varphi$ and $v=\theta-29=(i-57)/2$. Put $J=\prod_P P^{\lfloor v_P(d)/2\rfloor}$ and $\mathfrak d=(d)J^{-2}$. We have $T=O+J^{-1}v$. Its relative trace-dual is $H=(J/i)T$ since the different is $(i)J^{-1}T$ (locally replace $v$ by $v$ divided by a generator of $J$ and take the derivative of its monic quadratic). In particular $H^2=\mathfrak d^{-1}T$. The four factors of $\mathfrak d$ have norms $9,9,9,19$. [Scalar maximal order](ScalarTransfer19.md#the-field-and-its-odd-place-tests)
+
+Use the split algebra $L+Lj$ with $j^2=\epsilon$ and $jz=\bar z j$. For every $r\bmod\mathfrak d$ satisfying $r^2=\epsilon\bmod\mathfrak d$, set
+
+$$\Lambda_r=T+H(j-r).$$
+
+There are two roots at each of the four odd primes. To see closure, put $h=j-r$. For $t\in T$, $ht=\bar t h+r(\bar t-t)$ with $\bar t-t\in H^{-1}$. For $x,y\in H$ one has $(xh)(yh)=(\epsilon-r^2)x\bar y-rx\operatorname{Tr}(y)h$, with the two coefficients in $T,H$ respectively. A pseudo-basis consists of $1,v,i^{-1}h,vi^{-1}h$ with coefficient ideals $O,J^{-1},J,O$. Its reduced trace Gram determinant is $-\epsilon^2$, a unit, so the order is maximal. Its additive index over $T+Tj$ is $\#(H/T)=13851$. The verifier constructs all sixteen pseudo-bases using the four residue square roots. [Order constructor](verify_norm_conic19.gp) · [Voight, Quaternion Algebras, chapters 15 and 23](https://math.dartmouth.edu/~jvoight/quat.html)
+
+For completeness, outside $\mathfrak d$ the natural order is already maximal. At each $P\mid\mathfrak d$, choose a local square root $s$ of $\epsilon$ and realize the algebra on $L_P$ by letting $j$ act as $s$ times conjugation. A local maximal order containing $T_P$ is the endomorphism ring of a $T_P$-stable lattice. Such lattices are the fractional ideals of this ramified quadratic discrete valuation ring. Up to $E_P^\times$-homothety there are two, distinguished by the parity of the valuation. The two roots of $\epsilon$ give distinct orders since changing $r$ by a unit changes the condition on $H/T$ at $P$. This exhausts the local and global choices.
+
+To search one order, take $k\in J^{-1}$, $x\in J$, $u\in O$ and set
+
+$$V=(2x-57u)/d,\qquad U=u,\qquad Y=k-rV,\qquad S=dY^2+\epsilon(U^2-dV^2).$$
+
+These are the coordinates of twice the traceless part of each order element. Indeed write its $j$-coefficient as $(x+uv)/i$ and write its $T$-summand as $c+kv$. Every maximal order in a split quaternion algebra is the endomorphism ring of a rank-two projective $O$-lattice. Over a Dedekind domain that lattice is a sum of two ideals. Projection to either summand gives an idempotent of reduced trace one and norm zero. Twice its traceless part squares to $1$, proving the representation claim. For $S=s^2$ the element $(s+Yi)/(U+Vi)$ has norm $\epsilon$ whenever $U+Vi\ne0$. In the original coordinates its homogeneous numerator is $u_0+v_0i$ with $u_0=sU-dYV$, $v_0=YU-sV$, and its denominator is $U^2-dV^2$. Supply $u_0-v_0,2v_0$ with norm label `beta` to the verifier. No square in this search has yet yielded the pairing sign. [Lean norm identity](NormConic19.lean) · [Sign evaluator](verify_norm_conic19.py)
+
 ## Fields of definition of the three points
 
 For each of the three specified equations, every point has $v\ne0$ and its slope $u/v$ generates $E$ over $\mathbf Q$. The corresponding norm element $u+v\theta$ or $u+v\sqrt\epsilon$ generates its degree-108 field. These restrictions hold independently of $q$.

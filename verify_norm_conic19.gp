@@ -127,6 +127,27 @@ conic_subfields(n) = {
   );
 };
 
+\\ For each root modulo the relative discriminant, return a maximal order
+\\ as four columns in (1,i,j,ij) and the four coefficient ideals.
+conic_quaternion_orders(n,eps,d) = {
+  my(f=idealfactor(n,d),J=idealfactorback(n,f[,1],apply(v->v\2,f[,2])));
+  my(D=idealdiv(n,d,idealpow(n,J,2)),primes=idealfactor(n,D),count=matsize(primes)[1]);
+  if(vecsort(vector(count,i,idealnorm(n,primes[i,1])))!=[9,9,9,19] ||
+     Vec(primes[,2])!=[1,1,1,1] || denominator(nfalgtobasis(n,eps))!=1 || nfeltnorm(n,eps)!=1,
+     error("Wrong quaternion level or unit"));
+  my(roots=vector(count,i,my(m=nfmodprinit(n,primes[i,1]));nfmodprlift(n,sqrt(nfmodpr(n,eps,m)),m)));
+  my(ideals=[1,idealinv(n,J),J,1],orders=List(),diagonal=matdiagonal([2,2*d,2*eps,-2*d*eps]));
+  for(mask=0,2^count-1,
+    my(r=nfbasistoalg(n,idealchinese(n,primes,vector(count,i,(-1)^bittest(mask,i-1)*roots[i]))));
+    if(denominator(idealdiv(n,r^2-eps,D))!=1,error("Invalid quaternion congruence"));
+    my(basis=[1,-57/2,0,-r/2; 0,1/2,-r/d,57*r/(2*d); 0,0,0,1/2; 0,0,1/d,-57/(2*d)]);
+    if(matdet(basis~*diagonal*basis)!=-eps^2,error("Wrong reduced trace determinant"));
+    listput(orders,[r,basis,ideals]);
+  );
+  print("Verified 16 quaternion maximal orders of index 13851 over the crossed-product order.");
+  Vec(orders);
+};
+
 conic_check(n) = {
   my(k=-3*(1+5*(1+rootfive)/2),a=nfalgtobasis(n,dualalpha),f=idealfactor(n,a),odd=List());
   if(denominator(a)!=1 || vecmin(nfeltsign(n,smallbeta))!=1,error("Invalid integral or real input"));
@@ -146,6 +167,7 @@ conic_check(n) = {
     neg*=rho_relative_symbol(n,pr,referencec+referencey,-referencey,conicc,conicy);
   );
   if(pos!=1 || neg!=1,error("Wrong conic reference sign"));
+  conic_quaternion_orders(n,conicepsilon,9-12*(1+rootfive)/2);
   reference_conductors(n);
   conic_switched_check(n);
   print("Verified the six exceptional valuations, both global norm symbols and the adjoint.");
