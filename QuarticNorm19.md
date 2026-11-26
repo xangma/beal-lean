@@ -1,6 +1,6 @@
 # A degree-72 norm for the exponent-19 pairing
 
-For the branch $A^3+B^5=C^{19}$ with $3\mid BC$ and $5\mid AC$, an explicit element of a degree-72 field can now be used to compute the remaining Cassels–Tate sign under $q=0$. The equation $N_{D/F}(z)=k_0$ has a solution in $D^\times$ unconditionally. The target $k_0$ has absolute norm $-171$, the smallest absolute value of a norm attained by an integral representative of its squareclass in $F$. An integral solution of this exact equation must generate one of twelve explicit ideals. Constructing a witness remains open. [Rank obstruction](CuspLog19.md) · [Conic sign formula](NormConic19.md) · [Field and target certificate](QuarticField19.json)
+For the branch $A^3+B^5=C^{19}$ with $3\mid BC$ and $5\mid AC$, an explicit element of a degree-72 field can now be used to compute the remaining Cassels–Tate sign under $q=0$. The equation $N_{D/F}(z)=k_0$ has a solution in $D^\times$ unconditionally. The target $k_0$ has absolute norm $-171$, the smallest absolute value of a norm attained by an integral representative of its squareclass in $F$. An integral solution of this exact equation must generate one of twelve explicit ideals. A quadratic in the quartic generator always gives the required norm squareclass for some two coefficients in $F$. Each of the twelve ideals also supplies an integral squareclass witness after adding two factors over one auxiliary prime. Constructing either witness remains open. [Quadratic representatives](QuadraticNorm19.md) · [Auxiliary prime theorem](QuarticIdeals19.md) · [Rank obstruction](CuspLog19.md) · [Conic sign formula](NormConic19.md) · [Field and target certificate](QuarticField19.json)
 
 ## From a quartic element to the sign
 
@@ -20,7 +20,7 @@ If the right side is $\kappa t^2$ for any $t\in F^\times$, then $v\ne0$ since $\
 
 ## The exact target and the twelve ideals
 
-The certificate specifies $g_0\in\mathcal O_F$ by the integral numerator of $g_0 f'(y)$ for the defining polynomial $f$ of $F$. Set $k_0=\kappa/g_0^2$. Its principal ideal is $\mathfrak p_3\mathfrak p_{19}$ with norms 9 and 19. These are the two primes where every representative of $[\kappa]$ has odd valuation. Every integral representative has absolute norm of magnitude at least $9\cdot19$, and $N_{F/\mathbf Q}k_0=-171$ attains that bound. Every solution of the exact norm equation generates $D$ over $\mathbf Q$, since its rational norm has valuation one at 19 and a norm from a proper subfield would be a power of its index.
+The certificate specifies $g_0\in\mathcal O_F$ by the integral numerator of $g_0 f'(y)$ for the defining polynomial $f$ of $F$. Set $k_0=\kappa/g_0^2$. Its principal ideal is $\mathfrak p_3\mathfrak p_{19}$ with norms 9 and 19. These are the two primes where every representative of $[\kappa]$ has odd valuation. Every integral representative has absolute norm of magnitude at least $9\cdot19$, and $N_{F/\mathbf Q}k_0=-171$ attains that bound. Every squareclass witness generates $D$ over $\mathbf Q$. The compact equation has precisely one subfield in each of the degrees $1,2,18,72$, counting the two endpoints. Its proper subfields therefore lie in $F$, and their elements and products have fourth-power relative norm. [Subfield enumeration](https://pari.math.u-bordeaux.fr/dochtml/html/General_number_fields.html#nfsubfields)
 
 The following local checks prove that $k_0$ is an exact norm.
 
@@ -39,7 +39,7 @@ All twelve products contain one prime from each row. To find an integral solutio
 
 At the two marked primes, **eight valuation-parity profiles cover every squareclass witness**, including fractional ones. The certificate gives a generator of $\mathfrak p_{19}$ of norm 19. Dividing $k_0$ by it generates $\mathfrak p_3$ with norm $-9$. Above each prime the valuation parities of any witness have odd sum, since every relative residue degree is one. Multiplying by the base generator at 3 toggles all four parities, so one can retain a single odd prime in four ways. The generator at 19 toggles the two unramified primes and preserves parity at the ramified one. This leaves two choices, one unramified prime or the ramified prime. Both scalars change the relative norm by a fourth power and affect no other prime. Other primes can occur in a fractional solution or a solution up to squares.
 
-There are exactly **ten independent squareclass bits** in the possible base-unit discrepancy. For an ordinary $F$-unit the only local norm obstructions occur at 2. In the degree-two dyadic completion, all three pair characters are unramified and vanish on units. At the degree-16 completion their product is trivial, leaving at most two independent tests. The certificate exhibits two ordinary units with independent Hilbert-symbol vectors there. Thus the local tests have rank two on the 12-dimensional space $U_F/U_F^2$. The Hasse norm principle identifies the ten-dimensional kernel with $(U_F\cap N_{D/F}D^\times)/U_F^2$. The subgroup realized by norms of ordinary $D$-units remains to be computed. [Unit witnesses](QuarticField19.json) · [Local and ideal arithmetic](verify_quartic_norm19.gp)
+There are exactly **ten independent squareclass bits** in the possible base-unit discrepancy. For an ordinary $F$-unit the only local norm obstructions occur at 2. In the degree-two dyadic completion, all three pair characters are unramified and vanish on units. At the degree-16 completion their product is trivial, leaving at most two independent tests. The certificate exhibits two ordinary units with independent Hilbert-symbol vectors there. Thus the local tests have rank two on the 12-dimensional space $U_F/U_F^2$. The Hasse norm principle identifies the ten-dimensional kernel with $(U_F\cap N_{D/F}D^\times)/U_F^2$. If $h(E)$ is odd, ordinary $D$-units realize all ten bits. Their unconditional image remains open. [Conditional unit correction](QuarticIdeals19.md#when-the-auxiliary-prime-can-be-removed) [Unit witnesses](QuarticField19.json) · [Local and ideal arithmetic](verify_quartic_norm19.gp)
 
 ## Reproduction
 
@@ -52,7 +52,7 @@ To work with the twelve ideal lattices in PARI, run the commands below from the 
 
 ```sh
 uv run --python 3.12 verify_quartic_norm19.py --gp-input /tmp/beal-quartic.gp
-gp -fq -s 260000000 /tmp/beal-quartic.gp verify_bitangent19_arithmetic.gp verify_middle19_reciprocity.gp verify_quartic_norm19.gp
+gp -fq -s 260000000 /tmp/beal-quartic.gp verify_bitangent19_arithmetic.gp verify_middle19_reciprocity.gp quadratic_norm19.gp verify_quartic_norm19.gp
 ```
 
 Pass `--element element.json` to the first verification command to evaluate a witness. Supply one array of up to 72 rational coefficients in ascending powers of the compact generator, using strings for fractions. The driver checks the relative norm squareclass, converts the element to conic coordinates and passes the point to the existing sign evaluator. [Conic formula and sign convention](NormConic19.md)

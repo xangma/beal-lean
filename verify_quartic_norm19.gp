@@ -59,6 +59,7 @@ q_verify_compact_field() = {
   quartic_abs=qabs_pol;
   if(poldegree(quartic_abs)!=72 || pollead(quartic_abs)!=1 || !polisirreducible(quartic_abs) || polsturm(quartic_abs)!=12,
     error("Compact absolute degree, irreducibility or signature"));
+  if(vecsort(apply(poldegree,nfsubfields(quartic_abs,0,1)))!=[1,2,18,72],error("Quartic absolute subfields"));
   my(xi=Mod(x,quartic_abs), denominator=Mod(deriv(quartic_abs),quartic_abs));
   ellabs=Mod(qabs_quartic,quartic_abs)/denominator;
   ysabs=Mod(qabs_subfield,quartic_abs)/denominator;
@@ -133,9 +134,39 @@ q_integral_ideals() = {
   ideals;
 };
 
+q_auxiliary_ideals(I) = {
+  my(n=quartic_nf,p=quartic_auxiliary_primes,out=List());
+  for(i=1,3,for(j=i+1,4,listput(out,idealmul(n,I,idealmul(n,p[i],p[j])))));
+  Vec(out);
+};
+
+q_split_auxiliary() = {
+  my(n=quartic_nf,h=q_base_integer(qaux239_coeffs),pr=idealfactor(F0,h));
+  if(denominator(nfalgtobasis(F0,h))!=1 || nfeltnorm(F0,h)!=-239 || matsize(pr)!=[1,2] ||
+     nfeltval(F0,Mod(y,fn)-191,pr[1,1])<1,error("Auxiliary base prime"));
+  my(f=idealfactor(n,subst(lift(h),y,ysabs)),xi=Mod(x,quartic_abs));
+  if(matsize(f)!=[4,2] || Vec(f[,2])!=[1,1,1,1],error("Auxiliary prime decomposition"));
+  quartic_auxiliary_primes=Vec(f[,1]);
+  my(roots=[[169,32],[205,171],[211,16],[226,20]]);
+  foreach(quartic_auxiliary_primes,p,
+    if(p.e!=1 || p.f!=1 ||
+       #select(r->nfeltval(n,xi-r[1],p)>0 && nfeltval(n,ellabs-r[2],p)>0,roots)!=1,
+       error("Auxiliary root or degree")));
+  my(options=q_auxiliary_ideals(quartic_ideals[1]));
+  if(#Set(options)!=6 || Set(apply(I->idealnorm(n,I),options))!=[171*239^2],error("Auxiliary ideals"));
+  print("Verified the generator of the split prime at 239 and its six auxiliary prime pairs.");
+};
+
 q_run() = {
+  q_discriminant_identity(); q_quadratic_local();
+  if(type(qquadratic)=="t_VEC",
+    my(a=qquadratic[1],b=qquadratic[2]);
+    if(!nfeltispower(F0,q_monic_norm(a,b)/kapF,2),error("Quadratic norm is outside the target squareclass"));
+    q_save_point(x^2+a*x+b,"point.json");
+  );
   q_verify();q_exact_norm_data();q_verify_compact_field();
   quartic_ideals=q_integral_ideals();
+  q_split_auxiliary();
   print("Verified 12 integral norm ideals and eight marked-prime parity profiles after scalar multiplication.");
   if(type(qcandidate)=="t_POLMOD",q_save_point(q_relative_element(qcandidate),"point.json"));
   print("VERIFIED QUARTIC NORM REDUCTION");
