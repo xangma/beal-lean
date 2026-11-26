@@ -5,8 +5,8 @@ Beal’s conjecture says that if positive integers satisfy $A^x+B^y=C^z$ with $x
 ## Results
 
 - **There are no positive coprime solutions to $A^3+B^5=C^{11}$ with $3\mid BC$ and $5\mid AC$.** When $10\mid A$ and $3\mid B$, the signed trace at 2 already excludes form **e**. The full branch uses the Frey representation, an explicit genus-two curve, a 2-descent and Chabauty over $\mathbb Q(\sqrt5)$. The other divisibility cases of this signature remain open in this project. [Local exclusions](Signature3511.md) · [Proof and certificates](CuspExclusion.md)
-- For every prime $p\ge13$, a positive coprime solution of $A^3+B^5=C^p$ with $3\mid BC$ and $5\mid AC$ would require **$624030=2\cdot3\cdot5\cdot11\cdot31\cdot61\mid C$** and a further prime divisor $\ell\ge2p-1$ with $\ell\equiv\pm1\bmod p$. The cubic base must satisfy **$A\bmod220\in\{1,89,131,219\}$**. At 31 and 61 only four good-reduction cases pass the first Frey representation's point-count test. The second representation excludes all four. [Parity](UniformParity.md) · [Joint sieve](EvenRightBase.md#testing-both-lines-at-31-and-61) · [Cubic base](EvenRightBase.md#toric-splitting-at-a-common-parameter) · [Further prime divisor](EvenRightBase.md#the-unramified-alternative)
-- **For each fixed prime $p\ge13$, only finitely many global parameters can support both prescribed cyclotomic lines**, even before imposing the power equation. The first representation's trivial quotient gives a point on a cover whose every component has genus at least two. For any finite set of primes, infinitely many parameters from positive coprime $A,B>1$ carry both lines and satisfy the power equation locally throughout that set. Whether even one primitive parameter meets all the global conditions remains open. [Residual characters](EvenRightBase.md#the-two-characters) · [Global finiteness](EvenRightBase.md#finitely-many-global-parameters-for-each-exponent) · [Local construction](EvenRightBase.md#common-parameters-at-finitely-many-places)
+- For every prime $p\ge13$, a positive coprime solution of $A^3+B^5=C^p$ with $3\mid BC$ and $5\mid AC$ would require **$831750242070=2\cdot3\cdot5\cdot11\cdot19\cdot29\cdot31\cdot41\cdot59\cdot61\mid C$** and **$A\bmod220\in\{1,89,131,219\}$**. Some prime divisor $\ell\ge2p-1$ of $C$ satisfies $\ell\equiv\pm1\bmod p$. It is distinct from the ten listed primes except possibly when $(p,\ell)=(29,59)$. [Parity](UniformParity.md) · [Joint order tests](EvenRightBase.md#testing-the-companion-jacobian-at-19-29-41-and-59) · [Cubic base](EvenRightBase.md#toric-splitting-at-a-common-parameter) · [Further prime divisor](EvenRightBase.md#the-unramified-alternative)
+- **For each fixed prime $p\ge13$, only finitely many global parameters can support both prescribed cyclotomic lines.** For a given first-cover point on the primitive branch, a cyclotomic $p$-torsion test on an explicit genus-two Jacobian decides whether it lifts to the second. At $p=19$ either chosen pair of projective line covers gives a joint curve of genus 82. Whether any eligible primitive parameter passes globally remains open. Every finite list of local tests still admits infinitely many parameters. [Global lifting test and joint curve](CompanionPrym.md) · [Finiteness](EvenRightBase.md#finitely-many-global-parameters-for-each-exponent) · [Local construction](EvenRightBase.md#common-parameters-at-finitely-many-places)
 - For $p=19$, a primitive solution in this family would force **Mordell–Weil rank at least three**. Two independent classes are known. When the strict class quotient has dimension $q=0$, a negative Cassels–Tate sign proves rank two and excludes the branch. The sign can be computed from a monic quadratic with two coefficients in a degree-18 field. Such a pair exists unconditionally, and at least one coefficient must generate the full field. The coefficients and sign remain unknown. [Rank obstruction](CuspLog19.md) · [Quadratic norm test](QuadraticNorm19.md) · [Conic sign formula](NormConic19.md)
 - Lean proves the conjecture for $A,B,C\leq 6$ with unbounded exponents. It also proves that if an odd prime $q$ divides both left exponents and $A,B$ are coprime, then $C$ has two distinct prime factors, one congruent to $1\bmod 2q$. [General theorems](Beal.lean)
 - An exact search of bases 1 through 256 and exponents 3 through 1024 found 2,535 distinct equalities between power values and zero primitive solutions. The search counts each equality once across different representations of the same power. [Search program](Search.lean) · [Search result](search.log)
@@ -18,15 +18,15 @@ For exponent 19 the strict ideal quotient has **$q=0$ under GRH for its nontrivi
 ```mermaid
 flowchart TD
     accTitle: Paths to resolving Beal’s conjecture
-    accDescr: In one family the exponent 11 is excluded. For each prime exponent at least 13 the global candidate set is finite, and every finite list of local tests still admits parameters. Exponent 19 also has a rank test.
+    accDescr: In one family the exponent 11 is excluded. For each prime exponent at least 13 there is a finite set of first-cover parameters and an explicit test for lifting each one. Determining their common points is open. Exponent 19 also has a rank test.
     B["Beal’s conjecture"] -->|Disprove| X["Find a primitive equality<br/>None in the bounded search"]
     B -->|Prove| R["Cover every exponent triple<br/>from 4 and the odd primes"]
     R -.-> O["Other triples and divisibility cases<br/>beyond this descent"]
     R --> F["A³ + B⁵ = Cᵖ<br/>3 ∣ BC and 5 ∣ AC"]
-    F --> K["p = 11 excluded<br/>Prime p ≥ 13 forces 624030 ∣ C"]
+    F --> K["p = 11 excluded<br/>Prime p ≥ 13 forces ten primes to divide C"]
     K --> H["p = 19<br/>A solution would force rank ≥ 3"]
     K --> U["Finitely many global parameters per p<br/>Both lines survive finite local tests"]
-    U --> M["Determine which global points<br/>carry both lines"]
+    U --> M["Apply the companion torsion test<br/>to the global first-cover points"]
     H --> P["Establish q = 0<br/>Find a quadratic norm witness"]
     P --> V["−1 excludes this branch<br/>+1 leaves its rank unresolved"]
 ```
@@ -38,7 +38,7 @@ For pairwise coprime exponents $r,s,u$, every $t\ne0,1$ in any field occurs as $
 | To follow | Start here | What the supporting files establish |
 | --- | --- | --- |
 | The restricted $p=11$ proof | [Cusp exclusion](CuspExclusion.md) | The local sieve forces a stable line, the explicit cover represents it, and descent and Chabauty exclude its finite parameters. The checks below reproduce the computational steps. |
-| The argument for all $p\ge13$ in this family | [Uniform parity](UniformParity.md) and [the even right-hand base](EvenRightBase.md) | These notes give necessary conditions on any solution and specify the remaining obstruction. |
+| The argument for all $p\ge13$ in this family | [Uniform parity](UniformParity.md), [the even right-hand base](EvenRightBase.md) and [the companion Jacobian](CompanionPrym.md) | These notes give the ten forced prime divisors, the global lifting criterion and the remaining rational-point problem. |
 | The open $p=19$ calculation | [Level 19](Level19.md), [strict classes](StrictClasses19.md) and [the pairing sign](NormConic19.md) | The files with “19” in their names record models, arithmetic certificates and intermediate reductions for this one exponent. The JSON files supply exact coefficients to the corresponding verifiers. |
 | Independent calculations | [Degree-11 fields](DegreeEleven.md), [bounded quintic points](CuspClasses.md#small-points-and-their-images) and [bounded integer search](Search.lean) | These give additional field restrictions or results within stated search bounds. They can be skipped when following the main exclusion. |
 

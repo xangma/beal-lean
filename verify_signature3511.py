@@ -13,7 +13,7 @@ import subprocess
 from ast import literal_eval
 from collections import Counter
 from fractions import Fraction
-from math import gcd, isqrt
+from math import gcd, isqrt, prod
 from pathlib import Path
 
 
@@ -66,6 +66,24 @@ def curve_counts(field, elements):
             rhs = field.add(field.add(constant, field.scale(10 * t, x3)), t*t % field.p)
             counts[t - 2] += squares[rhs]
     return counts
+
+
+def companion_curve_counts(field, elements):
+    """Counts on Z²=t(5+2w)+(t²/27)(w²−5)³ for all ordinary t."""
+    q = field.p
+    inverse27 = pow(27, -1, q)
+    squares = Counter(field.mul(y, y) for y in elements)
+    terms = []
+    for w in elements:
+        quadratic = field.add(field.mul(w, w), q-5)
+        cube = field.mul(field.mul(quadratic, quadratic), quadratic)
+        terms.append((field.scale(inverse27, cube), field.add(5, field.scale(2, w))))
+    return [
+        squares[t*t*inverse27 % q] + sum(
+            squares[field.add(field.scale(t*t, a), field.scale(t, b))] for a, b in terms
+        )
+        for t in range(2, q)
+    ]
 
 
 def parity_points_at_two(field, *, even_b):
@@ -161,14 +179,16 @@ def verify_split_prime(field, signs):
         twice_middle = total**2 - (p*p+1-counts[1])
         if twice_middle % 2 or (total % 11, (twice_middle//2 - 2*p) % 11) in allowed:
             raise ArithmeticError(f"Unexpected Frobenius polynomial at {p} for {(a, b)}")
-        if p in (31, 61):
+        if p != 11:
             common_line_rows.append((a, b, *counts))
     if covered != admissible:
         raise ArithmeticError(f"Incomplete parameter coverage at {p}")
     print(f"{p}: all {len(covered)} good residue pairs in {orbits} scaling orbits "
           f"exclude the proposed traces {sorted(traces)} modulo 11")
-    if common_line_rows:
+    if p in (31, 61):
         verify_common_lines(field, common_line_rows)
+    elif common_line_rows:
+        verify_additional_common_lines(field, common_line_rows)
 
 
 def verify_inert_prime(field):
@@ -192,11 +212,11 @@ def verify_inert_prime(field):
     print(f"{p}: all {pairs} good residue pairs exclude trace {required} modulo 11 over F{q}")
 
 
-def generic_polynomials(field):
+def generic_polynomials(field, count_points=curve_counts):
     """X²−(r+s)X+rs for the two real-multiplication traces."""
     p = field.p
-    counts1 = curve_counts(field, range(p))
-    counts2 = curve_counts(field, range(field.size))
+    counts1 = count_points(field, range(p))
+    counts2 = count_points(field, range(field.size))
     result = []
     for n1, n2 in zip(counts1, counts2):
         trace = p + 1 - n1
@@ -222,16 +242,18 @@ def cyclotomic_reduce(coeffs):
     return coeffs[:8]
 
 
-def minus_absolute_square_trace(field, t):
-    """Field trace of τ times its conjugate for the order-30 Euler character."""
+def minus_euler_traces(field, t):
+    """Field traces of the signed Euler sum τ and of τ times its conjugate."""
     q = field.p
     generator = field.powers[q + 1]  # Norm of the generator of F_(q²)^×.
     logs = {pow(generator, i, q): i for i in range(q - 1)}
     if len(logs) != q - 1 or (q - 1) % 30:
         raise ValueError("Expected a prime field containing the thirtieth roots of unity")
     u = pow(t, -1, q)
-    exponents = Counter((-logs[x] + 11*(logs[(x-u) % q] - logs[x-1])) % 30
+    exponents = Counter((5*logs[t] - logs[x] + 11*(logs[(x-u) % q] - logs[x-1])) % 30
                         for x in range(2, q) if x != u)
+    signed_trace = -sum(n * prod(d*(e % d == 0)-1 for d in (2, 3, 5))
+                        for e, n in exponents.items())
     # ζ_30 = -ζ_15^8. Multiply the sum by its complex conjugate.
     square = [0] * 15
     for i, a in exponents.items():
@@ -246,7 +268,21 @@ def minus_absolute_square_trace(field, t):
     constant, *other = cyclotomic_reduce(trace)
     if any(other):
         raise ArithmeticError("The cyclotomic field trace must be rational")
-    return constant
+    return signed_trace, constant
+
+
+def minus_absolute_square_trace(field, t):
+    return minus_euler_traces(field, t)[1]
+
+
+def verify_companion_model(field):
+    q = field.p
+    first = companion_curve_counts(field, range(q))
+    second = companion_curve_counts(field, range(field.size))
+    for t, (n1, n2) in enumerate(zip(first, second), 2):
+        if minus_euler_traces(field, t) != (4*(q+1-n1), 4*(q*q+1-n2+4*q)):
+            raise ArithmeticError(f"Companion and Euler traces differ at {(q, t)}")
+    print(f"{q}: both companion traces agree at all {q-2} smooth parameters")
 
 
 def verify_common_lines(field, rows):
@@ -273,6 +309,37 @@ def verify_common_lines(field, rows):
     if actual != expected[q]:
         raise ArithmeticError(f"Unexpected plus survivors or minus traces at {q}: {actual}")
     print(f"{q}: the minus trace excludes every surviving pair ({len(actual)} checked)")
+    verify_companion_model(field)
+
+
+def verify_additional_common_lines(field, rows):
+    """Test the two possible twists of the second Jacobian at each surviving parameter."""
+    q = field.p
+    expected = {19: {}, 41: {},
+                29: {(19, 31): (961, 801, 981), (9, 31): (961, 821, 941)},
+                59: {(19, 61): (3721, 3595, 3595), (17, 29): (3364, 3580, 3580),
+                     (16, 17): (2601, 3131, 4091)}}
+    minus1 = companion_curve_counts(field, range(q))
+    minus2 = companion_curve_counts(field, range(q*q))
+    actual = {}
+    for a, b, n1, n2 in rows:
+        if q in (19, 41):
+            n1 = 2*(q+1)-n1
+        order = (n1*n1+n2)//2-q
+        for p in range(13, isqrt(order)+1):
+            if gcd(p, 2310) != 1 or order % (p*p):
+                continue
+            if not a*b:
+                raise ArithmeticError(f"Unexpected surviving axis at {(q, a, b, p)}")
+            t = -b**5*pow(a, -3, q) % q
+            n, n_squared = minus1[t-2], minus2[t-2]
+            pair = sorted((m*m+n_squared)//2-q for m in (n, 2*(q+1)-n))
+            if any(value % (p*p) == 0 for value in pair):
+                raise ArithmeticError(f"Companion order permits the prime square at {(q, t, p)}")
+            actual[t, p] = (order, *pair)
+    if actual != expected[q]:
+        raise ArithmeticError(f"Unexpected plus survivors or companion orders at {q}: {actual}")
+    print(f"{q}: both lines force t=1 in the residue field ({len(actual)} plus candidates)")
 
 
 def trace_polynomial(value):

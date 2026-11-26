@@ -42,10 +42,11 @@ def norm_coefficients(model):
     return norm
 
 
-def specialize_expression(raw):
-    """Substitute x=253125s² and y=375s into a published GP polynomial."""
-    s = fmpq_poly([0, 1])
-    coordinates = {"x": 253125*s**2, "y": 375*s}
+def specialize_expression(raw, coordinates=None):
+    """Evaluate a published GP polynomial, by default on the plus Frey family."""
+    if coordinates is None:
+        s = fmpq_poly([0, 1])
+        coordinates = {"x": 253125*s**2, "y": 375*s}
 
     def read(node):
         if isinstance(node, ast.Name):

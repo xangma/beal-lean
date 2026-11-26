@@ -137,14 +137,15 @@ theorem splitPrimePointCounts :
 
 /-- List (t,p,#J) whenever p ≥ 13, gcd(p,2310) = 1 and p² divides the
 Jacobian order. This includes every prime p ≥ 13. The label q denotes ∞. -/
-private def squareDivisorCandidates (q d : Nat) : List (Nat × Nat × Nat) :=
+private def squareDivisorCandidates (q d : Nat) (twist : Bool := false) : List (Nat × Nat × Nat) :=
   let xs := List.range q
   let squares := squareMask q
   let base := xs.map fun x => powers q d (x,0)
   let half := (List.range' 1 ((q-1)/2)).flatMap fun y => xs.map fun x => powers q d (x,y)
   (representatives q).flatMap fun (a,b) => Id.run do
     let values := base.map fun x => (sextic q a b x).1
-    let n₁ : Int := (q : Int) + 2 + (values.map (signedCharacter squares)).sum
+    let raw : Int := (q : Int) + 2 + (values.map (signedCharacter squares)).sum
+    let n₁ := if twist then 2*(q+1 : Int)-raw else raw
     let halfSum := half.foldl (fun sum x =>
       let (u,v) := sextic q a b x
       sum + signedCharacter squares ((u*u+q-d*v*v%q)%q)) 0
@@ -158,6 +159,47 @@ private def squareDivisorCandidates (q d : Nat) : List (Nat × Nat × Nat) :=
 theorem jointSquareDivisorCandidates :
     squareDivisorCandidates 31 3 = [(15,41,1681)] ∧
     squareDivisorCandidates 61 2 = [(33,17,4624), (28,59,3481), (27,37,5476)] := by
+  decide +kernel
+
+/-- The toric twist of the first curve is nonsquare at 19 and 41.
+At 29 and 59 only five ordinary (parameter, exponent) pairs survive. -/
+theorem additionalSquareDivisorCandidates :
+    squareDivisorCandidates 19 2 true = [] ∧ squareDivisorCandidates 41 3 true = [] ∧
+    squareDivisorCandidates 29 2 = [(19,31,961), (9,31,961)] ∧
+    squareDivisorCandidates 59 2 = [(19,61,3721), (17,29,3364), (16,17,2601)] := by
+  decide +kernel
+
+/-- The two possible quadratic-twist Jacobian orders for the monic companion
+sextic (w²−5)³ + (27/t)(2w+5). The quadratic extension has basis 1, √d. -/
+private def companionOrders (q d t : Nat) : Nat × Nat := Id.run do
+  let squares := squareMask q
+  let xs := List.range q
+  let mul := fun (a b : Nat × Nat) =>
+    ((a.1*b.1+d*a.2*b.2)%q, (a.1*b.2+a.2*b.1)%q)
+  let c := 27*t^(q-2)%q
+  let value := fun (a b : Nat) =>
+    let w₂ := mul (a,b) (a,b)
+    let v := ((w₂.1+q-5)%q, w₂.2)
+    let cube := mul (mul v v) v
+    ((cube.1+c*(2*a+5))%q, (cube.2+2*c*b)%q)
+  let base := xs.map fun a => (value a 0).1
+  let off := (List.range' 1 ((q-1)/2)).flatMap fun b => xs.map fun a =>
+    let (u,v) := value a b
+    signedCharacter squares ((u*u+q-d*v*v%q)%q)
+  let n₁ : Int := (q : Int)+2+(base.map (signedCharacter squares)).sum
+  let n₂ : Int := (q*q : Nat)+2+(base.countP (· != 0) : Int)+2*off.sum
+  let order := fun (n : Int) => ((n*n+n₂)/2-q).toNat
+  let a := order n₁
+  let b := order (2*(q+1 : Int)-n₁)
+  return (min a b, max a b)
+
+theorem companionOrderExclusion :
+    let rows : List (Nat × Nat × Nat) := [(29,19,31),(29,9,31),(59,19,61),(59,17,29),(59,16,17)]
+    rows.map (fun (q,t,_) => companionOrders q 2 t) =
+      [(801,981),(821,941),(3595,3595),(3580,3580),(3131,4091)] ∧
+    rows.all (fun (q,t,p) =>
+      let (a,b) := companionOrders q 2 t
+      a % (p*p) != 0 && b % (p*p) != 0) := by
   decide +kernel
 
 /-- Tr(τ τ̄) for the primitive degree-30 Euler character at a good parameter.
@@ -191,3 +233,5 @@ end Beal.SplitPrimeSieve
 #print axioms Beal.SplitPrimeSieve.uniformPointCountsAtEleven
 #print axioms Beal.SplitPrimeSieve.jointSquareDivisorCandidates
 #print axioms Beal.SplitPrimeSieve.jointCompanionTraceExclusion
+#print axioms Beal.SplitPrimeSieve.additionalSquareDivisorCandidates
+#print axioms Beal.SplitPrimeSieve.companionOrderExclusion

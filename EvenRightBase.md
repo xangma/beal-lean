@@ -4,7 +4,7 @@ Under the hypotheses of the [uniform parity argument](UniformParity.md), let $p\
 
 $$330\mid C,\qquad J[\lambda]^{\rm ss}=\theta\oplus\theta\omega,$$
 
-where $\theta$ cuts out $\mathbb Q(\zeta_{15})^+/K$ and $\omega$ is the mod-$p$ cyclotomic character. The two Frey representations together force **$624030=2\cdot3\cdot5\cdot11\cdot31\cdot61\mid C$** and **$A\bmod220\in\{1,89,131,219\}$**. A further prime $\ell\mid C$ has $Nv\equiv1\bmod p$ for some $v\mid\ell$ of $K$. Hence $\ell\equiv\pm1\bmod p$ and $C\ge624030(2p-1)$. [Joint sieve](#testing-both-lines-at-31-and-61) · [Restriction on the cubic base](#toric-splitting-at-a-common-parameter)
+where $\theta$ cuts out $\mathbb Q(\zeta_{15})^+/K$ and $\omega$ is the mod-$p$ cyclotomic character. The two Frey representations together force **$831750242070=2\cdot3\cdot5\cdot11\cdot19\cdot29\cdot31\cdot41\cdot59\cdot61\mid C$** and **$A\bmod220\in\{1,89,131,219\}$**. Some prime $\ell\mid C$ has $Nv\equiv1\bmod p$ for a place $v\mid\ell$ of $K$. Hence $\ell\equiv\pm1\bmod p$ and $\ell\ge2p-1$. It is distinct from all ten primes except for the possibility $(p,\ell)=(29,59)$. [Joint order tests](#testing-the-companion-jacobian-at-19-29-41-and-59) · [Restriction on the cubic base](#toric-splitting-at-a-common-parameter) · [Prime divisor](#the-unramified-alternative)
 
 The companion minus motive is modular on this branch. **Any such solution forces both Frey representations to be reducible at every $\lambda\mid p$.** After their respective quadratic twists, both have semisimplification $\mathbf1\oplus\omega$. For the minus representation the decisive comparison is at 11. Lean checks the final congruence for every prime $p\ge13$. [Modularity](#modularity-of-the-minus-motive) · [Proof of reducibility](#the-minus-representation-at-the-varying-prime) · [Lean checks](Signature3511.lean)
 
@@ -166,6 +166,20 @@ This follows by projecting the point-count formula onto $\chi$. The four branch 
 
 Thus the two prescribed global lines force **$t\equiv1$ at both 31 and 61** for coprime $A,B$, even before imposing a global right-hand power. For a solution both primes divide $C$. The further prime divisor with $Nv\equiv1\bmod p$ is distinct from both since they split in $K$ and $p\nmid30\cdot60$. More generally, if $q>5$ splits in $K$ and $q\nmid C$, the same rational subgroup and the Weil bound give $p^2\le\#J^\theta(\mathbb F_q)\le(1+\sqrt q)^4$. Hence every such split prime with $(1+\sqrt q)^2<p$ must divide $C$. [The further divisor](#the-unramified-alternative)
 
+## Testing the companion Jacobian at 19, 29, 41 and 59
+
+For $q=19,29,41,59$, choose a place of $K$ above $q$. All four primes split. A prescribed cyclotomic line at every coefficient prime makes $p^2$ divide the order of the normalized Jacobian at good reduction, by the same quotient and torsion-injection argument used above. This includes $p=q$. The plus twist has $\theta(q)=-1,+1,-1,+1$ respectively. We enumerate the scaling orbits of all $A,B\bmod q$ with $A^3+B^5\ne0$, including both axes. At 19 and 41 the first Jacobian has no admissible square divisor. At 29 and 59 its five surviving cases have $AB\ne0$. The explicit companion is smooth at all five. At each $t$ we compute both quadratic-twist orders, covering every possible $D_A$ and either place above $q$. [Order and injection argument](#testing-both-lines-at-31-and-61) · [Companion curve and twist](CompanionPrym.md#deriving-the-companion-jacobian)
+
+| $q$ | $t\bmod q$ | $p$ | First Jacobian order | Two possible companion orders |
+| ---: | ---: | ---: | ---: | --- |
+| 29 | 19 | 31 | 961 | 801, 981 |
+| 29 | 9 | 31 | 961 | 821, 941 |
+| 59 | 19 | 61 | 3721 | 3595, 3595 |
+| 59 | 17 | 29 | 3364 | 3580, 3580 |
+| 59 | 16 | 17 | 2601 | 3131, 4091 |
+
+In every row both companion orders fail divisibility by $p^2$. Thus **every primitive common lift on this branch has $t\equiv1\bmod q$ at all four primes**. This conclusion uses the prescribed global lines before requiring an integral $p$th root. For a solution, $19\cdot29\cdot41\cdot59\mid C$. Together with the previous six primes this gives the ten-prime divisor above. The four new primes split in $K$ and among $18,28,40,58$ only $58$ has a prime divisor at least 13, namely 29. This gives $C\ge831750242070(2p-1)$ for $p\ne29$. [Lean kernel order calculations](SplitPrimeSieve.lean) · [Independent point counts](verify_signature3511.py)
+
 ## Finitely many global parameters for each exponent
 
 **For each fixed prime $p\ge13$ there are only finitely many $t\in K\setminus\{0,1\}$ for which the twisted plus representation has a trivial quotient at even one $\lambda\mid p$.** This bounds the set of common parameters before imposing any power conditions on $t$ or $1-t$.
@@ -202,7 +216,7 @@ For $v\mid C$ with $v\nmid p$, write $s=\eta_{D_A}(\mathrm{Frob}_v)$. The two lo
 
 ## Common parameters at finitely many places
 
-**For every fixed prime $p\ge13$ and every finite set $S$ of rational primes, there are positive coprime $A,B>1$ with one parameter $t=-B^5/A^3$ satisfying the power equation locally and carrying both prescribed local cyclotomic lines at all places over $S$.** Choose $M>0$ divisible by $9,624030,p$ and every prime of $S$. Set
+**For every fixed prime $p\ge13$ and every finite set $S$ of rational primes, there are positive coprime $A,B>1$ with one parameter $t=-B^5/A^3$ satisfying the power equation locally and carrying both prescribed local cyclotomic lines at all places over $S$.** Choose $M>0$ divisible by $9,831750242070,p$ and every prime of $S$. Set
 
 $$ A=M^p/3-1,\qquad B=1+A M^{2p}. $$
 
@@ -212,4 +226,4 @@ $$ A^3+B^5=M^p U,\qquad U\in\mathbb Z,\qquad U\equiv1\bmod M^{p-1}. $$
 
 At every $\ell\mid M$, Hensel's lemma makes $U$ a $p$th power in $\mathbb Q_\ell$, including at $\ell=p$ since $p-1>2v_\ell(p)$. Thus there is a local $C_\ell=M U^{1/p}$ with $v_\ell(C_\ell)=v_\ell(M)$. Also $v_\ell(1-u)=p\,v_\ell(M)$ and $-A=1-M^p/3$ is a local square, including at 2. The preceding torus calculation makes both local signs trivial. The cyclotomic Tate subspace of each split torus meets the natural lattice in a saturated line and gives the prescribed residual character, also above $p$. [Lean integer identity and coprimality](Signature3511.lean) · [Toric uniformization, §4](https://www.math.u-bordeaux.fr/~qliu/articles/rational-neron.pdf)
 
-As $M$ runs through multiples of the chosen primes, $|t|>A^2M^{10p}$ grows without bound. One may also include a prime $r\equiv1\bmod 5p$ in $M$ to realize the required divisibility at a further split place. Thus infinitely many distinct negative rational parameters pass the specified local tests at every place in $S$. The roots $C_\ell$ and the invariant lines are local. A global exclusion still requires controlling points on the two covers above the same rational $t$, with the prescribed characters and a single integral right-hand power. [Global finiteness for fixed $p$](#finitely-many-global-parameters-for-each-exponent)
+As $M$ runs through multiples of the chosen primes, $|t|>A^2M^{10p}$ grows without bound. One may also include a prime $r\equiv1\bmod 5p$ in $M$ to realize the required divisibility at a further split place. Thus infinitely many distinct negative rational parameters pass the specified local tests at every place in $S$. At a supplied global point of the first cover, the companion Jacobian now decides whether the second prescribed line exists over the same rational $t$. Enumerating the common points and imposing a single integral right-hand power remain open. [Global finiteness for fixed $p$](#finitely-many-global-parameters-for-each-exponent) · [Global lifting test](CompanionPrym.md)

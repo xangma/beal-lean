@@ -8,7 +8,8 @@ import Mathlib.Tactic
 /-! Branch cycles of the invariant-line covers for the (3,5,p) Frey family
 at p=11 and p=19, and a genus bound for the cover of nonzero invariant
 covectors at p ≥ 13. A finite slope is x/y and infinity is `none`.
-The traces at zero satisfy u²+u−1 = 0. The trace at infinity is −1. -/
+The traces at zero satisfy u²+u−1 = 0. In the Euler normalization the
+traces at infinity are −1 on the plus system and +1 on the companion. -/
 
 public section
 
@@ -126,6 +127,56 @@ theorem covectorCoverGenus {p d f g : ℤ} (hp : 13 ≤ p) (hd : 0 < d)
     mul_nonneg (by omega) (sub_nonneg.mpr hfixed)
   nlinarith only [hnonpos, hdegree, hfixedGap]
 
+/-- The two polynomial maps defining the plus quotient and its double cover. -/
+theorem companionChebyshev (a b : ℚ) :
+    a^3-3*a+2 = (a-1)^2*(a+2) ∧
+    b^5-5*b^3+5*b+2 = (b+2)*(b^2-b-1)^2 := by
+  constructor <;> ring
+
+/-- The quotient by simultaneous negation has the reciprocal plus sextic. -/
+theorem companionQuotient (t s w : ℚ) (h : w^2-(5+t*s^3)*w+5+3*s = 0) :
+    (2*w-(5+t*s^3))^2 = t^2*s^6+10*t*s^3-12*s+5 := by
+  linear_combination 4*h
+
+/-- Summing the two square roots in the double cover gives the companion sextic. -/
+theorem companionPrymEquation (t s w a b : ℚ)
+    (hsum : a^2+b^2=t*(5+t*s^3)) (hprod : a*b=t*w) (hw : w^2=5+3*s) :
+    27*(a+b)^2 = 27*t*(5+2*w)+t^2*(w^2-5)^3 := by
+  rw [hw]
+  linear_combination 27*hsum+54*hprod
+
+/-- A repeated root of the companion sextic forces the branch parameter t=1. -/
+theorem companionSexticSmooth {k : Type*} [Field k] [CharZero k] (t w : k)
+    (h : t*(w^2-5)^3+27*(2*w+5)=0) (h' : 6*t*w*(w^2-5)^2+54=0) : t=1 := by
+  have hn : w^2+3*w+1=0 := by
+    linear_combination (w*h-(w^2-5)*h'/6)/45
+  have hfactor : w*(w^2-5)^2 = -9 := by
+    linear_combination (w^3-3*w^2-2*w+9)*hn
+  linear_combination -(h'-6*t*hfactor)/54
+
+theorem companionNodalSextic (w : ℚ) :
+    (w^2-5)^3+27*(2*w+5) = (w^2+3*w+1)^2*(w^2-6*w+10) := by ring
+
+/-- Removing the square scale from the primitive parameter gives an integral sextic. -/
+theorem integralCompanionSextic (a b x t : ℚ) (hb : b ≠ 0) (ht : t ≠ 0)
+    (hab : t*a^3 = -b^5) :
+    b^6*(((x/b)^2-5)^3+27/t*(2*(x/b)+5)) =
+      (x^2-5*b^2)^3-27*a^3*(2*x+5*b) := by
+  field_simp
+  linear_combination 27*(2*x+5*b)*hab
+
+/-- The trace squared of the geometric word DU⁻¹ separates the projective
+systems, even up to an automorphism of the residue field. The two traces at
+infinity in the Euler normalization are −1 and +1. -/
+theorem companionWordTrace {k : Type*} [Field k] (u : k) (hu : u^2+u-1=0)
+    (h8 : (8 : k) ≠ 0) : (2*u+1)^2=5 ∧ (2*u-1)^2≠5 := by
+  constructor
+  · linear_combination 4*hu
+  · intro h
+    have he : (8:k)*u=0 := by linear_combination 4*hu-h
+    have hz := (mul_eq_zero.mp he).resolve_left h8
+    simp [hz] at hu
+
 /-- Pacetti–Villagra Torcomian's Igusa invariants converted to the
 weighted Igusa–Clebsch coordinates in Elkies–Kumar, Corollary 15. -/
 theorem humbertCoordinates (t : ℚ) (ht : t ≠ 0) :
@@ -164,6 +215,25 @@ theorem gundlachCoordinates (t : ℚ) (ht : t ≠ 0) (ht₁ : t ≠ 1) :
     ring
   constructor <;> field_simp [ht, sub_ne_zero.mpr ht₁] <;> ring
 
+/-- The companion sextic t(w²−5)³+27(2w+5) in the same Humbert and
+Gundlach coordinates as the plus curve. -/
+theorem companionModuliCoordinates (t : ℚ) (ht : t ≠ 0) (ht₁ : t ≠ 1) :
+    let s := t/(t-1)
+    let x := 1800000*s*(s-1)
+    let y := -(4000/3)*s
+    let g := -27/(160*t)
+    let h := -19683*(t-1)/(25600000*t^3)
+    let k := 8000*t^2
+    1200*t*(40*t-27) = k*6*(4*g+1) ∧
+    16402500*t^2 = k^2*9*g^2 ∧
+    360855000*t^3*(688*t-513) = k^3*9*(4*h+9*g^3+2*g^2) ∧
+    77484097800000*t^4*(t-1)^2 = k^5*4*h^2 ∧
+    g = -x/(6*y^2) ∧ x^2/y^5 = h ∧
+    2*(6250*h^2-4500*g^2*h-1350*g*h-108*h-972*g^5-324*g^4-27*g^3) =
+      5*(729*(128*t^2-99*t-27)/(512000*t^3))^2 := by
+  dsimp
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> field_simp [ht, sub_ne_zero.mpr ht₁] <;> ring
+
 local instance : Fact (Nat.Prime 19) := ⟨by decide⟩
 
 /-- At either coefficient prime over 19 the line cover is transitive:
@@ -181,6 +251,21 @@ theorem levelNineteenBranchCycles :
 theorem levelNineteenGenus :
     (cycles 20 5 0, cycles 20 19 1, cycles 20 3 2) = (4,2,8) ∧
     2*(4:ℤ)-2 = 20-4-2-8 := by decide
+
+/-- The companion translation has the opposite trace for DU. Its fixed
+counts together with those of the plus cover give genus 82 for their
+connected degree-400 product over the parameter line. -/
+theorem levelNineteenCompanionCycles :
+    let U := fun (c : ZMod 19) (x : Option (ZMod 19)) => x.map (· + 1 - c)
+    let W : Option (ZMod 19) → Option (ZMod 19)
+      | none => some (-1)
+      | some z => if z = 0 then none else some (-1-z⁻¹)
+    (∀ c : ZMod 19, c=4 ∨ c=14 →
+      (∀ x, lineAtZero c (U c (W x)) = x ∧ (U c)^[19] x = x ∧ W^[3] x = x) ∧
+      fixed (U c) = 1 ∧ fixed W = 2) ∧
+    (cycles 400 5 0, cycles 400 19 1, cycles 400 3 4) = (80,22,136) ∧
+    2*(82:ℤ)-2 = 400-80-22-136 := by
+  decide +kernel
 
 -- Ordered root permutations from the certified loops in verify_cover19_monodromy.py.
 def sheets19AtZero (pos : Bool) : Fin 20 → Fin 20 :=
@@ -354,8 +439,13 @@ end Beal.IsogenyCover
 #print axioms Beal.IsogenyCover.freySheetIdentification
 #print axioms Beal.IsogenyCover.genera
 #print axioms Beal.IsogenyCover.covectorCoverGenus
+#print axioms Beal.IsogenyCover.companionPrymEquation
+#print axioms Beal.IsogenyCover.companionSexticSmooth
+#print axioms Beal.IsogenyCover.integralCompanionSextic
+#print axioms Beal.IsogenyCover.companionWordTrace
 #print axioms Beal.IsogenyCover.levelNineteenBranchCycles
 #print axioms Beal.IsogenyCover.levelNineteenGenus
+#print axioms Beal.IsogenyCover.levelNineteenCompanionCycles
 #print axioms Beal.IsogenyCover.levelNineteenSheetIdentification
 #print axioms Beal.IsogenyCover.levelNineteenCuspJetKernel
 #print axioms Beal.IsogenyCover.levelNineteenCuspLogIndependent
@@ -366,5 +456,6 @@ end Beal.IsogenyCover
 #print axioms Beal.IsogenyCover.levelNineteenCuspInfiniteOrder
 #print axioms Beal.IsogenyCover.humbertCoordinates
 #print axioms Beal.IsogenyCover.gundlachCoordinates
+#print axioms Beal.IsogenyCover.companionModuliCoordinates
 #print axioms Beal.IsogenyCover.sameCuspAboveNineteen
 #print axioms Beal.IsogenyCover.cuspTransversality
