@@ -4,6 +4,9 @@
 # ///
 """Check the plane model over Q(sqrt(5)). Uses python-flint 0.8.0."""
 
+if not __debug__:
+    raise RuntimeError("These checks require Python assertions. Run without optimization.")
+
 import argparse
 import json
 import hashlib

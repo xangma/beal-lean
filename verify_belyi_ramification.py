@@ -3,6 +3,9 @@
 Run `sage -python verify_belyi_ramification.py HyperellipticModel.json`.
 All polynomial operations are exact in Q(sqrt(5))[x].
 """
+if not __debug__:
+    raise RuntimeError("These checks require Python assertions. Run without optimization.")
+
 import argparse
 import json
 from pathlib import Path

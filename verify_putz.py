@@ -1,4 +1,7 @@
 """Exact finite checks for the unit-coefficient degree-11 Belyi algebra."""
+if not __debug__:
+    raise RuntimeError("These checks require Python assertions. Run without optimization.")
+
 from math import gcd
 
 

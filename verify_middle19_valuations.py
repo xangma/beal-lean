@@ -1,5 +1,8 @@
 """Verify exceptional odd-place valuation restrictions on the 27 squareclass coordinates."""
 
+if not __debug__:
+    raise RuntimeError("These checks require Python assertions. Run without optimization.")
+
 from functools import reduce
 from itertools import product
 from operator import xor

@@ -3,6 +3,9 @@
 # dependencies = ["python-flint==0.8.0"]
 # ///
 """Check the genus-two sextic and its birational map to the degree-12 isogeny cover."""
+if not __debug__:
+    raise RuntimeError("These checks require Python assertions. Run without optimization.")
+
 import argparse
 import json
 from math import lcm

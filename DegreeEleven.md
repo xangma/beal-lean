@@ -7,7 +7,7 @@ Suppose $A^3+B^5=C^{11}$ is a positive primitive solution in the branch with $33
 | $B^{10}\equiv89\bmod121$ | $-15^{10}11^9$ | $S_{11}$ |
 | $B^{10}\not\equiv89\bmod121$ | $-15^{10}11^{11}$ | $S_{11}$ or $\mathbb F_{11}\rtimes\mathbb F_{11}^{\times}$ |
 
-In the affine case $E$ is isomorphic to one of $\mathbb Q(\sqrt[11]{3^i5})$, $1\le i\le10$. Putz gives the Belyi map and ramification bounds for general coefficients. His nine nonexistence results have specific non-unit coefficients. We specialize his map here using $3,5,11\mid C$. [Putz, §§1.2 and 5.2–5.3](https://research.vu.nl/files/367784086/Thesis_CasperPutz.pdf)
+In the affine case $E$ is isomorphic to one of $\mathbb Q(\sqrt[11]{3^i5})$, $1\le i\le10$. Putz gives the Belyi map and ramification bounds for general coefficients. His nine nonexistence results have specific non-unit coefficients. We specialize his map here using $3,5,11\mid C$. The verifier checks the derivative, local coefficient valuations and residue tests used below. [Putz, §§1.2 and 5.2–5.3](https://research.vu.nl/files/367784086/Thesis_CasperPutz.pdf) · [Finite arithmetic verifier](verify_putz.py)
 
 ## The completions
 

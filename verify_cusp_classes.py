@@ -1,4 +1,7 @@
 """Check the squareclass and cusp restrictions over K=Q(√5) using exact arithmetic."""
+if not __debug__:
+    raise RuntimeError("These checks require Python assertions. Run without optimization.")
+
 from fractions import Fraction as F
 from itertools import product
 from pathlib import Path

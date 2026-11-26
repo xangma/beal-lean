@@ -4,12 +4,10 @@ Beal’s conjecture says that if positive integers satisfy $A^x+B^y=C^z$ with $x
 
 ## Results
 
-- **There are no positive coprime solutions to $A^3+B^5=C^{11}$ with $3\mid BC$ and $5\mid AC$.** This includes $10\mid A$ and $3\mid B$. The computer-assisted proof uses the Frey representation, an explicit genus-two curve, a 2-descent and Chabauty over $\mathbb Q(\sqrt5)$. The remaining divisibility cases of this signature and the unrestricted conjecture are open in this project. [Proof and certificates](CuspExclusion.md)
+- **There are no positive coprime solutions to $A^3+B^5=C^{11}$ with $3\mid BC$ and $5\mid AC$.** When $10\mid A$ and $3\mid B$, the signed trace at 2 already excludes form **e**. The full branch uses the Frey representation, an explicit genus-two curve, a 2-descent and Chabauty over $\mathbb Q(\sqrt5)$. The other divisibility cases of this signature remain open in this project. [Local exclusions](Signature3511.md) · [Proof and certificates](CuspExclusion.md)
 - For every prime $p\ge13$, a positive coprime solution of $A^3+B^5=C^p$ with $3\mid BC$ and $5\mid AC$ would require **$330\mid C$** and a further prime divisor $\ell\ge2p-1$ with $\ell\equiv\pm1\bmod p$. In particular either left base being even excludes a solution. The proof uses PVT level lowering, Jaswal's reducibility criterion and exact computations at 2 and 11. The remaining case with those divisors of $C$ is open. [Parity and the factor 330](UniformParity.md) · [Global prime-divisor argument](EvenRightBase.md)
 - For $p=19$, a primitive solution in this family would force **Mordell–Weil rank at least three**. Two independent classes are known. When the strict class quotient has dimension $q=0$, a negative Cassels–Tate sign proves rank two and excludes the branch. The sign can be computed from a monic quadratic with two coefficients in a degree-18 field. Such a pair exists unconditionally, and at least one coefficient must generate the full field. The coefficients and sign remain unknown. [Rank obstruction](CuspLog19.md) · [Quadratic norm test](QuadraticNorm19.md) · [Conic sign formula](NormConic19.md)
 - Lean proves the conjecture for $A,B,C\leq 6$ with unbounded exponents. It also proves that if an odd prime $q$ divides both left exponents and $A,B$ are coprime, then $C$ has two distinct prime factors, one congruent to $1\bmod 2q$. [General theorems](Beal.lean)
-- For $A^3+B^5=C^{11}$ with $3\mid BC$ and $5\mid AC$, the Frey representations attached to a primitive solution would both have a stable line, and $1{,}740{,}853{,}256{,}652{,}510$ would divide $C$. The signed trace at 2 already excludes form **e** when $10\mid A$ and $3\mid B$. These deductions use the Pacetti–Villagra Torcomian level-lowering theorem, the LMFDB Hecke catalogue and exact point counts. [Local exclusions](Signature3511.md) · [Coefficient prime 11](IsogenyCover.md#why-11-divides-c) · [Lean point counts](SplitPrimeSieve.lean)
-- On the explicit genus-two curve over $\mathbb Q(\sqrt5)$ the Jacobian has rank 2 and torsion of order 2. The denominator conditions at 19, 31 and 59 force a point into two pairs of residue disks. Each pair contains exactly its known cusp, and both cusps map to $s=\infty$. This excludes every finite Beal parameter on this curve, without a height bound. [Proof](CuspExclusion.md) · [Model and map](HyperellipticModel.md) · [2-descent](JacobianDescent.md)
 - An exact search of bases 1 through 256 and exponents 3 through 1024 found 2,535 distinct equalities between power values and zero primitive solutions. The search counts each equality once across different representations of the same power. [Search program](Search.lean) · [Search result](search.log)
 
 For exponent 19 the strict ideal quotient has **$q=0$ under GRH for its nontrivial quadratic Hecke characters**. Unconditionally, in the degree-54 field all 587 primes outside $2,3,5,19$ of norm at most 4,314 and all 27 primes above $2,3,5,19$ are individually principal. Their principal divisors span the full integer lattice. A nontrivial strict character would force a zero with $5/8<\operatorname{Re}s<1$ and $|\operatorname{Im}s|<110$. The two classes in the quotient of the middle Selmer group by its strict characters are distinguished by Frobenius values at 23 and 71. [Principal ideals and the unit norm equation](NormUnits19.md) · [Class quotient](StrictClasses19.md) · [Finite zero test](StrictZeros19.md) · [Reciprocity and duality](MiddleReciprocity19.md)
@@ -33,7 +31,16 @@ flowchart TD
 
 For pairwise coprime exponents $r,s,u$, every $t\ne0,1$ in any field occurs as $-b^s/a^r$ for nonzero $a,b,c$ satisfying $a^r+b^s=c^u$. Thus testing the power equation at an auxiliary prime discards no noncuspidal parameter, even when $15p\mid\ell-1$ for $(3,5,p)$ with $p\ge7$ prime. The stable line in the Frey representation supplies an additional restriction in this family. [Lean proof](Beal.lean) · [Pacetti and Villagra Torcomian, Remark 7.15](https://arxiv.org/html/2512.17845v1#S7.Thmprop15)
 
-The bounded search covers bases 1–256 and exponents 3–1024. For exponent 19, a single square test decides each proposed coefficient pair. An alternative uses any of twelve ideals of norm 171 and two factors above one auxiliary prime. The strict class condition holds under the GRH stated above. [Exponent reduction](Beal.lean) · [Strict class condition](StrictZeros19.md) · [Quadratic witnesses](QuadraticNorm19.md) · [Auxiliary prime](QuarticIdeals19.md) · [Norm-nine criterion](VariableNorm19.md)
+## Which files matter for which result?
+
+| To follow | Start here | What the supporting files establish |
+| --- | --- | --- |
+| The restricted $p=11$ proof | [Cusp exclusion](CuspExclusion.md) | The local sieve forces a stable line, the explicit cover represents it, and descent and Chabauty exclude its finite parameters. The checks below reproduce the computational steps. |
+| The argument for all $p\ge13$ in this family | [Uniform parity](UniformParity.md) and [the even right-hand base](EvenRightBase.md) | These notes give necessary conditions on any solution and specify the remaining obstruction. |
+| The open $p=19$ calculation | [Level 19](Level19.md), [strict classes](StrictClasses19.md) and [the pairing sign](NormConic19.md) | The files with “19” in their names record models, arithmetic certificates and intermediate reductions for this one exponent. The JSON files supply exact coefficients to the corresponding verifiers. |
+| Independent calculations | [Degree-11 fields](DegreeEleven.md), [bounded quintic points](CuspClasses.md#small-points-and-their-images) and [bounded integer search](Search.lean) | These give additional field restrictions or results within stated search bounds. They can be skipped when following the main exclusion. |
+
+At exponent 19, the coefficient-recovery script regenerates the cover from the original archive. Its verifier can check the stored coefficients directly. [Coefficient recovery](recover_cover19.py) · [Cover verifier](verify_cover19.py)
 
 ## Reproduce
 
@@ -44,7 +51,9 @@ lake exe cache get
 lake build
 ```
 
-The Python check recomputes the local trace tables offline. The second invocation also compares the Hecke coefficients against the public LMFDB SQL mirror and requires `psql` and network access.
+The default build checks eight Lean modules. The stand-alone search uses the command below. Some exponent-19 matrix proofs also take generated inputs from their own drivers. [Example driver and kernel checks](MiddleReciprocity19.md)
+
+Run the Python certificates with assertions enabled. The first command recomputes the local trace tables offline. The second also compares the Hecke coefficients against the public LMFDB SQL mirror and requires `psql` and network access.
 
 ```sh
 python3 -B verify_signature3511.py
@@ -62,8 +71,6 @@ sage -python rank_certificate.py
 uv run --python 3.12 chabauty_certificate.py
 sage -python verify_coleman.py
 ```
-
-Two independent computations also restrict the corresponding degree-11 number field and find all quintic points through coordinate height 1,000. [Degree-11 field](DegreeEleven.md) · [Bounded quintic-point search](CuspClasses.md#small-points-and-their-images)
 
 To repeat the bounded search with the same Lean environment, run
 

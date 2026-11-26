@@ -1,4 +1,7 @@
 """Enumerate K-points with bounded coefficients in u=(a+bφ)/d and compute their s-images."""
+if not __debug__:
+    raise RuntimeError("These checks require Python assertions. Run without optimization.")
+
 import argparse
 import json
 from fractions import Fraction as F

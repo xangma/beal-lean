@@ -1,5 +1,8 @@
 """Verify the dyadic kernel of the bitangent squareclass map at level 19."""
 
+if not __debug__:
+    raise RuntimeError("These checks require Python assertions. Run without optimization.")
+
 from collections import Counter
 from functools import reduce
 from itertools import combinations, product

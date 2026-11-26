@@ -1,5 +1,8 @@
 """Independently check the cusp logarithms using SageMath Coleman integration."""
 
+if not __debug__:
+    raise RuntimeError("These checks require Python assertions. Run without optimization.")
+
 import json
 from pathlib import Path
 

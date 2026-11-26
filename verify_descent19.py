@@ -4,6 +4,9 @@
 # ///
 """Check the restrictions on 2-descent and endomorphisms of the genus-four Jacobian."""
 
+if not __debug__:
+    raise RuntimeError("These checks require Python assertions. Run without optimization.")
+
 from collections import Counter
 from itertools import combinations
 

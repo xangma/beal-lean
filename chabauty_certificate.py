@@ -4,6 +4,9 @@
 # ///
 """Certify the two cusp residue disks by Jacobian arithmetic modulo 19²."""
 
+if not __debug__:
+    raise RuntimeError("These checks require Python assertions. Run without optimization.")
+
 from itertools import combinations
 import json
 from pathlib import Path

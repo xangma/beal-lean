@@ -4,6 +4,9 @@
 # ///
 """Certify the characteristic-zero branch locus of the degree-20 map to s."""
 
+if not __debug__:
+    raise RuntimeError("These checks require Python assertions. Run without optimization.")
+
 import json
 from itertools import count
 from math import factorial

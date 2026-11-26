@@ -4,6 +4,9 @@
 # ///
 """Recover the stored quadratic-field factor directly from Milio's level-19 archive."""
 
+if not __debug__:
+    raise RuntimeError("These checks require Python assertions. Run without optimization.")
+
 import argparse
 import json
 from itertools import count

@@ -1,5 +1,8 @@
 """Verify the order-six inertia fixed dimension in the global bitangent spread."""
 
+if not __debug__:
+    raise RuntimeError("These checks require Python assertions. Run without optimization.")
+
 from collections import Counter
 from itertools import combinations
 

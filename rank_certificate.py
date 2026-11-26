@@ -2,6 +2,9 @@
 
 Run with SageMath's Python. All number-field class and unit calls request proof.
 """
+if not __debug__:
+    raise RuntimeError("These checks require Python assertions. Run without optimization.")
+
 from itertools import product
 
 from sage.all import AA, GF, PolynomialRing, QuadraticField, matrix, prod
