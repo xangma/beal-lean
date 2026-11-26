@@ -256,6 +256,24 @@ theorem noCompanionFormAtEleven {p level : ℕ} (hp : p.Prime) (hlarge : 13 ≤ 
   have hsmall : p ≤ 8 := (Nat.Prime.dvd_factorial hp).mp hd'
   omega
 
+/-- Residues of the odd cubic base when its signed squareclass is a
+square at 5 and 11, and the equation forces A = ±1 mod 11. -/
+theorem commonLineResidues :
+    ((List.range 220).filter fun a =>
+      a % 2 == 1 && (a % 5 == 1 || a % 5 == 4) && (a % 11 == 1 || a % 11 == 10) &&
+      (List.range 11).any (fun x => x*x % 11 ==
+        (if a % 4 == 1 then a % 11 else (11 - a % 11) % 11))) = [1,89,131,219] := by
+  decide +kernel
+
+/-- Take M = 9h, v = M^(p−1), m = M^p. The factor 1+v*k is a local
+p-th power at each prime of M for p ≥ 13. -/
+theorem commonCuspIntegers (h v a b m : ℤ) (ha : a = 3*h*v-1)
+    (hm : m = 9*h*v) (hb : b = 1+a*m^2) :
+    IsCoprime a b ∧ ∃ k : ℤ, a^3+b^5 = m*(1+v*k) := by
+  refine ⟨⟨-m^2, 1, ?_⟩, ⟨-3*h+3*h^2*v+9*h*a*(b^4+b^3+b^2+b+1), ?_⟩⟩
+  · rw [hb]; ring
+  · rw [hb, hm, ha]; ring
+
 /-! At 2, the residue of the unit part of the parameter is 1. We evaluate
 the two Jacobi sums in (38) and (39) over 𝔽₁₆. A four-bit integer represents
 a polynomial modulo X⁴+X+1. Multiplication by X shifts and reduces by 19
@@ -1061,6 +1079,8 @@ end Beal.Signature3511
 #print axioms Beal.Signature3511.companionIsogenyFactorization
 #print axioms Beal.Signature3511.companionIsogenyQuartic
 #print axioms Beal.Signature3511.noCompanionFormAtEleven
+#print axioms Beal.Signature3511.commonLineResidues
+#print axioms Beal.Signature3511.commonCuspIntegers
 #print axioms Beal.Signature3511.nonzeroFieldElementsAtTwo
 #print axioms Beal.Signature3511.jacobiAtTwo
 #print axioms Beal.Signature3511.pairedCoefficientReductions

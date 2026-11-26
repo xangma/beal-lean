@@ -6,7 +6,8 @@ public import Mathlib.LinearAlgebra.Matrix.Notation
 import Mathlib.Tactic
 
 /-! Branch cycles of the invariant-line covers for the (3,5,p) Frey family
-at p=11 and p=19. A finite slope is x/y and infinity is `none`.
+at p=11 and p=19, and a genus bound for the cover of nonzero invariant
+covectors at p ≥ 13. A finite slope is x/y and infinity is `none`.
 The traces at zero satisfy u²+u−1 = 0. The trace at infinity is −1. -/
 
 public section
@@ -108,6 +109,22 @@ theorem genera :
     (cycles 12 5 2, cycles 12 11 1, cycles 12 3 0) = (4,2,4) ∧
     (cycles 144 5 (2*2), cycles 144 11 (1*1), cycles 144 3 0) = (32,14,48) ∧
     (2*(2:ℤ)-2 = 12-4-2-4) ∧ (2*(26:ℤ)-2 = 144-32-14-48) := by decide
+
+/-- Riemann–Hurwitz for an orbit of d nonzero covectors. Inertia at 0 and ∞
+acts freely with orders 5 and 3. At 1 it fixes f covectors, and the orbit
+of its fixed direction contains at least p+1 distinct lines. -/
+theorem covectorCoverGenus {p d f g : ℤ} (hp : 13 ≤ p) (hd : 0 < d)
+    (hfixed : (p+1)*f ≤ d)
+    (hgenus : 15*p*(2*g-2) = (7*p-15)*d - 15*(p-1)*f) : 2 ≤ g := by
+  by_contra! hsmall
+  have hnonpos : (p+1)*(15*p*(2*g-2)) ≤ 0 :=
+    mul_nonpos_of_nonneg_of_nonpos (by omega)
+      (mul_nonpos_of_nonneg_of_nonpos (by omega) (by omega))
+  rw [hgenus] at hnonpos
+  have hdegree : 0 < p*(7*p-23)*d := mul_pos (mul_pos (by omega) (by omega)) hd
+  have hfixedGap : 0 ≤ 15*(p-1)*(d-(p+1)*f) :=
+    mul_nonneg (by omega) (sub_nonneg.mpr hfixed)
+  nlinarith only [hnonpos, hdegree, hfixedGap]
 
 /-- Pacetti–Villagra Torcomian's Igusa invariants converted to the
 weighted Igusa–Clebsch coordinates in Elkies–Kumar, Corollary 15. -/
@@ -336,6 +353,7 @@ end Beal.IsogenyCover
 #print axioms Beal.IsogenyCover.pairedTransitivity
 #print axioms Beal.IsogenyCover.freySheetIdentification
 #print axioms Beal.IsogenyCover.genera
+#print axioms Beal.IsogenyCover.covectorCoverGenus
 #print axioms Beal.IsogenyCover.levelNineteenBranchCycles
 #print axioms Beal.IsogenyCover.levelNineteenGenus
 #print axioms Beal.IsogenyCover.levelNineteenSheetIdentification

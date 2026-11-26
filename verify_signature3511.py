@@ -13,7 +13,7 @@ import subprocess
 from ast import literal_eval
 from collections import Counter
 from fractions import Fraction
-from math import gcd
+from math import gcd, isqrt
 from pathlib import Path
 
 
@@ -147,6 +147,7 @@ def verify_split_prime(field, signs):
     cubes = [field.mul(x, field.mul(x, x)) for x in range(p*p)]
     sixths = [field.mul(cube, cube) for cube in cubes]
     covered = set()
+    common_line_rows = []
     orbits = 0
     for a, b in sorted(admissible):
         if (a, b) in covered:
@@ -160,10 +161,14 @@ def verify_split_prime(field, signs):
         twice_middle = total**2 - (p*p+1-counts[1])
         if twice_middle % 2 or (total % 11, (twice_middle//2 - 2*p) % 11) in allowed:
             raise ArithmeticError(f"Unexpected Frobenius polynomial at {p} for {(a, b)}")
+        if p in (31, 61):
+            common_line_rows.append((a, b, *counts))
     if covered != admissible:
         raise ArithmeticError(f"Incomplete parameter coverage at {p}")
     print(f"{p}: all {len(covered)} good residue pairs in {orbits} scaling orbits "
           f"exclude the proposed traces {sorted(traces)} modulo 11")
+    if common_line_rows:
+        verify_common_lines(field, common_line_rows)
 
 
 def verify_inert_prime(field):
@@ -215,6 +220,59 @@ def cyclotomic_reduce(coeffs):
         for j, a in enumerate(phi):
             coeffs[k - 8 + j] -= leading * a
     return coeffs[:8]
+
+
+def minus_absolute_square_trace(field, t):
+    """Field trace of τ times its conjugate for the order-30 Euler character."""
+    q = field.p
+    generator = field.powers[q + 1]  # Norm of the generator of F_(q²)^×.
+    logs = {pow(generator, i, q): i for i in range(q - 1)}
+    if len(logs) != q - 1 or (q - 1) % 30:
+        raise ValueError("Expected a prime field containing the thirtieth roots of unity")
+    u = pow(t, -1, q)
+    exponents = Counter((-logs[x] + 11*(logs[(x-u) % q] - logs[x-1])) % 30
+                        for x in range(2, q) if x != u)
+    # ζ_30 = -ζ_15^8. Multiply the sum by its complex conjugate.
+    square = [0] * 15
+    for i, a in exponents.items():
+        for j, b in exponents.items():
+            e = (i - j) % 30
+            square[8*e % 15] += (-1 if e % 2 else 1) * a*b
+    trace = [0] * 15
+    for k in range(1, 15):
+        if gcd(k, 15) == 1:
+            for i, value in enumerate(square):
+                trace[k*i % 15] += value
+    constant, *other = cyclotomic_reduce(trace)
+    if any(other):
+        raise ArithmeticError("The cyclotomic field trace must be rational")
+    return constant
+
+
+def verify_common_lines(field, rows):
+    """Eliminate every prime-square divisor ≥13² allowed by the plus surface."""
+    q = field.p
+    expected = {31: {(15, 41): (1681, 72)},
+                61: {(27, 37): (5476, 128), (33, 17): (4624, 32), (28, 59): (3481, 168)}}
+    actual = {}
+    for a, b, n1, n2 in rows:
+        twice_order = n1*n1 + n2 - 2*q
+        if twice_order % 2:
+            raise ArithmeticError(f"Nonintegral Jacobian order at {(q, a, b)}")
+        order = twice_order // 2
+        for p in range(13, isqrt(order) + 1):
+            if gcd(p, 2*3*5*7*11) != 1 or order % (p*p):
+                continue
+            if not a*b:
+                raise ArithmeticError(f"Unexpected surviving axis at {(q, a, b)}")
+            t = -pow(b, 5, q) * pow(a, -3, q) % q
+            trace = minus_absolute_square_trace(field, t)
+            actual[t, p] = (order, trace)
+            if p == q or (8*(q+1)**2 - trace) % p == 0:
+                raise ArithmeticError(f"Common-line test left {(q, t, p)}")
+    if actual != expected[q]:
+        raise ArithmeticError(f"Unexpected plus survivors or minus traces at {q}: {actual}")
+    print(f"{q}: the minus trace excludes every surviving pair ({len(actual)} checked)")
 
 
 def trace_polynomial(value):

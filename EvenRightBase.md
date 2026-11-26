@@ -4,7 +4,7 @@ Under the hypotheses of the [uniform parity argument](UniformParity.md), let $p\
 
 $$330\mid C,\qquad J[\lambda]^{\rm ss}=\theta\oplus\theta\omega,$$
 
-where $\theta$ cuts out $\mathbb Q(\zeta_{15})^+/K$ and $\omega$ is the mod-$p$ cyclotomic character. We prove that $C$ has a rational prime divisor $\ell\nmid 330p$ with $N(v)\equiv1\bmod p$ for a place $v\mid\ell$ of $K$. Thus $\ell\equiv1\bmod p$ if it splits in $K$, and $\ell\equiv\pm1\bmod p$ if it is inert. Since $p-1$ and $p+1$ are even and larger than 2, $\ell\ge2p-1$. In particular $330\ell\mid C$ and $C\ge330(2p-1)$.
+where $\theta$ cuts out $\mathbb Q(\zeta_{15})^+/K$ and $\omega$ is the mod-$p$ cyclotomic character. The two Frey representations together force **$624030=2\cdot3\cdot5\cdot11\cdot31\cdot61\mid C$** and **$A\bmod220\in\{1,89,131,219\}$**. A further prime $\ell\mid C$ has $Nv\equiv1\bmod p$ for some $v\mid\ell$ of $K$. Hence $\ell\equiv\pm1\bmod p$ and $C\ge624030(2p-1)$. [Joint sieve](#testing-both-lines-at-31-and-61) · [Restriction on the cubic base](#toric-splitting-at-a-common-parameter)
 
 The companion minus motive is modular on this branch. **Any such solution forces both Frey representations to be reducible at every $\lambda\mid p$.** After their respective quadratic twists, both have semisimplification $\mathbf1\oplus\omega$. For the minus representation the decisive comparison is at 11. Lean checks the final congruence for every prime $p\ge13$. [Modularity](#modularity-of-the-minus-motive) · [Proof of reducibility](#the-minus-representation-at-the-varying-prime) · [Lean checks](Signature3511.lean)
 
@@ -144,3 +144,72 @@ For the natural Tate lattice one can see unramifiedness at $v\mid C$, $v\nmid30p
 If $V$ had no $\omega$-line, it would be a nonsplit extension of $k(\omega)$ by $k$, where $k=\mathcal O_K/\lambda$. Its inverse-cyclotomic extension class is unramified away from $30p$. At the remaining non-$p$ places the tame inertia test above requires $p\mid (Nv)^2-1$, impossible for $Nv=4,9,5$. At $v\mid p$ the finite flat model splits locally by the connected–étale argument above for a constant submodule and multiplicative quotient. The class would therefore give an unramified $\omega^{-1}$-quotient over $\mathbb Q(\zeta_{5p})$, excluded by the Stickelberger calculation. Hence $V$ contains an $\omega$-line. [Local extension argument](#a-nonsplit-extension-must-ramify) · [Class-group exclusion](#the-unramified-alternative)
 
 At either $v\mid11$ the trace of $V$ is now $12$ modulo $p$, forcing the toric sign $s=+1$ since $p\nmid24$. The eigenvalues $1,11$ are distinct, so the global $\omega$-line is the local toric line there. Thus both twisted Frey representations have a cyclotomic submodule and a trivial quotient. Their extension classes can differ. To exclude a solution by this route one must rule out a single primitive parameter $t=-B^5/A^3$ supporting both prescribed lines.
+
+## Testing both lines at 31 and 61
+
+Take $q=31$ or $61$ and suppose $q\nmid A^3+B^5$. The integral sextic then gives $J$ good reduction. Both primes split completely in $F=\mathbb Q(\zeta_{30})$, so $\theta$ is trivial at either place of $K$ above $q$. Quotient $J^\theta$ by the sum of its cyclotomic lines over all $\lambda\mid p$. The image of $J^\theta[p]$ on the quotient surface is the constant group $(\mathbb Z/p)^2$, including when $p$ is inert and the coefficient residue field has degree two. Good reduction is preserved by isogeny. This subgroup injects under reduction, also when $p=q$ since $K_v=\mathbb Q_p$ has ramification index $1<p-1$. Isogenous reductions have equal point counts, so $p^2\mid\#J(\mathbb F_q)$. [Integral model](Signature3511.md#further-forced-prime-divisors) · [Raynaud, Corollaire 3.3.6](https://www.numdam.org/articles/10.24033/bsmf.1779/)
+
+Write $N_i$ for the count on $y^2=x^6+10Bx^3+12Ax+5B^2$ over $\mathbb F_{q^i}$. The genus-two Frobenius polynomial gives $\#J=(N_1^2+N_2)/2-q$. Scaling $(A,B)$ by $(h^5,h^3)$ preserves these counts. The $930$ and $3660$ pairs with $A^3+B^5\ne0$ give $37$ and $67$ orbits, including both axes. The table gives every case passing the square-divisor test. All have $AB\ne0\bmod q$ and $p\ne q$. [Lean point counts](SplitPrimeSieve.lean) · [Independent enumeration](verify_signature3511.py)
+
+| $q$ | $t\bmod q$ | $p$ | $\#J(\mathbb F_q)$ | $\operatorname{Tr}_{F/\mathbb Q}(\tau\bar\tau)$ | $8(q+1)^2-\operatorname{Tr}_{F/\mathbb Q}(\tau\bar\tau)\bmod p$ |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| 31 | 15 | 41 | 1681 | 72 | 2 |
+| 61 | 33 | 17 | 4624 | 32 | 1 |
+| 61 | 28 | 59 | 3481 | 168 | 22 |
+| 61 | 27 | 37 | 5476 | 128 | 25 |
+
+For the minus representation put $u=1/t$, $T=(x-u)/(x-1)$ and take a character $\chi$ of order 30 on $\mathbb F_q^\times$. The trace on a primitive eigenspace of $Y^{30}=T^{11}/x$ is
+
+$$\tau=-\sum_{x\in\mathbb F_q\setminus\{0,1,u\}}\chi(T^{11}/x).$$
+
+This follows by projecting the point-count formula onto $\chi$. The four branch points are totally ramified and contribute zero on this eigenspace. Its Frobenius eigenvalues $\alpha,\beta$ have complex absolute value $\sqrt q$, so $\tau\bar\tau=q(\alpha+\beta)^2/(\alpha\beta)$. Scalar twists leave the trace-squared-over-determinant ratio invariant. The normalized minus representation has determinant $q$ and residual trace $q+1$ at every $\lambda\mid p$. Consequently $\tau\bar\tau\equiv(q+1)^2$ at every coefficient prime of $F$ above $p$. Since $p$ is unramified, its field trace must be $8(q+1)^2\bmod p$. Lean sums the eight conjugate characters using the Ramanujan sum for 30. Python multiplies the character sum by its conjugate in $\mathbb Z[\zeta_{15}]$. Every residue in the last column is nonzero. [Euler construction, §2.1](https://arxiv.org/abs/2412.08804)
+
+Thus the two prescribed global lines force **$t\equiv1$ at both 31 and 61** for coprime $A,B$, even before imposing a global right-hand power. For a solution both primes divide $C$. The further prime divisor with $Nv\equiv1\bmod p$ is distinct from both since they split in $K$ and $p\nmid30\cdot60$. More generally, if $q>5$ splits in $K$ and $q\nmid C$, the same rational subgroup and the Weil bound give $p^2\le\#J^\theta(\mathbb F_q)\le(1+\sqrt q)^4$. Hence every such split prime with $(1+\sqrt q)^2<p$ must divide $C$. [The further divisor](#the-unramified-alternative)
+
+## Finitely many global parameters for each exponent
+
+**For each fixed prime $p\ge13$ there are only finitely many $t\in K\setminus\{0,1\}$ for which the twisted plus representation has a trivial quotient at even one $\lambda\mid p$.** This bounds the set of common parameters before imposing any power conditions on $t$ or $1-t$.
+
+Fix $\lambda$ and put $k=\mathcal O_K/\lambda$. A trivial quotient gives a nonzero $G_K$-invariant $k$-linear functional on $J^\theta[\lambda]$. Over the punctured parameter line the nonzero functionals form a finite étale cover. Its geometric components correspond to the monodromy orbits on the nonzero vectors of the dual. The constant twist leaves geometric monodromy unchanged. Around $0$ and $\infty$ the eigenvalues are primitive fifth and third roots, respectively, also after reduction modulo $\lambda$. The monodromy at 1 is unipotent. The three generators have product one. A common invariant line is impossible, since the eigenvalues of orders 5 and 3 on it would have product one. The unipotent generator is nonidentity for the same reason, hence has order $p$ and a unique fixed direction $L$. [Pacetti–Villagra Torcomian, §2.1, equation (4)](https://arxiv.org/html/2512.17845v1#S2.SS1)
+
+Take a covector orbit of size $d$ and let $f$ of its vectors lie on $L$. Some conjugate of $L$ differs from $L$. Its translates under the unipotent generator give $p$ distinct directions besides $L$ itself. Every conjugate direction contains $f$ vectors from the orbit, and they are disjoint off zero. Thus $(p+1)f\le d$. At $0$ and $\infty$ every cycle has length 5 and 3 respectively. At 1 there are $f$ fixed sheets and $(d-f)/p$ other cycles. The genus $g$ of the smooth completion therefore satisfies
+
+$$2g-2=d-\frac d5-\frac d3-f-\frac{d-f}{p}
+  \ \ge\ d\left(\frac7{15}-\frac2{p+1}\right)>0.$$
+
+All components have genus at least two. Over a finite extension defining them, Faltings's theorem makes their rational points finite. This includes all the original $K$-points, and there are at most two $\lambda$ to consider. Determining these points and bounding $p$ uniformly remain open here. [Lean genus inequality](IsogenyCover.lean) · [Faltings, *Endlichkeitssätze für abelsche Varietäten über Zahlkörpern*](https://geodesic.mathdoc.fr/item/IM_1983__73_143051/)
+
+## Toric splitting at a common parameter
+
+Write $\eta_d$ for the character of $K(\sqrt d)/K$, allowing the trivial character. For odd $A$ prime to 15 put $D_A=(-1)^{(A-1)/2}A$. At every $v\mid C$, the sign on the torus after the prescribed twist is **trivial for the plus representation and $\eta_{D_A}|_{G_{K_v}}$ for the minus representation**. The same formulas apply whenever $t=-B^5/A^3$ is this close to 1 at the place in question and at $2,3,5$. We give the depth and the descent explicitly.
+
+Normalize $v_\ell(\ell)=1$ and assume $m=v_\ell(1-u)\ge13$. For the Euler covers write $y=t^{5/n}Y$, choosing the root near 1. The two base involutions $\gamma(x)=u/x$ and $\delta(x)=T$ lift as follows.
+
+| $n$ | $Y^n$ | $\gamma(Y)$ | $\delta(Y)$ |
+| ---: | --- | --- | --- |
+| 15 | $x^2T^8$ | $u^{2/3}/Y$ | $Y^4/T^2$ |
+| 30 | $T^{11}/x$ | $u^{1/3}/Y$ | $T^4/Y^{11}$ |
+
+The identities $T(T(x))=x$ and $T(u/x)=u/T(x)$ verify that the lifts are commuting involutions. In the original coordinates $\gamma(y)=1/y$ and the two formulas for $\delta(y)$ are $t^{-1}y^4/T^2$ and $t^2T^4/y^{11}$. They are defined over $\mathbb Q(t)$. Their conjugations of the deck group generate $H=\operatorname{Gal}(F/K)$, acting freely on each orbit of four primitive characters. Projection of the invariant direct sum onto one character gives its rank-two Euler realization over $F$. [Pacetti–Villagra Torcomian, §2.2](https://arxiv.org/html/2512.17845v1#S2.SS2) · [General Euler equation (8)](https://arxiv.org/abs/2412.08804)
+
+Use the outer domain $v_\ell(x-1)<m/2+1$ and the inner domain $v_\ell(x-1)>m/2-1$. On the outer domain one can extract an $n$th root of $T$ and on the inner domain one can extract an $n$th root of $x$, since the respective differences from 1 have valuation $>m/2-1>v_\ell(n)+1/(\ell-1)$. Over a splitting field each domain is a rational curve with $n$ disks removed. On their overlap $Y$ is close to a unique label $\zeta\in\mu_n$, giving $n$ annuli. The two vertices and $n$ edges have first Betti number $n-1$, the full genus by Riemann–Hurwitz. Their integral cycles give the torus character lattice up to duality. Orient the edges from outer to inner. Local Galois acts on their labels by its usual action on $\mu_n$. The involution $\gamma$ preserves orientation and sends $\zeta$ to $\zeta^{-1}$. The involution $\delta$ reverses orientation and raises $\zeta$ to $e=4$ or $-11$, respectively. [Two-domain calculation](#modularity-of-the-minus-motive) · [Semistable genus formula (4.18.1)](https://arxiv.org/pdf/1404.0279#page=15)
+
+On the primitive part $\mathbb Q(\zeta_n)$ the quotient torus is therefore the simultaneous eigenspace $\sigma_{-1}=+1,\ \sigma_e=-1$, where $\sigma_j(\zeta_n)=\zeta_n^j$. Its $K$-dimension is one. Its local sign comes by restriction from a single character of $H$, independent of the place and specialization. Over $F(t)$ passage from the Euler factor to the weight-two hypergeometric system contributes at most the constant quadratic character of $-1$ after the Tate normalization. Indeed the parameter sums are zero, and $d-b=2/15,-1/30$ in the two cases. Two descents of the same absolutely irreducible generic system differ by a character of $H$ by Schur's lemma. Thus the two underlying families have global toric signs $\kappa_+,\kappa_-$ near 1, ramified at most over $2,3,5$. [Golfieri Madriaga–Pacetti, Definition 2.4, Lemma 2.5 and Remark 3](https://arxiv.org/html/2412.08804v2#S2.SS1.SSS1)
+
+At each finite $v\nmid30$ we may specialize at $t=1-\ell^{13}$, where $\ell$ is its residue characteristic. The two nodes of the plus curve have branch character $\theta$. Hence $\kappa_+=\theta$ by Chebotarev. The minus specialization contributes $\eta_A$, so its sign after the prescribed twist is $\kappa_-\eta_A\Omega$. Its quotient by $\eta_{D_A}$ is unramified away from $2,3,5$ because $A/D_A=\pm1$. At those three primes $\Omega$ cancels toric inertia and $D_A\equiv1\bmod4$ is prime to 15, so the quotient is unramified there too. Narrow class number one gives $\kappa_-\eta_A\Omega=\eta_{D_A}$. For a solution the required depth is $v_\ell(1-u)=p\,v_\ell(C)$ at every $\ell\mid C$. [Branches of the two nodes](#a-nonsplit-extension-must-ramify)
+
+For $v\mid C$ with $v\nmid p$, write $s=\eta_{D_A}(\mathrm{Frob}_v)$. The two local diagonal characters give $s(1+Nv)\equiv1+Nv\bmod p$. Thus $s=+1$ whenever $p\nmid Nv+1$. At 5 and 11 this forces $D_A$ to be a square in both residue fields. Since $-1$ is a square modulo 5, $A\equiv\pm1\bmod5$. Modulo 11 the equation gives $A^3=-B^5=\pm1$ and cubing is bijective, so $A=\pm1\bmod11$. As $-1$ is a nonsquare modulo 11, the sign of $A\bmod11$ must match $(-1)^{(A-1)/2}$. This yields **$A\bmod220\in\{1,89,131,219\}$**. [Lean residue calculation](Signature3511.lean)
+
+## Common parameters at finitely many places
+
+**For every fixed prime $p\ge13$ and every finite set $S$ of rational primes, there are positive coprime $A,B>1$ with one parameter $t=-B^5/A^3$ satisfying the power equation locally and carrying both prescribed local cyclotomic lines at all places over $S$.** Choose $M>0$ divisible by $9,624030,p$ and every prime of $S$. Set
+
+$$ A=M^p/3-1,\qquad B=1+A M^{2p}. $$
+
+Then $\gcd(A,B)=1$ and $D_A=-A$. Expanding $A^3+1$ and factoring $B^5-1$ gives
+
+$$ A^3+B^5=M^p U,\qquad U\in\mathbb Z,\qquad U\equiv1\bmod M^{p-1}. $$
+
+At every $\ell\mid M$, Hensel's lemma makes $U$ a $p$th power in $\mathbb Q_\ell$, including at $\ell=p$ since $p-1>2v_\ell(p)$. Thus there is a local $C_\ell=M U^{1/p}$ with $v_\ell(C_\ell)=v_\ell(M)$. Also $v_\ell(1-u)=p\,v_\ell(M)$ and $-A=1-M^p/3$ is a local square, including at 2. The preceding torus calculation makes both local signs trivial. The cyclotomic Tate subspace of each split torus meets the natural lattice in a saturated line and gives the prescribed residual character, also above $p$. [Lean integer identity and coprimality](Signature3511.lean) · [Toric uniformization, §4](https://www.math.u-bordeaux.fr/~qliu/articles/rational-neron.pdf)
+
+As $M$ runs through multiples of the chosen primes, $|t|>A^2M^{10p}$ grows without bound. One may also include a prime $r\equiv1\bmod 5p$ in $M$ to realize the required divisibility at a further split place. Thus infinitely many distinct negative rational parameters pass the specified local tests at every place in $S$. The roots $C_\ell$ and the invariant lines are local. A global exclusion still requires controlling points on the two covers above the same rational $t$, with the prescribed characters and a single integral right-hand power. [Global finiteness for fixed $p$](#finitely-many-global-parameters-for-each-exponent)

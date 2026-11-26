@@ -1,13 +1,15 @@
 import Std
 
 /-!
-# Point counts at split and inert primes for the signature (3,5,11)
+# Point counts for the signatures (3,5,11) and (3,5,p)
 
 For a monic sextic over an odd finite field, the Frobenius trace is
 −1 minus the sum of quadratic characters of its values. We compute this
 trace modulo 11 over both 𝔽ₚ and 𝔽ₚ². If the two rank-two factors have
 trace r and determinant p, the required sums of Frobenius eigenvalues
 are 2r and 2r²−4p, respectively.
+For varying p the joint test at 31 and 61 uses exact Jacobian orders and
+the trace of a character sum for the second Frey representation.
 -/
 
 namespace Beal.SplitPrimeSieve
@@ -133,9 +135,59 @@ theorem splitPrimePointCounts :
     excludes 41 3 2 ∧ excludes 59 2 5 ∧ excludes 61 2 7 :=
   ⟨at19, at29, at31, at41, at59, at61⟩
 
+/-- List (t,p,#J) whenever p ≥ 13, gcd(p,2310) = 1 and p² divides the
+Jacobian order. This includes every prime p ≥ 13. The label q denotes ∞. -/
+private def squareDivisorCandidates (q d : Nat) : List (Nat × Nat × Nat) :=
+  let xs := List.range q
+  let squares := squareMask q
+  let base := xs.map fun x => powers q d (x,0)
+  let half := (List.range' 1 ((q-1)/2)).flatMap fun y => xs.map fun x => powers q d (x,y)
+  (representatives q).flatMap fun (a,b) => Id.run do
+    let values := base.map fun x => (sextic q a b x).1
+    let n₁ : Int := (q : Int) + 2 + (values.map (signedCharacter squares)).sum
+    let halfSum := half.foldl (fun sum x =>
+      let (u,v) := sextic q a b x
+      sum + signedCharacter squares ((u*u+q-d*v*v%q)%q)) 0
+    let n₂ : Int := (q*q : Nat) + 2 + (values.countP (· != 0) : Int) + 2*halfSum
+    let order := ((n₁*n₁+n₂)/2-q).toNat
+    let t := if a == 0 then q else (q-(b^5*(a^3%q)^(q-2))%q)%q
+    return (List.range' 13 (order.sqrt+1-13)).filterMap fun p =>
+      if p.gcd 2310 == 1 && order % (p*p) == 0 then some (t,p,order) else none
+
+/-- The four good-reduction cases that survive the first representation. -/
+theorem jointSquareDivisorCandidates :
+    squareDivisorCandidates 31 3 = [(15,41,1681)] ∧
+    squareDivisorCandidates 61 2 = [(33,17,4624), (28,59,3481), (27,37,5476)] := by
+  decide +kernel
+
+/-- Tr(τ τ̄) for the primitive degree-30 Euler character at a good parameter.
+For d = 2, 3, 5, the sum over nontrivial d-th characters on a quotient
+R(x)/R(y) is d−1 if it is a d-th power and −1 otherwise. -/
+private def companionNormTrace (q t : Nat) : Int :=
+  let u := t^(q-2)%q
+  let xs := (List.range' 2 (q-2)).filter (· != u)
+  let signatures := xs.map fun x =>
+    let ratio := (x+q-u)*(x-1)^(q-2)%q
+    let value := ratio^11*x^(q-2)%q
+    (value^((q-1)/2)%q, value^((q-1)/3)%q, value^((q-1)/5)%q)
+  let factor := fun (d a b : Nat) => if a == b then (d : Int)-1 else -1
+  (signatures.map fun (a,b,c) => (signatures.map fun (x,y,z) =>
+    factor 2 a x * factor 3 b y * factor 5 c z).sum).sum
+
+/-- Each pair is (Tr(τ τ̄), required trace minus observed trace modulo p). -/
+theorem jointCompanionTraceExclusion :
+    ([(31,15,41), (61,33,17), (61,28,59), (61,27,37)] : List (Nat × Nat × Nat)).map
+      (fun (q,t,p) =>
+        let trace := companionNormTrace q t
+        (trace, ((8*(q+1)^2 : Nat) - trace) % p)) =
+    [(72,2), (32,1), (168,22), (128,25)] := by
+  decide +kernel
+
 end Beal.SplitPrimeSieve
 
 #print axioms Beal.SplitPrimeSieve.splitPrimePointCounts
 #print axioms Beal.SplitPrimeSieve.coefficientPrimePointCount
 #print axioms Beal.SplitPrimeSieve.inertPrimePointCounts
 #print axioms Beal.SplitPrimeSieve.uniformPointCountsAtEleven
+#print axioms Beal.SplitPrimeSieve.jointSquareDivisorCandidates
+#print axioms Beal.SplitPrimeSieve.jointCompanionTraceExclusion
