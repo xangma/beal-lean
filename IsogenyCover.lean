@@ -236,6 +236,65 @@ theorem companionModuliCoordinates (t : ℚ) (ht : t ≠ 0) (ht₁ : t ≠ 1) :
 
 local instance : Fact (Nat.Prime 19) := ⟨by decide⟩
 
+/-- On a fixed line with eigenvalues a,d the quotient character and its
+determinant twist have these images in the cubic quotient of the scalars. -/
+theorem levelNineteenCubicCharacters : ∀ a d : ZMod 19, a ≠ 0 → d ≠ 0 →
+    ((a / d) / (a * d))^6 = d^6 ∧ ((a * d)^2 / d)^6 = (a / d)^12 := by
+  decide +kernel
+
+/-- The determinant correspondence on the six-dimensional Prym has square
+19. This norm in the deck algebra rescales it to an involution. -/
+theorem levelNineteenDeckNorm {R : Type*} [CommRing R] (u : R)
+    (h : u^2 + u + 1 = 0) : (5 + 2*u) * (5 + 2*u^2) = 19 := by
+  linear_combination (4*u + 6) * h
+
+theorem levelNineteenDescentArithmetic :
+    Nat.gcd 1729 2221 = 1 ∧ 663558 % 9 = 6 ∧ 32 % 19 = 13 ∧
+    (6 * 16 : ZMod 19) = 1 ∧ (11 : ZMod 19)^6 = 1 := by decide
+
+/-- For a prime away from 5 and 19, q is its residue field size in K.
+Only the indicated two rational residue classes match the two possible
+Frobenius actions at a prime divisor of the quintic base. -/
+theorem levelNineteenQuinticPrimeSupport : ∀ r : Fin 95,
+    let a := r.val
+    let q := if a % 5 = 1 ∨ a % 5 = 4 then a else a^2
+    ((q % 5 = 1 ∧ q % 19 = 1) ∨ (q % 5 = 4 ∧ q % 19 = 18)) ↔
+      a = 1 ∨ a = 94 := by decide +kernel
+
+/-- Equal Frobenius scalars on a perfect dual pair have square q. -/
+theorem pairedFrobeniusScalar {k : Type*} [Field k] {q e : k}
+    (hq : q ≠ 0) (he : e = 1 ∨ e = q) (hpair : e^2 = q) : q = 1 := by
+  rcases he with he | he
+  · simpa [he] using hpair.symm
+  · subst e
+    have h : q * (q - 1) = 0 := by linear_combination hpair
+    exact sub_eq_zero.mp ((mul_eq_zero.mp h).resolve_left hq)
+
+/-- Over the residue field, scaling the two quintic twists of the same
+curve only requires a fifth root of the ratio of their linear coefficients. -/
+theorem levelNineteenQuinticPrimeTwist {k : Type*} [Field k]
+    (a x u : k) (h : 2*u^5 = -9*a^2) :
+    (u*x)^6 - 54*a^3*(u*x) = u^6*(x^6 + 12*a*x) := by
+  linear_combination -6*a*u*x*h
+
+/-- Apply this in the unit group modulo B to transfer the fifth-power
+condition from -9 A² / 2 to -9 C / 2 for an actual primitive solution. -/
+theorem levelNineteenFifthPowerTransfer {G : Type*} [CommGroup G] (a c : G)
+    (h : c^19 = a^3) : (c^4 / a)^5 = c / a^2 := by
+  calc
+    (c^4 / a)^5 = c^19 * c / (a^3 * a^2) := by
+      rw [div_pow, ← pow_mul, ← pow_succ, ← pow_add]
+    _ = c / a^2 := by rw [h, mul_div_mul_left_eq_div]
+
+/-- The two elliptic components at a prime of the cubic base differ by
+a sixth power, and both descend to the same rational j=0 curve. -/
+theorem companionCubicBaseConstants {k : Type*} [CommRing k] (u : k)
+    (h : u^2 - u - 1 = 0) :
+    (u+2)^3*(5+2*(2*u-1)) = 25*u^6 ∧ (u+2)^3*(5-2*(2*u-1)) = 25 := by
+  constructor
+  · linear_combination (-25*u^4-25*u^3-46*u^2-44*u-24)*h
+  · linear_combination (-4*u^2-21*u-31)*h
+
 /-- At either coefficient prime over 19 the line cover is transitive:
 the orbit of ∞ includes 0, and translation from 0 reaches every finite slope. -/
 theorem levelNineteenBranchCycles :
@@ -445,6 +504,14 @@ end Beal.IsogenyCover
 #print axioms Beal.IsogenyCover.companionWordTrace
 #print axioms Beal.IsogenyCover.levelNineteenBranchCycles
 #print axioms Beal.IsogenyCover.levelNineteenGenus
+#print axioms Beal.IsogenyCover.levelNineteenCubicCharacters
+#print axioms Beal.IsogenyCover.levelNineteenDeckNorm
+#print axioms Beal.IsogenyCover.levelNineteenDescentArithmetic
+#print axioms Beal.IsogenyCover.levelNineteenQuinticPrimeSupport
+#print axioms Beal.IsogenyCover.pairedFrobeniusScalar
+#print axioms Beal.IsogenyCover.levelNineteenQuinticPrimeTwist
+#print axioms Beal.IsogenyCover.levelNineteenFifthPowerTransfer
+#print axioms Beal.IsogenyCover.companionCubicBaseConstants
 #print axioms Beal.IsogenyCover.levelNineteenCompanionCycles
 #print axioms Beal.IsogenyCover.levelNineteenSheetIdentification
 #print axioms Beal.IsogenyCover.levelNineteenCuspJetKernel

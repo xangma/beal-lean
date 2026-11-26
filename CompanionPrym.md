@@ -81,3 +81,5 @@ Substitute both pairs into the published degree-40 modular equation. Each norm p
 ~~~sh
 uv run --python 3.12 verify_cover19.py --archive /tmp/PolQ5Gundlach-19.tar.gz --frobenius --common-t=-1
 ~~~
+
+At 19 the joint cover has exactly three rational cusps. On the primitive branch with the two nonzero monodromy lengths, an ordinary projective point automatically has the prescribed characters. This forces prime-factor restrictions on both bases and places its divisor class in the kernel of two cubic descents. [Global restrictions at 19](JointPoints19.md)

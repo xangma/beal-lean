@@ -55,7 +55,7 @@ $$\begin{pmatrix}967&832&598\\772&158&346\\849&537&924\end{pmatrix},\qquad \det=
 
 Those three coefficients can all vanish only for the zero pair. Consequently $6D$ is nonzero on the special fibre, hence also over $K$. **The cusp difference has infinite order.** The Python certificate computes the canonical ring pieces, kernel and Taylor expansions. Lean checks the inverse matrix and the inference from the three reduction orders. [Cusp calculation](verify_cusps19.py) · [Lean certificate](IsogenyCover.lean)
 
-The fibre of $s=0$ gives a fifth root of this class. If $Z_0$ is its reduced degree-four divisor, then $(s)=5Z_0-19R-O$, so $5[Z_0-4R]=D$. Evaluation of the ratio of the two rational tritangent planes on $D$ gives squareclass $-19$. Thus $D$ is nonzero modulo $2J_X(K)$. The independent class $H=[E_1-3O]$ raises the lower bound to $\dim\operatorname{Sel}_2(J_X/K)\ge3$. The upper bound remains open. [Tritangent functions and evaluation](verify_tritangent19.py) · [Descent argument](Descent19.md)
+The fibre of $s=0$ gives a fifth root of this class. If $Z_0$ is its reduced degree-four divisor, then $(s)=5Z_0-19R-O$, so $5[Z_0-4R]=D$. Evaluation of the ratio of the two rational tritangent planes on $D$ gives squareclass $-19$. Thus $D$ is nonzero modulo $2J_X(K)$. The independent class $H=[E_1-3O]$ raises the lower bound to $\dim\operatorname{Sel}_2(J_X/K)\ge3$. The upper bound remains open. A cyclic cubic descent also detects $D$ modulo $3J_X(K)$ and sharpens the rational torsion group to $\mathbb Z/2$. [Tritangent functions and evaluation](verify_tritangent19.py) · [2-descent](Descent19.md) · [Cubic descent and exact torsion](JointPoints19.md#two-cyclic-cubic-descents)
 
 ## Reproduce
 

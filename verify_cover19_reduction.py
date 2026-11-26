@@ -191,7 +191,7 @@ def absolute_simplicity(poly):
     resultant = py.resultant(pxy, 1)
     ratios = fmpz_poly([int(resultant[(i, 0)]) for i in range(resultant.degrees()[0] + 1)])
     orders = [(int(h.is_cyclotomic()), e) for h, e in ratios.factor()[1] if h.is_cyclotomic()]
-    check(orders == [(1, 8)], "Distinct Frobenius eigenvalues have a root-of-unity ratio")
+    check(orders == [(1, poly.degree())], "Distinct Frobenius eigenvalues have a root-of-unity ratio")
 
 
 def main(prime):
