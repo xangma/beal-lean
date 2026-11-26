@@ -45,6 +45,29 @@ minus_unit_root(n,pr,modpr,D,precision) = {
 
 minus_evaluate(L,contacts) = matdet(sum(i=1,4,L[i]*contacts[i]))*L[4];
 
+minus_prym_witness(n,pr,L,contacts,fieldprec) = {
+  \\ x0 approximates the contact root with x=2+19u and u=17 mod 19.
+  my(x0=13708815566890608219369248178235006603288558590308518);
+  my(h=apply(minus_base,contacth), g=apply(minus_base,contactg));
+  if(x0%19^2!=2+19*17 || vecmin(apply(a->nfeltval(n,a,pr),concat(h,g)))<0,
+    error("Nonintegral contact polynomial or wrong root label"));
+  my(hv=sum(j=1,#h,h[j]*x0^(j-1)), dh=sum(j=2,#h,(j-1)*h[j]*x0^(j-2)));
+  my(dv=nfeltval(n,dh,pr), rootprec=nfeltval(n,hv,pr)-dv);
+  if(dv!=pr.e || rootprec<=dv,error("Contact Hensel bound"));
+  my(gv=sum(j=1,#g,g[j]*x0^(j-1)));
+  if(rootprec<=15*pr.e || nfeltval(n,gv,pr)!=15*pr.e ||
+     nfmodpr(n,gv/19^15,pr)!=8,error("Pointed scalar at the contact"));
+  \\ The leading unit 8 is nonsquare; dividing by -19 gives a square in Q_19.
+  my(cx=vector(4,i,sum(j=1,3,contacts[i][j,1]*x0^(j-1)))~);
+  my(r=apply(minus_base,widecusp)~, l2=apply(minus_base,lref));
+  my(values=[L*cx,l2*cx,L*r,l2*r]);
+  if(vecmax(apply(a->nfeltval(n,a,pr),values))>=min(rootprec,fieldprec),
+    error("Insufficient precision for the pointed divisor evaluation"));
+  my(cross=prod(j=1,4,values[j]));
+  if(nfeltval(n,cross,pr)%2 || nfislocalpower(n,pr,cross,2),
+    error("Expected nonsquare unit class on the divisor x-R"));
+};
+
 minus_place(n,pr,M,contacts,reference,precision) = {
   my(modpr=nfmodprinit(n,pr), xi=Mod(x,n.pol));
   my(base=if(nfeltval(n,rootfive+9,pr)>0,-9,9));
@@ -69,6 +92,7 @@ minus_place(n,pr,M,contacts,reference,precision) = {
     my(value=minus_evaluate(L,contacts));
     if(nfeltval(n,value,pr)>=pr.e*precision,error("Insufficient contact evaluation precision"));
     if(!nfislocalpower(n,pr,value*reference*want,2),error("Incorrect contact squareclass at ",[base,label]));
+    if(base==-9 && label==[6],minus_prym_witness(n,pr,L,contacts,pr.e*precision));
   );
   [base,label,pr.e,pr.f,code];
 };
@@ -82,6 +106,7 @@ verify_middle_minus(n) = {
   my(expected=[[-9,[4],6,1,1],[-9,[6],6,1,2],[-9,[8],6,1,3],[-9,[8],6,1,3],[-9,[12],3,1,1],
                [9,[12],1,1,1],[9,[13],2,1,1],[9,[16],8,1,1],[9,[12,3,1],8,2,1]]);
   if(rows!=vecsort(expected),error("Expected the nine specified bitangent factors over 19"));
+  print("The individual contact lifts on the R-pointed twist; both tritangents detect x-R at xi=6.");
   foreach(Set(rows),row,
     my(count=sum(j=1,#rows,rows[j]==row));
     print("sqrt5=",row[1]," xi=",row[2]," e=",row[3]," f=",row[4]," places=",count," class=",["1","-1","xi-8"][row[5]]);

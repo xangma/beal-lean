@@ -350,6 +350,22 @@ theorem levelNineteenGenus :
     (cycles 20 5 0, cycles 20 19 1, cycles 20 3 2) = (4,2,8) ∧
     2*(4:ℤ)-2 = 20-4-2-8 := by decide
 
+/-- The quadratic sign of the determinant of the representatives (x,1) and (1,0). -/
+def signedLineEntry : Option (ZMod 19) → Option (ZMod 19) → ℤ
+  | none, none => 0
+  | none, some _ => 1
+  | some _, none => -1
+  | some x, some y => if x = y then 0 else if (x-y)^9 = 1 then 1 else -1
+
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 4000000 in
+/-- Acting twice by the square-determinant correspondence on differences of
+the two sheets above each line gives minus nineteen times the identity. -/
+theorem signedLineSquare : ∀ x y : Option (ZMod 19),
+    (∑ z : Option (ZMod 19), signedLineEntry x z * signedLineEntry z y) =
+      if x = y then -19 else 0 := by
+  decide +kernel
+
 /-- The companion translation has the opposite trace for DU. Its fixed
 counts together with those of the plus cover give genus 82 for their
 connected degree-400 product over the parameter line. -/
@@ -543,6 +559,7 @@ end Beal.IsogenyCover
 #print axioms Beal.IsogenyCover.companionWordTrace
 #print axioms Beal.IsogenyCover.levelNineteenBranchCycles
 #print axioms Beal.IsogenyCover.levelNineteenGenus
+#print axioms Beal.IsogenyCover.signedLineSquare
 #print axioms Beal.IsogenyCover.levelNineteenCubicCharacters
 #print axioms Beal.IsogenyCover.levelNineteenDeckNorm
 #print axioms Beal.IsogenyCover.levelNineteenDescentArithmetic

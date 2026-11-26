@@ -12,6 +12,7 @@ from flint import nmod_poly
 
 from verify_canonical19 import HERE, check, indices
 from verify_middle19_valuations import POINTS, compose, cycles, cyclic, orbits, spread_group, tame_values
+from verify_tritangent19 import SECOND_TRITANGENT, TRITANGENT
 
 
 WEIGHTS = (0, 3, 6, 8)
@@ -93,6 +94,18 @@ def verify_model():
     # Relative to the first path, the next two path differences have this odd minor.
     check((2 * 2 - 1 * 1) % 2 == 1, "two unit paths fail the component-group rank test")
 
+    # On the 3-chart of the blowup, each of the first three coordinates
+    # acquires one more factor of 3. Divide each plane by its value at O.
+    for plane, divisor, expected in ((TRITANGENT, 3, [(0, 2)] * 3 + [(1, 0)]),
+                                     (SECOND_TRITANGENT, 1, [(0, 0)] * 3 + [(1, 0)])):
+        coefficients = list(scaled(plane, 1).values())
+        coefficients = [(3*a, 3*b) for a, b in coefficients[:3]] + [coefficients[3]]
+        check(all(a % divisor == b % divisor == 0 for a, b in coefficients),
+              "nonintegral tritangent at the exceptional component")
+        check([(a//divisor % 3, b//divisor % 3) for a, b in coefficients] == expected,
+              "pointed cover on the exceptional elliptic component")
+    check(sum(point) == 1, "the pointed numerator vanishes at a pole")
+
 
 def verify_rational_coordinates():
     group = spread_group()
@@ -127,3 +140,4 @@ if __name__ == "__main__":
     verify_rational_coordinates()
     print("At 3 the graph has four path lengths 1,1,1,1+e, with geometric component 2-rank at most 1.")
     print("The three rational bitangent coordinates detect H^1/H^1_unr of rank 2 in all three cases.")
+    print("The pointed double cover of the elliptic component has four distinct simple poles.")

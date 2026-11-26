@@ -38,7 +38,7 @@ def cubic_norm(poly, cubic):
     return add(add(product(a[0], minor(1, 2)), product(a[1], minor(2, 0))), product(a[2], minor(0, 1)))
 
 
-def leading_squareclass(model, plane, other):
+def contact_derivative(model, plane, other):
     # P(s,x) cuts out the plane L-sM. Its degree in s is at most 16:
     # a,b,c have degree <=2, i,k,e,d have degree <=3, and u,v have degree <=7.
     _, _, p = plane_eliminant(model, plane)
@@ -51,6 +51,11 @@ def leading_squareclass(model, plane, other):
         sample = cubic_remainder(plane_eliminant(model, pencil)[2], cubic)
         weight = fmpq((-1) ** (s + 1) * comb(16, s), s)
         derivative = add(derivative, (sample[0] * weight, sample[1] * weight))
+    return cubic, c, derivative
+
+
+def leading_squareclass(model, plane, other):
+    cubic, c, derivative = contact_derivative(model, plane, other)
     norm = cubic_norm(derivative, cubic)
     check(any(norm), "The pencil derivative must be nonzero at every contact")
     # P(L/M,x)=0 and ord(L/M)=2 imply cubic is a parameter there.

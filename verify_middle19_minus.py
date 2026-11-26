@@ -20,6 +20,7 @@ from verify_prym19 import mons
 from verify_tritangent19 import (
     SECOND_TRITANGENT, TRITANGENT, contact_cubic, cubic_remainder, plane_eliminant,
 )
+from verify_tritangent19_classes import contact_derivative
 
 
 def load(name):
@@ -108,9 +109,17 @@ def export(output):
     data = {
         "qconics": prym["symmetroid"], "gramraw": gram, "adjraw": adjugate(gram),
         "detraw": determinant(gram), "cmats": contact_matrices(model), "lref": SECOND_TRITANGENT,
+        "widecusp": model["cusps"]["R"],
     }
     for name, value in data.items():
         lines.append(f"{name}={json.dumps(integer_lists(value), separators=(',', ':'))};")
+    # The squareclass of the pointed cover at an individual contact is -c times
+    # the pencil derivative times the two plane values at O, modulo squares.
+    cubic, c, derivative = contact_derivative(model, TRITANGENT, SECOND_TRITANGENT)
+    constant = product((-c[0], -c[1]), product(TRITANGENT[3], SECOND_TRITANGENT[3]))
+    for name, pair in (("contacth", cubic), ("contactg", product(constant, derivative))):
+        entries = [f"[{pair[0][i]},{pair[1][i]}]" for i in range(1 + max(f.degree() for f in pair))]
+        lines.append(f"{name}=[{','.join(entries)}];")
     output.write_text("\n".join(lines) + "\n")
 
 

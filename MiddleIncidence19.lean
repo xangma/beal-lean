@@ -24,6 +24,14 @@ private def dotBits (x y : V) : ℕ → Bool
 
 def dot (x y : V) : Bool := dotBits x y 6
 
+/-- Every hyperplane contains at least eleven of the 27 singular points.
+At 3 inertia fixes only three, so its fixed subspace has dimension at most four. -/
+theorem hyperplaneSingularPoints : ∀ mask : V,
+    11 ≤ (List.range 64).countP (fun i =>
+      let x := BitVec.ofNat 6 i
+      singular x && !(dot mask x)) := by
+  decide +kernel
+
 def tripleSums (f : V → Bool) : Prop :=
   ∀ a b, singular a → singular b → singular (a ^^^ b) → f (a ^^^ b) = (f a ^^ f b)
 
@@ -133,6 +141,7 @@ theorem dyadicRotation :
 end Beal.MiddleIncidence19
 
 #print axioms Beal.MiddleIncidence19.incidenceKernel
+#print axioms Beal.MiddleIncidence19.hyperplaneSingularPoints
 #print axioms Beal.MiddleIncidence19.residualNormWitness
 #print axioms Beal.MiddleIncidence19.frobeniusAtTwentyThree
 #print axioms Beal.MiddleIncidence19.dyadicRotation
