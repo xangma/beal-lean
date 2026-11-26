@@ -19,16 +19,19 @@ For exponent 19 the strict ideal quotient has **$q=0$ under GRH for its nontrivi
 ```mermaid
 flowchart TD
     accTitle: Paths to resolving Beal’s conjecture
-    accDescr: A primitive counterexample would disprove Beal. The proof route covers one exponent family. At exponent 19 it needs a strict class condition and a pairing sign.
+    accDescr: A primitive counterexample would disprove Beal. One family forces a stable line for every prime exponent at least 13. The exponent-19 test needs a strict class condition and a pairing sign.
     B["Beal’s conjecture"] -->|Disprove| X["Find a primitive equality<br/>None in the bounded search"]
     B -->|Prove| R["Cover every exponent triple<br/>from 4 and the odd primes"]
     R -.-> O["Other triples and divisibility cases<br/>beyond this descent"]
     R --> F["A³ + B⁵ = Cᵖ<br/>3 ∣ BC and 5 ∣ AC"]
     F --> K["p = 11 excluded<br/>Prime p ≥ 13 forces 330 ∣ C"]
     K --> H["p = 19<br/>A solution would force rank ≥ 3"]
+    K --> U["All p ≥ 13<br/>Can the forced stable line occur?"]
     H --> P["Establish q = 0<br/>Find a quadratic norm witness"]
     P --> V["−1 excludes this branch<br/>+1 leaves its rank unresolved"]
 ```
+
+For pairwise coprime exponents $r,s,u$, every $t\ne0,1$ in any field occurs as $-b^s/a^r$ for nonzero $a,b,c$ satisfying $a^r+b^s=c^u$. Thus testing the power equation at an auxiliary prime discards no noncuspidal parameter, even when $15p\mid\ell-1$ for $(3,5,p)$ with $p\ge7$ prime. The stable line in the Frey representation supplies an additional restriction in this family. [Lean proof](Beal.lean) · [Pacetti and Villagra Torcomian, Remark 7.15](https://arxiv.org/html/2512.17845v1#S7.Thmprop15)
 
 The bounded search covers bases 1–256 and exponents 3–1024. For exponent 19, a single square test decides each proposed coefficient pair. An alternative uses any of twelve ideals of norm 171 and two factors above one auxiliary prime. The strict class condition holds under the GRH stated above. [Exponent reduction](Beal.lean) · [Strict class condition](StrictZeros19.md) · [Quadratic witnesses](QuadraticNorm19.md) · [Auxiliary prime](QuarticIdeals19.md) · [Norm-nine criterion](VariableNorm19.md)
 

@@ -14,8 +14,8 @@ the cofactor. A different prime r must therefore divide the cofactor. The
 residue -u/v modulo r has order q, forcing r to be 1 modulo 2q.
 
 A separate modular argument covers all positive bases at most six for every
-choice of exponents greater than two. The last theorem explains the limitation
-of using a fixed finite set of moduli with unbounded bases.
+choice of exponents greater than two. The final two theorems describe the limits of fixed
+moduli and of sieving the Frey parameter over a residue field.
 
 Check on len with Lean 4.36.0 and mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842.
 
@@ -339,6 +339,48 @@ theorem primitive_congruence_witness (m bound x y z : ℕ) (hm : 0 < m) (hx : x 
   have hleft : a ^ x + b ^ y ≡ 1 [MOD m] := by simpa [hx] using (h0.pow x).add (h1.pow y)
   exact hleft.trans (by simpa using (hc1.pow z).symm)
 
+/-- Bézout gives a common scaling for two coprime power maps. -/
+private theorem coprime_power_scale {G : Type*} [CommGroup G] {r s : ℕ}
+    (h : r.Coprime s) (a : G) : ∃ x w : G, x ^ r = a * w ^ s := by
+  have hab := Nat.gcd_eq_gcd_ab r s
+  rw [h.gcd_eq_one] at hab
+  refine ⟨a ^ r.gcdA s, a ^ (-r.gcdB s), ?_⟩
+  rw [← zpow_natCast, ← zpow_mul, ← zpow_natCast, ← zpow_mul]
+  calc
+    a ^ (r.gcdA s * (r : ℤ)) = a ^ (1 + -r.gcdB s * (s : ℤ)) := by
+      congr 1
+      push_cast at hab
+      linarith only [hab]
+    _ = _ := by rw [zpow_add, zpow_one]
+
+/-- Every noncuspidal Frey parameter is attained over any field when the
+three exponents are pairwise coprime. -/
+theorem exists_solution_with_parameter {K : Type*} [Field K] {r s u : ℕ}
+    (hrs : r.Coprime s) (hru : r.Coprime u) (hsu : s.Coprime u)
+    (t : K) (ht : t ≠ 0) (ht1 : t ≠ 1) :
+    ∃ a b c : K, a ≠ 0 ∧ b ≠ 0 ∧ c ≠ 0 ∧
+      a ^ r + b ^ s = c ^ u ∧ -(b ^ s) / a ^ r = t := by
+  let T := Units.mk0 (-t) (neg_ne_zero.mpr ht)
+  let S := Units.mk0 (1 - t) (sub_ne_zero.mpr ht1.symm)
+  obtain ⟨x, v, hx⟩ := coprime_power_scale (hsu.mul_right hrs.symm) T
+  obtain ⟨y, w, hy⟩ := coprime_power_scale (hsu.symm.mul_right hru.symm) S
+  let A := v ^ u * w ^ s
+  let B := x * w ^ r
+  let C := y * v ^ r
+  have hB : B ^ s = T * A ^ r := by
+    simp only [A, B, mul_pow, hx, ← pow_mul]
+    rw [Nat.mul_comm r s, mul_assoc]
+  have hC : C ^ u = S * A ^ r := by
+    simp only [A, C, mul_pow, hy, ← pow_mul]
+    rw [Nat.mul_comm r u, mul_assoc, mul_comm (w ^ (s * r)) (v ^ (u * r))]
+  have hb : (B : K) ^ s = -t * (A : K) ^ r := congrArg Units.val hB
+  have hc : (C : K) ^ u = (1 - t) * (A : K) ^ r := congrArg Units.val hC
+  refine ⟨A, B, C, A.ne_zero, B.ne_zero, C.ne_zero, ?_, ?_⟩
+  · rw [hb, hc]
+    ring
+  · apply (div_eq_iff (pow_ne_zero _ A.ne_zero)).2
+    rw [hb, neg_mul, neg_neg]
+
 #print axioms conjecture_iff_reduced
 #print axioms no_solution_three_dvd
 #print axioms no_solution_four_four_even
@@ -346,5 +388,6 @@ theorem primitive_congruence_witness (m bound x y z : ℕ) (hm : 0 < m) (hx : x 
 #print axioms commonPrime_of_prime_power_rhs
 #print axioms commonPrime_of_bases_le_six
 #print axioms primitive_congruence_witness
+#print axioms exists_solution_with_parameter
 
 end Beal
