@@ -1,5 +1,6 @@
 import Mathlib.Algebra.Field.ZMod
 import Mathlib.Algebra.QuadraticAlgebra.Basic
+import Mathlib.AlgebraicGeometry.EllipticCurve.Weierstrass
 import Mathlib.FieldTheory.Finite.Basic
 import Mathlib.FieldTheory.Separable
 import Mathlib.LinearAlgebra.Matrix.Trace
@@ -190,22 +191,49 @@ theorem signedDegreesAtEleven (s c : ℤ) (hneg : 121 ∣ 122 + 12*s + c)
   have hs : s+2 = 11*d := by dsimp [d]; omega
   exact ⟨⟨d, hs⟩, ⟨11*a-9-12*d, by omega⟩⟩
 
+/-- The order of contact with t = 1 determines a multiple of the exponent. -/
+theorem parameterContact {A B C p q : ℕ} [Fact q.Prime] (hA : A ≠ 0) (hC : C ≠ 0)
+    (h : A^3 + B^5 = C^p) (hqA : ¬ q ∣ A) :
+    padicValRat q (-(B : ℚ)^5 / (A : ℚ)^3 - 1) = (p : ℤ) * multiplicity q C := by
+  have hA' : (A : ℚ) ≠ 0 := by exact_mod_cast hA
+  have hC' : (C : ℚ) ≠ 0 := by exact_mod_cast hC
+  have hQ : (A : ℚ)^3 + (B : ℚ)^5 = (C : ℚ)^p := by exact_mod_cast h
+  have ht : -(B : ℚ)^5 / (A : ℚ)^3 - 1 = -((C : ℚ)^p / (A : ℚ)^3) := by
+    field_simp [hA']
+    linarith
+  rw [ht, padicValRat.neg, padicValRat.div (pow_ne_zero _ hC') (pow_ne_zero _ hA'),
+      padicValRat.pow, padicValRat.pow, padicValRat.of_nat, padicValRat.of_nat,
+      multiplicity_eq_zero_of_not_dvd hqA]
+  simp
+
 /-- Valuation threshold in Proposition 7.4 at a prime dividing C. -/
 theorem parameterValuation {A B C q : ℕ} [hq : Fact q.Prime] (hA : A ≠ 0) (hC : C ≠ 0)
     (h : A^3 + B^5 = C^11) (hab : A.Coprime B) (hc : q ∣ C) :
     11 ≤ padicValRat q (-(B : ℚ)^5 / (A : ℚ)^3 - 1) := by
-  have hA' : (A : ℚ) ≠ 0 := by exact_mod_cast hA
-  have hC' : (C : ℚ) ≠ 0 := by exact_mod_cast hC
-  have hQ : (A : ℚ)^3 + (B : ℚ)^5 = (C : ℚ)^11 := by exact_mod_cast h
-  have ht : -(B : ℚ)^5 / (A : ℚ)^3 - 1 = -((C : ℚ)^11 / (A : ℚ)^3) := by
-    field_simp [hA']
-    linarith
-  have hqA := (unitsAtPrimeOfRightBase h hab hq.out hc).1
+  rw [parameterContact hA hC h (unitsAtPrimeOfRightBase h hab hq.out hc).1]
   have hqC := one_le_multiplicity_of_dvd hC hc
-  rw [ht, padicValRat.neg, padicValRat.div (pow_ne_zero _ hC') (pow_ne_zero _ hA'),
-      padicValRat.pow, padicValRat.pow, padicValRat.of_nat, padicValRat.of_nat,
-      multiplicity_eq_zero_of_not_dvd hqA]
   omega
+
+/-- The discriminant, j numerator and Tate splitting data for the companion curve. -/
+theorem companionInvariants (t : ℚ) :
+    let E : WeierstrassCurve ℚ := ⟨1, 0, 0, 0, -t/432⟩
+    E.c₄ = 1 ∧ E.c₆ = 2*t-1 ∧ E.Δ = t*(1-t)/432 := by
+  refine ⟨?_, ?_, ?_⟩ <;>
+    simp only [WeierstrassCurve.c₄, WeierstrassCurve.c₆, WeierstrassCurve.Δ,
+      WeierstrassCurve.b₂, WeierstrassCurve.b₄, WeierstrassCurve.b₆, WeierstrassCurve.b₈] <;> ring
+
+/-- Factor the numerator of j − 1728 on X₀(5). -/
+theorem companionIsogenyFactorization (s : ℚ) :
+    (s^2 + 10*s + 5)^3 - 1728*s = (s^2 + 4*s - 1)^2 * (s^2 + 22*s + 125) := by
+  ring
+
+/-- A rational 5-isogeny parameter for the companion gives a point on a fixed quartic. -/
+theorem companionIsogenyQuartic {s t : ℚ} (hr : s^2 + 4*s - 1 ≠ 0)
+    (h : t*(1-t)*(s^2 + 10*s + 5)^3 = 432*s) :
+    (((1-2*t)*(s^2 + 10*s + 5)^2)/(s^2 + 4*s - 1))^2 =
+      (s^2 + 10*s + 5)*(s^2 + 22*s + 125) := by
+  rw [div_pow, div_eq_iff (pow_ne_zero 2 hr)]
+  linear_combination -4*(s^2 + 10*s + 5)*h
 
 /-! At 2, the residue of the unit part of the parameter is 1. We evaluate
 the two Jacobi sums in (38) and (39) over 𝔽₁₆. A four-bit integer represents
@@ -1006,7 +1034,11 @@ end Beal.Signature3511
 #print axioms Beal.Signature3511.candidateHeight
 #print axioms Beal.Signature3511.signedDegreesAtEleven
 #print axioms Beal.Signature3511.atPrimesOfFifteen
+#print axioms Beal.Signature3511.parameterContact
 #print axioms Beal.Signature3511.parameterValuation
+#print axioms Beal.Signature3511.companionInvariants
+#print axioms Beal.Signature3511.companionIsogenyFactorization
+#print axioms Beal.Signature3511.companionIsogenyQuartic
 #print axioms Beal.Signature3511.nonzeroFieldElementsAtTwo
 #print axioms Beal.Signature3511.jacobiAtTwo
 #print axioms Beal.Signature3511.pairedCoefficientReductions

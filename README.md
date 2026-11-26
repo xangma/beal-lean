@@ -6,6 +6,7 @@ Beal’s conjecture says that if positive integers satisfy $A^x+B^y=C^z$ with $x
 
 - **There are no positive coprime solutions to $A^3+B^5=C^{11}$ with $3\mid BC$ and $5\mid AC$.** When $10\mid A$ and $3\mid B$, the signed trace at 2 already excludes form **e**. The full branch uses the Frey representation, an explicit genus-two curve, a 2-descent and Chabauty over $\mathbb Q(\sqrt5)$. The other divisibility cases of this signature remain open in this project. [Local exclusions](Signature3511.md) · [Proof and certificates](CuspExclusion.md)
 - For every prime $p\ge13$, a positive coprime solution of $A^3+B^5=C^p$ with $3\mid BC$ and $5\mid AC$ would require **$330\mid C$** and a further prime divisor $\ell\ge2p-1$ with $\ell\equiv\pm1\bmod p$. In particular either left base being even excludes a solution. The proof uses PVT level lowering, Jaswal's reducibility criterion and exact computations at 2 and 11. The remaining case with those divisors of $C$ is open. [Parity and the factor 330](UniformParity.md) · [Global prime-divisor argument](EvenRightBase.md)
+- **The minus Frey motive is modular throughout this remaining branch.** Only finitely many primitive parameters can give its elliptic companion a rational 5-isogeny. Potentially toric reduction at 5 gives modularity even in those exceptional cases. A quadratic twist gives residual conductor exponent at most one at 2. Irreducibility at the varying prime $p$ remains open. [Finiteness](EvenRightBase.md#the-companion-at-5) · [Modularity](EvenRightBase.md#modularity-of-the-minus-motive) · [Conductor at 2](EvenRightBase.md#the-companion-level-at-2)
 - For $p=19$, a primitive solution in this family would force **Mordell–Weil rank at least three**. Two independent classes are known. When the strict class quotient has dimension $q=0$, a negative Cassels–Tate sign proves rank two and excludes the branch. The sign can be computed from a monic quadratic with two coefficients in a degree-18 field. Such a pair exists unconditionally, and at least one coefficient must generate the full field. The coefficients and sign remain unknown. [Rank obstruction](CuspLog19.md) · [Quadratic norm test](QuadraticNorm19.md) · [Conic sign formula](NormConic19.md)
 - Lean proves the conjecture for $A,B,C\leq 6$ with unbounded exponents. It also proves that if an odd prime $q$ divides both left exponents and $A,B$ are coprime, then $C$ has two distinct prime factors, one congruent to $1\bmod 2q$. [General theorems](Beal.lean)
 - An exact search of bases 1 through 256 and exponents 3 through 1024 found 2,535 distinct equalities between power values and zero primitive solutions. The search counts each equality once across different representations of the same power. [Search program](Search.lean) · [Search result](search.log)
@@ -17,14 +18,15 @@ For exponent 19 the strict ideal quotient has **$q=0$ under GRH for its nontrivi
 ```mermaid
 flowchart TD
     accTitle: Paths to resolving Beal’s conjecture
-    accDescr: A primitive counterexample would disprove Beal. One family forces a stable line for every prime exponent at least 13. The exponent-19 test needs a strict class condition and a pairing sign.
+    accDescr: In one family the exponent 11 is excluded. For prime exponents at least 13 the minus companion is modular and its mod-p image remains to be determined. The separate exponent-19 test needs a strict class condition and a pairing sign.
     B["Beal’s conjecture"] -->|Disprove| X["Find a primitive equality<br/>None in the bounded search"]
     B -->|Prove| R["Cover every exponent triple<br/>from 4 and the odd primes"]
     R -.-> O["Other triples and divisibility cases<br/>beyond this descent"]
     R --> F["A³ + B⁵ = Cᵖ<br/>3 ∣ BC and 5 ∣ AC"]
     F --> K["p = 11 excluded<br/>Prime p ≥ 13 forces 330 ∣ C"]
     K --> H["p = 19<br/>A solution would force rank ≥ 3"]
-    K --> U["All p ≥ 13<br/>Can the forced stable line occur?"]
+    K --> U["All p ≥ 13<br/>Minus companion is modular"]
+    U --> M["Determine its mod-p image<br/>and test compatible Hilbert forms"]
     H --> P["Establish q = 0<br/>Find a quadratic norm witness"]
     P --> V["−1 excludes this branch<br/>+1 leaves its rank unresolved"]
 ```
