@@ -63,15 +63,15 @@ def signed_prime_sum(polynomial, width):
     return fmpq(total, SCALE)
 
 
-def archimedean_bound(width, log_disc):
+def archimedean_bound(log_disc, value_at, normalization, delta):
     # The first interval contains the singularity of 1/sinh(x/2).
     step = arb(1) / 128
-    integral = (54 + 3 * step) * (step / (width - fmpq(1, 3)) + DELTA**2 * step**2 / 4)
+    integral = (54 + 3 * step) * (step / normalization + delta**2 * step**2 / 4)
     end = 16
     for i in range(1, 128 * end):
         x = i * step
         weight = 27 / (x / 2).sinh() + 3 / (x / 2).cosh()
-        integral += step * weight * (1 - test_value(x + step, width))
+        integral += step * weight * (1 - value_at(x + step))
     integral += 120 * (arb(-end) / 2).exp() / (1 - arb(-end).exp())
     pi = arb.pi()
     return log_disc - 54 * (arb.const_euler() + (8 * pi).log()) - 3 * pi + integral
@@ -93,7 +93,9 @@ def verify():
     polynomial = json.loads((HERE / "CompactBitangent19.json").read_text())["polynomial"]
     width, log_disc = arb(13000).log(), arb(DISCRIMINANT).log()
     prime_sum = signed_prime_sum(polynomial, width)
-    deficit = 2 * prime_sum - archimedean_bound(width, log_disc)
+    deficit = 2 * prime_sum - archimedean_bound(
+        log_disc, lambda x: test_value(x, width), width - fmpq(1, 3), DELTA
+    )
     tail = zero_tail(width, log_disc)
     check(prime_sum >= fmpq(172453221641, 5000000000), "Signed prime sum fell below the published bound")
     check(deficit > fmpq(6379, 1000) and tail < fmpq(6151, 1000), "The finite-height zero test failed")

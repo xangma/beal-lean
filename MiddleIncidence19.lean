@@ -32,6 +32,17 @@ theorem hyperplaneSingularPoints : ∀ mask : V,
       singular x && !(dot mask x)) := by
   decide +kernel
 
+/-- Upper bounds for the number of negative degree-one signs on the fixed
+point sets of sizes 3, 9 and 27, using one representative per orbit. -/
+theorem fixedPointSignBounds : ∀ a : V,
+    ([1, 4, 5] : List V).countP (dot a) ≤ 2 ∧
+    ([1, 28, 29] : List V).countP (dot a) ≤ 2 ∧
+    ([1, 2, 28, 29, 30, 44, 45, 46, 51] : List V).countP (dot a) ≤ 6 ∧
+    (List.range 64).countP (fun i =>
+      let x := BitVec.ofNat 6 i
+      singular x && dot a x) ≤ 16 := by
+  decide +kernel
+
 def tripleSums (f : V → Bool) : Prop :=
   ∀ a b, singular a → singular b → singular (a ^^^ b) → f (a ^^^ b) = (f a ^^ f b)
 
@@ -142,6 +153,7 @@ end Beal.MiddleIncidence19
 
 #print axioms Beal.MiddleIncidence19.incidenceKernel
 #print axioms Beal.MiddleIncidence19.hyperplaneSingularPoints
+#print axioms Beal.MiddleIncidence19.fixedPointSignBounds
 #print axioms Beal.MiddleIncidence19.residualNormWitness
 #print axioms Beal.MiddleIncidence19.frobeniusAtTwentyThree
 #print axioms Beal.MiddleIncidence19.dyadicRotation

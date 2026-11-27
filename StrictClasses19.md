@@ -1,6 +1,6 @@
 # A class-group test for the exponent-19 rank calculation
 
-**The strict ideal quotient has dimension $q=0$ under GRH for the Hecke $L$-functions of its nontrivial characters.** Unconditionally, 587 explicit principal ideals prove that every prime ideal of the bitangent field $E$ of norm at most 4,314 outside $2,3,5,19$ has zero image in the ordinary $S$-class group modulo 2. These include all 416 conditional generators of $Q$. An unconditional determination of $q$ remains open. [Full-rank certificate](#the-full-rank-principal-ideal-certificate) · [Generation theorem](ClassGenerators19.md) · [Finite zero-free condition](StrictZeros19.md)
+**The strict ideal quotient has dimension $q=0$ under GRH for the Hecke $L$-functions of its nontrivial characters.** Unconditionally, 587 explicit principal ideals prove that every prime ideal of the bitangent field $E$ of norm at most 4,314 outside $2,3,5,19$ has zero image in the ordinary $S$-class group modulo 2. These include all 416 conditional generators of $Q$. A finite count of quartic fields characterizes $2^q-1$. Determining this count remains open. [Full-rank certificate](#the-full-rank-principal-ideal-certificate) · [Generation theorem](ClassGenerators19.md) · [Finite zero-free condition](StrictZeros19.md)
 
 ## The quotient
 
@@ -17,6 +17,20 @@ At 2, 3 and the place $\sqrt5\equiv-9\pmod{19}$, the map on local cohomology int
 $$\dim M_0=q-\epsilon,\quad \epsilon\in\{0,1\},\qquad \max(1,q)\le m\le q+12.$$
 
 For the lower bound, the known class $\beta\in M$ is detected at 2 and is independent of $M_0$. The upper bound uses the local Kummer dimensions $8+2+1+1$. The reciprocity calculation sharpens these bounds to $m=q+2$ by determining the quotient of $M$ by $Q^\vee$. [Exact dimension](MiddleReciprocity19.md) · [Dyadic injectivity](DyadicMiddle19.md) · [Odd-place kernels](MiddleValuations19.md)
+
+## Counting the strict characters by quartic fields
+
+There are exactly $2^q-1$ isomorphism classes over $F$ of quartic fields $T$ satisfying the following conditions.
+
+- The Galois closure over $F$ has group $S_4$, the cubic resolvent is $E/F$, and $|\Delta_T|=2^{96}3^{32}5^{36}19^{58}$.
+- At every real place and every place above $2,3,5,19$, the local algebra is $F_v\times(E\otimes_F F_v)$.
+- Let $M/E$ be the quadratic extension obtained by choosing one pair in a partition of the four roots into two pairs. Write $M=E(\sqrt\alpha)$. Then $N_{I/R}(\alpha)$ is a square in $R$, using the inclusion $E\hookrightarrow I$.
+
+To prove the count, write $U$ for the even-sum subspace of $\mathbf F_2^3$. The permutation module on the three embeddings of $E/F$ is the direct sum of $U$ and the constant line. Shapiro’s lemma therefore identifies the quadratic characters of $E$ with trivial corestriction to $F$ with $H^1(F,U)$. The image on the three embeddings is $S_3$ since the cubic has discriminant squareclass $-19$ and $F$ has real places. Its order-three subgroup has zero invariants on $U$, so $H^1(S_3,U)=0$. A nonzero class restricts nontrivially to the cubic splitting field. The translation image is then the full irreducible module $U$. The resulting affine action on its four elements has group $U\rtimes S_3=S_4$. Conversely the four roots recover this affine action from their three partitions, and selecting one pair recovers the character under Shapiro. The cubic has no nontrivial $F$-automorphism, so specifying its identification with the resolvent adds no multiplicity. [Cohen and Thorne, Theorem 2.2, for the correspondence over $\mathbf Q$](https://link.springer.com/article/10.1007/s40993-015-0001-y) · [Cubic discriminant](QuarticNorm19.md)
+
+The permutation representation on six pairs splits into the representation on three partitions and $\operatorname{Ind}_{E/F}\chi$. The latter is also the complement to the constants on the four vertices. Hence $\zeta_T=\zeta_F L_E(s,\chi)$ and $|\Delta_T|=|\Delta_F\Delta_E|\,N_{E/\mathbf Q}\mathfrak d_{M/E}$ by the conductor–discriminant formula. The displayed discriminant is exactly the unramified case. Locally a fixed vertex makes the cocycle a coboundary, so the displayed local algebra is equivalent to splitting of the quadratic character on all the coordinates there. It gives signature $(12,30)$ for $T$. The remaining norm condition imposes precisely the residual incidence relation defining $Q^\vee$. [Field discriminants](CubicTower19.md#maximal-orders-and-primes-above-the-support) · [Permutation-character identity](QuarticNorm19.md) · [Global norm conditions](MiddleIncidence19.md#the-global-cohomology-argument)
+
+Every candidate also has $T\otimes_F F_v\simeq F_v\times(E\otimes_F F_v)$ at **each** finite place with $Nv\le4314$. Outside the exceptional primes its cocycle is unramified and takes values in $U/(g-1)U$ for cubic Frobenius $g$. A three-cycle has zero coinvariants. For a transposition the fixed coordinate detects the one-dimensional quotient, and for the identity all three coordinates detect it. Each fixed coordinate is a prime of $E$ of norm $Nv$, so the principal-ideal certificate makes its sign positive. This supplies local tests for an exhaustive quartic enumeration. The previously constructed pairing quartic has an extra factor $2^{24}$ in its discriminant and fails the first test. The enumeration at the required discriminant is open. [Principal ideals](NormUnits19.md) · [Pairing quartic](QuarticNorm19.md)
 
 ## The full-rank principal-ideal certificate
 
