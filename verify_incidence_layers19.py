@@ -17,6 +17,10 @@ from verify_middle19_valuations import (
 )
 
 
+SINGULAR_TRIPLES = frozenset(
+    frozenset((s, t, s ^ t)) for s, t in combinations(POINTS, 2) if not pairing(s, t)
+)
+
 def check(condition, message):
     if not condition:
         raise ValueError(message)
@@ -132,8 +136,7 @@ def layers(actions, twist, tame):
     """Identify the middle quotient by its Brauer character at every odd-order element."""
     words = [sum(pairing(1 << i, p) << j for j, p in enumerate(POINTS)) for i in range(6)]
     singular = set(POINTS)
-    triples = {frozenset((s, t, s ^ t)) for s, t in combinations(POINTS, 2) if not pairing(s, t)}
-    residual = [mask(line) for line in triples - set(SPREAD)]
+    residual = [mask(line) for line in SINGULAR_TRIPLES - set(SPREAD)]
     block = [mask(line) for line in SPREAD]
     basis = [(min(line), x) for line in SPREAD for x in line if x != min(line)]
     check(len(binary_basis(words)) == 6 and len(binary_basis(residual + block)) == 21, "Incidence kernel")
@@ -253,16 +256,89 @@ def exceptional_places(actions, inverse, oriented, wild, twist, words, basis):
         check(count == expected, "Number of compatible local pairs")
 
 
+def integral_kernel(actions, dyadic, wild):
+    """Compute the characteristic-zero incidence kernel and its inertia invariants."""
+    point_index = {s: i for i, s in enumerate(POINTS)}
+    # Each point is on five triples and two distinct orthogonal points are on one.
+    gram = [[5 if s == t else 1 - pairing(s, t) for t in POINTS] for s in POINTS]
+    check(all(sum(row) == 15 for row in gram), "Constant incidence eigenvector")
+    check(
+        all(
+            sum(a * b for a, b in zip(row, col)) == 6 * gram[i][j] + 5
+            for i, row in enumerate(gram)
+            for j, col in enumerate(gram)
+        ),
+        "Integral incidence Gram identity",
+    )
+    # The rational kernel projector is Id - gram/6 + allOnes/18.
+    character = {}
+    for g in actions:
+        fixed = sum(g[s] == s for s in POINTS)
+        numerator = 6 * fixed - sum(gram[i][point_index[g[s]]] for i, s in enumerate(POINTS)) + 9
+        check(numerator % 6 == 0, "Nonintegral kernel character")
+        character[g] = numerator // 6
+    check(
+        character[IDENTITY] == 6 and sum(x * x for x in character.values()) == len(actions),
+        "Rank and irreducibility of the integral kernel",
+    )
+
+    # Splitting types determine the same data for powers of Frobenius, hence
+    # six power traces determine the entire good Euler factor by Newton's identities.
+    residual = sorted(SINGULAR_TRIPLES - set(SPREAD), key=sorted)
+    index = {line: i for i, line in enumerate(residual)}
+    block_actions = [
+        blocks for g, blocks in actions.items() if frozenset(g[s] for s in residual[0]) == residual[0]
+    ]
+    block_orbits = {frozenset(b[i] for b in block_actions) for i in range(9)}
+    check(sorted(map(len, block_orbits)) == [3, 6], "Spread-block orbits of a residual-triple stabilizer")
+    point_and_block, all_three = {}, {}
+    for g, blocks in actions.items():
+        key = (tuple(cycles(g, POINTS)), tuple(cycles(blocks, range(9))))
+        point_and_block.setdefault(key, set()).add(character[g])
+        incidence = [index[frozenset(g[s] for s in line)] for line in residual]
+        full_key = (*key, tuple(cycles(incidence, range(len(residual)))))
+        check(all_three.setdefault(full_key, character[g]) == character[g], "Ambiguous good trace")
+    check(
+        len(point_and_block) == 15 and sum(len(t) > 1 for t in point_and_block.values()) == 2,
+        "Ambiguities before using the residual field",
+    )
+    check(len(all_three) == 17, "Good Frobenius splitting types")
+
+    def fixed_rank(subgroup):
+        total = sum(character[g] for g in subgroup)
+        check(total % len(subgroup) == 0, "Nonintegral invariant dimension")
+        return total // len(subgroup)
+
+    centre = {s for s in wild if all(compose(s, t) == compose(t, s) for t in wild)}
+    check([fixed_rank(h) for h in (dyadic, wild, centre)] == [2, 2, 2], "Dyadic inertia invariants")
+    for point_cycles, block_cycles, rank in (
+        ([1] * 3 + [2] * 12, [1] + [2] * 4, 2),  # Tame inertia at 3.
+        ([1] * 3 + [2] * 12, [1] * 3 + [2] * 3, 3),  # Complex conjugation.
+        ([1, 2, 8, 8, 8], [1, 8], 1),  # Tame inertia at 19.
+        ([3] + [6] * 4, [3, 6], 1),
+    ):
+        matches = [
+            g
+            for g in actions
+            if cycles(g, POINTS) == point_cycles and cycles(actions[g], range(9)) == block_cycles
+        ]
+        check(matches and all(fixed_rank(cyclic(t)) == rank for t in matches), "Tame or real invariants")
+        if rank == 1:
+            check(all(sum(t[x] == x for x in range(64)) == 2 for t in matches), "Integral lift at 19")
+
+
 def main():
     actions = spread_group()
     inverse, oriented, wild, twist, tame = structure(actions)
     words, basis = layers(actions, twist, tame)
     exceptional_places(actions, inverse, oriented, wild, twist, words, basis)
+    integral_kernel(actions, oriented, wild)
     print("Verified the order-27 Heisenberg subgroup, central twists and index obstruction.")
     print("Verified j^T j = evaluation after point-sum on N and layers W, W_1, W.")
     print(
         "Verified vanishing of the exceptional local boundary, and dyadic tame excess of both twisted cubics."
     )
+    print("Verified the rank-six integral lift, its inertia invariants and all 17 good splitting types.")
 
 
 if __name__ == "__main__":

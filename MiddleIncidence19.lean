@@ -168,6 +168,19 @@ theorem dyadicRotation :
     spreadRotation 1 = 29 ∧ spreadRotation 29 = 28 ∧ spreadRotation 28 = 1 := by
   decide +kernel
 
+/-- The Gram entry of incidence with all 45 triples, on singular points. -/
+def integralIncidenceEntry (s t : V) : ℕ :=
+  if s == t then 5 else if singular (s ^^^ t) then 1 else 0
+
+def singularPoints : List V := ((List.range 64).map (BitVec.ofNat 6)).filter singular
+
+set_option maxHeartbeats 10000000 in
+/-- The integral point-by-triple Gram matrix satisfies C² = 6C + 5U,
+where U is the all-ones matrix. -/
+theorem integralIncidenceGram : ∀ s t : V, singular s → singular t →
+    (singularPoints.map (fun u => integralIncidenceEntry s u * integralIncidenceEntry u t)).sum =
+      6 * integralIncidenceEntry s t + 5 := by decide +kernel
+
 end Beal.MiddleIncidence19
 
 #print axioms Beal.MiddleIncidence19.incidenceKernel
@@ -177,3 +190,4 @@ end Beal.MiddleIncidence19
 #print axioms Beal.MiddleIncidence19.frobeniusAtTwentyThree
 #print axioms Beal.MiddleIncidence19.dyadicRotation
 #print axioms Beal.MiddleIncidence19.residualAdjointOnPairs
+#print axioms Beal.MiddleIncidence19.integralIncidenceGram
