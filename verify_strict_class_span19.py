@@ -69,16 +69,25 @@ def check_in_lean(lean, scratch, rows, inverse):
     # Each row is a short list of nonzero column indices. One XOR recovers one
     # row of the product A B from the corresponding packed rows of B.
     supports = [[i for i in range(r.bit_length()) if r & (1 << i)] for r in rows]
+    def array_source(name, element, values):
+        # Large nested literals can exceed the elaborator's recursion limit.
+        chunks = [values[i:i + 32] for i in range(0, len(values), 32)]
+        declarations = [f"private def {name}{i} : Array ({element}) := #{chunk}"
+                        for i, chunk in enumerate(chunks)]
+        joined = " ++ ".join(f"{name}{i}" for i in range(len(chunks)))
+        return "\n".join([*declarations, f"def {name} : Array ({element}) := {joined}\n"])
+
     source = scratch / "StrictRank.lean"
     source.write_text(
         "import Init\n\nset_option maxRecDepth 8192\nset_option maxHeartbeats 0\n"
-        f"def principalRows : Array (List Nat) := #{supports}\n"
-        f"def inverseRows : Array Nat := #{inverse}\n\n"
+        + array_source("principalRows", "List Nat", supports)
+        + array_source("inverseRows", "Nat", inverse)
+        + "\n"
         "def productRow (s : List Nat) : Nat :=\n"
         "  s.foldl (fun w j => w ^^^ inverseRows[j]!) 0\n\n"
         "theorem verifiedRightInverse :\n"
-        "    principalRows.size = 587 ∧ inverseRows.size = 587 ∧\n"
-        "    (List.range 587).all (fun i => productRow principalRows[i]! == (1 <<< i)) = true := by\n"
+        f"    principalRows.size = {len(rows)} ∧ inverseRows.size = {len(rows)} ∧\n"
+        f"    (List.range {len(rows)}).all (fun i => productRow principalRows[i]! == (1 <<< i)) = true := by\n"
         "  decide +kernel\n"
     )
     subprocess.run([lean, "-j1", str(source)], check=True)

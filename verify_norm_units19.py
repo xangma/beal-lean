@@ -2,7 +2,7 @@
 # requires-python = ">=3.10"
 # dependencies = ["python-flint==0.8.0"]
 # ///
-"""Certify principality of 614 ideals and the ordinary unit norm index 64."""
+"""Certify 614 principal ideals, the unit norm index, and unit detection at principal primes."""
 import argparse
 import json
 import subprocess
@@ -11,6 +11,7 @@ from tempfile import TemporaryDirectory
 
 from flint import fmpz_mat
 from verify_canonical19 import HERE, check
+from verify_strict_class_span19 import check_in_lean, right_inverse
 
 
 def gp_input(path, witness):
@@ -44,13 +45,16 @@ def gp_input(path, witness):
             f.write(f"{name}={value};\n")
 
 
-def pivots(rows):
+def pivots(rows, selected=None):
     basis = {}
     for word in rows:
+        original = word
         while word and word.bit_length() in basis:
             word ^= basis[word.bit_length()]
         if word:
             basis[word.bit_length()] = word
+            if selected is not None:
+                selected.append(original)
     return basis
 
 
@@ -78,12 +82,14 @@ def projected_word(word, masks):
     return sum(((word & mask).bit_count() % 2) << i for i, mask in enumerate(masks))
 
 
-def verify(gp):
+def verify(gp, lean=None):
     local = Path(__file__).resolve().parent
     with TemporaryDirectory() as temp:
         input_file = Path(temp) / "input.gp"
         witness = json.loads((local / "NormUnit19.json").read_text())
         gp_input(input_file, witness)
+        with input_file.open("a") as f:
+            f.write(f"principalunitprobes={witness['principal_unit_probes']};\n")
         run = subprocess.run(
             [gp, "-fq", "-s", "190000000", str(input_file),
              str(HERE / "verify_bitangent19_arithmetic.gp"),
@@ -99,18 +105,30 @@ def verify(gp):
     integers = fmpz_mat(len(data), 614)
     constrained = []
     residue_rows = []
-    for i, (row, signs, word) in enumerate(data):
+    principal_rows = []
+    mask = (1 << 30) - 1
+    for i, (row, signs, combined) in enumerate(data):
+        word = combined & mask
         parity = 0
         for column, exponent in row:
             integers[i, column] = exponent
             parity |= (exponent % 2) << column
         constrained.append((parity | (signs << 614), word))
         residue_rows.append(parity | (word << 614))
+        principal_rows.append(parity | ((combined >> 30) << 614))
     hnf = integers.hnf()
     check(all(hnf[i, i] == 1 for i in range(614)), "Principal divisors have positive index")
+    principal_rows.extend((combined >> 30) << 614 for _, combined in units)
+    units = [(sign, combined & mask) for sign, combined in units]
     constrained.extend((sign << 614, word) for sign, word in units)
-    residue_rows.extend(word << 614 for sign, word in units)
+    residue_rows.extend(word << 614 for _, word in units)
     check(len(pivots(residue_rows)) == 644, "Unit residue coordinates are not independent")
+    selected = []
+    check(all(0 <= r < 1 << 644 for r in principal_rows) and len(pivots(principal_rows, selected)) == 644,
+          "Unit residues at principal primes do not span all 30 coordinates")
+    if lean:
+        with TemporaryDirectory() as temp:
+            check_in_lean(lean, Path(temp), selected, right_inverse(selected))
     check(f"UNITCOORD {witness['unit_signature']}" in lines, "Wrong target unit signature")
     check(len(pivots(c for c, _ in constrained)) == 620, "Wrong ordinary unit norm index")
     masks = cubic_norm_masks(constrained, units)
@@ -119,9 +137,12 @@ def verify(gp):
           "Cubic projection masks or target changed")
     print(f"Verified the cubic projection target {target:#06x}.")
     print("Verified 614 principal primes, the ordinary-unit norm index 64, and the 30 and 16 unit coordinates.")
+    print("The 30 principal primes detect every nontrivial unit squareclass.")
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--gp", default="gp")
-    verify(parser.parse_args().gp)
+    parser.add_argument("--lean", help="Also check the principal-prime rank certificate with Lean 4")
+    args = parser.parse_args()
+    verify(args.gp, args.lean)

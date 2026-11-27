@@ -36,6 +36,8 @@ uv run --python 3.12 verify_norm_units19.py --gp gp
 
 Quadratic residue symbols at 30 stored degree-one primes give an isomorphism $U_E/U_E^2\longrightarrow\mathbf F_2^{30}$. Appending their values to the 614 divisor parity columns increases the joint rank to 644. Each zero-divisor-parity combination gives the same residue word as an ordinary unit, since clearing its half-divisor divides by a square and all probe primes are outside the support. The unit squareclass space has dimension 30 by Dirichlet’s theorem. Thus the 30 bits completely determine the class. For $\epsilon$ the first stored prime gives the least significant bit, with one for a nonsquare, and the full word is `0x2b31455b`. Given ordinary units of $L$, searching products whose norms have this word is linear algebra over $\mathbf F_2$. Any such product supplies a point on the $\beta$-conic. [Probe primes and target](NormUnit19.json)
 
+The certificate also records 30 **principal** degree-one primes of norm at most 311. Their quadratic residue symbols give a second isomorphism on ordinary unit squareclasses. At these primes some divisor witnesses have positive valuation, so the verifier divides by the corresponding power of the rational prime before reduction. Every quadratic extension unramified at finite places and split at infinity splits at all 30 principal primes. This excludes every nontrivial unit from the strict quartic enumeration. [Proof and rank check](StrictClasses19.md#excluding-the-unit-quartics)
+
 ### The 16 coordinates needed for the conic
 
 Set $F'=F(\sqrt\kappa)$. For $w\in U_L$ put $w_0=w\,N_{L/F'}w$, viewing the second factor in $L$. If $b=N_{L/E}w$, norm transitivity gives
