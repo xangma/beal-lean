@@ -16,11 +16,14 @@ from verify_canonical19 import HERE, add, check, exponent, forms_at, indices
 from verify_tritangent19 import SECOND_TRITANGENT, TRITANGENT, subtract
 
 
-def local_forms(model):
-    # Original coefficients are in (1,sqrt(5)). Use 2x to avoid half-integral coordinates.
+def dyadic_coordinates():
+    # Twice the integral coordinate change, in the original (1,sqrt(5)) basis.
     a, b, c, d = fmpz_mpoly_ctx.get(("a", "b", "c", "d"), "lex").gens()
-    coordinates = [(2 * a, 0), (3 * a + 4 * b, a), (a + 4 * c, a), (4 * d, 0)]
-    evaluate = forms_at(coordinates)
+    return [(2 * a, 0), (3 * a + 4 * b, a), (a + 4 * c, a), (4 * d, 0)]
+
+
+def local_forms(model):
+    evaluate = forms_at(dyadic_coordinates())
 
     def equation(coeffs, degree, divisor=None):
         r, s = evaluate(coeffs, indices(degree))
@@ -120,6 +123,73 @@ def valuation(z):
     return min(((abs(x) & -abs(x)).bit_length() - 1 for x in z if x), default=inf)
 
 
+def check_cusp_disk(model, forms):
+    # Work in the degree-four canonical ring over O_F/8. Its relations are the
+    # ten quadratic multiples of Q and four linear multiples of C.
+    monomials = indices(4)
+    pivots = []
+
+    def remainder(row):
+        for column, basis in pivots:
+            coefficient = row[column]
+            row = [
+                tuple(z % 8 for z in subtract(value, multiply(coefficient, term)))
+                for value, term in zip(row, basis, strict=True)
+            ]
+        return row
+
+    for degree, form in enumerate(forms, 2):
+        for multiplier in indices(4-degree):
+            row = [(0, 0)] * len(monomials)
+            for t, coeff in zip(indices(degree), form, strict=True):
+                row[monomials.index(tuple(sorted(t + multiplier)))] = coeff
+            row = remainder(row)
+            column = next(i for i, coeff in enumerate(row) if valuation(coeff) == 0)
+            a, b = row[column]
+            inverse_norm = pow(a*a + a*b - b*b, -1, 8)
+            inverse = ((a+b)*inverse_norm, -b*inverse_norm)
+            pivots.append((column, [tuple(z % 8 for z in multiply(coeff, inverse)) for coeff in row]))
+    check([i for i, _ in pivots] == list(range(14)), "Wrong integral quartic quotient")
+
+    evaluate = forms_at(dyadic_coordinates())
+    parameter = model["functions"]["s"]
+    orders = []
+    for name in ("numerator", "denominator"):
+        real, irrational = evaluate(parameter[name], parameter["monomials"])
+        real, irrational = real-irrational, 2*irrational  # change to (1,phi)
+        coeffs = [(int(real[exponent(t)]), int(irrational[exponent(t)])) for t in monomials]
+        content = min(map(valuation, coeffs))
+        normalized = [(a >> content, b >> content) for a, b in coeffs]
+        orders.append((content, min(map(valuation, remainder(normalized)))))
+    check(orders == [(8, 2), (9, 1)], "Vertical order of the cusp parameter changed")
+
+    for cusp, expected in [("O", [(0, 0)]*3 + [(1, 0)]),
+                           ("R", [(0, 1), (1, 1), (1, 1), (1, 0)])]:
+        a, b, c, d = [(x-y, 2*y) for x, y in model["cusps"][cusp]]
+        point = [multiply((2, 0), a), subtract(b, multiply((1, 1), a)),
+                 subtract(c, multiply((0, 1), a)), d]
+        content = min(map(valuation, point))
+        check([((x >> content) % 2, (y >> content) % 2) for x, y in point] == expected,
+              f"Wrong dyadic reduction of {cusp}")
+    check(pow(4, 6, 19) == 11 and pow(11, 3, 19) == 1, "Cubic Frobenius at R")
+    # c/d is an integral parameter at O. Its generic expansion starts with tau.
+    linear = [[tuple(x % 2 for x in form[indices(deg).index((i,) + (3,)*(deg-1))])
+               for i in range(3)] for deg, form in enumerate(forms, 2)]
+    check(linear == [[(1, 0), (1, 0), (0, 0)], [(1, 0), (0, 0), (0, 0)]],
+          "The dyadic cusp chart changed")
+    adj = json.loads((HERE / "Canonical19Map.json").read_text())
+    weights = [i+8*j for i, j in adj["monomials"]]
+    check(max(weights) == 174, "Wrong pole weight at O")
+    for weight, pivot in [(174, 3), (173, 2)]:
+        positions = [i for i, value in enumerate(weights) if value == weight]
+        check(len(positions) == 1, "Ambiguous leading cusp coefficient")
+        i = positions[0]
+        check(adj["monomials"][i] == [weight-144, 18] and
+              [row[i] for row in adj["coefficients"]] ==
+              [[adj["denom"] if j == pivot else 0, 0] for j in range(4)],
+              "The derivative with respect to tau must equal one")
+
+
 def root_disks(poly, center=(0, 0), depth=0):
     # For each of the four residues, a simple root gives exactly one local root.
     # In a multiple-root disk substitute r+2x and divide out the content.
@@ -165,6 +235,7 @@ def main():
     check_smooth(forms)
     verify_p_rank(forms)
     check_fixed_vectors()
+    check_cusp_disk(model, forms)
     reduced = [[(x % 2, y % 2) for x, y in plane] for plane in planes]
     check(
         reduced == [[(1, 0), (0, 0), (0, 0), (1, 0)], [(1, 1), (0, 0), (0, 0), (1, 1)]],
@@ -179,6 +250,7 @@ def main():
     print(
         "Both tritangents reduce to a+d=0. Their order-two difference specializes to zero."
     )
+    print("The cusp parameter has vertical order zero. O and R specialize separately, and the cubic is nonsplit at R.")
 
 
 if __name__ == "__main__":

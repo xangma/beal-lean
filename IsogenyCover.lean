@@ -514,6 +514,22 @@ boundary class in the right radical, has exactly one way to give dimension three
 theorem levelNineteenSharpSelmerBound {m r n : ℕ} (row : r ≤ 1) (boundary : r+1 ≤ m)
     (dimensions : n+2*r = m+3) : n = 3 ↔ m = 2 ∧ r = 1 := by omega
 
+/-- At the split place above 29, the quartic section giving profile 101 at 23
+has coefficients (1,27,5,24,6). Matching the two highest nonleading
+coefficients of two monic quadratics leaves no choice of their linear and
+constant coefficients that matches the remaining terms. -/
+theorem levelNineteenPrymSectionAt29 : ∀ a b : ZMod 29,
+    let c := 27 - a
+    let d := 5 - b - a*c
+    a*d + b*c ≠ 24 ∨ b*d ≠ 6 := by decide +kernel
+
+/-- In F₄ with φ²=φ+1, multiplying x+yφ by φ gives y+(x+y)φ.
+The last two coordinates of a cusp tangent are φλ and λ. Both
+coordinates of a reduction image equal b+c(1+φ), for binary b,c. -/
+theorem levelNineteenDyadicPrymSeparation : ∀ x y b c : ZMod 2,
+    (y, x+y) = (b+c, c) → (x, y) = (b+c, c) →
+    x = 0 ∧ y = 0 ∧ b = 0 ∧ c = 0 := by decide +kernel
+
 /-! The level-11 rank certificate bounds the squareclass of the quintic
 coordinate by (φ−1) times the products below. A solution reduces to one
 of the two cusps at each of the two places above 19, 31 and 59. -/
@@ -578,6 +594,8 @@ end Beal.IsogenyCover
 #print axioms Beal.IsogenyCover.levelNineteenCuspScalarCosets
 #print axioms Beal.IsogenyCover.alternatingVanishesOnTwoCosets
 #print axioms Beal.IsogenyCover.levelNineteenSharpSelmerBound
+#print axioms Beal.IsogenyCover.levelNineteenPrymSectionAt29
+#print axioms Beal.IsogenyCover.levelNineteenDyadicPrymSeparation
 #print axioms Beal.IsogenyCover.levelNineteenCuspInfiniteOrder
 #print axioms Beal.IsogenyCover.humbertCoordinates
 #print axioms Beal.IsogenyCover.gundlachCoordinates

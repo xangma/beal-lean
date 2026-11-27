@@ -1,6 +1,6 @@
 # A finite zero-free condition for the exponent-19 class quotient
 
-**Every nontrivial quadratic character $\chi$ of the ordinary $S$-class group $C_E$ forces a zero of $L(s,\chi)$ with $5/8<\operatorname{Re}s<1$ and $|\operatorname{Im}s|<110$.** This implication is unconditional. In particular, zero-freeness in this rectangle for characters of the quotient $Q$ suffices for $q=0$. Establishing that zero-freeness remains open. [Principal-ideal certificate and definition of $Q$](StrictClasses19.md)
+**Every nontrivial quadratic character $\chi$ of the ordinary $S$-class group $C_E$ forces a zero of $L(s,\chi)$ with $5/8<\operatorname{Re}s<1$ and $|\operatorname{Im}s|<110$.** This implication is unconditional. In particular, zero-freeness in this rectangle for characters of the quotient $Q$ suffices for $q=0$. Combined with the dyadic Prym calculation, this zero-free condition excludes the primitive Beal branch at exponent 19. Establishing the condition unconditionally remains open. [Dyadic exclusion](JointPoints19.md#a-dyadic-tangent-test-on-the-pointed-prym) [Principal-ideal certificate and definition of $Q$](StrictClasses19.md)
 
 ## Lower bound for the signed prime sum
 
