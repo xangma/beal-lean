@@ -12,7 +12,7 @@ Beal’s conjecture says that if positive integers satisfy $A^x+B^y=C^z$ with $x
 - Lean proves the conjecture for $A,B,C\leq 6$ with unbounded exponents. It also proves that if an odd prime $q$ divides both left exponents and $A,B$ are coprime, then $C$ has two distinct prime factors, one congruent to $1\bmod 2q$. [General theorems](Beal.lean)
 - An exact search of bases 1 through 256 and exponents 3 through 1024 found 2,535 distinct equalities between power values and zero primitive solutions. The search counts each equality once across different representations of the same power. [Search program](Search.lean) · [Search result](search.log)
 
-For exponent 19 the strict ideal quotient has **$q=0$ under GRH for its nontrivial quadratic Hecke characters**. Unconditionally, all primes of the degree-54 field of norm at most 4,314 and all primes above $2,3,5,19$ are principal. A nontrivial strict character would force a zero with $2/3<\operatorname{Re}s<9999/10000$ and $\pi/28<|\operatorname{Im}s|<3$. It would also give a quartic over the degree-18 field. All 262,143 quartics arising from units are excluded. Any survivor comes from a nonprincipal order-two ideal class and has a defining squareclass with an integral representative of height $86.4<H_1<795.692$. [Principal ideals](NormUnits19.md) · [Quartic exclusion and remaining interval](StrictClasses19.md#excluding-the-unit-quartics) · [Finite zero test](StrictZeros19.md) · [Selmer quotient at 23 and 71](MiddleReciprocity19.md)
+For exponent 19 the strict ideal quotient has **$q=0$ under GRH for its nontrivial quadratic Hecke characters**. Unconditionally, all primes of norm at most 4,314 in the degree-54 field and all its primes above $2,3,5,19$ are principal. All 262,143 quartics arising from ordinary units are excluded. The degree-18 base field has class number one. Every nontrivial two-torsion class of the degree-54 field therefore supplies one candidate for the second norm test. A survivor would have an integral representative of height $86.4<H_1<795.692$ and would force a Hecke zero with $2/3<\operatorname{Re}s<9999/10000$ and $\pi/28<|\operatorname{Im}s|<3$. [Nonprincipal classes and the second norm](RelativeClasses19.md) · [Quartic and height tests](StrictClasses19.md) · [Finite zero test](StrictZeros19.md) · [Selmer quotient at 23 and 71](MiddleReciprocity19.md)
 
 ## Pathways to resolving the conjecture
 
@@ -29,7 +29,7 @@ flowchart TD
     K --> U["Finitely many global parameters per p<br/>Both lines survive finite local tests"]
     U --> M["Apply the companion torsion test<br/>to the global first-cover points"]
     M --> J["p = 19 · dyadic lines are disjoint<br/>A solution forces q > 0"]
-    J --> P["Prove q = 0<br/>Exclude low zeros or quartics from nonprincipal ideals"]
+    J --> P["Prove q = 0<br/>Exclude low zeros or generate Cl(E)₂ by incidence norms"]
 ```
 
 For pairwise coprime exponents $r,s,u$, every $t\ne0,1$ in any field occurs as $-b^s/a^r$ for nonzero $a,b,c$ satisfying $a^r+b^s=c^u$. Thus testing the power equation at an auxiliary prime discards no noncuspidal parameter, even when $15p\mid\ell-1$ for $(3,5,p)$ with $p\ge7$ prime. The stable line in the Frey representation supplies an additional restriction in this family. [Lean proof](Beal.lean) · [Pacetti and Villagra Torcomian, Remark 7.15](https://arxiv.org/html/2512.17845v1#S7.Thmprop15)

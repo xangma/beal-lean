@@ -13,10 +13,11 @@ namespace Beal.MiddleIncidence19
 
 abbrev V := BitVec 6
 
-def singular (x : V) : Bool :=
+private def quadraticValue (x : V) : Bool :=
   let b := x.getLsbD
-  let q := (b 0 && b 1) ^^ (b 2 && b 3) ^^ b 4 ^^ (b 4 && b 5) ^^ b 5
-  x != 0 && !q
+  (b 0 && b 1) ^^ (b 2 && b 3) ^^ b 4 ^^ (b 4 && b 5) ^^ b 5
+
+def singular (x : V) : Bool := x != 0 && !(quadraticValue x)
 
 private def dotBits (x y : V) : ℕ → Bool
   | 0 => false
@@ -140,6 +141,24 @@ def fromColumns (a b c d e f x : V) : V :=
 
 def spreadRotation : V → V := fromColumns 29 44 23 35 53 26
 
+def polar (x y : V) : Bool :=
+  quadraticValue x ^^ quadraticValue y ^^ quadraticValue (x ^^^ y)
+
+/-- On singular points, the coefficient of the residual incidence matrix
+transpose times itself. Four residual triples pass through a point, so its
+diagonal coefficient is zero. Distinct collinear points give a coefficient
+of one exactly when their common triple is outside the spread. -/
+def residualCoefficient (x y : V) : Bool :=
+  singular (x ^^^ y) && y != spreadRotation x && y != spreadRotation (spreadRotation x)
+
+/-- Pairs in a single spread block span the kernel of the cubic norm on the
+point module. On such a pair the residual norm followed by its adjoint is
+the pairing with the sum of the two points. -/
+theorem residualAdjointOnPairs : ∀ a s : V, singular a → singular s →
+    (residualCoefficient a s ^^ residualCoefficient (spreadRotation a) s) =
+      polar (a ^^^ spreadRotation a) s := by
+  decide +kernel
+
 /-- The two column matrices generate the dyadic stabilizer. The rotation
 commutes with both, satisfies T² + T + 1 = 0 and cycles the fixed bitangents. -/
 theorem dyadicRotation :
@@ -157,3 +176,4 @@ end Beal.MiddleIncidence19
 #print axioms Beal.MiddleIncidence19.residualNormWitness
 #print axioms Beal.MiddleIncidence19.frobeniusAtTwentyThree
 #print axioms Beal.MiddleIncidence19.dyadicRotation
+#print axioms Beal.MiddleIncidence19.residualAdjointOnPairs
