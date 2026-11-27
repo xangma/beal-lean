@@ -90,7 +90,35 @@ Outside $\Sigma$ the torus divisor group is $\bigoplus_v\Lambda^{D_v}$, where $D
 
 **Conductor and units.** The rational kernel projector is $1-C/6+U/18$. The verifier uses its trace to compute inertia invariants. The tame conductor exponents are 4 at the prime of $K$ over 3 and 5 at each prime over 19. At the dyadic prime the inertia group has order 24, wild group $Q_8$, and an octic permutation factor of discriminant exponent 12. The wild lower groups consist of $a$ copies of $Q_8$ followed by $b$ copies of its order-two centre, since tame conjugation permutes the three order-four subgroups. The octic conductor gives $7+(7a+b)/3=12$. The alternative $(a,b)=(2,1)$ would give $[G_2,G_2]\not\subseteq G_4$. Thus $(a,b)=(1,8)$. All three inertia groups fix rank two on $\Lambda$, giving conductor exponent $4(1+1/3+8/12)=8$. The other finite places of $K$ are unramified. Both real places fix rank three and $\Lambda^G=0$, so the torus has ordinary unit rank six. The Artin representation induced to $\mathbf Q$ has conductor $D=5^6 2^{16}3^8 19^{10}$ and archimedean factor $\Gamma_{\mathbf C}(s)^6$. Its completed $L$-function has scale $\sqrt D/(2\pi)^6\simeq1.04\cdot10^8$. The 15 pairs of splitting types in $E,F$ leave two ambiguous Frobenius traces. Adding the splitting type in $R$ determines the trace in all 17 resulting cases. Cycle lengths determine those of powers, so Newton’s identities recover every good Euler factor from these three fields. A parity proof still requires arithmetic information on the torus class group. [Dyadic inertia and octic discriminant](DyadicMiddle19.md) · [Artin conductor formula, Serre, Chapters IV and VI](https://doi.org/10.1007/978-1-4757-5673-9) · [Unit rank, Platonov–Rapinchuk, §5.4](https://uva.theopenscholar.com/files/andrei-rapinchuk/files/agnt_english.pdf)
 
-The integral matrix $P=18I-3C+U$ gives a first calculation of the torus units. It maps the point lattice into $\Lambda$ and acts there by 18, hence maps ordinary $E$-units into ordinary torus units. If $U'\subset U_E$ is the odd-index subgroup supplied by the 30 unit witnesses, $P(U')$ contains every $(18[U_E:U'])$-th power of a torus unit. The torus has trivial torsion because $E$ has a real place and $-1$ fails the cubic norm. Consequently $P(U')$ is free of rank six and the two-primary part of its index quotient has exponent at most two. Given a basis of $P(U')$, the 63 nonidentity products modulo squares can all be tested at the existing 30 probes. A product square in $E$ is square in $\mathcal T(K)$ by the injection on $H^1(K,W)$ into the point coordinates, and its root is still a unit. Adjoining these roots gives a torus unit subgroup of odd index. Computing the basis, the regulator and the torus class number remains open. [Unit witnesses and complete square tests](NormUnits19.md#testing-unit-norms-at-30-primes) · [Global cohomology injection](MiddleIncidence19.md#the-global-cohomology-argument)
+## Six explicit torus units and their saturation at two
+
+The integral matrix $P=18I-3C+U$ maps ordinary $E$-units into the torus and acts there by the 18th power. Let $U'$ be the ordinary units obtained from the zero-divisor products of the 700 certified field elements and the twelve subfield units. The divisor map surjects onto $\mathbf Z^{614}$, so every product with even divisor differs from a unit of $U'$ by a square of a product of the same elements. The 30 independent residue bits thus give $[U_E:U']$ odd. The torus has unit rank six and trivial torsion, since $E$ has a real place and $-1$ fails the cubic norm. [Principal divisors and unit witnesses](NormUnits19.md#testing-unit-norms-at-30-primes)
+
+The six stored units $u_1,\ldots,u_6$ form a $\mathbf Z$-basis of $P(U')$. The 45-triple incidence matrix has 21 nonzero Smith invariants, all one, so its common norm kernel is connected. At both embeddings of $K$, certified intervals place every triple product of each stored unit within distance one of $1$. The difference is an algebraic integer with all conjugates of absolute value less than one and therefore vanishes. Each integral element is a unit because its inverse is a product of the other two integral elements on a triple. [Integral coordinates and square roots](TorusUnits19.json) · [Arithmetic verifier](verify_torus_units19.py)
+
+For generation, the 700 divisors have a primitive relation lattice of rank 86. The verifier projects their logarithms at all 54 embeddings, using that $P$ kills the 113 elements from $F$. It recovers integral coordinates for every projected relation in the displayed basis. Their row Hermite normal form contains $I_6$. To certify a proposed relation $w$, the interval check gives $|\log|\sigma(w)||<1/4096$ for every embedding. The six real factors of $N(w^2-1)$ have absolute value below $1/1024$ and the other 48 are below $9/4$. Their product has absolute value less than one, forcing $w^2=1$ and hence $w=1$. This proves the integer generation claim.
+
+Among all 63 nonempty products of the six basis units, exactly three are squares. Write $v_m$ for the product in which bit $i-1$ of $m$ selects $u_i$. The three products are
+
+| Mask $m$ | Indices of the factors |
+|---:|---|
+| 31 | 1, 2, 3, 4, 5 |
+| 42 | 2, 4, 6 |
+| 53 | 1, 3, 5, 6 |
+
+The stored $h_{31},h_{42}$ lie in the torus and satisfy $h_m^2=v_m$ by exact field arithmetic. The third root is $h_{31}h_{42}/(u_2u_4)$. A quadratic nonresidue at one of the 30 probes excludes every other product. Replacing $u_1,u_6$ by $h_{31},h_{42}$ gives a group $H$ with $[H:P(U')]=4$. Its six residue words are independent. Consequently **$H$ has odd index in the full ordinary torus unit group** and the two-primary part of the original index is exactly four.
+
+The regulator of $H$ in primitive invariant-character coordinates lies strictly between $40{,}366{,}917{,}690.85200$ and $40{,}366{,}917{,}690.85201$. For the normalization, take the Euclidean covolume of $(\log|\sigma(u)|)_{\sigma:E\hookrightarrow\mathbf C}$ for the six generators, counting both embeddings of each complex pair. At each of the two real places of $K$ the invariant cocharacter lattice has Gram determinant $5184$ in the point coordinates. Dividing the Euclidean covolume by $5184$ therefore gives the primitive cocharacter regulator, $630{,}733{,}088.9195625\ldots$. The invariant characters pair with these cocharacters with index eight at each place, giving the factor $8^2$ above. Write $d=[U_{\mathcal T}:H]$, so the full ordinary unit regulator is $R_{\mathcal T}=R_H/d$.
+
+**Precision needed to recover the class-number parity.** The odd integer $d$ is less than $2^{62}$. Indeed every nonidentity torus unit $u$ generates $E/K$. All proper intermediate fields lie in $F$, and for $u\in F$ its cubic norm gives $u^3=1$, hence $u=1$. Put $M(u)=\prod_\sigma\max(1,|\sigma(u)|)$ and $\ell(u)=(\log|\sigma(u)|)_\sigma$. Hadamard's inequality on the two degree-27 Vandermonde matrices for $1,u,\ldots,u^{26}$ gives
+$$
+2^{72}3^{24}19^{44}=N_{K/\mathbf Q}\mathfrak d_{E/K}
+   \ \le\ \big|N_{K/\mathbf Q}\operatorname{disc}(1,u,\ldots,u^{26})\big|
+   \ \le\ 27^{54} M(u)^{52}.
+$$
+Since $u$ is a unit, $\|\ell(u)\|_2\ge 2\log M(u)/\sqrt{54}$. Substituting the preceding bound gives a lower bound $b=0.14578\ldots$ for the shortest nonzero vector. Disjoint open balls of radius $b/2$ around the full log lattice give it covolume at least $\pi^3(b/2)^6/6$. Dividing the verified Euclidean covolume of $H$ by this volume gives $d<4.22\cdot10^{18}<2^{62}$. [Subfield enumeration](NormConic19.md#fields-of-definition-of-the-three-points) · [Field discriminant](CubicTower19.md#maximal-orders-and-primes-above-the-support)
+
+For $h_\Sigma=|\mathrm{Cl}_\Sigma(\mathcal T)|$, the quotient $(h_\Sigma R_{\mathcal T})/R_H=h_\Sigma/d$ has odd reduced denominator below $2^{62}$. Distinct rationals with such denominators are more than $2^{-124}$ apart. An unconditional interval of that width for the quotient would therefore determine $h_\Sigma$'s parity from the reduced numerator, even without the exact odd unit index. Evaluating the class-number product with the factors at $\Sigma$ remains open.
 
 ## A restriction on smaller-field transfers
 
@@ -107,5 +135,6 @@ Writing $r_{E_1}=\dim\mathrm{Cl}(E_1)[2]$, one obtains the unconditional bound $
 ~~~sh
 uv run --python 3.12 verify_base_class19.py --gp gp
 python3 -B verify_incidence_layers19.py
+uv run --python 3.12 verify_torus_units19.py --gp gp --lean lean
 lake env lean -j1 MiddleIncidence19.lean
 ~~~

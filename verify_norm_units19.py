@@ -82,18 +82,16 @@ def projected_word(word, masks):
     return sum(((word & mask).bit_count() % 2) << i for i, mask in enumerate(masks))
 
 
-def verify(gp, lean=None):
-    local = Path(__file__).resolve().parent
+def unit_relations(gp, witness):
     with TemporaryDirectory() as temp:
         input_file = Path(temp) / "input.gp"
-        witness = json.loads((local / "NormUnit19.json").read_text())
         gp_input(input_file, witness)
         with input_file.open("a") as f:
             f.write(f"principalunitprobes={witness['principal_unit_probes']};\n")
         run = subprocess.run(
             [gp, "-fq", "-s", "190000000", str(input_file),
              str(HERE / "verify_bitangent19_arithmetic.gp"),
-             str(HERE / "verify_strict_class_span19.gp"), str(local / "verify_norm_units19.gp")],
+             str(HERE / "verify_strict_class_span19.gp"), str(HERE / "verify_norm_units19.gp")],
             stdin=subprocess.DEVNULL, text=True, capture_output=True,
         )
     lines = run.stdout.splitlines()
@@ -102,6 +100,13 @@ def verify(gp, lean=None):
     data = [json.loads(line.removeprefix("UNITROW ")) for line in lines if line.startswith("UNITROW ")]
     units = [json.loads(line.removeprefix("UNITSIGN ")) for line in lines if line.startswith("UNITSIGN ")]
     check(len(data) == 700 and len(units) == 12, "Incorrect relation count")
+    check(f"UNITCOORD {witness['unit_signature']}" in lines, "Wrong target unit signature")
+    return data, units
+
+
+def verify(gp, lean=None):
+    witness = json.loads((HERE / "NormUnit19.json").read_text())
+    data, units = unit_relations(gp, witness)
     integers = fmpz_mat(len(data), 614)
     constrained = []
     residue_rows = []
@@ -129,7 +134,6 @@ def verify(gp, lean=None):
     if lean:
         with TemporaryDirectory() as temp:
             check_in_lean(lean, Path(temp), selected, right_inverse(selected))
-    check(f"UNITCOORD {witness['unit_signature']}" in lines, "Wrong target unit signature")
     check(len(pivots(c for c, _ in constrained)) == 620, "Wrong ordinary unit norm index")
     masks = cubic_norm_masks(constrained, units)
     target = projected_word(witness["unit_signature"], masks)
