@@ -34,6 +34,18 @@ For the second isomorphism, $E_0/F$ is the $S_3$ splitting field of $E/F$, with 
 
 Let $\sigma$ generate $\mathrm{Gal}(E_0/F_0)$ and let $\tau$ generate $\mathrm{Gal}(E_0/E)$. On $\mathrm{Cl}(E_0)_{(2)}$ the idempotent $(1+\sigma+\sigma^2)/3$ projects onto the extended $\mathrm{Cl}(F_0)_{(2)}$. Write $Y$ for its kernel, $j$ for extension from $E$ and $n$ for norm back to $E$. The three conjugates of an extended ideal multiply to the extension of its norm to $F$, so $j\mathrm{Cl}(E)_{(2)}\subseteq Y^\tau$. The identity $j_{F,E}N_{E/F}=1+n\sigma j$ follows by extending fractional ideals to $E_0$ and multiplying the three conjugates. Its left side vanishes on classes, so $-n\sigma$ is a left inverse to $j$. Conversely, for $y\in Y^\tau$ one has $jn(\sigma y)=(\sigma+\sigma^2)y=-y$. Finally $\sigma-\sigma^2$ is invertible on $Y$ because its square is $-3$. Each $y$ has a unique expression $v+\sigma w$ with $v,w\in Y^\tau$, obtained by setting $w=(\sigma-\sigma^2)^{-1}(y-\tau y)$. This gives the two copies of $\mathrm{Cl}(E)_{(2)}$.
 
+## A degree-and-signature discriminant test
+
+A nontrivial strict character gives a quadratic extension of $E$ unramified at all finite places and split at the real places. It would have degree 108, signature $(12,48)$ and root discriminant $\operatorname{rd}(E)=(2^{72}3^{24}5^{27}19^{44})^{1/54}=101.1252\ldots$. A lower bound depending only on this degree and signature cannot exclude it. [Discriminant of $E$](CubicTower19.md#maximal-orders-and-primes-above-the-support) · [Strict splitting conditions](StrictClasses19.md#the-quotient)
+
+For an explicit comparison, take the totally real degree-12 field $D=\mathbf Q(\zeta_{35})^+$ and the cubic fields $L$ and $C$ defined by $x^3+x^2+2x+3$ and $x^3-x-1$. The rational root test proves both cubics irreducible. Their polynomial discriminants are $-175$ and $-23$, so each has one real embedding. The abelian field $D$ contains no conjugate of the non-Galois cubic $L$, hence $[DL:\mathbf Q]=36$. Its normal closure is unramified outside 5 and 7, with degree dividing $12\cdot6$, so all ramification is tame. The tame discriminant formula gives $v_\ell(\Delta_{DL})=\sum_{\mathfrak p\mid\ell}f_{\mathfrak p}(e_{\mathfrak p}-1)<36$ for $\ell=5,7$, hence $\operatorname{rd}(DL)<35$.
+
+The cubic $C$ has field discriminant $-23$, so no conjugate of $C$ is contained in $DL$. Thus $DLC$ has degree 108 and $12\cdot1\cdot1=12$ real embeddings. The discriminant of the product of integral bases gives
+$$
+\operatorname{rd}(DLC)\le \operatorname{rd}(DL)\sqrt[3]{23}
+  < 35\sqrt[3]{23} = 99.5353\ldots < \operatorname{rd}(E).
+$$
+
 ## The second norm on ideal classes
 
 The field $R$ parametrizes the 36 residual triples and $I$ marks a point of such a triple. A residual triple stabilizer has orbits of sizes three and six on the nine spread blocks. It fixes no block, so $R$ contains no $K$-isomorphic copy of $F$. Let $T=N_{I/R}j_{E,I}$ and $T^\dagger=N_{I/E}j_{R,I}$ act on ideal classes. Artin reciprocity identifies the second norm of an unramified character with precomposition by $T^\dagger$. Since $h(F)=1$ and every inverted prime of $E$ is principal,
