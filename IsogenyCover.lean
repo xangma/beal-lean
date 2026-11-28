@@ -390,6 +390,32 @@ theorem signedLineSquare : ∀ x y : Option (ZMod 19),
       if x = y then -19 else 0 := by
   decide +kernel
 
+/-- Signed-sheet transport across the branches at 1, infinity and 0
+along the real circle, expressed on representatives before taking square scalars. -/
+def realOvalTransport31 (u : ZMod 31) (v : ZMod 31 × ZMod 31) : ZMod 31 × ZMod 31 :=
+  let atOne (z : ZMod 31 × ZMod 31) := (z.2-z.1, -z.1)
+  let atInf (z : ZMod 31 × ZMod 31) := (z.1-(1+u)*z.2, z.2)
+  let atZero (z : ZMod 31 × ZMod 31) := (-z.2, z.1+u*z.2)
+  atZero^[3] (atInf^[16] (atOne^[2] v))
+
+theorem levelThirtyOneRealOvalSigns :
+    realOvalTransport31 18 (1,1) = (18,18) ∧ realOvalTransport31 18 (1,-1) = (19,-19) ∧
+    realOvalTransport31 12 (1,1) = (12,12) ∧ realOvalTransport31 12 (1,-1) = (13,-13) ∧
+    (18 : ZMod 31)^15 = 1 ∧ (19 : ZMod 31)^15 = 1 ∧
+    (12 : ZMod 31)^15 = -1 ∧ (13 : ZMod 31)^15 = -1 := by decide +kernel
+
+def scalar31At {p : ℕ} (w φ : ZMod p) (e : BitVec 4) : ZMod p :=
+  let units : List (ZMod p) := [-3, -(φ+2), -31, φ*(6+w)]
+  units.zipIdx.foldl (fun acc z => if e.getLsbD z.2 then acc*z.1 else acc) 1
+
+/-- Of the sixteen scalar classes, only κ is positive at the first real place,
+negative at the second, and nonsquare at the indicated places above 19 and 79. -/
+theorem levelThirtyOneTorsionSquareclass : ∀ e : BitVec 4,
+    (let positiveParity := (e.getLsbD 0 != e.getLsbD 1) != e.getLsbD 2
+     positiveParity = false ∧ (positiveParity != e.getLsbD 3) = true ∧
+       (scalar31At (9 : ZMod 19) 5 e)^9 = -1 ∧ (scalar31At (59 : ZMod 79) 30 e)^39 = -1) ↔
+    e = 8 := by decide +kernel
+
 /-- The quadratic character, extended by zero, for the determinant
 correspondence on the signed lines at level 31. -/
 def sign31 (x : ZMod 31) : ℤ :=
@@ -733,6 +759,8 @@ end Beal.IsogenyCover
 #print axioms Beal.IsogenyCover.levelNineteenGenus
 #print axioms Beal.IsogenyCover.signedLineSquare
 #print axioms Beal.IsogenyCover.levelThirtyOneDeterminantSums
+#print axioms Beal.IsogenyCover.levelThirtyOneRealOvalSigns
+#print axioms Beal.IsogenyCover.levelThirtyOneTorsionSquareclass
 #print axioms Beal.IsogenyCover.levelThirtyOneOrdinarySigns
 #print axioms Beal.IsogenyCover.levelThirtyOneMiddleFactorTest
 #print axioms Beal.IsogenyCover.levelThirtyOneDyadicFibres
