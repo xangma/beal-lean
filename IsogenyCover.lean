@@ -6,7 +6,7 @@ public import Mathlib.LinearAlgebra.Matrix.Notation
 import Mathlib.Tactic
 
 /-! Branch cycles of the invariant-line covers for the (3,5,p) Frey family
-at p=11 and p=19, and genus bounds for projective line covers and covers of
+at p=11, p=19 and p=31, and genus bounds for projective line covers and covers of
 nonzero invariant covectors at p ≥ 13. A finite slope is x/y and infinity is `none`.
 The traces at zero satisfy u²+u−1 = 0. In the Euler normalization the
 traces at infinity are −1 on the plus system and +1 on the companion. -/
@@ -501,6 +501,51 @@ theorem levelNineteenSheetIdentification : ∀ pos : Bool,
       line19 pos (sheets19AtOne pos i) = lineAtInfinity (line19 pos i)) := by
   decide +kernel
 
+local instance : Fact (Nat.Prime 31) := ⟨by decide⟩
+
+-- Ordered sheets and relabelings from the certified continuations in verify_cover31.py.
+
+def sheets31AtZero (pos : Bool) : Fin 32 → Fin 32 :=
+  if pos then ![24,26,8,14,7,22,5,11,21,9,10,19,6,3,16,2,20,4,15,17,13,18,23,12,25,1,0,31,29,27,28,30]
+  else ![31,0,30,19,20,11,24,14,5,23,22,12,18,9,21,15,16,10,8,13,7,4,6,3,17,26,28,29,27,25,1,2]
+
+def sheets31AtOne (pos : Bool) : Fin 32 → Fin 32 :=
+  if pos then ![3,28,1,27,8,16,9,22,18,17,7,24,21,5,14,15,13,6,4,23,11,25,10,26,20,12,19,0,2,30,31,29]
+  else ![30,29,3,28,1,10,17,13,24,11,18,14,6,22,9,20,26,12,5,19,25,21,7,16,27,15,23,8,2,4,31,0]
+
+def sheets31Labels (pos : Bool) : Fin 32 → Fin 32 :=
+  if pos then ![20,14,19,18,23,27,21,3,5,29,15,28,10,25,6,26,9,17,7,2,8,4,11,16,22,24,30,13,12,1,0,31]
+  else ![31,19,18,13,12,11,17,28,2,10,15,4,29,22,24,27,23,21,3,26,9,6,8,7,16,25,5,30,20,14,1,0]
+
+def line31 (pos : Bool) (i : Fin 32) : Option (ZMod 31) :=
+  let n := sheets31Labels pos i
+  if n = 31 then none else some (n.val : ZMod 31)
+
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 4000000 in
+theorem levelThirtyOneSheetIdentification : ∀ pos : Bool,
+    (∀ x : Option (ZMod 31), ∃ i : Fin 32, line31 pos i = x) ∧
+    (∀ i j : Fin 32, line31 pos i = line31 pos j → i = j) ∧
+    (∀ i : Fin 32,
+      line31 pos (sheets31AtZero pos i) = lineAtZero (if pos then 18 else 12) (line31 pos i) ∧
+      line31 pos (sheets31AtOne pos i) = lineAtInfinity (line31 pos i)) := by
+  decide +kernel
+
+/-- With e=(-1)^((A-1)/2), the toric sign at 31 forces e*A square.
+The primitive power equation then restricts e*A to the three cube roots of unity. -/
+theorem levelThirtyOneToricResidues : ∀ a b e : ZMod 31,
+    a ≠ 0 → (e = 1 ∨ e = -1) → a^3+b^5=0 → (∃ z : ZMod 31, z^2=e*a) →
+    (e*a = 1 ∨ e*a = 5 ∨ e*a = 25) ∧ b^5 = -e := by
+  intro a b e ha he hp hz
+  rcases he with rfl | rfl <;> revert ha hp hz <;> revert b a <;> decide +kernel
+
+/-- Three global divisor digits and the normalized cusp tangent.
+The columns use symmetric-divisor coordinates 0, 1, 2 and 5. -/
+theorem levelThirtyOneCuspTangentMinors :
+    (!![4,0,10,0; 3,3,8,9; 3,0,4,0; 0,0,0,10] : Matrix (Fin 4) (Fin 4) (ZMod 11)).det = 9 ∧
+    (!![7,7,1,0; 7,4,3,0; 4,6,6,3; 0,0,0,10] : Matrix (Fin 4) (Fin 4) (ZMod 11)).det = 10 := by
+  decide +kernel
+
 /-- The first three Taylor coefficients at the width-19 cusp on the
 three-dimensional space of pairs of cubics in `verify_cusps19.py`. -/
 def levelNineteenCuspJets : Matrix (Fin 3) (Fin 3) (ZMod 1009) :=
@@ -646,7 +691,6 @@ of the two cusps at each of the two places above 19, 31 and 59. -/
 
 abbrev Exponents := Fin 2 × Fin 2 × Fin 2
 
-local instance : Fact (Nat.Prime 31) := ⟨by decide⟩
 local instance : Fact (Nat.Prime 59) := ⟨by decide⟩
 
 def classMatchesCusp {p : ℕ} [Fact p.Prime] (w : ZMod p) (e : Exponents) (ramified : Bool) :

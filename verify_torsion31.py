@@ -66,32 +66,32 @@ def horizontal(archive):
     return ctx, f, rows
 
 
-def map_sections(f):
+def map_sections(f, prime=P, seeds=(([61, 1], 1), ([22, 15, 24, 68, 12, 1], 5))):
     # Produce three small-pole functions deterministically from the Cartier matrix.
     # The generic degrees and the rational-map identity are checked independently below.
     d, e = 64, 32
-    stride = d * (P - 1) + 1
-    packed = nmod_poly([], P)
+    stride = d * (prime - 1) + 1
+    packed = nmod_poly([], prime)
     for (j, i), c in f.to_dict().items():
         packed[j * stride + i] = int(c)
-    power = array("B", (int(c) for c in packed ** (P - 1)))
+    power = array("B", (int(c) for c in packed ** (prime - 1)))
     basis = [(i, j) for i in range(1, d) for j in range(1, e)]
     rows = []
     for a, b in basis:
         row = []
         for i, j in basis:
-            s, y = P * i - a, P * j - b
+            s, y = prime * i - a, prime * j - b
             k = s + stride * y
             row.append(power[k] if 0 <= s < stride and y >= 0 and k < len(power) else 0)
         rows.append(row)
-    op = nmod_mat(rows, P).transpose()
+    op = nmod_mat(rows, prime).transpose()
     n = len(basis)
-    identity = nmod_mat(n, n, P)
+    identity = nmod_mat(n, n, prime)
     for i in range(n):
         identity[i, i] = 1
     sections = []
-    for seed, expected in (([61, 1], 1), ([22, 15, 24, 68, 12, 1], 5)):
-        h = nmod_mat(n, n, P)
+    for seed, expected in seeds:
+        h = nmod_mat(n, n, prime)
         for c in seed[::-1]:
             h = h * op + c * identity
         null, dim = h.nullspace()
@@ -157,24 +157,24 @@ def certify_map(ctx, f, rows):
     check(checked > 180, "Too few verified geometric points for the decic identity")
 
 
-def torus_counts():
-    # Work in (Z/79^4)[u,v] and use Kronecker substitution for powers of the decic.
-    modulus = P**4
+def torus_counts(decic, prime, precision):
+    # Work modulo prime^precision and use Kronecker substitution for powers of the decic.
+    modulus = prime**precision
     accum = [1] * 6
-    for h in range(1, 5):
+    for h in range(1, precision + 1):
         degree = 10 * h
-        stride = degree * (P - 1) + 1
+        stride = degree * (prime - 1) + 1
         f = nmod_poly([], modulus)
-        for j, row in enumerate(DECIC):
+        for j, row in enumerate(decic):
             for i, a in enumerate(row):
                 f[i + stride * j] = a
-        power = array("I", (int(c) for c in f ** (h * (P - 1))))
+        power = array("I", (int(c) for c in f ** (h * (prime - 1))))
         indices = [(i, j) for j in range(degree + 1) for i in range(degree - j + 1)]
         rows = []
         for i, j in indices:
             row = []
             for u, v in indices:
-                a, b = P * i - u, P * j - v
+                a, b = prime * i - u, prime * j - v
                 k = b * stride + a
                 row.append(power[k] if a >= 0 and b >= 0 and a + b < stride and k < len(power) else 0)
             rows.append(row)
@@ -182,28 +182,30 @@ def torus_counts():
         m = matrix
         for r in range(6):
             accum[r] = (
-                accum[r] + (-1) ** h * comb(4, h) * sum(int(m[k, k]) for k in range(len(indices)))
+                accum[r] + (-1) ** h * comb(precision, h) * sum(int(m[k, k]) for k in range(len(indices)))
             ) % modulus
             if r < 5:
                 m = m * matrix
-    return [x * ((P**r - 1) ** 2) % modulus for r, x in enumerate(accum, 1)]
+    return [x * ((prime**r - 1) ** 2) % modulus for r, x in enumerate(accum, 1)]
 
 
-def compact_corrections(n, projection):
+def compact_corrections(n, projection, decic, prime):
     # Compactify in P1 x P1. Count its boundary, then replace each singular rational
     # point by the rational branches above it. Simple fibre roots need no change.
-    q = P**n
-    x = nmod_poly([0, 1], P)
-    rows = [nmod_poly(a, P) for a in DECIC]
+    q = prime**n
+    x = nmod_poly([0, 1], prime)
+    rows = [nmod_poly(a, prime) for a in decic]
+
+    du, dv = max(row.degree() for row in rows), len(rows) - 1
 
     def boundary(coeffs, vertical, axes_done=False):
-        h = nmod_poly(coeffs, P)
+        h = nmod_poly(coeffs, prime)
         roots = h.gcd(pow(x, q, h) - x).degree() if h.degree() else 0
-        return roots - int(axes_done and h[0] == 0) + int(vertical and h.degree() < 10)
+        return roots - int(axes_done and h[0] == 0) + int(vertical and h.degree() < dv)
 
-    edges = boundary([h[0] for h in rows], True) + boundary([h[9] for h in rows], True)
-    edges += boundary(DECIC[0], False, True) + boundary(DECIC[-1], False, True)
-    field = fq_default_ctx(P, n, "a", fq_type="FQ_NMOD" if n > 1 else "NMOD")
+    edges = boundary([h[0] for h in rows], True) + boundary([h[du] for h in rows], True)
+    edges += boundary(decic[0], False, True) + boundary(decic[-1], False, True)
+    field = fq_default_ctx(prime, n, "a", fq_type="FQ_NMOD" if n > 1 else "NMOD")
     ring = fq_default_poly_ctx(field)
     finite, reciprocal = charts(rows, ring)
 
@@ -212,7 +214,7 @@ def compact_corrections(n, projection):
         correction = 0
         for root in h.gcd(h.derivative()).roots(multiplicities=False):
             correction += len(branch_indices(translate(chart, a, root, ring), ring)) - 1
-        if h.degree() < 9:
+        if h.degree() < dv - 1:
             correction += len(branch_indices(translate(chart[::-1], a, field.zero(), ring), ring)) - 1
         return correction
 
@@ -225,31 +227,35 @@ def compact_corrections(n, projection):
     return edges, diff
 
 
+def compact_counts(decic, prime, precision):
+    ring = nmod_mpoly_ctx.get(("Y", "s"), prime, "lex")
+    plane = ring.from_dict({(j, i): a for j, row in enumerate(decic) for i, a in enumerate(row) if a})
+    resultant = plane.resultant(plane.derivative(0), 0)
+    projection = nmod_poly([int(resultant[0, i]) for i in range(resultant.degrees()[1] + 1)], prime)
+    torus = torus_counts(decic, prime, precision)
+    modulus = prime**precision
+    check(modulus > 24 * prime**3, "Unique lift in the Weil interval for genus at most six")
+    counts, boundaries, corrections = [], [], []
+    for r, residue in enumerate(torus, 1):
+        edges, difference = compact_corrections(r, projection, decic, prime)
+        boundaries.append(edges)
+        corrections.append(difference)
+        residue = (residue + edges + difference) % modulus
+        centre = prime**r + 1
+        value = residue + ((centre - residue + modulus // 2) // modulus) * modulus
+        check((value - centre) ** 2 <= 144 * prime**r, "Weil interval")
+        counts.append(value)
+    print(f"Torus residues {torus}. Boundary {boundaries}. Normalization correction {corrections}.")
+    return counts
+
+
 def verify(archive):
     ctx, f, rows = horizontal(archive)
     certify_map(ctx, f, rows)
-    decic = ctx.from_dict({(j, i): a for j, r in enumerate(DECIC) for i, a in enumerate(r) if a})
-    resultant = decic.resultant(decic.derivative(0), 0)
-    projection = nmod_poly([int(resultant[0, i]) for i in range(resultant.degrees()[1] + 1)], P)
-    torus = torus_counts()
-    modulus = P**4
-    check(modulus > 24 * P**3, "Unique genus-six Weil lift")
-    counts = []
-    all_edges = []
-    all_differences = []
-    for r, t in enumerate(torus, 1):
-        edges, diff = compact_corrections(r, projection)
-        all_edges.append(edges)
-        all_differences.append(diff)
-        residue = (t + edges + diff) % modulus
-        centre = P**r + 1
-        value = residue + ((centre - residue + modulus // 2) // modulus) * modulus
-        check((value - centre) ** 2 <= 144 * P**r, "Weil interval")
-        counts.append(value)
+    counts = compact_counts(DECIC, P, 4)
     check(counts == COUNTS, "Normalized point counts at W=45")
     order = int(frobenius(counts, P)(1))
     check(order == 228213032354 and order % 4 == 2, "Jacobian order at 79")
-    print(f"Torus residues {torus}. Boundary {all_edges}. Normalization correction {all_differences}.")
     print(f"Normalized counts {counts}. Jacobian order {order}, congruent to 2 modulo 4.")
 
 

@@ -1,0 +1,38 @@
+# A primitive solution at exponent 31 would force rank at least four
+
+Let $X/K$ be the first Frey line cover, $K=\mathbf Q(\sqrt5)$, and $J=\operatorname{Jac}(X)$. Write $O,R$ for the cusps of widths 1 and 31, $U_5$ for the sum of the two unramified points above $s=0$, and $K_X$ for the canonical class. The three global classes
+$$
+D=[O-R],\qquad H=[K_X-10O],\qquad U=[2O-U_5]
+$$
+are independent modulo torsion. **If $P\in X(K)$ is distinct from $O$ and reduces to $O$ at either place above 11, then $D,H,U,[P-O]$ are independent modulo torsion.** This proves that rank three suffices to exclude every positive primitive solution of $A^3+B^5=C^{31}$ with $3\mid BC$ and $5\mid AC$. Such a solution gives a point in both disks and has nonzero $\tau=1/s=C^{31}/B^5$. [Frey identification and forced disk](Level31.md) · [Logarithm verifier](verify_logs31.py)
+
+## The tangent calculation
+
+Use the Abel map near $6O$ on $\operatorname{Sym}^6 X$. The first six Taylor coefficients of the six regular differentials at $O$ form an invertible matrix modulo 11 at both places. Thus $H^0(K_X-6O)=0$ on the special fibre. The Abel map is étale there by the cotangent evaluation map, and $h^0(6O)=1$ by Riemann–Roch. For a divisor near $6O$ use the coefficients of its monic polynomial in the parameter $\tau$, in increasing order below the leading term. These are integral local coordinates at the origin of $J$. For $5O+P$ the polynomial is $T^5(T-\tau(P))$, so the normalized tangent for a unit displacement has coordinates $(0,0,0,0,0,-1)$. [Abel map and tangent spaces, Milne, *Jacobian Varieties*](https://www.jmilne.org/math/xnotes/JVs.pdf)
+
+Let $n=\#J(\mathbf F_{11})$ at the indicated place. Each entry below is the first digit of $\log(nD)/11$, $\log(nH)/11$ or $\log(nU)/11$ in these coordinates.
+
+| $\sqrt5\bmod11$ | $n$ | $D$ | $H$ | $U$ | Four-row determinant |
+|---:|---:|---|---|---|---:|
+| 4 | 2,108,160 | $(4,0,10,4,6,0)$ | $(3,3,8,8,4,9)$ | $(3,0,4,10,2,0)$ | 9 |
+| 7 | 1,527,712 | $(7,7,1,8,2,0)$ | $(7,4,3,9,0,0)$ | $(4,6,6,5,2,3)$ | 10 |
+
+The determinant uses those three rows and the cusp tangent in coordinates $0,1,2,5$. If $v_{11}(\tau(P))=m\ge1$, dividing $\log([P-O])$ by $11^m$ multiplies the displayed tangent modulo 11 by the unit $\tau(P)/11^m$. All higher terms in the integral of a regular differential have valuation at least $jm-v_{11}(j)>m$ for $j\ge2$. Thus either nonzero determinant proves the stated independence over $\mathbf Q_{11}$ and hence over $\mathbf Q$ modulo torsion. The signed-line descent gives $\operatorname{rank}J(K)\le2+m_\lambda-2r$, with $m_\lambda$ the dimension of the middle Selmer group. **It now suffices to show $m_\lambda-2r\le1$.** The lower bound of three forces equality in that event. A global calculation of $m_\lambda$ is still needed for this approach. [Lean determinant checks](IsogenyCover.lean) · [Selmer bound](Descent31.md#the-fourth-scalar-class)
+
+## Exact regular differentials
+
+Use $F(s,Z)=G(s,64\cdot253125Z)/253125^{32}$ from the certified Frey equation. Its Newton polygon has vertices $(0,2),(4,0),(64,0),(54,31),(44,32),(0,32)$. The toric compactification has arithmetic genus 1,806, the number of interior lattice points. This follows from the difference of the polygon’s Ehrhart polynomials in consecutive degrees and Pick’s theorem. The curve avoids the toric fixed points since all vertex coefficients are nonzero. Its geometric genus is six. All 1,799 off-branch double crossings lie in the torus by the coprimality test on the leading and constant coefficients. The point $(1,1/64)$ is one further ordinary node. Both partials vanish there and its Hessian determinant reduces to 883 at $\sqrt5=244\bmod1009$. These 1,800 nodes exhaust the genus defect. [Toric adjunction and residue formula, Castryck](https://homes.esat.kuleuven.be/~wcastryc/preface.pdf) · [Node checks](verify_canonical31.py)
+
+For each stored numerator $N$, the exponent $(i+1,j+1)$ of its toric residue monomial is interior. The verifier proves an exact polynomial identity over $K$
+$$
+124000\,s(s-1)N^2 = V F_Z + W(32F-ZF_Z),
+$$
+and checks $N(1,1/64)=0$. Hence $N$ vanishes at every node. The residue $N\,ds/F_Z$ is a section of the dualizing sheaf by toric adjunction. At a node a vanishing numerator removes the simple poles on both normalized branches. Six independent pivot coefficients give a basis of holomorphic differentials. The archive contains their quadratic-field coefficients with a common denominator. [Coefficient data](Canonical31Adjoints.json.xz) · [Exact arithmetic](verify_canonical31.py)
+
+## Divisor arithmetic modulo 121
+
+The three charts used for $O,R,U_5$ have $(s,Z)=(u^{-1},Wu^{-10}),\ (W^3u^{-31},Wu^{-10}),\ (u,Wu^2)$, respectively. At $O,R$ the nonzero simple root lifts uniquely, and at $U_5$ the two roots lift separately. In each chart a unit trivializes the residue differential. The jet determinant at $O$ is a unit, so the six global differentials give an integral basis on the smooth model. Indeed their integral expressions at $O$ exclude any vertical pole along the irreducible good fibre, and their reductions are independent. Products span $H^0(jK_X)$ in the ranks checked by the verifier. The first 101 coefficients at $O$ determine all sections used, the largest degree being $\deg(10K_X)=100$. [Local coordinates and ring checks](verify_logs31.py)
+
+Put $D_0=2K_X$. Represent an effective degree-20 divisor $A$ by $H^0(2D_0-A)$. The product and division operations on section spaces give representatives of the negative of a sum. Each step checks the ranks and both inclusions of the free row spaces over $\mathbf Z/121$. To initialize $R-O$ and $U_5-2O$, replace $O$ or $2O$ in the zeros of a section of $D_0$ by $R$ or $U_5$. For $10O-K_X$, use $10O$ plus a canonical divisor disjoint from $O$. Scalar multiplication by $n$ puts all three representatives in the formal group. [Khuri-Makdisi’s divisor algorithms](https://arxiv.org/abs/math/0105182) · [Signed group operations](verify_logs31.py)
+
+To read the digit of a class $P'$, take a divisor $A$ representing $-P'$, disjoint from $O$ on reduction. Choose a section of $D_0$ with divisor $6O+B_0$. The space of sections of $2D_0$ vanishing on both $A$ and $B_0$ has checked dimension one on reduction. Any overlap of length $e$ would give dimension at least $1+e$ by Riemann–Roch, so the divisors are disjoint. A generator has residual divisor $G$ satisfying $[G-6O]=P'$. Its reduction is $6O$ since $h^0(6O)=1$. For the generator’s expansion $h(u)$, the first six coefficients are divisible by 11 and $[u^6]h$ is a unit. Divide the first six coefficients by 11, then multiply modulo $(11,u^6)$ by the inverse of the series of coefficients starting at degree six. Weierstrass preparation gives exactly the six digits of the monic polynomial of $G$. The verifier also recovers the digit of a displacement by 11 at $O$ and checks addition of two independently computed formal classes. [Reproducible calculation](verify_logs31.py)

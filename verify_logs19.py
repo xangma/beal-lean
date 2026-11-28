@@ -90,7 +90,35 @@ def gradient(exponents, coefficients, point):
     )
 
 
-class Curve:
+class DivisorArithmetic:
+    """Section multiplication, division and signed scalar multiplication for divisor representatives."""
+
+    def multiply(self, u, v, n, m):
+        table = self.tensor(n, m)
+        a, b, c = table.shape
+        action = (u @ table.reshape(a, b * c) % MOD).reshape(len(u), b, c)
+        return (v @ action % MOD).reshape(-1, c)
+
+    def divide(self, n, m, u, w, expected):
+        """All degree-n forms whose products with u are contained in w."""
+        identity = eye(len(self.basis(n)))
+        action = self.multiply(u, identity, m, n).reshape(len(u), len(identity), -1)
+        constraints = (action @ kernel(w).T % MOD).transpose(0, 2, 1)
+        return kernel(constraints.reshape(-1, len(identity)), expected)
+
+    def scale(self, point, n):
+        """Signed binary chain, using flip to double and to add digits."""
+        check(n > 0, "Positive multiplier expected")
+        neg = self.flip(point, self.zero)
+        q, sign = point, 1
+        for bit in bin(n)[3:]:
+            q, sign = self.flip(q, q), -sign
+            if bit == "1":
+                q, sign = self.flip(q, point if sign == 1 else neg), -sign
+        return q if sign == 1 else self.flip(q, self.zero)
+
+
+class Curve(DivisorArithmetic):
     """Sections of nK_X in the canonical ring and degree-12 divisor representatives."""
 
     def __init__(self, model, place):
@@ -148,19 +176,6 @@ class Curve:
         idx = [[index[add_exponents(a, b)] for b in self.basis(m)] for a in self.basis(n)]
         return self.quotient(n + m)[1][idx]
 
-    def multiply(self, u, v, n, m):
-        table = self.tensor(n, m)
-        a, b, c = table.shape
-        action = (u @ table.reshape(a, b * c) % MOD).reshape(len(u), b, c)
-        return (v @ action % MOD).reshape(-1, c)
-
-    def divide(self, n, m, u, w, expected):
-        """All degree-n forms whose products with u are contained in w."""
-        identity = eye(len(self.basis(n)))
-        action = self.multiply(u, identity, m, n).reshape(len(u), len(identity), -1)
-        constraints = (action @ kernel(w).T % MOD).transpose(0, 2, 1)
-        return kernel(constraints.reshape(-1, len(identity)), expected)
-
     def flip(self, a, b):
         """For representatives of D-D0 and E-D0 return one of 2D0-D-E."""
         # D0=2K_X, so W_D and W_E consist of quartics.
@@ -169,17 +184,6 @@ class Curve:
         f = ((np.arange(1, 10) @ sextics) % MOD).reshape(1, -1)
         multiple = self.multiply(f, eye(21), 6, 4)
         return self.divide(4, 6, sextics, multiple, 9)
-
-    def scale(self, point, n):
-        """Signed binary chain, using flip to double and to add digits."""
-        check(n > 0, "Positive multiplier expected")
-        neg = self.flip(point, self.zero)
-        q, sign = point, 1
-        for bit in bin(n)[3:]:
-            q, sign = self.flip(q, q), -sign
-            if bit == "1":
-                q, sign = self.flip(q, point if sign == 1 else neg), -sign
-        return q if sign == 1 else self.flip(q, self.zero)
 
     def difference(self, a, b):
         """An effective representative of D0 + a - b, keeping the residual divisor away from a."""

@@ -2,7 +2,7 @@
 # requires-python = ">=3.10"
 # dependencies = ["python-flint==0.8.0"]
 # ///
-"""Recover the stored quadratic-field factor directly from Milio's level-19 archive."""
+"""Recover a quadratic-field factor from Milio's level-19 or level-31 archive."""
 
 if not __debug__:
     raise RuntimeError("These checks require Python assertions. Run without optimization.")
@@ -22,7 +22,11 @@ def recover(rows):
     # Order the coefficients as in the JSON file. Work with the sum of each
     # pair of conjugates and its difference times one fixed difference / 5.
     # Both integers are invariant under swapping modular factors.
-    monomials = [(j, i) for j in range(21) for i in range(41)]
+    degree, s_degree = len(rows) - 1, max(f.degree() for f in rows)
+    assert degree in (40, 64) and s_degree == 2 * degree
+    degree //= 2
+    width = s_degree // 2 + 1
+    monomials = [(j, i) for j in range(degree + 1) for i in range(width)]
     expected = [4 * f for f in rows]
     terms = {(j, i): int(c) for j, f in enumerate(rows) for i, c in enumerate(f) if c}
     leading = isqrt(int(rows[-1].leading_coefficient()))
@@ -36,7 +40,7 @@ def recover(rows):
         ring = nmod_mpoly_ctx.get(("Y", "s"), p, "lex")
         polynomial = ring.from_dict({m: c % p for m, c in terms.items()})
         factors = polynomial.factor()[1]
-        if len(factors) != 2 or any(f.degrees() != (20, 40) or e != 1 for f, e in factors):
+        if len(factors) != 2 or any(f.degrees() != (degree, width - 1) or e != 1 for f, e in factors):
             continue
         left, right = [
             [leading * int(f.get(m, 0)) % p for m in monomials] for f in (g.to_dict() for g, _ in factors)
@@ -60,7 +64,7 @@ def recover(rows):
         if any(b % root for b in differences):
             continue
         pairs = [(balanced(a), b // root) for a, b in zip(sums, differences)]
-        data = [pairs[41 * j : 41 * (j + 1)] for j in range(21)]
+        data = [pairs[width * j : width * (j + 1)] for j in range(degree + 1)]
         if conjugate_product(coefficient_rows(data)) == expected:
             return data
 
@@ -68,8 +72,9 @@ def recover(rows):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("archive", type=Path)
+    parser.add_argument("--level", type=int, choices=(19, 31), default=19)
     args = parser.parse_args()
-    data = recover(primitive_norm(args.archive))
+    data = recover(primitive_norm(args.archive, level=args.level))
     print(
         json.dumps(
             {"field": "w^2 = 5", "variables": ["s", "Y"], "coefficients": data}, separators=(",", ":")

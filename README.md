@@ -25,11 +25,11 @@ flowchart TD
     F --> K["p = 11 excluded<br/>Descent and Chabauty"]
     F --> U["p ≥ 13<br/>Eleven forced prime divisors of C"]
     U --> J["p = 19 excluded<br/>A solution needs q > 0, but the torus gives q = 0"]
-    U --> D["p = 31<br/>Bound the rank, then test the cusp tangent at 11"]
+    U --> D["p = 31, rank ≥ 3<br/>A solution needs rank ≥ 4"]
     U --> M["Remaining primes<br/>Determine which global first-cover points lift"]
 ```
 
-At $p=31$ the first curve has its lowest remaining genus, six, and an absolutely simple Jacobian. Its rank is at most $2+m-2r$. The dimension $m$ comes from one incidence norm on ray-class characters of a degree-31 field, followed by local tests at $3,5,31$. The conductor condition at 2 is proved. The field equation, $m$, the Cassels–Tate row rank $r\in\{0,1\}$ and the cusp tangent test at 11 remain open. [Descent and rank](Descent31.md#the-fourth-scalar-class) · [Ray-class calculation](Dyadic31.md#the-global-norm-and-ray-class-group) · [Cusp test](Level31.md#an-alternative-uniqueness-criterion)
+At $p=31$ three independent divisor classes on the genus-six Frey curve are transverse to its cusp at 11. A primitive solution would supply a fourth independent class, so proving rank three would exclude this branch. The descent reduces a sufficient upper bound to $m-2r\le1$. The degree-31 field and its global Selmer calculation remain open. Frobenius at 19 distinguishes the field’s two candidate local torsion spaces. [Cusp proof](CuspLog31.md) · [Descent field at 19](Level31.md#a-place-for-computing-the-descent-field) · [Rank bound](Descent31.md#the-fourth-scalar-class)
 
 For pairwise coprime exponents $r,s,u$, every $t\ne0,1$ in any field occurs as $-b^s/a^r$ for nonzero $a,b,c$ satisfying $a^r+b^s=c^u$. Thus testing the power equation at an auxiliary prime discards no noncuspidal parameter, even when $15p\mid\ell-1$ for $(3,5,p)$ with $p\ge7$ prime. The stable line in the Frey representation supplies an additional restriction in this family. [Lean proof](Beal.lean) · [Pacetti and Villagra Torcomian, Remark 7.15](https://arxiv.org/html/2512.17845v1#S7.Thmprop15)
 

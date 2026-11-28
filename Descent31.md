@@ -80,7 +80,7 @@ Put $h=b\lambda$. The first Cassels–Tate pairing between $\operatorname{Sel}^b
 
 Consequently
 $$\dim\operatorname{Sel}_2(J/K)=d+2+m-2r,\qquad \operatorname{rank}J(K)\le2+m-2r.$$
-Thus $m\le9$ suffices for the rank test in all cases. If the $\kappa$ row is nonzero, $m\le11$ suffices. Neither its value nor $m$ is known. The separate tangent evaluation is required in either case.
+Thus $m\le9$ suffices for the rank test in all cases. If the $\kappa$ row is nonzero, $m\le11$ suffices. Neither its value nor $m$ is known. The three marked logarithms and the cusp tangent at 11 are now independent. In particular $m-2r\ge1$, and proving $m-2r\le1$ would force rank three and exclude the branch. [Tangent calculation](CuspLog31.md)
 
 ## Reproducing the intrinsic Frobenius test
 

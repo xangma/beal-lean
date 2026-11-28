@@ -22,8 +22,6 @@ from flint import acb_poly, arb, arb_poly, ctx
 from verify_monodromy import check, compose, inverse, frey_pair, point, relabelings
 
 
-N = 20
-ID = tuple(range(N))
 BASE = 0.5 + 0j
 LOOPS = ((BASE, 0.5j, -0.5, -0.5j, BASE), (BASE, 1 - 0.5j, 1.5, 1 + 0.5j, BASE))
 
@@ -42,10 +40,12 @@ def radii(rr):
 
 
 def embedding(data, sign, verbose):
+    degree = len(data) - 1
+    identity = tuple(range(degree))
     w = sign * arb(5).sqrt()
     polynomials = []
     for j, row in enumerate(data):
-        divisor = 253125 ** (20 - j)
+        divisor = 253125 ** (degree - j)
         check(all(a % divisor == b % divisor == 0 for a, b in row), "bad scale")
         polynomials.append(acb_poly([(a // divisor) + w * (b // divisor) for a, b in row]))
     orders = max(p.degree() for p in polynomials) + 1
@@ -54,7 +54,7 @@ def embedding(data, sign, verbose):
     def fibre(z):
         f = acb_poly([p(point(z)) for p in polynomials])
         rr = f.roots(1e-36, maxprec=1250)
-        check(f.degree() == N and len(rr) == N, "incomplete root isolation")
+        check(f.degree() == degree and len(rr) == degree, "incomplete root isolation")
         check(all(r.abs_lower() > 0 for r in rr), "zero at a chosen endpoint")
         return rr, [1 / r for r in rr]
 
@@ -97,7 +97,7 @@ def embedding(data, sign, verbose):
             # Product formula lower-bounds |F(Y,middle)| on |Y-c|=radius.
             error = (c - roots[i]).abs_upper()
             check(error < radius, "insufficient root accuracy")
-            lower = initial[0][N].abs_lower() * (radius - error)
+            lower = initial[0][degree].abs_lower() * (radius - error)
             for k, r in enumerate(roots):
                 if k != i:
                     distance = (c - r).abs_lower()
@@ -113,7 +113,7 @@ def embedding(data, sign, verbose):
                 break
             disks.append((j, c, radius))
 
-        if len(disks) == N:
+        if len(disks) == degree:
             ends = []
             for z in (a, b):
                 roots = fibre(z)
@@ -123,7 +123,7 @@ def embedding(data, sign, verbose):
                     if len(labels) != 1:
                         break
                     indices.append(labels[0])
-                if len(set(indices)) != N:
+                if len(set(indices)) != degree:
                     break
                 ends.append(tuple(indices))
             if len(ends) == 2:
@@ -137,7 +137,7 @@ def embedding(data, sign, verbose):
 
     base = fibre(BASE)[0]
     keys = [r.real + r.imag / 8 for r in base]
-    order = tuple(sorted(ID, key=lambda i: float(keys[i])))
+    order = tuple(sorted(identity, key=lambda i: float(keys[i])))
     check(all(keys[i] < keys[j] for i, j in zip(order, order[1:])), "ambiguous base order")
 
     def conjugation(z):
@@ -148,13 +148,13 @@ def embedding(data, sign, verbose):
             matches = [i for i, v in enumerate(rr) if v.overlaps(r.conjugate())]
             check(len(matches) == 1, "ambiguous conjugation")
             result.append(matches[0])
-        check(compose(result, result) == ID, "not involutive")
+        check(compose(result, result) == identity, "not involutive")
         return tuple(result)
 
     pair = []
     for path in LOOPS:
         check(tuple(complex(z).conjugate() for z in reversed(path)) == path, "loop symmetry")
-        outward = ID
+        outward = identity
         for a, b in zip(path[:2], path[1:3]):
             outward = compose(follow(a, b), outward)
             if verbose:
@@ -186,7 +186,7 @@ def main():
         print("equivariant relabelings", matches, flush=True)
         expected = 4 if sign == 1 else 14
         check(len(matches[expected]) == 1 and not matches[18 - expected], "incorrect Frey pair")
-        check(relabelings(pair, pair) == [ID], "deck transformation")
+        check(relabelings(pair, pair) == [tuple(range(20))], "deck transformation")
         print(f"Certified D_{expected},W with trivial geometric deck group.", flush=True)
 
 
