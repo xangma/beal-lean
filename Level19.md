@@ -10,6 +10,20 @@ $$D(z)=-1/(z+u),\qquad U(z)=z-1-u,\qquad W(z)=1-1/z,\qquad u^2+u-1=0.$$
 
 The traces and the fixed-vector basis argument determine this triple. At 13 and 17 the residue field is quadratic. The orbits on its projective line contain all 170 and 290 sheets, respectively, and the three cycle counts are $(34,14,58)$ and $(58,18,98)$. Riemann–Hurwitz gives genera 33 and 59. At 19 the coefficient prime splits, with $u=4,14$. Each action has 20 sheets. The orbit of $\infty$ contains $D(\infty)=0$ and $U$ translates this to every finite slope. In the coordinate $s$ the cycle lengths over $0,1,\infty$ are $5^4$, $3^6 1^2$ and $19\cdot1$, giving $2g-2=20-4-8-2=6$. [Frey monodromy](https://arxiv.org/html/2512.17845v1#S2.SS1) · [Matrix argument](IsogenyCover.md) · [Inert-prime orbits](verify_cover19.py) · [Lean certificates](IsogenyCover.lean)
 
+Among the remaining primes $p\ge13$ after excluding 19, **31 is the unique exponent with the smallest first-cover genus, six**. The other small levels follow from the same permutations on $\mathbf P^1(k)$.
+
+| $p$ | Sheets | Cycles at $t=0,1,\infty$ | Genus |
+| --- | ---: | --- | ---: |
+| 23 | 530 | $(106,24,178)$ | 112 |
+| 29 | 30 | $(6,2,10)$ | 7 |
+| 31 | 32 | $(8,2,12)$ | 6 |
+
+To bound all larger levels, put $Q=|k|$ and $d=Q+1$. The geometric projective action is transitive. For $r=3,5$ the generator of order $r$ fixes $f_r=2$ directions when $r\mid Q-1$ and zero otherwise, since its eigenvalues have order $r$. It has $(d+(r-1)f_r)/r$ cycles. The unipotent generator has $1+Q/p$ cycles. Riemann–Hurwitz therefore gives
+
+$$15p(2g-2)=(7p-15)Q-p(8+12f_5+10f_3)\ge p(7p-67).$$
+
+Here $Q\ge p$ and $f_3,f_5\le2$. For $p\ge37$ the bound gives $2g-2>12$, hence $g\ge8$. Milio supplies the modular equations for both split levels 29 and 31. [Projective monodromy](CompanionPrym.md#independence-of-the-two-covers) · [Lean genus calculations](IsogenyCover.lean) · [Milio’s modular polynomials](https://members.loria.fr/EMilio/modular-polynomials/)
+
 ## The equation and its identification
 
 Substituting $x=253125s^2$, $y=375s$ into Milio’s level-19 Gundlach equation gives a primitive polynomial $P\in\mathbb Z[s,Y]$. The stored $G$ has bidegree $(40,20)$. Entry $[a,b]$ in row $j$, column $i$ gives $(a+b\sqrt5)s^iY^j$. Exact multiplication verifies $G G^\sigma=4P$ in all 41 coefficients. At $\sqrt5=244\bmod1009$ the reduction of $G$ retains its total degree, is irreducible and has a smooth rational point $(2,412)$. It follows that $G$ is geometrically irreducible in characteristic zero. We take $X$ to be its smooth projective normalization. [Coefficients](IsogenyCover19.json) · [Archive and model check](verify_cover19.py) · [Milio’s original archive](https://members.loria.fr/EMilio/files/PolQ5Gundlach-19.tar.gz) · [Milio–Robert](https://www.math.u-bordeaux.fr/~damienrobert/pro/publications/articles/modular_hilbert.pdf)

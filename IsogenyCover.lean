@@ -6,8 +6,8 @@ public import Mathlib.LinearAlgebra.Matrix.Notation
 import Mathlib.Tactic
 
 /-! Branch cycles of the invariant-line covers for the (3,5,p) Frey family
-at p=11 and p=19, and a genus bound for the cover of nonzero invariant
-covectors at p ≥ 13. A finite slope is x/y and infinity is `none`.
+at p=11 and p=19, and genus bounds for projective line covers and covers of
+nonzero invariant covectors at p ≥ 13. A finite slope is x/y and infinity is `none`.
 The traces at zero satisfy u²+u−1 = 0. In the Euler normalization the
 traces at infinity are −1 on the plus system and +1 on the companion. -/
 
@@ -110,6 +110,30 @@ theorem genera :
     (cycles 12 5 2, cycles 12 11 1, cycles 12 3 0) = (4,2,4) ∧
     (cycles 144 5 (2*2), cycles 144 11 (1*1), cycles 144 3 0) = (32,14,48) ∧
     (2*(2:ℤ)-2 = 12-4-2-4) ∧ (2*(26:ℤ)-2 = 144-32-14-48) := by decide
+
+/-- For the projective line cover, Riemann–Hurwitz gives 2g−2 on q+1 sheets.
+The semisimple generators fix their two eigenlines exactly when split. -/
+def projectiveLineCanonicalDegree (p q : ℕ) : ℤ :=
+  let d := q + 1
+  let semisimple (r : ℕ) := cycles d r (if q % r = 1 then 2 else 0)
+  (d : ℤ) - semisimple 5 - cycles d p 1 - semisimple 3
+
+theorem smallProjectiveLineGenera :
+    [(13,13^2), (17,17^2), (19,19), (23,23^2), (29,29), (31,31)].map
+      (fun pq : ℕ × ℕ => projectiveLineCanonicalDegree pq.1 pq.2) =
+    [33,59,4,112,7,6].map (fun g : ℤ => 2*g-2) := by decide
+
+/-- Clearing the denominators in Riemann–Hurwitz bounds the genus at every
+larger prime, for both split and inert coefficient primes. -/
+theorem largeProjectiveLineGenus {p q g f₅ f₃ : ℤ} (hp : 37 ≤ p) (hq : p ≤ q)
+    (h₅ : f₅ ≤ 2) (h₃ : f₃ ≤ 2)
+    (hgenus : 15*p*(2*g-2) = (7*p-15)*q - p*(8+12*f₅+10*f₃)) : 8 ≤ g := by
+  by_contra! hsmall
+  have hdegree : 0 ≤ (7*p-15)*(q-p) := mul_nonneg (by omega) (by omega)
+  have hfixed : 0 ≤ p*(44-12*f₅-10*f₃) := mul_nonneg (by omega) (by omega)
+  have hupper : 0 ≤ p*(7-g) := mul_nonneg (by omega) (by omega)
+  have hgap : 0 < p*(7*p-247) := mul_pos (by omega) (by omega)
+  nlinarith only [hgenus, hdegree, hfixed, hupper, hgap]
 
 /-- Riemann–Hurwitz for an orbit of d nonzero covectors. Inertia at 0 and ∞
 acts freely with orders 5 and 3. At 1 it fixes f covectors, and the orbit
@@ -568,6 +592,8 @@ end Beal.IsogenyCover
 #print axioms Beal.IsogenyCover.pairedTransitivity
 #print axioms Beal.IsogenyCover.freySheetIdentification
 #print axioms Beal.IsogenyCover.genera
+#print axioms Beal.IsogenyCover.smallProjectiveLineGenera
+#print axioms Beal.IsogenyCover.largeProjectiveLineGenus
 #print axioms Beal.IsogenyCover.covectorCoverGenus
 #print axioms Beal.IsogenyCover.companionPrymEquation
 #print axioms Beal.IsogenyCover.companionSexticSmooth

@@ -264,8 +264,12 @@ def branch_fibres(rows):
 
 
 def inert_genera():
-    """Compare the alternative invariant-line covers at the two smaller primes."""
-    for p, counts, genus in [(13, (34, 14, 58), 33), (17, (58, 18, 98), 59)]:
+    """Check the inert projective line covers at primes between 13 and 31."""
+    for p, counts, genus in [
+        (13, (34, 14, 58), 33),
+        (17, (58, 18, 98), 59),
+        (23, (106, 24, 178), 112),
+    ]:
         field = fq_default_ctx(modulus=fmpz_mod_poly_ctx(p)([-1, 1, 1]))
         u = field.gen()
         infinity = p * p

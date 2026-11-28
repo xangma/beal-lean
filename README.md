@@ -28,6 +28,8 @@ flowchart TD
     U --> M["Other p ≥ 13<br/>Determine which global first-cover points lift"]
 ```
 
+Among those remaining primes, the first curve has its lowest genus at $p=31$ (genus 6), followed by $p=29$ (genus 7). [Genus comparison](Level19.md#which-exponent-gives-the-smallest-next-curve)
+
 For pairwise coprime exponents $r,s,u$, every $t\ne0,1$ in any field occurs as $-b^s/a^r$ for nonzero $a,b,c$ satisfying $a^r+b^s=c^u$. Thus testing the power equation at an auxiliary prime discards no noncuspidal parameter, even when $15p\mid\ell-1$ for $(3,5,p)$ with $p\ge7$ prime. The stable line in the Frey representation supplies an additional restriction in this family. [Lean proof](Beal.lean) · [Pacetti and Villagra Torcomian, Remark 7.15](https://arxiv.org/html/2512.17845v1#S7.Thmprop15)
 
 ## Which files matter for which result?
