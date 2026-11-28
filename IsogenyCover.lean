@@ -390,6 +390,64 @@ theorem signedLineSquare : ∀ x y : Option (ZMod 19),
       if x = y then -19 else 0 := by
   decide +kernel
 
+/-- The quadratic character, extended by zero, for the determinant
+correspondence on the signed lines at level 31. -/
+def sign31 (x : ZMod 31) : ℤ :=
+  if x = 0 then 0 else if x ^ 15 = 1 then 1 else -1
+
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 4000000 in
+theorem levelThirtyOneDeterminantSums :
+    (∑ x : ZMod 31, sign31 x) = 0 ∧
+    (∀ x : ZMod 31, sign31 (-x) = -sign31 x) ∧
+    (∀ d : ZMod 31, (∑ x : ZMod 31, sign31 x * sign31 (x + d)) =
+      if d = 0 then (30 : ℤ) else -1) := by
+  decide +kernel
+
+/-- Coefficients through degree 61 suffice for the genus-two Hasse–Witt
+matrix. Each iteration multiplies by the Frey sextic, discarding higher terms. -/
+def sexticPower31 (t : ZMod 31) : List (ZMod 31) :=
+  (List.range 15).foldl (fun prev _ => (List.range 62).map (fun i =>
+    t^2 * prev[i]?.getD 0 +
+    (if 3 ≤ i then 10*t * prev[i-3]?.getD 0 else 0) +
+    (if 5 ≤ i then -12 * prev[i-5]?.getD 0 else 0) +
+    (if 6 ≤ i then 5 * prev[i-6]?.getD 0 else 0))) [1]
+
+def hasse31 (t : ZMod 31) : List (ZMod 31) :=
+  let f := sexticPower31 t
+  [30,29,61,60].map fun i => f[i]?.getD 0
+
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 8000000 in
+theorem levelThirtyOneOrdinarySigns :
+    hasse31 2 = [16,0,0,10] ∧ hasse31 10 = [22,0,0,15] ∧
+    sign31 16 = 1 ∧ sign31 10 = 1 ∧ sign31 22 = -1 ∧ sign31 15 = -1 := by
+  decide +kernel
+
+/-- The four free coefficients of X⁵+aX⁴+bX³+cX²+dX+1 over the binary field. -/
+abbrev BinaryQuintic := ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2
+
+/-- First three coefficients after the leading term of (X+1)² f f*. -/
+def middleFrobeniusHead : BinaryQuintic → ZMod 2 × ZMod 2 × ZMod 2
+  | (a,b,c,d) => (a+d, b+c+a*d+1, b+c+a*c+b*d+a+d)
+
+def quinticLinearFactor : BinaryQuintic → Bool
+  | (a,b,c,d) => decide (a+b+c+d = 0)
+
+/-- The two possible quadratic divisors are (X+1)² and X²+X+1. -/
+def quinticQuadraticFactor : BinaryQuintic → Bool
+  | (a,b,c,d) => decide ((a+b+c+d = 0 ∧ 1+b+d = 0) ∨ (b+c = 0 ∧ 1+a+c+d = 0))
+
+/-- At the two places above 19 neither degree one nor degree two can occur
+on both quintics. Complementary divisors give the same result in degrees 4 and 3. -/
+theorem levelThirtyOneMiddleFactorTest : ∀ f g : BinaryQuintic,
+    let (u,v,w) := middleFrobeniusHead f
+    let (i,j,k) := middleFrobeniusHead g
+    (u+i, v+u*i+j, w+v*i+u*j+k) = (0,0,1) →
+      (quinticLinearFactor f && quinticLinearFactor g) = false ∧
+      (quinticQuadraticFactor f && quinticQuadraticFactor g) = false := by
+  decide +kernel
+
 /-- The companion translation has the opposite trace for DU. Its fixed
 counts together with those of the plus cover give genus 82 for their
 connected degree-400 product over the parameter line. -/
@@ -615,6 +673,9 @@ end Beal.IsogenyCover
 #print axioms Beal.IsogenyCover.levelNineteenBranchCycles
 #print axioms Beal.IsogenyCover.levelNineteenGenus
 #print axioms Beal.IsogenyCover.signedLineSquare
+#print axioms Beal.IsogenyCover.levelThirtyOneDeterminantSums
+#print axioms Beal.IsogenyCover.levelThirtyOneOrdinarySigns
+#print axioms Beal.IsogenyCover.levelThirtyOneMiddleFactorTest
 #print axioms Beal.IsogenyCover.levelNineteenCubicCharacters
 #print axioms Beal.IsogenyCover.levelNineteenDeckNorm
 #print axioms Beal.IsogenyCover.levelNineteenDescentArithmetic

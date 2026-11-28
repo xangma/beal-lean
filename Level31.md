@@ -33,6 +33,16 @@ Let $\omega$ be the canonical bundle of $X_0$ and set $V_O=H^0(\omega^5(-32O)),\
 
 For two computed sections $a,b$, the 26 products with a basis of $V_R$ are independent. Their Taylor coefficients of orders 0 through 100 at $O$ have a 26-by-26 minor of determinant $3\bmod11$. These expansions determine sections of $\omega^{10}$, which has degree 100. Consequently $32[O-R]\ne0$ on the special fibre. With the modular identification, this and the torsion bound give infinite order for the global $D$. Both the final matrix inverse and the torsion implication can be checked in Lean. [Arithmetic and minor](verify_cusp31.py) · [Torsion implication](IsogenyCover.lean)
 
+## A sharper torsion bound from the table at 79
+
+One horizontal component of the published equation at 79 has Jacobian order **228,213,032,354**, which is twice an odd number. With the order bound at 11 and the intrinsic rational class $T$ of order two, the modular identification would give $J(K)_{\mathrm{tors}}=\langle T\rangle$. The three independent marked classes modulo doubles would then imply rank at least two. The intrinsic descent already proves positive rank independently of the table. [Signed-line isogeny descent](Descent31.md) · [Verifier at 79](verify_torsion31.py)
+
+There are two irreducible horizontal components of bidegree $(64,32)$ in $(s,Y)$. We use the one where the simple nonzero root of the cusp chart $\tau^{364}f(1/\tau,W/\tau^{10})$ is $W=45$. It is geometrically irreducible, as it has a smooth rational cusp. The verifier resolves the three marked fibres and checks the remaining discriminant zeros are unramified double collisions, giving genus six. The same tame good-reduction argument applies to the Frey cover at 79.
+
+To count points, the verifier constructs functions $u,v$ of degrees ten and nine on the normalized curve. For $u=g_0/g_2$ the degree in $s$ of the primitive part of $\operatorname{Res}_Y(f,g_0-Zg_2)$ equals the degree of $u$. The primitive eliminant is the irreducible relation between $s$ and $u$, raised to their function-field index. Interpolation at 33 distinct values of $Z$ recovers its coefficient span since the resultant has degree at most 32 in $Z$. The same argument works for $v$. A recorded irreducible relation $H(u,v)$ of bidegree $(9,10)$ vanishes at 192 distinct smooth geometric points with nonzero denominator. Its pole degree is at most $9\cdot10+10\cdot9=180$, so it vanishes identically. Its $v$-degree proves the projection birational.
+
+For $q=79^r$, $1\le r\le6$, the verifier counts points of the decic on the affine torus modulo $79^4$ using the trace formula. On Teichmüller coordinates put $z=\prod_{j=0}^{r-1}H(x^{79^j},y^{79^j})^{78}$. Then $(1-z)^4$ is the zero indicator modulo $79^4$. Summing its binomial expansion over coordinate roots of unity gives the matrix traces of the powers of $H$ used in the verifier. Adding the boundary and replacing singular rational points by their rational branches gives a unique lift in the genus-six Weil interval. The resulting normalized counts are $74,6384,495092,38956372,3077112614,243087232542$. [Harvey’s trace formula, Theorem 2.1](https://doi.org/10.1007/s40993-022-00398-7)
+
 ## An alternative uniqueness criterion
 
 At one place above 11 an integral regular differential annihilating $\log J(K)$ and nonvanishing modulo 11 at $O$ would isolate $O$ in its whole residue disk. The Beal application permits a weaker certificate. In integral bases at both places, let $w\in\mathbf Z_{11}^{12}$ be the two Abel–Jacobi tangent vectors in the common coordinate $\tau$. Let $L$ be the $\mathbf Q_{11}$-span of the paired logarithms of $J(K)$, intersected with $\mathbf Z_{11}^{12}$. For a second global point $P$ with the same nonzero rational $\tau$ at both places and $v_{11}(\tau)=n\ge1$, termwise integration gives
@@ -41,7 +51,7 @@ $$\log([P-O])/\tau\ \equiv\ w\pmod{11^n}.$$
 
 Indeed all later terms contain $\tau^{k-1}/k$ for $k\ge2$, of valuation at least $n$. Thus $w\notin L+11^{31}\mathbf Z_{11}^{12}$ would exclude every eligible primitive parameter. Equivalently, one integral linear functional vanishing on every global logarithm and taking a value on $w$ of valuation below 31 would suffice. A unit value excludes a second rational parameter throughout the paired residue disk. [Chabauty with a rational parameter over a number field, Mourão](https://arxiv.org/abs/1111.5506)
 
-A concrete route is to bound the Mordell–Weil rank by descent. If the bound matches the rank of known divisor classes, their paired logarithms span the global space. One can then test its position against $w$ to the required precision. A rank bound of eleven guarantees that some annihilator exists in the twelve-dimensional space. Its value on $w$ still needs to be checked. Neither the required global bound nor this last comparison is established here. Finiteness of $X(K)$ gives isolation in some sufficiently small disk without specifying its depth.
+A concrete route is to bound the Mordell–Weil rank by descent. If the bound matches the rank of known divisor classes, their paired logarithms span the global space. One can then test its position against $w$ to the required precision. A rank bound of eleven guarantees that some annihilator exists in the twelve-dimensional space. Its value on $w$ still needs to be checked. The signed-line descent bounds the rank by $2+\dim\ker\Lambda$, where $\Lambda$ tests local conditions on classes in one degree-31 field over $K(\sqrt{-31})$. Before localization their dimension is at least ten. Bounding the kernel by nine and testing the tangent remain open. Finiteness of $X(K)$ gives isolation in some sufficiently small disk without specifying its depth. [Remaining global descent](Descent31.md#why-the-remaining-descent-needs-local-conditions)
 
 ## Reproduce
 
@@ -51,6 +61,7 @@ The verifier checks its SHA-256, regenerates the horizontal equations, resolves 
 
 ~~~sh
 uv run --python 3.12 verify_cusp31.py /tmp/PolQ5Gundlach-31.tar.gz --lean-minor /tmp/CuspMinor31.lean
+uv run --python 3.12 verify_torsion31.py /tmp/PolQ5Gundlach-31.tar.gz
 lake env lean -j1 /tmp/CuspMinor31.lean
 lake env lean -j1 IsogenyCover.lean
 ~~~

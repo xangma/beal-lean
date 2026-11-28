@@ -124,8 +124,8 @@ def branch_indices(terms, ring, orders=(1, 0)):
     return branches
 
 
-def ramification(rows, p=11, partitions=((5,) * 4, (1, 1) + (3,) * 6, (1, 19))):
-    field = fq_default_ctx(p, 12, "a")
+def ramification(rows, p=11, partitions=((5,) * 4, (1, 1) + (3,) * 6, (1, 19)), *, splitting_degree=12):
+    field = fq_default_ctx(p, splitting_degree, "a")
     ring = fq_default_poly_ctx(field)
     finite, reciprocal = charts(rows, ring)
     degree = len(rows) - 1

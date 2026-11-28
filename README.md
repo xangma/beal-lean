@@ -25,10 +25,11 @@ flowchart TD
     F --> K["p = 11 excluded<br/>Descent and Chabauty"]
     F --> U["p ≥ 13<br/>Eleven forced prime divisors of C"]
     U --> J["p = 19 excluded<br/>A solution needs q > 0, but the torus gives q = 0"]
-    U --> M["Other p ≥ 13<br/>Determine which global first-cover points lift"]
+    U --> D["p = 31<br/>Bound the rank, then test the cusp tangent at 11"]
+    U --> M["Remaining primes<br/>Determine which global first-cover points lift"]
 ```
 
-The first curve has its lowest remaining genus at $p=31$ (genus 6). Milio’s published equation predicts positive rank for every nonzero Jacobian quotient. The finite-field calculations are certified and the identification with the Frey cover still needs independent verification. A Chabauty test at the two places above 11 would exclude eligible parameters if the global logarithms satisfy the stated bound. [Genus comparison](Level19.md#which-exponent-gives-the-smallest-next-curve) · [Cusp calculation and uniqueness criterion](Level31.md)
+The first curve has its lowest remaining genus at $p=31$ (genus six). Its signed-line descent gives dual isogeny Selmer groups of orders 1 and 16. The rank is at most $2+m$, where $m$ counts independent middle descent classes satisfying the local conditions. Before those conditions the dimension is at least ten. Bounding $m$ by nine and testing the cusp tangent at 11 would exclude this branch. [Genus comparison](Level19.md#which-exponent-gives-the-smallest-next-curve) · [Intrinsic descent](Descent31.md) · [Cusp test](Level31.md#an-alternative-uniqueness-criterion)
 
 For pairwise coprime exponents $r,s,u$, every $t\ne0,1$ in any field occurs as $-b^s/a^r$ for nonzero $a,b,c$ satisfying $a^r+b^s=c^u$. Thus testing the power equation at an auxiliary prime discards no noncuspidal parameter, even when $15p\mid\ell-1$ for $(3,5,p)$ with $p\ge7$ prime. The stable line in the Frey representation supplies an additional restriction in this family. [Lean proof](Beal.lean) · [Pacetti and Villagra Torcomian, Remark 7.15](https://arxiv.org/html/2512.17845v1#S7.Thmprop15)
 
