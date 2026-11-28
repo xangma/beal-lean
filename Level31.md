@@ -79,6 +79,32 @@ The reduction of $u(\overline W)$ is outside $\mathbf F_{19}$ and has 31 distinc
 $$X^{31}+52690X^{30}+15338X^{29}+\cdots+109195X+99504.$$
 The coefficient field has degree four over $\mathbf Q$. For instance at $\sqrt5=69036$, $\sqrt{-31}=45285$ modulo $19^4$, the nonzero element $-11-2\sqrt5+\sqrt{-31}+9\sqrt{-155}$ reduces to zero, with $\sqrt{-155}=\sqrt5\sqrt{-31}$. The congruence leaves ambiguity even between small coefficients in this basis. Recovering the exact polynomial and bounding the global Selmer group remain open. [All coefficients and witnesses](QuotientScalar31.json.xz) · [Quotient verifier](verify_quotient_scalar31.py)
 
+### Exact equations for the signed cover and the descent field
+
+Write $L(D)=H^0(X,\mathcal O_X(D))$. With $\tau=1/s$ at $O$, let $f_i\in L(iO)$ for $7\le i\le13$ have leading term $\tau^{-i}$ and zero coefficients at every other nongap among $0,-7,\ldots,-13$. Put $x=f_7$. Exact linear algebra on the six adjoint differentials computes these functions over $K$. The first six canonical jet orders are $0,\ldots,5$, so the gaps at $O$ are $1,\ldots,6$. The pole orders show that $1,f_8,\ldots,f_{13}$ form a free $K[x]$-basis of the functions regular off $O$. Indeed their powers of $x$ give each nongap exactly once. [Adjoint certificate](CuspLog31.md#exact-regular-differentials)
+
+For the computation, take sections $g,h$ of $2K_X,3K_X$ of order 13 at $O$. The intersection $hL(2K_X)\cap gL(3K_X)$ contains $ghL(13O)$ and has verified dimension eight, equal to $\ell(13O)$. Jets through degree 50 decide equality of its sections since $\deg(5K_X)=50$. Division by $gh$ gives the normalized functions. Their 21 pairwise products for indices $8,\ldots,13$ are computed by matching principal parts and the constant at $O$. Denote by $M_v(x)$ the resulting $7\times7$ matrix of multiplication by $v$.
+
+For six coefficients $c=(c_0,c_7,c_8,c_9,c_{10},c_{11})$ set
+$$
+v_c=f_{12}+c_0+\sum_{i=7}^{11}c_i f_i,\qquad N_c(x)=\det M_{v_c}(x).
+$$
+Its only pole is $12O$. Since $x$ has its only pole at $O$ of order seven and both leading terms are one, $N_c$ is monic of degree 12. Determine the monic sextic $h_c$ by matching the coefficients of $N_c$ and $h_c^2$ down to degree six. The six coefficients of $N_c-h_c^2$ are equations over $K$. At a solution with $h_c$ squarefree and $M_{v_c}$ of corank one at each root of $h_c$, the zero divisor of $v_c$ is twice a reduced degree-six divisor $D_c$. Indeed the total length over each root is two, and the fibre of the cokernel has dimension one. Thus there is a single point above it with multiplicity two. It is unramified for $x$, since the quotient by $v_c,x-\alpha$ has length one there.
+
+**The pointed signed cover is the normalization of $y^2=v_{c_T}$ over $K$.** The six exact coefficient triples in the verifier represent $(a+b\sqrt5)/d$. The determinant is checked over $K$ at 13 distinct values of $x$, proving its square identity. At $\sqrt5=9\bmod19$ the coefficient vector reduces to $(3,8,0,6,0,14)$ and
+$$h_{c_T}=x^6+12x^5+12x^4+7x^3+10x^2+x+13\pmod{19}.$$
+This sextic is squarefree. The Jacobian determinant of the six equations is $9\bmod19$. Indeed the derivative in direction $j$ is the remainder of $\operatorname{tr}(\operatorname{adj}(M_{v_c})\partial_j M_{v_c})$ modulo $h_c$. If the matrix lost two ranks at a root, all six derivatives would vanish there. Invertibility therefore proves the corank condition, also in characteristic zero by specialization. The double cover is étale and has a rational fibre over $O$ by the leading coefficient one. A square root on $X$ would have its sole pole of order six at $O$, a gap. Thus its class is the unique nonzero rational two-torsion point $T$. [Exact coefficients and arithmetic](pole_chart31.gp) · [Verifier](verify_pole_chart31.py)
+
+For the two certified residue classes $P=W,W+T$ above, the same six equations have nonsingular Jacobian and squarefree $h_c$. Their normalized functions are recovered from the existing divisor representatives. If $A\sim D_0+P$, take a section $b$ of $D_0$ with zeros $6O+B$ and the section $f$ with zeros $2A$. The line of sections of $2D_0$ vanishing on $A$ and $B$ gives $g$ with residual divisor $D_c$. Dimension one forces $A,B$ disjoint by Riemann–Roch. The normalized function is $g^2/(fb^2)$. The six-variable polynomial system consequently gives the unique lifts by Hensel's lemma. [Residue classes and translation](verify_quotient_scalar31.py)
+
+Translation by $T$ is also explicit over the field of a single such $P$. Write $B(x)$ for the seven basis coordinates of the 13 monomials of pole orders $0,7,\ldots,18$. A function with coefficient vector $u$ in that space vanishes on $D_c$ precisely when
+$$\operatorname{adj}(M_{v_c}) B(x)u=0\pmod {h_c}.$$
+At every root the corank-one condition identifies the quotient with evaluation at its point. Impose the same conditions for $T$. At the chosen residue point the sextics have disjoint roots, the combined constraints have rank 12, and the kernel generator has nonzero coefficient of pole order 18. These tests persist on the global lift. The normalized generator $g_P$ has zeros $D_c+D_T+D'$, where $[D'-6O]=P+T$. Thus $v_{P+T}=g_P^2/(v_Pv_T)$, and the verifier checks the full multiplication identity independently on the special fibre. In particular
+$$z=c_{11}(P)+c_{11}(P+T)=2[\tau^{-17}]g_P-c_{11}(T)$$
+is a rational function of the six coefficients of $P$. Its reduction has degree 31. Translation preserves it, and there are exactly 31 nonzero elements of the selected global summand, so $L(z)=E$ up to the conjugate choice of summand.
+
+This gives an **exact presentation with a specified prime** even before computing a univariate defining polynomial. In the ring over $\mathcal O_{L,\mathfrak p}$ defined by the six equations, localize at the maximal ideal given by the residue coefficients of $W$, with $\mathfrak p$ over $(19,\sqrt5-9)$. The Jacobian criterion makes the local ring étale at the point and regular of dimension one. Its fraction field is the field of the chosen lift. The element $z$ above generates $E$ inside it. In particular a candidate monic degree-31 polynomial $P_0$ is certified by an exact ideal identity. Clear unit denominators and exhibit a multiplier nonzero at the residue point whose product with $P_0(z)$ belongs to the ideal of the six equations. Reduction has degree 31, so any such identity proves minimality. The remaining computational step is extracting the number field and its localized ray classes. [Descent conditions on its ideals](Dyadic31.md#the-global-norm-and-ray-class-group)
+
 ## A restriction on the bases modulo 31
 
 For an eligible primitive solution, $31\mid C$. Set $e=(-1)^{(A-1)/2}$. At a place above 31 the normalized companion has toric semisimplification $\eta_{eA}\oplus\eta_{eA}\omega_{31}$. The sign is unramified since $31\nmid A$. The prescribed global semisimplification is $1\oplus\omega_{31}$, and $\omega_{31}$ is nontrivial on inertia at this split place. Matching the unramified constituent forces $eA$ to be a square modulo 31. Together with $A^3+B^5=0\bmod31$ this gives
@@ -114,6 +140,7 @@ uv run --python 3.12 verify_canonical31.py /tmp/PolQ5Gundlach-31.tar.gz
 uv run --python 3.12 verify_logs31.py /tmp/PolQ5Gundlach-31.tar.gz
 uv run --python 3.12 verify_signed_torsion31.py /tmp/PolQ5Gundlach-31.tar.gz
 uv run --python 3.12 verify_quotient_scalar31.py /tmp/PolQ5Gundlach-31.tar.gz
+uv run --python 3.12 verify_pole_chart31.py /tmp/PolQ5Gundlach-31.tar.gz
 lake env lean -j1 /tmp/CuspMinor31.lean
 lake env lean -j1 IsogenyCover.lean
 ~~~
