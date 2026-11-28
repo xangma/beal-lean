@@ -284,6 +284,20 @@ theorem jointCompanionTraceExclusion :
     [(72,2), (32,1), (168,22), (128,25)] := by
   decide +kernel
 
+/-- The same nonzero exponent must work at every prime divisor of the quintic base. -/
+private def kummerExponents (p q : Nat) : List Nat :=
+  let d := (q-1)/p
+  let a := 3^d%q
+  let b := 5^d%q
+  (List.range' 1 (p-1)).filter fun u => a^u*b%q == 1
+
+theorem commonKummerExponentAt419 :
+    let primes := [7152331, 2891101, 6016841]
+    primes.all (fun q => q % (5*419) == 1 &&
+      (List.range' 2 (q.sqrt-1)).all (fun d => q%d != 0)) ∧
+    primes.map (kummerExponents 419) = [[1], [2], []] := by
+  decide +kernel
+
 end Beal.SplitPrimeSieve
 
 #print axioms Beal.SplitPrimeSieve.splitPrimePointCounts
@@ -296,3 +310,4 @@ end Beal.SplitPrimeSieve
 #print axioms Beal.SplitPrimeSieve.companionOrderExclusion
 #print axioms Beal.SplitPrimeSieve.jointOrderExclusionAt79
 #print axioms Beal.SplitPrimeSieve.jointTraceExclusionAt23
+#print axioms Beal.SplitPrimeSieve.commonKummerExponentAt419
