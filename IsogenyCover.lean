@@ -456,6 +456,19 @@ theorem levelNineteenCuspInfiniteOrder {G : Type*} [AddCommGroup G] (P : G)
   have value : Nat.gcd (Nat.gcd 27720 13032) 663558 = 6 := by decide
   exact jets (addOrderOf_dvd_iff_nsmul_eq_zero.mp (value ▸ bound))
 
+/-- At level 31 the two reductions above 11 bound the global torsion order.
+The canonical-section calculation shows that 32 times the cusp difference survives. -/
+theorem levelThirtyOneCuspInfiniteOrder {G : Type*} [AddCommGroup G] (D : G)
+    (sections : (32 : ℕ) • D ≠ 0)
+    (reduction : IsOfFinAddOrder D →
+      addOrderOf D ∣ 2108160 ∧ addOrderOf D ∣ 1527712) :
+    ¬ IsOfFinAddOrder D := by
+  intro finite
+  obtain ⟨left, right⟩ := reduction finite
+  have bound := Nat.dvd_gcd left right
+  have value : Nat.gcd 2108160 1527712 = 32 := by decide
+  exact sections (addOrderOf_dvd_iff_nsmul_eq_zero.mp (value ▸ bound))
+
 /-- At the place where √5 reduces to 7, the columns are the first, second
 and fourth coordinates of the normalized logarithms of D, H and a point
 with leading cusp parameter u. -/
@@ -623,6 +636,7 @@ end Beal.IsogenyCover
 #print axioms Beal.IsogenyCover.levelNineteenPrymSectionAt29
 #print axioms Beal.IsogenyCover.levelNineteenDyadicPrymSeparation
 #print axioms Beal.IsogenyCover.levelNineteenCuspInfiniteOrder
+#print axioms Beal.IsogenyCover.levelThirtyOneCuspInfiniteOrder
 #print axioms Beal.IsogenyCover.humbertCoordinates
 #print axioms Beal.IsogenyCover.gundlachCoordinates
 #print axioms Beal.IsogenyCover.companionModuliCoordinates

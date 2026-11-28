@@ -50,22 +50,29 @@ def horizontal_component(model, w, p=11):
         # The three marked fibres give genus at least four by Riemann–Hurwitz.
         # The generic genus bounds the genus of this component from above.
         return rows
+    check_off_branch_nodes(curve, rows, p)
+    return rows
+
+
+def check_off_branch_nodes(curve, rows, p):
+    """Certify every other discriminant zero is an unramified double collision."""
     # Compute the discriminant of the binary form, including roots at infinity.
     resultant = curve.resultant(curve.derivative(0), 0)
     coeffs = [int(resultant[(0, i)]) for i in range(resultant.degrees()[1] + 1)]
-    discriminant, rem = divmod(nmod_poly(coeffs, 11), rows[-1])
+    discriminant, rem = divmod(nmod_poly(coeffs, p), rows[-1])
     check(not rem, "Inexact discriminant")
+    check(p != 2 and discriminant, "Expected a generically separable cover in odd characteristic")
+    degree = len(rows) - 1
     for h, multiplicity in discriminant.factor()[1]:
         if h(0) == 0 or h(1) == 0:
             continue
-        residue = fq_default_ctx(modulus=fmpz_mod_poly_ctx(11)([int(c) for c in h]))
+        residue = fq_default_ctx(modulus=fmpz_mod_poly_ctx(p)([int(c) for c in h]))
         ring = fq_default_poly_ctx(residue)
         fibre = ring([residue([int(c) for c in row % h]) for row in rows])
-        excess = fibre.gcd(fibre.derivative()).degree() + max(0, 20 - fibre.degree() - 1)
+        excess = fibre.gcd(fibre.derivative()).degree() + max(0, degree - fibre.degree() - 1)
         # A unique double root with discriminant order 2 splits into two
-        # unramified branches over the strictly henselian base (11 is odd).
+        # unramified branches over the strictly henselian base.
         check((multiplicity, excess) == (2, 1), "Unresolved off-branch discriminant zero")
-    return rows
 
 
 def charts(rows, ring):
@@ -117,24 +124,20 @@ def branch_indices(terms, ring, orders=(1, 0)):
     return branches
 
 
-def ramification(rows, p=11):
+def ramification(rows, p=11, partitions=((5,) * 4, (1, 1) + (3,) * 6, (1, 19))):
     field = fq_default_ctx(p, 12, "a")
     ring = fq_default_poly_ctx(field)
     finite, reciprocal = charts(rows, ring)
-    for a, chart, expected in [
-        (0, finite, [5] * 4),
-        (1, finite, [1, 1] + [3] * 6),
-        (0, reciprocal, [1, 19]),
-    ]:
+    degree = len(rows) - 1
+    for (a, chart), expected in zip(((0, finite), (1, finite), (0, reciprocal)), partitions, strict=True):
         a = field(a)
         h = ring([row(a) for row in chart])
         indices = []
         for b, m in h.roots():
             indices.extend([1] if m == 1 else branch_indices(translate(chart, a, b, ring), ring))
-        if h.degree() < 20:
+        if h.degree() < degree:
             indices.extend(branch_indices(translate(chart[::-1], a, field.zero(), ring), ring))
-        # Each list sums to 20, so this field contains every geometric branch.
-        check(sorted(indices) == expected, "Unexpected normalized ramification indices")
+        check(sum(indices) == degree and sorted(indices) == list(expected), "Unexpected normalized ramification indices")
 
 
 def count_points(rows, n, p=11):
@@ -150,7 +153,7 @@ def count_points(rows, n, p=11):
         count = h.gcd(x.pow_mod(q, h) - x).degree() if h.degree() > 0 else 0
         for b in h.gcd(h.derivative()).roots(multiplicities=False):
             count += len(branch_indices(translate(chart, a, b, ring), ring)) - 1
-        if h.degree() < 20:
+        if h.degree() < len(rows) - 1:
             count += len(branch_indices(translate(chart[::-1], a, field.zero(), ring), ring))
         return count
 
@@ -174,12 +177,13 @@ def count_points(rows, n, p=11):
 
 def frobenius(counts, p=11):
     traces = [0] + [p**i + 1 - n for i, n in enumerate(counts, 1)]
+    genus = len(counts)
     coeffs = [1]
-    for i in range(1, 5):
+    for i in range(1, genus + 1):
         numerator = -sum(coeffs[i - j] * traces[j] for j in range(1, i + 1))
         check(numerator % i == 0, "Nonintegral Newton coefficient")
         coeffs.append(numerator // i)
-    coeffs.extend(p**j * coeffs[4 - j] for j in range(1, 5))
+    coeffs.extend(p**j * coeffs[genus - j] for j in range(1, genus + 1))
     return fmpz_poly(coeffs[::-1])
 
 

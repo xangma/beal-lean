@@ -23,22 +23,25 @@ from verify_signature3511 import FiniteField, companion_curve_counts, generic_po
 ARCHIVE_SHA256 = "bbcba635c579bc2af0de8044b3a24223003597938df3dedd0f27b1b2a82eb6ff"
 
 
-def primitive_norm(path, coordinates=None):
-    if hashlib.sha256(path.read_bytes()).hexdigest() != ARCHIVE_SHA256:
-        raise ValueError("The published level-19 archive hash differs")
+def primitive_norm(path, coordinates=None, *, level=19):
+    hashes = {19: ARCHIVE_SHA256, 31: "9ab4431cdd87fef07ba6dfc40990f7e3722b133b3e0504813f5b2f82899b5e1c"}
+    if hashlib.sha256(path.read_bytes()).hexdigest() != hashes[level]:
+        raise ValueError(f"The published level-{level} archive hash differs")
+    degree = 2 * (level + 1)
+    directory = f"PolQ5Gundlach-{level}"
+    prefix = f"{directory}/NumPhi/numphi"
     coefficients = {}
     denominator = None
     with tarfile.open(path, "r|gz") as archive:
         for member in archive:
-            prefix = "PolQ5Gundlach-19/NumPhi/numphi"
-            if member.name == "PolQ5Gundlach-19/DenQ5Gund19":
+            if member.name == f"{directory}/DenQ5Gund{level}":
                 denominator = specialize_expression(archive.extractfile(member).read(), coordinates)
             elif member.isfile() and member.name.startswith(prefix):
                 index = int(member.name[len(prefix) :]) - 1
                 coefficients[index] = specialize_expression(archive.extractfile(member).read(), coordinates)
-    if set(coefficients) != set(range(40)) or denominator is None:
+    if set(coefficients) != set(range(degree)) or denominator is None:
         raise ValueError("Incomplete coefficient archive")
-    rows = [coefficients[i] for i in range(40)]
+    rows = [coefficients[i] for i in range(degree)]
     rows[-1] *= denominator**2
     rows.append(denominator**4)
     content = reduce(fmpq_poly.gcd, rows)
@@ -49,7 +52,7 @@ def primitive_norm(path, coordinates=None):
     if integral[-1].leading_coefficient() < 0:
         common_num = -common_num
     primitive = [row // common_num for row in integral]
-    assert all(fmpq_poly(primitive[j]) * rows[-1] == fmpq_poly(primitive[-1]) * rows[j] for j in range(41))
+    assert all(fmpq_poly(primitive[j]) * rows[-1] == fmpq_poly(primitive[-1]) * rows[j] for j in range(degree + 1))
     return primitive
 
 
