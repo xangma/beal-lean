@@ -80,6 +80,24 @@ private def excludesInert (p d : Nat) : Bool :=
 private def signedCharacter (squares a : Nat) : Int :=
   if a = 0 then 0 else if squares.testBit a then 1 else -1
 
+/-- Traces of the fixed fibres H_r, for r⁴ = 1 and r ≠ −1, reduced at p. -/
+private def varyingPrimeTraces (p : Nat) : List Nat := Id.run do
+  let xs := List.range p
+  let squares := squareMask p
+  let d := (xs.find? fun n => n != 0 && !squares.testBit n).getD 0
+  let base := xs.map fun x => powers p d (x,0)
+  let quadratic := (List.range' 1 ((p-1)/2)).flatMap fun y => xs.map fun x => powers p d (x,y)
+  return ((List.range' 1 (p-2)).filter fun r => r^4%p == 1).map fun r => Id.run do
+    let values := base.map fun v => (sextic p 1 r v).1
+    let mut a : Int := -1
+    if p%5 == 4 then
+      a := a - (values.map (signedCharacter squares)).sum
+    else
+      a := a - (values.countP (· != 0) : Int) - 2*(quadratic.map fun v =>
+        let (u,w) := sextic p 1 r v
+        signedCharacter squares ((u*u+p-d*w*w%p)%p)).sum
+    return (a % (p : Int)).toNat
+
 /-- Test the trace pairs (−2,−2) and (−12,−12) at a fixed prime above 11.
 The second character sum uses χ(z) = χ₁₁(N(z)) in 𝔽₁₁(√2). -/
 private def uniformGcdsAtEleven : List (Nat × Nat) := Id.run do
@@ -105,6 +123,12 @@ private def uniformGcdsAtEleven : List (Nat × Nat) := Id.run do
 
 set_option maxRecDepth 32768
 set_option maxHeartbeats 4000000
+
+/-- The first eligible prime in each of the ten classes fails its required trace. -/
+theorem varyingPrimeFirstCases :
+    [13,17,23,29,37,43,47,53,59,67].map varyingPrimeTraces =
+      [[0,9,6],[6,12,11],[14],[12,14,19],[10,23,27],[31],[42],[42,6,36],[6],[39]] := by
+  decide +kernel
 
 /-- All 110 good residue pairs, with exact gcd support for the newform and
 reducible traces. Neither column has any prime factor greater than 7. -/
