@@ -227,7 +227,7 @@ def check_identity(p, common, forms, tables, signed, signed_den, precision, root
             )
 
 
-def local_fields(field, gp):
+def absolute_polynomial(field):
     leading, tail = field
     coefficients = [leading, *tail][::-1]
     a, b, c, d = (fmpz_poly([v[i] for v in coefficients]) for i in range(4))
@@ -235,10 +235,103 @@ def local_fields(field, gp):
     u = a * a + 5 * b * b + 31 * (c * c + 5 * d * d)
     v = 2 * (a * b + 31 * c * d)
     absolute = u * u - 5 * v * v
-    absolute //= absolute.content()
+    return absolute // absolute.content()
+
+
+def check_boundary_prime(field, product):
+    def reduce(v):
+        return int((v[0] + 10 * v[1] + 8 * (v[2] + 10 * v[3])) % 19)
+
+    leading, tail = field
+    p = nmod_poly(list(map(reduce, [leading, *tail][::-1])), 19)
+    den, coefficients = product
+    a = nmod_poly(list(map(reduce, coefficients[::-1])), 19) * reduce(leading)
+    b = reduce(den) * int(p.derivative()(10)) % 19
+    check(p(10) == 0 and b != 0 and int(a(10)) == 10 * b % 19, "Boundary at z=w=10")
+    delta = (10**2 - 4 * 10) % 19
+    check(delta == 3 and pow(delta, 9, 19) == 18, "Nontrivial boundary character")
+
+
+def verify_orders(cert):
+    """Check the minimal equation of w and the common index of the two binary orders."""
+    leading, tail = cert["polynomial"]
+    p = [leading, *tail][::-1]
+    den, numerators = cert["product"]
+    a = [times(leading, row) for row in numerators[::-1]]
+    b = [[j * t for t in times(den, row)] for j, row in enumerate(p) if j]
+    lead_w, tail_w = cert["product_polynomial"]
+    q = [lead_w, *tail_w][::-1]
+    check(len(p) == len(q) == 32 and len(a) == len(b) == 31, "Substitution degrees")
+
+    def size(form):
+        return sum(map(arch_bound, form))
+
+    bound = size(p) ** 30 * size(q) * max(size(a), size(b)) ** 31
+    precision = bound.bit_length() // 4 + 1
+    modulus = fmpz(PRIME) ** precision
+    check(modulus > bound, "Homogeneous resultant bound")
+    ring = fmpz_mod_poly_ctx(modulus)
+    for root5, root31 in ROOTS:
+        s, d = lift_root(root5, 5, precision), lift_root(root31, -31, precision)
+
+        def evaluate(v):
+            return (v[0] + s * v[1] + d * (v[2] + s * v[3])) % modulus
+
+        P = ring(list(map(evaluate, p))).monic()
+        A, B = (ring(list(map(evaluate, form))) % P for form in (a, b))
+
+        def mul(u, v):
+            return u.mul_mod(v, P)
+
+        aa, bb = mul(A, A), mul(B, B)
+        monomials = [mul(bb, B), mul(A, bb), mul(aa, B), mul(aa, A)]
+        coeff = list(map(evaluate, q))
+        blocks = [
+            sum(
+                (u * v for u, v in zip(monomials, coeff[i : i + 4], strict=True)),
+                ring.zero(),
+            )
+            for i in range(0, 32, 4)
+        ]
+        apow, bpow = mul(aa, aa), mul(bb, bb)
+        while len(blocks) > 1:
+            blocks = [
+                mul(blocks[j], bpow) + mul(blocks[j + 1], apow)
+                for j in range(0, len(blocks), 2)
+            ]
+            if len(blocks) > 1:
+                apow, bpow = mul(apow, apow), mul(bpow, bpow)
+        check(not blocks[0], "Product-coordinate equation")
+
+    f, g = map(absolute_polynomial, [cert["polynomial"], cert["product_polynomial"]])
+    factors = nmod_poly([int(v % 59) for v in g], 59).factor()[1]
+    check(
+        g.degree() == 124 and [(h.degree(), e) for h, e in factors] == [(31, 1)] * 4,
+        "Four distinct irreducible conjugate factors at 59",
+    )
+    field_disc = 2**112 * 3**32 * 5**62 * 31**102
+    indices = []
+    for form in (f, g):
+        disc = form.resultant(form.derivative()) // form.leading_coefficient()
+        square, remainder = divmod(disc, field_disc)
+        check(remainder == 0 and square.is_square(), "Integral binary-order index")
+        indices.append(square.isqrt())
+    check(
+        indices[0].gcd(indices[1]) == 2**6600 * 3**22656 * 5**19038 * 31**91,
+        "Common index of the two orders",
+    )
+    print("The two binary orders span the full ring of integers away from 2, 3, 5, 31.")
+
+
+def local_fields(field, groups, fibre_matrices, gp):
+    absolute = absolute_polynomial(field)
     source = (HERE / "descent_field_local31.gp").read_text()
     literal = ",".join(map(str, absolute))
-    source += f"\niferr(print(verifylocalfield(Polrev([{literal}],x))),err,print(err);quit(1));\n"
+    arguments = ",".join(
+        json.dumps(v, default=int, separators=(",", ":"))
+        for v in (field, groups[:11], fibre_matrices)
+    )
+    source += f"\niferr(print(verifylocalfield(Polrev([{literal}],x)) && verifymarked({arguments})),err,print(err);quit(1));\n"
     result = subprocess.run(
         [gp, "-fq", "-s", "1600000000"], input=source, text=True, capture_output=True
     )
@@ -247,9 +340,10 @@ def local_fields(field, gp):
         f"Local field checks failed. {result.stdout[:500]} {result.stderr[:1000]}",
     )
     print("Degree 124 over Q, with absolute discriminant 2^112 * 3^32 * 5^62 * 31^102.")
+    print("At sqrt(-31) = 1 mod 16 the unique marked prime has z = 4 phi mod 8.")
 
 
-def verify(data, gp, *, check_local=False):
+def verify(data, gp, *, check_local=False, check_orders=False):
     with lzma.open(HERE / "DescentField31.json.xz", "rt") as handle:
         cert = json.load(handle, parse_int=fmpz)
     check(
@@ -263,7 +357,9 @@ def verify(data, gp, *, check_local=False):
         "Coordinate dimensions",
     )
     tables, signed, modulus, seed = pole_chart(data, gp, export_tables=True)
+    fibre_matrices = [block[1] for block in tables[:4]]
     check_fibre(cert["polynomial"], groups, modulus, seed)
+    check_boundary_prime(cert["polynomial"], cert["product"])
     p, common, forms = integral_polynomials(cert["polynomial"], groups)
     tables, _, table_bound = integral_tables([t for block in tables for t in block])
     signed, signed_den, signed_bound = integral_tables(signed)
@@ -278,13 +374,18 @@ def verify(data, gp, *, check_local=False):
     )
 
     if check_local:
-        local_fields(cert["polynomial"], gp)
+        local_fields(cert["polynomial"], groups, fibre_matrices, gp)
+    if check_orders:
+        verify_orders(cert)
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("archive", type=Path)
     parser.add_argument("--gp", default="gp")
+    parser.add_argument(
+        "--orders", action="store_true", help="Certify both integral orders"
+    )
     parser.add_argument(
         "--local-fields",
         action="store_true",
@@ -295,4 +396,5 @@ if __name__ == "__main__":
         recover(primitive_norm(args.archive, level=31)),
         args.gp,
         check_local=args.local_fields,
+        check_orders=args.orders,
     )
