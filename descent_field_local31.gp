@@ -95,3 +95,90 @@ verifymarked(field,groups,blocks)=
   if(flags!=[1,0,0],error("Dyadic pairing did not separate the marked prime"));
   1;
 }
+
+\\ Valuations of the known boundary at the odd bad primes.
+oddval(a,p,e)=
+{
+  my(v=lift(a),u=polcoef(v,0,y),w=polcoef(v,1,y));
+  \\ Only valuation comparisons below 32 occur. This cap also handles exact zeros.
+  min(e*min(1000,valuation(u,p)),e*min(1000,valuation(w,p))+(e==2));
+}
+boundarycoords(field,product,r,s,scale)=
+{
+  my(fn=c->markresidue(c,r,s));
+  my(P=Pol(concat([fn(field[1])],apply(fn,field[2]))),A=fn(field[1])*Pol(apply(fn,product[2])));
+  my(B=deriv(P)*fn(product[1]),F=subst(P,x,scale*x));F/=pollead(F);
+  my(z=Mod(scale*x,F),w=subst(A,x,z)/subst(B,x,z));
+  [F,z,w];
+}
+boundarychar(F,values)=
+{
+  my(n=31,fs=Vec(F),tr=vector(n),m=#values,sums=vector(m),poly=vector(m+1));
+  tr[1]=n;poly[1]=1;
+  for(k=1,n-1,tr[k+1]=-k*fs[k+1]-sum(j=1,k-1,fs[j+1]*tr[k-j+1]));
+  for(k=1,m,
+    sums[k]=sum(j=0,n-1,polcoef(lift(values[k]),j)*tr[j+1]);
+    poly[k+1]=-sum(i=1,k,poly[k-i+1]*sums[i])/k;
+  );
+  poly;
+}
+oddboundaryat(field,product,p,e,r,s,scale)=
+{
+  my(a=boundarycoords(field,product,r,s,scale),z=a[2],w=a[3]);
+  my(value=(z^2-4*w)*if(p==3,3^6,if(p==5,5^5,1)),h=1);
+  my(poly=boundarychar(a[1],vector(31,k,h*=value)));
+  my(v=apply(c->oddval(c,p,e),poly));
+  if(padicprec(poly,p)<10||vecmin(v)<0||v[32]!=if(p==3,2,0)||(p==3&&v[31]!=0),
+     error("Boundary Newton polygon"));
+  my(g=if(p==3,ffgen(y^2-y-1+Mod(0,3),'u),Mod(1,p)),q=if(p==3,9,p));
+  my(red=c->Mod(truncate(polcoef(lift(c),0,y)),p)+
+        if(p==3,g*lift(Mod(truncate(polcoef(lift(c),1,y)),p)),0));
+  my(parts=factor(Pol(apply(red,poly))*g^0));
+  for(i=1,matsize(parts)[1],my(h=parts[i,1],d=poldegree(h),a=polcoef(h,0));
+    if(a==0,next);
+    if(((-1)^d*a)^((q-1)/2)!=1,error("Nonsquare root of a residue factor")));
+  if(p==3&&red(-poly[32]/(9*poly[31]))^4!=1,error("Exceptional residue at 3"));
+  1;
+}
+verifyoddboundary(field,product)=
+{
+  my(base=bnfinit(x^4+13*x^2+81));
+  if(base.cyc!=[6]||!bnfcertify(base),error("Class group of the biquadratic base"));
+  my(u=Mod(y,y^2-y-1),r=2*u-1,s=r+(1+u)*O(3^700));
+  for(i=1,11,s=(s-31/s)/2);
+  if(valuation(lift(s^2+31),3)<690,error("Coefficient square root at 3"));
+  for(i=0,1,oddboundaryat(field,product,3,1,r,(-1)^i*s,1/27));
+  r=Mod(y,y^2-5);s=sqrt(-31+O(5^700));
+  for(i=0,1,oddboundaryat(field,product,5,2,r,(-1)^i*s,1/125));
+  r=sqrt(5+O(31^700));s=Mod(y,y^2+31);
+  for(i=0,1,oddboundaryat(field,product,31,2,(-1)^i*r,s,1));
+  1;
+}
+
+pairdyadicnorm(field,product,r,s)=
+{
+  my(data=boundarycoords(field,product,r,s,2),z=data[2],w=data[3]);
+  my(a=2,b=z,terms=vector(62));
+  for(k=1,62,terms[k]=b;my(nextterm=z*b-w*a);a=b;b=nextterm);
+  my(cs=boundarychar(data[1],terms));
+  my(c=Pol(apply(v->polcoef(lift(v),0,y),cs)),d=Pol(apply(v->polcoef(lift(v),1,y),cs)));
+  c^2+c*d-d^2;
+}
+verifyboundaryconductor(field,product)=
+{
+  my(r=2*Mod(y,y^2-y-1)-1,s=sqrt(-31+O(2^9000)),N=640);
+  my(C=pairdyadicnorm(field,product,r,s)*pairdyadicnorm(field,product,r,-s));
+  if(padicprec(C,2)<N||valuation(C,2)<0||poldegree(C)!=248,error("Dyadic characteristic polynomial"));
+  my(H=Pol(apply(v->lift(Mod(truncate(v),2^N)),Vec(C))),fac=factorpadic(H,2,N));
+  my(hs=vector(matsize(fac)[1],i,liftall(fac[i,1])),G=prod(i=1,#hs,hs[i]),der=deriv(G),disc=0);
+  if(#hs!=16||valuation(G-H,2)<N||poldegree(G)!=248,error("Dyadic lifted factors"));
+  for(i=1,#hs,
+    my(h=hs[i],n=poldegree(h));
+    if(pollead(h)!=1||2*valuation(polresultant(h,der%h),2)>=n*N,error("Root separation"));
+    my(nf=nfinit([h,[2]]),pr=idealprimedec(nf,2));
+    if(#pr!=1||pr[1].e*pr[1].f!=n,error("Local pair field"));
+    disc+=valuation(nf.disc,2);
+  );
+  if(disc!=288,error("Dyadic discriminant of the pair field"));
+  1;
+}

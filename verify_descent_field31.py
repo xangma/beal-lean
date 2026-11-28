@@ -331,7 +331,12 @@ def local_fields(field, groups, fibre_matrices, gp):
         json.dumps(v, default=int, separators=(",", ":"))
         for v in (field, groups[:11], fibre_matrices)
     )
-    source += f"\niferr(print(verifylocalfield(Polrev([{literal}],x)) && verifymarked({arguments})),err,print(err);quit(1));\n"
+    source += f"\nA=[{arguments}];\n"
+    source += (
+        f"iferr(print(verifylocalfield(Polrev([{literal}],x))"
+        " && verifymarked(A[1],A[2],A[3]) && verifyoddboundary(A[1],A[2][11])"
+        " && verifyboundaryconductor(A[1],A[2][11])),err,print(err);quit(1));\n"
+    )
     result = subprocess.run(
         [gp, "-fq", "-s", "1600000000"], input=source, text=True, capture_output=True
     )
@@ -341,6 +346,10 @@ def local_fields(field, groups, fibre_matrices, gp):
     )
     print("Degree 124 over Q, with absolute discriminant 2^112 * 3^32 * 5^62 * 31^102.")
     print("At sqrt(-31) = 1 mod 16 the unique marked prime has z = 4 phi mod 8.")
+    print("The known quadratic character splits at all 50 primes of E above 3, 5, 31.")
+    print(
+        "Its conductor is the square of the product of the six ramified dyadic primes."
+    )
 
 
 def verify(data, gp, *, check_local=False, check_orders=False):
