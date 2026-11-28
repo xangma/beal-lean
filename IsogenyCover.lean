@@ -448,6 +448,21 @@ theorem levelThirtyOneMiddleFactorTest : ∀ f g : BinaryQuintic,
       (quinticQuadraticFactor f && quinticQuadraticFactor g) = false := by
   decide +kernel
 
+/-- The first five signed fibre counts give the Prym trace at degree six by
+Newton's identity. It decides which of the two residual Frobenii is scalar. -/
+theorem levelThirtyOneDyadicFibres (a b : ℤ) (ha : a = 0 ∨ a = 1) (hb : b = 0 ∨ b = 1)
+    (h : 6 * 424 = (-104 - 93*a - 186*b) + 6*(-114) + 17*62 + 39*27 + 106*(-2) + 255*6) :
+    a = 1 ∧ b = 0 ∧ 4138 + 93*a + 186*b = 4231 := by
+  omega
+
+/-- Relative factorization of the pointed Prym polynomial under its integral
+quadratic multiplication. The two cubic factors have different slopes at two. -/
+theorem levelThirtyOneDyadicPrym {R : Type*} [CommRing R] (x u : R) (hu : u^2 - u + 8 = 0) :
+    (x^2 + 3*x + 4)^2 * (x^3 + 7 + u) * (x^3 + 8 - u) =
+      x^10 + 6*x^9 + 17*x^8 + 39*x^7 + 106*x^6 + 255*x^5 +
+      424*x^4 + 624*x^3 + 1088*x^2 + 1536*x + 1024 := by
+  linear_combination -(x^2 + 3*x + 4)^2 * hu
+
 /-- The companion translation has the opposite trace for DU. Its fixed
 counts together with those of the plus cover give genus 82 for their
 connected degree-400 product over the parameter line. -/
@@ -676,6 +691,8 @@ end Beal.IsogenyCover
 #print axioms Beal.IsogenyCover.levelThirtyOneDeterminantSums
 #print axioms Beal.IsogenyCover.levelThirtyOneOrdinarySigns
 #print axioms Beal.IsogenyCover.levelThirtyOneMiddleFactorTest
+#print axioms Beal.IsogenyCover.levelThirtyOneDyadicFibres
+#print axioms Beal.IsogenyCover.levelThirtyOneDyadicPrym
 #print axioms Beal.IsogenyCover.levelNineteenCubicCharacters
 #print axioms Beal.IsogenyCover.levelNineteenDeckNorm
 #print axioms Beal.IsogenyCover.levelNineteenDescentArithmetic
