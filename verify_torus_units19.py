@@ -53,6 +53,10 @@ def real_lattice(model, lines):
     gram = (embedded * embedded.transpose()).det()
     pairing = abs((fixed * characters.transpose()).det())
     check((fixed.nrows(), gram, pairing) == (3, 5184, 8), "Incorrect archimedean normalization")
+    for sign in (1, -1):
+        image = (involution + sign*identity(6)).snf()
+        check([image[i, i] for i in range(6)] == [1]*3 + [0]*3,
+              "Nonprimitive real norm or coboundary lattice")
     return 18*identity(27) - 3*incidence.transpose()*incidence + fmpz_mat([[1]*27]*27)
 
 
@@ -141,7 +145,8 @@ def verify(gp, lean):
                               ("StrictClassSpan19.json", "NormUnit19.json", "TorusUnits19.json")]
     basis, roots = units["projected_basis"], units["square_roots"]
     check(len(basis) == 6 and [r["mask"] for r in roots] == [31, 42], "Invalid unit basis or root masks")
-    vectors = basis + [r["coordinates"] for r in roots]
+    vectors = basis + [r["coordinates"] for r in roots] + units["enlarged_basis"]
+    check(len(vectors) == 14, "Expected six enlarged units")
     check(all(len(v) == 54 and all(type(n) is int for n in v) for v in vectors), "Invalid integral coordinates")
     polynomial = reference_basis_map(source)
     polys = [polynomial(v) for v in vectors]
@@ -157,6 +162,17 @@ def verify(gp, lean):
     saturated = [6, 1, 2, 3, 4, 7]
     new_words = [words[i] for i in saturated]
     check(zero_masks(words[:6]) == [31, 42, 53] and zero_masks(new_words) == [], "Wrong square products")
+    change = fmpz_mat(units["old_in_enlarged"])
+    check(change.nrows() == change.ncols() == 6 and abs(change.det()) == 3**7,
+          "Wrong index for the enlarged subgroup")
+    for i, exponents in zip(saturated, change.tolist(), strict=True):
+        left, right = polys[i], fmpq_poly([1])
+        for u, e in zip(polys[8:], map(int, exponents), strict=True):
+            if e < 0:
+                left = left * (u**(-e) % modulus) % modulus
+            elif e > 0:
+                right = right * (u**e % modulus) % modulus
+        check(left == right, "Failed exact relation between the two unit bases")
     if lean:
         lean_products(lean, words[:6], new_words)
 
@@ -180,6 +196,10 @@ def verify(gp, lean):
         character = 64*cocharacter
         check(arb("40366917690.85200") < character < arb("40366917690.85201"),
               "Wrong saturated unit regulator")
+        enlarged = arb_mat(logs.tolist()[8:])
+        enlarged_volume = (enlarged * enlarged.transpose()).det().sqrt()
+        check((enlarged_volume * abs(change.det())).overlaps(covolume),
+              "Regulators disagree with the exact change of basis")
         # Every nonidentity torus unit generates E/K. Hadamard on its two
         # relative Vandermonde matrices bounds the shortest nonzero log vector.
         disc = arb(2**72 * 3**24 * 19**44)
@@ -192,6 +212,7 @@ def verify(gp, lean):
         print("Square masks among the 63 products: 31, 42, 53. The two extracted roots give six independent classes.")
         print(f"Saturated subgroup regulators: cocharacter {cocharacter.str(24)}, character {character.str(24)}.")
         print("The full ordinary unit index is odd and below 2^62.")
+        print(f"After adjoining cube roots the index drops by 2187. Character regulator {(enlarged_volume/81).str(23)}.")
 
 
 if __name__ == "__main__":

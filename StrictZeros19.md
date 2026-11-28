@@ -6,7 +6,7 @@ $$
 \frac23<\beta<\frac{9999}{10000},\qquad \frac{\pi}{28}<|\gamma|<3.
 $$
 
-Zero-freeness in this remaining region is equivalent to $q=0$. The right edge $\beta\ge9999/10000$ is unconditionally zero-free for $1/10\le|\gamma|\le3$. The interior remains open. A primitive solution of $A^3+B^5=C^{19}$ with $3\mid BC$ and $5\mid AC$ would force such a zero. [Dyadic exclusion](JointPoints19.md#a-dyadic-tangent-test-on-the-pointed-prym) · [Definition and algebraic count of strict characters](StrictClasses19.md) · [Interval-arithmetic verifier](verify_strict_window19.py)
+Zero-freeness in this remaining region is equivalent to $q=0$. The right edge $\beta\ge9999/10000$ is unconditionally zero-free for $1/10\le|\gamma|\le3$. The torus class-number proof gives $Q^\vee=0$, so there are no nontrivial strict characters to test in the interior. [Class-number proof](TorusClass19.md) A primitive solution of $A^3+B^5=C^{19}$ with $3\mid BC$ and $5\mid AC$ would force such a zero. [Dyadic exclusion](JointPoints19.md#a-dyadic-tangent-test-on-the-pointed-prym) · [Definition and algebraic count of strict characters](StrictClasses19.md) · [Interval-arithmetic verifier](verify_strict_window19.py)
 
 ## The strict characters below height three
 

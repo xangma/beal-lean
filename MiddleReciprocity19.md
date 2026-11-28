@@ -2,7 +2,7 @@
 
 Let $K=\mathbf Q(\sqrt5)$, let $J$ be the level-19 genus-four Jacobian, and put $M=\operatorname{Sel}^{\lambda}(B)$ for the middle polarization of $B=J/\langle T\rangle$. Let $Q$ be the strict ideal quotient of the bitangent field $E$ and $q=\dim_{\mathbf F_2}Q$. Then **unconditionally**
 $$\boxed{\dim_{\mathbf F_2}M=q+2.}$$
-The quotient $M/Q^\vee$ is distinguished by two Frobenius values. If the Hecke $L$-functions of its nontrivial characters have no zeros in $5/8<\operatorname{Re}s<1$, $|\operatorname{Im}s|<110$, the strict-class certificate gives $q=0$ and $M$ has dimension exactly two. GRH for those characters suffices. [Strict ideal quotient](StrictClasses19.md) · [Finite zero-free condition](StrictZeros19.md)
+The quotient $M/Q^\vee$ is distinguished by two Frobenius values. The class-number certificate gives $q=0$, so the middle Selmer group has dimension exactly two. [Torus class number](TorusClass19.md) · [Strict ideal quotient](StrictClasses19.md)
 
 Write $\beta$ for the boundary class. There is a unique coset $\eta\bmod Q^\vee$ with the following values. A plus sign means split and a minus sign means nonsplit. The prime labels use the compact generator $\xi$ and give the factor of its equation modulo the rational prime.
 
