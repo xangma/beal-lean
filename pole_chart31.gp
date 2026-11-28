@@ -129,14 +129,28 @@ checkorbit(ms,raw,data)=
   my(basis=matker(jetmatrix(j1,6)),b=sum(i=1,numcols(basis),i*basis[,i]),bjet=j1*b);
   if(valuation(bjet,x)!=6,error("Auxiliary section at O"));
   my(res=subspace(v2,v2*matker(jetmatrix(j2,6)),coordinate(v3,v1*b)));
-  my(c=vector(2,k,orbitcoefficients(v2*fieldmatrix(data[6][k],gen),v2,res,j2,bjet)));
+  my(points=apply(u->v2*fieldmatrix(u,gen),data[6]));
+  my(v=[v1,v2,v3],f2=frobmatrix(frobmatrix(points[1],data[7]),data[7]),f5=f2);
+  for(i=1,3,f5=frobmatrix(f5,data[7]));
+  if(!classequal(chord(points[1],f2,v),f5,v),error("Wrong Frobenius summand"));
+  my(c=apply(P->orbitcoefficients(P,v2,res,j2,bjet),points));
   for(k=1,2,polelocal(ms,c[k]));
   checktranslate(ms,c[1],c[2]);
+  if(poldegree(gcd(monicsqrt(matdet(polematrix(ms,c[1]))),
+                   monicsqrt(matdet(polematrix(ms,c[2])))))!=0,error("Intersecting zero fibres"));
   my(z=c[1][6]+c[2][6]);if(poldegree(minpoly(z))!=31,error("Quotient coordinate degree"));
-  1;
+  apply(u->apply(cj->liftall(Vecrev(cj.pol,31)),u),c);
 }
-verifypolechart(input,data)=
+poletriple(z)=my(v=lift(z),a=polcoef(v,0,y),b=polcoef(v,1,y),d=lcm(denominator(a),denominator(b)));[a*d,b*d,d];
+polerows(A)=vector(matsize(A)[1],i,apply(poletriple,Vec(A[i,])));
+verifypolechart(input,data,exporttables=0)=
 {
   my(raw=polejets(input),f=polefunctions(raw),ms=poleproducts(f));
-  checksigned(ms);checkorbit(pole19(ms),raw,data);
+  checksigned(ms);
+  my(seed=checkorbit(pole19(ms),raw,data));
+  if(exporttables,
+     my(T=polematrix(ms,signedcoefficients()));
+     return([vector(6,i,vector(7,j,polerows(subst(ms[j],x,i-1)))),
+             vector(6,i,polerows(subst(T,x,i-1))),data[1],seed]));
+  1;
 }

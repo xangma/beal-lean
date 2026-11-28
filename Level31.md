@@ -77,7 +77,7 @@ There is an explicit rational function $u$ on this quotient. In the canonical ba
 
 The reduction of $u(\overline W)$ is outside $\mathbf F_{19}$ and has 31 distinct Frobenius conjugates. The entire global summand has exactly 31 nonzero elements. Thus $u(\overline W)$ generates the degree-31 descent field over $L$, up to interchanging the conjugate summands. The verifier computes all 32 coefficients of its monic polynomial modulo $19^4=130321$. The high and low coefficients are
 $$X^{31}+52690X^{30}+15338X^{29}+\cdots+109195X+99504.$$
-The coefficient field has degree four over $\mathbf Q$. For instance at $\sqrt5=69036$, $\sqrt{-31}=45285$ modulo $19^4$, the nonzero element $-11-2\sqrt5+\sqrt{-31}+9\sqrt{-155}$ reduces to zero, with $\sqrt{-155}=\sqrt5\sqrt{-31}$. The congruence leaves ambiguity even between small coefficients in this basis. Recovering the exact polynomial and bounding the global Selmer group remain open. [All coefficients and witnesses](QuotientScalar31.json.xz) · [Quotient verifier](verify_quotient_scalar31.py)
+The coefficient field has degree four over $\mathbf Q$. For instance at $\sqrt5=69036$, $\sqrt{-31}=45285$ modulo $19^4$, the nonzero element $-11-2\sqrt5+\sqrt{-31}+9\sqrt{-155}$ reduces to zero, with $\sqrt{-155}=\sqrt5\sqrt{-31}$. The congruence leaves ambiguity even between small coefficients in this basis. The exact polynomial for the pole-coordinate generator is given below. The global Selmer bound remains open. [All coefficients and witnesses](QuotientScalar31.json.xz) · [Quotient verifier](verify_quotient_scalar31.py)
 
 ### Exact equations for the signed cover and the descent field
 
@@ -103,7 +103,23 @@ At every root the corank-one condition identifies the quotient with evaluation a
 $$z=c_{11}(P)+c_{11}(P+T)=2[\tau^{-17}]g_P-c_{11}(T)$$
 is a rational function of the six coefficients of $P$. Its reduction has degree 31. Translation preserves it, and there are exactly 31 nonzero elements of the selected global summand, so $L(z)=E$ up to the conjugate choice of summand.
 
-This gives an **exact presentation with a specified prime** even before computing a univariate defining polynomial. In the ring over $\mathcal O_{L,\mathfrak p}$ defined by the six equations, localize at the maximal ideal given by the residue coefficients of $W$, with $\mathfrak p$ over $(19,\sqrt5-9)$. The Jacobian criterion makes the local ring étale at the point and regular of dimension one. Its fraction field is the field of the chosen lift. The element $z$ above generates $E$ inside it. In particular a candidate monic degree-31 polynomial $P_0$ is certified by an exact ideal identity. Clear unit denominators and exhibit a multiplier nonzero at the residue point whose product with $P_0(z)$ belongs to the ideal of the six equations. Reduction has degree 31, so any such identity proves minimality. The remaining computational step is extracting the number field and its localized ray classes. [Descent conditions on its ideals](Dyadic31.md#the-global-norm-and-ray-class-group)
+This gives an **exact presentation with a specified prime** even before computing a univariate defining polynomial. In the ring over $\mathcal O_{L,\mathfrak p}$ defined by the six equations, localize at the maximal ideal given by the residue coefficients of $W$, with $\mathfrak p$ over $(19,\sqrt5-9)$. The Jacobian criterion makes the local ring étale at the point and regular of dimension one. Its fraction field is the field of the chosen lift. The element $z$ above generates $E$ inside it. In particular a candidate monic degree-31 polynomial $P_0$ is certified by an exact ideal identity. Clear unit denominators and exhibit a multiplier nonzero at the residue point whose product with $P_0(z)$ belongs to the ideal of the six equations. Reduction has degree 31, so any such identity proves minimality. The following certificate extracts the number field. Its localized ray classes determine the outstanding Selmer bound. [Descent conditions on its ideals](Dyadic31.md#the-global-norm-and-ray-class-group)
+
+### The global degree-31 polynomial
+
+**The field $E$ now has an exact univariate defining polynomial over $L=\mathbf Q(\sqrt5,\sqrt{-31})$.** The certificate stores its leading coefficient and 31 remaining coefficients in descending order in the integral basis of the order $\mathbf Z[\sqrt5,\sqrt{-31}]$. Divide by the leading coefficient to obtain the monic polynomial $P$. In that same order, each auxiliary polynomial of degree at most 30 is stored as a common denominator and its 31 numerators in descending order. The lift at 19 suggested the coefficients. The following global identity proves them. [Polynomial and witnesses](DescentField31.json.xz) · [Exact verifier](verify_descent_field31.py)
+
+Let $z$ be a root of $P$. At $(19,\sqrt5-9,\sqrt{-31}-8)$ the polynomial is irreducible and $z$ reduces to the sum of the two $c_{11}$ coordinates above. Each auxiliary polynomial $A$ represents $A(z)/P'(z)$. The witnesses specify $w$, a function $S$ with leading term $2f_{12}$, a function $U$ with leading term $zf_{12}$, and a monic $g\in L(18O)$. In $S$ the $f_{11}$ coefficient is $z$, and in $U$ it is $2w$. On the selected residue fibre, write $a,b$ for the two $c_{11}$ values and $v_1,v_2$ for the two normalized functions. Evaluation gives $a\ne b$, $w=ab$, $S=v_1+v_2$ and $U=bv_1+av_2$. The two zero divisors have disjoint images on the $x$-line.
+
+The verifier proves over $L(z)$ that
+$$
+(z^2-4w)g^2=v_{c_T}(zSU-U^2-wS^2).
+$$
+Adjoin the roots $a,b$ of $Y^2-zY+w$ and set $v_1=(aS-U)/(a-b)$ and $v_2=S-v_1$. They are monic of pole order 12, their $f_{11}$ coefficients are $a,b$, and the identity gives $g^2=v_{c_T}v_1v_2$. Their norm polynomials are coprime by the residue check. Since $v_{c_T}$ has even divisor, both $v_i$ have even divisors. Their classes sum to $T$. Under good reduction these two-torsion points specialize to the checked Singer point and its translate. The degree-31 orbit on the quotient thus identifies $L(z)$ with the required descent field.
+
+For the exact identity, evaluate the seven basis coefficients at $x=0,\ldots,5$. Both sides have pole order at most 36 at $O$, so their coefficients as polynomials in $x$ have degree at most five. Clear denominators using a common integral multiple of the derivative of the stored field polynomial $P_0$. Each of the resulting 42 differences is represented by an integral polynomial $H(Z)$ of degree at most 93 over the coefficient order. Let $C$ bound the sum of absolute coefficients of $P_0$ at each complex embedding and $B$ the same sums for every $H$. The verifier obtains a **63,832-bit bound for $C^3B$** by integer arithmetic. For each of the four embeddings of $L$ at 19, $P_0$ has unit leading coefficient and every $H$ vanishes in the quotient by $P_0$ modulo $19^{15959}$.
+
+The Sylvester determinant gives $|\operatorname{Res}(P_0,H)|\le C^{93}B^{31}$ at every complex embedding. At each place over 19, multiplication by $H$ in the rank-31 quotient has all entries divisible by $19^{15959}$, so its determinant has at least 31 times that valuation. Since $19^{15959}>C^3B$, the absolute field norm of this algebraic-integer resultant must be zero. Irreducibility gives $P_0\mid H$ in characteristic zero. This argument certifies all recovered coordinates needed for the field identification independently of any assumption on their heights. The absolute field has degree 124 and its local discriminants at all four bad primes are certified. [Local decompositions and the dyadic modulus](Dyadic31.md#the-absolute-discriminant-and-the-dyadic-modulus)
 
 ## A restriction on the bases modulo 31
 
@@ -141,6 +157,7 @@ uv run --python 3.12 verify_logs31.py /tmp/PolQ5Gundlach-31.tar.gz
 uv run --python 3.12 verify_signed_torsion31.py /tmp/PolQ5Gundlach-31.tar.gz
 uv run --python 3.12 verify_quotient_scalar31.py /tmp/PolQ5Gundlach-31.tar.gz
 uv run --python 3.12 verify_pole_chart31.py /tmp/PolQ5Gundlach-31.tar.gz
+uv run --python 3.12 verify_descent_field31.py /tmp/PolQ5Gundlach-31.tar.gz --local-fields
 lake env lean -j1 /tmp/CuspMinor31.lean
 lake env lean -j1 IsogenyCover.lean
 ~~~

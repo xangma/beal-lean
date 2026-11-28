@@ -52,6 +52,25 @@ The marked tests together say exactly that the projection of $c$ to $H^1(k,A)$ i
 
 The dyadic discriminant provides a field search constraint. If the inertia rank is $j$, then $0\le j\le4$ and the discriminant exponent of $E/L$ is $32-2^{5-j}$ at **both** dyadic primes. On the side with 15 marked covectors, inertia fixes these and acts by translations on the other sixteen with orbits of size $2^j$. Its permutation conductor is twice the codimension of its invariants since its only nontrivial lower groups are $G_0=G_1$ when it ramifies. On the dual side the number of fixed vectors of each group element is the same. The possibilities are $0,16,24,28,30$.
 
+## The absolute discriminant and the dyadic modulus
+
+The certified field polynomial gives $[E:\mathbf Q]=124$ and
+$$
+\operatorname{disc}(E)=2^{112}3^{32}5^{62}31^{102}.
+$$
+In the table, $(e,f)^k$ denotes $k$ primes of absolute ramification index $e$ and residue degree $f$. [Defining polynomial](Level31.md#the-global-degree-31-polynomial) · [Local verification](descent_field_local31.gp)
+
+| Rational prime | Local types | Discriminant exponent |
+| --- | --- | ---: |
+| 2 | $(1,2)^4,(1,4),(1,6)^2,(1,12),(2,4),(2,6)^2,(2,12),(8,2)^2$ | 112 |
+| 3 | $(1,2)^6,(1,4)^8,(1,8)^2,(2,4)^4,(2,8)^2$ | 32 |
+| 5 | $(2,1)^2,(2,2)^2,(2,4)^6,(2,8)^4$ | 62 |
+| 31 | $(2,1)^2,(2,3)^2,(6,1)^2,(6,3)^2,(10,1)^6$ | 102 |
+
+Take the primitive integral polynomial proportional to the norm from $L$ of the relative equation. Its degree is 124 and its reduction at 19 is squarefree, so the four conjugate irreducible factors over $L$ are distinct. They form a single Galois orbit, giving the absolute minimal polynomial. At each prime the verifier uses PARI to factor it locally after scaling its variable. For each monic factor at precision $N$, its integral representative $h$ of degree $n$ gives one prime in the $p$-maximal order, and $nN>2v_p(\operatorname{disc}h)$. Indeed at a root $\beta$ of $h$ the normalized valuation of $h'(\beta)$ is $v_p(\operatorname{disc} h)/n$. Hensel's lemma lifts $\beta$ to a root of the true factor in the same completion. Since the true factor is irreducible of the same degree, the fields agree. The local discriminants give the table. Good reduction of the Jacobian excludes ramification outside these primes and $L$ is totally imaginary. [PARI local factorization](https://pari.math.u-bordeaux.fr/dochtml/html-stable/Polynomials_and_power_series.html#factorpadic) · [PARI partial integral bases](https://pari.math.u-bordeaux.fr/dochtml/html-stable/General_number_fields.html#nfbasis)
+
+At 5 the relative extension $E/L$ is unramified. At each prime of $L$ above 2 its discriminant exponent is 28, since the two exponents are equal, the residue degrees are two and $L/\mathbf Q$ is unramified there. Hence the inertia rank in the conductor test is **three**. The two index-eight primes exhaust the sixteen unmarked covectors on the side with fifteen marked embeddings. On the other side the common fixed subspace of the three independent dual transvections has dimension two. Its three nonzero covectors account for the unramified embeddings there. Their Frobenius permutation has degree at most three, so the observed unramified relative degree six must come from the fifteen marked covectors. Their residue degrees are therefore **$1,2,3,3,6$**, fixing the Jordan block and leaving three rational embeddings on the other side. Precisely one of those three is marked. The numerical field discriminant and these local conditions constrain the ray class calculation.
+
 ## The global norm and ray class group
 
 In the space of five binary coordinates, the 31 nonzero covectors form 155 triples $\{x,y,x+y\}$. Let $T/L$ be the field of a triple and $I$ the field of an incident pair consisting of a triple and one of its points. The full linear group is transitive on points, triples and such pairs. Thus $[T:L]=155$ and $[I:T]=3$. On squareclasses put
@@ -60,7 +79,7 @@ Then **$H^1(L,M)=\ker(\partial:E^\times/E^{\times2}\to T^\times/T^{\times2})$**.
 
 Indeed the binary summation map $D$ from functions on points to functions on triples has kernel $M$, since vanishing sums mean additivity. The group of semilinear maps $u\mapsto a u^{2^i}$ on $\mathbf F_{32}$ has odd order 155. It acts transitively on points and regularly on triples. An element of order 31 preserves no plane, and an element of order five splits as dimensions one and four and also preserves no plane. Taking invariants under this group is exact. The constants on points map onto the constants on triples, so the cokernel of $D$ has no invariants and every invariant in its image lifts to a constant. The two cohomology exact sequences give precisely the asserted kernel, by Shapiro and the interpretation of summation as the incidence norm. Away from $2,3,5,31$ the modules are unramified, so even valuations in $E$ detect unramified classes by injection on inertia.
 
-Let $\mathfrak m$ be the product of all primes of $E$ over $3,5,31$, times the **squares of just the unmarked dyadic primes**. The quadratic characters in $\operatorname{Hom}(\mathrm{Cl}_{\mathfrak m}(E),\mathbf F_2)$ satisfying the incidence norm are exactly the supported middle classes satisfying the condition at 2. At odd primes a quadratic character has conductor exponent at most one. The remaining isogeny Kummer tests at $3,5,31$ cut out the group of dimension $m$. A defining polynomial for $E$, the identification of its marked primes, and the dimension of this global kernel remain open. [Global class field theory](https://www.jmilne.org/math/CourseNotes/CFT.pdf) · [Rank and the fourth scalar class](Descent31.md#the-fourth-scalar-class)
+Let $\mathfrak m$ be the product of all primes of $E$ over $3,5,31$, times the **squares of just the unmarked dyadic primes**. The quadratic characters in $\operatorname{Hom}(\mathrm{Cl}_{\mathfrak m}(E),\mathbf F_2)$ satisfying the incidence norm are exactly the supported middle classes satisfying the condition at 2. At odd primes a quadratic character has conductor exponent at most one. The remaining isogeny Kummer tests at $3,5,31$ cut out the group of dimension $m$. The defining polynomial for $E$ is now certified. Identifying the marked primes and bounding the global kernel are the remaining arithmetic steps. [Global field certificate](Level31.md#the-global-degree-31-polynomial) [Global class field theory](https://www.jmilne.org/math/CourseNotes/CFT.pdf) · [Rank and the fourth scalar class](Descent31.md#the-fourth-scalar-class)
 
 Equivalently, form the binary ray class quotient
 $$R=\mathrm{Cl}_{\mathfrak m}(E)\Big/
