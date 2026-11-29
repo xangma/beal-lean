@@ -7,6 +7,7 @@ Beal’s conjecture says that if positive integers satisfy $A^r+B^s=C^u$ with $r
 ### Varying exponents
 
 - **Every primitive counterexample** has $H=C^u\ge2^{80}$. Let $R=\operatorname{rad}(ABC)$ be the product of the distinct primes dividing the bases. Then $R^{105}<H^{71}$, $R>10^7$, and at least one of those primes is at least 59. If the even base is $2^h w$ with $w$ odd and $w\le2^h$, the two odd bases $a,b$ must satisfy $h<400\lceil\log_2 a\rceil\lceil\log_2 b\rceil$. [Height and prime factors](FullConjecture.md) · [Bound from the even base](ThreePowers.md#a-height-restriction-from-the-even-term)
+- **A common divisor of the left exponents forces distinct primes into $C$.** Suppose $A,B>1$ are coprime and $D$ is any odd divisor of both $r$ and $s$. Then $C$ must have at least as many distinct prime factors as $D$ has positive divisors. For $D=h^k$ with $h$ an odd prime, Lean proves the bound $k+1$, including when $h\mid C$. Residues at the primes dividing $C$ can force such a common divisor. When $A$ itself is an $h$th power, this also gives exclusions with three distinct prime exponents in a family where $C$ is a product of two primes. [Prime-count proof](OddOrderDescent.md) · [Three distinct exponents](OddOrderDescent.md#an-exclusion-that-reaches-three-distinct-reduced-exponents) · [Lean theorems](Beal.lean)
 - **The right exponent can be recovered from an ideal class.** For a primitive equality with $A,B>1$ squarefree and $r,s,C$ odd, the ideal class selected by the equality has order exactly $2u$ in the class group of $\mathbb Q(\sqrt{-AB})$. In particular $2u$ must divide the class number. [Ideal class and exact order](QuadraticPowerDescent.md#odd-right-base-and-two-squarefree-left-bases)
 - **A composite middle base can be excluded for every exponent.** For example $3^r+30149^s=(3506c^2)^u$ has no primitive solution when $c\equiv2\bmod3$ and $c\equiv\pm29\bmod73$. For every fixed modulus $m$, there are candidates with varying base primes that pass both ideal-class tests separately, satisfy the equation modulo $m$, and satisfy $B^s\mid C^u-A^r$. A shared sign excludes one of the two resulting families. [Joint sign and all-exponent exclusion](JointOrientations.md#an-exclusion-for-every-exponent-while-both-ideal-tests-pass) · [Four other families](GeneratorPrimeDivisors.md)
 - A single Frey curve constrains the prime multiplicities in several families. For prime $p\ge7$, a primitive equality $(3a^p)^r+(5b^p)^s=C^p$ requires both $-3r$ and $-s$ to be nonzero squares modulo $p$. [Joint multiplicities and a locally soluble septic](JointMultiplicities.md)
@@ -31,14 +32,17 @@ Beal’s conjecture says that if positive integers satisfy $A^r+B^s=C^u$ with $r
 ```mermaid
 flowchart LR
     accTitle: Paths to resolving Beal’s conjecture
-    accDescr: All three reduced exponents vary independently. Height bounds apply to every candidate. Joint signs exclude some families of bases. The cases at exponents 11 and 19 have extra divisibility hypotheses. Dashed arrows mark open steps.
+    accDescr: All three reduced exponents vary independently. Height bounds apply to every candidate. Some bases pass the joint sign but have too few prime divisors of the right base. Coprime effective left exponents remain open. The cases at exponents 11 and 19 have extra divisibility hypotheses. Dashed arrows mark open steps.
     B["Beal’s conjecture"] -->|Disprove| X["Find a primitive equality<br/>None in the bounded search"]
     B -->|Prove| T["All reduced triples<br/>4 or odd primes"]
     T --> H["Every candidate<br/>H ≥ 2⁸⁰ and R¹⁰⁵ < H⁷¹"]
     H -.-> U["Open<br/>A sufficient upper bound for H"]
     T --> J["Quadratic factorizations<br/>Class orders and joint signs"]
     J --> E["Some even-C base families<br/>excluded for every exponent"]
-    J -.-> S["Open<br/>Candidates passing the joint sign"]
+    T --> P["Common odd exponent factors<br/>force distinct primes into C"]
+    J --> V["Some bases passing the sign test<br/>need four primes in C and have three"]
+    P --> V
+    P -.-> S["Open<br/>Coprime effective left exponents"]
     T --> F["A³ + B⁵ = Cᵖ"]
     F --> K["3 ∣ BC and 5 ∣ AC<br/>p = 11 and 19 excluded"]
     F --> N["15 ∣ A and prime p ≥ 11<br/>p ∤ C and density-zero B"]
@@ -46,7 +50,9 @@ flowchart LR
 
 **What would close the height argument?** A proof that the remaining candidates satisfy $H\le2^{16}R^{7/6}$ would combine with $R^{105}<H^{71}$ to force $H<2^{80}$, inside the published search. That upper bound is unproved. [Derivation and search range](FullConjecture.md#a-height-estimate-that-would-suffice)
 
-**What survives the sign test?** Fix the bases and the parities of $r,u$. If either exponent is odd, at most two simultaneous choices of square roots occur at the odd primes dividing $B$. In the even-$C$ construction, candidates with one sign also pass the 2-primary part of the congruence at the varying prime $c\mid C$. The odd-order part remains open for that construction. In the right-fourth-power family investigated, the sign already follows from the earlier tests. [Construction and surviving sign](JointOrientations.md#an-exclusion-for-every-exponent-while-both-ideal-tests-pass) · [General bound on the choices](JointOrientations.md#what-survives-in-general) · [Right fourth powers](JointOrientations.md#why-the-right-fourth-power-gives-no-additional-exclusion-here)
+**What happens after the sign test?** Fix the bases and the parities of $r,u$. If either exponent is odd, at most two simultaneous choices of square roots occur at the odd primes dividing $B$. In an infinite family that passes the joint sign, $C=2qc^2$ has just three distinct prime divisors. The residues at $q,c$ force $h^3$ to divide both left exponents for an odd prime $h$. Four distinct primes would then have to divide $C$. This excludes those bases for every $r,s,u\ge3$. [Joint root choices](JointOrientations.md#what-survives-in-general) · [Exclusion after the sign test](OddOrderDescent.md#what-the-previous-surviving-sign-permits)
+
+**Where does the prime count stop?** Even after absorbing any perfect powers in the left bases into $r,s$, the resulting exponents can be coprime. For every $C>1$, every depth $v\ge1$ and every pair of coprime reduced exponents $r,s$, there are coprime squarefree $A,B$ with $C^v\mid A^r+B^s$. The case where $v=u$ and both summands are smaller than $C^u$ remains open in general. A right exponent of 4 leaves the prime count unchanged. In the right-fourth-power family previously investigated, the joint sign already follows from the earlier tests. [Coprime exponents and the size gap](OddOrderDescent.md#where-the-test-stops) · [Right fourth powers](JointOrientations.md#why-the-right-fourth-power-gives-no-additional-exclusion-here)
 
 **How far does $(3,5,p)$ reach?** For primes $p\ge11$, a rational change of parameter that cancels all three inertia groups using only the source exponents can only permute $3,5,p$. The reduced signature $(3,4,11)$ already lies outside its reach. [Proof of the obstruction](FullConjecture.md#how-far-the-existing-covers-reach)
 
@@ -76,7 +82,7 @@ lake exe cache get
 lake build
 ```
 
-The default build checks nine Lean modules, including the height cutoffs, full-modulus criteria and finite certificates for the locally soluble septic. Some exponent-19 matrix proofs also take generated inputs from their own drivers. [Example driver and kernel checks](MiddleReciprocity19.md)
+The default build checks nine Lean modules, including the prime count for a common prime power, the height cutoffs, the full-modulus criteria and finite certificates for the locally soluble septic. Some exponent-19 matrix proofs also take generated inputs from their own drivers. [Prime-count theorems](Beal.lean) · [Example driver and kernel checks](MiddleReciprocity19.md)
 
 Run the Python certificates with assertions enabled. The first command recomputes the local trace tables offline. The second also compares the Hecke coefficients against the public LMFDB SQL mirror and requires `psql` and network access.
 
