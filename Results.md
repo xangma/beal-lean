@@ -4,6 +4,23 @@ The proof notes below give the hypotheses, deductions and certificates for each 
 
 ## A bound for the exponent on the even base
 
+### When neither outside prime divides its own base
+
+Let $a^d+b^p+c^e=0$ be a primitive equality of nonzero signed powers, with $b$ even and $d>e>3$, $p>3$ distinct primes. Each row gives a computable bound independent of the bases. In the first row, $v_e(\delta_e)=1$ is the conductor-three test defined in the proof. [Modularity and local tests](ModularityBridge.md#modularity-at-the-outside-comparison-prime)
+
+| Conditions on the bases | Additional hypothesis | Consequence |
+| --- | --- | --- |
+| $\gcd(de,abc)=1$ and $3\mid b$ | $e\equiv3\pmod4$, or $d>B_-(e)$, or $v_e(\delta_e)=1$ | The minus representation gives $p\le P_-(d,e)$ using the trace at 3. |
+| $d\nmid abc$, $e\mid ab$ and $3\nmid ab$ | $d>B_+(e)$ | The plus representation gives $p\le P_+(d,e)$ using the trace at 2. |
+
+In the first row the proof of modularity also works without $3\mid b$. Any fixed odd prime divisor $\ell$ of $b$ gives a trace bound depending on $d,e,\ell$ when $p\ne\ell$. At 2 the relevant length is $2p\,v_2(b)-8$. For sufficiently large $p$, the minus representation retains nontrivial residual inertia there, so the same trace bound at 2 is unavailable. [Effective constants and trace](ModularityBridge.md#effective-constants-and-the-trace-supplied-by-the-equation) · [Calculation at 2](ModularityBridge.md#why-the-minus-trace-at-3-cannot-simply-be-moved-to-2)
+
+### When the even base is a power of two
+
+If $|b|=2^k$ with $k\ge1$, a separate proof bounds $p$ and both outside bases effectively for every fixed pair of integer exponents $d,e\ge3$. Writing $pk=de\,j+r$ reduces the equality to one of finitely many equations over $\mathbb Z[1/2]$. A height bound for those equations bounds the denominator $2^{ej}$ because $a$ is odd. This includes cubes, fourth powers and repeated exponents. Combined with the minus trace bound, it leaves a precise gap for each pair satisfying the minus modularity criterion with $\gcd(de,abc)=1$. Along any sequence of such equalities with $p\to\infty$, the even base would eventually have an odd prime divisor and its least odd prime divisor would tend to infinity. [Reduction and height proof](ModularityBridge.md#a-pure-power-of-two) · [Bérczes et al., Theorem 2.1(ii)](https://arxiv.org/pdf/2310.09704#page=4)
+
+### When both outside primes divide their own bases
+
 Fix distinct primes $d,e>3$. For a third prime $p$, write a primitive equality as $a^d+b^p+c^e=0$ with nonzero signed bases. Suppose $d\mid a$ and $e\mid c$. If $b$ is even, a computable $P(d,e)$ rules out every $p>P(d,e)$, with no squarefreeness or size restriction on the bases. The two divisibilities supply modularity over $K=\mathbb Q(\zeta_d)^+\mathbb Q(\zeta_e)^+$. A ray class argument bounds the reducible cases. In the irreducible cases, level lowering gives a Hilbert form whose trace at a place over 2 must be congruent to $\pm(Q+1)$ modulo a prime above $p$, where $Q$ is the residue-field size. Every conjugate of the trace has absolute value at most $2\sqrt Q<Q+1$, so the nonzero difference bounds $p$. [Theorem and explicit bound](HilbertSources.md) · [Modularity theorem](https://arxiv.org/html/2412.08804v2#S5) · [Hilbert Ramanujan bound](https://arxiv.org/abs/math/0511007)
 
 The same trace argument applies at any prime divisor of $b$ other than $p$. For fixed $d,e$, bounding the least prime factor of $|b|>1$ therefore bounds $p$, even when $b$ is odd. The theorem leaves unchecked exponent values for each pair and does not bound the number of pairs. [Trace and prime-divisor bounds](HilbertSources.md#a-computable-bound-for-the-reducible-case)
@@ -114,6 +131,8 @@ lake build
 The default build checks nine Lean modules, including the joint exponent comparison, the prime count for a common prime power, the height cutoffs, the full-modulus criteria and finite certificates for the locally soluble septic. For the four-candidate result, Lean checks the algebraic lemmas and numerical inequalities. The counting argument is given in the written proof. Some exponent-19 matrix proofs also take generated inputs from their own drivers. [Exponent comparisons and character lemmas](ThreePowers.lean) · [Counting argument](BalancedCharacters.md#at-most-four-candidates-with-unrestricted-prime-factors) · [Prime-count theorems](Beal.lean) · [Example driver and kernel checks](MiddleReciprocity19.md)
 
 Run `gp -fq verify_adapted_frey.gp` with PARI/GP. It checks 1,152 minimal-discriminant and conductor pairs, 1,240 translated polynomial constants and their lift-digit counts, 72,390 all-unit lifts, 640 Legendre twists at 2, 928 Frobenius-stable eigenvalue pairs and 150 finite-field factorizations for the projective image criterion. Lean checks the supporting algebra, including the tame-character inequality and the gap in the Hecke trace bound. The global non-descent theorem and the bound on the even-base exponent are written proofs. [PARI certificate](verify_adapted_frey.gp) · [Lean identities](ThreePowers.lean) · [Frey construction](AdaptedFrey.md) · [Non-descent](FreyConductorCoverage.md) · [Exponent bound](HilbertSources.md)
+
+For the bounds without the two own-base divisibilities, `lake env lean ThreePowers.lean` checks `frey_biquadratic_sign_vector` and `frey_dyadic_power_normalization` and prints their axiom dependencies. The modularity lifting, dyadic monodromy calculation and application of the superelliptic height theorem are written arguments. [Lean lemmas](ThreePowers.lean) · [Proof and sources](ModularityBridge.md)
 
 Run `gp -q -f verify_cubic_support.gp` with PARI/GP to check the balanced example from the cubic descent and certify an odd multiple of each of the five class numbers. Lean checks the point and cube-sum identities. The density bound uses published Selmer averages in the written proof. [Lean identities](ThreePowers.lean) · [Density argument and sources](CubicSupport.md#how-often-the-rank-test-excludes-a-whole-residue-pattern)
 

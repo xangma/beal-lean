@@ -2,25 +2,25 @@
 
 **Beal’s conjecture remains open.** It says that if positive integers satisfy $A^r+B^s=C^u$ with $r,s,u>2$, then a prime divides all three bases. A counterexample would have $\gcd(A,B,C)=1$. It suffices to let each exponent independently be 4 or an odd prime. [Reduction](Beal.lean)
 
-[Current Frey argument](#current-direction) · [Route status](#route-status) · [Full results catalogue](Results.md) · [Reproduction commands](#reproduce)
+[Current proof direction](#current-direction) · [Route status](#route-status) · [Full results catalogue](Results.md) · [Reproduction commands](#reproduce)
 
 ## Current direction
 
-For any two distinct primes $d,e>3$, the exponent on an even base has a computable upper bound in the following family. Write a primitive equality as $a^d+b^p+c^e=0$ with nonzero signed bases and $p$ a third prime. If $b$ is even, $d\mid a$ and $e\mid c$, there are **no solutions for $p>P(d,e)$**. There is no size restriction on the bases. [Theorem and bound](HilbertSources.md)
+Write a primitive equality as $a^d+b^p+c^e=0$ with nonzero signed bases and label the even base $b$. For distinct primes $d>e>3$ and $p>3$, the exponent $p$ can be bounded even when $de$ is coprime to all three bases. If $6\mid b$ and either $e\equiv3\pmod4$ or $d>B_-(e)$, there are **no solutions for $p>P_-(d,e)$**. Both bounds are computable. All three exponents can vary. [Theorem and hypotheses](ModularityBridge.md)
 
-The even power forces a congruence at 2 for every candidate Hilbert modular form. The trace bound for these forms makes the two sides unequal in characteristic zero, leaving only finitely many possible primes $p$ for each pair $d,e$. The proof also handles reducible representations. [Trace argument](HilbertSources.md#a-trace-forced-by-a-divisor-of-the-middle-base) · [Reducible case](HilbertSources.md#a-computable-bound-for-the-reducible-case)
+Here the minus Frey representation gives a trace test at 3. Its ramification at 2 survives for large $p$. A separate height argument bounds $p$ when the absolute value of $b$ is a power of two, for every fixed pair of integer exponents $d,e\ge3$, including cubes, fourth powers and repeated exponents. The plus representation still gives bounds using 2 in other divisibility cases. [Trace at 3 and obstruction at 2](ModularityBridge.md#why-the-minus-trace-at-3-cannot-simply-be-moved-to-2) · [Power-of-two proof](ModularityBridge.md#a-pure-power-of-two) · [Bounds using 2](Results.md#a-bound-for-the-exponent-on-the-even-base)
 
-**Next checkpoint.** A primitive equality with three odd exponents has exactly one even base, which can be labelled $b$. Can the argument still bound $p$ when neither $d\mid a$ nor $e\mid c$ holds? Even within the proved family, $p\le P(d,e)$ remains open and the bound depends on the pair. A full proof must also cover repeated exponents and triples containing 3 or 4.
+**Next checkpoint.** When $de$ is coprime to the bases, can the equality bound $p$ if the least odd prime divisor of $b$ is arbitrarily large? The first test is $b=\pm2^k\ell^m$ with $\ell$ a varying odd prime. The existing bounds depend on $d,e$ and leave smaller exponents open for each pair.
 
 ## Pathways to resolving the conjecture
 
 ```mermaid
 flowchart LR
     accTitle: Current, fallback and retired routes for Beal’s conjecture
-    accDescr: A trace at 2 bounds the exponent on the even base for each pair of outside primes under two divisibility conditions. Removing the divisibility conditions and covering the exponents below each bound remain open. The fallback needs an upper height bound. Two earlier transfers are retired. Dashed arrows mark open steps.
+    accDescr: A trace at a fixed divisor of the even base bounds its exponent in the stated modular families. A height argument covers powers of two. Even bases with arbitrarily large least odd prime divisor and exponents below the pair-dependent bounds remain open in general. The fallback needs an upper height bound. Two earlier transfers are retired. Dashed arrows mark open steps.
     B["Full Beal conjecture<br/>All reduced triples"]
-    B -->|Active| F["Frey representation and trace at 2<br/>Exponent on the even base bounded<br/>under two divisibility conditions"]
-    F -.-> O["Open<br/>Remove divisibility conditions<br/>Cover exponents below each bound"]
+    B -->|Active| F["Bounds on the even-base exponent<br/>Trace at a fixed prime divisor<br/>Height for powers of two"]
+    F -.-> O["Open<br/>Unbounded least odd prime divisor<br/>Exponents below each bound"]
     B -->|Fallback| H["Height and radical bounds"]
     H -.-> U["Open<br/>Prove a sufficient upper bound for height"]
     B -->|Retired transfer| J["Rational twists at the calibrated j<br/>Base primes persist in the conductor"]
@@ -49,4 +49,4 @@ lake build
 gp -fq verify_adapted_frey.gp
 ```
 
-Lean checks the supporting algebraic identities. PARI checks local conductors, polynomial constants, unit lifts, twists at 2 and finite-field calculations. The exponent bound and its applications of modularity and level lowering are written proofs. [Verification details and commands](Results.md#reproduce) · [Results catalogue](Results.md)
+Lean checks the supporting algebraic identities. PARI checks local conductors, polynomial constants, unit lifts, twists at 2 and finite-field calculations. The modularity, ramification and height arguments for the new bounds are written proofs. [Verification details and commands](Results.md#reproduce) · [Results catalogue](Results.md)

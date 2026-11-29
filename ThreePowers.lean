@@ -873,6 +873,33 @@ theorem frey_hecke_gap {Q a : ℝ} (hQ : 1 < Q) (hweil : a ^ 2 ≤ 4 * Q) :
   have hgap : (Q - 1) ^ 2 ≤ (Q + 1) ^ 2 - a ^ 2 := by nlinarith
   exact ⟨hgap, lt_of_lt_of_le (sq_pos_of_pos (sub_pos.mpr hQ)) hgap⟩
 
+/-- Two commuting involutions on the space of intertwiners have a common sign vector. -/
+theorem frey_biquadratic_sign_vector {V : Type*} [AddCommGroup V] (s t : V →+ V)
+    (hs : Function.Involutive s) (ht : Function.Involutive t) (hst : Function.Commute s t)
+    {v : V} (hv : v ≠ 0) :
+    ∃ w : V, w ≠ 0 ∧ (s w = w ∨ s w = -w) ∧ (t w = w ∨ t w = -w) := by
+  obtain ⟨u, hu, hsu⟩ : ∃ u : V, u ≠ 0 ∧ (s u = u ∨ s u = -u) := by
+    by_cases h : s v + v = 0
+    · exact ⟨v, hv, Or.inr (eq_neg_of_add_eq_zero_left h)⟩
+    · exact ⟨s v + v, h, Or.inl (by rw [map_add, hs v, add_comm])⟩
+  by_cases h : t u + u = 0
+  · exact ⟨u, hu, hsu, Or.inr (eq_neg_of_add_eq_zero_left h)⟩
+  · refine ⟨t u + u, h, ?_, Or.inl (by rw [map_add, ht u, add_comm])⟩
+    rcases hsu with hpos | hneg
+    · exact Or.inl (by rw [map_add, hst u, hpos])
+    · exact Or.inr (by rw [map_add, hst u, hneg, map_neg, neg_add])
+
+/-- A power of two in the middle gives one of finitely many superelliptic equations. -/
+theorem frey_dyadic_power_normalization (A C a c z : ℚ) (d e j r : ℕ)
+    (h : A * a ^ d + C * c ^ e = z * 2 ^ (d * e * j + r)) :
+    A * (a / 2 ^ (e * j)) ^ d + C * (c / 2 ^ (d * j)) ^ e = z * 2 ^ r := by
+  rw [div_pow, div_pow, ← pow_mul, ← pow_mul,
+    show e * j * d = d * e * j by ring, show d * j * e = d * e * j by ring,
+    ← mul_div_assoc, ← mul_div_assoc, ← add_div, h, pow_add]
+  field_simp
+
+#print axioms frey_dyadic_power_normalization
+#print axioms frey_biquadratic_sign_vector
 #print axioms frey_ratio_trace
 #print axioms frey_tame_digit_gap
 #print axioms frey_hecke_gap
