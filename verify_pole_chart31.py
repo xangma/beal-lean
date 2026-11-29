@@ -79,9 +79,48 @@ def verify(data, gp):
     )
 
 
+def verify_secant(data, gp):
+    plane = scaled_plane(data)
+    mons, _, adjoints = load_adjoints()
+    equation = {(i, j): c for j, row in enumerate(plane) for i, c in enumerate(row) if any(c)}
+    forms = [{ij: c for ij, c in zip(mons, row, strict=True) if any(c)} for row in adjoints]
+    origin = [at_cusp(equation.items(), 364), *(at_cusp(form.items(), 352) for form in forms)]
+
+    def other_cusp(polynomials):
+        # s = W^3 / tau^31 and Z = W / tau^10. Remove the same unit
+        # power of W and the same power of tau from each section in a frame.
+        pole = max(31 * i + 10 * j for form in polynomials for i, j in form)
+        charts = [
+            [(3 * i + j, pole - 31 * i - 10 * j, c) for (i, j), c in form.items() if pole - 31 * i - 10 * j < 10]
+            for form in polynomials
+        ]
+        start = min(power for chart in charts for power, _, _ in chart)
+        end = max(power for chart in charts for power, _, _ in chart)
+        result = []
+        for chart in charts:
+            rows = [[] for _ in range(1 + end - start)]
+            for power, order, c in chart:
+                rows[power - start].append([order, *c])
+            result.append(rows)
+        return result
+
+    other = other_cusp([equation]) + other_cusp(forms)
+    axis = [[row[i] for row in plane] for i in (0, 1)]
+    axis.extend([form.get((0, j), (0, 0)) for j in range(31)] for form in forms)
+    source = "\n".join((HERE / name).read_text() for name in ("singer_point31.gp", "pole_chart31.gp", "secant31.gp"))
+    arguments = ",".join(json.dumps(v, separators=(",", ":")) for v in (origin, other, axis))
+    source += f"\niferr(print(verifysecant({arguments})),err,print(err);quit(1));\n"
+    result = subprocess.run([gp, "-fq", "-s", "900000000"], input=source, capture_output=True, text=True)
+    check(result.returncode == 0 and not result.stderr and result.stdout.strip() == "1",
+          f"Degree-two divisor verification failed. {result.stdout[:500]} {result.stderr[:500]}")
+    print("The unique divisor in |2 S_5 - 10 R| has residue field K(i). Its twist class fails at 2.")
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("archive", type=Path)
     parser.add_argument("--gp", default="gp")
+    parser.add_argument("--secant", action="store_true", help="check the degree-two divisor and its dyadic obstruction")
     args = parser.parse_args()
-    verify(recover(primitive_norm(args.archive, level=31)), args.gp)
+    check_requested = verify_secant if args.secant else verify
+    check_requested(recover(primitive_norm(args.archive, level=31)), args.gp)

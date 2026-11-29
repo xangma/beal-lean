@@ -103,7 +103,7 @@ All four scalar generators are attained over $K$, so their Cassels–Tate rows v
 $$\boxed{\dim\operatorname{Sel}_2(J/K)=3+m,\qquad 3\le\operatorname{rank}J(K)\le2+m.}$$
 The degree-31 field for the incidence norm now has a certified global polynomial. [Field certificate](Level31.md#the-global-degree-31-polynomial)
 
-A proof that the boundary spans the middle group, equivalently $m=1$, would force rank three and exclude every eligible primitive solution. The global upper bound on $m$ remains open. [Compatible isogeny sequences](SelmerLift19.md#the-pairing-that-decides-selmer-liftability) · [Morgan–Smith, Theorem 1.3](https://arxiv.org/abs/2103.08530) · [Rank-three cusp criterion](CuspLog31.md)
+A proof that the boundary spans the middle group, equivalently $m=1$, would force rank three and exclude every eligible primitive solution. The available bounds on $m-1$ are 337 unconditionally and 61 under the stated GRH. Whether $m=1$ remains open. [Bounds and exact localization criterion](Dyadic31.md#bounds-for-all-characters-split-at-19) [Compatible isogeny sequences](SelmerLift19.md#the-pairing-that-decides-selmer-liftability) · [Morgan–Smith, Theorem 1.3](https://arxiv.org/abs/2103.08530) · [Rank-three cusp criterion](CuspLog31.md)
 
 ## Reproducing the intrinsic Frobenius test
 

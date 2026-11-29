@@ -157,7 +157,9 @@ uv run --python 3.12 verify_logs31.py /tmp/PolQ5Gundlach-31.tar.gz
 uv run --python 3.12 verify_signed_torsion31.py /tmp/PolQ5Gundlach-31.tar.gz
 uv run --python 3.12 verify_quotient_scalar31.py /tmp/PolQ5Gundlach-31.tar.gz
 uv run --python 3.12 verify_pole_chart31.py /tmp/PolQ5Gundlach-31.tar.gz
+uv run --python 3.12 verify_pole_chart31.py /tmp/PolQ5Gundlach-31.tar.gz --secant
 uv run --python 3.12 verify_descent_field31.py /tmp/PolQ5Gundlach-31.tar.gz --local-fields --orders
+uv run --python 3.12 verify_selmer_bound31.py
 lake env lean -j1 /tmp/CuspMinor31.lean
 lake env lean -j1 IsogenyCover.lean
 ~~~

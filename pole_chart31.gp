@@ -15,9 +15,9 @@ polejets(input)=
   vector(6,j,hornerw(forms[j+1],w));
 }
 independentjets(v,n)=vecextract(v,matindexrank(pole19(jetmatrix(v,n)))[2]);
-polekernel(A)=
+polekernel(A,{reduce=pole19})=
 {
-  my(minor=matindexrank(pole19(A)),rows=minor[1],piv=minor[2],n=numcols(A));
+  my(minor=matindexrank(reduce(A)),rows=minor[1],piv=minor[2],n=numcols(A));
   my(free=setminus([1..n],Set(Vec(piv))),K=matrix(n,#free));
   my(C=-matsolve(vecextract(A,rows,piv),vecextract(A,rows,free)));
   for(i=1,#piv,for(j=1,#free,K[piv[i],j]=C[i,j]));
