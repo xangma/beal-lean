@@ -6,21 +6,21 @@
 
 ## Current direction
 
-Consider a primitive equality $a^r+c^s=B^p$ with $B=2^k\ell$, where $k\ge1$ and $\ell$ is an odd prime. The outside bases may be signed. Assume $r,s,p>3$ are distinct primes, $r<s$, and $\gcd(rs,acB)=1$. For $p$ above a computable cutoff $P(r,s)$, the equality would give an unramified extension of a number field determined by $r,s,\ell$. **All primes of that field above the prime divisors of $ac$ must split completely in the same extension.** [Class-group quotient and splitting condition](JointFactorSelmer.md#an-exclusion-using-the-primes-of-either-outside-base)
+Fix any two outside exponents $r,s\ge3$ and a prime $\ell>\operatorname{lcm}(r,s)+1$. For a primitive equality $\pm a^r\pm c^s=(2^k\ell)^p$, **all possible exponents $p$ belong to one computable set of at most $C_{r,s}\log\ell$ integers**. The same set works for every $k\ge1$ and every pair of coprime nonzero outside bases $a,c$. This includes cubes, fourth powers and repeated exponents. [Theorem and construction](ExponentDepths.md)
 
-This gives a computable squarefree integer $M$ depending on $r,s,\ell$. If $M\mid ac$, there is no such equality for $p>P(r,s)$, for any $k\ge1$. On an infinite progression of $\ell$ with $k=1$, even the stronger condition $M\mid a$ permits a primitive solution at every prime separately and over the reals. The note gives an algorithm for $M$. A numerical value has yet to be computed. [Exclusion and local solutions](JointFactorSelmer.md#local-solutions-at-every-place)
+For example, the fraction of prime exponents in $[(\log\ell)^2,2(\log\ell)^2]$ left by this test tends to zero as $\ell$ grows. For an arbitrary even base $B$, fixing the product $R$ of its distinct prime factors gives a computable set of $R^{o_{r,s}(1)}$ candidates as $R$ grows, even when every prime multiplicity in $B$ varies. [General prime supports](ExponentDepths.md#other-supports-and-the-remaining-question)
 
-**Next checkpoint.** An arbitrary pair $a,c$ can omit a prime of $M$. Can the required class-group quotient be ruled out for an infinite family of moving primes without prescribing divisors of $ac$? Can the equality force one of its own outside prime divisors to obstruct splitting? The smaller $p$, the infinitely many outside exponent pairs and general middle bases remain open. [Test over a smaller field](JointFactorSelmer.md#testing-a-single-character-over-a-smaller-field)
+**Next checkpoint.** The construction includes points on the Jacobian that need not come from a primitive solution on the original curve. Even one surviving exponent could admit a counterexample. Can the two coordinates of an actual curve point rule out the survivors as the prime factors of $B$ and the exponents vary? The constants still depend on $r,s$. No numerical candidate set has been computed. [What the count leaves open](ExponentDepths.md#other-supports-and-the-remaining-question)
 
 ## Pathways to resolving the conjecture
 
 ```mermaid
 flowchart LR
     accTitle: Current, fallback and retired routes for Beal’s conjecture
-    accDescr: When the even base has one odd prime factor occurring once, a large middle exponent forces every prime over the outside base divisors to split in a common unramified extension. This excludes prescribed divisibilities. For arbitrary outside bases the required class-group quotient remains open. The fallback needs an upper height bound. Two earlier transfers are retired. Dashed arrows mark open steps.
+    accDescr: For each pair of outside exponents the prime factors of the even base restrict its exponent to a sparse set. The open step is to exclude surviving exponents using the actual curve point. The fallback needs an upper height bound. Two earlier transfers are retired. Dashed arrows mark open steps.
     B["Full Beal conjecture<br/>All reduced triples"]
-    B -->|Active| F["Odd prime occurs once in the even base<br/>Outside prime divisors must split<br/>in one unramified extension"]
-    F -.-> O["Open for arbitrary outside bases<br/>Rule out the required quotient<br/>using primes the equality supplies"]
+    B -->|Active| F["Prime factors of the even base<br/>restrict the possible exponents"]
+    F -.-> O["Open for a surviving exponent<br/>Use both coordinates of the curve point"]
     B -->|Fallback| H["Height and radical bounds"]
     H -.-> U["Open<br/>Prove a sufficient upper bound for height"]
     B -->|Retired transfer| J["Rational twists at the calibrated j<br/>Base primes persist in the conductor"]
@@ -33,6 +33,7 @@ flowchart LR
 
 | Route | Status and evidence |
 | --- | --- |
+| Splitting above the outside bases | **Exclusion with prescribed divisors.** For distinct primes $r,s,p>3$, $B=2^k\ell$, $\gcd(rs,acB)=1$ and sufficiently large $p$, a computable $M$ with $M\mid ac$ rules out equality. For infinitely many $\ell$ the divisibility still permits solutions at every place separately. Class-group reflection returns the same unknown dimension, and whether the equation forces an obstructing prime of $ac$ remains open. [Splitting condition](JointFactorSelmer.md#an-exclusion-using-the-primes-of-either-outside-base) · [Reflection calculation](ExponentDepths.md#what-class-group-reflection-determines) |
 | Cyclotomic Runge bound | **Finite search in a restricted family.** If the even base has two prime factors and both multiplicities are divisible by the smaller outside exponent, an effective bound covers all three bases and $p$ for each fixed outside pair. When the odd prime occurs once and $p$ is large, combining the two factorizations leaves only one closed point above infinity, so this Runge criterion fails. [Height bound](MovingPrimeRunge.md#a-height-bound-independent-of-the-moving-prime) · [Joint cover calculation](JointFactorSelmer.md#both-sets-of-linear-factors-at-the-same-point) |
 | Frey representations and powers of two | **Bounds for other families.** Traces at 2 or at a fixed odd divisor of the even base bound its exponent under specific modularity hypotheses. A separate height argument covers a pure power of two for every fixed pair of outside exponents at least three. [Hypotheses and proofs](Results.md#a-bound-for-the-exponent-on-the-even-base) |
 | Height and radical | **Fallback.** Every counterexample has $H=C^u\ge2^{80}$ and $R^{105}<H^{71}$ for $R=\operatorname{rad}(ABC)$. An upper bound $H\le2^{16}R^{7/6}$ on the remaining candidates would put them inside the verified search range. This bound is unproved. [Height argument](FullConjecture.md#a-height-estimate-that-would-suffice) · [Limit of the derivative estimate](PowerWronskian.md) |
@@ -51,4 +52,4 @@ lake build
 gp -fq verify_adapted_frey.gp
 ```
 
-Lean checks the algebra used for factor ratios, the parameter at infinity and local division. The geometric and class-group arguments are written proofs. PARI checks the earlier conductor and finite-field calculations. [Verification details and commands](Results.md#reproduce) · [Results catalogue](Results.md)
+Lean checks the algebra of the coordinates at infinity and the subgroup and index identities used to count exponents. The geometric, height and class-group arguments are written proofs. PARI checks the earlier conductor and finite-field calculations. [Verification details and commands](Results.md#reproduce) · [Results catalogue](Results.md)

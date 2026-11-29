@@ -1001,6 +1001,92 @@ theorem division_from_torsion_lift {A : Type*} [AddCommGroup A] (l m : ℕ) (Q T
   obtain ⟨S, hS⟩ := ht (Q - l • T) (by rw [smul_sub, h', sub_self])
   exact ⟨S + T, by rw [smul_add, hS, sub_add_cancel]⟩
 
+/-- The monomial chart at the cusps has an integral inverse, including when
+the original two exponents have a common divisor. Here r and s are reduced. -/
+theorem cusp_chart_inverse {G : Type*} [CommGroup G] (x y : G) (r s i j : ℤ)
+    (h : s * i + r * j = -1) :
+    let u := x ^ r / y ^ s
+    let t := x ^ i * y ^ j
+    u ^ (-j) * t ^ (-s) = x ∧ u ^ i * t ^ (-r) = y := by
+  dsimp only
+  have monomial (a b : ℤ) :
+      (x ^ r / y ^ s) ^ a * (x ^ i * y ^ j) ^ b =
+        x ^ (r * a + i * b) * y ^ (j * b - s * a) := by
+    rw [div_zpow, mul_zpow, ← zpow_mul, ← zpow_mul, ← zpow_mul, ← zpow_mul,
+      zpow_add, zpow_sub, div_eq_mul_inv]
+    ac_rfl
+  constructor
+  · rw [monomial, show r * -j + i * -s = 1 by linear_combination -h,
+      show j * -s - s * -j = 0 by ring, zpow_one, zpow_zero, mul_one]
+  · rw [monomial, show r * i + i * -r = 0 by ring,
+      show j * -r - s * i = 1 by linear_combination -h, zpow_zero, zpow_one, one_mul]
+
+/-- At a cusp, the orders of the factors sum to zero. If every other factor
+has pole order h, the ratio to any other factor has order card(ι) * h. -/
+theorem cusp_factor_order_difference {ι : Type*} [Fintype ι] (h : ℤ)
+    (v : ι → ℤ) (i j : ι) (hij : i ≠ j) (hsum : ∑ k, v k = 0)
+    (hoff : ∀ k, k ≠ i → v k = -h) : v i - v j = (Fintype.card ι : ℤ) * h := by
+  classical
+  have htotal : ∑ k, (v k + h) = (Fintype.card ι : ℤ) * h := by
+    simp [Finset.sum_add_distrib, hsum]
+  have hsingle : ∑ k, (v k + h) = v i + h :=
+    Finset.sum_eq_single i (fun k _ hk => by simp [hoff k hk]) (by simp)
+  rw [hoff j hij.symm, sub_neg_eq_add, ← hsingle, htotal]
+
+/-- A decomposition group fixing an ideal class kills its image in any
+one-dimensional quotient on which that group acts nontrivially. -/
+theorem character_kills_fixed_class {G K : Type*} [AddCommGroup G] [Field K]
+    (f : G →+ K) (σ : G → G) (χ : K) (hχ : χ ≠ 1)
+    (heq : ∀ z, f (σ z) = χ * f z) {z : G} (hz : σ z = z) : f z = 0 := by
+  have h := heq z
+  rw [hz] at h
+  have hmul : (χ - 1) * f z = 0 := by rw [sub_mul, one_mul, ← h, sub_self]
+  exact (mul_eq_zero.mp hmul).resolve_left (sub_ne_zero.mpr hχ)
+
+/-- An adapted lattice in the kernel of the projection preserves membership
+in the next depth layer when the rational span stays the same. -/
+theorem depth_layer_map_iff {A B : Type*} [AddCommGroup A] [AddCommGroup B]
+    (π : A →+ B) (U V : AddSubgroup A) (hVU : V ≤ U)
+    (hker : ∀ z ∈ U, π z = 0 → z ∈ V) {x : A} (hx : x ∈ U) :
+    π x ∈ V.map π ↔ x ∈ V := by
+  constructor
+  · rintro ⟨y, hy, hyx⟩
+    have hxy : x - y ∈ V :=
+      hker _ (U.sub_mem hx (hVU hy)) (by rw [map_sub, hyx, sub_self])
+    simpa using V.add_mem hxy hy
+  · exact fun h => ⟨x, h, rfl⟩
+
+/-- Each occupied depth lowers either the rank or the size of the finite
+image by a factor of at least q. The factors telescope across rank changes. -/
+theorem occupied_depth_bound (q m : ℕ) (hq : 1 ≤ q) (rank size : ℕ → ℕ)
+    (steps : ∀ j < m,
+      (rank (j + 1) < rank j ∧ size (j + 1) ≤ size j) ∨
+      (rank (j + 1) ≤ rank j ∧ q * size (j + 1) ≤ size j)) :
+    q ^ m * (q ^ rank m * size m) ≤ q ^ rank 0 * size 0 := by
+  have bound (j : ℕ) : j ≤ m → q ^ j * (q ^ rank j * size j) ≤ q ^ rank 0 * size 0 := by
+    induction j with
+    | zero => simp
+    | succ j ih =>
+      intro hj
+      have hstep : q * (q ^ rank (j + 1) * size (j + 1)) ≤ q ^ rank j * size j := by
+        rcases steps j hj with ⟨hr, hs⟩ | ⟨hr, hs⟩
+        · calc
+            _ = q ^ (rank (j + 1) + 1) * size (j + 1) := by rw [pow_succ]; ac_rfl
+            _ ≤ _ := Nat.mul_le_mul (Nat.pow_le_pow_right hq hr) hs
+        · calc
+            _ = q ^ rank (j + 1) * (q * size (j + 1)) := by ac_rfl
+            _ ≤ _ := Nat.mul_le_mul (Nat.pow_le_pow_right hq hr) hs
+      calc
+        _ = q ^ j * (q * (q ^ rank (j + 1) * size (j + 1))) := by rw [pow_succ, Nat.mul_assoc]
+        _ ≤ q ^ j * (q ^ rank j * size j) := Nat.mul_le_mul_left _ hstep
+        _ ≤ _ := ih (by omega)
+  exact bound m le_rfl
+
+#print axioms cusp_chart_inverse
+#print axioms cusp_factor_order_difference
+#print axioms character_kills_fixed_class
+#print axioms depth_layer_map_iff
+#print axioms occupied_depth_bound
 #print axioms differences_span_zero_sum
 #print axioms infinity_parameter_scaling
 #print axioms strict_localization_from_division

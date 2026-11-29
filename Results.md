@@ -2,6 +2,14 @@
 
 The proof notes below give the hypotheses, deductions and certificates for each route. The README records which question is being pursued. [Current direction](README.md#current-direction) · [Proof pathway](README.md#pathways-to-resolving-the-conjecture)
 
+## Possible exponents for a given set of base primes
+
+Fix $r,s\ge3$, put $m=\operatorname{lcm}(r,s)$, and let $\ell>m+1$ be prime. If $\pm a^r\pm c^s=(2^k\ell)^p$ with $\gcd(a,c)=1$, $ac\ne0$ and $k,p\ge1$, then $p$ belongs to an effectively computable set of size at most $C_{r,s}\log\ell$. It is the same set for every $k$, every pair of outside bases and all four sign choices. For fixed $r,s$, the fraction of primes in $[(\log\ell)^2,2(\log\ell)^2]$ that survive is $O_{r,s}(\log\log\ell/\log\ell)$. [Statement and proof](ExponentDepths.md)
+
+The equality supplies a point on the Jacobian of the fixed signed curve $\pm x^r\pm y^s=1$. At a place over $\ell$, the point lies in exactly the $p$th layer of the local group filtration. A height bound limits the size of the points that need to be included. Bounds on the rank and on the indices of subgroups then limit how many different layers they can occupy. The height box can include points outside the image of the curve. A bound on the number of layers still allows a point at an individual surviving exponent. [Exact depth at the cusp](ExponentDepths.md#the-equality-supplies-a-point-of-exact-depth) · [Counting and finite procedure](ExponentDepths.md#rank-and-effectivity) · [Bérczes et al., Theorem 2.1(ii)](https://arxiv.org/pdf/2310.09704#page=4)
+
+For $B=2^kL$ with any fixed odd $L$, there are $O_{r,s}(\log(2\operatorname{rad}L))$ candidates uniformly in $k$. If only the squarefree product $R=\operatorname{rad}(B)>1$ is fixed and all prime multiplicities vary, the number of candidate prime exponents is $O_{r,s}(m^{\omega(R)}\log^3(2R))$, where $\omega(R)$ counts its distinct prime factors. Even including composite exponents the count is $R^{o_{r,s}(1)}$ as $R$ grows. This covers every reduced signature with constants depending on the outside pair. The proof gives an algorithm. No numerical candidate set has been evaluated. [Arbitrary prime supports and remaining question](ExponentDepths.md#other-supports-and-the-remaining-question)
+
 ## A moving odd prime in the even base
 
 ### A splitting condition on the actual outside prime divisors
@@ -11,6 +19,8 @@ Let $a^r+c^s=B^p$ be primitive with nonzero signed outside bases, $B=2^k\ell$, $
 For any prescribed cutoff one can compute a squarefree $M$ whose prime factors exceed that cutoff and such that $M\mid ac$ excludes every $p>P(r,s)$ for all $k\ge1$. For each $r,s$, an infinite progression of $\ell$ allows every prime factor of $M$ to exceed $\ell$. With $k=1$, the stronger condition $M\mid a$ can still admit primitive solutions over each $\mathbb Z_q$ separately and a balanced positive real solution. The proof also constructs balanced coprime integers satisfying a growing congruence inside the earlier height bound. The note gives an algorithm for $M$ without evaluating a numerical instance. [Size and congruence bounds](JointFactorSelmer.md#the-excluded-divisibilities-occur-inside-the-height-bound) · [Local solutions](JointFactorSelmer.md#local-solutions-at-every-place) · [Ahn–Kwon, least-prime bound](https://www.numdam.org/item/AIF_2019__69_3_1411_0/)
 
 The exclusion leaves outside bases with $M\nmid ac$ open. A smaller cyclic-field character test has degree divisible by $\ell-1$ over $\mathbb Q(\zeta_n)$, exactly $\ell-1$ when $\ell\equiv1\pmod n$. Whether the required quotient vanishes for an infinite family of moving $\ell$ and arbitrary outside bases remains open. A necessary quotient also extends to other middle bases if a prime $\ell\mid B$ is sufficiently large, $\gcd(v_\ell(B),rs)=1$, and $p\,v_\ell(B)\log\ell>C'(r,s)\log\operatorname{rad}(B)$. [Character test](JointFactorSelmer.md#testing-a-single-character-over-a-smaller-field) · [General prime support and hypotheses](JointFactorSelmer.md#extension-to-arbitrary-prime-support)
+
+For sufficiently large $\ell\equiv1\bmod rs$ in the two-prime case, class-group reflection gives a local map of rank $g=(r-1)(s-1)/2$ regardless of whether the required character exists. The kernel has dimension equal to the same unknown class-group component. The calculation leaves open whether the equality forces a prime of $ac$ that rules out the character. [Reflection calculation](ExponentDepths.md#what-class-group-reflection-determines)
 
 ### Height bounds and the limit of the joint cover
 
@@ -155,6 +165,8 @@ For the bounds without the two own-base divisibilities, `lake env lean ThreePowe
 The same command checks `runge_rank_place_bound`, `balanced_power_cofactor` and `power_parameter_and_extra_prime`. These verify the place-count inequality, the cofactor identity and its prime-divisor consequence. The height bound, construction of the two field extensions and effective finiteness for polynomial families are written proofs. [Lean declarations](ThreePowers.lean) · [Number-field and height arguments](MovingPrimeRunge.md)
 
 For the common splitting condition, `lake env lean ThreePowers.lean` checks `differences_span_zero_sum`, `infinity_parameter_scaling`, `strict_localization_from_division` and `division_from_torsion_lift`. The class-group quotient, the construction of $M$ and the local solvability results are written proofs. [Lean declarations](ThreePowers.lean) · [Arithmetic and geometric arguments](JointFactorSelmer.md)
+
+For the exponent count, the same command checks `cusp_chart_inverse`, `cusp_factor_order_difference`, `character_kills_fixed_class`, `depth_layer_map_iff` and `occupied_depth_bound`. It prints only standard Lean axioms for each declaration. The full project build passed. The identification of the exact depth, the height and rank bounds, and class-group reflection are written arguments. [Lean declarations](ThreePowers.lean) · [Proof and sources](ExponentDepths.md)
 
 Run `gp -q -f verify_cubic_support.gp` with PARI/GP to check the balanced example from the cubic descent and certify an odd multiple of each of the five class numbers. Lean checks the point and cube-sum identities. The density bound uses published Selmer averages in the written proof. [Lean identities](ThreePowers.lean) · [Density argument and sources](CubicSupport.md#how-often-the-rank-test-excludes-a-whole-residue-pattern)
 
