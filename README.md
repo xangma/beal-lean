@@ -4,6 +4,7 @@ Beal’s conjecture says that if positive integers satisfy $A^x+B^y=C^z$ with $x
 
 ## Results
 
+- **Across all exponent triples**, a primitive counterexample would require $H=C^u\ge2^{80}$, $R^{105}<H^{71}$ and $R=\operatorname{rad}(ABC)>10^7$ with some prime factor at least 59. The last two prime-support restrictions use 2,045,231 distinct triples from complete published tables. [Proof, conditional height target and verifier](FullConjecture.md)
 - **There are no positive coprime solutions to $A^3+B^5=C^{11}$ with $3\mid BC$ and $5\mid AC$.** The proof uses a genus-two curve, 2-descent and Chabauty over $\mathbb Q(\sqrt5)$. [Genus-two proof](CuspExclusion.md)
 - **For every prime $p\ge11$, a primitive solution with $15\mid A$ requires $30\mid A$, $p\nmid C$ and a quintic base $B$ with no prime factor $7$ or $13\bmod15$.** The permitted positive $B$ have density zero. Also $p\mid B$ requires $p\equiv-1\bmod15$. The allowed residues of $B\bmod9$ are $\pm1,\pm2$, restricted to $\pm1$ for inert $p$. [Prime-divisor proof](Level135.md#prime-divisors-of-the-quintic-base) · [Genus-eleven target at exponent 11](Level135.md#an-explicit-global-cover-at-exponent-11)
 - For every prime $p\ge13$, a positive coprime solution of $A^3+B^5=C^p$ with $3\mid BC$ and $5\mid AC$ would require **$65708269123530=2\cdot3\cdot5\cdot11\cdot19\cdot29\cdot31\cdot41\cdot59\cdot61\cdot79\mid C$** and **$A\bmod220\in\{1,89,131,219\}$**. Some prime divisor $\ell\ge2p-1$ of $C$ satisfies $\ell\equiv\pm1\bmod p$. It is distinct from the eleven listed primes except possibly when $(p,\ell)=(13,79)$ or $(29,59)$. [Parity](UniformParity.md) · [Joint order tests](EvenRightBase.md#the-forced-prime-79) · [Cubic base](EvenRightBase.md#toric-splitting-at-a-common-parameter) · [Further prime divisor](EvenRightBase.md#the-unramified-alternative)
@@ -19,11 +20,11 @@ Beal’s conjecture says that if positive integers satisfy $A^x+B^y=C^z$ with $x
 ```mermaid
 flowchart TD
     accTitle: Paths to resolving Beal’s conjecture
-    accDescr: One divisibility family excludes exponents 11 and 19. When 15 divides the cubic base, every surviving exponent at least 11 requires one CM congruence and cannot divide the right-hand base.
+    accDescr: A height estimate is open for all signatures. Within the fixed 3,5 family, one divisibility case excludes exponents 11 and 19, and another restricts the quintic base to a density-zero set.
     B["Beal’s conjecture"] -->|Disprove| X["Find a primitive equality<br/>None in the bounded search"]
     B -->|Prove| R["Cover every exponent triple<br/>from 4 and the odd primes"]
-    R -.-> O["Other triples and divisibility cases<br/>beyond this descent"]
-    R --> N["15 ∣ A, p ≥ 11 ⇒ 30 ∣ A and p ∤ C<br/>One CM comparison leaves density-zero B"]
+    R --> O["All signatures<br/>Effective height bound open"]
+    R --> N["(3,5,p), 15 ∣ A, p ≥ 11<br/>30 ∣ A, p ∤ C, density-zero B"]
     R --> F["A³ + B⁵ = Cᵖ<br/>3 ∣ BC and 5 ∣ AC"]
     F --> K["p = 11 excluded<br/>Descent and Chabauty"]
     F --> U["p ≥ 13<br/>Eleven forced prime divisors of C"]
@@ -31,6 +32,8 @@ flowchart TD
     U --> D["p = 31: a solution needs rank ≥ 4<br/>15 possible full Frey division fields"]
     U --> M["Remaining primes<br/>Density 5/8 forced into p ∣ C"]
 ```
+
+A rational change of parameter that cancels the three Frey inertia groups using only the exponents can recover only a permutation of $(3,5,p)$. The height and radical inequalities apply when all three exponents vary. [Proof and scope](FullConjecture.md)
 
 At $p=31$ a primitive solution would give a fourth independent divisor class. The rank-three descent requires strict dimension one and odd localization rank eight. An independent test leaves just 15 possible full $31$-division fields for the normalized plus Frey Jacobian. The cubic base modulo 683 selects one or seven of these fields. Every field passes the comparisons at 31 and 683 for some base. [Rank criterion](CuspLog31.md) · [Ordinary class and dyadic relation test](Dyadic31.md#ordinary-classes-and-nine-dyadic-relations) · [Division-field and base tests](VaryingPrime.md#a-condition-on-the-actual-cubic-base-at-31-and-683)
 

@@ -14,8 +14,10 @@ the cofactor. A different prime r must therefore divide the cofactor. The
 residue -u/v modulo r has order q, forcing r to be 1 modulo 2q.
 
 A separate modular argument covers all positive bases at most six for every
-choice of exponents greater than two. The final two theorems describe the limits of fixed
+choice of exponents greater than two. Local witnesses describe the limits of fixed
 moduli and of sieving the Frey parameter over a residue field.
+The last section checks the ramification count for rational changes of parameter
+and the height implication used in the reduction to large radical quality.
 
 Check on len with Lean 4.36.0 and mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842.
 
@@ -381,6 +383,92 @@ theorem exists_solution_with_parameter {K : Type*} [Field K] {r s u : ℕ}
   · apply (div_eq_iff (pow_ne_zero _ A.ne_zero)).2
     rw [hb, neg_mul, neg_neg]
 
+/-- Count unmarked points over the three branch values. Riemann–Hurwitz
+gives the last inequality when at most three source points are marked. -/
+theorem degree_one_of_three_marked_fibres {d m n₃ n₅ nₘ : ℕ}
+    (hd : 0 < d) (hm : 11 ≤ m) (h₃ : 3 * n₃ ≤ d) (h₅ : 5 * n₅ ≤ d)
+    (hₘ : m * nₘ ≤ d) (hRH : d + 2 ≤ n₃ + n₅ + nₘ + 3) : d = 1 := by
+  have h₁₁ : 11 * nₘ ≤ d := (Nat.mul_le_mul_right nₘ hm).trans hₘ
+  have hsmall : d < 3 := by omega
+  omega
+
+/-- A reduced source exponent divisible by an odd target prime equals it. -/
+theorem reduced_eq_of_odd_prime_dvd {m n : ℕ} (hm : m.Prime) (hodd : 2 < m)
+    (hn : ReducedExponent n) (hd : m ∣ n) : n = m := by
+  rcases hn with rfl | ⟨hp, _⟩
+  · have hmul : m ∣ 2 * 2 := hd
+    have htwo : m ∣ 2 := (hm.dvd_mul.mp hmul).elim id id
+    have := Nat.le_of_dvd (by decide : 0 < 2) htwo
+    omega
+  · rcases (Nat.dvd_prime hp).mp hd with h | h
+    · exact (hm.ne_one h).elim
+    · exact h.symm
+
+/-- For positive powers, a bound on the sum of the reciprocal exponents
+gives a strict bound on the radical of the product of the bases. -/
+theorem radical_pow_lt_of_exponent_sum {a b c r s u den num : ℕ}
+    (ha : 0 < a) (hb : 0 < b) (hc : 0 < c)
+    (hr : 0 < r) (hs : 0 < s) (hu : 0 < u) (hd : 0 < den)
+    (heq : a ^ r + b ^ s = c ^ u)
+    (hsum : den * (s * u + r * u + r * s) ≤ num * (r * s * u)) :
+    (∏ p ∈ (a * b * c).primeFactors, p) ^ den < (c ^ u) ^ num := by
+  let H := c ^ u
+  let R := ∏ p ∈ (a * b * c).primeFactors, p
+  let N := r * s * u
+  have hH : 0 < H := pow_pos hc _
+  have hR : R ≤ a * b * c := Nat.le_of_dvd (by positivity) (Nat.prod_primeFactors_dvd _)
+  have hA : a ^ r < H := by
+    change _ < c ^ u
+    rw [← heq]
+    exact Nat.lt_add_of_pos_right (pow_pos hb _)
+  have hB : b ^ s < H := by
+    change _ < c ^ u
+    rw [← heq]
+    exact Nat.lt_add_of_pos_left (pow_pos ha _)
+  have hprod : (a * b * c) ^ N < H ^ (s * u + r * u + r * s) := calc
+    _ = (a ^ r) ^ (s * u) * (b ^ s) ^ (r * u) * H ^ (r * s) := by
+      simp only [H, N, mul_pow, ← pow_mul]
+      ac_rfl
+    _ < H ^ (s * u) * H ^ (r * u) * H ^ (r * s) := by
+      apply Nat.mul_lt_mul_of_pos_right _ (pow_pos hH _)
+      exact (Nat.mul_lt_mul_of_pos_right (Nat.pow_lt_pow_left hA (by positivity))
+        (by positivity)).trans (Nat.mul_lt_mul_of_pos_left
+          (Nat.pow_lt_pow_left hB (by positivity)) (pow_pos hH _))
+    _ = _ := by rw [pow_add, pow_add]
+  have hlt : (R ^ N) ^ den < H ^ (num * N) := calc
+    _ ≤ ((a * b * c) ^ N) ^ den := Nat.pow_le_pow_left (Nat.pow_le_pow_left hR _) _
+    _ < (H ^ (s * u + r * u + r * s)) ^ den := Nat.pow_lt_pow_left hprod hd.ne'
+    _ = H ^ (den * (s * u + r * u + r * s)) := by rw [← pow_mul, Nat.mul_comm]
+    _ ≤ _ := Nat.pow_le_pow_right hH hsum
+  change R ^ den < H ^ num
+  by_contra! h
+  have hle := Nat.pow_le_pow_left h N
+  rw [← pow_mul H num N, ← pow_mul R den N] at hle
+  rw [← pow_mul, Nat.mul_comm N den] at hlt
+  exact (not_lt_of_ge hle) hlt
+
+set_option exponentiation.threshold 2000 in
+/-- The proposed height bound and the reciprocal-exponent bound together
+place the triple below the published exhaustive height range. -/
+theorem height_lt_of_radical_bound {H R : ℕ} (hR : R ^ 105 < H ^ 71)
+    (hbound : H ^ 6 ≤ 2 ^ 96 * R ^ 7) : H < 2 ^ 80 := by
+  have hprod : H ^ (19 + 71) < 2 ^ 1440 * H ^ 71 := calc
+    H ^ (19 + 71) = (H ^ 6) ^ 15 := by rw [← pow_mul]
+    _ ≤ (2 ^ 96 * R ^ 7) ^ 15 := Nat.pow_le_pow_left hbound _
+    _ = 2 ^ 1440 * R ^ 105 := by rw [mul_pow, ← pow_mul, ← pow_mul]
+    _ < 2 ^ 1440 * H ^ 71 := Nat.mul_lt_mul_of_pos_left hR (pow_pos (by decide) _)
+  by_contra! h
+  have hlarge : 2 ^ 1440 ≤ H ^ 19 := calc
+    (2 : ℕ) ^ 1440 ≤ 2 ^ 1520 := Nat.pow_le_pow_right (by decide) (by decide)
+    _ = (2 ^ 80) ^ 19 := by rw [← pow_mul]
+    _ ≤ H ^ 19 := Nat.pow_le_pow_left h _
+  rw [pow_add] at hprod
+  exact (not_lt_of_ge (Nat.mul_le_mul_right _ hlarge)) hprod
+
+#print axioms height_lt_of_radical_bound
+#print axioms radical_pow_lt_of_exponent_sum
+#print axioms degree_one_of_three_marked_fibres
+#print axioms reduced_eq_of_odd_prime_dvd
 #print axioms conjecture_iff_reduced
 #print axioms no_solution_three_dvd
 #print axioms no_solution_four_four_even
