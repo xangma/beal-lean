@@ -31,7 +31,7 @@ def at_cusp(terms, weight):
     return rows
 
 
-def pole_chart(data, gp, *, export_tables=False):
+def origin_chart(data):
     plane = scaled_plane(data)
     monomials, _, adjoints = load_adjoints()
     chart = [
@@ -41,6 +41,11 @@ def pole_chart(data, gp, *, export_tables=False):
         )
     ]
     chart.extend(at_cusp(zip(monomials, form, strict=True), 352) for form in adjoints)
+    return chart
+
+
+def pole_chart(data, gp, *, export_tables=False):
+    chart = origin_chart(data)
     with lzma.open(HERE / "SingerPoint31.json.xz", "rt") as handle:
         point = json.load(handle)
     with lzma.open(HERE / "QuotientScalar31.json.xz", "rt") as handle:
