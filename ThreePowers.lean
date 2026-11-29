@@ -573,6 +573,44 @@ theorem balanced_four_band_ceiling {x t : ℝ} (ht : 0 < t)
     _ ≤ 13 * ((x / 13) ^ 12 * (x / 13) ^ 4) := by linarith only [hprod]
     _ = 13 * (x / 13) ^ 16 := by ring
 
+/-- Removing cubes from the three terms only uses their exponents modulo three. -/
+theorem cubic_support_product (A B C r s u : ℕ) :
+    A ^ r * B ^ s * C ^ u =
+      (A ^ (r % 3) * B ^ (s % 3) * C ^ (u % 3)) *
+        (A ^ (r / 3) * B ^ (s / 3) * C ^ (u / 3)) ^ 3 := by
+  have split (a e : ℕ) : a ^ e = a ^ (e % 3) * (a ^ (e / 3)) ^ 3 := by
+    rw [← pow_mul, ← pow_add, Nat.mul_comm (e / 3), Nat.mod_add_div]
+  calc
+    _ = (A ^ (r % 3) * (A ^ (r / 3)) ^ 3) *
+        (B ^ (s % 3) * (B ^ (s / 3)) ^ 3) *
+        (C ^ (u % 3) * (C ^ (u / 3)) ^ 3) := by
+          rw [← split, ← split, ← split]
+    _ = _ := by ring
+
+/-- The Mordell point of a sum and its value under the rational 3-descent map. -/
+theorem cubic_support_point {X Y n t : ℚ} (ht : t ≠ 0)
+    (h : X * Y * (X + Y) = n * t ^ 3) :
+    let x := -4 * X * Y / t ^ 2
+    let y := 4 * X * Y * (X - Y) / t ^ 3
+    y ^ 2 = x ^ 3 + 16 * n ^ 2 ∧ y - 4 * n = (-2 / t) ^ 3 * X * Y ^ 2 := by
+  have hn : n = X * Y * (X + Y) / t ^ 3 := (eq_div_iff (pow_ne_zero 3 ht)).2 h.symm
+  dsimp
+  rw [hn]
+  constructor <;> field_simp <;> ring
+
+/-- The cube-free part of the product of a positive additive triple is a rational cube sum. -/
+theorem cubic_support_cube_sum {X Y n t : ℚ} (hX : 0 < X) (hY : 0 < Y) (ht : 0 < t)
+    (h : X * Y * (X + Y) = n * t ^ 3) : ∃ a b : ℚ, a ^ 3 + b ^ 3 = n := by
+  let D := 3 * (X ^ 2 + X * Y + Y ^ 2) * t
+  have hD : D ≠ 0 := by dsimp [D]; positivity
+  refine ⟨(-X ^ 3 + 3 * X ^ 2 * Y + 6 * X * Y ^ 2 + Y ^ 3) / D,
+    (X ^ 3 + 6 * X ^ 2 * Y + 3 * X * Y ^ 2 - Y ^ 3) / D, ?_⟩
+  have hn : n = X * Y * (X + Y) / t ^ 3 := (eq_div_iff (by positivity)).2 h.symm
+  rw [hn]
+  field_simp
+  dsimp [D]
+  ring
+
 /-- A rational p/q within the one-sided distance 1/(qD) of alpha is the
 largest rational below alpha with denominator at most D. -/
 theorem last_exponent_ratio {alpha : ℝ} {p q D m n : ℕ} (hn : n ≤ D)
