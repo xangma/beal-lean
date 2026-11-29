@@ -33,7 +33,7 @@ flowchart TD
     U --> M["Remaining primes<br/>Density 5/8 forced into p ∣ C"]
 ```
 
-The height bound needed for the full conjecture remains open. Near equalities can pass the full required power at every prime of the right base except one. At the full modulus, the remaining question is whether two specified residues can both be small. [Construction and exact criterion](ThreePowers.md#testing-the-primes-of-the-right-base) · [Limits of changing the Frey parameter](FullConjecture.md#how-far-the-existing-covers-reach)
+The height bound needed for the full conjecture remains open. Near equalities can pass the required multiplicity at every prime of the right base except one. For distinct left exponents, one congruence decides whether a pair in range lifts to the full modulus. Proving that it always fails for right exponents at least three remains open. [Construction](ThreePowers.md#testing-the-primes-of-the-right-base) · [Exact lifting test](ThreePowers.md#which-residues-lift-to-the-full-modulus)
 
 At $p=31$ a primitive solution would give a fourth independent divisor class. The rank-three descent requires strict dimension one and odd localization rank eight. An independent test leaves just 15 possible full $31$-division fields for the normalized plus Frey Jacobian. The cubic base modulo 683 selects one or seven of these fields. Every field passes the comparisons at 31 and 683 for some base. [Rank criterion](CuspLog31.md) · [Ordinary class and dyadic relation test](Dyadic31.md#ordinary-classes-and-nine-dyadic-relations) · [Division-field and base tests](VaryingPrime.md#a-condition-on-the-actual-cubic-base-at-31-and-683)
 

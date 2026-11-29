@@ -145,3 +145,24 @@ $$
 Indeed $(-A)^r=B^s$ in the unit group modulo $N$. For $ir+js=1$, the unique common parameter is $z=B^i(-A)^j$ and it satisfies $z^s=-A,\ z^r=B$. Conversely the two residues are positive and their powers sum to a positive multiple of $N$ strictly below $2N$, hence to $N$. They are units, which gives primitivity. For **equal** left exponents $r=s=e$, the corresponding test is whether there are units $\tau,b\bmod N$ with $\tau^e=-1$ and $[\tau b]_N,[b]_N<N^{1/e}$. Here $\tau=A/B$. This covers all reduced signatures, including two fourth powers. [Lean proofs of both criteria](ThreePowers.lean) · [Reduction to these exponents](Beal.lean)
 
 A first attempt to exclude a short pair is to write $x\equiv zy\bmod N$ with $y>0$. If $x\ge0$, then $x^s+A y^s$ is a positive multiple of $N$. If $x<0$, then $|x|^r+B y^r$ is a positive multiple of $N$. To force a contradiction by size, a lattice-vector argument must therefore reach one of the two regions where the respective sum is below $N$. The regions have areas at most $N^{2/s}$ and $N^{2/r}$, while the lattice $x\equiv zy\bmod N$ has determinant $N$. Their total area is $O(N^{2/3})$. The usual area criterion cannot supply the needed vector. Existing small-box bounds over a prime field also concern a different modulus and bound counts, whereas this test needs zero. For example $N=71^2$, $r=3$, $s=7$, $z=1256$ gives $[-z^7]_N=17$ and $[z^3]_N=2$ via $17^3+2^7=71^2$. Any emptiness argument must use more than the fact that the modulus is a prime power. [Cilleruelo–Shparlinski–Zumalacárregui, §5](https://archive.intlpress.com/site/pub/files/_fulltext/journals/mrl/2012/0019/0002/MRL-2012-0019-0002-a006.pdf)
+
+### Which residues lift to the full modulus?
+
+Take distinct reduced $r,s$, with $r$ odd. Set $m=C^{\lceil u/2\rceil}$ and $n=C^{\lfloor u/2\rfloor}$, so $N=mn$ and $n\mid m$. Represent a unit modulo $m$ by $0<z_0<m$ and put $a=[-z_0^s]_m$, $b=[z_0^r]_m$. An eligible lift must keep these exact integers since $N^{1/r},N^{1/s}\le m$. Suppose they meet the two strict size bounds. Define
+
+$$
+e_a=(z_0^s+a)/m,\qquad e_b=(z_0^r-b)/m,\qquad
+D=r z_0^{r-1} e_a-s z_0^{s-1}e_b\pmod n .
+$$
+
+**There is exactly one eligible lift if $D=0$ and none otherwise.** Indeed $z=z_0+mt$ must satisfy $s z_0^{s-1}t=-e_a$ and $r z_0^{r-1}t=-e_b$ modulo $n$. Higher terms vanish since $n\mid m$. The two coefficients generate the unit ideal modulo $n$ because $z_0$ is a unit and $\gcd(r,s)=1$. Bézout's identity then gives the unique common $t\bmod n$ precisely when the displayed determinant vanishes.
+
+At $(r,s,u)=(3,4,11)$, $C=5$, the lower residue $z_0=284\bmod15625$ gives $a=289$, $b=54$, both in range. Its determinant is $304\bmod3125$, excluding every lift. At the square-modulus boundary $N=71^2$ the determinant vanishes and $z_0=49$ has unique lift $49+17\cdot71=1256$.
+
+Expanding $a=-z_0^s+me_a$ and $b=z_0^r-me_b$ also shows
+
+$$
+\frac{a^r+b^s}{m}\equiv z_0^{(r-1)(s-1)}D\pmod n.
+$$
+
+Thus the determinant detects exactly the remaining divisibility of the actual sum. A general proof along this route needs a nonvanishing argument using $u\ge3$ for every lower residue in range. The linear lift alone supplies no such implication. [Exact checks for both determinants](verify_full_support.py)

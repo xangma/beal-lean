@@ -124,10 +124,25 @@ def verify_three_power_inputs():
             and math.gcd(xy, h) == 2**17 * q and xy % 2**18 == 2**17):
         raise ValueError("The growing-prime example fails its exact checks")
 
-    # The full-modulus box has a point at right exponent two.
-    if (pow(-1256, 7, 71**2), pow(1256, 3, 71**2)) != (17, 2):
-        raise ValueError("Incorrect common parameter at modulus 71²")
-    print("Verified both signed-power placements, both near equalities and the square-modulus point.")
+    # One lower residue fails to lift; the square-modulus boundary has one lift.
+    for r, s, u, c, z, wanted_a, wanted_b, wanted_det, lifts in (
+        (3, 4, 11, 5, 284, 289, 54, 304, []),
+        (3, 7, 2, 71, 49, 17, 2, 0, [1256]),
+    ):
+        m, n = c**((u + 1) // 2), c**(u // 2)
+        a, b = -z**s % m, z**r % m
+        ea, eb = (z**s + a) // m, (z**r - b) // m
+        determinant = (r * z**(r - 1) * ea - s * z**(s - 1) * eb) % n
+        unit_factor = pow(z, (r - 1) * (s - 1), n)
+        if not ((a, b, determinant) == (wanted_a, wanted_b, wanted_det)
+                and max(a**r, b**s) < m * n
+                and (a**r + b**s) % (m * n) == m * (unit_factor * determinant % n)):
+            raise ValueError("Incorrect full-modulus lifting invariant")
+        actual = [y for y in range(z, m * n, m)
+                  if -pow(y, s, m * n) % (m * n) == a and pow(y, r, m * n) == b]
+        if actual != lifts:
+            raise ValueError("The full-modulus lifts differ from the certificate")
+    print("Verified both signed-power placements, both near equalities and both full-modulus lift tests.")
 
 
 def verify(directory, download):
