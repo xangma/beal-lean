@@ -143,6 +143,36 @@ private theorem mul_sum_lt_sum_pow {u v p q : ℕ} (hu : 0 < u) (hv : 0 < v)
     _ ≤ v ^ q := Nat.pow_le_pow_right hv hq
     _ < u ^ q + v ^ q := by have := pow_pos hu q; omega
 
+/-- An odd common prime exponent can be removed from the two summands
+when it does not divide the right base. Both resulting factors are powers. -/
+theorem split_common_prime_power {x y c h u : ℕ} (hx : 0 < x)
+    (hxy : x.Coprime y) (hh : h.Prime) (ho : Odd h) (hc : ¬h ∣ c)
+    (hu : u ≠ 0) (he : x ^ h + y ^ h = c ^ u) :
+    ∃ d e : ℕ, x + y = d ^ u ∧ x ^ h + y ^ h = (x + y) * e ^ u ∧ c = d * e := by
+  have hd : x + y ∣ x ^ h + y ^ h := by
+    exact_mod_cast ho.add_dvd_pow_add_pow (x : ℤ) (y : ℤ)
+  obtain ⟨n, hn⟩ := hd
+  have hnpos : 0 < n := by
+    by_contra! hz
+    have hz' : n = 0 := by omega
+    simp [hz'] at hn
+    omega
+  have hcop : (x + y).Coprime n := by
+    by_contra hncp
+    obtain ⟨p, hp, hpL, hpn⟩ := Nat.Prime.not_coprime_iff_dvd.mp hncp
+    have hpC := hp.dvd_of_dvd_pow (he ▸ hpn.trans (hn ▸ dvd_mul_left n (x + y)))
+    have hne : p ≠ h := fun e => hc (e ▸ hpC)
+    have hm := cofactor_multiplicity hx hnpos hxy hp hh ho hpL hn
+    have hf : FiniteMultiplicity p n := Nat.finiteMultiplicity_iff.mpr ⟨hp.ne_one, hnpos⟩
+    exact (multiplicity_eq_zero hf).mp (by simpa [hne] using hm) hpn
+  have hprod : (x + y) * n = c ^ u := hn.symm.trans he
+  obtain ⟨d, hd⟩ := exists_eq_pow_of_mul_eq_pow (Nat.isUnit_iff.mpr hcop.gcd_eq_one) hprod
+  obtain ⟨e, hne⟩ := exists_eq_pow_of_mul_eq_pow (Nat.isUnit_iff.mpr hcop.symm.gcd_eq_one)
+    ((Nat.mul_comm n (x + y)).trans hprod)
+  refine ⟨d, e, hd, hne ▸ hn, Nat.pow_left_injective hu ?_⟩
+  change c ^ u = (d * e) ^ u
+  rw [mul_pow, ← hd, ← hne, hprod]
+
 private theorem two_mul_dvd_prime_sub_one {u v q r : ℕ} (hq : q.Prime) (ho : Odd q)
     (hr : r.Prime) (hd : r ∣ u ^ q + v ^ q) (hs : ¬r ∣ u + v) : 2 * q ∣ r - 1 := by
   let : Fact r.Prime := ⟨hr⟩
@@ -404,6 +434,94 @@ theorem reduced_eq_of_odd_prime_dvd {m n : ℕ} (hm : m.Prime) (hodd : 2 < m)
     · exact (hm.ne_one h).elim
     · exact h.symm
 
+/-- An even power kills the sign in a congruence at a divisor of the right base.
+If it also kills the second base, the order of the first image divides its exponent. -/
+theorem order_dvd_exponent_of_dvd_sum {a b r s p k : ℕ} (hc : p ∣ a ^ r + b ^ s)
+    (hk : Even k) (hb : (b : ZMod p) ^ k = 1) : orderOf ((a : ZMod p) ^ k) ∣ r := by
+  have he' : (a : ZMod p) ^ r + (b : ZMod p) ^ s = 0 := by
+    simpa only [Nat.cast_add, Nat.cast_pow] using (ZMod.natCast_eq_zero_iff _ _).mpr hc
+  apply orderOf_dvd_of_pow_eq_one
+  calc
+    ((a : ZMod p) ^ k) ^ r = ((a : ZMod p) ^ r) ^ k := by rw [← pow_mul, ← pow_mul, Nat.mul_comm]
+    _ = ((b : ZMod p) ^ s) ^ k := by rw [eq_neg_of_add_eq_zero_left he', hk.neg_pow]
+    _ = ((b : ZMod p) ^ k) ^ s := by rw [← pow_mul, ← pow_mul, Nat.mul_comm]
+    _ = 1 := by rw [hb, one_pow]
+
+/-- Once the two reduced exponents have a common odd prime divisor, some
+prime of the actual right base must divide the sum of the original bases. -/
+theorem prime_of_reduced_base_sum {a b c r s u h : ℕ} (hab : 1 < a + b)
+    (hr : ReducedExponent r) (hs : ReducedExponent s) (hh : h.Prime) (ho : Odd h)
+    (hdr : h ∣ r) (hds : h ∣ s) (he : a ^ r + b ^ s = c ^ u) :
+    ∃ p : ℕ, p.Prime ∧ p ∣ c ∧ p ∣ a + b := by
+  have hlarge := ReducedExponent.gt_two (Or.inr ⟨hh, ho⟩)
+  rw [reduced_eq_of_odd_prime_dvd hh hlarge hr hdr, reduced_eq_of_odd_prime_dvd hh hlarge hs hds] at he
+  obtain ⟨p, hp, hpsum⟩ := Nat.exists_prime_and_dvd (by omega : a + b ≠ 1)
+  have hd : a + b ∣ a ^ h + b ^ h := by
+    exact_mod_cast ho.add_dvd_pow_add_pow (a : ℤ) (b : ℤ)
+  exact ⟨p, hp, hp.dvd_of_dvd_pow (he ▸ hpsum.trans hd), hpsum⟩
+
+/-- If a left base is an h-th power, a second application of the residue
+orders to the forced linear factor can exclude every reduced left pair. -/
+theorem no_reduced_power_base_of_orders {a b p q h i j r s u : ℕ}
+    (ha : 0 < a) (hb : 0 < b) (hp : p.Prime) (hq : q.Prime) (hh : h.Prime) (ho : Odd h)
+    (hi : Even i) (hj : Even j) (hbp : (b : ZMod p) ^ i = 1) (haq : (a : ZMod q) ^ j = 1)
+    (hop : orderOf ((a : ZMod p) ^ i) = h) (hoq : orderOf ((b : ZMod q) ^ j) = h)
+    (hcop : (a ^ h + b).Coprime (p * q))
+    (hr : ReducedExponent r) (hs : ReducedExponent s) (hu : u ≠ 0) :
+    (a ^ h) ^ r + b ^ s ≠ (p * q) ^ u := by
+  intro he
+  have hlarge := ReducedExponent.gt_two (Or.inr ⟨hh, ho⟩)
+  have hqsum : q ∣ b ^ s + a ^ (h * r) := by
+    rw [add_comm, pow_mul, he]
+    exact (dvd_mul_left q p).trans (dvd_pow_self _ hu)
+  have hds := order_dvd_exponent_of_dvd_sum hqsum hj haq
+  rw [hoq] at hds
+  have hsh := reduced_eq_of_odd_prime_dvd hh hlarge hs hds
+  subst s
+  have hdiv : a ^ r + b ∣ (p * q) ^ u := by
+    rw [← he, ← pow_mul, Nat.mul_comm h r, pow_mul]
+    exact_mod_cast ho.add_dvd_pow_add_pow ((a ^ r : ℕ) : ℤ) (b : ℤ)
+  obtain ⟨l, hl, hlin⟩ := Nat.exists_prime_and_dvd (by have := pow_pos ha r; omega : a ^ r + b ≠ 1)
+  have hlC := hl.dvd_of_dvd_pow (hlin.trans hdiv)
+  rcases hl.dvd_mul.mp hlC with hlp | hlq
+  · have hlp' := ((Nat.dvd_prime hp).mp hlp).resolve_left hl.ne_one
+    subst p
+    have hdr := order_dvd_exponent_of_dvd_sum (s := 1) (by simpa only [pow_one] using hlin) hi hbp
+    rw [hop] at hdr
+    have hrh := reduced_eq_of_odd_prime_dvd hh hlarge hr hdr
+    subst r
+    exact (Nat.Prime.not_coprime_iff_dvd.mpr ⟨l, hl, hlin, hlC⟩) hcop
+  · have hlq' := ((Nat.dvd_prime hq).mp hlq).resolve_left hl.ne_one
+    subst q
+    have hd := order_dvd_exponent_of_dvd_sum (a := b) (r := 1)
+      (by simpa only [pow_one, add_comm b] using hlin) hj haq
+    rw [hoq] at hd
+    exact hh.not_dvd_one hd
+
+/-- A full prime-power modulus with three different prime exponents, and
+the hypotheses excluding any reduced pair at the same bases. -/
+theorem odd_order_descent_example :
+    let a := 2157211594
+    let b := 1117764607
+    a.Coprime b ∧ (a * b).Coprime 341 ∧ (a ^ 5 + b).Coprime 341 ∧
+    (341 ^ 3 : ℕ) ∣ (a ^ 5) ^ 7 + b ^ 5 ∧
+    (a : ZMod 11) ^ 2 = 1 ∧ (b : ZMod 31) ^ 6 = 1 ∧
+    (a : ZMod 31) ^ 6 = 4 ∧ (b : ZMod 11) ^ 2 = 9 ∧
+    (4 : ZMod 31) ^ 5 = 1 ∧ (9 : ZMod 11) ^ 5 = 1 := by decide +kernel
+
+theorem no_reduced_odd_order_example {r s u : ℕ} (hr : ReducedExponent r)
+    (hs : ReducedExponent s) (hu : u ≠ 0) :
+    (2157211594 ^ 5 : ℕ) ^ r + 1117764607 ^ s ≠ 341 ^ u := by
+  obtain ⟨_, _, hc, _, haq, hbp, hap, hbq, hf, hg⟩ := odd_order_descent_example
+  have : Fact (Nat.Prime 5) := ⟨by decide⟩
+  apply no_reduced_power_base_of_orders (p := 31) (q := 11) (i := 6) (j := 2)
+    (by decide) (by decide) (by decide) (by decide) (by decide) (by decide)
+    (by decide) (by decide) hbp haq _ _ hc hr hs hu
+  · rw [hap]
+    exact orderOf_eq_prime hf (by decide)
+  · rw [hbq]
+    exact orderOf_eq_prime hg (by decide)
+
 /-- For positive powers, a bound on the sum of the reciprocal exponents
 gives a strict bound on the radical of the product of the bases. -/
 theorem radical_pow_lt_of_exponent_sum {a b c r s u den num : ℕ}
@@ -469,6 +587,12 @@ theorem height_lt_of_radical_bound {H R : ℕ} (hR : R ^ 105 < H ^ 71)
 #print axioms radical_pow_lt_of_exponent_sum
 #print axioms degree_one_of_three_marked_fibres
 #print axioms reduced_eq_of_odd_prime_dvd
+#print axioms split_common_prime_power
+#print axioms order_dvd_exponent_of_dvd_sum
+#print axioms prime_of_reduced_base_sum
+#print axioms no_reduced_power_base_of_orders
+#print axioms odd_order_descent_example
+#print axioms no_reduced_odd_order_example
 #print axioms conjecture_iff_reduced
 #print axioms no_solution_three_dvd
 #print axioms no_solution_four_four_even
