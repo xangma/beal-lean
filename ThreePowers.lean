@@ -2,6 +2,7 @@ module
 
 public import Mathlib.Analysis.Complex.ExponentialBounds
 public import Mathlib.Algebra.DualNumber
+public import Mathlib.Algebra.Field.ZMod
 public import Mathlib.Algebra.QuadraticAlgebra.Defs
 public import Mathlib.Data.ZMod.Basic
 public import Mathlib.Tactic.LinearCombination
@@ -460,6 +461,118 @@ theorem all_exponent_orientation_control :
     (-86 : ZMod 1753) ^ 876 = -1 ∧ (55 : ZMod 59) ^ 29 = -1 ∧
     (5 : ZMod 7) ^ 3 = -1 ∧ (17 : ZMod 73) ^ 36 = -1 := by decide +kernel
 
+/-- Applying an additive-valued character to a unit power relation
+gives one row of the exponent system. -/
+theorem base_character_row {G : Type*} [Monoid G] {p r s : ℕ}
+    (f : G →* Multiplicative (ZMod p)) {a b : G} (h : a ^ r = b ^ s) :
+    (f a).toAdd * r = (f b).toAdd * s := by
+  have hp := (map_pow f a r).symm.trans ((congrArg f h).trans (map_pow f b s))
+  have hr := congrArg Multiplicative.toAdd hp
+  change r • (f a).toAdd = s • (f b).toAdd at hr
+  simpa only [nsmul_eq_mul, mul_comm] using hr
+
+/-- The three base characters constrain the same exponent vector. -/
+theorem three_base_character_kernel {K : Type*} [Field K]
+    {bA cA aB cB aC bC r s u : K}
+    (hA : bA * s = cA * u) (hB : aB * r = cB * u) (hC : aC * r = bC * s)
+    (hD : bA * cB * aC - cA * aB * bC ≠ 0) : r = 0 ∧ s = 0 ∧ u = 0 := by
+  set D := bA * cB * aC - cA * aB * bC with hDef
+  have hr : D * r = 0 := by
+    rw [hDef]
+    linear_combination bC * cB * hA - cA * bC * hB + bA * cB * hC
+  have hs : D * s = 0 := by
+    rw [hDef]
+    linear_combination cB * aC * hA - cA * aC * hB + cA * aB * hC
+  have hu : D * u = 0 := by
+    rw [hDef]
+    linear_combination bC * aB * hA - bA * aC * hB + bA * aB * hC
+  exact ⟨(mul_eq_zero.mp hr).resolve_left hD, (mul_eq_zero.mp hs).resolve_left hD,
+    (mul_eq_zero.mp hu).resolve_left hD⟩
+
+theorem three_base_character_divisibility {p r s u : ℕ} [Fact p.Prime]
+    {bA cA aB cB aC bC : ZMod p}
+    (hA : bA * s = cA * u) (hB : aB * r = cB * u) (hC : aC * r = bC * s)
+    (hD : bA * cB * aC - cA * aB * bC ≠ 0) : p ∣ r ∧ p ∣ s ∧ p ∣ u := by
+  obtain ⟨hr, hs, hu⟩ := three_base_character_kernel (K := ZMod p)
+    (r := (r : ZMod p)) (s := (s : ZMod p)) (u := (u : ZMod p)) hA hB hC hD
+  exact ⟨(ZMod.natCast_eq_zero_iff _ _).mp hr, (ZMod.natCast_eq_zero_iff _ _).mp hs,
+    (ZMod.natCast_eq_zero_iff _ _).mp hu⟩
+
+/-- Two exponent pairs admitted by the same unit relation have determinant
+divisible by the orders of both units. -/
+theorem base_order_determinant {G : Type*} [Group G] {y z : G} {i j k l : ℕ}
+    (h : y ^ i = z ^ j) (h' : y ^ k = z ^ l) :
+    i * l ≡ k * j [MOD (orderOf y).lcm (orderOf z)] := by
+  have eqpow {a b : G} {v w t f : ℕ} (hv : a ^ v = b ^ w) (ht : a ^ t = b ^ f) :
+      a ^ (v * f) = a ^ (t * w) := by
+    calc
+      a ^ (v * f) = (b ^ w) ^ f := by rw [pow_mul, hv]
+      _ = (b ^ f) ^ w := by rw [← pow_mul, ← pow_mul, Nat.mul_comm w]
+      _ = a ^ (t * w) := by rw [pow_mul, ht]
+  have hy := pow_eq_pow_iff_modEq.mp (eqpow h h')
+  have hz : i * l ≡ k * j [MOD orderOf z] := by
+    simpa only [Nat.mul_comm] using (pow_eq_pow_iff_modEq.mp (eqpow h'.symm h.symm))
+  apply Nat.modEq_iff_dvd.mpr
+  exact Int.natCast_dvd.mpr (Nat.lcm_dvd (Int.natCast_dvd.mp (Nat.modEq_iff_dvd.mp hy))
+    (Int.natCast_dvd.mp (Nat.modEq_iff_dvd.mp hz)))
+
+/-- Given the exponent cap, the unequal next digits in the balanced
+controls exclude a different odd exponent at the same growing prime. -/
+theorem unequal_digit_excludes_equality {q k a b c r s u : ℕ} (hq : 0 < q) (hk : 0 < k)
+    (hr : Odd r) (hrpos : 0 < r) (hrq : r < q) (hku : k < u) (hc : q ∣ c)
+    (ha : (a : ZMod (q ^ (k + 1))) = -1 + (q ^ k : ℕ))
+    (hb : (b : ZMod (q ^ (k + 1))) = 1) : a ^ r + b ^ s ≠ c ^ u := by
+  have hqr : ¬ q ∣ r := fun h => hrq.not_ge (Nat.le_of_dvd hrpos h)
+  have hfail := (prescribed_power_divisibility (s := s) hq hk hr hqr ha hb).2
+  intro he
+  apply hfail
+  rw [he]
+  obtain ⟨m, rfl⟩ := hc
+  rw [mul_pow]
+  exact (pow_dvd_pow q hku).trans (Nat.dvd_mul_right _ _)
+
+/-- Distinct monomials below half the modulus stay distinct after
+identifying a residue with its negative. -/
+theorem small_monomials_injective {y z m a b c d : ℕ} (hy : 1 < y) (hz : 1 < z)
+    (hcop : y.Coprime z) (h₁ : 2 * (y ^ a * z ^ b) < m) (h₂ : 2 * (y ^ c * z ^ d) < m)
+    (h : (y ^ a * z ^ b ≡ y ^ c * z ^ d [MOD m]) ∨ m ∣ y ^ a * z ^ b + y ^ c * z ^ d) :
+    a = c ∧ b = d := by
+  have he : y ^ a * z ^ b = y ^ c * z ^ d := by
+    rcases h with h | h
+    · exact h.eq_of_lt_of_lt (by omega) (by omega)
+    · have hpos : 0 < y ^ a * z ^ b + y ^ c * z ^ d := by positivity
+      have := Nat.le_of_dvd hpos h
+      omega
+  have hdiv {i j k l : ℕ} (hk : y ^ i * z ^ j = y ^ k * z ^ l) : y ^ i ∣ y ^ k := by
+    apply (hcop.pow i l).dvd_of_dvd_mul_right
+    rw [← hk]
+    exact Nat.dvd_mul_right _ _
+  have hac := (Nat.pow_right_inj hy).mp (Nat.dvd_antisymm (hdiv he) (hdiv he.symm))
+  subst c
+  exact ⟨rfl, (Nat.pow_right_inj hz).mp (Nat.eq_of_mul_eq_mul_left (by positivity) he)⟩
+
+/-- Margins for the two placements of the largest base in the
+half-precision exponent comparison. -/
+theorem balanced_band_margin {x : ℝ} (hx : 50 ≤ x) :
+    2 * (7 / 10) * (2 * (x ^ 2 / 13) + 8 / 5) < (x / 2 - 7 / 10) ^ 2 ∧
+    2 * (11 / 10) * (x ^ 2 / 13 + 11 / 10) < (x / 2) ^ 2 := by
+  have h := mul_nonneg (by linarith : 0 ≤ x) (sub_nonneg.mpr hx)
+  constructor <;> nlinarith
+
+/-- Four iterations of x ↦ x²/13 pass the published exponent ceiling. -/
+theorem balanced_four_band_ceiling {x t : ℝ} (ht : 0 < t)
+    (hx : 50 ≤ x) (hxt : 3 * t ≤ x) : 6500 * t ^ 4 < 13 * (x / 13) ^ 16 := by
+  have h₁ : (3 : ℝ) ^ 12 ≤ (x / 13) ^ 12 := by
+    gcongr
+    linarith
+  have h₂ : (3 * t / 13) ^ 4 ≤ (x / 13) ^ 4 := by gcongr
+  have hprod := mul_le_mul h₁ h₂ (by positivity) (by positivity)
+  calc
+    6500 * t ^ 4 < 13 * ((3 : ℝ) ^ 12 * (3 * t / 13) ^ 4) := by
+      nlinarith [show 0 < t ^ 4 by positivity]
+    _ ≤ 13 * ((x / 13) ^ 12 * (x / 13) ^ 4) := by linarith only [hprod]
+    _ = 13 * (x / 13) ^ 16 := by ring
+
 /-- A rational p/q within the one-sided distance 1/(qD) of alpha is the
 largest rational below alpha with denominator at most D. -/
 theorem last_exponent_ratio {alpha : ℝ} {p q D m n : ℕ} (hn : n ≤ D)
@@ -580,6 +693,14 @@ theorem two_support_quadratic_equation {E F x z V : ℚ} {m : ℕ} (hz : z ≠ 0
   linear_combination h
 
 #print axioms last_exponent_ratio
+#print axioms base_character_row
+#print axioms three_base_character_kernel
+#print axioms three_base_character_divisibility
+#print axioms base_order_determinant
+#print axioms unequal_digit_excludes_equality
+#print axioms small_monomials_injective
+#print axioms balanced_band_margin
+#print axioms balanced_four_band_ceiling
 #print axioms dominant_exponent_ratio
 #print axioms joint_exponent_denominators
 #print axioms exponent_lock_near_power
