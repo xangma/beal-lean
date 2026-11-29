@@ -11,7 +11,7 @@ and finite-field arithmetic and retains all matrices in memory.
 from collections import defaultdict
 from functools import cache, reduce
 from itertools import product
-from math import gcd, isqrt
+from math import comb, gcd, isqrt
 
 import numpy as np
 from flint import fmpq_mat, fmpz, fmpz_mat, fmpz_poly, nmod_mat, nmod_poly
@@ -315,9 +315,8 @@ def oldcols():
     return np.column_stack(out).T * weights
 
 
-@cache
-def reductions(ell):
-    # Direct polynomial character sums over F_l and F_l^2. All scalings (h^5,h^3) are isomorphisms.
+def fibre_traces(ell):
+    """Return a point counter for the smooth Frey fibres over F_l and F_l²."""
     x = np.arange(ell, dtype=np.int64)
     chi = np.full(ell, -1, dtype=np.int64)
     chi[0] = 0
@@ -329,6 +328,20 @@ def reductions(ell):
     y3 = v * (3 * u * u + D * v * v) % ell
     x6 = (x3 * x3 + D * y3 * y3) % ell
     y6 = 2 * x3 * y3 % ell
+
+    def traces(a, b):
+        t1 = int(-1 - chi[(x**6 + 10 * b * x**3 + 12 * a * x + 5 * b * b) % ell].sum())
+        e = (x6 + 10 * b * x3 + 12 * a * u + 5 * b * b) % ell
+        f = (y6 + 10 * b * y3 + 12 * a * v) % ell
+        t2 = int(-1 - chi[(e * e - D * f * f) % ell].sum())
+        return t1, t2
+
+    return traces
+
+
+@cache
+def reductions(ell):
+    traces = fibre_traces(ell)
     pairs = {(a, b) for a, b in product(range(ell), repeat=2) if (a**3 + b**5) % ell}
     test = set()
     while pairs:
@@ -338,10 +351,7 @@ def reductions(ell):
         }
         assert orbit <= pairs
         pairs -= orbit
-        t1 = int(-1 - chi[(x**6 + 10 * b * x**3 + 12 * a * x + 5 * b * b) % ell].sum())
-        e = (x6 + 10 * b * x3 + 12 * a * u + 5 * b * b) % ell
-        f = (y6 + 10 * b * y3 + 12 * a * v) % ell
-        t2 = int(-1 - chi[(e * e - D * f * f) % ell].sum())
+        t1, t2 = traces(a, b)
         if ell % 5 in (1, 4):
             assert (t1 * t1 - t2) % 2 == 0
             data = (t1, (t1 * t1 - t2) // 2 - 2 * ell)
@@ -601,6 +611,42 @@ def check_exponent_at_c():
     print("Signed CM Frobenius comparison passed at all 666 primes from 7 to 5000.")
 
 
+def check_divisors_of_b():
+    for ell in range(7, 278, 2):
+        if ell % 5 not in (2, 3) or not fmpz(ell).is_prime():
+            continue
+        traces = fibre_traces(ell)
+        assert traces(1, 0)[1] == 0
+        doubled = traces(0, 1)[1]
+        assert doubled % 2 == 0
+        u = doubled // 2
+        assert u % 3 == 2
+        if ell % 15 in (7, 13):
+            assert u in (-ell, 2 * ell)
+        else:
+            disc = 4 * ell**2 - u**2
+            assert u != 0 and u % 2 == 0 and disc == 15 * isqrt(disc // 15)**2
+        if ell == 83:
+            assert u == -154
+    for p in range(11, 998, 2):
+        if not fmpz(p).is_prime():
+            continue
+        n = (p - 1) // 2
+        entries = []
+        for degree in (p - 1, p - 2, 2 * p - 1, 2 * p - 2):
+            k, remainder = divmod(degree - n, 5)
+            entry = 0
+            if not remainder and 0 <= k <= n:
+                entry = comb(n, k) * pow(12, n - k, p) % p
+            entries.append(entry)
+        a, b, c, d = entries
+        rank = 2 if (a * d - b * c) % p else int(any(entries))
+        assert rank == (2, 1, 1, 0)[p % 5 - 1]
+        cm_rank = 2 if pow(-15, n, p) == 1 else 0
+        assert (rank == cm_rank) == (p % 15 in (1, 14))
+    print("Verified the two boundary traces at inert primes through 277 and the ranks through 997.")
+
+
 def verify():
     oldchecks = oldcols()
     assert level135().dim == 406 and fmpz_mat(oldchecks.tolist()).rank() == 203
@@ -649,6 +695,7 @@ def verify():
         assert dims == [0, 0, 0, 2]
         print("Residual dimensions", p, dims, flush=True)
     check_exponent_at_c()
+    check_divisors_of_b()
     check_nonsplit_pairs_at_eleven()
     print("All comparisons passed.", flush=True)
 
