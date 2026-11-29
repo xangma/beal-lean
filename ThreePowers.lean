@@ -2,6 +2,7 @@ module
 
 public import Mathlib.Analysis.Complex.ExponentialBounds
 public import Mathlib.Algebra.DualNumber
+public import Mathlib.Algebra.QuadraticAlgebra.Defs
 public import Mathlib.Data.ZMod.Basic
 public import Mathlib.Tactic.LinearCombination
 public import Mathlib.Tactic.Linarith
@@ -10,7 +11,7 @@ public import Mathlib.Tactic.Positivity
 public import Mathlib.Tactic.Ring
 
 /-! Arithmetic certificates for ThreePowers.md, JointMultiplicities.md
-and the two quadratic descent notes. -/
+and the quadratic descent notes. -/
 
 public section
 
@@ -412,6 +413,53 @@ theorem reflection_certificates :
     Nat.Prime 509 ∧ 9 ^ 2 * (2 ^ 9 - 509) < 509 ∧ 253 ^ 2 + 3 * 509 = 2 ^ 16 := by
   decide +kernel
 
+/-- The same square coordinates select the prime in the real field and
+recover a square root from the imaginary norm. -/
+theorem common_orientation_root {k : Type*} [Field k] {E F x z : k}
+    (hx : x ≠ 0) (h : E * z ^ 2 = F * x ^ 2) :
+    (-(E * z) / x) ^ 2 = E * F ∧ E * z + x * (-(E * z) / x) = 0 := by
+  constructor
+  · rw [div_pow]
+    apply (div_eq_iff (pow_ne_zero 2 hx)).2
+    linear_combination E * h
+  · rw [mul_comm x _, div_mul_cancel₀ _ hx, add_neg_cancel]
+
+/-- On the 2-primary part, invert an odd exponent in the common
+congruence. Both bases then belong to the same cyclic subgroup. -/
+theorem orientation_cyclic_source {G : Type*} [Monoid G] {a c : G} {r u m k d : ℕ}
+    (h : a ^ r = c ^ u) (hc : c ^ m = 1) (hinv : u * d = m * k + 1) :
+    (a ^ r) ^ d = c := by
+  rw [h, ← pow_mul, hinv, pow_add, pow_mul, hc, one_pow, pow_one, one_mul]
+
+/-- Canonical orientations of the two noncentral primes in the even
+right-base example. The imaginary coordinates are coefficients of √6. -/
+theorem joint_orientation_control :
+    let v₁ : QuadraticAlgebra (ZMod 11) 6 0 := ⟨0, 1⟩
+    let v₂ : QuadraticAlgebra (ZMod 1327) 6 0 := ⟨0, 1⟩
+    Nat.Prime 1327 ∧ 3 + 11 * 1327 = 146 * 10 ^ 2 ∧
+    (v₁ * (⟨13, 4⟩ : QuadraticAlgebra (ZMod 11) 6 0) ^ 6).re = 3 ∧
+    (v₂ * (⟨13, 4⟩ : QuadraticAlgebra (ZMod 1327) 6 0) ^ 664).re = 133 ∧
+    (6 : ZMod 11) ^ 5 = -1 ∧ (6 : ZMod 1327) ^ 663 = -1 ∧
+    (3 : ZMod 11) ^ 5 = 1 ∧ (133 : ZMod 1327) ^ 663 = 1 ∧
+    (26 : ZMod 73) ^ 36 = -1 := by decide +kernel
+
+/-- A positive base C congruent to 3 at this middle prime forces the
+outside exponents to agree modulo four. Both possible roots for its
+square factor have the same quadratic character. -/
+theorem orientation_lock_at_73 :
+    (3 : ZMod 73) ^ 6 = -1 ∧ (3 : ZMod 73) ^ 4 ≠ 1 ∧
+    (15 : ZMod 73) ^ 2 = 6 ∧
+    ∀ c : ZMod 73, 2 * c ^ 2 = 3 → c ^ 36 = -1 := by decide +kernel
+
+theorem all_exponent_orientation_control :
+    let v₁ : QuadraticAlgebra (ZMod 59) 6 0 := ⟨0, 1⟩
+    let v₂ : QuadraticAlgebra (ZMod 7) 6 0 := ⟨0, 1⟩
+    43 ^ 2 = 1753 + 6 * 4 ^ 2 ∧ 73 * 59 * 7 = 30149 ∧
+    (v₁ * (⟨-43, 4⟩ : QuadraticAlgebra (ZMod 59) 6 0) ^ 30).re = 55 ∧
+    (v₂ * (⟨-43, 4⟩ : QuadraticAlgebra (ZMod 7) 6 0) ^ 4).re = 5 ∧
+    (-86 : ZMod 1753) ^ 876 = -1 ∧ (55 : ZMod 59) ^ 29 = -1 ∧
+    (5 : ZMod 7) ^ 3 = -1 ∧ (17 : ZMod 73) ^ 36 = -1 := by decide +kernel
+
 #print axioms tame_inertia_determinant
 #print axioms common_tame_multiplier
 #print axioms septic_incompatible_multipliers
@@ -431,6 +479,11 @@ theorem reflection_certificates :
 #print axioms moving_dyadic_norm
 #print axioms generator_prime_witnesses
 #print axioms reflection_certificates
+#print axioms common_orientation_root
+#print axioms orientation_cyclic_source
+#print axioms joint_orientation_control
+#print axioms orientation_lock_at_73
+#print axioms all_exponent_orientation_control
 #print axioms height_cutoff_even_base
 #print axioms height_cutoff_all_bases
 #print axioms even_distance_mod_four

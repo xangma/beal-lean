@@ -39,7 +39,7 @@ $$
  \prod_{e_\ell\ {\rm odd}}\chi(\ell)
  \prod_{e_\ell\equiv2\bmod4}\left(\frac6\ell\right)=\prod_{\ell\mid E}\epsilon_\ell .
 $$
-Indeed odd multiplicity then acts on a class of order at most two in the cyclic quartic quotient. For $e_\ell\equiv2\bmod4$, its square is nontrivial precisely when Frobenius acts nontrivially on $\sqrt6$. If an odd-multiplicity prime is inert in $M/L$, reversing its orientation changes the product by the element of order two. Once the quadratic character matches, either quartic lift can then be obtained in this quotient. The original equality would still need compatible orientations in the other factorizations.
+Indeed odd multiplicity then acts on a class of order at most two in the cyclic quartic quotient. For $e_\ell\equiv2\bmod4$, its square is nontrivial precisely when Frobenius acts nontrivially on $\sqrt6$. If an odd-multiplicity prime is inert in $M/L$, reversing its orientation changes the product by the element of order two. Once the quadratic character matches, either quartic lift can then be obtained in this quotient. The square coordinates in the imaginary and real factorizations constrain these orientations jointly. In some families this excludes every exponent even when both separate class tests pass. [Joint sign and proof](JointOrientations.md)
 
 For $q=73$, take $\alpha=13+4\sqrt6$. The prime $B=1753$ is $1\bmod 24q$, and $449^2\equiv6\bmod B$. Row four requires sign $+1$ because $E=1$. The residue $(13+4\cdot449)^{876}$ is $-1\bmod B$. Hence $(438a^2)^r+(1753h^4)^s=c^{2v}$ has no primitive solution in the stated range. [Lean residue certificate](ThreePowers.lean)
 
