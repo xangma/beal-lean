@@ -460,6 +460,75 @@ theorem all_exponent_orientation_control :
     (-86 : ZMod 1753) ^ 876 = -1 ∧ (55 : ZMod 59) ^ 29 = -1 ∧
     (5 : ZMod 7) ^ 3 = -1 ∧ (17 : ZMod 73) ^ 36 = -1 := by decide +kernel
 
+/-- A rational p/q within the one-sided distance 1/(qD) of alpha is the
+largest rational below alpha with denominator at most D. -/
+theorem last_exponent_ratio {alpha : ℝ} {p q D m n : ℕ} (hn : n ≤ D)
+    (hp : 0 < q * alpha - p) (hgap : (D : ℝ) * (q * alpha - p) < 1)
+    (hm : (m : ℝ) < n * alpha) : m * q ≤ p * n := by
+  by_contra! h
+  have hnat : p * n + 1 ≤ m * q := h
+  have hcast : (p : ℝ) * n + 1 ≤ m * q := by exact_mod_cast hnat
+  have ht := mul_le_mul_of_nonneg_right (by exact_mod_cast hn : (n : ℝ) ≤ D) hp.le
+  nlinarith [mul_le_mul_of_nonneg_right hm.le (Nat.cast_nonneg q)]
+
+/-- The logarithmic gap at a dominant summand can force its exact
+exponent ratio when a rational comparison of the two bases is close. -/
+theorem dominant_exponent_ratio {a c g : ℝ} {e u k n : ℕ} (ha : 0 ≤ a)
+    (hpos : 0 ≤ u * c - e * a) (hmax : u * c - e * a ≤ g)
+    (hnear : u * |n * c - k * a| + n * g < a) : n * e = k * u := by
+  obtain ⟨hl, hh⟩ := abs_le.mp (le_refl |(n : ℝ) * c - k * a|)
+  have h₁ := mul_le_mul_of_nonneg_left hl (Nat.cast_nonneg u)
+  have h₂ := mul_le_mul_of_nonneg_left hh (Nat.cast_nonneg u)
+  have h₃ := mul_nonneg (Nat.cast_nonneg n) hpos
+  have h₄ := mul_le_mul_of_nonneg_left hmax (Nat.cast_nonneg n)
+  by_contra h
+  rcases lt_or_gt_of_ne h with hlt | hgt
+  · have hd : (n : ℝ) * e + 1 ≤ (k : ℝ) * u := by
+      exact_mod_cast (show n * e + 1 ≤ k * u from hlt)
+    nlinarith [mul_le_mul_of_nonneg_right hd ha]
+  · have hd : (k : ℝ) * u + 1 ≤ (n : ℝ) * e := by
+      exact_mod_cast (show k * u + 1 ≤ n * e from hgt)
+    nlinarith [mul_le_mul_of_nonneg_right hd ha]
+
+/-- If C lies near the t-th power of A, a sufficiently small logarithmic
+gap forces equality of the outer exponents after weighting by t. -/
+theorem exponent_lock_near_power {a c : ℝ} {r u t : ℕ} (ha : 1 / 2 < a)
+    (hsize : (u : ℝ) < 6464 * a) (hclose : |c - t * a| ≤ 1 / 13000)
+    (hpos : 0 < u * c - r * a) (hgap : u * c - r * a < 1 / 4) : r = t * u := by
+  obtain ⟨hl, hh⟩ := abs_le.mp hclose
+  have h₁ := mul_le_mul_of_nonneg_left hl (Nat.cast_nonneg u)
+  have h₂ := mul_le_mul_of_nonneg_left hh (Nat.cast_nonneg u)
+  by_contra h
+  rcases lt_or_gt_of_ne h with hlt | hgt
+  · have hd : (r : ℝ) + 1 ≤ (t : ℝ) * u := by exact_mod_cast (show r + 1 ≤ t * u from hlt)
+    nlinarith [mul_le_mul_of_nonneg_right hd (by linarith : 0 ≤ a)]
+  · have hd : (t : ℝ) * u + 1 ≤ r := by exact_mod_cast (show t * u + 1 ≤ r from hgt)
+    nlinarith [mul_le_mul_of_nonneg_right hd (by linarith : 0 ≤ a)]
+
+/-- A positive difference of two u-th powers is at least C^(u-1). -/
+theorem difference_at_least_previous_power {x c u : ℕ} (hxc : x < c) (hu : 0 < u) :
+    x ^ u + c ^ (u - 1) ≤ c ^ u := by
+  obtain ⟨n, rfl⟩ := Nat.exists_eq_succ_of_ne_zero hu.ne'
+  simp only [Nat.add_one_sub_one, pow_succ]
+  calc
+    x ^ n * x + c ^ n ≤ c ^ n * x + c ^ n := by
+      gcongr
+    _ = c ^ n * (x + 1) := by ring
+    _ ≤ c ^ n * c := Nat.mul_le_mul_left _ hxc
+
+/-- Homogenizing the two known square classes introduces a unit
+coefficient in the S-integer superelliptic equation. -/
+theorem two_support_quadratic_equation {E F x z V : ℚ} {m : ℕ} (hz : z ≠ 0)
+    (h : E * z ^ 2 + F * x ^ 2 = V ^ m) :
+    E + F * (x / z) ^ 2 = (1 / z ^ 2) * V ^ m := by
+  field_simp
+  linear_combination h
+
+#print axioms last_exponent_ratio
+#print axioms dominant_exponent_ratio
+#print axioms exponent_lock_near_power
+#print axioms difference_at_least_previous_power
+#print axioms two_support_quadratic_equation
 #print axioms tame_inertia_determinant
 #print axioms common_tame_multiplier
 #print axioms septic_incompatible_multipliers
