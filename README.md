@@ -6,21 +6,21 @@
 
 ## Current direction
 
-Write a primitive equality as $a^d+b^p+c^e=0$ with nonzero signed bases and label the even base $b$. For distinct primes $d>e>3$ and $p>3$, the exponent $p$ can be bounded even when $de$ is coprime to all three bases. If $6\mid b$ and either $e\equiv3\pmod4$ or $d>B_-(e)$, there are **no solutions for $p>P_-(d,e)$**. Both bounds are computable. All three exponents can vary. [Theorem and hypotheses](ModularityBridge.md)
+Write a primitive equality as $a^r+b^p+c^s=0$, where $r,s,p>3$ are distinct primes, $r<s$, and $rs$ is coprime to the three nonzero bases. The current question allows the even base to have an arbitrarily large odd prime factor. Suppose $|b|=2^k\ell^m$ for an odd prime $\ell$ and positive $k,m$. If $r$ divides both $k$ and $m$, then **$p$ and all three bases have computable bounds depending only on $r,s$**. [Runge height bound](MovingPrimeRunge.md#a-height-bound-independent-of-the-moving-prime)
 
-Here the minus Frey representation gives a trace test at 3. Its ramification at 2 survives for large $p$. A separate height argument bounds $p$ when the absolute value of $b$ is a power of two, for every fixed pair of integer exponents $d,e\ge3$, including cubes, fourth powers and repeated exponents. The plus representation still gives bounds using 2 in other divisibility cases. [Trace at 3 and obstruction at 2](ModularityBridge.md#why-the-minus-trace-at-3-cannot-simply-be-moved-to-2) · [Power-of-two proof](ModularityBridge.md#a-pure-power-of-two) · [Bounds using 2](Results.md#a-bound-for-the-exponent-on-the-even-base)
+The divisibility condition makes $b^p$ an $r$-th power, so it can be factored together with $a^r$ over a cyclotomic field. This leaves a finite search for each fixed pair $r,s$. Those searches have not been carried out, and there are infinitely many pairs.
 
-**Next checkpoint.** When $de$ is coprime to the bases, can the equality bound $p$ if the least odd prime divisor of $b$ is arbitrarily large? The first test is $b=\pm2^k\ell^m$ with $\ell$ a varying odd prime. The existing bounds depend on $d,e$ and leave smaller exponents open for each pair.
+**Next checkpoint.** Take $|b|=2^k\ell$ with $\ell$ varying and arbitrary outside bases $a,c$ under the hypotheses above. For large $p$, factoring the equation in both orders forces two field extensions. Both extensions, even with the required coprime products, can already occur for data that fail the equation. Can one use the individual factors that must come from the same $a,c$ to bound $p$ independently of $\ell$? [Construction and remaining condition](MovingPrimeRunge.md#the-obstruction-when-the-radical-field-varies)
 
 ## Pathways to resolving the conjecture
 
 ```mermaid
 flowchart LR
     accTitle: Current, fallback and retired routes for Beal’s conjecture
-    accDescr: A trace at a fixed divisor of the even base bounds its exponent in the stated modular families. A height argument covers powers of two. Even bases with arbitrarily large least odd prime divisor and exponents below the pair-dependent bounds remain open in general. The fallback needs an upper height bound. Two earlier transfers are retired. Dashed arrows mark open steps.
+    accDescr: A Runge height bound covers an even base supported at 2 and one varying odd prime when the base is an r-th power, with r the smaller outside exponent. When the odd prime occurs once, large middle exponents force two field extensions that can also occur without an equality. The open step concerns the individual factors from the same outside bases. The fallback needs an upper height bound. Two earlier transfers are retired. Dashed arrows mark open steps.
     B["Full Beal conjecture<br/>All reduced triples"]
-    B -->|Active| F["Bounds on the even-base exponent<br/>Trace at a fixed prime divisor<br/>Height for powers of two"]
-    F -.-> O["Open<br/>Unbounded least odd prime divisor<br/>Exponents below each bound"]
+    B -->|Active| F["Even base with one varying odd prime<br/>Finite search per exponent pair<br/>when the base is an r-th power"]
+    F -.-> O["Open when the odd prime occurs once<br/>Both factorizations must come<br/>from the same outside bases"]
     B -->|Fallback| H["Height and radical bounds"]
     H -.-> U["Open<br/>Prove a sufficient upper bound for height"]
     B -->|Retired transfer| J["Rational twists at the calibrated j<br/>Base primes persist in the conductor"]
@@ -33,6 +33,7 @@ flowchart LR
 
 | Route | Status and evidence |
 | --- | --- |
+| Frey representations and powers of two | **Bounds for other families.** Traces at 2 or at a fixed odd divisor of the even base bound its exponent under specific modularity hypotheses. A separate height argument covers a pure power of two for every fixed pair of outside exponents at least three. [Hypotheses and proofs](Results.md#a-bound-for-the-exponent-on-the-even-base) |
 | Height and radical | **Fallback.** Every counterexample has $H=C^u\ge2^{80}$ and $R^{105}<H^{71}$ for $R=\operatorname{rad}(ABC)$. An upper bound $H\le2^{16}R^{7/6}$ on the remaining candidates would put them inside the verified search range. This bound is unproved. [Height argument](FullConjecture.md#a-height-estimate-that-would-suffice) · [Limit of the derivative estimate](PowerWronskian.md) |
 | Cubic descent, balanced powers and prime factors | **Reusable results.** These exclude specified candidates or families. The cubic splitting test, for example, is automatic for rational nontorsion points at every odd base prime when all three bases are squarefree and all exponents are prime to three. [Size and congruence tests](Results.md#base-sizes-and-balanced-powers) · [Cubic descent](Results.md#cubic-descent) · [Prime factors and ideal classes](Results.md#prime-factors-and-ideal-classes) |
 | Direct elliptic transfer | **Retired construction.** For the calibrated $j=1728a^q/C^p$ and squarefree left bases, every prime of $ac$ outside $6p$ persists in the conductor under every rational twist. Removing these primes by extension forces them into the field discriminant. [Twist and field calculations](AdaptedFrey.md#all-rational-twists-of-the-adapted-elliptic-curve) |
@@ -41,7 +42,7 @@ flowchart LR
 
 ## Reproduce
 
-From the repository root, use Elan for the pinned Lean toolchain and PARI/GP for the current conductor certificate.
+From the repository root, use Elan for the pinned Lean toolchain and PARI/GP for the conductor certificate.
 
 ```sh
 lake exe cache get
@@ -49,4 +50,4 @@ lake build
 gp -fq verify_adapted_frey.gp
 ```
 
-Lean checks the supporting algebraic identities. PARI checks local conductors, polynomial constants, unit lifts, twists at 2 and finite-field calculations. The modularity, ramification and height arguments for the new bounds are written proofs. [Verification details and commands](Results.md#reproduce) · [Results catalogue](Results.md)
+Lean checks the inequality used to count places in the Runge argument and the identities for the balanced family of outside bases. The number-field and height arguments are written proofs. PARI checks the earlier local conductor and finite-field calculations. [Verification details and commands](Results.md#reproduce) · [Results catalogue](Results.md)

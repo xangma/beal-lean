@@ -4,6 +4,7 @@ public import Mathlib.Analysis.Complex.ExponentialBounds
 public import Mathlib.Algebra.DualNumber
 public import Mathlib.Algebra.Field.ZMod
 public import Mathlib.Algebra.QuadraticAlgebra.Defs
+public import Mathlib.Data.Nat.Factorization.Basic
 public import Mathlib.Data.ZMod.Basic
 public import Mathlib.RingTheory.Polynomial.Dickson
 public import Mathlib.Tactic.LinearCombination
@@ -898,6 +899,57 @@ theorem frey_dyadic_power_normalization (A C a c z : ℚ) (d e j r : ℕ)
     ← mul_div_assoc, ← mul_div_assoc, ← add_div, h, pow_add]
   field_simp
 
+/-- The cyclotomic rank bound leaves enough poles for the covering Runge test. -/
+theorem runge_rank_place_bound {g s v places : ℕ} (hg : 1 ≤ g) (hs : 1 < s)
+    (hv : v ≤ g + (g - 1) / 2)
+    (hplaces : places * (s - 1) < s ^ (g / 2 + 1)) :
+    places * (s - 1) * s ^ v < s ^ (2 * g) := by
+  calc
+    _ < s ^ (g / 2 + 1) * s ^ v :=
+      Nat.mul_lt_mul_of_pos_right hplaces (by positivity)
+    _ = s ^ (g / 2 + 1 + v) := (pow_add _ _ _).symm
+    _ ≤ _ := Nat.pow_le_pow_right (by omega) (by omega)
+
+private theorem one_add_pow_remainder (x : ℤ) (n : ℕ) :
+    ∃ h : ℤ, (1 + x) ^ n = 1 + n * x + x ^ 2 * h := by
+  induction n with
+  | zero => exact ⟨0, by simp⟩
+  | succ n ih =>
+    obtain ⟨h, hh⟩ := ih
+    exact ⟨n + (1 + x) * h, by rw [pow_succ, hh, Nat.cast_succ]; ring⟩
+
+/-- In the balanced family, division by the visible power leaves the outside
+exponent modulo the parameter. For odd r the difference is a sum of powers. -/
+theorem balanced_power_cofactor (t : ℤ) {r s : ℕ} (hr : 0 < r) (hrs : r < s) :
+    ∃ h : ℤ, (1 + t ^ r) ^ s - (1 - t ^ s) ^ r = t ^ r * (s + t * h) := by
+  obtain ⟨u, hu⟩ := one_add_pow_remainder (t ^ r) s
+  obtain ⟨v, hv⟩ := one_add_pow_remainder (-(t ^ s)) r
+  have h₁ : t ^ r = t * t ^ (r - 1) := by
+    conv_lhs => rw [show r = 1 + (r - 1) by omega, pow_add, pow_one]
+  have h₂ : t ^ s = t ^ r * t * t ^ (s - (r + 1)) := by
+    conv_lhs => rw [show s = r + 1 + (s - (r + 1)) by omega, pow_add, pow_succ]
+  refine ⟨t ^ (r - 1) * u + t ^ (s - (r + 1)) * (r - t ^ s * v), ?_⟩
+  rw [hu, sub_eq_add_neg (1 : ℤ) (t ^ s), hv]
+  linear_combination (t ^ r * u) * h₁ + (r - t ^ s * v) * h₂
+
+/-- A nontrivial coprime cofactor forces both a power parameter and a prime
+of the middle base outside that parameter. -/
+theorem power_parameter_and_extra_prime {t g b r p : ℕ} (hg : 1 < g)
+    (htg : t.Coprime g) (hrp : r.Coprime p) (h : t ^ r * g = b ^ p) :
+    (∃ z : ℕ, t = z ^ p) ∧ (∃ q : ℕ, q.Prime ∧ q ∣ b ∧ ¬q ∣ t) := by
+  have hunit : IsUnit (gcd (t ^ r) g) := by
+    change IsUnit (Nat.gcd (t ^ r) g)
+    rw [(htg.pow_left r).gcd_eq_one]
+    exact isUnit_one
+  obtain ⟨d, hd⟩ := exists_eq_pow_of_mul_eq_pow hunit h
+  obtain ⟨z, hz, _⟩ := Nat.exists_eq_pow_of_exponent_coprime_of_pow_eq_pow hrp hd
+  obtain ⟨q, hq, hqg⟩ := Nat.exists_prime_and_dvd (by omega : g ≠ 1)
+  refine ⟨⟨z, hz⟩, q, hq, hq.dvd_of_dvd_pow (h ▸ hqg.mul_left _), fun hqt => ?_⟩
+  exact hq.not_dvd_one (htg.gcd_eq_one ▸ Nat.dvd_gcd hqt hqg)
+
+#print axioms runge_rank_place_bound
+#print axioms balanced_power_cofactor
+#print axioms power_parameter_and_extra_prime
 #print axioms frey_dyadic_power_normalization
 #print axioms frey_biquadratic_sign_vector
 #print axioms frey_ratio_trace
