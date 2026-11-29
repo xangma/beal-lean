@@ -1,5 +1,5 @@
 name = "beal"
-defaultTargets = ["Beal", "Signature3511", "SplitPrimeSieve", "IsogenyCover", "LatticeSwitch", "MiddleIncidence19", "ScalarTransfer19", "NormConic19"]
+defaultTargets = ["Beal", "ThreePowers", "Signature3511", "SplitPrimeSieve", "IsogenyCover", "LatticeSwitch", "MiddleIncidence19", "ScalarTransfer19", "NormConic19"]
 
 [[require]]
 name = "mathlib"
@@ -8,6 +8,9 @@ rev = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
 
 [[lean_lib]]
 name = "Beal"
+
+[[lean_lib]]
+name = "ThreePowers"
 
 [[lean_lib]]
 name = "Signature3511"

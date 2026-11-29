@@ -1,0 +1,232 @@
+module
+
+public import Mathlib.Analysis.Complex.ExponentialBounds
+public import Mathlib.Data.ZMod.Basic
+public import Mathlib.Tactic.LinearCombination
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Positivity
+public import Mathlib.Tactic.Ring
+
+/-! The height cutoffs, root-distance congruence, exact divisibility and
+full-modulus criteria proved in ThreePowers.md. -/
+
+public section
+
+namespace Beal
+
+noncomputable def logFactor (t : ℝ) : ℝ := max 10 (Real.log (5 * t))
+
+private theorem logFactor_scale {T x : ℝ} (hT : 0 < T) (hx : 1 ≤ x) :
+    logFactor (T * x) ≤ logFactor T * Real.sqrt x := by
+  have hxpos : 0 < x := by linarith
+  have hs : 1 ≤ Real.sqrt x := Real.one_le_sqrt.mpr hx
+  have hl := Real.log_le_sub_one_of_pos (Real.sqrt_pos.2 hxpos)
+  rw [Real.log_sqrt hxpos.le] at hl
+  have hm : 10 ≤ logFactor T := le_max_left _ _
+  have hm' : Real.log (5 * T) ≤ logFactor T := le_max_right _ _
+  unfold logFactor at ⊢
+  apply max_le
+  · change 10 ≤ logFactor T * Real.sqrt x
+    nlinarith [mul_nonneg (by linarith : 0 ≤ logFactor T) (sub_nonneg.mpr hs)]
+  · rw [← mul_assoc, Real.log_mul (by positivity) hxpos.ne']
+    change Real.log (5 * T) + Real.log x ≤ logFactor T * Real.sqrt x
+    nlinarith [mul_nonneg (by linarith : 0 ≤ logFactor T - 2) (sub_nonneg.mpr hs)]
+
+/-- Check an explicit threshold once to resolve the implicit logarithmic estimate. -/
+theorem logFactor_cutoff {t T c d : ℝ} (hT : 0 < T)
+    (hc : 0 ≤ c) (hd : 0 ≤ d)
+    (h : t ≤ 1 + c * logFactor t ^ 2 + d * logFactor t)
+    (hcheck : 1 + c * logFactor T ^ 2 + d * logFactor T < T) : t < T := by
+  by_contra! hlarge
+  let x := t / T
+  have hx : 1 ≤ x := (le_div_iff₀ hT).2 (by simpa using hlarge)
+  have heq : T * x = t := by dsimp [x]; field_simp
+  have hs := Real.one_le_sqrt.mpr hx
+  have hs2 := Real.sq_sqrt (by linarith : 0 ≤ x)
+  have hscale := logFactor_scale hT hx
+  rw [heq] at hscale
+  have hm : 0 ≤ logFactor T := (by norm_num : (0 : ℝ) ≤ 10).trans (le_max_left _ _)
+  have hmt : 0 ≤ logFactor t := (by norm_num : (0 : ℝ) ≤ 10).trans (le_max_left _ _)
+  have hsq := pow_le_pow_left₀ hmt hscale 2
+  rw [mul_pow, hs2] at hsq
+  have hsx : Real.sqrt x ≤ x := by nlinarith [mul_nonneg (sub_nonneg.mpr hs) (Real.sqrt_nonneg x)]
+  have hlin := hscale.trans (mul_le_mul_of_nonneg_left hsx hm)
+  have hscaled := mul_lt_mul_of_pos_right hcheck (by linarith : 0 < x)
+  nlinarith [mul_le_mul_of_nonneg_left hsq hc, mul_le_mul_of_nonneg_left hlin hd]
+
+private theorem log_lt_nat_of_decimal {z : ℝ} {n : ℕ} (hz : 0 < z)
+    (h : z < (2.7 : ℝ) ^ n) : Real.log z < (n : ℝ) := by
+  apply (Real.log_lt_iff_lt_exp hz).2
+  calc
+    z < (2.7 : ℝ) ^ n := h
+    _ ≤ Real.exp 1 ^ n := pow_le_pow_left₀ (by norm_num) (by linarith [Real.exp_one_gt_d9]) _
+    _ = Real.exp (n : ℝ) := by rw [← Real.exp_nat_mul]; simp
+
+/-- The normalized height bound when the even base satisfies log(w)/v₂(w) ≤ 2. -/
+theorem height_cutoff_even_base {t : ℝ} (h : t ≤ 1 + 66 * logFactor t ^ 2) :
+    t < 10000 := by
+  have hl := log_lt_nat_of_decimal (n := 11) (z := 50000) (by norm_num) (by norm_num)
+  have hm : logFactor 10000 ≤ 11 := by
+    apply max_le (by norm_num)
+    norm_num at hl ⊢
+    exact hl.le
+  have hm0 : 0 ≤ logFactor 10000 := (by norm_num : (0 : ℝ) ≤ 10).trans (le_max_left _ _)
+  apply logFactor_cutoff (c := 66) (d := 0) (by norm_num) (by norm_num) (by norm_num) (by simpa using h)
+  nlinarith [pow_le_pow_left₀ hm0 hm 2]
+
+/-- The normalized height bound at arbitrary log(w)/v₂(w) ≤ D, with D ≥ 1. -/
+theorem height_cutoff_all_bases {t D : ℝ} (hD : 1 ≤ D)
+    (h : t ≤ 1 + 26 * logFactor t ^ 2 + 200000 * D * logFactor t) :
+    t < 4000000 * D * (1 + Real.log D) := by
+  let L := 1 + Real.log D
+  have hDp : 0 < D := by linarith
+  have hL : 1 ≤ L := by dsimp [L]; linarith [Real.log_nonneg hD]
+  have hLp : 0 < L := by linarith
+  have hLD : L ≤ D := by dsimp [L]; linarith [Real.log_le_sub_one_of_pos hDp]
+  have hconst := log_lt_nat_of_decimal (n := 17) (z := 20000000) (by norm_num) (by norm_num)
+  let T := 4000000 * D * L
+  have hT : 0 < T := by dsimp [T]; positivity
+  have hm : logFactor T ≤ 17 * L := by
+    apply max_le (by linarith)
+    have heq : 5 * T = 20000000 * D * L := by dsimp [T]; ring
+    rw [heq, Real.log_mul (by positivity) hLp.ne', Real.log_mul (by norm_num) hDp.ne']
+    have hlog := Real.log_le_log hLp hLD
+    dsimp [L] at hL ⊢
+    norm_num at hconst
+    linarith
+  have hm0 : 0 ≤ logFactor T := (by norm_num : (0 : ℝ) ≤ 10).trans (le_max_left _ _)
+  have hs := pow_le_pow_left₀ hm0 hm 2
+  have hDL : 1 ≤ D * L := one_le_mul_of_one_le_of_one_le hD hL
+  apply logFactor_cutoff hT (by norm_num) (by positivity) h
+  dsimp [T] at ⊢
+  change 1 + 26 * logFactor T ^ 2 + 200000 * D * logFactor T < 4000000 * D * L
+  nlinarith [mul_le_mul_of_nonneg_right hLD hLp.le, mul_le_mul_of_nonneg_left hm hDp.le]
+
+/-- Positive odd root distances with this prime support force the even distance
+to have valuation exactly one. All three possible placements are included. -/
+theorem even_distance_mod_four {a b e : ℕ} (ha : a % 12 = 1) (hb : b % 12 = 1)
+    (he : ¬ 3 ∣ e) (hsum : a + b = e ∨ a + e = b ∨ b + e = a) : e % 4 = 2 := by
+  omega
+
+/-- The prescribed residues at a growing prime pass exactly k powers of it. -/
+theorem prescribed_power_divisibility {q k r s a b : ℕ} (hq : 0 < q) (hk : 0 < k)
+    (hr : Odd r) (hqr : ¬ q ∣ r)
+    (ha : (a : ZMod (q ^ (k + 1))) = -1 + (q ^ k : ℕ))
+    (hb : (b : ZMod (q ^ (k + 1))) = 1) :
+    q ^ k ∣ a ^ r + b ^ s ∧ ¬ q ^ (k + 1) ∣ a ^ r + b ^ s := by
+  let c : ZMod (q ^ (k + 1)) := (q ^ k : ℕ)
+  have hc : c ^ 2 = 0 := by
+    dsimp [c]
+    rw [← Nat.cast_pow, ZMod.natCast_eq_zero_iff, ← pow_mul]
+    exact pow_dvd_pow q (by omega)
+  have hbin (j : ℕ) : (1 - c) ^ j = 1 - j * c := by
+    induction j with
+    | zero => simp
+    | succ j ih =>
+      rw [pow_succ (1 - c) j, ih, Nat.cast_succ]
+      linear_combination (j : ZMod (q ^ (k + 1))) * hc
+  have hmod : a ^ r + b ^ s ≡ r * q ^ k [MOD q ^ (k + 1)] := by
+    apply (ZMod.natCast_eq_natCast_iff _ _ _).mp
+    rw [Nat.cast_add, Nat.cast_pow a, Nat.cast_pow b, Nat.cast_mul, ha, hb, one_pow]
+    change (-1 + c) ^ r + 1 = r * c
+    rw [show -1 + c = -(1 - c) by ring, hr.neg_pow, hbin]
+    ring
+  refine ⟨(hmod.dvd_iff (pow_dvd_pow q (by omega))).mpr (dvd_mul_left _ _), ?_⟩
+  intro h
+  have hh := (hmod.dvd_iff (dvd_refl _)).mp h
+  rw [pow_succ, Nat.mul_comm r] at hh
+  exact hqr ((Nat.mul_dvd_mul_iff_left (pow_pos hq k)).mp hh)
+
+private theorem common_unit_parameter {G : Type*} [CommGroup G] {r s : ℕ}
+    (hrs : r.Coprime s) {a b : G} (hab : a ^ r = b ^ s) :
+    ∃ z : G, z ^ s = a ∧ z ^ r = b := by
+  have bezout := Nat.gcd_eq_gcd_ab r s
+  rw [hrs.gcd_eq_one, Nat.cast_one] at bezout
+  have combine (x : G) : (x ^ r) ^ r.gcdA s * (x ^ s) ^ r.gcdB s = x := by
+    rw [← zpow_natCast x r, ← zpow_mul, ← zpow_natCast x s, ← zpow_mul,
+      ← zpow_add, ← bezout, zpow_one]
+  have commute (x : G) (i : ℤ) (n : ℕ) : (x ^ i) ^ n = (x ^ n) ^ i := by
+    rw [← zpow_natCast (x ^ i) n, ← zpow_mul, ← zpow_natCast x n, ← zpow_mul, mul_comm]
+  refine ⟨b ^ r.gcdA s * a ^ r.gcdB s, ?_, ?_⟩
+  · rw [mul_pow, commute, commute, ← hab]
+    exact combine a
+  · rw [mul_pow, commute, commute, hab]
+    exact combine b
+
+private theorem unit_sum_iff {N r s : ℕ} (hN : 1 < N) (a b : (ZMod N)ˣ) :
+    (a : ZMod N).val ^ r + (b : ZMod N).val ^ s = N ↔
+    (a : ZMod N) ^ r + (b : ZMod N) ^ s = 0 ∧
+    (a : ZMod N).val ^ r < N ∧ (b : ZMod N).val ^ s < N := by
+  let : NeZero N := ⟨by omega⟩
+  let : Fact (1 < N) := ⟨hN⟩
+  have hA := pow_pos (ZMod.val_pos.mpr a.ne_zero) r
+  have hB := pow_pos (ZMod.val_pos.mpr b.ne_zero) s
+  constructor
+  · intro he
+    have he0 := congrArg (fun n : ℕ => (n : ZMod N)) he
+    simp only [Nat.cast_add, Nat.cast_pow, ZMod.natCast_zmod_val, ZMod.natCast_self] at he0
+    exact ⟨he0, by omega, by omega⟩
+  · rintro ⟨hzero, ha, hb⟩
+    have hd : N ∣ (a : ZMod N).val ^ r + (b : ZMod N).val ^ s := by
+      apply (ZMod.natCast_eq_zero_iff _ _).mp
+      simpa only [Nat.cast_add, Nat.cast_pow, ZMod.natCast_zmod_val] using hzero
+    obtain ⟨j, hj⟩ := hd
+    have hjlt : j < 2 := Nat.lt_of_mul_lt_mul_left (by omega : N * j < N * 2)
+    rcases (show j = 0 ∨ j = 1 by omega) with rfl | rfl
+    · simp only [Nat.mul_zero] at hj
+      omega
+    · simpa using hj
+
+/-- An exact test at the full right-hand modulus. Unit values are the positive
+least residues. Distinct reduced left exponents can be ordered with r odd. -/
+theorem power_sum_iff_short_residues {N r s : ℕ} (hN : 1 < N)
+    (hr : Odd r) (hrs : r.Coprime s) :
+    (∃ a b : (ZMod N)ˣ, (a : ZMod N).val ^ r + (b : ZMod N).val ^ s = N) ↔
+    ∃ z : (ZMod N)ˣ, (-(z : ZMod N) ^ s).val ^ r < N ∧
+      ((z : ZMod N) ^ r).val ^ s < N := by
+  constructor
+  · rintro ⟨a, b, he⟩
+    obtain ⟨he0, hA, hB⟩ := (unit_sum_iff hN a b).mp he
+    have hab : (-a) ^ r = b ^ s := by
+      apply Units.ext
+      change (-(a : ZMod N)) ^ r = (b : ZMod N) ^ s
+      rw [hr.neg_pow]
+      linear_combination -he0
+    obtain ⟨z, hz, hz'⟩ := common_unit_parameter hrs hab
+    have ha : (z : ZMod N) ^ s = -a := congrArg Units.val hz
+    have hb : (z : ZMod N) ^ r = b := congrArg Units.val hz'
+    exact ⟨z, by simpa only [ha, neg_neg] using hA, by simpa only [hb] using hB⟩
+  · rintro ⟨z, hA, hB⟩
+    refine ⟨-(z ^ s), z ^ r, (unit_sum_iff hN _ _).mpr ⟨?_, hA, hB⟩⟩
+    change (-(z : ZMod N) ^ s) ^ r + ((z : ZMod N) ^ r) ^ s = 0
+    rw [hr.neg_pow, ← pow_mul, ← pow_mul, Nat.mul_comm s r, neg_add_cancel]
+
+/-- The equal-left-exponent branch, including fourth powers. -/
+theorem equal_power_sum_iff_short_residues {N e : ℕ} (hN : 1 < N) :
+    (∃ a b : (ZMod N)ˣ, (a : ZMod N).val ^ e + (b : ZMod N).val ^ e = N) ↔
+    ∃ t b : (ZMod N)ˣ, t ^ e = -1 ∧
+      ((t * b : (ZMod N)ˣ) : ZMod N).val ^ e < N ∧ (b : ZMod N).val ^ e < N := by
+  constructor
+  · rintro ⟨a, b, he⟩
+    obtain ⟨h0, hA, hB⟩ := (unit_sum_iff hN a b).mp he
+    have hneg : a ^ e = -(b ^ e) := by
+      apply Units.ext
+      change (a : ZMod N) ^ e = -(b : ZMod N) ^ e
+      linear_combination h0
+    refine ⟨a / b, b, ?_, ?_, hB⟩
+    · rw [div_pow, hneg, div_eq_mul_inv, neg_mul, mul_inv_cancel]
+    · simpa using hA
+  · rintro ⟨t, b, ht, hA, hB⟩
+    refine ⟨t * b, b, (unit_sum_iff hN _ _).mpr ⟨?_, hA, hB⟩⟩
+    have ht' : (t : ZMod N) ^ e = -1 := congrArg Units.val ht
+    change ((t : ZMod N) * (b : ZMod N)) ^ e + (b : ZMod N) ^ e = 0
+    rw [mul_pow, ht', neg_one_mul, neg_add_cancel]
+
+#print axioms height_cutoff_even_base
+#print axioms height_cutoff_all_bases
+#print axioms even_distance_mod_four
+#print axioms prescribed_power_divisibility
+#print axioms power_sum_iff_short_residues
+#print axioms equal_power_sum_iff_short_residues
+
+end Beal

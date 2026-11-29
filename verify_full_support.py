@@ -90,6 +90,46 @@ def verify_height_inputs():
     print(f"Verified {len(above)} small signatures, ten square-term witnesses and both height comparisons.")
 
 
+def verify_three_power_inputs():
+    # The even power occurs as a summand and then as the largest term.
+    for a, m, b, n, k in ((17, 3, 71, 2, 7), (7, 3, 13, 2, 9)):
+        alpha = a if a % 4 == 1 else -a
+        beta = b if b % 4 == 1 else -b
+        if abs(alpha**m - beta**n) != 2**k:
+            raise ValueError("Signed odd powers do not recover the even term")
+
+    # Three actual powers satisfying the fixed congruence, with a positive gap.
+    a, b, q = 384736270591, 488487679, 769
+    if not all(prime_support(p) == {p} for p in (a, b, q)):
+        raise ValueError("Incorrect prime in the (3,4,11) example")
+    h = (2 * q)**11
+    r = 2 * q * a * b
+    gap = h - a**3 - b**4
+    if not (len({a, b, q}) == 3 and a % 12 == b % 12 == 7
+            and gap % 3840 == 0 and 0 < 10000 * gap < h
+            and gap % q**11 != 0 and h >= 2**80 and r > LIMIT
+            and r**105 < h**71 and h**6 > 2**96 * r**7):
+        raise ValueError("The (3,4,11) example fails its exact checks")
+    # A (3,4,17) instance meets the full 2-part and the first power of q.
+    factors_a = (5, 89, 229, 7621, 10453, 12967, 9540907249)
+    factors_b = (19, 23, 29, 25247, 45161, 12322823)
+    q = 30319
+    factors = factors_a + factors_b + (2, q)
+    a, b = math.prod(factors_a), math.prod(factors_b)
+    h = (2 * q)**17
+    xy = a**3 + b**4
+    if not (len(set(factors)) == len(factors)
+            and all(prime_support(p) == {p} for p in factors)
+            and 0 < 250 * (h - xy) < h and (h - xy) % 84 == 0
+            and math.gcd(xy, h) == 2**17 * q and xy % 2**18 == 2**17):
+        raise ValueError("The growing-prime example fails its exact checks")
+
+    # The full-modulus box has a point at right exponent two.
+    if (pow(-1256, 7, 71**2), pow(1256, 3, 71**2)) != (17, 2):
+        raise ValueError("Incorrect common parameter at modulus 71²")
+    print("Verified both signed-power placements, both near equalities and the square-modulus point.")
+
+
 def verify(directory, download):
     squarefree = bytearray(b"\x01") * (LIMIT + 1)
     for d in range(2, math.isqrt(LIMIT) + 1):
@@ -146,6 +186,7 @@ if __name__ == "__main__":
     parser.add_argument("directory", nargs="?", type=Path)
     args = parser.parse_args()
     verify_height_inputs()
+    verify_three_power_inputs()
     if args.directory is None:
         with TemporaryDirectory() as temp_dir:
             verify(Path(temp_dir), download=True)
