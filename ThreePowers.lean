@@ -611,6 +611,62 @@ theorem cubic_support_cube_sum {X Y n t : ℚ} (hX : 0 < X) (hY : 0 < Y) (ht : 0
   dsimp [D]
   ring
 
+/-- On the fixed cubic model, the three torsion translates retain the
+entire square of the term omitted from their respective numerators. -/
+theorem cubic_translate_coordinates {X Y H n t : ℚ} (hx : X ≠ 0) (hy : Y ≠ 0)
+    (hh : H ≠ 0) (ht : t ≠ 0) (hsum : X + Y = H)
+    (hprod : X * Y * H = n * t ^ 3) :
+    let x := -4 * X * Y / t ^ 2
+    let y := 4 * X * Y * (X - Y) / t ^ 3
+    let xp := ((y - 4 * n) / x) ^ 2 - x
+    let xm := ((y + 4 * n) / x) ^ 2 - x
+    (y - 4 * n) / (8 * n) = -Y / H ∧
+      x ^ 3 / (64 * n ^ 2) = -X * Y / H ^ 2 ∧
+      xp ^ 3 / (64 * n ^ 2) = Y * H / X ^ 2 ∧
+      xm ^ 3 / (64 * n ^ 2) = X * H / Y ^ 2 := by
+  subst H
+  have he : n = X * Y * (X + Y) / t ^ 3 :=
+    (eq_div_iff (pow_ne_zero _ ht)).2 hprod.symm
+  dsimp
+  rw [he]
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> field_simp <;> ring
+
+/-- The two homogeneous coordinates of duplication on w²+w=z³
+satisfy a resultant bound supported at three. -/
+theorem cubic_duplication_resultant {K : Type*} [CommRing K] (a b : K) :
+    4 * b * (a^4 - 2*a*b^3) - a * (4*a^3*b + b^4) = -9*a*b^4 := by ring
+
+/-- The tangent formula on the fixed curve gives the duplication map
+used in the canonical-height estimate. -/
+theorem cubic_fixed_duplication {K : Type*} [Field K] {z w : K} (h : w^2 + w = z^3)
+    (hd : 2*w + 1 ≠ 0) :
+    (3*z^2/(2*w+1))^2 - 2*z = (z^4-2*z)/(4*z^3+1) := by
+  have he : 4*z^3+1 = (2*w+1)^2 := by linear_combination (-4) * h
+  calc
+    _ = (9*z^4 - 2*z*(2*w+1)^2)/(2*w+1)^2 := by field_simp; ring
+    _ = _ := by rw [← he]; ring
+
+/-- If a preimage retains a denominator of size D², the fixed-curve
+height bounds force an absolute upper bound on its logarithm. -/
+theorem cubic_multiple_height_bound {d h lo hi q p : ℝ}
+    (hl : d / 3 - lo / 6 ≤ q) (hu : p ≤ h / 3 + hi / 6)
+    (hm : 4 * q ≤ p) : 8 * d ≤ 2 * h + 4 * lo + hi := by linarith
+
+set_option exponentiation.threshold 2000 in
+/-- Integer comparisons discharging the small-height alternatives for a multiple. -/
+theorem cubic_multiple_constants :
+    (33 : ℕ)^6 > 30*80^4 ∧ (2:ℕ)^112 > 400^12*5^3 ∧
+    (2:ℕ)^(80*21) > 2^25*80^50*5^2 ∧ (2:ℕ)^(80*2) > 2^4*5*80^4 ∧
+    (2:ℕ)^(80*6) > 2^32*5*80^4 := by norm_num
+
+/-- The exact 2-descent class of a translate, after multiplying by a square. -/
+theorem cubic_local_square_class {K : Type*} [Field K] {x y θ : K}
+    (hx : x ≠ 0) (hy : y ≠ 0) (h : y^2 = x^3 - θ^3) :
+    (x - θ) * (x / y)^2 * (1 + θ/x + (θ/x)^2) = 1 := by
+  calc
+    _ = (x^3 - θ^3)/y^2 := by field_simp; ring
+    _ = 1 := by rw [← h]; field_simp
+
 /-- A rational p/q within the one-sided distance 1/(qD) of alpha is the
 largest rational below alpha with denominator at most D. -/
 theorem last_exponent_ratio {alpha : ℝ} {p q D m n : ℕ} (hn : n ≤ D)
@@ -730,6 +786,12 @@ theorem two_support_quadratic_equation {E F x z V : ℚ} {m : ℕ} (hz : z ≠ 0
   field_simp
   linear_combination h
 
+#print axioms cubic_translate_coordinates
+#print axioms cubic_duplication_resultant
+#print axioms cubic_fixed_duplication
+#print axioms cubic_multiple_height_bound
+#print axioms cubic_multiple_constants
+#print axioms cubic_local_square_class
 #print axioms last_exponent_ratio
 #print axioms base_character_row
 #print axioms three_base_character_kernel
