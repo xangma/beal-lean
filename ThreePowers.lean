@@ -5,7 +5,10 @@ public import Mathlib.Algebra.DualNumber
 public import Mathlib.Algebra.Field.ZMod
 public import Mathlib.Algebra.QuadraticAlgebra.Defs
 public import Mathlib.Data.Nat.Factorization.Basic
+public import Mathlib.Data.Rat.Lemmas
 public import Mathlib.Data.ZMod.Basic
+public import Mathlib.Dynamics.PeriodicPts.Lemmas
+public import Mathlib.GroupTheory.Goursat
 public import Mathlib.RingTheory.Polynomial.Dickson
 public import Mathlib.Tactic.LinearCombination
 public import Mathlib.Tactic.Linarith
@@ -1187,6 +1190,55 @@ theorem plus_dyadic_orientation {a c v : ℤ} (hac : (a + c) % 4 = 0)
     rcases (show v % 4 = 1 ∨ v % 4 = 3 by omega) with j | j <;>
     simp [Int.mul_emod, hc, h, j]
 
+/-- A cusp width dividing both the inertia order and a coprime contact order is one. -/
+theorem joint_cusp_unramified {w r n : ℕ} (hr : w ∣ r) (hn : w ∣ n)
+    (hcop : r.Coprime n) : w = 1 := by
+  have hw := Nat.dvd_gcd hr hn
+  rwa [hcop.gcd_eq_one, Nat.dvd_one] at hw
+
+/-- Surjective geometric projections with no common nontrivial quotient give the full product. -/
+theorem joint_cusp_subdirect {G H : Type*} [Group G] [Group H] (I : Subgroup (G × H))
+    (hfst : Function.Surjective (Prod.fst ∘ I.subtype))
+    (hsnd : Function.Surjective (Prod.snd ∘ I.subtype))
+    (hquot : ∀ (M : Subgroup G) (N : Subgroup H) [M.Normal] [N.Normal],
+      (G ⧸ M ≃* H ⧸ N) → M = ⊤ ∧ N = ⊤) : I = ⊤ := by
+  let _ := Subgroup.normal_goursatFst hfst
+  let _ := Subgroup.normal_goursatSnd hsnd
+  obtain ⟨e, _⟩ := Subgroup.goursat_surjective hfst hsnd
+  obtain ⟨hM, hN⟩ := hquot _ _ e
+  apply top_unique
+  simpa [hM, hN] using I.goursatFst_prod_goursatSnd_le
+
+/-- Periods on the four pairs of fixed and moving sheets of independent covers. -/
+theorem joint_cusp_periods {α β : Type*} (f : α → α) (g : β → β)
+    {x₀ x₁ : α} {y₀ y₁ : β} {r s : ℕ} (hcop : r.Coprime s)
+    (hx₀ : Function.minimalPeriod f x₀ = 1) (hx₁ : Function.minimalPeriod f x₁ = r)
+    (hy₀ : Function.minimalPeriod g y₀ = 1) (hy₁ : Function.minimalPeriod g y₁ = s) :
+    ({Function.minimalPeriod (Prod.map f g) (x₀, y₀),
+      Function.minimalPeriod (Prod.map f g) (x₁, y₀),
+      Function.minimalPeriod (Prod.map f g) (x₀, y₁),
+      Function.minimalPeriod (Prod.map f g) (x₁, y₁)} : Finset ℕ) = {1, r, s, r * s} := by
+  simp [Function.minimalPeriod_prodMap, hx₀, hx₁, hy₀, hy₁, hcop.lcm_eq_mul]
+
+/-- Four distinct pole orders exceed the three places allowed by a two-prime denominator. -/
+theorem joint_cusp_width_count {r s : ℕ} (hr : 1 < r) (hs : 1 < s) (hne : r ≠ s) :
+    ({1, r, s, r * s} : Finset ℕ).card = 4 := by
+  have hrr : r < r * s := by nlinarith only [hr, hs, Nat.mul_le_mul_left r hs]
+  have hss : s < r * s := by nlinarith only [hr, hs, Nat.mul_le_mul_right s hr]
+  simp [Finset.card_insert_of_notMem, hne, hr.ne, hs.ne, hrr.ne, hss.ne, (hr.trans hrr).ne]
+
+/-- Primitivity retains the entire middle power in the denominator of 1/(1-t). -/
+theorem joint_cusp_denominator {y B : ℤ} (hB : 0 < B) (hcop : y.natAbs.Coprime B.natAbs)
+    (h p : ℕ) : (((y : ℚ) ^ h / (B : ℚ) ^ p).den : ℤ) = B ^ p := by
+  have hpow : (y ^ h).natAbs.Coprime (B ^ p).natAbs := by
+    simpa using (hcop.pow_left h).pow_right p
+  simpa using Rat.den_div_eq_of_coprime (pow_pos hB p) hpow
+
+#print axioms joint_cusp_unramified
+#print axioms joint_cusp_subdirect
+#print axioms joint_cusp_periods
+#print axioms joint_cusp_width_count
+#print axioms joint_cusp_denominator
 #print axioms plus_rotation_discriminant
 #print axioms dickson_eval_sum
 #print axioms dickson_thue_square

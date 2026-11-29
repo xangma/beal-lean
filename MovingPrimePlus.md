@@ -1,5 +1,7 @@
 # A uniform exponent bound when the odd prime in the even base moves
 
+For a middle base of the form $2^k\ell$, the joint-cover argument now treats every $k$, all primitive outside bases, and every pair of distinct outside primes $d,e\ge7$. The estimates below supply the modular reference used in that proof. [Two-prime exponent bound](JointCuspRunge.md)
+
 Let $d,e\ge7$ be distinct primes congruent to $3$ modulo $4$. Consider nonzero pairwise coprime integers satisfying
 $$
  a^d+c^e=B^p,\qquad B>1\text{ even},\quad (B,de)=1,
