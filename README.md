@@ -6,28 +6,21 @@
 
 ## Current direction
 
-The active route compares a hypothetical primitive equality $a^q+c^h=C^p$ with candidate modular forms. Here $q,h,p>3$ are distinct primes with $q>h$. When both tests below hold, the exponents alone determine the conductor away from $p$ as the bases vary. Other forms with that conductor remain to be ruled out.
+The active route asks which modular forms could arise from a primitive equality as all three exponents vary. For one infinite family of triples of distinct primes greater than three, under two coprimality conditions on the bases, an equality would give an absolutely irreducible Frey representation over a totally real cyclotomic field $K$. No classical modular form over $\mathbb Q$ can supply that representation by base change, even after a character twist. [Theorem and exact hypotheses](FreyConductorCoverage.md#a-global-exclusion-of-forms-coming-from-the-rationals)
 
-The hypergeometric Frey representation has parameter $t=-a^q/c^h$. Each test proves absolute irreducibility modulo every prime above $p$ and excludes one boundary specialization with complex multiplication (CM). At the indicated prime, the representation has conductor exponent three and the boundary candidate has exponent at most two.
+Reordering the three powers gives three local conductor tests. All three can give exponent two on simultaneous local solutions, even when every base is a unit at every exponent prime. Reordering alone therefore cannot force conductor exponent three. Two earlier sufficient tests each exclude one boundary specialization with complex multiplication (CM). [Simultaneous local solutions](FreyConductorCoverage.md#exactly-three-tests-across-the-signed-permutations) · [Boundary tests](Results.md#conductor-tests-for-varying-exponents)
 
-| Test on the bases | Prime tested | Boundary candidate excluded |
-| --- | --- | --- |
-| $h\mid c$ and $(4a^q)^{h-1}\not\equiv1\pmod{h^2}$ | $h$ | $t=0$ |
-| $q\mid a$ and $(4c^h)^{q-1}\not\equiv1\pmod{q^2}$ | $q$ | $t=\infty$ |
-
-When both tests hold, the motive is modular up to Tate twist, and the exact prime-to-$p$ residual conductor is $\operatorname{rad}(qh\mathcal O_K)^3$ over $K=\mathbb Q(\zeta_q)^+\mathbb Q(\zeta_h)^+$. [Conductor proof and hypotheses](AdaptedFrey.md#an-exponent-dependent-field-and-an-irreducibility-test)
-
-**Next checkpoint.** Can the full conductor tables and allowed permutations force irreducibility when neither test applies, including when no exponent divides its own base? If the local tests can all fail, the next question is whether a global constraint can exclude surviving forms across the varying fields $K$. A full proof must also cover repeated exponents and triples containing 3 or 4.
+**Next checkpoint.** Can the exact equality rule out CM forms over $K$ beyond the two boundary cases? What further condition does it impose on the remaining Hilbert modular forms over $K$? A full proof must also cover other exponent progressions, repeated exponents and triples containing 3 or 4.
 
 ## Pathways to resolving the conjecture
 
 ```mermaid
 flowchart LR
     accTitle: Current, fallback and retired routes for Beal’s conjecture
-    accDescr: The active hypergeometric Frey approach excludes boundary candidates under two tests. Other inputs and forms remain open. The fallback requires an upper height bound. Earlier transfers using rational elliptic twists or fixed covers encountered distinct obstructions. Dashed arrows mark open steps.
+    accDescr: The active Frey approach excludes modular forms coming from the rationals for one infinite family of exponent triples under two conditions on the bases. Forms over the cyclotomic field and other inputs remain open. The fallback needs an upper height bound. Two earlier transfers are retired. Dashed arrows mark open steps.
     B["Full Beal conjecture<br/>All reduced triples"]
-    B -->|Active| F["Hypergeometric Frey representation<br/>Two tests on boundary candidates"]
-    F -.-> O["Open<br/>Cover other inputs<br/>Eliminate remaining forms"]
+    B -->|Active| F["Hypergeometric Frey representation<br/>Rational base change excluded<br/>for one family"]
+    F -.-> O["Open<br/>Eliminate forms over K<br/>Cover other inputs"]
     B -->|Fallback| H["Height and radical bounds"]
     H -.-> U["Open<br/>Prove a sufficient upper bound for height"]
     B -->|Retired transfer| J["Rational twists at the calibrated j<br/>Base primes persist in the conductor"]
@@ -56,4 +49,4 @@ lake build
 gp -fq verify_adapted_frey.gp
 ```
 
-Lean checks the adapted elliptic discriminant and twist-valuation identities. PARI checks 1,152 local reduction cases and 1,240 translated polynomial constants. The hypergeometric irreducibility and height arguments are written proofs. [All reproduction commands](Results.md#reproduce) · [Results catalogue](Results.md)
+Lean checks the supporting algebraic identities. PARI checks local conductors, polynomial constants, unit lifts, twists at 2 and Frobenius eigenvalues. The global argument excluding forms from $\mathbb Q$ and the height argument are written proofs. [Verification details and commands](Results.md#reproduce) · [Results catalogue](Results.md)
