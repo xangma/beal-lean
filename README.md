@@ -5,6 +5,7 @@ Beal’s conjecture says that if positive integers satisfy $A^x+B^y=C^z$ with $x
 ## Results
 
 - **Across all exponent triples**, a primitive counterexample requires $H=C^u\ge2^{80}$, $R^{105}<H^{71}$ and $R=\operatorname{rad}(ABC)>10^7$ with a prime factor at least 59. There is a height bound in terms of the two odd bases and the multiplicity of 2 in the even base. A single Frey curve also constrains the multiplicities at 2, 3 and 5, excluding some families that satisfy the equation modulo every fixed integer. [Height and support](FullConjecture.md) · [Three-power bounds](ThreePowers.md) · [Joint multiplicities and a locally soluble septic](JointMultiplicities.md)
+- **If $A,B>1$ are squarefree, $r,s$ and $C$ are odd, a primitive equality forces an ideal class of exact order $2u$ in $\mathbb Q(\sqrt{-AB})$.** This excludes every $3\mid u$ for at least half of even squarefree products $AB$ in lower density. For even $C$, each supplied odd prime $p\mid u$ also gives a class or prime-divisor exclusion depending only on $p$ and the squarefree part of $A^rB^s$. [Quadratic descent, proofs and limits](QuadraticPowerDescent.md)
 - **There are no positive coprime solutions to $A^3+B^5=C^{11}$ with $3\mid BC$ and $5\mid AC$.** The proof uses a genus-two curve, 2-descent and Chabauty over $\mathbb Q(\sqrt5)$. [Genus-two proof](CuspExclusion.md)
 - **For every prime $p\ge11$, a primitive solution with $15\mid A$ requires $30\mid A$, $p\nmid C$ and a quintic base $B$ with no prime factor $7$ or $13\bmod15$.** The permitted positive $B$ have density zero. Also $p\mid B$ requires $p\equiv-1\bmod15$. The allowed residues of $B\bmod9$ are $\pm1,\pm2$, restricted to $\pm1$ for inert $p$. [Prime-divisor proof](Level135.md#prime-divisors-of-the-quintic-base) · [Genus-eleven target at exponent 11](Level135.md#an-explicit-global-cover-at-exponent-11)
 - For every prime $p\ge13$, a positive coprime solution of $A^3+B^5=C^p$ with $3\mid BC$ and $5\mid AC$ would require **$65708269123530=2\cdot3\cdot5\cdot11\cdot19\cdot29\cdot31\cdot41\cdot59\cdot61\cdot79\mid C$** and **$A\bmod220\in\{1,89,131,219\}$**. Some prime divisor $\ell\ge2p-1$ of $C$ satisfies $\ell\equiv\pm1\bmod p$. It is distinct from the eleven listed primes except possibly when $(p,\ell)=(13,79)$ or $(29,59)$. [Parity](UniformParity.md) · [Joint order tests](EvenRightBase.md#the-forced-prime-79) · [Cubic base](EvenRightBase.md#toric-splitting-at-a-common-parameter) · [Further prime divisor](EvenRightBase.md#the-unramified-alternative)
@@ -20,10 +21,10 @@ Beal’s conjecture says that if positive integers satisfy $A^x+B^y=C^z$ with $x
 ```mermaid
 flowchart TD
     accTitle: Paths to resolving Beal’s conjecture
-    accDescr: Across signatures there are restrictions on the even base and prime multiplicities. A sufficient height bound remains open. In the 3,5 family two divisibility cases have stronger conclusions.
+    accDescr: Across signatures, height, quadratic ideal classes and prime multiplicities restrict the bases. The two generator coordinates remain unresolved. In the 3,5 family two divisibility cases have stronger conclusions.
     B["Beal’s conjecture"] -->|Disprove| X["Find a primitive equality<br/>None in the bounded search"]
     B -->|Prove| R["Cover every exponent triple<br/>from 4 and the odd primes"]
-    R --> O["Varying exponents<br/>Height and joint multiplicity restrictions"]
+    R --> O["Varying exponents<br/>Height, ideal classes and prime multiplicities"]
     R --> N["(3,5,p), 15 ∣ A, p ≥ 11<br/>30 ∣ A, p ∤ C, density-zero B"]
     R --> F["A³ + B⁵ = Cᵖ<br/>3 ∣ BC and 5 ∣ AC"]
     F --> K["p = 11 excluded<br/>Descent and Chabauty"]
@@ -33,7 +34,7 @@ flowchart TD
     U --> M["Remaining primes<br/>Density 5/8 forced into p ∣ C"]
 ```
 
-The unrestricted height bound remains open. For bases $2a^7,3b^7,5c^7$, a global comparison excludes every exponent triple congruent to $(3,6,2)\bmod7$. For each $L$, a computable progression of right exponents also excludes $A^4+B^s=C^p$ whenever $A>1$ is odd squarefree, $B$ is odd and $\operatorname{rad}(AB)\le L$, for every $s\ge3$. A general squarefree triple can force a prime outside that progression. The full-modulus lifting criterion also remains open in that range. [Global exclusions and the remaining primes](JointMultiplicities.md#what-remains-for-full-beal) · [Exact lifting test](ThreePowers.md#which-residues-lift-to-the-full-modulus)
+The unrestricted height bound remains open. The Frey comparison excludes some exponent progressions, but a squarefree triple can supply primes outside them. Quadratic descent uses the actual right exponent with unbounded prime factors. In the odd-$C$ case above, the resulting class determines a generator whose two coordinates must both be powers of the prescribed bases. Infinitely many prime right bases can pass the class test and match the required powers to arbitrary precision at all left-base primes. [Global Frey exclusions](JointMultiplicities.md#what-remains-for-full-beal) · [Generator and ray-class tests](QuadraticPowerDescent.md#arbitrary-precision-at-the-primes-of-the-left-bases) · [Exact lifting test](ThreePowers.md#which-residues-lift-to-the-full-modulus)
 
 At $p=31$ a primitive solution would give a fourth independent divisor class. The rank-three descent requires strict dimension one and odd localization rank eight. An independent test leaves just 15 possible full $31$-division fields for the normalized plus Frey Jacobian. The cubic base modulo 683 selects one or seven of these fields. Every field passes the comparisons at 31 and 683 for some base. [Rank criterion](CuspLog31.md) · [Ordinary class and dyadic relation test](Dyadic31.md#ordinary-classes-and-nine-dyadic-relations) · [Division-field and base tests](VaryingPrime.md#a-condition-on-the-actual-cubic-base-at-31-and-683)
 

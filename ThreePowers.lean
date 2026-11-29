@@ -8,7 +8,8 @@ public import Mathlib.Tactic.NormNum.Prime
 public import Mathlib.Tactic.Positivity
 public import Mathlib.Tactic.Ring
 
-/-! Arithmetic certificates for ThreePowers.md and JointMultiplicities.md. -/
+/-! Arithmetic certificates for ThreePowers.md, JointMultiplicities.md
+and QuadraticPowerDescent.md. -/
 
 public section
 
@@ -273,12 +274,100 @@ theorem odd_cofactor_trace_example :
     Nat.Prime 1663 ∧ Nat.Prime 223 ∧ Nat.Prime 3453181 := by
   norm_num
 
+/-- The real and imaginary components of a power cannot both have
+small Lehmer factors when its norm is large. -/
+theorem paired_factor_bound {H C P Q U V L : ℤ}
+    (hP : 0 ≤ P) (hQ : 0 ≤ Q) (hs : P + Q = 4 * C)
+    (hn : 4 * H = P * V ^ 2 + Q * U ^ 2)
+    (hu : U ^ 2 ≤ L ^ 2) (hv : V ^ 2 ≤ L ^ 2) : H ≤ C * L ^ 2 := by
+  have h := add_le_add (mul_le_mul_of_nonneg_left hv hP) (mul_le_mul_of_nonneg_left hu hQ)
+  rw [← hn, ← add_mul, hs] at h
+  linarith
+
+theorem paired_factor_size {n : ℕ} (hn : 4 ≤ n) : (n + 1) ^ 2 < 3 ^ n := by
+  induction n, hn using Nat.le_induction with
+  | base => decide
+  | succ n hn ih =>
+    calc
+      (n + 1 + 1) ^ 2 ≤ 3 * (n + 1) ^ 2 := by nlinarith
+      _ < 3 * 3 ^ n := Nat.mul_lt_mul_of_pos_left ih (by decide)
+      _ = 3 ^ (n + 1) := by rw [pow_succ, Nat.mul_comm]
+
+/-- Recover the full order from its involution and its tests at the
+odd primes dividing the supplied exponent, including repeated prime factors. -/
+theorem exact_order_from_prime_divisors {G : Type*} [Monoid G] {j : G} {u : ℕ}
+    (hne : j ^ u ≠ 1) (hsq : (j ^ u) ^ 2 = 1)
+    (hodd : ∀ p : ℕ, p.Prime → p ≠ 2 → p ∣ u → (j ^ (u / p)) ^ 2 ≠ 1) :
+    orderOf j = 2 * u := by
+  have hj : j ^ (2 * u) = 1 := by rwa [Nat.mul_comm, pow_mul]
+  obtain ⟨m, hm⟩ := orderOf_dvd_of_pow_eq_one hj
+  by_cases hm1 : m = 1
+  · simpa [hm1] using hm.symm
+  obtain ⟨p, hp, ⟨t, ht⟩⟩ := Nat.exists_prime_and_dvd hm1
+  have hprod : 2 * u = p * (orderOf j * t) := by rw [hm, ht]; ring
+  exfalso
+  by_cases hp2 : p = 2
+  · subst p
+    have hu : u = orderOf j * t := by omega
+    exact hne (by rw [hu, pow_mul, pow_orderOf_eq_one, one_pow])
+  · have hpu : p ∣ u := (hp.dvd_mul.mp ⟨_, hprod⟩).resolve_left
+      (fun h => ((Nat.dvd_prime Nat.prime_two).mp h).elim hp.ne_one hp2)
+    have hquot : 2 * (u / p) = orderOf j * t := by
+      apply Nat.eq_of_mul_eq_mul_left hp.pos
+      calc
+        p * (2 * (u / p)) = 2 * ((u / p) * p) := by ring
+        _ = p * (orderOf j * t) := by rwa [Nat.div_mul_cancel hpu]
+    exact hodd p hp hp2 hpu (by rw [← pow_mul, Nat.mul_comm _ 2, hquot, pow_mul,
+      pow_orderOf_eq_one, one_pow])
+
+/-- Count the reduced positive binary quadratic forms at negative fundamental
+discriminant −D, using |b| ≤ a ≤ c and the usual boundary sign convention. -/
+def reducedFormCount (D : ℕ) : ℕ :=
+  ((List.range (D / 3).sqrt).map fun i =>
+    let a := i + 1
+    ((List.range (a + 1)).map fun b =>
+      let n := b ^ 2 + D
+      let c := n / (4 * a)
+      if n % (4 * a) ≠ 0 ∨ c < a then 0
+      else if b = 0 ∨ b = a ∨ c = a then 1 else 2).sum).sum
+
+theorem quadratic_form_counts :
+    reducedFormCount 104 = 6 ∧ reducedFormCount 167 = 11 ∧ reducedFormCount 424 = 6 ∧
+    reducedFormCount 591 = 22 ∧ reducedFormCount 1663 = 17 := by decide +kernel
+
+/-- The underlying rational sum is an eleventh power modulo 683. Both
+dyadic corrections to its quadratic ratio fail the eleventh-power test. -/
+theorem quadratic_control_at_683 :
+    let w : ZMod 683 := 200
+    let a : ZMod 683 := 1663 ^ 2
+    let b : ZMod 683 := 223 ^ 2 * w
+    w ^ 2 = -1663 ∧ a - b ≠ 0 ∧ a + b = 628 * (a - b) ∧
+    209 - 17 * w ≠ 0 ∧ 209 + 17 * w = 568 * (209 - 17 * w) ∧
+    (34 : ZMod 683) ^ 11 = 1663 ^ 3 + 223 ^ 4 ∧
+    (628 : ZMod 683) ^ 17 = 43 * 568 ^ 2 ∧ (628 : ZMod 683) ^ 17 * 568 ^ 2 = 96 ∧
+    (43 : ZMod 683) ^ 62 = 341 ∧ (96 : ZMod 683) ^ 62 = 4 := by decide +kernel
+
+theorem quadratic_norm_witnesses :
+    Nat.Prime 167 ∧ Nat.Prime 197 ∧ Nat.Prime 263 ∧ Nat.Prime 311 ∧ Nat.Prime 683 ∧
+    209 ^ 2 + 1663 * 17 ^ 2 = 4 * 2 ^ 17 ∧
+    311 = 12 ^ 2 + 167 ∧ (126 : ZMod 263) ^ 2 = -167 ∧
+    (4 : ZMod 23) ^ 2 = -7 ∧ (1 + 4 : ZMod 23) = 6 * (1 - 4) ∧
+    (6 : ZMod 23) ^ 2 = 13 := by
+  refine ⟨by norm_num, by norm_num, by norm_num, by norm_num, by norm_num, ?_⟩
+  decide +kernel
+
 #print axioms tame_inertia_determinant
 #print axioms common_tame_multiplier
 #print axioms septic_incompatible_multipliers
 #print axioms septic_local_coverage
 #print axioms septic_local_units
 #print axioms odd_cofactor_trace_example
+#print axioms paired_factor_bound
+#print axioms paired_factor_size
+#print axioms exact_order_from_prime_divisors
+#print axioms quadratic_form_counts
+#print axioms quadratic_control_at_683
+#print axioms quadratic_norm_witnesses
 #print axioms height_cutoff_even_base
 #print axioms height_cutoff_all_bases
 #print axioms even_distance_mod_four
