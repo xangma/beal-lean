@@ -9,7 +9,7 @@ import json
 import lzma
 import subprocess
 from collections import Counter, deque
-from itertools import permutations
+from itertools import permutations, product
 from pathlib import Path
 
 from recover_cover19 import recover
@@ -81,6 +81,36 @@ def local_kernel():
     check(results == {(1, 2): 336, (2, 1): 336}, "One undetected local dimension at 3")
 
 
+def dyadic_inertia():
+    """Compare cyclically invisible cocycles with coboundaries on both dyadic inertia images."""
+    basis = [1, 2, 4, 8, 16]
+    generators = [linear([v ^ int(v == k) for v in basis]) for k in (2, 4, 8)]
+    for actions, expected in ((generators, 8), (list(map(transpose, generators)), 2)):
+        boundaries = {tuple(g[v] ^ v for g in actions) for v in range(32)}
+        images = [{g[v] ^ v for v in range(32)} for g in actions]
+        invisible = set()
+        for values in product(*images):
+            valid = True
+            for mask in range(8):
+                action = list(range(32))
+                value = 0
+                for j, g in enumerate(actions):
+                    if mask & (1 << j):
+                        value ^= action[values[j]]
+                        action = [action[g[v]] for v in range(32)]
+                if value not in {w ^ v for v, w in enumerate(action)}:
+                    valid = False
+                    break
+            if valid:
+                invisible.add(values)
+        check(invisible == boundaries and len(invisible) == expected,
+              "Field characters detect every ramified dyadic class")
+    # Composition of point evaluation with its trace transpose is the zero pairing.
+    columns = [sum(1 << x for x in range(1, 32) if x & v) for v in basis]
+    check(all((a & b).bit_count() % 2 == 0 for a in columns for b in columns)
+          and all(a.bit_count() == 16 for a in columns), "Point evaluation pairing")
+
+
 def entries(bits):
     while bits:
         low = bits & -bits
@@ -122,6 +152,7 @@ def adjoint_algebra():
 
 
 def verify(data, gp):
+    dyadic_inertia()
     local_kernel()
     adjoint_algebra()
     with lzma.open(HERE / "DescentField31.json.xz", "rt") as handle:
