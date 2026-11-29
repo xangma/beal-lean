@@ -46,4 +46,25 @@ verify683() =
   if(smooth || us!=[17],error("Forced cusp or separating exponent at 683"));
   print("Every joint parameter is cuspidal modulo 683. Exactly the field for u=17 splits there.");
 }
-iferr(verifykummer31(); verify683(), err, print(err); quit(1));
+
+verifyperiods() =
+{
+  my(node=Mod(y,y^2+y-1), h=node^2-2*node+5, phi=node+1);
+  my(slope=10*node^3-24*node+10, k=slope/(4*(2*node+1)^2*h^3));
+  if(slope!=-4*node || k/conj(k)!=-phi^4 || norm(k)!=-1/(3^6*5^5),
+    error("Leading terms of the two diagonal periods"));
+  my(p=31, ell=683, g=Mod(5,ell), us=select(u->kronecker(u,p)==-1,[1..30]));
+  if(znorder(g)!=682 || g^(20*22)!=Mod(3,ell)^22 || lift(g^110)!=571 ||
+      vector(3,j,select(u->kronecker(20*u+1,p)==[0,1,-1][j],us))!=
+      [[17],[6,11,21,22,24,26,27],[3,12,13,15,23,29,30]],
+    error("Squareclasses at 683"));
+  if(lift(Mod(4*397*18,p))!=2 || (6*17+5*9)%p!=23 ||
+      kronecker(17*17+9,p)!=1 || kronecker(-4,p)!=-1,
+    error("Incompatible squareclasses at 31"));
+  my(signs(t,d)=vecsort([kronecker(t+d,p),kronecker(t-d,p)]));
+  for(i=1,#us,
+    my(pair=signs(17*us[i]+9,36));
+    if(!#select(z->signs(6*z+23,2)==pair,[0..30]), error("No local witness for u=",us[i])));
+  print("A^22=571 modulo 683 and A^30=32 modulo 961 are jointly excluded.");
+}
+iferr(verifykummer31(); verify683(); verifyperiods(), err, print(err); quit(1));

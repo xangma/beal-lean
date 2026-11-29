@@ -83,6 +83,36 @@ The prime **683 divides $C$ and separates one of the fifteen fields on this forc
 
 Here $\phi^{684}=-1$, so $\phi$ is locally a $31$st power. Among the fifteen fields, precisely $u=17$ gives full rational normalized torsion over $K_{683}$, because it is the unique $u\bmod31$ with $5\cdot3^u$ a $31$st power modulo 683. For each other candidate the local splitting field is the unramified extension of degree 31. Thus a test of full torsion on the actual toric fibre, retaining its smoothing unit $-C^{31}/A^3$ in $t-1$, distinguishes these two alternatives. [Exact comparison at 683](kummer_parameters31.gp)
 
+### A condition on the actual cubic base at 31 and 683
+
+**No solution in the restricted exponent-31 branch satisfies both $A^{22}=571\bmod683$ and $A^{30}=32\bmod961$.** More generally, the residue of $A$ at the forced divisor 683 selects either one or seven of the fifteen division fields. The calculation uses the unit in the smoothing of the two nodes.
+
+Scale $x$ by $-B^2/A$ and put $\epsilon=1/t-1$. The sextic becomes
+$$X^6+10(1+\epsilon)X^3-12(1+\epsilon)^2X+5(1+\epsilon)^2.$$
+At $\epsilon=0$ this is $g^2h$ with $g=X^2+X-1$ and $h=X^2-2X+5$. At either node $v$ the derivative with respect to $\epsilon$ equals $D(v)=-4v$. The diagonal multiplicative period at this node has leading term
+$$q_{vv}=\epsilon k_v(1+O(\epsilon)),\qquad
+k_v=\frac{D(v)}{4g'(v)^2 h(v)^3}=-\frac{v}{5h(v)^3}.$$
+To check the normalization, use the branch coordinates $Z_\pm=V\pm g(X)\sqrt{h(X)}$. Their product has first smoothing coefficient $D(v)$. At the two preimages $a,b$ in the coordinate $w$ above, the tangent scales of $Z_+,Z_-$ have product $-4g'(v)^2h(v)^2$, since $(1+a^{-2})(1+b^{-2})=h(v)$. In Schottky coordinates the gluing map satisfies $(w'-a)/(w'-b)=\beta(w-a)/(w-b)$. Thus the first coefficient of $(w'-a)(w-b)$ is $-\beta(a-b)^2=-\beta h(v)$. Combining gives the stated leading multiplier. The diagonal period divided by that multiplier has constant term one in the double-coset product. These expansions are integral over the split local integers at both primes. Indeed the generalized Tate deformation with the four branches labeled parametrizes this marked nodal family, with only differences of distinct endpoints inverted. The multipliers vanish at $\epsilon=0$ and the endpoints specialize to those of the displayed normalization. All endpoint differences and tangent scales here are units. [Generalized Tate deformation, §2.3](https://arxiv.org/abs/1909.10149) · [Multiplicative period formula, §§1–2](https://www.numdam.org/item/CM_1993__85_1_1_0.pdf)
+
+The product $k_vk_{v'}$ is $-1/(3^6 5^5)$ and their ratio is $-\phi^4$ up to inversion. The off-diagonal period has the latter cross ratio as constant term. In the local group modulo $31$st powers write $P$ for the symmetric matrix of period classes. Signs are $31$st powers. Since $\epsilon=C^{31}/(A^3 t)$ and $t$ is sufficiently close to one, $[\epsilon]=-3[A]$. At 31 the depth is at least 31, so relative errors $1+O(\epsilon)$ are $31$st powers even there. Consequently
+$$
+\operatorname{tr}P=-[(3A)^6 5^5],\qquad
+P_{11}-P_{22}=\pm4[\phi],\qquad P_{12}=\pm4[\phi].
+$$
+At 683 we may compute after the quadratic unramified extension splitting the branches. Restriction detects the original Kummer classes since the degree is prime to 31.
+
+Let $\chi$ be the quadratic character modulo 31, extended by $\chi(0)=0$. Write $x=\log_5(A\bmod683)\bmod31$ and $z=Q(A)\bmod31$. A necessary condition on the normalized radical with coefficients $(a,u)$ is
+$$
+\chi(20u+1)=\chi(6x+1),\qquad
+\{\chi(17u+9+36a),\chi(17u+9-36a)\}
+=\{\chi(6z+23+2),\chi(6z+23-2)\}
+$$
+as unordered pairs in the second comparison. For the first, $[\phi]=0$ at 683, so the period matrix is scalar with entry $-\tfrac12[(3A)^6 5^5]$. The Kummer value on a global quotient generator is the period form evaluated on its image in the toric eigenline, by taking $31$st roots of the lattice period and using the polarized torus pairing. At 5 its valuation coefficient was $-5$ times the dot norm of the corresponding vector. These dot norms differ by a square because the two loop pairings have equal diagonal lengths at each place and the integral RM matrices are orthogonally conjugate. When the period is nonzero the toric line is the unique local stable line at 683. When it is zero both local factors split. Dividing by the coefficient at 5 gives the first comparison, since 5 is a square modulo 31, $\log_5(3)=20\bmod31$ and the normalized radical has twice its local class equal to $[5\cdot3^u]$.
+
+At the two embeddings above 31 use $Q(3)=17$, $Q(5)=9$ and $Q(\phi)=\pm18$. The eigenvalues of the period matrix in these unit coordinates are $(-6z-23\pm2)/2$. Indeed its trace is $-6z-23$ and its eigenvalue difference is $\pm4\sqrt5 Q(\phi)=\pm2\bmod31$. Self-adjointness of RM makes the period form diagonal on its two eigenlines, and rational conjugation exchanges their labels. The cyclotomic and trivial local characters at 31 are distinct, so the global cyclotomic line is toric even when the extension splits. Comparing with the same $-5$ normalization gives the second unordered pair. [Polarized inertia normalization](#a-polarized-power-residue-test-on-both-bases) · [Exact identities and residues](kummer_parameters31.gp)
+
+In particular $x=5$ gives $u=17$ and is equivalent to $A^{22}=571\bmod683$. The two nonzero signs at 683 allow seven values of $u$ each. If $z=1$, the right-hand pair at 31 is $\{0,-1\}$. For $u=17$, a zero on the left makes the other argument $2(17u+9)$ a nonzero square. This proves the exclusion. For example $A=30\bmod961$ and $A=393\bmod683$ meet the excluded conditions and still allow local solutions of the power equation at both primes. Take $C=31\cdot683$ and lift the fifth roots of $C^{31}-A^3$. Conversely each of the fifteen $u$ passes both displayed comparisons for some $A$. In the second comparison one may fix $a=1$ and enumerate $z$. The first comparison always permits some $x$. Choose $A=-1+31z\bmod961$ and $A=5^x\bmod683$ and apply the same local lifting. Thus the two forced primes give a restriction on actual bases while a global argument must still exclude the surviving possibilities. [Lean residue certificate](SplitPrimeSieve.lean) · [Both comparisons](kummer_parameters31.gp)
+
 ### A prime that passes both local line comparisons at 31
 
 Let $\ell=15{,}018{,}571=1+62+62^2+62^3+62^4$. It is prime and $1\bmod465$. The only $u\ne0\bmod31$ for which $5\cdot3^u$ is a $31$st power modulo $\ell$ is $19=9^2\bmod31$. But $6/5$ is a nonsquare. Thus $\ell\nmid AB$. The following calculation shows what the global polarization adds at a divisor of $B$. [Lean primality, norm and residue checks](SplitPrimeSieve.lean)

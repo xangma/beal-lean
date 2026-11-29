@@ -344,6 +344,20 @@ theorem polarizedKummerExponentAt31 :
       ((List.range 31).all fun x => 5*x^2 % 31 != 6) := by
   decide +kernel
 
+/-- For the field selected by A^22 = 571 mod 683 the two local unit
+coordinates at 31 cannot have quadratic characters 0 and −1 when Q(A)=1. -/
+theorem coupledCubicBaseAt31 :
+    5^110 % 683 = 571 ∧ 3^22 % 683 = 5^(20*22) % 683 ∧
+    (List.range 31).filter (fun u => (20*u+1)%31 == 0) = [17] ∧
+    3^30 % 961 = 1+31*17 ∧ 5^30 % 961 = 1+31*9 ∧
+    (List.range 31).all (fun a =>
+      let b := 17*17+9
+      let v := (b+36*a)^15%31
+      let w := (b+36*(31-a))^15%31
+      !((v == 0 && w == 30) || (w == 0 && v == 30))) ∧
+    (6+23+2)%31 = 0 ∧ (6+23+31-2)^15%31 = 30 := by
+  decide +kernel
+
 end Beal.SplitPrimeSieve
 
 #print axioms Beal.SplitPrimeSieve.splitPrimePointCounts
@@ -361,3 +375,4 @@ end Beal.SplitPrimeSieve
 #print axioms Beal.SplitPrimeSieve.jointTraceExclusionAt23
 #print axioms Beal.SplitPrimeSieve.commonKummerExponentAt419
 #print axioms Beal.SplitPrimeSieve.polarizedKummerExponentAt31
+#print axioms Beal.SplitPrimeSieve.coupledCubicBaseAt31
