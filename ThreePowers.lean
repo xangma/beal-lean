@@ -847,6 +847,35 @@ theorem conductor_dyadic_split_model (x y w : ℤ) :
     (8 * y + 4 * x) ^ 2 - (1 + 4 * x) * (4 * x) * (4 * x + w) =
       64 * (y ^ 2 + x * y - x ^ 3) - 16 * w * x ^ 2 - 4 * w * x := by ring
 
+/-- The projective trace of a semisimple element determines the ratio up to inversion. -/
+theorem frey_ratio_trace {F : Type*} [Field F] {x y : F} (hx : x ≠ 0) (hy : y ≠ 0)
+    (h : x + x⁻¹ = y + y⁻¹) : x = y ∨ x * y = 1 := by
+  have hz : (x - y) * (x * y - 1) = 0 := by
+    field_simp [hx, hy] at h
+    linear_combination h
+  exact (mul_eq_zero.mp hz).imp sub_eq_zero.mp sub_eq_zero.mp
+
+/-- Digits zero and one at an unramified prime cannot give a quadratic inertia ratio. -/
+theorem frey_tame_digit_gap {p s x y : ℤ} (hp : 3 < p) (hs : 0 < s)
+    (hx : 0 ≤ x ∧ x ≤ s) (hy : 0 ≤ y ∧ y ≤ s) :
+    2 * |x - y| < (p - 1) * s := by
+  have hbound : 3 * s ≤ (p - 1) * s :=
+    mul_le_mul_of_nonneg_right (by omega) hs.le
+  rcases le_total x y with h | h
+  · rw [abs_of_nonpos (sub_nonpos.mpr h)]
+    omega
+  · rw [abs_of_nonneg (sub_nonneg.mpr h)]
+    omega
+
+/-- The square of a weight-two cuspidal trace misses both multiplicative trace values. -/
+theorem frey_hecke_gap {Q a : ℝ} (hQ : 1 < Q) (hweil : a ^ 2 ≤ 4 * Q) :
+    (Q - 1) ^ 2 ≤ (Q + 1) ^ 2 - a ^ 2 ∧ 0 < (Q + 1) ^ 2 - a ^ 2 := by
+  have hgap : (Q - 1) ^ 2 ≤ (Q + 1) ^ 2 - a ^ 2 := by nlinarith
+  exact ⟨hgap, lt_of_lt_of_le (sq_pos_of_pos (sub_pos.mpr hQ)) hgap⟩
+
+#print axioms frey_ratio_trace
+#print axioms frey_tame_digit_gap
+#print axioms frey_hecke_gap
 #print axioms conductor_dyadic_split_model
 #print axioms conductor_signed_shift
 #print axioms conductor_dickson_reflection

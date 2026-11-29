@@ -6,21 +6,21 @@
 
 ## Current direction
 
-The active route asks which modular forms could arise from a primitive equality as all three exponents vary. For one infinite family of triples of distinct primes greater than three, under two coprimality conditions on the bases, an equality would give an absolutely irreducible Frey representation over a totally real cyclotomic field $K$. No classical modular form over $\mathbb Q$ can supply that representation by base change, even after a character twist. [Theorem and exact hypotheses](FreyConductorCoverage.md#a-global-exclusion-of-forms-coming-from-the-rationals)
+For any two distinct primes $d,e>3$, the exponent on an even base has a computable upper bound in the following family. Write a primitive equality as $a^d+b^p+c^e=0$ with nonzero signed bases and $p$ a third prime. If $b$ is even, $d\mid a$ and $e\mid c$, there are **no solutions for $p>P(d,e)$**. There is no size restriction on the bases. [Theorem and bound](HilbertSources.md)
 
-Reordering the three powers gives three local conductor tests. All three can give exponent two on simultaneous local solutions, even when every base is a unit at every exponent prime. Reordering alone therefore cannot force conductor exponent three. Two earlier sufficient tests each exclude one boundary specialization with complex multiplication (CM). [Simultaneous local solutions](FreyConductorCoverage.md#exactly-three-tests-across-the-signed-permutations) · [Boundary tests](Results.md#conductor-tests-for-varying-exponents)
+The even power forces a congruence at 2 for every candidate Hilbert modular form. The trace bound for these forms makes the two sides unequal in characteristic zero, leaving only finitely many possible primes $p$ for each pair $d,e$. The proof also handles reducible representations. [Trace argument](HilbertSources.md#a-trace-forced-by-a-divisor-of-the-middle-base) · [Reducible case](HilbertSources.md#a-computable-bound-for-the-reducible-case)
 
-**Next checkpoint.** Can the exact equality rule out CM forms over $K$ beyond the two boundary cases? What further condition does it impose on the remaining Hilbert modular forms over $K$? A full proof must also cover other exponent progressions, repeated exponents and triples containing 3 or 4.
+**Next checkpoint.** A primitive equality with three odd exponents has exactly one even base, which can be labelled $b$. Can the argument still bound $p$ when neither $d\mid a$ nor $e\mid c$ holds? Even within the proved family, $p\le P(d,e)$ remains open and the bound depends on the pair. A full proof must also cover repeated exponents and triples containing 3 or 4.
 
 ## Pathways to resolving the conjecture
 
 ```mermaid
 flowchart LR
     accTitle: Current, fallback and retired routes for Beal’s conjecture
-    accDescr: The active Frey approach excludes modular forms coming from the rationals for one infinite family of exponent triples under two conditions on the bases. Forms over the cyclotomic field and other inputs remain open. The fallback needs an upper height bound. Two earlier transfers are retired. Dashed arrows mark open steps.
+    accDescr: A trace at 2 bounds the exponent on the even base for each pair of outside primes under two divisibility conditions. Removing the divisibility conditions and covering the exponents below each bound remain open. The fallback needs an upper height bound. Two earlier transfers are retired. Dashed arrows mark open steps.
     B["Full Beal conjecture<br/>All reduced triples"]
-    B -->|Active| F["Hypergeometric Frey representation<br/>Rational base change excluded<br/>for one family"]
-    F -.-> O["Open<br/>Eliminate forms over K<br/>Cover other inputs"]
+    B -->|Active| F["Frey representation and trace at 2<br/>Exponent on the even base bounded<br/>under two divisibility conditions"]
+    F -.-> O["Open<br/>Remove divisibility conditions<br/>Cover exponents below each bound"]
     B -->|Fallback| H["Height and radical bounds"]
     H -.-> U["Open<br/>Prove a sufficient upper bound for height"]
     B -->|Retired transfer| J["Rational twists at the calibrated j<br/>Base primes persist in the conductor"]
@@ -49,4 +49,4 @@ lake build
 gp -fq verify_adapted_frey.gp
 ```
 
-Lean checks the supporting algebraic identities. PARI checks local conductors, polynomial constants, unit lifts, twists at 2 and Frobenius eigenvalues. The global argument excluding forms from $\mathbb Q$ and the height argument are written proofs. [Verification details and commands](Results.md#reproduce) · [Results catalogue](Results.md)
+Lean checks the supporting algebraic identities. PARI checks local conductors, polynomial constants, unit lifts, twists at 2 and finite-field calculations. The exponent bound and its applications of modularity and level lowering are written proofs. [Verification details and commands](Results.md#reproduce) · [Results catalogue](Results.md)
