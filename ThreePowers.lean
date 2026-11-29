@@ -4,11 +4,11 @@ public import Mathlib.Analysis.Complex.ExponentialBounds
 public import Mathlib.Data.ZMod.Basic
 public import Mathlib.Tactic.LinearCombination
 public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.NormNum.Prime
 public import Mathlib.Tactic.Positivity
 public import Mathlib.Tactic.Ring
 
-/-! The height cutoffs, root-distance congruence, exact divisibility and
-full-modulus criteria proved in ThreePowers.md. -/
+/-! Arithmetic certificates for ThreePowers.md and JointMultiplicities.md. -/
 
 public section
 
@@ -222,6 +222,63 @@ theorem equal_power_sum_iff_short_residues {N e : ℕ} (hN : 1 < N) :
     change ((t : ZMod N) * (b : ZMod N)) ^ e + (b : ZMod N) ^ e = 0
     rw [mul_pow, ht', neg_one_mul, neg_add_cancel]
 
+/-- An intertwiner of two nontrivial Tate inertia matrices fixes their common
+invariant line. Its determinant times the source valuation is the target
+valuation times a square. The hypotheses are the two top entries of MU = U'M. -/
+theorem tame_inertia_determinant {K : Type*} [Field K] {a b c d n n' : K}
+    (hn' : n' ≠ 0) (h₁ : a = a + n' * c) (h₂ : a * n + b = b + n' * d) :
+    c = 0 ∧ (a * d - b * c) * n = n' * d ^ 2 := by
+  have hz : n' * c = 0 := by linear_combination -h₁
+  have hc := (mul_eq_zero.mp hz).resolve_left hn'
+  refine ⟨hc, ?_⟩
+  rw [hc, mul_zero, sub_zero]
+  linear_combination d * h₂
+
+/-- Two local inertia identities with one global multiplier force a square
+product of the four discriminant valuations. -/
+theorem common_tame_multiplier {K : Type*} [Field K] {δ n₁ n₂ m₁ m₂ d₁ d₂ : K}
+    (hδ : δ ≠ 0) (h₁ : δ * n₁ = m₁ * d₁ ^ 2) (h₂ : δ * n₂ = m₂ * d₂ ^ 2) :
+    ∃ w : K, n₁ * n₂ * (m₁ * m₂) = w ^ 2 := by
+  refine ⟨m₁ * m₂ * d₁ * d₂ / δ, ?_⟩
+  rw [div_pow, eq_div_iff (pow_ne_zero 2 hδ)]
+  calc
+    _ = (δ * n₁) * (δ * n₂) * (m₁ * m₂) := by ring
+    _ = _ := by rw [h₁, h₂]; ring
+
+/-- The three forbidden square classes from the two possible levels of the septic. -/
+theorem septic_incompatible_multipliers : ∀ d : ZMod 7,
+    d ^ 2 ≠ (3 - 4) * (3 * 6) ∧ d ^ 2 ≠ 6 * 2 ∧ d ^ 2 ≠ 2 * 6 * 2 := by
+  decide +kernel
+
+/-- One CRT modulus handles 7³ and every prime below 1000 that is 1 mod 7. -/
+def septicLocalModulus : ℕ :=
+  152448453932030585989529206591242084474609753512907793724306326349281165499
+
+set_option maxRecDepth 4096 in
+theorem septic_local_coverage : 343 ∣ septicLocalModulus ∧
+    ∀ j : Fin 143, Nat.Prime (7 * j.val + 1) → 7 * j.val + 1 ∣ septicLocalModulus := by
+  decide +kernel
+
+/-- A unit solution to the diagonal septic simultaneously at these moduli. -/
+theorem septic_local_units : ∃ x y : ℕ, (x * y).Coprime septicLocalModulus ∧
+    8 * x ^ 7 + 729 * y ^ 7 ≡ 25 [MOD septicLocalModulus] := by
+  refine ⟨128601147166198569079370197481585945362007066698265781128475129173377484414,
+    137585580705802676472836415196373479863861440143681870024319781825499749811, ?_⟩
+  decide +kernel
+
+/-- A cube and a fourth power realize the dyadic trace condition, with the
+last odd prime appearing only once. -/
+theorem odd_cofactor_trace_example :
+    1663 ^ 3 + 223 ^ 4 = 2 ^ 11 * 3453181 ∧
+    Nat.Prime 1663 ∧ Nat.Prime 223 ∧ Nat.Prime 3453181 := by
+  norm_num
+
+#print axioms tame_inertia_determinant
+#print axioms common_tame_multiplier
+#print axioms septic_incompatible_multipliers
+#print axioms septic_local_coverage
+#print axioms septic_local_units
+#print axioms odd_cofactor_trace_example
 #print axioms height_cutoff_even_base
 #print axioms height_cutoff_all_bases
 #print axioms even_distance_mod_four
