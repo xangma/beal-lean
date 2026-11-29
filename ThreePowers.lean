@@ -786,6 +786,25 @@ theorem two_support_quadratic_equation {E F x z V : ℚ} {m : ℕ} (hz : z ≠ 0
   field_simp
   linear_combination h
 
+/-- Discriminant of every quadratic twist of the curve with j = 1728 X / (X+Y). -/
+theorem adapted_frey_discriminant (X Y d : ℤ) :
+    -16 * (4 * (3 * X * Y * d ^ 2) ^ 3 + 27 * (2 * X * Y ^ 2 * d ^ 3) ^ 2) =
+      -1728 * X ^ 2 * Y ^ 3 * (X + Y) * d ^ 6 := by ring
+
+/-- The two valuations of the minimal discriminant for the chosen twisting parities. -/
+theorem adapted_frey_minimal_residues (a b : ℕ) :
+    (2 * a + 6 * (a % 2)) % 12 = 4 * ((2 * a) % 3) ∧
+    (3 * b + 6 * ((b / 2) % 2)) % 12 = 3 * (b % 2) := by
+  constructor <;> omega
+
+/-- A quadratic twist giving good reduction must meet the cube and square conditions. -/
+theorem adapted_frey_good_valuations (a b k : ℕ) :
+    (12 ∣ 2 * a + 6 * k → 3 ∣ a) ∧ (12 ∣ 3 * b + 6 * k → 2 ∣ b) := by
+  constructor <;> omega
+
+#print axioms adapted_frey_discriminant
+#print axioms adapted_frey_minimal_residues
+#print axioms adapted_frey_good_valuations
 #print axioms cubic_translate_coordinates
 #print axioms cubic_duplication_resultant
 #print axioms cubic_fixed_duplication
