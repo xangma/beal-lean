@@ -1,6 +1,6 @@
 # Base sizes and a square-summand exclusion
 
-Consider a positive primitive equality $A^r+B^s=C^u=H$ with all bases greater than one. The bases are pairwise coprime. Reduced exponents are $4$ and the odd primes. Logarithms are natural.
+Consider a positive primitive equality $A^r+B^s=C^u=H$ with all bases greater than one. The bases are pairwise coprime. Unless stated otherwise, the exponents are at least three. Reduced exponents are $4$ and the odd primes. Logarithms are natural.
 
 ## A range excluded for every reduced triple
 
@@ -24,6 +24,42 @@ U\,|n\log C-k\log X|+n\log2<\log X
 $$
 
 Indeed $0<u\log C-e\log X\le\log2$. The triangle inequality bounds $|ne-ku|\log X$ by the left side of the displayed hypothesis. If $e,u$ are distinct reduced exponents and $\gcd(k,n)=1$, this forces $(e,u)=(k,n)$. Applying the comparison to both possible dominant summands avoids assuming which one is larger. The older two-adic height and small-residue results do not select this rational ratio. [Lean integer comparison](ThreePowers.lean) · [Earlier bounds and controls](ThreePowers.md)
+
+## Both summands must use the same right exponent
+
+For each $X=A,B$ choose a positive coprime numerator and denominator $(k_X,n_X)$ and put $d_X=n_X\log C-k_X\log X$. Assume $d_A,d_B>0$. Choose $g$ so that
+
+$$
+e^{-g}\le\min\{1/2,\,1-e^{-d_A},\,1-e^{-d_B}\}.
+$$
+
+If $U d_X+n_Xg<\log X$ for **both** bases, then $\operatorname{lcm}(n_A,n_B)$ divides $u$. This holds for unrestricted positive exponents in a primitive equality. In particular **distinct reduced denominators force a contradiction for every reduced signature**, even when each comparison individually admits a pair of distinct odd prime exponents. No prime factors of $ABC$ are specified.
+
+**Proof.** A summand $X^e\ge e^{-g}H$ satisfies $0<u\log C-e\log X\le g$. Hence $|n_Xe-k_Xu|\log X\le u d_X+n_Xg<\log X$. This forces $n_Xe=k_Xu$ and $u=t n_X$ for some integer $t\ge1$. One summand has share at least $1/2$, so this applies to it. Its share is then exactly $\exp(-t d_X)$. By equality the other summand has share at least $1-\exp(-d_X)\ge e^{-g}$. Applying the integer comparison there forces the second denominator as well. The least common multiple of two different members of $\{4,3,5,7,\ldots\}$, with odd entries prime, divides no member of that set. [Lean theorem joint_exponent_denominators](ThreePowers.lean) · [External exponent bound](https://arxiv.org/pdf/1702.03424#page=2)
+
+**Explicit ranges.** Fix two such fractions with distinct reduced denominators. Write $h=\max(1,n_A/k_A,n_B/k_B)$ and choose
+
+$$
+0<\delta<1/\max(k_A,k_B),\qquad
+0<\eta<\frac{\min_{X=A,B} n_X(1/k_X-\delta)}{6500h^3}.
+$$
+
+For every sufficiently large $C$, all base pairs satisfying
+
+$$
+C^{-\delta}\le n_X\log C-k_X\log X\le\eta/(\log C)^2
+\qquad(X=A,B)
+$$
+
+are excluded. Indeed $N\le C^h$. With $g=\delta\log C+\log2$ the required share bounds follow from $1-e^{-d}\ge d/2$ for $0\le d\le1$. The upper bound on $\eta$ gives $U d_X+n_Xg<\log X=(n_X\log C-d_X)/k_X$ for large $C$. Thus the bases may grow like three different powers of a common parameter.
+
+In a narrower interval the exclusion holds for **all positive exponents**, for any fixed positive coprime fractions, even with equal denominators. Replace the upper bound on $d_X$ by $\eta_0/(\log C)^3$ for $0<\eta_0<\min(n_A,n_B)\log 2/(6500h^3)$, keeping the same lower bound. The two ratios are forced as before. Each actual share would then be $\exp(-u d_X/n_X)>1/2$, an impossibility. This also gives a pointwise test whenever both inequalities $U d_X<n_X\log2$ hold in addition to the hypotheses of the joint comparison.
+
+**Squarefree control against fixed congruences.** Take $(k_A,n_A)=(11,5)$ and $(k_B,n_B)=(13,7)$. The resulting excluded ranges contain arbitrarily large pairwise coprime squarefree bases satisfying $A^{11}+B^{13}\equiv C^5\bmod M$ for each prescribed $M$. Write $M=2^jM_o$ with $M_o$ odd. Set $C=2p$ with a prime $p\equiv1\bmod 2^{\max(1,j)}$ and $p\equiv2^{85}\bmod M_o$. Dirichlet supplies unbounded choices. At $M_o$ take $A\equiv2^{39}, B\equiv2^{33}$, since $11\cdot39=13\cdot33=429$ and $5\cdot86=430$. At $2^{\max(1,j)}$ put $B\equiv1$ and take $A$ to be an eleventh root of 31, which exists since odd powering by 11 is invertible in that unit group. Then $A^{11}+B^{13}\equiv 2^5$ there.
+
+Inside each interval impose $\eta_0/(2(\log C)^3)\le d_X\le\eta_0/(\log C)^3$, with $\eta_0$ as above. The interval lengths are $\asymp C^{n_X/k_X}/(\log C)^3$, and the progressions have fixed modulus. Both bases are less than $p$. By the earlier squarefree sieve, odd primes outside the modulus discard a fraction at most $3\sum_{\ell\ {\rm odd\ prime}}\ell^{-2}+o(1)<1$. The error tends to zero since each interval is much longer than the square root of its endpoint and the product of the two lengths exceeds the smaller endpoint by a factor tending to infinity. The resulting bases pass the prescribed congruence. An equality would force $35\mid u$ and both shares to exceed one half. The construction chooses the bases after $M$. [Squarefree sieve and Dirichlet reference](ThreePowers.md)
+
+An exact example passes $M=64\,488\,933\,949\,440$. The verifier certifies the distinct prime factors of the three bases and checks $2^{-40}\le1-X^{k_X}/C^{n_X}\le2^{-39}$ on each side. Then $g=40\log2$ works and $d_X\le4/2^{40}$. With $N<2^{531}$ we get $U d_X<4\log2<n_X\log2$, while each $X>2^{4+40n_X}$. For each Proth prime $P=j2^v+1$, $j$ is odd, $j<2^v$, and the verifier checks $a^{(P-1)/2}\equiv-1\bmod P$. Every prime divisor of $P$ therefore has a unit of order divisible by $2^v$ and exceeds $2^v$. A composite $P$ would exceed $2^{2v}$, impossible. [Integer and primality certificates](verify_exponent_gap.py)
 
 ## A unique exponent pair when one summand is small
 
@@ -75,6 +111,8 @@ $$
 
 Indeed their degree and root count are both two, $m_1=m_2=m\ge3$, the coefficient height is $M$, and the reduced fraction $x/z$ has logarithmic height $\log\max(x,z)$. This gives an effective finite search once the primes of two bases are restricted to specified finite sets. If a companion is square, put it in the numerator, so $F=1$. Then the other companion's prime divisors alone suffice, including when the square is the right-hand term. The estimates grow with the support and give no absolute height bound. [Bérczes–Bugeaud–Győry–Mello–Ostafe–Sha, (2.9) and Theorem 2.2](https://arxiv.org/pdf/2310.09704#page=4)
 
-**A complete application.** No primitive equality of the stated kind has a square summand and an opposite summand whose base has only prime factors in $\{2,3,5,7,11\}$. Write the equation as $x^2+D=y^n$. Bennett and Siksek's Theorem 2 counts exactly 1,240 positive triples $(x,y,n)$ with $n\ge3$, $\gcd(x,y)=1$, and a positive difference $D$ supported on those primes. Checking each distinct triple against the equation, the stated counts by $n$ and the five valuations of $D$ leaves exactly 12 with $D>1$ a power of exponent at least three. In each, $x$ has a prime of multiplicity one. This makes $x^2$ ineligible for every exponent $\ge3$. The other two bases and all three exponents were unrestricted. In particular this settles a left fourth power with an 11-smooth companion at any relative size. For a right fourth power, moving the smooth summand across the equality gives a negative difference in $x^2+D=y^n$ and this table does not apply. [Bennett–Siksek, Theorem 2](https://personal.math.ubc.ca/~bennett/BeSi-TAMS-2023.pdf#page=3) · [Pinned author table](https://github.com/samirsiksek/lebnag/blob/e8b1dab1f30487b0c38eee94b297bd88c821924f/lebesgue_nagell_solutions.txt) · [Exact verifier](verify_exponent_gap.py)
+**A complete application.** No primitive equality of the stated kind has a square summand and a second summand whose base has only prime factors in $\{2,3,5,7,11\}$. Write the equation as $x^2+D=y^n$. Bennett and Siksek's Theorem 2 counts exactly 1,240 positive triples $(x,y,n)$ with $n\ge3$, $\gcd(x,y)=1$, and a positive difference $D$ supported on those primes. Checking each distinct triple against the equation, the stated counts by $n$ and the five valuations of $D$ leaves exactly 12 with $D>1$ a power of exponent at least three. In each, $x$ has a prime of multiplicity one. This makes $x^2$ ineligible for every exponent $\ge3$. The other two bases and all three exponents were unrestricted. In particular this settles a left fourth power with an 11-smooth companion at any relative size. For a right fourth power, moving the smooth summand across the equality gives a negative difference in $x^2+D=y^n$ and this table does not apply. [Bennett–Siksek, Theorem 2](https://personal.math.ubc.ca/~bennett/BeSi-TAMS-2023.pdf#page=3) · [Pinned author table](https://github.com/samirsiksek/lebnag/blob/e8b1dab1f30487b0c38eee94b297bd88c821924f/lebesgue_nagell_solutions.txt) · [Exact verifier](verify_exponent_gap.py)
 
-With distinct odd exponents and all bases squarefree, no term is square. Comparable summands on bases outside the excluded ranges can still pass the size comparison. Closing this case requires a further restriction when both square classes and the denominator primes vary.
+**Why the size test stops at comparable shares.** Suppose even one reference power $X^e/C^v$ lies in $[1/3,2/3]$, with $\gcd(e,v)=1$ and $v\le U$. No choice of positive coprime $(k,n)$ on this side can satisfy the joint test. Its hypotheses would give $0<d<\log N/U=1/(6500\log^2 N)<\log(3/2)$. Then $e^{-g}\le1-e^{-d}<1/3$, so the reference share lies between $e^{-g}$ and 1. The same integer comparison, which uses only that one share and $v\le U$, forces $ne=kv$. Coprimality gives $(k,n)=(e,v)$, but then $d\ge\log(3/2)$. This contradiction applies directly to the earlier balanced near-equalities. Changing the fractions or increasing their denominators cannot help there. With squarefree bases and distinct odd exponents, neither companion is square, and both square classes and prime supports in the superelliptic bound can grow. [Balanced controls](ThreePowers.md)
+
+Run `python3 verify_exponent_gap.py` to check the prime certificates, the sample congruence and the 1,240 triples. It also accepts a local copy of the pinned table. The Lean development proves the exponent comparisons, transfer between shares and elementary power identities. The logarithmic bounds and published classifications enter the written proof through the cited theorems.

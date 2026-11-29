@@ -490,6 +490,61 @@ theorem dominant_exponent_ratio {a c g : ℝ} {e u k n : ℕ} (ha : 0 ≤ a)
       exact_mod_cast (show k * u + 1 ≤ n * e from hgt)
     nlinarith [mul_le_mul_of_nonneg_right hd ha]
 
+private theorem exponent_ratio_transfers_gap {a c g other : ℝ} {e u k n : ℕ}
+    (ha : 0 ≤ a) (hu : 0 < u) (hn : 0 < n) (hcop : n.Coprime k)
+    (hdelta : 0 ≤ n * c - k * a)
+    (hnear : u * |n * c - k * a| + n * g < a)
+    (hfloor : Real.exp (-(n * c - k * a)) + Real.exp (-g) ≤ 1)
+    (hsum : Real.exp (-(u * c - e * a)) + Real.exp (-other) = 1)
+    (hmax : u * c - e * a ≤ g) : n * e = k * u ∧ n ∣ u ∧ other ≤ g := by
+  have hnonneg : 0 ≤ (u : ℝ) * c - e * a := by
+    have h : Real.exp (-(u * c - e * a)) ≤ Real.exp 0 := by
+      rw [Real.exp_zero]
+      linarith only [hsum, Real.exp_pos (-other)]
+    linarith only [Real.exp_le_exp.mp h]
+  have hr := dominant_exponent_ratio ha hnonneg hmax hnear
+  have hd : n ∣ u := hcop.dvd_of_dvd_mul_left (hr ▸ Nat.dvd_mul_right n e)
+  have hnu : (n : ℝ) ≤ u := by exact_mod_cast Nat.le_of_dvd hu hd
+  have hreal : (n : ℝ) * e = (k : ℝ) * u := by exact_mod_cast hr
+  have heq : n * (u * c - e * a) = u * (n * c - k * a) := by
+    linear_combination -a * hreal
+  have hgap : n * c - k * a ≤ u * c - e * a := by
+    by_contra! h
+    have h' := mul_lt_mul_of_pos_left h (by exact_mod_cast hn : (0 : ℝ) < n)
+    linarith only [h', heq, mul_le_mul_of_nonneg_right hnu hdelta]
+  have hx := Real.exp_le_exp.mpr (neg_le_neg hgap)
+  have hy : Real.exp (-g) ≤ Real.exp (-other) := by linarith only [hsum, hfloor, hx]
+  exact ⟨hr, hd, by linarith only [Real.exp_le_exp.mp hy]⟩
+
+/-- The actual two shares sum to one. Matching the dominant share's
+exponent ratio gives the other a lower bound, forcing both denominators
+to divide the same right exponent. -/
+theorem joint_exponent_denominators {a b c g : ℝ} {r s u k l n m : ℕ}
+    (ha : 0 ≤ a) (hb : 0 ≤ b) (hu : 0 < u) (hn : 0 < n) (hm : 0 < m)
+    (hkn : n.Coprime k) (hlm : m.Coprime l) (hhalf : 2 * Real.exp (-g) ≤ 1)
+    (hda : 0 ≤ n * c - k * a) (hdb : 0 ≤ m * c - l * b)
+    (hna : u * |n * c - k * a| + n * g < a)
+    (hnb : u * |m * c - l * b| + m * g < b)
+    (hfa : Real.exp (-(n * c - k * a)) + Real.exp (-g) ≤ 1)
+    (hfb : Real.exp (-(m * c - l * b)) + Real.exp (-g) ≤ 1)
+    (hsum : Real.exp (-(u * c - r * a)) + Real.exp (-(u * c - s * b)) = 1) :
+    n * r = k * u ∧ m * s = l * u ∧ n.lcm m ∣ u := by
+  have sa := exponent_ratio_transfers_gap ha hu hn hkn hda hna hfa hsum
+  have hsum' := (add_comm _ _).trans hsum
+  have sb := exponent_ratio_transfers_gap hb hu hm hlm hdb hnb hfb hsum'
+  by_cases h : (u : ℝ) * c - r * a ≤ g
+  · obtain ⟨hr, hd, hother⟩ := sa h
+    obtain ⟨hs, hd', _⟩ := sb hother
+    exact ⟨hr, hs, Nat.lcm_dvd hd hd'⟩
+  · have hb' : u * c - s * b ≤ g := by
+      by_contra! h'
+      have hx := Real.exp_lt_exp.mpr (neg_lt_neg (lt_of_not_ge h))
+      have hy := Real.exp_lt_exp.mpr (neg_lt_neg h')
+      linarith only [hx, hy, hsum, hhalf]
+    obtain ⟨hs, hd', hother⟩ := sb hb'
+    obtain ⟨hr, hd, _⟩ := sa hother
+    exact ⟨hr, hs, Nat.lcm_dvd hd hd'⟩
+
 /-- If C lies near the t-th power of A, a sufficiently small logarithmic
 gap forces equality of the outer exponents after weighting by t. -/
 theorem exponent_lock_near_power {a c : ℝ} {r u t : ℕ} (ha : 1 / 2 < a)
@@ -526,6 +581,7 @@ theorem two_support_quadratic_equation {E F x z V : ℚ} {m : ℕ} (hz : z ≠ 0
 
 #print axioms last_exponent_ratio
 #print axioms dominant_exponent_ratio
+#print axioms joint_exponent_denominators
 #print axioms exponent_lock_near_power
 #print axioms difference_at_least_previous_power
 #print axioms two_support_quadratic_equation
