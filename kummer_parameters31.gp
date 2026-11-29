@@ -30,4 +30,20 @@ verifykummer31() =
   print("At 433 only s=315 passes both ordinary trace comparisons. No fibre with both bases nonzero and good reduction has full plus 31-torsion.");
   print("phi is not a 31st power at 433. At 31, simultaneous unit splitting requires the square exponent 25.");
 }
-iferr(verifykummer31(), err, print(err); quit(1));
+
+verify683() =
+{
+  my(l=683, p=31, smooth=0);
+  if(!isprime(l) || kronecker(5,l)!=-1 || l%p!=1 || l%3!=2, error("Prime 683"));
+  for(s=1,l-2,
+    my(a=Mod(s^3,l), b=Mod(s^2,l), f=hyperellcharpoly(x^6+10*b*x^3+12*a*x+5*b^2));
+    if(polcoef(f,3),error("Inert plus trace"));
+    if((1+l^2-polcoef(f,2))%p==0,
+      my(h=hyperellcharpoly((x^2-5*b^2)^3-27*a^3*(2*x+5*b)));
+      my(c=-polcoef(h,3), e=polcoef(h,2));
+      if((2*e-c^2-4)%p==0 && (e^2-2*l*c^2+2*l^2-6)%p==0, smooth++)));
+  my(us=select(u->Mod(5*3^u,l)^((l-1)/p)==1,[1..30]));
+  if(smooth || us!=[17],error("Forced cusp or separating exponent at 683"));
+  print("Every joint parameter is cuspidal modulo 683. Exactly the field for u=17 splits there.");
+}
+iferr(verifykummer31(); verify683(), err, print(err); quit(1));
