@@ -10,6 +10,8 @@ import lzma
 import subprocess
 from pathlib import Path
 
+from flint import nmod_poly
+
 from recover_cover19 import recover
 from verify_canonical31 import load_adjoints, scaled_plane
 from verify_cover19 import primitive_norm
@@ -90,10 +92,14 @@ def verify_secant(data, gp):
         # s = W^3 / tau^31 and Z = W / tau^10. Remove the same unit
         # power of W and the same power of tau from each section in a frame.
         pole = max(31 * i + 10 * j for form in polynomials for i, j in form)
-        charts = [
-            [(3 * i + j, pole - 31 * i - 10 * j, c) for (i, j), c in form.items() if pole - 31 * i - 10 * j < 10]
-            for form in polynomials
-        ]
+        charts = []
+        for form in polynomials:
+            terms = []
+            for (i, j), c in form.items():
+                order = pole - 31 * i - 10 * j
+                if order < 31:
+                    terms.append((3 * i + j, order, c))
+            charts.append(terms)
         start = min(power for chart in charts for power, _, _ in chart)
         end = max(power for chart in charts for power, _, _ in chart)
         result = []
@@ -107,13 +113,28 @@ def verify_secant(data, gp):
     other = other_cusp([equation]) + other_cusp(forms)
     axis = [[row[i] for row in plane] for i in (0, 1)]
     axis.extend([form.get((0, j), (0, 0)) for j in range(31)] for form in forms)
-    source = "\n".join((HERE / name).read_text() for name in ("singer_point31.gp", "pole_chart31.gp", "secant31.gp"))
+    scripts = ("singer_point31.gp", "pole_chart31.gp", "secant31.gp")
+    source = "\n".join((HERE / name).read_text() for name in scripts)
     arguments = ",".join(json.dumps(v, separators=(",", ":")) for v in (origin, other, axis))
     source += f"\niferr(print(verifysecant({arguments})),err,print(err);quit(1));\n"
     result = subprocess.run([gp, "-fq", "-s", "900000000"], input=source, capture_output=True, text=True)
-    check(result.returncode == 0 and not result.stderr and result.stdout.strip() == "1",
-          f"Degree-two divisor verification failed. {result.stdout[:500]} {result.stderr[:500]}")
-    print("The unique divisor in |2 S_5 - 10 R| has residue field K(i). Its twist class fails at 2.")
+    check(
+        result.returncode == 0 and not result.stderr and result.stdout.strip() == "1",
+        f"Degree-two divisor verification failed. {result.stdout[:500]} {result.stderr[:500]}",
+    )
+    p, w, s = 661, 546, 209
+    check(
+        w * w % p == 5 and (375 * s**2 - (1145 + 141 * w) * s + 945 + 216 * w) % p == 0,
+        "Reduction of the quadratic parameter",
+    )
+    fibre = nmod_poly(
+        [sum((a + w * b) * pow(s, i, p) for i, (a, b) in enumerate(row)) % p for row in data], p
+    )
+    check(
+        fibre.degree() == 32 and sorted((h.degree(), e) for h, e in fibre.factor()[1]) == [(1, 1), (31, 1)],
+        "One fixed line and a single orbit on the other 31 lines",
+    )
+    print("The degree-two point has residue field K(i). Its twist class fails at 2. Its fibre has orbits 1 and 31.")
 
 
 if __name__ == "__main__":

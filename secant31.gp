@@ -14,8 +14,8 @@ secantother(input)=
   edge/=z^valuation(edge,z);
   if(poldegree(edge,z)!=1,error("Width-31 branch"));
   my(w=-polcoef(edge,0,z)/polcoef(edge,1,z)+O(x),de=vector(#eq-1,j,j*eq[j+1]),n=1);
-  while(n<10,n=min(2*n,10);w=truncate(w)+O(x^n);w-=hornerw(eq,w)/hornerw(de,w));
-  if(valuation(hornerw(eq,w),x)<10,error("Other cusp equation"));
+  while(n<31,n=min(2*n,31);w=truncate(w)+O(x^n);w-=hornerw(eq,w)/hornerw(de,w));
+  if(valuation(hornerw(eq,w),x)<31,error("Other cusp equation"));
   my(v=vector(6,j,hornerw(forms[j+1],w)));
   if(valuation(v,x)!=0,error("Common frame at the other cusp"));
   v;
@@ -73,12 +73,22 @@ verifysecant(origin,other,axis)=
   if(vector(13,j,idealval(nf,polcoef(f,j-1,x),dy))!=[0,2,1,0,0,0,0,1,0,0,0,0,0],error("Dyadic reduction"));
   my(u2=(v2*us)*f,q2=secantquotient(au,u2,21),im3=u3*f,q3=secantquotient(vR3,im3,31));
   my(table=jetmatrix(concat(im3,q3),31),rows=matindexrank(secantmod(table))[1]);
-  my(iv=vecextract(table,rows,[1..15])^-1,maps=vector(2));
-  for(j=1,2,
+  my(iv=vecextract(table,rows,[1..15])^-1,maps=vector(6));
+  for(j=1,6,
     my(g=jetmatrix(q2*vv[j],31),h=iv*vecextract(g,rows,[1..2]));
     if(table*h!=g,error("Multiplication on the residual divisor"));
     maps[j]=h[14..15,]);
-  my(A=maps[1]^-1*maps[2],dd=trace(A)^2-4*matdet(A),z=varhigher("z",y));
+  my(base=maps[1]^-1,coord=apply(m->base*m,maps),A=coord[2],dd=trace(A)^2-4*matdet(A),z=varhigher("z",y));
   if(!dd||#nfroots(nf,z^2+dd)!=2,error("Residue field K(i)"));
+  \\ For h vanishing on O+31R, both h and s*h are sections of 4K_X.
+  bl=secantcubics(vv,v3);
+  my(c4=secantbasis(bl,41),v4=vecextract(bl,c4),r4=vecextract(secantcubics(rv,r3),c4));
+  my(d=secantker(matconcat([jetmatrix(v4,1);jetmatrix(r4,31)]))[,1],g=(v4*d)/x);
+  my(J4=jetmatrix(v4,41),pr=matindexrank(secantmod(J4))[1],gjet=jetmatrix([g],41));
+  my(e=matsolve(vecextract(J4,pr,[1..35]),vecextract(gjet,pr,[1]))[,1]);
+  if(J4*e!=gjet[,1],error("Multiplication by the base parameter"));
+  my(e2=vecextract(secantproducts(coord),c2),e3=vecextract(secantcubics(coord,e2),c3));
+  my(e4=vecextract(secantcubics(coord,e3),c4),sm=(e4*d)^-1*(e4*e),r=Mod(y,y^2-5));
+  if(375*trace(sm)!=1145+141*r||375*matdet(sm)!=945+216*r,error("Quadratic parameter"));
   1;
 }
