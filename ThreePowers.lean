@@ -990,9 +990,21 @@ theorem strict_localization_from_division {A G : Type*} [AddCommGroup A] [AddCom
       · exact ⟨z, hinj (by simpa [pow_succ', mul_smul] using hz)⟩
     · exact ⟨P, h, l ^ u • z, by simpa [pow_succ', mul_smul] using hz⟩
 
+/-- The division discrepancy at a prime of an outside base is torsion.
+Once that torsion can be divided locally, so can the original point. -/
+theorem division_from_torsion_lift {A : Type*} [AddCommGroup A] (l m : ℕ) (Q T : A)
+    (h : l ^ m • Q = l ^ (m + 1) • T)
+    (ht : ∀ R : A, l ^ m • R = 0 → ∃ S : A, l • S = R) :
+    ∃ S : A, l • S = Q := by
+  have h' : l ^ m • Q = l ^ m • (l • T) := by
+    simpa only [pow_succ, mul_smul] using h
+  obtain ⟨S, hS⟩ := ht (Q - l • T) (by rw [smul_sub, h', sub_self])
+  exact ⟨S + T, by rw [smul_add, hS, sub_add_cancel]⟩
+
 #print axioms differences_span_zero_sum
 #print axioms infinity_parameter_scaling
 #print axioms strict_localization_from_division
+#print axioms division_from_torsion_lift
 #print axioms runge_rank_place_bound
 #print axioms balanced_power_cofactor
 #print axioms power_parameter_and_extra_prime
