@@ -460,6 +460,131 @@ theorem all_exponent_orientation_control :
     (-86 : ZMod 1753) ^ 876 = -1 ∧ (55 : ZMod 59) ^ 29 = -1 ∧
     (5 : ZMod 7) ^ 3 = -1 ∧ (17 : ZMod 73) ^ 36 = -1 := by decide +kernel
 
+/-- A rational p/q within the one-sided distance 1/(qD) of alpha is the
+largest rational below alpha with denominator at most D. -/
+theorem last_exponent_ratio {alpha : ℝ} {p q D m n : ℕ} (hn : n ≤ D)
+    (hp : 0 < q * alpha - p) (hgap : (D : ℝ) * (q * alpha - p) < 1)
+    (hm : (m : ℝ) < n * alpha) : m * q ≤ p * n := by
+  by_contra! h
+  have hnat : p * n + 1 ≤ m * q := h
+  have hcast : (p : ℝ) * n + 1 ≤ m * q := by exact_mod_cast hnat
+  have ht := mul_le_mul_of_nonneg_right (by exact_mod_cast hn : (n : ℝ) ≤ D) hp.le
+  nlinarith [mul_le_mul_of_nonneg_right hm.le (Nat.cast_nonneg q)]
+
+/-- The logarithmic gap at a dominant summand can force its exact
+exponent ratio when a rational comparison of the two bases is close. -/
+theorem dominant_exponent_ratio {a c g : ℝ} {e u k n : ℕ} (ha : 0 ≤ a)
+    (hpos : 0 ≤ u * c - e * a) (hmax : u * c - e * a ≤ g)
+    (hnear : u * |n * c - k * a| + n * g < a) : n * e = k * u := by
+  obtain ⟨hl, hh⟩ := abs_le.mp (le_refl |(n : ℝ) * c - k * a|)
+  have h₁ := mul_le_mul_of_nonneg_left hl (Nat.cast_nonneg u)
+  have h₂ := mul_le_mul_of_nonneg_left hh (Nat.cast_nonneg u)
+  have h₃ := mul_nonneg (Nat.cast_nonneg n) hpos
+  have h₄ := mul_le_mul_of_nonneg_left hmax (Nat.cast_nonneg n)
+  by_contra h
+  rcases lt_or_gt_of_ne h with hlt | hgt
+  · have hd : (n : ℝ) * e + 1 ≤ (k : ℝ) * u := by
+      exact_mod_cast (show n * e + 1 ≤ k * u from hlt)
+    nlinarith [mul_le_mul_of_nonneg_right hd ha]
+  · have hd : (k : ℝ) * u + 1 ≤ (n : ℝ) * e := by
+      exact_mod_cast (show k * u + 1 ≤ n * e from hgt)
+    nlinarith [mul_le_mul_of_nonneg_right hd ha]
+
+private theorem exponent_ratio_transfers_gap {a c g other : ℝ} {e u k n : ℕ}
+    (ha : 0 ≤ a) (hu : 0 < u) (hn : 0 < n) (hcop : n.Coprime k)
+    (hdelta : 0 ≤ n * c - k * a)
+    (hnear : u * |n * c - k * a| + n * g < a)
+    (hfloor : Real.exp (-(n * c - k * a)) + Real.exp (-g) ≤ 1)
+    (hsum : Real.exp (-(u * c - e * a)) + Real.exp (-other) = 1)
+    (hmax : u * c - e * a ≤ g) : n * e = k * u ∧ n ∣ u ∧ other ≤ g := by
+  have hnonneg : 0 ≤ (u : ℝ) * c - e * a := by
+    have h : Real.exp (-(u * c - e * a)) ≤ Real.exp 0 := by
+      rw [Real.exp_zero]
+      linarith only [hsum, Real.exp_pos (-other)]
+    linarith only [Real.exp_le_exp.mp h]
+  have hr := dominant_exponent_ratio ha hnonneg hmax hnear
+  have hd : n ∣ u := hcop.dvd_of_dvd_mul_left (hr ▸ Nat.dvd_mul_right n e)
+  have hnu : (n : ℝ) ≤ u := by exact_mod_cast Nat.le_of_dvd hu hd
+  have hreal : (n : ℝ) * e = (k : ℝ) * u := by exact_mod_cast hr
+  have heq : n * (u * c - e * a) = u * (n * c - k * a) := by
+    linear_combination -a * hreal
+  have hgap : n * c - k * a ≤ u * c - e * a := by
+    by_contra! h
+    have h' := mul_lt_mul_of_pos_left h (by exact_mod_cast hn : (0 : ℝ) < n)
+    linarith only [h', heq, mul_le_mul_of_nonneg_right hnu hdelta]
+  have hx := Real.exp_le_exp.mpr (neg_le_neg hgap)
+  have hy : Real.exp (-g) ≤ Real.exp (-other) := by linarith only [hsum, hfloor, hx]
+  exact ⟨hr, hd, by linarith only [Real.exp_le_exp.mp hy]⟩
+
+/-- The actual two shares sum to one. Matching the dominant share's
+exponent ratio gives the other a lower bound, forcing both denominators
+to divide the same right exponent. -/
+theorem joint_exponent_denominators {a b c g : ℝ} {r s u k l n m : ℕ}
+    (ha : 0 ≤ a) (hb : 0 ≤ b) (hu : 0 < u) (hn : 0 < n) (hm : 0 < m)
+    (hkn : n.Coprime k) (hlm : m.Coprime l) (hhalf : 2 * Real.exp (-g) ≤ 1)
+    (hda : 0 ≤ n * c - k * a) (hdb : 0 ≤ m * c - l * b)
+    (hna : u * |n * c - k * a| + n * g < a)
+    (hnb : u * |m * c - l * b| + m * g < b)
+    (hfa : Real.exp (-(n * c - k * a)) + Real.exp (-g) ≤ 1)
+    (hfb : Real.exp (-(m * c - l * b)) + Real.exp (-g) ≤ 1)
+    (hsum : Real.exp (-(u * c - r * a)) + Real.exp (-(u * c - s * b)) = 1) :
+    n * r = k * u ∧ m * s = l * u ∧ n.lcm m ∣ u := by
+  have sa := exponent_ratio_transfers_gap ha hu hn hkn hda hna hfa hsum
+  have hsum' := (add_comm _ _).trans hsum
+  have sb := exponent_ratio_transfers_gap hb hu hm hlm hdb hnb hfb hsum'
+  by_cases h : (u : ℝ) * c - r * a ≤ g
+  · obtain ⟨hr, hd, hother⟩ := sa h
+    obtain ⟨hs, hd', _⟩ := sb hother
+    exact ⟨hr, hs, Nat.lcm_dvd hd hd'⟩
+  · have hb' : u * c - s * b ≤ g := by
+      by_contra! h'
+      have hx := Real.exp_lt_exp.mpr (neg_lt_neg (lt_of_not_ge h))
+      have hy := Real.exp_lt_exp.mpr (neg_lt_neg h')
+      linarith only [hx, hy, hsum, hhalf]
+    obtain ⟨hs, hd', hother⟩ := sb hb'
+    obtain ⟨hr, hd, _⟩ := sa hother
+    exact ⟨hr, hs, Nat.lcm_dvd hd hd'⟩
+
+/-- If C lies near the t-th power of A, a sufficiently small logarithmic
+gap forces equality of the outer exponents after weighting by t. -/
+theorem exponent_lock_near_power {a c : ℝ} {r u t : ℕ} (ha : 1 / 2 < a)
+    (hsize : (u : ℝ) < 6464 * a) (hclose : |c - t * a| ≤ 1 / 13000)
+    (hpos : 0 < u * c - r * a) (hgap : u * c - r * a < 1 / 4) : r = t * u := by
+  obtain ⟨hl, hh⟩ := abs_le.mp hclose
+  have h₁ := mul_le_mul_of_nonneg_left hl (Nat.cast_nonneg u)
+  have h₂ := mul_le_mul_of_nonneg_left hh (Nat.cast_nonneg u)
+  by_contra h
+  rcases lt_or_gt_of_ne h with hlt | hgt
+  · have hd : (r : ℝ) + 1 ≤ (t : ℝ) * u := by exact_mod_cast (show r + 1 ≤ t * u from hlt)
+    nlinarith [mul_le_mul_of_nonneg_right hd (by linarith : 0 ≤ a)]
+  · have hd : (t : ℝ) * u + 1 ≤ r := by exact_mod_cast (show t * u + 1 ≤ r from hgt)
+    nlinarith [mul_le_mul_of_nonneg_right hd (by linarith : 0 ≤ a)]
+
+/-- A positive difference of two u-th powers is at least C^(u-1). -/
+theorem difference_at_least_previous_power {x c u : ℕ} (hxc : x < c) (hu : 0 < u) :
+    x ^ u + c ^ (u - 1) ≤ c ^ u := by
+  obtain ⟨n, rfl⟩ := Nat.exists_eq_succ_of_ne_zero hu.ne'
+  simp only [Nat.add_one_sub_one, pow_succ]
+  calc
+    x ^ n * x + c ^ n ≤ c ^ n * x + c ^ n := by
+      gcongr
+    _ = c ^ n * (x + 1) := by ring
+    _ ≤ c ^ n * c := Nat.mul_le_mul_left _ hxc
+
+/-- Homogenizing the two known square classes introduces a unit
+coefficient in the S-integer superelliptic equation. -/
+theorem two_support_quadratic_equation {E F x z V : ℚ} {m : ℕ} (hz : z ≠ 0)
+    (h : E * z ^ 2 + F * x ^ 2 = V ^ m) :
+    E + F * (x / z) ^ 2 = (1 / z ^ 2) * V ^ m := by
+  field_simp
+  linear_combination h
+
+#print axioms last_exponent_ratio
+#print axioms dominant_exponent_ratio
+#print axioms joint_exponent_denominators
+#print axioms exponent_lock_near_power
+#print axioms difference_at_least_previous_power
+#print axioms two_support_quadratic_equation
 #print axioms tame_inertia_determinant
 #print axioms common_tame_multiplier
 #print axioms septic_incompatible_multipliers
