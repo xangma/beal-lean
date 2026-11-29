@@ -3,6 +3,7 @@ module
 public import Mathlib.Analysis.Complex.ExponentialBounds
 public import Mathlib.Algebra.DualNumber
 public import Mathlib.Algebra.Field.ZMod
+public import Mathlib.Algebra.Polynomial.Taylor
 public import Mathlib.Algebra.QuadraticAlgebra.Defs
 public import Mathlib.Data.Nat.Factorization.Basic
 public import Mathlib.Data.Rat.Lemmas
@@ -1234,6 +1235,70 @@ theorem joint_cusp_denominator {y B : ℤ} (hB : 0 < B) (hcop : y.natAbs.Coprime
     simpa using (hcop.pow_left h).pow_right p
   simpa using Rat.den_div_eq_of_coprime (pow_pos hB p) hpow
 
+/-- A pair of inertia cycles of coprime widths has just one cycle over it. -/
+theorem runge_pair_cycle {α β : Type*} {f : α → α} {g : β → β}
+    {x : α} {y : β} {r s : ℕ} (hx : Function.IsPeriodicPt f r x)
+    (hy : Function.IsPeriodicPt g s y) (hcop : r.Coprime s) (i j : ℕ) :
+    ∃ n : ℕ, f^[n] x = f^[i] x ∧ g^[n] y = g^[j] y := by
+  obtain ⟨n, hn, hm⟩ := Nat.chineseRemainder hcop i j
+  refine ⟨n, (hx.iterate_mod_apply n).symm.trans ?_, (hy.iterate_mod_apply n).symm.trans ?_⟩
+  · rw [show n % r = i % r from hn, hx.iterate_mod_apply]
+  · rw [show n % s = j % s from hm, hy.iterate_mod_apply]
+
+/-- An arithmetic orbit surjecting onto two orbits of coprime sizes fills their product. -/
+theorem runge_coprime_orbit_size {m n size : ℕ} (hcop : m.Coprime n)
+    (hm : m ∣ size) (hn : n ∣ size) (hpos : 0 < size) (hmax : size ≤ m * n) :
+    size = m * n := by
+  apply Nat.le_antisymm hmax
+  apply Nat.le_of_dvd hpos
+  rw [← hcop.lcm_eq_mul]
+  exact Nat.lcm_dvd hm hn
+
+/-- A rational pole orbit can be avoided at both the real and the dyadic place. -/
+theorem runge_two_places {ι : Type*} [DecidableEq ι] (poles realLarge dyadicLarge : Finset ι)
+    (hp : 2 < poles.card) (hr : realLarge.card ≤ 1) (hd : dyadicLarge.card ≤ 1) :
+    ∃ i ∈ poles, i ∉ realLarge ∧ i ∉ dyadicLarge := by
+  have h : ¬poles ⊆ realLarge ∪ dyadicLarge := by
+    intro hsub
+    have hcard := (Finset.card_le_card hsub).trans (Finset.card_union_le _ _)
+    omega
+  obtain ⟨i, hi, havoid⟩ := Finset.not_subset.mp h
+  exact ⟨i, hi, by simpa using havoid⟩
+
+/-- The common contact order cancels from the bound on the moving radical. -/
+theorem runge_support_height {contact logRad height C D : ℝ} (hn : 1 ≤ contact)
+    (hC : 0 ≤ C) (hden : contact * logRad ≤ height)
+    (hbound : height ≤ C + contact * D) : logRad ≤ C + D := by
+  have hscale := mul_nonneg (sub_nonneg.mpr hn) hC
+  exact le_of_mul_le_mul_left (by nlinarith : contact * logRad ≤ contact * (C + D))
+    (by linarith : 0 < contact)
+
+/-- At a ramified Dickson prime, a root mod q gives exactly one factor of q
+when the value at the center is q times a unit and the derivative vanishes mod q. -/
+theorem runge_thue_valuation (F : Polynomial ℤ) {q center step unitValue : ℤ}
+    (hq : q ≠ 0) (hu : ¬q ∣ unitValue) (hval : F.eval center = q * unitValue)
+    (hder : q ∣ F.derivative.eval center) (hstep : q ∣ step) :
+    q ∣ F.eval (center + step) ∧ ¬q ^ 2 ∣ F.eval (center + step) := by
+  obtain ⟨k, rfl⟩ := hstep
+  obtain ⟨v, hv⟩ := hder
+  obtain ⟨c, hc⟩ := F.exists_mul_sq_add_linear_part_eq_eval_add center (q * k)
+  rw [hval, hv] at hc
+  let z := c * k ^ 2 + v * k
+  have hfact : F.eval (center + q * k) = q * (unitValue + q * z) := by
+    rw [← hc]
+    dsimp [z]
+    ring
+  refine ⟨⟨_, hfact⟩, ?_⟩
+  rintro ⟨w, hw⟩
+  rw [hfact, pow_two, mul_assoc] at hw
+  have heq := mul_left_cancel₀ hq hw
+  exact hu ⟨w - z, by linear_combination heq⟩
+
+#print axioms runge_pair_cycle
+#print axioms runge_coprime_orbit_size
+#print axioms runge_two_places
+#print axioms runge_support_height
+#print axioms runge_thue_valuation
 #print axioms joint_cusp_unramified
 #print axioms joint_cusp_subdirect
 #print axioms joint_cusp_periods
