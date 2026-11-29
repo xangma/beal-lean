@@ -5,7 +5,7 @@ Beal’s conjecture says that if positive integers satisfy $A^x+B^y=C^z$ with $x
 ## Results
 
 - **There are no positive coprime solutions to $A^3+B^5=C^{11}$ with $3\mid BC$ and $5\mid AC$.** The proof uses a genus-two curve, 2-descent and Chabauty over $\mathbb Q(\sqrt5)$. [Genus-two proof](CuspExclusion.md)
-- **For every prime $p\ge11$, a primitive solution with $15\mid A$ requires $30\mid A$, $p\nmid C$ and $B\equiv\pm1,\pm2\bmod9$.** For $p\equiv\pm2\bmod5$ only $B\equiv\pm1\bmod9$ remains. Each survivor requires a global congruence with one fixed CM Jacobian. [Levels 45 and 135](Level135.md) · [Genus-eleven target at exponent 11](Level135.md#an-explicit-global-cover-at-exponent-11)
+- **For every prime $p\ge11$, a primitive solution with $15\mid A$ requires $30\mid A$, $p\nmid C$ and a quintic base $B$ with no prime factor $7$ or $13\bmod15$.** The permitted positive $B$ have density zero. Also $p\mid B$ requires $p\equiv-1\bmod15$. The allowed residues of $B\bmod9$ are $\pm1,\pm2$, restricted to $\pm1$ for inert $p$. [Prime-divisor proof](Level135.md#prime-divisors-of-the-quintic-base) · [Genus-eleven target at exponent 11](Level135.md#an-explicit-global-cover-at-exponent-11)
 - For every prime $p\ge13$, a positive coprime solution of $A^3+B^5=C^p$ with $3\mid BC$ and $5\mid AC$ would require **$65708269123530=2\cdot3\cdot5\cdot11\cdot19\cdot29\cdot31\cdot41\cdot59\cdot61\cdot79\mid C$** and **$A\bmod220\in\{1,89,131,219\}$**. Some prime divisor $\ell\ge2p-1$ of $C$ satisfies $\ell\equiv\pm1\bmod p$. It is distinct from the eleven listed primes except possibly when $(p,\ell)=(13,79)$ or $(29,59)$. [Parity](UniformParity.md) · [Joint order tests](EvenRightBase.md#the-forced-prime-79) · [Cubic base](EvenRightBase.md#toric-splitting-at-a-common-parameter) · [Further prime divisor](EvenRightBase.md#the-unramified-alternative)
 - In this same family a computable test **forces $p\mid C$ for a set of primes of natural density $5/8$**. It uses the reductions of two fixed genus-two Jacobians and leaves the case $p\mid C$ open. [Trace test and density proof](VaryingPrime.md)
 - **For each fixed prime $p\ge13$, only finitely many global parameters can support both prescribed cyclotomic lines.** For a given first-cover point on the primitive branch, a cyclotomic $p$-torsion test on an explicit genus-two Jacobian decides whether it lifts to the second. Every finite list of local tests still admits infinitely many parameters. [Global lifting test](CompanionPrym.md) · [Finiteness](EvenRightBase.md#finitely-many-global-parameters-for-each-exponent) · [Local construction](EvenRightBase.md#common-parameters-at-finitely-many-places)
@@ -23,16 +23,16 @@ flowchart TD
     B["Beal’s conjecture"] -->|Disprove| X["Find a primitive equality<br/>None in the bounded search"]
     B -->|Prove| R["Cover every exponent triple<br/>from 4 and the odd primes"]
     R -.-> O["Other triples and divisibility cases<br/>beyond this descent"]
-    R --> N["15 ∣ A, p ≥ 11 ⇒ 30 ∣ A and p ∤ C<br/>One CM newform remains"]
+    R --> N["15 ∣ A, p ≥ 11 ⇒ 30 ∣ A and p ∤ C<br/>One CM comparison leaves density-zero B"]
     R --> F["A³ + B⁵ = Cᵖ<br/>3 ∣ BC and 5 ∣ AC"]
     F --> K["p = 11 excluded<br/>Descent and Chabauty"]
     F --> U["p ≥ 13<br/>Eleven forced prime divisors of C"]
     U --> J["p = 19 excluded<br/>A solution needs q > 0, but the torus gives q = 0"]
-    U --> D["p = 31, rank ≥ 3<br/>A solution needs rank ≥ 4"]
+    U --> D["p = 31: a solution needs rank ≥ 4<br/>15 possible full Frey division fields"]
     U --> M["Remaining primes<br/>Density 5/8 forced into p ∣ C"]
 ```
 
-At $p=31$ a primitive solution would give a fourth independent divisor class. Rank three follows if the group of admissible characters split at the marked prime above 19 has dimension zero. This descent closes exactly when the strict dimension is one and the odd localization has rank eight. The known character is strict, and it is the only one arising from repeated halving of the cusp on the Prym. [Rank criterion](CuspLog31.md) · [Strict local calculation](Dyadic31.md#the-known-character-is-strict-at-every-odd-bad-place) · [Cusp division tower](Dyadic31.md#halving-the-cusp-on-the-prym)
+At $p=31$ a primitive solution would give a fourth independent divisor class. The rank-three descent requires strict dimension one and odd localization rank eight. An independent test leaves just 15 possible full $31$-division fields for the normalized plus Frey Jacobian. Every one contains a $31$st root of the fundamental unit of $\mathbf Q(\sqrt5)$. [Rank criterion](CuspLog31.md) · [Ordinary class and dyadic relation test](Dyadic31.md#ordinary-classes-and-nine-dyadic-relations) · [Division-field proof](VaryingPrime.md#the-fundamental-unit-must-occur-at-exponent-31)
 
 For pairwise coprime exponents $r,s,u$, every $t\ne0,1$ in any field occurs as $-b^s/a^r$ for nonzero $a,b,c$ satisfying $a^r+b^s=c^u$. Thus testing the power equation at an auxiliary prime discards no noncuspidal parameter, even when $15p\mid\ell-1$ for $(3,5,p)$ with $p\ge7$ prime. The stable line in the Frey representation supplies an additional restriction in this family. [Lean proof](Beal.lean) · [Pacetti and Villagra Torcomian, Remark 7.15](https://arxiv.org/html/2512.17845v1#S7.Thmprop15)
 

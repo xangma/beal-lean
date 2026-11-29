@@ -139,6 +139,10 @@ theorem cmBoundaryAtNineteenAndThirtyOne :
     cmBoundaryTraces 19 2 = (4,22) ∧ cmBoundaryTraces 31 3 = (-8,-2) := by
   decide +kernel
 
+theorem cmBoundaryAtInertDivisors :
+    cmBoundaryTraces 7 3 = (0,-14) ∧ cmBoundaryTraces 13 2 = (0,52) := by
+  decide +kernel
+
 /-- The elliptic CM trace is even, while its rational three-torsion and
 the nonsplit toric sign would force its successor to be a multiple of 3p. -/
 theorem noInertCMTrace (p a : Int) (hp : 2 < p)
@@ -316,7 +320,7 @@ theorem jointCompanionTraceExclusion :
     [(72,2), (32,1), (168,22), (128,25)] := by
   decide +kernel
 
-/-- The same nonzero exponent must work at every prime divisor of the quintic base. -/
+/-- Exponents for which 5·3ᵘ is a pth power modulo a prime q ≡ 1 (mod p). -/
 private def kummerExponents (p q : Nat) : List Nat :=
   let d := (q-1)/p
   let a := 3^d%q
@@ -330,6 +334,16 @@ theorem commonKummerExponentAt419 :
     primes.map (kummerExponents 419) = [[1], [2], []] := by
   decide +kernel
 
+/-- The CM norm gives a prime where the unique exponent is a square modulo 31.
+The polarized inertia condition requires the squareclass of 6/5. -/
+theorem polarizedKummerExponentAt31 :
+    let q := 15018571
+    q = ((List.range 5).map fun i => 62^i).sum ∧ q % 465 = 1 ∧
+      (List.range' 2 (q.sqrt-1)).all (fun d => q%d != 0) ∧
+      kummerExponents 31 q = [19] ∧ 9^2 % 31 = 19 ∧
+      ((List.range 31).all fun x => 5*x^2 % 31 != 6) := by
+  decide +kernel
+
 end Beal.SplitPrimeSieve
 
 #print axioms Beal.SplitPrimeSieve.splitPrimePointCounts
@@ -337,6 +351,7 @@ end Beal.SplitPrimeSieve
 #print axioms Beal.SplitPrimeSieve.inertPrimePointCounts
 #print axioms Beal.SplitPrimeSieve.uniformPointCountsAtEleven
 #print axioms Beal.SplitPrimeSieve.cmBoundaryAtNineteenAndThirtyOne
+#print axioms Beal.SplitPrimeSieve.cmBoundaryAtInertDivisors
 #print axioms Beal.SplitPrimeSieve.noInertCMTrace
 #print axioms Beal.SplitPrimeSieve.jointSquareDivisorCandidates
 #print axioms Beal.SplitPrimeSieve.jointCompanionTraceExclusion
@@ -345,3 +360,4 @@ end Beal.SplitPrimeSieve
 #print axioms Beal.SplitPrimeSieve.jointOrderExclusionAt79
 #print axioms Beal.SplitPrimeSieve.jointTraceExclusionAt23
 #print axioms Beal.SplitPrimeSieve.commonKummerExponentAt419
+#print axioms Beal.SplitPrimeSieve.polarizedKummerExponentAt31
