@@ -44,6 +44,13 @@ Sources for the tables:
 
 namespace Beal.Signature3511
 
+/-- The exponent-two conductor test at 3 when 3 divides A. Here u is
+the residue of A after removing its entire power of 3. -/
+theorem conductorAtThreeForCubicBase :
+    ∀ u b : ZMod 9, u.val % 3 ≠ 0 →
+      ((b ^ 5 = 2 * u ^ 3 ∨ b ^ 5 = -(2 * u ^ 3)) ↔ (b = 4 ∨ b = -4)) := by
+  decide +kernel
+
 /-- An odd right side forces exactly one of the two summands' bases to be
 even, so only the zero and infinity specializations occur at 2. -/
 theorem distinctParity {A B C : ℕ} (h : A^3 + B^5 = C^11) (hc : Odd C) :
