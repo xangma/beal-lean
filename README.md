@@ -1,135 +1,59 @@
 # Partial results on Beal’s conjecture
 
-Beal’s conjecture says that if positive integers satisfy $A^r+B^s=C^u$ with $r,s,u>2$, then some prime divides all three bases. A counterexample would be a primitive equality, with $\gcd(A,B,C)=1$. It suffices to consider $r,s,u$ each independently equal to 4 or an odd prime. The unrestricted conjecture remains open. [Exponent reduction](Beal.lean)
+**Beal’s conjecture remains open.** It says that if positive integers satisfy $A^r+B^s=C^u$ with $r,s,u>2$, then a prime divides all three bases. A counterexample would have $\gcd(A,B,C)=1$. It suffices to let each exponent independently be 4 or an odd prime. [Reduction](Beal.lean)
 
-## Results
+[Current Frey argument](#current-direction) · [Route status](#route-status) · [Full results catalogue](Results.md) · [Reproduction commands](#reproduce)
 
-### Varying exponents
+## Current direction
 
-- **Every primitive counterexample** has $H=C^u\ge2^{80}$. Let $R=\operatorname{rad}(ABC)$ be the product of the distinct primes dividing the bases. Then $R^{105}<H^{71}$, $R>10^7$, and at least one of those primes is at least 59. If the even base is $2^h w$ with $w$ odd and $w\le2^h$, the two odd bases $a,b$ must satisfy $h<400\lceil\log_2 a\rceil\lceil\log_2 b\rceil$. [Height and prime factors](FullConjecture.md) · [Bound from the even base](ThreePowers.md#a-height-restriction-from-the-even-term)
-- **The smallest and largest bases must be separated.** Write $L=\min(A,B,C)>1$ and $N=\max(A,B,C)$. For every primitive equality with reduced exponents, $6500(\log N)^3\log(N/L)\ge\log(L/2)$, with natural logarithms. In one infinite family of squarefree bases, the two size comparisons force $r/u=11/5$ and $s/u=13/7$, putting both summands above $H/2$. [Base separation](ExponentGap.md#a-range-excluded-for-every-reduced-triple) · [Two-summand comparison](ExponentGap.md#both-summands-must-use-the-same-right-exponent)
-- **At most four balanced exponent triples pass a congruence for each fixed choice of bases.** Fix pairwise coprime $A,B,C>1$, let $e$ be the exponent on the largest base $N$, and suppose the exponents on the other two bases are coprime. The test requires both summands to lie in $[H/3,2H/3]$ and $A^r+B^s\equiv H\pmod{N^{\lceil e/2\rceil}}$. The bound holds throughout the necessary range $H=C^u\ge2^{80}$ and $3\le r,s,u<6500(\log N)^3$. [Four-candidate proof](BalancedCharacters.md#at-most-four-candidates-with-unrestricted-prime-factors)
-- **A rank-zero elliptic curve can exclude a single candidate.** Write $A^r B^s C^u=nt^3$ with $n$ cube-free. Equality forces $n$ to be a sum of two rational cubes. For $n>2$, the curve $y^2=x^3-432n^2$ must therefore have positive rank over $\mathbb Q$. One application rules out integer cubes among the sums and differences of $17^s$ and $521^u$ for all positive $s,u$ with $3\nmid su$. [Cube-sum proof](CubicSupport.md) · [Certified exclusion](CubicSupport.md#a-checkable-exclusion-independent-of-the-prime-support)
-- **Two squarefree bases force a primitive elliptic-curve point.** If two bases exceed one, are squarefree and have exponents prime to three, the equality supplies a point on $y^2=x^3+16n^2$ that is indivisible modulo torsion. This holds for all relative sizes of the summands. At rank one, at most one unordered triple of power values in this scope can occur for each $n$. [Primitivity proof](PrimitiveCubicPoint.md) · [Rank-one consequence](PrimitiveCubicPoint.md#a-second-additive-triple-on-a-rank-one-curve)
-- **A common divisor of the left exponents forces distinct primes into $C$.** Suppose $A,B>1$ are coprime and $D$ is any odd divisor of both $r$ and $s$. Then $C$ must have at least as many distinct prime factors as $D$ has positive divisors. For $D=h^k$ with $h$ an odd prime, Lean proves the bound $k+1$, including when $h\mid C$. Residues at the primes dividing $C$ can force such a common divisor. When $A$ itself is an $h$th power, this also gives exclusions with three distinct prime exponents in a family where $C$ is a product of two primes. [Prime-count proof](OddOrderDescent.md) · [Three distinct exponents](OddOrderDescent.md#an-exclusion-that-reaches-three-distinct-reduced-exponents) · [Lean theorems](Beal.lean)
-- **The right exponent can be recovered from an ideal class.** For a primitive equality with $A,B>1$ squarefree and $r,s,C$ odd, the ideal class selected by the equality has order exactly $2u$ in the class group of $\mathbb Q(\sqrt{-AB})$. In particular $2u$ must divide the class number. [Ideal class and exact order](QuadraticPowerDescent.md#odd-right-base-and-two-squarefree-left-bases)
-- **A composite middle base can be excluded for every exponent.** For example $3^r+30149^s=(3506c^2)^u$ has no primitive solution when $c\equiv2\bmod3$ and $c\equiv\pm29\bmod73$. For every fixed modulus $m$, there are candidates with varying base primes that pass both ideal-class tests separately, satisfy the equation modulo $m$, and satisfy $B^s\mid C^u-A^r$. A shared sign excludes one of the two resulting families. [Joint sign and all-exponent exclusion](JointOrientations.md#an-exclusion-for-every-exponent-while-both-ideal-tests-pass) · [Four other families](GeneratorPrimeDivisors.md)
-- A single Frey curve constrains the prime multiplicities in several families. For prime $p\ge7$, a primitive equality $(3a^p)^r+(5b^p)^s=C^p$ requires both $-3r$ and $-s$ to be nonzero squares modulo $p$. [Joint multiplicities and a locally soluble septic](JointMultiplicities.md)
-- **If one summand is a square, the base of the other must have a prime factor greater than 11** in any primitive Beal equality with bases greater than one. Of Bennett and Siksek’s 1,240 classified triples, 12 have $y^n-x^2>1$ itself a power of exponent at least three. In every one, $x^2$ has a prime of multiplicity exactly two. [Proof and classification](ExponentGap.md#using-the-primes-of-the-other-summands) · [Integer verifier](verify_exponent_gap.py)
+The active route compares a hypothetical primitive equality $a^q+c^h=C^p$ with candidate modular forms. Here $q,h,p>3$ are distinct primes with $q>h$. When both tests below hold, the exponents alone determine the conductor away from $p$ as the bases vary. Other forms with that conductor remain to be ruled out.
 
-### The $(3,5,p)$ family
+The hypergeometric Frey representation has parameter $t=-a^q/c^h$. Each test proves absolute irreducibility modulo every prime above $p$ and excludes one boundary specialization with complex multiplication (CM). At the indicated prime, the representation has conductor exponent three and the boundary candidate has exponent at most two.
 
-- **There are no positive coprime solutions to $A^3+B^5=C^{11}$ with $3\mid BC$ and $5\mid AC$.** The proof uses a genus-two curve, 2-descent and Chabauty over $\mathbb Q(\sqrt5)$. [Genus-two proof](CuspExclusion.md)
-- **For every prime $p\ge11$, a primitive solution with $15\mid A$ requires $30\mid A$, $p\nmid C$ and a quintic base $B$ with no prime factor $7$ or $13\bmod15$.** The permitted positive $B$ have density zero. Also $p\mid B$ requires $p\equiv-1\bmod15$. The allowed residues of $B\bmod9$ are $\pm1,\pm2$, restricted to $\pm1$ for $p\equiv\pm2\bmod5$. [Prime-divisor proof](Level135.md#prime-divisors-of-the-quintic-base) · [Genus-eleven target at exponent 11](Level135.md#an-explicit-global-cover-at-exponent-11)
-- For every prime $p\ge13$, a positive coprime solution of $A^3+B^5=C^p$ with $3\mid BC$ and $5\mid AC$ would require **$65708269123530=2\cdot3\cdot5\cdot11\cdot19\cdot29\cdot31\cdot41\cdot59\cdot61\cdot79\mid C$** and **$A\bmod220\in\{1,89,131,219\}$**. Some prime divisor $\ell\ge2p-1$ of $C$ satisfies $\ell\equiv\pm1\bmod p$. It is distinct from the eleven listed primes except possibly when $(p,\ell)=(13,79)$ or $(29,59)$. [Parity](UniformParity.md) · [Joint order tests](EvenRightBase.md#the-forced-prime-79) · [Cubic base](EvenRightBase.md#toric-splitting-at-a-common-parameter) · [Further prime divisor](EvenRightBase.md#the-unramified-alternative)
-- In this same family a computable test **forces $p\mid C$ for a set of primes of natural density $5/8$**. It uses the reductions of two fixed genus-two Jacobians and leaves the case $p\mid C$ open. [Trace test and density proof](VaryingPrime.md)
-- **For each fixed prime $p\ge13$, only finitely many global parameters can support both prescribed cyclotomic lines.** For a given first-cover point on the primitive branch, a cyclotomic $p$-torsion test on an explicit genus-two Jacobian decides whether it lifts to the second. Every finite list of local tests still admits infinitely many parameters. [Global lifting test](CompanionPrym.md) · [Finiteness](EvenRightBase.md#finitely-many-global-parameters-for-each-exponent) · [Local construction](EvenRightBase.md#common-parameters-at-finitely-many-places)
-- **There are no positive coprime solutions to $A^3+B^5=C^{19}$ with $3\mid BC$ and $5\mid AC$.** A solution would give a nonzero strict ideal character. These characters inject into the two-torsion of a torus class group whose ordinary class number is one. The proof uses Wang’s 2026 automorphy preprint and a certified bound for an Artin $L$-value. [Class-number proof and certificates](TorusClass19.md) · [Dyadic exclusion](JointPoints19.md#a-dyadic-tangent-test-on-the-pointed-prym)
-- Independently, at $p=19$ a solution would force Mordell–Weil rank at least three on the genus-four Jacobian. A rank upper bound of two would exclude the branch. In the current 2-descent, Selmer dimension three requires both $q=0$ and a nonzero Cassels–Tate row. [Rank obstruction](CuspLog19.md) · [Full Selmer dimension](MiddleReciprocity19.md#the-remaining-pairing-can-be-evaluated-at-2)
+| Test on the bases | Prime tested | Boundary candidate excluded |
+| --- | --- | --- |
+| $h\mid c$ and $(4a^q)^{h-1}\not\equiv1\pmod{h^2}$ | $h$ | $t=0$ |
+| $q\mid a$ and $(4c^h)^{q-1}\not\equiv1\pmod{q^2}$ | $q$ | $t=\infty$ |
 
-### Bounded bases and common exponent factors
+When both tests hold, the motive is modular up to Tate twist, and the exact prime-to-$p$ residual conductor is $\operatorname{rad}(qh\mathcal O_K)^3$ over $K=\mathbb Q(\zeta_q)^+\mathbb Q(\zeta_h)^+$. [Conductor proof and hypotheses](AdaptedFrey.md#an-exponent-dependent-field-and-an-irreducibility-test)
 
-- Lean proves the conjecture for $A,B,C\leq 6$ with unbounded exponents. It also proves that if an odd prime $q$ divides both left exponents and $A,B$ are coprime, then $C$ has two distinct prime factors, one congruent to $1\bmod 2q$. [General theorems](Beal.lean)
-- An exact search of bases 1 through 256 and exponents 3 through 1024 found 2,535 distinct equalities between power values and zero primitive solutions. The search counts each equality once across different representations of the same power. [Search program](Search.lean) · [Search result](search.log)
+**Next checkpoint.** Can the full conductor tables and allowed permutations force irreducibility when neither test applies, including when no exponent divides its own base? If the local tests can all fail, the next question is whether a global constraint can exclude surviving forms across the varying fields $K$. A full proof must also cover repeated exponents and triples containing 3 or 4.
 
 ## Pathways to resolving the conjecture
 
 ```mermaid
 flowchart LR
-    accTitle: Paths to resolving Beal’s conjecture
-    accDescr: All three reduced exponents vary independently. Height bounds, prime counts and congruences restrict the bases. With distinct odd prime exponents, at most four balanced candidates survive per fixed base triple. Two squarefree bases with exponents prime to three force a primitive point. When all three bases and exponents meet those conditions, the point passes the splitting tests at every odd base prime. Excluding a surviving point as the bases vary remains open. Dashed arrows mark open steps.
-    B["Beal’s conjecture"] -->|Disprove| X["Find a primitive equality<br/>None in the bounded search"]
-    B -->|Prove| T["All reduced triples<br/>4 or odd primes"]
-    T --> H["Every candidate<br/>H ≥ 2⁸⁰ and R¹⁰⁵ < H⁷¹"]
-    H -.-> U["Open<br/>A sufficient upper bound for H"]
-    T --> J["Quadratic factorizations<br/>Class orders and joint signs"]
-    J --> E["Some even-C base families<br/>excluded for every exponent"]
-    T --> P["Common odd exponent factors<br/>force distinct primes into C"]
-    J --> V["Some bases passing the sign test<br/>need four primes in C and have three"]
-    P --> V
-    P -.-> S["Open as the bases vary<br/>Can a point realize the required base powers?"]
-    T --> Z["Compare both summands<br/>Use congruences at the bases"]
-    Z --> I["Some infinite families excluded<br/>for every choice of Beal exponents"]
-    T --> Q["Balanced, distinct odd prime exponents<br/>At most four candidates per fixed base triple"]
-    Q -.-> S
-    T --> G["Cubic descent<br/>Rank and primitivity of the required point"]
-    G -.-> S
-    T --> F["A³ + B⁵ = Cᵖ"]
-    F --> K["3 ∣ BC and 5 ∣ AC<br/>p = 11 and 19 excluded"]
-    F --> N["15 ∣ A and prime p ≥ 11<br/>p ∤ C and density-zero B"]
+    accTitle: Current, fallback and retired routes for Beal’s conjecture
+    accDescr: The active hypergeometric Frey approach excludes boundary candidates under two tests. Other inputs and forms remain open. The fallback requires an upper height bound. Earlier transfers using rational elliptic twists or fixed covers encountered distinct obstructions. Dashed arrows mark open steps.
+    B["Full Beal conjecture<br/>All reduced triples"]
+    B -->|Active| F["Hypergeometric Frey representation<br/>Two tests on boundary candidates"]
+    F -.-> O["Open<br/>Cover other inputs<br/>Eliminate remaining forms"]
+    B -->|Fallback| H["Height and radical bounds"]
+    H -.-> U["Open<br/>Prove a sufficient upper bound for height"]
+    B -->|Retired transfer| J["Rational twists at the calibrated j<br/>Base primes persist in the conductor"]
+    B -->|Retired transfer| S["Fixed (3,5,p) covers<br/>Automatic transfer preserves the signature"]
 ```
 
-**What would close the height argument?** A proof that the remaining candidates satisfy $H\le2^{16}R^{7/6}$ would combine with $R^{105}<H^{71}$ to force $H<2^{80}$, inside the published search. That upper bound is unproved. [Derivation and search range](FullConjecture.md#a-height-estimate-that-would-suffice)
+<a name="results"></a>
 
-**What happens after the sign test?** Fix the bases and the parities of $r,u$. If either exponent is odd, at most two simultaneous choices of square roots occur at the odd primes dividing $B$. In an infinite family that passes the joint sign, $C=2qc^2$ has just three distinct prime divisors. The residues at $q,c$ force $h^3$ to divide both left exponents for an odd prime $h$. Four distinct primes would then have to divide $C$. This excludes those bases for every $r,s,u\ge3$. [Joint root choices](JointOrientations.md#what-survives-in-general) · [Exclusion after the sign test](OddOrderDescent.md#what-the-previous-surviving-sign-permits)
+## Route status
 
-**Where does the prime count stop?** Even after absorbing any perfect powers in the left bases into $r,s$, the resulting exponents can be coprime. For every $C>1$, every depth $v\ge1$ and every pair of coprime reduced exponents $r,s$, there are coprime squarefree $A,B$ with $C^v\mid A^r+B^s$. The case where $v=u$ and both summands are smaller than $C^u$ remains open in general. A right exponent of 4 leaves the prime count unchanged. In the right-fourth-power family previously investigated, the joint sign already follows from the earlier tests. [Coprime exponents and the size gap](OddOrderDescent.md#where-the-test-stops) · [Right fourth powers](JointOrientations.md#why-the-right-fourth-power-gives-no-additional-exclusion-here)
-
-**How do the congruences intersect?** Three base congruences exclude an infinite squarefree family by forcing a common odd prime divisor of $r,s,u$. Each pair admits distinct odd prime exponents. A second family escapes the three-base character test. Fix its right base $C=2q$ and intervals of fixed relative width for the two prime bases on the left. As $u$ grows, the proportion of eligible largest primes that work modulo themselves for even one allowed companion tends to zero. Individual exceptions remain possible. The $abc$ conjecture would imply that only finitely many balanced triples pass the congruence modulo $N^{\lceil e/2\rceil}$ with distinct odd prime exponents outside permutations of $(3,5,7)$. [Three-base exclusion](BalancedCharacters.md#an-exclusion-using-all-three-bases) · [Intersection and conditional bound](CubicSupport.md#intersection-with-the-earlier-tests)
-
-**What remains after the rank test?** Fix two coprime squarefree bases and the three exponent residues modulo 3, with nonzero residue on the varying base. Among squarefree third bases coprime to $3$ and the fixed bases, of the parity making exactly one base even, the excluded set has lower relative density at least $1/6$. This counts bases before the balance and largest-base tests. Balanced examples with arbitrarily large distinct prime exponents can have a rational point in the required class and satisfy any prescribed fixed modulus. Equality requires a point on the diagonal cubic with coordinates proportional to $(A^{\lfloor r/3\rfloor}, B^{\lfloor s/3\rfloor}, C^{\lfloor u/3\rfloor})$. [Density theorem](CubicSupport.md#how-often-the-rank-test-excludes-a-whole-residue-pattern) · [Examples and remaining gap](CubicSupport.md#what-survives-the-global-descent)
-
-**Which base primes can rule out a primitive point?** For every pair of coprime squarefree $B,C>1$, one can compute a modulus $M$ such that $M\mid D$ rules out any one of $D^3,B^s,C^u$ being the sum of the other two, for all $s,u\ge4$ prime to three. The modulus depends on $B,C$. When all three bases are squarefree and all three exponents are prime to three, every rational nontorsion point already passes the splitting tests at the odd primes dividing the bases. A test at two excludes a rank-two example. Ruling out a primitive point that passes at two remains open as the bases vary. [Splitting proof, progression and limits](PrimitiveCubicPoint.md#a-quadratic-character-that-must-split-at-the-base-primes)
-
-**How far does $(3,5,p)$ reach?** For primes $p\ge11$, a rational change of parameter that cancels all three inertia groups using only the source exponents can only permute $3,5,p$. The reduced signature $(3,4,11)$ already lies outside its reach. Even at that signature, the local power equation permits arbitrarily large primes in the residual conductor of the common Frey curve. [Cover obstruction](FullConjecture.md#how-far-the-existing-covers-reach) · [Conductor calculation](FullConjecture.md#a-height-estimate-that-would-suffice)
-
-At $p=31$, a primitive solution with $3\mid BC$ and $5\mid AC$ would give a fourth independent divisor class. The rank-three descent requires strict dimension one and odd localization rank eight. An independent test leaves just 15 possible full $31$-division fields for the normalized plus Frey Jacobian. The cubic base modulo 683 selects one or seven of these fields. Every field passes the comparisons at 31 and 683 for some base. [Rank criterion](CuspLog31.md) · [Ordinary class and dyadic relation test](Dyadic31.md#ordinary-classes-and-nine-dyadic-relations) · [Division-field and base tests](VaryingPrime.md#a-condition-on-the-actual-cubic-base-at-31-and-683)
-
-For pairwise coprime exponents $r,s,u$, every $t\ne0,1$ in any field occurs as $-b^s/a^r$ for nonzero $a,b,c$ satisfying $a^r+b^s=c^u$. Thus testing the power equation at an auxiliary prime discards no noncuspidal parameter, even when $15p\mid\ell-1$ for $(3,5,p)$ with $p\ge7$ prime. The stable line in the Frey representation supplies an additional restriction in this family. [Lean proof](Beal.lean) · [Pacetti and Villagra Torcomian, Remark 7.15](https://arxiv.org/html/2512.17845v1#S7.Thmprop15)
-
-## Which files matter for which result?
-
-| To follow | Start here | What the supporting files establish |
-| --- | --- | --- |
-| The full conjecture | [Reduction and height](FullConjecture.md), [three-power estimates](ThreePowers.md) and [joint multiplicities](JointMultiplicities.md) | These give the bounds on every counterexample and the hypotheses for further exclusions using a Frey curve. |
-| The quadratic factorizations | [Exact class order](QuadraticPowerDescent.md), [extra prime divisors](GeneratorPrimeDivisors.md) and [joint signs](JointOrientations.md) | These identify the parity and base restrictions, the excluded families, and candidates that pass the tests. |
-| The restricted $p=11$ proof | [Cusp exclusion](CuspExclusion.md) | The local sieve forces a stable line, the explicit cover represents it, and descent and Chabauty exclude its finite parameters. The checks below reproduce the computational steps. |
-| The argument for all $p\ge13$ in this family | [Uniform parity](UniformParity.md), [the even right-hand base](EvenRightBase.md) and [the companion Jacobian](CompanionPrym.md) | These notes give the eleven forced prime divisors, the global lifting criterion and the remaining rational-point problem. |
-| The restricted $p=19$ proof | [Dyadic exclusion](JointPoints19.md#a-dyadic-tangent-test-on-the-pointed-prym), [strict classes](StrictClasses19.md) and [torus class number](TorusClass19.md) | The dyadic comparison forces a nonzero character. The class-number certificate excludes it. |
-| Independent calculations | [Degree-11 fields](DegreeEleven.md), [bounded quintic points](CuspClasses.md#small-points-and-their-images) and [bounded integer search](Search.lean) | These give additional field restrictions or results within stated search bounds. They can be skipped when following the main exclusion. |
-
-At exponent 19, the coefficient-recovery script regenerates the cover from the original archive. Its verifier can check the stored coefficients directly. [Coefficient recovery](recover_cover19.py) · [Cover verifier](verify_cover19.py)
+| Route | Status and evidence |
+| --- | --- |
+| Height and radical | **Fallback.** Every counterexample has $H=C^u\ge2^{80}$ and $R^{105}<H^{71}$ for $R=\operatorname{rad}(ABC)$. An upper bound $H\le2^{16}R^{7/6}$ on the remaining candidates would put them inside the verified search range. This bound is unproved. [Height argument](FullConjecture.md#a-height-estimate-that-would-suffice) · [Limit of the derivative estimate](PowerWronskian.md) |
+| Cubic descent, balanced powers and prime factors | **Reusable results.** These exclude specified candidates or families. The cubic splitting test, for example, is automatic for rational nontorsion points at every odd base prime when all three bases are squarefree and all exponents are prime to three. [Size and congruence tests](Results.md#base-sizes-and-balanced-powers) · [Cubic descent](Results.md#cubic-descent) · [Prime factors and ideal classes](Results.md#prime-factors-and-ideal-classes) |
+| Direct elliptic transfer | **Retired construction.** For the calibrated $j=1728a^q/C^p$ and squarefree left bases, every prime of $ac$ outside $6p$ persists in the conductor under every rational twist. Removing these primes by extension forces them into the field discriminant. [Twist and field calculations](AdaptedFrey.md#all-rational-twists-of-the-adapted-elliptic-curve) |
+| The $(3,5,p)$ programme | **Archived special cases.** The restricted $p=11,19$ branches have exclusions. The $p=31$ work gives necessary conditions. Automatic transfer of the covers preserves the signature up to permutation for $p\ge11$. [Results and proof chains](Results.md#fixed-exponent-families) · [Transfer obstruction](FullConjecture.md#how-far-the-existing-covers-reach) |
+| Bounded searches | **Finite evidence.** Lean proves the conjecture for bases at most six with unbounded exponents. A separate search covered bases through 256 and exponents through 1024. [Bounds and search record](Results.md#bounded-verification) |
 
 ## Reproduce
 
-The repository pins Lean 4.36.0 and mathlib revision `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`. With Elan installed, run from the repository root.
+From the repository root, use Elan for the pinned Lean toolchain and PARI/GP for the current conductor certificate.
 
 ```sh
 lake exe cache get
 lake build
+gp -fq verify_adapted_frey.gp
 ```
 
-The default build checks nine Lean modules, including the joint exponent comparison, the prime count for a common prime power, the height cutoffs, the full-modulus criteria and finite certificates for the locally soluble septic. For the four-candidate result, Lean checks the algebraic lemmas and numerical inequalities. The counting argument is given in the written proof. Some exponent-19 matrix proofs also take generated inputs from their own drivers. [Exponent comparisons and character lemmas](ThreePowers.lean) · [Counting argument](BalancedCharacters.md#at-most-four-candidates-with-unrestricted-prime-factors) · [Prime-count theorems](Beal.lean) · [Example driver and kernel checks](MiddleReciprocity19.md)
-
-Run `python3 -B verify_exponent_gap.py` to check the squarefree size example and the square-summand exclusion. It downloads the authors’ table and verifies its SHA-256 digest, or accepts a local copy as its argument.
-
-Run `python3 -B verify_balanced_characters.py` to check the squarefree balanced example and its three congruences using integer arithmetic.
-
-Run `gp -q -f verify_cubic_support.gp` with PARI/GP to check the balanced example from the cubic descent and certify an odd multiple of each of the five class numbers. Lean checks the point and cube-sum identities. The density bound uses published Selmer averages in the written proof. [Lean identities](ThreePowers.lean) · [Density argument and sources](CubicSupport.md#how-often-the-rank-test-excludes-a-whole-residue-pattern)
-
-Run `gp -q -f verify_primitive_cubic_point.gp` to reproduce the class groups, prime-ideal classes, ranks and congruences in the two higher-rank examples. Lean checks six algebraic and numerical lemmas used in the written primitivity and splitting proofs. [Lemmas](ThreePowers.lean) · [Proofs](PrimitiveCubicPoint.md)
-
-Run the Python certificates with assertions enabled. The first command recomputes the local trace tables offline. The second also compares the Hecke coefficients against the public LMFDB SQL mirror and requires `psql` and network access.
-
-```sh
-python3 -B verify_signature3511.py
-python3 -B verify_signature3511.py --lmfdb
-```
-
-The following commands check the birational map, identification with the Frey cover, cusp restrictions, rank bound and the two logarithm matrices. The FLINT scripts declare their dependencies for `uv`. The descent and the independent Coleman integration were run with SageMath 10.10. Lean checks the finite permutation, trace, residue and matrix calculations. The global arithmetic geometry is given as a written proof.
-
-```sh
-uv run --python 3.12 verify_hyperelliptic.py
-sage -python verify_belyi_ramification.py
-uv run --python 3.12 verify_monodromy.py
-python3 -B verify_cusp_classes.py
-sage -python rank_certificate.py
-uv run --python 3.12 chabauty_certificate.py
-sage -python verify_coleman.py
-```
-
-To repeat the bounded search with the same Lean environment, run
-
-```sh
-lake env lean -j1 --run Search.lean 256 3 1024
-```
+Lean checks the adapted elliptic discriminant and twist-valuation identities. PARI checks 1,152 local reduction cases and 1,240 translated polynomial constants. The hypergeometric irreducibility and height arguments are written proofs. [All reproduction commands](Results.md#reproduce) · [Results catalogue](Results.md)
