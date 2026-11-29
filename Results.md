@@ -2,6 +2,24 @@
 
 The proof notes below give the hypotheses, deductions and certificates for each route. The README records which question is being pursued. [Current direction](README.md#current-direction) · [Proof pathway](README.md#pathways-to-resolving-the-conjecture)
 
+## A bound independent of the moving odd prime
+
+Let $a^d+c^e=B^p$ be primitive with nonzero signed outside bases, $B>1$ even and $p$ prime. Take distinct primes $d,e\ge7$ congruent to $3\bmod4$. For $B=2^k\ell$ with $\ell$ any odd prime, a computable $P(d,e)$ bounds $p$ in each row. The cases $\ell=d,e$ follow separately from the fixed-support height bound. [Theorem and hypotheses](MovingPrimePlus.md) · [Fixed-support height bound](ExponentDepths.md#the-equality-supplies-a-point-of-exact-depth)
+
+| Outside exponents | Outside bases | Multiplicity of 2 |
+| --- | --- | --- |
+| Any such $d,e$ | $e\nmid a$ and $d\nmid c$ | Every $k\ge1$ |
+| $d\equiv-1\bmod e$ | All primitive $a,c$ | Every odd $k$ |
+| $d\equiv-1\bmod e$ | $e\mid a$ and $d\mid c$ | Every $k\ge1$ |
+
+For fixed $d,e$, only finitely many $\ell$ occur in the covered families, even allowing composite middle exponents $n\ge3$. Even $n$ gives the fixed signature $(d,2,e)$. Odd $n$ reduces to a prime divisor of $n$ while preserving the parities of all base multiplicities. The uniform bound leaves finitely many hyperbolic signatures, to which the Darmon–Granville theorem applies. This also gives finiteness when $B=2^k\ell^m$ in these families. For even $m$ the middle power is a square or twice a square. The proof does not give an effective list of the possible $\ell$ or exclude the small exponents. [Finiteness argument](MovingPrimePlus.md) · [Darmon–Granville, Theorem 2](https://www.math.mcgill.ca/darmon/pub/Articles/Research/12.Granville/pub12.pdf#page=3)
+
+**Where the equality enters.** A rational root of the reference polynomial would solve one of two fixed Thue equations from a Dickson polynomial factorization. Their height bound is independent of the primes of $B$. For larger $p$ the action on the roots supplies an irreducible dihedral representation modulo 2. The odd valuation at 2 in the second row lets either orientation meet Allen’s modularity criterion. When both outside divisibilities hold, the comparison at the other outside prime uses a vanishing Cartier–Manin matrix. After modularity and level lowering, the trace at 2 gives the bound on $p$. [Thue step](MovingPrimePlus.md#an-integer-root-forces-a-fixed-thue-equation) · [Modularity at 2](MovingPrimePlus.md#choosing-a-modular-reference-at-2) · [Comparison at the outside prime](MovingPrimePlus.md#the-comparison-at-the-other-outside-exponent) · [Allen’s main theorem](https://arxiv.org/pdf/1301.1113#page=2)
+
+**Extensions and limits.** For a general even $B$ coprime to $de$, the first row still applies if each odd prime of even multiplicity in $B$ is different from $\pm1$ modulo each of $d,e$. The second row also needs $15\nmid B$. For the third row the only conditions on $B$ are evenness, $\gcd(B,de)=1$ and $15\nmid B$. In the first row the two inequalities $B^{h-1}\not\equiv1\bmod{h^2}$ for $h=d,e$ suffice for all primitive outside bases, after including $d,e$ in the cutoff. For $B=2^k\ell$ and odd $k$ there is also a bound without either condition modulo 4 when $e\ge7$ is prime, $d>\max(e,U(e))$ is prime for an effective $U(e)$, and $e\nmid a$. [Extensions and effective constants](MovingPrimePlus.md#from-modularity-to-an-effective-bound)
+
+On the progression $d\equiv-1\bmod{4e}$ with $e\equiv3\bmod4$, a two-prime solution above the bound would require even $k$ and exactly one of $e\mid a$ and $d\mid c$. In the unique choice $(x,h)=(a,e)$ or $(c,d)$ with $h\nmid x$, it would also require $x>0$ and $hx\ell\equiv7\bmod8$. Then the reference quadratic field is CM and splits at every place above 2, leaving Allen’s criterion insufficient in that orientation. Other outside pairs and all exponents at or below the corresponding bound remain outside this conclusion. [Residue and remaining gap](MovingPrimePlus.md#from-modularity-to-an-effective-bound)
+
 ## Possible exponents for a given set of base primes
 
 Fix $r,s\ge3$, put $m=\operatorname{lcm}(r,s)$, and let $\ell>m+1$ be prime. If $\pm a^r\pm c^s=(2^k\ell)^p$ with $\gcd(a,c)=1$, $ac\ne0$ and $k,p\ge1$, then $p$ belongs to an effectively computable set of size at most $C_{r,s}\log\ell$. It is the same set for every $k$, every pair of outside bases and all four sign choices. For fixed $r,s$, the fraction of primes in $[(\log\ell)^2,2(\log\ell)^2]$ that survive is $O_{r,s}(\log\log\ell/\log\ell)$. [Statement and proof](ExponentDepths.md)
@@ -167,6 +185,8 @@ The same command checks `runge_rank_place_bound`, `balanced_power_cofactor` and 
 For the common splitting condition, `lake env lean ThreePowers.lean` checks `differences_span_zero_sum`, `infinity_parameter_scaling`, `strict_localization_from_division` and `division_from_torsion_lift`. The class-group quotient, the construction of $M$ and the local solvability results are written proofs. [Lean declarations](ThreePowers.lean) · [Arithmetic and geometric arguments](JointFactorSelmer.md)
 
 For the exponent count, the same command checks `cusp_chart_inverse`, `cusp_factor_order_difference`, `character_kills_fixed_class`, `depth_layer_map_iff` and `occupied_depth_bound`. It prints only standard Lean axioms for each declaration. The full project build passed. The identification of the exact depth, the height and rank bounds, and class-group reflection are written arguments. [Lean declarations](ThreePowers.lean) · [Proof and sources](ExponentDepths.md)
+
+For the uniform exponent bound, `lake env lean ThreePowers.lean` checks `plus_rotation_discriminant`, `dickson_eval_sum`, `dickson_thue_square`, `thue_cofactor_unit`, `thue_odd_valuation`, `thue_fixed_trace`, `dickson_affine_orbit_average`, `plus_cartier_exponents` and `plus_dyadic_orientation`. The nine declarations report only standard Lean axioms. The full project build passed. The Thue height estimate, the modularity and irreducibility arguments, level lowering and the finiteness deduction are written proofs. [Lean declarations](ThreePowers.lean) · [Proof and sources](MovingPrimePlus.md)
 
 Run `gp -q -f verify_cubic_support.gp` with PARI/GP to check the balanced example from the cubic descent and certify an odd multiple of each of the five class numbers. Lean checks the point and cube-sum identities. The density bound uses published Selmer averages in the written proof. [Lean identities](ThreePowers.lean) · [Density argument and sources](CubicSupport.md#how-often-the-rank-test-excludes-a-whole-residue-pattern)
 

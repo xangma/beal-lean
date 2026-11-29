@@ -1082,6 +1082,121 @@ theorem occupied_depth_bound (q m : ℕ) (hq : 1 ≤ q) (rank size : ℕ → ℕ
         _ ≤ _ := ih (by omega)
   exact bound m le_rfl
 
+/-- The radical that interchanges the two Dickson parameters uses the signed numerator. -/
+theorem plus_rotation_discriminant {X Y W : ℤ} (h : X + Y = W) :
+    (2 * Y + 4 * X) ^ 2 - 4 * Y ^ 2 = 16 * X * W := by
+  rw [← h]
+  ring
+
+/-- The Dickson parameter can be any product, including a square divisible by a base prime. -/
+theorem dickson_eval_sum {R : Type*} [CommRing R] (a b : R) :
+    ∀ n : ℕ, (Polynomial.dickson 1 (a * b) n).eval (a + b) = a ^ n + b ^ n
+  | 0 => by simp; norm_num
+  | 1 => by simp
+  | n + 2 => by
+    simp only [Polynomial.dickson_add_two, Polynomial.eval_sub, Polynomial.eval_mul,
+      Polynomial.eval_X, Polynomial.eval_C, dickson_eval_sum a b (n + 1), dickson_eval_sum a b n]
+    simp only [pow_succ]
+    ring
+
+/-- The square cofactor of the Dickson value on the parametrization
+Z = a² + b², Y = ab, including when a = b. -/
+theorem dickson_thue_square {R : Type*} [CommRing R] (a b : R) (n : ℕ) :
+    (Polynomial.dickson 1 ((a * b) ^ 2) n).eval (a ^ 2 + b ^ 2) - 2 * (a * b) ^ n =
+      (a ^ 2 + b ^ 2 - 2 * (a * b)) *
+        (∑ i ∈ Finset.range n, a ^ i * b ^ (n - 1 - i)) ^ 2 := by
+  rw [mul_pow a b 2, dickson_eval_sum, mul_pow, pow_right_comm a 2 n,
+    pow_right_comm b 2 n]
+  have hs := geom_sum₂_mul a b n
+  calc
+    _ = (a ^ n - b ^ n) ^ 2 := by ring
+    _ = _ := by rw [← hs]; ring
+
+/-- Primes absent from the whole middle base cannot occur in its square cofactor. -/
+theorem thue_cofactor_unit {H B p : ℕ} (hs : H ^ 2 ∣ 4 * B ^ p)
+    (havoid : ∀ q : ℕ, q.Prime → q ∣ 2 * B → ¬ q ∣ H) : H = 1 := by
+  by_contra h
+  obtain ⟨q, hq, hqH⟩ := Nat.exists_prime_and_dvd h
+  have hqW := (dvd_trans (dvd_trans hqH (show H ∣ H ^ 2 by simp [sq])) hs)
+  apply havoid q hq _ hqH
+  rcases hq.dvd_mul.mp hqW with h4 | hB
+  · have h2 : q ∣ 2 := hq.dvd_of_dvd_pow (show q ∣ 2 ^ 2 from h4)
+    exact dvd_mul_of_dvd_left h2 _
+  · exact dvd_mul_of_dvd_right (hq.dvd_of_dvd_pow hB) _
+
+/-- At an odd valuation a product of a linear factor and a square has positive
+valuation on the linear factor. -/
+theorem thue_odd_valuation {L H B p q : ℕ} (hL : L ≠ 0) (hH : H ≠ 0) (hB : B ≠ 0)
+    (hq : q.Prime) (hq2 : q ≠ 2) (hp : Odd p) (hv : Odd (B.factorization q))
+    (heq : L * H ^ 2 = 4 * B ^ p) : q ∣ L := by
+  have he := congrArg (fun t : ℕ => t.factorization q) heq
+  have h4 : (4 : ℕ).factorization q = 0 := by
+    apply Nat.factorization_eq_zero_of_not_dvd
+    intro hd
+    have h2 : q ∣ 2 := hq.dvd_of_dvd_pow (show q ∣ 2 ^ 2 from hd)
+    exact hq2 ((Nat.prime_dvd_prime_iff_eq hq Nat.prime_two).mp h2)
+  simp only [Nat.factorization_mul hL (pow_ne_zero _ hH),
+    Nat.factorization_mul (by decide : 4 ≠ 0) (pow_ne_zero _ hB),
+    Nat.factorization_pow, Finsupp.add_apply, Finsupp.smul_apply, smul_eq_mul, h4,
+    zero_add] at he
+  by_contra hn
+  rw [Nat.factorization_eq_zero_of_not_dvd hn, zero_add] at he
+  obtain ⟨m, hm⟩ := hp.mul hv
+  omega
+
+/-- Frobenius can fix a primitive cyclotomic trace only in the two split residues. -/
+theorem thue_fixed_trace {F : Type*} [Field F] {z : F} {h q : ℕ}
+    (hz : z ≠ 0) (hq : 0 < q) (ho : ∀ j : ℕ, z ^ j = 1 → h ∣ j)
+    (hf : z ^ q + (z ^ q)⁻¹ = z + z⁻¹) : h ∣ q - 1 ∨ h ∣ q + 1 := by
+  rcases frey_ratio_trace (pow_ne_zero _ hz) hz hf with he | he
+  · left
+    apply ho
+    apply mul_right_cancel₀ hz
+    simpa [← pow_succ, Nat.sub_add_cancel hq] using he
+  · exact Or.inr (ho _ (by rwa [pow_succ]))
+
+/-- Every affine permutation of an orbit fixes its average if the orbit size
+is invertible in the field of indices. -/
+theorem dickson_affine_orbit_average {F ι : Type*} [Field F] [Fintype ι]
+    (z : ι → F) (s : ι ≃ ι) (a b : F) (hs : ∀ i, z (s i) = a * z i + b)
+    (hn : (Fintype.card ι : F) ≠ 0) :
+    a * ((∑ i, z i) / Fintype.card ι) + b = (∑ i, z i) / Fintype.card ι := by
+  have hsum : (∑ i, (a * z i + b)) = ∑ i, z i := by
+    simp_rw [← hs]
+    exact Equiv.sum_comp s z
+  simp only [Finset.sum_add_distrib, ← Finset.mul_sum, Finset.sum_const,
+    Finset.card_univ, nsmul_eq_mul] at hsum
+  field_simp [hn]
+  linear_combination hsum
+
+/-- No Cartier-Manin coefficient has the required degree modulo h when
+the residue characteristic is -1 modulo 2h and the genus is (h-1)/2. -/
+theorem plus_cartier_exponents {h n i j : ℤ} (hi : 1 ≤ i) (hj : 1 ≤ j)
+    (hij : i + j < h) :
+    ¬ h ∣ (2 * h * n - 1) * i - j - (h * n - 1) := by
+  rintro ⟨w, hw⟩
+  have hd : h ∣ i + j - 1 := ⟨2 * n * i - n - w, by linear_combination -hw⟩
+  have hle := Int.le_of_dvd (by omega : 0 < i + j - 1) hd
+  omega
+
+/-- Opposite odd units select one ramified quadratic square class at 2. -/
+theorem plus_dyadic_orientation {a c v : ℤ} (hac : (a + c) % 4 = 0)
+    (ha : a % 2 = 1) (hv : v % 2 = 1) : (a * v) % 4 = 3 ∨ (c * v) % 4 = 3 := by
+  have hc : c % 4 = (4 - a % 4) % 4 := by omega
+  rcases (show a % 4 = 1 ∨ a % 4 = 3 by omega) with h | h <;>
+    rcases (show v % 4 = 1 ∨ v % 4 = 3 by omega) with j | j <;>
+    simp [Int.mul_emod, hc, h, j]
+
+#print axioms plus_rotation_discriminant
+#print axioms dickson_eval_sum
+#print axioms dickson_thue_square
+#print axioms thue_cofactor_unit
+#print axioms thue_odd_valuation
+#print axioms thue_fixed_trace
+#print axioms dickson_affine_orbit_average
+#print axioms plus_cartier_exponents
+#print axioms plus_dyadic_orientation
+
 #print axioms cusp_chart_inverse
 #print axioms cusp_factor_order_difference
 #print axioms character_kills_fixed_class

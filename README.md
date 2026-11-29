@@ -6,21 +6,22 @@
 
 ## Current direction
 
-Fix any two outside exponents $r,s\ge3$ and a prime $\ell>\operatorname{lcm}(r,s)+1$. For a primitive equality $\pm a^r\pm c^s=(2^k\ell)^p$, **all possible exponents $p$ belong to one computable set of at most $C_{r,s}\log\ell$ integers**. The same set works for every $k\ge1$ and every pair of coprime nonzero outside bases $a,c$. This includes cubes, fourth powers and repeated exponents. [Theorem and construction](ExponentDepths.md)
+Consider a primitive equality $a^d+c^e=(2^k\ell)^p$ with nonzero signed outside bases, an odd prime $\ell$ and a prime exponent $p$. For every prime $e\ge7$ congruent to $3\bmod4$ and every prime $d\equiv-1\bmod{4e}$, **odd $k$ forces $p\le P(d,e)$ for a computable bound independent of $\ell,k,a,c$**. Both outside exponents can grow. More generally, for any distinct primes $d,e\ge7$ congruent to $3\bmod4$, the bound holds for every $k\ge1$ when $e\nmid a$ and $d\nmid c$. [Uniform bound and hypotheses](MovingPrimePlus.md)
 
-For example, the fraction of prime exponents in $[(\log\ell)^2,2(\log\ell)^2]$ left by this test tends to zero as $\ell$ grows. For an arbitrary even base $B$, fixing the product $R$ of its distinct prime factors gives a computable set of $R^{o_{r,s}(1)}$ candidates as $R$ grows, even when every prime multiplicity in $B$ varies. [General prime supports](ExponentDepths.md#other-supports-and-the-remaining-question)
+If the reference polynomial has a rational root, the equality turns it into a solution of one of two fixed Thue equations. This bounds $p$ in the rational-root case. Above that bound a modular comparison at 2 bounds $p$ independently of the moving prime. For each fixed outside pair in the odd-$k$ family, only finitely many $\ell$ can occur, even allowing every middle exponent $n\ge3$. The proof gives no effective list of those primes. [Thue equations](MovingPrimePlus.md#an-integer-root-forces-a-fixed-thue-equation) · [Modular bound and finiteness](Results.md#a-bound-independent-of-the-moving-odd-prime)
 
-**Next checkpoint.** The construction includes points on the Jacobian that need not come from a primitive solution on the original curve. Even one surviving exponent could admit a counterexample. Can the two coordinates of an actual curve point rule out the survivors as the prime factors of $B$ and the exponents vary? The constants still depend on $r,s$. No numerical candidate set has been computed. [What the count leaves open](ExponentDepths.md#other-supports-and-the-remaining-question)
+**Next checkpoint.** On the same progression, an equality with $p>P(d,e)$ requires even $k$, exactly one of $e\mid a$ and $d\mid c$, and a particular quadratic field that splits above 2. Can the equation rule out this case or supply a modular comparison that still bounds $p$? The exponents at or below the cutoff, other outside pairs and unrestricted even bases also remain open. [Exact residue and remaining cases](MovingPrimePlus.md#from-modularity-to-an-effective-bound)
 
 ## Pathways to resolving the conjecture
 
 ```mermaid
 flowchart LR
     accTitle: Current, fallback and retired routes for Beal’s conjecture
-    accDescr: For each pair of outside exponents the prime factors of the even base restrict its exponent to a sparse set. The open step is to exclude surviving exponents using the actual curve point. The fallback needs an upper height bound. Two earlier transfers are retired. Dashed arrows mark open steps.
+    accDescr: For an infinite family of outside exponent pairs and an even base of the form two to an odd power times an odd prime, the middle prime exponent has a uniform upper bound. The remaining even power of two and the exponents below the bound are open. The fallback needs an upper height bound. Two earlier transfers are retired. Dashed arrows mark open steps.
     B["Full Beal conjecture<br/>All reduced triples"]
-    B -->|Active| F["Prime factors of the even base<br/>restrict the possible exponents"]
-    F -.-> O["Open for a surviving exponent<br/>Use both coordinates of the curve point"]
+    B -->|Active| F["Two-prime even base, odd k<br/>The exponent bound is independent of the odd prime<br/>for an infinite family of outside pairs"]
+    F -.-> O["Open for even k<br/>Exactly one outside exponent divides the opposite base<br/>The quadratic field splits above 2"]
+    F -.-> E["At or below the bound<br/>Determine whether any solutions remain"]
     B -->|Fallback| H["Height and radical bounds"]
     H -.-> U["Open<br/>Prove a sufficient upper bound for height"]
     B -->|Retired transfer| J["Rational twists at the calibrated j<br/>Base primes persist in the conductor"]
@@ -33,6 +34,7 @@ flowchart LR
 
 | Route | Status and evidence |
 | --- | --- |
+| Exponents for given base primes | **Candidate count for every outside pair.** For $B=2^k\ell$ and $\ell>\operatorname{lcm}(r,s)+1$, one computable set of size at most $C_{r,s}\log\ell$ covers every $k$ and all primitive outside bases. For arbitrary $B$ of radical $R$, the count is $R^{o_{r,s}(1)}$ even when every multiplicity varies. A single candidate can still survive. [Theorem and generalization](ExponentDepths.md) |
 | Splitting above the outside bases | **Exclusion with prescribed divisors.** For distinct primes $r,s,p>3$, $B=2^k\ell$, $\gcd(rs,acB)=1$ and sufficiently large $p$, a computable $M$ with $M\mid ac$ rules out equality. For infinitely many $\ell$ the divisibility still permits solutions at every place separately. Class-group reflection returns the same unknown dimension, and whether the equation forces an obstructing prime of $ac$ remains open. [Splitting condition](JointFactorSelmer.md#an-exclusion-using-the-primes-of-either-outside-base) · [Reflection calculation](ExponentDepths.md#what-class-group-reflection-determines) |
 | Cyclotomic Runge bound | **Finite search in a restricted family.** If the even base has two prime factors and both multiplicities are divisible by the smaller outside exponent, an effective bound covers all three bases and $p$ for each fixed outside pair. When the odd prime occurs once and $p$ is large, combining the two factorizations leaves only one closed point above infinity, so this Runge criterion fails. [Height bound](MovingPrimeRunge.md#a-height-bound-independent-of-the-moving-prime) · [Joint cover calculation](JointFactorSelmer.md#both-sets-of-linear-factors-at-the-same-point) |
 | Frey representations and powers of two | **Bounds for other families.** Traces at 2 or at a fixed odd divisor of the even base bound its exponent under specific modularity hypotheses. A separate height argument covers a pure power of two for every fixed pair of outside exponents at least three. [Hypotheses and proofs](Results.md#a-bound-for-the-exponent-on-the-even-base) |
@@ -52,4 +54,4 @@ lake build
 gp -fq verify_adapted_frey.gp
 ```
 
-Lean checks the algebra of the coordinates at infinity and the subgroup and index identities used to count exponents. The geometric, height and class-group arguments are written proofs. PARI checks the earlier conductor and finite-field calculations. [Verification details and commands](Results.md#reproduce) · [Results catalogue](Results.md)
+Lean checks the polynomial identities, prime-factor arithmetic and local congruences used in the uniform bound. The modularity and finiteness arguments are written proofs. PARI checks the earlier conductor and finite-field calculations. [Verification details and commands](Results.md#reproduce) · [Results catalogue](Results.md)
