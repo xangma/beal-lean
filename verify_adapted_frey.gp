@@ -96,4 +96,34 @@ check_determinant_sign() = {
   print(count, " Frobenius-stable pairs with required projective inertia verified");
 }
 
-iferr(run_checks(); check_eisenstein_test(); check_unit_digits(); check_dyadic_twists(); check_determinant_sign(), err, print(err); quit(1));
+\\ Minimal polynomial of zeta_n + 1/zeta_n from the reciprocal cyclotomic polynomial.
+real_cyclotomic(n) = {
+  my(phi = polcyclo(n), half = poldegree(phi)/2, result = polcoef(phi,half));
+  my(previous = 2, current = x);
+  for(i = 1, half,
+    result += polcoef(phi,half+i)*current;
+    my(following = x*current - previous);
+    previous = current;
+    current = following);
+  if(x^half*subst(result,x,x+1/x) != phi, error("trace polynomial", n));
+  result;
+}
+
+\\ A rotation of order de needs its trace in the coefficient residue field.
+check_rotation_fields() = {
+  my(same = 0, mixed = 0);
+  forprime(e = 5, 17, forprime(d = e+1, 19,
+    my(trace_poly = real_cyclotomic(d*e));
+    forprime(p = 5, 43, if(p != d && p != e,
+      my(oe = znorder(Mod(p,e)), od = znorder(Mod(p,d)));
+      my(f = lcm(oe/gcd(oe,2),od/gcd(od,2)));
+      my(opposite = (Mod(p,e)^f == 1) != (Mod(p,d)^f == 1));
+      my(factors = factormod(trace_poly,p));
+      for(i = 1, matsize(factors)[1],
+        if(factors[i,2] != 1 || poldegree(factors[i,1]) != (1+opposite)*f,
+          error("rotation field mismatch", [e,d,p,f])));
+      if(opposite, mixed++, same++)))));
+  print(mixed, " mixed and ", same, " equal torus signs verified by cyclotomic factorization");
+}
+
+iferr(run_checks(); check_eisenstein_test(); check_unit_digits(); check_dyadic_twists(); check_determinant_sign(); check_rotation_fields(), err, print(err); quit(1));
