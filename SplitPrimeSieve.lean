@@ -98,6 +98,13 @@ private def varyingPrimeTraces (p : Nat) : List Nat := Id.run do
         signedCharacter squares ((u*u+p-d*w*w%p)%p)).sum
     return (a % (p : Int)).toNat
 
+private def sexticTraces (p d a b squares : Nat) (base quadratic : List Powers) : Int × Int :=
+  let s := -1 - (base.map fun x => signedCharacter squares (sextic p a b x).1).sum
+  let s₂ := -1 - (quadratic.map fun x =>
+    let (u,v) := sextic p a b x
+    signedCharacter squares ((u*u + p - d*v*v%p)%p)).sum
+  (s, s₂)
+
 /-- Test the trace pairs (−2,−2) and (−12,−12) at a fixed prime above 11.
 The second character sum uses χ(z) = χ₁₁(N(z)) in 𝔽₁₁(√2). -/
 private def uniformGcdsAtEleven : List (Nat × Nat) := Id.run do
@@ -109,10 +116,7 @@ private def uniformGcdsAtEleven : List (Nat × Nat) := Id.run do
   for a in xs do
     for b in xs do
       if (a^3 + b^5) % 11 != 0 then
-        let s := -1 - (base.map fun x => signedCharacter squares (sextic 11 a b x).1).sum
-        let s₂ := -1 - (quadratic.map fun x =>
-          let (u,v) := sextic 11 a b x
-          signedCharacter squares ((u*u + 11 - 2*v*v%11)%11)).sum
+        let (s,s₂) := sexticTraces 11 2 a b squares base quadratic
         let twiceMiddle := s*s - s₂
         let product := twiceMiddle / 2 - 22
         let obstruction := fun (r : Int) => Nat.gcd (s-2*r).natAbs (product-r*r).natAbs
@@ -123,6 +127,34 @@ private def uniformGcdsAtEleven : List (Nat × Nat) := Id.run do
 
 set_option maxRecDepth 32768
 set_option maxHeartbeats 4000000
+
+/-- The CM boundary fibre at A=0, B=1 distinguishes its two level-(135)
+coefficient embeddings, including at exponent 19. -/
+private def cmBoundaryTraces (p d : Nat) : Int × Int :=
+  let xs := List.range p
+  sexticTraces p d 0 1 (squareMask p) (xs.map fun x => powers p d (x,0))
+    (xs.flatMap fun y => xs.map fun x => powers p d (x,y))
+
+theorem cmBoundaryAtNineteenAndThirtyOne :
+    cmBoundaryTraces 19 2 = (4,22) ∧ cmBoundaryTraces 31 3 = (-8,-2) := by
+  decide +kernel
+
+/-- The elliptic CM trace is even, while its rational three-torsion and
+the nonsplit toric sign would force its successor to be a multiple of 3p. -/
+theorem noInertCMTrace (p a : Int) (hp : 2 < p)
+    (lower : -(2*p) ≤ a) (upper : a ≤ 2*p) (even : a % 2 = 0)
+    (multiple : (3*p) ∣ a+1) : False := by
+  obtain ⟨k, hk⟩ := multiple
+  have pos : 0 ≤ 3*p := by omega
+  rcases Int.lt_trichotomy k 0 with h | h | h
+  · have h' : k ≤ -1 := by omega
+    have bnd := Int.mul_le_mul_of_nonneg_left h' pos
+    omega
+  · subst k
+    omega
+  · have h' : 1 ≤ k := by omega
+    have bnd := Int.mul_le_mul_of_nonneg_left h' pos
+    omega
 
 /-- The first eligible prime in each of the ten classes fails its required trace. -/
 theorem varyingPrimeFirstCases :
@@ -304,6 +336,8 @@ end Beal.SplitPrimeSieve
 #print axioms Beal.SplitPrimeSieve.coefficientPrimePointCount
 #print axioms Beal.SplitPrimeSieve.inertPrimePointCounts
 #print axioms Beal.SplitPrimeSieve.uniformPointCountsAtEleven
+#print axioms Beal.SplitPrimeSieve.cmBoundaryAtNineteenAndThirtyOne
+#print axioms Beal.SplitPrimeSieve.noInertCMTrace
 #print axioms Beal.SplitPrimeSieve.jointSquareDivisorCandidates
 #print axioms Beal.SplitPrimeSieve.jointCompanionTraceExclusion
 #print axioms Beal.SplitPrimeSieve.additionalSquareDivisorCandidates
