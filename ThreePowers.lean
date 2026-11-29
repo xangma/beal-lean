@@ -1,6 +1,7 @@
 module
 
 public import Mathlib.Analysis.Complex.ExponentialBounds
+public import Mathlib.Algebra.DualNumber
 public import Mathlib.Data.ZMod.Basic
 public import Mathlib.Tactic.LinearCombination
 public import Mathlib.Tactic.Linarith
@@ -9,7 +10,7 @@ public import Mathlib.Tactic.Positivity
 public import Mathlib.Tactic.Ring
 
 /-! Arithmetic certificates for ThreePowers.md, JointMultiplicities.md
-and QuadraticPowerDescent.md. -/
+and the two quadratic descent notes. -/
 
 public section
 
@@ -356,6 +357,61 @@ theorem quadratic_norm_witnesses :
   refine ⟨by norm_num, by norm_num, by norm_num, by norm_num, by norm_num, ?_⟩
   decide +kernel
 
+/-- Frobenius kills the linear coefficient in the quadratic algebra modulo
+a ramified prime. -/
+theorem ramified_power_linear_zero (p : ℕ) (w : DualNumber (ZMod p)) :
+    (w ^ p).snd = 0 := by
+  simp [TrivSqZeroExt.snd_pow, nsmul_eq_mul]
+
+/-- A dyadic correction with nonzero linear coefficient still has a
+nonzero coefficient after squaring in odd characteristic. -/
+theorem ramified_correction_not_power {p : ℕ} {v w : DualNumber (ZMod p)}
+    (hf : v.fst = 1) (hs : (2 : ZMod p) * v.snd ≠ 0) : v ^ 2 ≠ w ^ p := by
+  intro he
+  have hz : (v ^ 2).snd = 0 := he ▸ ramified_power_linear_zero p w
+  rw [pow_two, DualNumber.snd_mul, hf, one_mul, mul_one, ← two_mul] at hz
+  exact hs hz
+
+/-- In the narrow class quotient, the contribution from outside the given
+prime must have nontrivial square when the two classes disagree. -/
+theorem quartic_outside_factor {G : Type*} [Monoid G] {a g j : G} {s k : ℕ}
+    (hg : g ^ 2 = 1) (hs : Odd s) (hne : g ≠ a) (h : g ^ (s + 2 * k) * j ^ 2 = a) :
+    j ^ 2 ≠ 1 := by
+  intro hj
+  obtain ⟨n, hn⟩ := hs
+  have he : s + 2 * k = 2 * (n + k) + 1 := by omega
+  rw [he, pow_add, pow_mul, hg, one_pow, pow_one, one_mul, hj, mul_one] at h
+  exact hne h
+
+/-- The discriminant of the cubic for the real part of a cube root of the
+quadratic ratio; the quadratic resolvent has square class 3XY. -/
+theorem reflected_cubic_discriminant {X Y c : ℤ} (h : c ^ 3 = X + Y) :
+    -4 * (-3 * c ^ 2) ^ 3 - 27 * (-2 * (X - Y)) ^ 2 = 432 * X * Y := by
+  linear_combination 108 * (c ^ 3 + X + Y) * h
+
+theorem moving_dyadic_norm (p h : ℤ) :
+    (p - h) ^ 2 + p * (2 * h - p) = h ^ 2 := by ring
+
+/-- The explicit quartic Frobenius and the prime class behind the
+ray-class control with left bases 2 and 101. -/
+theorem generator_prime_witnesses :
+    Nat.Prime 73 ∧ Nat.Prime 1753 ∧ 13 ^ 2 = 73 + 6 * 4 ^ 2 ∧
+    (449 : ZMod 1753) ^ 2 = 6 ∧ (13 + 4 * 449 : ZMod 1753) ^ 876 = -1 ∧
+    Nat.Prime 101 ∧ 2 * 11 ^ 2 + 101 = 7 ^ 3 ∧ (2 : ZMod 9) ^ 5 = 5 ∧
+    (2 : ZMod 9) ^ 6 = 1 ∧ (101 : ZMod 9) = 2 ∧
+    (∀ x : ZMod 13, x ^ 2 ≠ 606) ∧ (∀ x : ZMod 17, x ^ 2 ≠ 606) ∧
+    24 ^ 2 + 30 = 606 ∧ 26 ^ 2 = 606 + 70 ∧ 23 ^ 2 + 77 = 606 ∧
+    25 ^ 2 = 606 + 19 ∧ 49 ^ 2 + 23 = 606 * 2 ^ 2 := by decide +kernel
+
+theorem reflection_certificates :
+    reducedFormCount 696 = 12 ∧ 3 * 47 ^ 2 + 58 * 2 ^ 2 = 19 ^ 3 ∧
+    15 ^ 2 + 7 = 58 * 2 ^ 2 ∧ 7 ^ 2 + 9 = 58 ∧
+    (∀ x : ZMod 5, x ^ 2 ≠ 318) ∧ (∀ x : ZMod 7, x ^ 2 ≠ 318) ∧
+    (∀ x : ZMod 11, x ^ 2 ≠ 318) ∧ (∀ x : ZMod 13, x ^ 2 ≠ 318) ∧
+    (∀ x : ZMod 17, x ^ 2 ≠ 318) ∧
+    Nat.Prime 509 ∧ 9 ^ 2 * (2 ^ 9 - 509) < 509 ∧ 253 ^ 2 + 3 * 509 = 2 ^ 16 := by
+  decide +kernel
+
 #print axioms tame_inertia_determinant
 #print axioms common_tame_multiplier
 #print axioms septic_incompatible_multipliers
@@ -368,6 +424,13 @@ theorem quadratic_norm_witnesses :
 #print axioms quadratic_form_counts
 #print axioms quadratic_control_at_683
 #print axioms quadratic_norm_witnesses
+#print axioms ramified_power_linear_zero
+#print axioms ramified_correction_not_power
+#print axioms quartic_outside_factor
+#print axioms reflected_cubic_discriminant
+#print axioms moving_dyadic_norm
+#print axioms generator_prime_witnesses
+#print axioms reflection_certificates
 #print axioms height_cutoff_even_base
 #print axioms height_cutoff_all_bases
 #print axioms even_distance_mod_four
