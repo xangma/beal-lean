@@ -143,6 +143,30 @@ private theorem mul_sum_lt_sum_pow {u v p q : ℕ} (hu : 0 < u) (hv : 0 < v)
     _ ≤ v ^ q := Nat.pow_le_pow_right hv hq
     _ < u ^ q + v ^ q := by have := pow_pos hu q; omega
 
+private theorem new_prime_in_cofactor {u v q n : ℕ} (hu : 0 < u) (hab : u.Coprime v)
+    (hq : q.Prime) (ho : Odd q) (hn : 1 < n) (hnq : n ≠ q)
+    (hf : u ^ q + v ^ q = (u + v) * n) :
+    ∃ p, p.Prime ∧ p ∣ n ∧ ¬p ∣ u + v := by
+  by_contra! hall
+  have only_q (p : ℕ) (hp : p.Prime) (hpn : p ∣ n) : p = q := by
+    by_contra hne
+    have hm := cofactor_multiplicity hu (by omega) hab hp hq ho (hall p hp hpn) hf
+    have hfin : FiniteMultiplicity p n := Nat.finiteMultiplicity_iff.mpr ⟨hp.ne_one, by omega⟩
+    exact ((multiplicity_eq_zero hfin).mp (by simpa [hne] using hm)) hpn
+  obtain ⟨p, hp, hpn⟩ := Nat.exists_prime_and_dvd (by omega : n ≠ 1)
+  have hpq := only_q p hp hpn
+  subst p
+  obtain ⟨k, hk⟩ := hpn
+  have hk1 : k ≠ 1 := by rintro rfl; exact hnq (by simpa using hk)
+  obtain ⟨r, hr, hrk⟩ := Nat.exists_prime_and_dvd hk1
+  have hrq := only_q r hr (hrk.trans (hk ▸ dvd_mul_left k q))
+  have hq2 : q ^ 2 ∣ n := by rw [hk, pow_two]; exact Nat.mul_dvd_mul_left q (hrq ▸ hrk)
+  have : Fact q.Prime := ⟨hq⟩
+  have hval := (multiplicity_dvd_iff_le (by omega : n ≠ 0)).mp hq2
+  have hm := cofactor_multiplicity hu (by omega) hab hq hq ho (hall q hq (hk ▸ dvd_mul_right q k)) hf
+  simp at hm
+  omega
+
 /-- An odd common prime exponent can be removed from the two summands
 when it does not divide the right base. Both resulting factors are powers. -/
 theorem split_common_prime_power {x y c h u : ℕ} (hx : 0 < x)
@@ -229,32 +253,10 @@ theorem two_prime_divisors_of_odd_prime_sum {u v c q t : ℕ} (hu : 0 < u) (hv :
     exact (mul_sum_lt_sum_pow hu hv hc (ReducedExponent.gt_two (Or.inr ⟨hq, ho⟩)) hlarge).not_ge
       (heq ▸ hsmall)
   have hnsum : n ∣ u ^ q + v ^ q := hf ▸ dvd_mul_left n (u + v)
-  have hnew : ∃ r : ℕ, r.Prime ∧ r ∣ n ∧ ¬r ∣ u + v := by
-    by_contra! hall
-    have only_q (r : ℕ) (hr : r.Prime) (hrn : r ∣ n) : r = q := by
-      by_contra hne
-      have hm := cofactor_multiplicity hu (by omega) hab hr hq ho (hall r hr hrn) hf
-      have hfin : FiniteMultiplicity r n := Nat.finiteMultiplicity_iff.mpr ⟨hr.ne_one, by omega⟩
-      exact ((multiplicity_eq_zero hfin).mp (by simpa [hne] using hm)) hrn
-    obtain ⟨p, hp, hpn⟩ := Nat.exists_prime_and_dvd (by omega : n ≠ 1)
-    have hpq := only_q p hp hpn
-    subst p
-    have hqc : q ∣ c := hq.dvd_of_dvd_pow (heq ▸ hpn.trans hnsum)
-    obtain ⟨k, hk⟩ := hpn
-    have hk1 : k ≠ 1 := by
-      rintro rfl
-      have := Nat.le_of_dvd (by omega : 0 < c) hqc
-      simp at hk
-      omega
-    obtain ⟨r, hr, hrk⟩ := Nat.exists_prime_and_dvd hk1
-    have hrq := only_q r hr (hrk.trans (hk ▸ dvd_mul_left k q))
-    have hq2 : q ^ 2 ∣ n := by rw [hk, pow_two]; exact Nat.mul_dvd_mul_left q (hrq ▸ hrk)
-    let : Fact q.Prime := ⟨hq⟩
-    have hval := (multiplicity_dvd_iff_le (by omega : n ≠ 0)).mp hq2
-    have hm := cofactor_multiplicity hu (by omega) hab hq hq ho (hall q hq (hk ▸ dvd_mul_right q k)) hf
-    simp at hm
-    omega
-  obtain ⟨r, hr, hrn, hrs⟩ := hnew
+  have hnq : n ≠ q := by
+    rintro rfl
+    exact hn.not_ge (Nat.le_of_dvd (by omega) (hq.dvd_of_dvd_pow (heq ▸ hnsum)))
+  obtain ⟨r, hr, hrn, hrs⟩ := new_prime_in_cofactor hu hab hq ho (by omega) hnq hf
   obtain ⟨s, hs, hsd⟩ := Nat.exists_prime_and_dvd (by omega : u + v ≠ 1)
   have hrpow := hrn.trans hnsum
   exact ⟨r, s, hr, hs, hr.dvd_of_dvd_pow (heq ▸ hrpow),
@@ -269,6 +271,59 @@ theorem two_prime_divisors_of_common_exponent {a b c x y z q : ℕ} (ha : 0 < a)
   obtain ⟨j, rfl⟩ := hdy
   exact two_prime_divisors_of_odd_prime_sum (pow_pos ha i) (pow_pos hb j) (hab.pow i j) hq ho hz
     (by simpa only [pow_mul'] using heq)
+
+private theorem primeFactors_grow_at_odd_power {x y h : ℕ} (hx : 1 < x) (hy : 1 < y)
+    (hxy : x.Coprime y) (hh : h.Prime) (ho : Odd h) :
+    (x + y).primeFactors ⊂ (x ^ h + y ^ h).primeFactors := by
+  have hlarge := ReducedExponent.gt_two (Or.inr ⟨hh, ho⟩)
+  have growth {t : ℕ} (ht : 1 < t) : h * t < t ^ h := by
+    obtain ⟨m, hm⟩ : ∃ m, h = m + 3 := ⟨h - 3, by omega⟩
+    have htwo (k : ℕ) : k + 3 < (2 : ℕ) ^ (k + 2) := by
+      induction k with
+      | zero => decide
+      | succ k ih =>
+        change k + 4 < (2 : ℕ) ^ ((k + 2) + 1)
+        rw [pow_succ]
+        omega
+    rw [hm, show m + 3 = (m + 2) + 1 by rfl, pow_succ]
+    exact Nat.mul_lt_mul_of_pos_right ((htwo m).trans_le (Nat.pow_le_pow_left ht _)) (by omega)
+  have hd : x + y ∣ x ^ h + y ^ h := by
+    exact_mod_cast ho.add_dvd_pow_add_pow (x : ℤ) (y : ℤ)
+  obtain ⟨n, hn⟩ := hd
+  have hgt := Nat.add_lt_add (growth hx) (growth hy)
+  rw [← Nat.mul_add, hn, Nat.mul_comm h] at hgt
+  have hhn : h < n := Nat.lt_of_mul_lt_mul_left hgt
+  obtain ⟨p, hp, hpn, hnew⟩ := new_prime_in_cofactor (by omega) hxy hh ho (by omega) hhn.ne' hn
+  have hpos : x ^ h + y ^ h ≠ 0 := by positivity
+  apply (Finset.ssubset_iff_of_subset (Nat.primeFactors_mono ⟨n, hn⟩ hpos)).mpr
+  exact ⟨p, Nat.mem_primeFactors.mpr ⟨hp, hpn.trans (hn ▸ dvd_mul_left n (x + y)), hpos⟩,
+    fun hm => hnew (Nat.mem_primeFactors.mp hm).2.1⟩
+
+/-- Each division by the same odd prime in both exponents peels off a
+different prime divisor, including when the common prime divides c. -/
+theorem prime_count_of_common_prime_power {a b c r s u h : ℕ} (ha : 1 < a) (hb : 1 < b)
+    (hab : a.Coprime b) (hh : h.Prime) (ho : Odd h) (k : ℕ)
+    (hr : 0 < r) (hs : 0 < s) (hu : u ≠ 0) (hdr : h ^ k ∣ r) (hds : h ^ k ∣ s)
+    (he : a ^ r + b ^ s = c ^ u) : k + 1 ≤ c.primeFactors.card := by
+  have count {x y : ℕ} (hx : 1 < x) (hy : 1 < y) (hxy : x.Coprime y) (j : ℕ) :
+      j + 1 ≤ (x ^ (h ^ j) + y ^ (h ^ j)).primeFactors.card := by
+    induction j with
+    | zero =>
+      simp only [pow_zero, pow_one, Nat.zero_add]
+      obtain ⟨p, hp, hpd⟩ := Nat.exists_prime_and_dvd (by omega : x + y ≠ 1)
+      exact Finset.card_pos.mpr ⟨p, Nat.mem_primeFactors.mpr ⟨hp, hpd, by omega⟩⟩
+    | succ j ih =>
+      have hj := pow_ne_zero j hh.ne_zero
+      have ht := Finset.card_lt_card (primeFactors_grow_at_odd_power
+        (Nat.one_lt_pow hj hx) (Nat.one_lt_pow hj hy) (hxy.pow _ _) hh ho)
+      simpa only [pow_succ h, pow_mul] using Nat.succ_le_of_lt (ih.trans_lt ht)
+  obtain ⟨i, hi⟩ := hdr
+  obtain ⟨j, hj⟩ := hds
+  have hi0 : i ≠ 0 := by rintro rfl; simp_all
+  have hj0 : j ≠ 0 := by rintro rfl; simp_all
+  have hbnd := count (Nat.one_lt_pow hi0 ha) (Nat.one_lt_pow hj0 hb) (hab.pow i j) k
+  rw [← pow_mul, ← pow_mul, Nat.mul_comm i, Nat.mul_comm j, ← hi, ← hj, he, Nat.primeFactors_pow c hu] at hbnd
+  exact hbnd
 
 /-- Beal's conclusion when the right base is a prime power and an odd prime
 divides both left exponents. All bases and exponents are unbounded. -/
@@ -434,18 +489,43 @@ theorem reduced_eq_of_odd_prime_dvd {m n : ℕ} (hm : m.Prime) (hodd : 2 < m)
     · exact (hm.ne_one h).elim
     · exact h.symm
 
-/-- An even power kills the sign in a congruence at a divisor of the right base.
-If it also kills the second base, the order of the first image divides its exponent. -/
-theorem order_dvd_exponent_of_dvd_sum {a b r s p k : ℕ} (hc : p ∣ a ^ r + b ^ s)
-    (hk : Even k) (hb : (b : ZMod p) ^ k = 1) : orderOf ((a : ZMod p) ^ k) ∣ r := by
+private theorem even_power_relation_of_dvd_sum {a b r s p k : ℕ} (hc : p ∣ a ^ r + b ^ s)
+    (hk : Even k) : ((a : ZMod p) ^ k) ^ r = ((b : ZMod p) ^ k) ^ s := by
   have he' : (a : ZMod p) ^ r + (b : ZMod p) ^ s = 0 := by
     simpa only [Nat.cast_add, Nat.cast_pow] using (ZMod.natCast_eq_zero_iff _ _).mpr hc
-  apply orderOf_dvd_of_pow_eq_one
   calc
     ((a : ZMod p) ^ k) ^ r = ((a : ZMod p) ^ r) ^ k := by rw [← pow_mul, ← pow_mul, Nat.mul_comm]
     _ = ((b : ZMod p) ^ s) ^ k := by rw [eq_neg_of_add_eq_zero_left he', hk.neg_pow]
     _ = ((b : ZMod p) ^ k) ^ s := by rw [← pow_mul, ← pow_mul, Nat.mul_comm]
-    _ = 1 := by rw [hb, one_pow]
+
+/-- An even power kills the sign in a congruence at a divisor of the right base.
+If it also kills the second base, the order of the first image divides its exponent. -/
+theorem order_dvd_exponent_of_dvd_sum {a b r s p k : ℕ} (hc : p ∣ a ^ r + b ^ s)
+    (hk : Even k) (hb : (b : ZMod p) ^ k = 1) : orderOf ((a : ZMod p) ^ k) ∣ r :=
+  orderOf_dvd_of_pow_eq_one ((even_power_relation_of_dvd_sum hc hk).trans (by rw [hb, one_pow]))
+
+/-- At q the order condition forces h^k into s. At p the same exponent s
+then kills the second image, forcing h^k into r as well. The integer sum
+needs at least k+1 distinct primes in its right base. -/
+theorem prime_count_of_two_right_orders {a b c r s u h p q i j k : ℕ}
+    (ha : 1 < a) (hb : 1 < b) (hab : a.Coprime b) (hh : h.Prime) (ho : Odd h)
+    (hp : p ∣ c) (hq : q ∣ c) (hi : Even i) (hj : Even j)
+    (hap : orderOf ((a : ZMod p) ^ i) = h ^ k) (hbp : ((b : ZMod p) ^ i) ^ (h ^ k) = 1)
+    (haq : (a : ZMod q) ^ j = 1) (hbq : orderOf ((b : ZMod q) ^ j) = h ^ k)
+    (hr : 0 < r) (hs : 0 < s) (hu : u ≠ 0) (he : a ^ r + b ^ s = c ^ u) :
+    k + 1 ≤ c.primeFactors.card := by
+  have hqsum : q ∣ b ^ s + a ^ r := by
+    rw [add_comm, he]
+    exact hq.trans (dvd_pow_self _ hu)
+  have hds := order_dvd_exponent_of_dvd_sum hqsum hj haq
+  rw [hbq] at hds
+  have hrel := even_power_relation_of_dvd_sum (he ▸ hp.trans (dvd_pow_self _ hu)) hi
+  have hpow : ((b : ZMod p) ^ i) ^ s = 1 := by
+    obtain ⟨t, ht⟩ := hds
+    rw [ht, pow_mul, hbp, one_pow]
+  have hdr := orderOf_dvd_of_pow_eq_one (hrel.trans hpow)
+  rw [hap] at hdr
+  exact prime_count_of_common_prime_power ha hb hab hh ho k hr hs hu hdr hds he
 
 /-- Once the two reduced exponents have a common odd prime divisor, some
 prime of the actual right base must divide the sum of the original bases. -/
@@ -589,6 +669,7 @@ theorem height_lt_of_radical_bound {H R : ℕ} (hR : R ^ 105 < H ^ 71)
 #print axioms reduced_eq_of_odd_prime_dvd
 #print axioms split_common_prime_power
 #print axioms order_dvd_exponent_of_dvd_sum
+#print axioms prime_count_of_two_right_orders
 #print axioms prime_of_reduced_base_sum
 #print axioms no_reduced_power_base_of_orders
 #print axioms odd_order_descent_example
@@ -597,6 +678,7 @@ theorem height_lt_of_radical_bound {H R : ℕ} (hR : R ^ 105 < H ^ 71)
 #print axioms no_solution_three_dvd
 #print axioms no_solution_four_four_even
 #print axioms two_prime_divisors_of_common_exponent
+#print axioms prime_count_of_common_prime_power
 #print axioms commonPrime_of_prime_power_rhs
 #print axioms commonPrime_of_bases_le_six
 #print axioms primitive_congruence_witness
