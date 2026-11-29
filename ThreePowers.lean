@@ -5,6 +5,7 @@ public import Mathlib.Algebra.DualNumber
 public import Mathlib.Algebra.Field.ZMod
 public import Mathlib.Algebra.QuadraticAlgebra.Defs
 public import Mathlib.Data.ZMod.Basic
+public import Mathlib.RingTheory.Polynomial.Dickson
 public import Mathlib.Tactic.LinearCombination
 public import Mathlib.Tactic.Linarith
 public import Mathlib.Tactic.NormNum.Prime
@@ -802,6 +803,55 @@ theorem adapted_frey_good_valuations (a b k : ℕ) :
     (12 ∣ 2 * a + 6 * k → 3 ∣ a) ∧ (12 ∣ 3 * b + 6 * k → 2 ∣ b) := by
   constructor <;> omega
 
+/-- Interchanging the other two signed powers negates the Dickson shift. -/
+theorem conductor_signed_shift {X Y Z : ℤ} (hsum : X + Y + Z = 0) :
+    2 * Z + 4 * X = 2 * (X - Y) ∧ 2 * Z + 4 * Y = -(2 * Z + 4 * X) := by
+  constructor
+  · linear_combination 2 * hsum
+  · linear_combination 4 * hsum
+
+/-- Reflection in the variable has the parity of the Dickson degree. -/
+theorem conductor_dickson_reflection {R : Type*} [CommRing R] (a t : R) :
+    ∀ n : ℕ, (Polynomial.dickson 1 a n).eval (-t) =
+      (-1 : R) ^ n * (Polynomial.dickson 1 a n).eval t
+  | 0 => by simp
+  | 1 => by simp
+  | n + 2 => by
+    simp only [Polynomial.dickson_add_two, Polynomial.eval_sub, Polynomial.eval_mul,
+      Polynomial.eval_X, Polynomial.eval_C]
+    rw [conductor_dickson_reflection a t (n + 1), conductor_dickson_reflection a t n,
+      pow_succ (-1 : R) (n + 1), pow_succ (-1 : R) n]
+    ring
+
+/-- First-order power expansion for one digit modulo a prime square. -/
+theorem conductor_power_digit {R : Type*} [CommRing R] (x t : R) (ht : t ^ 2 = 0) :
+    ∀ n : ℕ, (x + t) ^ (n + 1) = x ^ (n + 1) + ((n : R) + 1) * x ^ n * t
+  | 0 => by simp
+  | n + 1 => by
+    rw [pow_succ (x + t) (n + 1), conductor_power_digit x t ht n, Nat.cast_succ,
+      pow_succ x (n + 1), pow_succ x n]
+    linear_combination ((n : R) + 1) * x ^ n * ht
+
+/-- The determinant and eigenvalue ratio give the same sign at the half-power. -/
+theorem conductor_determinant_sign {G : Type*} [CommGroup G] (a b : G) (n : ℕ)
+    (hb : b ^ (2 * n) = 1) : (a * b) ^ n = (a / b) ^ n := by
+  have h : b ^ n * b ^ n = 1 := by simpa [two_mul, pow_add] using hb
+  have hi : (b ^ n)⁻¹ = b ^ n := by
+    calc
+      (b ^ n)⁻¹ = (b ^ n)⁻¹ * (b ^ n * b ^ n) := by rw [h, mul_one]
+      _ = b ^ n := by simp [← mul_assoc]
+  rw [mul_pow, div_pow, div_eq_mul_inv, hi]
+
+/-- Integral change giving a split node for the minus-one twist of Legendre near t = 1. -/
+theorem conductor_dyadic_split_model (x y w : ℤ) :
+    (8 * y + 4 * x) ^ 2 - (1 + 4 * x) * (4 * x) * (4 * x + w) =
+      64 * (y ^ 2 + x * y - x ^ 3) - 16 * w * x ^ 2 - 4 * w * x := by ring
+
+#print axioms conductor_dyadic_split_model
+#print axioms conductor_signed_shift
+#print axioms conductor_dickson_reflection
+#print axioms conductor_power_digit
+#print axioms conductor_determinant_sign
 #print axioms adapted_frey_discriminant
 #print axioms adapted_frey_minimal_residues
 #print axioms adapted_frey_good_valuations

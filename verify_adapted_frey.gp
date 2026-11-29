@@ -25,17 +25,21 @@ run_checks() = {
   print(count, " minimal discriminant and elliptic conductor pairs verified");
 }
 
-\\ Evaluate PVT's shifted degree-h polynomial from its integer coefficients.
-\\ Check the test and the number of exceptional lifts in each exponent ordering.
+\\ The constant after translating PVT's degree-h polynomial by its unique root mod h.
+shifted_constant(h, c, X) = {
+  my(U = Mod(-2*c^h - 4*X,h^2), constant = -U);
+  for(i = 0, (h-1)/2,
+    my(coeff = h*binomial(h-i,i)/(h-i));
+    constant += (-1)^i * coeff * c^(2*i) * U^(h-2*i));
+  constant;
+}
+
 check_eisenstein_test() = {
   my(count = 0);
   forprime(h = 5, 31, forprime(q = 5, 31, if(q != h,
     my(c = h, exceptional = 0);
     for(k = 0, h - 1,
-      my(a = 1 + k*h, v = Mod(4*a^q,h^2), U = -2*c^h - v, constant = -U);
-      for(i = 0, (h-1)/2,
-        my(coeff = h*binomial(h-i,i)/(h-i));
-        constant += (-1)^i * coeff * c^(2*i) * U^(h-2*i));
+      my(a = 1 + k*h, v = Mod(4*a^q,h^2), constant = shifted_constant(h,c,a^q));
       if(constant != v*(1-v^(h-1)), error("shifted constant mismatch", [h,q,k]));
       exceptional += (constant == 0);
       count++);
@@ -43,4 +47,53 @@ check_eisenstein_test() = {
   print(count, " shifted constant terms and all exceptional digit counts verified");
 }
 
-iferr(run_checks(); check_eisenstein_test(), err, print(err); quit(1));
+\\ For each pair of unit bases mod h, lift the same equality and evaluate both orderings.
+check_unit_digits() = {
+  my(count = 0);
+  forprime(h = 5, 31,
+    my(q = nextprime(h+1), p = nextprime(q+1));
+    for(a = 1, h-1, for(b = 1, h-1,
+      my(X0 = Mod(a,h^2)^q, Y0 = Mod(b,h^2)^p, c = lift(Mod(-lift(X0+Y0),h)));
+      if(!c, next);
+      my(Z = Mod(c,h^2)^h, initial = shifted_constant(h,c,X0), exceptions = 0);
+      for(k = 0, h-1,
+        my(X = Mod(a+k*h,h^2)^q, Y = -Z-X);
+        my(j = lift(Mod(lift(Y-Y0)/h,h)/(p*Mod(b,h)^(p-1))));
+        if(Mod(b+j*h,h^2)^p != Y, error("power digit not lifted", [h,a,b,k]));
+        my(value = shifted_constant(h,c,X));
+        if(value != -shifted_constant(h,c,Y) || value != initial+4*(X-X0) ||
+           value != shifted_constant(h,c+h,X), error("unit digit or reflection", [h,a,b,k]));
+        exceptions += (value == 0);
+        count++);
+      if(exceptions != 1, error("unit exception count", [h,a,b])))));
+  print(count, " all-unit lifts with reflected and translated constants verified");
+}
+
+check_dyadic_twists() = {
+  my(count = 0);
+  for(n = 5, 24, forstep(u = -7, 7, 2,
+    my(w = u*2^n, t = 1-w, split = ellinit([1,w/4,0,w/16,0]));
+    if(elllocalred(split,2)[1] != 1 || ellap(split,2) != 1 ||
+       valuation(split.disc,2) != 2*n-8, error("split multiplicative model", [n,u]));
+    forstep(c = 1, 7, 2,
+      my(E = ellinit([0,c*(1+t),0,c^2*t,0]));
+      if(elllocalred(E,2)[1] != if(c%4==1,4,1), error("Legendre twist", [n,u,c]));
+      count++)));
+  print(count, " dyadic Legendre twists verified");
+}
+
+\\ Eigenvalue exponents lie in the 2-primary roots of unity of order dividing ell^2-1.
+check_determinant_sign() = {
+  my(count = 0);
+  forprime(ell = 5, 131, if(ell%4 == 1,
+    my(m = (ell-1)/2, N = 2^valuation(ell^2-1,2));
+    for(i = 0, N-1, for(j = 0, N-1, if((i-j)*m % N == N/2,
+      my(fixed = (ell*i-i)%N==0 && (ell*j-j)%N==0);
+      my(swapped = (ell*i-j)%N==0 && (ell*j-i)%N==0);
+      if(fixed || swapped,
+        if(swapped || (i+j)*m % N != N/2, error("determinant sign", [ell,i,j]));
+        count++))))));
+  print(count, " Frobenius-stable pairs with required projective inertia verified");
+}
+
+iferr(run_checks(); check_eisenstein_test(); check_unit_digits(); check_dyadic_twists(); check_determinant_sign(), err, print(err); quit(1));
