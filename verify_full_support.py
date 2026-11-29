@@ -142,7 +142,12 @@ def verify_three_power_inputs():
                   if -pow(y, s, m * n) % (m * n) == a and pow(y, r, m * n) == b]
         if actual != lifts:
             raise ValueError("The full-modulus lifts differ from the certificate")
-    print("Verified both signed-power placements, both near equalities and both full-modulus lift tests.")
+    # A cubical modulus with two noninvertible derivatives and coprime bases.
+    first = {t for t in range(6) if -pow(5 + 36 * t, 4, 216) % 216 == 23}
+    second = {t for t in range(6) if pow(5 + 36 * t, 3, 216) == 17}
+    if first != {0, 3} or second != {1, 3, 5} or min(23**3, 17**4) <= 216:
+        raise ValueError("Incorrect lift at the composite cube")
+    print("Verified both signed-power placements, both near equalities and all three full-modulus lift tests.")
 
 
 def verify(directory, download):

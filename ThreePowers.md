@@ -159,6 +159,8 @@ $$
 
 At $(r,s,u)=(3,4,11)$, $C=5$, the lower residue $z_0=284\bmod15625$ gives $a=289$, $b=54$, both in range. Its determinant is $304\bmod3125$, excluding every lift. At the square-modulus boundary $N=71^2$ the determinant vanishes and $z_0=49$ has unique lift $49+17\cdot71=1256$.
 
+The determinant can also vanish at a genuine cube if the size bounds are dropped. For $C=6$, $u=r=3$, $s=4$ and $z_0=5\bmod36$, the two least residues are $23,17$. Neither derivative is invertible modulo 6. The two sets of permissible $t$ are $\{0,3\}$ and $\{1,3,5\}$, so $z=113\bmod216$ is the unique common lift. The bases are coprime and both powers exceed 216. This example and the square-modulus example test the two missing hypotheses independently.
+
 Expanding $a=-z_0^s+me_a$ and $b=z_0^r-me_b$ also shows
 
 $$
