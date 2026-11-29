@@ -1,42 +1,56 @@
 # Partial results on Beal’s conjecture
 
-Beal’s conjecture says that if positive integers satisfy $A^x+B^y=C^z$ with $x,y,z>2$, then some prime divides all three bases. The unrestricted conjecture remains open.
+Beal’s conjecture says that if positive integers satisfy $A^r+B^s=C^u$ with $r,s,u>2$, then some prime divides all three bases. A counterexample would be a primitive equality, with $\gcd(A,B,C)=1$. It suffices to consider $r,s,u$ each independently equal to 4 or an odd prime. The unrestricted conjecture remains open. [Exponent reduction](Beal.lean)
 
 ## Results
 
-- **Across all exponent triples**, a primitive counterexample requires $H=C^u\ge2^{80}$, $R^{105}<H^{71}$ and $R=\operatorname{rad}(ABC)>10^7$ with a prime factor at least 59. There is a height bound in terms of the two odd bases and the multiplicity of 2 in the even base. A single Frey curve also constrains the multiplicities at 2, 3 and 5, excluding some families that satisfy the equation modulo every fixed integer. [Height and support](FullConjecture.md) · [Three-power bounds](ThreePowers.md) · [Joint multiplicities and a locally soluble septic](JointMultiplicities.md)
-- **A composite middle base can be excluded for every exponent.** For example $3^r+30149^s=(3506c^2)^u$ has no primitive solution when $c\equiv2\bmod3$ and $c\equiv\pm29\bmod73$. Across an infinite family with varying base primes, a shared sign excludes candidates that pass both previous ideal-class tests, any preassigned modulus and the full middle-power divisibility. [Joint sign and all-exponent exclusion](JointOrientations.md#an-exclusion-for-every-exponent-while-both-ideal-tests-pass) · [Four other families](GeneratorPrimeDivisors.md) · [Exact class order for odd right base](QuadraticPowerDescent.md)
+### Varying exponents
+
+- **Every primitive counterexample** has $H=C^u\ge2^{80}$. Let $R=\operatorname{rad}(ABC)$ be the product of the distinct primes dividing the bases. Then $R^{105}<H^{71}$, $R>10^7$, and at least one of those primes is at least 59. If the even base is $2^h w$ with $w$ odd and $w\le2^h$, the two odd bases $a,b$ must satisfy $h<400\lceil\log_2 a\rceil\lceil\log_2 b\rceil$. [Height and prime factors](FullConjecture.md) · [Bound from the even base](ThreePowers.md#a-height-restriction-from-the-even-term)
+- **The right exponent can be recovered from an ideal class.** For a primitive equality with $A,B>1$ squarefree and $r,s,C$ odd, the ideal class selected by the equality has order exactly $2u$ in the class group of $\mathbb Q(\sqrt{-AB})$. In particular $2u$ must divide the class number. [Ideal class and exact order](QuadraticPowerDescent.md#odd-right-base-and-two-squarefree-left-bases)
+- **A composite middle base can be excluded for every exponent.** For example $3^r+30149^s=(3506c^2)^u$ has no primitive solution when $c\equiv2\bmod3$ and $c\equiv\pm29\bmod73$. For every fixed modulus $m$, there are candidates with varying base primes that pass both ideal-class tests separately, satisfy the equation modulo $m$, and satisfy $B^s\mid C^u-A^r$. A shared sign excludes one of the two resulting families. [Joint sign and all-exponent exclusion](JointOrientations.md#an-exclusion-for-every-exponent-while-both-ideal-tests-pass) · [Four other families](GeneratorPrimeDivisors.md)
+- A single Frey curve constrains the prime multiplicities in several families. For prime $p\ge7$, a primitive equality $(3a^p)^r+(5b^p)^s=C^p$ requires both $-3r$ and $-s$ to be nonzero squares modulo $p$. [Joint multiplicities and a locally soluble septic](JointMultiplicities.md)
+
+### The $(3,5,p)$ family
+
 - **There are no positive coprime solutions to $A^3+B^5=C^{11}$ with $3\mid BC$ and $5\mid AC$.** The proof uses a genus-two curve, 2-descent and Chabauty over $\mathbb Q(\sqrt5)$. [Genus-two proof](CuspExclusion.md)
-- **For every prime $p\ge11$, a primitive solution with $15\mid A$ requires $30\mid A$, $p\nmid C$ and a quintic base $B$ with no prime factor $7$ or $13\bmod15$.** The permitted positive $B$ have density zero. Also $p\mid B$ requires $p\equiv-1\bmod15$. The allowed residues of $B\bmod9$ are $\pm1,\pm2$, restricted to $\pm1$ for inert $p$. [Prime-divisor proof](Level135.md#prime-divisors-of-the-quintic-base) · [Genus-eleven target at exponent 11](Level135.md#an-explicit-global-cover-at-exponent-11)
+- **For every prime $p\ge11$, a primitive solution with $15\mid A$ requires $30\mid A$, $p\nmid C$ and a quintic base $B$ with no prime factor $7$ or $13\bmod15$.** The permitted positive $B$ have density zero. Also $p\mid B$ requires $p\equiv-1\bmod15$. The allowed residues of $B\bmod9$ are $\pm1,\pm2$, restricted to $\pm1$ for $p\equiv\pm2\bmod5$. [Prime-divisor proof](Level135.md#prime-divisors-of-the-quintic-base) · [Genus-eleven target at exponent 11](Level135.md#an-explicit-global-cover-at-exponent-11)
 - For every prime $p\ge13$, a positive coprime solution of $A^3+B^5=C^p$ with $3\mid BC$ and $5\mid AC$ would require **$65708269123530=2\cdot3\cdot5\cdot11\cdot19\cdot29\cdot31\cdot41\cdot59\cdot61\cdot79\mid C$** and **$A\bmod220\in\{1,89,131,219\}$**. Some prime divisor $\ell\ge2p-1$ of $C$ satisfies $\ell\equiv\pm1\bmod p$. It is distinct from the eleven listed primes except possibly when $(p,\ell)=(13,79)$ or $(29,59)$. [Parity](UniformParity.md) · [Joint order tests](EvenRightBase.md#the-forced-prime-79) · [Cubic base](EvenRightBase.md#toric-splitting-at-a-common-parameter) · [Further prime divisor](EvenRightBase.md#the-unramified-alternative)
 - In this same family a computable test **forces $p\mid C$ for a set of primes of natural density $5/8$**. It uses the reductions of two fixed genus-two Jacobians and leaves the case $p\mid C$ open. [Trace test and density proof](VaryingPrime.md)
 - **For each fixed prime $p\ge13$, only finitely many global parameters can support both prescribed cyclotomic lines.** For a given first-cover point on the primitive branch, a cyclotomic $p$-torsion test on an explicit genus-two Jacobian decides whether it lifts to the second. Every finite list of local tests still admits infinitely many parameters. [Global lifting test](CompanionPrym.md) · [Finiteness](EvenRightBase.md#finitely-many-global-parameters-for-each-exponent) · [Local construction](EvenRightBase.md#common-parameters-at-finitely-many-places)
 - **There are no positive coprime solutions to $A^3+B^5=C^{19}$ with $3\mid BC$ and $5\mid AC$.** A solution would give a nonzero strict ideal character. These characters inject into the two-torsion of a torus class group whose ordinary class number is one. The proof uses Wang’s 2026 automorphy preprint and a certified bound for an Artin $L$-value. [Class-number proof and certificates](TorusClass19.md) · [Dyadic exclusion](JointPoints19.md#a-dyadic-tangent-test-on-the-pointed-prym)
 - Independently, at $p=19$ a solution would force Mordell–Weil rank at least three on the genus-four Jacobian. A rank upper bound of two would exclude the branch. In the current 2-descent, Selmer dimension three requires both $q=0$ and a nonzero Cassels–Tate row. [Rank obstruction](CuspLog19.md) · [Full Selmer dimension](MiddleReciprocity19.md#the-remaining-pairing-can-be-evaluated-at-2)
+
+### Bounded bases and common exponent factors
+
 - Lean proves the conjecture for $A,B,C\leq 6$ with unbounded exponents. It also proves that if an odd prime $q$ divides both left exponents and $A,B$ are coprime, then $C$ has two distinct prime factors, one congruent to $1\bmod 2q$. [General theorems](Beal.lean)
 - An exact search of bases 1 through 256 and exponents 3 through 1024 found 2,535 distinct equalities between power values and zero primitive solutions. The search counts each equality once across different representations of the same power. [Search program](Search.lean) · [Search result](search.log)
 
 ## Pathways to resolving the conjecture
 
 ```mermaid
-flowchart TD
+flowchart LR
     accTitle: Paths to resolving Beal’s conjecture
-    accDescr: Across signatures, height, quadratic ideal classes and prime multiplicities restrict the bases. The sign shared by two factorizations excludes some composite bases for every exponent. In the 3,5 family two divisibility cases have stronger conclusions.
+    accDescr: All three reduced exponents vary independently. Height bounds apply to every candidate. Joint signs exclude some families of bases. The cases at exponents 11 and 19 have extra divisibility hypotheses. Dashed arrows mark open steps.
     B["Beal’s conjecture"] -->|Disprove| X["Find a primitive equality<br/>None in the bounded search"]
-    B -->|Prove| R["Cover every exponent triple<br/>from 4 and the odd primes"]
-    R --> O["Varying exponents<br/>A shared sign can exclude all exponents"]
-    R --> N["(3,5,p), 15 ∣ A, p ≥ 11<br/>30 ∣ A, p ∤ C, density-zero B"]
-    R --> F["A³ + B⁵ = Cᵖ<br/>3 ∣ BC and 5 ∣ AC"]
-    F --> K["p = 11 excluded<br/>Descent and Chabauty"]
-    F --> U["p ≥ 13<br/>Eleven forced prime divisors of C"]
-    U --> J["p = 19 excluded<br/>A solution needs q > 0, but the torus gives q = 0"]
-    U --> D["p = 31: a solution needs rank ≥ 4<br/>15 possible full Frey division fields"]
-    U --> M["Remaining primes<br/>Density 5/8 forced into p ∣ C"]
+    B -->|Prove| T["All reduced triples<br/>4 or odd primes"]
+    T --> H["Every candidate<br/>H ≥ 2⁸⁰ and R¹⁰⁵ < H⁷¹"]
+    H -.-> U["Open<br/>A sufficient upper bound for H"]
+    T --> J["Quadratic factorizations<br/>Class orders and joint signs"]
+    J --> E["Some even-C base families<br/>excluded for every exponent"]
+    J -.-> S["Open<br/>Candidates passing the joint sign"]
+    T --> F["A³ + B⁵ = Cᵖ"]
+    F --> K["3 ∣ BC and 5 ∣ AC<br/>p = 11 and 19 excluded"]
+    F --> N["15 ∣ A and prime p ≥ 11<br/>p ∤ C and density-zero B"]
 ```
 
-The unrestricted height bound remains open. At the odd divisors of the middle base, the actual powers allow at most two simultaneous choices of square roots whenever either outside exponent is odd. A quartic class comparison separates these choices in some families. For the right-fourth-power family investigated, its sign already follows from the earlier class condition and a congruence. The surviving sign and arbitrary prime factors of the bases remain open. [Compatibility and limits](JointOrientations.md) · [Unbounded supplied primes](GeneratorPrimeDivisors.md#an-explicit-family-with-unbounded-supplied-prime) · [Frey exclusions](JointMultiplicities.md#what-remains-for-full-beal)
+**What would close the height argument?** A proof that the remaining candidates satisfy $H\le2^{16}R^{7/6}$ would combine with $R^{105}<H^{71}$ to force $H<2^{80}$, inside the published search. That upper bound is unproved. [Derivation and search range](FullConjecture.md#a-height-estimate-that-would-suffice)
 
-At $p=31$ a primitive solution would give a fourth independent divisor class. The rank-three descent requires strict dimension one and odd localization rank eight. An independent test leaves just 15 possible full $31$-division fields for the normalized plus Frey Jacobian. The cubic base modulo 683 selects one or seven of these fields. Every field passes the comparisons at 31 and 683 for some base. [Rank criterion](CuspLog31.md) · [Ordinary class and dyadic relation test](Dyadic31.md#ordinary-classes-and-nine-dyadic-relations) · [Division-field and base tests](VaryingPrime.md#a-condition-on-the-actual-cubic-base-at-31-and-683)
+**What survives the sign test?** Fix the bases and the parities of $r,u$. If either exponent is odd, at most two simultaneous choices of square roots occur at the odd primes dividing $B$. In the even-$C$ construction, candidates with one sign also pass the 2-primary part of the congruence at the varying prime $c\mid C$. The odd-order part remains open for that construction. In the right-fourth-power family investigated, the sign already follows from the earlier tests. [Construction and surviving sign](JointOrientations.md#an-exclusion-for-every-exponent-while-both-ideal-tests-pass) · [General bound on the choices](JointOrientations.md#what-survives-in-general) · [Right fourth powers](JointOrientations.md#why-the-right-fourth-power-gives-no-additional-exclusion-here)
+
+**How far does $(3,5,p)$ reach?** For primes $p\ge11$, a rational change of parameter that cancels all three inertia groups using only the source exponents can only permute $3,5,p$. The reduced signature $(3,4,11)$ already lies outside its reach. [Proof of the obstruction](FullConjecture.md#how-far-the-existing-covers-reach)
+
+At $p=31$, a primitive solution with $3\mid BC$ and $5\mid AC$ would give a fourth independent divisor class. The rank-three descent requires strict dimension one and odd localization rank eight. An independent test leaves just 15 possible full $31$-division fields for the normalized plus Frey Jacobian. The cubic base modulo 683 selects one or seven of these fields. Every field passes the comparisons at 31 and 683 for some base. [Rank criterion](CuspLog31.md) · [Ordinary class and dyadic relation test](Dyadic31.md#ordinary-classes-and-nine-dyadic-relations) · [Division-field and base tests](VaryingPrime.md#a-condition-on-the-actual-cubic-base-at-31-and-683)
 
 For pairwise coprime exponents $r,s,u$, every $t\ne0,1$ in any field occurs as $-b^s/a^r$ for nonzero $a,b,c$ satisfying $a^r+b^s=c^u$. Thus testing the power equation at an auxiliary prime discards no noncuspidal parameter, even when $15p\mid\ell-1$ for $(3,5,p)$ with $p\ge7$ prime. The stable line in the Frey representation supplies an additional restriction in this family. [Lean proof](Beal.lean) · [Pacetti and Villagra Torcomian, Remark 7.15](https://arxiv.org/html/2512.17845v1#S7.Thmprop15)
 
@@ -44,6 +58,8 @@ For pairwise coprime exponents $r,s,u$, every $t\ne0,1$ in any field occurs as $
 
 | To follow | Start here | What the supporting files establish |
 | --- | --- | --- |
+| The full conjecture | [Reduction and height](FullConjecture.md), [three-power estimates](ThreePowers.md) and [joint multiplicities](JointMultiplicities.md) | These give the bounds on every counterexample and the hypotheses for further exclusions using a Frey curve. |
+| The quadratic factorizations | [Exact class order](QuadraticPowerDescent.md), [extra prime divisors](GeneratorPrimeDivisors.md) and [joint signs](JointOrientations.md) | These identify the parity and base restrictions, the excluded families, and candidates that pass the tests. |
 | The restricted $p=11$ proof | [Cusp exclusion](CuspExclusion.md) | The local sieve forces a stable line, the explicit cover represents it, and descent and Chabauty exclude its finite parameters. The checks below reproduce the computational steps. |
 | The argument for all $p\ge13$ in this family | [Uniform parity](UniformParity.md), [the even right-hand base](EvenRightBase.md) and [the companion Jacobian](CompanionPrym.md) | These notes give the eleven forced prime divisors, the global lifting criterion and the remaining rational-point problem. |
 | The restricted $p=19$ proof | [Dyadic exclusion](JointPoints19.md#a-dyadic-tangent-test-on-the-pointed-prym), [strict classes](StrictClasses19.md) and [torus class number](TorusClass19.md) | The dyadic comparison forces a nonzero character. The class-number certificate excludes it. |
