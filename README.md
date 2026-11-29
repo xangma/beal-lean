@@ -6,21 +6,21 @@
 
 ## Current direction
 
-Write a primitive equality as $a^r+b^p+c^s=0$, where $r,s,p>3$ are distinct primes, $r<s$, and $rs$ is coprime to the three nonzero bases. The current question allows the even base to have an arbitrarily large odd prime factor. Suppose $|b|=2^k\ell^m$ for an odd prime $\ell$ and positive $k,m$. If $r$ divides both $k$ and $m$, then **$p$ and all three bases have computable bounds depending only on $r,s$**. [Runge height bound](MovingPrimeRunge.md#a-height-bound-independent-of-the-moving-prime)
+Consider a primitive equality $a^r+c^s=B^p$ with $B=2^k\ell$, where $k\ge1$ and $\ell$ is an odd prime. The outside bases may be signed. Assume $r,s,p>3$ are distinct primes, $r<s$, and $\gcd(rs,acB)=1$. For $p$ above a computable cutoff $P(r,s)$, the equality would give an unramified extension of a number field determined by $r,s,\ell$. **All primes of that field above the prime divisors of $ac$ must split completely in the same extension.** [Class-group quotient and splitting condition](JointFactorSelmer.md#an-exclusion-using-the-primes-of-either-outside-base)
 
-The divisibility condition makes $b^p$ an $r$-th power, so it can be factored together with $a^r$ over a cyclotomic field. This leaves a finite search for each fixed pair $r,s$. Those searches have not been carried out, and there are infinitely many pairs.
+This gives a computable squarefree integer $M$ depending on $r,s,\ell$. If $M\mid ac$, there is no such equality for $p>P(r,s)$, for any $k\ge1$. On an infinite progression of $\ell$ with $k=1$, even the stronger condition $M\mid a$ permits a primitive solution at every prime separately and over the reals. The note gives an algorithm for $M$. A numerical value has yet to be computed. [Exclusion and local solutions](JointFactorSelmer.md#local-solutions-at-every-place)
 
-**Next checkpoint.** Take $|b|=2^k\ell$ with $\ell$ varying and arbitrary outside bases $a,c$ under the hypotheses above. For large $p$, factoring the equation in both orders forces two field extensions. Both extensions, even with the required coprime products, can already occur for data that fail the equation. Can one use the individual factors that must come from the same $a,c$ to bound $p$ independently of $\ell$? [Construction and remaining condition](MovingPrimeRunge.md#the-obstruction-when-the-radical-field-varies)
+**Next checkpoint.** An arbitrary pair $a,c$ can omit a prime of $M$. Can the required class-group quotient be ruled out for an infinite family of moving primes without prescribing divisors of $ac$? Can the equality force one of its own outside prime divisors to obstruct splitting? The smaller $p$, the infinitely many outside exponent pairs and general middle bases remain open. [Test over a smaller field](JointFactorSelmer.md#testing-a-single-character-over-a-smaller-field)
 
 ## Pathways to resolving the conjecture
 
 ```mermaid
 flowchart LR
     accTitle: Current, fallback and retired routes for Beal’s conjecture
-    accDescr: A Runge height bound covers an even base supported at 2 and one varying odd prime when the base is an r-th power, with r the smaller outside exponent. When the odd prime occurs once, large middle exponents force two field extensions that can also occur without an equality. The open step concerns the individual factors from the same outside bases. The fallback needs an upper height bound. Two earlier transfers are retired. Dashed arrows mark open steps.
+    accDescr: When the even base has one odd prime factor occurring once, a large middle exponent forces every prime over the outside base divisors to split in a common unramified extension. This excludes prescribed divisibilities. For arbitrary outside bases the required class-group quotient remains open. The fallback needs an upper height bound. Two earlier transfers are retired. Dashed arrows mark open steps.
     B["Full Beal conjecture<br/>All reduced triples"]
-    B -->|Active| F["Even base with one varying odd prime<br/>Finite search per exponent pair<br/>when the base is an r-th power"]
-    F -.-> O["Open when the odd prime occurs once<br/>Both factorizations must come<br/>from the same outside bases"]
+    B -->|Active| F["Odd prime occurs once in the even base<br/>Outside prime divisors must split<br/>in one unramified extension"]
+    F -.-> O["Open for arbitrary outside bases<br/>Rule out the required quotient<br/>using primes the equality supplies"]
     B -->|Fallback| H["Height and radical bounds"]
     H -.-> U["Open<br/>Prove a sufficient upper bound for height"]
     B -->|Retired transfer| J["Rational twists at the calibrated j<br/>Base primes persist in the conductor"]
@@ -33,6 +33,7 @@ flowchart LR
 
 | Route | Status and evidence |
 | --- | --- |
+| Cyclotomic Runge bound | **Finite search in a restricted family.** If the even base has two prime factors and both multiplicities are divisible by the smaller outside exponent, an effective bound covers all three bases and $p$ for each fixed outside pair. When the odd prime occurs once and $p$ is large, combining the two factorizations leaves only one closed point above infinity, so this Runge criterion fails. [Height bound](MovingPrimeRunge.md#a-height-bound-independent-of-the-moving-prime) · [Joint cover calculation](JointFactorSelmer.md#both-sets-of-linear-factors-at-the-same-point) |
 | Frey representations and powers of two | **Bounds for other families.** Traces at 2 or at a fixed odd divisor of the even base bound its exponent under specific modularity hypotheses. A separate height argument covers a pure power of two for every fixed pair of outside exponents at least three. [Hypotheses and proofs](Results.md#a-bound-for-the-exponent-on-the-even-base) |
 | Height and radical | **Fallback.** Every counterexample has $H=C^u\ge2^{80}$ and $R^{105}<H^{71}$ for $R=\operatorname{rad}(ABC)$. An upper bound $H\le2^{16}R^{7/6}$ on the remaining candidates would put them inside the verified search range. This bound is unproved. [Height argument](FullConjecture.md#a-height-estimate-that-would-suffice) · [Limit of the derivative estimate](PowerWronskian.md) |
 | Cubic descent, balanced powers and prime factors | **Reusable results.** These exclude specified candidates or families. The cubic splitting test, for example, is automatic for rational nontorsion points at every odd base prime when all three bases are squarefree and all exponents are prime to three. [Size and congruence tests](Results.md#base-sizes-and-balanced-powers) · [Cubic descent](Results.md#cubic-descent) · [Prime factors and ideal classes](Results.md#prime-factors-and-ideal-classes) |
@@ -50,4 +51,4 @@ lake build
 gp -fq verify_adapted_frey.gp
 ```
 
-Lean checks the inequality used to count places in the Runge argument and the identities for the balanced family of outside bases. The number-field and height arguments are written proofs. PARI checks the earlier local conductor and finite-field calculations. [Verification details and commands](Results.md#reproduce) · [Results catalogue](Results.md)
+Lean checks the algebra used for factor ratios, the parameter at infinity and local division. The geometric and class-group arguments are written proofs. PARI checks the earlier conductor and finite-field calculations. [Verification details and commands](Results.md#reproduce) · [Results catalogue](Results.md)

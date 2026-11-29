@@ -947,6 +947,64 @@ theorem power_parameter_and_extra_prime {t g b r p : ℕ} (hg : 1 < g)
   refine ⟨⟨z, hz⟩, q, hq, hq.dvd_of_dvd_pow (h ▸ hqg.mul_left _), fun hqt => ?_⟩
   exact hq.not_dvd_one (htg.gcd_eq_one ▸ Nat.dvd_gcd hqt hqg)
 
+/-- At a pole the cover supplies ratios of factors. In exponent coprime to
+the number of factors, these recover the classes of the factors themselves. -/
+theorem differences_span_zero_sum {ι K V : Type*} [Fintype ι] [Field K]
+    [AddCommGroup V] [Module K V] (D : Submodule K V) (f : ι → V) (j : ι)
+    (hcard : (Fintype.card ι : K) ≠ 0) (hsum : ∑ i, f i = 0)
+    (hdiff : ∀ i, f i - f j ∈ D) : ∀ i, f i ∈ D := by
+  have h : (∑ i, (f i - f j)) ∈ D := D.sum_mem (fun i _ => hdiff i)
+  have hn : -(Fintype.card ι • f j) ∈ D := by
+    simpa [Finset.sum_sub_distrib, hsum] using h
+  have hc : (Fintype.card ι : K) • f j ∈ D := by
+    simpa only [Nat.cast_smul_eq_nsmul, neg_neg] using D.neg_mem hn
+  have hj : f j ∈ D := by
+    simpa [smul_smul, hcard] using D.smul_mem (Fintype.card ι : K)⁻¹ hc
+  exact fun i => by simpa using D.add_mem (hdiff i) hj
+
+/-- The Catalan curve's parameter at infinity gains exactly the middle
+exponent under the scaling from a primitive equality. -/
+theorem infinity_parameter_scaling {G : Type*} [CommGroup G] (a c d : G)
+    (p r s i j : ℤ) (h : s * i + r * j = -1) :
+    (a / d ^ (p * s)) ^ i * (c / d ^ (p * r)) ^ j = a ^ i * c ^ j * d ^ p := by
+  have hpow : p * s * i + p * r * j = -p := by linear_combination p * h
+  rw [div_zpow, div_zpow, ← zpow_mul, ← zpow_mul, div_mul_div_comm,
+    ← zpow_add, hpow, zpow_neg, div_inv_eq_mul]
+
+/-- If multiplication is injective locally, a point locally divisible more
+times than it is globally gives a nonzero class with trivial localization. -/
+theorem strict_localization_from_division {A G : Type*} [AddCommGroup A] [AddCommGroup G]
+    (loc : A →+ G) (l u : ℕ) (hinj : Function.Injective (fun z : G => l • z)) (P : A)
+    (hglobal : ¬ ∃ Q : A, l ^ u • Q = P)
+    (hlocal : ∃ z : G, l ^ u • z = loc P) :
+    ∃ Q : A, (¬ ∃ R : A, l • R = Q) ∧ ∃ z : G, l • z = loc Q := by
+  induction u generalizing P with
+  | zero => exact (hglobal ⟨P, by simp⟩).elim
+  | succ u ih =>
+    obtain ⟨z, hz⟩ := hlocal
+    by_cases h : ∃ Q : A, l • Q = P
+    · obtain ⟨Q, rfl⟩ := h
+      apply ih Q
+      · rintro ⟨R, hR⟩
+        exact hglobal ⟨R, by rw [pow_succ', mul_smul, hR]⟩
+      · exact ⟨z, hinj (by simpa [pow_succ', mul_smul] using hz)⟩
+    · exact ⟨P, h, l ^ u • z, by simpa [pow_succ', mul_smul] using hz⟩
+
+/-- The division discrepancy at a prime of an outside base is torsion.
+Once that torsion can be divided locally, so can the original point. -/
+theorem division_from_torsion_lift {A : Type*} [AddCommGroup A] (l m : ℕ) (Q T : A)
+    (h : l ^ m • Q = l ^ (m + 1) • T)
+    (ht : ∀ R : A, l ^ m • R = 0 → ∃ S : A, l • S = R) :
+    ∃ S : A, l • S = Q := by
+  have h' : l ^ m • Q = l ^ m • (l • T) := by
+    simpa only [pow_succ, mul_smul] using h
+  obtain ⟨S, hS⟩ := ht (Q - l • T) (by rw [smul_sub, h', sub_self])
+  exact ⟨S + T, by rw [smul_add, hS, sub_add_cancel]⟩
+
+#print axioms differences_span_zero_sum
+#print axioms infinity_parameter_scaling
+#print axioms strict_localization_from_division
+#print axioms division_from_torsion_lift
 #print axioms runge_rank_place_bound
 #print axioms balanced_power_cofactor
 #print axioms power_parameter_and_extra_prime
