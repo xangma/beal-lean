@@ -6,9 +6,9 @@
 
 ## Current direction
 
-**How close can an $r$-th power come to $C^u$ from below?** In a positive primitive equality $A^r+B^s=C^u=H$, take $A^r$ as the larger summand. The distance from $H$ to the largest $r$-th power strictly below it is a lower bound for $B^s$. The active test starts with $C=h^r+1$ and $u=kr+1$ for positive integers $h,k$. Then $A/C^k$ approximates $C^{1/r}$ from below with the exact denominator $C^k$. Can binomial Padé approximation give a bound $B^s\ge H^\delta$ for an explicit $\delta>0$ on an infinite range of varying bases and exponents? The smaller summand's exponent $s$ is free. [Existing power-gap bounds](ExponentGap.md) · [Binomial approximants, Bennett–Bugeaud §3](https://personal.math.ubc.ca/~bennett/BeBu-Math-2014.pdf#page=7)
+**For an arbitrary right base $C$, how many exponents $u$ can leave a small gap?** In a primitive positive equality $A^r+B^s=C^u=H$, a summand $B^s\le\sqrt H$ requires a coprime $A$ with $0<C^u-A^r\le\sqrt H$. The active question asks for an explicit bound on the number of such $u\ge3$ for each $C\ge2$, depending only on the reduced exponent $r$. Writing $u=kr+j$ makes $A/C^k$ a fraction in lowest terms approximating $C^{j/r}$, with every denominator prime dividing $C$. The proposed count uses this restriction. The smaller summand's exponent $s$ is free. [Power-gap theorem](BinomialPowerGap.md) · [Earlier counts for prescribed prime support](ExponentDepths.md) · [Quantitative Subspace Theorem, Evertse–Ferretti](https://annals.math.princeton.edu/2013/177-2/p04)
 
-**Joint reciprocity is parked as a way to exclude an entire base.** For distinct odd primes $d,e$, any larger prime $p$ and every nonzero $B$ divisible by $p$, there are infinitely many pairs of signed prime bases $a,c$ that satisfy the splitting and reciprocity tests together. They can match $a^d+c^e=B^p$ to any prescribed finite precision at all prime factors of $B$ and, after ordering the terms, at one outside prime. The equation fails at the other outside prime. The earlier exclusion of infinitely many outside pairs still holds. [Compatibility construction](OutsideHeisenberg.md#simultaneous-compatibility-at-every-prescribed-middle-base) · [Which pairs are excluded](OutsideHeisenberg.md#excluded-outside-bases-for-every-exponent-triple)
+**The complementary summand must exceed the square root for an infinite family.** If $C=h^r+1$ with $h\ge2$ and $r\ge11$ prime, every positive $r$-th power below $H$ leaves a gap greater than $\sqrt H$. This holds for every $u\ge3$. Thus an equality with this right base must have $B^s>\sqrt H$. For every reduced $r$, including $3$ and $4$, the same family has gap greater than $10^{-15}H^{1/12}$. The square-root bound also holds for certain growing distances on either side of $h^r$. [Bounds and exact hypotheses](Results.md#the-gap-below-a-right-hand-power)
 
 ## Pathways to resolving the conjecture
 
@@ -25,9 +25,10 @@ config:
 ---
 flowchart LR
     accTitle: Research priorities for Beal’s conjecture
-    accDescr: The active test measures the real gap below a right-hand power. Joint reciprocity excludes outside pairs, but each eligible middle base can satisfy both reciprocity and splitting. Using these two tests for whole bases is parked alongside the determinant and rank tests. Heights and class groups have excluded whole families. A uniform height bound is a fallback. The named transfers are retired.
+    accDescr: The active test asks for a count of small gaps uniform in the right base. For bases one above an r-th power and prime r at least eleven, the square-root gap holds for every right exponent. Joint reciprocity excludes outside pairs and allows compatible pairs at every eligible middle base. Using these two tests for whole bases is parked alongside the determinant and rank tests. Heights and class groups have excluded whole families. A uniform height bound is a fallback. The named transfers are retired.
     B["Full Beal after reduction<br/>Each exponent is 4 or an odd prime"]
-    B ==> A["ACTIVE · Gap below a power<br/>Can the gap rule out a small summand<br/>when the right base is near a power?"]
+    B ==> A["ACTIVE · Arbitrary right bases<br/>How many exponents can leave a gap<br/>at most √H for each base C?"]
+    B --> P["ESTABLISHED · Bases C = hʳ + 1<br/>The gap exceeds √H for prime r ≥ 11,<br/>h ≥ 2 and every u ≥ 3"]
     B --> H["ESTABLISHED · Whole bases<br/>Periods and class groups each<br/>exclude infinitely many even bases"]
     B --> C["ESTABLISHED · Outside pairs<br/>Joint reciprocity excludes pairs<br/>that pass congruences at B"]
     B -.-> J["PARKED · Reciprocity for whole bases<br/>Every eligible B admits outside primes<br/>that pass both tests"]
@@ -41,13 +42,13 @@ flowchart LR
     classDef fallback fill:#f0eafb,stroke:#77599c,color:#39284e
     classDef retired fill:#eef0f2,stroke:#737a80,color:#333a40,stroke-dasharray:2 3
     class A active
-    class H,C established
+    class P,H,C established
     class J,D,K parked
     class F fallback
     class R retired
 ```
 
-The power-gap question applies to the positive Beal equation regardless of which base is even. The first test covers a special shape of $C$ and a single residue of $u$ modulo $r$. Even a lower bound there for the smaller summand would leave comparable summands and other right bases or exponents to handle. [Size comparisons and their limits](ExponentGap.md) · [Reduction for full Beal](FullConjecture.md)
+A uniform count would still leave the exceptional exponents to identify and test. The separate range in which both summands exceed $\sqrt H$ also remains open. [Limits of the existing size tests](ExponentGap.md) · [Scope for the full conjecture](FullConjecture.md)
 
 <a name="results"></a>
 
@@ -66,7 +67,8 @@ The power-gap question applies to the positive Beal equation regardless of which
 
 | Status | Route | Result or missing ingredient |
 | --- | --- | --- |
-| **Active** | Real gap below $C^u$ | Test whether the denominator forced by $C=h^r+1$, $u=kr+1$ yields a lower bound for $B^s$ by a positive power of $C^u$ with explicit constants. [Scope and current test](#current-direction) |
+| **Active** | Exceptional exponents at arbitrary $C$ | For each $C\ge2$, can the number of $u\ge3$ admitting a coprime $A$ with $0<C^u-A^r\le\sqrt{C^u}$ be bounded in terms of $r$ alone? [Scope and current test](#current-direction) |
+| Established | Gaps at right bases near an $r$-th power | For $C=h^r+1$, $h\ge2$ and prime $r\ge11$, no $u\ge3$ admits a lower $r$-th power within $\sqrt{C^u}$. The proof also gives explicit bounds for the smaller reduced exponents. [Binomial gap theorem](BinomialPowerGap.md) |
 | Established | Joint reciprocity on $a,c$ | Infinitely many outside-prime pairs violate a necessary identity even with arbitrarily accurate congruences at every prime of a prescribed $B$. [Prime-pair construction](OutsideHeisenberg.md#excluded-outside-bases-for-every-exponent-triple) |
 | Established | Heights at dominant primes | If the power of two is at least the odd part, $p$ is bounded in terms of $d,e$. On squarefree odd parts, a fixed share carried by a bounded number of primes gives a bound on the bases for each fixed large $p$. For split $p$, disagreement among the primitive periods excludes a dominant $\ell\equiv1\pmod{dep}$. [Exponent bound](ToricIsogenyHeight.md) · [Bound on the bases](ConcentratedMiddlePrime.md#a-bound-uniform-in-the-selected-places) · [Period test from the height of one quotient](MarkedComponentHeight.md#a-test-independent-of-the-outside-bases) |
 | Established | Class groups at the primes of the even base | **An infinite family is excluded for every distinct prime pair $d,e\ge7$.** The construction uses new prime factors of multiplicity $de$. For squarefree odd parts, the same localization preserves all candidate quotients. [Construction](MiddleBaseLocalization.md#a-finite-certificate-using-only-divisors-of-the-middle-base) · [Squarefree case](MiddleBaseLocalization.md#what-the-same-localization-does-for-squarefree-support) |
@@ -97,6 +99,7 @@ From the repository root, use Elan for the pinned Lean toolchain, Python for the
 ```sh
 lake exe cache get
 lake build
+python3 -B verify_binomial_gap.py
 python3 -B verify_heisenberg.py
 python3 -B verify_concentrated_support.py
 python3 -B verify_toric_weight.py
