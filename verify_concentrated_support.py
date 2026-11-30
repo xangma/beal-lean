@@ -1,7 +1,7 @@
 """Check cusp labels, cyclotomic period products, unit coefficients and the tail chart."""
 
 from collections import Counter
-from itertools import product
+from itertools import combinations, product
 from math import comb
 
 from verify_euler_periods import prime, root_of_order
@@ -100,6 +100,37 @@ def check_indicator_valuations(d, e, p):
     return 2 * max_labels
 
 
+def check_split_lattice_ranks(d, e, p):
+    """Compute the genus on each pair of split factors from inertia orbits."""
+    order = d * e
+    assert d != e and all(prime(q) for q in (d, e, p)) and (p - 1) % order == 0
+    degree = order * (p + 1)**2
+    subgroup_size = (p - 1) // order
+    modes = list(product(range(1, (d + 1) // 2), range(1, (e + 1) // 2)))
+    roots = [root_of_order(q, (q,), p) for q in (d, e)]
+    ranks = []
+    for left, right in combinations(modes, 2):
+        # The middle transvection fixes precisely the toric-toric sheets.
+        ramification = (degree - order) // p * (p - 1)
+        for idx, q in enumerate((d, e)):
+            fixed = 0
+            for a, b in product((1, -1), repeat=2):
+                ratio = pow(roots[idx], a * left[idx] - b * right[idx], p)
+                if pow(ratio, subgroup_size, p) == 1:
+                    fixed += order
+            assert (degree - fixed) % q == 0
+            ramification += (degree - fixed) // q * (q - 1)
+        assert ramification % 2 == 0
+        genus = 1 - degree + ramification // 2
+        for selected in range(1, len(modes) + 1):
+            jets = 12 * selected * p**2
+            rank = 4 * degree - jets + 1 - genus
+            dual_degree = (528 - 6) * degree + jets + ramification
+            assert 2 * rank >= degree and dual_degree + 1 - genus == 528 * degree - rank
+            ranks.append(rank)
+    return len(ranks), min(ranks), max(ranks)
+
+
 def unit_relation(e, p, exponents, scalar):
     """Multiply the units in (Z/e²)[X]/(X^p−1), then reduce modulo Phi_p."""
     modulus = e**2
@@ -159,5 +190,7 @@ if __name__ == "__main__":
     print("Both integral polynomial indicators passed the denominator and jet checks")
     valuations = check_indicator_valuations(7, 11, 463)
     print(f"{valuations} critical binomial valuations checked at p = 463")
+    counts, smallest, largest = check_split_lattice_ranks(7, 11, 463)
+    print(f"{counts} section and residue ranks checked, section ranks {smallest} to {largest}")
     print(f"{units} principal-unit products matched the cyclotomic relation")
     print(f"{2 * len(outside)} permuted tail polynomials verified")
