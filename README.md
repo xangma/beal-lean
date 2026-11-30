@@ -6,7 +6,52 @@
 
 ## Current direction
 
-**Can the two outside bases together rule out an even base when all three exponents divide it?** Write the primitive signed equality as $a^d+c^e=B^p$. The active test takes distinct primes $d,e\ge7$, a prime $p>\max(d,e)$, and even $B$ with squarefree odd part and $dep\mid B$. It includes bases whose prime factors are all smaller than $\sqrt{|B|}$. Over $\mathbb Q(\mu_p)$, the extensions obtained by adjoining a $p$-th root of $a$ or of $c$ encode their separate power residues. Does combining them in a nonabelian extension (a Heisenberg lift) force an additional restriction at the primes of $B$? To exclude a candidate, the restriction must follow from the equality and survive the permissible choices of lift. [What is known for the two outside bases](ConcentratedMiddlePrime.md#a-test-on-the-two-integral-outside-powers) · [Limits of the earlier local comparisons](EulerPeriodTest.md#where-the-unit-comparison-stops)
+**Can the equality rule out a family of even bases $B$ for every outside pair $a,c$?** Write $a^d+c^e=B^p$. The active test starts with distinct primes $d,e\ge7$, a prime $p>\max(d,e)$, and even $B$ with squarefree odd part and $dep\mid B$. Joint reciprocity already rejects infinitely many outside-prime pairs that pass the congruences at every prime of a candidate $B$. For the very same $B$, other pairs pass the reciprocity identity. In this family neither outside base can be a $p$-th power. The equality therefore also forces every prime above $pacB$ to split in a particular unramified extension of their $p$-th-root field. Combining these requirements can be tested even when the prime factors of $B$ are dispersed. [Joint reciprocity and its limits](OutsideHeisenberg.md) · [Why the outside classes are nontrivial](ConcentratedMiddlePrime.md#a-test-on-the-two-integral-outside-powers) · [Why this matters for full Beal](Results.md#what-ruling-out-all-three-divisibilities-would-settle)
+
+## Pathways to resolving the conjecture
+
+A **parked** argument has a specific missing ingredient that could reopen it. A **retired** transfer has a proved obstruction to the proposed construction. The full-scope **fallback** would settle every reduced signature if its height estimate were proved.
+
+```mermaid
+---
+config:
+  flowchart:
+    nodeSpacing: 16
+    rankSpacing: 36
+    padding: 10
+    wrappingWidth: 285
+---
+flowchart LR
+    accTitle: Research priorities for Beal’s conjecture
+    accDescr: Combining joint reciprocity with splitting in an unramified extension is active. Heights and class groups exclude whole families of even bases. Joint reciprocity already excludes pairs of outside primes. Section determinants, marked-vector ranks and first-level ray tests are parked. A uniform height bound is a fallback. The named direct transfers are retired.
+    B["Full Beal after reduction<br/>Each exponent is 4 or an odd prime"]
+    B ==> A["ACTIVE · Reciprocity and splitting<br/>Can we rule out a family of even bases<br/>for every outside pair?"]
+    B --> H["ESTABLISHED · Whole bases<br/>Periods and class groups each<br/>exclude infinitely many even bases"]
+    B --> C["ESTABLISHED · Outside pairs<br/>Joint reciprocity excludes pairs<br/>that pass congruences at B"]
+    B -.-> D["PARKED · Cusp determinant<br/>Needs an upper bound for<br/>the actual cusp conditions"]
+    B -.-> K["PARKED · Rank and ray tests<br/>Need a rank upper bound or a new<br/>global condition on the ray classes"]
+    B -.-> F["FALLBACK · Height versus radical<br/>A sufficient uniform upper<br/>bound remains open"]
+    B -.-> R["RETIRED · Direct transfers<br/>Fixed (3,5,p) covers and<br/>the calibrated elliptic twists"]
+    classDef active fill:#d9f4e9,stroke:#196749,color:#123c2f,stroke-width:3px
+    classDef established fill:#e5f1fb,stroke:#416f94,color:#183a55
+    classDef parked fill:#fff1cf,stroke:#896220,color:#493311,stroke-dasharray:5 3
+    classDef fallback fill:#f0eafb,stroke:#77599c,color:#39284e
+    classDef retired fill:#eef0f2,stroke:#737a80,color:#333a40,stroke-dasharray:2 3
+    class A active
+    class H,C established
+    class D,K parked
+    class F fallback
+    class R retired
+```
+
+Even an exclusion of every squarefree-odd-part $B$ with $dep\mid B$ in the active family would leave cases with $p\nmid B$, other odd-part multiplicities and the outstanding signatures with small or repeated exponents. [Scope of the divisibility reduction](Results.md#what-ruling-out-all-three-divisibilities-would-settle)
+
+<a name="results"></a>
+
+## Route status
+
+<details>
+<summary>Exact hypotheses for the family exclusions and the determinant bound</summary>
 
 **A period test already excludes infinitely many even bases with squarefree odd part.** For fixed $d,e$ as above and sufficiently large prime $p\equiv\pm1\pmod d$, $p\equiv\pm1\pmod e$ (independent signs), consider a prime $\ell\mid B$ with $\ell\ge\sqrt{|B|}$ and $\ell\equiv1\pmod{dep}$. At least $1-1/p$ of the primes in that progression fail the test, in relative natural density. Each failure excludes every coprime choice of $a,c$ at that exponent. This gives infinitely many excluded bases with $dep\mid B$. The cutoff on $p$ depends on $d,e$ and is unevaluated. [Height inequality and density theorem](MarkedComponentHeight.md) · [What the checker verifies](Results.md#which-primes-can-dominate-a-squarefree-odd-part)
 
@@ -14,64 +59,32 @@
 
 **Class-group results.** An earlier argument excludes an infinite family with prime factors of multiplicity $de$, including a fourth power on the right when $a,c>0$. On squarefree odd parts with $dep\mid B$ and $p>de$, both outside ray conditions can be met while preserving every candidate first-level quotient at all $q\mid B$ above $de$. The all-three-divide case remains open. [Constructed family](MiddleBaseLocalization.md) · [Squarefree compatibility theorem](OutsideRayCompatibility.md) · [Scope for full Beal](Results.md#what-ruling-out-all-three-divisibilities-would-settle)
 
-## Pathways to resolving the conjecture
+</details>
 
-```mermaid
-flowchart LR
-    accTitle: Current, fallback and retired routes for Beal’s conjecture
-    accDescr: Disagreement among period values excludes a dominant prime in the stated progression. The section estimate for surviving primes stops at the determinant of the actual cusp conditions. The active test combines the two outside bases and also covers dispersed prime factors. Dashed arrows mark open steps.
-    B["Full Beal conjecture<br/>All reduced triples"]
-    B -->|Active| V["Distinct outside primes d, e ≥ 7"]
-    V --> F["Common odd-part multiplicity coprime to 2de<br/>Large prime p"]
-    F --> D["The equality forces d and e to divide B"]
-    D --> G["Good-fibre test forces p to divide B<br/>on specified sets of primes"]
-    D -.-> E["Other middle exponents<br/>Can p stay outside B?"]
-    F --> Z["A primitive equality forces a class-group quotient<br/>at each eligible depth at large q dividing B"]
-    V --> I["Constructed bases with unequal multiplicities<br/>Both norm equations have primitive local points at the target"]
-    I --> X["Inverting selected base primes removes the first quotient<br/>These bases are excluded"]
-    Z -->|Squarefree odd part| S0["Inverting the base primes preserves every candidate quotient"]
-    S0 -->|All three exponents divide B| W["Both outside ray conditions can hold<br/>with every first-level quotient preserved"]
-    V -.->|Active test| R1["Squarefree odd part and dep divides B<br/>Can joint reciprocity restrict the prime factors of B?"]
-    D -->|Squarefree odd part| A["Outside divisors satisfy cofactor conditions<br/>Their Artin-symbol product is trivial"]
-    F --> T["Isogeny height bounds p<br/>if the power of 2 is at least the odd part"]
-    F -->|Squarefree odd part| C["One prime carries a fixed share<br/>Effective base bound at each large p"]
-    C --> O["Dominant prime ℓ ≡ 1 mod dep and p split<br/>Every primitive period value must agree"]
-    O --> X1["Disagreement excludes the base<br/>Relative density at least 1 − 1/p among these primes"]
-    O -->|Survivors with p ≡ 1 mod de| H1["One integral section per cusp set<br/>An odd value at 2 guarantees nonvanishing"]
-    H1 --> H2["An equality forces the cusp determinant term<br/>to grow at least as fast as p⁴"]
-    H2 -.-> H3["Parked<br/>An upper bound needs the actual vanishing conditions"]
-    B -->|Fallback| H["Height and radical bounds"]
-    H -.-> U["Open<br/>Prove a sufficient upper bound for height"]
-    B -->|Retired transfer| J["Rational twists at the calibrated j<br/>Base primes persist in the conductor"]
-    B -->|Retired transfer| S["Fixed (3,5,p) covers<br/>Automatic transfer preserves the signature"]
-```
-
-<a name="results"></a>
-
-## Route status
-
-| Route | Status and evidence |
-| --- | --- |
-| Class groups at the primes of the even base | **An infinite family is excluded for every distinct prime pair $d,e\ge7$.** The construction uses new prime factors of multiplicity $de$. For squarefree odd parts, the same localization preserves all candidate quotients. [Construction](MiddleBaseLocalization.md#a-finite-certificate-using-only-divisors-of-the-middle-base) · [Squarefree case](MiddleBaseLocalization.md#what-the-same-localization-does-for-squarefree-support) |
-| Divisibility by the exponents | **Both outside primes are forced.** For distinct primes $d,e\ge7$ and $|B|=2^kL^m$ with $L$ odd squarefree, $k,m\ge1$ and $\gcd(m,2de)=1$, a sufficiently large prime $p$ forces $de\mid B$. Also $p\mid B$ for a relative density-one set in the progression $p\equiv-1\pmod{\operatorname{lcm}(de,d-1,e-1)}$ and in specified degree-two classes. [Outside-prime theorem](OutsidePowerPrimes.md) |
-| Ray ranks in the two pure fields | **Necessary ranks can coexist.** For the same large-$p$ family the $e$-rank modulo $e^2$ in $\mathbb Q(B^{1/d})$ must reach $(d+3)/2$, and conversely with $d,e$ exchanged. Both kernels survive on one certified squarefree $B$ for $(7,19,113)$. Once all sufficiently small primes divide $B$, every surviving class pair lifts locally everywhere under the stated hypotheses. [Ray-rank theorem](MiddleRayRanks.md) · [Squarefree example](JointPureKernels.md#an-unconditional-squarefree-certificate) · [Local lifting theorem](JointPureKernels.md#what-is-left-when-the-outside-divisors-are-free) |
-| Heights at dominant primes | If the power of two is at least the odd part, $p$ is bounded in terms of $d,e$. On squarefree odd parts, a fixed share carried by a bounded number of primes gives a bound on the bases for each fixed large $p$. For split $p$, disagreement among the primitive periods excludes a dominant $\ell\equiv1\pmod{dep}$. [Exponent bound](ToricIsogenyHeight.md) · [Bound on the bases](ConcentratedMiddlePrime.md#a-bound-uniform-in-the-selected-places) · [Period test from the height of one quotient](MarkedComponentHeight.md#a-test-independent-of-the-outside-bases) |
-| Integral functions at surviving dominant primes | **Parked at the determinant of the cusp conditions.** Fixed sampling and a denominator bound isolate the term that an equality forces to be large. The rank and the sample fields are compatible with arbitrarily large minima when one condition varies. [Norm comparison and determinant](MarkedSectionLattice.md) |
-| Permuting the three powers | **The toric comparison does not transfer.** When an odd outside base becomes the middle base, both permuted systems have good reduction at the dominant prime $\ell\mid B$ away from $2dep$. The original system has toric reduction there. [Local calculation](ConcentratedMiddlePrime.md#what-permuting-the-powers-supplies) |
-| Marked-vector rank test | **Lower bound strengthened.** A large-$p$ equality in the reducible case forces all $q-1$ scalar translates to be independent in the group of $K$-rational points, where $q$ is the coefficient residue-field size. Every scalar component must have positive rank. The quotient calculation supplies no contradictory upper bound. [Rank and quotient proof](MarkedVectorQuotients.md) |
-| Euler periods | **Divisor exclusions.** For many $p$, the periods eliminate infinitely many odd divisors allowed by the congruence test. Other supports match every period comparison even at parameters with no integral outside coordinate. [Polynomial test](EulerPeriodTest.md#reading-the-splitting-condition-on-the-euler-curve) · [Limit of the comparisons](EulerPeriodTest.md#where-the-unit-comparison-stops) |
-| A small prime outside the even base | **Computable bound for a full family.** If an odd prime $s\le H$ is coprime to $deL$, then $p\le P(d,e,H)$ even for $|B|=2^kL^m$ with $\gcd(m,2de)=1$. For two independently varying odd base primes, $H=13$ always suffices. The remaining solutions for fixed $d,e,H$ form a finite set. [Height bound and finiteness](MovingSupportRunge.md#scope) |
-| Residual extensions | **Exact count.** Each qualifying prime $\ell$ contributes $[K:\mathbb Q]/f_\ell$ dimensions to the space of permitted reverse extensions over $K=\mathbb Q(\zeta_d)^+\mathbb Q(\zeta_e)^+$. Determining the extension carried by the Jacobian requires more than this count. [Ray class calculation](EisensteinSupport.md#computing-the-space-of-permitted-classes) |
-| Pole orbits on the joint cover | **The pole count alone reaches a limit.** A component of the reference covers for outside exponents $7,11$ has exactly four arithmetic pole orbits. The height argument uses width-one reduction at the base primes even on such a component. [Orbit calculation and certificate](MovingSupportRunge.md#a-component-with-exactly-four-arithmetic-orbits) |
-| Exponents for given base primes | **Candidate count for every outside pair.** For $B=2^k\ell$ and $\ell>\operatorname{lcm}(r,s)+1$, one computable set of size at most $C_{r,s}\log\ell$ covers every $k$ and all primitive outside bases. For arbitrary $B$ of radical $R$, the count is $R^{o_{r,s}(1)}$ even when every multiplicity varies. A single candidate can still survive. [Theorem and generalization](ExponentDepths.md) |
-| Splitting above the outside bases | For fixed $B$ with squarefree odd part and distinct odd primes $d,e$ dividing $B$, a positive-density set of primes divides neither outside base for any $p$ coprime to $de$, including $4$. In the squarefree case with $dep\mid B$ and $p>de$, the ray-order condition alone preserves the possibility of every first-level quotient. Individual conjugate factors exclude further primes within a ray class. [Outside-divisor theorem](JointPureKernels.md#a-restriction-on-both-outside-bases) · [Ray condition](CofactorReciprocity.md#what-survives-reciprocity-on-the-two-norm-twists) · [First-level compatibility and conjugate factors](OutsideRayCompatibility.md) |
-| Cyclotomic Runge bound | **Finite search in a restricted family.** If the even base has two prime factors and both multiplicities are divisible by the smaller outside exponent, an effective bound covers all three bases and $p$ for each fixed outside pair. When the odd prime occurs once and $p$ is large, combining the two factorizations leaves only one closed point above infinity, so this Runge criterion fails. [Height bound](MovingPrimeRunge.md#a-height-bound-independent-of-the-moving-prime) · [Joint cover calculation](JointFactorSelmer.md#both-sets-of-linear-factors-at-the-same-point) |
-| Frey representations and powers of two | **Bounds for other families.** The earlier modular argument covers some even bases with several odd prime divisors. A separate height argument covers a pure power of two for every fixed pair of outside exponents at least three. [Modular hypotheses](Results.md#a-bound-independent-of-the-moving-odd-prime) · [Pure powers of two](Results.md#when-the-even-base-is-a-power-of-two) |
-| Height and radical | **Fallback.** Every counterexample has $H=C^u\ge2^{80}$ and $R^{105}<H^{71}$ for $R=\operatorname{rad}(ABC)$. An upper bound $H\le2^{16}R^{7/6}$ on the remaining candidates would put them inside the verified search range. This bound is unproved. [Height argument](FullConjecture.md#a-height-estimate-that-would-suffice) · [Limit of the derivative estimate](PowerWronskian.md) |
-| Cubic descent, balanced powers and prime factors | **Reusable results.** These exclude specified candidates or families. The cubic splitting test, for example, is automatic for rational nontorsion points at every odd base prime when all three bases are squarefree and all exponents are prime to three. [Size and congruence tests](Results.md#base-sizes-and-balanced-powers) · [Cubic descent](Results.md#cubic-descent) · [Prime factors and ideal classes](Results.md#prime-factors-and-ideal-classes) |
-| Direct elliptic transfer | **Retired construction.** For the calibrated $j=1728a^q/C^p$ and squarefree left bases, every prime of $ac$ outside $6p$ persists in the conductor under every rational twist. Removing these primes by extension forces them into the field discriminant. [Twist and field calculations](AdaptedFrey.md#all-rational-twists-of-the-adapted-elliptic-curve) |
-| The $(3,5,p)$ programme | **Archived special cases.** The restricted $p=11,19$ branches have exclusions. The $p=31$ work gives necessary conditions. Automatic transfer of the covers preserves the signature up to permutation for $p\ge11$. [Results and proof chains](Results.md#fixed-exponent-families) · [Transfer obstruction](FullConjecture.md#how-far-the-existing-covers-reach) |
-| Bounded searches | **Finite evidence.** Lean proves the conjecture for bases at most six with unbounded exponents. A separate search covered bases through 256 and exponents through 1024. [Bounds and search record](Results.md#bounded-verification) |
+| Status | Route | Result or missing ingredient |
+| --- | --- | --- |
+| **Active** | Joint reciprocity and splitting over the outside bases | Can the unramified extension and reciprocity identity together exclude a family of $B$ for every $a,c$, including when the prime factors of $B$ are dispersed? [Scope and current test](#current-direction) |
+| Established | Joint reciprocity on $a,c$ | Infinitely many outside-prime pairs violate a necessary identity even with arbitrarily accurate congruences at every prime of a prescribed $B$. [Prime-pair construction](OutsideHeisenberg.md#excluded-outside-bases-for-every-exponent-triple) |
+| Established | Heights at dominant primes | If the power of two is at least the odd part, $p$ is bounded in terms of $d,e$. On squarefree odd parts, a fixed share carried by a bounded number of primes gives a bound on the bases for each fixed large $p$. For split $p$, disagreement among the primitive periods excludes a dominant $\ell\equiv1\pmod{dep}$. [Exponent bound](ToricIsogenyHeight.md) · [Bound on the bases](ConcentratedMiddlePrime.md#a-bound-uniform-in-the-selected-places) · [Period test from the height of one quotient](MarkedComponentHeight.md#a-test-independent-of-the-outside-bases) |
+| Established | Class groups at the primes of the even base | **An infinite family is excluded for every distinct prime pair $d,e\ge7$.** The construction uses new prime factors of multiplicity $de$. For squarefree odd parts, the same localization preserves all candidate quotients. [Construction](MiddleBaseLocalization.md#a-finite-certificate-using-only-divisors-of-the-middle-base) · [Squarefree case](MiddleBaseLocalization.md#what-the-same-localization-does-for-squarefree-support) |
+| Established | Divisibility by the exponents | **Both outside primes are forced.** For distinct primes $d,e\ge7$ and $\lvert B\rvert=2^kL^m$ with $L$ odd squarefree, $k,m\ge1$ and $\gcd(m,2de)=1$, a sufficiently large prime $p$ forces $de\mid B$. Also $p\mid B$ for a relative density-one set in the progression $p\equiv-1\pmod{\operatorname{lcm}(de,d-1,e-1)}$ and in specified degree-two classes. [Outside-prime theorem](OutsidePowerPrimes.md) |
+| Established | Euler periods | **Divisor exclusions.** For many $p$, the periods eliminate infinitely many odd divisors allowed by the congruence test. Other supports match every period comparison even at parameters with no integral outside coordinate. [Polynomial test](EulerPeriodTest.md#reading-the-splitting-condition-on-the-euler-curve) · [Limit of the comparisons](EulerPeriodTest.md#where-the-unit-comparison-stops) |
+| Established | A small prime outside the even base | **Computable bound for a full family.** If an odd prime $s\le H$ is coprime to $deL$, then $p\le P(d,e,H)$ even for $\lvert B\rvert=2^kL^m$ with $\gcd(m,2de)=1$. For two independently varying odd base primes, $H=13$ always suffices. The remaining solutions for fixed $d,e,H$ form a finite set. [Height bound and finiteness](MovingSupportRunge.md#scope) |
+| Established | Exponents for given base primes | **Candidate count for every outside pair.** For $B=2^k\ell$ and $\ell>\operatorname{lcm}(r,s)+1$, one computable set of size at most $C_{r,s}\log\ell$ covers every $k$ and all primitive outside bases. For arbitrary $B$ of radical $R$, the count is $R^{o_{r,s}(1)}$ even when every multiplicity varies. A single candidate can still survive. [Theorem and generalization](ExponentDepths.md) |
+| Established | Splitting above the outside bases | For fixed $B$ with squarefree odd part and distinct odd primes $d,e$ dividing $B$, a positive-density set of primes divides neither outside base for any $p$ coprime to $de$, including $4$. In the squarefree case with $dep\mid B$ and $p>de$, the ray-order condition alone preserves the possibility of every first-level quotient. Individual conjugate factors exclude further primes within a ray class. [Outside-divisor theorem](JointPureKernels.md#a-restriction-on-both-outside-bases) · [Ray condition](CofactorReciprocity.md#what-survives-reciprocity-on-the-two-norm-twists) · [First-level compatibility and conjugate factors](OutsideRayCompatibility.md) |
+| Established | Cyclotomic Runge bound | **Finite search in a restricted family.** If the even base has two prime factors and both multiplicities are divisible by the smaller outside exponent, an effective bound covers all three bases and $p$ for each fixed outside pair. When the odd prime occurs once and $p$ is large, combining the two factorizations leaves only one closed point above infinity, so this Runge criterion fails. [Height bound](MovingPrimeRunge.md#a-height-bound-independent-of-the-moving-prime) · [Joint cover calculation](JointFactorSelmer.md#both-sets-of-linear-factors-at-the-same-point) |
+| Established | Frey representations and powers of two | **Bounds for other families.** The earlier modular argument covers some even bases with several odd prime divisors. A separate height argument covers a pure power of two for every fixed pair of outside exponents at least three. [Modular hypotheses](Results.md#a-bound-independent-of-the-moving-odd-prime) · [Pure powers of two](Results.md#when-the-even-base-is-a-power-of-two) |
+| Established | Residual extensions | **Exact count.** Each qualifying prime $\ell$ contributes $[K:\mathbb Q]/f_\ell$ dimensions to the space of permitted reverse extensions over $K=\mathbb Q(\zeta_d)^+\mathbb Q(\zeta_e)^+$. Determining the extension carried by the Jacobian requires more than this count. [Ray class calculation](EisensteinSupport.md#computing-the-space-of-permitted-classes) |
+| Established | Cubic descent, balanced powers and prime factors | **Reusable results.** These exclude specified candidates or families. The cubic splitting test, for example, is automatic for rational nontorsion points at every odd base prime when all three bases are squarefree and all exponents are prime to three. [Size and congruence tests](Results.md#base-sizes-and-balanced-powers) · [Cubic descent](Results.md#cubic-descent) · [Prime factors and ideal classes](Results.md#prime-factors-and-ideal-classes) |
+| Established | Bounded searches | **Finite evidence.** Lean proves the conjecture for bases at most six with unbounded exponents. A separate search covered bases through 256 and exponents through 1024. [Bounds and search record](Results.md#bounded-verification) |
+| Parked | Integral functions at surviving dominant primes | **Parked at the determinant of the cusp conditions.** Fixed sampling and a denominator bound isolate the term that an equality forces to be large. The rank and the sample fields are compatible with arbitrarily large minima when one condition varies. [Norm comparison and determinant](MarkedSectionLattice.md) |
+| Parked | Marked-vector rank test | **Lower bound strengthened.** A large-$p$ equality in the reducible case forces all $q-1$ scalar translates to be independent in the group of $K$-rational points, where $q$ is the coefficient residue-field size. Every scalar component must have positive rank. Reopening the rank argument requires an upper bound below that forced rank. [Rank and quotient proof](MarkedVectorQuotients.md) |
+| Parked | A contradiction from the two first-level ray ranks | **Necessary ranks can coexist.** For common odd-part multiplicity coprime to $2de$ and sufficiently large $p$, the $e$-rank modulo $e^2$ in $\mathbb Q(B^{1/d})$ must reach $(d+3)/2$, and conversely with $d,e$ exchanged. Both kernels survive on one certified squarefree $B$ for $(7,19,113)$. Once all sufficiently small primes divide $B$, every surviving class pair lifts locally everywhere under the stated hypotheses. A contradiction requires a further restriction on the classes supplied by an equality. [Ray-rank theorem](MiddleRayRanks.md) · [Squarefree example](JointPureKernels.md#an-unconditional-squarefree-certificate) · [Local lifting theorem](JointPureKernels.md#what-is-left-when-the-outside-divisors-are-free) |
+| Fallback | Height and radical | **Fallback.** Every counterexample has $H=C^u\ge2^{80}$ and $R^{105}<H^{71}$ for $R=\operatorname{rad}(ABC)$. An upper bound $H\le2^{16}R^{7/6}$ on the remaining candidates would put them inside the verified search range. This bound is unproved. [Height argument](FullConjecture.md#a-height-estimate-that-would-suffice) · [Limit of the derivative estimate](PowerWronskian.md) |
+| Retired | Direct elliptic transfer | **Retired construction.** For the calibrated $j=1728a^q/C^p$ and squarefree left bases, every prime of $ac$ outside $6p$ persists in the conductor under every rational twist. Removing these primes by extension forces them into the field discriminant. [Twist and field calculations](AdaptedFrey.md#all-rational-twists-of-the-adapted-elliptic-curve) |
+| Retired | Automatic transfer from $(3,5,p)$ | **Archived special cases.** The restricted $p=11,19$ branches have exclusions. The $p=31$ work gives necessary conditions. Automatic transfer of the covers preserves the signature up to permutation for $p\ge11$. [Results and proof chains](Results.md#fixed-exponent-families) · [Transfer obstruction](FullConjecture.md#how-far-the-existing-covers-reach) |
+| Retired | Transferring the toric comparison by permutation | **The toric comparison does not transfer.** When an odd outside base becomes the middle base, both permuted systems have good reduction at the dominant prime $\ell\mid B$ away from $2dep$. The original system has toric reduction there. [Local calculation](ConcentratedMiddlePrime.md#what-permuting-the-powers-supplies) |
+| Retired | Using the pole count alone on the joint cover | **The pole count alone reaches a limit.** A component of the reference covers for outside exponents $7,11$ has exactly four arithmetic pole orbits. The height argument uses width-one reduction at the base primes even on such a component. [Orbit calculation and certificate](MovingSupportRunge.md#a-component-with-exactly-four-arithmetic-orbits) |
 
 ## Reproduce
 
@@ -80,6 +93,7 @@ From the repository root, use Elan for the pinned Lean toolchain, Python for the
 ```sh
 lake exe cache get
 lake build
+python3 -B verify_heisenberg.py
 python3 -B verify_concentrated_support.py
 python3 -B verify_toric_weight.py
 python3 -B verify_outside_power_primes.py

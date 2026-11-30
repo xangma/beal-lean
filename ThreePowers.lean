@@ -1871,6 +1871,43 @@ theorem marked_section_rank_bound {D v g r : ℝ} (hjets : 12 * v ≤ 3 * D)
     D ≤ 2 * r := by
   linarith
 
+/-- The weighted geometric sum controls the first principal-unit coefficient
+of the Heisenberg radical at the prime dividing its exponent. -/
+theorem heisenberg_weighted_geom {R : Type*} [CommRing R] (z : R) (n : ℕ) :
+    (1 - z) * (∑ i ∈ Finset.range n, (i : R) * z^i) =
+      (∑ i ∈ Finset.range n, z^(i+1)) - (n : R) * z^n := by
+  induction n with
+  | zero => simp
+  | succ n ih =>
+    simp only [Finset.sum_range_succ, Nat.cast_succ]
+    rw [pow_succ z n]
+    linear_combination ih
+
+/-- The two Heisenberg product laws cancel the cross terms in the
+inhomogeneous differential of the secondary reciprocity cochain. -/
+theorem heisenberg_secondary_cocycle {G R : Type*} [Group G] [CommRing R]
+    (C A L f g : G → R) (hC : ∀ x y, C (x*y) = C x + C y)
+    (hL : ∀ x y, L (x*y) = L x + L y)
+    (hf : ∀ x y, f (x*y) = f x + f y + A x * L y)
+    (hg : ∀ x y, g (x*y) = g x + g y + C x * A y) (x y z : G) :
+    (C y * f z + g y * L z) - (C (x*y) * f z + g (x*y) * L z) +
+      (C x * f (y*z) + g x * L (y*z)) - (C x * f y + g x * L y) = 0 := by
+  rw [hC, hg, hf, hL]
+  ring
+
+/-- When the original central layer splits over the local abelian field,
+the proportional correction leaves an explicit coboundary. -/
+theorem heisenberg_local_coboundary {G F : Type*} [Group G] [Field F]
+    (A L f : G → F) (s u : F)
+    (hf : ∀ x y, f (x*y) = f x + f y + A x * L y) (x y : G) :
+    s * A x * f y + (s * (A x)^2 / 2 + u * A x) * L y -
+      s * (A x * f y + (A x)^2 / 2 * L y) = u * (f (x*y) - f x - f y) := by
+  rw [hf]
+  ring
+
+#print axioms heisenberg_weighted_geom
+#print axioms heisenberg_secondary_cocycle
+#print axioms heisenberg_local_coboundary
 #print axioms marked_codifferent_scalar_test
 #print axioms marked_section_rank_bound
 #print axioms marked_cusp_common_residue
