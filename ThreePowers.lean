@@ -2429,6 +2429,75 @@ theorem single_prime_adjacent_twos {u v : ℕ} (hu : 0 < u)
   simp only [pow_one] at hge
   omega
 
+/-- Reciprocity rows annihilating the allocation vector cannot span a row
+    which has a nonzero value on that vector. -/
+theorem retained_prime_span_obstruction {K I J : Type*} [Field K] [Fintype I] [Fintype J]
+    (y d : I → K) (rows : J → I → K) (c : J → K) (F g : K)
+    (hrows : ∀ j, ∑ i, rows j i * y i = 0)
+    (hspan : ∀ i, d i = ∑ j, c j * rows j i)
+    (hdyadic : ∑ i, d i * y i = F * g) (hF : F ≠ 0) (hg : g ≠ 0) : False := by
+  have hv : ∑ i, d i * y i = 0 := by
+    calc
+      _ = ∑ i, ∑ j, c j * (rows j i * y i) := by
+        simp only [hspan, Finset.sum_mul, mul_assoc]
+      _ = ∑ j, c j * ∑ i, rows j i * y i := by
+        rw [Finset.sum_comm]
+        simp only [Finset.mul_sum]
+      _ = 0 := by simp [hrows]
+  exact mul_ne_zero hF hg (hdyadic.symm.trans hv)
+
+/-- With one cofactor prime, its actual root cancels between the dyadic
+    and the linear-factor row, leaving the first digit of B/z. -/
+theorem retained_prime_common_digit {K : Type*} [Field K] {w d e F f g x : K}
+    (hd : w*d = F*g) (he : 2*(w*e) = (2*g-1)*f) (hx : g*(1-x) = 1) :
+    2*F*e = (1+x)*f*d := by
+  have hc : 2*(F*g)*e = (2*g-1)*f*d := by
+    rw [← hd, ← he]
+    ring
+  calc
+    _ = (2*(F*g)*e)*(1-x) := by linear_combination -(2*F*e)*hx
+    _ = _ := by
+      rw [hc]
+      linear_combination (2*f*d)*hx
+
+/-- Propagation around a single cycle forces every cofactor prime to occur
+    together. Disjoint conditions on their common exponent rule out that case. -/
+theorem retained_prime_cycle {I K : Type*} (s : I → I) (S : Set I) (H : I → Set K)
+    (hcycle : ∀ i j, ∃ n : ℕ, s^[n] i = j)
+    (hnext : ∀ i ∈ S, s i ∈ S)
+    (hfull : (∀ i, i ∈ S) → ∃ k, ∀ i, k ∈ H i)
+    (hdisjoint : ¬∃ k, ∀ i, k ∈ H i) : S = ∅ := by
+  ext i
+  constructor
+  · intro hi
+    exfalso
+    apply hdisjoint
+    apply hfull
+    intro j
+    obtain ⟨n, rfl⟩ := hcycle i j
+    induction n with
+    | zero => exact hi
+    | succ n ih => simpa only [Function.iterate_succ_apply'] using hnext _ ih
+  · simp
+
+/-- Exact two-prime character certificate. The ranges of root differences
+    give exponents {1,4} and {2,3} with respect to the two residues of 2. -/
+theorem retained_prime_pair_certificate :
+    let g := (2 : ZMod 601)^120
+    let h := (2 : ZMod 3701)^740
+    Nat.Prime 601 ∧ Nat.Prime 3701 ∧ g ≠ 1 ∧ h ≠ 1 ∧
+    (5 : ZMod 601)^120 = 1 ∧ (5 : ZMod 3701)^740 = 1 ∧
+    (3701 : ZMod 601)^120 = g^3 ∧ (601 : ZMod 3701)^740 = h^3 ∧
+    (∀ j : Fin 4, (1-g^(j.val+1))^120 = g ∨ (1-g^(j.val+1))^120 = g^4) ∧
+    (∀ j : Fin 4, (1-h^(j.val+1))^740 = h^2 ∨ (1-h^(j.val+1))^740 = h^3) := by
+  dsimp only
+  refine ⟨by norm_num, by norm_num, ?_⟩
+  decide +kernel
+
+#print axioms retained_prime_cycle
+#print axioms retained_prime_pair_certificate
+#print axioms retained_prime_span_obstruction
+#print axioms retained_prime_common_digit
 #print axioms single_prime_cofactor_residue
 #print axioms single_prime_factor_depth
 #print axioms single_prime_missing_character
