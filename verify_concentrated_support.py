@@ -1,10 +1,10 @@
-"""Check the finite cusp labels, first unit coefficients and permuted tail chart."""
+"""Check cusp labels, cyclotomic period products, unit coefficients and the tail chart."""
 
 from collections import Counter
 from itertools import product
 from math import comb
 
-from verify_euler_periods import prime
+from verify_euler_periods import prime, root_of_order
 
 
 def vector_label(sheet, p):
@@ -46,6 +46,58 @@ def check_cusps(p, f, g):
     assert len(weights) == 1 + (q**g - 1) // (p - 1)
     assert sum(weights.values()) == (q**2 - 1)**g
     return len(seen)
+
+
+def check_cusp_trace_order(d, e, p):
+    """Multiply the Gaussian periods exactly in Z[X]/(Phi_p)."""
+    order = d * e
+    assert d != e and min(d, e) >= 7 and all(prime(q) for q in (d, e, p))
+    assert (p - 1) % order == 0
+    size = (p - 1) // order
+    root = root_of_order(order, (d, e), p)
+    indices = {pow(root, j, p): j for j in range(order)}
+    cosets = [[] for _ in range(order)]
+    for x in range(1, p):
+        cosets[indices[pow(x, size, p)]].append(x)
+
+    for shift in range(order):
+        coeffs = Counter((x + y) % p for j, coset in enumerate(cosets)
+                         for x in coset for y in cosets[(j + shift) % order])
+        assert all(coeffs[i] == coeffs[1] for i in range(1, p))
+        assert coeffs[0] - coeffs[1] + size == (p if shift == 0 else 0)
+    return order
+
+
+def check_indicator_denominator(p, order, selected):
+    """Verify the primitive integral interpolant by truncated multiplication at p."""
+    assert prime(p) and 0 < selected < order < p
+    a, b = selected * p**2, (order - selected) * p**2
+    scale = p**(a + b - 3)
+    inverse = []
+    for j in range(b):
+        numerator = (-1)**j * comb(a + j - 1, j) * scale
+        coefficient, remainder = divmod(numerator, p**(a + j))
+        assert remainder == 0
+        inverse.append(coefficient)
+    assert inverse[-1] % p != 0
+    factor = [comb(a, i) * p**(a - i) for i in range(min(a + 1, b))]
+    for k in range(b):
+        product = sum(c * inverse[k - i] for i, c in enumerate(factor[:k + 1]))
+        assert product == (scale if k == 0 else 0)
+
+
+def check_indicator_valuations(d, e, p):
+    """Check the two critical binomial valuations using factorial valuations."""
+    order = d * e
+    assert prime(p) and (p - 1) % order == 0
+    max_labels = (d - 1) * (e - 1) // 4
+    for selected in range(1, max_labels + 1):
+        u, v = selected * p**2, (order - selected) * p**2
+        for j in (v - 1, v - 2):
+            valuation = sum((u + j - 1) // q - (u - 1) // q - j // q
+                            for q in (p, p**2))
+            assert u + j - 1 < p**3 and valuation == 2
+    return 2 * max_labels
 
 
 def unit_relation(e, p, exponents, scalar):
@@ -100,5 +152,12 @@ if __name__ == "__main__":
         for copies in (1, 2):
             check_tail(j, copies)
     print(f"{sheets} vector sheets counted with their inertia multiplicities")
+    labels = check_cusp_trace_order(7, 11, 463)
+    print(f"{labels} mixed cusp values checked in the integral cyclotomic ring")
+    for selected in (1, 2):
+        check_indicator_denominator(5, 3, selected)
+    print("Both integral polynomial indicators passed the denominator and jet checks")
+    valuations = check_indicator_valuations(7, 11, 463)
+    print(f"{valuations} critical binomial valuations checked at p = 463")
     print(f"{units} principal-unit products matched the cyclotomic relation")
     print(f"{2 * len(outside)} permuted tail polynomials verified")

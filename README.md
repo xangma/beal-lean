@@ -8,7 +8,9 @@
 
 **A height test excludes infinitely many even bases with squarefree odd part.** Write a primitive signed equality as $a^d+c^e=B^p$, with distinct primes $d,e\ge7$ and $B$ even with squarefree odd part. Fix a sufficiently large prime $p\equiv\pm1\pmod d$ and $p\equiv\pm1\pmod e$, with either sign chosen independently. A prime $\ell\mid B$ with $\ell\ge\sqrt{|B|}$ and $\ell\equiv1\pmod{dep}$ must pass a period test determined by $d,e,p,\ell$. Among primes $\ell$ in that progression, a proportion of at least $1-1/p$ fails. Each failure excludes all coprime choices of $a,c$ and either ordering. This gives infinitely many excluded bases with $dep\mid B$. The cutoff on $p$ depends on $d,e$ and is unevaluated. [Height inequality and density theorem](MarkedComponentHeight.md) · [What the checker verifies](Results.md#which-primes-can-dominate-a-squarefree-odd-part)
 
-**The next test concerns the primes that pass.** For $p\equiv1\pmod{de}$, a hypothetical equality supplies a point on a cover of degree $de(p+1)^2$. The height argument already requires a logarithmic norm of order at least $p^4$, up to a constant depending on $d,e$. The open step is to construct integral functions on this cover, nonzero at the point, with an effective norm bound growing more slowly than $p^4$ in both orderings. One scalar character cannot furnish the needed vanishing at the cusp. The current test uses combinations of characters. [Smaller cover and the one-character obstruction](MarkedComponentHeight.md#the-remaining-sections-on-the-actual-cover) · [Product-formula bound](MiddleRayRanks.md#what-the-concentrated-place-height-estimate-still-needs)
+**The open step is to bound the size of one integral function.** For $p\equiv1\pmod{de}$, a hypothetical equality supplies a point on a cover of degree $de(p+1)^2$. For each set of cusps that the point can meet above a surviving dominant prime, one can choose a function with the required vanishing there. At $2$ the point reduces to a width-one cusp where the normalized function has a prescribed odd value. This guarantees nonvanishing at every such solution point. An effective logarithmic norm bound $o_{d,e}(p^4)$ for one such function per set in both orderings would give a contradiction. [Construction and nonvanishing](MarkedComponentHeight.md#mixed-character-interpolation)
+
+The current test is to bound the smallest logarithmic norm in the lattice of integral functions with the required vanishing. An effective bound $o_{d,e}(p^2)$ on one nonzero function per cusp set would suffice even if its value at a solution were zero. For any nonempty set the function needs at least three scalar characters. The one-coordinate interpolation polynomial has degree $de\,p^2-1$, which exceeds the allowed pole order. [Two norm bounds and the interpolation obstruction](Results.md#what-size-of-section-would-exclude-a-solution)
 
 **Class-group results.** An earlier argument excludes an infinite family with prime factors of multiplicity $de$, including a fourth power on the right when $a,c>0$. On squarefree odd parts with $dep\mid B$ and $p>de$, both outside ray conditions can be met while preserving every candidate first-level quotient at all $q\mid B$ above $de$. The all-three-divide case remains open. [Constructed family](MiddleBaseLocalization.md) · [Squarefree compatibility theorem](OutsideRayCompatibility.md) · [Scope for full Beal](Results.md#what-ruling-out-all-three-divisibilities-would-settle)
 
@@ -17,7 +19,7 @@
 ```mermaid
 flowchart LR
     accTitle: Current, fallback and retired routes for Beal’s conjecture
-    accDescr: The isogeny height forces all primitive period values to agree at a dominant prime in the stated progression. Disagreement excludes the base. For primes that pass, the open height estimate uses functions on a smaller cover. Dashed arrows mark open steps.
+    accDescr: Disagreement among primitive period values excludes a dominant prime in the stated progression. On the smaller cover a prescribed value at 2 ensures nonvanishing at a solution. The open step is an upper bound for the logarithmic norm of one integral section. Dashed arrows mark open steps.
     B["Full Beal conjecture<br/>All reduced triples"]
     B -->|Active| V["Distinct outside primes d, e ≥ 7"]
     V --> F["Common odd-part multiplicity coprime to 2de<br/>Large prime p"]
@@ -34,7 +36,8 @@ flowchart LR
     F -->|Squarefree odd part| C["One prime carries a fixed share<br/>Effective base bound at each large p"]
     C --> O["Dominant prime ℓ ≡ 1 mod dep and p split<br/>Every primitive period value must agree"]
     O --> X1["Disagreement excludes the base<br/>Relative density at least 1 − 1/p among these primes"]
-    O -.->|Survivors with p ≡ 1 mod de| H1["Can mixed characters on the smaller cover<br/>give logarithmic norms growing more slowly than p⁴?"]
+    O -->|Survivors with p ≡ 1 mod de| H1["One integral section per cusp set<br/>An odd value at 2 guarantees nonvanishing"]
+    H1 -.-> H2["Can one section have logarithmic norm o(p⁴)<br/>or an unnormalized nonzero section have norm o(p²)?"]
     B -->|Fallback| H["Height and radical bounds"]
     H -.-> U["Open<br/>Prove a sufficient upper bound for height"]
     B -->|Retired transfer| J["Rational twists at the calibrated j<br/>Base primes persist in the conductor"]
