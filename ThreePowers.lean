@@ -1853,6 +1853,26 @@ theorem marked_cusp_two_character_gap {p : ℝ} (hp : 7 ≤ p) :
     9 * (p + 1)^2 < p * (12 * p - 1) := by
   nlinarith only [mul_nonneg (sub_nonneg.mpr hp) (show 0 ≤ 3*p+2 by linarith)]
 
+/-- Testing the trace dual with b/x detects a denominator, including when
+the residue field of the base valuation is imperfect. -/
+theorem marked_codifferent_scalar_test {K L : Type*} [Field K] [Field L] [Algebra K L]
+    (T : L →ₗ[K] K) {R : Set K} {S : Set L} {x : L} (hx : x ≠ 0)
+    (h : ∀ y ∈ S, T (x * y) ∈ R) {b : K} (hb : b * T 1 ∉ R) :
+    algebraMap K L b / x ∉ S := by
+  intro hy
+  have heq : x * (algebraMap K L b / x) = b • (1 : L) := by
+    rw [div_eq_mul_inv, mul_left_comm, mul_inv_cancel₀ hx, mul_one, Algebra.smul_def, mul_one]
+  apply hb
+  simpa only [heq, map_smul, smul_eq_mul] using h _ hy
+
+/-- The dimension available to Minkowski is at least half the covering degree. -/
+theorem marked_section_rank_bound {D v g r : ℝ} (hjets : 12 * v ≤ 3 * D)
+    (hgenus : 2 * g - 2 ≤ D) (hRR : r = 4 * D - 12 * v + 1 - g) :
+    D ≤ 2 * r := by
+  linarith
+
+#print axioms marked_codifferent_scalar_test
+#print axioms marked_section_rank_bound
 #print axioms marked_cusp_common_residue
 #print axioms marked_cusp_interpolation_margin
 #print axioms marked_cusp_flat_jet_gap
