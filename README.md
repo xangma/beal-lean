@@ -6,7 +6,9 @@
 
 ## Current direction
 
-**Can the equality rule out a family of even bases $B$ for every outside pair $a,c$?** Write $a^d+c^e=B^p$. The active test starts with distinct primes $d,e\ge7$, a prime $p>\max(d,e)$, and even $B$ with squarefree odd part and $dep\mid B$. Joint reciprocity already rejects infinitely many outside-prime pairs that pass the congruences at every prime of a candidate $B$. For the very same $B$, other pairs pass the reciprocity identity. In this family neither outside base can be a $p$-th power. The equality therefore also forces every prime above $pacB$ to split in a particular unramified extension of their $p$-th-root field. Combining these requirements can be tested even when the prime factors of $B$ are dispersed. [Joint reciprocity and its limits](OutsideHeisenberg.md) · [Why the outside classes are nontrivial](ConcentratedMiddlePrime.md#a-test-on-the-two-integral-outside-powers) · [Why this matters for full Beal](Results.md#what-ruling-out-all-three-divisibilities-would-settle)
+**How close can an $r$-th power come to $C^u$ from below?** In a positive primitive equality $A^r+B^s=C^u=H$, take $A^r$ as the larger summand. The distance from $H$ to the largest $r$-th power strictly below it is a lower bound for $B^s$. The active test starts with $C=h^r+1$ and $u=kr+1$ for positive integers $h,k$. Then $A/C^k$ approximates $C^{1/r}$ from below with the exact denominator $C^k$. Can binomial Padé approximation give a bound $B^s\ge H^\delta$ for an explicit $\delta>0$ on an infinite range of varying bases and exponents? The smaller summand's exponent $s$ is free. [Existing power-gap bounds](ExponentGap.md) · [Binomial approximants, Bennett–Bugeaud §3](https://personal.math.ubc.ca/~bennett/BeBu-Math-2014.pdf#page=7)
+
+**Joint reciprocity is parked as a way to exclude an entire base.** For distinct odd primes $d,e$, any larger prime $p$ and every nonzero $B$ divisible by $p$, there are infinitely many pairs of signed prime bases $a,c$ that satisfy the splitting and reciprocity tests together. They can match $a^d+c^e=B^p$ to any prescribed finite precision at all prime factors of $B$ and, after ordering the terms, at one outside prime. The equation fails at the other outside prime. The earlier exclusion of infinitely many outside pairs still holds. [Compatibility construction](OutsideHeisenberg.md#simultaneous-compatibility-at-every-prescribed-middle-base) · [Which pairs are excluded](OutsideHeisenberg.md#excluded-outside-bases-for-every-exponent-triple)
 
 ## Pathways to resolving the conjecture
 
@@ -23,11 +25,12 @@ config:
 ---
 flowchart LR
     accTitle: Research priorities for Beal’s conjecture
-    accDescr: Combining joint reciprocity with splitting in an unramified extension is active. Heights and class groups exclude whole families of even bases. Joint reciprocity already excludes pairs of outside primes. Section determinants, marked-vector ranks and first-level ray tests are parked. A uniform height bound is a fallback. The named direct transfers are retired.
+    accDescr: The active test measures the real gap below a right-hand power. Joint reciprocity excludes outside pairs, but each eligible middle base can satisfy both reciprocity and splitting. Using these two tests for whole bases is parked alongside the determinant and rank tests. Heights and class groups have excluded whole families. A uniform height bound is a fallback. The named transfers are retired.
     B["Full Beal after reduction<br/>Each exponent is 4 or an odd prime"]
-    B ==> A["ACTIVE · Reciprocity and splitting<br/>Can we rule out a family of even bases<br/>for every outside pair?"]
+    B ==> A["ACTIVE · Gap below a power<br/>Can the gap rule out a small summand<br/>when the right base is near a power?"]
     B --> H["ESTABLISHED · Whole bases<br/>Periods and class groups each<br/>exclude infinitely many even bases"]
     B --> C["ESTABLISHED · Outside pairs<br/>Joint reciprocity excludes pairs<br/>that pass congruences at B"]
+    B -.-> J["PARKED · Reciprocity for whole bases<br/>Every eligible B admits outside primes<br/>that pass both tests"]
     B -.-> D["PARKED · Cusp determinant<br/>Needs an upper bound for<br/>the actual cusp conditions"]
     B -.-> K["PARKED · Rank and ray tests<br/>Need a rank upper bound or a new<br/>global condition on the ray classes"]
     B -.-> F["FALLBACK · Height versus radical<br/>A sufficient uniform upper<br/>bound remains open"]
@@ -39,12 +42,12 @@ flowchart LR
     classDef retired fill:#eef0f2,stroke:#737a80,color:#333a40,stroke-dasharray:2 3
     class A active
     class H,C established
-    class D,K parked
+    class J,D,K parked
     class F fallback
     class R retired
 ```
 
-Even an exclusion of every squarefree-odd-part $B$ with $dep\mid B$ in the active family would leave cases with $p\nmid B$, other odd-part multiplicities and the outstanding signatures with small or repeated exponents. [Scope of the divisibility reduction](Results.md#what-ruling-out-all-three-divisibilities-would-settle)
+The power-gap question applies to the positive Beal equation regardless of which base is even. The first test covers a special shape of $C$ and a single residue of $u$ modulo $r$. Even a lower bound there for the smaller summand would leave comparable summands and other right bases or exponents to handle. [Size comparisons and their limits](ExponentGap.md) · [Reduction for full Beal](FullConjecture.md)
 
 <a name="results"></a>
 
@@ -53,7 +56,7 @@ Even an exclusion of every squarefree-odd-part $B$ with $dep\mid B$ in the activ
 <details>
 <summary>Exact hypotheses for the family exclusions and the determinant bound</summary>
 
-**A period test already excludes infinitely many even bases with squarefree odd part.** For fixed $d,e$ as above and sufficiently large prime $p\equiv\pm1\pmod d$, $p\equiv\pm1\pmod e$ (independent signs), consider a prime $\ell\mid B$ with $\ell\ge\sqrt{|B|}$ and $\ell\equiv1\pmod{dep}$. At least $1-1/p$ of the primes in that progression fail the test, in relative natural density. Each failure excludes every coprime choice of $a,c$ at that exponent. This gives infinitely many excluded bases with $dep\mid B$. The cutoff on $p$ depends on $d,e$ and is unevaluated. [Height inequality and density theorem](MarkedComponentHeight.md) · [What the checker verifies](Results.md#which-primes-can-dominate-a-squarefree-odd-part)
+**A period test already excludes infinitely many even bases with squarefree odd part.** For a signed equality $a^d+c^e=B^p$ with distinct primes $d,e\ge7$ and sufficiently large prime $p\equiv\pm1\pmod d$, $p\equiv\pm1\pmod e$ (independent signs), consider a prime $\ell\mid B$ with $\ell\ge\sqrt{|B|}$ and $\ell\equiv1\pmod{dep}$. At least $1-1/p$ of the primes in that progression fail the test, in relative natural density. Each failure excludes every coprime choice of $a,c$ at that exponent. This gives infinitely many excluded bases with $dep\mid B$. The cutoff on $p$ depends on $d,e$ and is unevaluated. [Height inequality and density theorem](MarkedComponentHeight.md) · [What the checker verifies](Results.md#which-primes-can-dominate-a-squarefree-odd-part)
 
 **The general determinant estimate is parked.** For $p\equiv1\pmod{de}$, sampling above 528 fixed values controls the size of an auxiliary function on the marked cover, and a common multiplier clears denominators at logarithmic cost $O_{d,e}(\log p)$. At a surviving dominant prime, a hypothetical equality forces one quantity $b_E$, the logarithm of the reciprocal covolume for its cusp conditions, to be $\gg_{d,e}p^4$. An effective $o_{d,e}(p^4)$ upper bound would exclude this branch. Changing just one vanishing condition can make the shortest integral function arbitrarily large while preserving the rank and sample fields. Further progress here requires arithmetic information about the actual cusp conditions. [Determinant and control example](MarkedSectionLattice.md) · [Two earlier norm criteria](Results.md#what-size-of-section-would-exclude-a-solution)
 
@@ -63,7 +66,7 @@ Even an exclusion of every squarefree-odd-part $B$ with $dep\mid B$ in the activ
 
 | Status | Route | Result or missing ingredient |
 | --- | --- | --- |
-| **Active** | Joint reciprocity and splitting over the outside bases | Can the unramified extension and reciprocity identity together exclude a family of $B$ for every $a,c$, including when the prime factors of $B$ are dispersed? [Scope and current test](#current-direction) |
+| **Active** | Real gap below $C^u$ | Test whether the denominator forced by $C=h^r+1$, $u=kr+1$ yields a lower bound for $B^s$ by a positive power of $C^u$ with explicit constants. [Scope and current test](#current-direction) |
 | Established | Joint reciprocity on $a,c$ | Infinitely many outside-prime pairs violate a necessary identity even with arbitrarily accurate congruences at every prime of a prescribed $B$. [Prime-pair construction](OutsideHeisenberg.md#excluded-outside-bases-for-every-exponent-triple) |
 | Established | Heights at dominant primes | If the power of two is at least the odd part, $p$ is bounded in terms of $d,e$. On squarefree odd parts, a fixed share carried by a bounded number of primes gives a bound on the bases for each fixed large $p$. For split $p$, disagreement among the primitive periods excludes a dominant $\ell\equiv1\pmod{dep}$. [Exponent bound](ToricIsogenyHeight.md) · [Bound on the bases](ConcentratedMiddlePrime.md#a-bound-uniform-in-the-selected-places) · [Period test from the height of one quotient](MarkedComponentHeight.md#a-test-independent-of-the-outside-bases) |
 | Established | Class groups at the primes of the even base | **An infinite family is excluded for every distinct prime pair $d,e\ge7$.** The construction uses new prime factors of multiplicity $de$. For squarefree odd parts, the same localization preserves all candidate quotients. [Construction](MiddleBaseLocalization.md#a-finite-certificate-using-only-divisors-of-the-middle-base) · [Squarefree case](MiddleBaseLocalization.md#what-the-same-localization-does-for-squarefree-support) |
@@ -77,6 +80,7 @@ Even an exclusion of every squarefree-odd-part $B$ with $dep\mid B$ in the activ
 | Established | Residual extensions | **Exact count.** Each qualifying prime $\ell$ contributes $[K:\mathbb Q]/f_\ell$ dimensions to the space of permitted reverse extensions over $K=\mathbb Q(\zeta_d)^+\mathbb Q(\zeta_e)^+$. Determining the extension carried by the Jacobian requires more than this count. [Ray class calculation](EisensteinSupport.md#computing-the-space-of-permitted-classes) |
 | Established | Cubic descent, balanced powers and prime factors | **Reusable results.** These exclude specified candidates or families. The cubic splitting test, for example, is automatic for rational nontorsion points at every odd base prime when all three bases are squarefree and all exponents are prime to three. [Size and congruence tests](Results.md#base-sizes-and-balanced-powers) · [Cubic descent](Results.md#cubic-descent) · [Prime factors and ideal classes](Results.md#prime-factors-and-ideal-classes) |
 | Established | Bounded searches | **Finite evidence.** Lean proves the conjecture for bases at most six with unbounded exponents. A separate search covered bases through 256 and exponents through 1024. [Bounds and search record](Results.md#bounded-verification) |
+| Parked | Excluding whole bases by joint reciprocity and splitting | Every eligible $B$ admits compatible pairs. Reopening this argument requires information about the particular norm factor given by the equation or another independent condition. [Construction and remaining gap](OutsideHeisenberg.md#simultaneous-compatibility-at-every-prescribed-middle-base) |
 | Parked | Integral functions at surviving dominant primes | **Parked at the determinant of the cusp conditions.** Fixed sampling and a denominator bound isolate the term that an equality forces to be large. The rank and the sample fields are compatible with arbitrarily large minima when one condition varies. [Norm comparison and determinant](MarkedSectionLattice.md) |
 | Parked | Marked-vector rank test | **Lower bound strengthened.** A large-$p$ equality in the reducible case forces all $q-1$ scalar translates to be independent in the group of $K$-rational points, where $q$ is the coefficient residue-field size. Every scalar component must have positive rank. Reopening the rank argument requires an upper bound below that forced rank. [Rank and quotient proof](MarkedVectorQuotients.md) |
 | Parked | A contradiction from the two first-level ray ranks | **Necessary ranks can coexist.** For common odd-part multiplicity coprime to $2de$ and sufficiently large $p$, the $e$-rank modulo $e^2$ in $\mathbb Q(B^{1/d})$ must reach $(d+3)/2$, and conversely with $d,e$ exchanged. Both kernels survive on one certified squarefree $B$ for $(7,19,113)$. Once all sufficiently small primes divide $B$, every surviving class pair lifts locally everywhere under the stated hypotheses. A contradiction requires a further restriction on the classes supplied by an equality. [Ray-rank theorem](MiddleRayRanks.md) · [Squarefree example](JointPureKernels.md#an-unconditional-squarefree-certificate) · [Local lifting theorem](JointPureKernels.md#what-is-left-when-the-outside-divisors-are-free) |
