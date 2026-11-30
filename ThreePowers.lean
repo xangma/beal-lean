@@ -2241,6 +2241,63 @@ theorem balanced_base_separation {r s a b K w : ℝ} (ha : 0 < a)
       exact add_le_add hshare (mul_le_mul_of_nonneg_right hcap (abs_nonneg _))
     _ = (K*|b-a| + w/a)*a := by field_simp; ring
 
+/-- Tangent coefficients at the two collisions of the outside root distances.
+Reflecting all three roots introduces the common quadratic twist by -1. -/
+theorem joint_frey_collisions {R : Type*} [CommRing R] (x X H : R) :
+    x * (x - 0) * (x - H) = x^2 * (x - H) ∧
+    (x + H) * (x + H - H) * (x + H - H) = x^2 * (x + H) ∧
+    (-x) * (-x + X) * (-x + H) = -(x * (x-X) * (x-H)) := by
+  constructor
+  · ring
+  constructor <;> ring
+
+/-- Over a finite field with an odd quadratic character, the character sum
+for y² = x³ - x vanishes at the good prime of the opposite comparison. -/
+theorem joint_frey_trace_zero {K : Type*} [Field K] [Fintype K]
+    (χ : K → ℤ) (hχ : ∀ x, χ (-x) = -χ x) :
+    ∑ x : K, χ (x^3 - x) = 0 := by
+  have h := Equiv.sum_comp (Equiv.neg K) (fun x : K => χ (x^3 - x))
+  change (∑ x : K, χ ((-x)^3 - -x)) = ∑ x : K, χ (x^3 - x) at h
+  simp_rw [show ∀ x : K, (-x)^3 - -x = -(x^3 - x) by intro x; ring, hχ] at h
+  rw [Finset.sum_neg_distrib] at h
+  omega
+
+/-- The four possible good or multiplicative traces at 5 stay distinct
+in every residual characteristic p ≥ 7. -/
+theorem joint_frey_five_injective {p : ℕ} [Fact p.Prime] (hp : 7 ≤ p)
+    (i j : Fin 4)
+    (h : (-6 : ZMod p) + 4*(i.val : ZMod p) = -6 + 4*(j.val : ZMod p)) :
+    i = j := by
+  have h4 : (4 : ZMod p) ≠ 0 := by
+    intro he
+    have hv := congrArg ZMod.val he
+    change ((4 : ℕ) : ZMod p).val = (0 : ZMod p).val at hv
+    rw [ZMod.val_natCast_of_lt (by omega), ZMod.val_zero] at hv
+    contradiction
+  have he : (i.val : ZMod p) = (j.val : ZMod p) :=
+    (mul_left_cancel₀ h4) (add_left_cancel h)
+  apply Fin.ext
+  have hv := congrArg ZMod.val he
+  simpa only [ZMod.val_natCast_of_lt (show i.val < p by omega),
+    ZMod.val_natCast_of_lt (show j.val < p by omega)] using hv
+
+/-- The two good traces at 5 occur on curves with a fixed unit root distance. -/
+theorem joint_frey_five_fibres :
+    (Finset.univ.filter (fun P : ZMod 5 × ZMod 5 =>
+      P.2^2 = P.1*(P.1-1)*(P.1-2))).card = 7 ∧
+    (Finset.univ.filter (fun P : ZMod 5 × ZMod 5 =>
+      P.2^2 = P.1*(P.1-1)*(P.1-3))).card = 3 := by decide
+
+/-- The Weil lower bound beats all three boundary fibres of a degree-D cover. -/
+theorem joint_frey_boundary_bound {D t : ℝ} (hD : 0 ≤ D) (ht : D+6 < t) :
+    3*D < t^2 + 1 - (D+2)*t := by
+  nlinarith [mul_pos (show 0 < t by linarith) (show 0 < t-(D+6) by linarith)]
+
+#print axioms joint_frey_collisions
+#print axioms joint_frey_trace_zero
+#print axioms joint_frey_five_injective
+#print axioms joint_frey_five_fibres
+#print axioms joint_frey_boundary_bound
 #print axioms balanced_outside_valuation
 #print axioms balanced_yu_height_cancel
 #print axioms balanced_small_prime_sum
