@@ -6,27 +6,28 @@
 
 ## Current direction
 
-Consider a primitive signed equality $a^d+c^e=B^p$ with distinct primes $d,e\ge7$, prime $p$ and even $B$. **When all three exponents divide $B$ and its odd part is squarefree, neither $a$ nor $c$ can itself be a $p$-th power if $p>\max(d,e)$.** This follows by factoring a difference of $p$-th powers and using the fact that $d$ and $e$ each divide $B$ exactly once. [Factorization proof](ConcentratedMiddlePrime.md#a-test-on-the-two-integral-outside-powers)
+Consider a primitive signed equality $a^d+c^e=B^p$ with distinct primes $d,e\ge7$, prime $p$, and $|B|=2^kL^m$ with $k,m\ge1$, $L$ odd and squarefree and $\gcd(m,2de)=1$. **Two ranks determined by $B,d,e$ must both be large.** Above a computable cutoff $P(d,e)$, the $e$-rank of the ray class group of $\mathbb Q(B^{1/d})$ modulo $e^2$ is at least $(d+3)/2$. The same bound holds with $d,e$ exchanged. Failure of either test excludes every pair of outside bases for that $B$ and every $p>P(d,e)$. This works however many primes divide $B$, and whether or not $p\mid B$. [Ray-rank theorem](MiddleRayRanks.md)
 
-**If one prime accounts for at least half of $\log|B|$, there is an effective finite search for the bases at each sufficiently large fixed $p$.** More generally, any fixed number of primes carrying any fixed positive share suffices. The primes can vary, and other prime divisors are unrestricted. This holds for a squarefree odd part and, by the same comparison, for $|B|=2^kL^m$ with $L$ odd squarefree and $\gcd(m,2de)=1$. The bound applies whether or not $p\mid B$. Its dependence on $p$ is unknown and the search has not been run. If the power of two alone is at least the odd part, an earlier result also bounds $p$ in terms of $d,e$ alone. [Finite search at fixed $p$](ConcentratedMiddlePrime.md#a-bound-uniform-in-the-selected-places) · [Exponent bound](ToricIsogenyHeight.md)
+When $d,e,p$ all divide $B$ and its odd part is squarefree, there are conclusions for **every** prime $p>\max(d,e)$. Neither outside base can itself be a $p$-th power. If the even power is the sum of two positive powers and some odd prime $\ell\mid B$ satisfies $\ell\ge\sqrt{|B|}$, the ray-rank bound for the field of degree $\min(d,e)$ already holds in this exponent range. [Outside bases](ConcentratedMiddlePrime.md#a-test-on-the-two-integral-outside-powers) · [Direct rank argument](MiddleRayRanks.md#the-class-supplied-by-the-equality)
 
-**Next checkpoint.** A candidate requires $p\log|B|\ge c(d,e)p^4$. Can the new upper bound for the logarithmic height grow more slowly than $p^4$ as $p$ varies? This would rule out sufficiently large $p$ whenever a fixed number of primes carries a fixed positive share. The case where that weight is spread among increasingly many primes remains open. [Lower bound](ToricIsogenyHeight.md#forced-primes-up-to-the-square-of-the-exponent) · [What an exclusion would settle for Beal](Results.md#what-ruling-out-all-three-divisibilities-would-settle)
+**Next checkpoint.** The equality supplies a specific nonzero class in each field. In the degree-$d$ field its representative is an $e$-th power locally at every prime above $B$, and the other field has the reversed condition. Can both classes survive these local conditions for the same $B$? An exclusion would also apply when the prime factors of the even base are widely dispersed. [Classes forced by the equality](MiddleRayRanks.md#the-class-supplied-by-the-equality) · [What an exclusion would settle for Beal](Results.md#what-ruling-out-all-three-divisibilities-would-settle)
 
 ## Pathways to resolving the conjecture
 
 ```mermaid
 flowchart LR
     accTitle: Current, fallback and retired routes for Beal’s conjecture
-    accDescr: For distinct outside primes at least seven and common odd-part multiplicity coprime to twice their product, both outside exponents divide the even base for large middle exponents. A dominant power of two bounds the exponent. A fixed share at any one prime bounds the bases at each fixed large exponent. Dashed arrows mark open steps.
+    accDescr: For distinct outside primes at least seven and common odd-part multiplicity coprime to twice their product, any large middle exponent forces two ray-class ranks to exceed their baselines. The next question uses splitting at all primes of the same even base. A second route bounds the bases when one prime carries a fixed share. Dashed arrows mark open steps.
     B["Full Beal conjecture<br/>All reduced triples"]
     B -->|Active| F["Distinct outside primes d, e ≥ 7<br/>Common odd-part multiplicity coprime to 2de"]
     F --> D["Large p forces d and e to divide B"]
     D --> G["Good-fibre test forces p to divide B<br/>on specified sets of primes"]
-    G -.-> E["Remaining good fibres<br/>Can p stay outside B?"]
+    D -.-> E["Other middle exponents<br/>Can p stay outside B?"]
+    D --> R["Two ray-class ranks exceed their baselines<br/>Includes dispersed prime factors"]
+    R -.-> V["Can both classes be local powers<br/>at every prime dividing the same B?"]
     F --> T["Isogeny height bounds p<br/>if the power of 2 is at least the odd part"]
     F --> C["Any one prime carries a fixed share<br/>Effective base bound at each large p"]
-    C -.-> O["Can its logarithmic height bound<br/>beat the quartic lower bound as p grows?"]
-    F -.-> V["Weight spread across increasingly many primes<br/>Large p remains open"]
+    C -.-> O["One dominant odd prime<br/>Can the archimedean norm beat the quartic bound?"]
     B -->|Fallback| H["Height and radical bounds"]
     H -.-> U["Open<br/>Prove a sufficient upper bound for height"]
     B -->|Retired transfer| J["Rational twists at the calibrated j<br/>Base primes persist in the conductor"]
@@ -40,6 +41,7 @@ flowchart LR
 | Route | Status and evidence |
 | --- | --- |
 | Divisibility by the exponents | **Both outside primes are forced.** For sufficiently large $p$ in the stated family, $de\mid B$. Also $p\mid B$ for a relative density-one set in the progression $p\equiv-1\pmod{\operatorname{lcm}(de,d-1,e-1)}$ and in specified degree-two classes. [Outside-prime theorem](OutsidePowerPrimes.md) |
+| Heights at dominant primes | **Two effective bounds.** If the power of two is at least the odd part, $p$ is bounded in terms of $d,e$. If a fixed number of primes carries a fixed positive share of $\log|B|$, all bases are bounded at each fixed large $p$. When one odd prime carries half and the odd part is squarefree, a uniform exclusion still needs an arithmetic estimate for the norms of auxiliary functions. [Exponent bound](ToricIsogenyHeight.md) · [Bound on the bases](ConcentratedMiddlePrime.md#a-bound-uniform-in-the-selected-places) · [Limit of the degree estimate](MiddleRayRanks.md#what-the-concentrated-place-height-estimate-still-needs) |
 | Permuting the three powers | **The toric comparison does not transfer.** When an odd outside base becomes the middle base, both permuted systems have good reduction at the dominant prime $\ell\mid B$ away from $2dep$. The original system has toric reduction there. [Local calculation](ConcentratedMiddlePrime.md#what-permuting-the-powers-supplies) |
 | Marked-vector rank test | **Lower bound strengthened.** A large-$p$ equality in the reducible case forces all $q-1$ scalar translates to be independent in the group of $K$-rational points, where $q$ is the coefficient residue-field size. Every scalar component must have positive rank. The quotient calculation supplies no contradictory upper bound. [Rank and quotient proof](MarkedVectorQuotients.md) |
 | Euler periods | **Divisor exclusions.** For many $p$, the periods eliminate infinitely many odd divisors allowed by the congruence test. Other supports match every period comparison even at parameters with no integral outside coordinate. [Polynomial test](EulerPeriodTest.md#reading-the-splitting-condition-on-the-euler-curve) · [Limit of the comparisons](EulerPeriodTest.md#where-the-unit-comparison-stops) |
@@ -70,6 +72,7 @@ python3 -I -B verify_euler_periods.py
 python3 -I -B verify_eisenstein_bernoulli.py
 python3 -I -B verify_runge_cusp_orbits.py
 gp -fq verify_adapted_frey.gp
+gp -fq verify_pure_middle_ray.gp
 ```
 
-Lean checks the supporting algebra. Python checks the multiplicities at the poles, the local power calculations, the forced-prime lists, the trace and residue restrictions, and the period tests. The global height, modularity and rank arguments are written proofs. [Verification details and commands](Results.md#reproduce) · [Results catalogue](Results.md)
+Lean checks the supporting algebra. PARI/GP certifies seven ray-rank examples and checks the conductor certificate. Python checks pole multiplicities, local powers, forced-prime lists, trace restrictions and period tests. The global height, modularity and rank arguments are written proofs. [Verification details and commands](Results.md#reproduce) · [Results catalogue](Results.md)

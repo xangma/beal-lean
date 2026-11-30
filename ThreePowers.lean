@@ -1590,6 +1590,47 @@ theorem kummer_relation_interpolation {F : Type*} [Field F] (roots : Finset F)
 #print axioms kummer_first_unit_product
 #print axioms kummer_bezout_root
 #print axioms kummer_relation_interpolation
+
+/-- With half the denominator at good places, a fixed pole order of three
+forces a large archimedean section norm. -/
+theorem runge_dominant_sup_bound {T A S M : ℝ}
+    (half : T ≤ 2 * S) (cancel : 4 * A ≤ T)
+    (product_formula : 3 * S ≤ T + A + M) : T ≤ 4 * M := by
+  linarith
+
+/-- The norm of a difference of conjugate roots and the toric height
+estimate bound the exponent if the middle-field factor is a global power. -/
+theorem pure_root_height_cutoff {s p T G W C err : ℝ}
+    (hs : 1 ≤ s) (hW : 0 ≤ W) (toric : p * G + W ≤ C * T)
+    (norm : s * p * (T - G) ≤ p * T + W + err) :
+    (s - 1) * p * T ≤ s * C * T + err := by
+  have scaled := mul_le_mul_of_nonneg_left toric (zero_le_one.trans hs)
+  nlinarith only [scaled, norm, mul_nonneg (sub_nonneg.mpr hs) hW]
+
+/-- One half of the weight suffices for positive summands, without
+the pair-dependent modular cutoff, when the logarithmic base is at least log 16. -/
+theorem pure_dominant_positive {r s p T u : ℝ} (hr : 0 < r) (hs : 5 < s)
+    (hp : r ≤ p) (hu : 0 < u) (lower : 4 * u ≤ T) :
+    r * (s + 1) * u < (s / 2 - 1) * p * T := by
+  have factor : 0 ≤ s / 2 - 1 := by linarith
+  calc
+    _ < (s / 2 - 1) * r * (4 * u) := by
+      nlinarith only [mul_pos (mul_pos hr (sub_pos.mpr hs)) hu]
+    _ ≤ (s / 2 - 1) * p * (4 * u) := mul_le_mul_of_nonneg_right
+      (mul_le_mul_of_nonneg_left hp factor) (by positivity)
+    _ ≤ _ := mul_le_mul_of_nonneg_left lower (mul_nonneg factor (hr.le.trans hp))
+
+/-- Two coprime power conditions identify the single residue root
+at a divisor of the opposite outside base. -/
+theorem pure_power_residue_root {G : Type*} [CommGroup G] (z a b : G)
+    {p r i j : ℤ} (h : p * i + r * j = 1) (hp : z ^ p = a) (hr : z ^ r = b) :
+    z = a ^ i * b ^ j := by
+  rw [← hp, ← hr, ← zpow_mul, ← zpow_mul, ← zpow_add, h, zpow_one]
+
+#print axioms runge_dominant_sup_bound
+#print axioms pure_root_height_cutoff
+#print axioms pure_dominant_positive
+#print axioms pure_power_residue_root
 #print axioms toric_powered_period_kernel
 #print axioms toric_height_absorption
 #print axioms toric_height_share
