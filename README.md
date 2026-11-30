@@ -6,9 +6,9 @@
 
 ## Current direction
 
-**The exceptional prime in the first base can vary.** Fix a prime $p\ge5$ and a nonzero residue $h\bmod p$. There are infinitely many primes $q>p$ for which a primitive equality $(q^i a^p)^r+B^p=2^n$, with $r\ge3$ and $ir\equiv h\pmod p$, would force $p\mid a$, $p^2\mid n$ and $2^{p-1}\equiv1\pmod{p^2}$. For each $p$ failing this last condition, every height is excluded and $B$ is unrestricted. For example, there is no primitive equality $(1061a^5)^7+B^5=2^n$. [Theorem and prime test](SingleFreyPrime.md#a-finite-test-on-q) · [Examples and scope](SingleFreyPrime.md#checks-and-remaining-scope)
+**Two primes together can exclude an equality at every height.** For example, there is no primitive positive equality $(601^i3701^j a^5)^r+B^5=2^n$ with $i,j,n\ge1$, $r\ge3$ and $5\nmid rij$. Each prime passes the individual tests for every allowed multiplicity. For every prime $p\ge5$ and every $m\ge2$, infinitely many sets of $m$ primes work simultaneously for every allowed multiplicity. For these sets, put $A=a^p\prod_i q_i^{e_i}$ with $e_i\ge1$ and $p\nmid r e_i$ for each $i$. A primitive equality $A^r+B^p=2^n$ would force both $p^2\mid n$ and $2^{p-1}\equiv1\pmod{p^2}$. The latter condition fails at $p=5$. [Proof and finite test](RetainedPrimeAllocations.md) · [Exact scope](Results.md#several-exceptional-primes-in-the-first-base)
 
-**Can several primes of the actual base force a contradiction together?** For each fixed $q$ the single-prime test misses at least one nonzero residue $ir\bmod p$. The active case is $A=q_1^i q_2^j a^p$ with two distinct odd primes other than $p$ and $p\nmid ijr$. When the equality forces $p\mid n$, put $z=2^{n/p}$. Each of the two primes divides exactly one of $z-B$ and $(z^p-B^p)/(z-B)$. The question is whether their actual residues and multiplicities can rule out every assignment to those factors. [Factorization and reciprocity](SingleFreyPrime.md#a-restriction-using-the-actual-exponent-with-no-conductor-threshold) · [Limit of the one-prime test](SingleFreyPrime.md#checks-and-remaining-scope)
+**Can the exact power equation rule out solutions for arbitrary prime factors of $A$?** Whenever the right term $C^u$ is itself a $p$th power $z^p$, the original equality gives $z^p-B^p=A^r$ regardless of the primes of $A$. For $C^u=2^n$ this requires $p\mid n$. If every prime of $A$ whose multiplicity is indivisible by $p$ divides $z-B$, the other factor $(z^p-B^p)/(z-B)$ must equal $Y^{rp}$ if $p\nmid A$, or $pY^{rp}$ if $p\mid A$. At a base-2 Wieferich prime the power-of-two case can pass the tests at $p$ and the selected primes to any prescribed precision. Can the cofactor actually take either value as $r$ and $p$ vary? The full conjecture also allows right terms without an integer $p$th root. [Factor equations](RetainedPrimeAllocations.md#what-the-equality-supplies-for-an-arbitrary-support) · [Surviving case](RetainedPrimeAllocations.md#remaining-scope)
 
 **A fixed contribution from small primes gives a finite search.** In a primitive equality $A^r+B^s=C^u=H$, fix the set of allowed prime divisors of $C$. Suppose $s\ge17$ is prime and the primes up to $\sqrt{s}$ account for at least a fixed positive fraction of $\log A$, counting multiplicities. Then $s$ and $H$ have computable upper bounds, with $r,u$ free and no restriction on the primes of $B$. The result applies at every relative size and with the summands exchanged. In the middle third, where both summands lie between $H/3$ and $2H/3$, there is also an outright exclusion when $C$ is a power of two and $\lvert\log(B/A)\rvert\le1/20{,}000$. [Exact hypotheses and proof](Results.md#what-small-primes-contribute-to-the-left-bases)
 
@@ -29,10 +29,10 @@ config:
 ---
 flowchart LR
     accTitle: Research priorities for Beal’s conjecture
-    accDescr: In the power-of-two equation, a cyclotomic factorization excludes infinitely many exceptional primes for each non-Wieferich exponent and each nonzero multiplicity residue. The active question concerns several actual prime divisors in the first base. Whole modular spaces exclude a family at the fixed prime 23. Sign tests alone are exhausted at large squarefree levels. Earlier results give height bounds, gap bounds and class-field exclusions. Orders at the right primes, simultaneous reciprocity, cusp determinants and ranks are parked. The uniform radical bound is a fallback.
+    accDescr: In the power-of-two equation, joint residue tests cover infinitely many prime sets of every size at least two and every allowed multiplicity. The active question concerns the exact difference of two powers whenever the right term has an integer pth root, for arbitrary primes in the first base. Whole modular spaces exclude a family at the fixed prime 23. Sign tests alone are exhausted at large squarefree levels. Earlier results give height bounds, gap bounds and class-field exclusions. Orders at the right primes, simultaneous reciprocity, cusp determinants and ranks are parked. The uniform radical bound is a fallback.
     B["Full Beal after reduction<br/>Each exponent is 4 or an odd prime"]
-    B ==> V["ESTABLISHED · One varying prime in A<br/>Infinitely many q force the base-2<br/>Wieferich condition in the dyadic equation"]
-    V ==> A["ACTIVE · Several prime divisors of A<br/>Can their multiplicities rule out every<br/>assignment to the factors of zᵖ − Bᵖ?"]
+    B ==> V["ESTABLISHED · Several primes in A<br/>For selected prime sets of every size ≥ 2,<br/>all allowed multiplicities force p² ∣ n<br/>and the base-2 Wieferich condition"]
+    V ==> A["ACTIVE · Exact power equation<br/>When the right term is zᵖ, can<br/>zᵖ − Bᵖ = Aʳ be excluded for<br/>arbitrary prime factors of A?"]
     B --> M["ESTABLISHED · A family with B unrestricted<br/>No dyadic equality with A = 23ⁱ aˢ<br/>for r ≥ 3 and prime s ≥ 7"]
     M -.-> W["RETIRED · Signs alone at large squarefree levels<br/>Every sign pattern occurs for N ≥ 2⁶⁴"]
     B --> G["ESTABLISHED · Fixed primes of C<br/>A fixed small-prime share bounds H<br/>Dyadic C excludes close left bases<br/>in the middle third"]
@@ -77,7 +77,8 @@ For every fixed $C$, balanced candidates with growing prime exponents can have m
 
 | Status | Route | Result or missing ingredient |
 | --- | --- | --- |
-| **Active** | Several prime divisors in the first base | Starting with two primes of multiplicity indivisible by $p$, can the equality force an impossible distribution between the two factors of $z^p-B^p$? [Current test](#current-direction) |
+| **Active** | The exact equation $z^p-B^p=A^r$ | When the right term has an integer $p$th root, can the power condition rule out solutions regardless of which primes divide $A$? If every exceptional prime divides $z-B$, the cofactor must be an $rp$th power times $1$ or $p$. [Current test](#current-direction) |
+| Established | Several exceptional primes in the first base | For every prime $p\ge5$, infinitely many prime sets of each size $m\ge2$ force both $p^2\mid n$ and the base-2 Wieferich condition in $A^r+B^p=2^n$ for every allowed multiplicity. [Hypotheses, examples and limitations](Results.md#several-exceptional-primes-in-the-first-base) |
 | Established | One varying exceptional prime | For a non-Wieferich $p$ and fixed nonzero $ir\bmod p$, infinitely many $q$ exclude every height even after prescribing the allowed odd primes in $R$ for right side $2^nR^p$. The selected $q$ can depend on that set. [Exact quantifiers and conductor classification](Results.md#one-exceptional-prime-in-the-first-base) |
 | Established | Entire spaces of modular forms | For $r\ge3$ and prime $s\ge7$, every base $A=23^i a^s$ is excluded in a primitive $A^r+B^s=2^n$ with $A,B>1$. With arbitrary right base, two distinct singleton odd supports from $\{23,31,127\}$ are impossible when $16\mid A^r B^s C^u$ and $r,s\ge5$ are distinct primes. [Proof and complete-space certificates](WholeFreySpaces.md#moving-right-support-and-the-eisenstein-alternatives) |
 | Established | Signs at both modular levels | For every distinct prime pair $r,s\ge5$, the shared square class excludes infinitely many pairs of newforms for a dyadic right base and odd $u$. A second family satisfies all retained signs and the two designated comparisons at removed primes. [Construction](JointFreyComparisons.md#an-infinite-family-detecting-the-difference) |
@@ -123,6 +124,7 @@ python3 -B verify_concentrated_support.py
 python3 -B verify_toric_weight.py
 python3 -B verify_outside_power_primes.py
 python3 -I -B verify_euler_periods.py
+python3 -I -B verify_retained_prime_allocations.py
 python3 -I -B verify_eisenstein_bernoulli.py
 python3 -I -B verify_runge_cusp_orbits.py
 gp -fq verify_adapted_frey.gp
@@ -133,4 +135,4 @@ gp -fq verify_pure_middle_ray.gp
 gp -fq verify_joint_pure_kernels.gp
 ```
 
-Lean checks the supporting algebra. PARI/GP certifies the squarefree example with two surviving classes, seven ray-rank controls and the conductor calculations. Python checks pole multiplicities, local powers, forced-prime lists, trace restrictions and period tests. The class-field, local lifting, height and modularity arguments are written proofs. [Verification details and commands](Results.md#reproduce) · [Results catalogue](Results.md)
+Lean checks the supporting algebra. PARI/GP certifies the squarefree example with two surviving classes, seven ray-rank controls and the conductor calculations. Python checks the joint prime allocations, pole multiplicities, local powers, forced-prime lists, trace restrictions and period tests. The class-field, local lifting, height and modularity arguments are written proofs. [Verification details and commands](Results.md#reproduce) · [Results catalogue](Results.md)

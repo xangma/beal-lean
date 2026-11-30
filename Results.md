@@ -2,6 +2,18 @@
 
 The proof notes below give the hypotheses, deductions and certificates for each route. The README records which question is being pursued. [Current direction](README.md#current-direction) · [Proof pathway](README.md#pathways-to-resolving-the-conjecture)
 
+## Several exceptional primes in the first base
+
+For each prime $p\ge5$ and each $m\ge2$, infinitely many sets $Q$ of $m$ distinct odd primes have the following property. Take any $r\ge3$ and $e_q,n\ge1$ with $p\nmid r e_q$ for every $q\in Q$. A primitive positive equality
+
+$$
+\left(a^p\prod_{q\in Q}q^{e_q}\right)^r+B^p=2^n
+$$
+
+would force both $p^2\mid n$ and $2^{p-1}\equiv1\pmod{p^2}$. The same $Q$ works for every allowed multiplicity, and $a$ and $B$ can vary. This excludes every height at a base-2 non-Wieferich prime $p$. Even at a Wieferich prime it excludes $C=2^p$ with right exponent $u$ coprime to $p$, since then $n=pu$. At $p=5$, the pair $\{601,3701\}$ excludes all 16 nonzero multiplicity pairs modulo 5, although either prime alone passes the individual comparisons for each multiplicity. [Proof and finite test](RetainedPrimeAllocations.md) · [Infinitely many sets at each size](RetainedPrimeAllocations.md#existence-for-every-exponent-and-every-cycle-length)
+
+For a set passing the test, reduction at any $q\in Q$ forces $p\mid n$. With $z=2^{n/p}$, reciprocity rules out splitting $Q$ between $z-B$ and the cofactor $(z^p-B^p)/(z-B)$. The residue sets rule out placing all of $Q$ in the cofactor. With all of $Q$ in $z-B$, the two stated congruences follow. An arbitrary equality need not supply such a set. When $p$ is Wieferich and $p\mid A$, the factor equations can hold to arbitrary finite precision at $p$ and the chosen primes. An actual integer equality would still require $(z^p-B^p)/(z-B)=pY^{rp}$ in that case. [Allocation proof](RetainedPrimeAllocations.md#exhausting-the-allocations) · [Local solutions and the remaining integer equation](RetainedPrimeAllocations.md#remaining-scope)
+
 ## One exceptional prime in the first base
 
 **A prime larger than the actual exponent.** Fix a prime $p\ge5$ and $h\ne0\bmod p$. Infinitely many primes $q\equiv5\pmod{24}$, $q\equiv1\pmod p$, have the following property. With $r\ge3$, $i\ge1$ and $ir\equiv h\pmod p$, a primitive positive equality $(q^i a^p)^r+B^p=2^n$ would imply $p\mid a$, $p^2\mid n$ and $2^{p-1}\equiv1\pmod{p^2}$. This excludes every height for each base-2 non-Wieferich $p$. Reduction at $q$ first forces $p\mid n$. Putting $z=2^{n/p}$, the residue tests force $q$ into $z-B$ and leave a $p$th-power ideal up to the prime over $p$ in the cyclotomic field. Gras–Quême’s reciprocity theorem at the divisor 2 then gives the Wieferich condition. For each fixed $q$, the digit test misses at least one nonzero $ir\bmod p$. [Proof, prime construction and limitations](SingleFreyPrime.md) · [Gras–Quême, Corollary 2.15(ii)](https://www.numdam.org/item/10.5802/pmb.a-146.pdf#page=10)
@@ -507,6 +519,8 @@ Run `gp -q -f verify_cubic_support.gp` with PARI/GP to check the balanced exampl
 Run `gp -q -f verify_primitive_cubic_point.gp` to reproduce the class groups, prime-ideal classes, ranks and congruences in the two higher-rank examples. Lean checks six algebraic and numerical lemmas used in the written primitivity and splitting proofs. [Lemmas](ThreePowers.lean) · [Proofs](PrimitiveCubicPoint.md)
 
 ### Integer certificates
+
+Run `python3 -I -B verify_retained_prime_allocations.py` to check all 16 weight pairs for $601,3701$, a pair at $p=7$, a triple at $p=5$, four exact integer identities and three local lifts at a Wieferich prime. The pinned Lean build verifies the cycle argument and the $601,3701$ residue certificate. The global reciprocity argument and the existence of infinitely many prime sets are written proofs. [Arithmetic checker](verify_retained_prime_allocations.py) · [Lean lemmas](ThreePowers.lean) · [Proof](RetainedPrimeAllocations.md)
 
 Run `python3 -B verify_binomial_gap.py`. With exact rational arithmetic it checks the Padé identities for degrees 0 through 7, both signs of the offset, and every nonzero residue $j$ for $r=3,4,5,7,11,13$. It also checks the numerical inequalities used in the general proof. [Arithmetic checker](verify_binomial_gap.py) · [Proof and constants](BinomialPowerGap.md)
 
