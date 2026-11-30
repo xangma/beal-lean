@@ -6,23 +6,24 @@
 
 ## Current direction
 
-For any distinct primes $d,e\ge7$, consider a primitive signed equality $a^d+c^e=B^p$ with $p$ prime. Suppose $|B|=2^kL^m$, where $k,m\ge1$, $L$ is odd and squarefree, and $\gcd(m,2de)=1$. Above a computable cutoff $P_0(d,e)$, **some prime $\ell\mid L$ with $\ell\nmid dep$ must satisfy $p\mid\ell^{f_\ell}-1$**. Here $f_\ell$ is the least positive $f$ with $\ell^f\equiv\pm1$ modulo both $d$ and $e$, allowing the signs to differ. This condition still applies when every small odd prime divides the even base. [Proof and hypotheses](EisensteinSupport.md)
+For any distinct primes $d,e\ge7$, consider a primitive signed equality $a^d+c^e=B^p$, where $p$ is prime and $|B|=2^kL$ with $k\ge1$ and $L$ odd and squarefree. Above a computable cutoff depending only on $d,e$, some prime $\ell\mid L$ outside $2dep$ must satisfy $p\mid\ell^{f_\ell}-1$. Here $f_r$ is the least positive $f$ with $r^f\equiv\pm1$ modulo both $d$ and $e$, allowing the signs to differ. **The Euler periods can rule out even a prime $\ell\equiv1\pmod{dep}$.** For each sufficiently large $p$ with $f_p>1$, they rule out infinitely many such primes as the required divisor. If all qualifying divisors of $L$ are ruled out, there is no equality for any $k,a,c$. [Period test and hypotheses](EulerPeriodTest.md) · [Earlier divisor condition](EisensteinSupport.md)
 
-There is a stronger conclusion when some odd prime $s\le H$ does not divide $deL$. Then $p\le P(d,e,H)$ independently of all three bases. For two independently varying odd factors $\ell_1,\ell_2$, at least one of $3,5,7,11,13$ is available, so the bound depends only on $d,e$. For fixed $d,e,H$ the remaining primitive solutions in this family form a finite set whose members are undetermined. [Height bound](MovingSupportRunge.md#which-poles-can-contribute-to-the-height) · [Finiteness and scope](MovingSupportRunge.md#scope)
+Some bases pass every period comparison at their prime divisors, even at parameters for which the outside coordinate $c$ cannot be integral. A genuine equality supplies something stronger at $2$. On a curve $X_\lambda$ determined by the outside exponents, their orientation and a coefficient prime $\lambda\mid p$, it gives **at least $(p^{f_p}-1)/2$ independent points** on the Jacobian over $K=\mathbb Q(\zeta_d)^+\mathbb Q(\zeta_e)^+$. This rank condition also applies to arbitrary even bases whenever the specialized representation is residually reducible. [Examples passing the local comparisons](EulerPeriodTest.md#where-the-unit-comparison-stops) · [Rank argument](EulerPeriodTest.md#an-independent-rank-condition-using-the-point-at-2)
 
-**Next checkpoint.** A single prime $\ell\equiv1\pmod{dep}$ dividing $L$ passes the divisor test. Can the periods of the Jacobian attached to the equality bound $p$ even then, for arbitrary squarefree $L$? Its residual extension is described by units in a fixed number field, and the split extension is also possible in that description. Independently varying multiplicities, small middle exponents and smaller or repeated outside exponents remain open. [Geometric lattice](EisensteinSupport.md#what-the-original-lattice-still-supplies) · [Limit of the divisor test](EisensteinSupport.md#the-case-containing-all-the-small-primes)
+**Next checkpoint.** Can one prove a rank upper bound on this Jacobian, or on a quotient where enough of those points stay independent, to contradict the lower bound? For unrestricted squarefree $L$, this must work at one coefficient prime for each possible modular orientation. The cutoff has not been evaluated. Small middle exponents, independently varying multiplicities and smaller or repeated outside exponents also remain open. [Scope of the rank condition](EulerPeriodTest.md#an-independent-rank-condition-using-the-point-at-2)
 
 ## Pathways to resolving the conjecture
 
 ```mermaid
 flowchart LR
     accTitle: Current, fallback and retired routes for Beal’s conjecture
-    accDescr: For distinct outside primes at least seven and a common odd-part multiplicity coprime to twice their product, a missing small prime bounds the middle exponent. Above a cutoff, some odd prime divisor of the base must satisfy a congruence. When such a divisor exists, the extension carried by the Jacobian is the open step. Dashed arrows mark open steps.
+    accDescr: For distinct outside primes at least seven and common odd-part multiplicity coprime to twice their product, a missing small prime bounds the middle exponent. Euler periods exclude further even bases. A genuine equality forces independent points on a Jacobian. An incompatible rank upper bound remains open. Dashed arrows mark open steps.
     B["Full Beal conjecture<br/>All reduced triples"]
     B -->|Active| F["Distinct outside primes d, e ≥ 7<br/>Common odd-part multiplicity coprime to 2de"]
     F --> M["Missing small odd prime outside deL<br/>Computable bound on p"]
-    F --> D["Large p forces an odd divisor ℓ of the base<br/>p divides ℓ^f − 1"]
-    D -.-> O["Can the Jacobian bound p<br/>when such a divisor exists?"]
+    F --> D["Euler periods exclude further bases<br/>Some pass every local period comparison"]
+    F --> R["Equality forces Jacobian rank<br/>at least (p^f − 1)/2 over K"]
+    R -.-> O["Find an incompatible rank upper bound<br/>on the Jacobian or a quotient"]
     M -.-> E["Finite set for fixed d, e and H<br/>Determine whether any solutions exist"]
     B -->|Fallback| H["Height and radical bounds"]
     H -.-> U["Open<br/>Prove a sufficient upper bound for height"]
@@ -36,6 +37,7 @@ flowchart LR
 
 | Route | Status and evidence |
 | --- | --- |
+| A small prime outside the even base | **Computable bound for a full family.** If an odd prime $s\le H$ is coprime to $deL$, then $p\le P(d,e,H)$ even for $|B|=2^kL^m$ with $\gcd(m,2de)=1$. For two independently varying odd base primes, $H=13$ always suffices. The remaining solutions for fixed $d,e,H$ form a finite set. [Height bound and finiteness](MovingSupportRunge.md#scope) |
 | Residual extensions | **Exact count.** Each qualifying prime $\ell$ contributes $[K:\mathbb Q]/f_\ell$ dimensions to the space of permitted reverse extensions over $K=\mathbb Q(\zeta_d)^+\mathbb Q(\zeta_e)^+$. Determining the extension carried by the Jacobian requires more than this count. [Ray class calculation](EisensteinSupport.md#computing-the-space-of-permitted-classes) |
 | Pole orbits on the joint cover | **The pole count alone reaches a limit.** A component of the reference covers for outside exponents $7,11$ has exactly four arithmetic pole orbits. The height argument uses width-one reduction at the base primes even on such a component. [Orbit calculation and certificate](MovingSupportRunge.md#a-component-with-exactly-four-arithmetic-orbits) |
 | Exponents for given base primes | **Candidate count for every outside pair.** For $B=2^k\ell$ and $\ell>\operatorname{lcm}(r,s)+1$, one computable set of size at most $C_{r,s}\log\ell$ covers every $k$ and all primitive outside bases. For arbitrary $B$ of radical $R$, the count is $R^{o_{r,s}(1)}$ even when every multiplicity varies. A single candidate can still survive. [Theorem and generalization](ExponentDepths.md) |
@@ -50,14 +52,15 @@ flowchart LR
 
 ## Reproduce
 
-From the repository root, use Elan for the pinned Lean toolchain, Python for the two arithmetic certificates below and PARI/GP for the conductor certificate.
+From the repository root, use Elan for the pinned Lean toolchain, Python for the arithmetic certificates and PARI/GP for the conductor certificate.
 
 ```sh
 lake exe cache get
 lake build
+python3 -I -B verify_euler_periods.py
 python3 -I -B verify_eisenstein_bernoulli.py
 python3 -I -B verify_runge_cusp_orbits.py
 gp -fq verify_adapted_frey.gp
 ```
 
-Lean checks the supporting algebra. Python verifies 45 Bernoulli congruences for the divisor test and two residue matrices for the pole count. The geometry, class field theory, modularity and finiteness arguments are written proofs. [Verification details and commands](Results.md#reproduce) · [Results catalogue](Results.md)
+Lean checks the supporting algebra. Python verifies two period tests, 45 Bernoulli congruences and two residue matrices for the pole count. The geometry, class field theory, modularity and rank arguments are written proofs. [Verification details and commands](Results.md#reproduce) · [Results catalogue](Results.md)
