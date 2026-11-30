@@ -6,11 +6,11 @@
 
 ## Current direction
 
-**The number of small-gap exponents is bounded for every right base.** Fix $r\ge3$ and $C\ge2$, and write $H=C^u$. At most $2^{40}r^2$ exponents $u\ge3$ admit a positive integer $A$ coprime to $C$ with $0<H-A^r\le\sqrt H$. The upper bound is the same for every $C$. The exceptional exponents and their largest value remain undetermined in general. For example, $2^5-3^3=5$ meets the gap bound. [Proof and sharper count](Results.md#how-many-right-exponents-can-leave-a-small-gap)
+**Perfect-power gaps now give an upper bound on the exponents.** Let $A^r+B^s=C^u=H$ be a primitive positive equality, and let $R$ be the product of the distinct primes dividing $C$. If either summand is at most $\sqrt H$, the proof gives an explicit upper bound on $\log H$ depending only on $R$, with all three exponents free. More generally it covers any fixed rational $0<\delta<1$ when the smaller summand is at most $H^{1-\delta}$. If either left exponent is fixed, there is an explicit height bound at every relative size. [Bounds and hypotheses](Results.md#when-the-right-hand-primes-give-a-finite-search)
 
-**Can the requirement $C^u-A^r=B^s$ locate or rule out exceptions?** The gap $5$ in the example is prime. A Beal equality requires the gap to be an $s$-th power with $s\ge3$. The active test starts with $r=3$ and factors $C^u-A^3$ in a number field containing a cube root of $C$. It asks whether the perfect-power condition and the small real factor together give an effective upper bound on $u$ or rule out small-gap equalities for an infinite family of right bases, with $s$ free. To continue this route toward full Beal, its decisive step must extend as $r$ varies. [Small-gap proof](ExponentGap.md#a-uniform-count-for-every-right-base) · [Earlier effective lists with two exponents fixed](ExponentDepths.md)
+**Can the primes of $C$ bound a left exponent when the summands are comparable?** The active test takes $A^r,B^s$ between $H/3$ and $2H/3$. At every prime $\ell$ dividing $C$, the equality forces $A^r\equiv-B^s\pmod{\ell^{v_\ell(H)}}$. An upper bound on $\min(r,s)$ using only the primes of $C$ would make the height bound effective for this whole range, even as $A$ and $B$ vary. The earlier estimate at $2$ retains the logarithms of both odd bases. [Height bound for a fixed left exponent](PerfectPowerGap.md#bounding-the-height-from-the-right-base) · [Earlier estimate at the even term](ThreePowers.md#a-height-restriction-from-the-even-term) · [Balanced examples and existing tests](BalancedCharacters.md)
 
-**The complementary summand must exceed the square root for an infinite family.** If $C=h^r+1$ with $h\ge2$ and $r\ge11$ prime, every positive $r$-th power below $H$ leaves a gap greater than $\sqrt H$. This holds for every $u\ge3$. Thus an equality with this right base must have $B^s>\sqrt H$. For every reduced $r$, including $3$ and $4$, the same family has gap greater than $10^{-15}H^{1/12}$. The square-root bound also holds for certain growing distances on either side of $h^r$. [Bounds and exact hypotheses](Results.md#the-gap-below-a-right-hand-power)
+For arbitrary lower $r$-th powers, the number of exponents $u$ with a gap at most $\sqrt H$ is bounded uniformly in $C$ under $C\nmid A$. The number is zero for $C=h^r+1$, $h\ge2$, prime $r\ge11$, even without a coprimality condition. [Uniform count](Results.md#how-many-right-exponents-can-leave-a-small-gap) · [Near-power family](Results.md#the-gap-below-a-right-hand-power)
 
 ## Pathways to resolving the conjecture
 
@@ -27,9 +27,10 @@ config:
 ---
 flowchart LR
     accTitle: Research priorities for Beal’s conjecture
-    accDescr: The active test uses the requirement that a small gap is a perfect power, starting with cubes and testing whether the decisive step extends to other exponents. The number of small-gap exponents per right base is bounded uniformly in that base. For bases one above an r-th power and prime r at least eleven, the square-root gap holds for every right exponent. Joint reciprocity excludes outside pairs and allows compatible pairs at every eligible middle base. Using these two tests for whole bases is parked alongside the determinant and rank tests. Heights and class groups have excluded whole families. A uniform height bound is a fallback. The named transfers are retired.
+    accDescr: The active test asks whether the congruences at the primes of the right base can bound a left exponent for comparable summands. These primes give an effective height bound at all exponents when one summand saves a fixed power of the height, and at all sizes when one left exponent is fixed. A uniform count and a zero-exception near-power family hold for more general gaps. Joint reciprocity excludes outside pairs. The whole-base reciprocity, determinant and rank tests are parked. Heights and class groups have excluded families. A uniform height bound is a fallback. The named transfers are retired.
     B["Full Beal after reduction<br/>Each exponent is 4 or an odd prime"]
-    B ==> A["ACTIVE · Perfect-power gaps<br/>Can Cᵘ − Aʳ = Bˢ locate<br/>or exclude exceptional exponents?"]
+    B ==> A["ACTIVE · Comparable summands<br/>Can the primes of C bound<br/>the smaller of r and s?"]
+    B --> E["ESTABLISHED · Height from primes of C<br/>One left exponent fixed at any size<br/>or all exponents with a power-saving gap"]
     B --> G["ESTABLISHED · Every right base C<br/>At most 2⁴⁰ r² exponents u can<br/>leave a gap at most √H for fixed r"]
     B --> P["ESTABLISHED · Bases C = hʳ + 1<br/>The gap exceeds √H for prime r ≥ 11,<br/>h ≥ 2 and every u ≥ 3"]
     B --> H["ESTABLISHED · Whole bases<br/>Periods and class groups each<br/>exclude infinitely many even bases"]
@@ -45,13 +46,13 @@ flowchart LR
     classDef fallback fill:#f0eafb,stroke:#77599c,color:#39284e
     classDef retired fill:#eef0f2,stroke:#737a80,color:#333a40,stroke-dasharray:2 3
     class A active
-    class G,P,H,C established
+    class E,G,P,H,C established
     class J,D,K parked
     class F fallback
     class R retired
 ```
 
-The count applies when one summand is at most $\sqrt H$, with $H=C^u$. When both summands are comparable to $H$, the real approximation used in this count can be too weak. The balanced case remains open. [Limits of the size test](ExponentGap.md#using-the-primes-of-the-other-summands) · [Tests using all three bases](BalancedCharacters.md) · [Scope for full Beal](FullConjecture.md)
+For fixed right-hand primes, a sequence of primitive equalities with $H\to\infty$ would require both reduced left exponents to grow and both summands eventually to exceed $H^{1-\delta}$ for every fixed $0<\delta<1$. The bounds grow when the prime set changes. Full Beal also requires the finite ranges at each prime set to be resolved. [Scope of the height bounds](PerfectPowerGap.md) · [Full conjecture](FullConjecture.md)
 
 <a name="results"></a>
 
@@ -70,7 +71,8 @@ The count applies when one summand is at most $\sqrt H$, with $H=C^u$. When both
 
 | Status | Route | Result or missing ingredient |
 | --- | --- | --- |
-| **Active** | When a small gap is itself a perfect power | Can the factorization of $C^u-A^r=B^s$ and the small real factor give an exclusion or locate the exceptional exponents, with $s$ free and $C$ varying? [Scope and current test](#current-direction) |
+| **Active** | Comparable summands with both left exponents free | Can the congruences at the primes dividing $C$ bound $\min(r,s)$ in terms of those primes for every primitive equality with both shares in $[1/3,2/3]$? [Scope and current test](#current-direction) |
+| Established | Effective height from the primes of $C$ | For each fixed $R=\operatorname{rad} C$, an explicit bound covers every right-base multiplicity and all three exponents when the smaller summand is at most $H^{1-\delta}$ for fixed rational $0<\delta<1$. A fixed left exponent gives a bound at every size. [Bounds and dependence](PerfectPowerGap.md) |
 | Established | Number of small gaps at arbitrary $C$ | At most $2^{40}r^2$ exponents $u\ge3$ per fixed $r,C$ can leave a gap at most $\sqrt{C^u}$ with $C\nmid A$. This holds for every $r\ge3$ and $C\ge2$. [Uniform count](Results.md#how-many-right-exponents-can-leave-a-small-gap) |
 | Established | Gaps at right bases near an $r$-th power | For $C=h^r+1$, $h\ge2$ and prime $r\ge11$, no $u\ge3$ admits a lower $r$-th power within $\sqrt{C^u}$. The proof also gives explicit bounds for the smaller reduced exponents. [Binomial gap theorem](BinomialPowerGap.md) |
 | Established | Joint reciprocity on $a,c$ | Infinitely many outside-prime pairs violate a necessary identity even with arbitrarily accurate congruences at every prime of a prescribed $B$. [Prime-pair construction](OutsideHeisenberg.md#excluded-outside-bases-for-every-exponent-triple) |

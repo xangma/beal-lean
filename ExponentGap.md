@@ -146,6 +146,8 @@ For the spacing claim take $m=C^{k_2-k_1}$. By (4), $A_2=\lfloor mX_1\rfloor\ge 
 
 For a specified $u$ the integer root of $C^u$ decides (1) directly. Formula (2) bounds how many exponents can qualify while leaving their identities and largest value undetermined. The earlier depth argument supplies an effective list for a fixed *pair* of outside exponents, with size depending on the prime support and with signed terms allowed. At $C=h^r+1$, $h\ge2$ and reduced $r\ge11$, the earlier real-gap theorem gives the exact count zero in (1). Comparable summands for general $C$ remain open. The quantitative Ridout theorem is a published input. Lean checks the gap conversion, finite weight and coefficient cutoff. It also proves the count per residue given the covering lines, and the spacing inequality. [Depth count](ExponentDepths.md) · [Empty set for near-power bases](BinomialPowerGap.md) · [Lean lemmas](ThreePowers.lean)
 
+If the gap in (1) is itself a perfect power of exponent at least three, its additional arithmetic gives an explicit upper bound for $u$ in terms of the primes dividing $C$, even with all three exponents free. [Effective upper endpoint](PerfectPowerGap.md)
+
 ## Using the primes of the other summands
 
 Choose any term $V^m$. Write its two companions as $E z^2,F x^2$ with positive squarefree $E,F$. Then $V^m=\epsilon E z^2+\delta F x^2$ for signs $\epsilon,\delta$, and $\gcd(x,z)=\gcd(V,z)=1$. Use $S$ consisting of infinity and the primes dividing $z$. The polynomial $f(T)=\epsilon E+\delta F T^2$ has two simple roots and

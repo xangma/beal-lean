@@ -1,0 +1,81 @@
+# An effective upper bound when the gap is a perfect power
+
+Let $A^r+B^s=C^u=H$ be a primitive positive integer equality with $r,s,u\ge3$. Write $R=\operatorname{rad}C$, the product of the distinct primes dividing $C$. The bases are pairwise coprime. They exceed one by Mihăilescu's theorem, since the only consecutive nontrivial powers are 8 and 9, and 9 has no exponent at least three. [Mihăilescu](https://doi.org/10.1515/crll.2004.048)
+
+* For every fixed $r\ge3$ there is an explicit $L_r(R)$ such that $\log H\le L_r(R)$. This includes **comparable summands**, arbitrary outside bases, all $s,u$, and every multiplicity at every prime of $C$.
+* For every fixed rational $0<\delta<1$ there is an explicit $U(R,\delta)$ such that $B^s\le H^{1-\delta}$ implies $\log H\le U(R,\delta)$ with **all three exponents free**. In particular, at the square-root threshold the exceptional $u$ at any given $C$ satisfy $u\le U(R,1/2)/\log C$.
+
+Both statements also apply if the primes of $C$ are drawn from a prescribed finite set. The functions below increase on enlarging the support. Apply the proof to the actual prime divisors first, since inverting additional primes could make $B$ a unit. For the first statement it suffices that either outside exponent has a specified divisor $r\ge3$, by exchanging summands as needed and absorbing the quotient into the base. In particular it applies at every size when either summand is a cube or a fourth power.
+
+## Bounding the height from the right base
+
+Write $H=WD^r$ by dividing every $v_\ell(H)$ by $r$, putting the quotient in the exponent of $D$ and the remainder in that of $W$. Thus $1\le W\le R^{r-1}$. Over $\mathbb Q$ take $S=\{\infty\}\cup\{\ell:\ell\mid R\}$ and $x=A/D$. Then
+
+$$
+ f(x)=D^{-r}B^s,\qquad f(T)=W-T^r. \tag{1}
+$$
+
+Primitivity makes $A/D$ a reduced fraction and $B$ a nonunit of $\mathbb Z[1/R]$. The multiplier $D^{-r}$ is an $S$-unit of $S$-norm one for every $D$. The polynomial has $r$ simple roots, and its multiplicative coefficient height is $W$. These facts bound the exponent in (1) before any height bound for $D$ is available.
+
+Put $t=1+\omega(R)$ and $P=\max_{\ell\mid R}\ell$. The following integer bounds suffice.
+
+$$
+\begin{aligned}
+ J&=4^{12r^2t}(10r^2t)^{38rt}R^{12r(r-1)}P^{r^2+3rt}, & M&=2J^2,\\
+ T&=(6rt)^{14M^3r^3t}R^{8(r-1)M^2r^3+3M^2r^2}, &
+ L_r(R)&=(r-1)\log R+rT .
+\end{aligned} \tag{2}
+$$
+
+In Theorem 2.2 of Bérczes et al., the degree of the number field and its absolute discriminant are both one. Their $P_S=P$, $Q_S=R$, and $\log^* N_S(D^{-r})=1$. Bounding $\log^*P$ by $P$ gives $s\le 2J\log J\le M$. In Theorem 2.1(ii) the root multiplicity parameters all equal $s\ge3$. Substituting in (2.9) gives $h(x)=\log\max(A,D)\le T$. Hence $\log H=\log W+r\log D\le L_r(R)$. The constants involve only rational prime data. [Bérczes–Bugeaud–Győry–Mello–Ostafe–Sha, Theorems 2.1(ii) and 2.2](https://arxiv.org/pdf/2310.09704#page=4)
+
+## Allowing the exponent of the larger summand to vary
+
+Assume $B^s\le H^{1-\delta}$. If $H^\delta<2$ then $\log H<(\log 2)/\delta$. Otherwise set $X=\log H/\log A>r$ and
+
+$$
+ 0<\Lambda=\sum_{\ell\mid R}v_\ell(H)\log\ell-r\log A
+ =-\log(1-B^s/H)\le 2H^{-\delta}.
+$$
+
+Use Matveev's real logarithm estimate with $t$ positive rational integers, the primes $\ell\mid R$ followed by $A$. Choose their height parameters to be their actual logarithms, each at least $\log 2$. With $A$ last, the coefficient parameter in (1.3) is at most $X$, since $v_\ell(H)\log\ell\le\log H$ at every prime and $r<X$. In degree one, (2.6) allows the constant $(e/2)30^{t+3}t^{9/2}$. Bounding $\prod_{\ell\mid R}\log\ell$ by $R$ gives
+
+$$
+ \log\Lambda>-K\log A\,\log(eX),\qquad K=2\cdot30^{t+3}t^5R .
+$$
+
+Combining the two bounds and using $\log 2\le\log A$ gives $\delta X<1+K\log(eX)$. In the last logarithm split off $\log(K/\delta)$ and use $\log z\le z/2$ for $z=\delta X/K$. Hence
+
+$$
+ r<X< F=\frac{2+2K\log(eK/\delta)}{\delta}. \tag{3}
+$$
+
+Take $r_*=\lceil 2/\delta+2(K/\delta)^2\rceil$, using $1+\log(K/\delta)\le K/\delta$. Formula (2) increases with $r$. We may take $U(R,\delta)=\max((\log 2)/\delta,L_{r_*}(R))$. [Matveev, Corollary 2.3 and formulas (1.3), (2.4), (2.6)](https://www.mathnet.ru/eng/im314)
+
+For example, choose any squarefree $R$ with at least two prime factors, any $\ell\mid R$, and $C=(R/\ell)\ell^v$ with $v\ge1$. Every $v$ satisfying $3\log C>U(R,\delta)$ excludes this entire right base for gaps at most $H^{1-\delta}$. The other primes have multiplicity one, so $C$ itself is never a proper power. The prime set can vary, with the displayed threshold computed separately for each $R$.
+
+## The ideal of the small real factor
+
+At $B^s\le\sqrt H$, write $u=kr+j$, $0\le j<r$. Put $Y=C^k C^{j/r}=H^{1/r}$ using the positive root, $F_0=\mathbb Q(C^{j/r})=\mathbb Q(Y)$ and $\beta=Y-A$. The difference of powers gives $0<\beta<B^s/Y^{r-1}\le Y^{1-r/2}<1$.
+
+For an odd prime $r$, the degree is one if $r\mid u$ or $C$ is an $r$-th power. This would put the positive integer $\beta$ below one. Otherwise some $v_\ell(H)$ is prime to $r$. At any prime $\mathfrak l$ above it, $r v_{\mathfrak l}(Y)=e_{\mathfrak l}v_\ell(H)$ forces $r\mid e_{\mathfrak l}$ and hence degree $r$. For $r=4$ a nonsquare $H$ has an odd valuation and gives degree four by the same reasoning. A square $H$ gives degree one or two according as it is or is not a fourth power. In both cases $B^s=(\sqrt H-A^2)(\sqrt H+A^2)>\sqrt H$. In degree two the norm of $\beta$ would be $A^2-\sqrt H$. Thus every surviving case here has minimal polynomial $T^r-H$ for $Y$ and $|N_{F_0/\mathbb Q}(\beta)|=B^s$.
+
+Primes away from $B$ have zero valuation on $\beta$. For $\ell\mid B$, $\ell\nmid r$, primitivity gives $\ell\nmid AC$. The polynomial discriminant is a unit at $\ell$, so the factorization modulo $\ell$ gives the primes in the maximal order there. The linear factor $T-\bar A$ selects the unique prime dividing $\beta$. It has ramification index and residue degree one, so $v_{\mathfrak l}(\beta)=s v_\ell(B)$. At primes of $C$, primitivity already makes $Y-A$ a unit. [Milne, Theorem 3.41 and Remark 3.43](https://www.jmilne.org/math/CourseNotes/ANT.pdf#page=64)
+
+The following are **all** valuations that can fail to be divisible by $s$. In each row $n=s v_\ell(B)$ and each entry is $(e_{\mathfrak l},f_{\mathfrak l},v_{\mathfrak l}(\beta))$, with integer-normalized valuations.
+
+| Condition | Primes above $\ell$ |
+| --- | --- |
+| $r=\ell$ odd prime, $\ell\mid B$ | $(1,1,n-1)$ and $(r-1,1,1)$ |
+| $r=4$, $\ell=2\mid B$, $n\ge4$ | $(1,1,n-2)$, $(1,1,1)$ and $(2,1,1)$ |
+| $r=4$, $\ell=2\mid B$, $n=3$ | $(1,2,1)$ and $(2,1,1)$ |
+
+In the odd row, $v_r(A^r-H)=n\ge3>2v_r(rA^{r-1})$. Hensel's lemma gives a root $g\in\mathbb Q_r$ with $v_r(g-A)=n-1$. Scaling by $g$ splits the local algebra as $\mathbb Q_r\times\mathbb Q_r(\zeta_r)$. At the second factor $\zeta_rg-A=g(\zeta_r-1)+(g-A)$ has valuation one, since $\zeta_r-1$ is a uniformizer. For $r=3$, this gives the two exceptional valuations $s v_3(B)-1$ and $1$. [Conrad, Hensel’s lemma, Theorem 4.1](https://kconrad.math.uconn.edu/blurbs/gradnumthy/hensel.pdf#page=6)
+
+At $2$, let $w=H/A^4$. For $n\ge4$ the polynomial $((1+4z)^4-1)/16=z+6z^2+16z^3+16z^4$ reduces to $z$ with unit derivative. Hensel lifting gives $g^4=H$ with $g/A\in1+4\mathbb Z_2$ and $v_2(g-A)=n-2$. The roots $g,-g,ig$ give the two rational factors and $\mathbb Q_2(i)$, where $i-1$ is a uniformizer. This yields the second row. For $n=3$, use $((1+4z)^2-1)/8=z+2z^2$ to find $\lambda^2=H$ with $\lambda/A^2\equiv5\bmod8$. In $T^2-\lambda$ the normalized radicand $w_0=\lambda/A^2$ yields an unramified quadratic extension, as $(1+\sqrt{w_0})/2$ satisfies a polynomial reducing to $T^2+T+1$. In $T^2+\lambda$ the polynomial for $\sqrt{-w_0}-1$ is Eisenstein at 2. The respective rational norms of $\beta$ have valuations $v_2(A^2-\lambda)=2$ and $v_2(A^2+\lambda)=1$. Dividing by the residue degrees gives the last row.
+
+In the odd row write $\mathfrak p_0,\mathfrak p_1$ for the rational and ramified factors. The table gives the ordinary ideal identity $(\beta)=\mathfrak a^s\mathfrak p_1/\mathfrak p_0$, where $\mathfrak a$ includes $\mathfrak p_0^{v_r(B)}$. Since $(r)=\mathfrak p_0\mathfrak p_1^{r-1}$, the additive class group satisfies $s[\mathfrak a]=-r[\mathfrak p_1]$. Thus $\gcd(s,r)=1$ forces $[\mathfrak p_1]\in s\,\mathrm{Cl}(F_0)$. The field for this test depends only on $C$ and $r$. The full-degree case has $\gcd(j,r)=1$, so Bézout gives $F_0=\mathbb Q(C^{1/r})$ independently of $u$. The class relation follows from the equality even if the class is trivial.
+
+For every row, $(\beta)$ is an $s$-th power of an ideal after inverting the primes above $r$, and already in the full ring of integers if $\gcd(r,B)=1$. The root ideal's class is killed by $s$ in the corresponding class group. Even a principal root ideal $(y)$ gives $\beta=\epsilon y^s$ with a unit $\epsilon$. In a pure cubic field the unit rank is one, so positive units can approach zero at the real place. Formula (1) retains the perfect power and uses both global height estimates without a principalization or unit assumption.
+
+The earlier depth theorem fixes both outside exponents and permits signed equations. The Ridout bound for arbitrary gaps controls the count uniformly in $C$. Here the gap being a perfect power supplies an upper endpoint. For fixed $C$ at the square-root threshold, enumerate the bounded $u$ and $r$ and take the largest integer $A$ strictly below $H^{1/r}$. The inequality $0<H^{1/r}-A<1$ leaves this as the only candidate. Exact integer power and coprimality tests finish the finite search in principle. The constants grow with $R$ and the remaining finite cases need individual resolution. With fixed right support, any sequence of primitive equalities of unbounded height must have both reduced outside exponents tending to infinity and both summands above $H^{1-\delta}$ eventually, for each fixed $0<\delta<1$. For comparable summands (3) supplies no bound on those varying outside exponents. Lean checks the support factorization, rational normalization, height transfer, logarithmic cutoff and dyadic polynomial identities. The local ideal arguments and applications of the published theorems are written proofs. [Earlier depth theorem](ExponentDepths.md) · [Uniform count](ExponentGap.md) · [Lean proofs](ThreePowers.lean)
