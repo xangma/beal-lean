@@ -6,25 +6,26 @@
 
 ## Current direction
 
-For any distinct primes $d,e\ge7$, consider a primitive signed equality $a^d+c^e=B^p$, where $p$ is prime and $|B|=2^kL$ with $k\ge1$ and $L$ odd and squarefree. Above a computable cutoff depending only on $d,e$, some prime $\ell\mid L$ outside $2dep$ must satisfy $p\mid\ell^{f_\ell}-1$. Here $f_r$ is the least positive $f$ with $r^f\equiv\pm1$ modulo both $d$ and $e$, allowing the signs to differ. **The Euler periods can rule out even a prime $\ell\equiv1\pmod{dep}$.** For each sufficiently large $p$ with $f_p>1$, they rule out infinitely many such primes as the required divisor. If all qualifying divisors of $L$ are ruled out, there is no equality for any $k,a,c$. [Period test and hypotheses](EulerPeriodTest.md) · [Earlier divisor condition](EisensteinSupport.md)
+For distinct primes $d,e\ge7$, consider a primitive signed equality $a^d+c^e=B^p$ with $p$ prime. Suppose $|B|=2^kL^m$, where $k,m\ge1$, $L$ is odd and squarefree and $\gcd(m,2de)=1$. Above a computable cutoff $P(d,e)$, **both $d$ and $e$ must divide the even base $B$**. For each fixed outside pair, there are therefore only finitely many primitive solutions with either divisor missing. Their existence below the cutoff remains undetermined. [Outside-exponent theorem and finiteness](OutsidePowerPrimes.md)
 
-Some bases pass every period comparison at their prime divisors, even at parameters for which the outside coordinate $c$ cannot be integral. A genuine equality supplies something stronger at $2$. On a curve $X_\lambda$ determined by the outside exponents, their orientation and a coefficient prime $\lambda\mid p$, it gives **at least $(p^{f_p}-1)/2$ independent points** on the Jacobian over $K=\mathbb Q(\zeta_d)^+\mathbb Q(\zeta_e)^+$. This rank condition also applies to arbitrary even bases whenever the specialized representation is residually reducible. [Examples passing the local comparisons](EulerPeriodTest.md#where-the-unit-comparison-stops) · [Rank argument](EulerPeriodTest.md#an-independent-rank-condition-using-the-point-at-2)
+Using the prime divisors of both outside bases also forces $p\mid B$ for a relative density-one set of primes in the progression $p\equiv-1\pmod{\operatorname{lcm}(de,d-1,e-1)}$, and in certain residue classes of degree two. Some bases excluded this way pass all the earlier period comparisons. For even bases with arbitrary prime multiplicities, these implications apply if the associated representation is residually reducible in one orientation. [Frobenius test and density statement](OutsidePowerPrimes.md#a-fixed-good-fibre-when-the-exponent-is-absent-from-the-even-base)
 
-**Next checkpoint.** Can one prove a rank upper bound on this Jacobian, or on a quotient where enough of those points stay independent, to contradict the lower bound? For unrestricted squarefree $L$, this must work at one coefficient prime for each possible modular orientation. The cutoff has not been evaluated. Small middle exponents, independently varying multiplicities and smaller or repeated outside exponents also remain open. [Scope of the rank condition](EulerPeriodTest.md#an-independent-rank-condition-using-the-point-at-2)
+**Next checkpoint.** When $dep\mid B$, the parameter $-a^d/c^e$ reduces to the cusp $1$ modulo $p$, so the good-fibre test stops. Can the two global integral powers still bound $p$ independently of $L$ in this case? Some primes with $p\nmid B$ also remain. An alternative rank argument would require an arithmetic upper bound on the marked curve’s Jacobian or a quotient. Its scalar symmetries give a stronger lower bound. [Surviving cases](OutsidePowerPrimes.md#remaining-cases) · [Rank test and scope for full Beal](Results.md#scope-of-a-rank-contradiction)
 
 ## Pathways to resolving the conjecture
 
 ```mermaid
 flowchart LR
     accTitle: Current, fallback and retired routes for Beal’s conjecture
-    accDescr: For distinct outside primes at least seven and common odd-part multiplicity coprime to twice their product, a missing small prime bounds the middle exponent. Euler periods exclude further even bases. A genuine equality forces independent points on a Jacobian. An incompatible rank upper bound remains open. Dashed arrows mark open steps.
+    accDescr: For distinct outside primes at least seven and common odd-part multiplicity coprime to twice their product, large middle exponents require both outside exponents to divide the even base. For specified sets of middle primes all three must divide the base. The case at the cusp and the remaining good fibres are open. The scalar rank test gives a lower bound and still requires an arithmetic upper bound. Dashed arrows mark open steps.
     B["Full Beal conjecture<br/>All reduced triples"]
     B -->|Active| F["Distinct outside primes d, e ≥ 7<br/>Common odd-part multiplicity coprime to 2de"]
-    F --> M["Missing small odd prime outside deL<br/>Computable bound on p"]
-    F --> D["Euler periods exclude further bases<br/>Some pass every local period comparison"]
-    F --> R["Equality forces Jacobian rank<br/>at least (p^f − 1)/2 over K"]
-    R -.-> O["Find an incompatible rank upper bound<br/>on the Jacobian or a quotient"]
-    M -.-> E["Finite set for fixed d, e and H<br/>Determine whether any solutions exist"]
+    F --> D["Large p forces d and e to divide B"]
+    D --> G["Good-fibre test forces p to divide B<br/>on specified sets of primes"]
+    G -.-> O["All three divide B<br/>Use the integral powers at the cusp"]
+    G -.-> E["Remaining good fibres<br/>Can p stay outside B?"]
+    F --> R["Scalar rank test<br/>q − 1 independent divisor classes required"]
+    R -.-> U1["Arithmetic rank upper bound open"]
     B -->|Fallback| H["Height and radical bounds"]
     H -.-> U["Open<br/>Prove a sufficient upper bound for height"]
     B -->|Retired transfer| J["Rational twists at the calibrated j<br/>Base primes persist in the conductor"]
@@ -37,6 +38,8 @@ flowchart LR
 
 | Route | Status and evidence |
 | --- | --- |
+| Marked-vector rank test | **Lower bound strengthened.** A large-$p$ equality in the reducible case forces all $q-1$ scalar translates to be independent in the group of $K$-rational points, where $q$ is the coefficient residue-field size. Every scalar component must have positive rank. The quotient calculation supplies no contradictory upper bound. [Rank and quotient proof](MarkedVectorQuotients.md) |
+| Euler periods | **Divisor exclusions.** For many $p$, the periods eliminate infinitely many odd divisors allowed by the congruence test. Other supports match every period comparison even at parameters with no integral outside coordinate. [Polynomial test](EulerPeriodTest.md#reading-the-splitting-condition-on-the-euler-curve) · [Limit of the comparisons](EulerPeriodTest.md#where-the-unit-comparison-stops) |
 | A small prime outside the even base | **Computable bound for a full family.** If an odd prime $s\le H$ is coprime to $deL$, then $p\le P(d,e,H)$ even for $|B|=2^kL^m$ with $\gcd(m,2de)=1$. For two independently varying odd base primes, $H=13$ always suffices. The remaining solutions for fixed $d,e,H$ form a finite set. [Height bound and finiteness](MovingSupportRunge.md#scope) |
 | Residual extensions | **Exact count.** Each qualifying prime $\ell$ contributes $[K:\mathbb Q]/f_\ell$ dimensions to the space of permitted reverse extensions over $K=\mathbb Q(\zeta_d)^+\mathbb Q(\zeta_e)^+$. Determining the extension carried by the Jacobian requires more than this count. [Ray class calculation](EisensteinSupport.md#computing-the-space-of-permitted-classes) |
 | Pole orbits on the joint cover | **The pole count alone reaches a limit.** A component of the reference covers for outside exponents $7,11$ has exactly four arithmetic pole orbits. The height argument uses width-one reduction at the base primes even on such a component. [Orbit calculation and certificate](MovingSupportRunge.md#a-component-with-exactly-four-arithmetic-orbits) |
@@ -57,10 +60,11 @@ From the repository root, use Elan for the pinned Lean toolchain, Python for the
 ```sh
 lake exe cache get
 lake build
+python3 -B verify_outside_power_primes.py
 python3 -I -B verify_euler_periods.py
 python3 -I -B verify_eisenstein_bernoulli.py
 python3 -I -B verify_runge_cusp_orbits.py
 gp -fq verify_adapted_frey.gp
 ```
 
-Lean checks the supporting algebra. Python verifies two period tests, 45 Bernoulli congruences and two residue matrices for the pole count. The geometry, class field theory, modularity and rank arguments are written proofs. [Verification details and commands](Results.md#reproduce) · [Results catalogue](Results.md)
+Lean checks the supporting algebra. Python verifies 248 trace comparisons for the outside powers, two period tests, 45 Bernoulli congruences and two residue matrices for the pole count. The geometry, class field theory, modularity and rank arguments are written proofs. [Verification details and commands](Results.md#reproduce) · [Results catalogue](Results.md)

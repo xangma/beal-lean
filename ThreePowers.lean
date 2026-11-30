@@ -1417,6 +1417,57 @@ theorem marked_cusp_tangent_rank {cusps genus sections kernel : ℕ}
     (hcliff : 2 * sections ≤ cusps + 2) : cusps ≤ 2 * (genus - kernel) := by
   omega
 
+/-- A Frobenius swapping the distinct inertia eigenlines squares to a scalar. -/
+theorem marked_frobenius_square {R : Type*} [CommRing R] (b c : R) (v : R × R) :
+    (b * (c * v.1), c * (b * v.2)) = ((b * c) * v.1, (b * c) * v.2) := by
+  apply Prod.ext <;> dsimp <;> ring
+
+/-- The rational outer cusps on the scalar twist exceed what a function
+with at most one simple pole at each marked middle cusp could accommodate. -/
+theorem marked_twist_point_count {q bound : ℤ} (hq : 1 < q) (hb : bound < q + 1) :
+    (q - 1) * bound < q ^ 2 - 1 := by
+  nlinarith [mul_pos (sub_pos.mpr hq) (sub_pos.mpr hb)]
+
+/-- In the nonsplit torus, the two conjugate eigenvalues are both fixed
+if they come from the two rational residual characters. -/
+theorem outside_nonsplit_torus {F : Type*} [Field F] (σ : F →+* F) {u Q : F}
+    (hQ : Q ≠ 0) (hfix : σ Q = Q) (hpoly : (u - 1) * (u - Q) = 0)
+    (hnorm : u * σ u = Q) : Q = 1 := by
+  rcases mul_eq_zero.mp hpoly with h | h
+  · rw [sub_eq_zero.mp h, map_one, one_mul] at hnorm
+    exact hnorm.symm
+  · rw [sub_eq_zero.mp h, hfix] at hnorm
+    have hz : Q * (Q - 1) = 0 := by linear_combination hnorm
+    exact sub_eq_zero.mp ((mul_eq_zero.mp hz).resolve_left hQ)
+
+/-- Combining the two universal order bounds leaves only the signs. -/
+theorem outside_residue_square {G : Type*} [Group G] (x : G) {M n : ℕ}
+    (hM : x ^ (2 * M) = 1) (hn : x ^ n = 1) (hg : (2 * M).gcd n = 2) :
+    x ^ 2 = 1 := by
+  have h := Nat.dvd_gcd (orderOf_dvd_of_pow_eq_one hM) (orderOf_dvd_of_pow_eq_one hn)
+  rw [hg] at h
+  obtain ⟨k, hk⟩ := h
+  rw [hk, pow_mul, pow_orderOf_eq_one, one_pow]
+
+/-- If the two signed power residues have nonzero sum then the Euler
+parameter is the same fixed interior specialization. -/
+theorem outside_sign_parameter {F : Type*} [Field F] {x y : F}
+    (hx : x = 1 ∨ x = -1) (hy : y = 1 ∨ y = -1) (h : x + y ≠ 0) :
+    -x / y = -1 := by
+  rcases hx with h₁ | h₁ <;> rcases hy with h₂ | h₂ <;> simp_all
+
+/-- In residue degree two a homothety scales both the trace of squared
+Frobenius and the correction from the rational prime. -/
+theorem outside_scaled_trace {R : Type*} [CommRing R] {s t z c : R} :
+    s * t = 1 + z * (s * c) ↔ s * (t - z * c) = 1 := by
+  constructor <;> intro h <;> linear_combination h
+
+#print axioms marked_frobenius_square
+#print axioms marked_twist_point_count
+#print axioms outside_nonsplit_torus
+#print axioms outside_residue_square
+#print axioms outside_sign_parameter
+#print axioms outside_scaled_trace
 #print axioms period_endpoint_depth
 #print axioms period_toric_trace
 #print axioms period_cluster_pair
