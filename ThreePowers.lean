@@ -1370,6 +1370,58 @@ theorem eisenstein_bernoulli_squares {R I : Type*} [CommRing R]
       rw [hb]
       ring
 
+/-- The diagonal inertia level at every tame divisor and the sharper
+inequalities at a place ramifying after the lattice change. -/
+theorem period_endpoint_depth {i a h depth : ℕ} (ha : depth ≤ a) (hi : i ≤ a + 2 * h) :
+    (i + depth + 1) / 2 ≤ a + h ∧
+      (i = a + 2 * h → depth + h ≤ (i + depth + 1) / 2 ∧
+        (i + depth + 1) / 2 ≤ i - h) := by
+  omega
+
+/-- The trace and the second row of the toric Frobenius eigenvector
+equation relate the lower-left and upper-left entries in any toric direction. -/
+theorem period_toric_trace {R : Type*} [CommRing R] {A D Q c x y : R}
+    (htrace : A + D = Q + 1) (heigen : c * x + D * y = Q * y) :
+    c * x = (A - 1) * y := by
+  linear_combination heigen - y * htrace
+
+/-- Inside a cluster with zero total flow the off-diagonal pairing is
+the negative of the diagonal pairing. -/
+theorem period_cluster_pair {ι R : Type*} [DecidableEq ι] [CommRing R]
+    (C : Finset ι) (m n : ι → R) (hn : ∑ j ∈ C, n j = 0) :
+    (∑ i ∈ C, ∑ j ∈ C.erase i, m i * n j) = - ∑ i ∈ C, m i * n i := by
+  rw [← Finset.sum_neg_distrib]
+  apply Finset.sum_congr rfl
+  intro i hi
+  have h := Finset.add_sum_erase C n hi
+  rw [hn] at h
+  rw [← Finset.mul_sum, show ∑ j ∈ C.erase i, n j = -n i by
+    linear_combination h, mul_neg]
+
+/-- The Frobenius difference polynomial detects values outside the prime
+field on the primitive Fourier modes. -/
+theorem period_fourier_frobenius {R : Type*} [CommRing R] (σ : R →+* R)
+    (S : Finset ℕ) (a : ℕ → R) {z : R} {p : ℕ}
+    (ha : ∀ i ∈ S, σ (a i) = a i) (hz : σ z = z ^ p) :
+    σ (∑ i ∈ S, a i * z ^ i) - (∑ i ∈ S, a i * z ^ i) =
+      ∑ i ∈ S, a i * (z ^ (p * i) - z ^ i) := by
+  rw [map_sum, ← Finset.sum_sub_distrib]
+  apply Finset.sum_congr rfl
+  intro i hi
+  rw [map_mul, map_pow, ha i hi, hz, ← pow_mul, mul_sub]
+
+/-- Riemann–Roch and the Clifford inequality give the tangent rank
+at the marked cusp divisor. -/
+theorem marked_cusp_tangent_rank {cusps genus sections kernel : ℕ}
+    (hrr : genus + sections = cusps + 1 + kernel)
+    (hcliff : 2 * sections ≤ cusps + 2) : cusps ≤ 2 * (genus - kernel) := by
+  omega
+
+#print axioms period_endpoint_depth
+#print axioms period_toric_trace
+#print axioms period_cluster_pair
+#print axioms period_fourier_frobenius
+#print axioms marked_cusp_tangent_rank
 #print axioms eisenstein_split_places
 #print axioms eisenstein_bernoulli_squares
 #print axioms plus_cusp_edge_character
