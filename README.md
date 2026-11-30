@@ -6,25 +6,27 @@
 
 ## Current direction
 
-For distinct primes $d,e\ge7$, consider a primitive signed equality $a^d+c^e=B^p$ with $p$ prime. Write $|B|=2^kL^m$, where $k,m\ge1$, $L$ is odd and squarefree, and $\gcd(m,2de)=1$. **If $2^k\ge L^m$, then $p$ is bounded effectively in terms of $d,e$ alone.** This covers the case where all three exponents divide $B$ and the power of two is at least the odd part, however many primes divide $L$. The numerical cutoff and the primitive solutions below it remain undetermined. [Theorem and height proof](ToricIsogenyHeight.md)
+Consider a primitive signed equality $a^d+c^e=B^p$ with distinct primes $d,e\ge7$, prime $p$ and even $B$. **When all three exponents divide $B$ and its odd part is squarefree, neither $a$ nor $c$ can itself be a $p$-th power if $p>\max(d,e)$.** This follows by factoring a difference of $p$-th powers and using the fact that $d$ and $e$ each divide $B$ exactly once. [Factorization proof](ConcentratedMiddlePrime.md#a-test-on-the-two-integral-outside-powers)
 
-For any $k$, a sufficiently large $p$ forces an odd prime divisor $r\mid L$, outside $dep$, with $r>c(d,e)p^4$ and $p\mid r^{f_r}-1$. Here $f_r$ is the least positive $f$ with $r^f\equiv\pm1$ modulo both $d$ and $e$, allowing the signs to differ. Prime divisors satisfying the congruence together account for at least a fraction $1-C(d,e)/p$ of $\log|B|$, counting multiplicity. The proof compares the height of the same isogeny at all primes dividing $B$. [Height comparison](ToricIsogenyHeight.md#finite-and-real-contributions-of-the-same-kernel) · [Large prime divisor](ToricIsogenyHeight.md#forced-primes-up-to-the-square-of-the-exponent)
+**If one prime accounts for at least half of $\log|B|$, there is an effective finite search for the bases at each sufficiently large fixed $p$.** More generally, any fixed number of primes carrying any fixed positive share suffices. The primes can vary, and other prime divisors are unrestricted. This holds for a squarefree odd part and, by the same comparison, for $|B|=2^kL^m$ with $L$ odd squarefree and $\gcd(m,2de)=1$. The bound applies whether or not $p\mid B$. Its dependence on $p$ is unknown and the search has not been run. If the power of two alone is at least the odd part, an earlier result also bounds $p$ in terms of $d,e$ alone. [Finite search at fixed $p$](ConcentratedMiddlePrime.md#a-bound-uniform-in-the-selected-places) · [Exponent bound](ToricIsogenyHeight.md)
 
-**Next checkpoint.** When $dep\mid B$, one arbitrarily large prime can supply nearly all of $\log|B|$ and pass the local period tests. Can both integral outside powers impose a second global restriction on this prime? The height estimate also applies when $p\nmid B$, where the earlier good-reduction tests still constrain some exponents. [Examples passing the tests](ToricIsogenyHeight.md#what-the-cusp-permits) · [Remaining cases for full Beal](Results.md#scope-of-a-rank-contradiction)
+**Next checkpoint.** A candidate requires $p\log|B|\ge c(d,e)p^4$. Can the new upper bound for the logarithmic height grow more slowly than $p^4$ as $p$ varies? This would rule out sufficiently large $p$ whenever a fixed number of primes carries a fixed positive share. The case where that weight is spread among increasingly many primes remains open. [Lower bound](ToricIsogenyHeight.md#forced-primes-up-to-the-square-of-the-exponent) · [What an exclusion would settle for Beal](Results.md#what-ruling-out-all-three-divisibilities-would-settle)
 
 ## Pathways to resolving the conjecture
 
 ```mermaid
 flowchart LR
     accTitle: Current, fallback and retired routes for Beal’s conjecture
-    accDescr: For distinct outside primes at least seven and common odd-part multiplicity coprime to twice their product, both outside exponents divide the even base for large middle exponents. A height comparison bounds the middle exponent whenever the power of two is at least the odd part. Otherwise one very large odd prime can supply almost all of the logarithm of the base. Dashed arrows mark open steps.
+    accDescr: For distinct outside primes at least seven and common odd-part multiplicity coprime to twice their product, both outside exponents divide the even base for large middle exponents. A dominant power of two bounds the exponent. A fixed share at any one prime bounds the bases at each fixed large exponent. Dashed arrows mark open steps.
     B["Full Beal conjecture<br/>All reduced triples"]
     B -->|Active| F["Distinct outside primes d, e ≥ 7<br/>Common odd-part multiplicity coprime to 2de"]
     F --> D["Large p forces d and e to divide B"]
     D --> G["Good-fibre test forces p to divide B<br/>on specified sets of primes"]
     G -.-> E["Remaining good fibres<br/>Can p stay outside B?"]
     F --> T["Isogeny height bounds p<br/>if the power of 2 is at least the odd part"]
-    T -.-> O["All three divide B and one odd prime dominates<br/>Can the two integral powers rule this out?"]
+    F --> C["Any one prime carries a fixed share<br/>Effective base bound at each large p"]
+    C -.-> O["Can its logarithmic height bound<br/>beat the quartic lower bound as p grows?"]
+    F -.-> V["Weight spread across increasingly many primes<br/>Large p remains open"]
     B -->|Fallback| H["Height and radical bounds"]
     H -.-> U["Open<br/>Prove a sufficient upper bound for height"]
     B -->|Retired transfer| J["Rational twists at the calibrated j<br/>Base primes persist in the conductor"]
@@ -38,6 +40,7 @@ flowchart LR
 | Route | Status and evidence |
 | --- | --- |
 | Divisibility by the exponents | **Both outside primes are forced.** For sufficiently large $p$ in the stated family, $de\mid B$. Also $p\mid B$ for a relative density-one set in the progression $p\equiv-1\pmod{\operatorname{lcm}(de,d-1,e-1)}$ and in specified degree-two classes. [Outside-prime theorem](OutsidePowerPrimes.md) |
+| Permuting the three powers | **The toric comparison does not transfer.** When an odd outside base becomes the middle base, both permuted systems have good reduction at the dominant prime $\ell\mid B$ away from $2dep$. The original system has toric reduction there. [Local calculation](ConcentratedMiddlePrime.md#what-permuting-the-powers-supplies) |
 | Marked-vector rank test | **Lower bound strengthened.** A large-$p$ equality in the reducible case forces all $q-1$ scalar translates to be independent in the group of $K$-rational points, where $q$ is the coefficient residue-field size. Every scalar component must have positive rank. The quotient calculation supplies no contradictory upper bound. [Rank and quotient proof](MarkedVectorQuotients.md) |
 | Euler periods | **Divisor exclusions.** For many $p$, the periods eliminate infinitely many odd divisors allowed by the congruence test. Other supports match every period comparison even at parameters with no integral outside coordinate. [Polynomial test](EulerPeriodTest.md#reading-the-splitting-condition-on-the-euler-curve) · [Limit of the comparisons](EulerPeriodTest.md#where-the-unit-comparison-stops) |
 | A small prime outside the even base | **Computable bound for a full family.** If an odd prime $s\le H$ is coprime to $deL$, then $p\le P(d,e,H)$ even for $|B|=2^kL^m$ with $\gcd(m,2de)=1$. For two independently varying odd base primes, $H=13$ always suffices. The remaining solutions for fixed $d,e,H$ form a finite set. [Height bound and finiteness](MovingSupportRunge.md#scope) |
@@ -60,6 +63,7 @@ From the repository root, use Elan for the pinned Lean toolchain, Python for the
 ```sh
 lake exe cache get
 lake build
+python3 -B verify_concentrated_support.py
 python3 -B verify_toric_weight.py
 python3 -B verify_outside_power_primes.py
 python3 -I -B verify_euler_periods.py
@@ -68,4 +72,4 @@ python3 -I -B verify_runge_cusp_orbits.py
 gp -fq verify_adapted_frey.gp
 ```
 
-Lean checks the supporting algebra. Python checks the forced-prime lists, trace and residue restrictions, the period tests and the pole count. The global isogeny, height comparison, modularity and rank arguments are written proofs. [Verification details and commands](Results.md#reproduce) · [Results catalogue](Results.md)
+Lean checks the supporting algebra. Python checks the multiplicities at the poles, the local power calculations, the forced-prime lists, the trace and residue restrictions, and the period tests. The global height, modularity and rank arguments are written proofs. [Verification details and commands](Results.md#reproduce) · [Results catalogue](Results.md)
