@@ -2293,6 +2293,83 @@ theorem joint_frey_boundary_bound {D t : ℝ} (hD : 0 ≤ D) (ht : D+6 < t) :
     3*D < t^2 + 1 - (D+2)*t := by
   nlinarith [mul_pos (show 0 < t by linarith) (show 0 < t-(D+6) by linarith)]
 
+/-- Determinant pairs for the forbidden sign and trace combinations at the
+31 and 127 levels of WholeFreySpaces.md. The zero denotes an unused test. -/
+def freySpaceForbiddenDeterminants : List (ℕ × ℕ) :=
+  [(55,4), (0,4), (0,2), (153,19), (153,109), (153,3), (217161,16),
+   (0,1152), (0,384), (0,32)]
+
+/-- None of the determinant pairs can vanish in one characteristic at least five. -/
+theorem frey_space_forbidden_residue {p a b : ℕ} (hp : p.Prime) (h5 : 5 ≤ p)
+    (hab : (a,b) ∈ freySpaceForbiddenDeterminants) (ha : p ∣ a) (hb : p ∣ b) :
+    False := by
+  have cert : freySpaceForbiddenDeterminants.all
+      (fun row => decide (Nat.gcd row.1 row.2 ∣ 1152)) = true := by decide
+  have hd : Nat.gcd a b ∣ 1152 := of_decide_eq_true (List.all_eq_true.mp cert _ hab)
+  have hdiv := (Nat.dvd_gcd ha hb).trans hd
+  rw [show 1152 = 2^7 * 3^2 by decide] at hdiv
+  rcases hp.dvd_mul.mp hdiv with h | h
+  · have := Nat.le_of_dvd (by decide : 0 < 2) (hp.dvd_of_dvd_pow h)
+    omega
+  · have := Nat.le_of_dvd (by decide : 0 < 3) (hp.dvd_of_dvd_pow h)
+    omega
+
+/-- Euler's criterion inputs for the two generators of a signed dyadic square class. -/
+theorem frey_space_dyadic_symbols :
+    (2 : ZMod 23)^11 = 1 ∧ (-1 : ZMod 23)^11 = -1 ∧
+    (2 : ZMod 31)^15 = 1 ∧ (2 : ZMod 127)^63 = 1 ∧
+    (-1 : ZMod 31)^15 = -1 ∧ (-1 : ZMod 127)^63 = -1 := by decide
+
+/-- At 5 the differences from 4 and -1 for the four possible common
+traces force equal residual primes, once both are at least five. -/
+theorem frey_space_five_collision {p q : ℕ} (hp : p.Prime) (hq : q.Prime)
+    (hp5 : 5 ≤ p) (hq5 : 5 ≤ q) (i : Fin 4)
+    (ha : p ∣ (![10,6,2,2] : Fin 4 → ℕ) i)
+    (hb : q ∣ (![5,1,3,7] : Fin 4 → ℕ) i) : p = q := by
+  have bounds : ∀ j : Fin 4,
+      0 < (![10,6,2,2] : Fin 4 → ℕ) j ∧ (![10,6,2,2] : Fin 4 → ℕ) j ≤ 10 ∧
+      0 < (![5,1,3,7] : Fin 4 → ℕ) j ∧ (![5,1,3,7] : Fin 4 → ℕ) j ≤ 7 := by decide
+  have pm := (Nat.le_of_dvd (bounds i).1 ha).trans (bounds i).2.1
+  have qm := (Nat.le_of_dvd (bounds i).2.2.1 hb).trans (bounds i).2.2.2
+  have hp' : p = 5 ∨ p = 7 := by interval_cases p <;> norm_num at hp <;> decide
+  have hq' : q = 5 ∨ q = 7 := by interval_cases q <;> norm_num at hq <;> decide
+  rcases hp' with rfl | rfl <;> rcases hq' with rfl | rfl <;> try rfl
+  all_goals fin_cases i <;> norm_num at ha <;> norm_num at hb
+
+/-- The local dimension factor at q ≥ 16, with z = q^(1/4). -/
+theorem frey_space_prime_factor {z : ℝ} (hz : 2 ≤ z) :
+    z*(z^2 + 2) ≤ z^4 - 1 := by
+  have h2 : 4 ≤ z^2 := by
+    nlinarith [mul_nonneg (sub_nonneg.mpr hz) (show 0 ≤ z+2 by linarith)]
+  have h3 : 4*z ≤ z^3 := by
+    nlinarith [mul_nonneg (sub_nonneg.mpr h2) (show 0 ≤ z by linarith)]
+  nlinarith [mul_nonneg (sub_nonneg.mpr hz) (show 0 ≤ z^3 by positivity)]
+
+/-- Each row gives q, an upper bound for its fourth root, and a lower
+bound for (q-1)/(q^(1/4)*(sqrt q+2)). -/
+theorem frey_space_small_factors :
+    ([(2,5/4,1/5), (3,4/3,3/8), (5,3/2,3/5), (7,5/3,3/4),
+      (11,11/6,1), (13,2,1)] : List (ℚ × ℚ × ℚ)).all
+      (fun (q,z,c) => decide (q ≤ z^4 ∧ c*z*(z^2+2) ≤ q-1)) = true ∧
+    (1/32 : ℚ) ≤ 1/5 * (3/8) * (3/5) * (3/4) := by norm_num [List.all]
+
+/-- The uniform weight-two dimension cutoff, in z = N^(1/4). -/
+theorem frey_space_log_cutoff {z : ℝ} (hz : 65536 ≤ z) :
+    2304*(1 + Real.log 2 + 2*Real.log z) < z := by
+  have hz0 : 0 < z := by linarith
+  have h := Real.log_le_sub_one_of_pos (div_pos hz0 (by norm_num : (0:ℝ) < 65536))
+  have h16 : Real.log (65536:ℝ) = 16*Real.log 2 := by
+    rw [show (65536:ℝ) = 2^16 by norm_num, Real.log_pow]
+    norm_num
+  rw [Real.log_div hz0.ne' (by norm_num), h16] at h
+  linarith [Real.log_two_lt_d9]
+
+#print axioms frey_space_forbidden_residue
+#print axioms frey_space_dyadic_symbols
+#print axioms frey_space_five_collision
+#print axioms frey_space_prime_factor
+#print axioms frey_space_small_factors
+#print axioms frey_space_log_cutoff
 #print axioms joint_frey_collisions
 #print axioms joint_frey_trace_zero
 #print axioms joint_frey_five_injective

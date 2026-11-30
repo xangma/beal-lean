@@ -6,7 +6,9 @@
 
 ## Current direction
 
-**The two modular comparisons must share one square class.** A primitive equality $A^r+B^s=C^u$ with distinct primes $r,s\ge5$ gives two modular forms from the same elliptic curve. At the odd primes retained on opposite sides outside the support of $C$, the signs of both forms must agree with one choice of $D=C^u$ or $D=-C^u$. When $C$ is a power of two and $u$ is odd, this excludes infinitely many individual pairs of forms for every such $r,s$. Other pairs pass the joint sign test. The active question is whether every pair at the two levels forced by a family of possible equalities can be excluded, using the shared signs and, where applicable, the traces at 3 or 5. [Joint sign theorem and examples](JointFreyComparisons.md) · [What large auxiliary primes can detect](JointFreyComparisons.md#the-least-prime-bound)
+**A family with $B$ unrestricted is excluded at every height.** For every $r\ge3$ and prime $s\ge7$, a primitive positive equality $A^r+B^s=2^n$ with $A,B>1$ requires a prime other than 23 to occur in $A$ with multiplicity indivisible by $s$. Thus every base of the form $A=23^i a^s$ is excluded. Testing the complete spaces of modular forms also rules out three pairs of odd prime supports for arbitrary right bases. [Theorems and exact hypotheses](WholeFreySpaces.md)
+
+**Can 23 be replaced by a varying prime $q$?** The active test starts with $A=q^i a^s$. When $q$ is the only odd prime retained after level lowering and the residual exponent exceeds Kraus’s bound for that level, there is a rational elliptic curve of the lowered conductor with full rational 2-torsion. Its normalized root differences give coprime integers $x+y=z$ supported on $2$ and $q$. The question is which $q$ this excludes and how large the exponent has to be as $q$ grows. Retained signs alone allow every pattern at squarefree levels $N\ge2^{64}$, and some pairs at arbitrarily large levels also pass the common trace tests at 3 and 5. [Lowered curve and exponent threshold](ThreePowers.md#a-modular-restriction-on-prime-multiplicities) · [Large-level sign bound](WholeFreySpaces.md#where-disjoint-sign-spaces-end)
 
 **A fixed contribution from small primes gives a finite search.** In a primitive equality $A^r+B^s=C^u=H$, fix the set of allowed prime divisors of $C$. Suppose $s\ge17$ is prime and the primes up to $\sqrt{s}$ account for at least a fixed positive fraction of $\log A$, counting multiplicities. Then $s$ and $H$ have computable upper bounds, with $r,u$ free and no restriction on the primes of $B$. The result applies at every relative size and with the summands exchanged. In the middle third, where both summands lie between $H/3$ and $2H/3$, there is also an outright exclusion when $C$ is a power of two and $\lvert\log(B/A)\rvert\le1/20{,}000$. [Exact hypotheses and proof](Results.md#what-small-primes-contribute-to-the-left-bases)
 
@@ -27,10 +29,11 @@ config:
 ---
 flowchart LR
     accTitle: Research priorities for Beal’s conjecture
-    accDescr: A shared square class excludes individual modular-form pairs. The active question asks whether it rules out every pair at the two levels forced by a family of possible equalities. At fixed right prime support, small prime factors carrying a fixed share of either outside base give an effective height bound. For a dyadic right base, sufficiently close left bases are excluded in the middle third. Equal orders at every precision still allow different residues, so orders alone are parked. Other established routes give height bounds, gap bounds, and class-field exclusions. The other parked routes concern simultaneous reciprocity, cusp determinants and ranks. The uniform radical bound is a fallback. The named transfers are retired.
+    accDescr: Checking entire spaces of modular forms excludes a family with a dyadic right side and unrestricted second base. The active question is whether the exceptional prime 23 in the first base can vary. Sign tests alone are exhausted at large squarefree levels. Earlier results give height bounds, gap bounds and class-field exclusions. Orders at the right primes, simultaneous reciprocity, cusp determinants and ranks are parked. The uniform radical bound is a fallback.
     B["Full Beal after reduction<br/>Each exponent is 4 or an odd prime"]
-    B ==> M["ESTABLISHED · One square class at both levels<br/>Shared signs exclude infinitely many<br/>individual pairs of forms"]
-    M ==> A["ACTIVE · All forms at the forced levels<br/>Can every pair be excluded for a family<br/>with C a power of two?"]
+    B ==> M["ESTABLISHED · A family with B unrestricted<br/>No dyadic equality with A = 23ⁱ aˢ<br/>for r ≥ 3 and prime s ≥ 7"]
+    M ==> A["ACTIVE · Allow the exceptional prime to vary<br/>Which q can occur in A = qⁱ aˢ<br/>as q and s grow?"]
+    M -.-> W["RETIRED · Signs alone at large squarefree levels<br/>Every sign pattern occurs for N ≥ 2⁶⁴"]
     B --> G["ESTABLISHED · Fixed primes of C<br/>A fixed small-prime share bounds H<br/>Dyadic C excludes close left bases<br/>in the middle third"]
     B --> E["ESTABLISHED · Height from primes of C<br/>One left exponent fixed at any size<br/>or all exponents with a power-saving gap"]
     B --> P["ESTABLISHED · Gaps below Cᵘ<br/>A uniform count at every C<br/>and no small gaps for a near-power family"]
@@ -51,7 +54,7 @@ flowchart LR
     class E,G,P,H,C,M established
     class O,J,D,K parked
     class F fallback
-    class R retired
+    class R,W retired
 ```
 
 For every fixed $C$, balanced candidates with growing prime exponents can have matching multiplicative orders at every precision above $C$. The residues themselves can still differ modulo $C^u$. The proof constructs such examples even when large primes account for almost all of both outside bases. The bounds found so far also depend on the allowed primes of $C$, and the finite searches remain to be resolved. [Order construction](BalancedOutsidePrimes.md#testing-what-the-estimates-leave-open) · [Full-modulus test](ThreePowers.md#testing-the-full-modulus) · [Scope for full Beal](FullConjecture.md)
@@ -73,7 +76,8 @@ For every fixed $C$, balanced candidates with growing prime exponents can have m
 
 | Status | Route | Result or missing ingredient |
 | --- | --- | --- |
-| **Active** | All forms at the two forced levels | Starting with $C$ a power of two and varying $r,s$, do the two complete spaces of newforms admit disjoint sets of square classes, or can common traces at small primes eliminate the remaining pairs? [Current test](#current-direction) |
+| **Active** | A varying exceptional prime | When only one odd prime $q$ survives level lowering, which $q$ can occur in the coprime sum of root differences, and what exponent bound does that give as $q$ varies? [Current test](#current-direction) |
+| Established | Entire spaces of modular forms | All bases $A=23^i a^s$ are excluded in the dyadic family above. With arbitrary right base, two distinct singleton odd supports from $\{23,31,127\}$ are impossible when $16\mid A^r B^s C^u$ and $r,s\ge5$ are distinct primes. [Proof and complete-space certificates](WholeFreySpaces.md#moving-right-support-and-the-eisenstein-alternatives) |
 | Established | Signs at both modular levels | For every distinct prime pair $r,s\ge5$, the shared square class excludes infinitely many pairs of newforms for a dyadic right base and odd $u$. A second family satisfies all retained signs and the two designated comparisons at removed primes. [Construction](JointFreyComparisons.md#an-infinite-family-detecting-the-difference) |
 | Established | Small prime factors of the outside bases | At fixed right support a fixed positive logarithmic contribution from primes up to $\sqrt s$ in $A$, excluding divisors of $s$, gives an effective height bound. A dyadic right base admits an outright middle-third exclusion when $\lvert\log(B/A)\rvert\le1/20{,}000$. [Statement and controls](BalancedOutsidePrimes.md) |
 | Established | Effective height from the primes of $C$ | For each fixed $R=\operatorname{rad} C$, an explicit bound covers every right-base multiplicity and all three exponents when the smaller summand is at most $H^{1-\delta}$ for fixed rational $0<\delta<1$. A fixed left exponent gives a bound at every size. [Bounds and dependence](PerfectPowerGap.md) |
@@ -98,6 +102,7 @@ For every fixed $C$, balanced candidates with growing prime exponents can have m
 | Parked | Marked-vector rank test | **Lower bound strengthened.** A large-$p$ equality in the reducible case forces all $q-1$ scalar translates to be independent in the group of $K$-rational points, where $q$ is the coefficient residue-field size. Every scalar component must have positive rank. Reopening the rank argument requires an upper bound below that forced rank. [Rank and quotient proof](MarkedVectorQuotients.md) |
 | Parked | A contradiction from the two first-level ray ranks | **Necessary ranks can coexist.** For common odd-part multiplicity coprime to $2de$ and sufficiently large $p$, the $e$-rank modulo $e^2$ in $\mathbb Q(B^{1/d})$ must reach $(d+3)/2$, and conversely with $d,e$ exchanged. Both kernels survive on one certified squarefree $B$ for $(7,19,113)$. Once all sufficiently small primes divide $B$, every surviving class pair lifts locally everywhere under the stated hypotheses. A contradiction requires a further restriction on the classes supplied by an equality. [Ray-rank theorem](MiddleRayRanks.md) · [Squarefree example](JointPureKernels.md#an-unconditional-squarefree-certificate) · [Local lifting theorem](JointPureKernels.md#what-is-left-when-the-outside-divisors-are-free) |
 | Fallback | Height and radical | **Fallback.** Every counterexample has $H=C^u\ge2^{80}$ and $R^{105}<H^{71}$ for $R=\operatorname{rad}(ABC)$. An upper bound $H\le2^{16}R^{7/6}$ on the remaining candidates would put them inside the verified search range. This bound is unproved. [Height argument](FullConjecture.md#a-height-estimate-that-would-suffice) · [Limit of the derivative estimate](PowerWronskian.md) |
+| Retired | Exclusion by retained signs alone at large squarefree levels | At every squarefree $N\ge2^{64}$, a weight-two newform of trivial character realizes each prescribed pattern of signs at the primes of $N$. Some pairs at unbounded levels also agree at 3 and 5. [Dimension bound](WholeFreySpaces.md#where-disjoint-sign-spaces-end) · [Surviving pairs](WholeFreySpaces.md#large-levels-can-also-agree-at-3-and-5) |
 | Retired | Direct elliptic transfer | **Retired construction.** For the calibrated $j=1728a^q/C^p$ and squarefree left bases, every prime of $ac$ outside $6p$ persists in the conductor under every rational twist. Removing these primes by extension forces them into the field discriminant. [Twist and field calculations](AdaptedFrey.md#all-rational-twists-of-the-adapted-elliptic-curve) |
 | Retired | Automatic transfer from $(3,5,p)$ | **Archived special cases.** The restricted $p=11,19$ branches have exclusions. The $p=31$ work gives necessary conditions. Automatic transfer of the covers preserves the signature up to permutation for $p\ge11$. [Results and proof chains](Results.md#fixed-exponent-families) · [Transfer obstruction](FullConjecture.md#how-far-the-existing-covers-reach) |
 | Retired | Transferring the toric comparison by permutation | **The toric comparison does not transfer.** When an odd outside base becomes the middle base, both permuted systems have good reduction at the dominant prime $\ell\mid B$ away from $2dep$. The original system has toric reduction there. [Local calculation](ConcentratedMiddlePrime.md#what-permuting-the-powers-supplies) |
@@ -120,6 +125,7 @@ python3 -I -B verify_eisenstein_bernoulli.py
 python3 -I -B verify_runge_cusp_orbits.py
 gp -fq verify_adapted_frey.gp
 gp -fq verify_joint_frey.gp
+gp -fq verify_whole_frey_spaces.gp
 gp -fq verify_pure_middle_ray.gp
 gp -fq verify_joint_pure_kernels.gp
 ```
