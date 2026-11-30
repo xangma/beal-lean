@@ -6,9 +6,9 @@
 
 ## Current direction
 
-**A fixed contribution from small primes gives a finite search.** In a primitive equality $A^r+B^s=C^u=H$, fix the set of allowed prime divisors of $C$. Suppose $s\ge17$ is prime and the primes up to $\sqrt{s}$ account for at least a fixed positive fraction of $\log A$, counting multiplicities. Then $s$ and $H$ have computable upper bounds, with $r,u$ free and no restriction on the primes of $B$. The result applies at every relative size and with the summands exchanged. In the middle third, where both summands lie between $H/3$ and $2H/3$, there is also an outright exclusion when $C$ is a power of two and $\lvert\log(B/A)\rvert\le1/20{,}000$. [Exact hypotheses and proof](Results.md#what-small-primes-contribute-to-the-left-bases)
+**The two modular comparisons must share one square class.** A primitive equality $A^r+B^s=C^u$ with distinct primes $r,s\ge5$ gives two modular forms from the same elliptic curve. At the odd primes retained on opposite sides outside the support of $C$, the signs of both forms must agree with one choice of $D=C^u$ or $D=-C^u$. When $C$ is a power of two and $u$ is odd, this excludes infinitely many individual pairs of forms for every such $r,s$. Other pairs pass the joint sign test. The active question is whether every pair at the two levels forced by a family of possible equalities can be excluded, using the shared signs and, where applicable, the traces at 3 or 5. [Joint sign theorem and examples](JointFreyComparisons.md) · [What large auxiliary primes can detect](JointFreyComparisons.md#the-least-prime-bound)
 
-**Can the two left exponents together exclude examples that pass separate modular tests?** When large primes account for most of both left bases, the local estimates still permit $r$ and $s$ to grow. The three terms of an equality define a Frey elliptic curve. The active test compares the same curve modulo the distinct primes $r$ and $s$, starting with $r,s\ge5$. At a common prime of good reduction the curve has just one integer Frobenius trace. The issue is whether the two comparisons require incompatible values for that trace or for a reduction sign. Their applicability and their dependence on the primes of $A$ and $B$ are part of the test. [Existing result at one residual characteristic](ThreePowers.md#a-modular-restriction-on-prime-multiplicities) · [Large-prime examples left by the local estimates](BalancedOutsidePrimes.md#testing-what-the-estimates-leave-open)
+**A fixed contribution from small primes gives a finite search.** In a primitive equality $A^r+B^s=C^u=H$, fix the set of allowed prime divisors of $C$. Suppose $s\ge17$ is prime and the primes up to $\sqrt{s}$ account for at least a fixed positive fraction of $\log A$, counting multiplicities. Then $s$ and $H$ have computable upper bounds, with $r,u$ free and no restriction on the primes of $B$. The result applies at every relative size and with the summands exchanged. In the middle third, where both summands lie between $H/3$ and $2H/3$, there is also an outright exclusion when $C$ is a power of two and $\lvert\log(B/A)\rvert\le1/20{,}000$. [Exact hypotheses and proof](Results.md#what-small-primes-contribute-to-the-left-bases)
 
 For a fixed set of primes of $C$, an earlier height bound covers all three exponents whenever one summand is at most $H^{1-\delta}$ for fixed rational $0<\delta<1$. Fixing either left exponent gives a bound at every relative size. [Perfect-power height bounds](Results.md#when-the-right-hand-primes-give-a-finite-search)
 
@@ -27,9 +27,10 @@ config:
 ---
 flowchart LR
     accTitle: Research priorities for Beal’s conjecture
-    accDescr: The active question compares one Frey curve in the two left residual characteristics. At fixed right prime support, small prime factors carrying a fixed share of either outside base give an effective height bound. For a dyadic right base, sufficiently close left bases are excluded in the middle third. Equal orders at every precision still allow different residues, so orders alone are parked. Other established routes give height bounds, gap bounds, and class-field exclusions. The other parked routes concern simultaneous reciprocity, cusp determinants and ranks. The uniform radical bound is a fallback. The named transfers are retired.
+    accDescr: A shared square class excludes individual modular-form pairs. The active question asks whether it rules out every pair at the two levels forced by a family of possible equalities. At fixed right prime support, small prime factors carrying a fixed share of either outside base give an effective height bound. For a dyadic right base, sufficiently close left bases are excluded in the middle third. Equal orders at every precision still allow different residues, so orders alone are parked. Other established routes give height bounds, gap bounds, and class-field exclusions. The other parked routes concern simultaneous reciprocity, cusp determinants and ranks. The uniform radical bound is a fallback. The named transfers are retired.
     B["Full Beal after reduction<br/>Each exponent is 4 or an odd prime"]
-    B ==> A["ACTIVE · One Frey curve at r and s<br/>Can common traces or signs exclude<br/>candidates passing each separate test?"]
+    B ==> M["ESTABLISHED · One square class at both levels<br/>Shared signs exclude infinitely many<br/>individual pairs of forms"]
+    M ==> A["ACTIVE · All forms at the forced levels<br/>Can every pair be excluded for a family<br/>with C a power of two?"]
     B --> G["ESTABLISHED · Fixed primes of C<br/>A fixed small-prime share bounds H<br/>Dyadic C excludes close left bases<br/>in the middle third"]
     B --> E["ESTABLISHED · Height from primes of C<br/>One left exponent fixed at any size<br/>or all exponents with a power-saving gap"]
     B --> P["ESTABLISHED · Gaps below Cᵘ<br/>A uniform count at every C<br/>and no small gaps for a near-power family"]
@@ -47,7 +48,7 @@ flowchart LR
     classDef fallback fill:#f0eafb,stroke:#77599c,color:#39284e
     classDef retired fill:#eef0f2,stroke:#737a80,color:#333a40,stroke-dasharray:2 3
     class A active
-    class E,G,P,H,C established
+    class E,G,P,H,C,M established
     class O,J,D,K parked
     class F fallback
     class R retired
@@ -72,7 +73,8 @@ For every fixed $C$, balanced candidates with growing prime exponents can have m
 
 | Status | Route | Result or missing ingredient |
 | --- | --- | --- |
-| **Active** | Two modular comparisons on one Frey curve | For distinct left primes $r,s\ge5$, can the equality force a common trace or reduction sign that excludes candidates surviving each comparison separately, even when large primes dominate both left bases? [Current test](#current-direction) |
+| **Active** | All forms at the two forced levels | Starting with $C$ a power of two and varying $r,s$, do the two complete spaces of newforms admit disjoint sets of square classes, or can common traces at small primes eliminate the remaining pairs? [Current test](#current-direction) |
+| Established | Signs at both modular levels | For every distinct prime pair $r,s\ge5$, the shared square class excludes infinitely many pairs of newforms for a dyadic right base and odd $u$. A second family satisfies all retained signs and the two designated comparisons at removed primes. [Construction](JointFreyComparisons.md#an-infinite-family-detecting-the-difference) |
 | Established | Small prime factors of the outside bases | At fixed right support a fixed positive logarithmic contribution from primes up to $\sqrt s$ in $A$, excluding divisors of $s$, gives an effective height bound. A dyadic right base admits an outright middle-third exclusion when $\lvert\log(B/A)\rvert\le1/20{,}000$. [Statement and controls](BalancedOutsidePrimes.md) |
 | Established | Effective height from the primes of $C$ | For each fixed $R=\operatorname{rad} C$, an explicit bound covers every right-base multiplicity and all three exponents when the smaller summand is at most $H^{1-\delta}$ for fixed rational $0<\delta<1$. A fixed left exponent gives a bound at every size. [Bounds and dependence](PerfectPowerGap.md) |
 | Established | Number of small gaps at arbitrary $C$ | At most $2^{40}r^2$ exponents $u\ge3$ per fixed $r,C$ can leave a gap at most $\sqrt{C^u}$ with $C\nmid A$. This holds for every $r\ge3$ and $C\ge2$. [Uniform count](Results.md#how-many-right-exponents-can-leave-a-small-gap) |
@@ -103,7 +105,7 @@ For every fixed $C$, balanced candidates with growing prime exponents can have m
 
 ## Reproduce
 
-From the repository root, use Elan for the pinned Lean toolchain, Python for the arithmetic certificates and PARI/GP for the conductor certificate.
+From the repository root, use Elan for the pinned Lean toolchain, Python for the arithmetic certificates and PARI/GP for local signs and conductors.
 
 ```sh
 lake exe cache get
@@ -117,6 +119,7 @@ python3 -I -B verify_euler_periods.py
 python3 -I -B verify_eisenstein_bernoulli.py
 python3 -I -B verify_runge_cusp_orbits.py
 gp -fq verify_adapted_frey.gp
+gp -fq verify_joint_frey.gp
 gp -fq verify_pure_middle_ray.gp
 gp -fq verify_joint_pure_kernels.gp
 ```

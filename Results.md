@@ -2,6 +2,16 @@
 
 The proof notes below give the hypotheses, deductions and certificates for each route. The README records which question is being pursued. [Current direction](README.md#current-direction) · [Proof pathway](README.md#pathways-to-resolving-the-conjecture)
 
+## What the two modular comparisons exclude
+
+For a primitive equality $A^r+B^s=C^u=H$ with $A,B,C>1$, distinct primes $r,s\ge5$ and $u\ge3$, level lowering gives a weight-two newform in each characteristic. Both lists of signs at retained odd primes outside the support of $C$ must come from one square class $D=H$ or $D=-H$. A prime $q$ from $A$ contributes the sign $(-D/q)$ in characteristic $s$, and a prime from $B$ contributes $(D/q)$ in characteristic $r$, where the symbols are Legendre symbols. [Exact levels and sign theorem](JointFreyComparisons.md)
+
+For $C$ a power of two and odd $u$, every such $r,s$ admits infinitely many pairs of genuine newforms for which each side separately passes the designated tests but the two sign requirements are incompatible. A second family passes all retained signs and both designated removed-prime tests. A family of equalities would be excluded if **every** pair at its two required levels failed. [Constructions and scope](JointFreyComparisons.md#an-infinite-family-detecting-the-difference)
+
+At a good prime $\ell$, both traces must come from one integer $t$ with $|t|\le 2\sqrt\ell$ and $t\equiv\ell+1\pmod 4$. Once $\ell\ge(rs)^2$, these conditions admit every pair of trace residues in the two prime fields. The published least-prime bound for the full joint field grows faster than this threshold. At sufficiently large good primes, even both Frobenius matrices can occur on a single local power equation with the prescribed $H$. [Local realization](JointFreyComparisons.md#what-a-large-common-good-prime-can-see) · [Discriminant comparison](JointFreyComparisons.md#the-least-prime-bound)
+
+The modular and geometric arguments are written proofs. Five supporting arithmetic lemmas were checked in Lean. PARI/GP checked 418 signs and verified an empty set of common square classes in one example and exactly one class in the other. [Verification details](JointFreyComparisons.md#scope-and-verification) · [PARI/GP checker](verify_joint_frey.gp)
+
 ## What small primes contribute to the left bases
 
 Let $A^r+B^s=C^u=H$ be a primitive positive equality with $r,s,u\ge3$, and let $S$ be a prescribed finite set containing the primes of $C$. For $A^r\ge\sqrt H$ and $s\ge17$, the proof gives an effective $K_S$ such that
