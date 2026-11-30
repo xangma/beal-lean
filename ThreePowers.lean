@@ -1905,6 +1905,41 @@ theorem heisenberg_local_coboundary {G F : Type*} [Group G] [Field F]
   rw [hf]
   ring
 
+/-- Frobenius permutes the conjugate norm factors. Their weighted sum in
+the local Kummer module transforms with inverse weight. -/
+theorem heisenberg_norm_weight {F V : Type*} [Field F] [Fintype Fˣ]
+    [AddCommGroup V] [Module F V] (t : Fˣ) (T : V →ₗ[F] V) (x : Fˣ → V)
+    (hT : ∀ i, T (x i) = x (t * i)) :
+    (t : F) • T (∑ i : Fˣ, (i : F) • x i) = ∑ i : Fˣ, (i : F) • x i := by
+  simp only [map_sum, map_smul, hT, Finset.smul_sum, smul_smul]
+  exact Equiv.sum_comp (Equiv.mulLeft t) (fun i : Fˣ => (i : F) • x i)
+
+/-- In the tame local Kummer module Frobenius fixes a uniformizer and
+acts by t on the residue units. Neither coordinate has inverse weight
+when t has order greater than two. -/
+theorem heisenberg_tame_weight_zero {F : Type*} [Field F] {t v w : F}
+    (ht : t ≠ 1) (ht₂ : t^2 ≠ 1) (hv : t * v = v) (hw : t * (t * w) = w) :
+    v = 0 ∧ w = 0 := by
+  constructor
+  · exact (mul_eq_zero.mp (show (t - 1) * v = 0 by linear_combination hv)).resolve_left
+      (sub_ne_zero.mpr ht)
+  · exact (mul_eq_zero.mp (show (t^2 - 1) * w = 0 by linear_combination hw)).resolve_left
+      (sub_ne_zero.mpr ht₂)
+
+/-- Interchanging the horizontal characters preserves the Heisenberg
+field and changes the central coordinate to their product minus g. -/
+theorem heisenberg_transpose {G R : Type*} [Group G] [CommRing R]
+    (A C g : G → R) (hA : ∀ x y, A (x*y) = A x + A y)
+    (hC : ∀ x y, C (x*y) = C x + C y)
+    (hg : ∀ x y, g (x*y) = g x + g y + C x * A y) (x y : G) :
+    A (x*y) * C (x*y) - g (x*y) =
+      (A x * C x - g x) + (A y * C y - g y) + A x * C y := by
+  rw [hA, hC, hg]
+  ring
+
+#print axioms heisenberg_norm_weight
+#print axioms heisenberg_tame_weight_zero
+#print axioms heisenberg_transpose
 #print axioms heisenberg_weighted_geom
 #print axioms heisenberg_secondary_cocycle
 #print axioms heisenberg_local_coboundary
