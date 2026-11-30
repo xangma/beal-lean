@@ -1734,6 +1734,57 @@ theorem scaled_pure_seed_point {A : Type*} [CommRing A] {r : ℕ} (s : ℕ) (hr 
   · rw [mul_pow, hr.neg_pow]
     ring
 
+/-- A module without fixed vectors has no trivial quotient when the finite
+group's order is invertible in the coefficient field. -/
+theorem ray_trivial_quotient {G k V W : Type*} [Group G] [Fintype G] [Field k]
+    [AddCommGroup V] [Module k V] [DistribMulAction G V] [AddCommGroup W] [Module k W]
+    (hcard : (Fintype.card G : k) ≠ 0)
+    (fixed : ∀ v : V, (∀ g : G, g • v = v) → v = 0)
+    (π : V →ₗ[k] W) (invariant : ∀ (g : G) (v : V), π (g • v) = π v)
+    (v : V) : π v = 0 := by
+  classical
+  have trace_zero : ∑ h : G, h • v = 0 := by
+    apply fixed
+    intro g
+    rw [Finset.smul_sum]
+    simp only [smul_smul]
+    exact Equiv.sum_comp (Equiv.mulLeft g) (fun h : G => h • v)
+  have image_zero : (Fintype.card G : k) • π v = 0 := by
+    simpa [Nat.cast_smul_eq_nsmul, map_sum, invariant] using congrArg π trace_zero
+  exact (smul_eq_zero.mp image_zero).resolve_left hcard
+
+/-- A Frobenius class of order dividing f has a lift with trivial relative
+Frobenius through a kernel of exponent q when the two orders are coprime. -/
+theorem ray_frobenius_lift {G H : Type*} [Group G] [Group H] (π : G →* H) (g : G)
+    {q f : ℕ} (coprime : q.Coprime f) (base : (π g) ^ f = 1)
+    (kernel : (g ^ f) ^ q = 1) : ∃ x : G, π x = π g ∧ x ^ f = 1 := by
+  obtain ⟨a, ha, hb⟩ := Nat.chineseRemainder coprime 0 1
+  refine ⟨g ^ a, ?_, ?_⟩
+  · rw [map_pow]
+    simpa using pow_eq_pow_of_modEq hb base
+  · calc
+      (g ^ a) ^ f = (g ^ f) ^ a := by rw [← pow_mul, ← pow_mul, Nat.mul_comm a f]
+      _ = 1 := by simpa using pow_eq_pow_of_modEq ha kernel
+
+/-- Two conjugate binomial values that are powers force their cyclotomic ratio. -/
+theorem outside_conjugate_ratio {K : Type*} [Field K] {u z v w : K} (s : ℕ)
+    (hu : u ≠ 0) (hz : z ≠ 1) (first : u * (z - 1) = v ^ s)
+    (second : u * (z ^ 2 - 1) = w ^ s) : 1 + z = (w / v) ^ s := by
+  rw [div_pow, ← first, ← second]
+  apply (eq_div_iff (mul_ne_zero hu (sub_ne_zero.mpr hz))).2
+  ring
+
+/-- A ratio of two conjugates of the real cyclotomic unit. -/
+theorem outside_cyclotomic_unit_ratio {K : Type*} [Field K] (z : K)
+    (hz : z ≠ 0) (hs : 1 + z ≠ 0) :
+    (1 + z ^ 3) / (z * (1 + z)) = z + z⁻¹ - 1 := by
+  field_simp
+  ring
+
+#print axioms ray_trivial_quotient
+#print axioms ray_frobenius_lift
+#print axioms outside_conjugate_ratio
+#print axioms outside_cyclotomic_unit_ratio
 #print axioms scaled_pure_seed_point
 #print axioms localized_prime_classes_in_kernel
 #print axioms dickson_factor_sizes
