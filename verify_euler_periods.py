@@ -36,14 +36,41 @@ def gcd_degree(left, right, p):
     return len(left) - 1
 
 
-def period_test(d, e, p, ell, check_nodes=False):
-    """Return the degree of the gcd. Zero excludes ell as a ramification place."""
+def split_root(d, e, p, ell):
     if len({d, e, p, ell}) != 4 or min(d, e) < 7 or p < 5:
         raise ValueError("Use distinct primes d,e >= 7, p >= 5, and ell")
     if not all(prime(q) for q in (d, e, p, ell)) or (ell - 1) % (d * e * p):
         raise ValueError("All four inputs must be prime and ell must be 1 modulo d*e*p")
+    return root_of_order(d * e, (d, e), ell)
+
+
+def dominant_witness(d, e, p, ell):
+    """Return a rectangle corner and its nontrivial p-th power symbol, or None."""
+    root = split_root(d, e, p, ell)
+
+    def traces(step, order):
+        return [(pow(root, step * i, ell) + pow(root, -step * i, ell)) % ell
+                for i in range(order // 2 + 1)]
+
+    xs, ys = traces(e, d), traces(d, e)
+    symbols = [[pow(y - x, (ell - 1) // p, ell) for y in ys] for x in xs]
+    # These fixed row and column avoid the exceptional (0, 0) corner.
+    row, col = 2, (e - 1) // 2
+    for i, entries in enumerate(symbols):
+        for j, symbol in enumerate(entries):
+            if i == 0 and j == 0:
+                continue
+            numerator = symbol * symbols[row][col] % ell
+            denominator = entries[col] * symbols[row][j] % ell
+            if numerator != denominator:
+                return (i, j), numerator * pow(denominator, -1, ell) % ell
+    return None
+
+
+def period_test(d, e, p, ell, check_nodes=False):
+    """Return the degree of the gcd. Zero excludes ell as a ramification place."""
+    root = split_root(d, e, p, ell)
     n = d * e
-    root = root_of_order(n, (d, e), ell)
     omega = root_of_order(p, (p,), ell)
     logs = {pow(omega, j, ell): j for j in range(p)}
 
@@ -75,18 +102,32 @@ def period_test(d, e, p, ell, check_nodes=False):
         for k in range(offset, degree + 1, e):
             series[k] += 1
     phi = [1] + [(series[k] - series[k - 1]) % p for k in range(1, degree + 1)]
+    if check_nodes:
+        symbol = dominant_witness(d, e, p, ell)
+        constant_mode = any(
+            gcd_degree(phi, [(kernel[0] - c) % p, *kernel[1:]], p) == degree
+            for c in range(p)
+        )
+        assert (symbol is None) == constant_mode
     return gcd_degree(phi, [c % p for c in difference], p)
 
 
 if __name__ == "__main__":
     parser = ArgumentParser(description=__doc__)
+    parser.add_argument("--dominant", action="store_true",
+                        help="test whether all primitive period values agree")
     parser.add_argument("primes", nargs="*", type=int, metavar="prime",
                         help="d e p ell; omit to run the certificate checks")
     args = parser.parse_args()
     if args.primes:
         if len(args.primes) != 4:
             parser.error("supply d e p ell")
-        print(period_test(*args.primes))
+        if args.dominant:
+            witness = dominant_witness(*args.primes)
+            print(f"nonconstant: corner {witness[0]}, symbol {witness[1]}"
+                  if witness else "constant on the primitive roots")
+        else:
+            print(period_test(*args.primes))
     else:
         for data, expected in [((7, 11, 13, 2003), 0), ((7, 11, 43, 19867), 60)]:
             degree = period_test(*data, check_nodes=True)

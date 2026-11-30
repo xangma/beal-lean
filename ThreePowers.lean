@@ -1781,6 +1781,48 @@ theorem outside_cyclotomic_unit_ratio {K : Type*} [Field K] (z : K)
   field_simp
   ring
 
+/-- Enlarging the cocharacter lattice and the period lattice gives the two
+index factors in the component group of a toric isogeny quotient. -/
+theorem marked_component_indices {G : Type*} [AddGroup G]
+    (periods cochars periods' cochars' : AddSubgroup G)
+    (h₁ : periods ≤ cochars) (h₂ : cochars ≤ cochars')
+    (h₃ : periods ≤ periods') (h₄ : periods' ≤ cochars') :
+    periods.relIndex periods' * periods'.relIndex cochars' =
+      periods.relIndex cochars * cochars.relIndex cochars' := by
+  rw [AddSubgroup.relIndex_mul_relIndex periods periods' cochars' h₃ h₄,
+    AddSubgroup.relIndex_mul_relIndex periods cochars cochars' h₁ h₂]
+
+/-- A fixed positive share at toric marked lines bounds the isogeny degree. -/
+theorem marked_component_cutoff {s T D C δ : ℝ} {q : ℝ} (n : ℕ)
+    (hs : 0 ≤ s) (hdegree : s ^ n = q) (hD : 0 < D) (hδ : 0 < δ)
+    (hshare : δ * D ≤ T) (hheight : s * T ≤ C * D) :
+    q ≤ (C / δ) ^ n := by
+  have h := toric_height_share hs hD hshare hheight
+  rw [← hdegree]
+  exact pow_le_pow_left₀ hs ((le_div_iff₀ hδ).2 h) n
+
+/-- The two Euler node differences have the same power class as a difference
+of real cyclotomic traces once the root of unity is removed. -/
+theorem marked_euler_trace_difference {F : Type*} [Field F] (x y : F)
+    (hx : x ≠ 0) (hy : y ≠ 0) :
+    (1 - x * y) * (1 - x⁻¹ * y) = y * ((y + y⁻¹) - (x + x⁻¹)) := by
+  field_simp <;> ring
+
+/-- Four ordered real traces give a positive unit strictly smaller than one. -/
+theorem marked_unit_interval {x₁ x₂ y t : ℝ} (hy : y < x₂) (hx : x₂ < x₁)
+    (ht : x₁ < t) :
+    let u := (t - x₁) * (x₂ - y) / ((t - x₂) * (x₁ - y))
+    0 < u ∧ u < 1 := by
+  dsimp
+  have den := mul_pos (sub_pos.mpr (hx.trans ht)) (sub_pos.mpr (hy.trans hx))
+  refine ⟨div_pos (mul_pos (sub_pos.mpr ht) (sub_pos.mpr hy)) den,
+    (div_lt_one den).2 ?_⟩
+  nlinarith only [mul_pos (sub_pos.mpr hx) (sub_pos.mpr (hy.trans (hx.trans ht)))]
+
+#print axioms marked_euler_trace_difference
+#print axioms marked_unit_interval
+#print axioms marked_component_indices
+#print axioms marked_component_cutoff
 #print axioms ray_trivial_quotient
 #print axioms ray_frobenius_lift
 #print axioms outside_conjugate_ratio
