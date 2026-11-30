@@ -1,6 +1,7 @@
 module
 
 public import Mathlib.Analysis.Complex.ExponentialBounds
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 public import Mathlib.Algebra.DualNumber
 public import Mathlib.Algebra.Field.ZMod
 public import Mathlib.Algebra.Polynomial.Roots
@@ -2003,6 +2004,117 @@ theorem pade_square_gap_transfer {x g K : ℝ} (hx : 0 < x) (n : ℕ)
   by_contra! h
   exact (not_lt_of_ge (mul_le_mul_of_nonneg_left h (pow_nonneg hx.le n))) hfinish
 
+/-- Convert the small gap below an r-th power (r = n+1) to the
+archimedean inequality in the quantitative Ridout theorem. -/
+theorem ridout_gap_approximation {q ξ a η : ℝ} (hq : 0 < q) (hξ : 1 ≤ ξ)
+    (hη : 0 ≤ η) (ha : 0 ≤ a) (hx : a ≤ q*ξ) (n : ℕ)
+    (hgap : (q*ξ)^(n+1) - a^(n+1) ≤ (q*ξ)^n / (q*ξ)^η) :
+    q*ξ - a ≤ 1 / (q*ξ)^η ∧ ξ - a/q ≤ 1 / (q^η*q) := by
+  have hxp : 0 < q*ξ := mul_pos hq (lt_of_lt_of_le zero_lt_one hξ)
+  have hform := (pade_root_to_power_gap ha hx n).trans hgap
+  have hbase : q*ξ - a ≤ 1 / (q*ξ)^η := by
+    by_contra! h
+    have hlt := mul_lt_mul_of_pos_left h (pow_pos hxp n)
+    apply not_lt_of_ge hform
+    simpa only [div_eq_mul_inv, one_mul] using hlt
+  refine ⟨hbase, ?_⟩
+  have hqle : q ≤ q*ξ := by nlinarith [mul_nonneg hq.le (sub_nonneg.mpr hξ)]
+  have hrec := one_div_le_one_div_of_le (Real.rpow_pos_of_pos hq η)
+    (Real.rpow_le_rpow hq.le hqle hη)
+  rw [← div_div]
+  apply (le_div_iff₀ hq).mpr
+  simpa [sub_mul, div_mul_cancel₀ _ hq.ne', mul_comm ξ q] using hbase.trans hrec
+
+/-- Each prime's exact weight for a denominator c^k is fixed as k varies. -/
+theorem ridout_local_weight {c p : ℝ} (hc : 1 < c) (hp : 0 < p) (k v : ℕ) :
+    (c^k)^(-((v : ℝ)*Real.log p / Real.log c)) = (p^(k*v))⁻¹ := by
+  calc
+    _ = Real.exp (-(((k*v : ℕ) : ℝ)*Real.log p)) := by
+      rw [Real.rpow_def_of_pos (pow_pos (lt_trans zero_lt_one hc) k), Real.log_pow]
+      congr 1
+      push_cast
+      field_simp [ne_of_gt (Real.log_pos hc)]
+    _ = _ := by rw [← Real.log_pow, Real.exp_neg, Real.exp_log (pow_pos hp _)]
+
+/-- From the second denominator onward the coefficient-height cutoff holds. -/
+theorem ridout_coefficient_cutoff {c ξ : ℝ} (hc : 2 ≤ c) (hξ : ξ < c)
+    {k : ℕ} (hk : 2 ≤ k) : 2*ξ < c^k := by
+  calc
+    2*ξ < 2*c := by linarith
+    _ ≤ c^2 := by nlinarith [mul_nonneg (sub_nonneg.mpr hc) (show 0 ≤ c by linarith)]
+    _ ≤ c^k := pow_le_pow_right₀ (by linarith) hk
+
+/-- One rational line cannot contain points at distinct powers of C
+when the numerator at the larger denominator is not divisible by C. -/
+theorem ridout_distinct_denominators {C a b k l : ℕ} (hC : 0 < C)
+    (hb : ¬ C ∣ b) (hkl : k < l) : a * C^l ≠ b * C^k := by
+  intro h
+  obtain ⟨t, ht⟩ := Nat.exists_eq_add_of_le (show k+1 ≤ l by omega)
+  have hcoef : a*(C*C^t) = b := by
+    apply mul_right_cancel₀ (pow_ne_zero k hC.ne')
+    calc
+      a*(C*C^t)*C^k = a*C^l := by rw [ht, pow_add, pow_succ]; ring
+      _ = b*C^k := h
+  exact hb ⟨a*C^t, by rw [← hcoef]; ring⟩
+
+/-- Count the exponents k in one residue class, given up to N lines
+covering the denominators with k ≥ K. A label selects one covering line. -/
+theorem ridout_count_from_line_cover {C K N : ℕ} (hC : 0 < C)
+    (E : Finset ℕ) (A label : ℕ → ℕ) (ha : ∀ k ∈ E, ¬ C ∣ A k)
+    (hlabel : ∀ k ∈ E, K ≤ k → label k < N)
+    (hline : ∀ k ∈ E, ∀ l ∈ E, K ≤ k → K ≤ l → label k = label l →
+      A k * C^l = A l * C^k) : E.card ≤ K+N := by
+  let slot (k : ℕ) := if k < K then k else K + label k
+  have hinj : Set.InjOn slot (E : Set ℕ) := by
+    intro k hk l hl he
+    by_cases hk' : k < K <;> by_cases hl' : l < K
+    · simpa [slot, hk', hl'] using he
+    · simp only [slot, ite_eq_left hk', ite_eq_right hl'] at he
+      omega
+    · simp only [slot, ite_eq_right hk', ite_eq_left hl'] at he
+      omega
+    · have he' : label k = label l := by simpa [slot, hk', hl'] using he
+      have hs := hline k hk l hl (by omega) (by omega) he'
+      rcases lt_trichotomy k l with h | h | h
+      · exact (ridout_distinct_denominators hC (ha l hl) h hs).elim
+      · exact h
+      · exact (ridout_distinct_denominators hC (ha k hk) h hs.symm).elim
+  have hsub : E.image slot ⊆ Finset.range (K+N) := by
+    intro i hi
+    obtain ⟨k, hk, rfl⟩ := Finset.mem_image.mp hi
+    apply Finset.mem_range.mpr
+    by_cases h : k < K
+    · simp only [slot, ite_eq_left h]
+      omega
+    · simpa [slot, h] using hlabel k hk (by omega)
+  calc
+    E.card = (E.image slot).card := (Finset.card_image_of_injOn hinj).symm
+    _ ≤ (Finset.range (K+N)).card := Finset.card_le_card hsub
+    _ = K+N := Finset.card_range _
+
+/-- Integral spacing at two nested denominators converts a root error
+of at most 1/T into a strict lower bound on the denominator multiplier. -/
+theorem ridout_nested_spacing {a b m : ℕ} {x T : ℝ} (hm : 0 < m) (hT : 0 < T)
+    (hne : b ≠ m*a) (ha : (a : ℝ) < x) (hb : 0 < (m : ℝ)*x - b)
+    (hb1 : (m : ℝ)*x - b < 1) (herr : x - a ≤ 1/T) : T < m := by
+  have hmpos : 0 < (m : ℝ) := by exact_mod_cast hm
+  have hinc : m*a < b := by
+    by_contra! h
+    have hi : (b : ℝ) + 1 ≤ (m : ℝ)*a := by
+      exact_mod_cast (show b+1 ≤ m*a from lt_of_le_of_ne h hne)
+    linarith [mul_lt_mul_of_pos_left ha hmpos]
+  have hi : (m : ℝ)*a + 1 ≤ b := by exact_mod_cast hinc
+  have hdiff : 1 < (m : ℝ)*(x-a) := by nlinarith
+  have hdiv : 1 < (m : ℝ)/T := by
+    simpa [div_eq_mul_inv] using hdiff.trans_le (mul_le_mul_of_nonneg_left herr hmpos.le)
+  simpa using (lt_div_iff₀ hT).mp hdiv
+
+#print axioms ridout_gap_approximation
+#print axioms ridout_local_weight
+#print axioms ridout_coefficient_cutoff
+#print axioms ridout_distinct_denominators
+#print axioms ridout_count_from_line_cover
+#print axioms ridout_nested_spacing
 #print axioms pade_adjacent_separation
 #print axioms pade_gap_determinant
 #print axioms pade_root_to_power_gap

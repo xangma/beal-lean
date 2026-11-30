@@ -93,6 +93,59 @@ can divide such a $B$ when $AC\le Y$, $B^{2s}<H$ and $\gcd(r,u)=1$. Take the pro
 
 The one-pair conclusion needs a small summand. For the fixed squarefree bases $A=2,C=3$, both $(r,u)=(7,5)$ and $(17,11)$ satisfy $A^r<C^u<2A^r$. For the earlier near-equality with $A=384736270591$, $C=1538$, the pairs $(107,389)$ and $(617,2243)$ do so as well. These integer comparisons make no assertion that the remaining difference is a perfect power. [Earlier near-equality](ThreePowers.md)
 
+## A uniform count for every right base
+
+Fix any integers $r\ge3$ and $C\ge2$. There are at most $2^{40}r^2$ integers $u\ge3$ for which some positive integer $A$ coprime to $C$ satisfies
+
+$$
+0<C^u-A^r\le\sqrt{C^u}. \tag{1}
+$$
+
+The bound even allows all $A$ with $C\nmid A$. Thus it applies to $C^u=A^r+B^s$ throughout the indicated range with $B,s$ free. It also allows composite $u$ and arbitrary prime divisors and multiplicities in $C$.
+
+Here is a sharper count. Write $\eta=(r-2)/2$, use natural logarithms, and put
+
+$$
+K(\eta)=\max\{2,1+\lfloor4/\eta\rfloor\},\qquad
+T(\eta,r)=2^{32}(1+\eta^{-1})^3\log(6r)\,
+              \log\big((1+\eta^{-1})\log(6r)\big).
+$$
+
+With $\varphi$ denoting Euler's totient, one can take
+
+$$
+N(r)=\varphi(r)\big(K(\eta)+\lceil T(\eta,r)\rceil\big).
+\tag{2}
+$$
+
+More generally, for *any* fixed $\eta>0$ and $H=C^u$, at most $(r-1)(K(\eta)+\lceil T(\eta,r)\rceil)$ exponents admit
+
+$$
+0<H-A^r\le H^{1-(1+\eta)/r},\qquad C\nmid A. \tag{3}
+$$
+
+For example $\eta=1$ gives the larger threshold $H^{1-2/r}$ for every $r\ge5$. For two exponents $u_1<u_2$ in the same residue class modulo $r$ satisfying (3), one also has $u_2>(1+\eta)u_1$.
+
+**Proof.** Write $u=kr+j$, $0\le j<r$, and set $q=C^k$, $\xi=C^{j/r}$ (positive real root), $X=\xi q$. Factorization gives $X^{r-1}(X-A)\le X^r-A^r$. Under (3),
+
+$$
+0<X-A\le X^{-\eta}<1,\qquad
+0<\xi-A/q\le \xi^{-\eta}q^{-1-\eta}\le q^{-1-\eta}.
+\tag{4}
+$$
+
+In particular $A=\lfloor X\rfloor$. If $\xi$ is rational it is an integer since $\xi^r=C^j$. Then $X$ is an integer and (4) is impossible. This includes $j=0$. Otherwise the degree $d$ of $\xi$ is at most $r$. It is an algebraic integer and every complex conjugate is an $r$-th root of $C^j$ of modulus $\xi$. Consequently its absolute multiplicative Weil height is exactly $\xi<C$. The finite factors in that height are one and the normalized archimedean weights sum to one.
+
+For each prime $\ell\mid C$, put $w_\ell=v_\ell(C)\log\ell/\log C$. The weights sum to one. With $|\ell|_\ell=\ell^{-1}$ the prescribed denominator satisfies $|q|_\ell=q^{-w_\ell}$ for every $k$. Apply Bugeaud and Evertse's quantitative Ridout theorem to $(A,q)$ with $S_1=\varnothing$, $S_2=\{\ell:\ell\mid C\}$, $f_\infty=1+\eta$ and $f_\ell=w_\ell$. The sum is $2+\eta$. Formula (4) gives the real inequality and each finite inequality holds with equality. The source uses the three forms $X_1-\xi X_2,X_1,X_2$ across all places. It bounds the number of rational lines independently of $|S_2|$. The chosen real embedding supplies the approximation. The other embeddings enter the degree and height estimates above. Evertse–Ferretti’s product Corollary 3.2 includes a factor depending on the number of places. The separate inequalities here already prescribe the weights. [Bugeaud–Evertse, Corollary 5.2, (5.10)–(5.13)](https://irma.math.unistra.fr/~bugeaud/travaux/CugiEv1.pdf#page=9) · [Evertse–Ferretti, Theorem 3.1 and Corollary 3.2](https://annals.math.princeton.edu/wp-content/uploads/annals-v177-n2-p04-p.pdf#page=12)
+
+The corollary requires $q>\max(2H(\xi),2^{4/\eta})$. If $k\ge K(\eta)$ then $q\ge C^2\ge2C>2\xi$ and $q\ge2^k>2^{4/\eta}$. The small values $0\le k<K(\eta)$ contribute at most $K(\eta)$ exponents for this $j$, including the unit denominator. The others lie on at most $T(\eta,d)\le T(\eta,r)$ rational lines. For coprime $A,C$, the fraction $A/q$ is already reduced. More generally if $k'<k''$ give points on the same line, their numerators satisfy $A''=C^{k''-k'}A'$, contrary to $C\nmid A''$. Thus each line contributes at most one exponent for this residue. Taking the union proves (3).
+
+In (1), any common divisor $b\ge2$ of $r,u$ makes $H=V^b$ and $A^r=W^b$ for integers $V>W\ge1$. The factorization gives $V^b-W^b>V^{b-1}\ge\sqrt H$. Thus only the $\varphi(r)$ residues coprime to $r$ contribute, proving (2). The same exclusion holds whenever $H$ is an integer $b$-th power for any $b\ge2$ dividing $r$. In (2), $K(\eta)\le9$ and $1+\eta^{-1}\le3$. For $x=6r\ge18$, $\log x\le\sqrt x$ and $3\sqrt x\le x$. Hence the product of logarithms is at most $(\log x)^2\le6r$. Since $162\cdot2^{32}r+10<2^{40}r$, (2) implies the stated simple bound.
+
+For the spacing claim take $m=C^{k_2-k_1}$. By (4), $A_2=\lfloor mX_1\rfloor\ge mA_1$. Equality would give $C\mid A_2$, so $mX_1>A_2\ge mA_1+1$. It follows that $1<m(X_1-A_1)\le m X_1^{-\eta}$. Taking logarithms base $C$ gives $u_2-u_1>\eta u_1$.
+
+For a specified $u$ the integer root of $C^u$ decides (1) directly. Formula (2) bounds how many exponents can qualify while leaving their identities and largest value undetermined. The earlier depth argument supplies an effective list for a fixed *pair* of outside exponents, with size depending on the prime support and with signed terms allowed. At $C=h^r+1$, $h\ge2$ and reduced $r\ge11$, the earlier real-gap theorem gives the exact count zero in (1). Comparable summands for general $C$ remain open. The quantitative Ridout theorem is a published input. Lean checks the gap conversion, finite weight and coefficient cutoff. It also proves the count per residue given the covering lines, and the spacing inequality. [Depth count](ExponentDepths.md) · [Empty set for near-power bases](BinomialPowerGap.md) · [Lean lemmas](ThreePowers.lean)
+
 ## Using the primes of the other summands
 
 Choose any term $V^m$. Write its two companions as $E z^2,F x^2$ with positive squarefree $E,F$. Then $V^m=\epsilon E z^2+\delta F x^2$ for signs $\epsilon,\delta$, and $\gcd(x,z)=\gcd(V,z)=1$. Use $S$ consisting of infinity and the primes dividing $z$. The polynomial $f(T)=\epsilon E+\delta F T^2$ has two simple roots and
