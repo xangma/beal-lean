@@ -6,9 +6,9 @@
 
 ## Current direction
 
-**A family with $B$ unrestricted is excluded at every height.** For every $r\ge3$ and prime $s\ge7$, a primitive positive equality $A^r+B^s=2^n$ with $A,B>1$ requires a prime other than 23 to occur in $A$ with multiplicity indivisible by $s$. Thus every base of the form $A=23^i a^s$ is excluded. Testing the complete spaces of modular forms also rules out three pairs of odd prime supports for arbitrary right bases. [Theorems and exact hypotheses](WholeFreySpaces.md)
+**The exceptional prime in the first base can vary.** Fix a prime $p\ge5$ and a nonzero residue $h\bmod p$. There are infinitely many primes $q>p$ for which a primitive equality $(q^i a^p)^r+B^p=2^n$, with $r\ge3$ and $ir\equiv h\pmod p$, would force $p\mid a$, $p^2\mid n$ and $2^{p-1}\equiv1\pmod{p^2}$. For each $p$ failing this last condition, every height is excluded and $B$ is unrestricted. For example, there is no primitive equality $(1061a^5)^7+B^5=2^n$. [Theorem and prime test](SingleFreyPrime.md#a-finite-test-on-q) · [Examples and scope](SingleFreyPrime.md#checks-and-remaining-scope)
 
-**Can 23 be replaced by a varying prime $q$?** The active test starts with $A=q^i a^s$. When $q$ is the only odd prime retained after level lowering and the residual exponent exceeds Kraus’s bound for that level, there is a rational elliptic curve of the lowered conductor with full rational 2-torsion. Its normalized root differences give coprime integers $x+y=z$ supported on $2$ and $q$. The question is which $q$ this excludes and how large the exponent has to be as $q$ grows. Retained signs alone allow every pattern at squarefree levels $N\ge2^{64}$, and some pairs at arbitrarily large levels also pass the common trace tests at 3 and 5. [Lowered curve and exponent threshold](ThreePowers.md#a-modular-restriction-on-prime-multiplicities) · [Large-level sign bound](WholeFreySpaces.md#where-disjoint-sign-spaces-end)
+**Can several primes of the actual base force a contradiction together?** For each fixed $q$ the single-prime test misses at least one nonzero residue $ir\bmod p$. The active case is $A=q_1^i q_2^j a^p$ with two distinct odd primes other than $p$ and $p\nmid ijr$. When the equality forces $p\mid n$, put $z=2^{n/p}$. Each of the two primes divides exactly one of $z-B$ and $(z^p-B^p)/(z-B)$. The question is whether their actual residues and multiplicities can rule out every assignment to those factors. [Factorization and reciprocity](SingleFreyPrime.md#a-restriction-using-the-actual-exponent-with-no-conductor-threshold) · [Limit of the one-prime test](SingleFreyPrime.md#checks-and-remaining-scope)
 
 **A fixed contribution from small primes gives a finite search.** In a primitive equality $A^r+B^s=C^u=H$, fix the set of allowed prime divisors of $C$. Suppose $s\ge17$ is prime and the primes up to $\sqrt{s}$ account for at least a fixed positive fraction of $\log A$, counting multiplicities. Then $s$ and $H$ have computable upper bounds, with $r,u$ free and no restriction on the primes of $B$. The result applies at every relative size and with the summands exchanged. In the middle third, where both summands lie between $H/3$ and $2H/3$, there is also an outright exclusion when $C$ is a power of two and $\lvert\log(B/A)\rvert\le1/20{,}000$. [Exact hypotheses and proof](Results.md#what-small-primes-contribute-to-the-left-bases)
 
@@ -29,10 +29,11 @@ config:
 ---
 flowchart LR
     accTitle: Research priorities for Beal’s conjecture
-    accDescr: Checking entire spaces of modular forms excludes a family with a dyadic right side and unrestricted second base. The active question is whether the exceptional prime 23 in the first base can vary. Sign tests alone are exhausted at large squarefree levels. Earlier results give height bounds, gap bounds and class-field exclusions. Orders at the right primes, simultaneous reciprocity, cusp determinants and ranks are parked. The uniform radical bound is a fallback.
+    accDescr: In the power-of-two equation, a cyclotomic factorization excludes infinitely many exceptional primes for each non-Wieferich exponent and each nonzero multiplicity residue. The active question concerns several actual prime divisors in the first base. Whole modular spaces exclude a family at the fixed prime 23. Sign tests alone are exhausted at large squarefree levels. Earlier results give height bounds, gap bounds and class-field exclusions. Orders at the right primes, simultaneous reciprocity, cusp determinants and ranks are parked. The uniform radical bound is a fallback.
     B["Full Beal after reduction<br/>Each exponent is 4 or an odd prime"]
-    B ==> M["ESTABLISHED · A family with B unrestricted<br/>No dyadic equality with A = 23ⁱ aˢ<br/>for r ≥ 3 and prime s ≥ 7"]
-    M ==> A["ACTIVE · Allow the exceptional prime to vary<br/>Which q can occur in A = qⁱ aˢ<br/>as q and s grow?"]
+    B ==> V["ESTABLISHED · One varying prime in A<br/>Infinitely many q force the base-2<br/>Wieferich condition in the dyadic equation"]
+    V ==> A["ACTIVE · Several prime divisors of A<br/>Can their multiplicities rule out every<br/>assignment to the factors of zᵖ − Bᵖ?"]
+    B --> M["ESTABLISHED · A family with B unrestricted<br/>No dyadic equality with A = 23ⁱ aˢ<br/>for r ≥ 3 and prime s ≥ 7"]
     M -.-> W["RETIRED · Signs alone at large squarefree levels<br/>Every sign pattern occurs for N ≥ 2⁶⁴"]
     B --> G["ESTABLISHED · Fixed primes of C<br/>A fixed small-prime share bounds H<br/>Dyadic C excludes close left bases<br/>in the middle third"]
     B --> E["ESTABLISHED · Height from primes of C<br/>One left exponent fixed at any size<br/>or all exponents with a power-saving gap"]
@@ -51,7 +52,7 @@ flowchart LR
     classDef fallback fill:#f0eafb,stroke:#77599c,color:#39284e
     classDef retired fill:#eef0f2,stroke:#737a80,color:#333a40,stroke-dasharray:2 3
     class A active
-    class E,G,P,H,C,M established
+    class E,G,P,H,C,M,V established
     class O,J,D,K parked
     class F fallback
     class R,W retired
@@ -76,8 +77,9 @@ For every fixed $C$, balanced candidates with growing prime exponents can have m
 
 | Status | Route | Result or missing ingredient |
 | --- | --- | --- |
-| **Active** | A varying exceptional prime | When only one odd prime $q$ survives level lowering, which $q$ can occur in the coprime sum of root differences, and what exponent bound does that give as $q$ varies? [Current test](#current-direction) |
-| Established | Entire spaces of modular forms | All bases $A=23^i a^s$ are excluded in the dyadic family above. With arbitrary right base, two distinct singleton odd supports from $\{23,31,127\}$ are impossible when $16\mid A^r B^s C^u$ and $r,s\ge5$ are distinct primes. [Proof and complete-space certificates](WholeFreySpaces.md#moving-right-support-and-the-eisenstein-alternatives) |
+| **Active** | Several prime divisors in the first base | Starting with two primes of multiplicity indivisible by $p$, can the equality force an impossible distribution between the two factors of $z^p-B^p$? [Current test](#current-direction) |
+| Established | One varying exceptional prime | For a non-Wieferich $p$ and fixed nonzero $ir\bmod p$, infinitely many $q$ exclude every height even after prescribing the allowed odd primes in $R$ for right side $2^nR^p$. The selected $q$ can depend on that set. [Exact quantifiers and conductor classification](Results.md#one-exceptional-prime-in-the-first-base) |
+| Established | Entire spaces of modular forms | For $r\ge3$ and prime $s\ge7$, every base $A=23^i a^s$ is excluded in a primitive $A^r+B^s=2^n$ with $A,B>1$. With arbitrary right base, two distinct singleton odd supports from $\{23,31,127\}$ are impossible when $16\mid A^r B^s C^u$ and $r,s\ge5$ are distinct primes. [Proof and complete-space certificates](WholeFreySpaces.md#moving-right-support-and-the-eisenstein-alternatives) |
 | Established | Signs at both modular levels | For every distinct prime pair $r,s\ge5$, the shared square class excludes infinitely many pairs of newforms for a dyadic right base and odd $u$. A second family satisfies all retained signs and the two designated comparisons at removed primes. [Construction](JointFreyComparisons.md#an-infinite-family-detecting-the-difference) |
 | Established | Small prime factors of the outside bases | At fixed right support a fixed positive logarithmic contribution from primes up to $\sqrt s$ in $A$, excluding divisors of $s$, gives an effective height bound. A dyadic right base admits an outright middle-third exclusion when $\lvert\log(B/A)\rvert\le1/20{,}000$. [Statement and controls](BalancedOutsidePrimes.md) |
 | Established | Effective height from the primes of $C$ | For each fixed $R=\operatorname{rad} C$, an explicit bound covers every right-base multiplicity and all three exponents when the smaller summand is at most $H^{1-\delta}$ for fixed rational $0<\delta<1$. A fixed left exponent gives a bound at every size. [Bounds and dependence](PerfectPowerGap.md) |
@@ -126,6 +128,7 @@ python3 -I -B verify_runge_cusp_orbits.py
 gp -fq verify_adapted_frey.gp
 gp -fq verify_joint_frey.gp
 gp -fq verify_whole_frey_spaces.gp
+gp -fq verify_single_frey_prime.gp
 gp -fq verify_pure_middle_ray.gp
 gp -fq verify_joint_pure_kernels.gp
 ```

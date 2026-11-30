@@ -2364,6 +2364,76 @@ theorem frey_space_log_cutoff {z : ℝ} (hz : 65536 ≤ z) :
   rw [Real.log_div hz0.ne' (by norm_num), h16] at h
   linarith [Real.log_two_lt_d9]
 
+/-- The cyclotomic cofactor reduces to the derivative when its two arguments coincide. -/
+theorem single_prime_cofactor_residue {R : Type*} [CommSemiring R] (p : ℕ)
+    {z b : R} (hb : b = z) :
+    (∑ i ∈ Finset.range p, z^(p-1-i)*b^i) = (p:R)*z^(p-1) := by
+  subst b
+  calc
+    _ = ∑ _i ∈ Finset.range p, z^(p-1) := by
+      apply Finset.sum_congr rfl
+      intro i hi
+      rw [← pow_add]
+      have := Finset.mem_range.mp hi
+      rw [show p-1-i+i = p-1 by omega]
+    _ = _ := by simp
+
+/-- The single factor of p in the cyclotomic cofactor fixes the depth in the linear factor. -/
+theorem single_prime_factor_depth {p q d v a r h : ℕ} (hpq : ¬p ∣ q)
+    (hd : d ≠ 0) (hv : v ≠ 0) (ha : a ≠ 0) (hq : q ≠ 0)
+    (he : d*v = q^h*a^(r*p)) (hone : v.factorization p = 1) :
+    d.factorization p + 1 = r*p*a.factorization p := by
+  have eq := congrArg (fun n : ℕ => n.factorization p) he
+  simpa only [Nat.factorization_mul hd hv, Nat.factorization_mul (pow_ne_zero _ hq)
+    (pow_ne_zero _ ha), Nat.factorization_pow, Finsupp.add_apply, Finsupp.smul_apply,
+    smul_eq_mul, Nat.factorization_eq_zero_of_not_dvd hpq, hone, mul_zero, zero_add] using eq
+
+/-- A list shorter than a finite field that contains zero omits a nonzero value. -/
+theorem single_prime_missing_character {I K : Type*} [Fintype I] [Fintype K] [Zero K]
+    (f : I → K) (hc : Fintype.card I < Fintype.card K) (hit : ∃ j, f j = 0) :
+    ∃ b : K, b ≠ 0 ∧ ∀ j, f j ≠ b := by
+  classical
+  by_contra! h
+  have hs : Function.Surjective f := by
+    intro b
+    by_cases hb : b = 0
+    · simpa only [hb] using hit
+    · exact h b hb
+  exact (Nat.not_le_of_lt hc) (Fintype.card_le_of_surjective f hs)
+
+/-- The conjugate estimate giving a strict norm bound for a putative real pth root. -/
+theorem single_prime_real_unit_bound {x : ℝ} {p : ℕ} (hx : 0 < x)
+    (hp : 3 ≤ p) (hpow : x^p ≤ 2) : |x^2-1| < 1 := by
+  have hu : x^2 < 2 := by
+    by_contra! h
+    have h1 : 1 < x := by
+      by_contra! h1
+      nlinarith [mul_nonneg (sub_nonneg.mpr h1) hx.le]
+    have h3 := pow_le_pow_right₀ h1.le hp
+    nlinarith [mul_pos (sub_pos.mpr h1) (sq_pos_of_pos hx)]
+  rw [abs_lt]
+  constructor <;> linarith [sq_pos_of_pos hx]
+
+/-- The two powers of 2 separated by 2 account for the exceptional odd square 9. -/
+theorem single_prime_adjacent_twos {u v : ℕ} (hu : 0 < u)
+    (he : 2^u + 2 = 2^v) : 2^u = 2 ∧ 2^v = 4 := by
+  have huv : u ≤ v := by
+    by_contra! h
+    have := Nat.pow_le_pow_right (by decide : 0 < 2) h.le
+    omega
+  have hd : 2^u ∣ 2^u + 2 := he ▸ pow_dvd_pow 2 huv
+  have ht : 2^u ∣ 2 := by
+    simpa using Nat.dvd_sub hd (dvd_refl (2^u))
+  have hle := Nat.le_of_dvd (by decide : 0 < 2) ht
+  have hge := Nat.pow_le_pow_right (by decide : 0 < 2) hu
+  simp only [pow_one] at hge
+  omega
+
+#print axioms single_prime_cofactor_residue
+#print axioms single_prime_factor_depth
+#print axioms single_prime_missing_character
+#print axioms single_prime_real_unit_bound
+#print axioms single_prime_adjacent_twos
 #print axioms frey_space_forbidden_residue
 #print axioms frey_space_dyadic_symbols
 #print axioms frey_space_five_collision
