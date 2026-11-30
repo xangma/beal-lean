@@ -3,6 +3,7 @@ module
 public import Mathlib.Analysis.Complex.ExponentialBounds
 public import Mathlib.Algebra.DualNumber
 public import Mathlib.Algebra.Field.ZMod
+public import Mathlib.Algebra.Polynomial.Roots
 public import Mathlib.Algebra.Polynomial.Taylor
 public import Mathlib.Algebra.QuadraticAlgebra.Defs
 public import Mathlib.Data.Nat.Factorization.Basic
@@ -1530,6 +1531,65 @@ theorem toric_integer_norm_gap {I : Type*} [Fintype I] [Nonempty I]
   have h₂ : |z| < (1 : ℤ) := by exact_mod_cast hlt
   omega
 
+/-- A positive share of the exact denominator, together with the real
+place, bounds the whole logarithmic height on the marked curve. -/
+theorem concentrated_place_height {T A S δ η C : ℝ} (hA : 0 ≤ A)
+    (hδ : δ ≤ 1) (hgap : η < δ) (hshare : δ * T ≤ S)
+    (hlocal : S + A ≤ η * (T + A) + C) :
+    T + A ≤ C / (δ - η) := by
+  apply (le_div_iff₀ (sub_pos.mpr hgap)).2
+  nlinarith only [hshare, hlocal, mul_le_mul_of_nonneg_right hδ hA]
+
+/-- Simultaneous first principal-unit coefficients in a product of
+powers. This works in any quotient in which the uniformizer squares to zero. -/
+theorem kummer_first_unit_product {R I : Type*} [CommRing R] {t : R}
+    (ht : t ^ 2 = 0) (s : Finset I) (a : I → R) (m : I → ℕ) :
+    (∏ i ∈ s, (1 + t * a i) ^ m i) = 1 + t * ∑ i ∈ s, (m i : R) * a i := by
+  classical
+  have digit (x : R) (k : ℕ) : (1 + t * x) ^ k = 1 + t * ((k : R) * x) := by
+    induction k with
+    | zero => simp
+    | succ k ih =>
+      rw [pow_succ, ih, Nat.cast_succ]
+      linear_combination ((k : R) * x ^ 2) * ht
+  induction s using Finset.induction_on with
+  | empty => simp
+  | insert i s hi ih =>
+    rw [Finset.prod_insert hi, Finset.sum_insert hi, digit, ih]
+    linear_combination ((m i : R) * a i * ∑ j ∈ s, (m j : R) * a j) * ht
+
+/-- Coprime exponents transport a local power through either outside
+coordinate, including after passage to the radical field. -/
+theorem kummer_bezout_root {G : Type*} [CommGroup G] (x y : G)
+    {d e i j : ℤ} (h : d * i + e * j = 1) (hpow : x ^ d = y ^ e) :
+    (y ^ i * x ^ j) ^ e = x := by
+  calc
+    (y ^ i * x ^ j) ^ e = (y ^ e) ^ i * x ^ (e * j) := by
+      rw [mul_zpow, ← zpow_mul, ← zpow_mul, ← zpow_mul, mul_comm i e, mul_comm j e]
+    _ = x ^ (d * i + e * j) := by rw [← hpow, ← zpow_mul, zpow_add]
+    _ = x := by simp [h]
+
+/-- On all the nontrivial p-th roots a relation polynomial vanishes.
+Its value at zero fixes the scalar multiplying the cyclotomic polynomial. -/
+theorem kummer_relation_interpolation {F : Type*} [Field F] (roots : Finset F)
+    (P Q : Polynomial F) (hzero : (0 : F) ∉ roots) (hmon : Q.eval 0 = 1)
+    (hP : P.natDegree ≤ roots.card) (hQ : Q.natDegree ≤ roots.card)
+    (heval : ∀ r ∈ roots, P.eval r = 0 ∧ Q.eval r = 0) :
+    P = Polynomial.C (P.eval 0) * Q := by
+  classical
+  apply Polynomial.eq_of_natDegree_lt_card_of_eval_eq' _ _ (insert 0 roots)
+  · intro r hr
+    rcases Finset.mem_insert.mp hr with rfl | hr
+    · simp [hmon]
+    · obtain ⟨hp, hq⟩ := heval r hr
+      simp [hp, hq]
+  · rw [Finset.card_insert_of_notMem hzero]
+    exact Nat.lt_succ_of_le (max_le hP ((Polynomial.natDegree_C_mul_le _ _).trans hQ))
+
+#print axioms concentrated_place_height
+#print axioms kummer_first_unit_product
+#print axioms kummer_bezout_root
+#print axioms kummer_relation_interpolation
 #print axioms toric_powered_period_kernel
 #print axioms toric_height_absorption
 #print axioms toric_height_share
