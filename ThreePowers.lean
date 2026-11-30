@@ -1294,6 +1294,88 @@ theorem runge_thue_valuation (F : Polynomial ℤ) {q center step unitValue : ℤ
   have heq := mul_left_cancel₀ hq hw
   exact hu ⟨w - z, by linear_combination heq⟩
 
+/-- Joint sign changes preserve the oriented primitive edge vector; changing
+one sign reverses it. The two indices record the signs at the outside primes. -/
+theorem plus_cusp_edge_character {A : Type*} [AddCommGroup A]
+    (v : Bool → Bool → A) (i j : Bool) :
+    v i j + v (!i) (!j) - v i (!j) - v (!i) j =
+      (if i = j then id else Neg.neg)
+        (v false false + v true true - v false true - v true false) := by
+  cases i <;> cases j <;> simp <;> abel
+
+/-- The bounded ray character must select the torus sign at a fixed
+multiplicative prime once its norm cannot have the indicated order. -/
+theorem eisenstein_unit_root {F : Type*} [Field F] {a ε q : F} {h : ℕ}
+    (hε : ε ^ 2 = 1) (ha : a ^ h = 1) (hlocal : a = ε ∨ a = ε * q)
+    (hq : q ^ (2 * h) ≠ 1) : a = ε := by
+  rcases hlocal with h₁ | rfl
+  · exact h₁
+  · exfalso
+    apply hq
+    have hpow : (ε * q) ^ (2 * h) = 1 := by rw [Nat.mul_comm, pow_mul, ha, one_pow]
+    rwa [mul_pow, pow_mul ε 2 h, hε, one_pow, one_mul] at hpow
+
+/-- The tame Frobenius relation for a ramified inverse-cyclotomic cocycle. -/
+theorem eisenstein_tame_norm {F : Type*} [Field F] {q z : F} (hq : q ≠ 0)
+    (hz : z ≠ 0) (htame : q⁻¹ * z = q * z) : q ^ 2 = 1 := by
+  have he := congrArg (fun t : F => q * t) (mul_right_cancel₀ hz htame)
+  simpa [pow_two, hq] using he.symm
+
+/-- At a torus with trivial splitting character, the ramified unipotent fixes
+only the toric line. A fixed vector of the reverse extension forces norm one. -/
+theorem eisenstein_toric_norm {F : Type*} [Field F] {q u b x y : F}
+    (hu : u ≠ 0) (hv : x ≠ 0 ∨ y ≠ 0) (hinertia : x + u * y = x)
+    (hfrob : q * x + b * y = x) : q = 1 := by
+  have hy : y = 0 := (mul_eq_zero.mp (add_eq_left.mp hinertia)).resolve_left hu
+  subst y
+  have hx : x ≠ 0 := hv.resolve_right (by simp)
+  exact mul_right_cancel₀ hx (by simpa using hfrob : q * x = 1 * x)
+
+/-- A character-equivariant functional on the residue generators over split
+places has one free scalar per place. The group translates label the primes. -/
+theorem eisenstein_split_places {G I F : Type*} [Group G] [Field F]
+    (χ : G →* Fˣ) (v : I → G → F) :
+    (∀ i g a, v i (g * a) = (χ g : F) * v i a) ↔
+      ∃! c : I → F, ∀ i g, v i g = (χ g : F) * c i := by
+  constructor
+  · intro h
+    refine ⟨fun i => v i 1, ?_, ?_⟩
+    · intro i g
+      simpa using h i g 1
+    · intro c hc
+      funext i
+      simpa using (hc i 1).symm
+  · rintro ⟨c, hc, _⟩ i g a
+    simp [hc, mul_assoc]
+
+/-- The weighted square identity before reducing the Bernoulli congruence
+modulo p. Multiplication by c permutes the unit representatives with weight w. -/
+theorem eisenstein_bernoulli_squares {R I : Type*} [CommRing R]
+    (s : Finset I) (a b k w : I → R) (c M : R)
+    (h : ∀ i ∈ s, c * a i = b i + M * k i)
+    (hperm : ∑ i ∈ s, w i * b i ^ 2 = ∑ i ∈ s, w i * a i ^ 2) :
+    (c ^ 2 - 1) * ∑ i ∈ s, w i * a i ^ 2 =
+      M * (2 * c * (∑ i ∈ s, w i * a i * k i) - M * ∑ i ∈ s, w i * k i ^ 2) := by
+  calc
+    _ = (∑ i ∈ s, w i * (c * a i) ^ 2) - ∑ i ∈ s, w i * b i ^ 2 := by
+      rw [hperm, sub_mul, one_mul, Finset.mul_sum]
+      congr 1
+      exact Finset.sum_congr rfl (fun i _ => by ring)
+    _ = _ := by
+      rw [mul_sub]
+      simp only [Finset.mul_sum, ← Finset.sum_sub_distrib]
+      apply Finset.sum_congr rfl
+      intro i hi
+      have hb : b i = c * a i - M * k i := by rw [h i hi]; ring
+      rw [hb]
+      ring
+
+#print axioms eisenstein_split_places
+#print axioms eisenstein_bernoulli_squares
+#print axioms plus_cusp_edge_character
+#print axioms eisenstein_unit_root
+#print axioms eisenstein_tame_norm
+#print axioms eisenstein_toric_norm
 #print axioms runge_pair_cycle
 #print axioms runge_coprime_orbit_size
 #print axioms runge_two_places
