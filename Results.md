@@ -2,6 +2,20 @@
 
 The proof notes below give the hypotheses, deductions and certificates for each route. The README records which question is being pursued. [Current direction](README.md#current-direction) · [Proof pathway](README.md#pathways-to-resolving-the-conjecture)
 
+## Outside ray classes can preserve every first-level quotient
+
+Let $d,e\ge7$ be distinct primes, $p>de$ prime and $|B|=2^kL$, where $k\ge1$, $L$ is odd and squarefree, and $dep\mid B$. For every $q\mid B$ with $q>de$ put $T_q=\mathbb Q(\mu_{de},B^{1/(de)},J[q])$, where $J$ is the Jacobian of $u^d+v^e=1$. Write $A$ for the Jacobian of $u^d+v^e=B^p$. For any realizable Frobenius prescription in the two pure-field ray groups there are infinitely many outside primes $r$ such that every Galois-equivariant map
+
+$$
+\operatorname{Cl}(\mathcal O_{T_q}[1/|2deB|])\longrightarrow A[q]
+$$
+
+factors after also inverting $r$. The same primes work at every such $q$ simultaneously, including $q=p$. This is an equality of spaces of maps even when both spaces are zero. To deduce a nonzero quotient from a primitive equality still requires the earlier effective cutoffs on $p,q$. Nonvanishing on an infinite family with squarefree odd part and the corresponding compatibility theorem at higher levels remain open. [First-level theorem and proof](OutsideRayCompatibility.md#keeping-all-candidate-quotients) · [Necessary quotient and cutoffs](CofactorReciprocity.md#the-whole-class-group-quotient-at-every-large-base-prime)
+
+In either ordering $x^R+y^S=B^p$, a missing logarithmic grade can force an actual prime divisor of $y$ to have high ray order. For any pair of classes in the earlier local kernels and either sign of each outside coordinate, two coprime signed primes $x,y$ can realize the two ray relations and the middle-prime congruences to any prescribed finite precision, while preserving all the first-level maps. At $|y|$ the construction can also satisfy the local power condition on every conjugate factor. The opposite divisibility can fail even modulo $|x|$. [Signed construction and the exact divisibility it tests](OutsideRayCompatibility.md#applying-1-to-the-divisor-the-equality-supplies)
+
+If an actual $r\mid y$ splits completely in the specified radical fields, then $1+z^i$ must be an $S$-th power modulo $r$ for all $1\le i<R$, where $z$ has order $R$ modulo $r$. The ratio of two individual conjugate factors gives this condition. Whenever the logarithmic grade is missing, there is a required high-order ray class in which infinitely many split primes $r\equiv1\pmod{dep}$ pass the condition and infinitely many fail. The exact global factorizations would have to force a divisor into the excluded set to rule out an equality this way. [Splitting hypotheses, cyclotomic units and both prime sets](OutsideRayCompatibility.md#an-additional-test-from-the-individual-conjugate-factors)
+
 ## An infinite family excluded by the class-group test
 
 Fix distinct primes $d,e\ge7$ and put $n=de$. There are effectively constructed infinite families of even $B>0$ such that $a^d+c^e=B^p$ has no primitive positive solution for any integer $p\ge1$ with $\gcd(p,n)=1$. This includes a fourth power on the right. On the same bases there is no primitive solution with nonzero signed $a,c$ for any prime $p>P(d,e)$. This cutoff is effective and unevaluated. For arbitrarily large target primes $p_0$, either $dep_0\mid B$ or $de\mid B$ with $p_0\nmid B$ can be prescribed. The choice of $p_0$ determines which local tests the construction passes. The exclusion then holds for all the indicated $p$ on each base. [Theorem and signed height estimate](MiddleBaseLocalization.md)
@@ -370,6 +384,8 @@ Run `gp -fq verify_joint_pure_kernels.gp` to reconstruct the squarefree example.
 For the reciprocity and divisibility calculation, `lake env lean ThreePowers.lean` checks `pure_ray_first_digit`, `odd_inverted_artin_product` and `marked_division_bound`. All three passed with the pinned Lean and mathlib versions and only standard axioms. The worker also ran the full `lake build` successfully. The formal-group, height and Kummer arguments giving the class-group quotient are written proofs. [Lean declarations](ThreePowers.lean) · [Proof and scope](CofactorReciprocity.md)
 
 For the family excluded by localization, the same command checks `localized_prime_classes_in_kernel`, `dickson_factor_sizes` and `scaled_pure_seed_point`. They verify the kernel inclusion, integral factor bounds and identities for the common imprimitive point. The three declarations passed a focused Lean 4.36.0 check with standard axioms, and the full pinned `lake build` passed. The class-field construction, height estimates and exclusion are written proofs. [Lean declarations](ThreePowers.lean) · [Construction and proof](MiddleBaseLocalization.md)
+
+For the outside ray classes, run `lake env lean ThreePowers.lean` and `lake build`. Four declarations check averaging away a trivial quotient, a Frobenius lift of coprime order, and the two identities for ratios of conjugate factors. They are `ray_trivial_quotient`, `ray_frobenius_lift`, `outside_conjugate_ratio` and `outside_cyclotomic_unit_ratio`. All four passed a focused check with standard axioms and the full pinned build passed. The field intersections, ray-class construction and infinitude of the two sets of primes are written proofs. [Lean declarations](ThreePowers.lean) · [Proof and scope](OutsideRayCompatibility.md)
 
 Run `gp -q -f verify_cubic_support.gp` with PARI/GP to check the balanced example from the cubic descent and certify an odd multiple of each of the five class numbers. Lean checks the point and cube-sum identities. The density bound uses published Selmer averages in the written proof. [Lean identities](ThreePowers.lean) · [Density argument and sources](CubicSupport.md#how-often-the-rank-test-excludes-a-whole-residue-pattern)
 

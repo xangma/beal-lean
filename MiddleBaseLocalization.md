@@ -127,4 +127,6 @@ The certified squarefree base with $(d,e,p)=(7,19,113)$ has $b_q=1$ at every pri
 
 For unrestricted squarefree support no bound here forces (5) to fail. The still unknown prime ideals above $ac$ can cut the quotient further. The large signed cutoff and the finite splitting test are effective but unevaluated. The positive result includes a fourth power on the right. Repeated exponents shared with $de$, a fourth power in an outside position, and general bases lacking the certificate remain outside the exclusion.
 
+On a squarefree odd part with $dep\mid B$ and $p>de$, outside primes can realize both ray conditions while preserving every first-level quotient at all $q\mid B$ above $de$. [Outside ray classes and the first torsion level](OutsideRayCompatibility.md)
+
 On `len`, Lean 4.36.0 from `/opt/lean` checked the localization kernel lemma, the two Dickson factor bounds, and the three identities for the scaled seed. The focused check and the full pinned `lake build` passed with only standard axioms in the new declarations. The class-field, Kummer, modular and height arguments are written proofs. The existence and removal of the quotients follow from the constructions above without evaluating a large torsion-field class number. [Lean declarations](ThreePowers.lean)
