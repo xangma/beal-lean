@@ -6,22 +6,22 @@
 
 ## Current direction
 
-For any distinct primes $d,e\ge7$, a primitive equality $a^d+c^e=(2^k\ell)^p$ with nonzero signed outside bases and prime $p$ satisfies **$p\le P(d,e)$ for every $k\ge1$ and every odd prime $\ell$**. The bound is computable and independent of all three bases. The same cutoff works for $B=2^k\ell^m$ whenever $\gcd(m,2de)=1$. [Theorem and hypotheses](JointCuspRunge.md)
+For any distinct primes $d,e\ge7$, every primitive equality $a^d+c^e=(2^k\ell_1\ell_2)^p$ with nonzero signed outside bases and prime $p$ satisfies **$p\le P(d,e)$ for every $k\ge1$ and every pair of distinct odd primes $\ell_1,\ell_2$**. Both primes vary independently, and either may equal an outside exponent. The bound is computable and independent of all three bases. [Theorem and hypotheses](MovingSupportRunge.md)
 
-When the modular comparisons fail, the equality forces the same rational parameter to lift to two independent covers. Their joint curve has at least four Galois orbits of poles. The integrality condition permits just three places, $\infty,2,\ell$, so Runge’s theorem bounds the denominator $B^p$. For each fixed pair $d,e$, there are only finitely many possible solutions even with every $k,m\ge1$ and every middle exponent $n\ge3$. The proof gives no effective list of those solutions. [Joint-cover argument](JointCuspRunge.md#a-rational-point-on-two-covers) · [Finiteness for arbitrary multiplicities](JointCuspRunge.md#finiteness-and-scope)
+More generally, let $B=2^kL^m$ with $L$ odd and squarefree and $\gcd(m,2de)=1$. If some odd prime $s\le H$ does not divide $deL$, then $p\le P(d,e,H)$ even when $L$ has arbitrarily many prime factors. With two factors, at least one of $3,5,7,11,13$ is always available. At every odd prime of $L$ outside a fixed finite set, the point on the joint cover must reduce to a cusp of width one. This bounds the height uniformly in the number of prime factors. Only the modular argument uses $H$. [Height bound](MovingSupportRunge.md#which-poles-can-contribute-to-the-height) · [Dependence on the missing prime](MovingSupportRunge.md#scope)
 
-**Next checkpoint.** For $B=2^k\ell_1\ell_2$ with two distinct moving odd primes, the integrality condition permits four places. The proof guarantees four pole orbits, and Runge needs more. Does the equality force a fifth orbit or supply another bound as the number of base primes grows? Small middle exponents, the dependence of $P$ on $d,e$, and repeated or smaller outside exponents also remain open. [Prime support and remaining cases](JointCuspRunge.md#finiteness-and-scope)
+**Next checkpoint.** Even for $m=1$, $L$ can contain every small odd prime outside $de$. Can the equality bound $p$ independently of the first missing prime when the full modular representation is reducible modulo $p$? For fixed $d,e,H$ the possible solutions are finite, but the proof gives no effective list. Unequal multiplicities in the odd part, the dependence on the outside exponents and the smaller or repeated outside exponents also remain open. [Precise gap and finiteness statement](MovingSupportRunge.md#scope)
 
 ## Pathways to resolving the conjecture
 
 ```mermaid
 flowchart LR
     accTitle: Current, fallback and retired routes for Beal’s conjecture
-    accDescr: With one odd prime divisor in the even base, two independent covers give an exponent bound for distinct outside primes at least seven when the odd multiplicity is coprime to twice their product. With two odd primes four guaranteed pole orbits no longer exceed the number of allowed places. The possible small-exponent solutions, the fallback height bound and two retired transfers are shown separately. Dashed arrows mark open steps.
+    accDescr: For distinct outside primes at least seven, the joint-cover height bound handles any number of odd base primes of common multiplicity coprime to twice their product. The modular argument bounds the exponent when some bounded odd prime divides neither the base nor the outside exponents. The gap is the first missing prime for unrestricted squarefree odd parts. Dashed arrows mark open steps.
     B["Full Beal conjecture<br/>All reduced triples"]
-    B -->|Active| F["Even base with one odd prime divisor<br/>Four pole orbits for three allowed places<br/>Bound on p when gcd(m, 2de) = 1"]
-    F -.-> O["Two moving odd primes<br/>Four guaranteed orbits for four places<br/>Find another orbit or another bound"]
-    F -.-> E["Finite possibilities for each outside pair<br/>Determine whether any solutions exist"]
+    B -->|Active| F["Bound on p from one bounded odd prime outside deL<br/>Automatic for any fixed number of odd base primes"]
+    F -.-> O["Unrestricted squarefree odd part<br/>Bound p when the first missing prime grows"]
+    F -.-> E["Finitely many solutions for fixed d, e and H<br/>Determine whether any exist"]
     B -->|Fallback| H["Height and radical bounds"]
     H -.-> U["Open<br/>Prove a sufficient upper bound for height"]
     B -->|Retired transfer| J["Rational twists at the calibrated j<br/>Base primes persist in the conductor"]
@@ -34,6 +34,7 @@ flowchart LR
 
 | Route | Status and evidence |
 | --- | --- |
+| Pole orbits on the joint cover | **The pole count alone reaches a limit.** A component of the reference covers for outside exponents $7,11$ has exactly four arithmetic pole orbits. The height argument uses width-one reduction at the base primes even on such a component. [Orbit calculation and certificate](MovingSupportRunge.md#a-component-with-exactly-four-arithmetic-orbits) |
 | Exponents for given base primes | **Candidate count for every outside pair.** For $B=2^k\ell$ and $\ell>\operatorname{lcm}(r,s)+1$, one computable set of size at most $C_{r,s}\log\ell$ covers every $k$ and all primitive outside bases. For arbitrary $B$ of radical $R$, the count is $R^{o_{r,s}(1)}$ even when every multiplicity varies. A single candidate can still survive. [Theorem and generalization](ExponentDepths.md) |
 | Splitting above the outside bases | **Exclusion with prescribed divisors.** For distinct primes $r,s,p>3$, $B=2^k\ell$, $\gcd(rs,acB)=1$ and sufficiently large $p$, a computable $M$ with $M\mid ac$ rules out equality. For infinitely many $\ell$ the divisibility still permits solutions at every place separately. Class-group reflection returns the same unknown dimension, and whether the equation forces an obstructing prime of $ac$ remains open. [Splitting condition](JointFactorSelmer.md#an-exclusion-using-the-primes-of-either-outside-base) · [Reflection calculation](ExponentDepths.md#what-class-group-reflection-determines) |
 | Cyclotomic Runge bound | **Finite search in a restricted family.** If the even base has two prime factors and both multiplicities are divisible by the smaller outside exponent, an effective bound covers all three bases and $p$ for each fixed outside pair. When the odd prime occurs once and $p$ is large, combining the two factorizations leaves only one closed point above infinity, so this Runge criterion fails. [Height bound](MovingPrimeRunge.md#a-height-bound-independent-of-the-moving-prime) · [Joint cover calculation](JointFactorSelmer.md#both-sets-of-linear-factors-at-the-same-point) |
@@ -46,12 +47,13 @@ flowchart LR
 
 ## Reproduce
 
-From the repository root, use Elan for the pinned Lean toolchain and PARI/GP for the conductor certificate.
+From the repository root, use Elan for the pinned Lean toolchain, Python for the pole-orbit certificate and PARI/GP for the conductor certificate.
 
 ```sh
 lake exe cache get
 lake build
+python3 -I -B verify_runge_cusp_orbits.py
 gp -fq verify_adapted_frey.gp
 ```
 
-Lean checks the group and permutation identities behind the four pole orders, along with the exact denominator. The modularity, geometry and applications of Runge and Darmon–Granville are written proofs. PARI checks the earlier conductor and finite-field calculations. [Verification details and commands](Results.md#reproduce) · [Results catalogue](Results.md)
+Lean checks the supporting algebra for the height estimate and pole counts. Python verifies the two residue matrices in the four-orbit example. The geometric, modularity and finiteness arguments are written proofs. [Verification details and commands](Results.md#reproduce) · [Results catalogue](Results.md)
