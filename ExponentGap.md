@@ -81,6 +81,8 @@ $$
 
 Thus $r=tu$ and $C>A^t$, whereas $C^u-(A^t)^u\ge C^{u-1}\ge\sqrt H>B^s$. No height search is needed for this interval.
 
+For $C=h^r+1$ with $h\ge2$ and reduced $r\ge11$, the gap from $H$ to **every** lower $r$-th power exceeds $\sqrt H$. Thus the small-summand range here is empty for those bases, for every $u\ge3$. [Binomial gap theorem](BinomialPowerGap.md)
+
 The uniqueness also constrains a large prime of the smaller base. For $Q,Y\ge2$, among primes $q\in[Q,2Q]$ at most
 
 $$

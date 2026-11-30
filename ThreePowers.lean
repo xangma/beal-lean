@@ -1937,6 +1937,77 @@ theorem heisenberg_transpose {G R : Type*} [Group G] [CommRing R]
   rw [hA, hC, hg]
   ring
 
+/-- One of two successive Padé fractions separates from the comparison
+fraction, even if either representation has a common integer factor. -/
+theorem pade_adjacent_separation {a b p q p' q' : ℤ} (hb : b ≠ 0)
+    (hdet : p * q' ≠ p' * q) : a*q ≠ b*p ∨ a*q' ≠ b*p' := by
+  by_cases h : a*q = b*p
+  · right
+    intro h'
+    apply hdet
+    apply mul_left_cancel₀ hb
+    linear_combination q * h' - q' * h
+  · exact Or.inl h
+
+/-- A nonzero integer determinant and a small linear-form remainder
+bound the distance from the scaled real root to an integer. -/
+theorem pade_gap_determinant {a b p q : ℤ} {y : ℝ} (hq : 0 ≤ q)
+    (hne : a*q ≠ b*p) (herr : |(b : ℝ) * ((q : ℝ)*y - p)| ≤ 1/2) :
+    1/2 ≤ (q : ℝ) * |(b : ℝ)*y - a| := by
+  have hpos : 0 < |a*q - b*p| := abs_pos.mpr (sub_ne_zero.mpr hne)
+  have hz : (1 : ℤ) ≤ |a*q - b*p| := by omega
+  have hr : (1 : ℝ) ≤ |(a : ℝ)*q - (b : ℝ)*p| := by exact_mod_cast hz
+  have hid : (a : ℝ)*q - (b : ℝ)*p =
+      (b : ℝ)*((q : ℝ)*y - p) + (-((q : ℝ)*((b : ℝ)*y-a))) := by ring
+  rw [hid] at hr
+  have ht := abs_add_le ((b : ℝ)*((q : ℝ)*y - p)) (-((q : ℝ)*((b : ℝ)*y-a)))
+  rw [abs_neg, abs_mul (q : ℝ), abs_of_nonneg (show 0 ≤ (q : ℝ) by exact_mod_cast hq)] at ht
+  linarith
+
+/-- Transfer a root separation to the gap below the actual power. -/
+theorem pade_root_to_power_gap {a x : ℝ} (ha : 0 ≤ a) (hx : a ≤ x) (n : ℕ) :
+    x^n * (x-a) ≤ x^(n+1) - a^(n+1) := by
+  rw [pow_succ, pow_succ]
+  nlinarith [mul_nonneg ha (sub_nonneg.mpr (pow_le_pow_left₀ ha hx n))]
+
+/-- Both exponential margins used for every reduced exponent at least 11. -/
+theorem pade_large_exponent_cutoff (r : ℕ) (hr : 11 ≤ r) :
+    3*r^3 ≤ 2*2^r ∧ 1152*r^2 < 4^(r+1) := by
+  obtain ⟨w, rfl⟩ := Nat.exists_eq_add_of_le hr
+  clear hr
+  induction w with
+  | zero => norm_num
+  | succ w ih =>
+    rcases ih with ⟨hc, hs⟩
+    change 3*(11+w+1)^3 ≤ 2*2^(11+w+1) ∧ 1152*(11+w+1)^2 < 4^((11+w+1)+1)
+    rw [pow_succ (2 : ℕ) (11+w), pow_succ (4 : ℕ) (11+w+1)]
+    constructor
+    · nlinarith [Nat.zero_le (w^2), Nat.zero_le (w^3)]
+    · calc
+        1152*(11+w+1)^2 ≤ 1152*((11+w)*2)^2 := by
+          gcongr
+          omega
+        _ = (1152*(11+w)^2)*4 := by ring
+        _ < 4^(11+w+1)*4 := Nat.mul_lt_mul_of_pos_right hs (by decide)
+
+/-- The strong Padé bound gives a strictly larger than square-root gap
+when the squared constant is absorbed by the remaining power of x. -/
+theorem pade_square_gap_transfer {x g K : ℝ} (hx : 0 < x) (n : ℕ)
+    (hgap : x^(n+3) < K*g) (hmargin : K^2 ≤ x^n) : x^(n+6) < g^2 := by
+  have hs : (x^(n+3))^2 < (K*g)^2 := by
+    have hsum : 0 < K*g + x^(n+3) := by linarith [pow_pos hx (n+3)]
+    nlinarith [mul_pos (sub_pos.mpr hgap) hsum]
+  have hid : (x^(n+3))^2 = x^n * x^(n+6) := by rw [pow_add, pow_add]; ring
+  rw [hid, mul_pow] at hs
+  have hfinish := hs.trans_le (mul_le_mul_of_nonneg_right hmargin (sq_nonneg g))
+  by_contra! h
+  exact (not_lt_of_ge (mul_le_mul_of_nonneg_left h (pow_nonneg hx.le n))) hfinish
+
+#print axioms pade_adjacent_separation
+#print axioms pade_gap_determinant
+#print axioms pade_root_to_power_gap
+#print axioms pade_large_exponent_cutoff
+#print axioms pade_square_gap_transfer
 #print axioms heisenberg_norm_weight
 #print axioms heisenberg_tame_weight_zero
 #print axioms heisenberg_transpose
