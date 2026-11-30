@@ -1658,6 +1658,42 @@ theorem pure_specified_ideal_twist {G : Type*} [CommGroup G] (z x b : G)
   rw [idx]
   ring
 
+/-- In the first nonzero ray layer the normalized binomial has this coefficient. -/
+theorem pure_ray_first_digit {A : Type*} [CommRing A] {u : A}
+    (square : u ^ 2 = 0) (r : ℕ) : (1 - u) ^ r = 1 - (r : A) * u := by
+  induction r with
+  | zero => simp
+  | succ r ih =>
+    rw [pow_succ, ih, Nat.cast_succ]
+    linear_combination (r : A) * square
+
+/-- An Artin product fixed by an involution acting by inversion is trivial at odd order. -/
+theorem odd_inverted_artin_product {G : Type*} [Group G] {z : G} (k : ℕ)
+    (fixed : z = z⁻¹) (order : z ^ (2 * k + 1) = 1) : z = 1 := by
+  have square : z ^ 2 = 1 := by
+    rw [pow_two]
+    calc
+      z * z = z⁻¹ * z := congrArg (fun t => t * z) fixed
+      _ = 1 := inv_mul_cancel _
+  rwa [pow_succ, pow_mul, square, one_pow, one_mul] at order
+
+/-- Comparing a quadratic height with the shared denominator depths, after normalizing
+the height of a nontorsion division point to be at least one. -/
+theorem marked_division_bound {m y C : ℝ} (hm : 1 ≤ m) (hy : 1 ≤ y) (hC : 0 ≤ C)
+    (compare : m ^ 2 * y ≤ C * (y + m + 1)) : m ≤ 3 * C := by
+  have hm' : 0 ≤ m := zero_le_one.trans hm
+  have hy' : 0 ≤ y := zero_le_one.trans hy
+  have hmy : m ≤ m * y := by simpa using mul_le_mul_of_nonneg_left hy hm'
+  have hym : y ≤ m * y := by simpa using mul_le_mul_of_nonneg_right hm hy'
+  have h1 : 1 ≤ m * y := hm.trans hmy
+  have sum : y + m + 1 ≤ 3 * (m * y) := by linarith
+  have bound := compare.trans (mul_le_mul_of_nonneg_left sum hC)
+  by_contra! contra
+  nlinarith only [bound, mul_pos (sub_pos.mpr contra) (lt_of_lt_of_le zero_lt_one h1)]
+
+#print axioms pure_ray_first_digit
+#print axioms odd_inverted_artin_product
+#print axioms marked_division_bound
 #print axioms pure_specified_ideal_twist
 #print axioms pure_diagonal_cofactor
 #print axioms pure_cofactor_power

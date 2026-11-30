@@ -104,6 +104,8 @@ $$
 $$
 Indeed scaling gives two integers prime to $B$ and the equality gives coprimality away from $B$. In the large-$p$ regime both classes must be nonzero. Faltings gives finiteness for each fixed twist since its genus exceeds one. Ruling out points with the displayed valuations uniformly as $B,d,e$ vary, or forcing an actual outside divisor into the forbidden set, is the remaining global implication. [Faltings, finiteness for curves](https://doi.org/10.1007/BF01388432)
 
+Summing the denominator depths over the primes of $B$ gives a bound on rational divisibility of the solution point and a necessary class-group quotient at each large base prime. [Global divisibility and its scope](CofactorReciprocity.md)
+
 The local argument allows arbitrary signs and multiplicities with the small-prime hypothesis as stated. The outside-divisor theorem also allows $p\nmid B$ and a middle fourth power. The construction requires distinct odd outside primes and a middle exponent coprime to both. The squarefree large-$p$ implication cited at the start uses the earlier $d,e\ge7$ hypotheses.
 
 Lean checks the diagonal cofactor, removal of the outside coordinate from its power class and the residue-power consequence. PARI/GP generates and verifies the squarefree certificate from the displayed parameters. Total ramification, the sieve, the class-field argument and local solubility of the curve are written proofs. [Lean source](ThreePowers.lean) · [PARI checker](verify_joint_pure_kernels.gp)
