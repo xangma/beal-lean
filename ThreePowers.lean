@@ -12,6 +12,7 @@ public import Mathlib.Data.Rat.Lemmas
 public import Mathlib.Data.ZMod.Basic
 public import Mathlib.Dynamics.PeriodicPts.Lemmas
 public import Mathlib.GroupTheory.Goursat
+public import Mathlib.NumberTheory.Padics.PadicVal.Basic
 public import Mathlib.RingTheory.Polynomial.Dickson
 public import Mathlib.Tactic.LinearCombination
 public import Mathlib.Tactic.Linarith
@@ -2167,6 +2168,84 @@ theorem power_gap_dyadic_units (z : ℤ) :
     (1+4*z)^2 - 1 = 8*z*(1+2*z) := by
   constructor <;> ring
 
+/-- At a prime outside the right base the original equality determines
+the exact valuation of the logarithmic form used in the prime sum. -/
+theorem balanced_outside_valuation {q A B H r s : ℕ} [Fact q.Prime]
+    (ha : A ≠ 0) (hb : B ≠ 0) (hunit : ¬ q ∣ B) (h : A^r + B^s = H) :
+    padicValRat q ((H : ℚ)/(B : ℚ)^s-1) = r * (multiplicity q A : ℤ) := by
+  have hA : (A : ℚ) ≠ 0 := by exact_mod_cast ha
+  have hB : (B : ℚ) ≠ 0 := by exact_mod_cast hb
+  have he : (H : ℚ)/(B : ℚ)^s-1 = (A : ℚ)^r/(B : ℚ)^s := by
+    have hh : (A : ℚ)^r + (B : ℚ)^s = H := by exact_mod_cast h
+    field_simp
+    linarith
+  rw [he, div_eq_mul_inv, padicValRat.mul (pow_ne_zero r hA) (inv_ne_zero (pow_ne_zero s hB))]
+  simp [padicValRat.of_nat, multiplicity_eq_zero_of_not_dvd hunit]
+
+/-- Both branches of the refined local estimate lose the same factor s
+when the last base has height at most L/s and its coefficient is s. -/
+theorem balanced_yu_height_cancel {V h b L s W K : ℝ} (hs : 0 < s)
+    (hK : 0 ≤ K) (hL : 0 ≤ L) (hW : 1 ≤ W) (hh : s*h ≤ L) (hb : b ≤ L)
+    (hV : V ≤ K * max (h*W) (b/s)) : s*V ≤ K*L*W := by
+  have hw : 0 ≤ W := by linarith
+  have hmax : max (h*W) (b/s) ≤ L*W/s := by
+    apply max_le
+    · apply (le_div_iff₀ hs).mpr
+      simpa [mul_comm, mul_left_comm, mul_assoc] using mul_le_mul_of_nonneg_right hh hw
+    · exact (div_le_div_iff_of_pos_right hs).mpr (hb.trans (by nlinarith))
+  have hm := mul_le_mul_of_nonneg_right (hV.trans (mul_le_mul_of_nonneg_left hmax hK)) hs.le
+  simpa [div_eq_mul_inv, mul_assoc, inv_mul_cancel₀ hs.ne', mul_comm V s] using hm
+
+/-- Sum local logarithmic weights using a prime-count bound and the
+maximum weight of a prime at most Y. Here t denotes log Y. -/
+theorem balanced_small_prime_sum {ι : Type*} (P : Finset ι) (mass : ι → ℝ)
+    {Y t s w K : ℝ} (hY : 0 ≤ Y) (ht : 0 < t) (hs : 0 < s)
+    (hw : 0 ≤ w) (hK : 0 ≤ K) (hc : (P.card : ℝ) ≤ 2*Y/t)
+    (hp : ∀ p ∈ P, mass p ≤ K/s*(Y/t*w+Y)) :
+    ∑ p ∈ P, mass p ≤ 2*K*Y^2/(s*t)*(1+w/t) := by
+  calc
+    _ ≤ ∑ _p ∈ P, K/s*(Y/t*w+Y) := Finset.sum_le_sum hp
+    _ = P.card * (K/s*(Y/t*w+Y)) := by simp
+    _ ≤ (2*Y/t) * (K/s*(Y/t*w+Y)) := mul_le_mul_of_nonneg_right hc (by positivity)
+    _ = _ := by ring
+
+/-- Specialize the prime sum to Y = sqrt s and retain the saving in log s. -/
+theorem balanced_sqrt_prime_share {s mass K : ℝ} (hs : 0 < s)
+    (hlog : 2 ≤ Real.log s) (hK : 0 ≤ K)
+    (h : mass ≤ K*(Real.sqrt s)^2/(s*Real.log (Real.sqrt s))*
+      (1+(1+Real.log s)/Real.log (Real.sqrt s))) : mass*Real.log s ≤ 8*K := by
+  rw [Real.sq_sqrt hs.le, Real.log_sqrt hs.le] at h
+  have hl : 0 < Real.log s := by linarith
+  have hf : (1+Real.log s)/(Real.log s/2) ≤ 3 :=
+    (div_le_iff₀ (half_pos hl)).mpr (by linarith)
+  have hcoef : K*s/(s*(Real.log s/2)) = 2*K/Real.log s := by field_simp
+  rw [hcoef] at h
+  have hm : mass ≤ (2*K/Real.log s)*4 :=
+    h.trans (mul_le_mul_of_nonneg_left (by linarith) (by positivity))
+  calc
+    _ ≤ (2*K/Real.log s)*4*Real.log s := mul_le_mul_of_nonneg_right hm hl.le
+    _ = _ := by field_simp; ring
+
+/-- The balanced ratio and a cap on s force a uniform separation
+of the logarithms of the two outside bases when r and s differ. -/
+theorem balanced_base_separation {r s a b K w : ℝ} (ha : 0 < a)
+    (hs : 0 ≤ s) (hshare : |r*a-s*b| ≤ w) (hcap : s ≤ K*a) :
+    |r-s| ≤ K*|b-a| + w/a := by
+  apply (mul_le_mul_iff_of_pos_right ha).mp
+  calc
+    |r-s| * a = |(r*a-s*b) + s*(b-a)| := by
+      rw [show (r*a-s*b) + s*(b-a) = (r-s)*a by ring, abs_mul, abs_of_pos ha]
+    _ ≤ |r*a-s*b| + |s*(b-a)| := abs_add_le _ _
+    _ ≤ w + (K*a)*|b-a| := by
+      rw [abs_mul, abs_of_nonneg hs]
+      exact add_le_add hshare (mul_le_mul_of_nonneg_right hcap (abs_nonneg _))
+    _ = (K*|b-a| + w/a)*a := by field_simp; ring
+
+#print axioms balanced_outside_valuation
+#print axioms balanced_yu_height_cancel
+#print axioms balanced_small_prime_sum
+#print axioms balanced_sqrt_prime_share
+#print axioms balanced_base_separation
 #print axioms power_gap_support_split
 #print axioms power_gap_normalized_equation
 #print axioms power_gap_height_transfer

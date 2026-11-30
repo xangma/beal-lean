@@ -6,11 +6,11 @@
 
 ## Current direction
 
-**Perfect-power gaps now give an upper bound on the exponents.** Let $A^r+B^s=C^u=H$ be a primitive positive equality, and let $R$ be the product of the distinct primes dividing $C$. If either summand is at most $\sqrt H$, the proof gives an explicit upper bound on $\log H$ depending only on $R$, with all three exponents free. More generally it covers any fixed rational $0<\delta<1$ when the smaller summand is at most $H^{1-\delta}$. If either left exponent is fixed, there is an explicit height bound at every relative size. [Bounds and hypotheses](Results.md#when-the-right-hand-primes-give-a-finite-search)
+**A fixed contribution from small primes gives a finite search.** In a primitive equality $A^r+B^s=C^u=H$, fix the set of allowed prime divisors of $C$. Suppose $s\ge17$ is prime and the primes up to $\sqrt{s}$ account for at least a fixed positive fraction of $\log A$, counting multiplicities. Then $s$ and $H$ have computable upper bounds, with $r,u$ free and no restriction on the primes of $B$. The result applies at every relative size and with the summands exchanged. In the middle third, where both summands lie between $H/3$ and $2H/3$, there is also an outright exclusion when $C$ is a power of two and $\lvert\log(B/A)\rvert\le1/20{,}000$. [Exact hypotheses and proof](Results.md#what-small-primes-contribute-to-the-left-bases)
 
-**Can the primes of $C$ bound a left exponent when the summands are comparable?** The active test takes $A^r,B^s$ between $H/3$ and $2H/3$. At every prime $\ell$ dividing $C$, the equality forces $A^r\equiv-B^s\pmod{\ell^{v_\ell(H)}}$. An upper bound on $\min(r,s)$ using only the primes of $C$ would make the height bound effective for this whole range, even as $A$ and $B$ vary. The earlier estimate at $2$ retains the logarithms of both odd bases. [Height bound for a fixed left exponent](PerfectPowerGap.md#bounding-the-height-from-the-right-base) · [Earlier estimate at the even term](ThreePowers.md#a-height-restriction-from-the-even-term) · [Balanced examples and existing tests](BalancedCharacters.md)
+**Can the two left exponents together exclude examples that pass separate modular tests?** When large primes account for most of both left bases, the local estimates still permit $r$ and $s$ to grow. The three terms of an equality define a Frey elliptic curve. The active test compares the same curve modulo the distinct primes $r$ and $s$, starting with $r,s\ge5$. At a common prime of good reduction the curve has just one integer Frobenius trace. The issue is whether the two comparisons require incompatible values for that trace or for a reduction sign. Their applicability and their dependence on the primes of $A$ and $B$ are part of the test. [Existing result at one residual characteristic](ThreePowers.md#a-modular-restriction-on-prime-multiplicities) · [Large-prime examples left by the local estimates](BalancedOutsidePrimes.md#testing-what-the-estimates-leave-open)
 
-For arbitrary lower $r$-th powers, the number of exponents $u$ with a gap at most $\sqrt H$ is bounded uniformly in $C$ under $C\nmid A$. The number is zero for $C=h^r+1$, $h\ge2$, prime $r\ge11$, even without a coprimality condition. [Uniform count](Results.md#how-many-right-exponents-can-leave-a-small-gap) · [Near-power family](Results.md#the-gap-below-a-right-hand-power)
+For a fixed set of primes of $C$, an earlier height bound covers all three exponents whenever one summand is at most $H^{1-\delta}$ for fixed rational $0<\delta<1$. Fixing either left exponent gives a bound at every relative size. [Perfect-power height bounds](Results.md#when-the-right-hand-primes-give-a-finite-search)
 
 ## Pathways to resolving the conjecture
 
@@ -27,12 +27,13 @@ config:
 ---
 flowchart LR
     accTitle: Research priorities for Beal’s conjecture
-    accDescr: The active test asks whether the congruences at the primes of the right base can bound a left exponent for comparable summands. These primes give an effective height bound at all exponents when one summand saves a fixed power of the height, and at all sizes when one left exponent is fixed. A uniform count and a zero-exception near-power family hold for more general gaps. Joint reciprocity excludes outside pairs. The whole-base reciprocity, determinant and rank tests are parked. Heights and class groups have excluded families. A uniform height bound is a fallback. The named transfers are retired.
+    accDescr: The active question compares one Frey curve in the two left residual characteristics. At fixed right prime support, small prime factors carrying a fixed share of either outside base give an effective height bound. For a dyadic right base, sufficiently close left bases are excluded in the middle third. Equal orders at every precision still allow different residues, so orders alone are parked. Other established routes give height bounds, gap bounds, and class-field exclusions. The other parked routes concern simultaneous reciprocity, cusp determinants and ranks. The uniform radical bound is a fallback. The named transfers are retired.
     B["Full Beal after reduction<br/>Each exponent is 4 or an odd prime"]
-    B ==> A["ACTIVE · Comparable summands<br/>Can the primes of C bound<br/>the smaller of r and s?"]
+    B ==> A["ACTIVE · One Frey curve at r and s<br/>Can common traces or signs exclude<br/>candidates passing each separate test?"]
+    B --> G["ESTABLISHED · Fixed primes of C<br/>A fixed small-prime share bounds H<br/>Dyadic C excludes close left bases<br/>in the middle third"]
     B --> E["ESTABLISHED · Height from primes of C<br/>One left exponent fixed at any size<br/>or all exponents with a power-saving gap"]
-    B --> G["ESTABLISHED · Every right base C<br/>At most 2⁴⁰ r² exponents u can<br/>leave a gap at most √H for fixed r"]
-    B --> P["ESTABLISHED · Bases C = hʳ + 1<br/>The gap exceeds √H for prime r ≥ 11,<br/>h ≥ 2 and every u ≥ 3"]
+    B --> P["ESTABLISHED · Gaps below Cᵘ<br/>A uniform count at every C<br/>and no small gaps for a near-power family"]
+    G -.-> O["PARKED · Orders at primes of C<br/>Orders can agree at all precisions<br/>while the residues differ"]
     B --> H["ESTABLISHED · Whole bases<br/>Periods and class groups each<br/>exclude infinitely many even bases"]
     B --> C["ESTABLISHED · Outside pairs<br/>Joint reciprocity excludes pairs<br/>that pass congruences at B"]
     B -.-> J["PARKED · Reciprocity for whole bases<br/>Every eligible B admits outside primes<br/>that pass both tests"]
@@ -47,12 +48,12 @@ flowchart LR
     classDef retired fill:#eef0f2,stroke:#737a80,color:#333a40,stroke-dasharray:2 3
     class A active
     class E,G,P,H,C established
-    class J,D,K parked
+    class O,J,D,K parked
     class F fallback
     class R retired
 ```
 
-For fixed right-hand primes, a sequence of primitive equalities with $H\to\infty$ would require both reduced left exponents to grow and both summands eventually to exceed $H^{1-\delta}$ for every fixed $0<\delta<1$. The bounds grow when the prime set changes. Full Beal also requires the finite ranges at each prime set to be resolved. [Scope of the height bounds](PerfectPowerGap.md) · [Full conjecture](FullConjecture.md)
+For every fixed $C$, balanced candidates with growing prime exponents can have matching multiplicative orders at every precision above $C$. The residues themselves can still differ modulo $C^u$. The proof constructs such examples even when large primes account for almost all of both outside bases. The bounds found so far also depend on the allowed primes of $C$, and the finite searches remain to be resolved. [Order construction](BalancedOutsidePrimes.md#testing-what-the-estimates-leave-open) · [Full-modulus test](ThreePowers.md#testing-the-full-modulus) · [Scope for full Beal](FullConjecture.md)
 
 <a name="results"></a>
 
@@ -71,7 +72,8 @@ For fixed right-hand primes, a sequence of primitive equalities with $H\to\infty
 
 | Status | Route | Result or missing ingredient |
 | --- | --- | --- |
-| **Active** | Comparable summands with both left exponents free | Can the congruences at the primes dividing $C$ bound $\min(r,s)$ in terms of those primes for every primitive equality with both shares in $[1/3,2/3]$? [Scope and current test](#current-direction) |
+| **Active** | Two modular comparisons on one Frey curve | For distinct left primes $r,s\ge5$, can the equality force a common trace or reduction sign that excludes candidates surviving each comparison separately, even when large primes dominate both left bases? [Current test](#current-direction) |
+| Established | Small prime factors of the outside bases | At fixed right support a fixed positive logarithmic contribution from primes up to $\sqrt s$ in $A$, excluding divisors of $s$, gives an effective height bound. A dyadic right base admits an outright middle-third exclusion when $\lvert\log(B/A)\rvert\le1/20{,}000$. [Statement and controls](BalancedOutsidePrimes.md) |
 | Established | Effective height from the primes of $C$ | For each fixed $R=\operatorname{rad} C$, an explicit bound covers every right-base multiplicity and all three exponents when the smaller summand is at most $H^{1-\delta}$ for fixed rational $0<\delta<1$. A fixed left exponent gives a bound at every size. [Bounds and dependence](PerfectPowerGap.md) |
 | Established | Number of small gaps at arbitrary $C$ | At most $2^{40}r^2$ exponents $u\ge3$ per fixed $r,C$ can leave a gap at most $\sqrt{C^u}$ with $C\nmid A$. This holds for every $r\ge3$ and $C\ge2$. [Uniform count](Results.md#how-many-right-exponents-can-leave-a-small-gap) |
 | Established | Gaps at right bases near an $r$-th power | For $C=h^r+1$, $h\ge2$ and prime $r\ge11$, no $u\ge3$ admits a lower $r$-th power within $\sqrt{C^u}$. The proof also gives explicit bounds for the smaller reduced exponents. [Binomial gap theorem](BinomialPowerGap.md) |
@@ -89,6 +91,7 @@ For fixed right-hand primes, a sequence of primitive equalities with $H\to\infty
 | Established | Cubic descent, balanced powers and prime factors | **Reusable results.** These exclude specified candidates or families. The cubic splitting test, for example, is automatic for rational nontorsion points at every odd base prime when all three bases are squarefree and all exponents are prime to three. [Size and congruence tests](Results.md#base-sizes-and-balanced-powers) · [Cubic descent](Results.md#cubic-descent) · [Prime factors and ideal classes](Results.md#prime-factors-and-ideal-classes) |
 | Established | Bounded searches | **Finite evidence.** Lean proves the conjecture for bases at most six with unbounded exponents. A separate search covered bases through 256 and exponents through 1024. [Bounds and search record](Results.md#bounded-verification) |
 | Parked | Excluding whole bases by joint reciprocity and splitting | Every eligible $B$ admits compatible pairs. Reopening this argument requires information about the particular norm factor given by the equation or another independent condition. [Construction and remaining gap](OutsideHeisenberg.md#simultaneous-compatibility-at-every-prescribed-middle-base) |
+| Parked | Orders at the right primes | For every fixed $C$ there are balanced candidates with unbounded exponents that pass the order comparisons at every precision and fail the actual congruence. [Construction](BalancedOutsidePrimes.md#testing-what-the-estimates-leave-open) |
 | Parked | Integral functions at surviving dominant primes | **Parked at the determinant of the cusp conditions.** Fixed sampling and a denominator bound isolate the term that an equality forces to be large. The rank and the sample fields are compatible with arbitrarily large minima when one condition varies. [Norm comparison and determinant](MarkedSectionLattice.md) |
 | Parked | Marked-vector rank test | **Lower bound strengthened.** A large-$p$ equality in the reducible case forces all $q-1$ scalar translates to be independent in the group of $K$-rational points, where $q$ is the coefficient residue-field size. Every scalar component must have positive rank. Reopening the rank argument requires an upper bound below that forced rank. [Rank and quotient proof](MarkedVectorQuotients.md) |
 | Parked | A contradiction from the two first-level ray ranks | **Necessary ranks can coexist.** For common odd-part multiplicity coprime to $2de$ and sufficiently large $p$, the $e$-rank modulo $e^2$ in $\mathbb Q(B^{1/d})$ must reach $(d+3)/2$, and conversely with $d,e$ exchanged. Both kernels survive on one certified squarefree $B$ for $(7,19,113)$. Once all sufficiently small primes divide $B$, every surviving class pair lifts locally everywhere under the stated hypotheses. A contradiction requires a further restriction on the classes supplied by an equality. [Ray-rank theorem](MiddleRayRanks.md) · [Squarefree example](JointPureKernels.md#an-unconditional-squarefree-certificate) · [Local lifting theorem](JointPureKernels.md#what-is-left-when-the-outside-divisors-are-free) |
