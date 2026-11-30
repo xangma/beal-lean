@@ -6,25 +6,28 @@
 
 ## Current direction
 
-Consider a primitive signed equality $a^d+c^e=B^p$ with distinct primes $d,e\ge7$, prime $p$, and $|B|=2^kL^m$ with $k,m\ge1$, $L$ odd and squarefree and $\gcd(m,2de)=1$. **Two ranks determined by $B,d,e$ must both be large.** Above a computable cutoff $P(d,e)$, the $e$-rank of the ray class group of $\mathbb Q(B^{1/d})$ modulo $e^2$ is at least $(d+3)/2$. The same bound holds with $d,e$ exchanged. Failure of either test excludes every pair of outside bases for that $B$ and every $p>P(d,e)$. This works however many primes divide $B$, and whether or not $p\mid B$. [Ray-rank theorem](MiddleRayRanks.md)
+Consider a primitive signed equality $a^d+c^e=B^p$ with distinct odd primes $d,e$. Fix an even $B$ divisible by $de$ whose odd part is squarefree. **There is a computable positive-density set of primes that can divide neither $a$ nor $c$, for every exponent $p$ coprime to $de$.** This includes $p=4$ and both possibilities for divisibility of $B$ by a prime $p$. Factoring the equality specifies a prime ideal above each actual outside divisor and forces it to split in an explicit extension. The outstanding question is whether at least one divisor of $ac$ must violate that condition. [Outside-divisor theorem](JointPureKernels.md#a-restriction-on-both-outside-bases)
 
-When $d,e,p$ all divide $B$ and its odd part is squarefree, there are conclusions for **every** prime $p>\max(d,e)$. Neither outside base can itself be a $p$-th power. If the even power is the sum of two positive powers and some odd prime $\ell\mid B$ satisfies $\ell\ge\sqrt{|B|}$, the ray-rank bound for the field of degree $\min(d,e)$ already holds in this exponent range. [Outside bases](ConcentratedMiddlePrime.md#a-test-on-the-two-integral-outside-powers) · [Direct rank argument](MiddleRayRanks.md#the-class-supplied-by-the-equality)
+**Both earlier rank tests can pass on the same $B$, even when $dep\mid B$.** For a squarefree even $B$, testing the classes above every additional prime of $B$ gives no restriction beyond the original localizations at $e$ and $d$. A certified example at $(d,e,p)=(7,19,113)$ contains $379$, the only prime flagged by the trace formula at this input, and a 1,753-digit prime that passes the period test and accounts for more than $112/113$ of $\log B$. This example supplies two admissible classes. Whether they come from outside powers satisfying the equality is a separate global condition. [Localization theorem](JointPureKernels.md#what-localization-at-the-middle-primes-adds) · [Squarefree certificate](JointPureKernels.md#an-unconditional-squarefree-certificate)
 
-**Next checkpoint.** The equality supplies a specific nonzero class in each field. In the degree-$d$ field its representative is an $e$-th power locally at every prime above $B$, and the other field has the reversed condition. Can both classes survive these local conditions for the same $B$? An exclusion would also apply when the prime factors of the even base are widely dispersed. [Classes forced by the equality](MiddleRayRanks.md#the-class-supplied-by-the-equality) · [What an exclusion would settle for Beal](Results.md#what-ruling-out-all-three-divisibilities-would-settle)
+**Next checkpoint.** Once $B$ contains every prime up to an explicit threshold depending on $d,e$, every surviving pair of classes admits primitive solutions of the two norm equations at every place, for $p>2\max(d,e)$ coprime to $de$. In the squarefree-odd-part family with $d,e\ge7$, the earlier large-$p$ trace bound already forces all those primes into $B$. Can global reciprocity on the two actual norm ideals exclude an integral equality, or can one bound the common denominator depth of a rational point as $B$ varies? [Local lifting and exact global condition](JointPureKernels.md#what-is-left-when-the-outside-divisors-are-free) · [Scope for full Beal](Results.md#what-ruling-out-all-three-divisibilities-would-settle)
 
 ## Pathways to resolving the conjecture
 
 ```mermaid
 flowchart LR
     accTitle: Current, fallback and retired routes for Beal’s conjecture
-    accDescr: For distinct outside primes at least seven and common odd-part multiplicity coprime to twice their product, any large middle exponent forces two ray-class ranks to exceed their baselines. The next question uses splitting at all primes of the same even base. A second route bounds the bases when one prime carries a fixed share. Dashed arrows mark open steps.
+    accDescr: For distinct outside primes at least seven, large middle exponents force two ray-class ranks in the stated family. Both can pass the local tests. Actual divisors of the outside bases must also satisfy a splitting condition. The next question asks whether global reciprocity can rule out an equality. Dashed arrows mark open steps.
     B["Full Beal conjecture<br/>All reduced triples"]
     B -->|Active| F["Distinct outside primes d, e ≥ 7<br/>Common odd-part multiplicity coprime to 2de"]
     F --> D["Large p forces d and e to divide B"]
     D --> G["Good-fibre test forces p to divide B<br/>on specified sets of primes"]
     D -.-> E["Other middle exponents<br/>Can p stay outside B?"]
-    D --> R["Two ray-class ranks exceed their baselines<br/>Includes dispersed prime factors"]
-    R -.-> V["Can both classes be local powers<br/>at every prime dividing the same B?"]
+    D --> R["Two ray-class ranks are necessary<br/>Both can pass on the same squarefree B"]
+    R --> V["When B contains all primes through a fixed bound<br/>every surviving class pair lifts locally everywhere"]
+    D -->|Squarefree odd part| A["Cofactor forbids a positive-density set<br/>of prime divisors of the outside bases"]
+    A -.-> W["Does global reciprocity obstruct<br/>the two actual norm ideals?"]
+    V -.-> W
     F --> T["Isogeny height bounds p<br/>if the power of 2 is at least the odd part"]
     F --> C["Any one prime carries a fixed share<br/>Effective base bound at each large p"]
     C -.-> O["One dominant odd prime<br/>Can the archimedean norm beat the quartic bound?"]
@@ -40,7 +43,8 @@ flowchart LR
 
 | Route | Status and evidence |
 | --- | --- |
-| Divisibility by the exponents | **Both outside primes are forced.** For sufficiently large $p$ in the stated family, $de\mid B$. Also $p\mid B$ for a relative density-one set in the progression $p\equiv-1\pmod{\operatorname{lcm}(de,d-1,e-1)}$ and in specified degree-two classes. [Outside-prime theorem](OutsidePowerPrimes.md) |
+| Divisibility by the exponents | **Both outside primes are forced.** For distinct primes $d,e\ge7$ and $|B|=2^kL^m$ with $L$ odd squarefree, $k,m\ge1$ and $\gcd(m,2de)=1$, a sufficiently large prime $p$ forces $de\mid B$. Also $p\mid B$ for a relative density-one set in the progression $p\equiv-1\pmod{\operatorname{lcm}(de,d-1,e-1)}$ and in specified degree-two classes. [Outside-prime theorem](OutsidePowerPrimes.md) |
+| Ray ranks in the two pure fields | **A necessary test on the even base.** For the same large-$p$ family the $e$-rank modulo $e^2$ in $\mathbb Q(B^{1/d})$ must reach $(d+3)/2$, and conversely with $d,e$ exchanged. If $dep\mid B$, the odd part is squarefree and $p>\max(d,e)$, neither outside base can be a $p$-th power. [Ray-rank theorem and direct positive-summand bound](MiddleRayRanks.md) · [Outside-power exclusion](ConcentratedMiddlePrime.md#a-test-on-the-two-integral-outside-powers) |
 | Heights at dominant primes | **Two effective bounds.** If the power of two is at least the odd part, $p$ is bounded in terms of $d,e$. If a fixed number of primes carries a fixed positive share of $\log|B|$, all bases are bounded at each fixed large $p$. When one odd prime carries half and the odd part is squarefree, a uniform exclusion still needs an arithmetic estimate for the norms of auxiliary functions. [Exponent bound](ToricIsogenyHeight.md) · [Bound on the bases](ConcentratedMiddlePrime.md#a-bound-uniform-in-the-selected-places) · [Limit of the degree estimate](MiddleRayRanks.md#what-the-concentrated-place-height-estimate-still-needs) |
 | Permuting the three powers | **The toric comparison does not transfer.** When an odd outside base becomes the middle base, both permuted systems have good reduction at the dominant prime $\ell\mid B$ away from $2dep$. The original system has toric reduction there. [Local calculation](ConcentratedMiddlePrime.md#what-permuting-the-powers-supplies) |
 | Marked-vector rank test | **Lower bound strengthened.** A large-$p$ equality in the reducible case forces all $q-1$ scalar translates to be independent in the group of $K$-rational points, where $q$ is the coefficient residue-field size. Every scalar component must have positive rank. The quotient calculation supplies no contradictory upper bound. [Rank and quotient proof](MarkedVectorQuotients.md) |
@@ -73,6 +77,7 @@ python3 -I -B verify_eisenstein_bernoulli.py
 python3 -I -B verify_runge_cusp_orbits.py
 gp -fq verify_adapted_frey.gp
 gp -fq verify_pure_middle_ray.gp
+gp -fq verify_joint_pure_kernels.gp
 ```
 
-Lean checks the supporting algebra. PARI/GP certifies seven ray-rank examples and checks the conductor certificate. Python checks pole multiplicities, local powers, forced-prime lists, trace restrictions and period tests. The global height, modularity and rank arguments are written proofs. [Verification details and commands](Results.md#reproduce) · [Results catalogue](Results.md)
+Lean checks the supporting algebra. PARI/GP certifies the squarefree example with two surviving classes, seven ray-rank controls and the conductor calculations. Python checks pole multiplicities, local powers, forced-prime lists, trace restrictions and period tests. The class-field, local lifting, height and modularity arguments are written proofs. [Verification details and commands](Results.md#reproduce) · [Results catalogue](Results.md)

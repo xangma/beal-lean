@@ -1627,6 +1627,40 @@ theorem pure_power_residue_root {G : Type*} [CommGroup G] (z a b : G)
     z = a ^ i * b ^ j := by
   rw [← hp, ← hr, ← zpow_mul, ← zpow_mul, ← zpow_add, h, zpow_one]
 
+/-- The cofactor of a difference of powers at the common residue root. -/
+theorem pure_diagonal_cofactor {A : Type*} [CommRing A] (x : A) (n : ℕ) :
+    (∑ i ∈ Finset.range (n + 1), x ^ i * x ^ (n - i)) = ((n + 1 : ℕ) : A) * x ^ n := by
+  calc
+    _ = ∑ _i ∈ Finset.range (n + 1), x ^ n := by
+      apply Finset.sum_congr rfl
+      intro i hi
+      have hi' := Finset.mem_range.mp hi
+      rw [← pow_add, show i + (n - i) = n by omega]
+    _ = _ := by simp [nsmul_eq_mul]
+
+/-- At an outside divisor, local powers for the coordinate and the
+cofactor force the degree of the binomial to be a residue power. -/
+theorem pure_cofactor_power {G : Type*} [CommGroup G] {d s : ℕ} (cop : d.Coprime s)
+    {a b h r : G} (source : a ^ d = b ^ s) (factor : h ^ s = r * a ^ (d - 1)) :
+    ∃ z : G, z ^ s = r := by
+  obtain ⟨t, ht, _⟩ := common_unit_parameter cop source
+  refine ⟨h / t ^ (d - 1), ?_⟩
+  rw [div_pow, pow_right_comm t (d - 1) s, ht, factor, mul_div_cancel_right]
+
+/-- At the specified degree-one prime the coordinate can be removed from
+the cofactor's power class using the common root and the exponent residue. -/
+theorem pure_specified_ideal_twist {G : Type*} [CommGroup G] (z x b : G)
+    {p r s h k : ℤ} (hx : z ^ p = x) (hb : z ^ r = b)
+    (idx : r * h = p * (r - 1) + s * k) :
+    x ^ (r - 1) / b ^ h = (z ^ (-k)) ^ s := by
+  rw [← hx, ← hb, ← zpow_mul, ← zpow_mul, div_eq_mul_inv, ← zpow_sub, ← zpow_mul]
+  congr 1
+  rw [idx]
+  ring
+
+#print axioms pure_specified_ideal_twist
+#print axioms pure_diagonal_cofactor
+#print axioms pure_cofactor_power
 #print axioms runge_dominant_sup_bound
 #print axioms pure_root_height_cutoff
 #print axioms pure_dominant_positive
