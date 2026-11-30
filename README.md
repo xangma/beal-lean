@@ -6,26 +6,29 @@
 
 ## Current direction
 
-Consider a primitive signed equality $a^d+c^e=B^p$, with distinct primes $d,e\ge7$, prime $p$, and $|B|=2^kL^j$ with $k,j\ge1$, $L$ odd and squarefree, and $\gcd(j,2de)=1$. For all sufficiently large $p$, **every sufficiently large prime divisor $q$ of $B$ must pass a class-group test**. This includes $q=p$ when all three exponents divide $B$. The test also applies when $p\nmid B$ and when arbitrarily many primes share the weight of $B$. Its cutoffs depend only on $d,e$ and have not been evaluated. [Theorem and class-group criterion (6)](CofactorReciprocity.md#the-whole-class-group-quotient-at-every-large-base-prime)
+For every pair of distinct primes $d,e\ge7$, a class-group argument excludes **infinitely many constructed even bases $B$** from a primitive equality $a^d+c^e=B^p$. On each such base, the exclusion holds for positive $a,c$ and every integer $p\ge1$ coprime to $de$, including $p=4$. For signed $a,c$ it holds for every prime $p>P(d,e)$, with an effective, unevaluated cutoff. At an arbitrarily large target prime $p_0$, the construction can arrange either $dep_0\mid B$ or $de\mid B$ with $p_0\nmid B$. [Exclusion and hypotheses](MiddleBaseLocalization.md)
 
-**What the equality supplies.** The outside coordinates give one rational point $Z=[(a,c)-\infty]$ on the Jacobian of $u^d+v^e=B^p$. Above the cutoff, if $Z=mY$ for a rational point $Y$ and a positive integer $m$, then $m\le M(d,e)$. This follows by adding the contributions at the primes of $B$ to the height of the same point. At each large $q\mid B$, $Z$ can be divided locally by $q^h$ up to $h=\lfloor(p\,v_q(|B|)-1)/(de)\rfloor$. The difference forces a quotient $(\mathbb Z/q^h\mathbb Z)^{(d-1)(e-1)}$ in a specified class group. [Rational divisibility bound](CofactorReciprocity.md#adding-the-common-denominator-depths-before-bounding-global-division) · [Field and quotient](CofactorReciprocity.md#the-whole-class-group-quotient-at-every-large-base-prime)
+**Why these bases are excluded.** At $p_0$ the earlier norm equations have simultaneous primitive solutions over every completion. On a companion base the class group also has the quotient that a primitive equality would require at a chosen large prime $q\mid B$. Multiplying this base by a carefully chosen $de$-th power preserves the torsion fields, and the norm equations still have simultaneous primitive local solutions. Inverting the new prime divisors in the class group removes the required quotient already at its first level. This excludes every choice of coprime outside bases $a,c$. [Comparison of the two bases](MiddleBaseLocalization.md#an-ordinary-class-group-quotient-that-actually-disappears) · [Why a primitive equality forces the quotient](CofactorReciprocity.md#the-whole-class-group-quotient-at-every-large-base-prime)
 
-**Next checkpoint.** Can one required quotient be shown to be absent for a varying family of bases that passes the earlier tests? For fixed $d,e$ one can choose a large $q$ in advance. The trace criterion forces it into $B$ for all sufficiently large $p$. The class group still changes with $B$ and with the depth $h$. The known bound on $m$ allows $m=1$ at any exponent $p$. [What would exclude a base](Results.md#a-class-group-test-at-every-large-prime-dividing-the-even-base) · [Scope for full Beal](Results.md#what-ruling-out-all-three-divisibilities-would-settle)
+**The squarefree case remains open.** If the odd part of $B$ is squarefree, inverting the primes of $2deB$ preserves every candidate quotient at large $q$. A primitive equality also requires splitting at the primes of $ac$. The next question is whether an outside divisor forced by the equality can rule out every candidate quotient at one eligible $q$ in the case $dep\mid B$. [Squarefree boundary](MiddleBaseLocalization.md#what-the-same-localization-does-for-squarefree-support) · [Outside divisors forced by the ray relation](Results.md#what-cofactor-reciprocity-detects) · [Scope for full Beal](Results.md#what-ruling-out-all-three-divisibilities-would-settle)
 
 ## Pathways to resolving the conjecture
 
 ```mermaid
 flowchart LR
     accTitle: Current, fallback and retired routes for Beal’s conjecture
-    accDescr: In the stated family, adding denominator depths bounds rational division of the point supplied by a candidate equality. Local division then forces a class-group quotient at every large prime of the even base. The open step is to prove one required quotient is absent. Dashed arrows mark open steps.
+    accDescr: A necessary class-group quotient disappears on constructed even bases. For squarefree odd parts, inverting the primes of the base preserves every candidate quotient. An open step is to use a divisor of an outside base supplied by the equality. Dashed arrows mark open steps.
     B["Full Beal conjecture<br/>All reduced triples"]
-    B -->|Active| F["Distinct outside primes d, e ≥ 7<br/>Common odd-part multiplicity coprime to 2de"]
-    F --> D["Large p forces d and e to divide B"]
+    B -->|Active| V["Distinct outside primes d, e ≥ 7"]
+    V --> F["Common odd-part multiplicity coprime to 2de<br/>Large prime p"]
+    F --> D["The equality forces d and e to divide B"]
     D --> G["Good-fibre test forces p to divide B<br/>on specified sets of primes"]
     D -.-> E["Other middle exponents<br/>Can p stay outside B?"]
-    F --> Z["One rational point on the Jacobian<br/>Denominator depths bound its rational divisibility"]
-    Z --> R["Every large q dividing B<br/>forces a specified class-group quotient"]
-    R -.-> W["Can one required quotient be ruled out<br/>as the even base varies?"]
+    F --> Z["A primitive equality forces a class-group quotient<br/>at each eligible depth at large q dividing B"]
+    V --> I["Constructed bases with unequal multiplicities<br/>Both norm equations have primitive local points at the target"]
+    I --> X["Inverting selected base primes removes the first quotient<br/>These bases are excluded"]
+    Z -->|Squarefree odd part| S0["Inverting the base primes preserves every candidate quotient"]
+    S0 -.-> W["Can a forced divisor of an outside base<br/>rule out every candidate at one q?"]
     D -->|Squarefree odd part| A["Outside divisors satisfy cofactor conditions<br/>Their Artin-symbol product is trivial"]
     F --> T["Isogeny height bounds p<br/>if the power of 2 is at least the odd part"]
     F --> C["Any one prime carries a fixed share<br/>Effective base bound at each large p"]
@@ -42,6 +45,7 @@ flowchart LR
 
 | Route | Status and evidence |
 | --- | --- |
+| Class groups at the primes of the even base | **An infinite family is excluded for every distinct prime pair $d,e\ge7$.** The construction uses new prime factors of multiplicity $de$. For squarefree odd parts, the same localization preserves all candidate quotients. [Construction](MiddleBaseLocalization.md#a-finite-certificate-using-only-divisors-of-the-middle-base) · [Squarefree case](MiddleBaseLocalization.md#what-the-same-localization-does-for-squarefree-support) |
 | Divisibility by the exponents | **Both outside primes are forced.** For distinct primes $d,e\ge7$ and $|B|=2^kL^m$ with $L$ odd squarefree, $k,m\ge1$ and $\gcd(m,2de)=1$, a sufficiently large prime $p$ forces $de\mid B$. Also $p\mid B$ for a relative density-one set in the progression $p\equiv-1\pmod{\operatorname{lcm}(de,d-1,e-1)}$ and in specified degree-two classes. [Outside-prime theorem](OutsidePowerPrimes.md) |
 | Ray ranks in the two pure fields | **Necessary ranks can coexist.** For the same large-$p$ family the $e$-rank modulo $e^2$ in $\mathbb Q(B^{1/d})$ must reach $(d+3)/2$, and conversely with $d,e$ exchanged. Both kernels survive on one certified squarefree $B$ for $(7,19,113)$. Once all sufficiently small primes divide $B$, every surviving class pair lifts locally everywhere under the stated hypotheses. [Ray-rank theorem](MiddleRayRanks.md) · [Squarefree example](JointPureKernels.md#an-unconditional-squarefree-certificate) · [Local lifting theorem](JointPureKernels.md#what-is-left-when-the-outside-divisors-are-free) |
 | Heights at dominant primes | **Two effective bounds.** If the power of two is at least the odd part, $p$ is bounded in terms of $d,e$. If a fixed number of primes carries a fixed positive share of $\log|B|$, all bases are bounded at each fixed large $p$. When one odd prime carries half and the odd part is squarefree, a uniform exclusion still needs an arithmetic estimate for the norms of auxiliary functions. [Exponent bound](ToricIsogenyHeight.md) · [Bound on the bases](ConcentratedMiddlePrime.md#a-bound-uniform-in-the-selected-places) · [Limit of the degree estimate](MiddleRayRanks.md#what-the-concentrated-place-height-estimate-still-needs) |

@@ -1691,6 +1691,52 @@ theorem marked_division_bound {m y C : ℝ} (hm : 1 ≤ m) (hy : 1 ≤ y) (hC : 
   by_contra! contra
   nlinarith only [bound, mul_pos (sub_pos.mpr contra) (lt_of_lt_of_le zero_lt_one h1)]
 
+/-- Localization at prime classes fixed by decomposition groups whose target
+invariants vanish leaves the whole image of an equivariant map available. -/
+theorem localized_prime_classes_in_kernel {C V : Type*} [AddCommGroup C] [AddCommGroup V]
+    (f : C →+ V) (primes : Set C) {D : C → Type*}
+    (σ : (x : C) → D x → C → C) (τ : (x : C) → D x → V → V)
+    (fixed : ∀ x ∈ primes, ∀ g, σ x g x = x)
+    (equivariant : ∀ x ∈ primes, ∀ g z, f (σ x g z) = τ x g (f z))
+    (invariants : ∀ x ∈ primes, ∀ v, (∀ g, τ x g v = v) → v = 0) :
+    AddSubgroup.closure primes ≤ f.ker := by
+  apply (AddSubgroup.closure_le f.ker).mpr
+  intro x hx
+  apply invariants x hx (f x)
+  intro g
+  rw [← equivariant x hx g x, fixed x hx g]
+
+/-- Both integral factors in the Dickson root identity are bounded for
+arbitrary signs and prime multiplicities of the middle base. -/
+theorem dickson_factor_sizes {w y H B : ℤ} {p : ℕ} (hB : B ≠ 0)
+    (root : (w - 2 * y) * H ^ 2 = -4 * B ^ p) :
+    max (w - 2 * y).natAbs (H.natAbs ^ 2) ≤ 4 * B.natAbs ^ p := by
+  have pos : 0 < 4 * B.natAbs ^ p := Nat.mul_pos (by decide) (pow_pos (Int.natAbs_pos.mpr hB) _)
+  have h := congrArg Int.natAbs root
+  simp only [Int.natAbs_mul, Int.natAbs_pow] at h
+  change (w - 2 * y).natAbs * H.natAbs ^ 2 = 4 * B.natAbs ^ p at h
+  exact max_le (Nat.le_of_dvd pos ⟨_, h.symm⟩)
+    (Nat.le_of_dvd pos ⟨_, h.symm.trans (Nat.mul_comm _ _)⟩)
+
+/-- Scaling the primitive seed at exponent one gives a global point on
+both norm covers, with the indicated scalar roots of their binomials. -/
+theorem scaled_pure_seed_point {A : Type*} [CommRing A] {r : ℕ} (s : ℕ) (hr : Odd r)
+    (m t n α β : A) :
+    (-(m ^ s)) ^ r + (t * m ^ r) ^ s = (t ^ s - 1) * m ^ (r * s) ∧
+    (n * m) ^ s * α - (-(m ^ s)) = (1 + n ^ s * α) * m ^ s ∧
+    (n * m) ^ r * β - t * m ^ r = (t - n ^ r * β) * (-m) ^ r := by
+  constructor
+  · rw [hr.neg_pow, mul_pow, ← pow_mul, ← pow_mul, Nat.mul_comm s r]
+    ring
+  constructor
+  · rw [mul_pow]
+    ring
+  · rw [mul_pow, hr.neg_pow]
+    ring
+
+#print axioms scaled_pure_seed_point
+#print axioms localized_prime_classes_in_kernel
+#print axioms dickson_factor_sizes
 #print axioms pure_ray_first_digit
 #print axioms odd_inverted_artin_product
 #print axioms marked_division_bound
