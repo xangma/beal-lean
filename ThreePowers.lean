@@ -2109,6 +2109,69 @@ theorem ridout_nested_spacing {a b m : ℕ} {x T : ℝ} (hm : 0 < m) (hT : 0 < T
     simpa [div_eq_mul_inv] using hdiff.trans_le (mul_le_mul_of_nonneg_left herr hmpos.le)
   simpa using (lt_div_iff₀ hT).mp hdiv
 
+/-- Removing multiples of r from the valuations of H leaves a coefficient
+bounded by the (r-1)-st power of its radical. -/
+theorem power_gap_support_split (S : Finset ℕ) (v : ℕ → ℕ) {r : ℕ}
+    (hr : 0 < r) (hp : ∀ p ∈ S, 1 ≤ p) :
+    (∏ p ∈ S, p ^ v p) =
+      (∏ p ∈ S, p ^ (v p % r)) * (∏ p ∈ S, p ^ (v p / r)) ^ r ∧
+    (∏ p ∈ S, p ^ (v p % r)) ≤ (∏ p ∈ S, p) ^ (r-1) := by
+  constructor
+  · rw [← Finset.prod_pow, ← Finset.prod_mul_distrib]
+    apply Finset.prod_congr rfl
+    intro p _
+    rw [← pow_mul, ← pow_add, Nat.mul_comm (v p / r) r, Nat.mod_add_div]
+  · rw [← Finset.prod_pow]
+    apply Finset.prod_le_prod
+    intro p h
+    exact pow_le_pow_right' (hp p h) (by have := Nat.mod_lt (v p) hr; omega)
+
+/-- The moving denominator enters the superelliptic equation as an S-unit. -/
+theorem power_gap_normalized_equation {A B D W : ℚ} {r s : ℕ} (hD : D ≠ 0)
+    (h : A^r + B^s = W*D^r) : W - (A/D)^r = B^s/D^r := by
+  rw [div_pow, sub_div' (pow_ne_zero r hD)]
+  congr 1
+  linarith
+
+/-- Recover the height of the right side from the bounded coefficient and
+the denominator height of the reduced S-integral point. -/
+theorem power_gap_height_transfer {W D R T : ℝ} {r : ℕ}
+    (hW : 0 < W) (hD : 0 < D) (hcoef : W ≤ R^(r-1))
+    (hden : Real.log D ≤ T) :
+    Real.log (W*D^r) ≤ ((r-1 : ℕ) : ℝ)*Real.log R + r*T := by
+  have hc := Real.log_le_log hW hcoef
+  rw [Real.log_pow] at hc
+  rw [Real.log_mul hW.ne' (pow_ne_zero r hD.ne'), Real.log_pow]
+  exact add_le_add hc (mul_le_mul_of_nonneg_left hden (Nat.cast_nonneg r))
+
+/-- Solve the weighted logarithmic inequality with a cutoff independent of
+the valuations of H and of both outside exponents. -/
+theorem power_gap_log_cutoff {X K δ : ℝ} (hX : 0 < X) (hK : 0 < K) (hδ : 0 < δ)
+    (h : δ*X < 1 + K*(1 + Real.log X)) :
+    X < (2 + 2*K*(1 + Real.log (K/δ)))/δ := by
+  have hscale : 0 < K/δ := div_pos hK hδ
+  have hz : 0 < X/(K/δ) := div_pos hX hscale
+  have hhalf := Real.log_le_sub_one_of_pos (half_pos hz)
+  rw [Real.log_div hz.ne' (by norm_num)] at hhalf
+  have hzlog : Real.log (X/(K/δ)) ≤ X/(K/δ)/2 := by
+    linarith [Real.log_le_sub_one_of_pos (by norm_num : (0:ℝ) < 2)]
+  have hmajor := mul_le_mul_of_nonneg_left hzlog hK.le
+  have he : K*(X/(K/δ)/2) = δ*X/2 := by field_simp
+  rw [he, Real.log_div hX.ne' hscale.ne'] at hmajor
+  apply (lt_div_iff₀ hδ).mpr
+  nlinarith
+
+/-- The unit polynomials controlling the two dyadic fourth-root cases. -/
+theorem power_gap_dyadic_units (z : ℤ) :
+    (1+4*z)^4 - 1 = 16*z*(1+2*(3*z+8*z^2+8*z^3)) ∧
+    (1+4*z)^2 - 1 = 8*z*(1+2*z) := by
+  constructor <;> ring
+
+#print axioms power_gap_support_split
+#print axioms power_gap_normalized_equation
+#print axioms power_gap_height_transfer
+#print axioms power_gap_log_cutoff
+#print axioms power_gap_dyadic_units
 #print axioms ridout_gap_approximation
 #print axioms ridout_local_weight
 #print axioms ridout_coefficient_cutoff
