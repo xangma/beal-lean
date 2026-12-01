@@ -176,7 +176,8 @@
       }
       if (paragraph.textContent.trim()) content.append(paragraph);
     }
-    const id = group === "Active" ? "current-direction" : slug(title);
+    const anchor = heading.querySelector("a[name], a[id]");
+    const id = group === "Active" ? "current-direction" : (anchor?.name || anchor?.id || slug(title));
     return { group, title, label, content, references, id, searchable:(group + " " + title + " " + textOf(content)).toLowerCase() };
   }
   const routes = [];
