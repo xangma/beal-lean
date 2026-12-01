@@ -37,6 +37,11 @@ flowchart TD
     H -.-> F["Fallback · Prove a uniform height bound<br/>and clear the finite range"]
     classDef active fill:#d9f4e9,stroke:#24624c,color:#123c2f,stroke-width:3px
     class A active
+    click B href "Beal.lean"
+    click T href "#the-two-boundary-forms-at-the-forced-prime-2"
+    click A href "#current-direction"
+    click H href "FullConjecture.md#a-height-estimate-that-would-suffice"
+    click F href "#height-and-radical"
 ```
 
 <a name="results"></a>
@@ -50,7 +55,7 @@ Each route links to its hypotheses and evidence. The [full results catalogue](Re
 
 | Route | Result and evidence |
 | --- | --- |
-| The two boundary forms at the forced prime 2 | For each pair of distinct odd outside primes $q>r$, a match at boundary $i$ forces the prime exponent $p$ of the even term to divide $D_i(q,r)$. For $(q,r)=(5,3)$ neither boundary admits an allowed $p$. [Proof and certificate](HilbertSources.md#the-two-boundary-traces-at-the-forced-prime-2) |
+| <a name="the-two-boundary-forms-at-the-forced-prime-2"></a>The two boundary forms at the forced prime 2 | For each pair of distinct odd outside primes $q>r$, a match at boundary $i$ forces the prime exponent $p$ of the even term to divide $D_i(q,r)$. For $(q,r)=(5,3)$ neither boundary admits an allowed $p$. [Proof and certificate](HilbertSources.md#the-two-boundary-traces-at-the-forced-prime-2) |
 | The exponent prime distinguishes two CM forms | At $p\mid b$ with $p^h\equiv-1\pmod{qr}$ for some $h\ge1$, supersingular reduction excludes both trivial-solution CM matches. [Precise statement](Results.md#two-cm-forms-at-the-middle-exponent) |
 | Good reduction for every reduced triple | The four-point abelian variety has good reduction outside primes dividing $2rsu$. For a fixed reduced triple with maximum at least 7, its CM fibres admit an effective finite search. [Proof and scope](Results.md#good-reduction-from-three-exact-powers) |
 | Divisor classes and rank over a full point field | For mixed reduced exponents of maximum at least 7, an actual full-image point outside a computable finite set forces rank growth of at least $d-1$, where $d$ is the point-field degree. [Rank and period criteria](Results.md#rank-forced-by-a-full-point-field) |
@@ -121,7 +126,7 @@ Each route links to its hypotheses and evidence. The [full results catalogue](Re
 
 | Route | Sufficient bound and evidence |
 | --- | --- |
-| Height and radical | For every primitive counterexample, $H=C^u\ge2^{80}$ and $R^{105}<H^{71}$, where $R=\operatorname{rad}(ABC)$ is the product of the distinct base primes. An effective $H\le K R^\kappa$ with explicit $K$ and $0<\kappa<105/71$, uniform in the exponents, would leave a finite range to check. The unproved bound $H\le2^{16}R^{7/6}$ would already force $H<2^{80}$, inside the verified range. In the distinct-prime regime studied by the derivative method, the known norm estimate can hold with zero Wronskian. [Height argument](FullConjecture.md#a-height-estimate-that-would-suffice) · [Limit of the derivative estimate](PowerWronskian.md) |
+| <a name="height-and-radical"></a>Height and radical | For every primitive counterexample, $H=C^u\ge2^{80}$ and $R^{105}<H^{71}$, where $R=\operatorname{rad}(ABC)$ is the product of the distinct base primes. An effective $H\le K R^\kappa$ with explicit $K$ and $0<\kappa<105/71$, uniform in the exponents, would leave a finite range to check. The unproved bound $H\le2^{16}R^{7/6}$ would already force $H<2^{80}$, inside the verified range. In the distinct-prime regime studied by the derivative method, the known norm estimate can hold with zero Wronskian. [Height argument](FullConjecture.md#a-height-estimate-that-would-suffice) · [Limit of the derivative estimate](PowerWronskian.md) |
 
 </details>
 
@@ -137,3 +142,13 @@ lake env lean ThreePowers.lean
 ```
 
 The verification guide gives all commands and records what each one checks. [Lean and PARI/GP](Results.md#lean-and-parigp) · [Python certificates](Results.md#integer-certificates) · [Fixed-exponent calculations](Results.md#fixed-exponent-calculations) · [Bounded search](Results.md#bounded-search)
+
+### Interactive pathway
+
+Expand the route groups above to browse in the private repository. For an offline, searchable guide with a clickable proof map, run the following from a checkout with Pandoc and Mermaid CLI (`mmdc`) installed, then open `beal-pathway.html` in a browser. The export reads the diagram and route entries directly from this page. Its evidence links point to the checked-out revision on GitHub.
+
+```sh
+pandoc README.md -f gfm+tex_math_dollars -t html5 --mathml --standalone \
+  --lua-filter=pathway-map.lua --template=pathway.template.html \
+  --metadata revision="$(git rev-parse HEAD)" -o beal-pathway.html
+```

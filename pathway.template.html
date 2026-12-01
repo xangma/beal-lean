@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="source-revision" content="$if(revision)$$revision$$else$main$endif$">
+<title>Beal proof pathway</title>
+<style>
+  :root { color-scheme: light; --ink:#192720; --muted:#58625d; --rule:#cfd6d1; --accent:#086455; --wash:#e9f3ee; --serif:"STIX Two Text","Iowan Old Style",Georgia,serif; --sans:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif }
+  *,*::before,*::after { box-sizing:border-box }
+  body { margin:0; color:var(--ink); background:white; font:16px/1.5 var(--sans) }
+  .sheet { max-width:1220px; margin:auto; padding:clamp(24px,3vw,44px) clamp(20px,5vw,72px) 48px }
+  a { color:var(--accent); text-underline-offset:3px }
+  a:hover { text-decoration-thickness:2px }
+  :focus-visible { outline:2px solid var(--accent); outline-offset:3px }
+  button,input { font:inherit }
+  button,summary { cursor:pointer }
+  [hidden] { display:none !important }
+  .top { display:flex; justify-content:space-between; align-items:baseline; gap:20px }
+  h1,h2 { font-family:var(--serif); font-weight:500; letter-spacing:-.04em; text-wrap:balance }
+  h1 { margin:0; font-size:clamp(2.45rem,5.4vw,4.6rem); line-height:1.04 }
+  #guide { flex:none; font-size:.87rem; font-weight:650 }
+  .intro { max-width:95ch; font:1.15rem/1.55 var(--serif); margin:14px 0 11px }
+  #map-panel { border:0 }
+  #map-panel summary { width:fit-content; color:var(--accent); padding:2px 0 12px }
+  #map-panel .chevron { margin:0 2px }
+  #map-panel p { color:var(--muted); font-size:.88rem; margin:4px 0 8px }
+  #map-figure { overflow-x:auto; padding:0 4px 16px }
+  #map-figure svg { display:block; min-width:510px; margin-inline:auto }
+  #map-figure a:focus-visible { outline-width:3px }
+  .layout { border-top:2px solid var(--ink); display:grid; grid-template-columns:minmax(210px,31%) minmax(0,1fr) }
+  nav { padding:25px clamp(18px,2.3vw,32px) 20px 0; border-right:1px solid var(--rule) }
+  .search { display:flex; align-items:center; gap:9px; border:1px solid #a3afa7; border-radius:4px; padding:8px 11px; background:white; color:var(--muted) }
+  .search::before { content:""; display:block; width:15px; height:15px; flex:none; background:radial-gradient(circle at 40% 40%, transparent 3.7px, currentColor 4px, currentColor 5.3px, transparent 5.6px),linear-gradient(46deg,transparent 40%,currentColor 44%,currentColor 58%,transparent 61%) right bottom / 7px 7px no-repeat }
+  .search:focus-within { outline:2px solid var(--accent); outline-offset:2px }
+  input { min-width:0; width:100%; border:0; background:transparent; color:var(--ink); font-size:.91rem; padding:0 1px }
+  input:focus-visible { outline:0 }
+  #groups { margin-top:16px }
+  details { border-bottom:1px solid var(--rule) }
+  summary { display:flex; align-items:center; gap:9px; list-style:none; padding:12px 1px; font-size:.88rem; font-weight:680 }
+  summary::-webkit-details-marker { display:none }
+  .dot { display:inline-block; width:.58rem; height:.58rem; border-radius:50%; background:var(--tone); flex:none }
+  [data-group="active"] { --tone:#087461 }
+  [data-group="established"] { --tone:#416680 }
+  [data-group="parked"] { --tone:#986715 }
+  [data-group="retired"] { --tone:#836d63 }
+  [data-group="fallback"] { --tone:#77618b }
+  .count { margin-left:auto; color:var(--muted); font-variant-numeric:tabular-nums; font-weight:450 }
+  .chevron { width:7px; height:7px; border-right:1.5px solid var(--muted); border-bottom:1.5px solid var(--muted); transform:rotate(-45deg); margin:0 5px }
+  details[open] .chevron { transform:translateY(-2px) rotate(45deg) }
+  .route-link { display:block; padding:8px 11px; border-left:3px solid transparent; color:var(--ink); text-decoration:none; font-size:.85rem; line-height:1.4; overflow-wrap:break-word }
+  .route-link:hover { background:#f0f3ee }
+  .route-link[aria-current] { color:var(--accent); background:var(--wash); border-color:var(--accent); font-weight:650 }
+  details .route-link:last-child { margin-bottom:8px }
+  #empty { margin-top:20px; font-size:.9rem }
+  #empty p { margin:0 0 8px }
+  #empty button { border:0; color:var(--accent); padding:0; text-decoration:underline; background:transparent }
+  #reader { padding:clamp(24px,3.2vw,43px) 0 48px clamp(22px,4.2vw,63px); min-height:480px; scroll-margin-top:12px }
+  #reader:focus:not(:focus-visible) { outline:none }
+  .status { display:flex; align-items:center; gap:8px; font-size:.76rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--tone) }
+  h2 { margin:12px 0 21px; font-size:clamp(2rem,3.3vw,3.15rem); line-height:1.09 }
+  #copy { max-width:65ch; font:1.13rem/1.62 var(--serif); overflow-wrap:break-word }
+  #copy p { margin:0 0 .85em }
+  #copy strong { font-weight:680 }
+  #evidence { margin-top:28px; padding-top:16px; border-top:1px solid var(--rule) }
+  #evidence h3 { margin:0 0 9px; font:650 .86rem var(--sans) }
+  #links { list-style:none; margin:0; padding:0; display:flex; flex-wrap:wrap; gap:6px 20px }
+  #links a { display:inline-block; font-size:.88rem }
+  .mobile-menu { display:none }
+  .sr { position:absolute; width:1px; height:1px; padding:0; overflow:hidden; clip-path:inset(50%); white-space:nowrap }
+  @media(max-width:720px) {
+    .sheet { padding:24px 18px 32px }
+    .top { align-items:center; gap:10px }
+    h1 { font-size:clamp(2rem,7vw,2.8rem) }
+    #guide { font-size:.78rem }
+    .intro { font-size:1.02rem; margin:12px 0 9px }
+    .layout { display:block }
+    .mobile-menu { display:flex; width:100%; align-items:center; justify-content:space-between; padding:12px 3px; background:transparent; color:var(--accent); border:0; border-bottom:1px solid var(--rule); font-size:.88rem; font-weight:650 }
+    nav { border:0; padding:15px 0 0 }
+    nav:not(.browsing) { display:none }
+    #groups { margin-top:8px }
+    #reader { padding:23px 3px; min-height:0 }
+    h2 { margin-top:10px; font-size:2.1rem }
+    #copy { font-size:1.06rem }
+  }
+</style>
+</head>
+<body>
+<main class="sheet">
+  <header>
+    <div class="top"><h1>Beal proof pathway</h1><a id="guide" href="https://github.com/xangma/beal-lean#pathways-to-resolving-the-conjecture">Proof guide ↗</a></div>
+    <p class="intro">Beal’s conjecture asks whether a prime must divide all three bases whenever
+      <math><msup><mi>A</mi><mi>r</mi></msup><mo>+</mo><msup><mi>B</mi><mi>s</mi></msup><mo>=</mo><msup><mi>C</mi><mi>u</mi></msup></math>
+      in positive integers with <math><mi>r</mi><mo>,</mo><mi>s</mi><mo>,</mo><mi>u</mi><mo>&gt;</mo><mn>2</mn></math>.</p>
+  </header>
+  <details id="map-panel" hidden>
+    <summary>Proof map <span class="chevron" aria-hidden="true"></span></summary>
+    <p id="map-caption"></p><div id="map-figure"></div>
+  </details>
+  <div class="layout">
+    <button type="button" id="browse" class="mobile-menu" aria-controls="routes" aria-expanded="false">Browse routes <span aria-hidden="true">⌄</span></button>
+    <nav id="routes" aria-label="Proof routes">
+      <label class="search"><span class="sr">Search routes</span><input id="search" type="search" placeholder="Search routes" autocomplete="off"></label>
+      <div id="groups"></div>
+      <div id="empty" hidden><p>No matching routes.</p><button type="button" id="clear">Clear search</button></div>
+      <span id="match-count" class="sr" role="status"></span>
+    </nav>
+    <article id="reader" tabindex="-1" aria-labelledby="route-title">
+      <div class="status"><span class="dot" aria-hidden="true"></span><span id="status"></span></div>
+      <h2 id="route-title"></h2><div id="copy"></div>
+      <section id="evidence" aria-labelledby="evidence-heading" hidden><h3 id="evidence-heading">Proof references</h3><ul id="links"></ul></section>
+    </article>
+  </div>
+  <noscript>Open the proof guide above for the current question and all route details.</noscript>
+</main>
+<template id="proof-source">$body$</template>
+<script>
+  "use strict";
+  const byId = id => document.getElementById(id);
+  const source = byId("proof-source").content;
+  const revision = document.querySelector('meta[name="source-revision"]').content;
+  const guide = "https://github.com/xangma/beal-lean/blob/" + encodeURIComponent(revision) + "/README.md";
+  byId("guide").href = guide + "#pathways-to-resolving-the-conjecture";
+
+  function textOf(node) {
+    const copy = node.cloneNode(true);
+    copy.querySelectorAll("annotation,annotation-xml").forEach(item => item.remove());
+    for (const item of Array.from(copy.querySelectorAll("msup,msub")).reverse()) {
+      const [base, index] = item.children;
+      item.replaceWith(base.textContent + (item.localName === "msup" ? "^" : "_") + index.textContent);
+    }
+    return copy.textContent.replace(/\s+/g, " ").trim();
+  }
+  function element(tag, className, text) {
+    const node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text) node.textContent = text;
+    return node;
+  }
+  function safeLink(link) {
+    const url = new URL(link.getAttribute("href"), guide);
+    if (!["http:", "https:"].includes(url.protocol)) return null;
+    const item = element("a", "", textOf(link));
+    item.href = url.href;
+    return item;
+  }
+  function slug(title) {
+    return title.toLowerCase().match(/[a-z0-9]+/g).join("-");
+  }
+  function makeRoute(group, heading, blocks) {
+    const title = textOf(heading);
+    const label = document.createDocumentFragment();
+    for (const child of heading.childNodes) label.append(child.cloneNode(true));
+    for (const link of label.querySelectorAll("a")) link.replaceWith(...link.childNodes);
+    const content = document.createDocumentFragment();
+    const references = new Map();
+    for (const block of blocks) {
+      const paragraph = element("p");
+      for (const child of block.childNodes) paragraph.append(child.cloneNode(true));
+      for (const link of paragraph.querySelectorAll("a[href]")) {
+        const item = safeLink(link);
+        if (item) {
+          link.href = item.href;
+          if (!references.has(item.href)) references.set(item.href, item);
+        }
+      }
+      // The guide ends each result with evidence links separated by middle dots.
+      while (paragraph.lastChild) {
+        const last = paragraph.lastChild;
+        if (last.nodeName === "A" || (last.nodeType === Node.TEXT_NODE && !last.textContent.replace(/[·\s]/g, ""))) last.remove();
+        else break;
+      }
+      if (paragraph.textContent.trim()) content.append(paragraph);
+    }
+    const id = group === "Active" ? "current-direction" : slug(title);
+    return { group, title, label, content, references, id, searchable:(group + " " + title + " " + textOf(content)).toLowerCase() };
+  }
+  const routes = [];
+  const activeTitle = source.querySelector("#current-direction + h3");
+  const activeBlocks = [];
+  for (let part = activeTitle.nextElementSibling; part && part.tagName === "P"; part = part.nextElementSibling) activeBlocks.push(part);
+  routes.push(makeRoute("Active", activeTitle, activeBlocks));
+  for (const group of source.querySelectorAll("details")) {
+    const label = group.querySelector("summary strong");
+    const table = group.querySelector("table");
+    if (!label || !table || textOf(table.querySelector("th")) !== "Route") continue;
+    for (const row of table.tBodies[0].rows) {
+      routes.push(makeRoute(textOf(label), row.cells[0], [row.cells[1]]));
+    }
+  }
+
+  const graph = source.querySelector("svg#proof-map-svg");
+  if (graph) {
+    const panel = byId("map-panel");
+    const caption = source.querySelector("#pathways-to-resolving-the-conjecture + p");
+    byId("map-caption").textContent = textOf(caption);
+    for (const link of graph.querySelectorAll("a")) {
+      const href = link.getAttribute("href") || link.getAttributeNS("http://www.w3.org/1999/xlink", "href");
+      if (!href) continue;
+      const local = href.startsWith("#") && routes.some(route => "#" + route.id === href);
+      link.setAttribute("href", local ? href : new URL(href, guide).href);
+      link.setAttribute("tabindex", "0");
+      const label = link.querySelector(".nodeLabel");
+      if (label) link.setAttribute("aria-label", textOf(label));
+      if (local) link.addEventListener("click", event => {
+        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+        search.value = "";
+        filter();
+        panel.open = false;
+        byId("reader").focus();
+      });
+    }
+    byId("map-figure").append(graph);
+    panel.hidden = false;
+  }
+
+  const listing = new Map();
+  const links = new Map();
+  for (const route of routes) {
+    let group = listing.get(route.group);
+    if (!group) {
+      const details = element("details");
+      const summary = element("summary");
+      const count = element("span", "count");
+      details.dataset.group = route.group.toLowerCase();
+      summary.append(element("span", "dot"), route.group, count, element("span", "chevron"));
+      details.append(summary);
+      byId("groups").append(details);
+      group = { details, count, routes:[] };
+      listing.set(route.group, group);
+    }
+    const link = element("a", "route-link");
+    link.append(route.label.cloneNode(true));
+    link.href = "#" + route.id;
+    group.details.append(link);
+    group.routes.push(route);
+    links.set(route.id, link);
+  }
+  const search = byId("search");
+  let selected;
+  function filter() {
+    const query = search.value.trim().toLowerCase();
+    let total = 0;
+    for (const group of listing.values()) {
+      let hits = 0;
+      for (const route of group.routes) {
+        const match = route.searchable.includes(query);
+        links.get(route.id).hidden = !match;
+        if (match) hits++;
+      }
+      total += hits;
+      group.count.textContent = String(hits);
+      group.details.hidden = hits === 0;
+      group.details.open = query ? hits > 0 : group.routes.includes(selected);
+    }
+    byId("empty").hidden = total !== 0;
+    byId("match-count").textContent = query ? total + " matching routes" : "";
+  }
+  function readLocation() {
+    const id = location.hash.slice(1);
+    selected = routes.find(route => route.id === id) || routes[0];
+    if (!selected.searchable.includes(search.value.trim().toLowerCase())) {
+      search.value = "";
+      filter();
+    }
+    for (const link of links.values()) link.removeAttribute("aria-current");
+    links.get(selected.id).setAttribute("aria-current", "page");
+    listing.get(selected.group).details.open = true;
+    byId("reader").dataset.group = selected.group.toLowerCase();
+    byId("status").textContent = selected.group;
+    byId("route-title").replaceChildren(selected.label.cloneNode(true));
+    byId("copy").replaceChildren(selected.content.cloneNode(true));
+    byId("links").replaceChildren();
+    for (const link of selected.references.values()) {
+      const li = element("li");
+      li.append(link.cloneNode(true));
+      byId("links").append(li);
+    }
+    byId("evidence").hidden = !selected.references.size;
+    document.title = selected.title + " | Beal proof pathway";
+  }
+  function browse(open) {
+    byId("routes").classList.toggle("browsing", open);
+    byId("browse").setAttribute("aria-expanded", String(open));
+  }
+  byId("browse").addEventListener("click", () => browse(byId("browse").getAttribute("aria-expanded") !== "true"));
+  byId("groups").addEventListener("click", event => {
+    if (!event.target.closest(".route-link") || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    browse(false);
+    byId("reader").focus({preventScroll:true});
+  });
+  byId("clear").addEventListener("click", () => { search.value = ""; filter(); search.focus(); });
+  search.addEventListener("input", filter);
+  window.addEventListener("hashchange", readLocation);
+  readLocation();
+  filter();
+</script>
+</body>
+</html>
