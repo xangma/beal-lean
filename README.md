@@ -6,13 +6,13 @@
 
 ## Current direction
 
-### Can the modular method rule out primitive equalities in a new infinite class?
+### Can the even-exponent bound extend to two varying outside primes?
 
-The next target is a previously untreated infinite class that allows arbitrary prime divisors in the bases. A comparison at 2 now controls the two modular forms with complex multiplication (CM) that arise from trivial solutions. Other CM and non-CM forms and the possibility of a reducible representation remain. [Boundary comparison](HilbertSources.md#the-two-boundary-traces-at-the-forced-prime-2) · [Other modular sources](HilbertSources.md#which-cm-and-small-image-sources-are-excluded)
+In a primitive signed equality $a^q+b^p+c^r=0$, put the even base $b$ in the middle. For distinct primes $q>r\ge5$, the next test is the crossed case $r\mid a$ and $q\mid c$. Neither outside prime then divides $b$. Can one bound $p$ in terms of $q,r$ while allowing all additional prime factors of the bases to vary? [Existing modularity hypotheses](ModularityBridge.md#modularity-at-the-outside-comparison-prime) · [Earlier bound with the primes on their own bases](HilbertSources.md)
 
-**What is proved.** With three distinct odd prime exponents, put the unique even base in the middle of the signed equation $a^q+b^p+c^r=0$, with $q>r>2$. For either boundary $i=0,\infty$, if the semisimplified residual plus representation matches that boundary form at any coefficient prime above $p$, then $p\mid D_i(q,r)$, an explicit positive integer. For $(q,r)=(5,3)$ the two integers are 25 and 24. Every allowed $p$ avoids both, so both matches are excluded. The test alone eliminates no exponent triple. [Proof](HilbertSources.md#the-two-boundary-traces-at-the-forced-prime-2) · [Exact calculator](verify_dyadic_boundary_cm.py)
+**What is proved.** With an outside cube ($r=3$) and prime $q\ge11$, there is a computable $P(q)$. Any primitive equality with $p>P(q)$ forces $3q\mid b$ and two further unit congruences. In particular $p\le P(q)$ in the crossed case $3\mid a$, $q\mid c$. The proof uses the cubic modularity theorem to test every modular form at the lowered level, and also treats the reducible case when an outside prime is absent from $b$. The bound has yet to be evaluated. [Theorem, hypotheses and proof](HilbertSources.md#an-effective-even-exponent-bound-with-an-outside-cube)
 
-**What would rule out an equality.** If its hypergeometric Frey representation is irreducible, prove it must come from one of a specified set of modular forms and exclude every match for the same data. If it is reducible, derive a contradiction for that case too. This would exclude the class covered by the argument. Full Beal requires every remaining reduced signature, including fourth powers and repeated exponents. [Current modular hypotheses](HilbertSources.md) · [Reducible case](HilbertSources.md#a-computable-bound-for-the-reducible-case)
+**What the next proof needs.** At two varying outside primes, justify modularity and handle reducibility for the same bases, or identify the exact implication still missing. The parity test already distinguishes two forms arising from trivial solutions for all but finitely many $p$ at each outside pair. Full Beal also requires the remaining base configurations, bounded exponents, repeated exponents and fourth powers. [Two-form comparison](HilbertSources.md#the-two-boundary-traces-at-the-forced-prime-2) · [Reducible case](HilbertSources.md#a-computable-bound-for-the-reducible-case)
 
 ## Pathways to resolving the conjecture
 
@@ -28,17 +28,19 @@ config:
     wrappingWidth: 240
 ---
 flowchart TD
-    accTitle: What the even-term test contributes to a proof of Beal’s conjecture
-    accDescr: For three distinct odd primes, the even term bounds the exponents that can match the two boundary forms. Ruling out all sources for an infinite class is open. A uniform height bound and finite check would cover every reduced signature.
+    accTitle: What the even term contributes to a proof of Beal’s conjecture
+    accDescr: Parity restricts two boundary matches for every distinct odd outside pair. With an outside cube the whole-space argument bounds the even exponent unless both outside primes divide the even base. Extending that bound to two varying outside primes is open. A uniform height bound and finite check would cover every reduced signature.
     B["A hypothetical primitive equality"]
     B -->|Three distinct odd primes| T["At the even base, each boundary match<br/>requires p to divide an explicit integer"]
-    T -.->|Unrestricted base primes| A["Active · Can all modular matches and<br/>the reducible case be ruled out<br/>in a new infinite class?"]
+    B -->|Even middle base and an outside cube| C["For prime q ≥ 11, p above P(q)<br/>forces 3q to divide the even base"]
+    C -.->|Replace cubic modularity| A["Active · Can the crossed case be bounded<br/>for two varying outside primes?"]
     B -->|All reduced signatures| H["Known height and radical inequalities"]
     H -.-> F["Fallback · Prove a uniform height bound<br/>and clear the finite range"]
     classDef active fill:#d9f4e9,stroke:#24624c,color:#123c2f,stroke-width:3px
     class A active
     click B href "Beal.lean"
     click T href "#the-two-boundary-forms-at-the-forced-prime-2"
+    click C href "#an-even-exponent-bound-with-an-outside-cube"
     click A href "#current-direction"
     click H href "FullConjecture.md#a-height-estimate-that-would-suffice"
     click F href "#height-and-radical"
@@ -55,6 +57,7 @@ Each route links to its hypotheses and evidence. The [full results catalogue](Re
 
 | Route | Result and evidence |
 | --- | --- |
+| <a name="an-even-exponent-bound-with-an-outside-cube"></a>An even-exponent bound with an outside cube | For prime $q\ge11$ and even $b$, every primitive $a^q+b^p+c^3=0$ with an odd prime $p\notin\{3,q\}$ above a computable $P(q)$ forces $3q\mid b$, $a^2\equiv1\pmod9$ and $c^{q-1}\equiv1\pmod{q^2}$. No size or multiplicity bound on the base primes enters $P(q)$. [Full statement and remaining reducible case](HilbertSources.md#an-effective-even-exponent-bound-with-an-outside-cube) |
 | <a name="the-two-boundary-forms-at-the-forced-prime-2"></a>The two boundary forms at the forced prime 2 | For each pair of distinct odd outside primes $q>r$, a match at boundary $i$ forces the prime exponent $p$ of the even term to divide $D_i(q,r)$. For $(q,r)=(5,3)$ neither boundary admits an allowed $p$. [Proof and certificate](HilbertSources.md#the-two-boundary-traces-at-the-forced-prime-2) |
 | The exponent prime distinguishes two CM forms | At $p\mid b$ with $p^h\equiv-1\pmod{qr}$ for some $h\ge1$, supersingular reduction excludes both trivial-solution CM matches. [Precise statement](Results.md#two-cm-forms-at-the-middle-exponent) |
 | Good reduction for every reduced triple | The four-point abelian variety has good reduction outside primes dividing $2rsu$. For a fixed reduced triple with maximum at least 7, its CM fibres admit an effective finite search. [Proof and scope](Results.md#good-reduction-from-three-exact-powers) |

@@ -2,6 +2,12 @@
 
 The proof notes below give the hypotheses, deductions and certificates for each route. The README records which question is being pursued. [Current direction](README.md#current-direction) · [Proof pathway](README.md#pathways-to-resolving-the-conjecture)
 
+## A bound on the even exponent with an outside cube
+
+For each prime $q\ge11$ there is a computable $P(q)$ for primitive signed equalities $a^q+b^p+c^3=0$ with $abc\ne0$, $b$ even and odd prime $p\notin\{3,q\}$. Above this bound one must have $3q\mid b$, $a^2\equiv1\pmod9$ and $c^{q-1}\equiv1\pmod{q^2}$. If $p^j\equiv-1\pmod{3q}$ for some $j\ge1$, one also has $p\nmid ac$. Thus $p$ is bounded in terms of $q$ whenever either outside prime is absent from $b$, including when $3\mid a$ and $q\mid c$. [Theorem and explicit formula for the bound](HilbertSources.md#an-effective-even-exponent-bound-with-an-outside-cube)
+
+The cubic modularity theorem and the forced trace at 2 treat the entire lowered cuspidal space. For large $p$, possible equalities on the surviving branch have reducible residual representations. The argument leaves that branch and the exponents up to $P(q)$ open. The modular argument has a written proof. Lean checks the unit-group lemma giving the two displayed congruences. [Cubic modularity theorem](https://arxiv.org/html/2412.08804v2#S6.SS2) · [Lean lemma](ThreePowers.lean)
+
 ## The two boundary forms at the even prime
 
 In every primitive equality with three distinct odd prime exponents, exactly one term is even. Write the signed equation as $a^q+b^p+c^r=0$ with $b$ even and $q>r$. For each of the two CM forms arising from a trivial solution, a residual match forces $p$ to divide an explicit positive integer depending only on $q,r$. Thus for each outside pair the two forms are both excluded apart from finitely many computable middle primes. The bases may have arbitrary prime divisors. A match with a different form or a reducible representation remains possible. [Theorem and proof](HilbertSources.md#the-two-boundary-traces-at-the-forced-prime-2)
