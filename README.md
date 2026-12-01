@@ -6,13 +6,13 @@
 
 ## Current direction
 
-### Can the equality distinguish its extension from a boundary class?
+### Can an integer root give a smaller three-power equality?
 
-In a primitive signed equality $a^q+b^p+c^r=0$ with distinct odd prime exponents, put the unique even base $b$ in the middle. On a reducible branch, Frobenius traces see the two constituent characters and lose the information about how they fit together. The next test asks whether two integral lattices in the same representation of the actual Jacobian impose a global constraint on that extension. [The two lattices](EisensteinSupport.md#the-extension-in-the-opposite-direction)
+Start with a primitive counterexample of least height. In the branch with three distinct odd prime exponents, write $x^u+y^h=B^p$ with $B$ even. For outside primes $u,h\ge7$, the modular argument uses a Dickson polynomial attached to the two odd terms. If it has an integer root, two factorizations at that root give $-4B^p$ and $-4x^u$. Their linear factors differ by $4y$. Can the two exact powers together force a smaller primitive three-power equality or bound $p$ in terms of $u,h$ alone? The prime factors of $B$ and their multiplicities are free in this test. When the polynomial has no rational root, a separate modularity criterion applies under the stated local hypotheses. [Factorizations](MovingPrimePlus.md#an-integer-root-forces-a-fixed-thue-equation) · [Root-free case](MovingPrimePlus.md#choosing-a-modular-reference-at-2)
 
-**What is proved.** Let $q>r\ge5$ be primes with $q\equiv-1\pmod r$. If $r\mid a$ and $q\mid c$, then $p\le P(q,r)$ for a computable bound independent of all additional base primes and multiplicities. More pairs pass a unit test. The proof handles the reducible case and uses the even term to test the whole space of modular forms. The bound is unevaluated and depends on $q,r$. [Precise conditions and proof](HilbertSources.md#a-bound-when-each-outside-prime-divides-the-opposite-base) · [Separate outside-cube bound](HilbertSources.md#an-effective-even-exponent-bound-with-an-outside-cube)
+**What is proved.** For a primitive $a^q+b^p+c^r=0$ with $b$ even and primes $q>r\ge5$ satisfying $q\equiv-1\pmod r$, the crossed divisibilities $r\mid a$ and $q\mid c$ give a computable $p\le P(q,r)$. Other prime factors and their multiplicities are unrestricted. More pairs pass a unit test. The bound is unevaluated and depends on $q,r$. [Precise conditions and proof](HilbertSources.md#a-bound-when-each-outside-prime-divides-the-opposite-base) · [Separate outside-cube bound](HilbertSources.md#an-effective-even-exponent-bound-with-an-outside-cube)
 
-**What would change the argument.** With both outside primes at least seven and dividing $b$, the existing period calculation can already force the geometric extension to be nonsplit for large $p$. A class coming from the boundary still passes the known local comparisons on some such bases. A new condition must distinguish the class of an actual equality on further evidence. If the proposed compatibility also holds for the boundary data, park this test. The case with all bases units at the outside primes also lacks a general modularity input. [Surviving boundary class](EulerPeriodTest.md#where-the-unit-comparison-stops) · [Extension on the geometric lattice](EisensteinSupport.md#what-the-original-lattice-still-supplies) · [Modularity in the all-unit case](ModularityBridge.md#a-pure-power-of-two)
+**Why the extension test is parked.** On infinitely many even-base supports containing both outside primes and $p$, a nonzero class from the boundary passes even the joint test modulo $p^2$. At the chosen coefficient prime it pairs with every permitted class on the second lattice. The construction leaves open which lifts can arise from the Jacobian of an integer solution. [Proof and scope](EulerPeriodTest.md#the-common-lift-modulo-the-square-of-the-residual-prime)
 
 ## Pathways to resolving the conjecture
 
@@ -29,12 +29,13 @@ config:
 ---
 flowchart TD
     accTitle: What the even term contributes to a proof of Beal’s conjecture
-    accDescr: Parity restricts two boundary matches for every distinct odd outside pair. Separate exponent bounds cover an outside cube and suitable crossed divisibilities. The active question is whether two lattices of the actual Jacobian can distinguish its extension from surviving boundary data. A uniform height bound and finite check would cover all reduced signatures.
+    accDescr: Parity restricts two boundary matches. Separate exponent bounds cover an outside cube and suitable crossed divisibilities. An integer root gives two exact powers to test for descent. A boundary class survives the parked extension test modulo p squared. A uniform height bound and finite check would cover all reduced signatures.
     B["A hypothetical primitive equality"]
     B -->|Three distinct odd primes| T["At the even base, each boundary match<br/>requires p to divide an explicit integer"]
     B -->|Even middle base and an outside cube| C["For prime q ≥ 11, p above P(q)<br/>forces 3q to divide the even base"]
     B -->|Crossed divisibilities and prime criterion| X["Two varying outside primes<br/>imply a pair-dependent bound for p"]
-    B -.->|Reducible case| A["Active · Can the actual extension<br/>be distinguished from a boundary class?"]
+    B -.->|Integer root in the odd-prime case| A["Active · Do the two factorizations<br/>give a descent or an exponent bound?"]
+    B -->|Selected even bases in the reducible case| P["Parked · The boundary class admits<br/>a common lift modulo p²"]
     B -->|All reduced signatures| H["Known height and radical inequalities"]
     H -.-> F["Fallback · Prove a uniform height bound<br/>and clear the finite range"]
     classDef active fill:#d9f4e9,stroke:#24624c,color:#123c2f,stroke-width:3px
@@ -44,6 +45,7 @@ flowchart TD
     click C href "#an-even-exponent-bound-with-an-outside-cube"
     click X href "#a-bound-with-crossed-outside-primes"
     click A href "#current-direction"
+    click P href "#the-common-lift-modulo-p-squared"
     click H href "FullConjecture.md#a-height-estimate-that-would-suffice"
     click F href "#height-and-radical"
 ```
@@ -102,6 +104,7 @@ Each route links to its hypotheses and evidence. The [full results catalogue](Re
 
 | Route | Reopening condition and evidence |
 | --- | --- |
+| <a name="the-common-lift-modulo-p-squared"></a>The common lift modulo $p^2$ | For each pair of distinct outside primes at least seven and all sufficiently large $p$, infinitely many even-base supports admit a global lift pairing the boundary class with every permitted reverse class at the chosen coefficient prime. Reopening requires an arithmetic condition specific to the integral Jacobian that this construction fails. [Construction and missing geometric condition](EulerPeriodTest.md#the-common-lift-modulo-the-square-of-the-residual-prime) |
 | Uniform height via the four-point factor | The two direct height theorems tested encounter a conjugate-eigenspace obstruction. Reopen with an arithmetic restriction on non-CM fibres and a height estimate uniform in the exponents. [Non-CM obstruction](CyclicCoverReduction.md#variation-and-complex-conjugation) · [Fixed-signature scope](CyclicCoverReduction.md#effective-recovery-on-the-cm-branch) |
 | A rank upper bound on the point-stabilizer quotient | A surviving field would need a vanishing ray-class contribution and a full-rank localization matrix. That would leave a finite set of parameters to check for that field. [Upper bound and hypotheses](Results.md#why-the-quotient-rank-test-is-parked) |
 | Excluding whole bases by joint reciprocity and splitting | Every eligible middle base admits outside primes passing both tests. Reopen with information about the norm factor of an actual equality or an independent restriction. [Construction and remaining gap](OutsideHeisenberg.md#simultaneous-compatibility-at-every-prescribed-middle-base) |

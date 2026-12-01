@@ -14,6 +14,7 @@ public import Mathlib.Dynamics.PeriodicPts.Lemmas
 public import Mathlib.GroupTheory.Goursat
 public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
+public import Mathlib.LinearAlgebra.Matrix.Trace
 public import Mathlib.NumberTheory.Padics.PadicVal.Basic
 public import Mathlib.RingTheory.Polynomial.Dickson
 public import Mathlib.Tactic.LinearCombination
@@ -1389,6 +1390,17 @@ theorem period_toric_trace {R : Type*} [CommRing R] {A D Q c x y : R}
     (htrace : A + D = Q + 1) (heigen : c * x + D * y = Q * y) :
     c * x = (A - 1) * y := by
   linear_combination heigen - y * htrace
+
+/-- A trace-zero correction over a square-zero ideal preserves the determinant of the lift. -/
+theorem period_lift_determinant {R : Type*} [CommRing R] {ε : R} (hε : ε ^ 2 = 0)
+    (C A : Matrix (Fin 2) (Fin 2) R) (hC : C.trace = 0) :
+    ((1 + ε • C) * A).det = A.det := by
+  have hdet : (1 + ε • C).det = 1 := by
+    rw [Matrix.det_fin_two]
+    simp [Matrix.trace, Fin.sum_univ_two] at hC
+    simp [smul_eq_mul]
+    linear_combination ε * hC + (C 0 0 * C 1 1 - C 0 1 * C 1 0) * hε
+  rw [Matrix.det_mul, hdet, one_mul]
 
 /-- Inside a cluster with zero total flow the off-diagonal pairing is
 the negative of the diagonal pairing. -/
@@ -3561,6 +3573,7 @@ theorem cyclic_cover_two_lifts {R : Type*} [CommRing R]
 #print axioms outside_scaled_trace
 #print axioms period_endpoint_depth
 #print axioms period_toric_trace
+#print axioms period_lift_determinant
 #print axioms period_cluster_pair
 #print axioms period_fourier_frobenius
 #print axioms marked_cusp_tangent_rank
