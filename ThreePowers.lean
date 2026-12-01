@@ -2646,6 +2646,98 @@ theorem shifted_seed_prime_divides {q : ℕ} [Fact q.Prime] {k : ZMod q}
     exact (mul_eq_zero.mp hz).resolve_right (pow_ne_zero j hk)
   exact (ZMod.natCast_eq_zero_iff _ _).mp hcast
 
+/-- An odd root of a unit modulo a positive power of two is unique.
+    This selects the Taylor branch of the extracted coordinate. -/
+theorem coordinate_dyadic_root {q d : ℕ} (hq : Nat.Coprime 2 q)
+    {x y : (ZMod (2^(d+1)))ˣ} (h : x^q = y^q) : x = y := by
+  have card : Nat.card (ZMod (2^(d+1)))ˣ = 2^d := by
+    rw [Nat.card_eq_fintype_card, ZMod.card_units_eq_totient,
+      Nat.totient_prime_pow_succ Nat.prime_two]
+    simp
+  have hc : (Nat.card (ZMod (2^(d+1)))ˣ).Coprime q := by
+    rw [card]
+    exact hq.pow_left d
+  exact (powCoprime hc).injective h
+
+/-- A surviving unit coefficient modulo the outside prime prevents the
+    cleared Taylor relation from vanishing and bounds its dyadic modulus. -/
+theorem coordinate_truncation_bound {E : ℤ} {q c k M : ℕ}
+    (hc : 0 < c) (hunit : (E : ZMod q) ≠ 0)
+    (hdiv : c^(k+1) ∣ E.natAbs) (hsize : E.natAbs ≤ M*c^k) : c ≤ M := by
+  have hn : E ≠ 0 := by
+    intro hz
+    exact hunit (by simp [hz])
+  have he := (Nat.le_of_dvd (Int.natAbs_pos.mpr hn) hdiv).trans hsize
+  rw [pow_succ, Nat.mul_comm M] at he
+  exact Nat.le_of_mul_le_mul_left he (pow_pos hc _)
+
+/-- If each prime divisor must exceed the cofactor of the shifted
+    exponent, the index consists of a single prime. -/
+theorem coordinate_single_prime {w d : ℕ} (hw : 1 < w) (hd : 0 < d)
+    (h : ∀ t, t.Prime → t ∣ w → d*(w/t) < t) : w.Prime := by
+  have ht := Nat.minFac_prime (by omega : w ≠ 1)
+  have hdvd := Nat.minFac_dvd w
+  have ha := h w.minFac ht hdvd
+  have hquot : w/w.minFac < w.minFac := lt_of_le_of_lt
+    (by simpa using Nat.mul_le_mul_right (w/w.minFac) hd) ha
+  by_contra hn
+  have hs := Nat.minFac_sq_le_self (by omega : 0 < w) hn
+  have hprod := Nat.mul_lt_mul_of_pos_right hquot ht.pos
+  rw [Nat.div_mul_cancel hdvd] at hprod
+  simp [sq] at hs
+  omega
+
+/-- Finite remainder of the cubic-denominator estimate when k ≤ 4. -/
+theorem coordinate_cubic_range : ∀ t : Fin 26, t.val.Prime → 5 ≤ t.val →
+    (let k := (t.val/2+2)/3
+     (k+2)*8^k*3^(k+k/3) < 2^t.val) ∨
+    t.val = 5 ∨ t.val = 11 ∨ t.val = 17 := by decide +kernel
+
+/-- Cleared coefficient bounds for the three short Taylor polynomials. -/
+theorem coordinate_cubic_short :
+    3*(4+4)+5 < 2^5 ∧
+    9*(16+16)+33*4+11 < 2^11 ∧
+    81*(64+64)+459*16+612*4+85 < 2^17 := by decide
+
+/-- Reduction at the outside exponent sees exactly the terminal
+    Taylor coefficient after its denominator is cleared. -/
+theorem coordinate_terminal_unit {q k : ℕ} [Fact q.Prime]
+    {D c W y : ZMod q} {a : ℕ → ZMod q}
+    (hD : D = 0) (hc : c ≠ 0) (htop : a k ≠ 0)
+    (hlower : ∀ j < k, a j = 0) :
+    D*y - ∑ j ∈ Finset.range (k+1), a j*c^j*W^(k-j) ≠ 0 := by
+  have hz : ∑ j ∈ Finset.range k, a j*c^j*W^(k-j) = 0 := by
+    apply Finset.sum_eq_zero
+    intro j hj
+    simp [hlower j (Finset.mem_range.mp hj)]
+  simp [hD, Finset.sum_range_succ, hz, htop, hc]
+
+/-- The squared geometric bound in the cubic case, valid for every k ≥ 5. -/
+theorem coordinate_cubic_growth (j : ℕ) :
+    4*(j+7)^2*27^(j+5) < 3*64^(j+5) := by
+  induction j with
+  | zero => decide
+  | succ j ih =>
+    have hstep : 4*(j+1+7)^2*27 ≤ (4*(j+7)^2)*64 := by ring_nf; omega
+    calc
+      4*(j+1+7)^2*27^(j+1+5) = (4*(j+1+7)^2*27)*27^(j+5) := by
+        rw [show j+1+5=j+5+1 by omega, pow_succ]
+        ring
+      _ ≤ ((4*(j+7)^2)*64)*27^(j+5) := Nat.mul_le_mul_right _ hstep
+      _ = (4*(j+7)^2*27^(j+5))*64 := by ring
+      _ < (3*64^(j+5))*64 := Nat.mul_lt_mul_of_pos_right ih (by decide)
+      _ = 3*64^(j+1+5) := by
+        rw [show j+1+5=j+5+1 by omega, pow_succ]
+        ring
+
+#print axioms coordinate_dyadic_root
+#print axioms coordinate_truncation_bound
+#print axioms coordinate_single_prime
+#print axioms coordinate_cubic_range
+#print axioms coordinate_cubic_short
+#print axioms coordinate_terminal_unit
+#print axioms coordinate_cubic_growth
+
 #print axioms shifted_coordinate_mod
 #print axioms shifted_seed_prime_divides
 #print axioms shifted_fifth_digit

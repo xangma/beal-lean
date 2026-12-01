@@ -12,6 +12,8 @@ Let $X=A^r$, $Y=B^p$, $X+Y=H=2^n$ be a primitive positive equality with $r,p,n\g
 
   Both outside exponents are odd here. Every prime in either kernel, **including 3**, must divide $w$. Thus $(h-2)uv\mid n-2$ regardless of the sizes, prime divisors or multiplicities of the square factors on either side. Also $O(X)O(Y)\le w^3$ if $3\nmid uv$, and $O(X)O(Y)\le w^5$ in every case. In fact $O(X)O(Y)<\sqrt H$ at every height. The polynomial bounds give absolute height bounds whenever $O(X)O(Y)\ge H^\epsilon$ for a specified $\epsilon>0$, throughout the middle third and beyond.
 
+The full coordinate identities now show that $w$ is 1 or a single prime for arbitrary kernels and odd left exponents. Since the complementary squarefree seeds above require $uv\mid w$, this excludes their entire family. [Prime-index theorem and further exclusions](DyadicCoordinateIndex.md)
+
 ### The class and the two coordinates
 
 Odd squares are 1 modulo 8. Hence $D=FG\equiv7\bmod8$, so 2 splits in $K=\mathbb Q(\sqrt{-D})$ and its only units are $\pm1$. For a squarefree divisor $F$ of $D$ let $\mathfrak a_F$ be the product of the ramified prime ideals over $F$. It squares to $(F)$. A generator would have square $\pm F$ in $K$, so its class is trivial precisely when $F=1$ or $D$. Write $e$ for its order. The algebraic integer $\tau=(Fx+y\sqrt{-D})/2$ has norm $FH/4$ and odd trace $Fx$. Exactly one prime $\mathfrak P$ above 2 divides it. Its odd ideal valuations follow from the norm and primitivity, giving
