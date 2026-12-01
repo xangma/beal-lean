@@ -3963,4 +3963,56 @@ theorem cyclic_cover_two_lifts {R : Type*} [CommRing R]
 #print axioms power_sum_iff_short_residues
 #print axioms equal_power_sum_iff_short_residues
 
+/-- The two orders of a component comparison give the same cokernel valuation. -/
+theorem shimura_cokernel_at_witness {ι : Type*} (c j : ι → ℤ) (r : ι)
+    (hr : j r = 0)
+    (switch : ∀ q, q ≠ r → c q + c r - 2 * j r = c r + c q - 2 * j q) :
+    ∀ q, j q = 0 := by
+  intro q
+  by_cases h : q = r
+  · simpa [h] using hr
+  · linarith [switch q h]
+
+/-- Order a nonempty even support with its unit witness first. Every
+intermediate comparison then retains the witness, including the first pair. -/
+theorem shimura_degree_with_witness {ι : Type*} (c : ι → ℤ) (r : ι) (v : List ι → ℤ)
+    (first : ∀ q, r ≠ q → v [] = v [r, q] + c r + c q)
+    (step : ∀ q t L, (r :: q :: t :: L).Nodup → Odd L.length →
+      v (r :: L) = v (r :: q :: t :: L) + c q + c t) :
+    ∀ (L : List ι), (r :: L).Nodup → Odd L.length →
+      v [] = v (r :: L) + c r + (L.map c).sum
+  | [], _, ⟨k, hk⟩ => by simp only [List.length_nil] at hk; omega
+  | [q], hn, _ => by
+    have hrq : r ≠ q := by simpa using (List.nodup_cons.mp hn).1
+    simpa using first q hrq
+  | q :: t :: L, hn, ⟨k, hk⟩ => by
+    have hL : Odd L.length := ⟨k - 1, by simp only [List.length_cons] at hk; omega⟩
+    have hsub : (r :: L).Nodup := by
+      simp only [List.nodup_cons, List.mem_cons, not_or] at hn ⊢
+      exact ⟨hn.1.2.2, hn.2.2.2⟩
+    have prev := shimura_degree_with_witness c r v first step L hsub hL
+    have curr := step q t L hn hL
+    simp only [List.map_cons, List.sum_cons]
+    omega
+
+/-- Each distinct odd base prime contributes one copy of the exponent,
+in addition to its valuation in the actual multiplicity. -/
+theorem frey_component_product {ι : Type*} (S : Finset ι) (k : ι → ℕ) {p : ℕ}
+    (hp : p.Prime) (hodd : p ≠ 2) (hk : ∀ q ∈ S, k q ≠ 0) :
+    (∏ q ∈ S, 2 * p * k q).factorization p = S.card + ∑ q ∈ S, (k q).factorization p := by
+  have htwo : ¬ p ∣ 2 := fun h => hodd ((Nat.prime_dvd_prime_iff_eq hp Nat.prime_two).mp h)
+  have hprod : 2 * p ≠ 0 := mul_ne_zero (by decide) hp.ne_zero
+  rw [Nat.factorization_prod_apply (fun q hq => mul_ne_zero hprod (hk q hq))]
+  calc
+    _ = ∑ q ∈ S, (1 + (k q).factorization p) := by
+      apply Finset.sum_congr rfl
+      intro q hq
+      simp [Nat.factorization_mul hprod (hk q hq), Nat.factorization_mul (by decide : 2 ≠ 0)
+        hp.ne_zero, Nat.factorization_eq_zero_of_not_dvd htwo, hp.factorization_self]
+    _ = _ := by simp [Finset.sum_add_distrib]
+
+#print axioms shimura_cokernel_at_witness
+#print axioms shimura_degree_with_witness
+#print axioms frey_component_product
+
 end Beal
