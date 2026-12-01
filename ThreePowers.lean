@@ -884,6 +884,34 @@ theorem dickson_root_exponent_bound (pairs : Finset (ℤ × ℤ)) {z y B U : ℤ
     _ = padicValInt 2 (z - 2 * y) - 2 := by omega
     _ ≤ _ := Finset.le_sup (f := fun t : ℤ × ℤ => padicValInt 2 (t.1 - 2 * t.2) - 2) hmem
 
+/-- Riemann–Hurwitz on any orbit of lines of the smaller reference.
+The three inertia generators have at most one, one, and two fixed lines. -/
+theorem reference_line_orbit_genus {u h n g f₀ f₁ f₂ c₀ c₁ c₂ : ℕ}
+    (hu : 7 ≤ u) (hh : 7 ≤ h) (hn : u ≤ n)
+    (hf₀ : f₀ ≤ 1) (hf₁ : f₁ ≤ 1) (hf₂ : f₂ ≤ 2)
+    (hc₀ : n = f₀ + u * c₀) (hc₁ : n = f₁ + u * c₁) (hc₂ : n = f₂ + h * c₂)
+    (hurwitz : 2 * g + (f₀ + c₀) + (f₁ + c₁) + (f₂ + c₂) = n + 2) : 2 ≤ g := by
+  have := Nat.mul_le_mul_right c₀ hu
+  have := Nat.mul_le_mul_right c₁ hu
+  have := Nat.mul_le_mul_right c₂ hh
+  omega
+
+/-- The exact middle power bounds its exponent on any finite set of
+exceptional rational parameters. The outside denominator is a dyadic unit. -/
+theorem reference_line_depth_bound (parameters : Finset ℚ) {t B y : ℚ} {p h : ℕ}
+    (ht : t ∈ parameters) (hB : 0 < padicValRat 2 B) (hy : padicValRat 2 y = 0)
+    (hB0 : B ≠ 0) (hy0 : y ≠ 0) (hcontact : 1 - t = B ^ p / y ^ h) :
+    p ≤ parameters.sup (fun s => (padicValRat 2 (1 - s)).toNat) := by
+  have hdepth : padicValRat 2 (1 - t) = (p : ℤ) * padicValRat 2 B := by
+    rw [hcontact, div_eq_mul_inv,
+      padicValRat.mul (pow_ne_zero p hB0) (inv_ne_zero (pow_ne_zero h hy0))]
+    simp [padicValRat.pow, hy]
+  have hp : (p : ℤ) ≤ padicValRat 2 (1 - t) := by
+    rw [hdepth]
+    exact le_mul_of_one_le_right (Int.natCast_nonneg _) (by omega)
+  exact (show p ≤ (padicValRat 2 (1 - t)).toNat by omega).trans
+    (Finset.le_sup (f := fun s : ℚ => (padicValRat 2 (1 - s)).toNat) ht)
+
 /-- First-order power expansion for one digit modulo a prime square. -/
 theorem conductor_power_digit {R : Type*} [CommRing R] (x t : R) (ht : t ^ 2 = 0) :
     ∀ n : ℕ, (x + t) ^ (n + 1) = x ^ (n + 1) + ((n : R) + 1) * x ^ n * t
@@ -3676,6 +3704,8 @@ theorem cyclic_cover_two_lifts {R : Type*} [CommRing R]
 #print axioms dickson_root_both_factors
 #print axioms dickson_root_coprime
 #print axioms dickson_root_exponent_bound
+#print axioms reference_line_orbit_genus
+#print axioms reference_line_depth_bound
 #print axioms conductor_power_digit
 #print axioms conductor_determinant_sign
 #print axioms adapted_frey_discriminant
