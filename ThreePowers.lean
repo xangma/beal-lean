@@ -834,6 +834,56 @@ theorem conductor_dickson_reflection {R : Type*} [CommRing R] (a t : R) :
       pow_succ (-1 : R) (n + 1), pow_succ (-1 : R) n]
     ring
 
+/-- A single rational Dickson root supplies both square factorizations,
+using reflection at the very same root. -/
+theorem dickson_root_both_factors {R : Type*} [CommRing R] {h : ℕ} (hh : Odd h)
+    {z y X B U V : R} (hsum : X + y ^ h = B)
+    (hroot : (Polynomial.dickson 1 (y ^ 2) h).eval z + 2 * y ^ h + 4 * X = 0)
+    (hpos : (Polynomial.dickson 1 (y ^ 2) h).eval z - 2 * y ^ h = (z - 2 * y) * U ^ 2)
+    (hneg : (Polynomial.dickson 1 (y ^ 2) h).eval (-z) - 2 * y ^ h =
+      (-z - 2 * y) * V ^ 2) :
+    (z - 2 * y) * U ^ 2 = -4 * B ∧ (z + 2 * y) * V ^ 2 = -4 * X := by
+  rw [conductor_dickson_reflection, hh.neg_one_pow, neg_one_mul] at hneg
+  constructor
+  · linear_combination -hpos + hroot - 4 * hsum
+  · linear_combination hneg + hroot
+
+/-- Primitivity passes to the binary form at the reflected root. -/
+theorem dickson_root_coprime {R : Type*} [CommRing R] {z y x V : R} {u : ℕ}
+    (hx : IsCoprime x y) (hodd : IsCoprime (2 : R) y)
+    (hfactor : (z + 2 * y) * V ^ 2 = -4 * x ^ u) : IsCoprime z y := by
+  have hxpow (n : ℕ) : IsCoprime (x ^ n) y := by
+    induction n with
+    | zero => exact ⟨1, 0, by simp⟩
+    | succ n ih => simpa only [pow_succ] using ih.mul_left hx
+  have hfour : IsCoprime (-4 : R) y := by
+    simpa only [show -(2 * 2 : R) = -4 by ring] using (hodd.mul_left hodd).neg_left
+  obtain ⟨a, b, hab⟩ := hfour.mul_left (hxpow u)
+  rw [← hfactor] at hab
+  exact ⟨a * V ^ 2, b + 2 * a * V ^ 2, by linear_combination hab⟩
+
+/-- A finite set of primitive companion-form pairs bounds the middle
+exponent by their dyadic depths, without any other prime of the base. -/
+theorem dickson_root_exponent_bound (pairs : Finset (ℤ × ℤ)) {z y B U : ℤ} {p : ℕ}
+    (hmem : (z, y) ∈ pairs) (hB : 0 < padicValInt 2 B) (hodd : ¬(2 : ℤ) ∣ U)
+    (hfactor : (z - 2 * y) * U ^ 2 = -4 * B ^ p) :
+    p ≤ pairs.sup (fun t => padicValInt 2 (t.1 - 2 * t.2) - 2) := by
+  have hB0 : B ≠ 0 := by rintro rfl; simp at hB
+  have hprod : (z - 2 * y) * U ^ 2 ≠ 0 := by
+    rw [hfactor]
+    exact mul_ne_zero (by decide) (pow_ne_zero _ hB0)
+  obtain ⟨hz, hU⟩ := mul_ne_zero_iff.mp hprod
+  have vpow (a : ℤ) (k : ℕ) : padicValInt 2 (a ^ k) = k * padicValInt 2 a := by
+    simp only [padicValInt, Int.natAbs_pow, Nat.multiplicity_pow]
+  have vfour : padicValInt 2 (-4) = 2 := Nat.multiplicity_prime_pow (p := 2) 2
+  have hdepth := congrArg (padicValInt 2) hfactor
+  rw [padicValInt.mul hz hU, padicValInt.mul (by decide : (-4 : ℤ) ≠ 0) (pow_ne_zero p hB0),
+    vpow, padicValInt.eq_zero_of_not_dvd hodd, Nat.mul_zero, Nat.add_zero, vfour, vpow] at hdepth
+  calc
+    p ≤ p * padicValInt 2 B := by simpa using Nat.mul_le_mul_left p hB
+    _ = padicValInt 2 (z - 2 * y) - 2 := by omega
+    _ ≤ _ := Finset.le_sup (f := fun t : ℤ × ℤ => padicValInt 2 (t.1 - 2 * t.2) - 2) hmem
+
 /-- First-order power expansion for one digit modulo a prime square. -/
 theorem conductor_power_digit {R : Type*} [CommRing R] (x t : R) (ht : t ^ 2 = 0) :
     ∀ n : ℕ, (x + t) ^ (n + 1) = x ^ (n + 1) + ((n : R) + 1) * x ^ n * t
@@ -3623,6 +3673,9 @@ theorem cyclic_cover_two_lifts {R : Type*} [CommRing R]
 #print axioms conductor_dyadic_split_model
 #print axioms conductor_signed_shift
 #print axioms conductor_dickson_reflection
+#print axioms dickson_root_both_factors
+#print axioms dickson_root_coprime
+#print axioms dickson_root_exponent_bound
 #print axioms conductor_power_digit
 #print axioms conductor_determinant_sign
 #print axioms adapted_frey_discriminant
