@@ -12,6 +12,7 @@ public import Mathlib.Data.Rat.Lemmas
 public import Mathlib.Data.ZMod.Basic
 public import Mathlib.Dynamics.PeriodicPts.Lemmas
 public import Mathlib.GroupTheory.Goursat
+public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 public import Mathlib.NumberTheory.Padics.PadicVal.Basic
 public import Mathlib.RingTheory.Polynomial.Dickson
@@ -3169,6 +3170,106 @@ theorem picard_character_margin {q σ : ℝ} (hq : 43 ≤ q) (hs : σ ≤ 17/21)
     0 < (1-σ)*(q-1) - 2*(3-σ) := by
   have h : 0 ≤ 1-σ := by linarith
   nlinarith only [mul_nonneg h (sub_nonneg.mpr hq), hs]
+
+/-- A projective relabelling fixing the chosen line preserves its stabilizer. -/
+theorem line_stabilizer_relabelling {G Ω : Type*} [Group G] [MulAction G Ω]
+    (a h : G) (x : Ω) (hfix : a • x = x) :
+    (a*h*a⁻¹) • x = x ↔ h • x = x := by
+  have hfix' : a⁻¹ • x = x := by
+    calc
+      a⁻¹ • x = a⁻¹ • (a • x) := by rw [hfix]
+      _ = x := inv_smul_smul _ _
+  rw [mul_smul, hfix', mul_smul]
+  constructor
+  · intro he
+    simpa [hfix'] using congrArg (fun y : Ω => a⁻¹ • y) he
+  · intro he
+    rw [he, hfix]
+
+/-- The split inertia cycle counts give positive genus on the projective-line quotient. -/
+theorem line_quotient_genus {q η g : ℚ} (hq : 43 ≤ q) (hη : η ≤ 17/21)
+    (hrh : 2*g-2 = -2*(q+1)+(q-1)*(3-η)) :
+    2*(g+1) = (q-1)*(1-η) ∧ 3 ≤ g := by
+  constructor
+  · linear_combination hrh
+  · have h : 0 ≤ 1-η := by linarith
+    nlinarith only [mul_nonneg (sub_nonneg.mpr hq) h, hrh, hη]
+
+/-- Subtracting the inherited trace from a degree times the point gives trace zero. -/
+theorem line_trace_difference {M N : Type*} [AddCommGroup M] [AddCommGroup N]
+    (tr : M →+ N) (res : N →+ M) (n : ℕ) (h : ∀ y, tr (res y) = n • y) (x : M) :
+    tr (n • x - res (tr x)) = 0 := by simp [h]
+
+/-- The full local condition adds precisely the intersection to the strict kernel. -/
+theorem line_localization_dimension {k R V : Type*} [Field k]
+    [AddCommGroup R] [Module k R] [FiniteDimensional k R]
+    [AddCommGroup V] [Module k V] (loc : R →ₗ[k] V) (W : Submodule k V) :
+    Module.finrank k (W.comap loc) =
+      Module.finrank k loc.ker + Module.finrank k (loc.range ⊓ W : Submodule k V) := by
+  have hk : loc.ker ≤ W.comap loc := by
+    intro x hx
+    change loc x ∈ W
+    rw [LinearMap.mem_ker.mp hx]
+    exact W.zero_mem
+  have hr : (loc.domRestrict (W.comap loc)).range = loc.range ⊓ W := by
+    ext y
+    constructor
+    · rintro ⟨x, rfl⟩
+      exact ⟨⟨x.val, rfl⟩, x.property⟩
+    · rintro ⟨⟨x, rfl⟩, hx⟩
+      exact ⟨⟨x, hx⟩, rfl⟩
+  have h := (loc.domRestrict (W.comap loc)).finrank_range_add_finrank_ker
+  rw [hr, LinearMap.ker_domRestrict, (Submodule.comapSubtypeEquivOfLe hk).finrank_eq] at h
+  simpa [add_comm] using h.symm
+
+/-- The two coordinate halves are disjoint, while a repeated half survives in full. -/
+theorem line_hyperbolic_controls {k V : Type*} [Field k] [AddCommGroup V] [Module k V] :
+    Disjoint ((⊤ : Submodule k V).prod (⊥ : Submodule k V))
+      ((⊥ : Submodule k V).prod (⊤ : Submodule k V)) ∧
+    ((⊤ : Submodule k V).prod (⊥ : Submodule k V) ⊓
+      (⊤ : Submodule k V).prod (⊥ : Submodule k V)) =
+      (⊤ : Submodule k V).prod (⊥ : Submodule k V) := by
+  refine ⟨?_, inf_idem _⟩
+  rw [disjoint_iff]
+  apply le_antisymm _ bot_le
+  rintro ⟨x, y⟩ ⟨hxy, hyx⟩
+  have hx : x = 0 := hyx.1
+  have hy : y = 0 := hxy.2
+  simp [hx, hy]
+
+/-- A scalar action on all differences of point masses fixes each projective line. -/
+theorem line_scalar_permutation {Ω k : Type*} [DecidableEq Ω] [Field k]
+    (p : Equiv.Perm Ω) (c : k) (hthird : ∀ i j : Ω, ∃ a, a ≠ i ∧ a ≠ j)
+    (he : ∀ i j t : Ω,
+      (if t = p i then (1:k) else 0) - (if t = p j then 1 else 0) =
+        c * ((if t = i then 1 else 0) - (if t = j then 1 else 0))) (i : Ω) :
+    p i = i := by
+  by_contra h
+  obtain ⟨j, hji, hjp⟩ := hthird i (p i)
+  have hp : p i ≠ p j := fun e => hji (p.injective e).symm
+  simpa [h, hp, Ne.symm hjp] using he i j (p i)
+
+/-- A nonidentity central scalar turns every degree-one cocycle into a coboundary. -/
+theorem line_central_cocycle {G k M : Type*} [Group G] [Field k] [AddCommGroup M]
+    [Module k M] (act : G → M →ₗ[k] M) (f : G → M)
+    (hf : ∀ a b, f (a*b) = f a + act a (f b)) (z : G) (c : k)
+    (hz : ∀ g, z*g = g*z) (hc : ∀ x, act z x = c • x) (g : G) :
+    (c-1) • f g = act g (f z) - f z := by
+  have he : f z + c • f g = f g + act g (f z) := by
+    calc
+      f z + c • f g = f (z*g) := by rw [hf, hc]
+      _ = f (g*z) := by rw [hz]
+      _ = f g + act g (f z) := hf _ _
+  rw [sub_smul, one_smul, sub_eq_sub_iff_add_eq_add]
+  simpa [add_comm] using he
+
+#print axioms line_scalar_permutation
+#print axioms line_central_cocycle
+#print axioms line_stabilizer_relabelling
+#print axioms line_quotient_genus
+#print axioms line_trace_difference
+#print axioms line_localization_dimension
+#print axioms line_hyperbolic_controls
 
 #print axioms picard_cyclic_norm
 #print axioms picard_period_reduction
