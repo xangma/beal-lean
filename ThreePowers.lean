@@ -3263,6 +3263,30 @@ theorem line_central_cocycle {G k M : Type*} [Group G] [Field k] [AddCommGroup M
   rw [sub_smul, one_smul, sub_eq_sub_iff_add_eq_add]
   simpa [add_comm] using he
 
+/-- The two rational functions whose q-th and r-th powers multiply to the plus Euler radicand. -/
+def plusEulerFactors {k : Type*} [Field k] (t x : k) : k × k :=
+  (x * (1 - t*x) / (1-x), (1 - t*x) / (t*x*(1-x)))
+
+/-- The chart X = t*x at the zero cusp, keeping both scalar factors. -/
+theorem plus_euler_scaled_chart {k : Type*} [Field k] {t x : k}
+    (ht : t ≠ 0) (hx : x ≠ 0) (htx : t-x ≠ 0) :
+    plusEulerFactors t (x/t) = (x*(1-x)/(t-x), t*(1-x)/(x*(t-x))) := by
+  have hu : 1-x/t ≠ 0 := by simpa [sub_div, ht] using div_ne_zero htx ht
+  apply Prod.ext <;> dsimp [plusEulerFactors] <;> field_simp [ht, hx, htx, hu]
+
+/-- Parameter inversion at infinity, before taking the boundary fibre. -/
+theorem plus_euler_infinity_chart {k : Type*} [Field k] {u x : k}
+    (hu : u ≠ 0) (hx : x ≠ 0) (hux : 1-u*x ≠ 0) :
+    plusEulerFactors u⁻¹ (u*x) = (u*x*(1-x)/(1-u*x), (1-x)/(x*(1-u*x))) := by
+  apply Prod.ext <;> dsimp [plusEulerFactors] <;> field_simp [hu, hx, hux]
+
+/-- Both factors on the annulus joining the two components at t = 1. -/
+theorem plus_euler_toric_chart {k : Type*} [Field k] {h s : k}
+    (ht : 1+h ≠ 0) (hs : s ≠ 0) (hx : 1+s ≠ 0) :
+    plusEulerFactors (1+h)⁻¹ (1+s) = ((1+s)*(1-h/s)/(1+h), (1-h/s)/(1+s)) := by
+  have hden : 1-(1+s) ≠ 0 := by simpa using hs
+  apply Prod.ext <;> dsimp [plusEulerFactors] <;> field_simp [ht, hs, hx, hden] <;> ring
+
 /-- Each pair-sum angle used in the four-point cover lies in [1/4,1/2). -/
 theorem cyclic_cover_numerator {m : ℕ} (hm : 3 ≤ m) :
     m ≤ 4 * ((m - 1) / 2) ∧ 2 * ((m - 1) / 2) < m := by omega
@@ -3325,6 +3349,9 @@ theorem cyclic_cover_two_lifts {R : Type*} [CommRing R]
   · linear_combination hz - hx
   · linear_combination h' - h - hx - hy
 
+#print axioms plus_euler_scaled_chart
+#print axioms plus_euler_infinity_chart
+#print axioms plus_euler_toric_chart
 #print axioms cyclic_cover_numerator
 #print axioms cyclic_cover_weights
 #print axioms cyclic_cover_reciprocal
