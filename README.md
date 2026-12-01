@@ -6,13 +6,13 @@
 
 ## Current direction
 
-### Can the gap between powers rule out a rational half?
+### Can the modular degree bound the even-term exponent?
 
-Take a primitive counterexample of least height. A rational half of its cubic point would give a smaller sum preserving both odd powers. An even cube, fourth power or power of two already excludes a half. In the remaining case the even term is $W=B^p$ for a prime $p\ge5$. A half would give $16uv^3=B^p$ with $u,v$ coprime, and four signed odd integers in arithmetic progression. Each odd term whose exponent is prime to three contributes two powers with that exponent, a distance $4E$ apart, where $E$ is $u$ or $v$. Thus every odd prime in this common gap has multiplicity divisible by $p$. [Halving proof and progression](PrimitiveCubicPoint.md#rational-halving-at-least-height)
+Every primitive equality $X+Y=H$ supplies a Frey elliptic curve with equation $y^2=x(x-X)(x+Y)$. If its even term is $W=B^p$, each odd prime $q\mid B$ occurs in the curve's minimal discriminant with multiplicity $2p\,v_q(B)$. This records the global power at every odd divisor of $B$ and also applies when the marked point on the earlier cubic has no rational half. [Frey curve and minimal discriminant](JointFreyComparisons.md#the-two-lowered-levels)
 
-Can factoring that gap rule out a half with the odd exponents free? For an odd fourth power, the difference of fourth powers factors into three integers with tightly controlled common divisors. The first check is whether those factors satisfy Ribet's equation with a power-of-two coefficient in the cases still open. The test for the other exponents is whether their factorizations give a common restriction. Every equality whose cubic point has no rational half remains outside this argument. [Remaining halving cases](Results.md#what-rational-halving-forces-at-least-height) · [Ribet, Theorem 3](https://math.berkeley.edu/~ribet/Articles/acta.pdf#page=3)
+The modular degree is the degree of the optimal parametrization from the classical modular curve in this isogeny class. Pasten's comparison with a Shimura curve relates a ratio of parametrization degrees to a product of discriminant multiplicities, with a correction factor. Does the power of $p$ dividing the classical degree grow with the number of odd primes in $B$? Can an independent upper bound constrain $p$ when the other base primes vary? For each fixed pair of distinct outside primes at least seven, sufficiently large $p$ already forces every prescribed finite list of primes into $B$. [Pasten, equation (9) and Theorem 6.1](https://arxiv.org/pdf/1705.09251#page=25) · [Forced divisors](OutsidePowerPrimes.md#arbitrary-multiplicities-in-the-even-base)
 
-For each fixed pair of distinct primes $d,e\ge7$ on the odd terms, all sufficiently large $p$ already force a point with no rational half and a cubic field of **even class number**. A list of primes detecting every resulting quadratic character would be equivalent to finiteness for that pair across $p$. Infinitely many balanced triples with both outside powers exact pass every prescribed finite list of local tests, yet their even term has a prime divisor of multiplicity one outside the list. The full equality must supply further global information. [Finiteness for rational halves](Results.md#a-nonzero-cubic-two-descent-class-at-large-exponents) · [Finite-prime test and its limits](Results.md#what-a-finite-list-of-splitting-primes-can-detect)
+The halving argument ruled out a rational half for a least-height counterexample containing a fourth power in any position, and at any height for a repeated prime exponent at least five. Distinct odd exponents give necessary congruences on the even base. All of these statements leave the original equality possible when the point has no half. [Shared-gap proof and exact scope](Results.md#fourth-powers-and-repeated-exponents-rule-out-rational-halves)
 
 ## Pathways to resolving the conjecture
 
@@ -29,17 +29,20 @@ config:
 ---
 flowchart TD
     accTitle: Which arguments reach a primitive Beal equality
-    accDescr: A rational half gives a smaller sum preserving the odd powers. The open test uses the full even power in the common difference between signed odd powers. For fixed outside primes at least seven, large even-term exponents already rule out a half and force even class number. Explicit examples pass every prescribed finite list of local power tests. The height fallback covers all reduced signatures.
+    accDescr: Every primitive equality gives a Frey curve. The active test asks whether its modular degree bounds an exponent through the discriminant multiplicities at primes of the even base. The completed halving test excludes rational halves for a fourth power at least height and for a repeated prime exponent at least five. The height fallback covers all reduced signatures.
     B["A hypothetical primitive equality"]
     B -->|All reduced signatures| U["The three terms give a rational<br/>point on a cubic curve"]
     U -->|Inverse doubling formula| D["Any rational half preserves both odd powers<br/>and forces 480 to divide XYH"]
     D -->|Fixed outside exponents prime to three| L["For sufficiently large p the cubic point<br/>gives a nontrivial quadratic extension"]
-    D -.->|Use the exact even power in the gap| A["Active · Can the common gap<br/>rule out a rational half?"]
+    D -->|Shared gap and Ribet's theorem| Q["No half for any fourth power at least height<br/>or a repeated prime exponent ≥ 5"]
+    B -->|All reduced signatures| M["The Frey discriminant records every<br/>odd prime's multiplicity in the even term"]
+    M -.->|Compare parametrization degrees| A["Active · Can the modular degree<br/>bound the even-term exponent?"]
     B -->|Three distinct odd primes| T["At the even base, each boundary match<br/>requires p to divide an explicit integer"]
     B -->|Even middle base and an outside cube| C["For prime q ≥ 11, p above P(q)<br/>forces 3q to divide the even base"]
     B -->|Crossed divisibilities and prime criterion| X["Two varying outside primes<br/>imply a pair-dependent bound for p"]
     B -->|Distinct outside primes at least 7| R["For sufficiently large p, every even base<br/>gives a modular reference in one ordering"]
     R -->|Fixed line cover and modular comparison| G["For large p the full system is residually<br/>reducible and both outside primes divide B"]
+    G -.->|Large p forces many base primes| A
     L -->|Fixed outside primes at least 7| V["At large p the cubic field has even class number<br/>and every prescribed prime eventually splits in the extension"]
     G -->|Every fixed prime eventually divides B| V
     V -->|Controls with two global powers| N["Retired · Detect the cubic class<br/>by a fixed list of local power tests"]
@@ -53,6 +56,8 @@ flowchart TD
     click B href "Beal.lean"
     click U href "#the-cubic-point-from-the-three-terms"
     click D href "#rational-halving-at-least-height"
+    click Q href "#fourth-powers-and-repeated-exponents"
+    click M href "#the-frey-discriminant-at-odd-base-primes"
     click L href "#finiteness-for-rational-halves"
     click V href "#even-class-number-at-large-exponents"
     click N href "#finite-prime-detection"
@@ -80,6 +85,8 @@ Each route links to its hypotheses and evidence. The [full results catalogue](Re
 
 | Route | Result and evidence |
 | --- | --- |
+| <a name="fourth-powers-and-repeated-exponents"></a>Fourth powers and repeated exponents | A rational half is impossible for a least-height counterexample containing a fourth power. A repeated prime exponent at least five excludes a half at every height. With even $B^p$, $p\ge5$ prime, one odd fourth power or one odd $p$-th power suffices regardless of the other term. [Theorem and verification](Results.md#fourth-powers-and-repeated-exponents-rule-out-rational-halves) |
+| <a name="the-frey-discriminant-at-odd-base-primes"></a>The Frey discriminant at odd base primes | Every odd divisor $q$ of $XYH$ is multiplicative for the classical Frey curve and has minimal discriminant valuation $2v_q(XYH)$. If $q$ divides a base of exponent $p$, this is a multiple of $2p$. [Local proof and conductor](JointFreyComparisons.md#the-two-lowered-levels) |
 | <a name="even-class-number-at-large-exponents"></a>Even class number at large exponents | For fixed distinct outside primes $d,e\ge7$ and all sufficiently large even-term exponents $p$, the cubic point gives a nontrivial everywhere-unramified quadratic extension. The ordinary class number of the cubic field is even. Above any prescribed finite list of primes, all places split once $p$ exceeds that list's cutoff. [Proof](Results.md#a-nonzero-cubic-two-descent-class-at-large-exponents) |
 | <a name="rational-halving-at-least-height"></a>What a rational half forces | Across all reduced signatures and base multiplicities, a rational half preserves both odd powers in a smaller primitive sum and forces $480\mid XYH$. In a least-height counterexample an even cube, fourth power or power of two rules out a half. [Proof and finite checks](Results.md#what-rational-halving-forces-at-least-height) |
 | <a name="finiteness-for-rational-halves"></a>Finiteness for rational halves | If both odd terms have fixed reduced exponents prime to three, only finitely many positive primitive sums can have a rational half, even before imposing a power on the even term. This includes fourth powers. Three consecutive signed powers give a fixed-coefficient equation and determine at most two progressions. [Finiteness proof and consequence for $d,e\ge7$](Results.md#a-nonzero-cubic-two-descent-class-at-large-exponents) |
@@ -130,6 +137,7 @@ Each route links to its hypotheses and evidence. The [full results catalogue](Re
 
 | Route | Reopening condition and evidence |
 | --- | --- |
+| The common gap with distinct odd exponents | The two cyclotomic cofactors restrict the primes and multiplicities of the same even base. The sum-of-squares factorization used for fourth powers has no established counterpart for the two odd cofactors. Reopen if their simultaneous power values exclude the general case with a rational half. [Restrictions and remaining case](PrimitiveCubicPoint.md#the-shared-gap-for-an-even-power-of-prime-exponent) |
 | <a name="forcing-an-elliptic-quotient"></a>Forcing an elliptic quotient | The required point of order $p$ survives on any elliptic quotient with connected kernel over the bounded-degree field in the proof. Such a quotient would force the whole variety to be isogenous over the algebraic closure to a power of an elliptic curve. The natural maps to lower-degree deck quotients vanish on the primitive factor. Reopen if a property of genuine equalities forces the splitting or supplies a uniform torsion bound on the remaining higher-dimensional fibres. [Proof and obstruction](ToricIsogenyHeight.md#torsion-on-elliptic-quotients) |
 | <a name="the-common-lift-modulo-p-squared"></a>The common lift modulo $p^2$ | For each pair of distinct outside primes at least seven and all sufficiently large $p$, infinitely many even-base supports admit a global lift pairing the boundary class with every permitted reverse class at the chosen coefficient prime. Reopening requires an arithmetic condition specific to the integral Jacobian that this construction fails. [Construction and missing geometric condition](EulerPeriodTest.md#the-common-lift-modulo-the-square-of-the-residual-prime) |
 | Uniform height via the four-point factor | The two direct height theorems tested encounter a conjugate-eigenspace obstruction. Reopen with an arithmetic restriction on non-CM fibres and a height estimate uniform in the exponents. [Non-CM obstruction](CyclicCoverReduction.md#variation-and-complex-conjugation) · [Fixed-signature scope](CyclicCoverReduction.md#effective-recovery-on-the-cm-branch) |
@@ -169,7 +177,7 @@ Each route links to its hypotheses and evidence. The [full results catalogue](Re
 
 ## Reproduce
 
-The halving check uses exact rational arithmetic for 1,101 doubles and tests the inverse criterion on all 8,771 unordered primitive inputs of heights 3 through 240. Lean verifies four algebraic steps for halving and three more for finite reconstruction, cube-free factors and local roots. The least-height, finiteness and prime-distribution arguments have written proofs. Run these commands from the repository root. [Halving verification](Results.md#what-rational-halving-forces-at-least-height) · [Finite-prime verification](Results.md#what-a-finite-list-of-splitting-primes-can-detect) · [Verification guide](Results.md#lean-and-parigp)
+The latest four Lean lemmas verify the common-gap coefficient, quartic factorization, extraction of the three powers and an odd cofactor congruence modulo eight. The application of Ribet's theorem has a written proof. The exact rational checker recovers 1,101 doubles and compares all 8,771 unordered primitive inputs of heights 3 through 240 with the forward list. Run these commands from the repository root. [Common-gap verification](Results.md#fourth-powers-and-repeated-exponents-rule-out-rational-halves) · [Halving verification](Results.md#what-rational-halving-forces-at-least-height) · [Verification guide](Results.md#lean-and-parigp)
 
 ```sh
 python3 -B verify_cubic_halving.py

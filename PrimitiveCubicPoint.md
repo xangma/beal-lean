@@ -84,6 +84,43 @@ Here is a **local control at two and three** for distinct primes $r,s,h\ge7$, re
 
 Direct rational chord and tangent arithmetic gave $2Q+T$ for the displayed output of every coprime $0<a<b\le60$ (1,101 triples). The inverse criterion recovered those halves and matched the forward list on all 8,771 unordered primitive inputs of heights 3 through 240. The general descent and nondivisibility statements use the written proofs. [Reproduce the finite checks](verify_cubic_halving.py) · [Finiteness from the four-term progression](Results.md#a-nonzero-cubic-two-descent-class-at-large-exponents)
 
+## The shared gap for an even power of prime exponent
+
+Let $W=B^p$ be the even term of a primitive positive additive triple, with $p\ge5$ prime. **If either odd term is a fourth power or a $p$-th power, the marked point has no rational half.** The proof allows the even term on either side, arbitrary base multiplicities and any value of the other odd term. Least height enters only when combining this with the previous descent for an even cube or fourth power.
+
+At a rational half put $m=v_2(B)$, $i=v_2(u)$ and $j=v_2(v)$ in $16uv^3=B^p$. Since $u,v$ are coprime, of opposite parity and $p\ne3$, their odd parts are $U^p,V^p$ with $U,V$ odd and coprime. Thus $4+i+3j=pm$ and $B=2^m U V^3$. Both alternating pairs $(D-3E,D+E)$ and $(D-E,D+3E)$ have gap $4E=2^a Z^p$ with $a=2+v_2(E)$. For $\delta=1$ take $(E,Z)=(u,U)$, and for $\delta=3$ take $(E,Z)=(v,V)$. If $E$ is odd then $a=2$. If $E$ is even then $a+2=pm$ for $\delta=1$ and $3a=pm+2$ for $\delta=3$. In every case $2\le a\bmod p<p$. Each pair is coprime because its entries are odd and coprime to $E$.
+
+If an odd output is a $p$-th power, both its signed entries are $p$-th powers by coprime factor extraction. Write them as $x^p<y^p$. With $k=a\bmod p$, the signed bases $x,2^{\lfloor a/p\rfloor}Z,-y$ give a nonzero solution of Ribet's equation with coefficient $2^k$. His Theorem 3 excludes $2\le k<p$ for every prime $p\ge5$. [Ribet, Theorem 3](https://math.berkeley.edu/~ribet/Articles/acta.pdf#page=3)
+
+**An odd fourth power.** The upper entry of either pair is positive. Its gap is divisible by four, so the lower entry must also be positive since odd fourth powers are $1\bmod 4$. Write $y^4-x^4=4E$ with coprime positive odd $x<y$. Odd fourth powers are $1\bmod16$, hence $4\mid E$. The positive integers $h=(y+x)/2$ and $j'=(y-x)/2$ are coprime and of opposite parity. With $g=h^2+j'^2$ odd, the factorization gives $E=2h j' g$, and $h,j',g$ are pairwise coprime. Their odd parts multiply to $Z^p$. Consequently the two first factors in some order are $A^p,2^t J^p$, with $t=v_2(E)-1\ge1$, and $g=C^p$. This gives
+$$
+ (A^2)^p+2^{2t}(J^2)^p+(-C)^p=0
+$$
+in nonzero pairwise coprime signed bases, with $A,J,C$ odd. Normalize $k=2t\bmod p$ by absorbing $2^{\lfloor2t/p\rfloor}$ into $J^2$. Here $k\equiv-10\bmod p$ for $\delta=1$ and $3k\equiv-14\bmod p$ for $\delta=3$. If $k=0$ (only $p=5,7$, respectively), Fermat's last theorem applies. If $2\le k<p$, use Ribet's Theorem 3. If $k=1$ (only $p=11,17$, respectively), the positive even integer $2t$ exceeds one, so the normalized middle base is even. This is exactly the primitive even-product case of the same theorem. Unit factors are allowed throughout. [Ribet, normalization and Theorem 3](https://math.berkeley.edu/~ribet/Articles/acta.pdf#page=3)
+
+For the reduced labels, two odd fourth powers were already excluded by the four-squares test and an odd fourth power opposite a prime exponent $s\ge5$ by the square-midpoint test. The outstanding pair involving a fourth power was an odd fourth power opposite an odd cube. For $\delta=1$ the midpoint is a cube but the cited cube-midpoint theorem requires prime endpoint exponent at least five. For $\delta=3$ even the midpoint from the cube label can be an unrestricted form. The gap argument covers both. Combining the even-term descent and the repeated-odd-label exclusion above, **a least counterexample with any fourth-power term or any repeated prime exponent at least five has no rational half**.
+
+**Two distinct odd exponents.** For a prime $s\ge5$ on an odd output write its pair as $x^s<y^s$ with signed odd coprime bases. Put $T_s=y-x>0$, $Q_s=(y^s-x^s)/(y-x)>0$ and $\epsilon_s=1$ if $s\mid E$, zero otherwise. Then
+$$
+ T_s=2^a s^{(p-1)\epsilon_s}L_s^p,\qquad
+ Q_s=s^{\epsilon_s}R_s^p,\qquad Z=s^{\epsilon_s}L_sR_s,
+ \qquad \gcd(L_s,R_s)=1 .
+$$
+Indeed $Q_s$ is odd and $\gcd(T_s,Q_s)=\gcd(T_s,s)$ by reducing the geometric sum modulo $T_s$. Fermat's congruence gives $s\mid E$ exactly when $s\mid T_s$. In this case $v_s(Q_s)=1$ by the binomial expansion at $x$, since $s\nmid x$. All other odd valuations in $T_s Q_s=4E$ are multiples of $p$ and occur in just one factor. Every prime $\ell\mid R_s$ has $\operatorname{ord}_{\ell}(y/x)=s$, so $\ell\equiv1\bmod s$. To see that $R_s>1$, put $M=\max(|x|,y)\ge3$ since signed units cannot span $4E$. For $x>0$ the cofactor is at least $M^{s-1}$, and for $x<0$ it is at least $M^{s-1}/2>s$. These formulas also apply to $s=3$ if both entries are cubes. A cubical output alone only forces its coordinate to be a cube.
+
+The two cofactors obey the **same** invertible affine congruence
+$$
+ Q_s\equiv 1+(1+2E)(s-1)\pmod8 .
+$$
+Indeed $4\mid T_s$ and $Q_s$ is odd, so $T_s\equiv4E\bmod8$. The odd squares $x^2,y^2$ are $1\bmod8$, and $xy\equiv1+4E\bmod8$. Of the $s$ monomials in $Q_s$, $(s+1)/2$ reduce to $1$ and the others to $xy$. This proves the congruence even with a negative lower entry.
+
+For distinct primes $d,e\ge5$ on the odd terms, this gives two restrictions on the same base $B$.
+
+* If $B=2^m\ell^n$ for one odd prime $\ell$ and $n\ge1$, each $R_s>1$ must use $\ell$. Thus $\ell\equiv1\bmod de$, and both $Q_d,Q_e$ equal the entire odd part $Z^p$ of the gap. The congruence forces $d\equiv e\bmod8$.
+* For arbitrary support assume $\gcd(B,de)=1$ and $d,e$ have distinct residues in $\{3,5,7\}\bmod8$. Then at least two odd primes occurring to odd multiplicity in $B$ must have **distinct nonidentity residues modulo eight**. Indeed every $\ell\mid R_s$ uses the entire $\ell$-part of $Z$ and $v_\ell(B)$ is $v_\ell(Z)$ or $3v_\ell(Z)$ according to the normalization. Hence each $Q_s\bmod8$ belongs to the subgroup generated by those odd-multiplicity prime residues. The common affine map fixes $1$ and is bijective, so its two values generate all of $(\mathbb Z/8)^\times$.
+
+For other odd-exponent pairs the factors $T_s,Q_s$ supply these necessary conditions. The odd geometric sum $Q_s$ gives one $p$-th power up to $s^{\epsilon_s}$ and supplies no identity expressing it as a sum of the squares of the other two extracted bases. All exclusions here concern rational halves. The branch without a half remains open. Lean checks the gap coefficient, the quartic factorization and power extraction, and the homogeneous cofactor congruence. Ribet's theorem and its application are in the written proof. [Lean declarations](ThreePowers.lean)
+
 ## Finitely many halves and splitting at prescribed primes
 
 **Finiteness across the even exponents.** Fix distinct primes $d,e\ge7$. Among primitive positive additive triples with odd terms $A^d,C^e$, only finitely many have a rational half of the marked point $P$. This allows either placement of the even term $W$ and arbitrary prime multiplicities. It already holds before requiring $W=B^p$ or imposing least height.

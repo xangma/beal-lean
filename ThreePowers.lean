@@ -743,6 +743,79 @@ theorem cohn_local_unit_power {q : ℕ} [Fact q.Prime] (s : ℕ) {a t : ℤ_[q]}
   obtain ⟨b, hb, _⟩ := hensels_lemma hn
   exact ⟨b, sub_eq_zero.mp (by simpa [F] using hb)⟩
 
+/-- Each possible residue of the dyadic exponent in the shared gap
+lies outside the exceptional coefficients zero and one. -/
+theorem cohn_shared_gap_coefficient {p k : ℕ} (hp : 5 ≤ p)
+    (hk : k ≡ 2 [MOD p] ∨ k+2 ≡ 0 [MOD p] ∨ 3*k ≡ 2 [MOD p]) : 2 ≤ k := by
+  by_contra! h
+  simp only [Nat.ModEq, Nat.mod_eq_of_lt (show k < p by omega),
+    Nat.mod_eq_of_lt (show 2 < p by omega), Nat.mod_eq_of_lt (show k+2 < p by omega),
+    Nat.mod_eq_of_lt (show 3*k < p by omega), Nat.zero_mod] at hk
+  omega
+
+/-- Dividing the sum and difference of two odd fourth roots by two
+expresses their gap and its odd quadratic factor in coprime coordinates. -/
+theorem cohn_fourth_power_gap {R : Type*} [CommRing R] (h j : R) :
+    (h+j)^4 - (h-j)^4 = 8*h*j*(h^2+j^2) ∧
+    (h+j)^2 + (h-j)^2 = 2*(h^2+j^2) := by constructor <;> ring
+
+/-- Extract the three bases of Ribet's equation from the odd part of
+the quartic gap. Here h and 2^t*j are the coprime half-sum and half-difference
+in either order, with h and j the odd parts in the application. -/
+theorem cohn_fourth_gap_fermat {h j t z p : ℕ} (hc : h.Coprime (2^t*j))
+    (hz : h*j*(h^2+(2^t*j)^2) = z^p) :
+    ∃ a b c : ℕ, h = a^p ∧ j = b^p ∧ h^2+(2^t*j)^2 = c^p ∧
+      (a^2)^p + 2^(2*t)*(b^2)^p = c^p := by
+  have hj := (Nat.coprime_mul_iff_right.mp hc).2
+  have hprod : (h*j).Coprime (h^2+(2^t*j)^2) := by
+    apply Nat.coprime_mul_iff_left.mpr
+    constructor
+    · exact (Nat.coprime_add_iff_right (dvd_pow_self h (by decide))).mpr (hc.pow_right 2)
+    · have hd := dvd_trans (dvd_mul_left j (2^t)) (dvd_pow_self (2^t*j) (by decide : 2 ≠ 0))
+      exact (Nat.coprime_add_iff_left hd).mpr (hj.symm.pow_right 2)
+  have extract {u v w : ℕ} (huv : u.Coprime v) (hw : u*v = w^p) : ∃ a : ℕ, u = a^p := by
+    apply exists_eq_pow_of_mul_eq_pow ?_ hw
+    change IsUnit (Nat.gcd u v)
+    rw [huv.gcd_eq_one]
+    exact isUnit_one
+  obtain ⟨w, hw⟩ := extract hprod hz
+  obtain ⟨c, hc'⟩ := extract hprod.symm (by simpa only [mul_comm (h*j)] using hz)
+  obtain ⟨a, ha⟩ := extract hj hw
+  obtain ⟨b, hb⟩ := extract hj.symm (by simpa only [mul_comm h] using hw)
+  refine ⟨a, b, c, ha, hb, hc', ?_⟩
+  rw [← hc', ha, hb, mul_pow]
+  simp only [← pow_mul, Nat.mul_comm 2 p, Nat.mul_comm 2 t]
+
+/-- The odd homogeneous cyclotomic cofactor modulo eight. Both pairs of
+roots have y = x + 4E there, and any signed odd x has the form 2b + 1. -/
+theorem cohn_odd_gap_cofactor (E b : ZMod 8) (n : ℕ) :
+    ∑ i ∈ Finset.range (2*n+1), (2*b+1+4*E)^i * (2*b+1)^(2*n-i) =
+      (1+2*E)*((2*n+1 : ℕ) : ZMod 8)-2*E := by
+  let x := 2*b+1
+  have units : ∀ b E : ZMod 8, (2*b+1)^2 = 1 ∧ (2*b+1)*(2*b+1+4*E) = 1+4*E := by
+    decide
+  obtain ⟨hx, hxy⟩ : x^2 = 1 ∧ x*(x+4*E) = 1+4*E := units b E
+  trans ∑ i ∈ Finset.range (2*n+1), (1+4*E)^i
+  · apply Finset.sum_congr rfl
+    intro i hi
+    have hle := Finset.mem_range.mp hi
+    have hflip : x^(2*n-i) = x^i := calc
+      _ = x^(2*n-i) * x^(2*i) := by rw [pow_mul, hx, one_pow, mul_one]
+      _ = x^(2*n) * x^i := by rw [← pow_add, ← pow_add]; congr 1; omega
+      _ = x^i := by rw [pow_mul, hx, one_pow, one_mul]
+    change (x+4*E)^i * x^(2*n-i) = _
+    rw [hflip, ← hxy, mul_pow, mul_comm]
+  have h2 : ∀ z : ZMod 8, (1+4*z)^2 = 1 := by decide
+  have hpow (j : ℕ) : (1+4*E)^(2*j) = 1 := by rw [pow_mul, h2, one_pow]
+  induction n with
+  | zero => simp
+  | succ n ih =>
+      rw [show 2*(n+1)+1 = (2*n+1)+1+1 by omega,
+        Finset.sum_range_succ, Finset.sum_range_succ, ih,
+        show 2*n+1+1 = 2*(n+1) by omega, hpow, pow_succ, hpow, one_mul]
+      push_cast
+      ring
+
 /-- If a preimage retains a denominator of size D², the fixed-curve
 height bounds force an absolute upper bound on its logarithm. -/
 theorem cubic_multiple_height_bound {d h lo hi q p : ℝ}
@@ -3838,6 +3911,10 @@ theorem cyclic_cover_two_lifts {R : Type*} [CommRing R]
 #print axioms cohn_finite_progressions
 #print axioms cohn_cubefree_base_form
 #print axioms cohn_local_unit_power
+#print axioms cohn_shared_gap_coefficient
+#print axioms cohn_fourth_power_gap
+#print axioms cohn_fourth_gap_fermat
+#print axioms cohn_odd_gap_cofactor
 #print axioms cubic_multiple_height_bound
 #print axioms cubic_multiple_constants
 #print axioms cubic_local_square_class
