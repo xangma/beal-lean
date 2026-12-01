@@ -51,3 +51,56 @@ At $(h,\lambda)=(3,3),(4,2)$ the summands are $1+v_3(v_q(B))$ and $3+v_2(v_q(B))
 In fact fix $d,e\ge7$ distinct, $p\ge5$ prime, and any nonempty even set $T$ of odd primes. The balanced construction gives two global outside prime powers and $v_q(W)=p k_q$ at every $q\in T$. Choose all $k_q=p^j$ for arbitrarily large $j$. A further odd prime $\lambda$ has $v_\lambda(W)=1$. It supplies the unit witness for the switching proof, and an outside base prime supplies the second prime. Hence these actual Frey curves satisfy $v_p(\delta_1/\delta_D)=|T|(1+j)$. The positive rational ratios satisfy $\delta_1/\delta_D\ge (2p^{j+1}/\kappa)^{|T|}$ by Theorem 6.1(b.2). The valuation one at $\lambda$ prevents $W$ from being a global $p$-th power. Thus balance, two global outside powers and all the prescribed local powers permit arbitrarily large ratios even for fixed $D,d,e,p$. An exponent bound for actual equalities still requires an upper comparison using the global third power beyond its valuations on $D$. [Balanced controls in either placement](PrimitiveCubicPoint.md#finitely-many-halves-and-splitting-at-prescribed-primes)
 
 Lean checks the equality of cokernel valuations from the switched formulas, the sum over successive pairs retaining the witness, and the valuation of the component product. The geometric comparison and the isogeny and finiteness results enter through the cited written proofs. [Lean declarations](ThreePowers.lean)
+
+## What one lowered eigenform detects
+
+Let $W=B^p$ be the even term, $p\ge5$ prime. If $3\mid B$, **every** minimal weight-two target $g$ satisfies
+
+$$
+ [\mathbb Q(a_3(g)):\mathbb Q]\ \ge\
+ \left\lceil\frac{\log p}{\log(4+2\sqrt3)}\right\rceil.                    \tag{3}
+$$
+
+The outside exponents, their prime factors and the level may all vary. A rational $a_3(g)$ already forces $p\le7$.
+
+**The target and the prime 3.** For the exact level, order the signed terms as $a+b+c=0$ with $b$ even and $a\equiv-1\bmod4$. This changes the positive ordered Frey curve at most by the quadratic twist by $-1$. At odd primes the twist is unramified. Twisting both forms back multiplies their traces by the same sign and preserves the trace field at 3. The odd component valuations and the switching proof of (1)–(2) apply to either ordering. Write $n_q=v_q(XYH)$. Extracting all $p$-th powers leaves three pairwise coprime coefficients with valuations less than $p$. Dieulefait–Soto then give a characteristic-zero newform of weight two, trivial character and exact minimal weight-two level
+
+$$
+ L_{\min}=2\prod_{\substack{q\ {\rm odd},\ q\mid XYH\\p\nmid n_q}}q
+$$
+
+whose residual representation matches $E[p]$. At 2 the normalized curve is multiplicative since $v_2(W)\ge5$, with minimal discriminant valuation $2v_2(W)-8\not\equiv0\bmod p$. At $p$ the product retains $p$ in the non-finite-flat case and omits it in the finite-flat case, including $p\mid B$. In particular $3\mid B$ always removes 3. [Dieulefait–Soto, §3, Theorem 3.4 and Proposition B.1](https://arxiv.org/pdf/1811.05957#page=11) · [Exact levels and twists](JointFreyComparisons.md#the-two-lowered-levels)
+
+More generally, fix one normalized weight-two newform $g$ of trivial character and intrinsic level $L$. Let $\lambda$ be a prime of its Hecke field above $p$, put $e_\lambda=v_\lambda(p)$ with $v_\lambda(\lambda)=1$, and suppose $a_\ell(g)\equiv a_\ell(E)\bmod\lambda^m$ at all primes $\ell\nmid pNL$, for one $m\ge1$. Chebotarev gives equality of the two trace functions modulo $\lambda^m$ on $G_{\mathbb Q}$. Suppose $E$ is multiplicative at 3 and $3\nmid L$. Tate uniformization gives the trace $\epsilon_3(3+1)$ of a Frobenius lift, where $\epsilon_3$ is the actual split sign. The bad Hecke coefficient on the original level is $\epsilon_3$. Put $F=\mathbb Q(a_3(g))$, $\mu=\lambda\cap\mathcal O_F$, $e'=e(\lambda/\mu)$ and $f_\mu=[\mathcal O_F/\mu:\mathbb F_p]$. All conjugates of $a_3(g)$ are real of absolute value at most $2\sqrt3$. Thus $4-\epsilon_3a_3(g)$ is totally positive, is divisible by $\mu^{\lceil m/e'\rceil}$ and gives
+
+$$
+ p^{f_\mu\lceil m/e'\rceil}
+ \ \le\ N_{F/\mathbb Q}(4-\epsilon_3a_3(g))
+ \ \le\ (4+2\sqrt3)^{[F:\mathbb Q]}.                                  \tag{4}
+$$
+
+Taking $m=1$ gives (3). This uses only the field of the one trace. The same proof applies whenever 3 is multiplicative and removed, including through an odd outside term. [Kraus, congruence (6)](https://doi.org/10.4153/CJM-1997-056-2) · [Dieulefait–Jiménez-Urroz–Ribet, the trace-field norm at a removed prime](https://arxiv.org/pdf/1111.5592#page=3)
+
+**Precision at the omitted primes.** For every odd $q\mid B$ omitted from $L$,
+
+$$
+ \frac m{e_\lambda}\ \le\ 1+v_p(v_q(B)).                                \tag{5}
+$$
+
+First take $q\ne p$. In a Tate basis there is an inertia element $\tau$ acting as $U=\left(\begin{smallmatrix}1&n\\0&1\end{smallmatrix}\right)$ with $n=v_q(\Delta_{\min})=2p\,v_q(B)$. The $p$-adic tame character is onto, and the unit part of the Tate parameter has all its $p$-power roots over the maximal unramified extension. The nonsplit quadratic character is unramified too. Global irreducibility of $E[p]$ supplies an element $\sigma$ with matrix $G$ whose lower-left entry is a unit, since otherwise the Tate line modulo $p$ would be globally invariant. The target is unramified at $q$. Evaluating the global trace congruence at $\sigma$ and $\tau\sigma$ gives $\operatorname{tr}(UG)-\operatorname{tr}(G)=nG_{21}\equiv0\bmod\lambda^m$. This proves (5) even for a ramified coefficient prime. For several omitted primes the precision is bounded by the **minimum** of their bounds. Attainment requires a global eigenform congruence. [Tate uniformization](https://people.math.harvard.edu/~ctm/home/text/others/tate/tate-unif/tate-unif.pdf) · [Ribet, §3](https://math.berkeley.edu/~ribet/Articles/toulousela.pdf#page=7)
+
+At $q=p\mid B$ with $p\nmid L$, finite flatness gives (5). Every invariant geometric line of $E[p]$ would be an eigenspace for complex conjugation, whose distinct eigenspaces are defined over $\mathbb F_p$. Thus irreducibility here is absolute. Carayol's trace theorem identifies the reduced lattices over $\mathcal O_\lambda/\lambda^m$. To construct a finite flat model of the target lattice quotient, use the rational $\lambda$-summand $V$ of $V_p A_g$. The abelian variety $A_g$ has good reduction at $p$, and $T_0=V\cap T_p A_g$ is saturated. After scaling the target lattice $T$, choose $j$ with $p^jT_0\subseteq\lambda^mT\subseteq T\subseteq T_0$. Then $T/\lambda^mT$ is a subquotient of $T_0/p^jT_0\subseteq A_g[p^j]$. Schematic closures and finite flat quotients supply its model. [Carayol, Theorem 1](https://www.kurims.kyoto-u.ac.jp/~kyodo/kokyuroku/contents/pdf/0884-03.pdf#page=1) · [Ribet, §§2 and 4 on the modular abelian variety](https://math.berkeley.edu/~ribet/Articles/annalen_253.pdf#page=9)
+
+The subgroup generated by $1$ in the additive group of $\mathcal O_\lambda/\lambda^m$ has order $p^h$, $h=\lceil m/e_\lambda\rceil$. Thus the identified Frey lattice quotient contains $E[p^h]$, which inherits a finite flat model. Let $U/\mathbb Q_p$ be the unramified extension of degree at most two over which the reduction splits. Its absolute ramification index is $1<p-1$. Raynaud's full faithfulness identifies the closure of the Tate subgroup and its quotient with $\mu_{p^h}$ and the constant $\mathbb Z/p^h$. The fibre over $1$ is then an integral $\mu_{p^h}$-torsor. Its generic Kummer class is the Tate parameter, and integral Kummer classes over $\mathcal O_U$ come from units because its Picard group vanishes. Hence $p^h\mid v_p(\Delta_{\min})=2p\,v_p(B)$, proving (5). This argument at $p$ supplies no good-prime Frobenius trace. [Raynaud's theorem in Conrad, Lemma 4.1](https://math.stanford.edu/~conrad/papers/gpscheme.pdf#page=36) · [Flat Kummer sequence](https://stacks.math.columbia.edu/tag/03PK)
+
+**The integral complement.** For the classical optimal curve, Agashe–Ribet–Stein give $v_p(r_E)=v_p(\delta_{1,N})$ since $p^2\nmid N$ at every odd prime. Here $r_E$ is the largest modulus for congruence of $f_E$ to an integral cusp form in its Petersson orthogonal complement at level $N$. That cusp form can be a linear combination. To see the precision distinction on actual Frey curves, fix distinct outside primes $d,e\ge7$ and $p\ge5$. In the balanced construction take any nonempty even set $T$ of odd primes away from $p$, including 3 if desired, and choose $k_q=1$ at each $q\in T$. The Hensel condition there is $p>2v_q(e)$, which holds. One obtains two exact outside powers, $v_q(W)=p$ on $T$, and $v_\ell(W)=1$ at a further odd prime. The switching proof gives $v_p(\delta_1/\delta_D)=|T|$ for $D=\prod_{q\in T}q$, using $\ell$ as unit witness. The integral complement therefore admits a congruence modulo $p^{|T|}$. Extract the maximal $p$-th power from each of the three integers. The same level theorem then gives a residual match with a newform omitting $T$. Every single target omitting even one prime of $T$ has normalized precision at most one. The valuation at $\ell$ prevents a third global power. Taking $3\in T$ and letting $p$ grow also forces unbounded trace degrees on these controls by (4). Targets retaining all of $T$ escape this precision test. [Agashe–Ribet–Stein, Theorem 2.2](https://www.wstein.org/papers/ars-congruence/current.pdf#page=2) · [Balanced controls](PrimitiveCubicPoint.md#finitely-many-halves-and-splitting-at-prescribed-primes)
+
+**Finiteness at bounded trace degree.** Fix distinct outside primes $d,e\ge7$ and $D_0\ge1$. Only finitely many primitive equalities across all even-term primes $p\ge5$ admit even one minimal-level target with $[\mathbb Q(a_3(g)):\mathbb Q]\le D_0$, hence also with full Hecke degree at most $D_0$. Indeed $3\mid B$ for $p>P_3(d,e)$ by saturation. Consequently $p\le\max\{P_3(d,e),(4+2\sqrt3)^{D_0}\}$, and Darmon–Granville applies at each remaining signature. The saturation cutoff is ineffective. With $3\mid B$ already given, (3) is effective and independent of the outside exponents, including 3, 4 and repeated exponents. Allowing $d,e$ to vary supplies no uniform saturation cutoff here. A bound on the trace degree of **one** genuine minimal target per equality in terms of $d,e$ would bound $p$ for that pair. The known rationality threshold grows with the lowered level. [Forced divisor theorem](OutsidePowerPrimes.md#arbitrary-multiplicities-in-the-even-base) · [Darmon–Granville, Theorem 2](https://www.math.mcgill.ca/darmon/pub/Articles/Research/12.Granville/pub12.pdf#page=3) · [Dieulefait–Soto, Theorem 3.5](https://arxiv.org/pdf/1811.05957#page=13)
+
+Lean checks the trace calculation over a commutative ring and the logarithmic degree inequality from norm divisibility and the conjugate bounds. Level lowering, the finite flat argument and saturation are written proofs. [Lean declarations](ThreePowers.lean)
+
+From the checkout root, the full certificate runs on Lean 4.36.0 with
+
+```sh
+ssh len 'cd /opt/lean/mathlib && /opt/lean/bin/lake env /opt/lean/bin/lean -j1 --stdin' < ThreePowers.lean
+```
