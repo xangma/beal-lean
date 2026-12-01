@@ -2964,6 +2964,65 @@ theorem lifted_index_cutoff {h R J E K b : ℝ} (hb : 0 ≤ b) (hslope : b < 140
   apply (le_div_iff₀ hpos).mpr
   nlinarith only [mul_le_mul_of_nonneg_left hr hb, hindex, hbound]
 
+/-- A generator's pole strata, all of equal degree, leave degree d for a
+    base-point-free Riemann–Roch space for any selected set of labels. -/
+theorem deck_orbit_bundle_degree (u b n s f d : ℤ) (hd : u*b*f = d) :
+    (u*b*n)*(s*f) - (n*s-1)*d = d := by
+  rw [← hd]
+  ring
+
+/-- Reduction of the thickened-fibre idempotents singles out one pole label. -/
+theorem deck_orbit_unique_label {ι F : Type*} [Fintype ι] [Field F] (a : ι → F)
+    (hid : ∀ i, a i * a i = a i) (hpair : ∀ i j, i ≠ j → a i * a j = 0)
+    (hsum : ∑ i, a i = 1) : ∃! i, a i = 1 := by
+  classical
+  have hsome : ∃ i, a i ≠ 0 := by
+    by_contra! h
+    simp [h] at hsum
+  obtain ⟨i, hi⟩ := hsome
+  have hprod : a i * (a i - 1) = 0 := by rw [mul_sub, hid, mul_one, sub_self]
+  have hi1 := sub_eq_zero.mp ((mul_eq_zero.mp hprod).resolve_left hi)
+  refine ⟨i, hi1, ?_⟩
+  intro j hj
+  by_contra hji
+  simpa [hi1, hj] using hpair j i hji
+
+/-- Product-formula bounds for a set of poles and its complement control
+    the deviation of their weighted local contributions from their degrees. -/
+theorem deck_orbit_product_bounds {b n s h w E : ℝ}
+    (hsel : (n*s-1)*h ≤ b*n*w+E)
+    (hrest : (n*(b-s)-1)*h ≤ b*n*(h-w)+E) :
+    |b*n*w-n*s*h| ≤ h+E := by
+  rw [abs_le]
+  constructor <;> nlinarith only [hsel, hrest]
+
+/-- If the denominator is a prime power, all the local weights have common
+    denominator k. At n = 2k, exceeding the metric error forces exact equality. -/
+theorem deck_orbit_prime_power {b k m s : ℤ} (hk : 0 < k) {h E : ℝ}
+    (hh : 0 ≤ h) (hE : E < h)
+    (hbound : |(b:ℝ)*(2*k)*((m:ℝ)/k*h) - (2*(k:ℝ))*s*h| ≤ h+E) :
+    b*m = k*s := by
+  have hk' : (k:ℝ) ≠ 0 := by exact_mod_cast ne_of_gt hk
+  have hid : (b:ℝ)*(2*k)*((m:ℝ)/k*h) - (2*(k:ℝ))*s*h =
+      ((b*m-k*s:ℤ):ℝ)*(2*h) := by
+    push_cast
+    field_simp [hk']
+  rw [hid, abs_mul, abs_of_nonneg (show 0 ≤ 2*h by positivity)] at hbound
+  by_contra hne
+  have hgap : (1:ℤ) ≤ |b*m-k*s| := by
+    rcases le_total (k*s) (b*m) with h | h
+    · rw [abs_of_nonneg (sub_nonneg.mpr h)]
+      omega
+    · rw [abs_of_nonpos (sub_nonpos.mpr h)]
+      omega
+  have hgap' : (1:ℝ) ≤ |((b*m-k*s:ℤ):ℝ)| := by exact_mod_cast hgap
+  nlinarith only [hbound, hE, mul_nonneg (sub_nonneg.mpr hgap') hh]
+
+#print axioms deck_orbit_bundle_degree
+#print axioms deck_orbit_unique_label
+#print axioms deck_orbit_product_bounds
+#print axioms deck_orbit_prime_power
+
 #print axioms lifted_triangle_traces
 #print axioms lifted_trace_determinant
 #print axioms lifted_tame_index

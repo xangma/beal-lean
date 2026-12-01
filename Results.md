@@ -2,6 +2,20 @@
 
 The proof notes below give the hypotheses, deductions and certificates for each route. The README records which question is being pursued. [Current direction](README.md#current-direction) · [Proof pathway](README.md#pathways-to-resolving-the-conjecture)
 
+## How a prime dividing the right base splits
+
+Let $A^r+B^s=C^u$ be a primitive positive equality with nonunit bases and reduced exponents. The exponents determine a marked cover with deck group $G$ over a field $K$. For a point $P$ above $t=A^r/C^u$, put $L=K(P)$ and $h=\log(C^u)$. Each pole of the cover has a stabilizer subgroup in $G$. The $b$ distinct subgroups label the poles, including when some branch orders coincide. [Cover and field](LiftedPointHeight.md#a-cover-and-a-field-chosen-from-the-exponents) · [Pole labels and local intersections](DeckOrbitHeights.md#which-translates-meet)
+
+Suppose **$C=\ell^a$ for a rational prime $\ell$**. Above a computable height $B_\pi$ depending on this cover, each prime $w$ of $L$ over $\ell$ determines a pole label $I_w$. For every label $I$,
+
+$$
+\sum_{\substack{w\mid\ell\\I_w=I}}[L_w:\mathbb Q_\ell]=[L:\mathbb Q]/b.
+$$
+
+Hence $b$ divides $[L:\mathbb Q]$ and at least $b$ distinct primes of $L$ lie over $\ell$. The local degrees within a group may vary. If $\ell$ supplies at least $1-1/(2b)$ of $\log C$, a separate computable cutoff still forces all $b$ labels above it. With arbitrary prime support the theorem bounds the deviation from equal shares after summing over all denominator primes, weighted by their contributions to $\log C$. The size of the cutoff as the exponents vary remains open. [Exact prime-power partition](DeckOrbitHeights.md#when-the-right-base-is-a-prime-power) · [General allocation bound](DeckOrbitHeights.md#which-translates-meet)
+
+When at least two exponents differ and their maximum is at least 7, $G=\mathrm{PSL}_2(\mathbb F_q)$ for the auxiliary prime $q$ of the cover. Its pole labels correspond to the unordered pairs in $\mathbf P^1(\mathbb F_q)$, so $b=q(q+1)/2$. If $K$ has only one place over the dominant prime and the height exceeds the corresponding cutoff, the specialized Galois group must act transitively on the labels and hence equal $G$. For a full image the proportions are automatic. In particular, a high solution of the dyadic index-one test would require at least $b$ primes over 2 even when the tests at both left bases give no obstruction. The splitting of 2 in $K$ and the height of such a solution remain open. [Group argument and subgroups](DeckOrbitHeights.md#when-the-right-base-is-a-prime-power) · [Dyadic case and the full-image limit](DeckOrbitHeights.md#reach-for-beal)
+
 ## What the field of a lifted point controls
 
 Let $A^r+B^s=C^u=H$ be a primitive positive equality with nonunit bases and reduced exponents. Put $t=A^r/H$, $h=\log H$, $M=\max(r,s,u)$ and $R=\operatorname{rad}(ABC)$, the product of the distinct prime divisors of the bases. For every remaining exponent triple, including repetitions and fourth powers, there is a three-point Galois cover of degree $d$ with $\log d\ll\log(2M)$, chosen before the bases. Over its defining field $K$ the reference fibre at $t=2$ splits completely. Every point $P$ above the Beal parameter lies in $L=K(P)$ with $[L:\mathbb Q]\le d^3$ and
@@ -24,7 +38,7 @@ $$
 
 The field estimate gives $0\le D_{\rm rel}\le\log(d\operatorname{rad}(2d))$. The equality $A^r+B^s=H$ supplies the lower bound $\Delta J\ge\tfrac43h-\tfrac53\log 2-\log(d\operatorname{rad}(2d))$. For $H=2^N$ the prime 2 alone contributes $(1-1/u)N\log2+O(\log(2N))$ to $\Delta J$, including at dyadic representation index one. In a split local model at a good prime, contact of order $nj$ at a branch of order $n$ gives index length $jn(n-1)/2$ per block for every $j\ge1$. Thus this local index can grow in a fixed split field. [Discriminant identity and local calculation](LiftedPointHeight.md#where-the-height-occurs-on-this-fibre)
 
-An effective independent upper bound $\Delta J\le\beta\log R+C_0(1+\log d)^j$ with absolute constants $0\le\beta<140/71$ and $C_0,j\ge0$ would give an absolute height cutoff. Indeed $\log R<(71/105)h$ for any remaining counterexample and $M\log2\le h$. The positive difference $4/3-(71/105)\beta$ allows the logarithmic error to be absorbed. The upper estimate remains open, and a finite range would still have to be resolved. The active test examines individual pairs of points in the fibre for an arithmetic constraint lost in the total index. [Finite-search implication](LiftedPointHeight.md#the-remaining-inequality) · [Earlier radical bound](FullConjecture.md#a-height-estimate-that-would-suffice)
+An effective independent upper bound $\Delta J\le\beta\log R+C_0(1+\log d)^j$ with absolute constants $0\le\beta<140/71$ and $C_0,j\ge0$ would give an absolute height cutoff. Indeed $\log R<(71/105)h$ for any remaining counterexample and $M\log2\le h$. The positive difference $4/3-(71/105)\beta$ allows the logarithmic error to be absorbed. The upper estimate remains open, and a finite range would still have to be resolved. Comparing individual points restricts how a denominator prime splits. For full Galois image the proportions in that comparison are independent of the height. [Splitting theorem](#how-a-prime-dividing-the-right-base-splits) · [Finite-search implication](LiftedPointHeight.md#the-remaining-inequality) · [Earlier radical bound](FullConjecture.md#a-height-estimate-that-would-suffice)
 
 ## When changing the isolated term can lower height
 
@@ -543,6 +557,8 @@ The repository pins Lean 4.36.0 and mathlib revision `fc4f59e577feb1a4956671bc04
 lake exe cache get
 lake build
 ```
+
+For the splitting theorem, `lake env lean ThreePowers.lean` checks the divisor degree, uniqueness of a pole label, the two-sided inequality from the product formula and the integer rounding for a prime-power base. All four lemmas passed with standard Lean axioms, and the full pinned build passed. The geometry, the application of the product formula to the point field and the group argument are written proofs. [Lean declarations](ThreePowers.lean) · [Splitting proof](DeckOrbitHeights.md)
 
 For the lifted-point result, `lake env lean ThreePowers.lean` checks six supporting lemmas on the matrix traces, the square of the index in a trace determinant, the local index length, the differential at infinity, the lower bound from the height and the conditional cutoff. All six passed with standard Lean axioms, and the full pinned build passed. The marked cover, specialization and discriminant on the arithmetic surface are written proofs. [Lean declarations](ThreePowers.lean) · [Theorem and hypotheses](LiftedPointHeight.md)
 
