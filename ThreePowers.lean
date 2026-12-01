@@ -1569,6 +1569,36 @@ theorem toric_powered_period_kernel {G : Type*} [CommGroup G]
   · rintro ⟨z, hz, y, hy, rfl⟩
     exact ⟨y, hy, by rw [mul_pow, hz, one_mul]⟩
 
+/-- Distinct eigenvalues paired with equal multiplicity each occupy at most
+half of the characteristic polynomial. -/
+theorem paired_eigenvalue_multiplicity {α : Type*} [DecidableEq α]
+    {a b : α} (hab : a ≠ b) (roots : Multiset α) {g : ℕ}
+    (hcard : roots.card = 2 * g) (hpair : roots.count a = roots.count b) :
+    roots.count a ≤ g := by
+  have hcounts (s : Multiset α) : s.count a + s.count b ≤ s.card := by
+    induction s using Multiset.induction_on with
+    | empty => simp
+    | cons x s ih =>
+      rw [Multiset.count_cons, Multiset.count_cons, Multiset.card_cons]
+      by_cases ha : a = x
+      · have hb : b ≠ x := fun h => hab (ha.trans h.symm)
+        simp only [ite_eq_left ha, ite_eq_right hb]
+        omega
+      · simp only [ite_eq_right ha]
+        split <;> omega
+  have := hcounts roots
+  omega
+
+/-- A subgroup of maximal rational torsion rank fills the allowed rank in
+every quotient with connected kernel, once the two half-rank bounds hold. -/
+theorem torsion_quotient_image_rank {k D W : Type*} [Field k]
+    [AddCommGroup D] [Module k D] [FiniteDimensional k D]
+    [AddCommGroup W] [Module k W] (f : D →ₗ[k] W) {h m : ℕ}
+    (hD : Module.finrank k D = h + m) (hker : Module.finrank k f.ker ≤ h)
+    (himage : Module.finrank k f.range ≤ m) : Module.finrank k f.range = m := by
+  have := f.finrank_range_add_finrank_ker
+  omega
+
 /-- The local height bounds can absorb the real cancellation term
 when the isogeny prime is large. Here D is at least one. -/
 theorem toric_height_absorption {p T W C D : ℝ} (hp : 0 < p)
@@ -3639,6 +3669,8 @@ theorem cyclic_cover_two_lifts {R : Type*} [CommRing R]
 #print axioms pure_dominant_positive
 #print axioms pure_power_residue_root
 #print axioms toric_powered_period_kernel
+#print axioms paired_eigenvalue_multiplicity
+#print axioms torsion_quotient_image_rank
 #print axioms toric_height_absorption
 #print axioms toric_height_share
 #print axioms toric_weil_interval
