@@ -6,13 +6,13 @@
 
 ## Current direction
 
-### Does halving the cubic point preserve all three powers?
+### Can a bounded prime detect the cubic two-descent class?
 
-Take a hypothetical primitive equality $X+Y=H$ of least height $H$, where the three exponents independently range over $4$ and the odd primes. Write $XYH=nt^3$ with $n$ cube-free. Every such equality supplies a rational point $P$ on $y^2=x^3+16n^2$. The three terms can be recovered from its coordinates. The construction allows all base multiplicities and all three exponents to vary. [The point and the three terms](PrimitiveCubicPoint.md#denominators-and-height)
+Every primitive counterexample $X+Y=H$ gives a rational point on a cubic curve. If the point has a rational half, the half gives a smaller primitive sum and preserves the powers in both odd terms. A half forces $480\mid XYH$. For a counterexample of least height, a half is impossible when the even term is a cube, a fourth power or a power of two. For an even term of prime exponent at least five with an odd prime divisor, it remains open whether the smaller sum retains a third power. [Halving theorem and remaining case](Results.md#what-rational-halving-forces-at-least-height)
 
-If $P=2Q+T$ for a rational point $Q$ and a rational torsion point $T$, can $Q$ be used to recover a **smaller primitive equality in three exact powers**? The test works backwards through Cohn's doubling identity and checks what happens to the three exponents when common factors are removed, including at 2 and 3. If all three powers survive and the height strictly decreases whenever a half exists, least height rules out such a half. The case of an indivisible point would remain. [Doubling identity](https://pub.math.leidenuniv.nl/~smitbde/edu/bachsem/3-powerful_abc-triple.pdf#page=1) · [Existing height and indivisibility results](PrimitiveCubicPoint.md#removing-balance)
+For each fixed pair of distinct primes $d,e\ge7$ on the odd terms, only finitely many primitive equalities $a^d+c^e=B^p$ with even $B>1$ can have a rational half, across all prime $p$. At large $p$ every surviving equality gives a cubic number field of **even class number**. Its associated unramified quadratic extension splits above every odd prime in any list chosen in advance, once $p$ is sufficiently large for that list. The cubic field varies with the equality. [How the halving and forced-divisor results combine](Results.md#a-nonzero-cubic-two-descent-class-at-large-exponents)
 
-The previous test settled a different family. For fixed distinct outside primes $d,e\ge7$ in $a^d+c^e=B^p$ with $B>1$ even, only finitely many primitive equalities across prime $p$ can have a geometric elliptic quotient of the full plus factor. The general argument is parked because the equation has yet to supply such a quotient. [Theorem and remaining case](Results.md#finiteness-when-the-frey-variety-has-an-elliptic-quotient)
+Can the three global powers force a nonsplit place above at least one odd prime in a list depending only on $d,e$? Such a list would bound $p$ for **every** equality with that outside pair. Finding it, resolving the remaining exponents and treating the other reduced signatures are open. [Splitting at the base primes](PrimitiveCubicPoint.md#a-quadratic-character-that-must-split-at-the-base-primes) · [Scope for full Beal](FullConjecture.md#how-far-the-existing-covers-reach)
 
 ## Pathways to resolving the conjecture
 
@@ -29,15 +29,18 @@ config:
 ---
 flowchart TD
     accTitle: Which arguments reach a primitive Beal equality
-    accDescr: Every primitive equality gives a rational point on a cubic curve. The open test asks whether a rational half would give a smaller equality in three powers. Separately, for each fixed outside prime pair at least seven, sufficiently large middle exponents force residual reducibility and exclude fibres with an elliptic quotient. The height fallback covers all reduced signatures.
+    accDescr: A rational half gives a smaller sum for every reduced signature and preserves the two odd powers. For each fixed pair of outside primes at least seven, large even-term exponents rule out halving and force splitting above every prescribed list of odd primes. The open test seeks a nonsplit place over a prime bounded in terms of the outside pair. The height fallback covers all reduced signatures.
     B["A hypothetical primitive equality"]
     B -->|All reduced signatures| U["The three terms give a rational<br/>point on a cubic curve"]
-    U -.-> A["Active · Would halving give a smaller<br/>equality in three exact powers?"]
+    U -->|Inverse doubling formula| D["Any rational half preserves both odd powers<br/>and forces 480 to divide XYH"]
+    D -->|Finitely many halves per fixed pair ≥ 5| L["For sufficiently large p the cubic point<br/>gives a nontrivial quadratic extension"]
     B -->|Three distinct odd primes| T["At the even base, each boundary match<br/>requires p to divide an explicit integer"]
     B -->|Even middle base and an outside cube| C["For prime q ≥ 11, p above P(q)<br/>forces 3q to divide the even base"]
     B -->|Crossed divisibilities and prime criterion| X["Two varying outside primes<br/>imply a pair-dependent bound for p"]
     B -->|Distinct outside primes at least 7| R["For sufficiently large p, every even base<br/>gives a modular reference in one ordering"]
     R -->|Fixed line cover and modular comparison| G["For large p the full system is residually<br/>reducible and both outside primes divide B"]
+    L -.-> A["Active · Must a bounded odd prime<br/>detect the quadratic extension?"]
+    G -.->|Every fixed prime eventually divides B| A
     G -->|Torsion and Merel’s theorem| E["At sufficiently large p the full plus<br/>factor has no elliptic quotient"]
     E -.-> J["Parked · Force an elliptic quotient<br/>from the original equality"]
     B -->|Selected even bases in the reducible case| P["Parked · The boundary class admits<br/>a common lift modulo p²"]
@@ -47,6 +50,8 @@ flowchart TD
     class A active
     click B href "Beal.lean"
     click U href "#the-cubic-point-from-the-three-terms"
+    click D href "#rational-halving-at-least-height"
+    click L href "#finiteness-for-rational-halves"
     click T href "#the-two-boundary-forms-at-the-forced-prime-2"
     click C href "#an-even-exponent-bound-with-an-outside-cube"
     click X href "#a-bound-with-crossed-outside-primes"
@@ -71,6 +76,8 @@ Each route links to its hypotheses and evidence. The [full results catalogue](Re
 
 | Route | Result and evidence |
 | --- | --- |
+| <a name="rational-halving-at-least-height"></a>What a rational half forces | Across all reduced signatures and base multiplicities, a rational half preserves both odd powers in a smaller primitive sum and forces $480\mid XYH$. In a least-height counterexample an even cube, fourth power or power of two rules out a half. [Proof and finite checks](Results.md#what-rational-halving-forces-at-least-height) |
+| <a name="finiteness-for-rational-halves"></a>Finiteness for rational halves | For each fixed pair of distinct odd primes $d,e\ge5$ on the odd terms, only finitely many primitive equalities with prime exponent $p$ on the even term can have a rational half across all $p$. The half gives three coprime signed powers in arithmetic progression with fixed exponents. [Finiteness proof and consequence for $d,e\ge7$](Results.md#a-nonzero-cubic-two-descent-class-at-large-exponents) |
 | <a name="finiteness-with-an-elliptic-quotient"></a>Finiteness with an elliptic quotient | For each fixed pair of distinct primes $d,e\ge7$, only finitely many primitive signed $a^d+c^e=B^p$ with even $B>1$ and odd prime $p$ can have a geometric elliptic quotient on the full plus factor used in the comparison. Every base divisor and multiplicity can vary. The overall cutoff is ineffective. [Statement, proof and Lean checks](Results.md#finiteness-when-the-frey-variety-has-an-elliptic-quotient) |
 | <a name="both-outside-primes-divide-the-even-base"></a>Both outside primes divide the even base | For every fixed pair of distinct primes $d,e\ge7$, every primitive signed $a^d+c^e=B^p$ with $B>1$ even and sufficiently large prime $p$ forces $de\mid B$. Every prescribed finite set of primes also divides $B$ beyond a threshold depending on the set and the outside pair. All multiplicities are free. The bounds are ineffective. [Proof](OutsidePowerPrimes.md#arbitrary-multiplicities-in-the-even-base) · [Quantifiers and verification](Results.md#both-outside-primes-divide-the-even-base-at-large-exponents) |
 | <a name="modular-reference-for-every-even-base"></a>A modular reference for every even base at large $p$ | For each distinct outside pair $d,e\ge7$, the reflected factor at a rational Dickson root gives a fixed binary form independent of $p$. Its primitive solutions are finite. For sufficiently large prime $p$, the root-free test therefore gives a modular smaller Jacobian in an ordering allowed at 2, with arbitrary base prime factors and multiplicities. [Binary-form theorem and root-free alternative](MovingPrimePlus.md#using-both-powers-at-one-dickson-root) |
@@ -156,10 +163,10 @@ Each route links to its hypotheses and evidence. The [full results catalogue](Re
 
 ## Reproduce
 
-For the elliptic-quotient result, Lean checks the paired eigenvalue multiplicities and the rank of the torsion image. The arithmetic geometry has a written proof. The integer calculator checks the earlier $(5,3)$ comparison at 2 and prints `Q = 16, D_0 = 25, D_infinity = 24`. Run these commands from the repository root. [Elliptic-quotient verification](Results.md#finiteness-when-the-frey-variety-has-an-elliptic-quotient) · [Verification guide](Results.md#lean-and-parigp)
+The halving check uses exact rational arithmetic for 1,101 doubles and tests the inverse criterion on all 8,771 unordered primitive inputs of heights 3 through 240. Lean verifies four algebraic steps. The least-height and finiteness arguments have written proofs. Run these commands from the repository root. [Halving verification](Results.md#what-rational-halving-forces-at-least-height) · [Verification guide](Results.md#lean-and-parigp)
 
 ```sh
-python3 -B verify_dyadic_boundary_cm.py 5 3
+python3 -B verify_cubic_halving.py
 lake exe cache get
 lake build
 lake env lean ThreePowers.lean

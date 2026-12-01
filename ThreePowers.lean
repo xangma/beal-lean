@@ -658,6 +658,45 @@ theorem cubic_fixed_duplication {K : Type*} [Field K] {z w : K} (h : w^2 + w = z
     _ = (9*z^4 - 2*z*(2*w+1)^2)/(2*w+1)^2 := by field_simp; ring
     _ = _ := by rw [← he]; ring
 
+/-- The ordinate after doubling, expressed entirely in the marked ordinate. -/
+theorem cohn_marked_doubling {R : Type*} [CommRing R] {z w m : R}
+    (hz : w^2 + w = z^3) (hm : m*(2*w+1) = 3*z^2) :
+    (-1 - w + m*(3*z - m^2))*(2*w+1)^3 = (w+1)*(w-1)^3 := by
+  calc
+    _ = (-1-w)*(2*w+1)^3 + 3*z*(m*(2*w+1))*(2*w+1)^2 - (m*(2*w+1))^3 := by ring
+    _ = (-1-w)*(2*w+1)^3 + 9*z^3*(2*w+1)^2 - 27*(z^3)^2 := by rw [hm]; ring
+    _ = _ := by rw [← hz]; ring
+
+/-- The two possible primitive normalizations have δk = 3. Signed odd
+outputs and the even output are expressed in the same two integers. -/
+theorem cohn_even_coordinates {R : Type*} [CommRing R] {δ k : R}
+    (h : δ*k = 3) (u v : R) :
+    (δ*v-u)*(k*u+v)^3 + (u+δ*v)*(k*u-v)^3 = 16*u*v^3 := by
+  linear_combination (2*k^2*u^3*v + 6*u*v^3) * h
+
+/-- The linear factors retain a multiple of three after division by three,
+and the six original forms cover every slope modulo five. -/
+theorem cohn_forced_primes :
+    (∀ a k : ZMod 3, a ≠ 0 → k*(a+k)*(a+2*k) = 0) ∧
+    (∀ a b : ZMod 5, a*b*(a+b)*(a+2*b)*(2*a+b)*(b-a) = 0) := by decide
+
+/-- Away from a shared prime the coordinate retains its exponent. The
+linear factor does as well when the exponent is coprime to three. -/
+theorem cohn_coprime_factors {a f z e : ℕ} (hc : a.Coprime f)
+    (h : a*f^3 = z^e) :
+    (∃ b : ℕ, a = b^e) ∧ (Nat.Coprime 3 e → ∃ b : ℕ, f = b^e) := by
+  have hunit : IsUnit (gcd a (f^3)) := by
+    change IsUnit (Nat.gcd a (f^3))
+    rw [(hc.pow_right 3).gcd_eq_one]
+    exact isUnit_one
+  refine ⟨exists_eq_pow_of_mul_eq_pow hunit h, ?_⟩
+  intro he
+  rw [mul_comm] at h
+  rw [gcd_comm] at hunit
+  obtain ⟨d, hd⟩ := exists_eq_pow_of_mul_eq_pow hunit h
+  obtain ⟨b, hb, _⟩ := Nat.exists_eq_pow_of_exponent_coprime_of_pow_eq_pow he hd
+  exact ⟨b, hb⟩
+
 /-- If a preimage retains a denominator of size D², the fixed-curve
 height bounds force an absolute upper bound on its logarithm. -/
 theorem cubic_multiple_height_bound {d h lo hi q p : ℝ}
@@ -3746,6 +3785,10 @@ theorem cyclic_cover_two_lifts {R : Type*} [CommRing R]
 #print axioms cubic_translate_coordinates
 #print axioms cubic_duplication_resultant
 #print axioms cubic_fixed_duplication
+#print axioms cohn_marked_doubling
+#print axioms cohn_even_coordinates
+#print axioms cohn_forced_primes
+#print axioms cohn_coprime_factors
 #print axioms cubic_multiple_height_bound
 #print axioms cubic_multiple_constants
 #print axioms cubic_local_square_class
