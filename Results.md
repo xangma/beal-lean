@@ -2,6 +2,14 @@
 
 The proof notes below give the hypotheses, deductions and certificates for each route. The README records which question is being pursued. [Current direction](README.md#current-direction) · [Proof pathway](README.md#pathways-to-resolving-the-conjecture)
 
+## Two CM forms at the middle exponent
+
+Let $a^q+b^p+c^r=0$ be a nonzero primitive signed equality with primes $q>r>2$ and odd prime $p$. If $p\mid b$ and $p^h\equiv-1\pmod{qr}$ for some $h\ge1$, the semisimplified residual plus representation at every coefficient prime over $p$ differs from the residual representations of both boundary CM forms, at $t=0$ and $t=\infty$. The congruence ensures $p\nmid qr$. The result includes 3 and 5 in any position allowed by the hypotheses and allows every $v_p(b)\ge1$. In particular, for every outside pair this applies to every prime $p\equiv-1\pmod{qr}$ that divides $b$. [Proof at the exponent prime](HilbertSources.md#the-two-cm-boundary-forms-at-the-middle-exponent) · [Boundary motives, Theorem 4.2 and Remark 4.3](https://arxiv.org/html/2512.17845v1#S4)
+
+At $p\mid b$, primitivity makes $a,c$ units. The parameter $t=-a^q/c^r$ satisfies $v_p(1-t)=p\,v_p(b)$. At the cusp $1$ the toric factor supplies the trivial and cyclotomic inertia characters. In contrast, the boundary Jacobians have good supersingular reduction at $p$ under the congruence above. A degree-$qr$ Fermat curve dominates their triangle components, and is itself dominated by the degree-$(p^h+1)$ Hermitian curve. Over the unramified local field the boundary $p$-torsion cannot have the trivial character as a composition factor on inertia. The uniqueness of finite flat models supplies this last step. [Triangle components](https://arxiv.org/html/2512.17845v1#S4) · [Raynaud, Theorem 3.3.3](https://www.numdam.org/article/BSMF_1974__102__241_0.pdf#page=29)
+
+This comparison does not assume global reducibility, either outside exponent dividing a base, or a large-image conjecture. Earlier work used a related supersingularity argument at a prime dividing an outside base under a global reducibility hypothesis. The present comparison removes the two trivial-solution CM matches under its stated hypotheses. Other modular forms, other congruence classes of $p$, and $p\nmid b$ survive this test. No new exponent triple has been ruled out. [Earlier comparison](OutsidePowerPrimes.md#every-prime-of-each-outside-base) · [Earlier wild-inertia test](AdaptedFrey.md#an-exponent-dependent-field-and-an-irreducibility-test) · [Conditional theorem excluding all CM forms for large $p$](https://arxiv.org/html/2611.10667v2#S1)
+
 ## Good reduction from three exact powers
 
 For every primitive positive equality $A^r+B^s=C^u$ with reduced exponents, put $H=C^u$ and $t=A^r/H$. The four-point cyclic cover in (1) gives a polarized abelian variety $P/\mathbb Q$ of dimension $\varphi(N)$, where $\mathrm{lcm}(r,s,u)\mid N\mid2\mathrm{lcm}(r,s,u)$. It has good reduction at every prime outside $N$, even at primes dividing a base. At the three collisions the exact powers make the valuations multiples of the corresponding inertia orders. The scalar $H^c$ cancels the remaining inertia at primes dividing $C$. The argument allows arbitrary base support and repeated exponents. [Construction and local proof](CyclicCoverReduction.md#the-factor-and-its-three-inertia-actions)
@@ -593,6 +601,8 @@ At $p=31$, a primitive solution with $3\mid BC$ and $5\mid AC$ would give a four
 ## Reproduce
 
 ### Lean and PARI/GP
+
+For the two CM boundary forms, run `lake env lean ThreePowers.lean`. Lean 4.36.0 checked the full file at the worker revision. The declarations `plus_euler_scaled_chart`, `plus_euler_infinity_chart` and `plus_euler_toric_chart` check the three changes of coordinates and report only standard axioms. The argument comparing toric and supersingular $p$-torsion is a written proof. [Lean declarations](ThreePowers.lean) · [Local models and comparison](HilbertSources.md#the-two-cm-boundary-forms-at-the-middle-exponent)
 
 Five Lean lemmas check the numerator bound for the weights, their positivity and pair sums, the reciprocal chart, the obstruction to a common eigenline, and the two possible lifts of the pair sums. All five passed with standard axioms, and all nine default targets passed against the pinned mathlib. The good-reduction, endomorphism and height arguments are written proofs. [Lean declarations](ThreePowers.lean) · [Written proof](CyclicCoverReduction.md)
 

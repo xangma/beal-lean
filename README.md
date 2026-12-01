@@ -10,7 +10,9 @@
 
 **The four-point height approach is parked.** An effective bound $H\le K R^\kappa$ independent of the exponents, with $H=C^u$, $R=\operatorname{rad}(ABC)$ and $\kappa<105/71$, would reduce full Beal to a finite check. The project has no such estimate even in the balanced range $1/4\le A^r/H\le3/4$. [Height criterion](FullConjecture.md#a-height-estimate-that-would-suffice)
 
-**The remaining feasibility question concerns the separate modular family.** For arbitrary fixed odd primes $q>r>2$ and varying prime $p$, can an arithmetic invariant of a primitive solution distinguish its residual representation from a CM form arising from a trivial solution, with no restriction on the bases? The cited preprint excludes CM forms for sufficiently large $p$ under a large-image conjecture. An unconditional distinction for an infinite new class would address one obstruction. Other compatible forms and uniformity as $q,r$ vary would remain. [Current local criteria](AdaptedFrey.md#an-exponent-dependent-field-and-an-irreducibility-test) · [Cazorla García–Pacetti–Villagra Torcomian, Theorem A](https://arxiv.org/html/2611.10667v2#S1)
+**Two modular forms from trivial solutions can be excluded at the exponent prime.** In a primitive $a^q+b^p+c^r=0$ with primes $q>r>2$ and odd prime $p$, assume $p\mid b$ and $p^h\equiv-1\pmod{qr}$ for some $h\ge1$. The residual representation of the plus family then differs from both CM forms arising from trivial solutions. For each outside pair this includes every prime $p\equiv-1\pmod{qr}$, with the other base primes unrestricted. The divisibility $p\mid b$ is an extra hypothesis. Other modular forms remain possible even when it holds. [Result and scope](Results.md#two-cm-forms-at-the-middle-exponent) · [Boundary models](https://arxiv.org/html/2512.17845v1#S4)
+
+**The next test uses the even term.** A primitive equality has exactly one even term. With three distinct odd prime exponents, signs allow its base to occupy the middle position $b$. Does Frobenius at the forced prime 2 confine the two CM matches to the prime divisors of an explicit nonzero integer depending only on the outside exponents $q,r$? This would remove the need for $p\mid b$ in a fixed-pair test. The test would use the two known boundary representations directly, with no Hilbert cusp space to compute. Passing from such a test to an exclusion of solutions would still require control of other representations. [Existing Frobenius comparison](HilbertSources.md#a-trace-forced-by-a-divisor-of-the-middle-base) · [Conditional CM result in the literature](https://arxiv.org/html/2611.10667v2#S1)
 
 **Why the rank upper bound is parked.** A full-image point outside a computable finite set forces rank growth on the Jacobian of the marked three-point cover. A smaller quotient isolates one required point of infinite order, but the field of its torsion still contains the original candidate field after base change. Counting classes allowed by ramification leaves the decisive local condition undetermined. Reopening this route requires a global arithmetic calculation for a surviving field. No individual everywhere locally soluble candidate has been excluded by this test. [Rank growth](Results.md#rank-forced-by-a-full-point-field) · [The quotient and the missing upper bound](Results.md#why-the-quotient-rank-test-is-parked)
 
@@ -33,9 +35,10 @@ config:
 ---
 flowchart LR
     accTitle: Research priorities for Beal’s conjecture
-    accDescr: Three power contacts give a polarized abelian variety with good reduction away from primes dividing the exponents and two. Its complex multiplication fibres admit an effective search for each varying family at fixed exponents. On the separate marked-cover route the rank upper bound is parked at a ray-class calculation and a localization map.
+    accDescr: The exponent prime distinguishes the two trivial-solution CM forms under a divisibility and a congruence. The active test uses the even term to compare both forms at 2. The separate four-point height and rank upper-bound routes are parked.
     B["Full Beal after reduction<br/>Each exponent is 4 or an odd prime"]
-    B ==> A["ACTIVE · Modular feasibility test<br/>Can a primitive equality distinguish itself<br/>from a trivial-solution CM form?"]
+    B --> A["ESTABLISHED · Two trivial-solution CM forms excluded<br/>When p divides its base and a power<br/>of p equals −1 modulo qr"]
+    B ==> I["ACTIVE · Compare both forms at 2<br/>Can parity confine CM matches to an<br/>explicit finite set for each outside pair?"]
     B --> S["ESTABLISHED · Three powers force good reduction<br/>Bad reduction can occur only at primes dividing 2rsu.<br/>CM fibres admit a fixed-signature search<br/>when the moduli vary."]
     S -.-> Q["PARKED · Uniform height from this factor<br/>Needs arithmetic control of non-CM fibres<br/>and a bound as the exponents vary"]
     B --> L["ESTABLISHED · Full-image point fields<br/>Descent and, outside a finite set,<br/>rank growth of at least d − 1"]
@@ -61,8 +64,8 @@ flowchart LR
     classDef parked fill:#fff1cf,stroke:#896220,color:#493311,stroke-dasharray:5 3
     classDef fallback fill:#f0eafb,stroke:#77599c,color:#39284e
     classDef retired fill:#eef0f2,stroke:#737a80,color:#333a40,stroke-dasharray:2 3
-    class A active
-    class E,G,P,H,C,M,V,T,L,S established
+    class I active
+    class E,G,P,H,C,M,V,T,L,S,A established
     class O,J,D,K,U,Q parked
     class F fallback
     class R,W,Z retired
@@ -87,7 +90,8 @@ For every fixed $C$, balanced candidates with growing prime exponents can have m
 
 | Status | Route | Result or missing ingredient |
 | --- | --- | --- |
-| **Active** | Distinguishing the CM forms of trivial solutions | Identify an unconditional invariant for varying $p$ and unrestricted bases that improves on the existing modular local conditions. [Feasibility question](#current-direction) |
+| **Active** | A CM comparison at the even term | With the even base in the middle position, test whether the trace at 2 gives computable exceptional primes for the two boundary forms with no requirement that $p\mid b$. [Current direction](#current-direction) |
+| Established | The exponent prime distinguishes two CM forms | If $p\mid b$ and a power of $p$ is $-1$ modulo $qr$, neither boundary representation can match. This needs no large-image conjecture. [Precise statement](Results.md#two-cm-forms-at-the-middle-exponent) |
 | Established | Good reduction for every reduced triple | The base primes disappear from the exceptional set. For a varying family the CM branch admits an effective fixed-triple search. The two direct non-CM height theorems tested encounter a conjugation obstruction. [Proof and scope](Results.md#good-reduction-from-three-exact-powers) |
 | Parked | Uniform height via the four-point factor | The equation would have to impose another arithmetic restriction on the non-CM fibres, and the resulting estimate would have to control changing exponents. [Non-CM obstruction](CyclicCoverReduction.md#variation-and-complex-conjugation) · [Fixed-signature scope](CyclicCoverReduction.md#effective-recovery-on-the-cm-branch) |
 | Established | Divisor classes and rank over a full point field | A degree-one class imposes a rank condition if the point field gains no $q$-torsion. An actual point outside a computable finite set forces rank growth of at least $d-1$ over $K$, with arbitrary torsion. [Rank and period criteria](Results.md#rank-forced-by-a-full-point-field) |
