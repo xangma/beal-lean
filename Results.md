@@ -2,6 +2,12 @@
 
 The proof notes below give the hypotheses, deductions and certificates for each route. The README records which question is being pursued. [Current direction](README.md#current-direction) · [Proof pathway](README.md#pathways-to-resolving-the-conjecture)
 
+## The two boundary forms at the even prime
+
+In every primitive equality with three distinct odd prime exponents, exactly one term is even. Write the signed equation as $a^q+b^p+c^r=0$ with $b$ even and $q>r$. For each of the two CM forms arising from a trivial solution, a residual match forces $p$ to divide an explicit positive integer depending only on $q,r$. Thus for each outside pair the two forms are both excluded apart from finitely many computable middle primes. The bases may have arbitrary prime divisors. A match with a different form or a reducible representation remains possible. [Theorem and proof](HilbertSources.md#the-two-boundary-traces-at-the-forced-prime-2)
+
+For $(q,r)=(5,3)$ the two integers are 25 and 24. Every eligible $p$ avoids both. The general implication has a written proof, and Lean certifies the two finite-field traces in this example. [Calculator](verify_dyadic_boundary_cm.py) · [Lean certificate](Signature3511.lean)
+
 ## Two CM forms at the middle exponent
 
 Let $a^q+b^p+c^r=0$ be a nonzero primitive signed equality with primes $q>r>2$ and odd prime $p$. If $p\mid b$ and $p^h\equiv-1\pmod{qr}$ for some $h\ge1$, the semisimplified residual plus representation at every coefficient prime over $p$ differs from the residual representations of both boundary CM forms, at $t=0$ and $t=\infty$. The congruence ensures $p\nmid qr$. The result includes 3 and 5 in any position allowed by the hypotheses and allows every $v_p(b)\ge1$. In particular, for every outside pair this applies to every prime $p\equiv-1\pmod{qr}$ that divides $b$. [Proof at the exponent prime](HilbertSources.md#the-two-cm-boundary-forms-at-the-middle-exponent) · [Boundary motives, Theorem 4.2 and Remark 4.3](https://arxiv.org/html/2512.17845v1#S4)
@@ -690,6 +696,8 @@ Run `gp -q -f verify_cubic_support.gp` with PARI/GP to check the balanced exampl
 Run `gp -q -f verify_primitive_cubic_point.gp` to reproduce the class groups, prime-ideal classes, ranks and congruences in the two higher-rank examples. Lean checks six algebraic and numerical lemmas used in the written primitivity and splitting proofs. [Lemmas](ThreePowers.lean) · [Proofs](PrimitiveCubicPoint.md)
 
 ### Integer certificates
+
+Run `python3 -B verify_dyadic_boundary_cm.py 5 3` for the two CM boundary forms at 2. It returns `Q = 16, D_0 = 25, D_infinity = 24`. The same command accepts any two primes $q>r>2$ and enumerates a field of size $2^{\operatorname{ord}_{qr}(2)}$. [Formula and example](HilbertSources.md#the-two-boundary-traces-at-the-forced-prime-2)
 
 Run `python3 -I -B verify_real_quadratic_traces.py` to check the prime 631 in both quadratic fields, eight separate choices of prime ideals at the same norm, the balanced example at $n=2050$ and a trace quotient with two odd prime divisors at a varying target. The pinned build verifies seven supporting Lean lemmas. The ideal factorization, unit classes and existence of detecting primes are proved in the written argument. [Checker](verify_real_quadratic_traces.py) · [Lean lemmas](ThreePowers.lean) · [Proof](RealQuadraticTraces.md)
 
