@@ -2,6 +2,23 @@
 
 The proof notes below give the hypotheses, deductions and certificates for each route. The README records which question is being pursued. [Current direction](README.md#current-direction) · [Proof pathway](README.md#pathways-to-resolving-the-conjecture)
 
+## Rank forced by a full point field
+
+Let $A^r+B^s=C^u$ be primitive with nonunit bases and mixed reduced exponents of maximum at least 7. Write $q$ for the least prime congruent to $1$ modulo $2\operatorname{lcm}(r,s,u)$, $G=\mathrm{PSL}_2(\mathbb F_q)$ and $d=|G|=q(q^2-1)/2$. Let $J$ be the Jacobian of the original marked cover over $K$. Consider a descended candidate point field $L/K$ with full group $G$. The equality restricts $L/K$ to be unramified away from $2d$. It would also give a point over the field of descent $F_0$ on a twist attached to an identification of $\operatorname{Gal}(L/K)$ with $G$. There are two such identifications up to inner automorphisms. The fibre of the twist above the marked parameter 2 gives a divisor of degree $d$. [Field construction](LiftedPointHeight.md#a-cover-and-a-field-chosen-from-the-exponents) · [Twist and marking](TwistedPicardPeriod.md#the-twist-and-its-marking)
+
+**An actual point.** There is a computable finite set $Z_\pi$, depending only on the cover. If $t=A^r/C^u$ lies outside $Z_\pi$ and $L$ is its full point field, then for every order-$q$ subgroup $S$ of $\operatorname{Gal}(L/K)$,
+
+$$
+\operatorname{rank}J(L)-\operatorname{rank}J(K)\ge d-1,\qquad
+\operatorname{rank}J(L)-\operatorname{rank}J(L^S)\ge d-d/q.
+$$
+
+The differences of conjugate points realize the entire augmentation representation of $G$, the space of formal rational sums of group elements whose coefficients sum to zero. These inequalities allow arbitrary torsion growth. If an independent upper bound violates either one, only the rational parameters in $Z_\pi$ remain for this candidate. For a reduced fraction $t=x/y$ in $(0,1)$ one can check directly whether $x,y-x,y$ are respectively an $r$-th, $s$-th and $u$-th power. The exceptional sets vary with the exponents. [Rank proof, construction of the finite set and Selmer injection](TwistedPicardPeriod.md#the-stronger-test-supplied-by-an-actual-point)
+
+**A degree-one divisor class.** The period is the least positive degree of a Galois-invariant divisor class. A directly testable obstruction to degree one over $K$ comes from comparing the free deck action of $S$ with its arithmetic action on $J(L)$. Its nonzero image in a specified finite Selmer quotient proves that $q$ divides the period for the tested identification. If $J(L)[q]=J(K)[q]$, a degree-one class requires $\operatorname{rank}J(L)-\operatorname{rank}J(L^S)\ge(q-1)^2/2$ for every $S$. A smaller increase for even one $S$ excludes both identifications at every parameter, including those in $Z_\pi$. The equality alone does not establish this torsion hypothesis. [Period obstruction and finite test](TwistedPicardPeriod.md) · [Torsion hypothesis and rank calculation](TwistedPicardPeriod.md#what-can-cancel-the-geometric-class)
+
+The rank growth outside $Z_\pi$ holds for full fibres independently of whether their rational parameter gives a Beal solution. No rank or Selmer upper bound establishing a deficit for an individual everywhere locally soluble candidate has been certified. Proper Galois images and smaller mixed signatures also lie outside the stated rank theorem. [Arithmetic still required](TwistedPicardPeriod.md#the-stronger-test-supplied-by-an-actual-point)
+
 ## What one rational parameter forces
 
 Consider a primitive positive $A^r+B^s=C^u$, with nonunit bases, mixed reduced exponents and $\max(r,s,u)\ge7$. Put $t=A^r/C^u$. The marked cover over $K$ has deck group $G=\mathrm{PSL}_2(\mathbb F_q)$. Consider a candidate point field $L/K$ with this full group and unramified away from $2|G|$. The unlabelled cover with its marked point descends to a field $F_0$ determined by the exponents. It is the compositum of $\mathbb Q(\zeta_a+\zeta_a^{-1})$ for the distinct odd exponents $a$, with $\sqrt{2}$ adjoined if a fourth power occurs an odd number of times. [Cover and trace calculation](ConjugateFrobenius.md#the-descent-forced-by-rationality) · [Clark–Voight on trace triples](https://arxiv.org/pdf/1506.01371#page=25)
@@ -567,6 +584,8 @@ The repository pins Lean 4.36.0 and mathlib revision `fc4f59e577feb1a4956671bc04
 lake exe cache get
 lake build
 ```
+
+For the rank and period result, `lake env lean ThreePowers.lean` checks six supporting lemmas on cyclic norms, reduction modulo a torsion bound, the arithmetic and deck actions, and the two character estimates. They passed with standard Lean axioms or none, and the full pinned build passed. The geometry, the representation on the Jacobian and the rank implications are written proofs. [Lean declarations](ThreePowers.lean) · [Period and rank proof](TwistedPicardPeriod.md)
 
 For the common-parameter theorem, `lake env lean ThreePowers.lean` checks seven lemmas on traces, the unipotent square criterion, the cocycle and common outer quotient, the Frobenius product and the point-count inequality. All seven use standard Lean axioms, and the full pinned build passed. The arithmetic descent, the twist construction and the specialization theorems are written proofs. [Lean declarations](ThreePowers.lean) · [Field criterion and proof](ConjugateFrobenius.md)
 

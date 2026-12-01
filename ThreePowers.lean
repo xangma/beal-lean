@@ -3109,6 +3109,74 @@ theorem common_frob_unipotent {F : Type*} [Field F] {a b c d v : F}
     _ = a*(v*d) := by ring
     _ = a^2 := by rw [← ha, pow_two]
 
+/-- The cyclic norm differs from the group order by a multiple of 1 - t. -/
+theorem picard_cyclic_norm {R : Type*} [CommRing R] (t : R) (n : ℕ) :
+    (1-t) * (∑ i ∈ Finset.range n, ∑ j ∈ Finset.range i, t^j) =
+      (n:R) - ∑ i ∈ Finset.range n, t^i := by
+  have hgeom (i : ℕ) : (1-t) * (∑ j ∈ Finset.range i, t^j) = 1-t^i := by
+    induction i with
+    | zero => simp
+    | succ i ih => rw [Finset.sum_range_succ, mul_add, ih, pow_succ]; ring
+  induction n with
+  | zero => simp
+  | succ n ih =>
+    rw [Finset.sum_range_succ, mul_add, ih, hgeom, Finset.sum_range_succ, Nat.cast_succ]
+    ring
+
+/-- Reduction modulo q times a torsion bound detects norm-zero coboundaries. -/
+theorem picard_period_reduction {M : Type*} [AddCommGroup M] (D N : M →+ M) (q t : ℕ)
+    (hND : ∀ x, N (D x) = 0) (hker : ∀ y, N y = 0 → q • y ∈ D.range)
+    (htors : ∀ v : M, (q*t) • v = 0 → t • v = 0)
+    {a x y : M} (ha : N a = 0) (he : a = D x + (q*t) • y) : a ∈ D.range := by
+  have hn : (q*t) • N y = 0 := by simpa [he, hND] using ha
+  have hnt : N (t • y) = 0 := by simpa using htors _ hn
+  rw [he, Nat.mul_comm q t, mul_nsmul]
+  exact D.range.add_mem ⟨x, rfl⟩ (hker _ hnt)
+
+/-- Fixed q-torsion makes the arithmetic displacement of a q-division point additive. -/
+theorem picard_arithmetic_increment {G M : Type*} [Group G] [AddCommGroup M]
+    (act : G → M →+ M) (hact : ∀ b c y, act (b*c) y = act b (act c y))
+    (q : ℕ) (x : M) (hqx : ∀ b, (act b) (q • x) = q • x)
+    (hfix : ∀ b y, q • y = 0 → (act b) y = y) (b c : G) :
+    (act (b*c)) x - x = ((act b) x - x) + ((act c) x - x) := by
+  have hy : q • ((act c) x - x) = 0 := by rw [nsmul_sub, ← map_nsmul, hqx, sub_self]
+  have hz := hfix b _ hy
+  rw [map_sub] at hz
+  rw [hact, add_comm]
+  rw [← hz, sub_add_sub_cancel]
+
+/-- In a quotient with trivial deck action, the projected difference of marks is additive. -/
+theorem picard_deck_projection {G M V : Type*} [Group G] [AddCommGroup M] [AddCommGroup V]
+    (act : G → M →+ M) (b : G → M)
+    (hc : ∀ g h, b (g*h) = b g + (act g) (b h))
+    (f : M →+ V) (htriv : ∀ g y, f ((act g) y) = f y) (g h : G) :
+    f (b (g*h)) = f (b g) + f (b h) := by rw [hc, map_add, htriv]
+
+/-- Two disjoint rectangles of simultaneous cyclic characters contribute their full sizes. -/
+theorem picard_character_pairs {α β : Type*} [DecidableEq α] [DecidableEq β]
+    (u v : Finset α) (w z : Finset β) (pairs : Finset (α × β))
+    (hd : Disjoint u v) (hfirst : u ×ˢ w ⊆ pairs) (hsecond : v ×ˢ z ⊆ pairs) :
+    u.card*w.card + v.card*z.card ≤ pairs.card := by
+  have hp : Disjoint (u ×ˢ w) (v ×ˢ z) := by
+    apply Finset.disjoint_left.mpr
+    intro a ha hb
+    exact Finset.disjoint_left.mp hd (Finset.mem_product.mp ha).1 (Finset.mem_product.mp hb).1
+  simpa [Finset.card_union_of_disjoint hp] using
+    Finset.card_le_card (Finset.union_subset hfirst hsecond)
+
+/-- Every split character block has positive multiplicity in the mixed signature range. -/
+theorem picard_character_margin {q σ : ℝ} (hq : 43 ≤ q) (hs : σ ≤ 17/21) :
+    0 < (1-σ)*(q-1) - 2*(3-σ) := by
+  have h : 0 ≤ 1-σ := by linarith
+  nlinarith only [mul_nonneg h (sub_nonneg.mpr hq), hs]
+
+#print axioms picard_cyclic_norm
+#print axioms picard_period_reduction
+#print axioms picard_arithmetic_increment
+#print axioms picard_deck_projection
+#print axioms picard_character_pairs
+#print axioms picard_character_margin
+
 #print axioms common_frob_eighth_trace
 #print axioms common_frob_unipotent
 
