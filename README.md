@@ -6,9 +6,9 @@
 
 ## Current direction
 
-**A point would force new independent divisor classes.** Suppose $A^r+B^s=C^u$ is primitive, the reduced exponents are mixed, and their maximum is at least 7. The exponents determine a cover of degree $d$, defined over a field $K$, with Jacobian $J$. Let $L$ be the field of a point over $t=A^r/C^u$. If the point has full Galois image, then outside a computable finite set of parameters for this cover, $J(L)$ has at least $d-1$ independent points modulo $J(K)$. This holds for arbitrary prime factors of the bases and allows new torsion in $L$. Each rational exceptional parameter can be checked directly for the three powers. [Rank theorem and exceptional set](Results.md#rank-forced-by-a-full-point-field)
+**Can the three powers force good reduction?** For any primitive $A^r+B^s=C^u$, put $t=A^r/C^u$. At primes dividing $A$, $B$ or $C$, the corresponding orders of vanishing of $t$, $1-t$ or $1/t$ are multiples of $r$, $s$ or $u$. The active test uses a cyclic cover branched at $0,1,t,\infty$. Do these multiplicities give a varying abelian factor of its Jacobian with good reduction outside a set of primes determined by the exponents? An effective Shafarevich theorem could bound the possibilities for a fixed exponent triple if the factor has the required endomorphisms and the parameter can be recovered effectively. A bound across all triples would be a further step. [Power contacts](LiftedPointHeight.md#a-cover-and-a-field-chosen-from-the-exponents) · [Alpöge, Theorem 1.1](https://arxiv.org/pdf/2109.07917#page=2) · [von Känel–Kret, condition (1.5) and Theorem B](https://arxiv.org/pdf/2307.06944#page=11)
 
-**Can a surviving field support that rank?** The rank growth comes from the orbit of a point and can also occur for fractions that fail the Beal equation. Primitivity and the three powers restrict where $L/K$ can ramify. The active test uses these restrictions on a smaller curve, the quotient by a subgroup fixing a point of the projective line. It asks whether a Selmer upper bound over the corresponding subfield can rule out one required part of the rank growth. No individual candidate that passes all local tests has yet been excluded by the rank argument. [Rank and Selmer criteria](TwistedPicardPeriod.md#the-stronger-test-supplied-by-an-actual-point) · [Field and ramification bounds](LiftedPointHeight.md#a-cover-and-a-field-chosen-from-the-exponents)
+**Why the rank upper bound is parked.** A full-image point outside a computable finite set forces rank growth on the Jacobian of the marked three-point cover. A smaller quotient isolates one required point of infinite order, but the field of its torsion still contains the original candidate field after base change. Counting classes allowed by ramification leaves the decisive local condition undetermined. Reopening this route requires a global arithmetic calculation for a surviving field. No individual everywhere locally soluble candidate has been excluded by this test. [Rank growth](Results.md#rank-forced-by-a-full-point-field) · [The quotient and the missing upper bound](Results.md#why-the-quotient-rank-test-is-parked)
 
 **What the power-of-two exclusions cover.** For a primitive $A^r+B^p=2^n$ with odd prime $r,p$ and $n\ge3$, the index relative to the smallest representation with the same squarefree parts is 1 or a single large prime. This rules out infinitely many pairs of squarefree parts, including $13,19$, at every height. A second test reaches some cases with index 1. For every odd squarefree $F>1$ and odd prime $p$, one can compute a divisor $M(F,p)$ that excludes $(Fa^2)^r+B^p=2^n$ whenever $M(F,p)\mid B$, for every odd $r\ge3$. For $F=5,p=7$, the divisor 631 suffices. Forcing such a divisor in the actual bases remains open. [Dyadic index and family exclusions](DyadicCoordinateIndex.md) · [Divisor test and its scope](Results.md#a-divisor-test-for-simultaneous-powers)
 
@@ -29,10 +29,11 @@ config:
 ---
 flowchart LR
     accTitle: Research priorities for Beal’s conjecture
-    accDescr: A rational Beal parameter requires descent of its full-image point field. Outside a finite set for each cover, the orbit of a lifted point forces at least d minus one new independent points on its Jacobian. The active test seeks an independent rank upper bound on a smaller quotient curve. Large-prime Frobenius tests after descent admit compatible data.
+    accDescr: The active question is whether the three power contacts give an abelian variety with good reduction away from primes fixed by the exponents and an effective bound on the parameter. On the separate marked-cover route a full-image point forces rank growth outside a finite exceptional set. Its rank upper bound is parked at a ray-class calculation and a localization map.
     B["Full Beal after reduction<br/>Each exponent is 4 or an odd prime"]
-    B ==> L["ESTABLISHED · Full-image point fields<br/>Descent and, outside a finite set,<br/>rank growth of at least d − 1"]
-    L ==> A["ACTIVE · A rank upper bound<br/>Can a smaller quotient curve<br/>rule out a required component?"]
+    B ==> A["ACTIVE · Good reduction from three powers<br/>Can a cyclic cover give an effective<br/>parameter bound at fixed exponents?"]
+    B --> L["ESTABLISHED · Full-image point fields<br/>Descent and, outside a finite set,<br/>rank growth of at least d − 1"]
+    L -.-> U["PARKED · Rank upper bound on a quotient<br/>Needs a ray-class calculation<br/>and a localization matrix"]
     L -.-> Z["RETIRED · Large-prime Frobenius tests after descent<br/>Every sufficiently large good prime<br/>admits compatible data"]
     B --> V["ESTABLISHED · Powers of two<br/>The index and the trace test<br/>exclude particular families"]
     B --> T["ESTABLISHED · A matching right power<br/>In Aʳ + Bᵖ = 2ᵏᵖ, each prime p ≥ 5<br/>leaves finitely many r at every height"]
@@ -56,7 +57,7 @@ flowchart LR
     classDef retired fill:#eef0f2,stroke:#737a80,color:#333a40,stroke-dasharray:2 3
     class A active
     class E,G,P,H,C,M,V,T,L established
-    class O,J,D,K parked
+    class O,J,D,K,U parked
     class F fallback
     class R,W,Z retired
 ```
@@ -80,7 +81,7 @@ For every fixed $C$, balanced candidates with growing prime exponents can have m
 
 | Status | Route | Result or missing ingredient |
 | --- | --- | --- |
-| **Active** | A rank upper bound on a smaller quotient | Can the ramification and descent conditions on a candidate field bound a required Selmer component on the point-stabilizer quotient? [Current test](#current-direction) |
+| **Active** | Good reduction for a cyclic cover branched at four points | Do the three power contacts supply a nonconstant abelian factor satisfying the hypotheses of an effective Shafarevich theorem? [Current test](#current-direction) |
 | Established | Divisor classes and rank over a full point field | A degree-one class imposes a rank condition if the point field gains no $q$-torsion. An actual point outside a computable finite set forces rank growth of at least $d-1$ over $K$, with arbitrary torsion. [Rank and period criteria](Results.md#rank-forced-by-a-full-point-field) |
 | Established | Descent of the full-image point field | For mixed reduced exponents with maximum at least 7, failure to descend to the specified real field with the required outer action forces incompatible local data at a positive density of primes. [Field criterion](Results.md#what-one-rational-parameter-forces) |
 | Established | Splitting above a prime-power right base | Above a computable cutoff, every pole label accounts for the same total local degree. A sufficiently dominant prime must meet every label even when other primes divide $C$. A transitive Galois action satisfies the proportions automatically. [Splitting and height hypotheses](Results.md#how-a-prime-dividing-the-right-base-splits) |
@@ -111,6 +112,7 @@ For every fixed $C$, balanced candidates with growing prime exponents can have m
 | Established | Residual extensions | **Exact count.** Each qualifying prime $\ell$ contributes $[K:\mathbb Q]/f_\ell$ dimensions to the space of permitted reverse extensions over $K=\mathbb Q(\zeta_d)^+\mathbb Q(\zeta_e)^+$. Determining the extension carried by the Jacobian requires more than this count. [Ray class calculation](EisensteinSupport.md#computing-the-space-of-permitted-classes) |
 | Established | Cubic descent, balanced powers and prime factors | **Reusable results.** These exclude specified candidates or families. The cubic splitting test, for example, is automatic for rational nontorsion points at every odd base prime when all three bases are squarefree and all exponents are prime to three. [Size and congruence tests](Results.md#base-sizes-and-balanced-powers) · [Cubic descent](Results.md#cubic-descent) · [Prime factors and ideal classes](Results.md#prime-factors-and-ideal-classes) |
 | Established | Bounded searches | **Finite evidence.** Lean proves the conjecture for bases at most six with unbounded exponents. A separate search covered bases through 256 and exponents through 1024. [Bounds and search record](Results.md#bounded-verification) |
+| Parked | A rank upper bound on the point-stabilizer quotient | A vanishing ray-class contribution and a full-rank localization matrix would leave only a finite parameter check for a candidate. No such certificate has been obtained. [Upper bound and hypotheses](Results.md#why-the-quotient-rank-test-is-parked) |
 | Parked | Excluding whole bases by joint reciprocity and splitting | Every eligible $B$ admits compatible pairs. Reopening this argument requires information about the particular norm factor given by the equation or another independent condition. [Construction and remaining gap](OutsideHeisenberg.md#simultaneous-compatibility-at-every-prescribed-middle-base) |
 | Parked | Orders at the right primes | For every fixed $C$ there are balanced candidates with unbounded exponents that pass the order comparisons at every precision and fail the actual congruence. [Construction](BalancedOutsidePrimes.md#testing-what-the-estimates-leave-open) |
 | Parked | Integral functions at surviving dominant primes | **Parked at the determinant of the cusp conditions.** Fixed sampling and a denominator bound isolate the term that an equality forces to be large. The rank and the sample fields are compatible with arbitrarily large minima when one condition varies. [Norm comparison and determinant](MarkedSectionLattice.md) |

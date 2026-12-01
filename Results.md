@@ -2,6 +2,16 @@
 
 The proof notes below give the hypotheses, deductions and certificates for each route. The README records which question is being pursued. [Current direction](README.md#current-direction) · [Proof pathway](README.md#pathways-to-resolving-the-conjecture)
 
+## Why the quotient rank test is parked
+
+Suppose the reduced exponents are mixed with maximum at least 7, the candidate $L/K$ has full Galois image and satisfies descent, and $t=A^r/C^u$. No prime divisor of $ABC$ is prescribed. The action on $\mathbf P^1(\mathbb F_q)$ gives a smaller curve $Y$ of degree $q+1$ over the parameter line. Its genus $g$ satisfies $2(g+1)=(q-1)(1-1/r-1/s-1/u)$, so $g\ge3$. Both identifications of the Galois group give the same test. Write $F$ for the field of descent and $E_0/F$ for the associated degree-$(q+1)$ subfield. Subtracting the trace from the class of a lifted point gives a point on the trace kernel $D$ of the Jacobian of $Y$ from $E_0$ to $F$. Outside the previously defined computable finite set $Z_\pi$, that point has infinite order. [Quotient, trace and fields](TwistedPicardPeriod.md#a-selmer-upper-bound-on-the-projective-line-quotient) · [Exceptional parameters](#rank-forced-by-a-full-point-field)
+
+The three perfect powers force $L/K$ to be unramified away from $2d$, with $d=|\mathrm{PSL}_2(\mathbb F_q)|$. For every prime $\lambda\nmid2d$, however, $K(D[\lambda])=K(\operatorname{Jac}(Y)[\lambda])L$. Passing to the smaller curve still retains the entire field $L$ in the torsion calculation. [Division field identity (5)](TwistedPicardPeriod.md#a-selmer-upper-bound-on-the-projective-line-quotient)
+
+Choose a sufficiently large $\lambda$ and impose the ordinary local Selmer conditions except at a nonempty set of places over $\lambda$. Let $U$ be the image there of the resulting global classes, $W$ the space satisfying the omitted local conditions, and $R_0$ the global classes restricting to zero there. Duality gives $\dim U=\dim W=m\ge qg$ even if just one place is omitted. The full Selmer dimension is $\dim R_0+\dim(U\cap W)$. The dimension count permits both a zero and a nonzero intersection. Computing the actual intersection requires the localization map. [Duality and formula (6)](TwistedPicardPeriod.md#a-selmer-upper-bound-on-the-projective-line-quotient)
+
+Vanishing of a specified ray-class contribution bounding $R_0$, together with a nonsingular localization matrix, would give $\operatorname{Sel}_\lambda(D/F)=0$. Only the rational parameters in $Z_\pi$ would remain to check for that field. Neither calculation has certified a rank deficit for a surviving field. The test eliminates no additional Beal signature. [Arithmetic upper bound (7)](TwistedPicardPeriod.md#a-selmer-upper-bound-on-the-projective-line-quotient)
+
 ## Rank forced by a full point field
 
 Let $A^r+B^s=C^u$ be primitive with nonunit bases and mixed reduced exponents of maximum at least 7. Write $q$ for the least prime congruent to $1$ modulo $2\operatorname{lcm}(r,s,u)$, $G=\mathrm{PSL}_2(\mathbb F_q)$ and $d=|G|=q(q^2-1)/2$. Let $J$ be the Jacobian of the original marked cover over $K$. Consider a descended candidate point field $L/K$ with full group $G$. The equality restricts $L/K$ to be unramified away from $2d$. It would also give a point over the field of descent $F_0$ on a twist attached to an identification of $\operatorname{Gal}(L/K)$ with $G$. There are two such identifications up to inner automorphisms. The fibre of the twist above the marked parameter 2 gives a divisor of degree $d$. [Field construction](LiftedPointHeight.md#a-cover-and-a-field-chosen-from-the-exponents) · [Twist and marking](TwistedPicardPeriod.md#the-twist-and-its-marking)
@@ -584,6 +594,8 @@ The repository pins Lean 4.36.0 and mathlib revision `fc4f59e577feb1a4956671bc04
 lake exe cache get
 lake build
 ```
+
+For the quotient rank test, `lake env lean ThreePowers.lean` checks seven additional lemmas on stabilizers, genus, trace, scalar actions, cocycles and intersections of subspaces. These passed with standard Lean axioms, and the full pinned build passed. The field identity, descent and application of arithmetic duality are written proofs. [Lean declarations](ThreePowers.lean) · [Quotient and Selmer proof](TwistedPicardPeriod.md#a-selmer-upper-bound-on-the-projective-line-quotient)
 
 For the rank and period result, `lake env lean ThreePowers.lean` checks six supporting lemmas on cyclic norms, reduction modulo a torsion bound, the arithmetic and deck actions, and the two character estimates. They passed with standard Lean axioms or none, and the full pinned build passed. The geometry, the representation on the Jacobian and the rank implications are written proofs. [Lean declarations](ThreePowers.lean) · [Period and rank proof](TwistedPicardPeriod.md)
 
