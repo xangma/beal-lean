@@ -12,7 +12,9 @@ In $a^d+c^e=B^p$ fix any distinct primes $d,e\ge7$ and allow the even base $B>1$
 
 The same argument forces any finite list of primes into $B$ once $p$ exceeds a threshold depending on the list. In particular, for each fixed limit on the number of distinct primes dividing $B$, only finitely many primitive equalities survive for the pair, even when the primes themselves vary. The even base can still acquire more prime divisors as $p$ grows. The theorem gives no general verdict on whether $p$ itself divides $B$. [Proof chain and verification](Results.md#both-outside-primes-divide-the-even-base-at-large-exponents)
 
-The next question is whether the fact that both outside terms are exact integer powers can bound $p$ in terms of $d,e$ even when $B$ contains all the required primes. The earlier height inequality now gives $\log B\ge c(d,e)p^3$ for all sufficiently large $p$. A growing base can satisfy this, and selected sets of divisors containing $2,d,e,p$ also pass the boundary test modulo $p^2$. [Height consequence](Results.md#both-outside-primes-divide-the-even-base-at-large-exponents) · [What the boundary test permits](EulerPeriodTest.md#the-common-lift-modulo-the-square-of-the-residual-prime)
+The open step is to bound $p$ when $B$ contains all the required primes. The isogeny-height inequality gives $\log B\ge c(d,e)p^3$ for sufficiently large $p$. A growing base can satisfy this, and selected sets of divisors containing $2,d,e,p$ also pass the boundary test modulo $p^2$. [Height consequence](Results.md#both-outside-primes-divide-the-even-base-at-large-exponents) · [What the boundary test permits](EulerPeriodTest.md#the-common-lift-modulo-the-square-of-the-residual-prime)
+
+**Current test.** Does an actual equality force a rational point of order $p$ on an elliptic quotient over a number field of degree bounded in $d,e$? The proposed source of the point is the isogeny of the higher-dimensional variety attached to the equality. If such a point survives on an elliptic quotient, Merel's theorem bounds $p$ for the pair regardless of the size of $B$. The existence of that quotient and the survival of the point are open. [Isogeny supplied by the equality](ToricIsogenyHeight.md#the-isogeny-supplied-by-the-equality) · [Merel's theorem](https://perso.imj-prg.fr/wp-content/uploads/merel-pub/torsion.pdf#page=1)
 
 ## Pathways to resolving the conjecture
 
@@ -29,14 +31,14 @@ config:
 ---
 flowchart TD
     accTitle: What the even term contributes to a proof of Beal’s conjecture
-    accDescr: For each distinct outside prime pair at least seven, a fixed line cover makes the modular reference usable in the required ordering. At large p both outside primes must divide the even base. The question is whether an equality can exist when its even base acquires all the required prime divisors. The height fallback covers all reduced signatures.
+    accDescr: For each distinct outside prime pair at least seven, a fixed line cover makes the modular comparison work. At large p both outside primes must divide the even base. The current test asks whether a rational point of order p survives on an elliptic quotient from the equality, which would give an exponent bound for the pair. The height fallback covers all reduced signatures.
     B["A hypothetical primitive equality"]
     B -->|Three distinct odd primes| T["At the even base, each boundary match<br/>requires p to divide an explicit integer"]
     B -->|Even middle base and an outside cube| C["For prime q ≥ 11, p above P(q)<br/>forces 3q to divide the even base"]
     B -->|Crossed divisibilities and prime criterion| X["Two varying outside primes<br/>imply a pair-dependent bound for p"]
     B -->|Distinct outside primes at least 7| R["For sufficiently large p, every even base<br/>gives a modular reference in one ordering"]
     R -->|Fixed line cover and modular comparison| G["For large p, both outside primes<br/>must divide the even base"]
-    G -.-> A["Active · Can an equality survive when<br/>the even base contains all the required primes?"]
+    G -.-> A["Active · Does a point of order p<br/>survive on an elliptic quotient?"]
     B -->|Selected even bases in the reducible case| P["Parked · The boundary class admits<br/>a common lift modulo p²"]
     B -->|All reduced signatures| H["Known height and radical inequalities"]
     H -.-> F["Fallback · Prove a uniform height bound<br/>and clear the finite range"]
