@@ -15,6 +15,7 @@ public import Mathlib.GroupTheory.Goursat
 public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 public import Mathlib.LinearAlgebra.Matrix.Trace
+public import Mathlib.NumberTheory.Padics.Hensel
 public import Mathlib.NumberTheory.Padics.PadicVal.Basic
 public import Mathlib.RingTheory.Polynomial.Dickson
 public import Mathlib.Tactic.LinearCombination
@@ -696,6 +697,51 @@ theorem cohn_coprime_factors {a f z e : ℕ} (hc : a.Coprime f)
   obtain ⟨d, hd⟩ := exists_eq_pow_of_mul_eq_pow hunit h
   obtain ⟨b, hb, _⟩ := Nat.exists_eq_pow_of_exponent_coprime_of_pow_eq_pow he hd
   exact ⟨b, hb⟩
+
+/-- Either consecutive triple in a Cohn progression recovers its spacing
+and centre, with two possible choices for the centre. -/
+theorem cohn_finite_progressions {triples : Set (ℤ × ℤ × ℤ)} (ht : triples.Finite) :
+    {v : ℤ × ℤ |
+      (v.1 - 3*v.2, v.1 - v.2, v.1 + v.2) ∈ triples ∨
+      (v.1 - v.2, v.1 + v.2, v.1 + 3*v.2) ∈ triples}.Finite := by
+  let gap (t : ℤ × ℤ × ℤ) := (t.2.2 - t.1) / 4
+  let first (t : ℤ × ℤ × ℤ) := (t.2.1 + gap t, gap t)
+  let last (t : ℤ × ℤ × ℤ) := (t.2.1 - gap t, gap t)
+  refine ((ht.image first).union (ht.image last)).subset ?_
+  rintro ⟨D, E⟩ (h | h)
+  · left
+    refine ⟨(D-3*E, D-E, D+E), h, ?_⟩
+    apply Prod.ext <;> dsimp [first, gap] <;> omega
+  · right
+    refine ⟨(D-E, D+E, D+3*E), h, ?_⟩
+    apply Prod.ext <;> dsimp [last, gap] <;> omega
+
+/-- At a coprime odd label, a cube-free base with exponent coprime to
+three forces the corresponding Cohn form to be one. -/
+theorem cohn_cubefree_base_form {i f z e : ℕ} (hc : i.Coprime f)
+    (h : i*f^3 = z^e) (he : Nat.Coprime 3 e) (he0 : e ≠ 0)
+    (hz : ∀ m : ℕ, m^3 ∣ z → m = 1) : f = 1 := by
+  obtain ⟨⟨a, ha⟩, hf⟩ := cohn_coprime_factors hc h
+  obtain ⟨b, hb⟩ := hf he
+  have hprod : a*b^3 = z := by
+    apply Nat.pow_left_injective he0
+    calc
+      (a*b^3)^e = a^e*(b^e)^3 := by rw [mul_pow, ← pow_mul, ← pow_mul, Nat.mul_comm 3 e]
+      _ = z^e := by simpa only [ha, hb] using h
+  have hb1 := hz b ⟨a, by rw [← hprod, Nat.mul_comm]⟩
+  simp [hb, hb1]
+
+open Polynomial in
+/-- A sufficiently deep perturbation of a unit power has a local root,
+including when the residue characteristic divides the exponent. -/
+theorem cohn_local_unit_power {q : ℕ} [Fact q.Prime] (s : ℕ) {a t : ℤ_[q]}
+    (ha : ‖a‖ = 1) (h : ‖a^s - t‖ < ‖(s : ℤ_[q])‖^2) :
+    ∃ b : ℤ_[q], b^s = t := by
+  let F : Polynomial ℤ_[q] := X^s - C t
+  have hn : ‖F.aeval a‖ < ‖F.derivative.aeval a‖^2 := by
+    simpa [F, derivative_X_pow, ha] using h
+  obtain ⟨b, hb, _⟩ := hensels_lemma hn
+  exact ⟨b, sub_eq_zero.mp (by simpa [F] using hb)⟩
 
 /-- If a preimage retains a denominator of size D², the fixed-curve
 height bounds force an absolute upper bound on its logarithm. -/
@@ -3789,6 +3835,9 @@ theorem cyclic_cover_two_lifts {R : Type*} [CommRing R]
 #print axioms cohn_even_coordinates
 #print axioms cohn_forced_primes
 #print axioms cohn_coprime_factors
+#print axioms cohn_finite_progressions
+#print axioms cohn_cubefree_base_form
+#print axioms cohn_local_unit_power
 #print axioms cubic_multiple_height_bound
 #print axioms cubic_multiple_constants
 #print axioms cubic_local_square_class

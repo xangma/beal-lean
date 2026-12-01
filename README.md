@@ -6,13 +6,13 @@
 
 ## Current direction
 
-### Can a bounded prime detect the cubic two-descent class?
+### Can the gap between powers rule out a rational half?
 
-Every primitive counterexample $X+Y=H$ gives a rational point on a cubic curve. If the point has a rational half, the half gives a smaller primitive sum and preserves the powers in both odd terms. A half forces $480\mid XYH$. For a counterexample of least height, a half is impossible when the even term is a cube, a fourth power or a power of two. For an even term of prime exponent at least five with an odd prime divisor, it remains open whether the smaller sum retains a third power. [Halving theorem and remaining case](Results.md#what-rational-halving-forces-at-least-height)
+Take a primitive counterexample of least height. A rational half of its cubic point would give a smaller sum preserving both odd powers. An even cube, fourth power or power of two already excludes a half. In the remaining case the even term is $W=B^p$ for a prime $p\ge5$. A half would give $16uv^3=B^p$ with $u,v$ coprime, and four signed odd integers in arithmetic progression. Each odd term whose exponent is prime to three contributes two powers with that exponent, a distance $4E$ apart, where $E$ is $u$ or $v$. Thus every odd prime in this common gap has multiplicity divisible by $p$. [Halving proof and progression](PrimitiveCubicPoint.md#rational-halving-at-least-height)
 
-For each fixed pair of distinct primes $d,e\ge7$ on the odd terms, only finitely many primitive equalities $a^d+c^e=B^p$ with even $B>1$ can have a rational half, across all prime $p$. At large $p$ every surviving equality gives a cubic number field of **even class number**. Its associated unramified quadratic extension splits above every odd prime in any list chosen in advance, once $p$ is sufficiently large for that list. The cubic field varies with the equality. [How the halving and forced-divisor results combine](Results.md#a-nonzero-cubic-two-descent-class-at-large-exponents)
+Can factoring that gap rule out a half with the odd exponents free? For an odd fourth power, the difference of fourth powers factors into three integers with tightly controlled common divisors. The first check is whether those factors satisfy Ribet's equation with a power-of-two coefficient in the cases still open. The test for the other exponents is whether their factorizations give a common restriction. Every equality whose cubic point has no rational half remains outside this argument. [Remaining halving cases](Results.md#what-rational-halving-forces-at-least-height) · [Ribet, Theorem 3](https://math.berkeley.edu/~ribet/Articles/acta.pdf#page=3)
 
-Can the three global powers force a nonsplit place above at least one odd prime in a list depending only on $d,e$? Such a list would bound $p$ for **every** equality with that outside pair. Finding it, resolving the remaining exponents and treating the other reduced signatures are open. [Splitting at the base primes](PrimitiveCubicPoint.md#a-quadratic-character-that-must-split-at-the-base-primes) · [Scope for full Beal](FullConjecture.md#how-far-the-existing-covers-reach)
+For each fixed pair of distinct primes $d,e\ge7$ on the odd terms, all sufficiently large $p$ already force a point with no rational half and a cubic field of **even class number**. A list of primes detecting every resulting quadratic character would be equivalent to finiteness for that pair across $p$. Infinitely many balanced triples with both outside powers exact pass every prescribed finite list of local tests, yet their even term has a prime divisor of multiplicity one outside the list. The full equality must supply further global information. [Finiteness for rational halves](Results.md#a-nonzero-cubic-two-descent-class-at-large-exponents) · [Finite-prime test and its limits](Results.md#what-a-finite-list-of-splitting-primes-can-detect)
 
 ## Pathways to resolving the conjecture
 
@@ -29,18 +29,20 @@ config:
 ---
 flowchart TD
     accTitle: Which arguments reach a primitive Beal equality
-    accDescr: A rational half gives a smaller sum for every reduced signature and preserves the two odd powers. For each fixed pair of outside primes at least seven, large even-term exponents rule out halving and force splitting above every prescribed list of odd primes. The open test seeks a nonsplit place over a prime bounded in terms of the outside pair. The height fallback covers all reduced signatures.
+    accDescr: A rational half gives a smaller sum preserving the odd powers. The open test uses the full even power in the common difference between signed odd powers. For fixed outside primes at least seven, large even-term exponents already rule out a half and force even class number. Explicit examples pass every prescribed finite list of local power tests. The height fallback covers all reduced signatures.
     B["A hypothetical primitive equality"]
     B -->|All reduced signatures| U["The three terms give a rational<br/>point on a cubic curve"]
     U -->|Inverse doubling formula| D["Any rational half preserves both odd powers<br/>and forces 480 to divide XYH"]
-    D -->|Finitely many halves per fixed pair ≥ 5| L["For sufficiently large p the cubic point<br/>gives a nontrivial quadratic extension"]
+    D -->|Fixed outside exponents prime to three| L["For sufficiently large p the cubic point<br/>gives a nontrivial quadratic extension"]
+    D -.->|Use the exact even power in the gap| A["Active · Can the common gap<br/>rule out a rational half?"]
     B -->|Three distinct odd primes| T["At the even base, each boundary match<br/>requires p to divide an explicit integer"]
     B -->|Even middle base and an outside cube| C["For prime q ≥ 11, p above P(q)<br/>forces 3q to divide the even base"]
     B -->|Crossed divisibilities and prime criterion| X["Two varying outside primes<br/>imply a pair-dependent bound for p"]
     B -->|Distinct outside primes at least 7| R["For sufficiently large p, every even base<br/>gives a modular reference in one ordering"]
     R -->|Fixed line cover and modular comparison| G["For large p the full system is residually<br/>reducible and both outside primes divide B"]
-    L -.-> A["Active · Must a bounded odd prime<br/>detect the quadratic extension?"]
-    G -.->|Every fixed prime eventually divides B| A
+    L -->|Fixed outside primes at least 7| V["At large p the cubic field has even class number<br/>and every prescribed prime eventually splits in the extension"]
+    G -->|Every fixed prime eventually divides B| V
+    V -->|Controls with two global powers| N["Retired · Detect the cubic class<br/>by a fixed list of local power tests"]
     G -->|Torsion and Merel’s theorem| E["At sufficiently large p the full plus<br/>factor has no elliptic quotient"]
     E -.-> J["Parked · Force an elliptic quotient<br/>from the original equality"]
     B -->|Selected even bases in the reducible case| P["Parked · The boundary class admits<br/>a common lift modulo p²"]
@@ -52,6 +54,8 @@ flowchart TD
     click U href "#the-cubic-point-from-the-three-terms"
     click D href "#rational-halving-at-least-height"
     click L href "#finiteness-for-rational-halves"
+    click V href "#even-class-number-at-large-exponents"
+    click N href "#finite-prime-detection"
     click T href "#the-two-boundary-forms-at-the-forced-prime-2"
     click C href "#an-even-exponent-bound-with-an-outside-cube"
     click X href "#a-bound-with-crossed-outside-primes"
@@ -76,8 +80,9 @@ Each route links to its hypotheses and evidence. The [full results catalogue](Re
 
 | Route | Result and evidence |
 | --- | --- |
+| <a name="even-class-number-at-large-exponents"></a>Even class number at large exponents | For fixed distinct outside primes $d,e\ge7$ and all sufficiently large even-term exponents $p$, the cubic point gives a nontrivial everywhere-unramified quadratic extension. The ordinary class number of the cubic field is even. Above any prescribed finite list of primes, all places split once $p$ exceeds that list's cutoff. [Proof](Results.md#a-nonzero-cubic-two-descent-class-at-large-exponents) |
 | <a name="rational-halving-at-least-height"></a>What a rational half forces | Across all reduced signatures and base multiplicities, a rational half preserves both odd powers in a smaller primitive sum and forces $480\mid XYH$. In a least-height counterexample an even cube, fourth power or power of two rules out a half. [Proof and finite checks](Results.md#what-rational-halving-forces-at-least-height) |
-| <a name="finiteness-for-rational-halves"></a>Finiteness for rational halves | For each fixed pair of distinct odd primes $d,e\ge5$ on the odd terms, only finitely many primitive equalities with prime exponent $p$ on the even term can have a rational half across all $p$. The half gives three coprime signed powers in arithmetic progression with fixed exponents. [Finiteness proof and consequence for $d,e\ge7$](Results.md#a-nonzero-cubic-two-descent-class-at-large-exponents) |
+| <a name="finiteness-for-rational-halves"></a>Finiteness for rational halves | If both odd terms have fixed reduced exponents prime to three, only finitely many positive primitive sums can have a rational half, even before imposing a power on the even term. This includes fourth powers. Three consecutive signed powers give a fixed-coefficient equation and determine at most two progressions. [Finiteness proof and consequence for $d,e\ge7$](Results.md#a-nonzero-cubic-two-descent-class-at-large-exponents) |
 | <a name="finiteness-with-an-elliptic-quotient"></a>Finiteness with an elliptic quotient | For each fixed pair of distinct primes $d,e\ge7$, only finitely many primitive signed $a^d+c^e=B^p$ with even $B>1$ and odd prime $p$ can have a geometric elliptic quotient on the full plus factor used in the comparison. Every base divisor and multiplicity can vary. The overall cutoff is ineffective. [Statement, proof and Lean checks](Results.md#finiteness-when-the-frey-variety-has-an-elliptic-quotient) |
 | <a name="both-outside-primes-divide-the-even-base"></a>Both outside primes divide the even base | For every fixed pair of distinct primes $d,e\ge7$, every primitive signed $a^d+c^e=B^p$ with $B>1$ even and sufficiently large prime $p$ forces $de\mid B$. Every prescribed finite set of primes also divides $B$ beyond a threshold depending on the set and the outside pair. All multiplicities are free. The bounds are ineffective. [Proof](OutsidePowerPrimes.md#arbitrary-multiplicities-in-the-even-base) · [Quantifiers and verification](Results.md#both-outside-primes-divide-the-even-base-at-large-exponents) |
 | <a name="modular-reference-for-every-even-base"></a>A modular reference for every even base at large $p$ | For each distinct outside pair $d,e\ge7$, the reflected factor at a rational Dickson root gives a fixed binary form independent of $p$. Its primitive solutions are finite. For sufficiently large prime $p$, the root-free test therefore gives a modular smaller Jacobian in an ordering allowed at 2, with arbitrary base prime factors and multiplicities. [Binary-form theorem and root-free alternative](MovingPrimePlus.md#using-both-powers-at-one-dickson-root) |
@@ -142,6 +147,7 @@ Each route links to its hypotheses and evidence. The [full results catalogue](Re
 
 | Route | Demonstrated obstacle and evidence |
 | --- | --- |
+| <a name="finite-prime-detection"></a>Detecting the cubic class from a fixed list of local power tests | For fixed distinct outside primes $d,e\ge7$, every odd prime $p$ and any finite list of primes, infinitely many balanced primitive sums have both odd powers exact and their even term a $p$-th power locally throughout the list. Their nonzero quadratic characters split above the whole list. A prime outside the list occurs exactly once in the even term. A fixed detecting list for genuine equalities would already imply finiteness across $p$ for that pair. [Construction and equivalence](Results.md#what-a-finite-list-of-splitting-primes-can-detect) |
 | Excluding a descended full-image field by adding large good primes | Beyond a computable threshold, every good prime admits compatible local data for an already descended full-image field. [Threshold and construction](ConjugateFrobenius.md#which-candidate-fields-large-primes-distinguish) |
 | A smaller solution by a universal rational change of parameter | The three marked multiplicities alone give only six rational permutations for a mixed reduced signature, all preserving the primitive height. [Proof and scope](LeastHeightDescent.md#rational-changes-of-parameter) |
 | Exclusion by retained signs alone at large squarefree levels | Every sign pattern occurs at every squarefree level $N\ge2^{64}$. Some pairs at arbitrarily large levels also agree at 3 and 5. [Dimension bound](WholeFreySpaces.md#where-disjoint-sign-spaces-end) · [Surviving pairs](WholeFreySpaces.md#large-levels-can-also-agree-at-3-and-5) |
@@ -163,7 +169,7 @@ Each route links to its hypotheses and evidence. The [full results catalogue](Re
 
 ## Reproduce
 
-The halving check uses exact rational arithmetic for 1,101 doubles and tests the inverse criterion on all 8,771 unordered primitive inputs of heights 3 through 240. Lean verifies four algebraic steps. The least-height and finiteness arguments have written proofs. Run these commands from the repository root. [Halving verification](Results.md#what-rational-halving-forces-at-least-height) · [Verification guide](Results.md#lean-and-parigp)
+The halving check uses exact rational arithmetic for 1,101 doubles and tests the inverse criterion on all 8,771 unordered primitive inputs of heights 3 through 240. Lean verifies four algebraic steps for halving and three more for finite reconstruction, cube-free factors and local roots. The least-height, finiteness and prime-distribution arguments have written proofs. Run these commands from the repository root. [Halving verification](Results.md#what-rational-halving-forces-at-least-height) · [Finite-prime verification](Results.md#what-a-finite-list-of-splitting-primes-can-detect) · [Verification guide](Results.md#lean-and-parigp)
 
 ```sh
 python3 -B verify_cubic_halving.py
