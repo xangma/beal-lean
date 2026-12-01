@@ -2,6 +2,12 @@
 
 The proof notes below give the hypotheses, deductions and certificates for each route. The README records which question is being pursued. [Current direction](README.md#current-direction) · [Proof pathway](README.md#pathways-to-resolving-the-conjecture)
 
+## A bound when the outside primes divide opposite bases
+
+Let $q>r\ge5$ be primes. In a nonzero primitive signed equality $a^q+b^p+c^r=0$ with $b$ even, $r\mid a$ and $q\mid c$, there is a computable bound $p\le P(q,r)$ whenever $q\equiv-1\pmod r$, or whenever $q\not\equiv1\pmod r$ and $q\nmid U(r)$ for the computable integer $U(r)$ in the proof. One can also test the reverse orientation. For example $(q,r)=(13,7)$ satisfies the first condition. Additional base primes and their multiplicities are unrestricted. The bound has yet to be evaluated. The prime exponents within it, and bases outside the divisibility hypotheses, remain possible. [Theorem, wider divisibility condition and effective bounds](HilbertSources.md#a-bound-when-each-outside-prime-divides-the-opposite-base)
+
+At the comparison prime the smaller Jacobian has a nonordinary special fibre when the multiplier does not fix the first half of the nonzero residues. The proof combines this with a finite-flat character argument to obtain an absolutely irreducible comparison factor under the stated prime conditions. The resulting modularity, the potentially good place and the trace at 2 bound the even-term exponent. Lean proves the residue-set calculation in `Beal.half_residue_multiplier`. Run `lake env lean ThreePowers.lean` to check it. The modular and Diophantine deductions have written proofs. [Lean lemma](ThreePowers.lean) · [Modularity of the smaller Jacobian, Azon’s Theorem 5.6](https://arxiv.org/pdf/2504.01967#page=47)
+
 ## A bound on the even exponent with an outside cube
 
 For each prime $q\ge11$ there is a computable $P(q)$ for primitive signed equalities $a^q+b^p+c^3=0$ with $abc\ne0$, $b$ even and odd prime $p\notin\{3,q\}$. Above this bound one must have $3q\mid b$, $a^2\equiv1\pmod9$ and $c^{q-1}\equiv1\pmod{q^2}$. If $p^j\equiv-1\pmod{3q}$ for some $j\ge1$, one also has $p\nmid ac$. Thus $p$ is bounded in terms of $q$ whenever either outside prime is absent from $b$, including when $3\mid a$ and $q\mid c$. [Theorem and explicit formula for the bound](HilbertSources.md#an-effective-even-exponent-bound-with-an-outside-cube)

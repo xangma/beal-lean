@@ -6,13 +6,13 @@
 
 ## Current direction
 
-### Can the even-exponent bound extend to two varying outside primes?
+### What can an arbitrary primitive equality force beyond parity?
 
-In a primitive signed equality $a^q+b^p+c^r=0$, put the even base $b$ in the middle. For distinct primes $q>r\ge5$, the next test is the crossed case $r\mid a$ and $q\mid c$. Neither outside prime then divides $b$. Can one bound $p$ in terms of $q,r$ while allowing all additional prime factors of the bases to vary? [Existing modularity hypotheses](ModularityBridge.md#modularity-at-the-outside-comparison-prime) · [Earlier bound with the primes on their own bases](HilbertSources.md)
+In a primitive signed equality $a^q+b^p+c^r=0$ with distinct odd prime exponents, put the unique even base $b$ in the middle. Both outside exponents can now vary in the modular method. Its strongest new bound assumes that each outside exponent divides the opposite base. Whether an arbitrary equality supplies a comparable restriction remains open. [Crossed-prime theorem](HilbertSources.md#a-bound-when-each-outside-prime-divides-the-opposite-base)
 
-**What is proved.** With an outside cube ($r=3$) and prime $q\ge11$, there is a computable $P(q)$. Any primitive equality with $p>P(q)$ forces $3q\mid b$ and two further unit congruences. In particular $p\le P(q)$ in the crossed case $3\mid a$, $q\mid c$. The proof uses the cubic modularity theorem to test every modular form at the lowered level, and also treats the reducible case when an outside prime is absent from $b$. The bound has yet to be evaluated. [Theorem, hypotheses and proof](HilbertSources.md#an-effective-even-exponent-bound-with-an-outside-cube)
+**What is proved.** Let $q>r\ge5$ be primes with $q\equiv-1\pmod r$. If $r\mid a$ and $q\mid c$, then $p\le P(q,r)$ for a computable bound independent of all additional base primes and multiplicities. More pairs pass a unit test. The proof handles the reducible case and uses the even term to test the whole space of modular forms. The bound is unevaluated and depends on $q,r$. [Precise conditions and proof](HilbertSources.md#a-bound-when-each-outside-prime-divides-the-opposite-base) · [Separate outside-cube bound](HilbertSources.md#an-effective-even-exponent-bound-with-an-outside-cube)
 
-**What the next proof needs.** At two varying outside primes, justify modularity and handle reducibility for the same bases, or identify the exact implication still missing. The parity test already distinguishes two forms arising from trivial solutions for all but finitely many $p$ at each outside pair. Full Beal also requires the remaining base configurations, bounded exponents, repeated exponents and fourth powers. [Two-form comparison](HilbertSources.md#the-two-boundary-traces-at-the-forced-prime-2) · [Reducible case](HilbertSources.md#a-computable-bound-for-the-reducible-case)
+**What the next proof needs.** An unrestricted equality can have both outside primes absent from all three bases, or both dividing the even base. In the first case the known reference modularity theorem lacks a required valuation. In the second case a reducible representation can have the required trace at 2, leaving a question about the extension carried by the actual equation. The smaller $p$, repeated exponents and fourth powers also remain. [Where the all-unit argument stops](ModularityBridge.md#a-pure-power-of-two) · [The extension on the geometric lattice](EisensteinSupport.md#what-the-original-lattice-still-supplies)
 
 ## Pathways to resolving the conjecture
 
@@ -29,11 +29,12 @@ config:
 ---
 flowchart TD
     accTitle: What the even term contributes to a proof of Beal’s conjecture
-    accDescr: Parity restricts two boundary matches for every distinct odd outside pair. With an outside cube the whole-space argument bounds the even exponent unless both outside primes divide the even base. Extending that bound to two varying outside primes is open. A uniform height bound and finite check would cover every reduced signature.
+    accDescr: Parity restricts two boundary matches for every distinct odd outside pair. An outside cube or suitable crossed divisibilities bounds the even exponent in separate classes. Can an unrestricted equality force a further restriction? A uniform height bound and finite check would cover every reduced signature.
     B["A hypothetical primitive equality"]
     B -->|Three distinct odd primes| T["At the even base, each boundary match<br/>requires p to divide an explicit integer"]
     B -->|Even middle base and an outside cube| C["For prime q ≥ 11, p above P(q)<br/>forces 3q to divide the even base"]
-    C -.->|Replace cubic modularity| A["Active · Can the crossed case be bounded<br/>for two varying outside primes?"]
+    B -->|Crossed divisibilities and prime criterion| X["Two varying outside primes<br/>imply a pair-dependent bound for p"]
+    B -.->|Arbitrary base primes| A["Active · What can an equality<br/>force beyond parity?"]
     B -->|All reduced signatures| H["Known height and radical inequalities"]
     H -.-> F["Fallback · Prove a uniform height bound<br/>and clear the finite range"]
     classDef active fill:#d9f4e9,stroke:#24624c,color:#123c2f,stroke-width:3px
@@ -41,6 +42,7 @@ flowchart TD
     click B href "Beal.lean"
     click T href "#the-two-boundary-forms-at-the-forced-prime-2"
     click C href "#an-even-exponent-bound-with-an-outside-cube"
+    click X href "#a-bound-with-crossed-outside-primes"
     click A href "#current-direction"
     click H href "FullConjecture.md#a-height-estimate-that-would-suffice"
     click F href "#height-and-radical"
@@ -57,6 +59,7 @@ Each route links to its hypotheses and evidence. The [full results catalogue](Re
 
 | Route | Result and evidence |
 | --- | --- |
+| <a name="a-bound-with-crossed-outside-primes"></a>A bound with crossed outside primes | For distinct primes $q>r\ge5$ with $q\equiv-1\pmod r$, a primitive $a^q+b^p+c^r=0$ with $b$ even, $r\mid a$ and $q\mid c$ forces $p\le P(q,r)$ for a computable bound. A unit test extends the result to further pairs. The other prime factors of the bases are unrestricted, and the bound is unevaluated. [Full conditions and proof](HilbertSources.md#a-bound-when-each-outside-prime-divides-the-opposite-base) |
 | <a name="an-even-exponent-bound-with-an-outside-cube"></a>An even-exponent bound with an outside cube | For prime $q\ge11$ and even $b$, every primitive $a^q+b^p+c^3=0$ with an odd prime $p\notin\{3,q\}$ above a computable $P(q)$ forces $3q\mid b$, $a^2\equiv1\pmod9$ and $c^{q-1}\equiv1\pmod{q^2}$. No size or multiplicity bound on the base primes enters $P(q)$. [Full statement and remaining reducible case](HilbertSources.md#an-effective-even-exponent-bound-with-an-outside-cube) |
 | <a name="the-two-boundary-forms-at-the-forced-prime-2"></a>The two boundary forms at the forced prime 2 | For each pair of distinct odd outside primes $q>r$, a match at boundary $i$ forces the prime exponent $p$ of the even term to divide $D_i(q,r)$. For $(q,r)=(5,3)$ neither boundary admits an allowed $p$. [Proof and certificate](HilbertSources.md#the-two-boundary-traces-at-the-forced-prime-2) |
 | The exponent prime distinguishes two CM forms | At $p\mid b$ with $p^h\equiv-1\pmod{qr}$ for some $h\ge1$, supersingular reduction excludes both trivial-solution CM matches. [Precise statement](Results.md#two-cm-forms-at-the-middle-exponent) |

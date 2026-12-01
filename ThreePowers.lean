@@ -3305,6 +3305,29 @@ theorem unit_power_mod_prime_square {s n : ℕ} (hs : s.Prime) (hc : s.Coprime n
   rw [hc.gcd_eq_one] at h
   exact orderOf_eq_one_iff.mp (Nat.dvd_one.mp h)
 
+/-- A multiplier permuting the residues from 1 to g in characteristic 2g+1 is 1. -/
+theorem half_residue_multiplier {F : Type*} [Field F] (g : ℕ)
+    (hchar : 2 * (g : F) + 1 = 0) (u : F) (π : Equiv.Perm (Fin g))
+    (hperm : ∀ i : Fin g, u * ((i.val : F) + 1) = ((π i).val : F) + 1) :
+    u = 1 := by
+  let S : F := ∑ i : Fin g, ((i.val : F) + 1)
+  have hfix : u * S = S := by
+    dsimp [S]
+    rw [Finset.mul_sum]
+    exact (Finset.sum_congr rfl (fun i _ => hperm i)).trans
+      (Equiv.sum_comp π (fun i : Fin g => (i.val : F) + 1))
+  have tri (n : ℕ) : 2 * (∑ i : Fin n, ((i.val : F) + 1)) = (n : F) * ((n : F) + 1) := by
+    induction n with
+    | zero => simp
+    | succ n ih =>
+      rw [Fin.sum_univ_castSucc]
+      simp only [Fin.val_castSucc, Fin.val_last, Nat.cast_succ]
+      linear_combination ih
+  have hsum : 8 * S = -1 := by
+    dsimp [S]
+    linear_combination 4 * tri g + (2 * (g : F) + 1) * hchar
+  linear_combination -8 * hfix + (u - 1) * hsum
+
 /-- Each pair-sum angle used in the four-point cover lies in [1/4,1/2). -/
 theorem cyclic_cover_numerator {m : ℕ} (hm : 3 ≤ m) :
     m ≤ 4 * ((m - 1) / 2) ∧ 2 * ((m - 1) / 2) < m := by omega
@@ -3371,6 +3394,7 @@ theorem cyclic_cover_two_lifts {R : Type*} [CommRing R]
 #print axioms plus_euler_infinity_chart
 #print axioms plus_euler_toric_chart
 #print axioms unit_power_mod_prime_square
+#print axioms half_residue_multiplier
 #print axioms cyclic_cover_numerator
 #print axioms cyclic_cover_weights
 #print axioms cyclic_cover_reciprocal
