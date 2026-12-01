@@ -7,6 +7,7 @@ public import Mathlib.Algebra.Field.ZMod
 public import Mathlib.Algebra.Polynomial.Roots
 public import Mathlib.Algebra.Polynomial.Taylor
 public import Mathlib.Algebra.QuadraticAlgebra.Defs
+public import Mathlib.Algebra.Squarefree.Basic
 public import Mathlib.Data.Nat.Factorization.Basic
 public import Mathlib.Data.Rat.Lemmas
 public import Mathlib.Data.ZMod.Basic
@@ -4104,5 +4105,45 @@ theorem cube_square_five_endpoint :
 
 #print axioms cube_square_five_fibre
 #print axioms cube_square_five_endpoint
+
+/-- Every prime in the squarefree coefficient of a nontrivial power divides its coordinate. -/
+theorem conic_power_coefficient_dvd {S w a k : ℕ} (hS : Squarefree S) (hk : 2 ≤ k)
+    (h : S * w ^ 2 = a ^ k) : S ∣ w := by
+  have ha : S ∣ a := hS.isRadical k a ⟨w ^ 2, h.symm⟩
+  have hs : S ^ 2 ∣ S * w ^ 2 := by
+    rw [h]
+    exact (pow_dvd_pow_of_dvd ha 2).trans (pow_dvd_pow a hk)
+  rw [sq S] at hs
+  exact hS.isRadical 2 w ((Nat.mul_dvd_mul_iff_left (Nat.pos_of_ne_zero hS.ne_zero)).mp hs)
+
+/-- Below the cube of the squarefree coefficient, a positive term cannot be a power. -/
+theorem conic_no_power_below_cube {S w : ℕ} (hS : Squarefree S) (hw : 0 < w)
+    (hsmall : S * w ^ 2 < S ^ 3) {a k : ℕ} (hk : 2 ≤ k) : S * w ^ 2 ≠ a ^ k := by
+  intro h
+  have hle := Nat.le_of_dvd hw (conic_power_coefficient_dvd hS hk h)
+  have h3 := Nat.mul_le_mul_left S (Nat.mul_le_mul hle hle)
+  exact hsmall.not_ge (by simpa [pow_succ, mul_comm] using h3)
+
+/-- Parametrization with leading term equal to the given conic point. -/
+theorem conic_parametrization {R : Type*} [CommRing R] (F G K x y z U V : R)
+    (h : F * x ^ 2 + G * y ^ 2 = K * z ^ 2) :
+    F * (x * (U ^ 2 - F * G * V ^ 2) - 2 * G * y * U * V) ^ 2 +
+      G * (y * (U ^ 2 - F * G * V ^ 2) + 2 * F * x * U * V) ^ 2 =
+      K * (z * (U ^ 2 + F * G * V ^ 2)) ^ 2 := by
+  linear_combination (U ^ 2 + F * G * V ^ 2) ^ 2 * h
+
+/-- Only primes of this determinant can divide all parametrized coordinates at coprime inputs. -/
+theorem conic_parametrization_det {R : Type*} [CommRing R] (F G K x y z : R)
+    (h : F * x ^ 2 + G * y ^ 2 = K * z ^ 2) :
+    (!![x, -(2 * G * y), -(F * G * x);
+        y, 2 * F * x, -(F * G * y);
+        z, 0, F * G * z]).det = 4 * F * G * K * z ^ 3 := by
+  simp [Matrix.det_fin_three]
+  linear_combination 4 * F * G * z * h
+
+#print axioms conic_power_coefficient_dvd
+#print axioms conic_no_power_below_cube
+#print axioms conic_parametrization
+#print axioms conic_parametrization_det
 
 end Beal

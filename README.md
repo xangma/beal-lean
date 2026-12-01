@@ -6,13 +6,13 @@
 
 ## Current direction
 
-### Can a smaller solution with the same squarefree parts preserve all three powers?
+### Can a rational 3-isogeny give a smaller equality of three powers?
 
-Start with a primitive counterexample $X+Y=H$ of least height $H$. Write each term as its squarefree part times a square. This gives $F x^2+G y^2=K z^2$, where $F,G,K$ are pairwise coprime and are determined by the three terms. The construction applies to fourth powers, repeated exponents and independently varying odd primes in every position. [Exponent reduction](Beal.lean) · [Least-height setup](LeastHeightDescent.md)
+Every primitive equality $X+Y=H$ gives the elliptic curve $E:y^2=x(x-X)(x+Y)$. Its 3-division polynomial detects whether the curve has a rational 3-isogeny, an isogeny with a subgroup of order three defined over the rationals. The question is whether that subgroup, when present in a least-height counterexample, gives a smaller primitive equality preserving all three powers. This construction allows the squarefree parts to change. [The Frey curve](JointFreyComparisons.md#the-two-lowered-levels) · [Division polynomials](https://www.numdam.org/item/JTNB_2014__26_3_595_0.pdf#page=4)
 
-Holzer’s theorem bounds the size of a nonzero integer solution to this quadratic equation in terms of $F,G,K$. The next test asks what positive primitive solution one can obtain below $H$, including when a small solution has a zero coordinate. To contradict minimality, every term of the smaller equality must still be a power of exponent greater than two. A shared squarefree part alone records only which prime multiplicities are odd. [Small solutions on the conic](https://www.math.ksu.edu/~cochrane/research/legendre.pdf) · [Height and radical of a counterexample](FullConjecture.md#a-height-estimate-that-would-suffice)
+The proposed parametrization factors the three terms into linear factors and their cubes. Three of the linear factors themselves form an additive triple. The test is to prove that its height drops and determine which powers survive after removing common factors, including at 2 and 3. For an even cube, excluding a rational 3-isogeny at least height would supply the irreducibility hypothesis in the modular degree bound. A counterexample with irreducible 3-torsion would still require a separate contradiction. [Modular degree theorem and its hypothesis for an even cube](Results.md#the-even-exponent-in-the-classical-modular-degree)
 
-The preceding checkpoint proved finiteness for each fixed pair of distinct prime exponents $d,e\ge7$ on the odd terms when the cube-free part of one term and the squarefree part of the other have their primes in a fixed finite set. All bases and their other prime divisors can vary. If the even term is $B^p$ for an odd prime $p$, an exact cube and square with $10\mid B$ force $p\le5$. For full Beal, the primes left in both orderings can grow. [Theorem, sharp example and remaining cases](Results.md#finiteness-with-fixed-primes-in-the-cube-free-and-squarefree-parts)
+The preceding checkpoint applies to every reduced exponent triple. In the same three square classes, a positive primitive sum exists below $H^{71/105}$. In every sum of minimum height in those classes, some prime occurs exactly once or twice. Minimizing the height therefore loses at least one required power. [Small-solution theorem, obstruction and remaining interval](Results.md#the-smallest-sum-in-the-three-square-classes)
 
 ## Pathways to resolving the conjecture
 
@@ -29,15 +29,17 @@ config:
 ---
 flowchart TD
     accTitle: Which arguments reach a primitive Beal equality
-    accDescr: Every least-height counterexample gives a point on the conic determined by its three squarefree parts. The active question asks whether a smaller positive primitive point can retain all three powers. The modular argument gives finiteness for fixed outside exponent pairs and fixed prime support in the cube-free and squarefree parts. The height fallback covers all reduced signatures.
+    accDescr: A smaller primitive sum exists in the same square classes for every counterexample, but minimizing its height loses a required power. The active test uses the classical Frey curve and asks whether a rational isogeny of degree three, when present, yields a smaller three-power equality. The height fallback covers all reduced signatures.
     B["A hypothetical primitive equality"]
-    B -.->|Squarefree parts of all three terms| A["Active · Can a smaller positive conic point<br/>preserve all three integer powers?"]
+    B -->|Squarefree parts of all three terms| SC["A smaller positive primitive sum exists<br/>in the same three square classes"]
+    SC --> SM["Retired · Use a minimum-height conic point<br/>to descend with all three powers"]
     B -->|All reduced signatures| BM["Retired · Exclude locally primitive solutions<br/>with finitely many Brauer–Manin conditions"]
     B -->|All reduced signatures| U["The three terms give a rational<br/>point on a cubic curve"]
     U -->|Inverse doubling formula| D["Any rational half preserves both odd powers<br/>and forces 480 to divide XYH"]
     D -->|Fixed outside exponents prime to three| L["For sufficiently large p the cubic point<br/>gives a nontrivial quadratic extension"]
     D -->|Shared gap and Ribet's theorem| Q["No half for any fourth power at least height<br/>or a repeated prime exponent ≥ 5"]
     B -->|All reduced signatures| M["The Frey discriminant records every<br/>odd prime's multiplicity in the even term"]
+    M -.->|If a rational 3-isogeny exists| A["Active · Do the three linear factors give<br/>a smaller primitive three-power equality?"]
     M -->|Compare parametrization degrees| K["Each odd divisor of the even base forces<br/>a factor p in the modular degree for p ≥ 5"]
     K --> W["For fixed outside primes d,e ≥ 7 every fixed<br/>power p^m divides the degree at sufficiently large p"]
     M -->|Level lowering and the trace at 3| I["For fixed d,e ≥ 7 and any fixed trace-degree cap<br/>only finitely many equalities admit such a target"]
@@ -63,6 +65,8 @@ flowchart TD
     classDef active fill:#d9f4e9,stroke:#24624c,color:#123c2f,stroke-width:3px
     class A active
     click B href "Beal.lean"
+    click SC href "#a-smaller-sum-in-the-same-square-classes"
+    click SM href "#minimum-height-conic-descent"
     click CS href "#fixed-primes-in-the-cube-free-and-squarefree-parts"
     click BM href "#finite-brauer-conditions"
     click U href "#the-cubic-point-from-the-three-terms"
@@ -102,6 +106,7 @@ Each route links to its hypotheses and evidence. The [full results catalogue](Re
 
 | Route | Result and evidence |
 | --- | --- |
+| <a name="a-smaller-sum-in-the-same-square-classes"></a>A smaller sum in the same square classes | Every primitive counterexample of height $H$ gives a positive primitive sum of height below $H^{71/105}$ with the same three squarefree parts. All reduced signatures and all prime supports are covered. [Proof, including zero-coordinate exceptions](Results.md#the-smallest-sum-in-the-three-square-classes) |
 | <a name="fixed-primes-in-the-cube-free-and-squarefree-parts"></a>Fixed primes in the cube-free and squarefree parts | For each fixed pair of distinct odd-term prime exponents $d,e\ge7$ and finite prime set $S$, only finitely many primitive equalities with even base $B$ and odd prime exponent $p$ have both parts supported on $S$ in at least one ordering. Independently of $d,e$, specifying a prime $q\ge5$ dividing $B$ gives a computable bound on $p$ in terms of $S,q$. [Finiteness theorem, sharp bound at 5 and verification](Results.md#finiteness-with-fixed-primes-in-the-cube-free-and-squarefree-parts) |
 | <a name="bounded-trace-degree"></a>Finiteness at bounded trace degree | When $3\mid B$ and the even term is $B^p$ with prime $p\ge5$, every minimal-level form has $[\mathbb Q(a_3):\mathbb Q]\ge\log p/\log(4+2\sqrt3)$. For each fixed pair of distinct odd-term primes $d,e\ge7$, only finitely many equalities admit even one target of any prescribed bounded trace degree. [Theorem, hypotheses and verification](Results.md#finiteness-when-one-lowered-form-has-bounded-trace-degree) |
 | <a name="the-even-exponent-in-the-modular-degree"></a>The even exponent in the modular degree | For every primitive equality with even term $B^p$ and prime $p\ge5$, each odd divisor $q$ of $B$ contributes $1+v_p(v_q(B))$ to a lower bound for the valuation of the classical optimal modular degree. This includes $q=p$ and either placement of the even term. [Theorem and verification](Results.md#the-even-exponent-in-the-classical-modular-degree) |
@@ -177,6 +182,7 @@ Each route links to its hypotheses and evidence. The [full results catalogue](Re
 
 | Route | Demonstrated obstacle and evidence |
 | --- | --- |
+| <a name="minimum-height-conic-descent"></a>Descent through a minimum-height conic point | In every sum of least height in the three square classes, a prime occurs exactly once or twice. If the original right side is the cube of a squarefree base, even changing exponents and permuting classes cannot give a smaller three-power sum in those classes. In general a point at an intermediate height remains possible. [Size obstruction and finite-congruence examples](Results.md#the-smallest-sum-in-the-three-square-classes) |
 | <a name="finite-brauer-conditions"></a>Exclusion by finitely many Brauer–Manin conditions | For every reduced exponent triple and every finite list of Brauer classes, there are locally primitive solutions at all primes passing the whole list, with any positive real solution. One can give each base a prime divisor of its own. Imposing the full group recovers exactly the finite coordinates of positive primitive integer solutions. [Theorem and the case with first base 1](Results.md#what-a-finite-list-of-brauer-conditions-can-detect) |
 | <a name="one-deep-congruence-from-the-modular-degree"></a>One deep congruence from the modular degree | Balanced primitive sums with both odd powers exact give arbitrarily deep congruences with the integral orthogonal complement. Every individual eigenform omitting even one of the chosen primes has normalized precision at most one on these examples. For a genuine equality the smallest local bound among omitted primes controls the precision, including when the omitted prime equals the exponent. [Proof and control family](ModularDegree.md#what-one-lowered-eigenform-detects) |
 | <a name="a-degree-bound-from-a-fixed-set-of-primes"></a>A degree bound from a fixed set of primes | Fix the outside exponents, the prime $p\ge5$ and a nonempty even set of odd primes for the Shimura comparison. Balanced primitive sums with both odd powers exact have arbitrarily large degree ratios under the prescribed local power conditions. A further prime occurs once in their even term. [Construction and range of the result](ModularDegree.md) |
@@ -202,7 +208,7 @@ Each route links to its hypotheses and evidence. The [full results catalogue](Re
 
 ## Reproduce
 
-Run the commands from the repository root. Lean checks the point count on the elliptic curve at 5 and the primitive identity $411^2-41^3=10^5$ attaining the square-and-cube bound. The modular comparison and the finiteness theorem have written proofs. The Python command checks the earlier rational-halving calculation on all 8,771 unordered primitive inputs of heights 3 through 240. [Square-and-cube verification](Results.md#finiteness-with-fixed-primes-in-the-cube-free-and-squarefree-parts) · [Halving verification](Results.md#what-rational-halving-forces-at-least-height)
+Run the commands from the repository root. Lean checks divisibility by the squarefree coefficient, its cube as a lower bound on a power in that class, and the conic parametrization and determinant. The small-solution theorem and the construction at new primes have written proofs. The Python command checks the earlier rational-halving calculation on all 8,771 unordered primitive inputs of heights 3 through 240. [Conic verification](Results.md#the-smallest-sum-in-the-three-square-classes) · [Halving verification](Results.md#what-rational-halving-forces-at-least-height)
 
 ```sh
 python3 -B verify_cubic_halving.py
