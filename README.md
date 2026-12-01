@@ -6,13 +6,13 @@
 
 ## Current direction
 
-### Can the modular degree bound the even-term exponent?
+### What can one lower-level modular form tell us about the even exponent?
 
-Every primitive equality $X+Y=H$ supplies a Frey elliptic curve with equation $y^2=x(x-X)(x+Y)$. If its even term is $W=B^p$, each odd prime $q\mid B$ occurs in the curve's minimal discriminant with multiplicity $2p\,v_q(B)$. This records the global power at every odd divisor of $B$ and also applies when the marked point on the earlier cubic has no rational half. [Frey curve and minimal discriminant](JointFreyComparisons.md#the-two-lowered-levels)
+Every primitive equality $X+Y=H$ gives a Frey elliptic curve. If its even term is $B^p$ for a prime $p\ge5$, each distinct odd prime dividing $B$ contributes a factor of $p$ to the degree of the optimal modular parametrization. Thus three such primes already force $p^3$ into the same integer. For each fixed pair of distinct prime exponents $d,e\ge7$ on the odd terms, every prescribed power $p^m$ must divide the degree once $p$ is sufficiently large for $d,e,m$. [Precise bound and proof](Results.md#the-even-exponent-in-the-classical-modular-degree)
 
-The modular degree is the degree of the optimal parametrization from the classical modular curve in this isogeny class. Pasten's comparison with a Shimura curve relates a ratio of parametrization degrees to a product of discriminant multiplicities, with a correction factor. Does the power of $p$ dividing the classical degree grow with the number of odd primes in $B$? Can an independent upper bound constrain $p$ when the other base primes vary? For each fixed pair of distinct outside primes at least seven, sufficiently large $p$ already forces every prescribed finite list of primes into $B$. [Pasten, equation (9) and Theorem 6.1](https://arxiv.org/pdf/1705.09251#page=25) · [Forced divisors](OutsidePowerPrimes.md#arbitrary-multiplicities-in-the-even-base)
+The degree varies with the curve. Balanced sums with only the two odd terms exact powers already give arbitrarily large degree ratios at a fixed set of primes. At the present conductor bounds there is room for those factors of $p$ to accumulate. [Construction and comparison](ModularDegree.md) · [Pasten, Theorem 7.2](https://arxiv.org/pdf/1705.09251#page=34)
 
-The halving argument ruled out a rational half for a least-height counterexample containing a fourth power in any position, and at any height for a repeated prime exponent at least five. Distinct odd exponents give necessary congruences on the even base. All of these statements leave the original equality possible when the point has no half. [Shared-gap proof and exact scope](Results.md#fourth-powers-and-repeated-exponents-rule-out-rational-halves)
+The modular degree also measures congruences between modular forms. How closely can **one** form of lower level agree with the Frey curve's modular form? Removing a prime $q\ne p$ requires its Galois representation to be unramified there to the same precision. Even agreement modulo $p$ prescribes the lower-level form's trace at each removed prime. Can those traces exclude forms whose coefficients lie in a field of bounded degree as $p$ grows? [Degree and congruences](https://www.wstein.org/papers/ars-congruence/) · [Congruences with individual eigenforms](https://arxiv.org/abs/1302.2381) · [Trace at a removed prime](JointFreyComparisons.md#signs-and-traces-supplied-by-the-equality)
 
 ## Pathways to resolving the conjecture
 
@@ -29,20 +29,23 @@ config:
 ---
 flowchart TD
     accTitle: Which arguments reach a primitive Beal equality
-    accDescr: Every primitive equality gives a Frey curve. The active test asks whether its modular degree bounds an exponent through the discriminant multiplicities at primes of the even base. The completed halving test excludes rational halves for a fourth power at least height and for a repeated prime exponent at least five. The height fallback covers all reduced signatures.
+    accDescr: For a prime exponent p at least five on the even term, every odd divisor of its base contributes a factor of p to the Frey modular degree. The active test asks how closely one lower-level modular form can agree and how large its coefficient field must be. The height fallback covers all reduced signatures.
     B["A hypothetical primitive equality"]
     B -->|All reduced signatures| U["The three terms give a rational<br/>point on a cubic curve"]
     U -->|Inverse doubling formula| D["Any rational half preserves both odd powers<br/>and forces 480 to divide XYH"]
     D -->|Fixed outside exponents prime to three| L["For sufficiently large p the cubic point<br/>gives a nontrivial quadratic extension"]
     D -->|Shared gap and Ribet's theorem| Q["No half for any fourth power at least height<br/>or a repeated prime exponent ≥ 5"]
     B -->|All reduced signatures| M["The Frey discriminant records every<br/>odd prime's multiplicity in the even term"]
-    M -.->|Compare parametrization degrees| A["Active · Can the modular degree<br/>bound the even-term exponent?"]
+    M -->|Compare parametrization degrees| K["Each odd divisor of the even base forces<br/>a factor p in the modular degree for p ≥ 5"]
+    K --> W["For fixed outside primes d,e ≥ 7 every fixed<br/>power p^m divides the degree at sufficiently large p"]
+    W -.-> A["Active · What must one lower-level<br/>modular form look like?"]
+    K -->|Two exact powers already suffice| O["Retired · Bound the degree ratio<br/>from a fixed set of base primes"]
     B -->|Three distinct odd primes| T["At the even base, each boundary match<br/>requires p to divide an explicit integer"]
     B -->|Even middle base and an outside cube| C["For prime q ≥ 11, p above P(q)<br/>forces 3q to divide the even base"]
     B -->|Crossed divisibilities and prime criterion| X["Two varying outside primes<br/>imply a pair-dependent bound for p"]
     B -->|Distinct outside primes at least 7| R["For sufficiently large p, every even base<br/>gives a modular reference in one ordering"]
     R -->|Fixed line cover and modular comparison| G["For large p the full system is residually<br/>reducible and both outside primes divide B"]
-    G -.->|Large p forces many base primes| A
+    G -->|Large p forces many base primes| W
     L -->|Fixed outside primes at least 7| V["At large p the cubic field has even class number<br/>and every prescribed prime eventually splits in the extension"]
     G -->|Every fixed prime eventually divides B| V
     V -->|Controls with two global powers| N["Retired · Detect the cubic class<br/>by a fixed list of local power tests"]
@@ -58,6 +61,9 @@ flowchart TD
     click D href "#rational-halving-at-least-height"
     click Q href "#fourth-powers-and-repeated-exponents"
     click M href "#the-frey-discriminant-at-odd-base-primes"
+    click K href "#the-even-exponent-in-the-modular-degree"
+    click W href "#modular-degree-for-fixed-outside-exponents"
+    click O href "#a-degree-bound-from-a-fixed-set-of-primes"
     click L href "#finiteness-for-rational-halves"
     click V href "#even-class-number-at-large-exponents"
     click N href "#finite-prime-detection"
@@ -85,6 +91,8 @@ Each route links to its hypotheses and evidence. The [full results catalogue](Re
 
 | Route | Result and evidence |
 | --- | --- |
+| <a name="the-even-exponent-in-the-modular-degree"></a>The even exponent in the modular degree | For every primitive equality with even term $B^p$ and prime $p\ge5$, each odd divisor $q$ of $B$ contributes $1+v_p(v_q(B))$ to a lower bound for the valuation of the classical optimal modular degree. This includes $q=p$ and either placement of the even term. [Theorem and verification](Results.md#the-even-exponent-in-the-classical-modular-degree) |
+| <a name="modular-degree-for-fixed-outside-exponents"></a>Modular degree for fixed outside exponents | Fix distinct prime exponents $d,e\ge7$ on the odd terms and an integer $m\ge1$. Only finitely many primitive equalities with even term $B^p$ for prime $p\ge5$ can have a modular degree whose $p$-adic valuation is below $m$. The cutoff depends on $d,e,m$. [Proof and quantifiers](Results.md#the-even-exponent-in-the-classical-modular-degree) |
 | <a name="fourth-powers-and-repeated-exponents"></a>Fourth powers and repeated exponents | A rational half is impossible for a least-height counterexample containing a fourth power. A repeated prime exponent at least five excludes a half at every height. With even $B^p$, $p\ge5$ prime, one odd fourth power or one odd $p$-th power suffices regardless of the other term. [Theorem and verification](Results.md#fourth-powers-and-repeated-exponents-rule-out-rational-halves) |
 | <a name="the-frey-discriminant-at-odd-base-primes"></a>The Frey discriminant at odd base primes | Every odd divisor $q$ of $XYH$ is multiplicative for the classical Frey curve and has minimal discriminant valuation $2v_q(XYH)$. If $q$ divides a base of exponent $p$, this is a multiple of $2p$. [Local proof and conductor](JointFreyComparisons.md#the-two-lowered-levels) |
 | <a name="even-class-number-at-large-exponents"></a>Even class number at large exponents | For fixed distinct outside primes $d,e\ge7$ and all sufficiently large even-term exponents $p$, the cubic point gives a nontrivial everywhere-unramified quadratic extension. The ordinary class number of the cubic field is even. Above any prescribed finite list of primes, all places split once $p$ exceeds that list's cutoff. [Proof](Results.md#a-nonzero-cubic-two-descent-class-at-large-exponents) |
@@ -155,6 +163,7 @@ Each route links to its hypotheses and evidence. The [full results catalogue](Re
 
 | Route | Demonstrated obstacle and evidence |
 | --- | --- |
+| <a name="a-degree-bound-from-a-fixed-set-of-primes"></a>A degree bound from a fixed set of primes | Fix the outside exponents, the prime $p\ge5$ and a nonempty even set of odd primes for the Shimura comparison. Balanced primitive sums with both odd powers exact have arbitrarily large degree ratios under the prescribed local power conditions. A further prime occurs once in their even term. [Construction and range of the result](ModularDegree.md) |
 | <a name="finite-prime-detection"></a>Detecting the cubic class from a fixed list of local power tests | For fixed distinct outside primes $d,e\ge7$, every odd prime $p$ and any finite list of primes, infinitely many balanced primitive sums have both odd powers exact and their even term a $p$-th power locally throughout the list. Their nonzero quadratic characters split above the whole list. A prime outside the list occurs exactly once in the even term. A fixed detecting list for genuine equalities would already imply finiteness across $p$ for that pair. [Construction and equivalence](Results.md#what-a-finite-list-of-splitting-primes-can-detect) |
 | Excluding a descended full-image field by adding large good primes | Beyond a computable threshold, every good prime admits compatible local data for an already descended full-image field. [Threshold and construction](ConjugateFrobenius.md#which-candidate-fields-large-primes-distinguish) |
 | A smaller solution by a universal rational change of parameter | The three marked multiplicities alone give only six rational permutations for a mixed reduced signature, all preserving the primitive height. [Proof and scope](LeastHeightDescent.md#rational-changes-of-parameter) |
@@ -177,7 +186,7 @@ Each route links to its hypotheses and evidence. The [full results catalogue](Re
 
 ## Reproduce
 
-The latest four Lean lemmas verify the common-gap coefficient, quartic factorization, extraction of the three powers and an odd cofactor congruence modulo eight. The application of Ribet's theorem has a written proof. The exact rational checker recovers 1,101 doubles and compares all 8,771 unordered primitive inputs of heights 3 through 240 with the forward list. Run these commands from the repository root. [Common-gap verification](Results.md#fourth-powers-and-repeated-exponents-rule-out-rational-halves) · [Halving verification](Results.md#what-rational-halving-forces-at-least-height) · [Verification guide](Results.md#lean-and-parigp)
+Three Lean lemmas check the modular-degree arithmetic for interchanging primes, summing the comparisons and valuing the component product. The modular-curve arguments have written proofs. The Python command below checks the earlier rational-halving calculation against all 8,771 unordered primitive inputs of heights 3 through 240. Run the commands from the repository root. [Modular-degree verification](Results.md#the-even-exponent-in-the-classical-modular-degree) · [Halving verification](Results.md#what-rational-halving-forces-at-least-height) · [Verification guide](Results.md#lean-and-parigp)
 
 ```sh
 python3 -B verify_cubic_halving.py
