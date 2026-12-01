@@ -3287,6 +3287,24 @@ theorem plus_euler_toric_chart {k : Type*} [Field k] {h s : k}
   have hden : 1-(1+s) ≠ 0 := by simpa using hs
   apply Prod.ext <;> dsimp [plusEulerFactors] <;> field_simp [ht, hs, hx, hden] <;> ring
 
+/-- A unit whose n-th power is an s-th power modulo s² has trivial
+Fermat quotient when n is prime to s. -/
+theorem unit_power_mod_prime_square {s n : ℕ} (hs : s.Prime) (hc : s.Coprime n)
+    (x y : (ZMod (s^2))ˣ) (he : y^n = x^s) : y^(s-1) = 1 := by
+  let : NeZero s := ⟨hs.ne_zero⟩
+  have hcard : Nat.card (ZMod (s^2))ˣ = s * (s-1) := by
+    rw [Nat.card_eq_fintype_card, ZMod.card_units_eq_totient,
+      Nat.totient_prime_pow_succ hs 1, pow_one]
+  have hpow (z : (ZMod (s^2))ˣ) : z ^ (s * (s-1)) = 1 := by
+    rw [← hcard]
+    exact pow_card_eq_one'
+  have hs' : (y^(s-1))^s = 1 := by rw [← pow_mul, Nat.mul_comm, hpow]
+  have hn' : (y^(s-1))^n = 1 := by
+    rw [← pow_mul, Nat.mul_comm (s-1) n, pow_mul, he, ← pow_mul, hpow]
+  have h := Nat.dvd_gcd (orderOf_dvd_of_pow_eq_one hs') (orderOf_dvd_of_pow_eq_one hn')
+  rw [hc.gcd_eq_one] at h
+  exact orderOf_eq_one_iff.mp (Nat.dvd_one.mp h)
+
 /-- Each pair-sum angle used in the four-point cover lies in [1/4,1/2). -/
 theorem cyclic_cover_numerator {m : ℕ} (hm : 3 ≤ m) :
     m ≤ 4 * ((m - 1) / 2) ∧ 2 * ((m - 1) / 2) < m := by omega
@@ -3352,6 +3370,7 @@ theorem cyclic_cover_two_lifts {R : Type*} [CommRing R]
 #print axioms plus_euler_scaled_chart
 #print axioms plus_euler_infinity_chart
 #print axioms plus_euler_toric_chart
+#print axioms unit_power_mod_prime_square
 #print axioms cyclic_cover_numerator
 #print axioms cyclic_cover_weights
 #print axioms cyclic_cover_reciprocal
