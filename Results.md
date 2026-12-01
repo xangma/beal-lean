@@ -2,6 +2,14 @@
 
 The proof notes below give the hypotheses, deductions and certificates for each route. The README records which question is being pursued. [Current direction](README.md#current-direction) · [Proof pathway](README.md#pathways-to-resolving-the-conjecture)
 
+## What a finite list of Brauer conditions can detect
+
+Take any reduced exponent triple $r,s,u$, allowing repetitions and fourth powers in any position. For **every finite list** of Brauer classes on $x^r+y^s=z^u$ with $xyz\ne0$, there is one collection of local solutions that passes the whole list. At every finite prime the three coordinates are nonzero and integral, with at least two units. Almost everywhere all three are units. The real solution can be any prescribed positive point. One may demand $x_\ell=1$ at every finite prime or, in a separate construction, give each of the three coordinates a prime divisor of its own. The primes dividing the bases may vary. [Theorem and constructions](FiniteBrauerTests.md)
+
+The case $x_\ell=1$ shows why the order of the quantifiers matters. A positive integer solution with $x=1$ would give $z^u-y^s=1$, which Catalan’s theorem rules out for these exponents. Every finite list still passes, and changing the list can change the local solutions. On the full equation, Liu–Xu’s theorem for subvarieties of a split torus shows that passing **every** Brauer class at once forces the finite coordinates to come from one rational triple. Integrality, primitivity and the real signs make that triple a positive primitive integer solution. Deciding whether any such triple exists remains precisely the Beal question. [Full pairing and unit-base case](FiniteBrauerTests.md#what-the-full-pairing-recovers) · [Liu–Xu, Corollary 3.6](https://arxiv.org/pdf/1405.1988#page=12) · [Mihăilescu’s proof of Catalan’s conjecture](https://doi.org/10.1515/crll.2004.048)
+
+On the slice $x=1$, the change $y=t^n$ kills the residues of a given finite list at the boundary $(y,z)=(0,1)$ when $n$ is divisible by their orders. The resulting evaluations near the boundary agree with rational constants, whose local invariants sum to zero. At every sufficiently large prime an all-unit point has the required evaluations. Run `lake env lean ThreePowers.lean` to check `Beal.brauer_boundary_contact`, the local lifting step to arbitrary depth. The purity, approximation and reciprocity arguments are proved in the note. [Proof](FiniteBrauerTests.md#passing-a-finite-list) · [Lean lemma](ThreePowers.lean)
+
 ## Finiteness when one lowered form has bounded trace degree
 
 Suppose a primitive equality has even term $B^p$, where $p\ge5$ is prime and $3\mid B$. Let $g$ be **any** characteristic-zero weight-two newform at the minimal level whose residual representation matches the Frey curve. Such a form exists for the normalized curve. The single Hecke eigenvalue $a_3(g)$ satisfies

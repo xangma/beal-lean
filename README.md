@@ -6,13 +6,13 @@
 
 ## Current direction
 
-### Can finitely many reciprocity conditions rule out a primitive equality?
+### Can the odd terms bound the exponent on the even base?
 
-Every primitive equality gives positive real coordinates and solutions of $x^r+y^s=z^u$ over every field of $\ell$-adic numbers. The coordinates are nonzero and integral at every prime, with at least one unit there, and all three are units away from the base primes. A Brauer–Manin reciprocity condition assigns local invariants to these solutions whose sum must vanish for a single rational triple. This setup uses the actual three bases for every reduced signature. [Exponent reduction](Beal.lean) · [Liu–Xu, Theorem 1.2](https://arxiv.org/pdf/1405.1988#page=2)
+Write the unique even term as $B^p$ and fix distinct prime exponents $d,e\ge7$ on the two odd terms. Remove the largest cube dividing one odd term and the largest square dividing the other. Suppose all primes in the two remainders belong to a given finite set $S$. The question is whether only finitely many primitive equalities meet this condition as the prime $p$ and all three bases vary. Either odd term can supply the cube. [Conductor of the adapted elliptic curve](AdaptedFrey.md#all-rational-twists-of-the-adapted-elliptic-curve)
 
-For a closed subvariety of a split torus over $\mathbb Q$, imposing the full Brauer group recovers rational points in the finite adelic coordinates. The open power equation, where $xyz\ne0$, is such a subvariety. Can a **finite** collection already exclude every choice of positive, locally primitive solutions? One test is to approach the boundary point $(1,0,1)$ by nonzero local solutions and check which reciprocity conditions persist. Integral points may have prime divisors outside any prescribed list. [Very strong approximation for subvarieties of tori](https://arxiv.org/abs/1405.1988)
+For this outside pair and sufficiently large $p$, every prime in $S$ and the prime 5 must divide $B$. Primitivity then forces both remainders to be 1. The checkpoint is to test whether the modular data for a square and a cube are compatible with $5\mid B$, and whether a specified prime $q\ge5$ dividing $B$ gives an explicit exponent bound when the remainders still contain primes of $S$. A proof of full Beal would also have to handle arbitrarily large primes in the remainders. [Forced divisors of the even base](Results.md#both-outside-primes-divide-the-even-base-at-large-exponents) · [Freitas–Naskręcki–Stoll on a square plus a cube](https://arxiv.org/abs/1703.05058)
 
-Fix distinct prime exponents $d,e\ge7$ on the odd terms and write the even term as $B^p$ for a prime $p\ge5$. For each degree bound $D$, only finitely many primitive equalities admit even one minimal-level form whose trace at 3 has algebraic degree at most $D$. Every equality in this family supplies a form, but the known upper bound for its coefficient degree grows with the level. [Trace-degree theorem and its limits](Results.md#finiteness-when-one-lowered-form-has-bounded-trace-degree)
+The previous checkpoint settled the finite Brauer–Manin test for every reduced exponent triple. Any finite list of these reciprocity conditions admits locally primitive solutions, even with the first base fixed to 1 at every finite prime. In that case Catalan’s theorem rules out a positive integer solution. [Finite reciprocity theorem and proof](Results.md#what-a-finite-list-of-brauer-conditions-can-detect)
 
 ## Pathways to resolving the conjecture
 
@@ -29,9 +29,9 @@ config:
 ---
 flowchart TD
     accTitle: Which arguments reach a primitive Beal equality
-    accDescr: Every primitive equality supplies a real point and integral points at every prime. The active test asks whether finitely many global reciprocity conditions can exclude those local points. The Frey curve results give a fixed-pair finiteness theorem for any prescribed trace degree and a limit on the precision of one lowered form. The height fallback covers all reduced signatures.
+    accDescr: For each fixed pair of distinct odd-term prime exponents at least seven, sufficiently large even-term prime exponents force every prescribed prime into the even base. The active question combines those divisors with the elliptic curve attached to a square and a cube. Every finite list of Brauer–Manin conditions admits locally primitive solutions across all reduced signatures. The height fallback covers all reduced signatures.
     B["A hypothetical primitive equality"]
-    B -.->|Original equation in every completion| A["Active · Can finitely many reciprocity laws<br/>exclude positive locally primitive solutions?"]
+    B -->|All reduced signatures| BM["Retired · Exclude locally primitive solutions<br/>with finitely many Brauer–Manin conditions"]
     B -->|All reduced signatures| U["The three terms give a rational<br/>point on a cubic curve"]
     U -->|Inverse doubling formula| D["Any rational half preserves both odd powers<br/>and forces 480 to divide XYH"]
     D -->|Fixed outside exponents prime to three| L["For sufficiently large p the cubic point<br/>gives a nontrivial quadratic extension"]
@@ -48,6 +48,7 @@ flowchart TD
     B -->|Crossed divisibilities and prime criterion| X["Two varying outside primes<br/>imply a pair-dependent bound for p"]
     B -->|Distinct outside primes at least 7| R["For sufficiently large p, every even base<br/>gives a modular reference in one ordering"]
     R -->|Fixed line cover and modular comparison| G["For large p the full system is residually<br/>reducible and both outside primes divide B"]
+    G -.->|Every prescribed prime eventually divides B| A["Active · Can the cube-free and squarefree parts<br/>bound the exponent on the even base?"]
     G -->|Large p forces many base primes| W
     G -->|Large p forces 3 into the even base| I
     L -->|Fixed outside primes at least 7| V["At large p the cubic field has even class number<br/>and every prescribed prime eventually splits in the extension"]
@@ -61,6 +62,7 @@ flowchart TD
     classDef active fill:#d9f4e9,stroke:#24624c,color:#123c2f,stroke-width:3px
     class A active
     click B href "Beal.lean"
+    click BM href "#finite-brauer-conditions"
     click U href "#the-cubic-point-from-the-three-terms"
     click D href "#rational-halving-at-least-height"
     click Q href "#fourth-powers-and-repeated-exponents"
@@ -172,6 +174,7 @@ Each route links to its hypotheses and evidence. The [full results catalogue](Re
 
 | Route | Demonstrated obstacle and evidence |
 | --- | --- |
+| <a name="finite-brauer-conditions"></a>Exclusion by finitely many Brauer–Manin conditions | For every reduced exponent triple and every finite list of Brauer classes, there are locally primitive solutions at all primes passing the whole list, with any positive real solution. One can give each base a prime divisor of its own. Imposing the full group recovers exactly the finite coordinates of positive primitive integer solutions. [Theorem and the case with first base 1](Results.md#what-a-finite-list-of-brauer-conditions-can-detect) |
 | <a name="one-deep-congruence-from-the-modular-degree"></a>One deep congruence from the modular degree | Balanced primitive sums with both odd powers exact give arbitrarily deep congruences with the integral orthogonal complement. Every individual eigenform omitting even one of the chosen primes has normalized precision at most one on these examples. For a genuine equality the smallest local bound among omitted primes controls the precision, including when the omitted prime equals the exponent. [Proof and control family](ModularDegree.md#what-one-lowered-eigenform-detects) |
 | <a name="a-degree-bound-from-a-fixed-set-of-primes"></a>A degree bound from a fixed set of primes | Fix the outside exponents, the prime $p\ge5$ and a nonempty even set of odd primes for the Shimura comparison. Balanced primitive sums with both odd powers exact have arbitrarily large degree ratios under the prescribed local power conditions. A further prime occurs once in their even term. [Construction and range of the result](ModularDegree.md) |
 | <a name="finite-prime-detection"></a>Detecting the cubic class from a fixed list of local power tests | For fixed distinct outside primes $d,e\ge7$, every odd prime $p$ and any finite list of primes, infinitely many balanced primitive sums have both odd powers exact and their even term a $p$-th power locally throughout the list. Their nonzero quadratic characters split above the whole list. A prime outside the list occurs exactly once in the even term. A fixed detecting list for genuine equalities would already imply finiteness across $p$ for that pair. [Construction and equivalence](Results.md#what-a-finite-list-of-splitting-primes-can-detect) |
@@ -196,7 +199,7 @@ Each route links to its hypotheses and evidence. The [full results catalogue](Re
 
 ## Reproduce
 
-Two Lean lemmas check the inertia trace identity and the degree inequality from norm divisibility. The level lowering and finite flat arguments have written proofs. The Python command below checks the earlier rational-halving calculation against all 8,771 unordered primitive inputs of heights 3 through 240. Run the commands from the repository root. [Trace-degree verification](Results.md#finiteness-when-one-lowered-form-has-bounded-trace-degree) · [Halving verification](Results.md#what-rational-halving-forces-at-least-height) · [Verification guide](Results.md#lean-and-parigp)
+Run the commands from the repository root. The Lean lemma `Beal.brauer_boundary_contact` checks that nonzero local points can approach the boundary to any prescribed depth, including at primes dividing the exponent. The extension of the Brauer classes and the reciprocity argument have written proofs. The Python command checks the earlier rational-halving calculation on all 8,771 unordered primitive inputs of heights 3 through 240. [Brauer–Manin proof and verification](Results.md#what-a-finite-list-of-brauer-conditions-can-detect) · [Halving verification](Results.md#what-rational-halving-forces-at-least-height)
 
 ```sh
 python3 -B verify_cubic_halving.py

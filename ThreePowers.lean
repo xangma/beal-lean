@@ -4055,4 +4055,39 @@ theorem removed_three_trace_degree {ι : Type*} [Fintype ι] (a : ι → ℝ)
 #print axioms single_form_inertia_trace
 #print axioms removed_three_trace_degree
 
+open Polynomial in
+/-- On the ramified boundary curve, both coordinates can approach (0,1)
+with the first nonzero, including at primes dividing the exponent. -/
+theorem brauer_boundary_contact {q : ℕ} [Fact q.Prime] {u m : ℕ}
+    (hu : 0 < u) (hm : 0 < m) (h : ℕ) :
+    ∃ t z : ℤ_[q], t ≠ 0 ∧ (q : ℤ_[q]) ^ h ∣ t ∧ (q : ℤ_[q]) ^ h ∣ z - 1 ∧
+      z ^ u = 1 + t ^ m := by
+  let d := (q : ℤ_[q]) ^ h
+  let a := (u : ℤ_[q]) * d
+  let t := d * (q : ℤ_[q]) * a ^ 2
+  have hq : (q : ℤ_[q]) ≠ 0 := Nat.cast_ne_zero.mpr (Fact.out : q.Prime).ne_zero
+  have hd : d ≠ 0 := pow_ne_zero _ hq
+  have ha : a ≠ 0 := mul_ne_zero (Nat.cast_ne_zero.mpr hu.ne') hd
+  have hsmall : ‖d * (q : ℤ_[q])‖ < 1 := calc
+    _ = ‖d‖ * ‖(q : ℤ_[q])‖ := norm_mul _ _
+    _ ≤ 1 * ‖(q : ℤ_[q])‖ := mul_le_mul_of_nonneg_right (PadicInt.norm_le_one d) (norm_nonneg _)
+    _ < 1 := by simpa using (PadicInt.norm_natCast_lt_one_iff.mpr (dvd_refl q))
+  have ht : ‖t‖ < ‖a‖ ^ 2 := calc
+    _ = ‖d * (q : ℤ_[q])‖ * ‖a‖ ^ 2 := by simp [t, norm_mul, norm_pow]
+    _ < 1 * ‖a‖ ^ 2 := mul_lt_mul_of_pos_right hsmall (pow_pos (norm_pos_iff.mpr ha) _)
+    _ = _ := one_mul _
+  have htm : ‖t ^ m‖ ≤ ‖t‖ := by
+    obtain ⟨j, rfl⟩ := Nat.exists_eq_succ_of_ne_zero hm.ne'
+    rw [pow_succ, norm_mul]
+    exact mul_le_of_le_one_left (norm_nonneg _) (PadicInt.norm_le_one _)
+  let F : Polynomial ℤ_[q] := (1 + C d * X) ^ u - C (1 + t ^ m)
+  have hF : ‖F.aeval (0 : ℤ_[q])‖ < ‖F.derivative.aeval (0 : ℤ_[q])‖ ^ 2 := by
+    simpa [F, derivative_pow, derivative_mul, a] using htm.trans_lt ht
+  obtain ⟨w, hw, _⟩ := hensels_lemma hF
+  refine ⟨t, 1 + d * w, mul_ne_zero (mul_ne_zero hd hq) (pow_ne_zero _ ha),
+    ⟨(q : ℤ_[q]) * a ^ 2, mul_assoc _ _ _⟩, ⟨w, by simp [d]⟩, ?_⟩
+  exact sub_eq_zero.mp (by simpa [F] using hw)
+
+#print axioms brauer_boundary_contact
+
 end Beal
