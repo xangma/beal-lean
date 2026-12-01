@@ -35,7 +35,7 @@ Here $i$ is the order of the image on geometric components and $j$ the order of 
 
 Some odd prime $r_0$ of an odd term has $p\nmid c_{r_0}(E)$. Otherwise both odd terms would be $p$-th powers, and $W=B^p$ would make the equality contradict Fermat's Last Theorem. Whenever $r_0\mid F$, $j_{r_0}(F)\mid c_{r_0}(A_F)$, so every $j_q(F)$ is a $p$-unit. Order the primes of such an $F$ in pairs starting with $r_0$. Every successive product retains it. Summing the pair comparisons gives $v_p(\delta_1/\delta_F)=\sum_{q\mid F}v_p(c_q(E))$. For even $T\subseteq S$, choose another odd outside prime $t\ne r_0$ and apply this to $F=Dr_0t$. Subtract the last comparison from $D$ to $F$ to obtain (2). For odd $|S|$, take $F=r_0\prod_{q\in S}q$ directly. Its extra term has valuation zero. Positivity and integrality of $\delta_F$ give (1). This argument also works when only one odd prime remains in $N/F$. [Fermat’s Last Theorem](https://annals.math.princeton.edu/1995/141-3/p01) · [Pasten, Lemmas 6.12 and 6.15](https://arxiv.org/pdf/1705.09251#page=30)
 
-**Other reduced even-term exponents.** For $W=B^3$ the same proof gives (1)–(2) if $E[3]$ is irreducible. Unconditionally, for $W=B^h$, $h=3$ or $4$, and every even $T\subseteq S$, Theorem 6.1 gives
+**Other reduced even-term exponents.** For $W=B^3$ the same proof gives (1)–(2) if $E[3]$ is irreducible. A least-height primitive counterexample with an even cube satisfies this hypothesis by the [3-isogeny descent](#descent-from-a-rational-3-isogeny). At arbitrary height, for $W=B^h$, $h=3$ or $4$, and every even $T\subseteq S$, Theorem 6.1 gives
 
 $$
  v_\lambda(\delta_{1,N})\ \ge\
@@ -104,3 +104,38 @@ From the checkout root, the full certificate runs on Lean 4.36.0 with
 ```sh
 ssh len 'cd /opt/lean/mathlib && /opt/lean/bin/lake env /opt/lean/bin/lean -j1 --stdin' < ThreePowers.lean
 ```
+
+## Descent from a rational 3-isogeny
+
+**If the even term of a least-height primitive Beal counterexample is a cube or a power of two, its classical Frey curve has irreducible $E[3]$ over $\mathbb F_3$.** Either summand or the right side can be even. The two odd terms have independently chosen exponents, each 4 or an odd prime. An even cube may have arbitrary prime divisors and multiplicities. For other even terms the following criterion specifies exactly when the linear factors give a smaller three-power equality.
+
+**The rational parameter in both directions.** For $E:y^2=x(x-X)(x+Y)$, the change $T=(x+Y)/H$ gives a quadratic twist of the Legendre curve with $\lambda=Y/H$. A cyclic subgroup of order three is rational exactly when its two nonzero points have rational common $T$-coordinate. A quadratic twist acts by a scalar sign on $E[3]$, preserving its lines. The 3-division polynomial and its completed square at a root are
+\[
+ 3T^4-4(1+\lambda)T^3+6\lambda T^2-\lambda^2=0,\qquad
+ (\lambda+2T^3-3T^2)^2=4[T(T-1)]^3 .
+\]
+Here $T\ne0,1$ because $\lambda\ne0,1$. Set $w=(\lambda+2T^3-3T^2)/(2T(T-1))$, so $w^2=T(T-1)$. Then $s=w/T$ satisfies $T=1/(1-s^2)$ and $\lambda=(1+2s)/((1-s)(1+s)^3)$. Writing $(1+2s)/(1-s)=v/u$ in lowest terms gives
+\[
+ P=u(u+2v)^3,\quad Q=v(2u+v)^3,\quad R=(u+v)(u-v)^3,\qquad
+ \lambda=Q/P,\quad P-Q=R .
+\]
+Conversely $T=(2u+v)^2/(3u(u+2v))$ is a rational root for this $\lambda$. The excluded ratios $v/u=0,\infty,-2,-1/2,1,-1$ are exactly the cases $PQR=0$. For the signed triple $(u,v,-u-v)$ the cyclic products $a_i(a_j-a_k)^3$ are $(P,-Q,-R)$. Permuting the entries permutes these products up to a common sign, and simultaneous negation leaves the products unchanged. We may therefore use $u>v>0$ and permute the original exponents with their terms. The primitive positive differences have largest term corresponding to $P$ in this ordering. [Kohel, §2.2, division polynomials and their kernels](https://www.i2m.univ-amu.fr/perso/david.kohel/pub/thesis.pdf#page=17)
+
+**Content and height.** Set $g=\gcd(u-v,3)$ and
+\[
+ (a_1,a_2,a_3)=(u,v,u+v),\qquad
+ (b_1,b_2,b_3)=(u+2v,2u+v,u-v)/g .
+\]
+The gcd of the first two numerators of $b$ is $\gcd(u-v,3v)=g$, and their difference is the third numerator. Both triples are pairwise coprime within themselves. Also $\gcd(u,2u+v)=\gcd(v,u+2v)=1$. Thus the common content of $P,Q,R$ is exactly $g^3$, either 1 or 27, and the three original positive terms are precisely $a_i b_i^3$. Indeed the ratios determine a unique primitive triple. For each $i$, $\gcd(a_i,b_i)=\gcd(a_i,2)$. This follows by reducing the numerator of $b_i$ modulo $a_i$ and using $\gcd(u,v)=1$ and $g$ odd. In particular no exceptional factor at 3 remains. We have $b_1\ge2$, since $g=3$ implies $u-v\ge3$ and $b_1=v+(u-v)/3$. Hence $H=u b_1^3\ge8u>3(u+v)$. Both $a_1+a_2=a_3$ and $b_1+b_3=b_2$ are positive primitive sums of strictly smaller height.
+
+**Which powers descend.** Write $a_i b_i^3=B_i^{k_i}$ and let $j$ index the unique even $a_j$. Exactly $b_j$ is even as well. At each odd prime the factors of a given product are coprime. Consequently the two odd $a_i$ retain their assigned exponents, and each odd $b_i$ is a power of exponent $k_i/\gcd(k_i,3)$. If the even term $W=a_j b_j^3$ is a cube, $a_j$ is a cube too by taking valuations, including at 2. This gives a primitive three-power equality of height $u+v<2u\le H/4$. Unit entries cause no exception, since a three-power equality with a unit would require consecutive powers and the sole nontrivial pair is 8 and 9. This proves the even-cube assertion by minimality. For $W=B^3$ this gives $v_3(\delta_{1,N})\ge\sum_{\ell\mid B,\,\ell\ {\rm odd}}(1+v_3(v_\ell(B)))$ and the exact ratio (2) for every even-cardinality subset, including subsets containing 3. The comparison still requires a separate upper bound on the modular degree to exclude the irreducible branch. [Mihăilescu](https://doi.org/10.1515/crll.2004.048) · [Pasten, Proposition 6.13](https://arxiv.org/pdf/1705.09251#page=30)
+
+Put $t=v_2(a_j)$ and $h=v_2(b_j)$. Of $t,h$ one is 1 and the other at least 2. Indeed $u$ and $u+2v$ differ by 2 modulo 4 when $u$ is even, likewise for $v$ and $2u+v$ when $v$ is even, and for $u+v$ and $u-v$ when both $u,v$ are odd. The odd division by $g$ preserves these valuations. Thus $v_2(W)=t+3h\ge5$ on the isogeny branch at any height, excluding it in particular for a fourth power $W=B^4$ with $v_2(B)=1$. For $W=B^k$ with $k$ coprime to 3, $k\mid t+3h$ implies both $t$ and $h$ are coprime to $k$. The even linear factor always loses its assigned exponent. Write $a_j=2^t D^k$ with $D$ odd. For every prime of $D$ its valuation in $D$ equals its valuation in $B$. With $c(D)=\gcd_{\ell\mid D} v_\ell(D)$ and $c(1)=0$, the smaller sum $u+v$ is a three-power equality with freely chosen exponent on its even term **if and only if** $\gcd(t,c(D))\ge3$. This is the gcd of all prime multiplicities of $a_j$.
+
+There is a second test on the same factors. The sum and positive difference of the two odd $a_i$ are $a_j$ and $g b_j$ in some order. Thus at least height neither even integer can be a power of exponent at least three. Whenever both odd $b_i$ are such powers, in particular when both odd-term exponents are coprime to 3, the same argument with their sum and difference excludes $b_j$ and $3a_j/g$. All these sums are primitive and bounded by $3(u+v)<H$.
+
+For example, suppose $k$ is coprime to 3, $v_2(W)\ge5$ is different from 1 modulo 3, and some prime $\ell\ge5$ occurs exactly once in $B$. Then any isogeny parameter for that equality would make **all four even candidates fail**. Indeed $t=1$ is impossible, so $h=1$ and both $b_j,g b_j$ have valuation one at 2. Since $v_\ell(W)=k$ is indivisible by 3, all of it occurs in $a_j$. Both $a_j,3a_j/g$ have the coprime valuations $t,k$ at 2 and $\ell$. This is an obstruction to obtaining a three-power sum from either pair of odd factors. Existence of an equality with these data remains open.
+
+**Power-of-two even term.** Here $a_j=2^t$ and $b_j=2^h$. If $t\ge3$, the two odd $a_i$ already give descent. If $t=2$, then $h=1$ and their sum is $\max(4,2g)\le6$. Two distinct coprime positive odd powers of exponents at least three cannot have so small a sum. If $t=1$, the two distinct positive odd powers differ by 2 and sum to $g2^h$, so they are $g2^{h-1}\pm1$. An entry 1 would make the other 3. Two odd squares cannot differ by 2 modulo 8. Otherwise one entry is $x^m$ with $x\ge3$ odd and $m\ge3$ odd. In $x^m-1$ and $x^m+1$ division by $x-1$ and $x+1$, respectively, gives odd integers at least $x^2-x+1>3$. The appropriate quotient would divide $g2^{h-1}$, whose odd part is at most 3. This proves the assertion for powers of two without a height cutoff.
+
+These implications concern the rational 3-isogeny branch. An irreducible $E[3]$ supplies no such parameter. The isogeny correspondence, primitive normalization and valuation arguments above are written proofs. Lean verifies the completed square, the converse root, the signed difference identity, the gcd bound at 3, the extraction of the smaller powers and the strict height bound. [Lean certificates](ThreePowers.lean)

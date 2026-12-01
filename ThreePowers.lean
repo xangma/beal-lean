@@ -19,6 +19,7 @@ public import Mathlib.LinearAlgebra.Matrix.Trace
 public import Mathlib.NumberTheory.Padics.Hensel
 public import Mathlib.NumberTheory.Padics.PadicVal.Basic
 public import Mathlib.RingTheory.Polynomial.Dickson
+public import Mathlib.RingTheory.UniqueFactorizationDomain.Nat
 public import Mathlib.Tactic.LinearCombination
 public import Mathlib.Tactic.Linarith
 public import Mathlib.Tactic.NormNum.Prime
@@ -4145,5 +4146,59 @@ theorem conic_parametrization_det {R : Type*} [CommRing R] (F G K x y z : R)
 #print axioms conic_no_power_below_cube
 #print axioms conic_parametrization
 #print axioms conic_parametrization_det
+
+/-- Completing the square in the Legendre parameter at a rational 3-division root. -/
+theorem frey_three_legendre_square (x l : ℚ)
+    (h : 3*x^4 - 4*(1+l)*x^3 + 6*l*x^2 - l^2 = 0) :
+    (l + 2*x^3 - 3*x^2)^2 = 4*(x*(x-1))^3 := by
+  linear_combination -h
+
+/-- The converse supplies the x-coordinate of the cyclic order-three subgroup. -/
+theorem frey_three_legendre_root (u v : ℚ) (hu : u ≠ 0) (hd : u + 2*v ≠ 0) :
+    let l := v*(2*u+v)^3 / (u*(u+2*v)^3)
+    let x := (2*u+v)^2 / (3*u*(u+2*v))
+    3*x^4 - 4*(1+l)*x^3 + 6*l*x^2 - l^2 = 0 := by
+  dsimp
+  field_simp [hu, hd]
+  ring
+
+/-- The three signed root differences before primitive normalization. -/
+theorem frey_three_differences (u v : ℤ) :
+    u*(u+2*v)^3 - v*(2*u+v)^3 = (u+v)*(u-v)^3 := by ring
+
+/-- The two oblique linear forms have common divisor at most the single factor three. -/
+theorem frey_three_companion_gcd (u v : ℕ) (hc : u.Coprime v) :
+    Nat.gcd (u+2*v) (2*u+v) ∣ 3 := by
+  have ha := Nat.gcd_dvd_left (u+2*v) (2*u+v)
+  have hb := Nat.gcd_dvd_right (u+2*v) (2*u+v)
+  have hu := Nat.dvd_sub (hb.trans (dvd_mul_left _ 2)) ha
+  have hv := Nat.dvd_sub (ha.trans (dvd_mul_left _ 2)) hb
+  rw [show 2*(2*u+v)-(u+2*v) = 3*u by omega] at hu
+  rw [show 2*(u+2*v)-(2*u+v) = 3*v by omega] at hv
+  simpa [Nat.gcd_mul_left, hc.gcd_eq_one] using Nat.dvd_gcd hu hv
+
+/-- An odd coprime factor retains its exponent. At exponent three coprimality is unnecessary. -/
+theorem frey_three_linear_power {a l b k : ℕ} (hl : 0 < l) (h : a*l^3 = b^k)
+    (hc : a.Coprime l ∨ k = 3) : ∃ c : ℕ, a = c^k := by
+  rcases hc with hc | rfl
+  · exact exists_eq_pow_of_mul_eq_pow (Nat.isUnit_iff.mpr (hc.pow_right 3).gcd_eq_one) h
+  · have hd : l^3 ∣ b^3 := ⟨a, h.symm.trans (Nat.mul_comm _ _)⟩
+    obtain ⟨c, rfl⟩ := (UniqueFactorizationMonoid.pow_dvd_pow_iff_dvd (by decide : 3 ≠ 0)).mp hd
+    rw [mul_pow, Nat.mul_comm (l^3)] at h
+    exact ⟨c, Nat.eq_of_mul_eq_mul_right (pow_pos hl _) h⟩
+
+/-- In the positive ordering this bounds the sums of either pair of odd factors. -/
+theorem frey_three_smaller_height {u v l : ℕ} (hv : v < u) (hl : 2 ≤ l) :
+    3*(u+v) < u*l^3 := by
+  have hh : 8 ≤ l^3 := Nat.pow_le_pow_left hl 3
+  have := Nat.mul_le_mul_left u hh
+  omega
+
+#print axioms frey_three_legendre_square
+#print axioms frey_three_legendre_root
+#print axioms frey_three_differences
+#print axioms frey_three_companion_gcd
+#print axioms frey_three_linear_power
+#print axioms frey_three_smaller_height
 
 end Beal
