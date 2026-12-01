@@ -6,9 +6,9 @@
 
 ## Current direction
 
-**Two primes together can exclude an equality at every height.** For example, there is no primitive positive equality $(601^i3701^j a^5)^r+B^5=2^n$ with $i,j,n\ge1$, $r\ge3$ and $5\nmid rij$. Each prime passes the individual tests for every allowed multiplicity. For every prime $p\ge5$ and every $m\ge2$, infinitely many sets of $m$ primes work simultaneously for every allowed multiplicity. For these sets, put $A=a^p\prod_i q_i^{e_i}$ with $e_i\ge1$ and $p\nmid r e_i$ for each $i$. A primitive equality $A^r+B^p=2^n$ would force both $p^2\mid n$ and $2^{p-1}\equiv1\pmod{p^2}$. The latter condition fails at $p=5$. [Proof and finite test](RetainedPrimeAllocations.md) · [Exact scope](Results.md#several-exceptional-primes-in-the-first-base)
+**A matching power on the right restricts the other exponent.** In a primitive equality $A^r+B^p=2^n$ with $p\ge5$ prime, $r\ge3$ and $p\mid n$, the possible $r$ belong to a finite list depending only on $p$. This holds at every height and for all prime factors of $A$ and $B$. For example, when $p=1093$ every multiple of 7 is excluded. For an arbitrary right term $z^p$, the divisor bound also depends on the primes of $z$. The earlier joint-prime test gives examples in which the equality itself forces $p\mid n$. [Exponent divisor theorem and example](Results.md#which-exponents-can-occur-when-the-right-term-is-a-matching-power) · [Earlier joint-prime test](RetainedPrimeAllocations.md)
 
-**Can the exact power equation rule out solutions for arbitrary prime factors of $A$?** Whenever the right term $C^u$ is itself a $p$th power $z^p$, the original equality gives $z^p-B^p=A^r$ regardless of the primes of $A$. For $C^u=2^n$ this requires $p\mid n$. If every prime of $A$ whose multiplicity is indivisible by $p$ divides $z-B$, the other factor $(z^p-B^p)/(z-B)$ must equal $Y^{rp}$ if $p\nmid A$, or $pY^{rp}$ if $p\mid A$. At a base-2 Wieferich prime the power-of-two case can pass the tests at $p$ and the selected primes to any prescribed precision. Can the cofactor actually take either value as $r$ and $p$ vary? The full conjecture also allows right terms without an integer $p$th root. [Factor equations](RetainedPrimeAllocations.md#what-the-equality-supplies-for-an-arbitrary-support) · [Surviving case](RetainedPrimeAllocations.md#remaining-scope)
+**What does the equality force when neither left exponent divides the right exponent?** For $5\mid r$ and prime $p\ge7$, the divisor theorem and a result of Chen and Koutsianas together force $p\nmid n$, $5\nmid n$ and $5\nmid B$. This closes the $r=5$, $p=1093$ case whenever $1093\mid n$. The active test considers $A^r+B^p=2^n$ with distinct prime exponents $r,p$ and $\gcd(n,rp)=1$. Here $2^n$ has neither an integer $r$th root nor an integer $p$th root. The question is whether the equality can still restrict both varying exponents, and which part of that restriction persists for a general right base. [Fifth-power consequence](Results.md#when-five-divides-the-other-exponent) · [Chen–Koutsianas, Theorem 1.1](https://arxiv.org/pdf/2210.02316#page=2)
 
 **A fixed contribution from small primes gives a finite search.** In a primitive equality $A^r+B^s=C^u=H$, fix the set of allowed prime divisors of $C$. Suppose $s\ge17$ is prime and the primes up to $\sqrt{s}$ account for at least a fixed positive fraction of $\log A$, counting multiplicities. Then $s$ and $H$ have computable upper bounds, with $r,u$ free and no restriction on the primes of $B$. The result applies at every relative size and with the summands exchanged. In the middle third, where both summands lie between $H/3$ and $2H/3$, there is also an outright exclusion when $C$ is a power of two and $\lvert\log(B/A)\rvert\le1/20{,}000$. [Exact hypotheses and proof](Results.md#what-small-primes-contribute-to-the-left-bases)
 
@@ -29,10 +29,12 @@ config:
 ---
 flowchart LR
     accTitle: Research priorities for Beal’s conjecture
-    accDescr: In the power-of-two equation, joint residue tests cover infinitely many prime sets of every size at least two and every allowed multiplicity. The active question concerns the exact difference of two powers whenever the right term has an integer pth root, for arbitrary primes in the first base. Whole modular spaces exclude a family at the fixed prime 23. Sign tests alone are exhausted at large squarefree levels. Earlier results give height bounds, gap bounds and class-field exclusions. Orders at the right primes, simultaneous reciprocity, cusp determinants and ranks are parked. The uniform radical bound is a fallback.
+    accDescr: A matching power of two gives a finite list of outside exponents for each prime p. The fifth-power case forces the right exponent to be coprime to both 5 and p. The active question asks what the equality forces when neither left prime divides the right exponent. Joint prime tests apply to selected prime factors of the first base. Whole modular spaces exclude a family at the fixed prime 23. Earlier results give height bounds, gap bounds and class-field exclusions. Orders at the right primes, simultaneous reciprocity, cusp determinants and ranks are parked. The uniform radical bound is a fallback.
     B["Full Beal after reduction<br/>Each exponent is 4 or an odd prime"]
-    B ==> V["ESTABLISHED · Several primes in A<br/>For selected prime sets of every size ≥ 2,<br/>all allowed multiplicities force p² ∣ n<br/>and the base-2 Wieferich condition"]
-    V ==> A["ACTIVE · Exact power equation<br/>When the right term is zᵖ, can<br/>zᵖ − Bᵖ = Aʳ be excluded for<br/>arbitrary prime factors of A?"]
+    B --> V["ESTABLISHED · Several primes in A<br/>For selected prime sets of every size ≥ 2,<br/>all allowed multiplicities force p² ∣ n<br/>and the base-2 Wieferich condition"]
+    B ==> T["ESTABLISHED · A matching right power<br/>In Aʳ + Bᵖ = 2ᵏᵖ, each prime p ≥ 5<br/>leaves finitely many r at every height"]
+    V --> T
+    T ==> A["ACTIVE · No matching right exponent<br/>In Aʳ + Bᵖ = 2ⁿ with gcd(n,rp) = 1,<br/>what restricts varying primes r and p?"]
     B --> M["ESTABLISHED · A family with B unrestricted<br/>No dyadic equality with A = 23ⁱ aˢ<br/>for r ≥ 3 and prime s ≥ 7"]
     M -.-> W["RETIRED · Signs alone at large squarefree levels<br/>Every sign pattern occurs for N ≥ 2⁶⁴"]
     B --> G["ESTABLISHED · Fixed primes of C<br/>A fixed small-prime share bounds H<br/>Dyadic C excludes close left bases<br/>in the middle third"]
@@ -52,7 +54,7 @@ flowchart LR
     classDef fallback fill:#f0eafb,stroke:#77599c,color:#39284e
     classDef retired fill:#eef0f2,stroke:#737a80,color:#333a40,stroke-dasharray:2 3
     class A active
-    class E,G,P,H,C,M,V established
+    class E,G,P,H,C,M,V,T established
     class O,J,D,K parked
     class F fallback
     class R,W retired
@@ -77,7 +79,8 @@ For every fixed $C$, balanced candidates with growing prime exponents can have m
 
 | Status | Route | Result or missing ingredient |
 | --- | --- | --- |
-| **Active** | The exact equation $z^p-B^p=A^r$ | When the right term has an integer $p$th root, can the power condition rule out solutions regardless of which primes divide $A$? If every exceptional prime divides $z-B$, the cofactor must be an $rp$th power times $1$ or $p$. [Current test](#current-direction) |
+| **Active** | Neither left prime divides the right exponent | For distinct primes $r,p$ with $\gcd(n,rp)=1$, seek a restriction forced by $A^r+B^p=2^n$ as both primes vary. [Current test](#current-direction) |
+| Established | The exponent when the right term is a matching power | A primitive $A^r+B^p=2^{kp}$ requires $r\mid h_p^-m_2$, with both factors determined by $p$. For an arbitrary $z^p$ the prime divisors of $z$ enter the bound. [Exact divisibility and large-height refinement](Results.md#which-exponents-can-occur-when-the-right-term-is-a-matching-power) |
 | Established | Several exceptional primes in the first base | For every prime $p\ge5$, infinitely many prime sets of each size $m\ge2$ force both $p^2\mid n$ and the base-2 Wieferich condition in $A^r+B^p=2^n$ for every allowed multiplicity. [Hypotheses, examples and limitations](Results.md#several-exceptional-primes-in-the-first-base) |
 | Established | One varying exceptional prime | For a non-Wieferich $p$ and fixed nonzero $ir\bmod p$, infinitely many $q$ exclude every height even after prescribing the allowed odd primes in $R$ for right side $2^nR^p$. The selected $q$ can depend on that set. [Exact quantifiers and conductor classification](Results.md#one-exceptional-prime-in-the-first-base) |
 | Established | Entire spaces of modular forms | For $r\ge3$ and prime $s\ge7$, every base $A=23^i a^s$ is excluded in a primitive $A^r+B^s=2^n$ with $A,B>1$. With arbitrary right base, two distinct singleton odd supports from $\{23,31,127\}$ are impossible when $16\mid A^r B^s C^u$ and $r,s\ge5$ are distinct primes. [Proof and complete-space certificates](WholeFreySpaces.md#moving-right-support-and-the-eisenstein-alternatives) |
@@ -125,6 +128,7 @@ python3 -B verify_toric_weight.py
 python3 -B verify_outside_power_primes.py
 python3 -I -B verify_euler_periods.py
 python3 -I -B verify_retained_prime_allocations.py
+python3 -I -B verify_shared_power_cofactor.py
 python3 -I -B verify_eisenstein_bernoulli.py
 python3 -I -B verify_runge_cusp_orbits.py
 gp -fq verify_adapted_frey.gp

@@ -2494,6 +2494,64 @@ theorem retained_prime_pair_certificate :
   refine ⟨by norm_num, by norm_num, ?_⟩
   decide +kernel
 
+/-- An odd power root of the square gives a root of the original element. -/
+theorem shared_cofactor_odd_root {G : Type*} [CommGroup G] {x v : G}
+    (j : ℕ) (h : x^2 = v^(2*j+1)) : (x/v^j)^(2*j+1) = x := by
+  have he : (v^j)^(2*j+1) = (v^(2*j+1))^j := by
+    rw [← pow_mul, ← pow_mul, Nat.mul_comm j (2*j+1)]
+  rw [div_pow, he, ← h, ← pow_mul, pow_succ]
+  simp
+
+/-- If all residue orders die, the tame height inequality fails for z ≥ 3.
+    Here H is the base-two logarithm of z, and N is the remaining root degree. -/
+theorem shared_cofactor_tame_height {H N : ℝ} (hH : 3/2 ≤ H) (hN : 5 ≤ N) :
+    N + H + 1 ≤ N*H := by
+  nlinarith [mul_nonneg (sub_nonneg.mpr hH) (sub_nonneg.mpr hN)]
+
+/-- For N = n+5 the lower bound z ≥ tN at the wild place contradicts
+    the product-formula upper bound, already at the least prime t = 5. -/
+theorem shared_cofactor_wild_growth (n : ℕ) : 2^(n+6)*(n+5) ≤ 5^(n+4) := by
+  induction n with
+  | zero => decide
+  | succ n ih =>
+    calc
+      2^(n+1+6)*(n+1+5) = 2^(n+6)*(2*(n+1+5)) := by
+        rw [show n+1+6 = (n+6)+1 by omega, pow_succ]; ring
+      _ ≤ 2^(n+6)*(5*(n+5)) := Nat.mul_le_mul_left _ (by omega)
+      _ = (2^(n+6)*(n+5))*5 := by ring
+      _ ≤ 5^(n+4)*5 := Nat.mul_le_mul_right _ ih
+      _ = 5^(n+1+4) := (pow_succ 5 (n+4)).symm
+
+/-- If the dyadic places cannot be distributed proportionally to the
+    cyclotomic degrees, one factor gets a strictly larger share. -/
+theorem shared_cofactor_order_excess {I : Type*} [Fintype I]
+    (counts deg : I → ℕ) (i₀ : I) {L d : ℕ} (hC : ∑ i, counts i = d)
+    (hD : ∑ i, deg i = L) (h₀ : deg i₀ = 1) (h : ¬ L ∣ d) :
+    ∃ i, d * deg i < L * counts i := by
+  by_contra! hall
+  have hne : L * counts i₀ ≠ d * deg i₀ := by
+    intro he
+    exact h ⟨counts i₀, by simpa [h₀] using he.symm⟩
+  have hs : (∑ i, L * counts i) < ∑ i, d * deg i :=
+    Finset.sum_lt_sum (fun i _ => hall i)
+      ⟨i₀, Finset.mem_univ _, lt_of_le_of_ne (hall i₀) hne⟩
+  rw [← Finset.mul_sum, ← Finset.mul_sum, hC, hD, Nat.mul_comm] at hs
+  exact (lt_irrefl _) hs
+
+/-- At 2 the relative splitting implication fails even for two primes above
+    three. The second pair records the orders used in the Wieferich test. -/
+theorem shared_cofactor_order_certificate :
+    (2 : ZMod 17)^8 = 1 ∧ (2 : ZMod 17)^4 = -1 ∧
+    (2 : ZMod 5)^4 = 1 ∧ (2 : ZMod 5)^2 = -1 ∧
+    (2 : ZMod (1093^2))^1092 = 1 ∧ (2 : ZMod 1093)^182 = -1 ∧
+    (2 : ZMod 1093)^52 ≠ 1 ∧ (2 : ZMod 1093)^28 ≠ 1 ∧
+    (2 : ZMod 7)^182+1 = 5 := by decide +kernel
+
+#print axioms shared_cofactor_odd_root
+#print axioms shared_cofactor_tame_height
+#print axioms shared_cofactor_wild_growth
+#print axioms shared_cofactor_order_excess
+#print axioms shared_cofactor_order_certificate
 #print axioms retained_prime_cycle
 #print axioms retained_prime_pair_certificate
 #print axioms retained_prime_span_obstruction

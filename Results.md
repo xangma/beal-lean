@@ -2,6 +2,24 @@
 
 The proof notes below give the hypotheses, deductions and certificates for each route. The README records which question is being pursued. [Current direction](README.md#current-direction) · [Proof pathway](README.md#pathways-to-resolving-the-conjecture)
 
+## Which exponents can occur when the right term is a matching power
+
+Let $A^r+B^p=z^p$ be a primitive positive equality with $p\ge5$ prime and $r\ge3$. Then $\gcd(r,6p)=1$. For each prime $\ell\ne p$ dividing $z$, let $s_\ell$ be the least positive integer for which $\ell^{s_\ell}\equiv\epsilon_\ell\bmod p$ with $\epsilon_\ell\in\{-1,1\}$, and set $m_\ell=\ell^{s_\ell}-\epsilon_\ell$. If $h_p^-$ is the relative class number of $\mathbb Q(\zeta_p)$, then
+
+$$
+r\mid h_p^-\,\operatorname{lcm}_{\ell\mid z,\ \ell\ne p}m_\ell .
+$$
+
+The empty least common multiple is 1. For $z=2^k$, this leaves only the divisors of $h_p^-m_2$ at any height, independently of the primes dividing $A$ and $B$. If $k\ge r(p-1)$, then $r\mid h_p^-\gcd((p-1)/(2s_2),m_2)$. The proof factors $z^p-B^p$ over $\mathbb Q(\zeta_p)$ and uses the product formula to force any prime-power part of $r$ left after the ideal-class obstruction to occur in a residue order at a prime dividing $z$. [Descent and exponent divisor test](SharedPowerCofactor.md#proof-of-the-exponent-divisor-test) · [Large-height bound](SharedPowerCofactor.md#counting-dyadic-places-at-large-height)
+
+At $p=1093$, the exact residues are $h_p^-\equiv4\bmod7$ and $m_2\equiv5\bmod7$. This excludes every $7\mid r$ from $A^r+B^{1093}=2^n$ with $1093\mid n$, including the earlier example where $4373\mid A$ forces $1093\mid n$. The choice $r=5$ passes both divisibility tests when $1093\mid n$ and $5\nmid n$. The modular theorem below excludes it. More generally, this dyadic factorization requires $p\mid n$ or, after exchanging the summands, a shared prime divisor of $r$ and $n$. For arbitrary $z$ the least common multiple depends on its prime divisors. [Exact certificate](SharedPowerCofactor.md#an-exact-wieferich-certificate-and-the-remaining-case)
+
+### When five divides the other exponent
+
+For every prime $p\ge7$ and every multiple $r$ of 5, a primitive positive equality $A^r+B^p=2^n$ would force $\gcd(n,5p)=1$ and $5\nmid B$. In particular, this excludes the entire case $p\mid n$ at every height, including $p=1093$, $r=5$.
+
+First, if $5\mid n$, exchanging the summands gives $(A^{r/5})^5+B^p=(2^{n/5})^5$. The divisor test with common exponent 5 gives $p\mid h_5^-m_2(5)=5$, which is impossible. If $5\mid B$, reduction modulo 25 gives $2^n\equiv A^r$. The right side is a fifth power of a unit, so $2^{4n}\equiv1\bmod25$. Since 2 has order 20 modulo 25, this would force $5\mid n$. We are left with $5\nmid B$. If $p\mid n$, the signed equation $(2^{n/p})^p+(-B)^p=(A^{r/5})^5$ has coprime nonzero coordinates. The product of its two left bases is even and prime to 5, precisely the hypotheses of Chen and Koutsianas’ Theorem 1.1(II), which excludes it. [Chen–Koutsianas, Theorem 1.1](https://arxiv.org/pdf/2210.02316#page=2) · [Divisor test at common exponent 5](SharedPowerCofactor.md) · [Class number of $\mathbb Q(\zeta_5)$](https://www.lmfdb.org/NumberField/4.0.125.1)
+
 ## Several exceptional primes in the first base
 
 For each prime $p\ge5$ and each $m\ge2$, infinitely many sets $Q$ of $m$ distinct odd primes have the following property. Take any $r\ge3$ and $e_q,n\ge1$ with $p\nmid r e_q$ for every $q\in Q$. A primitive positive equality
@@ -519,6 +537,8 @@ Run `gp -q -f verify_cubic_support.gp` with PARI/GP to check the balanced exampl
 Run `gp -q -f verify_primitive_cubic_point.gp` to reproduce the class groups, prime-ideal classes, ranks and congruences in the two higher-rank examples. Lean checks six algebraic and numerical lemmas used in the written primitivity and splitting proofs. [Lemmas](ThreePowers.lean) · [Proofs](PrimitiveCubicPoint.md)
 
 ### Integer certificates
+
+Run `python3 -I -B verify_shared_power_cofactor.py` to reproduce the class-number residues modulo 5 and 7 at $p=1093$, the residue orders and the polynomial witnesses. The pinned Lean build checks five supporting lemmas, including the integer growth estimates and the order certificate. The class-group descent and its application of the product formula are written proofs. [Exact arithmetic checker](verify_shared_power_cofactor.py) · [Lean lemmas](ThreePowers.lean) · [Written proof](SharedPowerCofactor.md)
 
 Run `python3 -I -B verify_retained_prime_allocations.py` to check all 16 weight pairs for $601,3701$, a pair at $p=7$, a triple at $p=5$, four exact integer identities and three local lifts at a Wieferich prime. The pinned Lean build verifies the cycle argument and the $601,3701$ residue certificate. The global reciprocity argument and the existence of infinitely many prime sets are written proofs. [Arithmetic checker](verify_retained_prime_allocations.py) · [Lean lemmas](ThreePowers.lean) · [Proof](RetainedPrimeAllocations.md)
 
