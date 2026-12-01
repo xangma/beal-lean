@@ -2730,6 +2730,81 @@ theorem coordinate_cubic_growth (j : ℕ) :
         rw [show j+1+5=j+5+1 by omega, pow_succ]
         ring
 
+/-- The two real quadratic factors have a common square class after their
+    product is multiplied by two in the compositum. -/
+theorem real_trace_shared_square {K : Type*} [CommRing K] {T x y : K}
+    (h : x^2 + y^2 = T^2) : 2*(T+x)*(T+y) = (T+x+y)^2 := by
+  linear_combination -h
+
+/-- Multiplication by W^h clears the ramified part of the norm for a
+    right side W Z² and opposite exponent 2h+1. -/
+theorem real_trace_norm {K : Type*} [CommRing K] {W Z x B : K} (h : ℕ)
+    (hx : x^2 = W*(W*Z^2-B^(2*h+1))) :
+    (W^h*(W*Z+x))*(W^h*(W*Z-x)) = (W*B)^(2*h+1) := by
+  calc
+    _ = W^(2*h)*((W*Z)^2-x^2) := by ring
+    _ = _ := by rw [hx]; ring
+
+/-- Ordered positive conjugates give a lower bound for the odd trace
+    quotient using its norm. -/
+theorem real_trace_norm_lower {a b : ℝ} (hb : 0 ≤ b) (hab : b ≤ a) (h : ℕ) :
+    (a*b)^h*(a+b) ≤ a^(2*h+1)+b^(2*h+1) := by
+  have hprod := mul_nonneg (sub_nonneg.mpr (pow_le_pow_left₀ hb hab h))
+    (sub_nonneg.mpr (pow_le_pow_left₀ hb hab (h+1)))
+  calc
+    _ ≤ (a*b)^h*(a+b)+(a^h-b^h)*(a^(h+1)-b^(h+1)) := le_add_of_nonneg_right hprod
+    _ = _ := by ring
+
+/-- The two-point power mean bounds the same quotient by the full height. -/
+theorem real_trace_power_mean {a b : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b) (k : ℕ) :
+    2*((a+b)/2)^k ≤ a^k+b^k := by
+  induction k with
+  | zero => norm_num
+  | succ k ih =>
+    have hs : 0 ≤ (a-b)*(a^k-b^k) := by
+      rcases le_total b a with h | h
+      · exact mul_nonneg (sub_nonneg.mpr h) (sub_nonneg.mpr (pow_le_pow_left₀ hb h k))
+      · exact mul_nonneg_of_nonpos_of_nonpos (sub_nonpos.mpr h)
+          (sub_nonpos.mpr (pow_le_pow_left₀ ha h k))
+    have hstep := mul_le_mul_of_nonneg_right ih (by positivity : 0 ≤ (a+b)/2)
+    simp only [pow_succ]
+    nlinarith only [hs, hstep]
+
+/-- Overlap of the two integer trace factors supported on the right base. -/
+theorem real_trace_overlap {a b Z : ℕ} (hz : 0 < Z) (ha : a ∣ Z) (hb : b ∣ Z) :
+    a*b ≤ Z*Nat.gcd a b := by
+  have hl := Nat.le_of_dvd hz (Nat.lcm_dvd ha hb)
+  calc
+    _ = Nat.lcm a b * Nat.gcd a b := by rw [Nat.mul_comm (Nat.lcm a b), Nat.gcd_mul_lcm]
+    _ ≤ _ := Nat.mul_le_mul_right _ hl
+
+/-- A nontrivial divisor of a power of two is even. -/
+theorem real_trace_dyadic_divisor {L k : ℕ} (hL : 1 < L) (h : L ∣ 2^k) : 2 ∣ L := by
+  have hp := Nat.minFac_prime (by omega : L ≠ 1)
+  have hd := hp.dvd_of_dvd_pow ((Nat.minFac_dvd L).trans h)
+  have he := (Nat.dvd_prime Nat.prime_two).mp hd
+  rcases he with he | he
+  · exact (hp.ne_one he).elim
+  · simpa [← he] using Nat.minFac_dvd L
+
+/-- One split prime detects the unit direction in both real fields of
+    the fifth square class, for opposite exponent seven. -/
+theorem real_trace_split_witness : Nat.Prime 631 ∧
+    (219 : ZMod 631)^2 = 5 ∧ (237 : ZMod 631)^2 = 10 ∧
+    (2 : ZMod 631)^90 = 1 ∧ (110 : ZMod 631)^90 = 427 ∧
+    (240 : ZMod 631)^90 = 21 := by
+  constructor
+  · norm_num
+  · decide
+
+#print axioms real_trace_shared_square
+#print axioms real_trace_norm
+#print axioms real_trace_norm_lower
+#print axioms real_trace_power_mean
+#print axioms real_trace_overlap
+#print axioms real_trace_dyadic_divisor
+#print axioms real_trace_split_witness
+
 #print axioms coordinate_dyadic_root
 #print axioms coordinate_truncation_bound
 #print axioms coordinate_single_prime

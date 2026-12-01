@@ -6,13 +6,11 @@
 
 ## Current direction
 
-**An infinite family is now excluded at every height.** For example, no primitive $(13a^2)^r+(19b^2)^p=2^n$ exists for odd $r,p\ge3$ and $n\ge3$. The argument restricts arbitrary squarefree parts. For a primitive $A^r+B^p=2^n$ with odd prime exponents $r,p$, let $d+2$ be the least exponent of a power of two that is a sum of two coprime positive integers with the same respective squarefree parts as $A^r,B^p$. Then the index $w=(n-2)/d$ is either 1 or a single prime $t\ge11$ with $t>\max(r,p,\sqrt{n-2})$. The earlier family with squarefree parts $u,v>1$ and $u+v=2^h$ would require two distinct primes to divide $w$. The same argument excludes further squarefree products, including $95$ via $45+19=64$. [Index theorem](DyadicCoordinateIndex.md) · [Which squarefree products are excluded](Results.md#excluding-an-entire-squarefree-product)
+**What would force a contradiction for an arbitrary counterexample?** Suppose $A^r+B^s=C^u$ is a primitive counterexample with the smallest possible $C^u$. Its three bases determine which primes are available for a divisibility test. The active question is whether isolating one of its three terms forces an exclusion or produces a smaller primitive counterexample. The test includes an even summand, an even base with arbitrary odd prime factors and fourth powers in each position. Moving a summand to the other side introduces a minus sign, so any argument using positive factors needs a separate justification there. A different sufficient route would bound $C^u$ uniformly and resolve the resulting finite range. [Full-conjecture reduction and height criterion](FullConjecture.md)
 
-**Can both terms of the smallest sum be the required perfect powers?** At index 1 each squarefree product gives at most one unordered pair, but the product can vary. The active test compares the two factorizations of $H-A^r$ and $H-B^p$ as quadratic norms, using the square part of the same right term $H$. For $H=2^n$ with $n=2+2^j$, $j\ge1$, the index is forced to be 1. Even there, arbitrarily large exact sums in the middle third can have one genuine perfect power and pass a prescribed modular power test on the other summand. An exclusion or a uniform height bound must use both global power conditions. The quadratic norm identities are also available for a varying even $H=C^s$, including when $H/4$ has no common exponent above one. [Index one and the modular examples](DyadicCoordinateIndex.md#index-one-and-other-right-bases) · [Scope of the test](Results.md#both-powers-at-index-one)
+**What the latest exclusions cover.** For a primitive $A^r+B^p=2^n$ with odd prime $r,p$ and $n\ge3$, the index measuring the height relative to the smallest representation with the same squarefree parts is 1 or a single large prime. This rules out infinitely many prescribed pairs of squarefree parts at every height, including $13,19$. A second test reaches some of the cases with index 1. For every odd squarefree $F>1$ and odd prime $p$, one can compute a divisor $M(F,p)$ such that $(Fa^2)^r+B^p=2^n$ is impossible when $M(F,p)\mid B$, for every odd $r\ge3$. For $F=5,p=7$, the divisor 631 suffices. The open implication is to force such a test to apply to the actual bases of a hypothetical solution. [Dyadic index and family exclusions](DyadicCoordinateIndex.md) · [Divisor test and its scope](Results.md#a-divisor-test-for-simultaneous-powers)
 
-**A fixed contribution from small primes gives a finite search.** In a primitive equality $A^r+B^s=C^u=H$, fix the set of allowed prime divisors of $C$. Suppose $s\ge17$ is prime and the primes up to $\sqrt{s}$ account for at least a fixed positive fraction of $\log A$, counting multiplicities. Then $s$ and $H$ have computable upper bounds, with $r,u$ free and no restriction on the primes of $B$. The result applies at every relative size and with the summands exchanged. In the middle third, where both summands lie between $H/3$ and $2H/3$, there is also an outright exclusion when $C$ is a power of two and $\lvert\log(B/A)\rvert\le1/20{,}000$. [Exact hypotheses and proof](Results.md#what-small-primes-contribute-to-the-left-bases)
-
-For a fixed set of primes of $C$, an earlier height bound covers all three exponents whenever one summand is at most $H^{1-\delta}$ for fixed rational $0<\delta<1$. Fixing either left exponent gives a bound at every relative size. [Perfect-power height bounds](Results.md#when-the-right-hand-primes-give-a-finite-search)
+Earlier height bounds give finite searches after fixing the allowed prime divisors of $C$ and a left exponent, a power-saving gap, or a sufficient contribution from small primes of a left base. The bounds depend on those inputs. [Height bounds and hypotheses](Results.md#when-the-right-hand-primes-give-a-finite-search) · [Small-prime contribution](Results.md#what-small-primes-contribute-to-the-left-bases)
 
 ## Pathways to resolving the conjecture
 
@@ -29,10 +27,10 @@ config:
 ---
 flowchart LR
     accTitle: Research priorities for Beal’s conjecture
-    accDescr: For arbitrary squarefree parts and odd left prime exponents, the dyadic index is one or a single large prime. This excludes the entire family with complementary squarefree parts and further products. The active question asks whether both smallest coordinates can be powers when the squarefree parts vary. A matching right power restricts the other exponent. Whole modular spaces exclude a family at the fixed prime 23. Earlier results give height bounds, gap bounds and class-field exclusions. The uniform radical bound remains a fallback.
+    accDescr: The active question starts with a least-height primitive counterexample and asks whether one of its three terms forces an obstruction or a smaller counterexample. For powers of two, the index and real quadratic traces exclude specific families. A matching right power restricts the other exponent. Earlier results give height bounds, gap bounds and class-field exclusions. A uniform radical bound would suffice for the full conjecture.
     B["Full Beal after reduction<br/>Each exponent is 4 or an odd prime"]
-    B ==> V["ESTABLISHED · Dyadic index<br/>For odd left prime exponents,<br/>the index is 1 or a single large prime"]
-    V ==> A["ACTIVE · Both powers at index one<br/>Can the smallest pair be two perfect powers<br/>as the squarefree parts and exponents vary?"]
+    B ==> A["ACTIVE · Least-height counterexample<br/>Do its three terms force an exclusion<br/>or a smaller primitive solution?"]
+    B --> V["ESTABLISHED · Powers of two<br/>The index and the trace test<br/>exclude particular families"]
     B --> T["ESTABLISHED · A matching right power<br/>In Aʳ + Bᵖ = 2ᵏᵖ, each prime p ≥ 5<br/>leaves finitely many r at every height"]
     B --> M["ESTABLISHED · A family with B unrestricted<br/>No dyadic equality with A = 23ⁱ aˢ<br/>for r ≥ 3 and prime s ≥ 7"]
     M -.-> W["RETIRED · Signs alone at large squarefree levels<br/>Every sign pattern occurs for N ≥ 2⁶⁴"]
@@ -78,7 +76,8 @@ For every fixed $C$, balanced candidates with growing prime exponents can have m
 
 | Status | Route | Result or missing ingredient |
 | --- | --- | --- |
-| **Active** | Both powers in the smallest sum | At index 1, can the two quadratic norm conditions on the same right term exclude balanced solutions or bound their height uniformly in the two left primes? [Current test](#current-direction) |
+| **Active** | A least-height counterexample | Does isolating one of the three actual terms force an obstruction or a strictly smaller primitive equality, with the bases and reduced exponents unrestricted? [Current test](#current-direction) |
+| Established | Real quadratic traces at both summands | For every odd squarefree $F>1$ and odd prime $p$, a computable divisor $M(F,p)$ excludes $M(F,p)\mid B$ in $(Fa^2)^r+B^p=2^n$ for odd $r\ge3$. Forcing divisibility from the equality remains open. [Divisor criterion and varying right bases](Results.md#a-divisor-test-for-simultaneous-powers) |
 | Established | The dyadic index for arbitrary squarefree parts | A primitive equality with odd prime $r,p$ has index 1 or a prime $t>\max(r,p,\sqrt{n-2})$. The prime case gives a smaller equality unless $t$ divides a smallest coordinate. [Theorem and descent](Results.md#the-dyadic-index-is-one-or-a-single-large-prime) |
 | Established | Entire squarefree products in a sum equal to $2^n$ | A coprime sum of two odd positive nonsquares equal to a power of two excludes its squarefree product if two distinct primes occur just once in the full product. This includes every complementary pair $u,v>1$. [Representation criterion](Results.md#excluding-an-entire-squarefree-product) · [Earlier height and divisibility bounds](Results.md#squarefree-parts-of-the-two-summands-at-a-dyadic-target) |
 | Established | The exponent when the right term is a matching power | A primitive $A^r+B^p=2^{kp}$ requires $r\mid h_p^-m_2$, with both factors determined by $p$. For prime $p\ge7$, combining the descent with Chen–Koutsianas also excludes $5\mid r$. [Exact divisibility and large-height refinement](Results.md#which-exponents-can-occur-when-the-right-term-is-a-matching-power) · [Fifth-power consequence](Results.md#when-five-divides-the-other-exponent) |
@@ -132,6 +131,7 @@ python3 -I -B verify_retained_prime_allocations.py
 python3 -I -B verify_shared_power_cofactor.py
 python3 -I -B verify_unmatched_dyadic.py
 python3 -I -B verify_dyadic_coordinate_index.py
+python3 -I -B verify_real_quadratic_traces.py
 python3 -I -B verify_eisenstein_bernoulli.py
 python3 -I -B verify_runge_cusp_orbits.py
 gp -fq verify_adapted_frey.gp
