@@ -2547,6 +2547,112 @@ theorem shared_cofactor_order_certificate :
     (2 : ZMod 1093)^52 ≠ 1 ∧ (2 : ZMod 1093)^28 ≠ 1 ∧
     (2 : ZMod 7)^182+1 = 5 := by decide +kernel
 
+/-- A power of two that is a fifth power modulo 25 has exponent divisible by 5. -/
+theorem shifted_fifth_digit (n : ℕ) (x : ZMod 25) (h : (2 : ZMod 25)^n = x^5) :
+    5 ∣ n := by
+  have h20 : (2 : ZMod 25)^20 = 1 := by decide +kernel
+  have he : (2 : ZMod 25)^n = 2^(n%20) := by
+    calc
+      (2 : ZMod 25)^n = (2 : ZMod 25)^(n%20+20*(n/20)) :=
+        congrArg (fun a : ℕ => (2 : ZMod 25)^a) (Nat.mod_add_div n 20).symm
+      _ = _ := by rw [pow_add, pow_mul, h20, one_pow, mul_one]
+  have digits : ∀ i : Fin 20, ∀ a : ZMod 25, (2 : ZMod 25)^i.val = a^5 → 5 ∣ i.val :=
+    by decide +kernel
+  have hi := digits ⟨n%20, Nat.mod_lt _ (by decide)⟩ x (he.symm.trans h)
+  rw [← Nat.mod_add_div n 20]
+  exact dvd_add hi (dvd_mul_of_dvd_left (by decide : 5 ∣ 20) _)
+
+/-- The smaller share in the middle third still requires a large coordinate
+    quotient in any odd root of the quadratic generator. -/
+theorem shifted_middle_share {S V c H E b : ℕ}
+    (hS : S ≤ 4*c) (hV : V^2 ≤ b*E) (hbal : H ≤ 3*(S*V^2)) :
+    H ≤ 12*c*b*E := by
+  calc
+    H ≤ 3*(S*V^2) := hbal
+    _ ≤ 3*((4*c)*(b*E)) := Nat.mul_le_mul_left _ (Nat.mul_le_mul hS hV)
+    _ = _ := by ring
+
+/-- The exponential in the order of an extracted root eventually exceeds
+    the quartic uniform error arising from the two coordinates. -/
+theorem shifted_order_growth (j : ℕ) : 36*(j+32)^4 < 2^(j+30) := by
+  induction j with
+  | zero => decide
+  | succ j ih =>
+    calc
+      36*(j+1+32)^4 ≤ 2*(36*(j+32)^4) := by ring_nf; omega
+      _ < 2*2^(j+30) := Nat.mul_lt_mul_of_pos_left ih (by decide)
+      _ = 2^(j+1+30) := by rw [Nat.mul_comm]; exact (pow_succ 2 (j+30)).symm
+
+/-- Absolute cutoff for a balanced coordinate whose exceptional prime powers
+    account for at most half its logarithm. -/
+theorem shifted_height_cutoff {c t : ℕ} (hc : 2 ≤ c) (ht : 5 ≤ t)
+    (h : c^(t-2) ≤ 36*t^4) : 4*c^t < 2^46 := by
+  have ht32 : t < 32 := by
+    by_contra! h32
+    have hg := shifted_order_growth (t-32)
+    rw [show t-32+32=t by omega, show t-32+30=t-2 by omega] at hg
+    exact (not_lt_of_ge (le_trans (Nat.pow_le_pow_left hc _) h)) hg
+  have hsmall : c^(t-2) < 2^26 := by
+    calc
+      _ ≤ 36*t^4 := h
+      _ ≤ 36*32^4 := Nat.mul_le_mul_left _ (Nat.pow_le_pow_left ht32.le _)
+      _ < _ := by decide
+  have hcube : (c^t)^3 ≤ (c^(t-2))^5 := by
+    rw [← pow_mul, ← pow_mul]
+    exact Nat.pow_le_pow_right (by omega) (by omega)
+  have hlt := lt_of_le_of_lt hcube (Nat.pow_lt_pow_left hsmall (by decide : 5 ≠ 0))
+  by_contra! hlarge
+  have hbase : 2^44 ≤ c^t := by omega
+  have hbad := Nat.pow_le_pow_left hbase 3
+  exact (not_lt_of_ge (le_trans (by decide : (2^26)^5 ≤ (2^44)^3) hbad)) hlt
+
+/-- A known representation u+v is a rational norm giving an upper bound on
+    the order of the dyadic class, independent of the candidate partition. -/
+theorem shifted_seed_norm (u v : ℤ) :
+    (u-v)^2 + 4*(u*v) = (u+v)^2 := by ring
+
+/-- At a ramified seed prime the two coordinate recurrences specialize to
+    the double root k = ±c, so the index itself is the surviving factor. -/
+theorem shifted_coordinate_mod {R : Type*} [CommRing R] (k : R) (v : ℕ → R)
+    (h0 : v 0 = 1) (h1 : v 1 = 3*k)
+    (hs : ∀ i, v (i+2) = 2*k*v (i+1) - k^2*v i) (j : ℕ) :
+    v j = (2*(j : R)+1)*k^j := by
+  have pair (i : ℕ) :
+      v i = (2*(i : R)+1)*k^i ∧
+      v (i+1) = (2*((i : R)+1)+1)*k^(i+1) := by
+    induction i with
+    | zero =>
+      constructor
+      · simp [h0]
+      · simp only [Nat.cast_zero, zero_add, pow_one, h1]
+        ring
+    | succ i ih =>
+      constructor
+      · simpa only [Nat.cast_succ] using ih.2
+      · rw [show i.succ+1=i+2 by omega, hs, ih.2, ih.1]
+        simp only [Nat.cast_succ, pow_succ]
+        ring
+  exact (pair j).1
+
+/-- For a prime field and unit root, a zero coordinate forces that prime
+    to divide the odd index. -/
+theorem shifted_seed_prime_divides {q : ℕ} [Fact q.Prime] {k : ZMod q}
+    (hk : k ≠ 0) (v : ℕ → ZMod q) (h0 : v 0 = 1) (h1 : v 1 = 3*k)
+    (hs : ∀ i, v (i+2) = 2*k*v (i+1)-k^2*v i) {j : ℕ} (hz : v j = 0) :
+    q ∣ 2*j+1 := by
+  rw [shifted_coordinate_mod k v h0 h1 hs] at hz
+  have hcast : ((2*j+1 : ℕ) : ZMod q) = 0 := by
+    push_cast
+    exact (mul_eq_zero.mp hz).resolve_right (pow_ne_zero j hk)
+  exact (ZMod.natCast_eq_zero_iff _ _).mp hcast
+
+#print axioms shifted_coordinate_mod
+#print axioms shifted_seed_prime_divides
+#print axioms shifted_fifth_digit
+#print axioms shifted_middle_share
+#print axioms shifted_order_growth
+#print axioms shifted_height_cutoff
+#print axioms shifted_seed_norm
 #print axioms shared_cofactor_odd_root
 #print axioms shared_cofactor_tame_height
 #print axioms shared_cofactor_wild_growth
