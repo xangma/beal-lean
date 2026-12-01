@@ -2,6 +2,16 @@
 
 The proof notes below give the hypotheses, deductions and certificates for each route. The README records which question is being pursued. [Current direction](README.md#current-direction) · [Proof pathway](README.md#pathways-to-resolving-the-conjecture)
 
+## What one rational parameter forces
+
+Consider a primitive positive $A^r+B^s=C^u$, with nonunit bases, mixed reduced exponents and $\max(r,s,u)\ge7$. Put $t=A^r/C^u$. The marked cover over $K$ has deck group $G=\mathrm{PSL}_2(\mathbb F_q)$. Consider a candidate point field $L/K$ with this full group and unramified away from $2|G|$. The unlabelled cover with its marked point descends to a field $F_0$ determined by the exponents. It is the compositum of $\mathbb Q(\zeta_a+\zeta_a^{-1})$ for the distinct odd exponents $a$, with $\sqrt{2}$ adjoined if a fourth power occurs an odd number of times. [Cover and trace calculation](ConjugateFrobenius.md#the-descent-forced-by-rationality) · [Clark–Voight on trace triples](https://arxiv.org/pdf/1506.01371#page=25)
+
+A rational $t$ requires $L/F_0$ to be Galois. The action of $\operatorname{Gal}(K/F_0)$ on $G$ by conjugation must also agree with the action on the cover up to inner automorphisms. If either condition fails, a positive-density set of rational primes gives two degree-one places of $K$ whose Frobenius classes cannot come from the same local parameter, even when it reduces to $0,1,\infty$. A field satisfying both conditions gives a descended torsor. These conditions alone do not supply a rational parameter realizing the field. [Descent criterion](ConjugateFrobenius.md#the-descent-forced-by-rationality) · [Proof of the prime obstruction](ConjugateFrobenius.md#which-candidate-fields-large-primes-distinguish)
+
+For a field that descends, let $D=rs\,|G|^{[F_0:\mathbb Q]}$. At **every good prime $\ell>(D+3)^2$**, one residue $t\bmod\ell$ realizes the prescribed Frobenius classes at every place over $\ell$. For any prescribed unit $c\in\mathbb Z_\ell^\times$, the equations $a^r=c^u t$ and $b^s=c^u(1-t)$ can hold there simultaneously. This includes prescribed powers of two at good odd primes in the dyadic index-one case. Smaller good primes have finite tests including the three branch residues. The result concerns the good primes $\ell\nmid2|G|$. [Common residue and explicit cutoff](ConjugateFrobenius.md#one-residue-for-all-places-above-a-prime) · [Boundary and dyadic cases](ConjugateFrobenius.md#the-three-boundary-residues)
+
+When the bases are free, any finite selection of passing good primes admits a **single** reduced fraction $A^r/C^u$ in $(0,1)$ matching the candidate's Frobenius data there with full specialized group. Yet $C^u-A^r$ can have valuation exactly one at a further prime. The actual point field of that fraction ramifies at the new prime and differs from the candidate. It follows that these finite tests cannot certify that the third summand is a global $s$-th power. The existence of a Beal point on a surviving twist remains open. [Finite-set construction](ConjugateFrobenius.md#which-candidate-fields-large-primes-distinguish)
+
 ## How a prime dividing the right base splits
 
 Let $A^r+B^s=C^u$ be a primitive positive equality with nonunit bases and reduced exponents. The exponents determine a marked cover with deck group $G$ over a field $K$. For a point $P$ above $t=A^r/C^u$, put $L=K(P)$ and $h=\log(C^u)$. Each pole of the cover has a stabilizer subgroup in $G$. The $b$ distinct subgroups label the poles, including when some branch orders coincide. [Cover and field](LiftedPointHeight.md#a-cover-and-a-field-chosen-from-the-exponents) · [Pole labels and local intersections](DeckOrbitHeights.md#which-translates-meet)
@@ -557,6 +567,8 @@ The repository pins Lean 4.36.0 and mathlib revision `fc4f59e577feb1a4956671bc04
 lake exe cache get
 lake build
 ```
+
+For the common-parameter theorem, `lake env lean ThreePowers.lean` checks seven lemmas on traces, the unipotent square criterion, the cocycle and common outer quotient, the Frobenius product and the point-count inequality. All seven use standard Lean axioms, and the full pinned build passed. The arithmetic descent, the twist construction and the specialization theorems are written proofs. [Lean declarations](ThreePowers.lean) · [Field criterion and proof](ConjugateFrobenius.md)
 
 For the splitting theorem, `lake env lean ThreePowers.lean` checks the divisor degree, uniqueness of a pole label, the two-sided inequality from the product formula and the integer rounding for a prime-power base. All four lemmas passed with standard Lean axioms, and the full pinned build passed. The geometry, the application of the product formula to the point field and the group argument are written proofs. [Lean declarations](ThreePowers.lean) · [Splitting proof](DeckOrbitHeights.md)
 
