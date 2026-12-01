@@ -6,13 +6,13 @@
 
 ## Current direction
 
-### Can the odd terms bound the exponent on the even base?
+### Can a smaller solution with the same squarefree parts preserve all three powers?
 
-Write the unique even term as $B^p$ and fix distinct prime exponents $d,e\ge7$ on the two odd terms. Remove the largest cube dividing one odd term and the largest square dividing the other. Suppose all primes in the two remainders belong to a given finite set $S$. The question is whether only finitely many primitive equalities meet this condition as the prime $p$ and all three bases vary. Either odd term can supply the cube. [Conductor of the adapted elliptic curve](AdaptedFrey.md#all-rational-twists-of-the-adapted-elliptic-curve)
+Start with a primitive counterexample $X+Y=H$ of least height $H$. Write each term as its squarefree part times a square. This gives $F x^2+G y^2=K z^2$, where $F,G,K$ are pairwise coprime and are determined by the three terms. The construction applies to fourth powers, repeated exponents and independently varying odd primes in every position. [Exponent reduction](Beal.lean) · [Least-height setup](LeastHeightDescent.md)
 
-For this outside pair and sufficiently large $p$, every prime in $S$ and the prime 5 must divide $B$. Primitivity then forces both remainders to be 1. The checkpoint is to test whether the modular data for a square and a cube are compatible with $5\mid B$, and whether a specified prime $q\ge5$ dividing $B$ gives an explicit exponent bound when the remainders still contain primes of $S$. A proof of full Beal would also have to handle arbitrarily large primes in the remainders. [Forced divisors of the even base](Results.md#both-outside-primes-divide-the-even-base-at-large-exponents) · [Freitas–Naskręcki–Stoll on a square plus a cube](https://arxiv.org/abs/1703.05058)
+Holzer’s theorem bounds the size of a nonzero integer solution to this quadratic equation in terms of $F,G,K$. The next test asks what positive primitive solution one can obtain below $H$, including when a small solution has a zero coordinate. To contradict minimality, every term of the smaller equality must still be a power of exponent greater than two. A shared squarefree part alone records only which prime multiplicities are odd. [Small solutions on the conic](https://www.math.ksu.edu/~cochrane/research/legendre.pdf) · [Height and radical of a counterexample](FullConjecture.md#a-height-estimate-that-would-suffice)
 
-The previous checkpoint settled the finite Brauer–Manin test for every reduced exponent triple. Any finite list of these reciprocity conditions admits locally primitive solutions, even with the first base fixed to 1 at every finite prime. In that case Catalan’s theorem rules out a positive integer solution. [Finite reciprocity theorem and proof](Results.md#what-a-finite-list-of-brauer-conditions-can-detect)
+The preceding checkpoint proved finiteness for each fixed pair of distinct prime exponents $d,e\ge7$ on the odd terms when the cube-free part of one term and the squarefree part of the other have their primes in a fixed finite set. All bases and their other prime divisors can vary. If the even term is $B^p$ for an odd prime $p$, an exact cube and square with $10\mid B$ force $p\le5$. For full Beal, the primes left in both orderings can grow. [Theorem, sharp example and remaining cases](Results.md#finiteness-with-fixed-primes-in-the-cube-free-and-squarefree-parts)
 
 ## Pathways to resolving the conjecture
 
@@ -29,8 +29,9 @@ config:
 ---
 flowchart TD
     accTitle: Which arguments reach a primitive Beal equality
-    accDescr: For each fixed pair of distinct odd-term prime exponents at least seven, sufficiently large even-term prime exponents force every prescribed prime into the even base. The active question combines those divisors with the elliptic curve attached to a square and a cube. Every finite list of Brauer–Manin conditions admits locally primitive solutions across all reduced signatures. The height fallback covers all reduced signatures.
+    accDescr: Every least-height counterexample gives a point on the conic determined by its three squarefree parts. The active question asks whether a smaller positive primitive point can retain all three powers. The modular argument gives finiteness for fixed outside exponent pairs and fixed prime support in the cube-free and squarefree parts. The height fallback covers all reduced signatures.
     B["A hypothetical primitive equality"]
+    B -.->|Squarefree parts of all three terms| A["Active · Can a smaller positive conic point<br/>preserve all three integer powers?"]
     B -->|All reduced signatures| BM["Retired · Exclude locally primitive solutions<br/>with finitely many Brauer–Manin conditions"]
     B -->|All reduced signatures| U["The three terms give a rational<br/>point on a cubic curve"]
     U -->|Inverse doubling formula| D["Any rational half preserves both odd powers<br/>and forces 480 to divide XYH"]
@@ -48,7 +49,7 @@ flowchart TD
     B -->|Crossed divisibilities and prime criterion| X["Two varying outside primes<br/>imply a pair-dependent bound for p"]
     B -->|Distinct outside primes at least 7| R["For sufficiently large p, every even base<br/>gives a modular reference in one ordering"]
     R -->|Fixed line cover and modular comparison| G["For large p the full system is residually<br/>reducible and both outside primes divide B"]
-    G -.->|Every prescribed prime eventually divides B| A["Active · Can the cube-free and squarefree parts<br/>bound the exponent on the even base?"]
+    G -->|Every prescribed prime eventually divides B| CS["For fixed outside primes d,e ≥ 7 and fixed primes<br/>in the cube-free and squarefree parts, only finitely<br/>many primitive equalities remain"]
     G -->|Large p forces many base primes| W
     G -->|Large p forces 3 into the even base| I
     L -->|Fixed outside primes at least 7| V["At large p the cubic field has even class number<br/>and every prescribed prime eventually splits in the extension"]
@@ -62,6 +63,7 @@ flowchart TD
     classDef active fill:#d9f4e9,stroke:#24624c,color:#123c2f,stroke-width:3px
     class A active
     click B href "Beal.lean"
+    click CS href "#fixed-primes-in-the-cube-free-and-squarefree-parts"
     click BM href "#finite-brauer-conditions"
     click U href "#the-cubic-point-from-the-three-terms"
     click D href "#rational-halving-at-least-height"
@@ -100,6 +102,7 @@ Each route links to its hypotheses and evidence. The [full results catalogue](Re
 
 | Route | Result and evidence |
 | --- | --- |
+| <a name="fixed-primes-in-the-cube-free-and-squarefree-parts"></a>Fixed primes in the cube-free and squarefree parts | For each fixed pair of distinct odd-term prime exponents $d,e\ge7$ and finite prime set $S$, only finitely many primitive equalities with even base $B$ and odd prime exponent $p$ have both parts supported on $S$ in at least one ordering. Independently of $d,e$, specifying a prime $q\ge5$ dividing $B$ gives a computable bound on $p$ in terms of $S,q$. [Finiteness theorem, sharp bound at 5 and verification](Results.md#finiteness-with-fixed-primes-in-the-cube-free-and-squarefree-parts) |
 | <a name="bounded-trace-degree"></a>Finiteness at bounded trace degree | When $3\mid B$ and the even term is $B^p$ with prime $p\ge5$, every minimal-level form has $[\mathbb Q(a_3):\mathbb Q]\ge\log p/\log(4+2\sqrt3)$. For each fixed pair of distinct odd-term primes $d,e\ge7$, only finitely many equalities admit even one target of any prescribed bounded trace degree. [Theorem, hypotheses and verification](Results.md#finiteness-when-one-lowered-form-has-bounded-trace-degree) |
 | <a name="the-even-exponent-in-the-modular-degree"></a>The even exponent in the modular degree | For every primitive equality with even term $B^p$ and prime $p\ge5$, each odd divisor $q$ of $B$ contributes $1+v_p(v_q(B))$ to a lower bound for the valuation of the classical optimal modular degree. This includes $q=p$ and either placement of the even term. [Theorem and verification](Results.md#the-even-exponent-in-the-classical-modular-degree) |
 | <a name="modular-degree-for-fixed-outside-exponents"></a>Modular degree for fixed outside exponents | Fix distinct prime exponents $d,e\ge7$ on the odd terms and an integer $m\ge1$. Only finitely many primitive equalities with even term $B^p$ for prime $p\ge5$ can have a modular degree whose $p$-adic valuation is below $m$. The cutoff depends on $d,e,m$. [Proof and quantifiers](Results.md#the-even-exponent-in-the-classical-modular-degree) |
@@ -199,7 +202,7 @@ Each route links to its hypotheses and evidence. The [full results catalogue](Re
 
 ## Reproduce
 
-Run the commands from the repository root. The Lean lemma `Beal.brauer_boundary_contact` checks that nonzero local points can approach the boundary to any prescribed depth, including at primes dividing the exponent. The extension of the Brauer classes and the reciprocity argument have written proofs. The Python command checks the earlier rational-halving calculation on all 8,771 unordered primitive inputs of heights 3 through 240. [Brauer–Manin proof and verification](Results.md#what-a-finite-list-of-brauer-conditions-can-detect) · [Halving verification](Results.md#what-rational-halving-forces-at-least-height)
+Run the commands from the repository root. Lean checks the point count on the elliptic curve at 5 and the primitive identity $411^2-41^3=10^5$ attaining the square-and-cube bound. The modular comparison and the finiteness theorem have written proofs. The Python command checks the earlier rational-halving calculation on all 8,771 unordered primitive inputs of heights 3 through 240. [Square-and-cube verification](Results.md#finiteness-with-fixed-primes-in-the-cube-free-and-squarefree-parts) · [Halving verification](Results.md#what-rational-halving-forces-at-least-height)
 
 ```sh
 python3 -B verify_cubic_halving.py

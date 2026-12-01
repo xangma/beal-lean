@@ -4090,4 +4090,19 @@ theorem brauer_boundary_contact {q : ℕ} [Fact q.Prime] {u m : ℕ}
 
 #print axioms brauer_boundary_contact
 
+/-- The FNS curve 54a1 has two affine points over F₅ and one point at infinity. -/
+theorem cube_square_five_fibre :
+    (Finset.univ.filter (fun P : ZMod 5 × ZMod 5 =>
+      P.2 ^ 2 + P.1 * P.2 = P.1 ^ 3 - P.1 ^ 2 + 12 * P.1 + 8)).card = 2 := by
+  decide
+
+/-- The prime exponent five occurs with primitive square and cube and right base ten. -/
+theorem cube_square_five_endpoint :
+    (411 : ℤ) ^ 2 + (-41 : ℤ) ^ 3 = 10 ^ 5 ∧
+      Nat.Coprime 411 41 ∧ Nat.Coprime (411 * 41) 10 := by
+  decide
+
+#print axioms cube_square_five_fibre
+#print axioms cube_square_five_endpoint
+
 end Beal
