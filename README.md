@@ -6,9 +6,9 @@
 
 ## Current direction
 
-**Can the field of a point give an effective bound on the size of a counterexample?** A primitive $A^r+B^s=C^u=H$ gives the reduced fraction $t=A^r/H$, whose logarithmic height is $\log H$. For each fixed mixed reduced exponent triple, Darmon and Granville lift this $t$ to a point on a curve of genus greater than one. The chosen cover bounds the field degree and restricts the primes that can ramify. The active test asks whether those facts and the three power multiplicities yield an effective upper bound for $\log H$ as the exponents and bases vary. The dependence on the curve and its primes of bad reduction enters this question. [Darmon–Granville, §3](https://www.math.mcgill.ca/darmon/pub/Articles/Research/12.Granville/pub12.pdf#page=14) · [Full-conjecture height criterion](FullConjecture.md#a-height-estimate-that-would-suffice)
+**Where the height of a hypothetical counterexample appears.** Let $A^r+B^s=C^u=H$ be primitive, $h=\log H$ and $M=\max(r,s,u)$. For every remaining exponent triple one can choose a curve from the exponents alone. Each point above $t=A^r/H$ then lies in a number field of logarithmic root discriminant $O(\log^2(2M))$, uniformly in all three bases. The integral fibre records how closely its points meet modulo primes. Its normalized log index, measured relative to a fixed split fibre, is at least $4h/3-O(\log(2+h))$. Even a completely split local fibre can have arbitrarily large index. An upper bound for the height of a Beal solution remains open. [Field and index theorem](LiftedPointHeight.md) · [Exact estimates](Results.md#what-the-field-of-a-lifted-point-controls)
 
-**Why changing the isolated term stops.** For every reduced exponent triple with at least two distinct values, a rational change of $t$ that uses only the three power multiplicities gives one of six permutations. Each preserves $H$, including when a term is a fourth power. An extra root in a quadratic field can produce a smaller sum. In the power-of-two test at index one, when both left prime exponents exceed $\ell+1$ for every prime $\ell$ of $AB$, neither real factor admits the required root. This proves where the descent stops and leaves the existence of an integer solution in that case open. [Six-permutation theorem](LeastHeightDescent.md#rational-changes-of-parameter) · [Smaller sum and its hypotheses](Results.md#when-changing-the-isolated-term-can-lower-height)
+**Can a pair of lifted points give an independent upper bound?** After accounting for the split reference fibre and the relative field discriminant, the total index recovers a weighted sum of $\log A,\log B,\log C$. The active test keeps one point and its image under a symmetry of the cover separate. It asks whether their intersections at the primes of the actual bases, together with their real and complex embeddings, satisfy a stronger global constraint. A sufficiently small upper bound in terms of the distinct prime divisors of $ABC$ would reduce the conjecture to a finite search. [The missing inequality](LiftedPointHeight.md#the-remaining-inequality) · [Full-conjecture height criterion](FullConjecture.md#a-height-estimate-that-would-suffice)
 
 **What the power-of-two exclusions cover.** For a primitive $A^r+B^p=2^n$ with odd prime $r,p$ and $n\ge3$, the index relative to the smallest representation with the same squarefree parts is 1 or a single large prime. This rules out infinitely many pairs of squarefree parts, including $13,19$, at every height. A second test reaches some cases with index 1. For every odd squarefree $F>1$ and odd prime $p$, one can compute a divisor $M(F,p)$ that excludes $(Fa^2)^r+B^p=2^n$ whenever $M(F,p)\mid B$, for every odd $r\ge3$. For $F=5,p=7$, the divisor 631 suffices. Forcing such a divisor in the actual bases remains open. [Dyadic index and family exclusions](DyadicCoordinateIndex.md) · [Divisor test and its scope](Results.md#a-divisor-test-for-simultaneous-powers)
 
@@ -29,9 +29,10 @@ config:
 ---
 flowchart LR
     accTitle: Research priorities for Beal’s conjecture
-    accDescr: The active question asks whether the field of a point above a primitive solution can effectively bound its height as the exponents vary. Universal rational changes based on the three power multiplicities preserve height. For powers of two, the index and real quadratic traces exclude specific families. Other results give height bounds, gap bounds and class-field exclusions. A uniform radical bound would suffice for the full conjecture.
+    accDescr: For every remaining exponent triple the field of a lifted point has bounded logarithmic root discriminant, while the index of its integral fibre records the height. The active question asks whether two individual lifts give a stronger global bound. Universal rational changes based on the power multiplicities preserve height. Other results give family exclusions and height bounds. A uniform radical bound would reduce Beal to a finite search.
     B["Full Beal after reduction<br/>Each exponent is 4 or an odd prime"]
-    B ==> A["ACTIVE · Height of a lifted point<br/>Can its field degree and ramification<br/>bound the size of the power sum?"]
+    B ==> L["ESTABLISHED · Field of a lifted point<br/>The exponents bound its root discriminant<br/>The integral fibre records the height"]
+    L ==> A["ACTIVE · A pair of lifted points<br/>Can their intersections at the base primes<br/>give a stronger global bound?"]
     B --> V["ESTABLISHED · Powers of two<br/>The index and the trace test<br/>exclude particular families"]
     B --> T["ESTABLISHED · A matching right power<br/>In Aʳ + Bᵖ = 2ᵏᵖ, each prime p ≥ 5<br/>leaves finitely many r at every height"]
     B --> M["ESTABLISHED · A family with B unrestricted<br/>No dyadic equality with A = 23ⁱ aˢ<br/>for r ≥ 3 and prime s ≥ 7"]
@@ -53,7 +54,7 @@ flowchart LR
     classDef fallback fill:#f0eafb,stroke:#77599c,color:#39284e
     classDef retired fill:#eef0f2,stroke:#737a80,color:#333a40,stroke-dasharray:2 3
     class A active
-    class E,G,P,H,C,M,V,T established
+    class E,G,P,H,C,M,V,T,L established
     class O,J,D,K parked
     class F fallback
     class R,W retired
@@ -78,7 +79,8 @@ For every fixed $C$, balanced candidates with growing prime exponents can have m
 
 | Status | Route | Result or missing ingredient |
 | --- | --- | --- |
-| **Active** | Height of the point above a primitive solution | Can the field degree, ramification and contact orders on a three-point cover bound $\log(C^u)$ effectively, with the dependence on the varying exponents and bases explicit? [Current test](#current-direction) |
+| **Active** | A point and its image under a symmetry of the cover | Does the arithmetic of this pair constrain its intersections at the actual base primes beyond the weighted sum already fixed by the three powers? [Current test](#current-direction) |
+| Established | Field discriminant and integral index for every remaining signature | With $M=\max(r,s,u)$, the logarithmic root discriminant is $O(\log^2(2M))$. The excess normalized log index is at least $\tfrac43\log H-O(\log(2+\log H))$. A global upper estimate on that index remains open. [Theorem and finite-search threshold](Results.md#what-the-field-of-a-lifted-point-controls) |
 | Established | Descent when a quadratic root exists | For $p\ge5$ the root for $B^p$ forces distinct primes at least $2p-1$ in $A$ and $C$. When $p\nmid AC$ and $B$ is itself a power of exponent at least three, a smaller primitive Beal solution follows. [Exact hypotheses and the index-one case](Results.md#when-changing-the-isolated-term-can-lower-height) |
 | Established | Real quadratic traces at both summands | For every odd squarefree $F>1$ and odd prime $p$, a computable divisor $M(F,p)$ excludes $M(F,p)\mid B$ in $(Fa^2)^r+B^p=2^n$ for odd $r\ge3$. Forcing divisibility from the equality remains open. [Divisor criterion and varying right bases](Results.md#a-divisor-test-for-simultaneous-powers) |
 | Established | The dyadic index for arbitrary squarefree parts | A primitive equality with odd prime $r,p$ has index 1 or a prime $t>\max(r,p,\sqrt{n-2})$. The prime case gives a smaller equality unless $t$ divides a smallest coordinate. [Theorem and descent](Results.md#the-dyadic-index-is-one-or-a-single-large-prime) |

@@ -12,6 +12,7 @@ public import Mathlib.Data.Rat.Lemmas
 public import Mathlib.Data.ZMod.Basic
 public import Mathlib.Dynamics.PeriodicPts.Lemmas
 public import Mathlib.GroupTheory.Goursat
+public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 public import Mathlib.NumberTheory.Padics.PadicVal.Basic
 public import Mathlib.RingTheory.Polynomial.Dickson
 public import Mathlib.Tactic.LinearCombination
@@ -2892,6 +2893,83 @@ theorem least_height_permutations (a b : ℤ) :
     max |b-a| (max |b| |(b-a)-b|) = max |a| (max |b| |a-b|) := by
   rw [abs_sub_comm b a, show (b-a)-b = -a by ring, abs_neg]
   constructor <;> simp only [max_comm, max_left_comm]
+
+/-- Two assigned eigenvalue traces determine the diagonal entries of
+    the second determinant-one matrix in the triangle cover. -/
+theorem lifted_triangle_traces {F : Type*} [Field F] (a b S T : F) (hab : a ≠ b) :
+    let x := (T-b*S)/(a-b)
+    let y := S-x
+    x*y-(x*y-1)=1 ∧ x+y=S ∧ a*x+b*y=T := by
+  dsimp
+  refine ⟨by ring, by ring, ?_⟩
+  field_simp [sub_ne_zero.mpr hab]
+  ring
+
+/-- Change of lattice in a trace pairing contributes the square of the index. -/
+theorem lifted_trace_determinant {F ι : Type*} [CommRing F] [Fintype ι] [DecidableEq ι]
+    (basis gram : Matrix ι ι F) :
+    (basis.transpose * gram * basis).det = basis.det^2 * gram.det := by
+  simp only [Matrix.det_mul, Matrix.det_transpose]
+  ring
+
+/-- Doubling the length of the tame contact lattice with basis
+    1, π^k y, ..., π^((n-1)k) y^(n-1) gives k n (n-1). -/
+theorem lifted_tame_index (k n : ℕ) :
+    2 * (∑ j ∈ Finset.range n, k*j) = k*n*(n-1) := by
+  induction n with
+  | zero => simp
+  | succ n ih =>
+    rw [Finset.sum_range_succ, Nat.mul_add, ih, Nat.succ_sub_one]
+    cases n with
+    | zero => simp
+    | succ n =>
+      rw [Nat.succ_sub_one]
+      ring
+
+/-- The divisor of the pulled back pluricanonical differential at infinity. -/
+theorem lifted_infinity_order (a b m : ℚ) {u : ℚ} (hu : u ≠ 0) :
+    -2*m*u + m*(u-1) + m*u*(1-a) + m*u*(1-b)
+      = m*u*(1-a-b-1/u) := by
+  field_simp
+  ring
+
+/-- The three weighted finite contacts carry at least four thirds
+    of the logarithmic height, up to an absolute additive constant. -/
+theorem lifted_index_height {X Y a b c : ℝ} (hx : 1 ≤ X) (hy : 1 ≤ Y)
+    (ha : 2/3 ≤ a) (hb : 2/3 ≤ b) (hc : 2/3 ≤ c) :
+    4/3 * Real.log (X+Y) - 2/3 * Real.log 2 ≤
+    a*Real.log X + b*Real.log Y + c*Real.log (X+Y) := by
+  have Xpos : 0 < X := by linarith
+  have Ypos : 0 < Y := by linarith
+  have XYpos : 0 < X*Y := mul_pos Xpos Ypos
+  have Hpos : 0 < X+Y := by linarith
+  have hprod : X+Y ≤ 2*(X*Y) := by
+    nlinarith [mul_nonneg Xpos.le (sub_nonneg.mpr hy),
+      mul_nonneg Ypos.le (sub_nonneg.mpr hx)]
+  have hlog := Real.log_le_log Hpos hprod
+  rw [Real.log_mul (by norm_num) XYpos.ne',
+    Real.log_mul Xpos.ne' Ypos.ne'] at hlog
+  have hX := mul_le_mul_of_nonneg_right ha (Real.log_nonneg hx)
+  have hY := mul_le_mul_of_nonneg_right hb (Real.log_nonneg hy)
+  have hH := mul_le_mul_of_nonneg_right hc
+    (Real.log_nonneg (show 1 ≤ X+Y by linarith))
+  linarith
+
+/-- Absorb an independent upper bound on the order index using the
+    radical slope of a Beal counterexample. -/
+theorem lifted_index_cutoff {h R J E K b : ℝ} (hb : 0 ≤ b) (hslope : b < 140/71)
+    (hr : R ≤ 71/105*h) (hindex : 4/3*h ≤ J+E) (hbound : J ≤ b*R+K) :
+    h ≤ (K+E)/(4/3-71/105*b) := by
+  have hpos : 0 < 4/3-71/105*b := by linarith
+  apply (le_div_iff₀ hpos).mpr
+  nlinarith only [mul_le_mul_of_nonneg_left hr hb, hindex, hbound]
+
+#print axioms lifted_triangle_traces
+#print axioms lifted_trace_determinant
+#print axioms lifted_tame_index
+#print axioms lifted_infinity_order
+#print axioms lifted_index_height
+#print axioms lifted_index_cutoff
 
 #print axioms least_height_reverse_factor
 #print axioms least_height_difference_lower

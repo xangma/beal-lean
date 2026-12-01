@@ -2,6 +2,30 @@
 
 The proof notes below give the hypotheses, deductions and certificates for each route. The README records which question is being pursued. [Current direction](README.md#current-direction) · [Proof pathway](README.md#pathways-to-resolving-the-conjecture)
 
+## What the field of a lifted point controls
+
+Let $A^r+B^s=C^u=H$ be a primitive positive equality with nonunit bases and reduced exponents. Put $t=A^r/H$, $h=\log H$, $M=\max(r,s,u)$ and $R=\operatorname{rad}(ABC)$, the product of the distinct prime divisors of the bases. For every remaining exponent triple, including repetitions and fourth powers, there is a three-point Galois cover of degree $d$ with $\log d\ll\log(2M)$, chosen before the bases. Over its defining field $K$ the reference fibre at $t=2$ splits completely. Every point $P$ above the Beal parameter lies in $L=K(P)$ with $[L:\mathbb Q]\le d^3$ and
+
+$$
+\log\operatorname{rd}(L)\le\log\operatorname{rad}(2d)+3\omega(2d)\log d
+  \ll \log^2(2M).
+$$
+
+Here $\operatorname{rd}(L)=|\operatorname{disc}(L)|^{1/[L:\mathbb Q]}$ and $\omega$ counts distinct prime factors. The constants are effective and absolute. The actual power multiplicities make $L/K$ unramified away from $2d$, even at the primes dividing $ABC$ outside that set. [Construction and proof](LiftedPointHeight.md#a-cover-and-a-field-chosen-from-the-exponents) · [Marked covers, Proposition 11.4](https://arxiv.org/pdf/1907.05002#page=43) · [Specialization, Proposition 3.2](https://www.math.mcgill.ca/darmon/pub/Articles/Research/12.Granville/pub12.pdf#page=14)
+
+### The integral fibre records the height
+
+Let $J(t)$ be twice the log of the index of the integral fibre in its maximal order, divided by $d[K:\mathbb Q]$. Put $\Delta J=J(t)-J(2)$. Taking the difference cancels the fixed vertical contribution from bad reduction. With $D_{\rm rel}=\log N_{K/\mathbb Q}(\mathfrak d_{L/K})/[L:\mathbb Q]$ the exact identity is
+
+$$
+\Delta J+D_{\rm rel}
+=(r-1)\log A+(s-1)\log B+(u-1)\log C-(1-1/r)\log 2.
+$$
+
+The field estimate gives $0\le D_{\rm rel}\le\log(d\operatorname{rad}(2d))$. The equality $A^r+B^s=H$ supplies the lower bound $\Delta J\ge\tfrac43h-\tfrac53\log 2-\log(d\operatorname{rad}(2d))$. For $H=2^N$ the prime 2 alone contributes $(1-1/u)N\log2+O(\log(2N))$ to $\Delta J$, including at dyadic representation index one. In a split local model at a good prime, contact of order $nj$ at a branch of order $n$ gives index length $jn(n-1)/2$ per block for every $j\ge1$. Thus this local index can grow in a fixed split field. [Discriminant identity and local calculation](LiftedPointHeight.md#where-the-height-occurs-on-this-fibre)
+
+An effective independent upper bound $\Delta J\le\beta\log R+C_0(1+\log d)^j$ with absolute constants $0\le\beta<140/71$ and $C_0,j\ge0$ would give an absolute height cutoff. Indeed $\log R<(71/105)h$ for any remaining counterexample and $M\log2\le h$. The positive difference $4/3-(71/105)\beta$ allows the logarithmic error to be absorbed. The upper estimate remains open, and a finite range would still have to be resolved. The active test examines individual pairs of points in the fibre for an arithmetic constraint lost in the total index. [Finite-search implication](LiftedPointHeight.md#the-remaining-inequality) · [Earlier radical bound](FullConjecture.md#a-height-estimate-that-would-suffice)
+
 ## When changing the isolated term can lower height
 
 Consider a least-height primitive positive equality $X+Y=H$ with $X=A^r$, $Y=B^s$, $H=C^u$, each exponent independently 4 or an odd prime. For the parameter $t=X/H$, the three powers prescribe multiplicities at $0,1,\infty$. If at least two exponents differ, **every rational change that transfers those multiplicities alone to another reduced exponent triple is one of six permutations of the marked points**. This holds even when the target triple is chosen after the source. For $t=a/b$ in lowest terms, each permutation preserves $\max(|a|,|b|,|b-a|)=H$. The proof counts ramification over the three points and rules out every degree above one. All-equal signatures are covered by Fermat’s Last Theorem. [Rational change-of-parameter theorem](LeastHeightDescent.md#rational-changes-of-parameter) · [Riemann–Hurwitz formula](https://stacks.math.columbia.edu/tag/0C1B)
@@ -12,7 +36,7 @@ In the index-one test with $H=2^n$ and distinct odd primes $r,p>\ell+1$ for ever
 
 ### The field of a point above the parameter
 
-For pairwise distinct reduced exponents $r,s,u$, a nontrivial connected geometric Galois cover branched only at $0,1,\infty$ with inertia orders dividing $r,s,u$ has a perfect group. Its three inertia generators have product one and pairwise coprime orders, so their images in any abelian quotient are trivial. A nonabelian simple quotient retains all three inertia images. This is a statement about the cover. The Galois group after specialization at the integer solution can be smaller. For a fixed hyperbolic signature, the construction of Darmon and Granville bounds the degree of the specialized field and confines ramification to a finite set depending on the cover. The active question is whether the point forced by the power sum then satisfies an effective bound on $h(t)=\log H$ useful across signatures. [Geometric group and specialization](LeastHeightDescent.md#rational-changes-of-parameter) · [Darmon–Granville, Propositions 3.1 and 3.2](https://www.math.mcgill.ca/darmon/pub/Articles/Research/12.Granville/pub12.pdf#page=13)
+For pairwise distinct reduced exponents $r,s,u$, a nontrivial connected geometric Galois cover branched only at $0,1,\infty$ with inertia orders dividing $r,s,u$ has a perfect group. Its three inertia generators have product one and pairwise coprime orders, so their images in any abelian quotient are trivial. A nonabelian simple quotient retains all three inertia images. The Galois group after specialization at the integer solution can be smaller. For a fixed hyperbolic signature, the construction of Darmon and Granville bounds the degree of the specialized field and confines ramification to a finite set depending on the cover. The quantitative construction above bounds the root discriminant across signatures and identifies the index in which the height appears. [Geometric group and specialization](LeastHeightDescent.md#rational-changes-of-parameter) · [Quantitative field and index bounds](LiftedPointHeight.md) · [Darmon–Granville, Propositions 3.1 and 3.2](https://www.math.mcgill.ca/darmon/pub/Articles/Research/12.Granville/pub12.pdf#page=13)
 
 ## A divisor test for simultaneous powers
 
@@ -519,6 +543,8 @@ The repository pins Lean 4.36.0 and mathlib revision `fc4f59e577feb1a4956671bc04
 lake exe cache get
 lake build
 ```
+
+For the lifted-point result, `lake env lean ThreePowers.lean` checks six supporting lemmas on the matrix traces, the square of the index in a trace determinant, the local index length, the differential at infinity, the lower bound from the height and the conditional cutoff. All six passed with standard Lean axioms, and the full pinned build passed. The marked cover, specialization and discriminant on the arithmetic surface are written proofs. [Lean declarations](ThreePowers.lean) · [Theorem and hypotheses](LiftedPointHeight.md)
 
 For the least-height argument, `lake env lean ThreePowers.lean` checks nine supporting lemmas, including the signed difference-quotient inequality, the smaller-height identity, the degree bound and invariance under the six permutations. These declarations passed with standard Lean axioms, and the full pinned build passed. The quadratic-field, Kummer and geometric arguments are written proofs. [Lean declarations](ThreePowers.lean) · [Proof and exact scope](LeastHeightDescent.md)
 
