@@ -145,10 +145,6 @@ The verification guide gives all commands and records what each one checks. [Lea
 
 ### Interactive pathway
 
-Expand the route groups above to browse in the private repository. For an offline, searchable guide with a clickable proof map, run the following from a checkout with Pandoc and Mermaid CLI (`mmdc`) installed, then open `beal-pathway.html` in a browser. The export reads the diagram and route entries directly from this page. Its evidence links point to the checked-out revision on GitHub.
+Edit this README to change the proof pathway. On changes to the guide or its renderer on `main`, GitHub Actions builds the interactive version from the same introduction, question, diagram, and route tables. Open the latest successful run, download `beal-pathway`, and open its `index.html`. The file works offline and links to evidence at the revision it was built from. [Pathway builds](https://github.com/xangma/beal-lean/actions/workflows/pathway.yml)
 
-```sh
-pandoc README.md -f gfm+tex_math_dollars -t html5 --mathml --standalone \
-  --lua-filter=pathway-map.lua --template=pathway.template.html \
-  --metadata revision="$(git rev-parse HEAD)" -o beal-pathway.html
-```
+For a local build, run `./build-pathway.sh` with Pandoc and Mermaid CLI (`mmdc`) installed, then open `_site/index.html`. The script also accepts an output file path. To publish the same output after the repository becomes public, choose **GitHub Actions** in the repository’s Pages settings, set the Actions variable `PUBLISH_PATHWAY` to `true`, and run the pathway workflow on `main`.

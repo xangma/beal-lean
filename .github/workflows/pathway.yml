@@ -1,0 +1,74 @@
+name: Proof pathway
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - README.md
+      - build-pathway.sh
+      - pathway.template.html
+      - pathway-map.lua
+      - .github/workflows/pathway.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pathway-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    outputs:
+      pages_package: ${{ steps.pages.outcome }}
+    env:
+      PUPPETEER_EXECUTABLE_PATH: /usr/bin/google-chrome
+      PUPPETEER_SKIP_DOWNLOAD: "true"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install Pandoc and Mermaid CLI
+        working-directory: ${{ runner.temp }}
+        run: |
+          curl -fsSLo pandoc.deb https://github.com/jgm/pandoc/releases/download/3.10.2/pandoc-3.10.2-1-amd64.deb
+          echo '6c06b69b49ae95087573631a6fcafb233ab7ab51e5cfa73f7539d6c964a2640d  pandoc.deb' | sha256sum -c -
+          dpkg-deb -x pandoc.deb pandoc
+          npm install --prefix mermaid --no-audit --no-fund @mermaid-js/mermaid-cli@11.4.2
+          echo "$PWD/pandoc/usr/bin" >> "$GITHUB_PATH"
+          echo "$PWD/mermaid/node_modules/.bin" >> "$GITHUB_PATH"
+      - name: Build and open the pathway in Chrome
+        run: |
+          ./build-pathway.sh
+          google-chrome --headless --dump-dom "file://$PWD/_site/index.html" > "$RUNNER_TEMP/pathway-dom.html"
+          grep -Fq 'aria-current="page"' "$RUNNER_TEMP/pathway-dom.html"
+      - name: Save the offline guide
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: beal-pathway
+          path: _site/index.html
+          if-no-files-found: error
+      - name: Package the guide for an enabled public site
+        id: pages
+        if: github.ref == 'refs/heads/main' && github.event.repository.visibility == 'public' && vars.PUBLISH_PATHWAY == 'true'
+        uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    if: needs.build.outputs.pages_package == 'success'
+    runs-on: ubuntu-24.04
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.site.outputs.page_url }}
+    steps:
+      - name: Publish the built guide
+        id: site
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

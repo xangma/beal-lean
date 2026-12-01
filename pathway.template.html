@@ -89,9 +89,7 @@
 <main class="sheet">
   <header>
     <div class="top"><h1>Beal proof pathway</h1><a id="guide" href="https://github.com/xangma/beal-lean#pathways-to-resolving-the-conjecture">Proof guide ↗</a></div>
-    <p class="intro">Beal’s conjecture asks whether a prime must divide all three bases whenever
-      <math><msup><mi>A</mi><mi>r</mi></msup><mo>+</mo><msup><mi>B</mi><mi>s</mi></msup><mo>=</mo><msup><mi>C</mi><mi>u</mi></msup></math>
-      in positive integers with <math><mi>r</mi><mo>,</mo><mi>s</mi><mo>,</mo><mi>u</mi><mo>&gt;</mo><mn>2</mn></math>.</p>
+    <div id="introduction"></div>
   </header>
   <details id="map-panel" hidden>
     <summary>Proof map <span class="chevron" aria-hidden="true"></span></summary>
@@ -121,6 +119,12 @@
   const revision = document.querySelector('meta[name="source-revision"]').content;
   const guide = "https://github.com/xangma/beal-lean/blob/" + encodeURIComponent(revision) + "/README.md";
   byId("guide").href = guide + "#pathways-to-resolving-the-conjecture";
+  const introduction = source.querySelector("h1 + p").cloneNode(true);
+  introduction.className = "intro";
+  for (const link of introduction.querySelectorAll("a[href]")) {
+    link.href = new URL(link.getAttribute("href"), guide).href;
+  }
+  byId("introduction").append(introduction);
 
   function textOf(node) {
     const copy = node.cloneNode(true);
