@@ -2797,6 +2797,112 @@ theorem real_trace_split_witness : Nat.Prime 631 ∧
   · norm_num
   · decide
 
+/-- Switching the isolated positive terms rescales the first embedding
+    of the normalized real factor by a power of the same exponent. -/
+theorem least_height_reverse_factor {K : Type*} [Field K] {w : K} (hw : w ≠ 0)
+    (v Z x : K) (p : ℕ) :
+    (v/w)^p*(w^p*(w*Z+v*x)) = v^p*(v*x+w*Z) := by
+  rw [div_pow]
+  field_simp
+  ring
+
+/-- In the signed comparison all terms of the difference quotient are
+    positive. Pairing them gives the factor 2h+1 in its lower bound. -/
+theorem least_height_difference_lower {a b : ℝ} (hb : 0 ≤ b) (hab : b ≤ a) (h : ℕ) :
+    ((2*(h : ℝ)+1)*(a*b)^h)*(a-b) ≤ a^(2*h+1)-b^(2*h+1) := by
+  induction h with
+  | zero => simp
+  | succ h ih =>
+    have ha := hb.trans hab
+    have hp := mul_le_mul_of_nonneg_left ih (mul_nonneg ha hb)
+    have hs := mul_nonneg (sub_nonneg.mpr hab) (sq_nonneg (a^(h+1)-b^(h+1)))
+    push_cast
+    calc
+      _ ≤ (a*b)*(a^(2*h+1)-b^(2*h+1))+
+          (a-b)*(a^(2*(h+1))+b^(2*(h+1))) := by
+        ring_nf at hp hs ⊢
+        linarith only [hp, hs]
+      _ = _ := by ring
+
+/-- The two smaller squares differ by the omitted base. -/
+theorem least_height_root_difference (a b : ℝ) :
+    ((a-b)/2)^2+a*b = ((a+b)/2)^2 := by ring
+
+/-- The unweighted smaller equality contradicts least height exactly
+    when the third term has an admissible power representation as well. -/
+theorem least_height_root_descent {H D a b c V k r u : ℕ}
+    (hc : 0 < c) (hV : 1 < V) (hheight : H = D*V^2)
+    (hD : D = c^u) (heq : a^r+b^k = D) :
+    a^r+b^k = c^u ∧ c^u < H := by
+  subst D
+  have hp := pow_pos hc u
+  have hv : 1 < V^2 := one_lt_pow₀ hV (by decide)
+  exact ⟨heq, by simpa [hheight] using Nat.mul_lt_mul_of_pos_left hv hp⟩
+
+/-- Three trace ratios on the same conic, before adjoining the roots
+    of all three coordinates. The identities are cleared of denominators. -/
+theorem least_height_conic_ratios {K : Type*} [CommRing K] (v t i : K) (hi : i^2 = -1) :
+    let x := v*(t^2-1)
+    let y := 2*v*t
+    let z := v*(t^2+1)
+    x^2+y^2=z^2 ∧ z+x=t*y ∧ (t-1)*(z+y)=(t+1)*x ∧
+      (t-i)*(x+i*y)=(t+i)*z := by
+  dsimp
+  refine ⟨by ring, by ring, by ring, ?_⟩
+  linear_combination (-2*v*t)*hi
+
+/-- The six divisor rows on the generic conic, with coefficients in any
+    residue ring. The two possible defects are killed by 2. -/
+theorem least_height_divisor_relations {R : Type*} [CommRing R] {x y z a b c : R}
+    (hv : x+y+z=0) (ht : y=b) (h1 : x= -a) (hm1 : x=a)
+    (hi : z= -c) (hmi : z=c) : 2*a=0 ∧ 2*c=0 ∧ a+b+c=0 := by
+  refine ⟨?_, ?_, ?_⟩
+  · linear_combination h1-hm1
+  · linear_combination hi-hmi
+  · linear_combination hv-hm1-ht-hmi
+
+/-- At least three source marks must absorb a total deficit of two when
+    each exceptional preimage contributes strictly less than one. -/
+theorem least_height_three_marks {ι : Type*} (E : Finset ι) (mass : ι → ℚ)
+    (hpos : ∀ i ∈ E, 0 < mass i) (hd : 2 ≤ ∑ i ∈ E, (1-mass i)) : 3 ≤ E.card := by
+  by_cases hE : E.Nonempty
+  · have hs := Finset.sum_pos hpos hE
+    rw [Finset.sum_sub_distrib] at hd
+    simp only [Finset.sum_const, nsmul_eq_mul, mul_one] at hd
+    have hh : (2 : ℚ) < E.card := by linarith
+    exact_mod_cast hh
+  · norm_num [Finset.not_nonempty_iff_eq_empty.mp hE] at hd
+
+/-- Once two distinct reciprocal orders match, any remaining source
+    order matches one of the three target slots. Riemann--Hurwitz
+    then forces degree one after ruling out degree two. -/
+theorem least_height_mixed_degree {x y z v : ℚ} {d : ℕ} (hd : 0 < d) (h2 : d ≠ 2)
+    (hx : x ≤ 1/3) (hy : y ≤ 1/3) (hv : v ≤ 1/3)
+    (hpos : 0 < 1-x-y-v) (hm : z=v ∨ z=x ∨ z=y)
+    (hbound : d*(1-x-y-v) ≤ 1-x-y-z) : d=1 := by
+  by_contra hn
+  have hd' : (2 : ℚ) < d := by exact_mod_cast (by omega : 2 < d)
+  have ht := (mul_lt_mul_of_pos_right hd' hpos).trans_le hbound
+  rcases hm with h | h | h <;> rw [h] at ht <;> linarith
+
+/-- The primitive triangle height of a parameter is invariant under the
+    two generators of its six marked permutations. -/
+theorem least_height_permutations (a b : ℤ) :
+    max |b| (max |a| |b-a|) = max |a| (max |b| |a-b|) ∧
+    max |b-a| (max |b| |(b-a)-b|) = max |a| (max |b| |a-b|) := by
+  rw [abs_sub_comm b a, show (b-a)-b = -a by ring, abs_neg]
+  constructor <;> simp only [max_comm, max_left_comm]
+
+#print axioms least_height_reverse_factor
+#print axioms least_height_difference_lower
+#print axioms least_height_root_difference
+#print axioms least_height_root_descent
+#print axioms least_height_conic_ratios
+#print axioms least_height_divisor_relations
+#print axioms least_height_three_marks
+#print axioms least_height_mixed_degree
+#print axioms least_height_permutations
+
 #print axioms real_trace_shared_square
 #print axioms real_trace_norm
 #print axioms real_trace_norm_lower
