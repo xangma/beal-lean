@@ -69,6 +69,41 @@ None becomes a $q$-th power in $E$ for its assigned reduced exponent $q$. For an
 \]
 Hence $2a=2c=0$ and $a+b+c=0$. For odd $q$ this forces all three coefficients to vanish. For $q=4$ it precludes a nonzero relation supported on a single class. At every place of the $t$-curve where an $f_j$ has a zero or pole, one of $x,y,z$ has valuation $1$ or $-1$ before adjoining the roots, including $y$ at infinity. The resulting valuations of each $f_j$ are multiples of $m$. This verifies compatibility even with the power-ideal condition on this curve. The constant field and its valuations differ from integer arithmetic. The construction rules out a forced radical from the three power identities alone and gives no integer counterexample. [Kummer theory](https://kskedlaya.org/cft/root-1-2.html)
 
+## Descent on the conic of the three square classes
+
+Write the actual terms as $F x_0^2+G y_0^2=K z_0^2=H$, with positive coordinates and squarefree, pairwise coprime $F,G,K$. Among primitive positive sums in these ordered square classes, **every sum of least height has a term with a prime of multiplicity one or two**. A putative Beal counterexample always gives such a sum of height $H'<H^{71/105}$. This holds for every placement of the even term, repeated exponents, and fourth powers.
+
+**The height of the smaller sum.** The input determines the roots $G y_0/z_0\bmod F$, $F x_0/z_0\bmod G$ and $F x_0/y_0\bmod K$. Primitivity makes every denominator a unit in its respective modulus. Their squares are $GK,FK,-FG$, respectively. Cochrane–Mitchell's refinement of Holzer's theorem, applied to exactly these roots $\lambda_F,\lambda_G,\lambda_K$, gives a nonzero integral conic point satisfying
+\[
+\begin{gathered}
+ G y\equiv\lambda_F z\pmod F,\qquad F x\equiv\lambda_G z\pmod G,\qquad
+ F x\equiv\lambda_K y\pmod K,\\
+ |x|\le\sqrt{GK},\qquad |y|\le\sqrt{FK},\qquad |z|\le\sqrt{FG}.
+\end{gathered}
+\]
+Divide the coordinates by their common gcd and take absolute values. This preserves the conic and its bounds. The resulting terms are pairwise coprime. A prime common to two terms divides all three. Away from $FGK$ it would divide all coordinates. At a prime of one coefficient the other terms would both be divisible by its square, forcing it into the remaining coordinate too. The root congruences above apply before normalization. [Cochrane–Mitchell, theorem and equations (2), (4)](https://www.math.ksu.edu/~cochrane/research/legendre.pdf#page=2)
+
+The right coordinate is nonzero. Vanishing of a left coordinate forces the other left coefficient and $K$ both to be 1 by squarefreeness. Outside those cases the resulting triple is positive, with $H'=Kz^2\le FGK\le\operatorname{rad}(ABC)<H^{71/105}$. A positive additive triple can have a term equal to 1. [Radical and height bounds](FullConjecture.md#a-height-estimate-that-would-suffice)
+
+In the boundary cases write the conic as $M v^2+w^2=t^2$. For $M>1$ the Holzer bound $t^2\le M$ permits only a zero coordinate. A positive primitive choice $(v,w,t)$ is $(1,(M-1)/2,(M+1)/2)$ for odd $M>1$, and $(2,M-1,M+1)$ for even $M$. Each prime of $M$ must divide the original $v_0$, since otherwise it occurs just once in the original power. Thus $M^3\le Mv_0^2<H$. The constructed height is at most $(M+1)^2<(H^{1/3}+1)^2<H^{71/105}$, using the established $H\ge2^{80}$, so $(1+H^{-1/3})^2\le(9/8)^2<H^{1/105}$. For $F=G=K=1$ take $(3,4,5)$ of height 25.
+
+**Why every point at the guaranteed height fails.** Put $M=\max(F,G,K)>1$. Pairwise coprimality gives $FGK<M^3$. At *every* positive conic point of height $H'<M^3$, the coordinate $w$ at $M$ satisfies $0<w<M$. Some prime of the squarefree $M$ is missing from $w$ and occurs exactly once in $Mw^2$. This excludes every positive point in the Holzer box, even allowing the target exponents to change. In the boundary construction $(M+1)^2<M^3$ for $M\ge3$. For $M=2$ every positive point of height at most 9 has right term 4 or 9, each with a prime of multiplicity two. For the all-square conic the only squares through 25 that are powers of exponent at least three are 1 and 16, and no two of these sum to another. This proves the least-height assertion in every case.
+
+For squarefree $S$ and odd $k\ge3$, the term $S w^2$ is a $k$th power precisely when $w=S^{(k-1)/2}v^k$ for an integer $v>0$. Its positive $k$th root must have squarefree part $S$ and hence be $S v^2$. In $w$ the valuations at primes of $S$ must be $(k-1)/2\bmod k$ and all other valuations must be multiples of $k$. For $k=4$ the conditions are $S=1$ and $w=v^2$. Thus every three-power point has $H'\ge\max(F^3+G^3,K^3)$. Keeping the full original valuations of $z_0$ forces $z_0\mid z$ and $H'\ge H$. If the original $C$ is squarefree and $u$ odd, even keeping just its square class and its exponent forces $H'\ge C^u=H$. For $u=3$ this last bound persists after changing all three exponents and permuting the classes, since the term of class $C$ is always at least $C^3$.
+
+**What finite congruences can preserve.** For every positive primitive input point $P=(x_0,y_0,z_0)$ on this conic and every modulus $m\ge1$, there are infinitely many positive primitive conic points congruent to $P$ coordinate by coordinate modulo $m$, with a distinct new prime of multiplicity exactly two in *each* term. The new primes can avoid any finite set, including all divisors of the input terms.
+
+Set $D=FG$ and $J=4FGK z_0^3$. With $V=mJ$, take $U\equiv1\bmod V$ and use the coordinates
+\[
+\bigl(x_0(U^2-DV^2)-2G y_0UV,\quad
+      y_0(U^2-DV^2)+2F x_0UV,\quad z_0(U^2+DV^2)\bigr).
+\]
+Substitution gives the same conic. The coefficient matrix on $(U^2,UV,V^2)$ has determinant $J$. Off $J$ a common coordinate prime would divide both $U,V$. At primes of $J$ the coordinates reduce to $P$, and they also equal $P$ modulo $m$. Thus the terms are primitive. They come from positive coordinates for all sufficiently large positive $U$.
+
+The three quadratics in $U$ have discriminants $(2Vz_0)^2$ times $GK,FK,-FG$, respectively. For each of these three nonzero integers $b$, choose a different odd prime $\ell$ away from $mJFGK x_0y_0z_0$ and the excluded primes, at which $b$ is a square. Indeed, for large $n$ divisible by every prime to be avoided, any prime of $|bn^2-1|>1$ works. The corresponding quadratic has a simple root modulo $\ell$. All but one of its lifts modulo $\ell^2$ give valuation exactly one in the coordinate. Combine one such lift for each quadratic with $U\equiv1\bmod V$ by the Chinese remainder theorem. The resulting points have unbounded heights and the asserted multiplicities.
+
+The modulus may encode every old prime to any prescribed finite depth. These points demonstrate that such data alone do not enforce the power conditions at new primes. They make no claim about existence in the bounded interval $\max(F^3+G^3,K^3)\le H'<H$. Producing a primitive point with all three required coordinate shapes in that interval is the missing descent step. The height and congruence arguments here are written proofs. Lean checks the coefficient divisibility, its cube-height consequence, the parametrization identity and its determinant. [Lean certificates](ThreePowers.lean)
+
 ## Rational changes of parameter
 
 Take $t=X/H$, with marked multiplicities $n_P=r,s,u$ at $0,1,\infty$ respectively and $n_P=1$ elsewhere. Suppose a nonconstant $f\in\overline{\mathbb Q}(t)$ transfers the three guaranteed multiplicities to target orders $m_1,m_2,m_3$, each independently 4 or an odd prime. Precisely, at every $P$ over target cusp $i$ assume $m_i\mid e_P n_P$, where $e_P$ is its ramification index. This allows the target and $f$ to depend on the source signature. [Earlier fixed-target comparison](FullConjecture.md#how-far-the-existing-covers-reach)
