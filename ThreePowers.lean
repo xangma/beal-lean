@@ -3018,6 +3018,106 @@ theorem deck_orbit_prime_power {b k m s : ℤ} (hk : 0 < k) {h E : ℝ}
   have hgap' : (1:ℝ) ≤ |((b*m-k*s:ℤ):ℝ)| := by exact_mod_cast hgap
   nlinarith only [hbound, hE, mul_nonneg (sub_nonneg.mpr hgap') hh]
 
+/-- A split determinant-one trace recovers its eigenvalue up to inversion. -/
+theorem common_frob_trace {F : Type*} [Field F] {x y : F} (hx : x ≠ 0) (hy : y ≠ 0) :
+    x+x⁻¹ = y+y⁻¹ ↔ x = y ∨ x = y⁻¹ := by
+  constructor
+  · intro he
+    have hprod : (x-y)*(x*y-1) = 0 := by
+      field_simp [hx, hy] at he
+      linear_combination he
+    rcases mul_eq_zero.mp hprod with heq | hi
+    · exact Or.inl (sub_eq_zero.mp heq)
+    · right
+      calc
+        x = (x*y)*y⁻¹ := by simp [hy]
+        _ = y⁻¹ := by rw [sub_eq_zero.mp hi, one_mul]
+  · rintro (rfl | rfl) <;> simp [add_comm]
+
+/-- With trivial centre, two actions having the same outer action give a cocycle. -/
+theorem common_frob_cocycle {Γ G : Type*} [Group Γ] [Group G]
+    (hinj : Function.Injective (MulAut.conj : G →* MulAut G))
+    (a b : Γ →* MulAut G) (c : Γ → G)
+    (h : ∀ x, b x = MulAut.conj (c x) * a x) (x y : Γ) :
+    c (x*y) = c x * (a x) (c y) := by
+  have htransport (e : MulAut G) (v : G) :
+      MulAut.conj (e v) = e * MulAut.conj v * e⁻¹ := by
+    ext t
+    simp [MulAut.mul_apply, MulAut.conj_apply]
+  apply hinj
+  calc
+    MulAut.conj (c (x*y)) = b (x*y) * (a (x*y))⁻¹ := by rw [h]; simp [mul_assoc]
+    _ = MulAut.conj (c x * (a x) (c y)) := by
+      rw [b.map_mul, a.map_mul, h x, h y, MulAut.conj.map_mul, htransport]
+      simp [mul_assoc]
+
+/-- Full image over the marked field fills the fibre product of the two
+    actions over their prescribed common outer quotient. -/
+theorem common_frob_pair_image {Γ D Q : Type*} [Group Γ] [Group D] [Group Q]
+    (a b : Γ →* D) (π : D →* Q) (houter : ∀ x, π (b x) = π (a x))
+    (hfull : ∀ d, π d = 1 → ∃ x, a x = 1 ∧ b x = d)
+    {d e : D} (he : e ∈ a.range) :
+    (∃ x, b x = d ∧ a x = e) ↔ π d = π e := by
+  constructor
+  · rintro ⟨x, rfl, rfl⟩
+    exact houter x
+  · intro hd
+    obtain ⟨y, hy⟩ := he
+    have hker : π (d*(b y)⁻¹) = 1 := by
+      rw [map_mul, map_inv, houter, hy, hd, mul_inv_cancel]
+    obtain ⟨x, hax, hbx⟩ := hfull _ hker
+    exact ⟨x*y, by rw [map_mul, hbx]; simp [mul_assoc], by rw [map_mul, hax, one_mul, hy]⟩
+
+/-- A residue-degree cycle reads the ordered product of transported Frobenius entries. -/
+theorem common_frob_cycle {Γ G : Type*} [Group Γ] [Group G]
+    (act : Γ →* MulAut G) (c : Γ → G) (hc1 : c 1 = 1)
+    (hc : ∀ x y, c (x*y) = c x * (act x) (c y)) (x : Γ) (n : ℕ) :
+    c (x^n) = ((List.range n).map (fun j => (act (x^j)) (c x))).prod := by
+  induction n with
+  | zero => simp [hc1]
+  | succ n ih =>
+    rw [pow_succ, hc, ih, List.range_succ]
+    simp
+
+/-- An explicit Hasse–Weil threshold leaves a point off all three marked fibres. -/
+theorem common_frob_off_branch {p g B N : ℝ} (hp : 0 ≤ p) (hB : 0 ≤ B)
+    (hg : 0 ≤ g) (hsize : 2*g+B+1 ≤ Real.sqrt p)
+    (hweil : p+1-2*g*Real.sqrt p ≤ N) : B < N := by
+  have hr : 1 ≤ Real.sqrt p := by linarith
+  nlinarith only [Real.sq_sqrt hp, hweil,
+    mul_nonneg (sub_nonneg.mpr hsize) (Real.sqrt_nonneg p),
+    mul_nonneg (sub_nonneg.mpr hr) hB, hr]
+
+/-- Powering a primitive eighth root by three reverses its trace sign. -/
+theorem common_frob_eighth_trace {F : Type*} [Field F] {x : F} (hx : x ≠ 0)
+    (h4 : x^4 = -1) : x^3+(x^3)⁻¹ = -(x+x⁻¹) := by
+  have he : x^3 = -x⁻¹ := by
+    apply mul_right_cancel₀ hx
+    rw [← pow_succ, neg_mul, inv_mul_cancel₀ hx, h4]
+  rw [he]
+  simp [add_comm]
+
+/-- For a determinant-one matrix intertwining U(1) and U(v), its upper-right
+    and lower-right equations force v to be the square of its first entry. -/
+theorem common_frob_unipotent {F : Type*} [Field F] {a b c d v : F}
+    (hdet : a*d-b*c = 1) (htop : a+b = b+v*d) (hbot : c+d = d) : v = a^2 := by
+  have hc : c = 0 := by linear_combination hbot
+  rw [hc, mul_zero, sub_zero] at hdet
+  have ha : a = v*d := by linear_combination htop
+  calc
+    v = v*(a*d) := by rw [hdet, mul_one]
+    _ = a*(v*d) := by ring
+    _ = a^2 := by rw [← ha, pow_two]
+
+#print axioms common_frob_eighth_trace
+#print axioms common_frob_unipotent
+
+#print axioms common_frob_trace
+#print axioms common_frob_cocycle
+#print axioms common_frob_pair_image
+#print axioms common_frob_cycle
+#print axioms common_frob_off_branch
+
 #print axioms deck_orbit_bundle_degree
 #print axioms deck_orbit_unique_label
 #print axioms deck_orbit_product_bounds
