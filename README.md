@@ -6,7 +6,11 @@
 
 ## Current direction
 
-**Can the three powers force good reduction?** For any primitive $A^r+B^s=C^u$, put $t=A^r/C^u$. At primes dividing $A$, $B$ or $C$, the corresponding orders of vanishing of $t$, $1-t$ or $1/t$ are multiples of $r$, $s$ or $u$. The active test uses a cyclic cover branched at $0,1,t,\infty$. Do these multiplicities give a varying abelian factor of its Jacobian with good reduction outside a set of primes determined by the exponents? An effective Shafarevich theorem could bound the possibilities for a fixed exponent triple if the factor has the required endomorphisms and the parameter can be recovered effectively. A bound across all triples would be a further step. [Power contacts](LiftedPointHeight.md#a-cover-and-a-field-chosen-from-the-exponents) · [Alpöge, Theorem 1.1](https://arxiv.org/pdf/2109.07917#page=2) · [von Känel–Kret, condition (1.5) and Theorem B](https://arxiv.org/pdf/2307.06944#page=11)
+**The three powers force good reduction.** Every primitive equality $A^r+B^s=C^u$ would give a polarized abelian variety over $\mathbb Q$ with good reduction outside the primes dividing $2rsu$, regardless of which primes divide the bases. The variety varies with $t=A^r/C^u$ for every reduced triple of maximum at least seven. At a fixed such triple, fibres with complex multiplication admit an effective finite search. On non-CM fibres, a mismatch between two conjugate eigenspaces blocks both effective theorems tested so far. Each new exponent triple also changes the dimension and the bound. [Construction and scope](Results.md#good-reduction-from-three-exact-powers) · [Proof and finite search](CyclicCoverReduction.md)
+
+**The four-point height approach is parked.** An effective bound $H\le K R^\kappa$ independent of the exponents, with $H=C^u$, $R=\operatorname{rad}(ABC)$ and $\kappa<105/71$, would reduce full Beal to a finite check. The project has no such estimate even in the balanced range $1/4\le A^r/H\le3/4$. [Height criterion](FullConjecture.md#a-height-estimate-that-would-suffice)
+
+**The remaining feasibility question concerns the separate modular family.** For arbitrary fixed odd primes $q>r>2$ and varying prime $p$, can an arithmetic invariant of a primitive solution distinguish its residual representation from a CM form arising from a trivial solution, with no restriction on the bases? The cited preprint excludes CM forms for sufficiently large $p$ under a large-image conjecture. An unconditional distinction for an infinite new class would address one obstruction. Other compatible forms and uniformity as $q,r$ vary would remain. [Current local criteria](AdaptedFrey.md#an-exponent-dependent-field-and-an-irreducibility-test) · [Cazorla García–Pacetti–Villagra Torcomian, Theorem A](https://arxiv.org/html/2611.10667v2#S1)
 
 **Why the rank upper bound is parked.** A full-image point outside a computable finite set forces rank growth on the Jacobian of the marked three-point cover. A smaller quotient isolates one required point of infinite order, but the field of its torsion still contains the original candidate field after base change. Counting classes allowed by ramification leaves the decisive local condition undetermined. Reopening this route requires a global arithmetic calculation for a surviving field. No individual everywhere locally soluble candidate has been excluded by this test. [Rank growth](Results.md#rank-forced-by-a-full-point-field) · [The quotient and the missing upper bound](Results.md#why-the-quotient-rank-test-is-parked)
 
@@ -29,9 +33,11 @@ config:
 ---
 flowchart LR
     accTitle: Research priorities for Beal’s conjecture
-    accDescr: The active question is whether the three power contacts give an abelian variety with good reduction away from primes fixed by the exponents and an effective bound on the parameter. On the separate marked-cover route a full-image point forces rank growth outside a finite exceptional set. Its rank upper bound is parked at a ray-class calculation and a localization map.
+    accDescr: Three power contacts give a polarized abelian variety with good reduction away from primes dividing the exponents and two. Its complex multiplication fibres admit an effective search for each varying family at fixed exponents. On the separate marked-cover route the rank upper bound is parked at a ray-class calculation and a localization map.
     B["Full Beal after reduction<br/>Each exponent is 4 or an odd prime"]
-    B ==> A["ACTIVE · Good reduction from three powers<br/>Can a cyclic cover give an effective<br/>parameter bound at fixed exponents?"]
+    B ==> A["ACTIVE · Modular feasibility test<br/>Can a primitive equality distinguish itself<br/>from a trivial-solution CM form?"]
+    B --> S["ESTABLISHED · Three powers force good reduction<br/>Bad reduction can occur only at primes dividing 2rsu.<br/>CM fibres admit a fixed-signature search<br/>when the moduli vary."]
+    S -.-> Q["PARKED · Uniform height from this factor<br/>Needs arithmetic control of non-CM fibres<br/>and a bound as the exponents vary"]
     B --> L["ESTABLISHED · Full-image point fields<br/>Descent and, outside a finite set,<br/>rank growth of at least d − 1"]
     L -.-> U["PARKED · Rank upper bound on a quotient<br/>Needs a ray-class calculation<br/>and a localization matrix"]
     L -.-> Z["RETIRED · Large-prime Frobenius tests after descent<br/>Every sufficiently large good prime<br/>admits compatible data"]
@@ -56,8 +62,8 @@ flowchart LR
     classDef fallback fill:#f0eafb,stroke:#77599c,color:#39284e
     classDef retired fill:#eef0f2,stroke:#737a80,color:#333a40,stroke-dasharray:2 3
     class A active
-    class E,G,P,H,C,M,V,T,L established
-    class O,J,D,K,U parked
+    class E,G,P,H,C,M,V,T,L,S established
+    class O,J,D,K,U,Q parked
     class F fallback
     class R,W,Z retired
 ```
@@ -81,7 +87,9 @@ For every fixed $C$, balanced candidates with growing prime exponents can have m
 
 | Status | Route | Result or missing ingredient |
 | --- | --- | --- |
-| **Active** | Good reduction for a cyclic cover branched at four points | Do the three power contacts supply a nonconstant abelian factor satisfying the hypotheses of an effective Shafarevich theorem? [Current test](#current-direction) |
+| **Active** | Distinguishing the CM forms of trivial solutions | Identify an unconditional invariant for varying $p$ and unrestricted bases that improves on the existing modular local conditions. [Feasibility question](#current-direction) |
+| Established | Good reduction for every reduced triple | The base primes disappear from the exceptional set. For a varying family the CM branch admits an effective fixed-triple search. The two direct non-CM height theorems tested encounter a conjugation obstruction. [Proof and scope](Results.md#good-reduction-from-three-exact-powers) |
+| Parked | Uniform height via the four-point factor | The equation would have to impose another arithmetic restriction on the non-CM fibres, and the resulting estimate would have to control changing exponents. [Non-CM obstruction](CyclicCoverReduction.md#variation-and-complex-conjugation) · [Fixed-signature scope](CyclicCoverReduction.md#effective-recovery-on-the-cm-branch) |
 | Established | Divisor classes and rank over a full point field | A degree-one class imposes a rank condition if the point field gains no $q$-torsion. An actual point outside a computable finite set forces rank growth of at least $d-1$ over $K$, with arbitrary torsion. [Rank and period criteria](Results.md#rank-forced-by-a-full-point-field) |
 | Established | Descent of the full-image point field | For mixed reduced exponents with maximum at least 7, failure to descend to the specified real field with the required outer action forces incompatible local data at a positive density of primes. [Field criterion](Results.md#what-one-rational-parameter-forces) |
 | Established | Splitting above a prime-power right base | Above a computable cutoff, every pole label accounts for the same total local degree. A sufficiently dominant prime must meet every label even when other primes divide $C$. A transitive Galois action satisfies the proportions automatically. [Splitting and height hypotheses](Results.md#how-a-prime-dividing-the-right-base-splits) |

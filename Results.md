@@ -2,6 +2,12 @@
 
 The proof notes below give the hypotheses, deductions and certificates for each route. The README records which question is being pursued. [Current direction](README.md#current-direction) · [Proof pathway](README.md#pathways-to-resolving-the-conjecture)
 
+## Good reduction from three exact powers
+
+For every primitive positive equality $A^r+B^s=C^u$ with reduced exponents, put $H=C^u$ and $t=A^r/H$. The four-point cyclic cover in (1) gives a polarized abelian variety $P/\mathbb Q$ of dimension $\varphi(N)$, where $\mathrm{lcm}(r,s,u)\mid N\mid2\mathrm{lcm}(r,s,u)$. It has good reduction at every prime outside $N$, even at primes dividing a base. At the three collisions the exact powers make the valuations multiples of the corresponding inertia orders. The scalar $H^c$ cancels the remaining inertia at primes dividing $C$. The argument allows arbitrary base support and repeated exponents. [Construction and local proof](CyclicCoverReduction.md#the-factor-and-its-three-inertia-actions)
+
+The polarized family varies for every reduced triple with maximum at least seven. For a fixed triple with a varying family, geometric complex multiplication (CM) on $P$ gives an effective height bound and a finite search for the rational parameter $t$. Whether the three powers force CM remains open. On every non-CM fibre, conjugate embeddings have different multiplicities on the Lie algebra. This obstructs the direct effective Shafarevich theorems of Alpöge and von Känel–Kret, including after changing the coefficient field on a geometric isogeny constituent. For pairwise coprime reduced exponents the obstruction extends to all faithful four-point cyclic factors with the same three exact projective orders. The result gives neither a uniform exponent cutoff nor a newly excluded signature. [Variation and scope of the obstruction](CyclicCoverReduction.md#variation-and-complex-conjugation) · [Effective recovery on the CM branch](CyclicCoverReduction.md#effective-recovery-on-the-cm-branch)
+
 ## Why the quotient rank test is parked
 
 Suppose the reduced exponents are mixed with maximum at least 7, the candidate $L/K$ has full Galois image and satisfies descent, and $t=A^r/C^u$. No prime divisor of $ABC$ is prescribed. The action on $\mathbf P^1(\mathbb F_q)$ gives a smaller curve $Y$ of degree $q+1$ over the parameter line. Its genus $g$ satisfies $2(g+1)=(q-1)(1-1/r-1/s-1/u)$, so $g\ge3$. Both identifications of the Galois group give the same test. Write $F$ for the field of descent and $E_0/F$ for the associated degree-$(q+1)$ subfield. Subtracting the trace from the class of a lifted point gives a point on the trace kernel $D$ of the Jacobian of $Y$ from $E_0$ to $F$. Outside the previously defined computable finite set $Z_\pi$, that point has infinite order. [Quotient, trace and fields](TwistedPicardPeriod.md#a-selmer-upper-bound-on-the-projective-line-quotient) · [Exceptional parameters](#rank-forced-by-a-full-point-field)
@@ -587,6 +593,8 @@ At $p=31$, a primitive solution with $3\mid BC$ and $5\mid AC$ would give a four
 ## Reproduce
 
 ### Lean and PARI/GP
+
+Five Lean lemmas check the numerator bound for the weights, their positivity and pair sums, the reciprocal chart, the obstruction to a common eigenline, and the two possible lifts of the pair sums. All five passed with standard axioms, and all nine default targets passed against the pinned mathlib. The good-reduction, endomorphism and height arguments are written proofs. [Lean declarations](ThreePowers.lean) · [Written proof](CyclicCoverReduction.md)
 
 The repository pins Lean 4.36.0 and mathlib revision `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`. With Elan installed, run from the repository root.
 

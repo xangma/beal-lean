@@ -3263,6 +3263,73 @@ theorem line_central_cocycle {G k M : Type*} [Group G] [Field k] [AddCommGroup M
   rw [sub_smul, one_smul, sub_eq_sub_iff_add_eq_add]
   simpa [add_comm] using he
 
+/-- Each pair-sum angle used in the four-point cover lies in [1/4,1/2). -/
+theorem cyclic_cover_numerator {m : ℕ} (hm : 3 ≤ m) :
+    m ≤ 4 * ((m - 1) / 2) ∧ 2 * ((m - 1) / 2) < m := by omega
+
+/-- Positive branch weights summing to one, with all three prescribed pair sums. -/
+theorem cyclic_cover_weights {x y z : ℚ}
+    (hx : 1/4 ≤ x ∧ x < 1/2) (hy : 1/4 ≤ y ∧ y < 1/2)
+    (hz : 1/4 ≤ z ∧ z < 1/2) :
+    let a := (x-y+z)/2
+    let b := (-x+y+z)/2
+    let c := (x+y-z)/2
+    let d := 1-(x+y+z)/2
+    0 < a ∧ 0 < b ∧ 0 < c ∧ 0 < d ∧ a+b+c+d = 1 ∧
+      a+c = x ∧ b+c = y ∧ a+b = z := by
+  rcases hx with ⟨hx, hx'⟩
+  rcases hy with ⟨hy, hy'⟩
+  rcases hz with ⟨hz, hz'⟩
+  dsimp
+  exact ⟨by linarith, by linarith, by linarith, by linarith,
+    by ring, by ring, by ring, by ring⟩
+
+/-- The reciprocal chart of the denominator-cleared cover at the third collision. -/
+theorem cyclic_cover_reciprocal {K : Type*} [Field K] (H U z : K) (hz : z ≠ 0)
+    (a b c d : ℕ) :
+    z^(a+b+c+d) * ((1/z)^a * (1/z-1)^b * (H/z-U)^c) =
+      z^d * (1-z)^b * (H-U*z)^c := by
+  have h₁ : z*(1/z) = 1 := by field_simp
+  have h₂ : z*(1/z-1) = 1-z := by field_simp
+  have h₃ : z*(H/z-U) = H-U*z := by field_simp
+  calc
+    _ = z^d * (z*(1/z))^a * (z*(1/z-1))^b * (z*(H/z-U))^c := by
+      simp only [pow_add, mul_pow]
+      ring
+    _ = _ := by simp only [h₁, h₂, h₃, one_pow, mul_one]
+
+/-- On an invariant line, the product of one eigenvalue from each cusp would be one. -/
+theorem cyclic_cover_no_line {R : Type*} [CommRing R] {a b c i j k : R}
+    (ha : a ≠ 0) (hb : b ≠ 0) (hc : c ≠ 0) (hs : a+b+c ≠ 0)
+    (hi : i = 0 ∨ i = a+c) (hj : j = 0 ∨ j = b+c)
+    (hk : k = -c ∨ k = -(a+b+c)) : i+j+k ≠ 0 := by
+  rcases hi with rfl | rfl <;> rcases hj with rfl | rfl <;>
+    rcases hk with rfl | rfl <;> intro h <;> first
+    | exact ha (by linear_combination h)
+    | exact hb (by linear_combination h)
+    | exact hc (by linear_combination -h)
+    | exact hs (by linear_combination -h)
+    | exact ha (by linear_combination -h)
+    | exact hb (by linear_combination -h)
+    | exact hc (by linear_combination h)
+    | exact hs (by linear_combination h)
+
+/-- The three collision characters determine the four weights up to common 2-torsion. -/
+theorem cyclic_cover_two_lifts {R : Type*} [CommRing R]
+    {a b c d a' b' c' d' : R} (h : a+b+c+d = 0) (h' : a'+b'+c'+d' = 0)
+    (hx : a'+c' = a+c) (hy : b'+c' = b+c) (hz : a'+b' = a+b) :
+    ∃ k, k+k = 0 ∧ a' = a+k ∧ b' = b+k ∧ c' = c+k ∧ d' = d+k := by
+  refine ⟨c'-c, ?_, ?_, ?_, by ring, ?_⟩
+  · linear_combination hx + hy - hz
+  · linear_combination hz - hy
+  · linear_combination hz - hx
+  · linear_combination h' - h - hx - hy
+
+#print axioms cyclic_cover_numerator
+#print axioms cyclic_cover_weights
+#print axioms cyclic_cover_reciprocal
+#print axioms cyclic_cover_no_line
+#print axioms cyclic_cover_two_lifts
 #print axioms line_scalar_permutation
 #print axioms line_central_cocycle
 #print axioms line_stabilizer_relabelling
