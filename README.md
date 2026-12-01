@@ -12,7 +12,7 @@ Every primitive equality gives positive real coordinates and solutions of $x^r+y
 
 For a closed subvariety of a split torus over $\mathbb Q$, imposing the full Brauer group recovers rational points in the finite adelic coordinates. The open power equation, where $xyz\ne0$, is such a subvariety. Can a **finite** collection already exclude every choice of positive, locally primitive solutions? One test is to approach the boundary point $(1,0,1)$ by nonzero local solutions and check which reciprocity conditions persist. Integral points may have prime divisors outside any prescribed list. [Very strong approximation for subvarieties of tori](https://arxiv.org/abs/1405.1988)
 
-For fixed distinct prime exponents $d,e\ge7$ on the odd terms, the preceding modular argument gives a finiteness theorem. Fix a degree bound $D$. Only finitely many equalities admit even one minimal-level form whose trace at 3 has algebraic degree at most $D$. Every equality supplies a form, but the known upper bound for its coefficient degree grows with the level. [Trace-degree theorem and its limits](Results.md#finiteness-when-one-lowered-form-has-bounded-trace-degree)
+Fix distinct prime exponents $d,e\ge7$ on the odd terms and write the even term as $B^p$ for a prime $p\ge5$. For each degree bound $D$, only finitely many primitive equalities admit even one minimal-level form whose trace at 3 has algebraic degree at most $D$. Every equality in this family supplies a form, but the known upper bound for its coefficient degree grows with the level. [Trace-degree theorem and its limits](Results.md#finiteness-when-one-lowered-form-has-bounded-trace-degree)
 
 ## Pathways to resolving the conjecture
 
