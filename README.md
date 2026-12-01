@@ -6,13 +6,13 @@
 
 ## Current direction
 
-### Can an integer root give a smaller three-power equality?
+### When do both outside primes have to divide the even base?
 
-Start with a primitive counterexample of least height. In the branch with three distinct odd prime exponents, write $x^u+y^h=B^p$ with $B$ even. For outside primes $u,h\ge7$, the modular argument uses a Dickson polynomial attached to the two odd terms. If it has an integer root, two factorizations at that root give $-4B^p$ and $-4x^u$. Their linear factors differ by $4y$. Can the two exact powers together force a smaller primitive three-power equality or bound $p$ in terms of $u,h$ alone? The prime factors of $B$ and their multiplicities are free in this test. When the polynomial has no rational root, a separate modularity criterion applies under the stated local hypotheses. [Factorizations](MovingPrimePlus.md#an-integer-root-forces-a-fixed-thue-equation) · [Root-free case](MovingPrimePlus.md#choosing-a-modular-reference-at-2)
+Write a primitive signed equality as $a^d+c^e=B^p$ with $B>1$ even and $d,e\ge7$ distinct primes. For each fixed outside pair, the equation itself now supplies a modular reference Jacobian in at least one ordering of the two odd terms whenever the prime $p$ is sufficiently large. This holds for every prime factorization of $B$. The reason is that a rational root of the reference polynomial gives only finitely many equalities across all $p$. Beyond those exceptions, the root-free argument at 2 applies. [Finiteness at a rational root](MovingPrimePlus.md#using-both-powers-at-one-dickson-root) · [Modularity at 2](MovingPrimePlus.md#choosing-a-modular-reference-at-2)
 
-**What is proved.** For a primitive $a^q+b^p+c^r=0$ with $b$ even and primes $q>r\ge5$ satisfying $q\equiv-1\pmod r$, the crossed divisibilities $r\mid a$ and $q\mid c$ give a computable $p\le P(q,r)$. Other prime factors and their multiplicities are unrestricted. More pairs pass a unit test. The bound is unevaluated and depends on $q,r$. [Precise conditions and proof](HilbertSources.md#a-bound-when-each-outside-prime-divides-the-opposite-base) · [Separate outside-cube bound](HilbertSources.md#an-effective-even-exponent-bound-with-an-outside-cube)
+**Where the proofs already combine.** Suppose $d,e\equiv3\pmod4$. In an ordering $x^u+y^h=B^p$ allowed by the calculation at 2, the further condition $h\nmid xB$ lets the modular comparison bound $p$ on the root-free branch. The two branches together leave only finitely many primitive equalities for each such outside pair as $p$ and the bases vary. For example this applies to $(d,e)=(7,11)$ whenever neither 7 nor 11 divides any base. The proof gives no numerical cutoff or list of solutions. [Combined argument and example](Results.md#finitely-many-equalities-with-the-even-term-exponent-free)
 
-**Why the extension test is parked.** On infinitely many even-base supports containing both outside primes and $p$, a nonzero class from the boundary passes even the joint test modulo $p^2$. At the chosen coefficient prime it pairs with every permitted class on the second lattice. The construction leaves open which lifts can arise from the Jacobian of an integer solution. [Proof and scope](EulerPeriodTest.md#the-common-lift-modulo-the-square-of-the-residual-prime)
+**The next implication to test.** A separate theorem bounds $p$ when each outside prime divides the opposite base and the primes pass a comparison criterion. For pairs $d>e$ congruent to $3\bmod4$ with $d\equiv-1\pmod e$, can the two theorems together force $de\mid B$ in every sufficiently large-$p$ solution? No base divisors are prescribed in this question. The ordering that gives modularity at 2 must also give the irreducibility needed for the full comparison, or another argument must supply it. A pair-dependent bound would still leave the smaller exponents and the other reduced signatures open. [Crossed-prime theorem](HilbertSources.md#a-bound-when-each-outside-prime-divides-the-opposite-base) · [Irreducibility at the other exponent](MovingPrimePlus.md#the-comparison-at-the-other-outside-exponent)
 
 ## Pathways to resolving the conjecture
 
@@ -29,12 +29,15 @@ config:
 ---
 flowchart TD
     accTitle: What the even term contributes to a proof of Beal’s conjecture
-    accDescr: Parity restricts two boundary matches. Separate exponent bounds cover an outside cube and suitable crossed divisibilities. An integer root gives two exact powers to test for descent. A boundary class survives the parked extension test modulo p squared. A uniform height bound and finite check would cover all reduced signatures.
+    accDescr: For each distinct outside prime pair at least seven, the equation gives a modular reference for sufficiently large p. When the same ordering gives irreducibility, only finitely many equalities survive for that pair. The current question combines this with the crossed-prime bound to constrain both outside divisors. The height fallback covers all reduced signatures.
     B["A hypothetical primitive equality"]
     B -->|Three distinct odd primes| T["At the even base, each boundary match<br/>requires p to divide an explicit integer"]
     B -->|Even middle base and an outside cube| C["For prime q ≥ 11, p above P(q)<br/>forces 3q to divide the even base"]
     B -->|Crossed divisibilities and prime criterion| X["Two varying outside primes<br/>imply a pair-dependent bound for p"]
-    B -.->|Integer root in the odd-prime case| A["Active · Do the two factorizations<br/>give a descent or an exponent bound?"]
+    B -->|Distinct outside primes at least 7| R["For sufficiently large p, every even base<br/>gives a modular reference in one ordering"]
+    R -->|Both primes are 3 mod 4 and the local test passes| G["Only finitely many primitive equalities<br/>for each such outside pair, with p free"]
+    G -.-> A["Active · For large p, must both<br/>outside primes divide the even base?"]
+    X -.-> A
     B -->|Selected even bases in the reducible case| P["Parked · The boundary class admits<br/>a common lift modulo p²"]
     B -->|All reduced signatures| H["Known height and radical inequalities"]
     H -.-> F["Fallback · Prove a uniform height bound<br/>and clear the finite range"]
@@ -44,6 +47,8 @@ flowchart TD
     click T href "#the-two-boundary-forms-at-the-forced-prime-2"
     click C href "#an-even-exponent-bound-with-an-outside-cube"
     click X href "#a-bound-with-crossed-outside-primes"
+    click R href "#modular-reference-for-every-even-base"
+    click G href "#finiteness-with-the-even-term-exponent-free"
     click A href "#current-direction"
     click P href "#the-common-lift-modulo-p-squared"
     click H href "FullConjecture.md#a-height-estimate-that-would-suffice"
@@ -61,6 +66,8 @@ Each route links to its hypotheses and evidence. The [full results catalogue](Re
 
 | Route | Result and evidence |
 | --- | --- |
+| <a name="modular-reference-for-every-even-base"></a>A modular reference for every even base at large $p$ | For each distinct outside pair $d,e\ge7$, the reflected factor at a rational Dickson root gives a fixed binary form independent of $p$. Its primitive solutions are finite. For sufficiently large prime $p$, the root-free test therefore gives a modular smaller Jacobian in an ordering allowed at 2, with arbitrary base prime factors and multiplicities. [Binary-form theorem and root-free alternative](MovingPrimePlus.md#using-both-powers-at-one-dickson-root) |
+| <a name="finiteness-with-the-even-term-exponent-free"></a>Finiteness with the even-term exponent free | For distinct outside primes $d,e\ge7$ both $3\bmod4$, suppose an ordering allowed at 2 has $h\nmid xB$ in $x^u+y^h=B^p$. The root and root-free arguments together give finitely many primitive equalities for the pair across all odd prime $p$. The bound is ineffective. [Proof and example](Results.md#finitely-many-equalities-with-the-even-term-exponent-free) |
 | <a name="a-bound-with-crossed-outside-primes"></a>A bound with crossed outside primes | For distinct primes $q>r\ge5$ with $q\equiv-1\pmod r$, a primitive $a^q+b^p+c^r=0$ with $b$ even, $r\mid a$ and $q\mid c$ forces $p\le P(q,r)$ for a computable bound. A unit test extends the result to further pairs. The other prime factors of the bases are unrestricted, and the bound is unevaluated. [Full conditions and proof](HilbertSources.md#a-bound-when-each-outside-prime-divides-the-opposite-base) |
 | <a name="an-even-exponent-bound-with-an-outside-cube"></a>An even-exponent bound with an outside cube | For prime $q\ge11$ and even $b$, every primitive $a^q+b^p+c^3=0$ with an odd prime $p\notin\{3,q\}$ above a computable $P(q)$ forces $3q\mid b$, $a^2\equiv1\pmod9$ and $c^{q-1}\equiv1\pmod{q^2}$. No size or multiplicity bound on the base primes enters $P(q)$. [Full statement and remaining reducible case](HilbertSources.md#an-effective-even-exponent-bound-with-an-outside-cube) |
 | <a name="the-two-boundary-forms-at-the-forced-prime-2"></a>The two boundary forms at the forced prime 2 | For each pair of distinct odd outside primes $q>r$, a match at boundary $i$ forces the prime exponent $p$ of the even term to divide $D_i(q,r)$. For $(q,r)=(5,3)$ neither boundary admits an allowed $p$. [Proof and certificate](HilbertSources.md#the-two-boundary-traces-at-the-forced-prime-2) |
@@ -141,7 +148,7 @@ Each route links to its hypotheses and evidence. The [full results catalogue](Re
 
 ## Reproduce
 
-The integer calculator checks the $(5,3)$ comparison at 2. The expected output is `Q = 16, D_0 = 25, D_infinity = 24`. Lean checks the sample Jacobi sums and the coordinate changes. The general trace and supersingular arguments are written proofs. Run these commands from the repository root.
+For the rational-root result, Lean checks the two factor identities, coprimality and the exponent bound given a finite set of pairs. The finiteness of that set and the modular comparison have written proofs. The integer calculator checks the earlier $(5,3)$ comparison at 2 and prints `Q = 16, D_0 = 25, D_infinity = 24`. Run these commands from the repository root. [Verification details](Results.md#lean-and-parigp)
 
 ```sh
 python3 -B verify_dyadic_boundary_cm.py 5 3
