@@ -14,7 +14,7 @@ Moreover $\log G\ge c m p^2$, $\log R\gg_{d,e} m p^3$, and some prime $r\mid R$ 
 
 Thus the case $dep\mid B$ has an effective bound on $p$, independent of $L,k,a,c$, whenever $G\ge |B|^\delta$ for a fixed $\delta>0$. One example is $2^k\ge L^m$, with arbitrary $L$. Another family, valid for every $k$, is the one in which each $r\mid R$ satisfies $r\le p^{4-\eta}$ for a fixed $\eta>0$. In particular a sufficiently large largest prime factor of $L$ cannot itself be the middle exponent. For fixed $d,e$ these bounded-exponent families contain only finitely many primitive tuples, by fixed-signature finiteness. The constants depend on the outside pair and the indicated fixed parameter. [Darmon–Granville, Theorem 2](https://www.math.mcgill.ca/darmon/pub/Articles/Research/12.Granville/pub12.pdf#page=3)
 
-For unrestricted even $B$, (1) and the individual forced-prime test (4) below hold whenever the full plus system is residually reducible in either orientation. The $p^4$ estimate uses the common odd multiplicity.
+For unrestricted even $B$, (1) and the individual forced-prime test (4) below require residual reducibility of the full plus system in one orientation. The fixed-cover theorem now supplies it for every sufficiently large prime $p$, with a pair-dependent ineffective cutoff. Each forced prime occurs at least once, so the same prime count gives $\log G\gg_{d,e}p^2$ and (1) gives $\log |B|\gg_{d,e}p^3$. The $p^4$ lower bound on the largest resonant prime uses the common odd multiplicity. [Reducibility with arbitrary multiplicities](OutsidePowerPrimes.md#arbitrary-multiplicities-in-the-even-base)
 
 ## The isogeny supplied by the equality
 

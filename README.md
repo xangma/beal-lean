@@ -6,13 +6,13 @@
 
 ## Current direction
 
-### When do both outside primes have to divide the even base?
+### Can a primitive equality survive when both outside primes divide the even base?
 
-Write a primitive signed equality as $a^d+c^e=B^p$ with $B>1$ even and $d,e\ge7$ distinct primes. For each fixed outside pair, the equation itself now supplies a modular reference Jacobian in at least one ordering of the two odd terms whenever the prime $p$ is sufficiently large. This holds for every prime factorization of $B$. The reason is that a rational root of the reference polynomial gives only finitely many equalities across all $p$. Beyond those exceptions, the root-free argument at 2 applies. [Finiteness at a rational root](MovingPrimePlus.md#using-both-powers-at-one-dickson-root) · [Modularity at 2](MovingPrimePlus.md#choosing-a-modular-reference-at-2)
+In $a^d+c^e=B^p$ fix any distinct primes $d,e\ge7$ and allow the even base $B>1$ and prime $p$ to vary. For sufficiently large $p$, the equation forces $de\mid B$ for **every factorization of $B$**. For instance, with outside powers 7 and 11 there are only finitely many primitive equalities in which $B$ omits 7 or 11, whatever other prime factors occur in the three bases. The bound depends on the outside pair and is ineffective. [Theorem and proof](OutsidePowerPrimes.md#arbitrary-multiplicities-in-the-even-base)
 
-**Where the proofs already combine.** Suppose $d,e\equiv3\pmod4$. In an ordering $x^u+y^h=B^p$ allowed by the calculation at 2, the further condition $h\nmid xB$ lets the modular comparison bound $p$ on the root-free branch. The two branches together leave only finitely many primitive equalities for each such outside pair as $p$ and the bases vary. For example this applies to $(d,e)=(7,11)$ whenever neither 7 nor 11 divides any base. The proof gives no numerical cutoff or list of solutions. [Combined argument and example](Results.md#finitely-many-equalities-with-the-even-term-exponent-free)
+The same argument forces any finite list of primes into $B$ once $p$ exceeds a threshold depending on the list. In particular, for each fixed limit on the number of distinct primes dividing $B$, only finitely many primitive equalities survive for the pair, even when the primes themselves vary. The even base can still acquire more prime divisors as $p$ grows. The theorem gives no general verdict on whether $p$ itself divides $B$. [Proof chain and verification](Results.md#both-outside-primes-divide-the-even-base-at-large-exponents)
 
-**The next implication to test.** A separate theorem bounds $p$ when each outside prime divides the opposite base and the primes pass a comparison criterion. For pairs $d>e$ congruent to $3\bmod4$ with $d\equiv-1\pmod e$, can the two theorems together force $de\mid B$ in every sufficiently large-$p$ solution? No base divisors are prescribed in this question. The ordering that gives modularity at 2 must also give the irreducibility needed for the full comparison, or another argument must supply it. A pair-dependent bound would still leave the smaller exponents and the other reduced signatures open. [Crossed-prime theorem](HilbertSources.md#a-bound-when-each-outside-prime-divides-the-opposite-base) · [Irreducibility at the other exponent](MovingPrimePlus.md#the-comparison-at-the-other-outside-exponent)
+The next question is whether the fact that both outside terms are exact integer powers can bound $p$ in terms of $d,e$ even when $B$ contains all the required primes. The earlier height inequality now gives $\log B\ge c(d,e)p^3$ for all sufficiently large $p$. A growing base can satisfy this, and selected sets of divisors containing $2,d,e,p$ also pass the boundary test modulo $p^2$. [Height consequence](Results.md#both-outside-primes-divide-the-even-base-at-large-exponents) · [What the boundary test permits](EulerPeriodTest.md#the-common-lift-modulo-the-square-of-the-residual-prime)
 
 ## Pathways to resolving the conjecture
 
@@ -29,15 +29,14 @@ config:
 ---
 flowchart TD
     accTitle: What the even term contributes to a proof of Beal’s conjecture
-    accDescr: For each distinct outside prime pair at least seven, the equation gives a modular reference for sufficiently large p. When the same ordering gives irreducibility, only finitely many equalities survive for that pair. The current question combines this with the crossed-prime bound to constrain both outside divisors. The height fallback covers all reduced signatures.
+    accDescr: For each distinct outside prime pair at least seven, a fixed line cover makes the modular reference usable in the required ordering. At large p both outside primes must divide the even base. The question is whether an equality can exist when its even base acquires all the required prime divisors. The height fallback covers all reduced signatures.
     B["A hypothetical primitive equality"]
     B -->|Three distinct odd primes| T["At the even base, each boundary match<br/>requires p to divide an explicit integer"]
     B -->|Even middle base and an outside cube| C["For prime q ≥ 11, p above P(q)<br/>forces 3q to divide the even base"]
     B -->|Crossed divisibilities and prime criterion| X["Two varying outside primes<br/>imply a pair-dependent bound for p"]
     B -->|Distinct outside primes at least 7| R["For sufficiently large p, every even base<br/>gives a modular reference in one ordering"]
-    R -->|Both primes are 3 mod 4 and the local test passes| G["Only finitely many primitive equalities<br/>for each such outside pair, with p free"]
-    G -.-> A["Active · For large p, must both<br/>outside primes divide the even base?"]
-    X -.-> A
+    R -->|Fixed line cover and modular comparison| G["For large p, both outside primes<br/>must divide the even base"]
+    G -.-> A["Active · Can an equality survive when<br/>the even base contains all the required primes?"]
     B -->|Selected even bases in the reducible case| P["Parked · The boundary class admits<br/>a common lift modulo p²"]
     B -->|All reduced signatures| H["Known height and radical inequalities"]
     H -.-> F["Fallback · Prove a uniform height bound<br/>and clear the finite range"]
@@ -48,7 +47,7 @@ flowchart TD
     click C href "#an-even-exponent-bound-with-an-outside-cube"
     click X href "#a-bound-with-crossed-outside-primes"
     click R href "#modular-reference-for-every-even-base"
-    click G href "#finiteness-with-the-even-term-exponent-free"
+    click G href "#both-outside-primes-divide-the-even-base"
     click A href "#current-direction"
     click P href "#the-common-lift-modulo-p-squared"
     click H href "FullConjecture.md#a-height-estimate-that-would-suffice"
@@ -66,6 +65,7 @@ Each route links to its hypotheses and evidence. The [full results catalogue](Re
 
 | Route | Result and evidence |
 | --- | --- |
+| <a name="both-outside-primes-divide-the-even-base"></a>Both outside primes divide the even base | For every fixed pair of distinct primes $d,e\ge7$, every primitive signed $a^d+c^e=B^p$ with $B>1$ even and sufficiently large prime $p$ forces $de\mid B$. Every prescribed finite set of primes also divides $B$ beyond a threshold depending on the set and the outside pair. All multiplicities are free. The bounds are ineffective. [Proof](OutsidePowerPrimes.md#arbitrary-multiplicities-in-the-even-base) · [Quantifiers and verification](Results.md#both-outside-primes-divide-the-even-base-at-large-exponents) |
 | <a name="modular-reference-for-every-even-base"></a>A modular reference for every even base at large $p$ | For each distinct outside pair $d,e\ge7$, the reflected factor at a rational Dickson root gives a fixed binary form independent of $p$. Its primitive solutions are finite. For sufficiently large prime $p$, the root-free test therefore gives a modular smaller Jacobian in an ordering allowed at 2, with arbitrary base prime factors and multiplicities. [Binary-form theorem and root-free alternative](MovingPrimePlus.md#using-both-powers-at-one-dickson-root) |
 | <a name="finiteness-with-the-even-term-exponent-free"></a>Finiteness with the even-term exponent free | For distinct outside primes $d,e\ge7$ both $3\bmod4$, suppose an ordering allowed at 2 has $h\nmid xB$ in $x^u+y^h=B^p$. The root and root-free arguments together give finitely many primitive equalities for the pair across all odd prime $p$. The bound is ineffective. [Proof and example](Results.md#finitely-many-equalities-with-the-even-term-exponent-free) |
 | <a name="a-bound-with-crossed-outside-primes"></a>A bound with crossed outside primes | For distinct primes $q>r\ge5$ with $q\equiv-1\pmod r$, a primitive $a^q+b^p+c^r=0$ with $b$ even, $r\mid a$ and $q\mid c$ forces $p\le P(q,r)$ for a computable bound. A unit test extends the result to further pairs. The other prime factors of the bases are unrestricted, and the bound is unevaluated. [Full conditions and proof](HilbertSources.md#a-bound-when-each-outside-prime-divides-the-opposite-base) |
@@ -93,7 +93,7 @@ Each route links to its hypotheses and evidence. The [full results catalogue](Re
 | Joint reciprocity on $a,c$ | For fixed eligible even $B$ with squarefree odd part, infinitely many outside-prime pairs pass arbitrarily precise congruences at its primes but violate the reciprocity identity. [Prime-pair construction](OutsideHeisenberg.md#excluded-outside-bases-for-every-exponent-triple) |
 | Heights at dominant primes | In the eligible even-base families, dyadic dominance bounds the exponent. Concentration on a few primes can bound the bases, and a period mismatch excludes certain dominant divisors. [Exponent bound](ToricIsogenyHeight.md) · [Bound on the bases](ConcentratedMiddlePrime.md#a-bound-uniform-in-the-selected-places) · [Period test from the height of one quotient](MarkedComponentHeight.md#a-test-independent-of-the-outside-bases) |
 | Class groups at the primes of the even base | For every distinct prime pair $d,e\ge7$, localization excludes infinitely many even bases using prime factors of multiplicity $de$. The same step preserves every candidate quotient on squarefree odd parts. [Construction](MiddleBaseLocalization.md#a-finite-certificate-using-only-divisors-of-the-middle-base) · [Squarefree case](MiddleBaseLocalization.md#what-the-same-localization-does-for-squarefree-support) |
-| Divisibility by the exponents | For distinct primes $d,e\ge7$ and $\lvert B\rvert=2^kL^m$ with odd squarefree $L$, $k,m\ge1$ and $\gcd(m,2de)=1$, sufficiently large prime $p$ forces $de\mid B$. In specified congruence classes, a relative density-one set also forces $p\mid B$. [Outside-prime theorem](OutsidePowerPrimes.md) |
+| An effective bound for common odd multiplicities | For distinct primes $d,e\ge7$ and $\lvert B\rvert=2^kL^m$ with odd squarefree $L$, $k,m\ge1$ and $\gcd(m,2de)=1$, every prime $p$ above a computable pair-dependent cutoff forces $de\mid B$. In specified congruence classes, a relative density-one set also forces $p\mid B$. [Outside-prime theorem](OutsidePowerPrimes.md) |
 | Euler periods | For many middle exponents, periods exclude infinitely many otherwise eligible odd divisors. Some supports pass every period comparison. [Polynomial test](EulerPeriodTest.md#reading-the-splitting-condition-on-the-euler-curve) · [Limit of the comparisons](EulerPeriodTest.md#where-the-unit-comparison-stops) |
 | A small prime outside the even base | For the even-base family $\lvert B\rvert=2^kL^m$ with odd squarefree $L$, $k,m\ge1$ and $\gcd(m,2de)=1$, one small odd prime outside $deL$ gives an effective exponent bound for fixed distinct primes $d,e\ge7$. [Height bound and finiteness](MovingSupportRunge.md#scope) |
 | Exponents for given base primes | For $B=2^k\ell$ with $\ell$ prime and $\ell>\operatorname{lcm}(r,s)+1$, at most $C_{r,s}\log\ell$ middle exponents survive, uniformly in $k$. The theorem also bounds the count for general $B$ of fixed radical. [Theorem and generalization](ExponentDepths.md) |
