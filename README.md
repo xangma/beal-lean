@@ -6,15 +6,13 @@
 
 ## Current direction
 
-### Can a primitive equality survive when both outside primes divide the even base?
+### Does halving the cubic point preserve all three powers?
 
-In $a^d+c^e=B^p$ fix any distinct primes $d,e\ge7$ and allow the even base $B>1$ and prime $p$ to vary. For sufficiently large $p$, the equation forces $de\mid B$ for **every factorization of $B$**. For instance, with outside powers 7 and 11 there are only finitely many primitive equalities in which $B$ omits 7 or 11, whatever other prime factors occur in the three bases. The bound depends on the outside pair and is ineffective. [Theorem and proof](OutsidePowerPrimes.md#arbitrary-multiplicities-in-the-even-base)
+Take a hypothetical primitive equality $X+Y=H$ of least height $H$, where the three exponents independently range over $4$ and the odd primes. Write $XYH=nt^3$ with $n$ cube-free. Every such equality supplies a rational point $P$ on $y^2=x^3+16n^2$. The three terms can be recovered from its coordinates. The construction allows all base multiplicities and all three exponents to vary. [The point and the three terms](PrimitiveCubicPoint.md#denominators-and-height)
 
-The same argument forces any finite list of primes into $B$ once $p$ exceeds a threshold depending on the list. In particular, for each fixed limit on the number of distinct primes dividing $B$, only finitely many primitive equalities survive for the pair, even when the primes themselves vary. The even base can still acquire more prime divisors as $p$ grows. The theorem gives no general verdict on whether $p$ itself divides $B$. [Proof chain and verification](Results.md#both-outside-primes-divide-the-even-base-at-large-exponents)
+If $P=2Q+T$ for a rational point $Q$ and a rational torsion point $T$, can $Q$ be used to recover a **smaller primitive equality in three exact powers**? The test works backwards through Cohn's doubling identity and checks what happens to the three exponents when common factors are removed, including at 2 and 3. If all three powers survive and the height strictly decreases whenever a half exists, least height rules out such a half. The case of an indivisible point would remain. [Doubling identity](https://pub.math.leidenuniv.nl/~smitbde/edu/bachsem/3-powerful_abc-triple.pdf#page=1) · [Existing height and indivisibility results](PrimitiveCubicPoint.md#removing-balance)
 
-The open step is to bound $p$ when $B$ contains all the required primes. The isogeny-height inequality gives $\log B\ge c(d,e)p^3$ for sufficiently large $p$. A growing base can satisfy this, and selected sets of divisors containing $2,d,e,p$ also pass the boundary test modulo $p^2$. [Height consequence](Results.md#both-outside-primes-divide-the-even-base-at-large-exponents) · [What the boundary test permits](EulerPeriodTest.md#the-common-lift-modulo-the-square-of-the-residual-prime)
-
-**Current test.** Does an actual equality force a rational point of order $p$ on an elliptic quotient over a number field of degree bounded in $d,e$? The proposed source of the point is the isogeny of the higher-dimensional variety attached to the equality. If such a point survives on an elliptic quotient, Merel's theorem bounds $p$ for the pair regardless of the size of $B$. The existence of that quotient and the survival of the point are open. [Isogeny supplied by the equality](ToricIsogenyHeight.md#the-isogeny-supplied-by-the-equality) · [Merel's theorem](https://perso.imj-prg.fr/wp-content/uploads/merel-pub/torsion.pdf#page=1)
+The previous test settled a different family. For fixed distinct outside primes $d,e\ge7$ in $a^d+c^e=B^p$ with $B>1$ even, only finitely many primitive equalities across prime $p$ can have a geometric elliptic quotient of the full plus factor. The general argument is parked because the equation has yet to supply such a quotient. [Theorem and remaining case](Results.md#finiteness-when-the-frey-variety-has-an-elliptic-quotient)
 
 ## Pathways to resolving the conjecture
 
@@ -30,26 +28,32 @@ config:
     wrappingWidth: 240
 ---
 flowchart TD
-    accTitle: What the even term contributes to a proof of Beal’s conjecture
-    accDescr: For each distinct outside prime pair at least seven, a fixed line cover makes the modular comparison work. At large p both outside primes must divide the even base. The current test asks whether a rational point of order p survives on an elliptic quotient from the equality, which would give an exponent bound for the pair. The height fallback covers all reduced signatures.
+    accTitle: Which arguments reach a primitive Beal equality
+    accDescr: Every primitive equality gives a rational point on a cubic curve. The open test asks whether a rational half would give a smaller equality in three powers. Separately, for each fixed outside prime pair at least seven, sufficiently large middle exponents force residual reducibility and exclude fibres with an elliptic quotient. The height fallback covers all reduced signatures.
     B["A hypothetical primitive equality"]
+    B -->|All reduced signatures| U["The three terms give a rational<br/>point on a cubic curve"]
+    U -.-> A["Active · Would halving give a smaller<br/>equality in three exact powers?"]
     B -->|Three distinct odd primes| T["At the even base, each boundary match<br/>requires p to divide an explicit integer"]
     B -->|Even middle base and an outside cube| C["For prime q ≥ 11, p above P(q)<br/>forces 3q to divide the even base"]
     B -->|Crossed divisibilities and prime criterion| X["Two varying outside primes<br/>imply a pair-dependent bound for p"]
     B -->|Distinct outside primes at least 7| R["For sufficiently large p, every even base<br/>gives a modular reference in one ordering"]
-    R -->|Fixed line cover and modular comparison| G["For large p, both outside primes<br/>must divide the even base"]
-    G -.-> A["Active · Does a point of order p<br/>survive on an elliptic quotient?"]
+    R -->|Fixed line cover and modular comparison| G["For large p the full system is residually<br/>reducible and both outside primes divide B"]
+    G -->|Torsion and Merel’s theorem| E["At sufficiently large p the full plus<br/>factor has no elliptic quotient"]
+    E -.-> J["Parked · Force an elliptic quotient<br/>from the original equality"]
     B -->|Selected even bases in the reducible case| P["Parked · The boundary class admits<br/>a common lift modulo p²"]
     B -->|All reduced signatures| H["Known height and radical inequalities"]
     H -.-> F["Fallback · Prove a uniform height bound<br/>and clear the finite range"]
     classDef active fill:#d9f4e9,stroke:#24624c,color:#123c2f,stroke-width:3px
     class A active
     click B href "Beal.lean"
+    click U href "#the-cubic-point-from-the-three-terms"
     click T href "#the-two-boundary-forms-at-the-forced-prime-2"
     click C href "#an-even-exponent-bound-with-an-outside-cube"
     click X href "#a-bound-with-crossed-outside-primes"
     click R href "#modular-reference-for-every-even-base"
     click G href "#both-outside-primes-divide-the-even-base"
+    click E href "#finiteness-with-an-elliptic-quotient"
+    click J href "#forcing-an-elliptic-quotient"
     click A href "#current-direction"
     click P href "#the-common-lift-modulo-p-squared"
     click H href "FullConjecture.md#a-height-estimate-that-would-suffice"
@@ -67,6 +71,7 @@ Each route links to its hypotheses and evidence. The [full results catalogue](Re
 
 | Route | Result and evidence |
 | --- | --- |
+| <a name="finiteness-with-an-elliptic-quotient"></a>Finiteness with an elliptic quotient | For each fixed pair of distinct primes $d,e\ge7$, only finitely many primitive signed $a^d+c^e=B^p$ with even $B>1$ and odd prime $p$ can have a geometric elliptic quotient on the full plus factor used in the comparison. Every base divisor and multiplicity can vary. The overall cutoff is ineffective. [Statement, proof and Lean checks](Results.md#finiteness-when-the-frey-variety-has-an-elliptic-quotient) |
 | <a name="both-outside-primes-divide-the-even-base"></a>Both outside primes divide the even base | For every fixed pair of distinct primes $d,e\ge7$, every primitive signed $a^d+c^e=B^p$ with $B>1$ even and sufficiently large prime $p$ forces $de\mid B$. Every prescribed finite set of primes also divides $B$ beyond a threshold depending on the set and the outside pair. All multiplicities are free. The bounds are ineffective. [Proof](OutsidePowerPrimes.md#arbitrary-multiplicities-in-the-even-base) · [Quantifiers and verification](Results.md#both-outside-primes-divide-the-even-base-at-large-exponents) |
 | <a name="modular-reference-for-every-even-base"></a>A modular reference for every even base at large $p$ | For each distinct outside pair $d,e\ge7$, the reflected factor at a rational Dickson root gives a fixed binary form independent of $p$. Its primitive solutions are finite. For sufficiently large prime $p$, the root-free test therefore gives a modular smaller Jacobian in an ordering allowed at 2, with arbitrary base prime factors and multiplicities. [Binary-form theorem and root-free alternative](MovingPrimePlus.md#using-both-powers-at-one-dickson-root) |
 | <a name="finiteness-with-the-even-term-exponent-free"></a>Finiteness with the even-term exponent free | For distinct outside primes $d,e\ge7$ both $3\bmod4$, suppose an ordering allowed at 2 has $h\nmid xB$ in $x^u+y^h=B^p$. The root and root-free arguments together give finitely many primitive equalities for the pair across all odd prime $p$. The bound is ineffective. [Proof and example](Results.md#finitely-many-equalities-with-the-even-term-exponent-free) |
@@ -103,7 +108,7 @@ Each route links to its hypotheses and evidence. The [full results catalogue](Re
 | Cyclotomic Runge bound | For an even base with two prime factors, multiplicities divisible by the smaller outside exponent give an effective base and exponent bound for each fixed outside pair. [Height bound](MovingPrimeRunge.md#a-height-bound-independent-of-the-moving-prime) · [Joint cover calculation](JointFactorSelmer.md#both-sets-of-linear-factors-at-the-same-point) |
 | Frey representations and powers of two | The modular bound reaches certain even bases with several odd prime factors. A height argument covers a pure power of two for each fixed pair of outside exponents at least three. [Modular hypotheses](Results.md#a-bound-independent-of-the-moving-odd-prime) · [Pure powers of two](Results.md#when-the-even-base-is-a-power-of-two) |
 | Residual extensions | For a qualifying prime $\ell$ of residue degree $f_\ell$ in the coefficient field $K$, the space of permissible reverse extensions acquires $[K:\mathbb Q]/f_\ell$ dimensions. The Jacobian supplies one particular extension. [Ray class calculation](EisensteinSupport.md#computing-the-space-of-permitted-classes) |
-| Cubic descent, balanced powers and prime factors | These tests exclude candidates under specific size, splitting and ideal-class hypotheses. The cubic splitting test is automatic at odd base primes for rational nontorsion points in the squarefree family prime to three. [Size and congruence tests](Results.md#base-sizes-and-balanced-powers) · [Cubic descent](Results.md#cubic-descent) · [Prime factors and ideal classes](Results.md#prime-factors-and-ideal-classes) |
+| <a name="the-cubic-point-from-the-three-terms"></a>The cubic point from the three terms | Writing $XYH=nt^3$ gives a rational point on $y^2=x^3+16n^2$ for every primitive equality. If two bases are squarefree, greater than one and have exponents prime to three, the point is indivisible modulo torsion. Other deductions use additional size, splitting or ideal-class hypotheses. [Point and indivisibility](PrimitiveCubicPoint.md) · [Size and congruence tests](Results.md#base-sizes-and-balanced-powers) · [Cubic descent](Results.md#cubic-descent) · [Prime factors and ideal classes](Results.md#prime-factors-and-ideal-classes) |
 | Bounded searches | Lean covers bases at most six for unbounded exponents. A separate search covered bases through 256 and exponents through 1024. [Bounds and search record](Results.md#bounded-verification) |
 
 </details>
@@ -113,6 +118,7 @@ Each route links to its hypotheses and evidence. The [full results catalogue](Re
 
 | Route | Reopening condition and evidence |
 | --- | --- |
+| <a name="forcing-an-elliptic-quotient"></a>Forcing an elliptic quotient | The required point of order $p$ survives on any elliptic quotient with connected kernel over the bounded-degree field in the proof. Such a quotient would force the whole variety to be isogenous over the algebraic closure to a power of an elliptic curve. The natural maps to lower-degree deck quotients vanish on the primitive factor. Reopen if a property of genuine equalities forces the splitting or supplies a uniform torsion bound on the remaining higher-dimensional fibres. [Proof and obstruction](ToricIsogenyHeight.md#torsion-on-elliptic-quotients) |
 | <a name="the-common-lift-modulo-p-squared"></a>The common lift modulo $p^2$ | For each pair of distinct outside primes at least seven and all sufficiently large $p$, infinitely many even-base supports admit a global lift pairing the boundary class with every permitted reverse class at the chosen coefficient prime. Reopening requires an arithmetic condition specific to the integral Jacobian that this construction fails. [Construction and missing geometric condition](EulerPeriodTest.md#the-common-lift-modulo-the-square-of-the-residual-prime) |
 | Uniform height via the four-point factor | The two direct height theorems tested encounter a conjugate-eigenspace obstruction. Reopen with an arithmetic restriction on non-CM fibres and a height estimate uniform in the exponents. [Non-CM obstruction](CyclicCoverReduction.md#variation-and-complex-conjugation) · [Fixed-signature scope](CyclicCoverReduction.md#effective-recovery-on-the-cm-branch) |
 | A rank upper bound on the point-stabilizer quotient | A surviving field would need a vanishing ray-class contribution and a full-rank localization matrix. That would leave a finite set of parameters to check for that field. [Upper bound and hypotheses](Results.md#why-the-quotient-rank-test-is-parked) |
@@ -150,7 +156,7 @@ Each route links to its hypotheses and evidence. The [full results catalogue](Re
 
 ## Reproduce
 
-For the rational-root result, Lean checks the two factor identities, coprimality and the exponent bound given a finite set of pairs. The finiteness of that set and the modular comparison have written proofs. The integer calculator checks the earlier $(5,3)$ comparison at 2 and prints `Q = 16, D_0 = 25, D_infinity = 24`. Run these commands from the repository root. [Verification details](Results.md#lean-and-parigp)
+For the elliptic-quotient result, Lean checks the paired eigenvalue multiplicities and the rank of the torsion image. The arithmetic geometry has a written proof. The integer calculator checks the earlier $(5,3)$ comparison at 2 and prints `Q = 16, D_0 = 25, D_infinity = 24`. Run these commands from the repository root. [Elliptic-quotient verification](Results.md#finiteness-when-the-frey-variety-has-an-elliptic-quotient) · [Verification guide](Results.md#lean-and-parigp)
 
 ```sh
 python3 -B verify_dyadic_boundary_cm.py 5 3
