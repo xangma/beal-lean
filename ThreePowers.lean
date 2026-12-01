@@ -4015,4 +4015,44 @@ theorem frey_component_product {ι : Type*} (S : Finset ι) (k : ι → ℕ) {p 
 #print axioms shimura_degree_with_witness
 #print axioms frey_component_product
 
+/-- Agreement of traces after multiplying by one global matrix detects
+Tate inertia even over a nonreduced coefficient ring. -/
+theorem single_form_inertia_trace {R : Type*} [CommRing R] (G : Matrix (Fin 2) (Fin 2) R)
+    (t : R) (hunit : IsUnit (G 1 0))
+    (htrace : ((!![1, t; 0, 1]) * G).trace = G.trace) : t = 0 := by
+  have hzero : t * G 1 0 = 0 := by
+    simp [Matrix.trace, Matrix.vecMul_apply_eq_sum, Fin.sum_univ_two] at htrace
+    linear_combination htrace
+  obtain ⟨u, hu⟩ := hunit
+  calc
+    t = (t * (u : R)) * (↑(u⁻¹) : R) := by simp [mul_assoc]
+    _ = 0 := by rw [hu, hzero, zero_mul]
+
+/-- A prime power dividing the norm at the removed prime three gives a
+degree bound using all conjugates of the signed Hecke eigenvalue. -/
+theorem removed_three_trace_degree {ι : Type*} [Fintype ι] (a : ι → ℝ)
+    {p m N : ℕ} (hp : 0 < p) (hdiv : p ^ m ∣ N)
+    (hnorm : (N : ℝ) = ∏ i, (4 - a i)) (hweil : ∀ i, |a i| ≤ 2 * Real.sqrt 3) :
+    (m : ℝ) * Real.log p ≤ (Fintype.card ι : ℝ) * Real.log (4 + 2 * Real.sqrt 3) := by
+  have hs : Real.sqrt 3 < 2 := by
+    nlinarith [Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 3)]
+  have hpos (i : ι) : 0 < 4 - a i := by linarith [(abs_le.mp (hweil i)).2]
+  have hNreal : (0 : ℝ) < N := by
+    rw [hnorm]
+    exact Finset.prod_pos (fun i _ => hpos i)
+  have hN : 0 < N := by exact_mod_cast hNreal
+  have hpN : (p : ℝ) ^ m ≤ N := by exact_mod_cast Nat.le_of_dvd hN hdiv
+  have hbound : (N : ℝ) ≤ (4 + 2 * Real.sqrt 3) ^ Fintype.card ι := calc
+    (N : ℝ) = ∏ i, (4 - a i) := hnorm
+    _ ≤ ∏ _i : ι, (4 + 2 * Real.sqrt 3) :=
+      Finset.prod_le_prod₀ (fun i _ => (hpos i).le)
+        (fun i _ => by linarith [(abs_le.mp (hweil i)).1])
+    _ = _ := by simp
+  have hlog := Real.log_le_log (pow_pos (by exact_mod_cast hp : (0 : ℝ) < p) m)
+    (hpN.trans hbound)
+  simpa only [Real.log_pow] using hlog
+
+#print axioms single_form_inertia_trace
+#print axioms removed_three_trace_degree
+
 end Beal

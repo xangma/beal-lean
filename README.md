@@ -6,13 +6,13 @@
 
 ## Current direction
 
-### What can one lower-level modular form tell us about the even exponent?
+### Can finitely many reciprocity conditions rule out a primitive equality?
 
-Every primitive equality $X+Y=H$ gives a Frey elliptic curve. If its even term is $B^p$ for a prime $p\ge5$, each distinct odd prime dividing $B$ contributes a factor of $p$ to the degree of the optimal modular parametrization. Thus three such primes already force $p^3$ into the same integer. For each fixed pair of distinct prime exponents $d,e\ge7$ on the odd terms, every prescribed power $p^m$ must divide the degree once $p$ is sufficiently large for $d,e,m$. [Precise bound and proof](Results.md#the-even-exponent-in-the-classical-modular-degree)
+Every primitive equality gives positive real coordinates and solutions of $x^r+y^s=z^u$ over every field of $\ell$-adic numbers. The coordinates are nonzero and integral at every prime, with at least one unit there, and all three are units away from the base primes. A Brauer–Manin reciprocity condition assigns local invariants to these solutions whose sum must vanish for a single rational triple. This setup uses the actual three bases for every reduced signature. [Exponent reduction](Beal.lean) · [Liu–Xu, Theorem 1.2](https://arxiv.org/pdf/1405.1988#page=2)
 
-The degree varies with the curve. Balanced sums with only the two odd terms exact powers already give arbitrarily large degree ratios at a fixed set of primes. At the present conductor bounds there is room for those factors of $p$ to accumulate. [Construction and comparison](ModularDegree.md) · [Pasten, Theorem 7.2](https://arxiv.org/pdf/1705.09251#page=34)
+For a closed subvariety of a split torus over $\mathbb Q$, imposing the full Brauer group recovers rational points in the finite adelic coordinates. The open power equation, where $xyz\ne0$, is such a subvariety. Can a **finite** collection already exclude every choice of positive, locally primitive solutions? One test is to approach the boundary point $(1,0,1)$ by nonzero local solutions and check which reciprocity conditions persist. Integral points may have prime divisors outside any prescribed list. [Very strong approximation for subvarieties of tori](https://arxiv.org/abs/1405.1988)
 
-The modular degree also measures congruences between modular forms. How closely can **one** form of lower level agree with the Frey curve's modular form? Removing a prime $q\ne p$ requires its Galois representation to be unramified there to the same precision. Even agreement modulo $p$ prescribes the lower-level form's trace at each removed prime. Can those traces exclude forms whose coefficients lie in a field of bounded degree as $p$ grows? [Degree and congruences](https://www.wstein.org/papers/ars-congruence/) · [Congruences with individual eigenforms](https://arxiv.org/abs/1302.2381) · [Trace at a removed prime](JointFreyComparisons.md#signs-and-traces-supplied-by-the-equality)
+For fixed distinct prime exponents $d,e\ge7$ on the odd terms, the preceding modular argument gives a finiteness theorem. Fix a degree bound $D$. Only finitely many equalities admit even one minimal-level form whose trace at 3 has algebraic degree at most $D$. Every equality supplies a form, but the known upper bound for its coefficient degree grows with the level. [Trace-degree theorem and its limits](Results.md#finiteness-when-one-lowered-form-has-bounded-trace-degree)
 
 ## Pathways to resolving the conjecture
 
@@ -29,8 +29,9 @@ config:
 ---
 flowchart TD
     accTitle: Which arguments reach a primitive Beal equality
-    accDescr: For a prime exponent p at least five on the even term, every odd divisor of its base contributes a factor of p to the Frey modular degree. The active test asks how closely one lower-level modular form can agree and how large its coefficient field must be. The height fallback covers all reduced signatures.
+    accDescr: Every primitive equality supplies a real point and integral points at every prime. The active test asks whether finitely many global reciprocity conditions can exclude those local points. The Frey curve results give a fixed-pair finiteness theorem for any prescribed trace degree and a limit on the precision of one lowered form. The height fallback covers all reduced signatures.
     B["A hypothetical primitive equality"]
+    B -.->|Original equation in every completion| A["Active · Can finitely many reciprocity laws<br/>exclude positive locally primitive solutions?"]
     B -->|All reduced signatures| U["The three terms give a rational<br/>point on a cubic curve"]
     U -->|Inverse doubling formula| D["Any rational half preserves both odd powers<br/>and forces 480 to divide XYH"]
     D -->|Fixed outside exponents prime to three| L["For sufficiently large p the cubic point<br/>gives a nontrivial quadratic extension"]
@@ -38,7 +39,9 @@ flowchart TD
     B -->|All reduced signatures| M["The Frey discriminant records every<br/>odd prime's multiplicity in the even term"]
     M -->|Compare parametrization degrees| K["Each odd divisor of the even base forces<br/>a factor p in the modular degree for p ≥ 5"]
     K --> W["For fixed outside primes d,e ≥ 7 every fixed<br/>power p^m divides the degree at sufficiently large p"]
-    W -.-> A["Active · What must one lower-level<br/>modular form look like?"]
+    M -->|Level lowering and the trace at 3| I["For fixed d,e ≥ 7 and any fixed trace-degree cap<br/>only finitely many equalities admit such a target"]
+    I -.-> Y["Parked · Bound the trace degree<br/>of at least one target from above"]
+    K -->|Controls on actual Frey curves| Z["Retired · Read one deep lower-level<br/>congruence from the total modular degree"]
     K -->|Two exact powers already suffice| O["Retired · Bound the degree ratio<br/>from a fixed set of base primes"]
     B -->|Three distinct odd primes| T["At the even base, each boundary match<br/>requires p to divide an explicit integer"]
     B -->|Even middle base and an outside cube| C["For prime q ≥ 11, p above P(q)<br/>forces 3q to divide the even base"]
@@ -46,6 +49,7 @@ flowchart TD
     B -->|Distinct outside primes at least 7| R["For sufficiently large p, every even base<br/>gives a modular reference in one ordering"]
     R -->|Fixed line cover and modular comparison| G["For large p the full system is residually<br/>reducible and both outside primes divide B"]
     G -->|Large p forces many base primes| W
+    G -->|Large p forces 3 into the even base| I
     L -->|Fixed outside primes at least 7| V["At large p the cubic field has even class number<br/>and every prescribed prime eventually splits in the extension"]
     G -->|Every fixed prime eventually divides B| V
     V -->|Controls with two global powers| N["Retired · Detect the cubic class<br/>by a fixed list of local power tests"]
@@ -63,6 +67,9 @@ flowchart TD
     click M href "#the-frey-discriminant-at-odd-base-primes"
     click K href "#the-even-exponent-in-the-modular-degree"
     click W href "#modular-degree-for-fixed-outside-exponents"
+    click I href "#bounded-trace-degree"
+    click Y href "#a-uniform-upper-bound-on-trace-degree"
+    click Z href "#one-deep-congruence-from-the-modular-degree"
     click O href "#a-degree-bound-from-a-fixed-set-of-primes"
     click L href "#finiteness-for-rational-halves"
     click V href "#even-class-number-at-large-exponents"
@@ -91,6 +98,7 @@ Each route links to its hypotheses and evidence. The [full results catalogue](Re
 
 | Route | Result and evidence |
 | --- | --- |
+| <a name="bounded-trace-degree"></a>Finiteness at bounded trace degree | When $3\mid B$ and the even term is $B^p$ with prime $p\ge5$, every minimal-level form has $[\mathbb Q(a_3):\mathbb Q]\ge\log p/\log(4+2\sqrt3)$. For each fixed pair of distinct odd-term primes $d,e\ge7$, only finitely many equalities admit even one target of any prescribed bounded trace degree. [Theorem, hypotheses and verification](Results.md#finiteness-when-one-lowered-form-has-bounded-trace-degree) |
 | <a name="the-even-exponent-in-the-modular-degree"></a>The even exponent in the modular degree | For every primitive equality with even term $B^p$ and prime $p\ge5$, each odd divisor $q$ of $B$ contributes $1+v_p(v_q(B))$ to a lower bound for the valuation of the classical optimal modular degree. This includes $q=p$ and either placement of the even term. [Theorem and verification](Results.md#the-even-exponent-in-the-classical-modular-degree) |
 | <a name="modular-degree-for-fixed-outside-exponents"></a>Modular degree for fixed outside exponents | Fix distinct prime exponents $d,e\ge7$ on the odd terms and an integer $m\ge1$. Only finitely many primitive equalities with even term $B^p$ for prime $p\ge5$ can have a modular degree whose $p$-adic valuation is below $m$. The cutoff depends on $d,e,m$. [Proof and quantifiers](Results.md#the-even-exponent-in-the-classical-modular-degree) |
 | <a name="fourth-powers-and-repeated-exponents"></a>Fourth powers and repeated exponents | A rational half is impossible for a least-height counterexample containing a fourth power. A repeated prime exponent at least five excludes a half at every height. With even $B^p$, $p\ge5$ prime, one odd fourth power or one odd $p$-th power suffices regardless of the other term. [Theorem and verification](Results.md#fourth-powers-and-repeated-exponents-rule-out-rational-halves) |
@@ -145,6 +153,7 @@ Each route links to its hypotheses and evidence. The [full results catalogue](Re
 
 | Route | Reopening condition and evidence |
 | --- | --- |
+| <a name="a-uniform-upper-bound-on-trace-degree"></a>A uniform upper bound on trace degree | For each fixed outside pair $d,e\ge7$, a bound in terms of $d,e$ on the degree of $a_3$ of at least one minimal-level target per equality would bound the even-term prime $p$. The dimension of the space of forms grows with the unrestricted level. Two-power controls already force large trace degrees. [Lower bound and missing upper bound](Results.md#finiteness-when-one-lowered-form-has-bounded-trace-degree) |
 | The common gap with distinct odd exponents | The two cyclotomic cofactors restrict the primes and multiplicities of the same even base. The sum-of-squares factorization used for fourth powers has no established counterpart for the two odd cofactors. Reopen if their simultaneous power values exclude the general case with a rational half. [Restrictions and remaining case](PrimitiveCubicPoint.md#the-shared-gap-for-an-even-power-of-prime-exponent) |
 | <a name="forcing-an-elliptic-quotient"></a>Forcing an elliptic quotient | The required point of order $p$ survives on any elliptic quotient with connected kernel over the bounded-degree field in the proof. Such a quotient would force the whole variety to be isogenous over the algebraic closure to a power of an elliptic curve. The natural maps to lower-degree deck quotients vanish on the primitive factor. Reopen if a property of genuine equalities forces the splitting or supplies a uniform torsion bound on the remaining higher-dimensional fibres. [Proof and obstruction](ToricIsogenyHeight.md#torsion-on-elliptic-quotients) |
 | <a name="the-common-lift-modulo-p-squared"></a>The common lift modulo $p^2$ | For each pair of distinct outside primes at least seven and all sufficiently large $p$, infinitely many even-base supports admit a global lift pairing the boundary class with every permitted reverse class at the chosen coefficient prime. Reopening requires an arithmetic condition specific to the integral Jacobian that this construction fails. [Construction and missing geometric condition](EulerPeriodTest.md#the-common-lift-modulo-the-square-of-the-residual-prime) |
@@ -163,6 +172,7 @@ Each route links to its hypotheses and evidence. The [full results catalogue](Re
 
 | Route | Demonstrated obstacle and evidence |
 | --- | --- |
+| <a name="one-deep-congruence-from-the-modular-degree"></a>One deep congruence from the modular degree | Balanced primitive sums with both odd powers exact give arbitrarily deep congruences with the integral orthogonal complement. Every individual eigenform omitting even one of the chosen primes has normalized precision at most one on these examples. For a genuine equality the smallest local bound among omitted primes controls the precision, including when the omitted prime equals the exponent. [Proof and control family](ModularDegree.md#what-one-lowered-eigenform-detects) |
 | <a name="a-degree-bound-from-a-fixed-set-of-primes"></a>A degree bound from a fixed set of primes | Fix the outside exponents, the prime $p\ge5$ and a nonempty even set of odd primes for the Shimura comparison. Balanced primitive sums with both odd powers exact have arbitrarily large degree ratios under the prescribed local power conditions. A further prime occurs once in their even term. [Construction and range of the result](ModularDegree.md) |
 | <a name="finite-prime-detection"></a>Detecting the cubic class from a fixed list of local power tests | For fixed distinct outside primes $d,e\ge7$, every odd prime $p$ and any finite list of primes, infinitely many balanced primitive sums have both odd powers exact and their even term a $p$-th power locally throughout the list. Their nonzero quadratic characters split above the whole list. A prime outside the list occurs exactly once in the even term. A fixed detecting list for genuine equalities would already imply finiteness across $p$ for that pair. [Construction and equivalence](Results.md#what-a-finite-list-of-splitting-primes-can-detect) |
 | Excluding a descended full-image field by adding large good primes | Beyond a computable threshold, every good prime admits compatible local data for an already descended full-image field. [Threshold and construction](ConjugateFrobenius.md#which-candidate-fields-large-primes-distinguish) |
@@ -186,7 +196,7 @@ Each route links to its hypotheses and evidence. The [full results catalogue](Re
 
 ## Reproduce
 
-Three Lean lemmas check the modular-degree arithmetic for interchanging primes, summing the comparisons and valuing the component product. The modular-curve arguments have written proofs. The Python command below checks the earlier rational-halving calculation against all 8,771 unordered primitive inputs of heights 3 through 240. Run the commands from the repository root. [Modular-degree verification](Results.md#the-even-exponent-in-the-classical-modular-degree) · [Halving verification](Results.md#what-rational-halving-forces-at-least-height) · [Verification guide](Results.md#lean-and-parigp)
+Two Lean lemmas check the inertia trace identity and the degree inequality from norm divisibility. The level lowering and finite flat arguments have written proofs. The Python command below checks the earlier rational-halving calculation against all 8,771 unordered primitive inputs of heights 3 through 240. Run the commands from the repository root. [Trace-degree verification](Results.md#finiteness-when-one-lowered-form-has-bounded-trace-degree) · [Halving verification](Results.md#what-rational-halving-forces-at-least-height) · [Verification guide](Results.md#lean-and-parigp)
 
 ```sh
 python3 -B verify_cubic_halving.py
