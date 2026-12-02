@@ -4833,4 +4833,44 @@ theorem companion_symbol_orbit {F I : Type*} [Field F] [Fintype I]
 #print axioms companion_common_root_iff
 #print axioms companion_symbol_orbit
 
+/-- Complex conjugation inverts cusp inertia and fixes every coefficient scalar.
+Consequently a scalar power of a linear cusp matrix has square one. -/
+theorem rational_cusp_scalar_square {G : Type*} [Group G] (c : G ≃* G) (T : G)
+    (m : ℕ) (hinv : c T = T⁻¹) (hscalar : c (T ^ m) = T ^ m) :
+    (T ^ m) ^ 2 = 1 := by
+  rw [map_pow, hinv, inv_pow] at hscalar
+  calc
+    (T ^ m) ^ 2 = (T ^ m)⁻¹ * T ^ m := by
+      rw [pow_two]
+      exact congrArg (fun a => a * T ^ m) hscalar.symm
+    _ = 1 := inv_mul_cancel _
+
+/-- A nonreal eigenvalue of a rational quadratic with inverse roots
+and integral trace strictly between −2 and 2 has the indicated projective order bound. -/
+theorem rational_cusp_quadratic_ratio {F : Type*} [Field F] (z : F) (a : ℤ)
+    (ha : -2 < a ∧ a < 2) (h : z ^ 2 - (a : F) * z + 1 = 0) :
+    (z ^ 2) ^ 2 = 1 ∨ (z ^ 2) ^ 3 = 1 := by
+  rcases (show a = -1 ∨ a = 0 ∨ a = 1 by omega) with rfl | rfl | rfl
+  · right
+    push_cast at h
+    linear_combination (z - 1) * (z ^ 3 + 1) * h
+  · left
+    push_cast at h
+    linear_combination (z ^ 2 - 1) * h
+  · right
+    push_cast at h
+    linear_combination (z + 1) * (z ^ 3 - 1) * h
+
+/-- After sorting three projective cusp orders in 1,2,3, one elliptic
+cover has a ramification index divisible by the order at every cusp. -/
+theorem rational_cusp_cover_indices : ∀ a b c : Fin 4, 0 < a → a ≤ b → b ≤ c →
+    ((a : ℕ) ∣ 2 ∧ (b : ℕ) ∣ 4 ∧ (c : ℕ) ∣ 4) ∨
+    ((a : ℕ) ∣ 3 ∧ (b : ℕ) ∣ 3 ∧ (c : ℕ) ∣ 3) ∨
+    ((a : ℕ) ∣ 2 ∧ (b : ℕ) ∣ 6 ∧ (c : ℕ) ∣ 3) ∨
+    ((a : ℕ) ∣ 2 ∧ (b : ℕ) ∣ 3 ∧ (c : ℕ) ∣ 6) := by decide
+
+#print axioms rational_cusp_scalar_square
+#print axioms rational_cusp_quadratic_ratio
+#print axioms rational_cusp_cover_indices
+
 end Beal
