@@ -1,0 +1,41 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "odd-witness-away-from-exponent",
+  "question": "When must a prime away from the largest reduced exponent survive level lowering?",
+  "source": "Results.md#an-odd-prime-away-from-the-largest-exponent",
+  "based_on": "f384c204c9e3273563a22096859dabee7dc415f9",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Let X + Y = H be a positive primitive Beal equality. Let p be a largest reduced exponent with 5 ≤ p < 350 and put n = v₂(XYH)."
+    },
+    {
+      "role": "extra",
+      "statement": "Assume p ≡ 3 or 5 (mod 8), or p divides n.",
+      "source": "DiagonalFreyPrime.md"
+    }
+  ],
+  "claim": "There is an odd prime ℓ ≠ p for which p does not divide vℓ(XYH).",
+  "connection": "The retained prime supplies the witness needed for an inertia comparison for every hypothetical equality in the stated range.",
+  "method": "Analyze the singleton case by signed normalization, cyclotomic reciprocity and the two arithmetic tests in the paper proof.",
+  "outcome": "proved",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "DiagonalFreyPrime.md",
+      "scope": "The two conditional tests and the published arithmetic inputs establish the claim on the specified range."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "ThreePowers.lean",
+      "scope": "This declaration checks the finite base-two non-Wieferich calculation for 5 ≤ p < 350.",
+      "declaration": "Beal.diagonal_prime_nonwieferich_below_350",
+      "command": "lake env lean ThreePowers.lean",
+      "revision": "8b5e69471f6dc8c01a377d11d3b7a5fae0d4f52d"
+    }
+  ],
+  "remaining": "Other exponents and valuations need their own witness or a different argument. A retained prime alone gives no contradiction."
+}

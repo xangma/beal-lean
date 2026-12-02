@@ -1,0 +1,38 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "three-designated-exponents",
+  "question": "Can choosing among the three exponent primes always produce an unramified product for a primitive equality?",
+  "source": "Results.md#testing-all-three-choices-of-exponent",
+  "based_on": "f384c204c9e3273563a22096859dabee7dc415f9",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Assume a primitive positive equality with three distinct odd prime exponents. Each designation chooses one prime p and tests the two companion orderings."
+    },
+    {
+      "role": "extra",
+      "statement": "The selection bound assumes no exponent divides another base and no base is a rational power of either companion exponent.",
+      "source": "RadicalOrientations.md"
+    }
+  ],
+  "claim": "For every such primitive equality, at least one designation yields a nontrivial product of the indicated classes unramified above the designated exponent.",
+  "connection": "A successful selection would supply an unramified class to the proposed descent for these signatures.",
+  "method": "Test all three designations, derive the degree bound and construct balanced nonprimitive controls with the same six product identities.",
+  "outcome": "inconclusive",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "RadicalOrientations.md",
+      "scope": "The degree bound limits which orderings can work. The controls can fail all three tests while satisfying the identities, but have a common base divisor."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "RadicalOrientations.md#a-positive-integer-control-with-all-six-norm-identities",
+      "scope": "The (7,3,5) example has a common divisor. Cancelling it loses a required perfect power."
+    }
+  ],
+  "remaining": "Distinguish actual primitive equalities using information beyond the six identities and avoidance of finitely many chosen primes."
+}

@@ -1,0 +1,95 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Beal research record",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "id", "question", "source", "hypotheses", "claim", "connection", "method", "outcome", "evidence", "remaining"],
+  "properties": {
+    "$schema": {"const": "../record.schema.json"},
+    "schema_version": {"const": 2},
+    "id": {"$ref": "#/$defs/id"},
+    "question": {"$ref": "#/$defs/text"},
+    "source": {"$ref": "#/$defs/text"},
+    "based_on": {"$ref": "#/$defs/commit"},
+    "hypotheses": {
+      "type": "array", "minItems": 1, "uniqueItems": true,
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["role", "statement"],
+        "properties": {
+          "role": {"enum": ["setting", "reported", "extra"]},
+          "statement": {"$ref": "#/$defs/text"},
+          "source": {"$ref": "#/$defs/text"}
+        },
+        "if": {"properties": {"role": {"const": "reported"}}},
+        "then": {"required": ["source"]}
+      }
+    },
+    "claim": {"$ref": "#/$defs/text"},
+    "connection": {"$ref": "#/$defs/text"},
+    "method": {"$ref": "#/$defs/text"},
+    "outcome": {"enum": ["open", "proved", "refuted", "bounded", "inconclusive"]},
+    "evidence": {"type": "array", "items": {"$ref": "#/$defs/evidence"}},
+    "remaining": {"$ref": "#/$defs/text"},
+    "related": {
+      "type": "array", "uniqueItems": true,
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["relation", "id"],
+        "properties": {
+          "relation": {"enum": ["consults", "depends_on", "extends", "refutes", "supersedes"]},
+          "id": {"$ref": "#/$defs/id"}
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"outcome": {"const": "inconclusive"}}},
+      "then": {"properties": {"evidence": {"minItems": 1}}}
+    },
+    {
+      "if": {"properties": {"outcome": {"const": "proved"}}},
+      "then": {"properties": {"evidence": {"contains": {"properties": {
+        "kind": {"enum": ["written_proof", "lean_proof"]}, "covers": {"const": "claim"}
+      }}}}}
+    },
+    {
+      "if": {"properties": {"outcome": {"const": "refuted"}}},
+      "then": {"properties": {"evidence": {"contains": {"properties": {
+        "kind": {"enum": ["counterexample", "written_proof", "lean_proof"]}, "covers": {"const": "claim"}
+      }}}}}
+    },
+    {
+      "if": {"properties": {"outcome": {"const": "bounded"}}},
+      "then": {"properties": {"evidence": {"contains": {"properties": {
+        "kind": {"const": "computation"}, "covers": {"const": "claim"}
+      }}}}}
+    }
+  ],
+  "$defs": {
+    "text": {"type": "string", "pattern": "\\S"},
+    "id": {"type": "string", "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$"},
+    "commit": {"type": "string", "pattern": "^([a-f0-9]{40}|[a-f0-9]{64})$"},
+    "evidence": {
+      "type": "object", "additionalProperties": false,
+      "required": ["kind", "covers", "source", "scope"],
+      "properties": {
+        "kind": {"enum": ["reference", "written_proof", "lean_proof", "computation", "counterexample"]},
+        "covers": {"enum": ["claim", "support"]},
+        "source": {"$ref": "#/$defs/text"},
+        "scope": {"$ref": "#/$defs/text"},
+        "revision": {"$ref": "#/$defs/commit"},
+        "command": {"$ref": "#/$defs/text"},
+        "domain": {"$ref": "#/$defs/text"},
+        "declaration": {"$ref": "#/$defs/text"},
+        "witness": {"$ref": "#/$defs/text"}
+      },
+      "allOf": [
+        {"if": {"properties": {"kind": {"const": "computation"}}}, "then": {"required": ["command", "domain"]}},
+        {"if": {"properties": {"kind": {"const": "lean_proof"}}}, "then": {"required": ["command", "declaration"]}},
+        {"if": {"properties": {"kind": {"const": "counterexample"}}}, "then": {"required": ["witness"]}}
+      ]
+    }
+  }
+}

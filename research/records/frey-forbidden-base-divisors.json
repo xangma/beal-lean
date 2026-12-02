@@ -1,0 +1,56 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "frey-forbidden-base-divisors",
+  "question": "Which primes can a retained odd prime forbid from dividing a designated power base?",
+  "source": "Results.md#prime-divisors-excluded-from-the-designated-base",
+  "based_on": "f384c204c9e3273563a22096859dabee7dc415f9",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "In a primitive positive Beal equality choose any term w^p of largest reduced exponent p ≥ 5. Write a u^p + b v^p = w^p with signed u,v and positive, coprime, pth-power-free coefficients a,b."
+    },
+    {
+      "role": "extra",
+      "statement": "Assume an odd ℓ ≠ p with p ∤ vℓ(XYH), and order the companions so that ℓ divides a.",
+      "source": "FreyWitnessFrobenius.md"
+    }
+  ],
+  "claim": "For each such p,a,b,ℓ there is a positive-density set of primes q ≡ 1 (mod p), outside 2pab, such that no q in the set divides w. The primes pass the elementary pth-power residue test on a/b.",
+  "connection": "This excludes all designated bases containing a prime in the specified set, at any height and with arbitrary other prime divisors.",
+  "method": "Compare inertia at ℓ with Frobenius at a possible divisor q on the same Frey p-torsion. The construction selects Frobenius classes by Chebotarev.",
+  "outcome": "proved",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "FreyWitnessFrobenius.md#forcing-the-incompatibility-for-every-target",
+      "scope": "The local comparison and density argument give the full conditional exclusion, including the exceptional coefficient case."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "ThreePowers.lean",
+      "scope": "The reciprocal-j unit identity is one algebraic step of the local calculation.",
+      "declaration": "Beal.frey_removed_prime_unit",
+      "command": "lake env lean ThreePowers.lean",
+      "revision": "416ae181bcf2758f1e7a27c57d57f09baf6cf661"
+    },
+    {
+      "kind": "computation",
+      "covers": "support",
+      "source": "verify_witness_frobenius.gp",
+      "scope": "At level 30 the trace passes at 9157, but the local pairing classes are incompatible. The catalogue reports this check at the cited worker revision.",
+      "domain": "p = 7, ℓ = 3, q = 9157 and a = 3, b = 125, with w even.",
+      "command": "gp -q -f verify_witness_frobenius.gp",
+      "revision": "416ae181bcf2758f1e7a27c57d57f09baf6cf661"
+    }
+  ],
+  "remaining": "A particular w can avoid the whole set. The three powers would have to force some forbidden divisor to occur to give a contradiction.",
+  "related": [
+    {
+      "relation": "consults",
+      "id": "odd-witness-away-from-exponent"
+    }
+  ]
+}

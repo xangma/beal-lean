@@ -1,0 +1,47 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "force-forbidden-base-divisor",
+  "question": "Can the three powers force a forbidden prime to divide a base?",
+  "source": "README.md#current-direction",
+  "based_on": "f384c204c9e3273563a22096859dabee7dc415f9",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Assume a least-height primitive positive Beal equality X + Y = H with all three terms perfect powers of reduced exponents (4 or an odd prime)."
+    },
+    {
+      "role": "reported",
+      "statement": "For a largest reduced exponent p ≥ 5, an odd witness ℓ ≠ p with p ∤ vℓ(XYH) exists in the ranges of the diagonal-prime theorem.",
+      "source": "DiagonalFreyPrime.md"
+    },
+    {
+      "role": "reported",
+      "statement": "Given such a witness and a choice of w^p, the forbidden set depends on p, ℓ and the extracted coefficients of the companion terms.",
+      "source": "FreyWitnessFrobenius.md"
+    }
+  ],
+  "claim": "Every least-height counterexample admits a choice of designated term and witness for which a prime in the associated forbidden set divides the actual base w.",
+  "connection": "This would contradict the forbidden-divisor theorem for that same choice and exclude the least counterexample.",
+  "method": "Use the three perfect-power conditions simultaneously to force an actual divisor. Check proposed implications on the two-power control and identify how the third power enters.",
+  "outcome": "open",
+  "evidence": [
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "FreyWitnessFrobenius.md#scope-at-moving-levels-and-an-exact-check",
+      "scope": "In 3 + 125 = 2^7 the designated base is 2 and avoids every forbidden odd prime. Only two terms are perfect powers of exponent greater than two."
+    }
+  ],
+  "remaining": "Supply a global implication valid for an unrestricted least counterexample, including the choice of an available witness. Positive density alone gives no divisor of a specified integer.",
+  "related": [
+    {
+      "relation": "depends_on",
+      "id": "frey-forbidden-base-divisors"
+    },
+    {
+      "relation": "consults",
+      "id": "odd-witness-away-from-exponent"
+    }
+  ]
+}

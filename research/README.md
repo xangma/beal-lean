@@ -1,0 +1,43 @@
+# Research records
+
+The [active question](../README.md#current-direction) and [results catalogue](../Results.md) link to versioned JSON records. Each record describes one mathematical claim or question at its stated scope. The detailed mathematics stays in the existing proof notes and certificates.
+
+## Write a record
+
+1. Copy the closest [open question](records/force-forbidden-base-divisor.json), [mixed written and formal proof](records/frey-forbidden-base-divisors.json), [bounded computation](records/cohn-first-two-doublings.json), [refuted claim](records/height-bound-without-power-hypotheses.json) or [inconclusive investigation](records/three-designated-exponents.json). Save it as `research/records/<id>.json` with the same ID inside. IDs are lower-case words separated by hyphens.
+2. Write the question and the quantified claim. In `hypotheses`, use `setting` for the objects or defining assumptions, `reported` for an input result with a cited source, and `extra` for a restriction added by this argument. In `connection`, name the family of counterexamples excluded or the proof obligation discharged. In `remaining`, state the missing implication or cases.
+3. Describe the method and enter the outcome and supporting evidence. Mark evidence that covers the stated claim with `covers: claim` and evidence for an intermediate step or control with `covers: support`. For a refutation, claim coverage means the witness or argument refutes the quantified claim under its own hypotheses.
+4. Use the same ID as evidence accumulates on a claim. Preserve earlier bounds, witnesses and proof scope in its evidence or linked records. Give a changed claim a new ID and link it with `related`. Relations point **from the new record to the earlier record**. For instance, `depends_on` names a prerequisite, while `supersedes` identifies a replaced formulation. Each record can be cited at a particular Git commit.
+5. Put `[Research record](research/records/<id>.json)` under the active `###` question in the root README. Its heading and the record’s question must match. In each new or substantively revised results section, link the applicable records with descriptive labels. One section can cover several claims with different outcomes.
+
+## Evidence and outcomes
+
+| Outcome | Evidence required |
+| --- | --- |
+| `open` | A precise target and remaining question. Supporting results or controls can be attached as they become available. |
+| `proved` | A written proof or Lean proof covering the entire stated claim under the recorded hypotheses. Identify any formalized sublemmas separately. |
+| `refuted` | An admissible counterexample with its values, or a written or formal proof of the claim’s negation. State which hypotheses the witness satisfies. |
+| `bounded` | A reproducible calculation with its exact input range, command and observed result. Phrase the claim with that finite scope. |
+| `inconclusive` | A source for what was attempted and the specific reason it left the question unresolved. Include any bounds or controls used. |
+
+Each evidence item names an artifact and describes what it establishes. Use paths relative to the **repository root**, optionally with a Markdown section anchor, or an external HTTP(S) URL. For Lean evidence give the qualified declaration and checking command. For computations give the domain, the root-relative replay command and inputs sufficient to reproduce the run. Record external data versions or hashes, and tool versions or seeds when the outcome depends on them.
+
+`based_on` can pin the source revision used to frame the question. An evidence item’s `revision` identifies the commit at which its check was reported. Evidence introduced alongside a record can cite a path in the same Git tree. Both revision fields take full commit IDs when supplied. The repository [schema](record.schema.json) uses version 2. The earlier experimental format recorded individual generated search runs. Such runs can be cited as evidence for a research record.
+
+## Validate and find records
+
+From the repository root, run the following command with Python 3.10+ in an environment containing [the dependency](requirements.txt).
+
+```sh
+python3 -B verify_research_records.py
+```
+
+With uv, a fresh checkout can validate in one command.
+
+```sh
+uv run --with-requirements research/requirements.txt python -B verify_research_records.py
+```
+
+Append `--list` to list every results section alongside its record IDs or legacy status. The check verifies the schema, local source paths and Markdown anchors, record relationships, the active question and catalogue coverage. It reads the evidence metadata. Run the recorded mathematical commands separately when checking a result.
+
+The [legacy inventory](legacy-sections.txt) lists the existing results awaiting full records. Their original statements and evidence remain in the catalogue. When revisiting their mathematics, write the record, link it from the section and remove its title from the inventory. Add all new results directly in the standard format. CI compares the inventory with the base revision so new work cannot be filed as legacy.

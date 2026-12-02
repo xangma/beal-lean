@@ -1,0 +1,46 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "two-power-height-bound",
+  "question": "Does the wider height estimate hold for cube-full coprime sums with two exact powers?",
+  "source": "FullConjecture.md#a-height-estimate-that-would-suffice",
+  "based_on": "f384c204c9e3273563a22096859dabee7dc415f9",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Take positive coprime X + Y = H, H ≥ 2^80 and R = rad(XYH). Every prime in the product has multiplicity at least three, and at least two terms are perfect powers with exponent ≥ 3."
+    },
+    {
+      "role": "reported",
+      "statement": "A primitive Beal counterexample has H ≥ 2^80 and R^105 < H^71.",
+      "source": "FullConjecture.md#a-height-estimate-that-would-suffice"
+    }
+  ],
+  "claim": "Every sum in this domain satisfies H^6 ≤ 2^96 R^7.",
+  "connection": "Combining this estimate with the strict height–radical inequality for a Beal counterexample would force H < 2^80.",
+  "method": "Test actual sums in the wider domain, derive necessary growth along the Cohn doubling orbit and seek a uniform upper bound.",
+  "outcome": "open",
+  "evidence": [
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "Beal.lean",
+      "scope": "The implication from the proposed radical inequality to the height cutoff is formalized.",
+      "declaration": "Beal.height_lt_of_radical_bound",
+      "command": "lake env lean Beal.lean"
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "CohnHeight.md#exact-checks-and-scope",
+      "scope": "Two admissible iterates pass the bound. This is finite evidence."
+    }
+  ],
+  "remaining": "Prove the inequality on the entire stated domain or exhibit an admissible counterexample. The bound on the doubling orbit itself remains open.",
+  "related": [
+    {
+      "relation": "consults",
+      "id": "height-bound-without-power-hypotheses"
+    }
+  ]
+}
