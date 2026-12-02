@@ -1,0 +1,35 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "the-smallest-sum-in-the-three-square-classes",
+  "question": "Does minimising height within the three square classes preserve the three powers?",
+  "source": "Results.md#the-smallest-sum-in-the-three-square-classes",
+  "based_on": "f384c204c9e3273563a22096859dabee7dc415f9",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Start with a positive primitive Beal counterexample of height H and retain the ordered square-free parts of its terms."
+    }
+  ],
+  "claim": "A positive primitive sum in those classes has height below H^(71/105). Every minimum-height sum in the classes has a prime of multiplicity one or two in some term.",
+  "connection": "This constructs smaller sums for every counterexample and shows exactly why the proposed minimum-height descent loses a power.",
+  "method": "Use a small lattice point on the diagonal conic, handle zero coordinates explicitly, and compare the minimum with the cube of the largest square-free part.",
+  "outcome": "proved",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "LeastHeightDescent.md#descent-on-the-conic-of-the-three-square-classes",
+      "scope": "A positive primitive sum in those classes has height below H^(71/105). Every minimum-height sum in the classes has a prime of multiplicity one or two in some term."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "ThreePowers.lean",
+      "scope": "The lower bound for an individual power with the given squarefree part is formalized.",
+      "declaration": "Beal.conic_no_power_below_cube",
+      "command": "lake env lean ThreePowers.lean"
+    }
+  ],
+  "remaining": "A smaller three-power point strictly above the conic minimum is still possible and has not been forced."
+}

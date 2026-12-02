@@ -1,0 +1,31 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "both-local-kernels-can-survive-on-the-same-even-base",
+  "question": "Can both pure-field localization kernels be nonzero on the same middle base?",
+  "source": "Results.md#both-local-kernels-can-survive-on-the-same-even-base",
+  "based_on": "f384c204c9e3273563a22096859dabee7dc415f9",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Fix distinct odd primes R>S. In Q(B^(1/R)) test virtual S-units modulo Sth powers for local triviality above the middle primes, and interchange R,S for the other kernel."
+    },
+    {
+      "role": "extra",
+      "statement": "In the infinite construction prescribe a dyadic valuation and any finite set of primes containing 2,R,S."
+    }
+  ],
+  "claim": "Infinitely many even B have simultaneous nonzero kernel classes with each prescribed odd prime occurring exactly once and all other odd multiplicities at most S−2.",
+  "connection": "This exhibits compatibility of the two ray-rank tests, including an example in which all three exponents divide the base.",
+  "method": "Construct norm identities in the two pure fields and detect nonpowers by residues. Check the large square-free witness with a primality certificate and exact local arithmetic.",
+  "outcome": "proved",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "JointPureKernels.md#simultaneous-survivors-for-varying-exponents",
+      "scope": "Infinitely many even B have simultaneous nonzero kernel classes with each prescribed odd prime occurring exactly once and all other odd multiplicities at most S−2."
+    }
+  ],
+  "remaining": "Those kernel classes need not come from integral solutions. The three global powers or a new exclusion must distinguish the surviving data."
+}

@@ -1,0 +1,37 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "three-exponents-divide-even-base-in-density-one-progressions",
+  "question": "In which prime progressions does a large exponent also have to divide the even base?",
+  "source": "Results.md#both-outside-exponents-must-divide-the-even-base",
+  "based_on": "f384c204c9e3273563a22096859dabee7dc415f9",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Fix distinct primes d,e≥7, set N=de, M=lcm((d−1)/2,(e−1)/2) and K=Q(ζ_d)⁺Q(ζ_e)⁺. Let a^d+c^e=B^p be primitive and signed, with |B|=2^k L^m, k,m≥1, L odd squarefree, gcd(m,2de)=1 and p>P(d,e) prime."
+    },
+    {
+      "role": "extra",
+      "statement": "Fix an invertible residue class modulo lcm(N,2M) with residue degree f_p in K equal to 1 or 2 and p^(f_p)≡−1 modulo N."
+    }
+  ],
+  "claim": "Within each such progression, p that can occur with p not dividing B have relative natural density zero. Thus dep divides B for a relative density-one set in that progression.",
+  "connection": "An exclusion of dep dividing B in this family would exclude those exponents under the stated hypotheses.",
+  "method": "Apply both orientations to the finite list of roots of unity that can be parameters at p. Use the fixed good fibres and Chebotarev to bound the exceptional primes.",
+  "outcome": "proved",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "OutsidePowerPrimes.md#a-fixed-good-fibre-when-the-exponent-is-absent-from-the-even-base",
+      "scope": "Proves the relative density bound in the specified degree-one and degree-two progressions, using the finite-field test and the earlier divisibility of B by both outside exponents."
+    }
+  ],
+  "remaining": "The three divisibilities remain compatible with several necessary tests. Other progressions, the density-zero exceptions, other multiplicities and other signatures still require control.",
+  "related": [
+    {
+      "relation": "depends_on",
+      "id": "both-outside-exponents-must-divide-the-even-base"
+    }
+  ]
+}

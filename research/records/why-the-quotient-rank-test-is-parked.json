@@ -1,0 +1,31 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "why-the-quotient-rank-test-is-parked",
+  "question": "Does the projective-line quotient provide the independent rank bound needed to eliminate a full point field?",
+  "source": "Results.md#why-the-quotient-rank-test-is-parked",
+  "based_on": "f384c204c9e3273563a22096859dabee7dc415f9",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Use mixed reduced exponents of maximum at least seven."
+    },
+    {
+      "role": "extra",
+      "statement": "Assume a descended full-image point field, and take the degree-(q+1) quotient and its trace-kernel Jacobian."
+    }
+  ],
+  "claim": "The Selmer upper bound on the quotient depends on a ray-class contribution and the actual localization map. The dimension count alone allows both vanishing and a nonzero intersection.",
+  "connection": "This isolates which independent arithmetic computations would turn the rank requirement into an exclusion for a candidate.",
+  "method": "Apply descent and duality to the trace kernel on the quotient and identify its torsion fields and localization space.",
+  "outcome": "proved",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "TwistedPicardPeriod.md#a-selmer-upper-bound-on-the-projective-line-quotient",
+      "scope": "The Selmer upper bound on the quotient depends on a ray-class contribution and the actual localization map. The dimension count alone allows both vanishing and a nonzero intersection."
+    }
+  ],
+  "remaining": "Neither the ray-class bound nor a nonsingular localization matrix is certified for a surviving field."
+}

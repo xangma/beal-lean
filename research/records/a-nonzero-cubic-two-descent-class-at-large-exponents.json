@@ -1,0 +1,32 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "a-nonzero-cubic-two-descent-class-at-large-exponents",
+  "question": "How often can the marked point have a rational half for a fixed pair of outside primes?",
+  "source": "Results.md#a-nonzero-cubic-two-descent-class-at-large-exponents",
+  "based_on": "f384c204c9e3273563a22096859dabee7dc415f9",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Fix distinct odd primes d,e≥5. Let a^d+c^e=B^p be primitive and signed, with ac nonzero, even B>1 and odd prime p."
+    },
+    {
+      "role": "reported",
+      "statement": "For d,e≥7, every fixed prime eventually divides the even base as p grows.",
+      "source": "OutsidePowerPrimes.md#arbitrary-multiplicities-in-the-even-base"
+    }
+  ],
+  "claim": "Only finitely many of these equalities admit a rational half over all p. For d,e≥7 and p sufficiently large the associated descent gives a nontrivial everywhere-unramified quadratic extension of the cubic field.",
+  "connection": "The full unramified class, and hence even class number in this range, is forced by an equality with unbounded even exponent.",
+  "method": "Use inverse doubling and two fixed odd powers to obtain fixed-signature finiteness, then combine the nonzero descent class with the splitting calculation.",
+  "outcome": "proved",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "PrimitiveCubicPoint.md#finitely-many-halves-and-splitting-at-prescribed-primes",
+      "scope": "Only finitely many of these equalities admit a rational half over all p. For d,e≥7 and p sufficiently large the associated descent gives a nontrivial everywhere-unramified quadratic extension of the cubic field."
+    }
+  ],
+  "remaining": "The cubic field varies with the bases. Even class number alone does not exclude it."
+}

@@ -1,0 +1,27 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "what-the-field-of-a-lifted-point-controls",
+  "question": "How much of the height is determined by a lifted point field and its integral fibre?",
+  "source": "Results.md#what-the-field-of-a-lifted-point-controls",
+  "based_on": "f384c204c9e3273563a22096859dabee7dc415f9",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Use a primitive three-power equality with nonunit bases, parameter t=A^r/C^u and any remaining reduced signature. Choose the marked three-point cover from the exponents before choosing bases."
+    }
+  ],
+  "claim": "The lifted point field has degree at most d³ and logarithmic root discriminant O(log²(2 max(r,s,u))). Its integral fibre has excess normalized log index at least (4/3)log H minus the explicit lower-order error in the source.",
+  "connection": "The field bound applies across signatures. A sufficiently strong upper bound for the index in terms of the radical would leave an effective finite height range.",
+  "method": "Use the contact multiplicities to restrict ramification and compute the local fibre indices at the base primes.",
+  "outcome": "proved",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "LiftedPointHeight.md",
+      "scope": "The lifted point field has degree at most d³ and logarithmic root discriminant O(log²(2 max(r,s,u))). Its integral fibre has excess normalized log index at least (4/3)log H minus the explicit lower-order error in the source."
+    }
+  ],
+  "remaining": "The field bound alone leaves the integral index uncontrolled. The proposed upper coefficient must be below 140/71 with the stated effective errors."
+}

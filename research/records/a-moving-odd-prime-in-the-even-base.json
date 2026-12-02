@@ -1,0 +1,37 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "a-moving-odd-prime-in-the-even-base",
+  "question": "Which class-group quotient would an equality force when one odd prime in the even base moves?",
+  "source": "Results.md#a-moving-odd-prime-in-the-even-base",
+  "based_on": "f384c204c9e3273563a22096859dabee7dc415f9",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Let a^r+c^s=B^p be a primitive signed equality with B=2^kℓ, k≥1, ℓ an odd prime and r<s, r,s,p distinct primes greater than 3."
+    },
+    {
+      "role": "extra",
+      "statement": "Require gcd(rs,acB)=1 and p above the effective P(r,s)."
+    }
+  ],
+  "claim": "Put n=rs and let J be the Jacobian of x^r+y^s=1. The class group of Q(ζ_n,2^(1/n),ℓ^(1/n),J[ℓ]), with 2rsℓ inverted, has an equivariant quotient of dimension (r−1)(s−1) over F_ℓ. After adjoining J[ℓ^u] for fixed u(r,s), such a quotient persists with ac also inverted.",
+  "connection": "The testing field is independent of k,p,a,c for the fixed r,s,ℓ, and excluded outside divisibilities apply uniformly in the dyadic valuation.",
+  "method": "Use the point on the fixed Jacobian, division over the torsion field and localization at the actual outside primes.",
+  "outcome": "proved",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "JointFactorSelmer.md",
+      "scope": "Put n=rs and let J be the Jacobian of x^r+y^s=1. The class group of Q(ζ_n,2^(1/n),ℓ^(1/n),J[ℓ]), with 2rsℓ inverted, has an equivariant quotient of dimension (r−1)(s−1) over F_ℓ. After adjoining J[ℓ^u] for fixed u(r,s), such a quotient persists with ac also inverted."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "JointFactorSelmer.md#an-exclusion-using-the-primes-of-either-outside-base",
+      "scope": "Localization at the actual outside prime divisors preserves the required quotient after the fixed-depth extension."
+    }
+  ],
+  "remaining": "A general equality need not violate the class-group condition, and an even base can have more odd prime divisors."
+}

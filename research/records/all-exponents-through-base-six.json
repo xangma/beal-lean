@@ -1,0 +1,29 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "all-exponents-through-base-six",
+  "question": "Can every exponent be covered when all three bases are at most six?",
+  "source": "Results.md#bounded-verification",
+  "based_on": "f384c204c9e3273563a22096859dabee7dc415f9",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Take positive A,B,C≤6 and arbitrary integer exponents r,s,u≥3 satisfying A^r+B^s=C^u."
+    }
+  ],
+  "claim": "Some prime divides all three bases.",
+  "connection": "This proves Beal for the entire six-base range, including exponents beyond the numerical search.",
+  "method": "Lean’s bounded-base theorem combines the modular cases while leaving the exponents unbounded.",
+  "outcome": "proved",
+  "evidence": [
+    {
+      "kind": "lean_proof",
+      "covers": "claim",
+      "source": "Beal.lean",
+      "scope": "The stated common-prime conclusion holds for all the quantified exponents.",
+      "declaration": "Beal.commonPrime_of_bases_le_six",
+      "command": "lake env lean Beal.lean"
+    }
+  ],
+  "remaining": "The base bound is essential to this proof."
+}

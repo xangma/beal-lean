@@ -1,0 +1,31 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "a-bound-independent-of-the-moving-odd-prime",
+  "question": "What does the modular reference argument prove independently of the moving odd prime?",
+  "source": "Results.md#a-bound-independent-of-the-moving-odd-prime",
+  "based_on": "f384c204c9e3273563a22096859dabee7dc415f9",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Use a primitive signed equality with even B>1, prime p, and fixed distinct outside primes d,e≥7 congruent to 3 modulo 4."
+    },
+    {
+      "role": "extra",
+      "statement": "Take B=2^kℓ with k≥1 and ℓ an odd prime. Require either (i) e does not divide a and d does not divide c, (ii) d≡−1 modulo e and k is odd, or (iii) d≡−1 modulo e, e divides a and d divides c."
+    }
+  ],
+  "claim": "In each of these three cases the prime p is bounded by a computable P(d,e) independent of ℓ,k,a,c.",
+  "connection": "This supplies the arithmetic input for the joint-cover bound and also covers specified broader supports.",
+  "method": "Compare odd-prime traces or the congruence at 2 in the opposite orientation to supply the needed modular reference.",
+  "outcome": "proved",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "MovingPrimePlus.md",
+      "scope": "In each of these three cases the prime p is bounded by a computable P(d,e) independent of ℓ,k,a,c."
+    }
+  ],
+  "remaining": "The original method alone leaves the listed modularity and congruence alternatives. It gives no unrestricted bound as the outside pair varies."
+}

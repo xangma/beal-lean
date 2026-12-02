@@ -1,0 +1,31 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "four-balanced-exponent-triples-for-fixed-bases",
+  "question": "For fixed bases how many balanced exponent triples survive the half-depth congruence?",
+  "source": "Results.md#base-sizes-and-balanced-powers",
+  "based_on": "f384c204c9e3273563a22096859dabee7dc415f9",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Fix pairwise coprime A,B,C>1, let N be the greatest base and e its exponent, and let H=C^u≥2^80."
+    },
+    {
+      "role": "extra",
+      "statement": "Require both summands in [H/3,2H/3], the other two exponents coprime, and 3≤r,s,u<6500(log N)^3."
+    }
+  ],
+  "claim": "At most four triples pass A^r+B^s≡H modulo N^ceil(e/2).",
+  "connection": "The necessary test bounds the number of triples for each specified set of bases.",
+  "method": "Compare candidate exponents at the largest base using the same half-depth congruence and the balance restriction.",
+  "outcome": "proved",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "BalancedCharacters.md#at-most-four-candidates-with-unrestricted-prime-factors",
+      "scope": "At most four triples pass A^r+B^s≡H modulo N^ceil(e/2)."
+    }
+  ],
+  "remaining": "The bases can vary, and some congruence survivors need not satisfy equality."
+}

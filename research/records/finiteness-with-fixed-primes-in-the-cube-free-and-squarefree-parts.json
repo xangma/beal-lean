@@ -1,0 +1,36 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "finiteness-with-fixed-primes-in-the-cube-free-and-squarefree-parts",
+  "question": "Can the cube-free and square-free remainders of the odd terms stay supported on a fixed set?",
+  "source": "Results.md#finiteness-with-fixed-primes-in-the-cube-free-and-squarefree-parts",
+  "based_on": "f384c204c9e3273563a22096859dabee7dc415f9",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Fix distinct odd-term primes d,e≥7 and a finite prime set S. Let the even term B^p have odd prime exponent and B>1."
+    },
+    {
+      "role": "extra",
+      "statement": "Assign one odd term to a cube and the other to a square and require both remainders supported on S in at least one ordering."
+    },
+    {
+      "role": "reported",
+      "statement": "For sufficiently large p every prescribed prime eventually divides the even base.",
+      "source": "OutsidePowerPrimes.md#arbitrary-multiplicities-in-the-even-base"
+    }
+  ],
+  "claim": "Only finitely many primitive signed equalities satisfy this condition across all p, with arbitrary multiplicities in the bases.",
+  "connection": "This forces a prime outside each prescribed S in the remainders of a sufficiently large-exponent equality for that outside pair.",
+  "method": "Use eventual divisibility of B by the fixed auxiliary primes and the resulting square-plus-cube comparison. Apply fixed-signature finiteness in the bounded range.",
+  "outcome": "proved",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "AdaptedFrey.md#fixed-support-for-the-cube-free-and-squarefree-parts",
+      "scope": "Only finitely many primitive signed equalities satisfy this condition across all p, with arbitrary multiplicities in the bases."
+    }
+  ],
+  "remaining": "The cutoff is ineffective and the remainders of an arbitrary equality are not supported on a prescribed set."
+}

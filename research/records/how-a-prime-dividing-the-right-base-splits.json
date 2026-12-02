@@ -1,0 +1,37 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "how-a-prime-dividing-the-right-base-splits",
+  "question": "How does a prime-power right base split in the field of a lifted point?",
+  "source": "Results.md#how-a-prime-dividing-the-right-base-splits",
+  "based_on": "f384c204c9e3273563a22096859dabee7dc415f9",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Take the signature’s marked cover and a point over A^r/C^u."
+    },
+    {
+      "role": "extra",
+      "statement": "Assume C is a power of a single prime ℓ and the height exceeds the cover-dependent cutoff."
+    }
+  ],
+  "claim": "Primes over ℓ split among the pole-stabilizer labels with the same total local degree for each label. Full specialized Galois image already imposes these proportions at every applicable depth.",
+  "connection": "This restricts the possible point field on a prime-power right base, including a power of two.",
+  "method": "Follow the deck translates of a lifted point, label the poles and sum the local contributions to the height.",
+  "outcome": "proved",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "DeckOrbitHeights.md#when-the-right-base-is-a-prime-power",
+      "scope": "Primes over ℓ split among the pole-stabilizer labels with the same total local degree for each label. Full specialized Galois image already imposes these proportions at every applicable depth."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "DeckOrbitHeights.md#reach-for-beal",
+      "scope": "Full image realizes the local proportions independently of a power equation."
+    }
+  ],
+  "remaining": "An unrestricted base can have several prime divisors. The proportions give no upper height bound for a full-image field."
+}

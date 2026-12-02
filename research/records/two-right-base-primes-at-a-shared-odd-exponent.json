@@ -1,0 +1,39 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "two-right-base-primes-at-a-shared-odd-exponent",
+  "question": "What prime divisor congruence is forced when an odd prime divides both left exponents?",
+  "source": "Results.md#prime-factors-and-ideal-classes",
+  "based_on": "f384c204c9e3273563a22096859dabee7dc415f9",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Let A,B be positive and coprime and let A^r+B^s=C^u, u>2, with nonnegative integer exponents."
+    },
+    {
+      "role": "extra",
+      "statement": "An odd prime q divides both r and s."
+    }
+  ],
+  "claim": "Two distinct primes divide C. At least one is congruent to 1 modulo 2q.",
+  "connection": "This eliminates every prime-power right base in the branch with a shared odd prime, at arbitrary exponents and height.",
+  "method": "Factor the odd power sum and compute the multiplicative order at a prime outside the linear factor.",
+  "outcome": "proved",
+  "evidence": [
+    {
+      "kind": "lean_proof",
+      "covers": "claim",
+      "source": "Beal.lean",
+      "declaration": "Beal.two_prime_divisors_of_common_exponent",
+      "command": "lake env lean Beal.lean",
+      "scope": "Returns distinct primes of C and proves divisibility of one prime minus one by 2q."
+    }
+  ],
+  "remaining": "Coprime left exponents carry no shared odd prime. Right bases with the required factors survive this test.",
+  "related": [
+    {
+      "relation": "consults",
+      "id": "prime-factors-and-ideal-classes"
+    }
+  ]
+}

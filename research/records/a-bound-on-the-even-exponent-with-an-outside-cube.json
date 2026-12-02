@@ -1,0 +1,27 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "a-bound-on-the-even-exponent-with-an-outside-cube",
+  "question": "What can a single outside cube force at large even-term exponent?",
+  "source": "Results.md#a-bound-on-the-even-exponent-with-an-outside-cube",
+  "based_on": "f384c204c9e3273563a22096859dabee7dc415f9",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Take primitive signed a^q+b^p+c³=0 with b even, q≥11 prime and p an odd prime distinct from 3,q."
+    }
+  ],
+  "claim": "Above a computable P(q), 3q divides b, a²≡1 modulo 9 and c^(q−1)≡1 modulo q². If p has a power congruent to −1 modulo 3q then p does not divide ac.",
+  "connection": "Missing either outside prime from b gives an effective bound on the moving exponent in this family.",
+  "method": "Apply cubic modularity, the trace at 2 and the local unit congruences to the lowered space.",
+  "outcome": "proved",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "HilbertSources.md#an-effective-even-exponent-bound-with-an-outside-cube",
+      "scope": "Above a computable P(q), 3q divides b, a²≡1 modulo 9 and c^(q−1)≡1 modulo q². If p has a power congruent to −1 modulo 3q then p does not divide ac."
+    }
+  ],
+  "remaining": "The reducible branch satisfying the divisibilities and the exponents below the cutoff remain."
+}

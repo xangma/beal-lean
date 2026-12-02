@@ -1,0 +1,31 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "specified-radicals-at-the-largest-exponent",
+  "question": "When is at least one radical at a largest prime exponent globally nontrivial?",
+  "source": "Results.md#specified-radicals-at-the-largest-exponent",
+  "based_on": "f384c204c9e3273563a22096859dabee7dc415f9",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Write B^p as the absolute difference of A^r and a signed C^s with reduced labels r,s≤p."
+    },
+    {
+      "role": "extra",
+      "statement": "For the two-ordering criterion assume r,s<p, r>2⌊p/r⌋+1 and p² does not divide AC."
+    }
+  ],
+  "claim": "Under the two-ordering criterion some specified factor has nonzero class modulo roots of unity and pth powers. When r=p, s<p and s v_p(C)≤p, every factor in that ordering has nonzero class.",
+  "connection": "A nonzero class supplies a degree-p Kummer extension attached to those actual bases.",
+  "method": "Descend roots to individual factor fields and test the resulting polynomial identities modulo p², using valuations in the tied case.",
+  "outcome": "proved",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "PowerRadicals.md",
+      "scope": "Under the two-ordering criterion some specified factor has nonzero class modulo roots of unity and pth powers. When r=p, s<p and s v_p(C)≤p, every factor in that ordering has nonzero class."
+    }
+  ],
+  "remaining": "Ramification and the class group must still exclude the resulting extension. Outside the stated ranges the factors can pass the tests."
+}

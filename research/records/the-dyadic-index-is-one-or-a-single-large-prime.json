@@ -1,0 +1,27 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "the-dyadic-index-is-one-or-a-single-large-prime",
+  "question": "Which indices are possible for two odd prime powers summing to a power of two?",
+  "source": "Results.md#the-dyadic-index-is-one-or-a-single-large-prime",
+  "based_on": "f384c204c9e3273563a22096859dabee7dc415f9",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Let A^r+B^p=2^n be primitive and positive with r,p odd primes and n≥3. Take d+2 minimal for the same ordered square-free parts and write w=(n−2)/d."
+    }
+  ],
+  "claim": "The index w equals one or a prime t≥11 greater than r, p and √(n−2). In the latter case, if t misses both minimal summands, they give a smaller equality with the same left exponent labels.",
+  "connection": "This eliminates composite indices without restricting relative summand size and sometimes gives a genuine descent.",
+  "method": "Analyze the two coordinates in the dyadic quadratic factorization and apply the power condition at each prime divisor of the index.",
+  "outcome": "proved",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "DyadicCoordinateIndex.md",
+      "scope": "The index w equals one or a prime t≥11 greater than r, p and √(n−2). In the latter case, if t misses both minimal summands, they give a smaller equality with the same left exponent labels."
+    }
+  ],
+  "remaining": "Index one, and the prime-index cases where the smaller pair loses a power, remain. A general right base need not be dyadic."
+}

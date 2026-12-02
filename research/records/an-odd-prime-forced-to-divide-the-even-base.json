@@ -1,0 +1,31 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "an-odd-prime-forced-to-divide-the-even-base",
+  "question": "Must the square-free odd part of an even base contain a prime of prescribed residue order?",
+  "source": "Results.md#an-odd-prime-forced-to-divide-the-even-base",
+  "based_on": "f384c204c9e3273563a22096859dabee7dc415f9",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Fix distinct d,e≥7, let |B|=2^kL^m with L odd square-free and gcd(m,2de)=1 in a primitive signed equality."
+    },
+    {
+      "role": "extra",
+      "statement": "Take p beyond the effective pair-dependent cutoff."
+    }
+  ],
+  "claim": "Some prime ℓ dividing L outside dep satisfies p dividing ℓ^{f_ℓ}−1, where f_ℓ is its residue degree in the real coefficient field.",
+  "connection": "This forces an actual divisor and excludes middle bases whose every odd divisor misses the stated residue condition.",
+  "method": "Track the two possible extension directions and ramification of the Frey representation when the lattice changes.",
+  "outcome": "proved",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "EisensteinSupport.md",
+      "scope": "Some prime ℓ dividing L outside dep satisfies p dividing ℓ^{f_ℓ}−1, where f_ℓ is its residue degree in the real coefficient field."
+    }
+  ],
+  "remaining": "The existence of a qualifying divisor is compatible with unbounded middle bases. For arbitrary multiplicities the proof needs residual reducibility."
+}

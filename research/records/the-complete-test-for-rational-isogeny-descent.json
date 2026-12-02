@@ -1,0 +1,27 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "the-complete-test-for-rational-isogeny-descent",
+  "question": "What descent is possible in the entire rational isogeny class of a Frey curve?",
+  "source": "Results.md#the-complete-test-for-rational-isogeny-descent",
+  "based_on": "f384c204c9e3273563a22096859dabee7dc415f9",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Take any primitive positive equality of three powers with independently reduced labels. Identify primitive root-difference triples up to quadratic twist and exchange of summands."
+    }
+  ],
+  "claim": "There is at most one strictly smaller triple in the rational isogeny class. The explicit degree-two and degree-three tests in the source decide whether that triple retains all three powers.",
+  "connection": "A least-height counterexample must fail the relevant power-preserving descent test, with no restriction on the original prime support.",
+  "method": "Parametrize the quotients with rational two-torsion, apply the degree-three height formula, and use the bound on rational cyclic subgroups to exhaust the endpoints.",
+  "outcome": "proved",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "ModularDegree.md#the-degree-three-quotient-and-the-complete-rational-isogeny-test",
+      "scope": "There is at most one strictly smaller triple in the rational isogeny class. The explicit degree-two and degree-three tests in the source decide whether that triple retains all three powers."
+    }
+  ],
+  "remaining": "The existence of such an endpoint satisfying the power tests is not forced in general."
+}

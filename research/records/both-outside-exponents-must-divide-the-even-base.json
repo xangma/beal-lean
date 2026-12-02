@@ -1,0 +1,31 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "both-outside-exponents-must-divide-the-even-base",
+  "question": "When are both outside primes forced into an even base of common odd multiplicity?",
+  "source": "Results.md#both-outside-exponents-must-divide-the-even-base",
+  "based_on": "f384c204c9e3273563a22096859dabee7dc415f9",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Fix distinct primes d,e≥7 in a primitive signed a^d+c^e=B^p."
+    },
+    {
+      "role": "extra",
+      "statement": "Require |B|=2^kL^m with odd square-free L, gcd(m,2de)=1 and p above the computable P(d,e)."
+    }
+  ],
+  "claim": "Both d and e divide B. The conclusion is independent of the number and size of its odd prime divisors.",
+  "connection": "For the stated multiplicities this gives an effective cutoff whenever either outside prime is absent.",
+  "method": "At an outside prime missing from the middle base compare potentially good reduction and Frobenius eigenvalue bounds against the required residual character.",
+  "outcome": "proved",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "OutsidePowerPrimes.md",
+      "scope": "Both d and e divide B. The conclusion is independent of the number and size of its odd prime divisors."
+    }
+  ],
+  "remaining": "The middle exponent need not be forced into B by this theorem. The branch where all three divide B and the bounded p still require work."
+}

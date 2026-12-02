@@ -1,0 +1,31 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "a-finite-search-when-a-few-primes-carry-a-fixed-share-of-the-even-base",
+  "question": "When do a few middle-base primes give an effective height bound?",
+  "source": "Results.md#a-finite-search-when-a-few-primes-carry-a-fixed-share-of-the-even-base",
+  "based_on": "f384c204c9e3273563a22096859dabee7dc415f9",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Take distinct odd-term primes d,e≥7 and a primitive signed equality with even |B|=2^kL, L odd square-free."
+    },
+    {
+      "role": "extra",
+      "statement": "At most J primes contribute at least δ log|B| in total, for fixed J≥1 and 0<δ≤1."
+    }
+  ],
+  "claim": "For each prime p above P(d,e,J,δ), the maximum height is computably bounded in terms of d,e,p,J,δ. The concentrated primes may themselves vary.",
+  "connection": "This reduces each eligible fixed p to a finite search, even in the case dep divides B.",
+  "method": "Use the vector-marked cover in a reducible orientation, the contribution of an occupied cusp, and an effective height estimate.",
+  "outcome": "proved",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "ConcentratedMiddlePrime.md",
+      "scope": "For each prime p above P(d,e,J,δ), the maximum height is computably bounded in terms of d,e,p,J,δ. The concentrated primes may themselves vary."
+    }
+  ],
+  "remaining": "There is no uniform cutoff on p for every such base. Diffuse prime support and other multiplicities remain."
+}

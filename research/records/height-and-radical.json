@@ -1,0 +1,38 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "height-and-radical",
+  "question": "Which unconditional height and radical restrictions apply to every primitive counterexample?",
+  "source": "Results.md#height-and-radical",
+  "based_on": "f384c204c9e3273563a22096859dabee7dc415f9",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Take any positive primitive counterexample A^r+B^s=C^u=H with reduced exponents and R=rad(ABC)."
+    },
+    {
+      "role": "reported",
+      "statement": "The published bounded search places H at least at 2^80. Completeness of the two S-unit tables in the support ranges is an external input.",
+      "source": "FullConjecture.md"
+    }
+  ],
+  "claim": "Every such equality has H≥2^80, R^105<H^71, R>10^7, and a prime divisor of R at least 59.",
+  "connection": "These restrictions place every hypothetical counterexample in the specified height and support ranges.",
+  "method": "Combine the published bounded search, the reciprocal-exponent estimate after the resolved small signatures, and filtering of the two complete S-unit tables.",
+  "outcome": "proved",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "FullConjecture.md",
+      "scope": "Every such equality has H≥2^80, R^105<H^71, R>10^7, and a prime divisor of R at least 59."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "FullConjecture.md#what-the-complete-support-tables-decide",
+      "scope": "The published complete tables exclude the two entire ranges of prime support."
+    }
+  ],
+  "remaining": "A uniform upper bound such as H^6≤2^96 R^7 on the remaining three-power domain would bridge to the certified search. The present bounds allow much larger heights."
+}

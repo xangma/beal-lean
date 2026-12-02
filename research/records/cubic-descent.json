@@ -1,0 +1,31 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "cubic-descent",
+  "question": "What does the cube-free product force on the associated cubic curve?",
+  "source": "Results.md#cubic-descent",
+  "based_on": "f384c204c9e3273563a22096859dabee7dc415f9",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Write the product of the three terms as n t³, with n cube-free, in a primitive positive equality."
+    },
+    {
+      "role": "extra",
+      "statement": "For the rank assertion take n>2."
+    }
+  ],
+  "claim": "The number n is a sum of two rational cubes and the elliptic curve y²=x³−432n² has positive rational rank. The proof gives rank-zero obstructions for specified exponent residues.",
+  "connection": "A certified rank zero eliminates every candidate in the specified cube class, independently of height.",
+  "method": "Map the additive equality to the cubic curve and use its rational torsion classification to detect a nontorsion point.",
+  "outcome": "proved",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "CubicSupport.md",
+      "scope": "The number n is a sum of two rational cubes and the elliptic curve y²=x³−432n² has positive rational rank. The proof gives rank-zero obstructions for specified exponent residues."
+    }
+  ],
+  "remaining": "Positive rank can already occur on two-power examples. A point with the original three integral powers remains to be forced or ruled out."
+}

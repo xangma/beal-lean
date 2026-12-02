@@ -1,0 +1,31 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "squarefree-parts-of-the-two-summands-at-a-dyadic-target",
+  "question": "What follows when the square-free product of the dyadic summands has a complementary factorization?",
+  "source": "Results.md#squarefree-parts-of-the-two-summands-at-a-dyadic-target",
+  "based_on": "f384c204c9e3273563a22096859dabee7dc415f9",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Take a primitive positive A^r+B^p=2^n with r,p,n≥3 and square-free parts F,G."
+    },
+    {
+      "role": "extra",
+      "statement": "Assume FG=uv for u,v>1 with u+v=2^h."
+    }
+  ],
+  "claim": "The unordered pair F,G equals u,v. The index (n−2)/(h−2) is odd, greater than one, and divisible by uv. At each prime ℓ≥5 of u or v the indicated valuation in the corresponding term is 1+2v_ℓ of the index.",
+  "connection": "It restricts all relative sizes and produces infinitely many square-free pairs to which the obstruction applies.",
+  "method": "Match the two square classes in the dyadic factorization and compute multiplicities in the induced index.",
+  "outcome": "proved",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "UnmatchedDyadicPowers.md#kernels-whose-sum-is-a-power-of-two",
+      "scope": "The unordered pair F,G equals u,v. The index (n−2)/(h−2) is odd, greater than one, and divisible by uv. At each prime ℓ≥5 of u or v the indicated valuation in the corresponding term is 1+2v_ℓ of the index."
+    }
+  ],
+  "remaining": "The complementary factorization is an extra input. For a varying even right base the analogous index can be one."
+}

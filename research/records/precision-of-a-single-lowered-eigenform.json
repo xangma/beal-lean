@@ -1,0 +1,37 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "precision-of-a-single-lowered-eigenform",
+  "question": "What limits the precision of a congruence to a single lower-level eigenform?",
+  "source": "Results.md#finiteness-when-one-lowered-form-has-bounded-trace-degree",
+  "based_on": "f384c204c9e3273563a22096859dabee7dc415f9",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Take the Frey form of a primitive equality with even term B^p, p≥5 prime. Assume congruence to a weight-two newform of trivial character away from p and both levels modulo λ^m, λ above p."
+    },
+    {
+      "role": "extra",
+      "statement": "Let q be an odd prime of B omitted from the target level."
+    }
+  ],
+  "claim": "With v_λ(λ)=1 one has m/v_λ(p)≤1+v_p(v_q(B)) at every such q.",
+  "connection": "Even a large total congruence exponent need not supply the precision required from one eigenform.",
+  "method": "Read tame inertia on the Frey curve at q≠p and use the finite-flat test at q=p. Compare with the aggregate congruence supplied by the modular degree.",
+  "outcome": "proved",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "ModularDegree.md#what-one-lowered-eigenform-detects",
+      "scope": "With v_λ(λ)=1 one has m/v_λ(p)≤1+v_p(v_q(B)) at every such q."
+    }
+  ],
+  "remaining": "The estimate gives an upper bound for one form. It supplies no upper bound for the total modular degree.",
+  "related": [
+    {
+      "relation": "consults",
+      "id": "the-even-exponent-in-the-classical-modular-degree"
+    }
+  ]
+}

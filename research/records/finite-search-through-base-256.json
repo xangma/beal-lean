@@ -1,0 +1,35 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "finite-search-through-base-256",
+  "question": "What did the exhaustive bounded search of power values find?",
+  "source": "Results.md#bounded-verification",
+  "based_on": "f384c204c9e3273563a22096859dabee7dc415f9",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Take integer bases 1 through 256 and exponents 3 through 1024 inclusive. Count an equality of values once across all its representations."
+    }
+  ],
+  "claim": "There are 2,535 distinct equalities of power values and zero primitive solutions in this box.",
+  "connection": "This exhausts the stated finite box. It is independent of the formal result covering bases through six at every exponent.",
+  "method": "Enumerate distinct powers exactly and test candidate sums using the Lean search program. The archived run tested 8,266,536 pairs from 249,006 powers.",
+  "outcome": "bounded",
+  "evidence": [
+    {
+      "kind": "computation",
+      "covers": "claim",
+      "source": "search.log",
+      "scope": "The archived run with Lean 4.36.0 reports 249,006 power values, 8,266,536 candidate pairs, 2,535 equalities and no primitive witness.",
+      "domain": "All bases in [1,256] with all integer exponents in [3,1024] inclusive, counting distinct power values.",
+      "command": "lake env lean -j1 --run Search.lean 256 3 1024"
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "Search.lean",
+      "scope": "Exact integer enumeration, ordering and deduplication of the power values."
+    }
+  ],
+  "remaining": "Larger bases and exponents outside the box are outside this computation."
+}

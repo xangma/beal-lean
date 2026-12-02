@@ -1,0 +1,31 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "two-prime-middle-base-that-is-an-outside-power",
+  "question": "When is a two-prime even base which is itself an outside power effectively bounded?",
+  "source": "Results.md#a-moving-odd-prime-in-the-even-base",
+  "based_on": "f384c204c9e3273563a22096859dabee7dc415f9",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Take a primitive signed equality a^r+b^p+c^s=0 with distinct primes r,s,p>3, r<s and gcd(rs,abc)=1."
+    },
+    {
+      "role": "extra",
+      "statement": "Assume |b|=2^kℓ^m=B₀^r with k,m≥1 and ℓ odd prime."
+    }
+  ],
+  "claim": "There is an explicit bound C(r,s) for max(|a|,B₀^p) independent of ℓ,k,m, so the exponents and bases give a finite search for each fixed r,s.",
+  "connection": "This controls both height and the moving odd prime for these factorizations of the even base.",
+  "method": "Factor cyclotomically over the fixed coefficient field and apply the Runge bound to the outside-power branch.",
+  "outcome": "proved",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "MovingPrimeRunge.md#a-height-bound-independent-of-the-moving-prime",
+      "scope": "There is an explicit bound C(r,s) for max(|a|,B₀^p) independent of ℓ,k,m, so the exponents and bases give a finite search for each fixed r,s."
+    }
+  ],
+  "remaining": "The hypothesis that the even base is an outside power need not hold. The bound does not settle the remaining finite searches."
+}

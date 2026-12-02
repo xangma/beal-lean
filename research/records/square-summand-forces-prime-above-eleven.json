@@ -1,0 +1,32 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "square-summand-forces-prime-above-eleven",
+  "question": "What prime support is necessary when one of the two summands is a square?",
+  "source": "Results.md#base-sizes-and-balanced-powers",
+  "based_on": "f384c204c9e3273563a22096859dabee7dc415f9",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Assume a primitive positive Beal equality with all bases greater than one and either summand a square."
+    },
+    {
+      "role": "reported",
+      "statement": "The complete restricted-support list used in the proof is the Bennett–Siksek classification.",
+      "source": "ExponentGap.md#using-the-primes-of-the-other-summands"
+    }
+  ],
+  "claim": "The base of the other summand has a prime factor greater than 11.",
+  "connection": "The theorem excludes the entire small-prime support range on that other summand at arbitrary height.",
+  "method": "Filter the Bennett–Siksek classification of exponents at least three with restricted difference support. Each of the twelve classified surviving differences has a prime of multiplicity two in the square.",
+  "outcome": "proved",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "ExponentGap.md#using-the-primes-of-the-other-summands",
+      "scope": "The base of the other summand has a prime factor greater than 11."
+    }
+  ],
+  "remaining": "An outside prime greater than 11 is compatible with many bases."
+}

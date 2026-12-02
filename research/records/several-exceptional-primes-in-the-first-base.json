@@ -1,0 +1,31 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "several-exceptional-primes-in-the-first-base",
+  "question": "Can several retained odd primes exclude all choices of their nonzero multiplicities?",
+  "source": "Results.md#several-exceptional-primes-in-the-first-base",
+  "based_on": "f384c204c9e3273563a22096859dabee7dc415f9",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Fix p≥5 prime, m≥2 and a dyadic right side 2^n."
+    },
+    {
+      "role": "extra",
+      "statement": "Use one of the constructed m-element sets Q and A=a^p times the product of q^{e_q} over Q, with p dividing none of r e_q."
+    }
+  ],
+  "claim": "Infinitely many Q force p² to divide n and 2^{p−1}≡1 modulo p² in every primitive A^r+B^p=2^n of this shape, simultaneously for every allowed multiplicity.",
+  "connection": "Every such base pattern is excluded at all heights for any base-two non-Wieferich p.",
+  "method": "Allocate the retained primes among the cyclotomic factors and combine their residue conditions around a cycle.",
+  "outcome": "proved",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "RetainedPrimeAllocations.md",
+      "scope": "Infinitely many Q force p² to divide n and 2^{p−1}≡1 modulo p² in every primitive A^r+B^p=2^n of this shape, simultaneously for every allowed multiplicity."
+    }
+  ],
+  "remaining": "The exceptional support is prescribed. At Wieferich primes local lifts can survive, while the global cofactor condition remains."
+}

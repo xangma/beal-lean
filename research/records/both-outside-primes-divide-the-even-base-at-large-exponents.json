@@ -1,0 +1,27 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "both-outside-primes-divide-the-even-base-at-large-exponents",
+  "question": "Must both outside primes divide the even base when its exponent grows?",
+  "source": "Results.md#both-outside-primes-divide-the-even-base-at-large-exponents",
+  "based_on": "f384c204c9e3273563a22096859dabee7dc415f9",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Fix distinct primes d,e≥7 on the odd terms of a primitive signed equality with even base B>1. Let p vary through the prime exponents."
+    }
+  ],
+  "claim": "For p above an ineffective bound depending on d,e, de divides B without any restriction on its prime multiplicities. Only finitely many equalities for the pair miss either divisor.",
+  "connection": "The original equation eventually supplies the two divisors needed by more specialized arguments.",
+  "method": "Use the two fixed-reference marked-line covers and large-p residual comparison, then apply fixed-signature finiteness at bounded p.",
+  "outcome": "proved",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "OutsidePowerPrimes.md#arbitrary-multiplicities-in-the-even-base",
+      "scope": "For p above an ineffective bound depending on d,e, de divides B without any restriction on its prime multiplicities. Only finitely many equalities for the pair miss either divisor."
+    }
+  ],
+  "remaining": "Neither a uniform cutoff over d,e nor an exclusion when both divide B is obtained."
+}

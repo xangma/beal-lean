@@ -1,0 +1,35 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "why-the-derivative-product-does-not-bound-the-height",
+  "question": "Does the product bound for arithmetic derivatives force a height bound?",
+  "source": "Results.md#why-the-derivative-product-does-not-bound-the-height",
+  "based_on": "f384c204c9e3273563a22096859dabee7dc415f9",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Take a primitive positive sum with all three terms greater than one and use the supremum norm on derivatives additive on that sum."
+    }
+  ],
+  "claim": "Even using the actual successive minima of the zero-Wronskian sublattice, the Minkowski product allowance accommodates the elementary lower bound for a derivative of nonzero Wronskian.",
+  "connection": "This identifies the failure of a proposed uniform height contradiction for every reduced signature.",
+  "method": "Compute covolumes and cube-section volumes and test both possible positions of the first nonzero Wronskian among independent vectors.",
+  "outcome": "proved",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "PowerWronskian.md",
+      "scope": "Even using the actual successive minima of the zero-Wronskian sublattice, the Minkowski product allowance accommodates the elementary lower bound for a derivative of nonzero Wronskian."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "ThreePowers.lean",
+      "scope": "The height-to-lattice ratio identity is formalized.",
+      "declaration": "Beal.wronskian_section_ratio",
+      "command": "lake env lean ThreePowers.lean"
+    }
+  ],
+  "remaining": "An independent effective upper bound on the least nonzero derivative, stronger than the product estimate, would be needed."
+}

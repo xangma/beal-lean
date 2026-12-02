@@ -1,0 +1,35 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "squarefree-base-with-both-local-kernels",
+  "question": "Can both middle-prime kernels and the dominant-prime period test pass on the same squarefree base?",
+  "source": "Results.md#both-local-kernels-can-survive-on-the-same-even-base",
+  "based_on": "f384c204c9e3273563a22096859dabee7dc415f9",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Test the squarefree input d=7, e=19, p=113, B=39040322314ℓ specified by the cyclotomic construction in the certificate."
+    }
+  ],
+  "claim": "Both local kernels are nonzero, 379 is the sole prime flagged by the trace test and divides B, and the 1,753-digit prime ℓ carries more than 112/113 of log B and passes the period test.",
+  "connection": "This records an explicit obstacle to excluding the three divisibilities by combining those necessary tests.",
+  "method": "Certify ℓ by ECPP, check the two nonpowers by reduction at 29 and 191, and evaluate the trace and weight conditions on the same B.",
+  "outcome": "bounded",
+  "evidence": [
+    {
+      "kind": "computation",
+      "covers": "claim",
+      "source": "verify_joint_pure_kernels.gp",
+      "scope": "Exact checks verify primality, both independent nonpowers, trace flags and the period and weight conditions for this input.",
+      "domain": "R=19, S=7, p=113, k=1, Q={2,7,19,113,379}, T=3427. The GP script constructs ℓ and B from those data.",
+      "command": "gp -q -f verify_joint_pure_kernels.gp"
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "JointPureKernels.md#an-unconditional-squarefree-certificate",
+      "scope": "The construction gives ℓ=Φ₇(t)/7 and the residues at 29 and 191 certifying the nonpowers."
+    }
+  ],
+  "remaining": "The example tests candidate base data. Existence of signed outside powers giving an integer equality remains a separate question."
+}

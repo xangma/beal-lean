@@ -1,0 +1,37 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "rank-forced-by-a-full-point-field",
+  "question": "What rank growth does an actual point of a full field force?",
+  "source": "Results.md#rank-forced-by-a-full-point-field",
+  "based_on": "f384c204c9e3273563a22096859dabee7dc415f9",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Use a primitive equality with nonunit bases and mixed reduced labels of maximum at least seven."
+    },
+    {
+      "role": "extra",
+      "statement": "Assume the parameter is outside the cover’s computable exceptional set and its point field L/K has full group G of order d."
+    }
+  ],
+  "claim": "The rank gain of the marked Jacobian over L relative to K is at least d−1. Relative to the fixed field of any subgroup of order q it is at least d−d/q.",
+  "connection": "An independent smaller rank upper bound would exclude this field outside an explicitly finite parameter list.",
+  "method": "Use the differences of conjugate lifted points to realize the augmentation representation, and identify the exceptional parameters.",
+  "outcome": "proved",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "TwistedPicardPeriod.md#the-stronger-test-supplied-by-an-actual-point",
+      "scope": "The rank gain of the marked Jacobian over L relative to K is at least d−1. Relative to the fixed field of any subgroup of order q it is at least d−d/q."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "LiftedPointHeight.md#a-cover-and-a-field-chosen-from-the-exponents",
+      "scope": "The marked cover and its field are fixed by the exponents."
+    }
+  ],
+  "remaining": "The lower bound also holds for full fibres from other rational parameters. No contradictory Selmer upper bound is supplied for general fields."
+}

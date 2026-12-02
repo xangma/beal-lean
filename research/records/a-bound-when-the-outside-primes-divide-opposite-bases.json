@@ -1,0 +1,31 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "a-bound-when-the-outside-primes-divide-opposite-bases",
+  "question": "When do crossed divisibilities bound the even exponent effectively?",
+  "source": "Results.md#a-bound-when-the-outside-primes-divide-opposite-bases",
+  "based_on": "f384c204c9e3273563a22096859dabee7dc415f9",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Let q>r≥5 be primes in a primitive signed a^q+b^p+c^r=0 with b even."
+    },
+    {
+      "role": "extra",
+      "statement": "Assume r divides a, q divides c, p is a prime distinct from q,r, and either q≡−1 modulo r, or q≢1 modulo r and q does not divide the computable integer U(r) in the proof."
+    }
+  ],
+  "claim": "There is a computable bound p≤P(q,r) under those hypotheses, with no further restriction on base support.",
+  "connection": "This bounds the even exponent across unbounded bases in a specified moving-signature family.",
+  "method": "Combine the nonordinary reduction of a smaller Jacobian, the finite-flat character test and the forced trace at 2.",
+  "outcome": "proved",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "HilbertSources.md#a-bound-when-each-outside-prime-divides-the-opposite-base",
+      "scope": "There is a computable bound p≤P(q,r) under those hypotheses, with no further restriction on base support."
+    }
+  ],
+  "remaining": "The bound has not been evaluated. Crossed divisors and the outside congruence are additional hypotheses."
+}

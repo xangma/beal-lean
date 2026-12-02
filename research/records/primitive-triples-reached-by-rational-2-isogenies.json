@@ -1,0 +1,27 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "primitive-triples-reached-by-rational-2-isogenies",
+  "question": "Which primitive triples can a chain of rational 2-isogenies reach?",
+  "source": "Results.md#primitive-triples-reached-by-rational-2-isogenies",
+  "based_on": "f384c204c9e3273563a22096859dabee7dc415f9",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Take a primitive positive three-power equality X+Y=H. Normalize its root differences after each isogeny."
+    }
+  ],
+  "claim": "When H is a square there is one neighbor for each square summand, and otherwise there is none. A smaller neighbor requires odd square roots a,c of the summand and H. Its triple is ((c−a)²/4, ac, (c+a)²/4); it supplies descent precisely when these terms all retain exponents greater than two.",
+  "connection": "The calculation covers arbitrary chains of rational 2-isogenies and separates strict height descent from preservation of the powers.",
+  "method": "Compute the three quotients at the rational roots and test which roots of the quotients are rational. Use the theorem on differences of fourth powers to close the forward paths.",
+  "outcome": "proved",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "ModularDegree.md#all-full-rational-2-torsion-endpoints",
+      "scope": "When H is a square there is one neighbor for each square summand, and otherwise there is none. A smaller neighbor requires odd square roots a,c of the summand and H. Its triple is ((c−a)²/4, ac, (c+a)²/4); it supplies descent precisely when these terms all retain exponents greater than two."
+    }
+  ],
+  "remaining": "The smaller neighbor can lose a power label. The other rational isogenies require the degree-three calculation."
+}

@@ -1,0 +1,31 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "when-changing-the-isolated-term-can-lower-height",
+  "question": "Can a rational change of parameter descend using only the three prescribed multiplicities?",
+  "source": "Results.md#when-changing-the-isolated-term-can-lower-height",
+  "based_on": "f384c204c9e3273563a22096859dabee7dc415f9",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Take a primitive counterexample of least height and its parameter t=X/H."
+    },
+    {
+      "role": "extra",
+      "statement": "Assume at least two reduced exponents differ and require a universal transfer based on those multiplicities alone."
+    }
+  ],
+  "claim": "Every such nonconstant rational change is one of the six permutations of the marked points. Each preserves the primitive height, even when the target signature may depend on the source.",
+  "connection": "This removes the proposed height descent by a rational change of parameter for mixed signatures.",
+  "method": "Count ramification in the three marked fibres and bound the degree using Riemann–Hurwitz.",
+  "outcome": "proved",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "LeastHeightDescent.md#rational-changes-of-parameter",
+      "scope": "Every such nonconstant rational change is one of the six permutations of the marked points. Each preserves the primitive height, even when the target signature may depend on the source."
+    }
+  ],
+  "remaining": "The separate real quadratic descent requires an actual root in the relevant number field. The multiplicities do not supply that root."
+}

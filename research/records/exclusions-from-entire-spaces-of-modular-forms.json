@@ -1,0 +1,31 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "exclusions-from-entire-spaces-of-modular-forms",
+  "question": "Can an entire lowered newspace be eliminated without prescribing the second outside base?",
+  "source": "Results.md#exclusions-from-entire-spaces-of-modular-forms",
+  "based_on": "f384c204c9e3273563a22096859dabee7dc415f9",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Take a primitive positive A^r+B^s=2^n with A,B>1, r≥3 and prime s≥7."
+    },
+    {
+      "role": "extra",
+      "statement": "Assume A=23^i a^s for i≥0."
+    }
+  ],
+  "claim": "No equality of that shape exists at any height. The second base and all of its prime multiplicities are unrestricted.",
+  "connection": "This eliminates all comparison forms for the stated levels. The source also gives joint exclusions for explicit pairs of retained-prime supports.",
+  "method": "When 23 remains, test the complete newspaces at levels 23 and 46, their coefficients through the Sturm bound and irreducibility. Otherwise use the odd cofactor of two sth powers.",
+  "outcome": "proved",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "WholeFreySpaces.md#the-six-exact-newspaces",
+      "scope": "No equality of that shape exists at any height. The second base and all of its prime multiplicities are unrestricted."
+    }
+  ],
+  "remaining": "At larger moving levels genuine comparisons can satisfy all the tested signs and small traces. Their prime supports are not forced into those fixed spaces."
+}

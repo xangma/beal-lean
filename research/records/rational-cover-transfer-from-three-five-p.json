@@ -1,0 +1,27 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "rational-cover-transfer-from-three-five-p",
+  "question": "Can the three-inertia rational-cover argument for (3,5,p) transfer to arbitrary reduced signatures?",
+  "source": "Results.md#fixed-exponent-families",
+  "based_on": "f384c204c9e3273563a22096859dabee7dc415f9",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Take the fixed-signature rational-cover transfer that cancels the three marked inertia groups using the source exponents, with p≥11 prime."
+    }
+  ],
+  "claim": "The transfer only permutes 3,5,p. The reduced signature (3,4,11), for example, is outside its scope.",
+  "connection": "The transfer alone cannot turn the fixed-family results into a general Beal proof.",
+  "method": "Compare the three marked multiplicities in the rational cover against its ramification budget.",
+  "outcome": "proved",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "FullConjecture.md#how-far-the-existing-covers-reach",
+      "scope": "The transfer only permutes 3,5,p. The reduced signature (3,4,11), for example, is outside its scope."
+    }
+  ],
+  "remaining": "A global approach with a different invariant or additional arithmetic input is required for other signatures."
+}

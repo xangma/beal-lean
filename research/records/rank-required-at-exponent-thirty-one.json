@@ -1,0 +1,33 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "rank-required-at-exponent-thirty-one",
+  "question": "What Mordell–Weil rank would the exponent-31 branch require?",
+  "source": "Results.md#exponent-31",
+  "based_on": "f384c204c9e3273563a22096859dabee7dc415f9",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Take a positive coprime A³+B⁵=C^31 with 3 dividing BC and 5 dividing AC."
+    }
+  ],
+  "claim": "A solution would give a fourth independent divisor class on the Jacobian used in the exponent-31 descent.",
+  "connection": "An independent rank upper bound of three would exclude this branch.",
+  "method": "Compute independence of the class supplied by a hypothetical noncuspidal point from the three known classes. Compare with the Selmer and localization ranks.",
+  "outcome": "proved",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "CuspLog31.md",
+      "scope": "A solution would give a fourth independent divisor class on the Jacobian used in the exponent-31 descent."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "Dyadic31.md#ordinary-classes-and-nine-dyadic-relations",
+      "scope": "The dyadic relations constrain the remaining rank-three descent."
+    }
+  ],
+  "remaining": "The necessary fourth class has not been contradicted by an upper bound."
+}

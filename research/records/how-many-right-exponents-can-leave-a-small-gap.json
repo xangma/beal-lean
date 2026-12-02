@@ -1,0 +1,27 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "how-many-right-exponents-can-leave-a-small-gap",
+  "question": "How many exponents can give a power within a square-root gap below C^u?",
+  "source": "Results.md#how-many-right-exponents-can-leave-a-small-gap",
+  "based_on": "f384c204c9e3273563a22096859dabee7dc415f9",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Fix r≥3 and C≥2. Seek u≥3 and A>0 with C not dividing A and 0<C^u−A^r≤√(C^u)."
+    }
+  ],
+  "claim": "At most 2^40 r² exponents u meet this condition. In one residue class modulo r successive such exponents satisfy u₂>(r/2)u₁.",
+  "connection": "The count is uniform in C and covers every smaller summand that is an sth power in the stated range.",
+  "method": "Reduce to rational approximations to C^{j/r} with denominators supported on the primes of C and apply a quantitative subspace bound.",
+  "outcome": "proved",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "ExponentGap.md#a-uniform-count-for-every-right-base",
+      "scope": "At most 2^40 r² exponents u meet this condition. In one residue class modulo r successive such exponents satisfy u₂>(r/2)u₁."
+    }
+  ],
+  "remaining": "The positions of the exceptional exponents are not located, and the bound does not address two comparable summands."
+}

@@ -1,0 +1,31 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "what-a-finite-list-of-brauer-conditions-can-detect",
+  "question": "Can a finite collection of Brauer conditions exclude locally primitive points?",
+  "source": "Results.md#what-a-finite-list-of-brauer-conditions-can-detect",
+  "based_on": "f384c204c9e3273563a22096859dabee7dc415f9",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Fix any reduced exponent triple, allowing fourth powers and repeated labels."
+    },
+    {
+      "role": "extra",
+      "statement": "Choose any finite list of Brauer classes on the open three-power surface."
+    }
+  ],
+  "claim": "There are compatible nonzero integral local points at every finite prime, at least two units at each, passing all the chosen classes and realizing any prescribed positive real point.",
+  "connection": "This shows that finite Brauer tests of the stated kind cannot exclude every primitive candidate across a signature.",
+  "method": "Combine purity and approximation at the exceptional places with all-unit points at sufficiently large primes, then use reciprocity.",
+  "outcome": "proved",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "FiniteBrauerTests.md",
+      "scope": "There are compatible nonzero integral local points at every finite prime, at least two units at each, passing all the chosen classes and realizing any prescribed positive real point."
+    }
+  ],
+  "remaining": "The local coordinates vary with the place. A global primitive integral point still needs all three powers at once."
+}

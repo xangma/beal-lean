@@ -1,0 +1,31 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "a-bound-for-the-exponent-on-the-even-base",
+  "question": "Which effective even-exponent bounds follow from the available modularity tests?",
+  "source": "Results.md#a-bound-for-the-exponent-on-the-even-base",
+  "based_on": "f384c204c9e3273563a22096859dabee7dc415f9",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Take a primitive signed a^d+b^p+c^e=0 with b even and distinct primes d>e>3, p>3."
+    },
+    {
+      "role": "extra",
+      "statement": "For the own-base branch assume d divides a and e divides c."
+    }
+  ],
+  "claim": "There is a computable upper bound P(d,e) on p under both own-base divisibilities, with arbitrary base multiplicities.",
+  "connection": "This removes all sufficiently large p under both own-base divisibilities and isolates how a fixed bad prime can bound the exponent.",
+  "method": "Use the two outside divisibilities for modularity, a ray-class bound in the reducible case, and level lowering and the trace at 2 in the irreducible case.",
+  "outcome": "proved",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "HilbertSources.md",
+      "scope": "There is a computable upper bound P(d,e) on p under both own-base divisibilities, with arbitrary base multiplicities."
+    }
+  ],
+  "remaining": "The base divisibilities, modularity hypotheses and fixed outside pair limit this conclusion. The smaller exponents are unchecked."
+}

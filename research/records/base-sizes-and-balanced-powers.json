@@ -1,0 +1,27 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "base-sizes-and-balanced-powers",
+  "question": "How close can the smallest and largest bases of a primitive three-power equality be?",
+  "source": "Results.md#base-sizes-and-balanced-powers",
+  "based_on": "f384c204c9e3273563a22096859dabee7dc415f9",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Take a primitive equality in reduced powers and write L and N for its smallest and largest bases, with L>1."
+    }
+  ],
+  "claim": "Every such equality satisfies 6500(log N)^3 log(N/L)≥log(L/2), with natural logarithms.",
+  "connection": "This excludes some close-base configurations uniformly in all exponents.",
+  "method": "Compare the sizes, gaps and possible ratios of the three integer exponents against the closeness of the bases.",
+  "outcome": "proved",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "ExponentGap.md#a-range-excluded-for-every-reduced-triple",
+      "scope": "Every such equality satisfies 6500(log N)^3 log(N/L)≥log(L/2), with natural logarithms."
+    }
+  ],
+  "remaining": "A general equality can have well-separated bases. Passing congruences on balanced candidates is still insufficient."
+}

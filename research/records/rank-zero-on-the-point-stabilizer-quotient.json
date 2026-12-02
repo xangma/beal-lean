@@ -1,0 +1,37 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "rank-zero-on-the-point-stabilizer-quotient",
+  "question": "Does the independent Selmer calculation rule out the point required on the quotient?",
+  "source": "Results.md#why-the-quotient-rank-test-is-parked",
+  "based_on": "f384c204c9e3273563a22096859dabee7dc415f9",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Use the marked three-point cover at a mixed reduced signature of maximum at least seven with a descended full-image point field and compatible local points. Take the trace-kernel Jacobian D on the point-stabilizer quotient."
+    },
+    {
+      "role": "extra",
+      "statement": "To exclude the predicted non-torsion point, an upper bound of zero for the relevant rank is required on the candidate field."
+    }
+  ],
+  "claim": "The candidate field forces rank zero on the trace-kernel quotient outside the cover’s finite exceptional parameter set.",
+  "connection": "An independent rank-zero certificate would contradict the point supplied by a solution on that field outside the exceptional parameters.",
+  "method": "Compute the strict Selmer kernel and examine the last local Kummer condition through Poitou–Tate duality.",
+  "outcome": "inconclusive",
+  "evidence": [
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "TwistedPicardPeriod.md#a-selmer-upper-bound-on-the-projective-line-quotient",
+      "scope": "The calculation identifies a ray-class contribution and a localization intersection. Dimension alone permits both a trivial intersection and a nontrivial one."
+    }
+  ],
+  "remaining": "No surviving field has certified vanishing of the ray contribution and a localization matrix giving the needed rank deficit.",
+  "related": [
+    {
+      "relation": "consults",
+      "id": "why-the-quotient-rank-test-is-parked"
+    }
+  ]
+}

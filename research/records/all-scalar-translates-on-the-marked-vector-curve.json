@@ -1,0 +1,27 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "all-scalar-translates-on-the-marked-vector-curve",
+  "question": "How much Jacobian rank do the scalar translates of the actual marked point force?",
+  "source": "Results.md#all-scalar-translates-on-the-marked-vector-curve",
+  "based_on": "f384c204c9e3273563a22096859dabee7dc415f9",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Take the large-p reducible branch for fixed distinct d,e≥7, a chosen coefficient prime λ and q=p^{f_p}. Let P be its marked point on X_λ and C the cusp."
+    }
+  ],
+  "claim": "All q−1 scalar translates of [P−C] are linearly independent over the integers. The rational character factor of order m dividing q−1 therefore has rank at least φ(m).",
+  "connection": "An independent smaller rank bound on any one of the indicated factors would exclude the comparison orientation.",
+  "method": "Use a fixed forced prime of the even base and rational outer cusps of a special-fibre twist to prove independence of the tangent directions.",
+  "outcome": "proved",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "MarkedVectorQuotients.md#a-divisor-with-only-constant-sections",
+      "scope": "All q−1 scalar translates of [P−C] are linearly independent over the integers. The rational character factor of order m dividing q−1 therefore has rank at least φ(m)."
+    }
+  ],
+  "remaining": "The required rank upper bound for these varying factors is not known."
+}

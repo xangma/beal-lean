@@ -1,0 +1,27 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "the-two-boundary-forms-at-the-even-prime",
+  "question": "Can the two trivial-solution CM comparison forms survive the place above 2?",
+  "source": "Results.md#the-two-boundary-forms-at-the-even-prime",
+  "based_on": "f384c204c9e3273563a22096859dabee7dc415f9",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Write a primitive equality with distinct odd prime exponents as a^q+b^p+c^r=0, b even and q>r."
+    }
+  ],
+  "claim": "A residual match to either specified boundary form forces p to divide its explicit positive integer depending only on q,r.",
+  "connection": "For each fixed outside pair, both CM forms are excluded apart from finitely many computable p. For (5,3) the integers are 25 and 24.",
+  "method": "Compute the trace of the actual local fibre at the forced prime 2 and take norms of the differences from the two boundary traces.",
+  "outcome": "proved",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "HilbertSources.md#the-two-boundary-traces-at-the-forced-prime-2",
+      "scope": "A residual match to either specified boundary form forces p to divide its explicit positive integer depending only on q,r."
+    }
+  ],
+  "remaining": "Other forms and reducible representations require separate arguments."
+}

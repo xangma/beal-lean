@@ -1,0 +1,31 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "several-moving-odd-prime-divisors-of-the-even-base",
+  "question": "Does a missing small prime bound the middle exponent when many odd divisors may move?",
+  "source": "Results.md#several-moving-odd-prime-divisors-of-the-even-base",
+  "based_on": "f384c204c9e3273563a22096859dabee7dc415f9",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Take a primitive signed a^d+c^e=B^p with fixed distinct d,e≥7 and even B=2^kL^m, L odd square-free and gcd(m,2de)=1."
+    },
+    {
+      "role": "extra",
+      "statement": "Suppose some odd prime s≤H is absent from deL for fixed H≥3."
+    }
+  ],
+  "claim": "There is a computable bound p≤P(d,e,H) independent of the other primes and their sizes. This includes any fixed maximum number of odd prime divisors.",
+  "connection": "A large-exponent equality of this shape must contain every eligible small prime. That implication helps separate bounded support from the unrestricted case.",
+  "method": "Use the joint-cover contact at every divisor of L and compare the large-prime alternative with the forced local trace at the missing prime.",
+  "outcome": "proved",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "MovingSupportRunge.md",
+      "scope": "There is a computable bound p≤P(d,e,H) independent of the other primes and their sizes. This includes any fixed maximum number of odd prime divisors."
+    }
+  ],
+  "remaining": "The set of divisors can grow with p. The cutoff is unevaluated and does not determine the remaining primitive solutions."
+}

@@ -1,0 +1,33 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "division-fields-at-exponent-thirty-one",
+  "question": "How many full division fields survive the comparisons at 31 and 683?",
+  "source": "Results.md#exponent-31",
+  "based_on": "f384c204c9e3273563a22096859dabee7dc415f9",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Use the normalized plus Frey Jacobian attached to the same exponent-31 branch, with positive coprime bases, 3 dividing BC and 5 dividing AC."
+    }
+  ],
+  "claim": "Fifteen full 31-division fields survive the preceding tests. For a specified permissible cubic base modulo 683 the joint test selects one or seven. Each of the fifteen passes for some base.",
+  "connection": "The test gives explicit restrictions at exponent 31 and permits disjoint choices for different bases.",
+  "method": "Compare the line characters and the Frobenius data for the actual cubic base at 31 and 683.",
+  "outcome": "proved",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "VaryingPrime.md#a-condition-on-the-actual-cubic-base-at-31-and-683",
+      "scope": "Fifteen full 31-division fields survive the preceding tests. For a specified permissible cubic base modulo 683 the joint test selects one or seven. Each of the fifteen passes for some base."
+    }
+  ],
+  "remaining": "The comparisons leave candidates. A global field or point obstruction is still required.",
+  "related": [
+    {
+      "relation": "consults",
+      "id": "rank-required-at-exponent-thirty-one"
+    }
+  ]
+}

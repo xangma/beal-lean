@@ -1,0 +1,31 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "which-primes-can-dominate-a-squarefree-odd-part",
+  "question": "Which dominant divisors of a square-free odd part survive the marked-component test?",
+  "source": "Results.md#which-primes-can-dominate-a-squarefree-odd-part",
+  "based_on": "f384c204c9e3273563a22096859dabee7dc415f9",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Fix distinct primes d,e≥7, write |B|=2^kL with odd square-free L, and take sufficiently large prime p≡±1 separately modulo d,e."
+    },
+    {
+      "role": "extra",
+      "statement": "Require a prime ℓ dividing L with ℓ≥√|B| and ℓ≡1 modulo dep."
+    }
+  ],
+  "claim": "The Euler period polynomial at ℓ must take one value on all primitive de-th roots. At least 1−1/p of primes in that progression fail in relative natural density for fixed d,e,p.",
+  "connection": "It excludes explicitly described dominant-prime configurations independently of the other divisors of B.",
+  "method": "Compare toric component groups under the marked isogeny and translate the condition into a finite-field period test.",
+  "outcome": "proved",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "MarkedComponentHeight.md",
+      "scope": "The Euler period polynomial at ℓ must take one value on all primitive de-th roots. At least 1−1/p of primes in that progression fail in relative natural density for fixed d,e,p."
+    }
+  ],
+  "remaining": "A dominant divisor satisfying the progression need not exist. An adequate upper bound for the shortest actual cusp section also remains open."
+}

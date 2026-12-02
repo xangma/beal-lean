@@ -1,0 +1,27 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "what-the-two-modular-comparisons-exclude",
+  "question": "Which sign conditions must two lowered forms satisfy on the same Frey curve?",
+  "source": "Results.md#what-the-two-modular-comparisons-exclude",
+  "based_on": "f384c204c9e3273563a22096859dabee7dc415f9",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Use a primitive A^r+B^s=C^u=H with bases greater than one, distinct primes r,s≥5 and u≥3."
+    }
+  ],
+  "claim": "At retained odd primes outside C the signs in both characteristics must come from one square class D=H or −H, via the specified Legendre symbols from A and B.",
+  "connection": "Pairs can fail the common sign test even when each form passes its own comparisons.",
+  "method": "Normalize the same Frey model for both residual characteristics and compare its multiplicative split signs and the traces at common good primes.",
+  "outcome": "proved",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "JointFreyComparisons.md",
+      "scope": "At retained odd primes outside C the signs in both characteristics must come from one square class D=H or −H, via the specified Legendre symbols from A and B."
+    }
+  ],
+  "remaining": "Other pairs pass the joint signs and tested traces at arbitrarily large levels. A contradiction for every possible pair remains open."
+}

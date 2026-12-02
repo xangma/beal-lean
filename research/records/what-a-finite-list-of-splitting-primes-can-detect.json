@@ -1,0 +1,31 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "what-a-finite-list-of-splitting-primes-can-detect",
+  "question": "Would a finite list of splitting primes suffice to detect every nonzero cubic descent class?",
+  "source": "Results.md#what-a-finite-list-of-splitting-primes-can-detect",
+  "based_on": "f384c204c9e3273563a22096859dabee7dc415f9",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Fix distinct primes d,e≥7 for the two odd terms and let the even prime exponent p vary."
+    },
+    {
+      "role": "extra",
+      "statement": "Use actual primitive equalities in the fixed-pair equivalence."
+    }
+  ],
+  "claim": "A finite list of odd rational primes detecting every nonzero cubic two-descent class exists exactly when that outside pair has finitely many primitive equalities across all p.",
+  "connection": "A detector uniform in p would already yield the sought fixed-pair finiteness result.",
+  "method": "Combine large-p splitting with fixed-signature finiteness and Chebotarev. Two-power controls pass arbitrary finite lists to prescribed depth.",
+  "outcome": "proved",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "PrimitiveCubicPoint.md#finitely-many-halves-and-splitting-at-prescribed-primes",
+      "scope": "A finite list of odd rational primes detecting every nonzero cubic two-descent class exists exactly when that outside pair has finitely many primitive equalities across all p."
+    }
+  ],
+  "remaining": "No such list follows from the local splitting tests. A base globally failing to be a power can still pass them."
+}

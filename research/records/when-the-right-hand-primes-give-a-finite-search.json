@@ -1,0 +1,31 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "when-the-right-hand-primes-give-a-finite-search",
+  "question": "When does the radical of the right base bound the height effectively?",
+  "source": "Results.md#when-the-right-hand-primes-give-a-finite-search",
+  "based_on": "f384c204c9e3273563a22096859dabee7dc415f9",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Write A^r+B^s=C^u=H for a positive primitive equality with all exponents at least three and R=rad(C)."
+    },
+    {
+      "role": "extra",
+      "statement": "Fix one left exponent, or fix a rational δ in (0,1) and require the smaller summand to be at most H^(1−δ)."
+    }
+  ],
+  "claim": "In the first case log H is explicitly bounded by L_r(R) after exchanging summands if needed. In the second it is bounded by U(R,δ) while all three exponents vary.",
+  "connection": "These conditions reduce the problem to an effective finite search for the specified parameters.",
+  "method": "Extract an rth power from H in the S-integer equation for fixed r and use explicit gap and superelliptic bounds in the two regimes.",
+  "outcome": "proved",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "PerfectPowerGap.md",
+      "scope": "In the first case log H is explicitly bounded by L_r(R) after exchanging summands if needed. In the second it is bounded by U(R,δ) while all three exponents vary."
+    }
+  ],
+  "remaining": "The right radical is free in the full conjecture, and summands of comparable size need not meet a fixed gap condition."
+}

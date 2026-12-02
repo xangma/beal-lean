@@ -1,0 +1,29 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "all-noncuspidal-field-parameters",
+  "question": "Does the bare power equation restrict the parameter over a field at coprime exponents?",
+  "source": "Results.md#varying-the-right-exponent",
+  "based_on": "f384c204c9e3273563a22096859dabee7dc415f9",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Take any field K, pairwise coprime positive exponents r,s,u, and t∈K distinct from 0 and 1."
+    }
+  ],
+  "claim": "There exist nonzero a,b,c∈K with a^r+b^s=c^u and −b^s/a^r=t.",
+  "connection": "An auxiliary-field test using only the power equation discards no such parameter, even when all exponents divide the residue-group order.",
+  "method": "Choose Bézout coefficients for the coprime labels and express the three nonzero terms in terms of t and 1−t.",
+  "outcome": "proved",
+  "evidence": [
+    {
+      "kind": "lean_proof",
+      "covers": "claim",
+      "source": "Beal.lean",
+      "scope": "The theorem constructs the three nonzero field elements for each admissible t.",
+      "declaration": "Beal.exists_solution_with_parameter",
+      "command": "lake env lean Beal.lean"
+    }
+  ],
+  "remaining": "Primitivity and the original positive integer bases require additional arithmetic information."
+}

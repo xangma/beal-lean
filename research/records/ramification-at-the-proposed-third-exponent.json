@@ -1,0 +1,31 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "ramification-at-the-proposed-third-exponent",
+  "question": "Which odd primes detect failure of an isolated term to be a pth power through Kummer inertia?",
+  "source": "Results.md#ramification-at-the-proposed-third-exponent",
+  "based_on": "f384c204c9e3273563a22096859dabee7dc415f9",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Write W as the absolute difference of A^r and a signed power D₀ of the third base."
+    },
+    {
+      "role": "extra",
+      "statement": "At the tested prime ℓ require ℓ dividing W and ℓ prime to rp."
+    }
+  ],
+  "claim": "After adjoining the pth roots of all conjugate factors, inertia above ℓ has order p/gcd(p,v_ℓ(W)). It is trivial when W is an actual pth power.",
+  "connection": "The proposed third power removes ramification at all these primes irrespective of the rest of its support.",
+  "method": "Factor the signed binomial over the field containing its roots and roots of unity, and apply the local Kummer valuation formula to its unique nonunit factor.",
+  "outcome": "proved",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "PrimitiveCubicPoint.md#tripling-and-the-ordinary-class-group",
+      "scope": "After adjoining the pth roots of all conjugate factors, inertia above ℓ has order p/gcd(p,v_ℓ(W)). It is trivial when W is an actual pth power."
+    }
+  ],
+  "remaining": "Ramification at the exceptional primes and global nontriviality of the factor classes remain to be controlled."
+}

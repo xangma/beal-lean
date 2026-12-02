@@ -1,0 +1,31 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "outside-ray-classes-can-preserve-every-first-level-quotient",
+  "question": "Do prescribed outside ray classes have to destroy a first-level class-group quotient?",
+  "source": "Results.md#outside-ray-classes-can-preserve-every-first-level-quotient",
+  "based_on": "f384c204c9e3273563a22096859dabee7dc415f9",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Fix distinct primes d,e≥7, prime p>de and |B|=2^kL with L odd square-free and dep dividing B."
+    },
+    {
+      "role": "extra",
+      "statement": "Choose any realizable Frobenius prescription in the two pure-field ray groups."
+    }
+  ],
+  "claim": "Infinitely many outside primes r with that prescription preserve every first-level equivariant map after r is inverted, simultaneously for all q dividing B with q>de.",
+  "connection": "These conditions cannot oblige a base divisor to erase the required first-level quotient on those supports.",
+  "method": "Compare the ray and torsion fields, use Frobenius compatibility and compute how localization acts on each candidate quotient.",
+  "outcome": "proved",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "OutsideRayCompatibility.md#keeping-all-candidate-quotients",
+      "scope": "Infinitely many outside primes r with that prescription preserve every first-level equivariant map after r is inverted, simultaneously for all q dividing B with q>de."
+    }
+  ],
+  "remaining": "The assertion allows spaces of maps of dimension zero. General nonvanishing, higher levels and a forced excluded outside divisor remain open."
+}

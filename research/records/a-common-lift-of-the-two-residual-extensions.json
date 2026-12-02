@@ -1,0 +1,37 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "a-common-lift-of-the-two-residual-extensions",
+  "question": "Can common lifting modulo p² alone exclude the two residual extension directions?",
+  "source": "Results.md#a-common-lift-of-the-two-residual-extensions",
+  "based_on": "f384c204c9e3273563a22096859dabee7dc415f9",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Fix distinct outside primes d,e≥7 and p above the effective cutoff."
+    },
+    {
+      "role": "extra",
+      "statement": "Use the constructed even bases with square-free odd part, dep dividing the base and one extra divisor of the specified residue-field order."
+    }
+  ],
+  "claim": "There are infinitely many such supports on which every permitted forward unit class pairs with every permitted reverse class in a common global representation modulo p² at the chosen coefficient prime.",
+  "connection": "This answers the common-lift test on a family that already permits the boundary extension class.",
+  "method": "Construct the common lift by corestriction, preserve the local Kummer data above p and check its determinant and allowed ramification.",
+  "outcome": "proved",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "EulerPeriodTest.md#the-common-lift-modulo-the-square-of-the-residual-prime",
+      "scope": "There are infinitely many such supports on which every permitted forward unit class pairs with every permitted reverse class in a common global representation modulo p² at the chosen coefficient prime."
+    }
+  ],
+  "remaining": "The lift need not be the representation of the equality’s actual Jacobian. Higher local data or a global realization criterion is still required.",
+  "related": [
+    {
+      "relation": "consults",
+      "id": "euler-periods-and-a-rank-condition-at-2"
+    }
+  ]
+}

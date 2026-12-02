@@ -1,0 +1,27 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "full-galois-image-for-the-classical-frey-curve",
+  "question": "Which residual Galois images can occur on the classical Frey curve?",
+  "source": "Results.md#full-galois-image-for-the-classical-frey-curve",
+  "based_on": "f384c204c9e3273563a22096859dabee7dc415f9",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Take a positive primitive sum X+Y=H with 8 dividing XYH and any prime p≥5. A primitive three-power equality always meets the divisibility hypothesis."
+    }
+  ],
+  "claim": "The image on E[p] is GL₂(F_p) for every such p. Each p has an odd prime in XYH whose multiplicity is indivisible by p.",
+  "connection": "This rules out classical CM comparison forms at every such p, with no bound on heights or on prime divisors.",
+  "method": "Use Fermat and Ribet to obtain a witness, Tate inertia to obtain a transvection, the rational isogeny classification for irreducibility, and the Weil pairing for the determinant.",
+  "outcome": "proved",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "FreyDivisionFields.md#the-equality-supplies-a-transvection",
+      "scope": "The image on E[p] is GL₂(F_p) for every such p. Each p has an odd prime in XYH whose multiplicity is indivisible by p."
+    }
+  ],
+  "remaining": "Full-image comparison forms without complex multiplication remain available at levels depending on the bases."
+}

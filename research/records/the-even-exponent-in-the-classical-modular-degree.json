@@ -1,0 +1,27 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "the-even-exponent-in-the-classical-modular-degree",
+  "question": "How much of the even prime exponent must divide the optimal modular degree?",
+  "source": "Results.md#the-even-exponent-in-the-classical-modular-degree",
+  "based_on": "f384c204c9e3273563a22096859dabee7dc415f9",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Use a primitive three-power equality with even term B^p, p≥5 prime. Allow arbitrary primes and multiplicities in B."
+    }
+  ],
+  "claim": "The p-adic valuation of the optimal modular degree is at least the sum over odd q dividing B of 1+v_p(v_q(B)), including q=p.",
+  "connection": "Each distinct odd base divisor contributes to the same global modular degree. The conclusion applies in either placement of the even term.",
+  "method": "Compare parametrization degrees via local component groups and discriminant valuations on the Frey curve.",
+  "outcome": "proved",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "ModularDegree.md",
+      "scope": "The p-adic valuation of the optimal modular degree is at least the sum over odd q dividing B of 1+v_p(v_q(B)), including q=p."
+    }
+  ],
+  "remaining": "Actual two-power controls admit large degree ratios. A conflicting upper bound for the three-power case remains open."
+}

@@ -1,0 +1,27 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "which-exponents-can-occur-when-the-right-term-is-a-matching-power",
+  "question": "Which divisors may occur in the unmatched exponent when the other two powers have exponent p?",
+  "source": "Results.md#which-exponents-can-occur-when-the-right-term-is-a-matching-power",
+  "based_on": "f384c204c9e3273563a22096859dabee7dc415f9",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Let A^r+B^p=z^p be primitive and positive, with p≥5 prime and r≥3. For each ℓ≠p dividing z use the least s_ℓ with ℓ^{s_ℓ}≡±1 modulo p and set m_ℓ=ℓ^{s_ℓ} minus that sign."
+    }
+  ],
+  "claim": "The exponent r is coprime to 6p and divides the relative cyclotomic class number h_p⁻ times the lcm of the m_ℓ. For z a power of two only m₂ enters.",
+  "connection": "This restricts the unmatched exponent using the factorization of the actual right base.",
+  "method": "Factor the difference of pth powers in the cyclotomic field, separate the class-group contribution and apply the product formula to the remaining residue orders.",
+  "outcome": "proved",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "SharedPowerCofactor.md#proof-of-the-exponent-divisor-test",
+      "scope": "The exponent r is coprime to 6p and divides the relative cyclotomic class number h_p⁻ times the lcm of the m_ℓ. For z a power of two only m₂ enters."
+    }
+  ],
+  "remaining": "Repeated p is an additional signature condition. With arbitrary right support the lcm and the surviving exponents vary."
+}

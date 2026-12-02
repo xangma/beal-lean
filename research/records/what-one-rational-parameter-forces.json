@@ -1,0 +1,31 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "what-one-rational-parameter-forces",
+  "question": "Which descent conditions follow from a single rational parameter of a full-image marked cover?",
+  "source": "Results.md#what-one-rational-parameter-forces",
+  "based_on": "f384c204c9e3273563a22096859dabee7dc415f9",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Consider primitive positive mixed reduced exponents of maximum at least seven and the rational t=A^r/C^u."
+    },
+    {
+      "role": "extra",
+      "statement": "Test a candidate field with the full specified group and allowed ramification."
+    }
+  ],
+  "claim": "The point field must be Galois over the stated real field of descent with the outer action prescribed by the cover. Failure is detected at a positive density of primes.",
+  "connection": "This can exclude candidate fields even when individual local parameters exist.",
+  "method": "Descend the marked cover and compare conjugate Frobenius actions. Construct local parameters and two-power controls for fields passing descent.",
+  "outcome": "proved",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "ConjugateFrobenius.md#the-descent-forced-by-rationality",
+      "scope": "The point field must be Galois over the stated real field of descent with the outer action prescribed by the cover. Failure is detected at a positive density of primes."
+    }
+  ],
+  "remaining": "Surviving fields still need a global point with three integral powers. Sufficiently large good primes individually allow the local conditions."
+}

@@ -1,0 +1,31 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "ramification-for-three-distinct-exponents",
+  "question": "Can the two radical orderings cancel their ramification at the largest prime?",
+  "source": "Results.md#ramification-for-three-distinct-exponents",
+  "based_on": "f384c204c9e3273563a22096859dabee7dc415f9",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Isolate the largest prime power B^p between A^r and C^s."
+    },
+    {
+      "role": "extra",
+      "statement": "For the combined result take distinct odd prime labels, irreducible outside binomials, and a ramified factor above p in each ordering."
+    }
+  ],
+  "claim": "Under these hypotheses no globally nontrivial product in the combined span is unramified everywhere above p, even allowing a cyclotomic multiplier. The individual splitting tests are recorded separately in the proof.",
+  "connection": "This rules out obtaining the desired unramified extension by cancellation of the two ramified orderings in this range.",
+  "method": "Calculate local inertia at p and compare the two simple permutation-module quotients of dimensions r−1 and s−1.",
+  "outcome": "proved",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "RadicalInertia.md#when-both-outside-degrees-are-prime-to-the-largest-exponent",
+      "scope": "Under these hypotheses no globally nontrivial product in the combined span is unramified everywhere above p, even allowing a cyclotomic multiplier. The individual splitting tests are recorded separately in the proof."
+    }
+  ],
+  "remaining": "Reducible or unramified orderings and the other signatures require their own tests. A local splitting decision alone does not give a nontrivial global class."
+}

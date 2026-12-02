@@ -1,0 +1,31 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "two-ray-class-rank-tests-for-the-same-even-base",
+  "question": "Which two ray-class ranks are forced by the same even base?",
+  "source": "Results.md#two-ray-class-rank-tests-for-the-same-even-base",
+  "based_on": "f384c204c9e3273563a22096859dabee7dc415f9",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Take a primitive signed a^d+c^e=B^p, distinct primes d,e≥7, |B|=2^kL^m, L odd square-free and gcd(m,2de)=1."
+    },
+    {
+      "role": "extra",
+      "statement": "Take prime p above the effective outside-pair cutoff."
+    }
+  ],
+  "claim": "For each ordering (R,S) the dimension over F_S of the ray class group modulo S at modulus (S²) of Q(B^{1/R}) is at least (R+3)/2.",
+  "connection": "Failure of either rank condition excludes all outside bases at the specified B in the large-p range.",
+  "method": "Use the norm factor of the actual outside coordinate to construct a nonzero class in the kernel of localization above S and add its dimension to the ray rank.",
+  "outcome": "proved",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "MiddleRayRanks.md",
+      "scope": "For each ordering (R,S) the dimension over F_S of the ray class group modulo S at modulus (S²) of Q(B^{1/R}) is at least (R+3)/2."
+    }
+  ],
+  "remaining": "Both ranks can meet their lower bounds. The cutoff and the large-base class groups alone do not settle the conjecture."
+}

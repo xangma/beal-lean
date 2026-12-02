@@ -1,0 +1,35 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "the-four-halves-determine-the-frey-mod-3-image",
+  "question": "How do rational halves of the marked point determine the Frey mod-3 action?",
+  "source": "Results.md#the-four-halves-determine-the-frey-mod-3-image",
+  "based_on": "f384c204c9e3273563a22096859dabee7dc415f9",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Let X+Y=H be a primitive positive sum. The product determines a cube-free n and a marked point on y²=x³+16n²."
+    }
+  ],
+  "claim": "The four order-three subgroups and the four halves of the marked point are isomorphic Galois sets, with corresponding fields of definition. For a Beal equality without a rational half the full image is GL₂(F₃).",
+  "connection": "Halving and descent results now imply mod-3 irreducibility or full image across the exponent families specified in the catalogue.",
+  "method": "Give explicit inverse maps between a subgroup generator’s abscissa and the tangent slope at a half, and compute the permutation action.",
+  "outcome": "proved",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "ModularDegree.md#the-four-frey-lines-and-the-four-marked-halves",
+      "scope": "The four order-three subgroups and the four halves of the marked point are isomorphic Galois sets, with corresponding fields of definition. For a Beal equality without a rational half the full image is GL₂(F₃)."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "ThreePowers.lean",
+      "scope": "The equivalence of the two polynomial root sets is formalized.",
+      "declaration": "Beal.freyLineHalfRootsEquiv",
+      "command": "lake env lean ThreePowers.lean"
+    }
+  ],
+  "remaining": "The full-image branch itself remains possible, and a rational half requires the separate height and power tests."
+}

@@ -1,0 +1,27 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "pure-power-of-two-middle-base",
+  "question": "Can a pure power of two bound the even exponent for every fixed outside pair?",
+  "source": "Results.md#a-bound-for-the-exponent-on-the-even-base",
+  "based_on": "f384c204c9e3273563a22096859dabee7dc415f9",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Fix any integers d,e≥3 and a primitive signed equality with a,c odd and even middle base |b|=2^k, k≥1, exponent p≥3."
+    }
+  ],
+  "claim": "For each fixed d,e one can effectively bound p and both outside bases, including repeated exponents, cubes and fourth powers.",
+  "connection": "This gives an effective finite search for every fixed outside pair when the only middle-base prime is 2.",
+  "method": "Write pk=de·j+i with 0≤i<de. Use superelliptic height bounds on the finitely many equations over the dyadic rationals and recover the exact denominator from oddness.",
+  "outcome": "proved",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "ModularityBridge.md#a-pure-power-of-two",
+      "scope": "For each fixed d,e one can effectively bound p and both outside bases, including repeated exponents, cubes and fourth powers."
+    }
+  ],
+  "remaining": "No bound uniform in d,e or exclusion of all the finite survivors follows here."
+}

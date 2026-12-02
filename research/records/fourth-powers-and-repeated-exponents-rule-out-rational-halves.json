@@ -1,0 +1,31 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "fourth-powers-and-repeated-exponents-rule-out-rational-halves",
+  "question": "Which exponent labels preclude a rational half of the marked cubic point?",
+  "source": "Results.md#fourth-powers-and-repeated-exponents-rule-out-rational-halves",
+  "based_on": "f384c204c9e3273563a22096859dabee7dc415f9",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Use a primitive three-power equality."
+    },
+    {
+      "role": "extra",
+      "statement": "For the fourth-power conclusion assume least height. For the repeated-label conclusion assume some prime p≥5 occurs at least twice."
+    }
+  ],
+  "claim": "A least-height counterexample containing any fourth power has no rational half. A repeated prime exponent at least five excludes a half at every height.",
+  "connection": "These conditions remove the rational-half branch regardless of the odd prime factors in the bases.",
+  "method": "Express a half by a common gap between pairs of signed entries. Factor the geometric sums and combine the gap with the even-term descent tests.",
+  "outcome": "proved",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "PrimitiveCubicPoint.md#the-shared-gap-for-an-even-power-of-prime-exponent",
+      "scope": "A least-height counterexample containing any fourth power has no rational half. A repeated prime exponent at least five excludes a half at every height."
+    }
+  ],
+  "remaining": "The no-half branch still needs a contradiction. Unrestricted distinct odd exponents need additional input."
+}

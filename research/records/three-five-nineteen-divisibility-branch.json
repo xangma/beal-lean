@@ -1,0 +1,42 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "three-five-nineteen-divisibility-branch",
+  "question": "Does the divisibility branch at exponent 19 contain any primitive solution?",
+  "source": "Results.md#exponent-19",
+  "based_on": "f384c204c9e3273563a22096859dabee7dc415f9",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Take positive coprime A,B,C satisfying A³+B⁵=C^19."
+    },
+    {
+      "role": "extra",
+      "statement": "Require 3 dividing BC and 5 dividing AC."
+    },
+    {
+      "role": "reported",
+      "statement": "The automorphy input is Wang’s theorem as cited in the class-number proof. It is used to control the Artin L-functions.",
+      "source": "TorusClass19.md#holomorphy-and-the-euler-factors"
+    }
+  ],
+  "claim": "There are no solutions in this branch, using Wang’s cited automorphy result and the certified Artin L-value bound.",
+  "connection": "This gives a second all-heights exclusion within the (3,5,p) programme.",
+  "method": "Associate a nonzero strict ideal character to the candidate, inject it into a torus class group and compute that its ordinary class number is one.",
+  "outcome": "proved",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "TorusClass19.md",
+      "scope": "There are no solutions in this branch, using Wang’s cited automorphy result and the certified Artin L-value bound."
+    }
+  ],
+  "remaining": "The class-number calculation is specific to exponent 19 and the stated divisibilities.",
+  "related": [
+    {
+      "relation": "consults",
+      "id": "rank-required-at-exponent-nineteen"
+    }
+  ]
+}

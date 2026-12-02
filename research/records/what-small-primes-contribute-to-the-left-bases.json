@@ -1,0 +1,31 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "what-small-primes-contribute-to-the-left-bases",
+  "question": "Can small-prime factors in a left base lead to a finite search?",
+  "source": "Results.md#what-small-primes-contribute-to-the-left-bases",
+  "based_on": "f384c204c9e3273563a22096859dabee7dc415f9",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Let A^r+B^s=C^u=H be primitive and positive with exponents at least three."
+    },
+    {
+      "role": "extra",
+      "statement": "Fix finite S containing the prime support of C and, for the displayed bound, take A^r≥√H and s≥17."
+    }
+  ],
+  "claim": "The logarithmic share of A at primes q≤√s prime to s is at most 8K_S/log(s), for effective K_S. A fixed positive lower share bounds s, after which the fixed-exponent estimates bound H.",
+  "connection": "This gives an effective search under an explicit support and concentration condition, with all other factors of both bases free.",
+  "method": "Apply the p-adic logarithm estimate at each small prime dividing A and sum its contribution. Handle the smaller summand by the existing gap bound.",
+  "outcome": "proved",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "BalancedOutsidePrimes.md#the-estimate-at-an-outside-prime",
+      "scope": "The logarithmic share of A at primes q≤√s prime to s is at most 8K_S/log(s), for effective K_S. A fixed positive lower share bounds s, after which the fixed-exponent estimates bound H."
+    }
+  ],
+  "remaining": "The right support and a positive share in small left-base primes are not forced by the equality."
+}

@@ -1,0 +1,38 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "global-parameters-for-two-cyclotomic-lines",
+  "question": "For one fixed p, can both prescribed cyclotomic lines occur for infinitely many global parameters?",
+  "source": "Results.md#varying-the-right-exponent",
+  "based_on": "f384c204c9e3273563a22096859dabee7dc415f9",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Take the fixed (3,5,p) two-cover problem with prime p≥13 and the primitive branch carrying the first prescribed line."
+    },
+    {
+      "role": "reported",
+      "statement": "The second line is equivalent to a cyclotomic torsion condition on the companion Jacobian.",
+      "source": "CompanionPrym.md"
+    }
+  ],
+  "claim": "Only finitely many global parameters support both prescribed lines. For a rational point on the first cover the cyclotomic p-torsion test on its companion genus-two Jacobian decides whether it lifts.",
+  "connection": "The two lines impose a global restriction which every finite set of local parameter tests can miss.",
+  "method": "Apply the fibrewise torsion test and fixed-exponent finiteness on the joint curve.",
+  "outcome": "proved",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "EvenRightBase.md#finitely-many-global-parameters-for-each-exponent",
+      "scope": "Only finitely many global parameters support both prescribed lines. For a rational point on the first cover the cyclotomic p-torsion test on its companion genus-two Jacobian decides whether it lifts."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "CompanionPrym.md",
+      "scope": "The Prym calculation supplies the fibrewise lifting test."
+    }
+  ],
+  "remaining": "Finding all such rational points, and dealing with varying p, requires more."
+}

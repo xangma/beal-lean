@@ -1,0 +1,31 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "level-135-quintic-base-restrictions",
+  "question": "What does the level-135 branch force on the quintic base?",
+  "source": "Results.md#varying-the-right-exponent",
+  "based_on": "f384c204c9e3273563a22096859dabee7dc415f9",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Take a primitive positive A³+B⁵=C^p with p≥11 prime."
+    },
+    {
+      "role": "extra",
+      "statement": "Assume 15 divides A."
+    }
+  ],
+  "claim": "Then 30 divides A, p does not divide C, B has no prime factor 7 or 13 modulo 15, and p dividing B requires p≡−1 modulo 15.",
+  "connection": "The permitted quintic bases have density zero in this divisibility branch.",
+  "method": "Use the mod-3 and mod-5 comparisons and split signs at actual divisors of the quintic base.",
+  "outcome": "proved",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "Level135.md#prime-divisors-of-the-quintic-base",
+      "scope": "Then 30 divides A, p does not divide C, B has no prime factor 7 or 13 modulo 15, and p dividing B requires p≡−1 modulo 15."
+    }
+  ],
+  "remaining": "Even within this signature, density zero permits infinitely many possible B and leaves their equality unresolved."
+}

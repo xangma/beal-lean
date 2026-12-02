@@ -1,0 +1,31 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "finitely-many-equalities-with-the-even-term-exponent-free",
+  "question": "Does a rational Dickson root leave infinitely many primitive equalities for fixed outside labels?",
+  "source": "Results.md#finitely-many-equalities-with-the-even-term-exponent-free",
+  "based_on": "f384c204c9e3273563a22096859dabee7dc415f9",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Consider a signed primitive x^u+y^h=B^p with even B>1, outside odd primes u,h and any integer p≥3."
+    },
+    {
+      "role": "extra",
+      "statement": "Require a rational root of the reference Dickson polynomial and either h≥7 or h=5 and u≥5."
+    }
+  ],
+  "claim": "Only finitely many equalities for the fixed outside labels have such a root over all p. A signed fourth power can replace x^u when h≥7.",
+  "connection": "Above the fixed-pair cutoff this removes the rational-root alternative in the smaller-reference comparison.",
+  "method": "Integrality of the root turns one power into a fixed binary form and Darmon–Granville gives finitely many primitive pairs.",
+  "outcome": "proved",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "MovingPrimePlus.md#using-both-powers-at-one-dickson-root",
+      "scope": "Only finitely many equalities for the fixed outside labels have such a root over all p. A signed fourth power can replace x^u when h≥7."
+    }
+  ],
+  "remaining": "A general equality need not give a rational root. The finite set has no effective enumeration here."
+}

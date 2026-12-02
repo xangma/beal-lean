@@ -1,0 +1,31 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "when-a-rational-3-isogeny-forces-descent",
+  "question": "When does minimality rule out a rational 3-isogeny?",
+  "source": "Results.md#when-a-rational-3-isogeny-forces-descent",
+  "based_on": "f384c204c9e3273563a22096859dabee7dc415f9",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Start from a primitive counterexample of least height over all reduced signatures."
+    },
+    {
+      "role": "extra",
+      "statement": "The even term must be a cube or a power of two."
+    }
+  ],
+  "claim": "The classical Frey curve has irreducible 3-torsion under either condition, for arbitrary odd-term exponents and odd base support.",
+  "connection": "For an even cube this supplies the irreducibility needed by the modular degree lower bound at 3.",
+  "method": "Use the coprime parametrization of a rational order-three subgroup and recover a smaller three-power equality or an impossible consecutive-power pair.",
+  "outcome": "proved",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "ModularDegree.md#descent-from-a-rational-3-isogeny",
+      "scope": "The classical Frey curve has irreducible 3-torsion under either condition, for arbitrary odd-term exponents and odd base support."
+    }
+  ],
+  "remaining": "Other even terms require a different argument. On the irreducible branch a contradictory upper bound is still missing."
+}

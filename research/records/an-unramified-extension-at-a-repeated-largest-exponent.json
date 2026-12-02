@@ -1,0 +1,31 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "an-unramified-extension-at-a-repeated-largest-exponent",
+  "question": "What decides whether the weighted product at a repeated largest exponent gives an unramified extension?",
+  "source": "Results.md#an-unramified-extension-at-a-repeated-largest-exponent",
+  "based_on": "f384c204c9e3273563a22096859dabee7dc415f9",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Write a primitive equality as A^p+b^p=±C^s with signed b. In the product test Q=(A^p+b^p)/((A+b)p^δ), with δ=1 when p divides C and 0 otherwise."
+    },
+    {
+      "role": "extra",
+      "statement": "The largest prime p≥5 occurs twice and s<p."
+    }
+  ],
+  "claim": "The weighted product gives a nontrivial class precisely when its normalized cyclotomic cofactor Q is not a pth power. Splitting above p is decided by p dividing AbC or, on units, by a vanishing finite dilogarithm.",
+  "connection": "When both tests pass, the ordinary class group has a quotient of order p in which the indicated base primes split.",
+  "method": "Factor the signed sum over the Kummer field and compute inertia and splitting of the weighted product at each possible ramified place.",
+  "outcome": "proved",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "RadicalInertia.md#a-weighted-product-when-the-largest-exponent-occurs-twice",
+      "scope": "The weighted product gives a nontrivial class precisely when its normalized cyclotomic cofactor Q is not a pth power. Splitting above p is decided by p dividing AbC or, on units, by a vanishing finite dilogarithm."
+    }
+  ],
+  "remaining": "The field depends on the bases. An independent obstruction to that quotient or a proof for the cases failing a test is still required."
+}

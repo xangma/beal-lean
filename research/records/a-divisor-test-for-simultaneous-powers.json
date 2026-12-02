@@ -1,0 +1,27 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "a-divisor-test-for-simultaneous-powers",
+  "question": "Can a square-free part of an odd summand rule out divisibility of the other base?",
+  "source": "Results.md#a-divisor-test-for-simultaneous-powers",
+  "based_on": "f384c204c9e3273563a22096859dabee7dc415f9",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Use a primitive positive (F a²)^r+B^p=2^n with F>1 odd square-free, p odd prime, r≥3 odd, n≥3 and B>1."
+    }
+  ],
+  "claim": "For each fixed F,p there is a computable square-free M(F,p) coprime to 2Fp which cannot divide B, for both parities of n. One may take 631 for F=5 and p=7.",
+  "connection": "This excludes base divisibility patterns at all heights with the stated square-free part and both original powers.",
+  "method": "Use the real quadratic norm factorization to identify a nonzero power class and choose primes to detect every such class.",
+  "outcome": "proved",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "RealQuadraticTraces.md",
+      "scope": "For each fixed F,p there is a computable square-free M(F,p) coprime to 2Fp which cannot divide B, for both parities of n. One may take 631 for F=5 and p=7."
+    }
+  ],
+  "remaining": "The divisors depend on F and p. A general counterexample may avoid them or have a different right base."
+}

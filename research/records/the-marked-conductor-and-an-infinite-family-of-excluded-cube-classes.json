@@ -1,0 +1,31 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "the-marked-conductor-and-an-infinite-family-of-excluded-cube-classes",
+  "question": "Which cube-free products are incompatible with an even term of 2-adic valuation three?",
+  "source": "Results.md#the-marked-conductor-and-an-infinite-family-of-excluded-cube-classes",
+  "based_on": "f384c204c9e3273563a22096859dabee7dc415f9",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Take a primitive positive sum X+Y=H and write XYH=n t³ with n cube-free."
+    },
+    {
+      "role": "extra",
+      "statement": "Require v₂(XYH)=3 and n the cube-free part of ((k³+1)/2)² for k≡29 modulo 36."
+    }
+  ],
+  "claim": "No primitive sum has these data, and infinitely many distinct n arise. The marked quadratic extension also has an explicit conductor at 2 and 3 in the full-image case.",
+  "connection": "For Beal this excludes the stated even-cube configurations with arbitrary odd exponents on the other terms.",
+  "method": "Use the local conductor calculation and a unit obstruction in the associated field to exclude the specified cube classes.",
+  "outcome": "proved",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "PrimitiveCubicPoint.md#exact-conductor-and-the-frey-quartic",
+      "scope": "No primitive sum has these data, and infinitely many distinct n arise. The marked quadratic extension also has an explicit conductor at 2 and 3 in the full-image case."
+    }
+  ],
+  "remaining": "Other cube classes and larger dyadic valuations can satisfy the available conditions."
+}

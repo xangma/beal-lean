@@ -1,0 +1,31 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "joint-covers-for-an-even-base-with-one-odd-prime-divisor",
+  "question": "Can a bound for an even base with one odd divisor be uniform in that divisor?",
+  "source": "Results.md#joint-covers-for-an-even-base-with-one-odd-prime-divisor",
+  "based_on": "f384c204c9e3273563a22096859dabee7dc415f9",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Fix distinct primes d,e≥7 and a primitive signed equality with B=2^kℓ^m, ℓ any odd prime, k,m≥1."
+    },
+    {
+      "role": "extra",
+      "statement": "Assume gcd(m,2de)=1."
+    }
+  ],
+  "claim": "The prime exponent p is bounded by a computable P(d,e) independent of ℓ,k,m and both outside bases.",
+  "connection": "This handles a moving odd divisor throughout the fixed outside-pair family.",
+  "method": "Obtain a modular reference in one ordering and apply the joint covers at the dyadic and odd cusps, treating the residual alternatives.",
+  "outcome": "proved",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "JointCuspRunge.md",
+      "scope": "The prime exponent p is bounded by a computable P(d,e) independent of ℓ,k,m and both outside bases."
+    }
+  ],
+  "remaining": "The bound has not been evaluated. Several odd divisors and other outside signatures require additional arguments."
+}

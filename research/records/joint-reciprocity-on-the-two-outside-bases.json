@@ -1,0 +1,31 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "joint-reciprocity-on-the-two-outside-bases",
+  "question": "Do the two outside powers give a simultaneous reciprocity restriction when p divides the even base?",
+  "source": "Results.md#joint-reciprocity-on-the-two-outside-bases",
+  "based_on": "f384c204c9e3273563a22096859dabee7dc415f9",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Let a^d+c^e=B^p be a primitive signed equality, p≥5 prime, p dividing B and p not dividing de."
+    },
+    {
+      "role": "extra",
+      "statement": "Suppose neither outside base is a rational pth power."
+    }
+  ],
+  "claim": "The equality supplies an everywhere-unramified degree-p extension of Q(ζ_p, a^(1/p), c^(1/p)) in which every prime over pacB splits.",
+  "connection": "The result uses both outside terms on the same equality and excludes data violating the required splitting or relation.",
+  "method": "Construct the nonabelian norm extension from the actual factors and compare the two outside contributions by reciprocity.",
+  "outcome": "proved",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "OutsideHeisenberg.md",
+      "scope": "The equality supplies an everywhere-unramified degree-p extension of Q(ζ_p, a^(1/p), c^(1/p)) in which every prime over pacB splits."
+    }
+  ],
+  "remaining": "The tests can pass for some outside bases at every prescribed middle base of the control family. They do not force an integral equality or an excluded divisor."
+}

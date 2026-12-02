@@ -1,0 +1,31 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "prime-factors-and-ideal-classes",
+  "question": "How many distinct primes must the right base have when the left exponents share an odd divisor?",
+  "source": "Results.md#prime-factors-and-ideal-classes",
+  "based_on": "f384c204c9e3273563a22096859dabee7dc415f9",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Let A,B>1 be coprime in A^r+B^s=C^u."
+    },
+    {
+      "role": "extra",
+      "statement": "Let D be an odd positive divisor of both left exponents."
+    }
+  ],
+  "claim": "The right base has at least as many distinct prime divisors as D has positive divisors. For D=h^k this is at least k+1, including when h divides C.",
+  "connection": "Together with the quadratic ideal and sign tests in the catalogue, the count excludes right supports too small for a forced common divisor.",
+  "method": "Factor the odd power sum into cyclotomic factors and separate primes by their orders, accounting for the prime in the exponent.",
+  "outcome": "proved",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "OddOrderDescent.md",
+      "scope": "The right base has at least as many distinct prime divisors as D has positive divisors. For D=h^k this is at least k+1, including when h divides C."
+    }
+  ],
+  "remaining": "After absorbing powers already in the bases the left exponents can still be coprime. In that case the prime count can be vacuous."
+}

@@ -1,0 +1,31 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "joint-sign-excludes-all-exponents",
+  "question": "Can the joint quadratic sign exclude a family even when both ideal-class tests pass separately?",
+  "source": "Results.md#prime-factors-and-ideal-classes",
+  "based_on": "f384c204c9e3273563a22096859dabee7dc415f9",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Consider primitive positive 3^r+30149^s=(3506c²)^u, r,s,u≥3."
+    },
+    {
+      "role": "extra",
+      "statement": "Take c≡2 modulo 3 and c≡±29 modulo 73."
+    }
+  ],
+  "claim": "There is no such primitive equality for any exponents. The family belongs to a construction permitting both separate ideal-class tests and the indicated finite congruences.",
+  "connection": "This excludes all exponent choices on the displayed family.",
+  "method": "Use the two norm equations together. Their shared sign imposes incompatible root choices at actual prime divisors of the bases.",
+  "outcome": "proved",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "JointOrientations.md#an-exclusion-for-every-exponent-while-both-ideal-tests-pass",
+      "scope": "There is no such primitive equality for any exponents. The family belongs to a construction permitting both separate ideal-class tests and the indicated finite congruences."
+    }
+  ],
+  "remaining": "The sign need not conflict on other bases. Excluding every choice of bases needs an independent implication."
+}

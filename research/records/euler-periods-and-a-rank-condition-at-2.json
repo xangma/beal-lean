@@ -1,0 +1,31 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "euler-periods-and-a-rank-condition-at-2",
+  "question": "What local splitting and period test follow at a divisor forced by a large even exponent?",
+  "source": "Results.md#euler-periods-and-a-rank-condition-at-2",
+  "based_on": "f384c204c9e3273563a22096859dabee7dc415f9",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Fix distinct d,e≥7 and an even base |B|=2^kL with odd square-free L in a primitive signed equality."
+    },
+    {
+      "role": "extra",
+      "statement": "Take p above the computable outside-pair cutoff."
+    }
+  ],
+  "claim": "At a place over some ℓ dividing L away from 2dep with p dividing ℓ^{f_ℓ}−1, the original twisted extension splits and a change of lattice ramifies. The Euler-period polynomial excludes specified ℓ in the split progression.",
+  "connection": "This goes beyond requiring a divisor in a residue class by testing its local extension against the designated period.",
+  "method": "Compare the two lattices at multiplicative reduction and evaluate the node-factor period polynomial in the residue field.",
+  "outcome": "proved",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "EulerPeriodTest.md",
+      "scope": "At a place over some ℓ dividing L away from 2dep with p dividing ℓ^{f_ℓ}−1, the original twisted extension splits and a change of lattice ramifies. The Euler-period polynomial excludes specified ℓ in the split progression."
+    }
+  ],
+  "remaining": "The equality can have other eligible divisors. The independently needed upper bound on marked rank remains open."
+}

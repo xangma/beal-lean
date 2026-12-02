@@ -1,0 +1,44 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "finiteness-when-one-lowered-form-has-bounded-trace-degree",
+  "question": "Can a minimal-level target have bounded trace degree as the even exponent grows?",
+  "source": "Results.md#finiteness-when-one-lowered-form-has-bounded-trace-degree",
+  "based_on": "f384c204c9e3273563a22096859dabee7dc415f9",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Let B^p be the even term with p≥5 prime."
+    },
+    {
+      "role": "extra",
+      "statement": "For the trace bound assume 3 divides B. For fixed-pair finiteness take distinct odd-term primes d,e≥7 and a fixed trace-degree bound D."
+    },
+    {
+      "role": "reported",
+      "statement": "For the fixed-pair conclusion, large p forces 3 to divide B.",
+      "source": "OutsidePowerPrimes.md#arbitrary-multiplicities-in-the-even-base"
+    }
+  ],
+  "claim": "Every matching minimal-level form has degree of a₃ at least log(p)/log(4+2√3). For the fixed outside pair only finitely many equalities admit even one such form of trace degree at most D.",
+  "connection": "A uniform bound for one matching trace per equality would yield fixed-pair finiteness across p.",
+  "method": "Compare the removed-prime trace at 3 to the weight-two bound and take the integer norm. Use eventual divisibility by 3 and fixed-signature finiteness.",
+  "outcome": "proved",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "ModularDegree.md#what-one-lowered-eigenform-detects",
+      "scope": "Every matching minimal-level form has degree of a₃ at least log(p)/log(4+2√3). For the fixed outside pair only finitely many equalities admit even one such form of trace degree at most D."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "ThreePowers.lean",
+      "scope": "The norm and conjugate estimates imply the trace-degree inequality.",
+      "declaration": "Beal.removed_three_trace_degree",
+      "command": "lake env lean ThreePowers.lean"
+    }
+  ],
+  "remaining": "The dimensions of the moving newspaces can grow. The equality has not supplied that upper bound."
+}

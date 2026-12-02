@@ -1,0 +1,31 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "indivisible-cubic-point-from-two-squarefree-bases",
+  "question": "Does the cubic point have to be primitive when two bases are squarefree?",
+  "source": "Results.md#cubic-descent",
+  "based_on": "f384c204c9e3273563a22096859dabee7dc415f9",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "In a primitive three-power equality write the product as n t³ with n cube-free."
+    },
+    {
+      "role": "extra",
+      "statement": "Two bases exceed one, are squarefree and have exponents prime to three."
+    }
+  ],
+  "claim": "The marked point on y²=x³+16n² is indivisible modulo torsion. At rank one there is at most one unordered triple of power values in this family for each n.",
+  "connection": "The rank-one branch imposes a uniqueness condition for each cube class.",
+  "method": "Compare divisibility of the marked point with its height and the primitive integral triple, then use the structure of the rank-one group.",
+  "outcome": "proved",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "PrimitiveCubicPoint.md",
+      "scope": "The marked point on y²=x³+16n² is indivisible modulo torsion. At rank one there is at most one unordered triple of power values in this family for each n."
+    }
+  ],
+  "remaining": "The cube class varies, and the restriction alone allows one triple in each such class."
+}

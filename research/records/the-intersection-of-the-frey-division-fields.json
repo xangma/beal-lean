@@ -1,0 +1,31 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "the-intersection-of-the-frey-division-fields",
+  "question": "Can intersections of the Frey division fields constrain distinct exponent labels?",
+  "source": "Results.md#the-intersection-of-the-frey-division-fields",
+  "based_on": "f384c204c9e3273563a22096859dabee7dc415f9",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Use the classical Frey curve of a primitive positive sum with 8 dividing XYH."
+    },
+    {
+      "role": "extra",
+      "statement": "For the explicit intersection with level four, take a least-height counterexample, its largest prime label p≥5 and the lcm m of the other labels coprime to p."
+    }
+  ],
+  "claim": "The fields at any finite set of distinct odd primes are jointly linearly disjoint. When m=4t, the intersection with the p-division field is quadratic exactly when an odd-labelled base is p times a square or pt times a square.",
+  "connection": "The calculation exhausts the proposed field-intersection compatibility test for the moving exponent labels.",
+  "method": "Compare quotients of the residual images and determine the quadratic classes in the fourth-division field from the bases.",
+  "outcome": "proved",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "FreyDivisionFields.md#the-intersection",
+      "scope": "The fields at any finite set of distinct odd primes are jointly linearly disjoint. When m=4t, the intersection with the p-division field is quadratic exactly when an odd-labelled base is p times a square or pt times a square."
+    }
+  ],
+  "remaining": "Both intersection degrees already occur for sums with two exact powers. The compatibility does not force a further base exclusion."
+}

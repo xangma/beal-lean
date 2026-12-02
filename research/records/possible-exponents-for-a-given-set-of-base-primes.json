@@ -1,0 +1,27 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "possible-exponents-for-a-given-set-of-base-primes",
+  "question": "For given right-base primes, how many exponents can survive the depth test?",
+  "source": "Results.md#possible-exponents-for-a-given-set-of-base-primes",
+  "based_on": "f384c204c9e3273563a22096859dabee7dc415f9",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Fix r,s≥3, put m=lcm(r,s) and take prime ℓ>m+1. Use coprime nonzero outside bases in a signed sum ±a^r±c^s=(2^kℓ)^p, k,p≥1."
+    }
+  ],
+  "claim": "The possible p lie in an effectively computable set of size O_{r,s}(log ℓ), uniform over k, the bases and all four signs. The source extends the count to larger supports.",
+  "connection": "This produces an explicit candidate count even with moving multiplicity at 2.",
+  "method": "Place the point on the Jacobian of the fixed signed curve and use its exact position in the local group filtration at ℓ together with its height.",
+  "outcome": "proved",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "ExponentDepths.md",
+      "scope": "The possible p lie in an effectively computable set of size O_{r,s}(log ℓ), uniform over k, the bases and all four signs. The source extends the count to larger supports."
+    }
+  ],
+  "remaining": "The candidate set depends on the support. Its size does not determine whether any surviving exponent gives a solution."
+}

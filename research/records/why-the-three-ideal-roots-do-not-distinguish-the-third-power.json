@@ -1,0 +1,31 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "why-the-three-ideal-roots-do-not-distinguish-the-third-power",
+  "question": "Do the three rational ideal roots give an independent obstruction in the marked class group?",
+  "source": "Results.md#why-the-three-ideal-roots-do-not-distinguish-the-third-power",
+  "based_on": "f384c204c9e3273563a22096859dabee7dc415f9",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Use a primitive positive sum with XYH=n t³, n cube-free."
+    },
+    {
+      "role": "extra",
+      "statement": "Assume 48 divides XYH and that the Frey curve has full mod-3 image."
+    }
+  ],
+  "claim": "The rational ideal roots from exact powers are principal, and the three marked ideals from the signed differences yield the same class under the existing relations.",
+  "connection": "This explains why inserting the three rational roots into this class-group calculation fails to distinguish a third perfect power.",
+  "method": "Track the marked class under tripling and identify the extended ideals in the cubic and quadratic fields.",
+  "outcome": "proved",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "PrimitiveCubicPoint.md#tripling-and-the-ordinary-class-group",
+      "scope": "The rational ideal roots from exact powers are principal, and the three marked ideals from the signed differences yield the same class under the existing relations."
+    }
+  ],
+  "remaining": "The known two-power controls can retain the same character. Another global class tied to the third power would be needed."
+}

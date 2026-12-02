@@ -1,0 +1,31 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "what-rational-halving-forces-at-least-height",
+  "question": "What does a rational half of the marked point force in a least-height counterexample?",
+  "source": "Results.md#what-rational-halving-forces-at-least-height",
+  "based_on": "f384c204c9e3273563a22096859dabee7dc415f9",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Take a primitive positive equality with independently reduced labels and its marked cubic point."
+    },
+    {
+      "role": "extra",
+      "statement": "For the exclusions by descent take a least-height counterexample and assume its even term is a cube, a fourth power or a power of two."
+    }
+  ],
+  "claim": "A rational half forces 480 to divide the product of the terms at any height. In the stated least-height cases it is impossible.",
+  "connection": "This both imposes a global divisibility and removes a branch for those even terms.",
+  "method": "Invert Cohn doubling, recover the two odd powers in a smaller primitive sum and analyze the even coordinate and its local factors.",
+  "outcome": "proved",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "PrimitiveCubicPoint.md#rational-halving-at-least-height",
+      "scope": "A rational half forces 480 to divide the product of the terms at any height. In the stated least-height cases it is impossible."
+    }
+  ],
+  "remaining": "For a general even B^p the smaller sum can lose the power on its even coordinate."
+}

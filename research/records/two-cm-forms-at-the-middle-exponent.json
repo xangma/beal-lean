@@ -1,0 +1,31 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "two-cm-forms-at-the-middle-exponent",
+  "question": "Can local inertia at the middle exponent distinguish the two boundary CM forms?",
+  "source": "Results.md#two-cm-forms-at-the-middle-exponent",
+  "based_on": "f384c204c9e3273563a22096859dabee7dc415f9",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Take a primitive signed sum with primes q>r>2 on the outside terms and odd prime p in the middle."
+    },
+    {
+      "role": "extra",
+      "statement": "Assume p divides the middle base and p^h≡−1 modulo qr for some h≥1."
+    }
+  ],
+  "claim": "At each coefficient prime over p, the residual plus representation differs from both boundary CM representations.",
+  "connection": "This excludes both trivial-solution matches even with arbitrary multiplicity of p in the middle base.",
+  "method": "Compare the toric inertia characters near the cusp with the inertial characters of the two CM forms.",
+  "outcome": "proved",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "HilbertSources.md#the-two-cm-boundary-forms-at-the-middle-exponent",
+      "scope": "At each coefficient prime over p, the residual plus representation differs from both boundary CM representations."
+    }
+  ],
+  "remaining": "Other middle primes, other forms and bases prime to p remain possible."
+}

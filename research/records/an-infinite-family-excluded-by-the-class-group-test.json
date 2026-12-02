@@ -1,0 +1,31 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "an-infinite-family-excluded-by-the-class-group-test",
+  "question": "Can class-group localization eliminate primitive solutions for infinitely many whole middle bases?",
+  "source": "Results.md#an-infinite-family-excluded-by-the-class-group-test",
+  "based_on": "f384c204c9e3273563a22096859dabee7dc415f9",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Fix distinct odd primes d,e≥7 and take the explicitly constructed even B in the proof."
+    },
+    {
+      "role": "extra",
+      "statement": "The positive-summand result requires gcd(p,de)=1. For signed summands take a prime p above the effective fixed-pair cutoff."
+    }
+  ],
+  "claim": "For infinitely many such B there are no positive primitive solutions to a^d+c^e=B^p at any positive p prime to de. The same bases exclude signed primitive solutions for sufficiently large prime p.",
+  "connection": "This rules out all outside bases for these middle bases even when the earlier local comparisons pass.",
+  "method": "Construct a base and a companion base with matching local norm-cover data, then show the required equivariant quotient disappears on localization.",
+  "outcome": "proved",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "MiddleBaseLocalization.md",
+      "scope": "For infinitely many such B there are no positive primitive solutions to a^d+c^e=B^p at any positive p prime to de. The same bases exclude signed primitive solutions for sufficiently large prime p."
+    }
+  ],
+  "remaining": "A general even base, including one divisible by all three exponents, need not lie in the constructed family."
+}

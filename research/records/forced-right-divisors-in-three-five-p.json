@@ -1,0 +1,42 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "forced-right-divisors-in-three-five-p",
+  "question": "Which divisors are forced on C throughout the varying-prime divisibility branch?",
+  "source": "Results.md#varying-the-right-exponent",
+  "based_on": "f384c204c9e3273563a22096859dabee7dc415f9",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Take positive coprime A³+B⁵=C^p with prime p≥13."
+    },
+    {
+      "role": "extra",
+      "statement": "Assume 3 divides BC and 5 divides AC."
+    },
+    {
+      "role": "reported",
+      "statement": "The parity argument identifies the even right base in this branch.",
+      "source": "UniformParity.md"
+    }
+  ],
+  "claim": "The product 65708269123530 divides C and A modulo 220 lies in {1,89,131,219}. A divisor ℓ≥2p−1 of C is prime and is ±1 modulo p.",
+  "connection": "The same divisors must occur at any height and for every prime p in this fixed outside family.",
+  "method": "Combine parity, joint order tests and the toric splitting calculation for a common parameter. The unramified alternative supplies the further prime.",
+  "outcome": "proved",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "EvenRightBase.md",
+      "scope": "The product 65708269123530 divides C and A modulo 220 lies in {1,89,131,219}. A divisor ℓ≥2p−1 of C is prime and is ±1 modulo p."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "EvenRightBase.md#the-unramified-alternative",
+      "scope": "This gives the prime divisor at least 2p−1."
+    }
+  ],
+  "remaining": "These divisibilities alone allow infinitely many bases C."
+}

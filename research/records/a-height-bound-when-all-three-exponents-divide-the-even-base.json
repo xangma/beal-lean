@@ -1,0 +1,31 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "a-height-bound-when-all-three-exponents-divide-the-even-base",
+  "question": "Can the even exponent be bounded when all three exponents divide the even base?",
+  "source": "Results.md#a-height-bound-when-all-three-exponents-divide-the-even-base",
+  "based_on": "f384c204c9e3273563a22096859dabee7dc415f9",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Fix distinct primes d,e≥7, |B|=2^kL^m with L odd square-free and gcd(m,2de)=1, in a primitive signed equality."
+    },
+    {
+      "role": "extra",
+      "statement": "Require 2^k≥L^m for the upper bound."
+    }
+  ],
+  "claim": "The prime p has a computable bound depending only on d,e in this range, including dep dividing B. More generally the proved height inequality bounds p when the contributing part of the base has a fixed positive logarithmic share.",
+  "connection": "This handles arbitrary numbers of odd base divisors in the dyadically dominant branch.",
+  "method": "Use the same global isogeny to compare the finite toric contributions to Faltings height and the archimedean contribution from cancellation.",
+  "outcome": "proved",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "ToricIsogenyHeight.md",
+      "scope": "The prime p has a computable bound depending only on d,e in this range, including dep dividing B. More generally the proved height inequality bounds p when the contributing part of the base has a fixed positive logarithmic share."
+    }
+  ],
+  "remaining": "The complementary primes can carry nearly all the height. An effective bound for p with arbitrary odd part is still missing."
+}

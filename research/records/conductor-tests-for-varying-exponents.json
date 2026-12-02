@@ -1,0 +1,31 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "conductor-tests-for-varying-exponents",
+  "question": "Can rational two-dimensional comparisons account for the plus representation at varying outside exponents?",
+  "source": "Results.md#conductor-tests-for-varying-exponents",
+  "based_on": "f384c204c9e3273563a22096859dabee7dc415f9",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Consider a primitive signed a^d+b^p+c^e=0 with distinct primes e,d,p>3."
+    },
+    {
+      "role": "extra",
+      "statement": "Require e≡1 modulo 4, d≡−1 modulo 4e, p≡1 modulo ed, e not dividing ab and d not dividing bc."
+    }
+  ],
+  "claim": "The residual plus representation is absolutely irreducible at each coefficient prime and its projective action does not descend from a rational two-dimensional representation.",
+  "connection": "This excludes all rationally descended comparisons on an unbounded family with varying exponents.",
+  "method": "Calculate tame conductor and inertia at the outside primes and compare Galois-conjugate characters in the real coefficient field.",
+  "outcome": "proved",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "FreyConductorCoverage.md#a-global-exclusion-of-forms-coming-from-the-rationals",
+      "scope": "The residual plus representation is absolutely irreducible at each coefficient prime and its projective action does not descend from a rational two-dimensional representation."
+    }
+  ],
+  "remaining": "Genuinely Hilbert-modular comparisons remain. The local conductor tests do not enforce the hypotheses on a general triple."
+}

@@ -1,0 +1,36 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "finiteness-when-the-frey-variety-has-an-elliptic-quotient",
+  "question": "How often can the full plus factor admit an elliptic quotient?",
+  "source": "Results.md#finiteness-when-the-frey-variety-has-an-elliptic-quotient",
+  "based_on": "f384c204c9e3273563a22096859dabee7dc415f9",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Fix distinct odd-term primes d,e≥7 and let the even power B^p have odd prime exponent and B>1."
+    },
+    {
+      "role": "extra",
+      "statement": "Require the specialized full plus factor to have a geometric elliptic quotient."
+    },
+    {
+      "role": "reported",
+      "statement": "At large p and fixed outside pair the reducible orientation and divisibility conclusions apply.",
+      "source": "OutsidePowerPrimes.md#arbitrary-multiplicities-in-the-even-base"
+    }
+  ],
+  "claim": "Only finitely many primitive equalities with those outside primes can have the quotient as p varies.",
+  "connection": "This eliminates the whole elliptic-quotient branch for every sufficiently large p with that fixed pair.",
+  "method": "Transfer the subgroup supplied by the equality through the indicated isogeny, then use the elliptic torsion bound and fixed-signature finiteness.",
+  "outcome": "proved",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "ToricIsogenyHeight.md#torsion-on-elliptic-quotients",
+      "scope": "Only finitely many primitive equalities with those outside primes can have the quotient as p varies."
+    }
+  ],
+  "remaining": "The outside-pair threshold includes an ineffective step. The existence of such a quotient for a general fibre remains open."
+}

@@ -1,0 +1,31 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "three-five-eleven-divisibility-branch",
+  "question": "Does the divisibility branch at exponent 11 contain any primitive solution?",
+  "source": "Results.md#exponent-11",
+  "based_on": "f384c204c9e3273563a22096859dabee7dc415f9",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Take positive coprime A,B,C satisfying A³+B⁵=C^11."
+    },
+    {
+      "role": "extra",
+      "statement": "Require 3 dividing BC and 5 dividing AC."
+    }
+  ],
+  "claim": "There are no solutions in this branch.",
+  "connection": "This excludes an entire specified branch at all heights for exponent 11.",
+  "method": "Pass from the forced stable line to a genus-two curve, then use 2-descent and Chabauty over the real quadratic field Q(√5).",
+  "outcome": "proved",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "CuspExclusion.md",
+      "scope": "There are no solutions in this branch."
+    }
+  ],
+  "remaining": "The argument addresses these divisibilities and this fixed signature."
+}

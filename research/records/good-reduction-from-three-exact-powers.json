@@ -1,0 +1,31 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "good-reduction-from-three-exact-powers",
+  "question": "Can three exact powers supply a varying abelian variety with bad reduction restricted to the signature?",
+  "source": "Results.md#good-reduction-from-three-exact-powers",
+  "based_on": "f384c204c9e3273563a22096859dabee7dc415f9",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Take any primitive positive A^r+B^s=C^u with independently reduced exponents and parameter t=A^r/C^u."
+    },
+    {
+      "role": "extra",
+      "statement": "For variation require maximum exponent at least seven. The effective finite search additionally requires geometric CM."
+    }
+  ],
+  "claim": "The four-point cyclic construction has good reduction away from primes dividing 2rsu. Its polarized moduli map varies in the stated range. Geometric CM then gives an effective finite search for each fixed signature.",
+  "connection": "This construction removes the prime divisors of all three bases from the bad-reduction input at once.",
+  "method": "Choose weights matching the three contact orders, include the scalar twist and study Hodge signatures and polarized moduli heights.",
+  "outcome": "proved",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "CyclicCoverReduction.md",
+      "scope": "The four-point cyclic construction has good reduction away from primes dividing 2rsu. Its polarized moduli map varies in the stated range. Geometric CM then gives an effective finite search for each fixed signature."
+    }
+  ],
+  "remaining": "Complex conjugation obstructs the two tested effective height theorems on non-CM fibres of these factors. The CM property and a uniform exponent cutoff remain open."
+}

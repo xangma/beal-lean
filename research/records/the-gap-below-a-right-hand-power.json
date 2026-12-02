@@ -1,0 +1,27 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "the-gap-below-a-right-hand-power",
+  "question": "How large is the gap below a power of h^r+1?",
+  "source": "Results.md#the-gap-below-a-right-hand-power",
+  "based_on": "f384c204c9e3273563a22096859dabee7dc415f9",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Take h≥2, reduced r, C=h^r+1, u≥3 and an integer A≥1 with A^r<C^u=H."
+    }
+  ],
+  "claim": "The gap H−A^r exceeds 10^−15 H^(1/12). For prime r≥11 it exceeds √H for every u≥3.",
+  "connection": "For the stated family this excludes any small complementary perfect power independently of its exponent.",
+  "method": "Use explicit binomial approximation and separation estimates, separating divisibility cases in u. The proof also treats controlled offsets from h^r.",
+  "outcome": "proved",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "BinomialPowerGap.md",
+      "scope": "The gap H−A^r exceeds 10^−15 H^(1/12). For prime r≥11 it exceeds √H for every u≥3."
+    }
+  ],
+  "remaining": "Arbitrary C and comparable summands fall outside this gap argument."
+}

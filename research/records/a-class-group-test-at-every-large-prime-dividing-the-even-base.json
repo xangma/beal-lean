@@ -1,0 +1,31 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "a-class-group-test-at-every-large-prime-dividing-the-even-base",
+  "question": "Does the actual Jacobian point force class-group quotients at each large middle divisor?",
+  "source": "Results.md#a-class-group-test-at-every-large-prime-dividing-the-even-base",
+  "based_on": "f384c204c9e3273563a22096859dabee7dc415f9",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Take distinct primes d,e≥7, n=de, |B|=2^kL^j with L odd square-free and gcd(j,2de)=1 in a primitive signed equality."
+    },
+    {
+      "role": "extra",
+      "statement": "Take p and a divisor q of B above the effective outside-pair cutoffs."
+    }
+  ],
+  "claim": "For every depth 1≤h≤⌊(p v_q(B)−1)/n⌋ the localized class group in the specified torsion field surjects equivariantly onto the full A[q^h]. The divisibility of the marked rational point is uniformly bounded for this pair.",
+  "connection": "Insufficient class-group quotients at even one eligible depth exclude all corresponding primitive equalities.",
+  "method": "Add the common denominator depths in the rational point’s height, bound its global division, then apply Kummer theory with the prescribed split primes.",
+  "outcome": "proved",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "CofactorReciprocity.md#the-whole-class-group-quotient-at-every-large-base-prime",
+      "scope": "For every depth 1≤h≤⌊(p v_q(B)−1)/n⌋ the localized class group in the specified torsion field surjects equivariantly onto the full A[q^h]. The divisibility of the marked rational point is uniformly bounded for this pair."
+    }
+  ],
+  "remaining": "At some bases the depth range is empty. A general upper bound on the relevant quotients is still needed."
+}
