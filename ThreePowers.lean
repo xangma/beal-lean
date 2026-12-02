@@ -5003,4 +5003,32 @@ theorem primitive_count_exponent_cutoff {z H E k p : ℕ}
 #print axioms primitive_count_coordinate_injective
 #print axioms primitive_count_exponent_cutoff
 
+/-- Two exceptional points on a scaling orbit cannot pay the ramification
+cost of a nonconstant map.  Here c is 1 - 1/v. -/
+theorem amplification_scaling_orbit {d c j : ℚ} (hj : 0 < j) (hc : c < 1)
+    (hd : 2 ≤ d * c) (hrh : c * (d * j - 2) ≤ 2 * j - 2) : False := by
+  nlinarith [mul_nonneg (sub_nonneg.mpr hd) hj.le]
+
+/-- Allowing d exceptional points instead forces the binary map to be linear
+when the ramification cost per degree exceeds two. -/
+theorem amplification_binary_degree {d c j : ℚ} (hj : 1 ≤ j) (hd : 2 < d * c)
+    (hrh : c * (d * j - d) ≤ 2 * j - 2) : j = 1 := by
+  by_contra hne
+  have hpos : 0 < j - 1 := sub_pos.mpr (lt_of_le_of_ne hj (Ne.symm hne))
+  nlinarith [mul_pos (sub_pos.mpr hd) hpos]
+
+/-- On the cyclic curve for a tied input exponent, the weight of a
+substitution is strictly less than two as soon as d exceeds six. -/
+theorem amplification_tied_weight {d c h : ℚ} (hd : 6 < d) (hc : 2 / 3 ≤ c)
+    (hrh : h * (d * c - 2) ≤ d - 2) : h < 2 := by
+  by_contra! hh
+  have hdc : (2 / 3 : ℚ) * d ≤ d * c := by
+    nlinarith [mul_nonneg (show 0 ≤ d by linarith) (sub_nonneg.mpr hc)]
+  have hpos : 0 ≤ d * c - 2 := by linarith
+  nlinarith [mul_nonneg (sub_nonneg.mpr hh) hpos]
+
+#print axioms amplification_scaling_orbit
+#print axioms amplification_binary_degree
+#print axioms amplification_tied_weight
+
 end Beal

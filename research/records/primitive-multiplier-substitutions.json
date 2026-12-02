@@ -1,0 +1,71 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "primitive-multiplier-substitutions",
+  "question": "Can a polynomial identity on the surface of the input root give a second primitive multiplier pair?",
+  "source": "PrimitivePowerAmplification.md#polynomial-substitutions-using-the-third-root",
+  "based_on": "69864f67702f3b92eab152e8ac190959a30039a6",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Over the algebraic closure of Q take nonzero X,Y, reduced labels r,s,u not all equal, d=lcm(r,s), F(M,N)=XM^d+YN^d and A the affine coordinate ring of Z^u=F(M,N). Take an integer v≥3 with (d,v) different from (3,3)."
+    },
+    {
+      "role": "extra",
+      "statement": "The two nonzero multipliers P,Q are regular on this surface, have nonconstant ratio and no common curve of zeros, and F(P,Q) is a v-th power in its function field. These are properties of the proposed operation. The integer seed only supplies one point with coprime positive multipliers."
+    },
+    {
+      "role": "setting",
+      "statement": "For the consequence at a seed take coprime positive X=A_0^r, Y=B_0^s, X+Y=C^u, and require positive integer multipliers m,n with gcd(Xm,Yn)=1. The unit cases and all-equal input labels are already excluded. If d=v=3, a positive output is excluded by Fermat's theorem for cubes."
+    }
+  ],
+  "claim": "P,Q are ordinary linear forms in M,N. Their ratio is alpha*(M/N) with alpha^d=1 or beta*(N/M) with beta^d=(Y/X)^2, and v divides u. At the seed their only positive admissible projective value normalizes to (1,1). Thus no operation in this class gives a second pair, across all reduced signatures.",
+  "connection": "This rules out a class of operations that would start an amplification of a hypothetical counterexample. The obstruction allows both multipliers to use the third root and allows an arbitrary output exponent. It excludes no primitive equality.",
+  "method": "Use Riemann–Hurwitz along the scaling orbits of the normal surface, which have at most two exceptional places. This makes both multipliers homogeneous. For gcd(d,u)=1 their weights eliminate Z. For u dividing d use the cyclic projective curve and its root orders to force weight one. The binary map permutes the roots of F, and the positive reciprocal puts a prime of Y into m.",
+  "outcome": "proved",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "PrimitivePowerAmplification.md#polynomial-substitutions-using-the-third-root",
+      "scope": "The geometric classification holds for arbitrary nonzero coefficients under the stated labels and regularity assumptions. The positive conclusion uses a primitive Beal seed and the two exceptional cases explained in the hypotheses."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "ThreePowers.lean",
+      "declaration": "Beal.amplification_scaling_orbit",
+      "command": "lake env lean ThreePowers.lean",
+      "scope": "The two-exception ramification inequality is impossible for positive degree and d(1-1/v)≥2."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "ThreePowers.lean",
+      "declaration": "Beal.amplification_tied_weight",
+      "command": "lake env lean ThreePowers.lean",
+      "scope": "The tied-curve inequality forces weight less than two for d>6 and v≥3."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "ThreePowers.lean",
+      "declaration": "Beal.amplification_binary_degree",
+      "command": "lake env lean ThreePowers.lean",
+      "scope": "When d(1-1/v)>2, the d-exception ramification inequality forces degree one."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://stacks.math.columbia.edu/tag/0C1B",
+      "scope": "The Riemann–Hurwitz formula in characteristic zero gives the exact total ramification for each of the three maps in the argument."
+    }
+  ],
+  "remaining": "A power occurring only at a special integer point, a formula with a common curve of zeros, a formula with a pole, or an operation on a further cover need not satisfy the hypotheses. There is no general lower bound exceeding the original seed.",
+  "related": [
+    {
+      "relation": "extends",
+      "id": "primitive-counterexample-amplification"
+    }
+  ]
+}

@@ -3,7 +3,7 @@
   "schema_version": 2,
   "id": "primitive-counterexample-amplification",
   "question": "Would one primitive counterexample force polynomially many others?",
-  "source": "README.md#current-direction",
+  "source": "PrimitivePowerAmplification.md",
   "based_on": "db3d625f346e1f43ec2d9d416ac8fbc40407a51e",
   "hypotheses": [
     {
@@ -18,9 +18,15 @@
   ],
   "claim": "From every such starting equality one can deduce constants c,delta>0 and arbitrarily large T with N(T)≥c T^delta. The constants may depend on that equality.",
   "connection": "Taking epsilon smaller than delta contradicts the counting theorem. Proving this implication for an arbitrary starting equality would therefore prove the full Beal conjecture.",
-  "method": "Test Xm^d+Yn^d with d=lcm(r,s), m,n positive and gcd(Xm,Yn)=1. The two summands keep exponents r,s. The starting equality supplies the value C^u at (1,1). For arbitrarily large L, at least c' L^eta distinct pairs up to L yielding an exact third power of exponent greater than two would suffice. Their heights are at most H L^d and at most two pairs give the same unordered term triple. Identify the arithmetic consequence of the initial third power that forces additional pairs. Test whether a step also holds for inputs with only two powers.",
-  "outcome": "open",
+  "method": "For d=lcm(r,s), study the actual root at (1,1,C) on Z^u=XM^d+YN^d. A prime of X identifies the first term, so distinct admissible multiplier pairs give distinct term triples of height at most H L^d. Test whether polynomial multipliers on the surface with no common divisor can propagate the power identity, allowing the output exponent to change. Compare exact local roots near the seed with the one-parameter finiteness result.",
+  "outcome": "inconclusive",
   "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "PrimitivePowerAmplification.md",
+      "scope": "The target lower bound would contradict the count even if its positive exponent depended on the seed. The classified polynomial identities give only the original positive primitive pair. The seed also gives whole arithmetic progressions with prescribed local roots but only finitely many global powers on the tested line."
+    },
     {
       "kind": "written_proof",
       "covers": "support",
@@ -40,7 +46,7 @@
       "scope": "For each fixed hyperbolic target signature there are finitely many primitive triples. Any proposed lower bound in this family must account for the varying output exponent. The all-cube target is excluded by Fermat's theorem for cubes."
     }
   ],
-  "remaining": "Only the pair (1,1) is supplied. There is no lower bound for additional pairs giving exact powers. A failure of this construction would leave the general implication open.",
+  "remaining": "No second primitive global power follows from the tested identities. The lower bound for unrestricted integer pairs, other arithmetic operations on a seed, and Beal itself remain open. The conditional amplification claim is not refuted.",
   "related": [
     {
       "relation": "depends_on",
