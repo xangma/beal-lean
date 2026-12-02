@@ -4798,4 +4798,39 @@ theorem frey_removed_prime_span {F V : Type*} [Field F] [AddCommGroup V] [Module
 #print axioms frey_removed_prime_unit
 #print axioms frey_removed_prime_span
 
+/-- The two binomials have a unique common root in the unit group of
+any coefficient ring satisfying the primitive power relation. -/
+theorem companion_common_root_iff {G : Type*} [CommGroup G] {r s : ℕ}
+    (hrs : r.Coprime s) (x y : G) :
+    (∃! z : G, z ^ s = x ∧ z ^ r = y) ↔ x ^ r = y ^ s := by
+  constructor
+  · rintro ⟨z, ⟨hx, hy⟩, _⟩
+    rw [← hx, ← hy, ← pow_mul, ← pow_mul, Nat.mul_comm]
+  · intro h
+    obtain ⟨z, hx, hy⟩ := common_unit_parameter hrs h
+    refine ⟨z, ⟨hx, hy⟩, ?_⟩
+    rintro t ⟨hts, htr⟩
+    have hr : (t / z) ^ r = 1 := by simp [div_pow, htr, hy]
+    have hs : (t / z) ^ s = 1 := by simp [div_pow, hts, hx]
+    have hd := Nat.dvd_gcd (orderOf_dvd_of_pow_eq_one hr) (orderOf_dvd_of_pow_eq_one hs)
+    rw [hrs.gcd_eq_one] at hd
+    exact div_eq_one.mp (orderOf_eq_one_iff.mp (Nat.dvd_one.mp hd))
+
+/-- Additive exponents of Hilbert symbols on a full orbit sum to zero
+if some permutation acts on their values by a nonidentity scalar. -/
+theorem companion_symbol_orbit {F I : Type*} [Field F] [Fintype I]
+    (a : I → F) (σ : Equiv.Perm I) {c : F} (hc : c ≠ 1)
+    (h : ∀ i, a (σ i) = c * a i) : ∑ i, a i = 0 := by
+  have he : (∑ i, a i) = c * ∑ i, a i := by
+    calc
+      _ = ∑ i, a (σ i) := (Equiv.sum_comp σ a).symm
+      _ = _ := by
+        rw [Finset.mul_sum]
+        exact Finset.sum_congr rfl (fun i _ => h i)
+  have hz : (1 - c) * (∑ i, a i) = 0 := by linear_combination he
+  exact (mul_eq_zero.mp hz).resolve_left (sub_ne_zero.mpr hc.symm)
+
+#print axioms companion_common_root_iff
+#print axioms companion_symbol_orbit
+
 end Beal
