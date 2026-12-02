@@ -1,0 +1,59 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "power-s-unit-place-and-regulator-bounds",
+  "question": "How many places and how large a regulator does each signed power S-unit normalization force?",
+  "source": "PowerSUnitHeight.md",
+  "based_on": "c8a61bf14872b5731c336d85b6cb9a7974968da1",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Let A^r+B^s=C^u=H be primitive and positive, with exponents independently 4 or odd primes. Put R=rad(ABC) and let Q be its second-largest rational prime. Primitivity and the consecutive-power theorem give three disjoint nonempty supports."
+    },
+    {
+      "role": "setting",
+      "statement": "Permute the terms of A^r+B^s-C^u=0, keeping their signs. Divide by the negative of any term to obtain U+y=1 and take any root x of x^n=U for the numerator's original exponent n. In K=Q(x), take the minimal S containing all infinite places for which x,y are both S-units."
+    }
+  ],
+  "claim": "For every such choice, |S| is at least the number of K-orbits on {0,infinity} union the n-th roots of unity. The S-regulator is at least ((log 2)^4/20)(log Q)log R. The normalized height is exactly (log H)/n. If the numerator is at least H/3 in absolute value and its base is squarefree, it is at most log R+(log 3)/n.",
+  "connection": "All signed orderings miss the strict small-support criterion. On balanced squarefree candidates the full regulator cost exceeds the normalized height once Q is sufficiently large, before the ordered-prime and field factors are used. This tests an input to the proposed height comparison without assuming an unbounded sequence of solutions exists.",
+  "method": "Determine the root fields of the signed binomials and their archimedean places. When extra roots of unity are present, factor the original companion to force split primes. Count norm-two primes via local degree and separable reduction. Apply Győry (5.11) to the minimal support and compare the product of prime logarithms with its second-largest factor and log R.",
+  "outcome": "proved",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "PowerSUnitHeight.md",
+      "scope": "All signed permutations, every actual root field, all reduced signatures and all multiplicities. Only the final same-height comparison uses squarefreeness of the numerator and its H/3 size."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "ThreePowers.lean",
+      "declaration": "Beal.power_sunit_product_card",
+      "command": "lake env lean ThreePowers.lean",
+      "scope": "The product of m real numbers at least 5/4 is at least 1+m/4. This is the support-cardinality estimate in the regulator proof."
+    },
+    {
+      "kind": "computation",
+      "covers": "support",
+      "source": "verify_power_s_unit.gp",
+      "command": "gp -q -f verify_power_s_unit.gp",
+      "domain": "The twelve explicit (n,a,D,sign) controls in check_all, over all eighteen irreducible factors of their signed root polynomials, including the dyadic split at 81/49 and the Gaussian factorization at -81/64.",
+      "scope": "PARI/GP 2.15.4 verifies all place, orbit and norm-two inequalities on the fixtures and three exact splitting counts. These primitive additive controls test only the number-field computations."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://doi.org/10.5486/PMD.2019.8557",
+      "scope": "Győry, Lemma 1 and (5.11), bound the product of finite prime logarithms by five times the S-regulator in the normalization used."
+    }
+  ],
+  "remaining": "The independent uniform upper bound for H and the resulting finite checks remain open. The argument about the full regulator does not bound all possible smaller multiplicative subgroups.",
+  "related": [
+    {
+      "relation": "extends",
+      "id": "height-from-a-power-s-unit-equation"
+    }
+  ]
+}

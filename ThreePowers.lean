@@ -4947,4 +4947,22 @@ theorem even_base_binomial_valuation {q d p : ℕ} [Fact q.Prime] {a B α : ℚ}
 #print axioms even_base_binomial_rescale
 #print axioms even_base_binomial_valuation
 
+/-- The remaining prime logarithms in the power S-unit regulator absorb
+the growing support count once each is at least 5/4. -/
+theorem power_sunit_product_card {ι : Type*} (S : Finset ι) (f : ι → ℝ)
+    (h : ∀ i ∈ S, 5/4 ≤ f i) :
+    1 + (S.card : ℝ)/4 ≤ ∏ i ∈ S, f i := by
+  classical
+  induction S using Finset.induction_on with
+  | empty => simp
+  | @insert i T hi ih =>
+    have hfi := h i (Finset.mem_insert_self i T)
+    have ht := ih (fun j hj => h j (Finset.mem_insert_of_mem hj))
+    have hmul := mul_le_mul hfi ht (by positivity : 0 ≤ 1 + (T.card : ℝ)/4)
+      (by linarith : 0 ≤ f i)
+    rw [Finset.prod_insert hi, Finset.card_insert_of_notMem hi, Nat.cast_add, Nat.cast_one]
+    linarith [show 0 ≤ (T.card : ℝ) by positivity]
+
+#print axioms power_sunit_product_card
+
 end Beal

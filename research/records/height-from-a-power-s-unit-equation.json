@@ -3,7 +3,7 @@
   "schema_version": 2,
   "id": "height-from-a-power-s-unit-equation",
   "question": "Can a power S-unit equation bound the height as the base primes vary?",
-  "source": "README.md#current-direction",
+  "source": "PowerSUnitHeight.md#comparison-with-the-height-estimates",
   "based_on": "5b5c2b35b3207c4b317642137ec0e7194de59dcb",
   "hypotheses": [
     {
@@ -19,7 +19,7 @@
   "claim": "For each such equality outside the three exceptional sets in the reciprocal partition, some ordering and an original exponent n on the numerator give x^n+y=1 for which the published height estimate implies H≤K R^(3/2), with a single effective K independent of the equality. Here x is an n-th root of the chosen signed ratio and the other signed ratio is y.",
   "connection": "On the proved complement this would bound H by K^104. Any finite range beyond the published search and the three exceptional sets would still require separate treatment. An effective slope below 105/71 on all signatures would give a finite search on the full domain.",
   "method": "For the admissible signed normalizations determine the root field, its archimedean places, the prime ideals above the support of the ratios and the Galois orbits of the roots of unity. Check the small-support height bound and the dependence of the general estimate on the ordered prime norms and the S-regulator. Compare with the exact height of the same ratios and the known finite search for two specified prime supports.",
-  "outcome": "open",
+  "outcome": "inconclusive",
   "evidence": [
     {
       "kind": "reference",
@@ -32,9 +32,21 @@
       "covers": "support",
       "source": "ExponentGap.md#using-the-primes-of-the-other-summands",
       "scope": "A previously established superelliptic argument gives an effective search when the primes of two bases belong to specified finite sets."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "PowerSUnitHeight.md",
+      "scope": "Every minimal root field misses the strict place-count condition. On the same balanced squarefree equality the normalized logarithmic height is at most log R+(log 3)/n, while the regulator is at least a positive absolute constant times (log Q)log R for the second-largest rational support prime Q."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://ntrg.math.unideb.hu/SLF2022Talk.pdf#page=14",
+      "scope": "The coauthor states the normalized power height, ordered prime norm, regulator dependence and strict small-support alternative. The numerical constant in the final 2024 article was not independently verified."
     }
   ],
-  "remaining": "Does the equality supply a choice satisfying the quantitative hypotheses with a uniform height gain when the primes can move? The cost of adjoining a root and the size of the regulator may depend on the same height.",
+  "remaining": "The regulator-form estimate does not give a uniform slope. Bounded Q was already effectively covered by the two-support theorem. With unrestricted Q an independent upper bound on log H linear in log R with the required slope is missing. No new equality was excluded.",
   "related": [
     {
       "relation": "depends_on",
