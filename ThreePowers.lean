@@ -4729,4 +4729,38 @@ theorem frey_squareclass_carrier {p q k : ℕ} (hp : p.Prime)
 #print axioms frey_four_division_chord
 #print axioms frey_squareclass_carrier
 
+/-- Away from the two coefficient primes, the cyclotomic cofactor inherits
+the full product of the original exponents wherever the linear factor is a unit. -/
+theorem diagonal_prime_cofactor_multiplicity {l p d c z n a k : ℕ}
+    (hl : l.Prime) (hp : p.Prime) (hl₂ : l ≠ 2) (hlp : l ≠ p)
+    (hd : d ≠ 0) (hc : c ≠ 0) (hz : z ≠ 0) (hld : ¬ l ∣ d)
+    (he : d*c = 2^n*p^a*z^k) : c.factorization l = k*z.factorization l := by
+  have h₂ : ¬ l ∣ 2 := fun h => hl₂ ((Nat.prime_dvd_prime_iff_eq hl Nat.prime_two).mp h)
+  have hₚ : ¬ l ∣ p := fun h => hlp ((Nat.prime_dvd_prime_iff_eq hl hp).mp h)
+  have h₂n : 2^n ≠ 0 := pow_ne_zero _ (by decide : (2:ℕ) ≠ 0)
+  have hpa : p^a ≠ 0 := pow_ne_zero _ hp.ne_zero
+  have hv := congrArg (fun t : ℕ => t.factorization l) he
+  simpa [Nat.factorization_mul hd hc,
+    Nat.factorization_mul (mul_ne_zero h₂n hpa) (pow_ne_zero _ hz),
+    Nat.factorization_mul h₂n hpa, Nat.factorization_pow,
+    Nat.factorization_eq_zero_of_not_dvd hld, Nat.factorization_eq_zero_of_not_dvd h₂,
+    Nat.factorization_eq_zero_of_not_dvd hₚ] using hv
+
+/-- With only 2 besides p in the coefficient, its order f ≥ 3 gives
+the reciprocal-order inequality of Bennett–Győry–Mignotte–Pintér for p ≥ 7. -/
+theorem diagonal_prime_order_bound {p f : ℕ} (hp : 7 ≤ p) (hf : 3 ≤ f) :
+    2*(p-1) ≤ (p-3)*f := by
+  have h := Nat.mul_le_mul_left (p-3) hf
+  omega
+
+set_option maxRecDepth 4096 in
+/-- The base-two Fermat quotient throughout the published joint
+class-number and Bernoulli verification range. -/
+theorem diagonal_prime_nonwieferich_below_350 :
+    ∀ p : Fin 350, p.val.Prime → 5 ≤ p.val → 2^(p.val-1) % p.val^2 ≠ 1 := by decide +kernel
+
+#print axioms diagonal_prime_cofactor_multiplicity
+#print axioms diagonal_prime_order_bound
+#print axioms diagonal_prime_nonwieferich_below_350
+
 end Beal

@@ -2,6 +2,14 @@
 
 The proof notes below give the hypotheses, deductions and certificates for each route. The README records which question is being pursued. [Current direction](README.md#current-direction) · [Proof pathway](README.md#pathways-to-resolving-the-conjecture)
 
+## An odd prime away from the largest exponent
+
+Let $p\ge5$ be the largest reduced exponent in a primitive Beal equality $X+Y=H$, and write $n=v_2(XYH)$. For every prime $5\le p<350$, if $p\equiv3,5\pmod8$ or $p\mid n$, some odd prime $\ell\ne p$ occurs in $XYH$ with multiplicity indivisible by $p$. This gives ramification on the Frey curve’s $p$-torsion away from $p$. For example, the conclusion holds at $p=11$ for every height and every choice of the other reduced exponents. The result allows arbitrary odd prime divisors in the bases. Explicit class-number and Bernoulli conditions extend the two tests beyond this range. [Theorem and precise hypotheses](DiagonalFreyPrime.md) · [Bennett–Győry–Mignotte–Pintér, Theorem 4.2](https://personal.math.ubc.ca/~bennett/BGMP.pdf#page=13)
+
+At any prime $p\ge5$ with $2^{p-1}\not\equiv1\pmod{p^2}$, suppose $p$ itself is the only odd prime with multiplicity indivisible by $p$. Then $2$ and $p$ divide the same term. Its exponent is a smaller odd prime at least five, and every prime divisor $q$ of either other term satisfies $q^{p-1}\equiv1\pmod{p^2}$. The original perfect powers force an exact power in a cyclotomic cofactor, to which reciprocity applies. An equality with an additional odd witness can already meet the new requirement. [Normalization and reciprocity](DiagonalFreyPrime.md#signed-normalization-and-reciprocity) · [Surviving cases](DiagonalFreyPrime.md#the-unresolved-cases)
+
+Run `lake env lean ThreePowers.lean` for the supporting multiplicity, prime-square and order lemmas and the finite base-two calculation. The cyclotomic and modular deductions have written proofs. [Lean certificates](ThreePowers.lean) · [Proof and verification](DiagonalFreyPrime.md)
+
 ## Full Galois image for the classical Frey curve
 
 Let $X+Y=H$ be a positive primitive sum with $8\mid XYH$, and let $E:y^2=x(x-X)(x+Y)$. For **every** prime $p\ge5$, Galois acts on $E[p]$ through the full group $\mathrm{GL}_2(\mathbb F_p)$. Every hypothetical Beal equality satisfies the divisibility by 8, since its even term is a power of exponent at least three. The result applies at every height, including when $p$ divides a base. It rules out every classical newform with complex multiplication as a source for this residual representation, even after a scalar twist. [Proof and CM exclusion](FreyDivisionFields.md#the-equality-supplies-a-transvection)

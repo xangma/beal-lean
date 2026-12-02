@@ -6,11 +6,11 @@
 
 ## Current direction
 
-### Must an odd prime other than the largest exponent survive level lowering?
+### Can two primes rule out the same modular comparison?
 
-Let $X+Y=H$ be a hypothetical primitive Beal equality and $p\ge5$ its largest reduced exponent. At least one odd prime $\ell$ occurs in $XYH$ to a multiplicity indivisible by $p$. This makes the Galois image on the $p$-torsion of the classical Frey curve as large as possible, even if the only such prime is $p$ itself. Consequently no classical modular form with complex multiplication can supply that representation. [Full-image theorem and witness](Results.md#full-galois-image-for-the-classical-frey-curve)
+Let $X+Y=H$ be a hypothetical primitive Beal equality and $p\ge5$ its largest reduced exponent. If $p<350$ and either $p\equiv3,5\pmod8$ or $p\mid v_2(XYH)$, some odd prime $\ell\ne p$ occurs in $XYH$ with multiplicity indivisible by $p$. Such a prime survives level lowering. The Frey curve has full image at $p$, and comparison forms without complex multiplication can still occur at levels that vary with the bases. [Prime-factor theorem](DiagonalFreyPrime.md) · [Full-image theorem](Results.md#full-galois-image-for-the-classical-frey-curve)
 
-Must there be a witness $\ell\ne p$? If $p$ is the sole witness, removing $p$th powers from the three terms leaves coefficients supported only at 2 and $p$. They may divide the same term or different terms. The test asks whether the three original perfect-power conditions exclude this possibility with unrestricted odd parts in the bases. A witness away from $p$ would give ramification at an odd prime away from the residual characteristic for every remaining equality. The intersection of the division fields has already been determined from the bases. [The one-prime conductor calculation](SingleFreyPrime.md) · [Division-field intersection and its limit](Results.md#the-intersection-of-the-frey-division-fields)
+An isomorphism between the $p$-torsion of two elliptic curves scales their Weil pairings by one multiplier. Its square class must agree wherever it can be determined locally. Can the three perfect powers force incompatible classes at $\ell$ and a second prime for every comparison at the resulting level? This requires identifying a second prime and accounting for modular forms whose coefficients generate a larger number field. [Local pairing criteria](https://arxiv.org/abs/2509.19938) · [Existing comparisons of reduction signs](JointFreyComparisons.md#signs-and-traces-supplied-by-the-equality)
 
 ## Pathways to resolving the conjecture
 
@@ -27,7 +27,7 @@ config:
 ---
 flowchart TD
     accTitle: Which arguments reach a primitive Beal equality
-    accDescr: The classical Frey curve has full mod-p image for every prime at least five. Its division field intersections are determined by the base square classes. The active question is whether an odd prime different from the largest exponent must have multiplicity indivisible by that exponent.
+    accDescr: The three powers force an odd prime away from the largest exponent under explicit conditions. The active question asks whether pairing constraints at that prime and a second prime can exclude the remaining modular comparisons.
     B["A hypothetical primitive equality"]
     B -->|Squarefree parts of all three terms| SC["A smaller positive primitive sum exists<br/>in the same three square classes"]
     SC --> SM["Retired · Use a minimum-height conic point<br/>to descend with all three powers"]
@@ -85,7 +85,9 @@ flowchart TD
     M -->|Odd prime of multiplicity indivisible by p| FI5["Full mod-p image for every prime p ≥ 5<br/>excludes classical CM comparison forms"]
     FI5 -->|Compare the actual torsion fields| FO["Fields at distinct odd primes are independent<br/>and the possible quadratic overlap is explicit"]
     FO --> FT["Retired · Exclude additional bases from<br/>the division-field intersection"]
-    FI5 -.->|Test whether p can be the only witness| A["Active · Must an odd prime different<br/>from the exponent survive level lowering?"]
+    FI5 -->|Use the original powers when p is the sole witness| DA["An odd prime away from p is forced<br/>under explicit conditions on p and the even term"]
+    DA -.->|Use the pairing at two primes| A["Active · Can two primes rule out<br/>the same modular comparison?"]
+    DA -.-> DP["Parked · Exclude the remaining cases<br/>where p is the only odd witness"]
     classDef active fill:#d9f4e9,stroke:#24624c,color:#123c2f,stroke-width:3px
     class A active
     click B href "Beal.lean"
@@ -136,6 +138,8 @@ flowchart TD
     click F href "#height-and-radical"
     click CP href "#new-primes-in-cohns-doubling-factors"
     click FI5 href "#full-residual-image-at-every-prime-at-least-five"
+    click DA href "#an-odd-prime-away-from-the-largest-exponent"
+    click DP href "#the-exponent-as-sole-odd-witness"
     click FO href "#the-frey-division-field-intersection"
     click FT href "#a-base-exclusion-from-the-intersection"
     click CH href "#the-height-bound-on-nitajs-cubic"
@@ -152,6 +156,7 @@ Each route links to its hypotheses and evidence. The [full results catalogue](Re
 
 | Route | Result and evidence |
 | --- | --- |
+| <a name="an-odd-prime-away-from-the-largest-exponent"></a>An odd prime away from the largest exponent | Let $5\le p<350$ be the largest reduced exponent. If $p\equiv3,5\pmod8$ or $p\mid v_2(XYH)$, some odd prime $\ell\ne p$ has multiplicity indivisible by $p$ in $XYH$. This holds at every height with arbitrary odd prime divisors. Explicit class-number and Bernoulli conditions extend the tests to larger $p$. [Theorem and scope](Results.md#an-odd-prime-away-from-the-largest-exponent) · [Proof](DiagonalFreyPrime.md) |
 | <a name="full-residual-image-at-every-prime-at-least-five"></a>Full residual image at every prime at least five | For any primitive positive sum with $8\mid XYH$, the classical Frey curve has full $\mathrm{GL}_2(\mathbb F_p)$ image for every prime $p\ge5$. An odd prime in $XYH$ has multiplicity indivisible by $p$. It supplies a transvection even if it equals $p$. This excludes every classical CM comparison form. [Proof and scope](Results.md#full-galois-image-for-the-classical-frey-curve) |
 | <a name="the-frey-division-field-intersection"></a>The Frey division-field intersection | The division fields at distinct odd prime levels are jointly linearly disjoint. For a least counterexample with largest exponent $p$ and remaining coprime labels of lcm $4t$, the common field is quadratic exactly when a base carrying an odd exponent is $pz^2$ or $ptz^2$. Otherwise it is rational. [Criterion, including the case at 3](Results.md#the-intersection-of-the-frey-division-fields) |
 | <a name="new-primes-in-cohns-doubling-factors"></a>New primes in Cohn’s doubling factors | On Nitaj’s orbit the proposed height bound at step $n+1$ forces $H_n^{13}\le2^{192}Q_n^7$. Here $Q_n$ is the product of new odd primes appearing exactly once in the doubling factors. A fixed elliptic point has one of two specified reduction orders at each such prime. Distinct steps give disjoint sets of primes. [Theorem, orders and checks](Results.md#prime-divisors-required-by-the-wider-height-estimate) |
@@ -224,6 +229,7 @@ Each route links to its hypotheses and evidence. The [full results catalogue](Re
 
 | Route | Reopening condition and evidence |
 | --- | --- |
+| <a name="the-exponent-as-sole-odd-witness"></a>The exponent as sole odd witness | When $2$ and $p$ divide the same term, the remaining cases require a cyclotomic cofactor of the exact form $p Z^{rp}$ with $Z>1$. A second case at base-two Wieferich primes passes the local power tests at $2,p$ to every depth. Reopen with a global exclusion that handles a surviving case uniformly. [Cofactor, local construction and scope](DiagonalFreyPrime.md#the-unresolved-cases) |
 | <a name="the-height-bound-on-nitajs-cubic"></a>The height bound on Nitaj’s cubic | Two doublings pass. The unconditional lower bound for $\log R_n$ grows as $(\log\log H_n)^2$, while the proposed inequality needs a lower bound proportional to $\log H_n$. Reopen with an independent estimate on the new prime factors strong enough to bridge this gap, or an exact violation. The family has two perfect powers at every step. [Proof and remaining gap](CohnHeight.md#which-primes-occur-once) |
 | <a name="a-uniform-upper-bound-on-trace-degree"></a>A uniform upper bound on trace degree | For each fixed outside pair $d,e\ge7$, a bound in terms of $d,e$ on the degree of $a_3$ of at least one minimal-level target per equality would bound the even-term prime $p$. The dimension of the space of forms grows with the unrestricted level. Two-power controls already force large trace degrees. [Lower bound and missing upper bound](Results.md#finiteness-when-one-lowered-form-has-bounded-trace-degree) |
 | The common gap with distinct odd exponents | The two cyclotomic cofactors restrict the primes and multiplicities of the same even base. The sum-of-squares factorization used for fourth powers has no established counterpart for the two odd cofactors. Reopen if their simultaneous power values exclude the general case with a rational half. [Restrictions and remaining case](PrimitiveCubicPoint.md#the-shared-gap-for-an-even-power-of-prime-exponent) |
