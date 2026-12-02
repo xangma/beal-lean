@@ -2,6 +2,31 @@
 
 The proof notes below give the hypotheses, deductions and certificates for each route. The README records which question is being pursued. [Current direction](README.md#current-direction) · [Proof pathway](README.md#pathways-to-resolving-the-conjecture)
 
+## The four halves determine the Frey mod-3 image
+
+For every primitive positive equality $X+Y=H$, set $XYH=nt^3$ with $n$ cube-free. The Frey curve $F:y^2=x(x-X)(x+Y)$ has four cyclic subgroups of order three over the algebraic closure. On $E'_n:y^2=x^3+16n^2$ the equality supplies a marked point $P$ and four points $Q$ satisfying $2Q=P$. **The two sets of four are isomorphic as Galois sets over $\mathbb Q$.** Each subgroup has the same field of definition as its corresponding half. If $x$ is the abscissa of a generator of the subgroup and $m$ is the tangent slope at the half, the bijection is given by
+
+$$
+\frac{tm}{2}=-\frac{XY}{x}.
+$$
+
+The tangent line recovers both coordinates of $Q$. The inverse sends its slope back to $x$, which determines the subgroup. The reciprocal map identifies the two quartic equations point by point and respects changing the order of the terms. [Formulas, inverse and twists](ModularDegree.md#the-four-frey-lines-and-the-four-marked-halves)
+
+For an exact check with a summand of exponent one, take $3+125=128$. Here $n=6$, $t=20$ and the subgroup with abscissa $x=25/3$ corresponds to $Q=(12,-48)$. Doubling gives $2Q=(-15/4,-183/8)=P$. Both the subgroup and the half are rational, although a generator of the subgroup has ordinate $\pm400\sqrt{3}/9$. [Coordinate formulas](ModularDegree.md#the-four-frey-lines-and-the-four-marked-halves)
+
+For a Beal equality $n>2$. The three ways to partition the four halves into two pairs come from the nonzero points of $E'_n[2]$. Their splitting field is $\mathbb Q(\sqrt[3]{4n},\sqrt{-3})$, with Galois group $S_3$. This gives exactly two possibilities for the Frey action. A rational half gives a unique rational order-three subgroup and projective image $S_3$. Without a rational half, the projective image is $S_4$ and the linear image on $F[3]$ is the full group $\mathrm{GL}_2(\mathbb F_3)$. The bijection also holds for $1+1=2$, where the partition action is smaller. [Image calculation and exceptional input](ModularDegree.md#the-four-frey-lines-and-the-four-marked-halves) · [Fukuda–Yoshikawa, §4.1](https://arxiv.org/pdf/1503.06449#page=11)
+
+| Condition on a primitive Beal equality | Consequence for the Frey curve |
+| --- | --- |
+| At any height, two terms are powers of the same prime exponent $p\ge5$. | Full mod-3 image, with either placement of the even term and arbitrary base multiplicities. [Repeated-exponent proof](PrimitiveCubicPoint.md#the-shared-gap-for-an-even-power-of-prime-exponent) |
+| At any height, the even term is a $p$th power for prime $p\ge5$ and one odd term is a fourth power. | Full mod-3 image, with no restriction on the remaining odd term beyond the Beal hypotheses. [Shared-gap proof](PrimitiveCubicPoint.md#the-shared-gap-for-an-even-power-of-prime-exponent) |
+| At least height, any term is a fourth power, the even term is a cube, or the even term is a power of two. | Full mod-3 image. This removes the rational 3-isogeny previously left possible for some even fourth powers. [Least-height proof](Results.md#fourth-powers-and-repeated-exponents-rule-out-rational-halves) |
+| At any height, two terms have squarefree nonunit bases and exponents coprime to three. | Full mod-3 image by primitivity of the marked point in the free Mordell–Weil group. [Primitivity proof](PrimitiveCubicPoint.md#removing-balance) |
+
+A reducible least-height counterexample would require $480\mid XYH$. Its even term would be $B^p$ for prime $p\ge5$, with an odd prime dividing $B$. Neither odd term can have the same reduced exponent $p$, and the odd terms cannot share a prime exponent at least five. For fixed distinct odd-term primes $d,e\ge7$, only finitely many triples can have reducible image, before even requiring the even term to be a power. The full-image cases and the remaining reducible configurations still leave the original equalities open. [Remaining cases](ModularDegree.md#the-four-frey-lines-and-the-four-marked-halves) · [Finiteness for fixed outside exponents](PrimitiveCubicPoint.md#finitely-many-halves-and-splitting-at-prescribed-primes)
+
+Run `lake env lean ThreePowers.lean`. The complete file passed with five new algebraic declarations, including `Beal.freyLineHalfRootsEquiv`, the root-set equivalence over every field of characteristic zero. The elliptic group law, the Galois-image classification and the implications for exponent families have written proofs. [Lean certificates](ThreePowers.lean) · [Written proof](ModularDegree.md#the-four-frey-lines-and-the-four-marked-halves)
+
 ## Why the derivative product does not bound the height
 
 Let $X+Y=H$ be a primitive positive sum with all three terms greater than one. Integer arithmetic derivatives additive on this sum form a lattice $T$. Those with Wronskian $W=X\,dY-Y\,dX=0$ form a sublattice $K$ of rank one less. An upper bound on the size of a derivative with $W\ne0$ could constrain $H$ for a Beal equality. The product estimate for independent derivatives always accommodates the elementary lower bound on that size, even when the exact successive minima of $K$ are used. This applies to all reduced signatures and all base multiplicities. [Written proof](PowerWronskian.md#the-full-lattice-and-its-zero-wronskian-sublattice) · [Pastén, Theorem 2.6 and Lemma 3.5](https://arxiv.org/pdf/2106.16165#page=5)
@@ -29,7 +54,7 @@ For **every** positive primitive equality $X+Y=H$ of three powers with independe
 
 The degree-three quotient has height $H(gu/(u+2v))^2$, where $g=\gcd(u-v,3)$. It is strictly smaller for $g=1$ and strictly larger for $g=3$. The three order-two subgroups and the given order-three subgroup already account for all eight rational cyclic subgroups allowed by Kenku's bound, including their products and the trivial subgroup. This rules out further endpoints with three rational roots on that branch. [Quotient and dual](ModularDegree.md#the-degree-three-quotient-and-the-complete-rational-isogeny-test) · [Chiloyan–Lozano-Robledo, Theorem 4.3](https://arxiv.org/pdf/2001.05616#page=6)
 
-**Two restrictions at 3 follow.** At any height and for any signature, $3\nmid XYH$ rules out a rational 3-isogeny. In a smallest counterexample with an even fourth power and with both odd terms admitting exponents greater than two coprime to 3, a rational 3-isogeny forces $v_3(XYH)$ to be a **positive multiple of three**. Otherwise all three powers would survive on a smaller quotient, or the subgroup could not exist. More generally a smallest counterexample must fail its row of the descent test. Its existence in the surviving configurations remains open. [Valuation argument and surviving cases](ModularDegree.md#the-degree-three-quotient-and-the-complete-rational-isogeny-test)
+At any height and for any signature, $3\nmid XYH$ rules out a rational 3-isogeny. In the even-fourth-power case with both odd-term exponents coprime to 3, the quotient calculation alone would allow a rational 3-isogeny at least height only if $v_3(XYH)$ were a positive multiple of three. The correspondence with halves now excludes that possibility as well. More generally a smallest counterexample must fail its row of the descent test. [Quotient and valuation argument](ModularDegree.md#the-degree-three-quotient-and-the-complete-rational-isogeny-test) · [Full-image theorem](#the-four-halves-determine-the-frey-mod-3-image)
 
 Run `lake env lean ThreePowers.lean`. The four new declarations with prefix `Beal.frey_three_quotient_` check the differences of the marked root images, the height comparison, divisibility at 2 and fourth-power transfer. The full Lean file passed. The isogeny-class exhaustion and the application of minimality have written proofs. [Lean certificates](ThreePowers.lean) · [Written proof](ModularDegree.md#the-degree-three-quotient-and-the-complete-rational-isogeny-test)
 

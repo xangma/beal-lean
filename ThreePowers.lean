@@ -4368,4 +4368,77 @@ theorem wronskian_section_ratio {h b V U m : ℝ} (hh : 0 < h) (hb : 0 < b) (hV 
 #print axioms wronskian_gram
 #print axioms wronskian_section_ratio
 
+/-- The Frey 3-division equation, with D = XY and c = X-Y. -/
+def freyLineQuartic {R : Type*} [CommRing R] (D c x : R) : R :=
+  3*x^4 - 4*c*x^3 - 6*D*x^2 - D^2
+
+/-- The half-tangent slope equation in the coordinate scaled by t/2. -/
+def markedSlopeQuartic {R : Type*} [CommRing R] (D c z : R) : R :=
+  z^4 + 6*D*z^2 - 4*D*c*z - 3*D^2
+
+/-- The intersection with a line of slope m through the negative marked point.
+When the last quartic vanishes the residual intersection is a double point. -/
+theorem marked_half_tangent_factor {R : Type*} [CommRing R] (a b k m x : R)
+    (hp : b^2 = a^3+k) :
+    4*(x^3+k-(m*(x-a)-b)^2) =
+      (x-a)*((2*x+a-m^2)^2 - (m^4-6*a*m^2-8*b*m-3*a^2)) := by
+  linear_combination -4*hp
+
+theorem marked_half_slope_scale {K : Type*} [Field K] (D c z t : K) (ht : t ≠ 0) :
+    let a := -4*D/t^2
+    let b := 4*D*c/t^3
+    let m := 2*z/t
+    t^4*(m^4-6*a*m^2-8*b*m-3*a^2) = 16*markedSlopeQuartic D c z := by
+  dsimp [markedSlopeQuartic]
+  field_simp [ht]
+  ring
+
+theorem frey_line_half_root_iff {K : Type*} [Field K] (D c x : K) (hD : D ≠ 0) (hx : x ≠ 0) :
+    freyLineQuartic D c x = 0 ↔ markedSlopeQuartic D c (-D/x) = 0 := by
+  have he : x^4*markedSlopeQuartic D c (-D/x) = -(D^2)*freyLineQuartic D c x := by
+    dsimp [markedSlopeQuartic, freyLineQuartic]
+    field_simp [hx]
+    ring
+  constructor
+  · intro h
+    rw [h, mul_zero] at he
+    exact (mul_eq_zero.mp he).resolve_left (pow_ne_zero _ hx)
+  · intro h
+    rw [h, mul_zero] at he
+    exact (mul_eq_zero.mp he.symm).resolve_left (neg_ne_zero.mpr (pow_ne_zero _ hD))
+
+/-- The reciprocal gives a bijection on the two root sets over each
+characteristic-zero field, including every field of definition of a line. -/
+def freyLineHalfRootsEquiv {K : Type*} [Field K] [CharZero K] (D c : K) (hD : D ≠ 0) :
+    {x : K // freyLineQuartic D c x = 0} ≃ {z : K // markedSlopeQuartic D c z = 0} := by
+  have line_ne {x : K} (h : freyLineQuartic D c x = 0) : x ≠ 0 := by
+    rintro rfl
+    simp [freyLineQuartic, hD] at h
+  have slope_ne {z : K} (h : markedSlopeQuartic D c z = 0) : z ≠ 0 := by
+    rintro rfl
+    simp [markedSlopeQuartic, hD, show (3 : K) ≠ 0 by norm_num] at h
+  have twice (x : K) (hx : x ≠ 0) : -D/(-D/x) = x := by field_simp [hD, hx]
+  refine
+    { toFun := fun x => ⟨-D/x.1, (frey_line_half_root_iff D c x.1 hD (line_ne x.2)).mp x.2⟩
+      invFun := fun z => ⟨-D/z.1, ?_⟩
+      left_inv := fun x => Subtype.ext (twice x.1 (line_ne x.2))
+      right_inv := fun z => Subtype.ext (twice z.1 (slope_ne z.2)) }
+  apply (frey_line_half_root_iff D c _ hD (div_ne_zero (neg_ne_zero.mpr hD) (slope_ne z.2))).mpr
+  simpa only [twice z.1 (slope_ne z.2)] using z.2
+
+/-- Clearing the slope comparison for the signed cycle (X,Y,-H) ↦ (Y,-H,X)
+and translation of the half by the negative marked three-torsion point. -/
+theorem frey_half_signed_cycle {R : Type*} [CommRing R] (X Y z : R) :
+    let D := X*Y
+    z*(z^2+D)*(z^3+3*D*z+2*D*(X+2*Y)) + 6*D*(z-X)*(z^3+3*D*z+2*D*Y) =
+      (z^2+4*D)*markedSlopeQuartic D (X-Y) z := by
+  dsimp [markedSlopeQuartic]
+  ring
+
+#print axioms marked_half_tangent_factor
+#print axioms marked_half_slope_scale
+#print axioms frey_line_half_root_iff
+#print axioms freyLineHalfRootsEquiv
+#print axioms frey_half_signed_cycle
+
 end Beal

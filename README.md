@@ -6,11 +6,11 @@
 
 ## Current direction
 
-### Do the Frey curve’s order-three subgroups correspond to halves of the marked point?
+### When is the quadratic extension from the marked point unramified?
 
-Every primitive equality $X+Y=H$ gives a Frey curve $F:y^2=x(x-X)(x+Y)$ and a marked rational point $P$ on a second elliptic curve constructed from the cube-free part of $XYH$. Over the algebraic closure, $F$ has four cyclic subgroups of order three, and $P$ has four halves, the points $Q$ with $2Q=P$. A rational subgroup and a rational half, when they exist, each give factorizations of the original terms as a linear factor times a cube. Is there a correspondence defined over the rationals between the subgroups and the halves? [Order-three parameters](ModularDegree.md#descent-from-a-rational-3-isogeny) · [Halving parameters](PrimitiveCubicPoint.md#rational-halving-at-least-height)
+Every primitive equality $X+Y=H$ gives a classical Frey curve $F$ and a marked rational point $P$ on a second elliptic curve. The four order-three subgroups of $F$ correspond to the four halves of $P$ over exactly the same fields. For a Beal equality with no rational half, the Galois action on $F[3]$ is the full group $\mathrm{GL}_2(\mathbb F_3)$. This includes a fourth power anywhere at least height and a repeated prime exponent at least five at any height. [Correspondence, full-image theorem and surviving cases](Results.md#the-four-halves-determine-the-frey-mod-3-image)
 
-If a rational subgroup exists exactly when a rational half does, the existing no-half theorems would rule out a rational 3-isogeny for any fourth power at least height and any repeated prime exponent at least five at arbitrary height. The test compares the four individual objects and how Galois acts on them. It allows all exponents and base multiplicities. [No-half theorems](Results.md#fourth-powers-and-repeated-exponents-rule-out-rational-halves) · [Complete rational-isogeny test](Results.md#the-complete-test-for-rational-isogeny-descent)
+On the full-image branch, write $XYH=nt^3$ with $n$ cube-free. The marked point gives a nontrivial quadratic extension of the cubic field $K=\mathbb Q(\sqrt[3]{4n})$. If the extension is unramified everywhere, $K$ must have even class number. It remains to determine ramification at 2 when the even term has valuation exactly three, and at 3 when $3\nmid XYH$. What conductor do these cases force, and what is the resulting discriminant of the quartic field of a Frey subgroup? [Local square classes and known splitting](PrimitiveCubicPoint.md#a-quadratic-character-that-must-split-at-the-base-primes) · [Quartic fields with a given cubic resolvent](https://doi.org/10.1007/s40993-015-0001-y)
 
 ## Pathways to resolving the conjecture
 
@@ -27,7 +27,7 @@ config:
 ---
 flowchart TD
     accTitle: Which arguments reach a primitive Beal equality
-    accDescr: Every equality gives a Frey curve and a marked point on a second elliptic curve. The active test compares the four order-three subgroups on the first curve with the four halves of the point on the second. The product estimate for arithmetic derivatives leaves all reduced signatures open.
+    accDescr: The four order-three subgroups of the Frey curve and the four halves of the marked point have the same Galois action. If there is no rational half, the Frey curve has full mod-3 image. The active test determines ramification at 2 and 3 in the quadratic extension then supplied by the point.
     B["A hypothetical primitive equality"]
     B -->|Squarefree parts of all three terms| SC["A smaller positive primitive sum exists<br/>in the same three square classes"]
     SC --> SM["Retired · Use a minimum-height conic point<br/>to descend with all three powers"]
@@ -37,8 +37,11 @@ flowchart TD
     D -->|Fixed outside exponents prime to three| L["For sufficiently large p the cubic point<br/>gives a nontrivial quadratic extension"]
     D -->|Shared gap and Ribet's theorem| Q["No half for any fourth power at least height<br/>or a repeated prime exponent ≥ 5"]
     B -->|All reduced signatures| M["The Frey discriminant records every<br/>odd prime's multiplicity in the even term"]
-    M -.->|Four order-three subgroups| A["Active · Do the subgroups correspond to<br/>the four halves of the marked point?"]
-    U -.->|Four geometric halves| A
+    M -->|Four order-three subgroups| EQ["The four subgroups and the four halves<br/>correspond over their fields of definition"]
+    U -->|Four geometric halves| EQ
+    EQ -->|No rational half| FI["The Frey curve has full mod-3 image"]
+    Q --> FI
+    FI -.->|Quadratic extension from the marked point| A["Active · Where does the extension<br/>ramify at 2 and 3?"]
     M -->|Even cube or power of two at least height| RI["The Frey curve has irreducible 3-torsion"]
     M -->|Three rational subgroups of order two| SQ["Another triple requires the sum<br/>and a summand to be squares"]
     SQ -->|Exact height and power test| IS["Retired · Isogeny descent for an even cube<br/>or power of two at least height"]
@@ -79,6 +82,8 @@ flowchart TD
     click D href "#rational-halving-at-least-height"
     click Q href "#fourth-powers-and-repeated-exponents"
     click M href "#the-frey-discriminant-at-odd-base-primes"
+    click EQ href "#frey-subgroups-and-marked-halves"
+    click FI href "#full-mod-3-image"
     click RI href "#irreducible-three-torsion-at-least-height"
     click SQ href "#rational-two-isogeny-endpoints"
     click IS href "#isogeny-descent-for-an-even-cube-or-power-of-two"
@@ -117,7 +122,9 @@ Each route links to its hypotheses and evidence. The [full results catalogue](Re
 
 | Route | Result and evidence |
 | --- | --- |
-| <a name="complete-rational-isogeny-test"></a>Complete rational-isogeny test | For every primitive three-power equality, the full rational isogeny class gives at most one strictly smaller triple of root differences. The degree-two and degree-three formulas decide whether it retains all three powers. With a rational 3-isogeny, an even fourth power and odd-term exponents coprime to 3, least height forces the multiplicity of 3 in $XYH$ to be a positive multiple of three. [Both cases, the valuation restriction and verification](Results.md#the-complete-test-for-rational-isogeny-descent) |
+| <a name="frey-subgroups-and-marked-halves"></a>Frey subgroups and marked halves | For every primitive positive equality $X+Y=H$, the four order-three subgroups of the Frey curve correspond to the four halves of the marked point. The explicit inverse maps preserve each individual field of definition. [Four-point theorem and proof](Results.md#the-four-halves-determine-the-frey-mod-3-image) |
+| <a name="full-mod-3-image"></a>Full mod-3 image | For a Beal equality without a rational half, the Frey curve has full $\mathrm{GL}_2(\mathbb F_3)$ image. This is forced by a repeated prime exponent at least five at any height, and by any fourth power, an even cube or an even power of two at least height. With a rational half the projective image is $S_3$. [Image calculation and hypotheses](Results.md#the-four-halves-determine-the-frey-mod-3-image) |
+| <a name="complete-rational-isogeny-test"></a>Complete rational-isogeny test | For every primitive three-power equality, the full rational isogeny class gives at most one strictly smaller triple of root differences. The degree-two and degree-three formulas decide whether it retains all three powers. [Both cases and verification](Results.md#the-complete-test-for-rational-isogeny-descent) |
 | <a name="rational-two-isogeny-endpoints"></a>Primitive triples reached by rational 2-isogenies | Every primitive three-power equality has at most one smaller triple reachable by these maps. One exists precisely when the sum and a summand are both odd squares. The two power tests on their square roots determine whether it is another Beal equality. With irreducible $E[3]$, the list covers the entire rational isogeny class. [Formula, power test and proof](Results.md#primitive-triples-reached-by-rational-2-isogenies) |
 | <a name="irreducible-three-torsion-at-least-height"></a>Irreducible 3-torsion at least height | If the even term of a least-height counterexample is a cube or a power of two, its Frey curve has no rational 3-isogeny. For an even cube this proves the modular degree bound at 3 for all odd divisors of its base, with arbitrary multiplicities. [Descent, exact scope and verification](Results.md#when-a-rational-3-isogeny-forces-descent) |
 | <a name="a-smaller-sum-in-the-same-square-classes"></a>A smaller sum in the same square classes | Every primitive counterexample of height $H$ gives a positive primitive sum of height below $H^{71/105}$ with the same three squarefree parts. All reduced signatures and all prime supports are covered. [Proof, including zero-coordinate exceptions](Results.md#the-smallest-sum-in-the-three-square-classes) |
@@ -224,7 +231,7 @@ Each route links to its hypotheses and evidence. The [full results catalogue](Re
 
 ## Reproduce
 
-Run the commands from the repository root. For the derivative comparison, Lean checks the integer minors, the Gram determinant and the algebraic section bounds. The convex geometry, ordering of the successive minima and rounding to integer vectors have written proofs. The Python command checks the rational-halving calculation on all 8,771 unordered primitive inputs of heights 3 through 240. [Derivative verification](Results.md#why-the-derivative-product-does-not-bound-the-height) · [Isogeny verification](Results.md#the-complete-test-for-rational-isogeny-descent) · [Halving verification](Results.md#what-rational-halving-forces-at-least-height)
+Run the commands from the repository root. Lean checks the half-tangent equation, the inverse maps between the two quartic root sets and the signed reordering identity. The Galois-image classification and the transfer of the no-half theorems have written proofs. The Python command checks the earlier rational-halving calculation on all 8,771 unordered primitive inputs of heights 3 through 240. [Four-point verification](Results.md#the-four-halves-determine-the-frey-mod-3-image) · [Halving verification](Results.md#what-rational-halving-forces-at-least-height)
 
 ```sh
 python3 -B verify_cubic_halving.py
