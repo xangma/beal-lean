@@ -2,6 +2,22 @@
 
 The proof notes below give the hypotheses, deductions and certificates for each route. The README records which question is being pursued. [Current direction](README.md#current-direction) · [Proof pathway](README.md#pathways-to-resolving-the-conjecture)
 
+## Primitive triples reached by rational 2-isogenies
+
+Let $X+Y=H$ be any positive primitive equality of three powers with exponents greater than two. The triples of root differences reached from its Frey curve by rational degree-two isogenies, including all onward paths, consist of the original triple and **one neighbor for each square summand when $H$ is also a square**. The list uses primitive positive differences and allows an exchange of summands or a quadratic twist. Write the selected summand as $a^2$ and $H=c^2$. With $d=\gcd(c-a,c+a)$, $m=(c-a)/d$ and $n=(c+a)/d$, the neighbor is
+
+$$
+m^2+\frac{4ac}{d^2}=n^2.
+$$
+
+The quotient at the middle root has only one rational point of order two, so its only onward step returns to the input. At an extreme root, the other two quotient roots are rational exactly when the product of $H$ and the corresponding summand is a square. Primitivity then makes both factors squares. A second forward step from a full neighbor would make the remaining original term the difference of two coprime positive fourth powers, which cannot be a perfect power. In particular, if the exponents are reduced and none of the three bases is itself a perfect power, the original triple is the only one on the list. [Quotient, inverse and exhaustion](ModularDegree.md#all-full-rational-2-torsion-endpoints) · [Bennett, §1](https://doi.org/10.1017/S0004972720000441)
+
+**At most one neighbor has smaller height.** This happens precisely when $a,c$ are both odd. Then $d=2$ and the neighbor is $m^2+ac=n^2<H$. If the even term is $c^2-a^2=B^s$, the odd one of the coprime halves $m,n$ is already an $s$th power, and its square is a $2s$th power. Let $D$ be the even half. The neighbor is a three-power equality exactly when **$D$ is a perfect power of exponent at least two and $a,c$ share a power exponent of at least three**. This excludes those two conditions together in a smallest counterexample for every reduced signature. When $a,c$ have opposite parity, the neighbor has height $(c+a)^2>H$. [Power test, including the exact multiplicity at 2](ModularDegree.md#all-full-rational-2-torsion-endpoints)
+
+If $E[3]$ is irreducible, this list exhausts the full rational isogeny class of Frey triples. A further consequence at any height is that a square sum with a square summand already forces irreducibility at 3, by the bound on the number of rational cyclic subgroups. For an even cube the common odd power on $a,c$ needed for descent is impossible by Darmon–Merel. For an even power of two, the coprime halves and the theorem on consecutive powers rule out a smaller three-power neighbor. Combined with the 3-isogeny result, these exhaust rational-isogeny descent for either even term at least height. A counterexample in either family remains possible. [Full-class argument and arithmetic exclusions](ModularDegree.md#all-full-rational-2-torsion-endpoints) · [Irreducibility at least height](#when-a-rational-3-isogeny-forces-descent)
+
+Run `lake env lean ThreePowers.lean` from the repository root. The five declarations with prefix `Beal.frey_two_` check the quotient equation, the splitting criterion, the gcd bound, the normalized differences and the smaller power identity. The graph exhaustion and applications of the fourth-power and consecutive-power theorems have written proofs. [Lean certificates](ThreePowers.lean) · [Written proof](ModularDegree.md#all-full-rational-2-torsion-endpoints)
+
 ## When a rational 3-isogeny forces descent
 
 Suppose $X+Y=H$ is a primitive Beal counterexample of **least height among all counterexamples**. If its even term is a cube or a power of two, the Frey curve $E:y^2=x(x-X)(x+Y)$ has **irreducible $E[3]$**, meaning it has no rational cyclic subgroup of order three. This holds with the even term on either side and with any reduced exponents on the two odd terms. The base of an even cube can have arbitrary prime factors and multiplicities. [Proof](ModularDegree.md#descent-from-a-rational-3-isogeny)

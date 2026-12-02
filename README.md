@@ -6,11 +6,11 @@
 
 ## Current direction
 
-### Can the three rational 2-isogenies give a smaller equality of three powers?
+### Can the degree-three quotient give a smaller equality of three powers?
 
-Every primitive equality $X+Y=H$ gives a Frey curve $E:y^2=x(x-X)(x+Y)$. Its three rational roots give three rational isogenies of degree two. Follow these maps, including further degree-two steps, and consider each curve reached that again has three rational roots. Do its root differences, after primitive normalization, give a smaller positive equality in which all three terms are powers of exponent at least three? This test starts from every reduced exponent triple. [The Frey curve](JointFreyComparisons.md#the-two-lowered-levels) · [Classification of rational isogeny graphs](https://doi.org/10.1112/tlm3.12024)
+Every primitive equality $X+Y=H$ gives a Frey curve $E:y^2=x(x-X)(x+Y)$. The three rational isogenies of degree two and their continuations are now accounted for. A different primitive triple occurs along these paths only if $H$ and a summand are both squares. There is at most one smaller triple, with an exact test for whether it keeps all three powers. For a least-height counterexample with an even cube or a power of two, the full rational isogeny class yields no smaller three-power equality. [Complete degree-two calculation and scope](Results.md#primitive-triples-reached-by-rational-2-isogenies)
 
-The preceding test proved that the Frey curve of a least-height counterexample with an even cube or a power of two has no rational 3-isogeny. For an even cube, the putative isogeny would give a primitive three-power equality of height below $H/4$. This supplies the missing hypothesis for the modular degree bound at 3. The new test asks whether the degree-two maps give a descent on these surviving curves, and whether their chains exhaust all rationally isogenous Frey triples when $E[3]$ is irreducible. [Descent and modular degree consequence](Results.md#when-a-rational-3-isogeny-forces-descent)
+The outstanding case is a Frey curve with a rational subgroup of order three. Its known parametrization gives a smaller sum of three linear factors, which can lose one of the required powers. The next test computes the three root differences on the quotient curve itself. Which powers survive primitive normalization, when does the height fall, and does this exhaust the remaining rationally isogenous triples? The answer would complete the test of descent within a rational isogeny class for all reduced exponents. [The linear-factor descent](Results.md#when-a-rational-3-isogeny-forces-descent) · [Rational isogeny graphs](https://doi.org/10.1112/tlm3.12024)
 
 ## Pathways to resolving the conjecture
 
@@ -27,7 +27,7 @@ config:
 ---
 flowchart TD
     accTitle: Which arguments reach a primitive Beal equality
-    accDescr: The Frey curve of a least-height counterexample with an even cube or power of two has irreducible 3-torsion. The active test follows the three rational isogenies of degree two that exist for every counterexample and asks whether they lead to a smaller three-power equality. The height fallback covers all reduced signatures.
+    accDescr: Degree-two isogenies can give another triple only when the sum and a summand are squares. Isogeny descent is exhausted for a least-height counterexample with an even cube or power of two. The active test computes the triple on the quotient by a rational subgroup of order three when such a subgroup exists.
     B["A hypothetical primitive equality"]
     B -->|Squarefree parts of all three terms| SC["A smaller positive primitive sum exists<br/>in the same three square classes"]
     SC --> SM["Retired · Use a minimum-height conic point<br/>to descend with all three powers"]
@@ -38,7 +38,10 @@ flowchart TD
     D -->|Shared gap and Ribet's theorem| Q["No half for any fourth power at least height<br/>or a repeated prime exponent ≥ 5"]
     B -->|All reduced signatures| M["The Frey discriminant records every<br/>odd prime's multiplicity in the even term"]
     M -->|Even cube or power of two at least height| RI["The Frey curve has irreducible 3-torsion"]
-    M -.->|Three rational subgroups of order two| A["Active · Do rational 2-isogenies lead<br/>to a smaller three-power equality?"]
+    M -->|Three rational subgroups of order two| SQ["Another triple requires the sum<br/>and a summand to be squares"]
+    SQ -->|Exact height and power test| IS["Retired · Isogeny descent for an even cube<br/>or power of two at least height"]
+    RI --> IS
+    M -.->|Rational subgroup of order three| A["Active · Does the degree-three quotient<br/>give a smaller three-power equality?"]
     M -->|Compare parametrization degrees| K["Each odd divisor of the even base forces<br/>a factor p in the modular degree for p ≥ 5"]
     K --> W["For fixed outside primes d,e ≥ 7 every fixed<br/>power p^m divides the degree at sufficiently large p"]
     M -->|Level lowering and the trace at 3| I["For fixed d,e ≥ 7 and any fixed trace-degree cap<br/>only finitely many equalities admit such a target"]
@@ -73,6 +76,8 @@ flowchart TD
     click Q href "#fourth-powers-and-repeated-exponents"
     click M href "#the-frey-discriminant-at-odd-base-primes"
     click RI href "#irreducible-three-torsion-at-least-height"
+    click SQ href "#rational-two-isogeny-endpoints"
+    click IS href "#isogeny-descent-for-an-even-cube-or-power-of-two"
     click K href "#the-even-exponent-in-the-modular-degree"
     click W href "#modular-degree-for-fixed-outside-exponents"
     click I href "#bounded-trace-degree"
@@ -106,6 +111,7 @@ Each route links to its hypotheses and evidence. The [full results catalogue](Re
 
 | Route | Result and evidence |
 | --- | --- |
+| <a name="rational-two-isogeny-endpoints"></a>Primitive triples reached by rational 2-isogenies | Every primitive three-power equality has at most one smaller triple reachable by these maps. One exists precisely when the sum and a summand are both odd squares. The two power tests on their square roots determine whether it is another Beal equality. With irreducible $E[3]$, the list covers the entire rational isogeny class. [Formula, power test and proof](Results.md#primitive-triples-reached-by-rational-2-isogenies) |
 | <a name="irreducible-three-torsion-at-least-height"></a>Irreducible 3-torsion at least height | If the even term of a least-height counterexample is a cube or a power of two, its Frey curve has no rational 3-isogeny. For an even cube this proves the modular degree bound at 3 for all odd divisors of its base, with arbitrary multiplicities. [Descent, exact scope and verification](Results.md#when-a-rational-3-isogeny-forces-descent) |
 | <a name="a-smaller-sum-in-the-same-square-classes"></a>A smaller sum in the same square classes | Every primitive counterexample of height $H$ gives a positive primitive sum of height below $H^{71/105}$ with the same three squarefree parts. All reduced signatures and all prime supports are covered. [Proof, including zero-coordinate exceptions](Results.md#the-smallest-sum-in-the-three-square-classes) |
 | <a name="fixed-primes-in-the-cube-free-and-squarefree-parts"></a>Fixed primes in the cube-free and squarefree parts | For each fixed pair of distinct odd-term prime exponents $d,e\ge7$ and finite prime set $S$, only finitely many primitive equalities with even base $B$ and odd prime exponent $p$ have both parts supported on $S$ in at least one ordering. Independently of $d,e$, specifying a prime $q\ge5$ dividing $B$ gives a computable bound on $p$ in terms of $S,q$. [Finiteness theorem, sharp bound at 5 and verification](Results.md#finiteness-with-fixed-primes-in-the-cube-free-and-squarefree-parts) |
@@ -183,6 +189,7 @@ Each route links to its hypotheses and evidence. The [full results catalogue](Re
 
 | Route | Demonstrated obstacle and evidence |
 | --- | --- |
+| <a name="isogeny-descent-for-an-even-cube-or-power-of-two"></a>Isogeny descent for an even cube or power of two | For either even term at least height, irreducibility at 3 makes the degree-two list exhaustive. The arithmetic of the two square roots rules out a smaller three-power neighbor on that list. The original equalities remain open. [Exhaustion and obstruction](Results.md#primitive-triples-reached-by-rational-2-isogenies) |
 | <a name="minimum-height-conic-descent"></a>Descent through a minimum-height conic point | In every sum of least height in the three square classes, a prime occurs exactly once or twice. If the original right side is the cube of a squarefree base, even changing exponents and permuting classes cannot give a smaller three-power sum in those classes. In general a point at an intermediate height remains possible. [Size obstruction and finite-congruence examples](Results.md#the-smallest-sum-in-the-three-square-classes) |
 | <a name="finite-brauer-conditions"></a>Exclusion by finitely many Brauer–Manin conditions | For every reduced exponent triple and every finite list of Brauer classes, there are locally primitive solutions at all primes passing the whole list, with any positive real solution. One can give each base a prime divisor of its own. Imposing the full group recovers exactly the finite coordinates of positive primitive integer solutions. [Theorem and the case with first base 1](Results.md#what-a-finite-list-of-brauer-conditions-can-detect) |
 | <a name="one-deep-congruence-from-the-modular-degree"></a>One deep congruence from the modular degree | Balanced primitive sums with both odd powers exact give arbitrarily deep congruences with the integral orthogonal complement. Every individual eigenform omitting even one of the chosen primes has normalized precision at most one on these examples. For a genuine equality the smallest local bound among omitted primes controls the precision, including when the omitted prime equals the exponent. [Proof and control family](ModularDegree.md#what-one-lowered-eigenform-detects) |
@@ -209,7 +216,7 @@ Each route links to its hypotheses and evidence. The [full results catalogue](Re
 
 ## Reproduce
 
-Run the commands from the repository root. For the 3-isogeny descent, Lean checks the division-polynomial identities, the factor arithmetic and the strict height drop. The deduction that the even cube or power of two forces irreducibility has a written proof. The Python command checks the earlier rational-halving calculation on all 8,771 unordered primitive inputs of heights 3 through 240. [3-isogeny verification](Results.md#when-a-rational-3-isogeny-forces-descent) · [Conic verification](Results.md#the-smallest-sum-in-the-three-square-classes) · [Halving verification](Results.md#what-rational-halving-forces-at-least-height)
+Run the commands from the repository root. For the 2-isogenies, Lean checks the quotient formula, the rational-root criterion, the primitive normalization identities and a smaller power equality. The exhaustion of the rational paths and the exclusions for even cubes and powers of two have written proofs. The Python command checks the earlier rational-halving calculation on all 8,771 unordered primitive inputs of heights 3 through 240. [2-isogeny verification](Results.md#primitive-triples-reached-by-rational-2-isogenies) · [3-isogeny verification](Results.md#when-a-rational-3-isogeny-forces-descent) · [Halving verification](Results.md#what-rational-halving-forces-at-least-height)
 
 ```sh
 python3 -B verify_cubic_halving.py
