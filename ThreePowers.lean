@@ -4496,4 +4496,89 @@ theorem marked_tripling_dual_ordinate {R : Type*} [CommRing R] (s : R) :
 #print axioms marked_tripling_factors
 #print axioms marked_tripling_dual_ordinate
 
+open Polynomial in
+/-- The numerator of a sum of simple fractions with a nonzero residue
+has fewer distinct zeros than there are poles. -/
+theorem radical_partial_fraction_bound {K : Type*} [Field K] [DecidableEq K]
+    (poles zeros : Finset K) (weight : K → K) {a : K}
+    (ha : a ∈ poles) (hw : weight a ≠ 0)
+    (hz : ∀ x ∈ zeros, ∑ b ∈ poles, weight b * ∏ c ∈ poles.erase b, (x-c) = 0) :
+    zeros.card < poles.card := by
+  let P : Polynomial K :=
+    ∑ b ∈ poles, C (weight b) * ∏ c ∈ poles.erase b, (X-C c)
+  have heval (x : K) : P.eval x =
+      ∑ b ∈ poles, weight b * ∏ c ∈ poles.erase b, (x-c) := by
+    simp [P, eval_finsetSum, eval_prod]
+  have hdeg : P.natDegree ≤ poles.card - 1 := by
+    apply natDegree_sum_le_of_forall_le
+    intro b hb
+    apply (natDegree_C_mul_le _ _).trans
+    apply (natDegree_prod_le _ _).trans
+    simp [Finset.card_erase_of_mem hb]
+  have hnonzero : P.eval a ≠ 0 := by
+    rw [heval, Finset.sum_eq_single a]
+    · exact mul_ne_zero hw (Finset.prod_ne_zero_iff.mpr fun c hc =>
+          sub_ne_zero.mpr (Finset.ne_of_mem_erase hc).symm)
+    · intro b _ hba
+      have hmem : a ∈ poles.erase b := Finset.mem_erase.mpr ⟨hba.symm, ha⟩
+      rw [Finset.prod_eq_zero hmem (sub_self a), mul_zero]
+    · exact fun h => (h ha).elim
+  by_contra! hcard
+  have hc := Finset.card_pos.mpr ⟨a, ha⟩
+  have hzero := eq_zero_of_natDegree_lt_card_of_eval_eq_zero' P zeros
+    (fun x hx => (heval x).trans (hz x hx)) (by omega)
+  exact hnonzero (by simp [hzero])
+
+/-- The numerical separation used when the p-part supplies half the
+logarithmic size of the larger outside term. -/
+theorem radical_wild_height_constant (p : ℕ) (hp : 7 ≤ p) :
+    2 ^ (p+1) < p ^ (p-4) := by
+  obtain ⟨k, rfl⟩ := Nat.exists_eq_add_of_le hp
+  calc
+    2 ^ (7+k+1) = 256 * 2^k := by
+      rw [show 7+k+1 = 8+k by omega, pow_add]
+      norm_num
+    _ < 343 * 2^k := Nat.mul_lt_mul_of_pos_right (by decide) (by positivity)
+    _ ≤ 343 * 7^k := Nat.mul_le_mul_left _ (Nat.pow_le_pow_left (by decide) _)
+    _ = 7 ^ (7+k-4) := by
+      rw [show 7+k-4 = 3+k by omega, pow_add]
+      norm_num
+    _ ≤ (7+k) ^ (7+k-4) := Nat.pow_le_pow_left (by omega) _
+
+#print axioms radical_partial_fraction_bound
+#print axioms radical_wild_height_constant
+
+/-- In the concentrated case the remaining exponential inequality bounds
+the largest exponent using only the other root degree. -/
+theorem radical_exponent_cutoff {p r : ℕ} (hp : 5 ≤ p) (hr : 1 ≤ r)
+    (hsize : 2^(p-1) < p^(8*r)) : p < 256*r^2 := by
+  by_contra! hlarge
+  have hlargeR : (256 : ℝ) * (r : ℝ)^2 ≤ p := by exact_mod_cast hlarge
+  have hpR : (5 : ℝ) ≤ p := by exact_mod_cast hp
+  have hrR : (1 : ℝ) ≤ r := by exact_mod_cast hr
+  have hs : 16 * (r : ℝ) ≤ Real.sqrt p :=
+    (Real.le_sqrt (by positivity) (by positivity)).2 (by nlinarith)
+  have htwo : 1/2 < Real.log 2 := by linarith [Real.log_two_gt_d9]
+  have hlog : Real.log p ≤ Real.sqrt p * Real.log 2 := by
+    have h := Real.log_le_sub_one_of_pos
+      (show 0 < Real.sqrt p / 4 by positivity)
+    rw [Real.log_div (by positivity) (by norm_num), Real.log_sqrt (by positivity),
+        show (4 : ℝ) = 2^2 by norm_num, Real.log_pow] at h
+    norm_num at h
+    nlinarith [mul_nonneg (by linarith : 0 ≤ Real.sqrt p - 4)
+        (by linarith : 0 ≤ Real.log 2 - 1/2)]
+  have hcoef : (8 * (r : ℝ)) * Real.sqrt p ≤ p / 2 := by
+    nlinarith [Real.sq_sqrt (show (0 : ℝ) ≤ p by positivity),
+      mul_nonneg (sub_nonneg.mpr hs) (Real.sqrt_nonneg (p : ℝ))]
+  have hsizeR : (2 : ℝ)^(p-1) < (p : ℝ)^(8*r) := by exact_mod_cast hsize
+  have hsmall := Real.log_lt_log (by positivity) hsizeR
+  rw [Real.log_pow, Real.log_pow, Nat.cast_sub (by omega : 1 ≤ p)] at hsmall
+  push_cast at hsmall
+  have hb := mul_le_mul_of_nonneg_left hlog (show 0 ≤ 8 * (r : ℝ) by positivity)
+  have hc := mul_le_mul_of_nonneg_right hcoef (show 0 ≤ Real.log 2 by linarith)
+  nlinarith [mul_pos (by linarith : 0 < (p : ℝ)/2-1)
+      (by linarith : 0 < Real.log 2)]
+
+#print axioms radical_exponent_cutoff
+
 end Beal
