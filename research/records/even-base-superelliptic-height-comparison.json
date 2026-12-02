@@ -1,0 +1,64 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "even-base-superelliptic-height-comparison",
+  "question": "Can the explicit superelliptic height bound contradict the cubic growth of the even base?",
+  "source": "ToricIsogenyHeight.md#testing-a-superelliptic-upper-bound-on-the-even-base",
+  "based_on": "d8d515c416a52dfb109a1faa809a2bfe0c3418b4",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Fix distinct primes d,e≥7. Take a primitive signed equality a^d+c^e=B^p with B positive and even and p a sufficiently large prime for d,e. All prime divisors and multiplicities are free. The two outside bases are units at every prime of B."
+    },
+    {
+      "role": "reported",
+      "statement": "The equality forces log B≫p³, log max(|a|^d,|c|^e)≤(p+C)log B, and distinct primes in B up to X=10^(−6)p² of total log weight at least X/(4φ(de)). The threshold for unrestricted multiplicities can be ineffective and depends on the fixed pair.",
+      "source": "ToricIsogenyHeight.md#forced-primes-up-to-the-square-of-the-exponent"
+    },
+    {
+      "role": "extra",
+      "statement": "The comparison uses x=a/α, y=c/β with arbitrary nonzero rational α,β and any admissible S in Theorem 2.1(ii). The automatic inequality is asserted for squarefree B. The divisor-count limit zero requires only that the larger outside power have squarefree base."
+    }
+  ],
+  "claim": "The published upper expression U for h(x) in every such presentation satisfies U≥rad(B)^(3d²e²)≥exp(c(d,e)p²), in both orders. Uniformly along any sequence with squarefree B it has h(x)/U→0. For the earlier exponent product V, with R=rad(|ac|B), limsup(log V/log R)≤1/2 for arbitrary multiplicities and log V/log R→0 if the larger outside power has squarefree base.",
+  "connection": "This comparison gives no bound on p for arbitrary even B. An independent support-uniform log B=o(p³) for the fixed outside pair would exclude large p and leave the finite cases for that pair.",
+  "method": "Apply the cited theorem to T^d−B^p/α^d. Each prime of B outside S occurs to its full contact in the coefficient numerator by primitivity. Multiply this cost with Q_S and compare with the forced radical on the same equality. Compare the exponent product separately using R≥ω(R)!.",
+  "outcome": "proved",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "ToricIsogenyHeight.md#testing-a-superelliptic-upper-bound-on-the-even-base",
+      "scope": "Checks all constants in (2.9), the conversion to log B using the reduced denominator, the uniform squarefree-B control for arbitrary scalings, and the two divisor-product limits for each fixed outside pair."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "ThreePowers.lean",
+      "declaration": "Beal.even_base_binomial_rescale, Beal.even_base_binomial_valuation",
+      "command": "ssh len 'cd /opt/lean/mathlib && PATH=/opt/lean/bin:$PATH lake env lean -j1 --stdin' < ThreePowers.lean",
+      "scope": "Checks the rescaled signed equation and the rational-prime valuation bound for the constant coefficient."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://arxiv.org/pdf/2310.09704#page=4",
+      "scope": "Theorem 2.1(ii), formula (2.9), bounds the logarithmic height of x in terms of coefficient height, support, field discriminant, degrees and the S-norm of the multiplier."
+    }
+  ],
+  "remaining": "An independent upper bound for the actual log B with smaller growth than the forced lower bound is missing. No primitive equality is excluded here. Per-pair finiteness would still leave small exponents, the infinitely many outside pairs, repeated exponents and the other reduced signatures.",
+  "related": [
+    {
+      "relation": "depends_on",
+      "id": "both-outside-primes-divide-the-even-base-at-large-exponents"
+    },
+    {
+      "relation": "consults",
+      "id": "height-from-three-prime-supports"
+    },
+    {
+      "relation": "consults",
+      "id": "height-bound-for-three-exact-powers"
+    }
+  ]
+}

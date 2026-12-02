@@ -50,6 +50,12 @@
       "covers": "support",
       "source": "BalancedOutsidePrimes.md#the-complementary-height-range",
       "scope": "For genuine squarefree-base equalities the exact divisor count cancels out of the balanced height inequality (6). Balanced triples of coprime powers satisfy the numerical upper estimates while log H/log R grows without bound. Their left sum is strictly below H, so they leave the claim for equalities open."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "research/records/even-base-superelliptic-height-comparison.json",
+      "scope": "For fixed distinct outside primes at least seven, every rational diagonal rescaling in the tested superelliptic theorem incurs the even-base radical. The squarefree-even-base height comparison is automatic, and the earlier exponent product V stays below R even for arbitrary multiplicities at large p."
     }
   ],
   "remaining": "Large base primes can keep the product of (exponent+1) below both support thresholds. In the middle third the smaller summand supplies no fixed power-saving gap. The missing step is a uniform upper bound on log H linear in log rad(ABC) at the required slope on those actual equalities, including treatment of any finite remainder.",

@@ -107,3 +107,36 @@ Even two integral prime coordinates can match the boundary class at these places
 Conversely, given $k$, the split prime $\ell$ in this construction can exceed every fixed power of $2^kdep$ and of the product of the forced primes. In particular the numerical inequality $p\log G\le C\log|B|$, the quartic lower bound on the largest resonant prime and all the preceding cusp tests can hold together. This constructs admissible support for these tests. It gives no global isogeny or primitive solution there. When $dep\mid B$ a bound on $p$ for all such resonance-dominated supports remains open. When $p\nmid B$, (1)–(4) apply without a Frobenius restriction. The remaining primes must also survive the earlier good-fibre conditions in the progressions where those apply. The smaller $p$, infinitely many outside pairs and reduced signatures with an outside exponent $3,4,5$ or a repeated exponent remain separate questions.
 
 Lean checks the kernel calculation for the powered period lattice, the two height inequalities used to absorb the cancellation term and bound the exponent, and the Weil interval and integer norm contradiction. The identification of the Frobenius trace and its norm, the geometry of the isogeny, the height bounds and the prime-distribution estimates are written proofs. Running `python3 -B verify_toric_weight.py` compares (4) with direct enumeration of integer traces, checks the prime lists against full residue degrees and verifies the subgroup bound on finite unit groups. With arguments `d e p limit` it lists the primes detected by (4) up to the supplied limit. The pair-dependent cutoff has not been evaluated. [Forced-prime checker](verify_toric_weight.py) · [Lean arithmetic lemmas](ThreePowers.lean)
+
+## Testing a superelliptic upper bound on the even base
+
+Fix distinct primes $d,e\ge7$. In a primitive signed equality $a^d+c^e=B^p$ take $B>0$ even and $p$ a sufficiently large prime for this pair. Odd exponents allow this sign choice whichever term was originally on the right. Write $R_B=\operatorname{rad}(B)$. With arbitrary multiplicities, (1) gives $\log B\gg_{d,e}p^3$ above a pair-dependent ineffective cutoff. The proof of (4) also gives **distinct** forced primes up to $X=10^{-6}p^2$ of total log weight at least $X/(4\varphi(de))$. In particular $\log R_B\ge X/(4\varphi(de))$. Both conclusions allow $p\mid B$ or $p\nmid B$. [General cutoff](OutsidePowerPrimes.md#arbitrary-multiplicities-in-the-even-base) · [Forced primes](#forced-primes-up-to-the-square-of-the-exponent)
+
+Take the explicit height theorem of Bérczes–Bugeaud–Győry–Mello–Ostafe–Sha. For arbitrary $\alpha,\beta\in\mathbb Q^\times$ put
+$$
+ x=a/\alpha,\quad y=c/\beta,\quad W=B^p/\alpha^d,\quad
+ f(T)=T^d-W,\quad b=-\beta^e/\alpha^d .
+$$
+The equality gives $f(x)=by^e$. Choose any finite set of places $S$ containing infinity such that $x,y,W,b$ are $S$-integers. The $d$ roots are simple and every root multiplicity parameter is $e\ge3$, so Theorem 2.1(ii), formula (2.9), applies over $\mathbb Q$. Write $h$ for logarithmic height, $H(W)=\exp h(W)$, $s=|S|$, and $Q_S=\prod_{\ell\in S,\ \ell<\infty}\ell$. The monic squarefree polynomial has coefficient height $H(W)$, and $N_S(b)\ge1$ since $b$ is a nonzero $S$-integer. Its stated bound is
+$$
+ h(x)\le U=(6ds)^{14e^3d^3s}\,H(W)^{8e^2d^3}\,Q_S^{3e^2d^2}\,N_S(b)^{2e^2d^2}.
+$$
+[Bérczes et al., Theorem 2.1(ii)](https://arxiv.org/pdf/2310.09704#page=4)
+
+At each $\ell\mid B$ outside $S$, primitivity gives $v_\ell(a)=0$ and integrality of $x$ gives $v_\ell(\alpha)\le0$. Hence $v_\ell(W)\ge p v_\ell(B)$. The reduced numerator of $W$ contains the full $\ell$-power, while every $\ell\mid B$ in $S$ contributes to $Q_S$. Thus $H(W)Q_S\ge R_B$, for **every** such rescaling and in either outside ordering. The expression $U$ is at least $R_B^{3e^2d^2}\ge\exp(c_{d,e}p^2)$ for some $c_{d,e}>0$. This is a lower bound on the size of the *published upper estimate*. For instance write $B^p=D^{de}W_0$ with $0\le v_\ell(W_0)<de$, then take $\alpha=D^e,\ \beta=D^d$. The exact denominator of $x$ is $D^e$, so the estimate gives $p\log B\le\log W_0+dU$. Its right side already grows faster than $p^4$.
+
+In fact the numerical inequality $h(x)\le U$ is automatic for large $p$ on the squarefree-$B$ branch, uniformly in both outside bases and all these choices of $\alpha,\beta,S$. By (1), $d\log|a|\le(p+C_{d,e})\log B$ even with cancellation. Since $d h(\alpha)=h(B^p/W)\le p\log B+h(W)$, we have
+$$
+ d h(x)\le(2p+C_{d,e})\log B+h(W).
+$$
+Here $U\ge B^{3e^2d^2}$ and $\log B\gg_{d,e}p^3$, so the first term is $o_{d,e}(U)$. The second is at most $(\log U)/(8e^2d^3)$. Consequently $h(x)/U\to0$ along any such hypothetical sequence. The estimate cannot rule out this branch by optimizing the denominators.
+
+The earlier divisor threshold gives a separate check on the same tuples. Let $R=\operatorname{rad}(|ac|B)$, $k=\omega(R)$ and $V=(1+d)^{\omega(|a|)}(1+e)^{\omega(|c|)}(1+p)^{\omega(B)}$. For unrestricted multiplicities the forced primes give $k\ge X/(4\varphi(de)\log X)$. Also $R\ge k!$ and, for $p>\max(d,e)$, $V\le(1+p)^k$. Therefore
+$$
+ \frac{\log V}{\log R}
+ \le\frac{\log(p+1)}{\log k-1}
+ \le \tfrac12+O_{d,e}\!\left(\frac{\log\log p}{\log p}\right).
+$$
+If the larger outside power has squarefree base, $\log R\ge(p\log B-\log2)/\max(d,e)$ since one outside power has magnitude at least $B^p/2$. Now $\log V\le O_{d,e}(k)+\omega(B)\log(1+p)$, $k=o(\log R)$ and $\omega(B)\le\log B/\log2$. Hence $\log V=o_{d,e}(\log R)$. This includes balanced squarefree bases and permits any prescribed divisors consistent with the equation. The limits hold along any such sequence for the fixed pair. The stronger weighted lower bound in (5) of the divisor-count note also depends on the multiplicities inside the bases. [Divisor-count criterion](BalancedOutsidePrimes.md#height-from-all-three-prime-supports)
+
+The missing input is an upper bound for $\log B$ uniform in the support and multiplicities, with growth $o_{d,e}(p^3)$ or a smaller cubic leading constant than the forced lower bound. It would exclude sufficiently large $p$ for each outside pair and leave finitely many primitive solutions per pair by fixed-signature finiteness. The existing lower bound has an ineffective starting threshold for unrestricted multiplicities. The bounded exponents, infinitely many outside pairs, and the other reduced signatures would still require resolution. [Darmon–Granville, Theorem 2](https://www.math.mcgill.ca/darmon/pub/Articles/Research/12.Granville/pub12.pdf#page=3)

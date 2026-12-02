@@ -4923,4 +4923,28 @@ theorem support_weight_height_cutoff {R T K η V : ℝ} {n : ℕ}
 #print axioms support_local_divisor_product
 #print axioms support_weight_height_cutoff
 
+/-- Independent rational scalings of the two odd coordinates preserve the
+superelliptic equation, with the displayed coefficient and multiplier. -/
+theorem even_base_binomial_rescale {a c B α β : ℚ} {d e p : ℕ}
+    (hα : α ≠ 0) (hβ : β ≠ 0) (h : a^d + c^e = B^p) :
+    (a/α)^d - B^p/α^d = -(β^e/α^d) * (c/β)^e := by
+  rw [div_pow, div_pow, ← h]
+  field_simp [hα, hβ]
+  ring
+
+/-- Keeping the scaled point integral at a prime of the even base forces
+its full original multiplicity into the constant coefficient there. -/
+theorem even_base_binomial_valuation {q d p : ℕ} [Fact q.Prime] {a B α : ℚ}
+    (ha : a ≠ 0) (hB : B ≠ 0) (hα : α ≠ 0)
+    (hu : padicValRat q a = 0) (hx : 0 ≤ padicValRat q (a/α)) :
+    (p : ℤ) * padicValRat q B ≤ padicValRat q (B^p/α^d) := by
+  rw [padicValRat.div ha hα, hu, zero_sub] at hx
+  rw [padicValRat.div (pow_ne_zero p hB) (pow_ne_zero d hα),
+    padicValRat.pow, padicValRat.pow]
+  have hsign := mul_nonpos_of_nonneg_of_nonpos (Int.natCast_nonneg d) (neg_nonneg.mp hx)
+  omega
+
+#print axioms even_base_binomial_rescale
+#print axioms even_base_binomial_valuation
+
 end Beal
