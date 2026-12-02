@@ -10,7 +10,9 @@
 
 Write $H=A^r+B^s=C^u$ and let $R$ be the product of the distinct primes dividing $ABC$. A primitive counterexample would satisfy $H\ge2^{80}$ and $R^{105}<H^{71}$. An estimate $H^6\le2^{96}R^7$ for the same three powers would put it below the published search bound. [Height reduction and search range](FullConjecture.md#a-height-estimate-that-would-suffice)
 
-The current test combines results on the same prospective counterexample. The existing gap bound depends on the radical of $C$, and the small-prime share bound depends on the prime support of $C$. Can the third exact power control one of these quantities as the bases and all three exponents vary? The checkpoint calls for an inequality with explicit dependencies, or an identification of the parameter that still escapes both bounds. [Gap bound](PerfectPowerGap.md) · [Small-prime share](BalancedOutsidePrimes.md) · [Research record](research/records/height-bound-for-three-exact-powers.json)
+Each prime dividing a base contributes its term’s exponent to a lower bound for the divisor count. Comparing all three contributions on the same equality gives an effective height bound when the exponents are sufficiently large relative to the primes, even with all three labels and the primes themselves varying. There can still be large primes in squarefree bases and two summands of comparable size. On that family the exact divisor count cancels from the balanced height comparison. The finite ranges in the theorem have yet to be checked. [Height bound and hypotheses](Results.md#height-from-the-prime-factors-of-all-three-terms)
+
+A further height argument needs a consequence of the exact sum that controls the remaining large primes. The numerical estimates already admit three coprime powers approaching equality from below at arbitrarily large heights. An estimate that also holds for those examples cannot establish the proposed cutoff. [Construction and remaining gap](BalancedOutsidePrimes.md#the-complementary-height-range) · [Research record](research/records/height-bound-for-three-exact-powers.json)
 
 ## Pathways to resolving the conjecture
 
@@ -79,7 +81,8 @@ flowchart TD
     B -->|Selected even bases in the reducible case| P["Parked · The boundary class admits<br/>a common lift modulo p²"]
     B -->|All reduced signatures| H["Known height and radical inequalities"]
     H -->|Lattice of arithmetic derivatives| WR["Retired · Bound the height from the<br/>product of derivative sizes"]
-    H -.-> A["Active · Bound the height using the three powers<br/>with all exponents and base primes free"]
+    H -->|Use each exponent at every prime of its base| HC["Height is bounded when the exponents are large<br/>relative to the product of the base primes"]
+    HC -.-> A["Open · Bound the height on the remaining equalities<br/>with all exponents and base primes free"]
     H -.-> F["Fallback · Use a weaker uniform estimate<br/>and check the remaining finite range"]
     H -->|Test the wider estimate on Nitaj’s cubic| CP["On the Cohn family the estimate forces<br/>a large product of new primes of multiplicity one"]
     CP -.-> CH["Parked · Prove the wider height estimate<br/>along the Cohn family"]
@@ -140,6 +143,7 @@ flowchart TD
     click A href "#current-direction"
     click P href "#the-common-lift-modulo-p-squared"
     click H href "FullConjecture.md#a-height-estimate-that-would-suffice"
+    click HC href "#height-from-three-prime-supports"
     click F href "#height-and-radical"
     click CP href "#new-primes-in-cohns-doubling-factors"
     click FI5 href "#full-residual-image-at-every-prime-at-least-five"
@@ -166,6 +170,7 @@ Each route links to its hypotheses and evidence. The [full results catalogue](Re
 
 | Route | Result and evidence |
 | --- | --- |
+| <a name="height-from-three-prime-supports"></a>Height from the primes of all three bases | Let $R=\operatorname{rad}(ABC)$ and $V=(1+r)^{\omega(A)}(1+s)^{\omega(B)}(1+u)^{\omega(C)}$. For fixed $m,\eta>0$, the conditions $\omega(R)\le m$ and $V\ge R^{1+\eta}$ bound the height effectively in terms of $m,\eta$. The prime divisors, multiplicities and all three exponents may vary. With arbitrarily many primes, $V\ge R^{8/3+\eta}$ also gives finiteness. [Proof, remaining range and checks](Results.md#height-from-the-prime-factors-of-all-three-terms) |
 | <a name="prime-divisors-excluded-from-the-designated-base"></a>Prime divisors excluded from the designated base | An odd witness $\ell\ne p$ gives a positive-density set of primes that cannot divide the base of the chosen $p$th power. The result allows varying exponents, levels and other prime divisors. The set depends on the two extracted coefficients, $p$ and $\ell$. [Theorem and scope](Results.md#prime-divisors-excluded-from-the-designated-base) · [Proof and example](FreyWitnessFrobenius.md) |
 | <a name="an-odd-prime-away-from-the-largest-exponent"></a>An odd prime away from the largest exponent | Let $5\le p<350$ be the largest reduced exponent. If $p\equiv3,5\pmod8$ or $p\mid v_2(XYH)$, some odd prime $\ell\ne p$ has multiplicity indivisible by $p$ in $XYH$. This holds at every height with arbitrary odd prime divisors. Explicit class-number and Bernoulli conditions extend the tests to larger $p$. [Theorem and scope](Results.md#an-odd-prime-away-from-the-largest-exponent) · [Proof](DiagonalFreyPrime.md) |
 | <a name="full-residual-image-at-every-prime-at-least-five"></a>Full residual image at every prime at least five | For any primitive positive sum with $8\mid XYH$, the classical Frey curve has full $\mathrm{GL}_2(\mathbb F_p)$ image for every prime $p\ge5$. An odd prime in $XYH$ has multiplicity indivisible by $p$. It supplies a transvection even if it equals $p$. This excludes every classical CM comparison form. [Proof and scope](Results.md#full-galois-image-for-the-classical-frey-curve) |

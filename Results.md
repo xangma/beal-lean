@@ -4,6 +4,12 @@ The proof notes below give the hypotheses, deductions and certificates for each 
 
 Each research section links to a structured account of its claim, assumptions, evidence and remaining gap. [Research record guide](research/README.md)
 
+## Height from the prime factors of all three terms
+
+Let $A^r+B^s=C^u=H$ be primitive with nonunit bases. Let $R=\operatorname{rad}(ABC)$ and let $\omega$ count distinct prime factors. Put $V=(1+r)^{\omega(A)}(1+s)^{\omega(B)}(1+u)^{\omega(C)}$. For fixed $m$ and $\eta>0$, the two conditions $\omega(R)\le m$ and $V\ge R^{1+\eta}$ give an effective bound for $H$ depending only on $m,\eta$. All prime divisors, multiplicities and exponent labels may vary. With arbitrarily many prime divisors, $V\ge R^{8/3+\eta}$ gives finiteness by Pastén’s divisor-count theorem. The proof gives a further effective criterion allowing the number of primes to grow. The finite remainders have yet to be evaluated. [Theorem and analytic inputs](BalancedOutsidePrimes.md#height-from-all-three-prime-supports) · [Research record](research/records/height-from-three-prime-supports.json)
+
+The thresholds need an additional relation between the exponents and the sizes of the primes. When the bases are squarefree and both summands exceed $\sqrt H$, the exact divisor count cancels from the balanced height comparison. Explicit triples of powers with $A^r+B^s<C^u$ approach equality in relative size and satisfy the numerical upper bounds at arbitrarily large heights. Run `lake env lean ThreePowers.lean` for the four supporting algebraic and order lemmas. The estimates from logarithmic forms and the divisor-count theorem enter through the written proof. [Complementary range](BalancedOutsidePrimes.md#the-complementary-height-range) · [Lean lemmas](ThreePowers.lean) · [Open height question](research/records/height-bound-for-three-exact-powers.json)
+
 ## What companion reciprocity at a base prime decides
 
 For coprime companion labels in $x^r-y^s=\pm w^p$, the equality selects a unique common root $T$ modulo $|w|^p$ with $T^s=x$ and $T^r=y$. For a prime $p\ge5$ with $p\nmid rs$, put $D=\mathbb Q(\mu_{\operatorname{lcm}(r,s)},x^{1/s},y^{1/r})$. At each finite place of $D$, the product of the local $p$-Hilbert symbols over the places of $D(\mu_p)$ above it equals one for every pair of elements in $D^\times$. This includes the places above each divisor of $w$ separately. [Proof and Lean scope](FreyWitnessFrobenius.md#can-the-two-companion-powers-force-a-forbidden-divisor)
