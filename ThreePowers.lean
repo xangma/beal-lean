@@ -4473,4 +4473,27 @@ theorem marked_three_local_norm {R : Type*} [CommRing R] (X Y θ h : R) :
 #print axioms marked_dyadic_eisenstein
 #print axioms marked_three_local_norm
 
+/-- The two isogeny ordinates and the coprime cube factors of the signed
+additive triple for three times the marked point. -/
+theorem marked_tripling_factors {R : Type*} [CommRing R] (X Y : R) :
+    let H := X+Y
+    let M := X*Y*H
+    let G := X^2+X*Y+Y^2
+    let N := (X-Y)*(2*X+Y)*(X+2*Y)
+    let U := X^3+6*X^2*Y+3*X*Y^2-Y^3
+    let V := U-9*M
+    H*((X-Y)^2-H^2)*N = M*(X-Y)*((X-Y)^2-9*H^2) ∧
+    N^2+27*M^2 = 4*G^3 ∧ 2*U = N+9*M ∧ 2*V = N-9*M ∧
+    U^2+U*V+V^2 = 3*G^3 ∧ U^3-V^3 = 27*M*G^3 := by
+  dsimp
+  repeat' apply And.intro
+  all_goals ring
+
+/-- Subtracting one from the normalized ordinate of the dual isogeny. -/
+theorem marked_tripling_dual_ordinate {R : Type*} [CommRing R] (s : R) :
+    s*(s^2+243)-27*(s^2+27) = (s-9)^3 := by ring
+
+#print axioms marked_tripling_factors
+#print axioms marked_tripling_dual_ordinate
+
 end Beal
