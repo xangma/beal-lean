@@ -4314,4 +4314,58 @@ theorem frey_three_quotient_fourth {a b w : ℕ} (hb : 0 < b) (h : a*b^3 = w^4) 
 #print axioms frey_three_quotient_multiplicity
 #print axioms frey_three_quotient_fourth
 
+/-- For a primitive integral row, the values of a second row on its integer
+kernel and the two-row minors have exactly the same common divisors. -/
+theorem wronskian_kernel_minors {ι : Type*} [Fintype ι] (a b v : ι → ℤ)
+    (hv : ∑ i, a i * v i = 1) (d : ℤ) :
+    (∀ x : ι → ℤ, ∑ i, a i * x i = 0 → d ∣ ∑ i, b i * x i) ↔
+    ∀ i j, d ∣ a i * b j - a j * b i := by
+  classical
+  have column (c : ι → ℤ) (i j : ι) :
+      ∑ k, c k * ((if k = j then a i else 0) - (if k = i then a j else 0)) =
+        c j * a i - c i * a j := by
+    simp [mul_sub, Finset.sum_sub_distrib, mul_ite]
+  constructor
+  · intro h i j
+    have hz := h (fun k => (if k = j then a i else 0) - (if k = i then a j else 0))
+      (by rw [column]; ring)
+    rw [column] at hz
+    simpa only [mul_comm] using hz
+  · intro h x hx
+    have hd : d ∣ ∑ i, ∑ j, (a i * b j - a j * b i) * (v i * x j) :=
+      Finset.dvd_sum fun i _ => Finset.dvd_sum fun j _ => dvd_mul_of_dvd_left (h i j) _
+    have he : ∑ i, ∑ j, (a i * b j - a j * b i) * (v i * x j) =
+        (∑ i, a i * v i) * (∑ j, b j * x j) - (∑ i, b i * v i) * (∑ j, a j * x j) := calc
+      _ = ∑ i, ((∑ j, (a i * v i) * (b j * x j)) - (∑ j, (b i * v i) * (a j * x j))) := by
+        apply Finset.sum_congr rfl
+        intro i _
+        rw [← Finset.sum_sub_distrib]
+        exact Finset.sum_congr rfl fun j _ => by ring
+      _ = _ := by simp only [← Finset.mul_sum, Finset.sum_sub_distrib, ← Finset.sum_mul]
+    simpa only [he, hv, hx, one_mul, mul_zero, sub_zero] using hd
+
+/-- Gram determinant of the additivity and Wronskian rows for three disjoint
+prime supports, with A, B and C the squared norms of the relative rows. -/
+theorem wronskian_gram {R : Type*} [CommRing R] (X Y H A B C : R) (h : X+Y = H) :
+    (X^2*A + Y^2*B + H^2*C) * ((X*Y)^2*(A+B)) - (X*Y*(-X*A+Y*B))^2 =
+      (X*Y*H)^2*(A*B+A*C+B*C) := by
+  rw [← h]
+  ring
+
+/-- The central-section upper bound and the two cones lower bound translate
+to a dimension-explicit ratio of the two Minkowski product bounds. -/
+theorem wronskian_section_ratio {h b V U m : ℝ} (hh : 0 < h) (hb : 0 < b) (hV : 0 < V)
+    (hsec : V ≤ 2*b*U) (hcones : 2*b*U ≤ m*V) :
+    h/b ≤ 2*h*U/V ∧ 2*h*U/V ≤ m*(h/b) := by
+  constructor
+  · apply (div_le_div_iff₀ hb hV).2
+    nlinarith [mul_nonneg hh.le (sub_nonneg.mpr hsec)]
+  · rw [← mul_div_assoc m h b]
+    apply (div_le_div_iff₀ hV hb).2
+    nlinarith [mul_nonneg hh.le (sub_nonneg.mpr hcones)]
+
+#print axioms wronskian_kernel_minors
+#print axioms wronskian_gram
+#print axioms wronskian_section_ratio
+
 end Beal
