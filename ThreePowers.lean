@@ -16,6 +16,7 @@ public import Mathlib.GroupTheory.Goursat
 public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 public import Mathlib.LinearAlgebra.Matrix.Trace
+public import Mathlib.LinearAlgebra.Matrix.SpecialLinearGroup
 public import Mathlib.NumberTheory.Padics.Hensel
 public import Mathlib.NumberTheory.Padics.PadicVal.Basic
 public import Mathlib.RingTheory.Polynomial.Dickson
@@ -4666,5 +4667,66 @@ theorem radical_scaled_power_sum {R : Type*} [CommSemiring R]
 
 #print axioms radical_trace_lift_count
 #print axioms radical_scaled_power_sum
+
+/-- Normalizing the dyadic coefficient in Ribet's equation preserves an even
+middle base in the exceptional residue one when the even valuation is at least three. -/
+theorem frey_dyadic_coefficient {n p : ℕ} (hn : 3 ≤ n) (u : ℕ) :
+    2^n * u^p = 2^(n%p) * (2^(n/p) * u)^p ∧
+    (n%p = 1 → 2 ∣ 2^(n/p) * u) := by
+  constructor
+  · calc
+      _ = 2^(n%p + (n/p)*p) * u^p := by rw [Nat.mul_comm (n/p) p, Nat.mod_add_div]
+      _ = _ := by rw [pow_add, pow_mul, mul_pow, mul_assoc]
+  · intro hk
+    have hd : n/p ≠ 0 := by
+      intro he
+      have hn' := Nat.mod_add_div n p
+      rw [hk, he, mul_zero, add_zero] at hn'
+      omega
+    exact dvd_mul_of_dvd_left (dvd_pow_self 2 hd) _
+
+/-- The determinant-one part of the largest residual image dies in every
+finite quotient of order prime to the characteristic. -/
+theorem frey_sl2_prime_to_quotient (p : ℕ) [Fact p.Prime] {G : Type*} [Group G]
+    [Finite G] (hG : ¬p ∣ Nat.card G)
+    (f : Matrix.SpecialLinearGroup (Fin 2) (ZMod p) →* G)
+    (A : Matrix.SpecialLinearGroup (Fin 2) (ZMod p)) : f A = 1 := by
+  refine Matrix.SL2.transvection_induction (fun B => f B = 1) ?_ ?_ A
+  · intro i j hij c
+    let T (x : ZMod p) := Matrix.SpecialLinearGroup.transvection hij x
+    have hpow (k : ℕ) : (T c)^k = T ((k : ZMod p)*c) := by
+      induction k with
+      | zero => simp [T]
+      | succ k ih =>
+        rw [pow_succ, ih, Nat.cast_succ, add_mul, one_mul]
+        exact (Matrix.SpecialLinearGroup.transvection_add hij _ _).symm
+    have hfp : (f (T c))^p = 1 := by rw [← map_pow, hpow]; simp [T]
+    rcases (Nat.dvd_prime (Fact.out : p.Prime)).mp (orderOf_dvd_of_pow_eq_one hfp) with h | h
+    · exact orderOf_eq_one_iff.mp h
+    · exact (hG (h ▸ orderOf_dvd_natCard (f (T c)))).elim
+  · intro B C hB hC
+    simp [hB, hC]
+
+/-- The four halves of a marked root use the square roots of its two differences. -/
+theorem frey_four_division_chord {F : Type*} [CommRing F] (s t z : F) :
+    z*(z+s^2)*(z+t^2) - ((s+t)*z)^2 = z*(z-s*t)^2 := by ring
+
+/-- Once squarefree parts are pairwise coprime, a selected factor carrying
+p in a product equal to p or p*q must have one of these two values. -/
+theorem frey_squareclass_carrier {p q k : ℕ} (hp : p.Prime)
+    (hq : q = 1 ∨ q.Prime) (hpk : p ∣ k) (hk : k ∣ p*q) :
+    k = p ∨ k = p*q := by
+  obtain ⟨v, rfl⟩ := hpk
+  have hv : v ∣ q := Nat.dvd_of_mul_dvd_mul_left hp.pos hk
+  have hv' : v = 1 ∨ v = q := by
+    rcases hq with rfl | hq
+    · exact Or.inl (Nat.dvd_one.mp hv)
+    · exact (Nat.dvd_prime hq).mp hv
+  rcases hv' with rfl | rfl <;> simp
+
+#print axioms frey_dyadic_coefficient
+#print axioms frey_sl2_prime_to_quotient
+#print axioms frey_four_division_chord
+#print axioms frey_squareclass_carrier
 
 end Beal
