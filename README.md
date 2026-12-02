@@ -12,7 +12,9 @@ Write $H=A^r+B^s=C^u$ and let $R$ be the product of the distinct primes dividing
 
 Each prime dividing a base contributes its term’s exponent to a lower bound for the divisor count. Comparing all three contributions on the same equality gives an effective height bound when the exponents are sufficiently large relative to the primes, even with all three labels and the primes themselves varying. There can still be large primes in squarefree bases and two summands of comparable size. On that family the exact divisor count cancels from the balanced height comparison. The finite ranges in the theorem have yet to be checked. [Height bound and hypotheses](Results.md#height-from-the-prime-factors-of-all-three-terms)
 
-A further height argument needs a consequence of the exact sum that controls the remaining large primes. The numerical estimates already admit three coprime powers approaching equality from below at arbitrarily large heights. An estimate that also holds for those examples cannot establish the proposed cutoff. [Construction and remaining gap](BalancedOutsidePrimes.md#the-complementary-height-range) · [Research record](research/records/height-bound-for-three-exact-powers.json)
+For fixed distinct outside primes $d,e\ge7$, a large exponent $p$ on the even base $B$ forces $\log B\ge c(d,e)p^3$. An explicit superelliptic height estimate retains every prime of $B$ after any rational rescaling of the outside bases. When $B$ is squarefree the resulting inequality holds automatically for large $p$. This comparison is retired. Reopening the even-base approach requires an independent upper bound on the same $\log B$ that contradicts its cubic growth with the base primes and multiplicities free. [Comparison and scope](Results.md#why-the-superelliptic-estimate-leaves-the-even-base-unbounded)
+
+For full Beal the height target still needs a consequence of the exact sum that controls the remaining large primes. The numerical estimates admit three coprime powers approaching equality from below at arbitrarily large heights. [Construction and remaining gap](BalancedOutsidePrimes.md#the-complementary-height-range) · [Research record](research/records/height-bound-for-three-exact-powers.json)
 
 ## Pathways to resolving the conjecture
 
@@ -72,6 +74,7 @@ flowchart TD
     R -->|Fixed line cover and modular comparison| G["For large p the full system is residually<br/>reducible and both outside primes divide B"]
     G -->|Every prescribed prime eventually divides B| CS["For fixed outside primes d,e ≥ 7 and fixed primes<br/>in the cube-free and squarefree parts, only finitely<br/>many primitive equalities remain"]
     G -->|Large p forces many base primes| W
+    G -->|Forced primes persist after rescaling| EB["Retired · Bound the even base by rescaling<br/>the superelliptic equation"]
     G -->|Large p forces 3 into the even base| I
     L -->|Fixed outside primes at least 7| V["At large p the cubic field has even class number<br/>and every prescribed prime eventually splits in the extension"]
     G -->|Every fixed prime eventually divides B| V
@@ -138,6 +141,7 @@ flowchart TD
     click X href "#a-bound-with-crossed-outside-primes"
     click R href "#modular-reference-for-every-even-base"
     click G href "#both-outside-primes-divide-the-even-base"
+    click EB href "#superelliptic-estimate-for-the-even-base"
     click E href "#finiteness-with-an-elliptic-quotient"
     click J href "#forcing-an-elliptic-quotient"
     click A href "#current-direction"
@@ -267,6 +271,7 @@ Each route links to its hypotheses and evidence. The [full results catalogue](Re
 
 | Route | Demonstrated obstacle and evidence |
 | --- | --- |
+| <a name="superelliptic-estimate-for-the-even-base"></a>Superelliptic estimate for the even base | For fixed distinct primes $d,e\ge7$ the tested upper bound for the rescaled coordinate is at least $\operatorname{rad}(B)^{3d^2e^2}$ in both outside orderings. It holds automatically at large $p$ when $B$ is squarefree. [Proof, divisor-count obstruction and checks](Results.md#why-the-superelliptic-estimate-leaves-the-even-base-unbounded) |
 | <a name="companion-reciprocity-for-forbidden-divisors"></a>Companion reciprocity for forbidden divisors | When the designated prime is coprime to both companion labels, the full product of local symbols cancels above each actual base prime separately. Solvable-field Frobenius prescriptions remain compatible on switching labels. [Proof and limits](Results.md#what-companion-reciprocity-at-a-base-prime-decides) |
 | <a name="rank-two-inertia-at-rational-cusps"></a>Rank-two recovery from three rational cusps | A global degree-$g$ coefficient action on a polarized family of dimension $g$ leaves only finite projective orders $1,2,3$. Three finite cusps, or one projectively trivial cusp, give constant polarized moduli. [Theorem and scope](Results.md#the-rank-two-family-at-three-rational-cusps) |
 | <a name="a-base-exclusion-from-the-intersection"></a>A base exclusion from the intersection | The only possible quadratic agreement is forced by a base’s square class. Both the trivial and quadratic intersections occur on primitive sums with two exact powers. The test imposes no further condition on the bases of a prospective counterexample. [Examples and joint action](FreyDivisionFields.md#the-intersection) |
