@@ -4201,4 +4201,66 @@ theorem frey_three_smaller_height {u v l : ℕ} (hv : v < u) (hl : 2 ≤ l) :
 #print axioms frey_three_linear_power
 #print axioms frey_three_smaller_height
 
+/-- The quotient at the root 0, in coordinates where the other two roots solve a quadratic. -/
+theorem frey_two_quotient_map (A B x y : ℚ) (hx : x ≠ 0) (h : y^2 = x*(x^2+A*x+B)) :
+    let X := x + A + B/x
+    let Y := y*(1-B/x^2)
+    Y^2 = X*(X^2-2*A*X+(A^2-4*B)) := by
+  dsimp
+  rw [mul_pow, h]
+  field_simp [hx]
+  ring
+
+/-- A second rational root on the quotient is equivalent to the square condition on B. -/
+theorem frey_two_split_criterion (A B : ℚ) :
+    (∃ z : ℚ, z^2-2*A*z+(A^2-4*B) = 0) ↔ ∃ w : ℚ, B = w^2 := by
+  constructor
+  · rintro ⟨z, hz⟩
+    exact ⟨(z-A)/2, by linear_combination -hz/4⟩
+  · rintro ⟨w, rfl⟩
+    exact ⟨A+2*w, by ring⟩
+
+/-- The gcd removed from the sum and difference of primitive square roots divides two. -/
+theorem frey_two_sum_difference_gcd {a c : ℕ} (hle : a ≤ c) (hc : a.Coprime c) :
+    Nat.gcd (c-a) (c+a) ∣ 2 := by
+  have hm := Nat.gcd_dvd_left (c-a) (c+a)
+  have hn := Nat.gcd_dvd_right (c-a) (c+a)
+  have ha := Nat.dvd_sub hn hm
+  have hz := dvd_add hm hn
+  rw [show c+a-(c-a) = 2*a by omega] at ha
+  rw [show (c-a)+(c+a) = 2*c by omega] at hz
+  simpa [Nat.gcd_mul_left, hc.gcd_eq_one] using Nat.dvd_gcd ha hz
+
+/-- The complementary difference and the inverse operation after primitive normalization. -/
+theorem frey_two_normalized_differences {R : Type*} [CommRing R] (a c d m n : R)
+    (hm : d*m = c-a) (hn : d*n = c+a) :
+    d^2*(n^2-m^2) = 4*a*c ∧ d*(n-m) = 2*a ∧ d*(n+m) = 2*c := by
+  have hd : d*(n-m) = 2*a := by linear_combination hn-hm
+  have hs : d*(n+m) = 2*c := by linear_combination hn+hm
+  refine ⟨?_, hd, hs⟩
+  calc
+    _ = (d*(n-m))*(d*(n+m)) := by ring
+    _ = _ := by rw [hd, hs]; ring
+
+/-- When the two odd roots share an exponent and the remaining term divided by four
+is a power, their coprime half-sum and half-difference give a smaller power equality. -/
+theorem frey_two_half_descent {m n z A C k q : ℕ} (hm : 0 < m) (hc : m.Coprime n)
+    (hprod : m*n = z^k) (hd : n = m+A^q) (hs : n+m = C^q) :
+    ∃ U V : ℕ, m = U^k ∧ n = V^k ∧
+      U^(k*2) + (A*C)^q = V^(k*2) ∧ V^(k*2) < (C^q)^2 := by
+  obtain ⟨U, hU⟩ := exists_eq_pow_of_mul_eq_pow (Nat.isUnit_iff.mpr hc.gcd_eq_one) hprod
+  obtain ⟨V, hV⟩ := exists_eq_pow_of_mul_eq_pow (Nat.isUnit_iff.mpr hc.symm.gcd_eq_one)
+    (by simpa only [Nat.mul_comm n m] using hprod : n*m = z^k)
+  refine ⟨U,V,hU,hV,?_,?_⟩
+  · rw [pow_mul, pow_mul, ← hU, ← hV, mul_pow, ← hs, hd]
+    ring
+  · rw [pow_mul, ← hV, ← hs]
+    exact Nat.pow_lt_pow_left (by omega) (by decide)
+
+#print axioms frey_two_quotient_map
+#print axioms frey_two_split_criterion
+#print axioms frey_two_sum_difference_gcd
+#print axioms frey_two_normalized_differences
+#print axioms frey_two_half_descent
+
 end Beal
