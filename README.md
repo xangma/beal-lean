@@ -6,13 +6,11 @@
 
 ## Current direction
 
-### Can the three perfect powers give a new class group restriction?
+### Must the largest exponent give a nontrivial Kummer extension?
 
-For a primitive positive sum $X+Y=H$, remove the largest cube factor from $XYH$ and call the remaining integer $n$. When the product contains exactly three factors of two, infinitely many explicit values of $n$ are impossible. A unit in the cubic field $\mathbb Q(\sqrt[3]{4n})$ violates the reciprocity law that every such sum must satisfy. A Beal equality in this range would have an even cube and two odd powers. [Excluded family and proof](Results.md#the-marked-conductor-and-an-infinite-family-of-excluded-cube-classes)
+Choose a term $W=B^p$ of largest reduced exponent in a hypothetical counterexample. The known small-signature results give $p\ge5$ prime. In either placement write $W=|D_0-A^r|$, with $D_0$ the signed third term. Over a field containing an $r$th root of $D_0$ and the required roots of unity, adjoin the $p$th roots of the factors of $D_0-A^r$. At each prime $\ell\mid W$ away from $rp$, the ramification index is $p/\gcd(p,v_\ell(W))$. A true $p$th power removes that ramification. The known examples with two exact powers and a prime of multiplicity one in $W$ give index $p$ there. [Ramification calculation and scope](Results.md#ramification-at-the-proposed-third-exponent) · [Small signatures already covered](FullConjecture.md#a-height-estimate-that-would-suffice)
 
-When $16\mid XYH$ and $3\mid XYH$, the marked quadratic extension on the full-image branch is everywhere unramified. Its character is trivial on the classes of primes over odd divisors of the product. The two-descent class takes the same value on the marked point $P$ and its triple $3P$, since their difference is $2P$. [Exact quotient and local behavior](PrimitiveCubicPoint.md#exact-conductor-and-the-frey-quartic) · [Two-descent map](PrimitiveCubicPoint.md#a-quadratic-character-that-must-split-at-the-base-primes)
-
-Do the separate roots $A,B,C$ in $X=A^r$, $Y=B^s$, $H=C^u$ impose a further relation in the ideal class group modulo squares? The test starts with a sum having two exact powers, follows its point under tripling, and tracks the prime divisors of each sum. Progress requires a condition in which the third global power contributes information beyond the common character. [Known two-power examples](PrimitiveCubicPoint.md#finitely-many-halves-and-splitting-at-prescribed-primes)
+Can the equality force at least one specified factor to give a nontrivial class modulo $p$th powers, even after allowing roots of unity and choosing the order of the other two terms? Since $p$ is largest, adjoining the roots of unity to the field of an individual $r$th root has degree prime to $p$. This permits a norm test in the smaller field. Even a nontrivial class would still require a global obstruction as the bases and fields vary. [Specified factors and remaining implication](Results.md#ramification-at-the-proposed-third-exponent) · [Earlier nontriviality theorem under extra hypotheses](MiddleRayRanks.md#the-class-supplied-by-the-equality)
 
 ## Pathways to resolving the conjecture
 
@@ -29,7 +27,7 @@ config:
 ---
 flowchart TD
     accTitle: Which arguments reach a primitive Beal equality
-    accDescr: The exact conductor of the marked quadratic extension excludes infinitely many cube classes when the product contains exactly three factors of two. The active question asks what further obstruction follows from all three inputs being perfect powers.
+    accDescr: Tripling preserves the marked quadratic character while producing larger sums that pass its tests. The active route uses the largest exponent to form a different extension and asks whether the equality forces a nontrivial radical class.
     B["A hypothetical primitive equality"]
     B -->|Squarefree parts of all three terms| SC["A smaller positive primitive sum exists<br/>in the same three square classes"]
     SC --> SM["Retired · Use a minimum-height conic point<br/>to descend with all three powers"]
@@ -45,7 +43,9 @@ flowchart TD
     Q --> FI
     FI -->|Quadratic extension from the marked point| CF["Exact conductor at 2 and 3<br/>and quartic field discriminant"]
     B -->|Exactly three factors of 2 in the even term| CU["Infinitely many cube classes are<br/>impossible for any primitive sum"]
-    CF -.-> A["Active · Do the three powers impose<br/>a new class group restriction?"]
+    CF -->|Everywhere unramified| TR["Retired · Extract a new obstruction from<br/>the three ideal roots and the marked character"]
+    B -->|Choose a term of largest exponent| KI["The multiplicity of each prime away from rp<br/>determines its inertia in the radical extension"]
+    KI -.-> A["Active · Must at least one specified factor<br/>give a nontrivial Kummer class?"]
     M -->|Even cube or power of two at least height| RI["The Frey curve has irreducible 3-torsion"]
     M -->|Three rational subgroups of order two| SQ["Another triple requires the sum<br/>and a summand to be squares"]
     SQ -->|Exact height and power test| IS["Retired · Isogeny descent for an even cube<br/>or power of two at least height"]
@@ -89,6 +89,8 @@ flowchart TD
     click EQ href "#frey-subgroups-and-marked-halves"
     click FI href "#full-mod-3-image"
     click CF href "#conductor-of-the-marked-extension"
+    click TR href "#the-three-roots-in-the-marked-class-group"
+    click KI href "#ramification-at-the-third-exponent"
     click CU href "#excluded-cube-free-products"
     click RI href "#irreducible-three-torsion-at-least-height"
     click SQ href "#rational-two-isogeny-endpoints"
@@ -128,6 +130,7 @@ Each route links to its hypotheses and evidence. The [full results catalogue](Re
 
 | Route | Result and evidence |
 | --- | --- |
+| <a name="ramification-at-the-third-exponent"></a>Ramification at the third exponent | At $\ell\mid W$ away from $rp$, adjoining the specified radicals gives inertia order $p/\gcd(p,v_\ell(W))$. It is one for $W=B^p$ and is $p$ at a prime of multiplicity one in the two-power examples. The global classes can still be trivial. [Factors and exact hypotheses](Results.md#ramification-at-the-proposed-third-exponent) |
 | <a name="excluded-cube-free-products"></a>Excluded cube-free products | For infinitely many explicit cube-free integers $n$, no primitive positive $X+Y=H$ satisfies $XYH=nt^3$ and $v_2(XYH)=3$. For Beal this excludes an even cube with base twice an odd integer in these classes for all choices of the odd exponents. [Family and unit proof](Results.md#the-marked-conductor-and-an-infinite-family-of-excluded-cube-classes) |
 | <a name="conductor-of-the-marked-extension"></a>Conductor of the marked extension | With full mod-3 image, the quadratic extension is everywhere unramified exactly when $v_2(XYH)\ge4$ and $3\mid XYH$. Its conductor gives the exact discriminant of the quartic field of a Frey subgroup. [Local behavior, class group restrictions and field discriminant](Results.md#the-marked-conductor-and-an-infinite-family-of-excluded-cube-classes) |
 | <a name="frey-subgroups-and-marked-halves"></a>Frey subgroups and marked halves | For every primitive positive equality $X+Y=H$, the four order-three subgroups of the Frey curve correspond to the four halves of the marked point. The explicit inverse maps preserve each individual field of definition. [Four-point theorem and proof](Results.md#the-four-halves-determine-the-frey-mod-3-image) |
@@ -211,6 +214,7 @@ Each route links to its hypotheses and evidence. The [full results catalogue](Re
 
 | Route | Demonstrated obstacle and evidence |
 | --- | --- |
+| <a name="the-three-roots-in-the-marked-class-group"></a>The three roots in the marked class group | With full mod-3 image and $48\mid XYH$, tripling produces larger primitive sums with the same quadratic character and new primes at which it splits. There are infinite sequences with two odd cubes and an even term that never becomes a proper power. Taking the three rational ideal roots adds only principal ideals. The tested ideal away from the product gives the existing marked class. [Proof, geometric scope and certified example](Results.md#why-the-three-ideal-roots-do-not-distinguish-the-third-power) |
 | <a name="height-from-the-product-of-derivative-sizes"></a>Height from the product of derivative sizes | The exact product of the successive minima with zero Wronskian leaves room for the elementary lower bound on the shortest derivative with nonzero Wronskian. The comparison gives no stronger height bound for any reduced signature. [Covolume calculation, integer bounds and verification](Results.md#why-the-derivative-product-does-not-bound-the-height) |
 | <a name="isogeny-descent-for-an-even-cube-or-power-of-two"></a>Isogeny descent for an even cube or power of two | For either even term at least height, irreducibility at 3 makes the degree-two list exhaustive. The arithmetic of the two square roots rules out a smaller three-power neighbor on that list. The original equalities remain open. [Exhaustion and obstruction](Results.md#primitive-triples-reached-by-rational-2-isogenies) |
 | <a name="minimum-height-conic-descent"></a>Descent through a minimum-height conic point | In every sum of least height in the three square classes, a prime occurs exactly once or twice. If the original right side is the cube of a squarefree base, even changing exponents and permuting classes cannot give a smaller three-power sum in those classes. In general a point at an intermediate height remains possible. [Size obstruction and finite-congruence examples](Results.md#the-smallest-sum-in-the-three-square-classes) |
@@ -239,7 +243,7 @@ Each route links to its hypotheses and evidence. The [full results catalogue](Re
 
 ## Reproduce
 
-Run the commands from the repository root. Lean checks the four-point correspondence's algebraic identities and the identities used at two and three. PARI/GP tests the conductor and field discriminants on six additive triples and the obstructing unit at $k=29$. The classification of the Galois action, the conductor and the infinite exclusion have written proofs. The Python command checks rational halving on all 8,771 unordered primitive inputs of heights 3 through 240. [Conductor and exclusion](Results.md#the-marked-conductor-and-an-infinite-family-of-excluded-cube-classes) · [Four-point verification](Results.md#the-four-halves-determine-the-frey-mod-3-image) · [Halving verification](Results.md#what-rational-halving-forces-at-least-height)
+Run the commands from the repository root. Lean checks the tripling identities. PARI/GP verifies the marked class, splitting on both prime supports and an ideal over 17 for $32+49=81$. It also checks the six earlier conductor examples and the unit at $k=29$. The class group and varying-exponent ramification arguments have written proofs. The Python command checks rational halving on all 8,771 unordered primitive inputs of heights 3 through 240. [Tripling verification](Results.md#why-the-three-ideal-roots-do-not-distinguish-the-third-power) · [Conductor checks](Results.md#the-marked-conductor-and-an-infinite-family-of-excluded-cube-classes) · [Halving verification](Results.md#what-rational-halving-forces-at-least-height)
 
 ```sh
 python3 -B verify_cubic_halving.py

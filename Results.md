@@ -2,6 +2,28 @@
 
 The proof notes below give the hypotheses, deductions and certificates for each route. The README records which question is being pursued. [Current direction](README.md#current-direction) · [Proof pathway](README.md#pathways-to-resolving-the-conjecture)
 
+## Why the three ideal roots do not distinguish the third power
+
+Let $X+Y=H$ be a positive primitive sum, $M=XYH$ and $M=nt^3$ with $n$ cube-free. Assume $48\mid M$ and full mod-3 image for its Frey curve. The quadratic character of the marked point on $y^2=x^3+16n^2$ is then everywhere unramified. **Tripling this point gives a larger primitive sum with the same character.** Two terms are odd cubes. The even term is $27M(X^2+XY+Y^2)^3$. Its prime divisors include every divisor of $M$. The valuations at those primes stay the same except at three, where the valuation increases by three. At each iteration new primes enter the support, and every prime ideal over each new odd divisor also splits. [Tripling formulas and normalization](PrimitiveCubicPoint.md#tripling-and-the-ordinary-class-group)
+
+In the known controls with odd terms $A^d,C^e$ for distinct primes $A,C>3$ and distinct prime exponents $d,e\ge7$, the even term of every tripled sum has valuations $d,e$ at $A,C$. Their gcd is one, so that term never becomes a proper power. Each iterate still passes the marked splitting test at all of its own primes. Tripling increases the height even for a genuine equality. [Controls and exact local scope](PrimitiveCubicPoint.md#tripling-and-the-ordinary-class-group)
+
+There is a restriction outside the product. Let $D$ be the odd part of $|X-Y|$. The square root ideal of the marked square class gives $\eta\in\mathrm{Cl}(K)[2]$, where $K=\mathbb Q(\sqrt[3]{4n})$. Its character value is the Jacobi symbol $(3/D)$. A value of $-1$ forces a direct factor of order two in $\mathrm{Cl}(K)$. For $32+49=81$, PARI/GP certifies this factor using the degree-one prime above $17$. The tripled sum has odd cubes $446671^3,696401^3$, while the even term retains valuations five at two and two at seven. [Marked ideal and certificate](PrimitiveCubicPoint.md#tripling-and-the-ordinary-class-group) · [PARI/GP](verify_marked_conductor.gp)
+
+Taking the ideal roots of $(A^r),(B^s),(C^u)$ gives the principal ideals $(A),(B),(C)$. Their factors lie over known product primes. The marked ideals over primes dividing the three signed differences all give the same class after imposing the known relations. For pairwise coprime reduced exponents the tested divisor also stays geometrically irreducible on adjoining the three roots. For repeated exponents its components can separate, and the marked identity still fixes their product. This closes the proposed ideal-root test. The unrestricted full-image branch and the remaining reducible cases are open. [Ideal and divisor calculations](PrimitiveCubicPoint.md#tripling-and-the-ordinary-class-group)
+
+## Ramification at the proposed third exponent
+
+Choose a term $W=B^p$ and write $W=|D_0-A^r|$, with $D_0$ a signed power of the third base. Put $\beta^r=D_0$ and $F=\mathbb Q(\mu_r,\mu_p,\beta)$. Adjoin to $F$ the $p$th roots of all $\beta-\zeta_r^i A$. For any $\ell\mid W$ with $\ell\nmid rp$, the inertia order above $\ell$ in this relative extension is
+
+$$
+\frac{p}{\gcd(p,v_\ell(W))}.
+$$
+
+The factorization of $D_0-A^r$ gives precisely one nonunit factor at each such place, of valuation $v_\ell(W)$. Thus the true power condition removes all relative ramification away from $rp$, while a prime of multiplicity one outside $rp$ in a two-power control has inertia order $p$. The formula holds for odd prime labels and for the label four. It tests the global power at these prime divisors. The exceptional primes and the possibility that every specified radical already has a root in $F$ remain. [Written Kummer calculation](PrimitiveCubicPoint.md#tripling-and-the-ordinary-class-group) · [Kummer extensions](https://stacks.math.columbia.edu/tag/09I6)
+
+In any surviving reduced signature one can choose the largest exponent $p$, a prime at least five, so $r\le p$. For a normalized factor $\zeta_r^i\beta-A$, take $E=\mathbb Q(\zeta_r^i\beta)$. Then $F=E(\mu_r,\mu_p)$ has degree over $E$ dividing $\varphi(r)(p-1)$, prime to $p$. The norm therefore makes $E^\times/E^{\times p}\longrightarrow F^\times/F^{\times p}$ injective. The two normalizations of the factors differ, after reindexing, by roots of unity. When $r=p$ such a root can itself have nontrivial class. Whether the original powers force a specified factor to have a class beyond roots of unity is open, as is a global upper bound excluding the resulting extensions. [Small-signature coverage](FullConjecture.md#a-height-estimate-that-would-suffice) · [Earlier nontriviality under stronger hypotheses](MiddleRayRanks.md#the-class-supplied-by-the-equality)
+
 ## The marked conductor and an infinite family of excluded cube classes
 
 For a primitive positive sum $X+Y=H$, write $XYH=nt^3$ with $n$ cube-free and let $m=v_2(XYH)\ge3$. For each positive $k\equiv29\bmod36$, take $n$ to be the cube-free part of $((k^3+1)/2)^2$. **No such sum has this $n$ and $m=3$.** Infinitely many distinct $n$ occur. For Beal, $m=3$ means that the even term is the cube of twice an odd integer. The exclusion works on either side of the equality and for every choice of the two odd exponents. A general counterexample could have a different cube-free product or a larger $m$. [Unit obstruction and infinitude proof](PrimitiveCubicPoint.md#exact-conductor-and-the-frey-quartic)
@@ -877,6 +899,8 @@ At $p=31$, a primitive solution with $3\mid BC$ and $5\mid AC$ would give a four
 ## Reproduce
 
 ### Lean and PARI/GP
+
+For tripling, the same two commands below check the new polynomial identities and the example $32+49=81$. The full Lean file passed at worker revision `e18ce8a`. PARI/GP checked the elliptic group law, equality of the two square classes, splitting on both prime supports and the nonsquare ideal class of order two. The general ideal, divisor and varying-exponent ramification arguments have written proofs. [Lean identities](ThreePowers.lean) · [PARI/GP certificate](verify_marked_conductor.gp) · [Mathematical scope](#why-the-three-ideal-roots-do-not-distinguish-the-third-power)
 
 Run `gp -q -f verify_marked_conductor.gp` and `lake env lean ThreePowers.lean` for the marked conductor calculation. The GP script tests the six inputs $1+(2^m-1)=2^m$ and $1+2^m=2^m+1$ for $m=3,4,5$, including certified odd ordinary class numbers at each of the ramified conductor norms. The written proof covers unrestricted inputs under its stated hypotheses. [Proof and verification scope](#the-marked-conductor-and-an-infinite-family-of-excluded-cube-classes)
 
