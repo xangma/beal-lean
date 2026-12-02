@@ -6,15 +6,13 @@
 
 ## Current direction
 
-### Can the three exact powers bound the height uniformly as the exponents and primes vary?
+### Does one radical bound with exponent below two thirds cover every reduced signature?
 
-Write $H=A^r+B^s=C^u$ and let $R$ be the product of the distinct primes dividing $ABC$. A primitive counterexample would satisfy $H\ge2^{80}$ and $R^{105}<H^{71}$. An estimate $H^6\le2^{96}R^7$ for the same three powers would put it below the published search bound. [Height reduction and search range](FullConjecture.md#a-height-estimate-that-would-suffice)
+Write $H=A^r+B^s=C^u$ and let $R$ be the product of the distinct primes dividing $ABC$. Every primitive counterexample would satisfy $R<H^{71/105}$. The next question is whether $R<H^{2/3-\delta}$ holds for some explicit $\delta>0$ independent of all three exponents. The comparison $R<H^{1/r+1/s+1/u}$ gives a way to identify exactly which exponent triples still need a stronger argument. [Existing bound](FullConjecture.md#a-height-estimate-that-would-suffice) · [Research record](research/records/radical-below-two-thirds.json)
 
-Each prime dividing a base contributes its term’s exponent to a lower bound for the divisor count. Comparing all three contributions on the same equality gives an effective height bound when the exponents are sufficiently large relative to the primes, even with all three labels and the primes themselves varying. There can still be large primes in squarefree bases and two summands of comparable size. On that family the exact divisor count cancels from the balanced height comparison. The finite ranges in the theorem have yet to be checked. [Height bound and hypotheses](Results.md#height-from-the-prime-factors-of-all-three-terms)
+The threshold matters because a separate estimate $H\le K R^{3/2}$ would then imply $H^{3\delta/2}<K$, leaving an explicit finite check for an effective uniform $K$. Both the radical improvement and that height estimate are open. The existing height theorem already bounds families where the exponents are sufficiently large relative to the primes. Balanced sums with large primes in squarefree bases remain a central difficulty. [Full height question](research/records/height-bound-for-three-exact-powers.json) · [Height theorem and remaining families](Results.md#height-from-the-prime-factors-of-all-three-terms)
 
-For fixed distinct outside primes $d,e\ge7$, a large exponent $p$ on the even base $B$ forces $\log B\ge c(d,e)p^3$. An explicit superelliptic height estimate retains every prime of $B$ after any rational rescaling of the outside bases. When $B$ is squarefree the resulting inequality holds automatically for large $p$. This comparison is retired. Reopening the even-base approach requires an independent upper bound on the same $\log B$ that contradicts its cubic growth with the base primes and multiplicities free. [Comparison and scope](Results.md#why-the-superelliptic-estimate-leaves-the-even-base-unbounded)
-
-For full Beal the height target still needs a consequence of the exact sum that controls the remaining large primes. The numerical estimates admit three coprime powers approaching equality from below at arbitrarily large heights. [Construction and remaining gap](BalancedOutsidePrimes.md#the-complementary-height-range) · [Research record](research/records/height-bound-for-three-exact-powers.json)
+The latest even-base test is complete. For fixed distinct outside primes $d,e\ge7$ the available superelliptic estimate retains every prime of the even base after rational rescaling. For squarefree even bases it is compatible with the known cubic growth of the logarithm of the base. [Retired comparison](Results.md#why-the-superelliptic-estimate-leaves-the-even-base-unbounded)
 
 ## Pathways to resolving the conjecture
 
@@ -31,7 +29,7 @@ config:
 ---
 flowchart TD
     accTitle: Which arguments reach a primitive Beal equality
-    accDescr: The height and radical restrictions apply to every counterexample. The open question asks whether the three exact powers supply the missing uniform height bound. Separate branches record the limits of companion reciprocity and rank-two families at rational cusps.
+    accDescr: The height and radical restrictions apply to every counterexample. The active question asks which exponent triples still stand in the way of a radical exponent strictly below two thirds. The uniform height bound remains open.
     B["A hypothetical primitive equality"]
     B -->|Squarefree parts of all three terms| SC["A smaller positive primitive sum exists<br/>in the same three square classes"]
     SC --> SM["Retired · Use a minimum-height conic point<br/>to descend with all three powers"]
@@ -86,6 +84,7 @@ flowchart TD
     H -->|Lattice of arithmetic derivatives| WR["Retired · Bound the height from the<br/>product of derivative sizes"]
     H -->|Use each exponent at every prime of its base| HC["Height is bounded when the exponents are large<br/>relative to the product of the base primes"]
     HC -.-> A["Open · Bound the height on the remaining equalities<br/>with all exponents and base primes free"]
+    H -.-> RD["Open · Can the radical exponent fall<br/>strictly below two thirds for all signatures?"]
     H -.-> F["Fallback · Use a weaker uniform estimate<br/>and check the remaining finite range"]
     H -->|Test the wider estimate on Nitaj’s cubic| CP["On the Cohn family the estimate forces<br/>a large product of new primes of multiplicity one"]
     CP -.-> CH["Parked · Prove the wider height estimate<br/>along the Cohn family"]
@@ -100,7 +99,7 @@ flowchart TD
     CG --> RG["Retired · Recover the parameter from varying<br/>rank-two polarized moduli over Q"]
     DA -.-> DP["Parked · Exclude the remaining cases<br/>where p is the only odd witness"]
     classDef active fill:#d9f4e9,stroke:#24624c,color:#123c2f,stroke-width:3px
-    class A active
+    class RD active
     click B href "Beal.lean"
     click SC href "#a-smaller-sum-in-the-same-square-classes"
     click SM href "#minimum-height-conic-descent"
@@ -144,7 +143,8 @@ flowchart TD
     click EB href "#superelliptic-estimate-for-the-even-base"
     click E href "#finiteness-with-an-elliptic-quotient"
     click J href "#forcing-an-elliptic-quotient"
-    click A href "#current-direction"
+    click A href "research/records/height-bound-for-three-exact-powers.json"
+    click RD href "#current-direction"
     click P href "#the-common-lift-modulo-p-squared"
     click H href "FullConjecture.md#a-height-estimate-that-would-suffice"
     click HC href "#height-from-three-prime-supports"

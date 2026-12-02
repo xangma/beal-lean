@@ -1,0 +1,42 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "radical-below-two-thirds",
+  "question": "Does one radical bound with exponent below two thirds cover every reduced signature?",
+  "source": "README.md#current-direction",
+  "based_on": "0562a6546c7a8fe56b7a21961af1a57a2cba91f0",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Let A^r+B^s=C^u=H be a positive primitive Beal equality, with each exponent either 4 or an odd prime. Set R=rad(ABC) and allow every ordering of the exponents, with unrestricted base primes and multiplicities."
+    },
+    {
+      "role": "reported",
+      "statement": "The established reciprocal-exponent bound gives R<H^(71/105) on this domain.",
+      "source": "FullConjecture.md#a-height-estimate-that-would-suffice"
+    }
+  ],
+  "claim": "There is an explicit absolute delta>0 such that R<H^(2/3-delta) for every primitive Beal counterexample.",
+  "connection": "Such a margin, combined with an independently proved upper estimate H≤K R^(3/2) for an effective absolute K, would give H^(3 delta/2)<K and a finite range to check. The uniform height estimate is open.",
+  "method": "Use R<H^(1/r+1/s+1/u) to classify the reduced exponent triples near the threshold, including unbounded families. Match each exceptional family to the precise signed equations and hypotheses in primary sources. Give the margin on the covered complement and identify any stronger bound that depends on a recent preprint.",
+  "outcome": "open",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "FullConjecture.md#a-height-estimate-that-would-suffice",
+      "scope": "The elementary radical comparison and the established exclusions give the starting exponent 71/105."
+    }
+  ],
+  "remaining": "Identify every signature still obstructing a fixed margin, the strongest bound justified by established exclusions, and the exact external hypotheses for any improvement. An upper height bound and any finite search would remain separate obligations.",
+  "related": [
+    {
+      "relation": "depends_on",
+      "id": "height-and-radical"
+    },
+    {
+      "relation": "consults",
+      "id": "height-bound-for-three-exact-powers"
+    }
+  ]
+}
