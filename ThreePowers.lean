@@ -4628,4 +4628,43 @@ theorem radical_dilog_inversion {K : Type*} [Field K] (p : ℕ) (hp : (p : K) = 
 #print axioms radical_weighted_cycle
 #print axioms radical_dilog_inversion
 
+/-- On the line of simultaneous first-order lifts, each of the two
+trace tests can forbid at most one value of the free coordinate. -/
+theorem radical_trace_lift_count {K : Type*} [Field K] [Fintype K] [DecidableEq K]
+    (a b rhs u₀ v₀ : K) (ha : a ≠ 0) (hb : b ≠ 0) :
+    Fintype.card K - 2 ≤
+      (Finset.univ.filter fun u : K => u ≠ u₀ ∧ (rhs - a*u)/b ≠ v₀).card := by
+  let bad : Finset K := {u₀, (rhs - b*v₀)/a}
+  have hbad : bad.card ≤ 2 := by
+    dsimp [bad]
+    exact (Finset.card_insert_le _ _).trans (by simp)
+  have hsub : Finset.univ \ bad ⊆
+      Finset.univ.filter (fun u : K => u ≠ u₀ ∧ (rhs - a*u)/b ≠ v₀) := by
+    intro u hu
+    have hn := (Finset.mem_sdiff.mp hu).2
+    apply Finset.mem_filter.mpr
+    refine ⟨Finset.mem_univ _, fun h => hn (by simp [bad, h]), ?_⟩
+    intro h
+    have he : u = (rhs - b*v₀)/a := by
+      apply (eq_div_iff ha).2
+      linear_combination -(div_eq_iff hb).1 h
+    exact hn (by simp [bad, he])
+  have hc := Finset.card_le_card hsub
+  rw [Finset.card_sdiff_of_subset (Finset.subset_univ bad), Finset.card_univ] at hc
+  omega
+
+/-- Rescaling an additive triple with two exact powers repairs all
+three integer exponents while preserving its summand ratio. -/
+theorem radical_scaled_power_sum {R : Type*} [CommSemiring R]
+    (a b u v : R) (d e f h k : ℕ) (hH : a^d + b^e = u^f*v)
+    (hk : f*k = d*e*h+1) :
+    (a*v^(e*h))^d + (b*v^(d*h))^e = (u*v^k)^f := by
+  simp only [mul_pow, ← pow_mul]
+  rw [show e*h*d = d*e*h by ac_rfl, show d*h*e = d*e*h by ac_rfl,
+      ← add_mul, hH, Nat.mul_comm k f, hk, pow_succ]
+  ac_rfl
+
+#print axioms radical_trace_lift_count
+#print axioms radical_scaled_power_sum
+
 end Beal
