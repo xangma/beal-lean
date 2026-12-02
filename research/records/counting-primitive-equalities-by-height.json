@@ -3,7 +3,7 @@
   "schema_version": 2,
   "id": "counting-primitive-equalities-by-height",
   "question": "How many primitive three-power equalities can occur up to a given height?",
-  "source": "README.md#current-direction",
+  "source": "PrimitiveEqualityCount.md",
   "based_on": "444da5e49a2a5d32410a1875e3a90b2b65c67575",
   "hypotheses": [
     {
@@ -12,25 +12,55 @@
     }
   ],
   "claim": "For every real epsilon>0 there exists C_epsilon>0 such that N(T)≤C_epsilon T^epsilon for all T≥2, with one constant for the full domain.",
-  "connection": "This would rule out any collection of distinct primitive counterexamples whose count grows as a fixed positive power of the height limit. An isolated counterexample or a sparse infinite collection could still satisfy this bound.",
-  "method": "Separate the range with two large labels from the range with one large label and a bounded pair. For the latter, test whether normalizing by powers of the base of the high power reduces the number of representations to a point count on twists with genus bounded for that pair. Track Jacobian ranks, dependence on that base and the order of the exponent cutoffs. Account for every ordering and any low-genus cases.",
-  "outcome": "open",
+  "connection": "This rules out growth of the counterexample count as a fixed positive power of the height limit, including along subsequences. It is compatible with an isolated counterexample or a sufficiently sparse infinite collection.",
+  "method": "Choose k with 1/k≤epsilon and L=max(5,4k). Two labels at least L give at most 3 T^(2/L)(log_2 T)^2 possibilities. Only then maximize the two-power support exponents E over pairs below L and set P=max(L,k(E+1)). For a unique large label p≥P, sum the support bound over squarefree R≤T^(1/P), already allowing all p on each support. The remaining finite box uses fixed-signature finiteness, or effective bounded-height packing on fixed lifted curves for a computable C_k.",
+  "outcome": "proved",
   "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "PrimitiveEqualityCount.md",
+      "scope": "Counts distinct term triples for every reduced signature and height, all multiplicities and signed placements. The two thresholds are fixed in order before T. The fixed-cover and fixed-field construction also gives a computable C_k for exponent 1/k without finding all points on any of the fixed curves."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "ThreePowers.lean",
+      "declaration": "Beal.primitive_count_exponent_cutoff",
+      "command": "lake env lean ThreePowers.lean",
+      "scope": "For z>0 and k(E+1)≤p, z^p≤H implies (z^(E+1))^k≤H. This is the integer exponent inequality for summing the support bound."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://doi.org/10.5281/zenodo.24700489",
+      "scope": "Yi Yu, November 30, 2026, Theorem 1 and p. 4, already states the sub-power count for the broader Fermat–Catalan domain. The preprint proves an effective large-label estimate by a unit equation at a fixed base and invokes fixed-signature finiteness for the rest. The present proof uses Evertse–Silverman on a whole prime support and separately makes the full count constant computable. The primary PDF checked has SHA-256 e3275779efe50d94a526b8d41c1824626d1078d491d1481eb35c06108cf46b39."
+    },
     {
       "kind": "reference",
       "covers": "support",
       "source": "https://doi.org/10.1112/blms/27.6.513",
-      "scope": "Darmon and Granville give finiteness for a fixed hyperbolic signature. Dependence on that signature must be addressed when counting over variable labels."
+      "scope": "Darmon and Granville, Theorem 2 and §3. The finitely many hyperbolic signatures below the second cutoff contribute finitely many primitive solutions. Their cover and specialization supply a separate way to count up to T effectively."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://ir.cwi.nl/pub/1788/1788D.pdf#page=2",
+      "scope": "Evertse–Silverman, Theorem 1(a), counts rational S-integral x with f(x) a nonzero rational s-th power. The signed support lemma applies this to every bounded pair before the sum over R."
     },
     {
       "kind": "reference",
       "covers": "support",
       "source": "https://annals.math.princeton.edu/2021/194-1/p04",
-      "scope": "Dimitrov, Gao and Habegger bound the rational-point count of a smooth projective curve of genus at least two in terms of the genus, base-field degree and Mordell–Weil rank of the Jacobian."
+      "scope": "Alternative considered. Their Theorem 1.1 retains the Jacobian rank and requires genus at least two. The moving-support proof uses the S-integral theorem instead."
     }
   ],
-  "remaining": "Establish a uniform bound for the one-large-label range, sum it without constants depending on the moving exponent and determine effectivity. A growth estimate alone leaves the conjecture open.",
+  "remaining": "The bound gives neither emptiness nor finiteness across all signatures. It gives no largest possible height and excludes no individual equality beyond the unit and three-cube cases already known. The effective constant has not been evaluated.",
   "related": [
+    {
+      "relation": "depends_on",
+      "id": "counting-diagonal-sums-on-prime-support"
+    },
     {
       "relation": "consults",
       "id": "height-bound-for-three-exact-powers"

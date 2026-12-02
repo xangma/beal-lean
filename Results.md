@@ -1113,6 +1113,10 @@ Outside $(3,5,7)$, $(3,4,11)$ and the remaining two-cube family, every primitive
 
 For every signed power S-unit normalization of a primitive equality, the places in its root field already meet or exceed the number of cusp orbits. Its $S$-regulator is at least $(\log2)^4(\log Q)\log R/20$, with $Q$ the second-largest prime of $R$. On balanced squarefree bases this cost alone can exceed the height being bounded. [Proof](PowerSUnitHeight.md) · [Place and regulator theorem](research/records/power-s-unit-place-and-regulator-bounds.json) · [Height comparison](research/records/height-from-a-power-s-unit-equation.json)
 
+## Counting primitive equalities by height
+
+For each $\epsilon>0$, the number of distinct primitive positive three-power sums of height at most $T$ is at most $C_\epsilon T^\epsilon$, uniformly over all reduced exponents and bases. A constant is computable given an integer $k$ with $1/k\le\epsilon$. The proof counts all representations by two fixed powers whose signed sum has prime divisors in a given support, then sums over supports of the third term. A sparse infinite set of counterexamples remains possible. [Proof](PrimitiveEqualityCount.md) · [Counting theorem](research/records/counting-primitive-equalities-by-height.json) · [Signed support bound](research/records/counting-diagonal-sums-on-prime-support.json)
+
 ## Base sizes and balanced powers
 
 - **The smallest and largest bases must be separated.** Write $L=\min(A,B,C)>1$ and $N=\max(A,B,C)$. For every primitive equality with reduced exponents, $6500(\log N)^3\log(N/L)\ge\log(L/2)$, with natural logarithms. In one infinite family of squarefree bases, the two size comparisons force $r/u=11/5$ and $s/u=13/7$, putting both summands above $H/2$. [Base separation](ExponentGap.md#a-range-excluded-for-every-reduced-triple) · [Two-summand comparison](ExponentGap.md#both-summands-must-use-the-same-right-exponent)

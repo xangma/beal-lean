@@ -1,0 +1,49 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "counting-diagonal-sums-on-prime-support",
+  "question": "How many primitive representations by two fixed powers can have their signed sum supported on the primes of R?",
+  "source": "PrimitiveEqualityCount.md#counting-the-other-two-powers-on-a-prescribed-support",
+  "based_on": "12c22607d2c7503ca056d4a97882aff43c977d73",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Fix arbitrary integers r,s≥3, independent signs sigma,tau=±1 and a squarefree integer R≥1. Count ordered positive coprime a,b with W=sigma a^r+tau b^s>0 and rad(W) dividing R. Use rad(1)=1."
+    }
+  ],
+  "claim": "The number of these pairs, with no bound on the valuations of W or support of ab, is at most C_(r,s) R^E_(r,s) with explicit constants depending on r,s alone.",
+  "connection": "Every primitive three-power equality with two given labels supplies such a pair by isolating the third term in its actual signed position. For W=z^p its support product is at most T^(1/p) below height T. The same estimate covers every p on that support.",
+  "method": "Write W=Dw^lcm(r,s) and scale the remaining coordinates. Coprimality makes the reduced denominator of x recover w. Use Evertse–Silverman's Theorem 1(a) on each D, bound the splitting-field discriminant via a binomial after stripping r-th powers and use Minkowski and the ideal zeta function to bound its class number. Sum over valuation vectors modulo lcm(r,s).",
+  "outcome": "proved",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "PrimitiveEqualityCount.md#counting-the-other-two-powers-on-a-prescribed-support",
+      "scope": "Explicit constants for all r,s≥3, all signs and every squarefree R. The proof includes R=1, reducible binomials and the genus-one case of two cubes."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "ThreePowers.lean",
+      "declaration": "Beal.primitive_count_scaled_equation",
+      "command": "lake env lean ThreePowers.lean",
+      "scope": "Signed rational scaling by compatible powers of w gives the diagonal equation of right side D."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "ThreePowers.lean",
+      "declaration": "Beal.primitive_count_coordinate_injective",
+      "command": "lake env lean ThreePowers.lean",
+      "scope": "When numerators are coprime to their denominator roots, equality of the scaled rational coordinates recovers both the denominator root and numerator."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://ir.cwi.nl/pub/1788/1788D.pdf#page=2",
+      "scope": "Evertse–Silverman, Theorem 1(a) and Lemma 1, bound the number of admissible S-integers x via the degree of a field containing two roots, the size of S and a class-group factor."
+    }
+  ],
+  "remaining": "The exponent and prefactor depend on r,s. The estimate bounds a count and does not decide whether even one of the isolated terms is the third required perfect power."
+}

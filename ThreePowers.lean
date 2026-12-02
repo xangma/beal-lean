@@ -4965,4 +4965,42 @@ theorem power_sunit_product_card {ι : Type*} (S : Finset ι) (f : ι → ℝ)
 
 #print axioms power_sunit_product_card
 
+/-- Removing a common m-th power from the isolated term gives the signed
+diagonal curve for the two remaining labels. -/
+theorem primitive_count_scaled_equation {a b w D σ τ : ℚ} {r s i j m : ℕ}
+    (hw : w ≠ 0) (hi : i*r = m) (hj : j*s = m)
+    (h : σ*a^r + τ*b^s = D*w^m) :
+    σ*(a/w^i)^r + τ*(b/w^j)^s = D := by
+  calc
+    _ = (σ*a^r + τ*b^s) / w^m := by
+      simp only [div_pow, ← pow_mul, hi, hj, add_div, mul_div_assoc]
+    _ = D := by rw [h, mul_div_cancel_right₀ _ (pow_ne_zero _ hw)]
+
+/-- Equality of the scaled rational coordinates, after cross multiplication,
+recovers the common denominator root and the original numerator. -/
+theorem primitive_count_coordinate_injective {a b w v i : ℕ}
+    (hw : 0 < w) (hi : i ≠ 0) (ha : a.Coprime w) (hb : b.Coprime v)
+    (h : a*v^i = b*w^i) : w = v ∧ a = b := by
+  have hdiv {c d k l : ℕ} (hc : c.Coprime k) (he : c*l^i = d*k^i) :
+      k^i ∣ l^i := by
+    apply (hc.pow_right i).symm.dvd_of_dvd_mul_left
+    rw [he]
+    exact dvd_mul_left _ _
+  have hroot : w = v := Nat.pow_left_injective hi
+    (Nat.dvd_antisymm (hdiv ha h) (hdiv hb h.symm))
+  subst v
+  exact ⟨rfl, Nat.eq_of_mul_eq_mul_right (pow_pos hw _) h⟩
+
+/-- A polynomial count in a base is absorbed by the threshold on its
+exponent.  The integer k specifies the target slope 1/k. -/
+theorem primitive_count_exponent_cutoff {z H E k p : ℕ}
+    (hz : 0 < z) (hp : k*(E+1) ≤ p) (hH : z^p ≤ H) :
+    (z^(E+1))^k ≤ H := by
+  rw [← pow_mul, Nat.mul_comm (E+1) k]
+  exact (Nat.pow_le_pow_right hz hp).trans hH
+
+#print axioms primitive_count_scaled_equation
+#print axioms primitive_count_coordinate_injective
+#print axioms primitive_count_exponent_cutoff
+
 end Beal
