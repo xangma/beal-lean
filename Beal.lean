@@ -645,6 +645,39 @@ theorem radical_pow_lt_of_exponent_sum {a b c r s u den num : ℕ}
   rw [← pow_mul, Nat.mul_comm N den] at hlt
   exact (not_lt_of_ge hle) hlt
 
+/-- In increasing order, these are all reduced labels whose reciprocal sum
+can exceed 103/156. The two-cube alternative has no upper cutoff. -/
+theorem reduced_reciprocal_partition {i j k : ℕ}
+    (hi : ReducedExponent i) (hj : ReducedExponent j) (hk : ReducedExponent k)
+    (hij : i ≤ j) (hjk : j ≤ k) :
+    156 * (j * k + i * k + i * j) ≤ 103 * (i * j * k) ∨
+    (i = 3 ∧ j = 3) ∨
+    (i, j, k) ∈ [(3, 4, 4), (3, 4, 5), (3, 4, 7), (3, 4, 11),
+      (3, 5, 5), (3, 5, 7), (4, 4, 4), (4, 4, 5)] := by
+  have h3 : 3 ≤ i := hi.gt_two
+  by_cases h13 : 13 ≤ k
+  · by_cases h4 : 4 ≤ j
+    · left
+      obtain ⟨a, rfl⟩ := Nat.exists_eq_add_of_le h3
+      obtain ⟨b, rfl⟩ := Nat.exists_eq_add_of_le h4
+      obtain ⟨c, rfl⟩ := Nat.exists_eq_add_of_le h13
+      ring_nf
+      omega
+    · exact Or.inr (Or.inl ⟨by omega, by omega⟩)
+  · have small {n : ℕ} (hn : ReducedExponent n) (hn13 : n < 13) :
+        n = 3 ∨ n = 4 ∨ n = 5 ∨ n = 7 ∨ n = 11 := by
+      have hn3 := hn.gt_two
+      rcases hn with rfl | ⟨hp, _⟩
+      · decide
+      · interval_cases n <;> revert hp <;> decide
+    have si := small hi (by omega)
+    have sj := small hj (by omega)
+    have sk := small hk (by omega)
+    rcases si with rfl | rfl | rfl | rfl | rfl <;>
+      rcases sj with rfl | rfl | rfl | rfl | rfl <;>
+      rcases sk with rfl | rfl | rfl | rfl | rfl <;>
+      first | decide | omega
+
 set_option exponentiation.threshold 2000 in
 /-- The proposed height bound and the reciprocal-exponent bound together
 place the triple below the published exhaustive height range. -/
@@ -738,6 +771,7 @@ theorem cohn_simple_prime_product {H H' R J : ℕ} (hH : 0 < H) (hJ : J ≠ 0)
 #print axioms cohn_simple_prime_product
 #print axioms height_lt_of_radical_bound
 #print axioms radical_pow_lt_of_exponent_sum
+#print axioms reduced_reciprocal_partition
 #print axioms degree_one_of_three_marked_fibres
 #print axioms reduced_eq_of_odd_prime_dvd
 #print axioms split_common_prime_power

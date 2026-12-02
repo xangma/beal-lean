@@ -1,0 +1,58 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "reciprocal-radical-partition",
+  "question": "Which reduced signatures can escape the radical margin 1/156?",
+  "source": "ReciprocalRadical.md#the-partition",
+  "based_on": "65afce5d64634fa10ed79f5688554535ddb1d58d",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Take a primitive positive A^r+B^s=C^u=H with each label 4 or an odd prime. Let R=rad(ABC). There are no restrictions on primes, multiplicities, orderings, or height."
+    },
+    {
+      "role": "reported",
+      "statement": "Use the established signed small-signature exclusions and Chen–Siksek's Theorems 1–2 and Freitas's Theorem 3 for a sum of two cubes.",
+      "source": "ReciprocalRadical.md#the-partition"
+    }
+  ],
+  "claim": "Either R^156<H^103, or the sorted labels are (3,5,7), (3,4,11), or (3,3,q) with q prime above 10^9, congruent to 1 modulo 3 and outside Chen–Siksek's four lists. Among the complementary labels left by the established inputs the maximum reciprocal sum is 103/156 at (3,4,13).",
+  "connection": "This gives a uniform radical bound below two thirds on the complement. There an independent bound H≤K R^(3/2) with effective uniform K would leave only H<K^104. This classification excludes no previously open signature.",
+  "method": "Bound the unbounded largest label symbolically, partition the remaining sorted labels, and check the signed hypotheses of each small-signature result. Use R≤ABC<H^(1/r+1/s+1/u) for the actual equality.",
+  "outcome": "proved",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "ReciprocalRadical.md#the-partition",
+      "scope": "All reduced labels, signatures with fourth powers in each possible position, signed conversions, unit bases, and the explicit two-cube prime filters."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "Beal.lean",
+      "declaration": "Beal.reduced_reciprocal_partition",
+      "command": "ssh len 'cd /opt/lean/physlib && /opt/lean/bin/lake env /opt/lean/bin/lean -j1 --stdin' < Beal.lean",
+      "scope": "For all sorted reduced labels, the reciprocal sum is at most 103/156 or there are two cubes or one of eight explicit triples. The existing Beal.radical_pow_lt_of_exponent_sum proves the radical comparison for positive powers."
+    },
+    {
+      "kind": "computation",
+      "covers": "support",
+      "source": "verify_reciprocal_radical.py",
+      "command": "python3 -B verify_reciprocal_radical.py",
+      "domain": "Reduced labels below 29, exact boundary triples for the monotone tails, the five nonzero absolute square-coordinates at exponent 7, the stated residue lists and all integers 10^9<q≤1000000009.",
+      "scope": "Exact extremizers and margins, nonsquare checks, first prime label passing the published uniform tests and common period, and height cutoff powers. The external arithmetic theorems are inputs."
+    }
+  ],
+  "remaining": "The three exceptional sets prevent this reciprocal-sum argument from giving the asserted margin globally. The preprint-dependent conclusions and any stronger GRH-dependent margin are separate from the proved claim. An independent height upper bound remains necessary even on the complement.",
+  "related": [
+    {
+      "relation": "extends",
+      "id": "height-and-radical"
+    },
+    {
+      "relation": "consults",
+      "id": "radical-below-two-thirds"
+    }
+  ]
+}

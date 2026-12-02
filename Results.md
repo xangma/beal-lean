@@ -1109,6 +1109,8 @@ For pairwise coprime squarefree bases with distinct prime exponents greater than
 
 [Height and radical restrictions](research/records/height-and-radical.json)
 
+Outside $(3,5,7)$, $(3,4,11)$ and a specified tail of $(3,3,q)$, every primitive equality satisfies $R^{156}<H^{103}$. This saves $1/156$ below two thirds. On that domain an independent estimate $H\le K R^{3/2}$ would give $H<K^{104}$. [Proof and precise prime conditions](ReciprocalRadical.md) · [Proved partition](research/records/reciprocal-radical-partition.json) · [Open uniform bound](research/records/radical-below-two-thirds.json)
+
 ## Base sizes and balanced powers
 
 - **The smallest and largest bases must be separated.** Write $L=\min(A,B,C)>1$ and $N=\max(A,B,C)$. For every primitive equality with reduced exponents, $6500(\log N)^3\log(N/L)\ge\log(L/2)$, with natural logarithms. In one infinite family of squarefree bases, the two size comparisons force $r/u=11/5$ and $s/u=13/7$, putting both summands above $H/2$. [Base separation](ExponentGap.md#a-range-excluded-for-every-reduced-triple) · [Two-summand comparison](ExponentGap.md#both-summands-must-use-the-same-right-exponent)

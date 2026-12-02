@@ -26,9 +26,21 @@
       "covers": "support",
       "source": "FullConjecture.md#a-height-estimate-that-would-suffice",
       "scope": "The elementary radical comparison and the established exclusions give the starting exponent 71/105."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "ReciprocalRadical.md#the-partition",
+      "scope": "The unconditional margin 1/156 holds off (3,5,7), (3,4,11), and the remaining prime labels with two cubes. The narrower theorem has record reciprocal-radical-partition."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "ReciprocalRadical.md#what-the-newer-inputs-would-change",
+      "scope": "Implications of the specific signed preprint conclusions, the published GRH alternative at 11, and the extra class-number assumptions for the stronger margin. Their new external proofs are not certified by the signature check."
     }
   ],
-  "remaining": "Identify every signature still obstructing a fixed margin, the strongest bound justified by established exclusions, and the exact external hypotheses for any improvement. An upper height bound and any finite search would remain separate obligations.",
+  "remaining": "The established sources leave (3,5,7), (3,4,11), and (3,3,q) for primes q>10^9 congruent to 1 modulo 3 outside the four Chen–Siksek lists. A radical improvement on those cases or verified exclusions of them would complete this step. Even a uniform 1/156 margin still needs an independent effective height estimate and the remaining finite check.",
   "related": [
     {
       "relation": "depends_on",
