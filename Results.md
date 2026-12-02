@@ -2,6 +2,8 @@
 
 The proof notes below give the hypotheses, deductions and certificates for each route. The README records which question is being pursued. [Current direction](README.md#current-direction) · [Proof pathway](README.md#pathways-to-resolving-the-conjecture)
 
+Each new result links to a structured account of its claim, assumptions, evidence and remaining gap. [Research record guide](research/README.md)
+
 ## Prime divisors excluded from the designated base
 
 In a primitive Beal equality isolate any term $w^p$ carrying the largest reduced exponent $p\ge5$. Extract $p$th powers and absorb signs to write $au^p+bv^p=w^p$ with $a,b$ positive, coprime and $p$th-power-free. Suppose an odd prime $\ell\ne p$ occurs in the product of the three terms with multiplicity indivisible by $p$. Order the companions so $\ell\mid a$. For each such $p,a,b,\ell$, there is a positive-density set of primes $q\equiv1\pmod p$ outside $2pab$ for which **$q\nmid w$**. These primes already pass the elementary test that $a/b$ is a $p$th power modulo $q$. The exclusion holds at every height and allows arbitrary other divisors of $w$. [Theorem and construction](FreyWitnessFrobenius.md) · [When the witness is forced](DiagonalFreyPrime.md)
@@ -10,6 +12,8 @@ The proof compares inertia at $\ell$ with Frobenius at a proposed divisor $q$ on
 
 For example, every primitive $3u^7+125v^7=w^7$ with even $w$ has $9157\nmid w$. The level-30 target passes the trace test at 9157. Its required pairing multiplier is square at 3 and nonsquare at 9157. The equality $3+125=2^7$ illustrates that the conclusion concerns which primes divide $w$. Run `gp -q -f verify_witness_frobenius.gp` for the level, trace and pairing calculation. Run `lake env lean ThreePowers.lean` for the reciprocal-$j$, coefficient and transvection identities. Both checks passed at worker revision `416ae18`. The local Galois and density arguments have written proofs. [PARI/GP certificate](verify_witness_frobenius.gp) · [Lean certificates](ThreePowers.lean) · [Local pairing criteria](https://arxiv.org/html/2509.19938v2#S1)
 
+[Research record](research/records/frey-forbidden-base-divisors.json)
+
 ## An odd prime away from the largest exponent
 
 Let $p\ge5$ be the largest reduced exponent in a primitive Beal equality $X+Y=H$, and write $n=v_2(XYH)$. For every prime $5\le p<350$, if $p\equiv3,5\pmod8$ or $p\mid n$, some odd prime $\ell\ne p$ occurs in $XYH$ with multiplicity indivisible by $p$. This gives ramification on the Frey curve’s $p$-torsion away from $p$. For example, the conclusion holds at $p=11$ for every height and every choice of the other reduced exponents. The result allows arbitrary odd prime divisors in the bases. Explicit class-number and Bernoulli conditions extend the two tests beyond this range. [Theorem and precise hypotheses](DiagonalFreyPrime.md) · [Bennett–Győry–Mignotte–Pintér, Theorem 4.2](https://personal.math.ubc.ca/~bennett/BGMP.pdf#page=13)
@@ -17,6 +21,8 @@ Let $p\ge5$ be the largest reduced exponent in a primitive Beal equality $X+Y=H$
 At any prime $p\ge5$ with $2^{p-1}\not\equiv1\pmod{p^2}$, suppose $p$ itself is the only odd prime with multiplicity indivisible by $p$. Then $2$ and $p$ divide the same term. Its exponent is a smaller odd prime at least five, and every prime divisor $q$ of either other term satisfies $q^{p-1}\equiv1\pmod{p^2}$. The original perfect powers force an exact power in a cyclotomic cofactor, to which reciprocity applies. An equality with an additional odd witness can already meet the new requirement. [Normalization and reciprocity](DiagonalFreyPrime.md#signed-normalization-and-reciprocity) · [Surviving cases](DiagonalFreyPrime.md#the-unresolved-cases)
 
 Run `lake env lean ThreePowers.lean` for the supporting multiplicity, prime-square and order lemmas and the finite base-two calculation. The cyclotomic and modular deductions have written proofs. [Lean certificates](ThreePowers.lean) · [Proof and verification](DiagonalFreyPrime.md)
+
+[Research record](research/records/odd-witness-away-from-exponent.json)
 
 ## Full Galois image for the classical Frey curve
 
@@ -48,6 +54,8 @@ For the point $P=(73,595)$ on $E:y^2=x^3-34992$, these are precisely the good pr
 
 The first two doublings give bit lengths $(H_n,R_n)$ of $(119,116)$ and $(474,470)$. Both pass. Of 241 triples in de Smit’s archived high-quality table, all 21 with $H\ge2^{80}$ have a prime of multiplicity one or two. All 21 therefore fall outside the proposed domain. At worker revision `6542ea6` Lean checked the tangent identities, the height and radical inequalities, and the implication for $Q_n$. The elliptic-curve argument has a written proof. Run `lake env lean Beal.lean` and `python3 -B verify_cohn_height.py`. To reproduce the table check, download the linked HTML and pass its path with `--quality-table`. The checker verifies its SHA-256 hash. [Lean certificates](Beal.lean) · [Integer checker](verify_cohn_height.py) · [Archived table](https://numberdb.org/files/T62/abc-quality.html)
 
+[Prime-product theorem record](research/records/cohn-necessary-prime-product.json) · [Finite computation record](research/records/cohn-first-two-doublings.json)
+
 ## Testing all three choices of exponent
 
 Let the three reduced exponents be distinct odd primes. Suppose no exponent divides a base on another term and no base is a rational power of either of the other two exponents. Choose one exponent $p$. Either ordering of the other terms gives factors whose product is a signed $p$th power. A nontrivial product unramified at all primes over $p$ can use an ordering of degree $r$ only if $p>r(r-1)/2$ and its polynomial passes the Frobenius test modulo $p^2$. Thus the smallest exponent never works. If the smallest exponent is $m$ and the largest is below $m(m-1)/2$, all three choices fail, even after allowing roots of unity. This covers infinitely many exponent triples under the two base hypotheses. [Selection theorem and field hypotheses](RadicalOrientations.md#the-two-orderings-in-each-designated-characteristic)
@@ -55,6 +63,8 @@ Let the three reduced exponents be distinct odd primes. Suppose no exponent divi
 For **every** triple of distinct odd prime exponents and **every** prescribed finite set of primes, there are balanced positive equalities with all three terms exact powers, all six product identities, and all three choices failing. No prime in the prescribed set divides all three bases. A prime outside it does. For example, put $V=14871699251$. The bases $41V^{12},6551V^{28},2V^{17}$ give an equality with exponents $(7,3,5)$. Dividing the three terms by their common factor $V^{84}$ recovers $41^7+6551^3=2^5V$. The prime $47$ divides the right side exactly once, so removing the common factor loses the fifth power. A primitive counterexample would have to be distinguished by a further argument. [Construction, sign choices and balance](RadicalOrientations.md#a-positive-integer-control-with-all-six-norm-identities)
 
 At worker revision `8ad5b39` Lean checked the count of lifts modulo $p^2$ and the integer rescaling identity. The local-field and representation arguments have written proofs. The exact arithmetic checker tests the six product and trace calculations and the balanced example. Fourth powers and repeated exponents have separate partial results. [Lean identities](ThreePowers.lean) · [Arithmetic checks](verify_power_radicals.py) · [Repeated exponents](#an-unramified-extension-at-a-repeated-largest-exponent)
+
+[Research record](research/records/three-designated-exponents.json)
 
 ## An unramified extension at a repeated largest exponent
 
@@ -930,6 +940,8 @@ The rational elliptic model with $j=1728a^q/C^p$ has a different conductor. With
 A proof that the remaining candidates satisfy $H\le2^{16}R^{7/6}$ would combine with $R^{105}<H^{71}$ to force $H<2^{80}$, inside the published search. That upper bound is unproved. [Derivation and search range](FullConjecture.md#a-height-estimate-that-would-suffice)
 
 For pairwise coprime squarefree bases with distinct prime exponents greater than three, an additive arithmetic derivative with nonzero Wronskian must have norm at least $H^{218/385}/\log_2 H$. A derivative with zero Wronskian can satisfy the known small-derivative estimate. The open step on this route is an effective upper bound on the least norm with **nonzero** Wronskian, followed by checking the resulting finite range. [Wronskian image, norm and height implication](PowerWronskian.md)
+
+[Open height estimate](research/records/two-power-height-bound.json) · [Counterexample to the relaxation](research/records/height-bound-without-power-hypotheses.json)
 
 ## Base sizes and balanced powers
 

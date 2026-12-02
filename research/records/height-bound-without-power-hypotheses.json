@@ -1,0 +1,37 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "height-bound-without-power-hypotheses",
+  "question": "Do the height and radical conditions alone imply the proposed bound?",
+  "source": "FullConjecture.md#a-height-estimate-that-would-suffice",
+  "based_on": "f384c204c9e3273563a22096859dabee7dc415f9",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Consider any positive coprime sum X + Y = H with H ≥ 2^80, R = rad(XYH) and R^105 < H^71. No perfect-power conditions are imposed in this relaxation."
+    }
+  ],
+  "claim": "Every sum satisfying just those height and radical conditions has H^6 ≤ 2^96 R^7.",
+  "connection": "This tests whether a proof of the height estimate could dispense with the power hypotheses.",
+  "method": "Compute the height and prime support of Rubin’s coprime equality and compare the powers as integers.",
+  "outcome": "refuted",
+  "evidence": [
+    {
+      "kind": "counterexample",
+      "covers": "claim",
+      "source": "FullConjecture.md#a-height-estimate-that-would-suffice",
+      "scope": "Rubin’s equality satisfies the stated hypotheses and gives R = 638585132439633990 and H^6 > 2^96 R^7.",
+      "witness": "5^22 · 79 · 45949 + 3^2 · 13^18 · 61^3 = 2^23 · 17^4 · 251^2 · 1733^3.",
+      "command": "python3 -B -c 'from verify_full_support import verify_height_inputs; verify_height_inputs()'"
+    },
+    {
+      "kind": "computation",
+      "covers": "support",
+      "source": "verify_full_support.py",
+      "scope": "The checker verifies the equality, coprimality, prime support and strict height comparisons.",
+      "domain": "The single displayed Rubin triple.",
+      "command": "python3 -B -c 'from verify_full_support import verify_height_inputs; verify_height_inputs()'"
+    }
+  ],
+  "remaining": "The first summand has valuation one at 79. The proposed estimate on cube-full sums with two perfect powers remains open."
+}

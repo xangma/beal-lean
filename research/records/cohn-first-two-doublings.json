@@ -1,0 +1,40 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "cohn-first-two-doublings",
+  "question": "Do the first two Cohn doublings above the cutoff pass the proposed height bound?",
+  "source": "CohnHeight.md#exact-checks-and-scope",
+  "based_on": "f384c204c9e3273563a22096859dabee7dc415f9",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Use the marked point (919:−271:438) on U^3 + V^3 = 9W^3, the stated doubling formula and primitive normalization.",
+      "source": "CohnHeight.md"
+    }
+  ],
+  "claim": "At doublings 1 and 2, the resulting coprime sums have two cubes, are cube-full above the cutoff, and satisfy H^6 ≤ 2^96 R^7.",
+  "connection": "These are two genuine inputs above the cutoff against which proposed height inequalities can be tested.",
+  "method": "Certify all listed prime factors, reconstruct each sum and its radical, and compare the integers exactly.",
+  "outcome": "bounded",
+  "evidence": [
+    {
+      "kind": "computation",
+      "covers": "claim",
+      "source": "verify_cohn_height.py",
+      "scope": "The (H,R) bit lengths are (119,116) and (474,470). Both exact comparisons pass.",
+      "domain": "Only doubling indices n = 1 and n = 2 from the specified seed.",
+      "command": "python3 -B verify_cohn_height.py"
+    }
+  ],
+  "remaining": "Every later doubling and every other primitive family still requires an argument.",
+  "related": [
+    {
+      "relation": "consults",
+      "id": "two-power-height-bound"
+    },
+    {
+      "relation": "consults",
+      "id": "cohn-necessary-prime-product"
+    }
+  ]
+}
