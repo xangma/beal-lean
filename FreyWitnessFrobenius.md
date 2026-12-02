@@ -1,0 +1,63 @@
+# A retained prime restricts the divisors of the designated power
+
+Let a positive primitive Beal equality have largest reduced exponent $p\ge5$. Isolate any term with that label. Absorb the signs into odd powers and extract all $p$-th powers from the other terms, obtaining
+
+$$
+                  a u^p+b v^p=w^p .
+$$
+
+Here $a,b$ are positive, coprime and $p$-th-power-free. The absolute values of the two terms still have their original exponents. Suppose an actual odd prime $\ell\ne p$ is retained, meaning $p\nmid v_\ell(XYH)$. Order the other terms so that $\ell\mid a$, and write $m=v_\ell(a)\in\{1,\ldots,p-1\}$. If this term is $A^r$, then $m\equiv r v_\ell(A)\bmod p$. The two companion labels enter through these actual coefficients. The comparison itself applies already to the compressed equation. The [diagonal test](DiagonalFreyPrime.md) gives cases in which this witness is guaranteed.
+
+**Theorem.** For each such $p,a,b,\ell$ there is a positive-density Chebotarev set of primes $q\equiv1\bmod p$, disjoint from $2pab$, none of which can divide $w$. If $b\ne2^{p-4}$, the set can be chosen so that both local actions under comparison are nonidentity unipotents in the split case, yet their required Weil-pairing multipliers are incompatible. If $b=2^{p-4}$, scalar Frobenius at $q$ already gives a contradiction.
+
+This excludes every designated base having even one of these divisors, with arbitrary further prime factors and multiplicities. The nonidentity case always applies when $w$ is even. The theorem applies at every height, in either sign placement, with fourth powers in either companion term, repeated labels and moving levels. Its set depends on the extracted coefficients and $p$. The equality does not force the base to meet this set.
+
+## What the equality supplies at two places
+
+Use the dyadically normalized classical Frey curve $E$. Its determinant on $E[p]$ is cyclotomic, and the [full-image theorem](FreyDivisionFields.md) gives image $\mathrm{GL}_2(\mathbb F_p)$. Fix a global $\zeta_p$, a place over $\ell$, and inertia $\tau$ sending $\ell^{1/p}$ to $\zeta_p\ell^{1/p}$. Tame inertia surjects onto this group over the maximal unramified extension. In a Tate basis with the specified Weil pairing, $\rho_E(\tau)=U(2m)$, where $U(t)=\left(\begin{smallmatrix}1&t\\0&1\end{smallmatrix}\right)$. Indeed the minimal discriminant has valuation $2v_\ell(XYH)$, and units have $p$-th roots over the maximal unramified extension. The unramified splitting twist has no effect on $\tau$. [Freitas–Kraus, Theorem 13](https://arxiv.org/pdf/1607.01218#page=19)
+
+Suppose now that $q\mid w$, $q\nmid2pab$, and $q\equiv1\bmod p$. Inertia at $q$ is trivial on $E[p]$. Write $W=w^p,\ X=a u^p,\ Y=b v^p$ in the signed normalization. For a place giving a reduction of $\zeta_p$ at $q$, let $L_q(c)=\log_{\zeta_p}(c^{(q-1)/p}\bmod q)$ on units. The equality gives $L_q(a/b)=0$ since $X\equiv-Y$ and $-1$ is a $p$-th power. The reciprocal of
+
+$$
+j=2^8(X^2+XY+Y^2)^3/(XYW)^2
+$$
+
+has valuation $2v_q(W)$. Its unit after division by $q^{2v_q(W)}$ reduces to $(W/q^{v_q(W)})^2/(16X)^2$. The first numerator factor is a $p$-th power. The Tate parameter agrees with $j^{-1}$ modulo local $p$-th powers since their ratio is a principal unit. Therefore in a symplectic Tate basis the arithmetic Frobenius matrix is
+
+$$
+          \epsilon_q U(h_q),\qquad h_q=-2L_q(16a),
+$$
+
+where $\epsilon_q$ is the multiplicative split sign. This step uses the designated power and the actual two summands. At a removed prime $q\not\equiv1\bmod p$ the two Frobenius eigenvalues are distinct, and its centralizer admits both determinant square classes. At $q\equiv1\bmod p$ a nonzero $h_q$ distinguishes the two $\mathrm{SL}_2(\mathbb F_p)$-classes of nonidentity unipotents. [Freitas–Kraus–Sánchez-Rodríguez, Proposition 2.2 and Theorem 1.2](https://arxiv.org/html/2509.19938v2#S1)
+
+The prime 2 itself gives a second ramified multiplicative comparison when $n=v_2(XYH)>4$ and $p\nmid n-4$, with minimal valuation $2(n-4)$. For $n=3$ or $4$ the normalized curve has additive or good reduction, respectively. For $n>4$ with $p\mid n-4$, the distinct Frobenius eigenvalues at the removed 2 give no multiplier there. The earlier [multiplicity test](JointMultiplicities.md) uses target valuations at retained places. The [common split-sign test](JointFreyComparisons.md) compares the scalar signs of the local characters.
+
+## Forcing the incompatibility for every target
+
+Put $K=\mathbb Q(\mu_p)$. Take the compositum $L$ over $K$ of the kernel fields of all representations into $\mathrm{GL}_2(\mathbb F_p)$ with full image, cyclotomic determinant, unramified outside $2pab$, and with $\tau$ acting as a nonidentity unipotent. This is a finite list up to conjugation by Hermite–Minkowski, since the degrees are bounded. An actual $E[p]$ belongs to it by the odd multiplicative valuations. One can instead use the matching candidates from the finite weight-two newspaces. Level lowering gives a form with a coefficient prime above $p$ and retains $p$ in weight two if the representation is not finite flat there. The dyadic levels are as above. Kraus gives an elliptic target of the exact level $N$ with full rational 2-torsion for $p>\max(5,K(N))$ in its prime-to-$p$ coefficient range. A matching rational newform also gives an elliptic isogeny class below the threshold. At growing levels the newform can have nonrational coefficients. An isomorphism after scalar extension still identifies kernels, so $L$ includes the field of every target that could match. [Hermite–Minkowski, Theorem 2.2](https://www.math.mcgill.ca/darmon/pub/Articles/Expository/05.DDT/paper.pdf#page=52) · [Weight two and the place $p$, Theorem 2.14](https://www.wstein.org/edu/Spring2003/21n/papers/Wiles%2CModular_Elliptic_Curves_and_Fermats_Last_Theorem.pdf#page=61) · [Kraus, Theorem 4](https://doi.org/10.4153/CJM-1997-056-2)
+
+The list can in principle be constructed before testing any base $w$. For $d=|\mathrm{GL}_2(\mathbb F_p)|$, every kernel field has absolute discriminant at most $\prod_{s\mid 2pab}s^{d(1+\lfloor\log_s d\rfloor)}$, with the product over primes. Locally, the derivative of an Eisenstein polynomial of a uniformizer over the maximal unramified subextension has valuation at most $e-1+e v_s(e)$ because its nonzero terms have distinct valuations modulo the ramification index $e$. Taking norms gives the bound. Hermite's finite enumeration at bounded degree and discriminant thus specifies the input fields independently of any list of rational points. [Milne, Algebraic Number Theory](https://www.jmilne.org/math/CourseNotes/ANT.pdf)
+
+Over $K$ each projected group is $\mathrm{SL}_2(\mathbb F_p)$. Its composition factors are $C_2$ and the nonabelian simple group $\mathrm{PSL}_2(\mathbb F_p)$. The compositum has no composition factor $C_p$. Indeed, inductively project its subdirect product onto all but the last coordinate. The kernel embeds as a **normal** subgroup of the last group, by surjectivity onto that coordinate. Consequently $L$ is linearly disjoint over $K$ from $M=K(2^{1/p},a^{1/p},b^{1/p})$, whose group is elementary abelian. This works also for duplicate or linked residual fields. [Simplicity of $\mathrm{PSL}_2$, Conrad](https://kconrad.math.uconn.edu/blurbs/grouptheory/PSLnsimple.pdf) · [Kummer theory, Milne, §5](https://www.jmilne.org/math/CourseNotes/FT.pdf)
+
+Use additive notation for classes in $K^\times/K^{\times p}$. Rational classes inject by the norm since $[K:\mathbb Q]=p-1$. In the span of $[2],[a],[b]$, one has
+
+$$
+              [16a]\in\langle[a/b]\rangle\quad\Longleftrightarrow\quad b=2^{p-4}.
+$$
+
+Taking the valuation at $\ell$ forces the coefficient of $[a/b]$ to be 1, leaving exactly $[16b]=0$. Since $b$ is $p$-th-power-free, this proves both directions.
+
+Otherwise select a Kummer functional $\lambda$ vanishing on $[a/b]$ such that $-\lambda([16a])/m$ is a nonsquare in $\mathbb F_p^\times$. By disjointness, choose the element of $\mathrm{Gal}(LM/K)$ given by $\tau|_L$ and $\lambda$ on $M$, using $\zeta_p$ to identify Kummer values. Both fields are Galois over $\mathbb Q$, so the rational conjugacy class of this element specifies a positive-density set by Chebotarev. For each prime in the class, take a place of $LM$ whose arithmetic Frobenius is **this element**. Thus $L_q$ on these rational classes is $\lambda$. If $q\mid w$, Frobenius and $\tau$ act by the *same matrix* on the actual $E[p]$. Their traces force $\epsilon_q=1$. Changing between the two local symplectic bases of this single $\mathbb F_p$-space has determinant one, so $h_q/(2m)$ must be a square. This contradicts the choice of $\lambda$. The argument takes the determinant on $E[p]$ even if the residue degree of a matching form is even and every prime-field unit becomes a square after extension. For an elliptic target the same calculation says that its valuations and its Frobenius require opposite square classes for one global multiplier. [Chebotarev, Milne, Chapter 8](https://www.jmilne.org/math/CourseNotes/ANT.pdf)
+
+In the exceptional case take $\lambda=0$. Then $\epsilon_q U(h_q)=\pm I$, whereas $\tau$ is nonidentity unipotent on $E[p]$. In fact here $h_q=0$ at every eligible divisor $q$ because $L_q(a/b)=0$. In the nonexceptional construction both local transvections have order $p$ and trace 2 in the split case, and are conjugate in $\mathrm{GL}_2(\mathbb F_p)$. Comparing traces or split signs separately loses the obstruction.
+
+## Scope at moving levels and an exact check
+
+The list of candidate fields can be nonempty at unbounded levels. For any $p\ge5$, any odd prime $\ell\ne p$, and an odd $A>1$ coprime to $p\ell$, choose even $C>A^r$ coprime to $A$ with $p\mid C$ and $C\equiv A^r+\ell\bmod\ell^2$. Then $A^{rp}+(C^p-A^{rp})=C^p$ is primitive with $v_\ell(C^p-A^{rp})=1$ and $p\nmid C^p-A^{rp}$. Its Frey curve supplies a genuine full-image target field at the exact lowered level $2\operatorname{rad}(a)$, where $a$ is the $p$-th-power-free part of the difference and $b=1$. These controls have two global powers. The difference has no imposed third label. For coprime odd outside labels $r,s$ prime to $p$, the condition $L_q(a/b)=0$ allows both outside powers locally at a selected $q>p$. Represent their bases by $\alpha U^p,\beta V^p$ with $[\alpha^r]=[a]$, $[\beta^s]=[b]$. In $\mathbb F_q^\times$ the powers of indices $rp,sp$ together generate the $p$-th powers. This solves the unit equation modulo $q$. Scaling $(U,V)$ by $(t^s,t^r)$ adjusts the split sign since $rsp$ is odd. Hensel lifts to the designated local power with $q\mid w$.
+
+For example, in **every** $3u^7+125v^7=w^7$ with pairwise coprime nonzero terms and $w$ even one has $9157\nmid w$. This includes $(3^3 x^7)^5+(5y^7)^3=w^7$ at every height. The compressed equation itself has the solution $3+125=2^7$. The exact level 30 has one newform, represented by its curve $F:y^2=t(t-3)(t-128)$. At 3 both discriminant valuations are $2\bmod7$, forcing a square multiplier. At $q=9157$ the target has trace $-166\equiv2\bmod7$. For $\zeta=387\bmod q$, the Frey parameter is $h_q=5$. On $F[7]$ take a nonfixed point $Q$ and compute the Weil pairing $e_7((\mathrm{Frob}_q-1)Q,Q)$. Its exponent to base $\zeta$ represents the target Jordan parameter up to a nonzero square. The [PARI/GP check](verify_witness_frobenius.gp) gives a square, while 5 is a nonsquare modulo 7. The split local condition for the three specified labels is realized at $x=1,\ y=14\bmod q$, and lifts by Hensel. This certificate uses the two local square classes directly. It requires no computation of the compositum $LM$. [Mixed criterion, Theorem 1.2](https://arxiv.org/html/2509.19938v2#S1) · [Level 30 and the retained-prime comparison](JointMultiplicities.md)
+
+The pairing convention matters at 7. PARI uses $(-1)^p f_P(Q)/f_Q(P)$ for distinct nonzero points, with Miller functions normalized at the origin. On the Tate curve of period $t=s^p$ the functions for $\zeta,s$ are proportional to $(\theta(z/\zeta)/\theta(z))^p$ and $z^{-1}(\theta(z/s)/\theta(z))^p$. Normalizing at $z=1$ and using $\theta(1/z)=-\theta(z)/z$ gives $e_p(\zeta,s)=\zeta$, the basis convention used above. [PARI, ellweilpairing](https://pari.math.u-bordeaux1.fr/dochtml/html/Elliptic_curves.html#ellweilpairing) · [Tate basis, Proposition 2.2](https://arxiv.org/html/2509.19938v2#S2.SS1)
+
+The [Lean certificates](ThreePowers.lean) verify the reciprocal-$j$ unit, the valuation argument for the Kummer span, and the determinant identity for a transvection. The local Galois arguments, disjointness and density are written proofs. A designated base supported outside the forbidden set, including a power of two, still needs a global obstruction.

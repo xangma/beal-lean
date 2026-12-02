@@ -6,11 +6,11 @@
 
 ## Current direction
 
-### Can two primes rule out the same modular comparison?
+### Can the three powers force a forbidden prime to divide a base?
 
-Let $X+Y=H$ be a hypothetical primitive Beal equality and $p\ge5$ its largest reduced exponent. If $p<350$ and either $p\equiv3,5\pmod8$ or $p\mid v_2(XYH)$, some odd prime $\ell\ne p$ occurs in $XYH$ with multiplicity indivisible by $p$. Such a prime survives level lowering. The Frey curve has full image at $p$, and comparison forms without complex multiplication can still occur at levels that vary with the bases. [Prime-factor theorem](DiagonalFreyPrime.md) · [Full-image theorem](Results.md#full-galois-image-for-the-classical-frey-curve)
+Choose a term $w^p$ carrying the largest reduced exponent $p\ge5$ in a hypothetical primitive equality $X+Y=H$. Suppose an odd prime $\ell\ne p$ occurs in $XYH$ with multiplicity indivisible by $p$. The Frey curve then gives a positive-density set of primes $q\equiv1\pmod p$ that cannot divide $w$. This set depends on $p$, $\ell$ and the parts of the other two terms left after extracting $p$th powers. The earlier theorem forces such an $\ell$ under explicit conditions, including $5\le p<350$ with $p\equiv3,5\pmod8$. [Forbidden divisors and scope](Results.md#prime-divisors-excluded-from-the-designated-base) · [When the first witness is forced](DiagonalFreyPrime.md)
 
-An isomorphism between the $p$-torsion of two elliptic curves scales their Weil pairings by one multiplier. Its square class must agree wherever it can be determined locally. Can the three perfect powers force incompatible classes at $\ell$ and a second prime for every comparison at the resulting level? This requires identifying a second prime and accounting for modular forms whose coefficients generate a larger number field. [Local pairing criteria](https://arxiv.org/abs/2509.19938) · [Existing comparisons of reduction signs](JointFreyComparisons.md#signs-and-traces-supplied-by-the-equality)
+Can the exact powers on the other two terms force an actual divisor of $w$ into its forbidden set for some choice supplied by the equality? That would give a contradiction. A base can have all its divisors outside the set. In particular a power of two passes this divisor test. The open step is to use a global relation on the actual bases that applies to an unrestricted least-height counterexample. [Proof and remaining gap](FreyWitnessFrobenius.md) · [Full-conjecture pathway](FullConjecture.md#how-far-the-existing-covers-reach)
 
 ## Pathways to resolving the conjecture
 
@@ -27,7 +27,7 @@ config:
 ---
 flowchart TD
     accTitle: Which arguments reach a primitive Beal equality
-    accDescr: The three powers force an odd prime away from the largest exponent under explicit conditions. The active question asks whether pairing constraints at that prime and a second prime can exclude the remaining modular comparisons.
+    accDescr: In the stated cases the powers force an odd prime away from the largest exponent. Such a prime rules out a positive-density set of base divisors. The active question asks whether the three powers force an actual base to contain one of those divisors.
     B["A hypothetical primitive equality"]
     B -->|Squarefree parts of all three terms| SC["A smaller positive primitive sum exists<br/>in the same three square classes"]
     SC --> SM["Retired · Use a minimum-height conic point<br/>to descend with all three powers"]
@@ -86,7 +86,8 @@ flowchart TD
     FI5 -->|Compare the actual torsion fields| FO["Fields at distinct odd primes are independent<br/>and the possible quadratic overlap is explicit"]
     FO --> FT["Retired · Exclude additional bases from<br/>the division-field intersection"]
     FI5 -->|Use the original powers when p is the sole witness| DA["An odd prime away from p is forced<br/>under explicit conditions on p and the even term"]
-    DA -.->|Use the pairing at two primes| A["Active · Can two primes rule out<br/>the same modular comparison?"]
+    DA -->|Compare inertia and Frobenius| WF["A positive-density set of primes<br/>cannot divide the chosen base"]
+    WF -.->|Use all three powers| A["Active · Must an actual base contain<br/>one of its forbidden prime divisors?"]
     DA -.-> DP["Parked · Exclude the remaining cases<br/>where p is the only odd witness"]
     classDef active fill:#d9f4e9,stroke:#24624c,color:#123c2f,stroke-width:3px
     class A active
@@ -139,6 +140,7 @@ flowchart TD
     click CP href "#new-primes-in-cohns-doubling-factors"
     click FI5 href "#full-residual-image-at-every-prime-at-least-five"
     click DA href "#an-odd-prime-away-from-the-largest-exponent"
+    click WF href "#prime-divisors-excluded-from-the-designated-base"
     click DP href "#the-exponent-as-sole-odd-witness"
     click FO href "#the-frey-division-field-intersection"
     click FT href "#a-base-exclusion-from-the-intersection"
@@ -156,6 +158,7 @@ Each route links to its hypotheses and evidence. The [full results catalogue](Re
 
 | Route | Result and evidence |
 | --- | --- |
+| <a name="prime-divisors-excluded-from-the-designated-base"></a>Prime divisors excluded from the designated base | An odd witness $\ell\ne p$ gives a positive-density set of primes that cannot divide the base of the chosen $p$th power. The result allows varying exponents, levels and other prime divisors. The set depends on the two extracted coefficients, $p$ and $\ell$. [Theorem and scope](Results.md#prime-divisors-excluded-from-the-designated-base) · [Proof and example](FreyWitnessFrobenius.md) |
 | <a name="an-odd-prime-away-from-the-largest-exponent"></a>An odd prime away from the largest exponent | Let $5\le p<350$ be the largest reduced exponent. If $p\equiv3,5\pmod8$ or $p\mid v_2(XYH)$, some odd prime $\ell\ne p$ has multiplicity indivisible by $p$ in $XYH$. This holds at every height with arbitrary odd prime divisors. Explicit class-number and Bernoulli conditions extend the tests to larger $p$. [Theorem and scope](Results.md#an-odd-prime-away-from-the-largest-exponent) · [Proof](DiagonalFreyPrime.md) |
 | <a name="full-residual-image-at-every-prime-at-least-five"></a>Full residual image at every prime at least five | For any primitive positive sum with $8\mid XYH$, the classical Frey curve has full $\mathrm{GL}_2(\mathbb F_p)$ image for every prime $p\ge5$. An odd prime in $XYH$ has multiplicity indivisible by $p$. It supplies a transvection even if it equals $p$. This excludes every classical CM comparison form. [Proof and scope](Results.md#full-galois-image-for-the-classical-frey-curve) |
 | <a name="the-frey-division-field-intersection"></a>The Frey division-field intersection | The division fields at distinct odd prime levels are jointly linearly disjoint. For a least counterexample with largest exponent $p$ and remaining coprime labels of lcm $4t$, the common field is quadratic exactly when a base carrying an odd exponent is $pz^2$ or $ptz^2$. Otherwise it is rational. [Criterion, including the case at 3](Results.md#the-intersection-of-the-frey-division-fields) |
@@ -282,13 +285,14 @@ Each route links to its hypotheses and evidence. The [full results catalogue](Re
 
 ## Reproduce
 
-Run the commands from the repository root. Lean checks four arithmetic and group identities used in the division-field argument. The image, intersection and CM exclusion have written proofs. The Python and PARI/GP commands reproduce the earlier height, radical and cubic calculations. [Division-field certificates](Results.md#the-intersection-of-the-frey-division-fields) · [Cohn verification](CohnHeight.md#exact-checks-and-scope) · [Three radical choices](Results.md#testing-all-three-choices-of-exponent)
+Run the commands from the repository root. PARI/GP checks the incompatible local multipliers at 3 and 9157. Lean checks the supporting identities for the pairing, coefficients and division fields. The Galois arguments have written proofs. The other commands reproduce the height, radical and cubic calculations. [Pairing certificate and scope](Results.md#prime-divisors-excluded-from-the-designated-base) · [Division-field certificates](Results.md#the-intersection-of-the-frey-division-fields) · [Cohn verification](CohnHeight.md#exact-checks-and-scope)
 
 ```sh
 python3 -B verify_cohn_height.py
 python3 -B verify_power_radicals.py
 python3 -B verify_cubic_halving.py
 gp -q -f verify_marked_conductor.gp
+gp -q -f verify_witness_frobenius.gp
 lake exe cache get
 lake build
 lake env lean Beal.lean
