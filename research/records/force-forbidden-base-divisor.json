@@ -3,7 +3,7 @@
   "schema_version": 2,
   "id": "force-forbidden-base-divisor",
   "question": "Can the three powers force a forbidden prime to divide a base?",
-  "source": "README.md#current-direction",
+  "source": "Results.md#what-companion-reciprocity-at-a-base-prime-decides",
   "based_on": "f384c204c9e3273563a22096859dabee7dc415f9",
   "hypotheses": [
     {
@@ -31,9 +31,15 @@
       "covers": "support",
       "source": "FreyWitnessFrobenius.md#scope-at-moving-levels-and-an-exact-check",
       "scope": "In 3 + 125 = 2^7 the designated base is 2 and avoids every forbidden odd prime. Only two terms are perfect powers of exponent greater than two."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "FreyWitnessFrobenius.md#can-the-two-companion-powers-force-a-forbidden-divisor",
+      "scope": "The companion-power orbit and the disjointness of the solvable fields explain why these specifications do not force a divisor of the designated base."
     }
   ],
-  "remaining": "Supply a global implication valid for an unrestricted least counterexample, including the choice of an available witness. Positive density alone gives no divisor of a specified integer.",
+  "remaining": "An unrestricted equality would have to force an actual forbidden divisor for some available witness. The companion orbit product cancels above each prime in its coprime range. A base supported on 2 also avoids the entire forbidden set.",
   "related": [
     {
       "relation": "depends_on",

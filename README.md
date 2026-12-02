@@ -6,11 +6,11 @@
 
 ## Current direction
 
-### Can the three powers force a forbidden prime to divide a base?
+### Can the three exact powers bound the height uniformly as the exponents and primes vary?
 
-Choose a term $w^p$ carrying the largest reduced exponent $p\ge5$ in a hypothetical primitive equality $X+Y=H$. Suppose an odd prime $\ell\ne p$ occurs in $XYH$ with multiplicity indivisible by $p$. The Frey curve then gives a positive-density set of primes $q\equiv1\pmod p$ that cannot divide $w$. This set depends on $p$, $\ell$ and the parts of the other two terms left after extracting $p$th powers. The earlier theorem forces such an $\ell$ under explicit conditions, including $5\le p<350$ with $p\equiv3,5\pmod8$. [Forbidden divisors and scope](Results.md#prime-divisors-excluded-from-the-designated-base) · [When the first witness is forced](DiagonalFreyPrime.md)
+Write $H=A^r+B^s=C^u$ and let $R$ be the product of the distinct primes dividing $ABC$. A primitive counterexample would satisfy $H\ge2^{80}$ and $R^{105}<H^{71}$. An estimate $H^6\le2^{96}R^7$ for the same three powers would put it below the published search bound. [Height reduction and search range](FullConjecture.md#a-height-estimate-that-would-suffice)
 
-Can the exact powers on the other two terms force an actual divisor of $w$ into its forbidden set for some choice supplied by the equality? That would give a contradiction. A base can have all its divisors outside the set. In particular a power of two passes this divisor test. The open step is to use a global relation on the actual bases that applies to an unrestricted least-height counterexample. [Proof and remaining gap](FreyWitnessFrobenius.md) · [Full-conjecture pathway](FullConjecture.md#how-far-the-existing-covers-reach) · [Research record](research/records/force-forbidden-base-divisor.json)
+The current test combines results on the same prospective counterexample. The existing gap bound depends on the radical of $C$, and the small-prime share bound depends on the prime support of $C$. Can the third exact power control one of these quantities as the bases and all three exponents vary? The checkpoint calls for an inequality with explicit dependencies, or an identification of the parameter that still escapes both bounds. [Gap bound](PerfectPowerGap.md) · [Small-prime share](BalancedOutsidePrimes.md) · [Research record](research/records/height-bound-for-three-exact-powers.json)
 
 ## Pathways to resolving the conjecture
 
@@ -27,7 +27,7 @@ config:
 ---
 flowchart TD
     accTitle: Which arguments reach a primitive Beal equality
-    accDescr: In the stated cases the powers force an odd prime away from the largest exponent. Such a prime rules out a positive-density set of base divisors. The active question asks whether the three powers force an actual base to contain one of those divisors.
+    accDescr: The height and radical restrictions apply to every counterexample. The open question asks whether the three exact powers supply the missing uniform height bound. Separate branches record the limits of companion reciprocity and rank-two families at rational cusps.
     B["A hypothetical primitive equality"]
     B -->|Squarefree parts of all three terms| SC["A smaller positive primitive sum exists<br/>in the same three square classes"]
     SC --> SM["Retired · Use a minimum-height conic point<br/>to descend with all three powers"]
@@ -79,7 +79,8 @@ flowchart TD
     B -->|Selected even bases in the reducible case| P["Parked · The boundary class admits<br/>a common lift modulo p²"]
     B -->|All reduced signatures| H["Known height and radical inequalities"]
     H -->|Lattice of arithmetic derivatives| WR["Retired · Bound the height from the<br/>product of derivative sizes"]
-    H -.-> F["Fallback · Prove a uniform height bound<br/>and clear the finite range"]
+    H -.-> A["Active · Bound the height using the three powers<br/>with all exponents and base primes free"]
+    H -.-> F["Fallback · Use a weaker uniform estimate<br/>and check the remaining finite range"]
     H -->|Test the wider estimate on Nitaj’s cubic| CP["On the Cohn family the estimate forces<br/>a large product of new primes of multiplicity one"]
     CP -.-> CH["Parked · Prove the wider height estimate<br/>along the Cohn family"]
     M -->|Odd prime of multiplicity indivisible by p| FI5["Full mod-p image for every prime p ≥ 5<br/>excludes classical CM comparison forms"]
@@ -87,7 +88,10 @@ flowchart TD
     FO --> FT["Retired · Exclude additional bases from<br/>the division-field intersection"]
     FI5 -->|Use the original powers when p is the sole witness| DA["An odd prime away from p is forced<br/>under explicit conditions on p and the even term"]
     DA -->|Compare inertia and Frobenius| WF["A positive-density set of primes<br/>cannot divide the chosen base"]
-    WF -.->|Use all three powers| A["Active · Must an actual base contain<br/>one of its forbidden prime divisors?"]
+    WF -.-> PF["Parked · Force an actual divisor of a base<br/>into its forbidden set"]
+    WF --> RC["Retired · Force this divisor by<br/>companion-power reciprocity"]
+    B --> CG["The four-point factor has good reduction<br/>away from the signature primes and 2"]
+    CG --> RG["Retired · Recover the parameter from varying<br/>rank-two polarized moduli over Q"]
     DA -.-> DP["Parked · Exclude the remaining cases<br/>where p is the only odd witness"]
     classDef active fill:#d9f4e9,stroke:#24624c,color:#123c2f,stroke-width:3px
     class A active
@@ -141,6 +145,10 @@ flowchart TD
     click FI5 href "#full-residual-image-at-every-prime-at-least-five"
     click DA href "#an-odd-prime-away-from-the-largest-exponent"
     click WF href "#prime-divisors-excluded-from-the-designated-base"
+    click PF href "#forcing-a-forbidden-base-divisor"
+    click RC href "#companion-reciprocity-for-forbidden-divisors"
+    click CG href "#signature-only-good-reduction"
+    click RG href "#rank-two-inertia-at-rational-cusps"
     click DP href "#the-exponent-as-sole-odd-witness"
     click FO href "#the-frey-division-field-intersection"
     click FT href "#a-base-exclusion-from-the-intersection"
@@ -193,7 +201,7 @@ Each route links to its hypotheses and evidence. The [full results catalogue](Re
 | <a name="an-even-exponent-bound-with-an-outside-cube"></a>An even-exponent bound with an outside cube | For prime $q\ge11$ and even $b$, every primitive $a^q+b^p+c^3=0$ with an odd prime $p\notin\{3,q\}$ above a computable $P(q)$ forces $3q\mid b$, $a^2\equiv1\pmod9$ and $c^{q-1}\equiv1\pmod{q^2}$. No size or multiplicity bound on the base primes enters $P(q)$. [Full statement and remaining reducible case](HilbertSources.md#an-effective-even-exponent-bound-with-an-outside-cube) |
 | <a name="the-two-boundary-forms-at-the-forced-prime-2"></a>The two boundary forms at the forced prime 2 | For each pair of distinct odd outside primes $q>r$, a match at boundary $i$ forces the prime exponent $p$ of the even term to divide $D_i(q,r)$. For $(q,r)=(5,3)$ neither boundary admits an allowed $p$. [Proof and certificate](HilbertSources.md#the-two-boundary-traces-at-the-forced-prime-2) |
 | The exponent prime distinguishes two CM forms | At $p\mid b$ with $p^h\equiv-1\pmod{qr}$ for some $h\ge1$, supersingular reduction excludes both trivial-solution CM matches. [Precise statement](Results.md#two-cm-forms-at-the-middle-exponent) |
-| Good reduction for every reduced triple | The four-point abelian variety has good reduction outside primes dividing $2rsu$. For a fixed reduced triple with maximum at least 7, its CM fibres admit an effective finite search. [Proof and scope](Results.md#good-reduction-from-three-exact-powers) |
+| <a name="signature-only-good-reduction"></a>Good reduction for every reduced triple | The four-point abelian variety has good reduction outside primes dividing $2rsu$. For a fixed reduced triple with maximum at least 7, its CM fibres admit an effective finite search. [Proof and scope](Results.md#good-reduction-from-three-exact-powers) |
 | Divisor classes and rank over a full point field | For mixed reduced exponents of maximum at least 7, an actual full-image point outside a computable finite set forces rank growth of at least $d-1$, where $d$ is the point-field degree. [Rank and period criteria](Results.md#rank-forced-by-a-full-point-field) |
 | Descent of the full-image point field | For mixed reduced exponents of maximum at least 7, failure of the required real descent with its outer action produces incompatible local data at a positive density of primes. [Field criterion](Results.md#what-one-rational-parameter-forces) |
 | Splitting above a prime-power right base | Above the height cutoff each pole label has the same total local degree for a prime-power right base. A transitive action already meets these proportions. [Splitting and height hypotheses](Results.md#how-a-prime-dividing-the-right-base-splits) |
@@ -232,6 +240,7 @@ Each route links to its hypotheses and evidence. The [full results catalogue](Re
 
 | Route | Reopening condition and evidence |
 | --- | --- |
+| <a name="forcing-a-forbidden-base-divisor"></a>Forcing a forbidden divisor of an actual base | The Frey comparison excludes a positive-density set. A particular base may miss that entire set. Reopen when all three powers supply a global relation forcing a hit for some choice of term and witness. [Open question](research/records/force-forbidden-base-divisor.json) |
 | <a name="the-exponent-as-sole-odd-witness"></a>The exponent as sole odd witness | When $2$ and $p$ divide the same term, the remaining cases require a cyclotomic cofactor of the exact form $p Z^{rp}$ with $Z>1$. A second case at base-two Wieferich primes passes the local power tests at $2,p$ to every depth. Reopen with a global exclusion that handles a surviving case uniformly. [Cofactor, local construction and scope](DiagonalFreyPrime.md#the-unresolved-cases) |
 | <a name="the-height-bound-on-nitajs-cubic"></a>The height bound on Nitaj’s cubic | Two doublings pass. The unconditional lower bound for $\log R_n$ grows as $(\log\log H_n)^2$, while the proposed inequality needs a lower bound proportional to $\log H_n$. Reopen with an independent estimate on the new prime factors strong enough to bridge this gap, or an exact violation. The family has two perfect powers at every step. [Proof and remaining gap](CohnHeight.md#which-primes-occur-once) |
 | <a name="a-uniform-upper-bound-on-trace-degree"></a>A uniform upper bound on trace degree | For each fixed outside pair $d,e\ge7$, a bound in terms of $d,e$ on the degree of $a_3$ of at least one minimal-level target per equality would bound the even-term prime $p$. The dimension of the space of forms grows with the unrestricted level. Two-power controls already force large trace degrees. [Lower bound and missing upper bound](Results.md#finiteness-when-one-lowered-form-has-bounded-trace-degree) |
@@ -253,6 +262,8 @@ Each route links to its hypotheses and evidence. The [full results catalogue](Re
 
 | Route | Demonstrated obstacle and evidence |
 | --- | --- |
+| <a name="companion-reciprocity-for-forbidden-divisors"></a>Companion reciprocity for forbidden divisors | When the designated prime is coprime to both companion labels, the full product of local symbols cancels above each actual base prime separately. Solvable-field Frobenius prescriptions remain compatible on switching labels. [Proof and limits](Results.md#what-companion-reciprocity-at-a-base-prime-decides) |
+| <a name="rank-two-inertia-at-rational-cusps"></a>Rank-two recovery from three rational cusps | A global degree-$g$ coefficient action on a polarized family of dimension $g$ leaves only finite projective orders $1,2,3$. Three finite cusps, or one projectively trivial cusp, give constant polarized moduli. [Theorem and scope](Results.md#the-rank-two-family-at-three-rational-cusps) |
 | <a name="a-base-exclusion-from-the-intersection"></a>A base exclusion from the intersection | The only possible quadratic agreement is forced by a base’s square class. Both the trivial and quadratic intersections occur on primitive sums with two exact powers. The test imposes no further condition on the bases of a prospective counterexample. [Examples and joint action](FreyDivisionFields.md#the-intersection) |
 | <a name="selecting-an-exponent-by-finite-prime-tests"></a>Selecting an exponent by finite prime tests | For every distinct odd prime signature and every finite set of primes chosen in advance, some balanced positive three-power equalities have all six norm identities and no nontrivial product unramified above any of the three designated exponents. Each equality has a common prime divisor outside the prescribed set. [Construction and explicit example](RadicalOrientations.md#a-positive-integer-control-with-all-six-norm-identities) |
 | <a name="combining-two-ramified-orderings"></a>Combining two ramified orderings | For three distinct odd primes with both outside binomials irreducible, a ramified factor in each ordering makes inertia at the largest prime injective on their combined span. Every nontrivial product then ramifies there. Equal outside degrees, reducible binomials and fourth powers can behave differently. [Proof and exact scope](Results.md#ramification-for-three-distinct-exponents) |
@@ -275,11 +286,11 @@ Each route links to its hypotheses and evidence. The [full results catalogue](Re
 </details>
 
 <details>
-<summary><strong>Fallback</strong> · a height bound covering all reduced signatures</summary>
+<summary><strong>Fallback</strong> · a weaker estimate and an explicit finite search</summary>
 
 | Route | Sufficient bound and evidence |
 | --- | --- |
-| <a name="height-and-radical"></a>Height and radical | For every primitive counterexample, $H=C^u\ge2^{80}$ and $R^{105}<H^{71}$, where $R=\operatorname{rad}(ABC)$ is the product of the distinct base primes. An effective $H\le K R^\kappa$ with explicit $K$ and $0<\kappa<105/71$, uniform in the exponents, would leave a finite range to check. The unproved bound $H\le2^{16}R^{7/6}$ would already force $H<2^{80}$, inside the verified range. The wider version of the bound already forces a growing product of new primes along Nitaj’s cubic. [Height argument](FullConjecture.md#a-height-estimate-that-would-suffice) · [Necessary prime product](CohnHeight.md) · [Limit of the derivative estimate](Results.md#why-the-derivative-product-does-not-bound-the-height) |
+| <a name="height-and-radical"></a>A finite search from a weaker height bound | An effective $H\le K R^\kappa$ with explicit $K$ and $0<\kappa<105/71$, uniform in the exponents and base primes, would give $H<K^{1/(1-71\kappa/105)}$. If that exceeds the published search cutoff, the resulting range still needs to be checked. Control of the product of arithmetic derivative sizes alone is insufficient. [Height argument](FullConjecture.md#a-height-estimate-that-would-suffice) · [Limit of the derivative estimate](Results.md#why-the-derivative-product-does-not-bound-the-height) |
 
 </details>
 

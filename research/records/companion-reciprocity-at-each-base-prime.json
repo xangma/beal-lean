@@ -1,0 +1,59 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "companion-reciprocity-at-each-base-prime",
+  "question": "Do the companion-power Hilbert symbols impose a nontrivial product above an individual base prime?",
+  "source": "Results.md#what-companion-reciprocity-at-a-base-prime-decides",
+  "based_on": "1b7a4e52355913397d10176f87d3f6fcdc4f305f",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Write the coprime signed companion powers as x^r−y^s=±w^p in a primitive equality, with p≥5 prime and coprime reduced labels r,s."
+    },
+    {
+      "role": "extra",
+      "statement": "For orbit cancellation assume p does not divide rs. Put D=Q(μ_lcm(r,s),x^(1/s),y^(1/r))."
+    }
+  ],
+  "claim": "For every finite place v of D and all γ,η in D×, the product of their p-Hilbert symbols over all places of D(μ_p) above v is 1, including at primes dividing the actual base w.",
+  "connection": "The equality specifies a common root to full precision at w. Its full orbit in this construction cannot force a forbidden prime divisor of w.",
+  "method": "Identify the common root modulo |w|^p by Bézout. The nontrivial cyclotomic action fixes the product of the local symbols, forcing that product to equal one.",
+  "outcome": "proved",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "FreyWitnessFrobenius.md#can-the-two-companion-powers-force-a-forbidden-divisor",
+      "scope": "The companion field omits μ_p. Equivariance of the full orbit of local Hilbert symbols gives separate cancellation above every finite place of that field."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "ThreePowers.lean",
+      "scope": "Uniqueness of the common root in a commutative group with coprime labels.",
+      "declaration": "Beal.companion_common_root_iff",
+      "command": "lake env lean ThreePowers.lean",
+      "revision": "1b7a4e52355913397d10176f87d3f6fcdc4f305f"
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "ThreePowers.lean",
+      "scope": "The algebraic cancellation identity for the orbit of symbol exponents.",
+      "declaration": "Beal.companion_symbol_orbit",
+      "command": "lake env lean ThreePowers.lean",
+      "revision": "1b7a4e52355913397d10176f87d3f6fcdc4f305f"
+    }
+  ],
+  "remaining": "A partial orbit would need a global relation selecting its places. If p divides rs the per-place proof does not apply. The existence of a forbidden divisor and an unconditional height bound both remain open.",
+  "related": [
+    {
+      "relation": "consults",
+      "id": "force-forbidden-base-divisor"
+    },
+    {
+      "relation": "depends_on",
+      "id": "frey-forbidden-base-divisors"
+    }
+  ]
+}

@@ -4,6 +4,18 @@ The proof notes below give the hypotheses, deductions and certificates for each 
 
 Each research section links to a structured account of its claim, assumptions, evidence and remaining gap. [Research record guide](research/README.md)
 
+## What companion reciprocity at a base prime decides
+
+For coprime companion labels in $x^r-y^s=\pm w^p$, the equality selects a unique common root $T$ modulo $|w|^p$ with $T^s=x$ and $T^r=y$. For a prime $p\ge5$ with $p\nmid rs$, put $D=\mathbb Q(\mu_{\operatorname{lcm}(r,s)},x^{1/s},y^{1/r})$. At each finite place of $D$, the product of the local $p$-Hilbert symbols over the places of $D(\mu_p)$ above it equals one for every pair of elements in $D^\times$. This includes the places above each divisor of $w$ separately. [Proof and Lean scope](FreyWitnessFrobenius.md#can-the-two-companion-powers-force-a-forbidden-divisor)
+
+For distinct prime labels at least five, the Frey division fields over their joint determinant field have perfect Galois group. They meet every finite solvable Galois extension of the rationals containing that field exactly in the determinant field. The corresponding Frobenius specifications can therefore agree for all the labels without forcing any actual divisor of a base. The forced-divisor question remains open, including for bases supported only on 2. [Field comparison](FreyDivisionFields.md#the-intersection) · [Primewise cancellation record](research/records/companion-reciprocity-at-each-base-prime.json) · [Open forced-divisor question](research/records/force-forbidden-base-divisor.json)
+
+## The rank-two family at three rational cusps
+
+Let a polarized abelian scheme of dimension $g$ over the three-punctured rational line carry an action, defined over that base up to isogeny, of a number field of degree $g$. The finite projective inertia orders at a rational cusp can only be $1,2,3$. One cusp of order one, or three cusps of finite projective order, force the geometric polarized moduli map to be constant. In particular a prime label $p\ge5$ can kill projective cusp inertia by the label alone only when that cusp already has order one. [Written proof](CyclicCoverReduction.md#rank-two-with-coefficient-endomorphisms-over-the-rational-base)
+
+This closes the proposed recovery of the Beal parameter from a varying rank-two polarized moduli map under those hypotheses, including for noncyclic families. Information from an individual arithmetic twist or extra endomorphisms at a special fibre would require a further argument. The worker checked the scalar, eigenvalue and ramification-index identities in Lean. The constancy of the moduli map has a written proof. [Lean identities](ThreePowers.lean) · [Research record](research/records/rank-two-rational-cusp-inertia.json)
+
 ## Prime divisors excluded from the designated base
 
 In a primitive Beal equality isolate any term $w^p$ carrying the largest reduced exponent $p\ge5$. Extract $p$th powers and absorb signs to write $au^p+bv^p=w^p$ with $a,b$ positive, coprime and $p$th-power-free. Suppose an odd prime $\ell\ne p$ occurs in the product of the three terms with multiplicity indivisible by $p$. Order the companions so $\ell\mid a$. For each such $p,a,b,\ell$, there is a positive-density set of primes $q\equiv1\pmod p$ outside $2pab$ for which **$q\nmid w$**. These primes already pass the elementary test that $a/b$ is a $p$th power modulo $q$. The exclusion holds at every height and allows arbitrary other divisors of $w$. [Theorem and construction](FreyWitnessFrobenius.md) · [When the witness is forced](DiagonalFreyPrime.md)

@@ -1,0 +1,62 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "height-bound-for-three-exact-powers",
+  "question": "Can the three exact powers bound the height uniformly as the exponents and primes vary?",
+  "source": "FullConjecture.md#a-height-estimate-that-would-suffice",
+  "based_on": "e9cf8d641349a1d8d8da7d3ce095bd8545994c08",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Let A^r+B^s=C^u=H be a primitive positive integer equality with reduced exponents r,s,u, each 4 or an odd prime. Put R=rad(ABC)."
+    },
+    {
+      "role": "reported",
+      "statement": "A counterexample would have H≥2^80 and R^105<H^71. The published search covers every candidate below that height.",
+      "source": "FullConjecture.md#a-height-estimate-that-would-suffice"
+    }
+  ],
+  "claim": "Every such equality with H≥2^80 satisfies H^6≤2^96 R^7. All exponent labels, base prime divisors and their multiplicities are allowed to vary.",
+  "connection": "The estimate and R^105<H^71 would give H^19<2^1440, contradicting H≥2^80. A weaker effective estimate with slope below 105/71 would leave an explicit finite range to discharge.",
+  "method": "Apply the existing height, gap and prime-support estimates to the same putative least-height triple. Track the constants when the right radical, largest prime and all three exponent labels vary. Test whether the exact third power controls a parameter on which the other estimates depend.",
+  "outcome": "open",
+  "evidence": [
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "FullConjecture.md#a-height-estimate-that-would-suffice",
+      "scope": "The conditional height calculation gives the sufficient numerical threshold."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "PerfectPowerGap.md",
+      "scope": "For fixed right radical the available bounds cover a fixed left exponent or a power-saving gap."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "BalancedOutsidePrimes.md",
+      "scope": "The small-prime share estimate depends on the chosen support of the right base."
+    }
+  ],
+  "remaining": "An estimate uniform in the moving exponents and support is missing. A result for only some triples must identify the complementary cases and leave them open.",
+  "related": [
+    {
+      "relation": "consults",
+      "id": "two-power-height-bound"
+    },
+    {
+      "relation": "depends_on",
+      "id": "height-and-radical"
+    },
+    {
+      "relation": "consults",
+      "id": "when-the-right-hand-primes-give-a-finite-search"
+    },
+    {
+      "relation": "consults",
+      "id": "what-small-primes-contribute-to-the-left-bases"
+    }
+  ]
+}
