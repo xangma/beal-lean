@@ -2,6 +2,21 @@
 
 The proof notes below give the hypotheses, deductions and certificates for each route. The README records which question is being pursued. [Current direction](README.md#current-direction) · [Proof pathway](README.md#pathways-to-resolving-the-conjecture)
 
+## The complete test for rational-isogeny descent
+
+For **every** positive primitive equality $X+Y=H$ of three powers with independently reduced exponents, the rational isogeny class of its Frey curve contains **at most one strictly smaller primitive triple of root differences**. This includes paths of arbitrary length, with triples taken up to quadratic twist, primitive normalization and exchange of summands. There is an exact test for the smaller triple to have three power exponents greater than two. [Full statement and proof](ModularDegree.md#the-degree-three-quotient-and-the-complete-rational-isogeny-test)
+
+| Frey curve | When a smaller triple exists | When it retains three powers |
+| --- | --- | --- |
+| No rational subgroup of order three | $H=c^2$ and one summand is $a^2$, with $c,a$ both odd. | The even one of $(c-a)/2,(c+a)/2$ is a perfect power of exponent at least two, and $a,c$ share a power exponent of at least three. [Degree-two proof](ModularDegree.md#all-full-rational-2-torsion-endpoints) |
+| A rational subgroup of order three | In the coprime parametrization $u>v>0$, one has $3\nmid u-v$. | Write the original terms as $a_i b_i^3$. Each of the three swapped terms $a_i^3 b_i$ must have gcd of prime multiplicities at least three. Formula (8) computes those gcds from the factors, including at 2 and 3. [Degree-three proof](ModularDegree.md#the-degree-three-quotient-and-the-complete-rational-isogeny-test) |
+
+The degree-three quotient has height $H(gu/(u+2v))^2$, where $g=\gcd(u-v,3)$. It is strictly smaller for $g=1$ and strictly larger for $g=3$. The three order-two subgroups and the given order-three subgroup already account for all eight rational cyclic subgroups allowed by Kenku's bound, including their products and the trivial subgroup. This rules out further endpoints with three rational roots on that branch. [Quotient and dual](ModularDegree.md#the-degree-three-quotient-and-the-complete-rational-isogeny-test) · [Chiloyan–Lozano-Robledo, Theorem 4.3](https://arxiv.org/pdf/2001.05616#page=6)
+
+**Two restrictions at 3 follow.** At any height and for any signature, $3\nmid XYH$ rules out a rational 3-isogeny. In a smallest counterexample with an even fourth power and with both odd terms admitting exponents greater than two coprime to 3, a rational 3-isogeny forces $v_3(XYH)$ to be a **positive multiple of three**. Otherwise all three powers would survive on a smaller quotient, or the subgroup could not exist. More generally a smallest counterexample must fail its row of the descent test. Its existence in the surviving configurations remains open. [Valuation argument and surviving cases](ModularDegree.md#the-degree-three-quotient-and-the-complete-rational-isogeny-test)
+
+Run `lake env lean ThreePowers.lean`. The four new declarations with prefix `Beal.frey_three_quotient_` check the differences of the marked root images, the height comparison, divisibility at 2 and fourth-power transfer. The full Lean file passed. The isogeny-class exhaustion and the application of minimality have written proofs. [Lean certificates](ThreePowers.lean) · [Written proof](ModularDegree.md#the-degree-three-quotient-and-the-complete-rational-isogeny-test)
+
 ## Primitive triples reached by rational 2-isogenies
 
 Let $X+Y=H$ be any positive primitive equality of three powers with exponents greater than two. The triples of root differences reached from its Frey curve by rational degree-two isogenies, including all onward paths, consist of the original triple and **one neighbor for each square summand when $H$ is also a square**. The list uses primitive positive differences and allows an exchange of summands or a quadratic twist. Write the selected summand as $a^2$ and $H=c^2$. With $d=\gcd(c-a,c+a)$, $m=(c-a)/d$ and $n=(c+a)/d$, the neighbor is

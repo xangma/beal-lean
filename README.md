@@ -6,11 +6,11 @@
 
 ## Current direction
 
-### Can the degree-three quotient give a smaller equality of three powers?
+### Can arithmetic derivatives bound the height of a counterexample?
 
-Every primitive equality $X+Y=H$ gives a Frey curve $E:y^2=x(x-X)(x+Y)$. The three rational isogenies of degree two and their continuations are now accounted for. A different primitive triple occurs along these paths only if $H$ and a summand are both squares. There is at most one smaller triple, with an exact test for whether it keeps all three powers. For a least-height counterexample with an even cube or a power of two, the full rational isogeny class yields no smaller three-power equality. [Complete degree-two calculation and scope](Results.md#primitive-triples-reached-by-rational-2-isogenies)
+Every primitive equality $X+Y=H$ gives a lattice of integer arithmetic derivatives satisfying $dX+dY=dH$. To bound the height $H$ using $R=\operatorname{rad}(XYH)$, we need a short derivative for which $W=X\,dY-Y\,dX$ is nonzero. Pastén bounds the product of the sizes of a full set of independent derivatives. At least one has $W\ne0$. Can the sizes of the independent derivatives with $W=0$ force a strong enough bound on one with $W\ne0$? The test allows every reduced exponent and every multiplicity in the bases. [Pastén, Theorem 2.6 and Lemma 3.5](https://arxiv.org/pdf/2106.16165#page=5) · [Existing calculation for squarefree bases](PowerWronskian.md) · [Height bound that would suffice](FullConjecture.md#a-height-estimate-that-would-suffice)
 
-The outstanding case is a Frey curve with a rational subgroup of order three. Its known parametrization gives a smaller sum of three linear factors, which can lose one of the required powers. The next test computes the three root differences on the quotient curve itself. Which powers survive primitive normalization, when does the height fall, and does this exhaust the remaining rationally isogenous triples? The answer would complete the test of descent within a rational isogeny class for all reduced exponents. [The linear-factor descent](Results.md#when-a-rational-3-isogeny-forces-descent) · [Rational isogeny graphs](https://doi.org/10.1112/tlm3.12024)
+The search for a smaller equality in the rational isogeny class of the Frey curve is complete. For any starting equality there is at most one smaller primitive triple, and its prime multiplicities determine exactly whether it keeps three powers. Some cases have no smaller triple at all. This leaves those original equalities open and gives a reason to seek a height bound that applies directly to them. [Complete isogeny test and surviving cases](Results.md#the-complete-test-for-rational-isogeny-descent)
 
 ## Pathways to resolving the conjecture
 
@@ -27,7 +27,7 @@ config:
 ---
 flowchart TD
     accTitle: Which arguments reach a primitive Beal equality
-    accDescr: Degree-two isogenies can give another triple only when the sum and a summand are squares. Isogeny descent is exhausted for a least-height counterexample with an even cube or power of two. The active test computes the triple on the quotient by a rational subgroup of order three when such a subgroup exists.
+    accDescr: The full rational isogeny class contains at most one smaller primitive triple, with an exact power test. The active height calculation uses the lattice of arithmetic derivatives supplied by every equality and tests whether its independent vectors force a short derivative with nonzero Wronskian.
     B["A hypothetical primitive equality"]
     B -->|Squarefree parts of all three terms| SC["A smaller positive primitive sum exists<br/>in the same three square classes"]
     SC --> SM["Retired · Use a minimum-height conic point<br/>to descend with all three powers"]
@@ -41,7 +41,8 @@ flowchart TD
     M -->|Three rational subgroups of order two| SQ["Another triple requires the sum<br/>and a summand to be squares"]
     SQ -->|Exact height and power test| IS["Retired · Isogeny descent for an even cube<br/>or power of two at least height"]
     RI --> IS
-    M -.->|Rational subgroup of order three| A["Active · Does the degree-three quotient<br/>give a smaller three-power equality?"]
+    M -->|Degree-three quotient and subgroup count| IT["The rational isogeny class has at most one<br/>smaller triple, with an exact power test"]
+    SQ --> IT
     M -->|Compare parametrization degrees| K["Each odd divisor of the even base forces<br/>a factor p in the modular degree for p ≥ 5"]
     K --> W["For fixed outside primes d,e ≥ 7 every fixed<br/>power p^m divides the degree at sufficiently large p"]
     M -->|Level lowering and the trace at 3| I["For fixed d,e ≥ 7 and any fixed trace-degree cap<br/>only finitely many equalities admit such a target"]
@@ -63,6 +64,7 @@ flowchart TD
     E -.-> J["Parked · Force an elliptic quotient<br/>from the original equality"]
     B -->|Selected even bases in the reducible case| P["Parked · The boundary class admits<br/>a common lift modulo p²"]
     B -->|All reduced signatures| H["Known height and radical inequalities"]
+    H -.->|Lattice of arithmetic derivatives| A["Active · Can a derivative with nonzero<br/>Wronskian bound the height?"]
     H -.-> F["Fallback · Prove a uniform height bound<br/>and clear the finite range"]
     classDef active fill:#d9f4e9,stroke:#24624c,color:#123c2f,stroke-width:3px
     class A active
@@ -78,6 +80,7 @@ flowchart TD
     click RI href "#irreducible-three-torsion-at-least-height"
     click SQ href "#rational-two-isogeny-endpoints"
     click IS href "#isogeny-descent-for-an-even-cube-or-power-of-two"
+    click IT href "#complete-rational-isogeny-test"
     click K href "#the-even-exponent-in-the-modular-degree"
     click W href "#modular-degree-for-fixed-outside-exponents"
     click I href "#bounded-trace-degree"
@@ -111,6 +114,7 @@ Each route links to its hypotheses and evidence. The [full results catalogue](Re
 
 | Route | Result and evidence |
 | --- | --- |
+| <a name="complete-rational-isogeny-test"></a>Complete rational-isogeny test | For every primitive three-power equality, the full rational isogeny class gives at most one strictly smaller triple of root differences. The degree-two and degree-three formulas decide whether it retains all three powers. With a rational 3-isogeny, an even fourth power and odd-term exponents coprime to 3, least height forces the multiplicity of 3 in $XYH$ to be a positive multiple of three. [Both cases, the valuation restriction and verification](Results.md#the-complete-test-for-rational-isogeny-descent) |
 | <a name="rational-two-isogeny-endpoints"></a>Primitive triples reached by rational 2-isogenies | Every primitive three-power equality has at most one smaller triple reachable by these maps. One exists precisely when the sum and a summand are both odd squares. The two power tests on their square roots determine whether it is another Beal equality. With irreducible $E[3]$, the list covers the entire rational isogeny class. [Formula, power test and proof](Results.md#primitive-triples-reached-by-rational-2-isogenies) |
 | <a name="irreducible-three-torsion-at-least-height"></a>Irreducible 3-torsion at least height | If the even term of a least-height counterexample is a cube or a power of two, its Frey curve has no rational 3-isogeny. For an even cube this proves the modular degree bound at 3 for all odd divisors of its base, with arbitrary multiplicities. [Descent, exact scope and verification](Results.md#when-a-rational-3-isogeny-forces-descent) |
 | <a name="a-smaller-sum-in-the-same-square-classes"></a>A smaller sum in the same square classes | Every primitive counterexample of height $H$ gives a positive primitive sum of height below $H^{71/105}$ with the same three squarefree parts. All reduced signatures and all prime supports are covered. [Proof, including zero-coordinate exceptions](Results.md#the-smallest-sum-in-the-three-square-classes) |
@@ -216,7 +220,7 @@ Each route links to its hypotheses and evidence. The [full results catalogue](Re
 
 ## Reproduce
 
-Run the commands from the repository root. For the 2-isogenies, Lean checks the quotient formula, the rational-root criterion, the primitive normalization identities and a smaller power equality. The exhaustion of the rational paths and the exclusions for even cubes and powers of two have written proofs. The Python command checks the earlier rational-halving calculation on all 8,771 unordered primitive inputs of heights 3 through 240. [2-isogeny verification](Results.md#primitive-triples-reached-by-rational-2-isogenies) · [3-isogeny verification](Results.md#when-a-rational-3-isogeny-forces-descent) · [Halving verification](Results.md#what-rational-halving-forces-at-least-height)
+Run the commands from the repository root. For the degree-three quotient, Lean checks the images of the three roots, the height comparison, the divisibility test at 2 and the transfer of fourth powers. The exhaustion of the isogeny class and the least-height deductions have written proofs. The Python command checks the earlier rational-halving calculation on all 8,771 unordered primitive inputs of heights 3 through 240. [Quotient verification](Results.md#the-complete-test-for-rational-isogeny-descent) · [Degree-two verification](Results.md#primitive-triples-reached-by-rational-2-isogenies) · [Halving verification](Results.md#what-rational-halving-forces-at-least-height)
 
 ```sh
 python3 -B verify_cubic_halving.py
