@@ -217,3 +217,51 @@ Together (6)–(8) give the following necessary and sufficient test for a strict
 A least counterexample must fail the condition in its row. On the reducible branch this leaves $g=3$ or a gcd equal to one or two. Both rows allow every placement of the even term, repeated exponents and arbitrary prime multiplicities. The smaller sum of the linear factors gives separate restrictions. The existence of primitive three-power equalities in the remaining configurations stays open.
 
 Lean verifies the differences of the three Vélu images, the signed height comparison, the dyadic divisibility equivalence and the integral fourth-power transfer. The group count and the use of minimality are written proofs. [Lean certificates](ThreePowers.lean)
+
+## The four Frey lines and the four marked halves
+
+For any primitive positive $X+Y=H$, write $XYH=nt^3$ with $n$ cube-free. Put $D=XY$, $c=X-Y$ and take
+\[
+ F:\ y^2=x(x-X)(x+Y),\qquad E'_n:\ y^2=x^3+16n^2,\qquad
+ P=(a,b)=(-4D/t^2,\ 4Dc/t^3).
+\]
+There is an explicit $G_{\mathbb Q}$-equivariant bijection $\mathbb P(F[3])\simeq[2]^{-1}(P)$. For a primitive three-power equality, **the full mod-3 image is $\mathrm{GL}_2(\mathbb F_3)$ if and only if $P$ has no rational half**. With a rational half the projective image is a point stabilizer $S_3$.
+
+**The map and its inverse.** The abscissa $x$ of either generator determines its order-three subgroup. The four possible abscissas are the roots of $f(x)=3x^4-4cx^3-6Dx^2-D^2$. For a half $Q$, let $m$ be the slope of its tangent through $-P$ and put $z=tm/2$. The line $y=m(x-a)-b$ intersects $E'_n$ at $-P$ and at the two roots, counted with multiplicity, of
+\[
+ x^2+(a-m^2)x+(a^2+am^2+2bm).
+\]
+Those roots coincide exactly when $m^4-6am^2-8bm-3a^2=0$. Their double root is $(m^2-a)/2$. Substituting the coordinates of $P$ gives $g(z)=z^4+6Dz^2-4Dcz-3D^2=0$. The identity
+\[
+ x^4 g(-D/x)=-D^2 f(x)
+\]
+gives the bijection. Explicitly, from a line take $z=-D/x$ and recover
+\[
+ Q=\left(\frac{2(z^2+D)}{t^2},\ \frac{4(z^3+3Dz-Dc)}{t^3}\right).
+\]
+Conversely its tangent gives $x=-2D/(tm)$. The nonzero constant terms exclude $x=0$ and $m=0$, and a vertical tangent would double to the origin. The tangent construction works even if $P=-P$. Both maps are rational over the ground field and inverse on the geometric points, so they commute with Galois and preserve each point's field of definition. Over the parameter line $\lambda=Y/H$ take $n=\lambda(1-\lambda)$, $t=H$ before cube-free normalization. The covers are identified by $(x/H)(z/H)=-\lambda(1-\lambda)$. The excluded parameters $0,1,\infty$ have $XYH=0$. [Fukuda–Yoshikawa, §4.1, division equation (4.2)](https://arxiv.org/pdf/1503.06449#page=11)
+
+**Twists and ordering.** Scaling $X,Y,H,t$ by a common nonzero rational number scales $x,z$ by that number and fixes $P,Q$. The corresponding quadratic twist of $F$ acts by scalar signs on its generators. The equality fixes the cubic twist through the class of $XYH$ modulo rational cubes. Over $\mathbb Q(\alpha)$ with $\alpha^3=n$, the map $(u,v)\mapsto(\alpha^2u,nv)$ takes $E'_1$ to $E'_n$. Replacing the cube representative by $n'=s^3n$, $t'=t/s$ gives the rational isomorphism $(u,v)\mapsto(s^2u,s^3v)$ of the Mordell models and fixes $z$. Exchanging $X,Y$ sends $x,z$ to $-x,-z$ and $P,Q$ to $-P,-Q$. Cycling the signed terms to $(Y,-H,X)$ translates the Frey coordinate to $x+Y$ and sends $P$ to $P+T$ for $T=(0,4n)$ of order three. Here the chord from $T$ to $P$ has slope $2Y/t$. The corresponding half is $Q-T$. Indeed the translated Frey coordinate gives $z'=Hz/(z-X)$, where $z=X$ would give the order-two abscissa $x=-Y$. The chord from $Q$ to $-T$ gives its new scaled tangent slope as
+\[
+ -\frac{6DH(z^3+3Dz+2DY)}{(z^2+D)(z^3+3Dz+2D(X+2Y))}=\frac{Hz}{z-X}.
+\]
+After canceling $H$ the cross-multiplied difference vanishes by $(z^2+4D)g(z)=0$. The chord is defined since $Q=\pm T$ would give $a=0$, and $Q-T$ has a finite tangent since $P+T\ne O$. These operations cover every signed reordering.
+
+**Image on the four points.** The halves form a torsor under $V=E'_n[2]$. Each nonzero element of $V$ pairs the four halves by translation, giving the three partitions into two pairs. Their splitting field is
+\[
+ L=\mathbb Q(E'_n[2])=\mathbb Q(\sqrt[3]{4n},\sqrt{-3}),
+\]
+because the nonzero two-torsion abscissas solve $x^3+16n^2=0$. This agrees with the cube roots of $\Delta_F=16(XYH)^2$ in Fukuda–Yoshikawa's partition theorem. For cube-free $n\ne2$ the cubic is irreducible with nonsquare discriminant, so $\mathrm{Gal}(L/\mathbb Q)=S_3$. [Fukuda–Yoshikawa, Definition 3.1 and Lemma 4.1](https://arxiv.org/pdf/1503.06449#page=11)
+
+The four-point image $G\le S_4$ therefore surjects onto $S_3$ on partitions. Its intersection with the translation group $V_4$ is trivial or all of $V_4$, since $S_3$ permutes the three nonzero elements transitively. In the latter case $G=S_4$. In the former case $|G|=6$ and its normal subgroup of order three fixes a unique point, so $G$ is its stabilizer. Thus a rational half is equivalent to a rational 3-line, and either is unique when it exists. Without a rational half the projective image is $\mathrm{PGL}_2(\mathbb F_3)=S_4$. The linear image then contains a lift of the projective class of $\left(\begin{smallmatrix}0&-1\\1&0\end{smallmatrix}\right)$. Both lifts square to $-I$, so the linear image also contains the scalar kernel and is all of $\mathrm{GL}_2(\mathbb F_3)$.
+
+For primitive positive inputs $n=1$ is impossible by Fermat's theorem for cubes, and $n=2$ gives only $1+1=2$ by the signed equation $u^3+v^3=2w^3$. No three-power equality has this twist. The bijection still holds at $1+1=2$, where $P=(-4,0)$. Here $f(x)=3x^4-6x^2-1$ has roots $\pm\sqrt{1\pm2/\sqrt3}$. The positive real root generates a quartic field because $1+2/\sqrt3$ has norm $-1/3$ in $\mathbb Q(\sqrt3)$. Adjoining $\sqrt{-3}$ gives the splitting field of degree eight, so the exceptional projective image is dihedral of order eight. [Darmon–Merel, Main Theorem (1)](https://www.math.mcgill.ca/darmon/pub/Articles/Research/18.Merel/paper.pdf#page=2)
+
+**Consequences for Beal.** When $n>2$, the rational torsion of $E'_n$ is $\{O,\pm T\}$. Doubling permutes it, so divisibility by two modulo torsion is equivalent to having a rational half. The following implications allow every term placement and arbitrary base multiplicities except where squarefreeness is specified. [Torsion of the marked twist](PrimitiveCubicPoint.md#rational-halving-at-least-height)
+
+- At any height a repeated prime exponent $p\ge5$ forces full mod-3 image. If the two $p$th powers are odd, the rational-half progression would have three consecutive signed $p$th powers. If one is even, its shared gap with the odd $p$th power gives the Ribet exclusion. An even $p$th power with an odd fourth power is excluded from the reducible branch by the same shared-gap theorem. [The progression](PrimitiveCubicPoint.md#rational-halving-at-least-height) · [The shared gap and its normalization at two](PrimitiveCubicPoint.md#the-shared-gap-for-an-even-power-of-prime-exponent)
+- In a **least-height** counterexample, a fourth power anywhere, an even cube, or an even term that is a power of two forces full mod-3 image. The $g=3$ possibility in (7) for the fourth-power family is thereby removed. At any height two terms with squarefree nonunit bases and exponents prime to three also suffice, by primitivity of the free class of $P$. [Rational halving](PrimitiveCubicPoint.md#rational-halving-at-least-height) · [Primitivity of the marked point](PrimitiveCubicPoint.md#removing-balance)
+
+A reducible least counterexample must consequently have an even term $B^p$ with $p\ge5$ prime, an odd prime divisor of $B$, and $480\mid XYH$ as forced by the half. Each odd term then has reduced exponent three or a prime at least five different from $p$. The two odd terms cannot both be powers of the same prime exponent at least five. For fixed distinct odd-term primes $d,e\ge7$ the previously proved finiteness of half triples gives only finitely many reducible exceptions even before requiring the even term to be a power. The full-image alternative still permits the original equality. [Finiteness and its scope](PrimitiveCubicPoint.md#finitely-many-halves-and-splitting-at-prescribed-primes)
+
+Lean verifies the tangent factorization, normalization, inverse maps of quartic root sets over every characteristic-zero field and the signed-cycle identity. The elliptic group law, the image calculation and the applications of the no-half theorems use the written proofs. [Lean certificates](ThreePowers.lean)
