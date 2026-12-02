@@ -1,4 +1,4 @@
-"""Exact checks for PowerRadicals.md and RadicalInertia.md."""
+"""Exact checks for the specified radicals, their inertia and all three choices."""
 
 from math import comb, gcd, isqrt, prod
 
@@ -95,6 +95,54 @@ def verify_inertia():
     assert pow(radical * cyclotomic, (ell - 1) // p, ell) == 1
 
 
+def trace_obstruction(p, degree, base, radicand):
+    """First Frobenius coefficient difference divided by the radical degree."""
+    modulus = p**2
+    total = base
+    for k in range(0, p + 1, degree):
+        total += comb(p, k) * pow(-base, p - k, modulus) * pow(radicand, k // degree, modulus)
+    return total % modulus
+
+
+def verify_designations():
+    # The same signed equality for all six orientations. The shared prime 47
+    # witnesses the failure of global primitivity. The three private primes
+    # have valuation one in their own bases.
+    d, e, f = labels = (7, 3, 5)
+    V = 14_871_699_251
+    assert 41**d + 6551**e == 2**f * V
+    assert gcd(V, 2 * 3 * 5 * 7 * 41 * 6551) == 1 and V % 47 == 0 and V % 47**2 != 0
+    assert all(all(q % i for i in range(2, isqrt(q) + 1)) for q in (41, 47, 6551))
+    signed = (41 * V**12, 6551 * V**28, -2 * V**17)
+    terms = [x**r for x, r in zip(signed, labels)]
+    assert sum(terms) == 0 and max(terms[:2]) <= 2 * min(terms[:2])
+    for index, p in enumerate(labels):
+        j, k = [i for i in range(3) if i != index]
+        for left, right in ((j, k), (k, j)):
+            r = labels[left]
+            assert -terms[right] - signed[left]**r == terms[index]
+            a, D = signed[left] % p**2, -terms[right] % p**2
+            trace = trace_obstruction(p, r, a, D)
+            poly = shifted_binomial(a, r, D)
+            assert trace and (poly[1] - power_roots(poly, p)[1]) % p**2 == r * trace % p**2
+
+        # Exhaust all companion unit residues and both free digits on this
+        # line. This also exercises zero as the designated base residue.
+        r, s = labels[j], labels[k]
+        for a0 in range(1, p):
+            for c0 in range(1, p):
+                b = -(a0**r + c0**s) % p
+                line_size = survivors = 0
+                for a in range(a0, p**2, p):
+                    for c in range(c0, p**2, p):
+                        if (a**r + b**p + c**s) % p**2:
+                            continue
+                        line_size += 1
+                        if trace_obstruction(p, r, a, -c**s) and trace_obstruction(p, s, c, -a**r):
+                            survivors += 1
+                assert line_size == p and survivors >= p - 2
+
+
 def verify():
     # Known roots -2, 3, 3 check signs and repeated roots independently of Newton.
     assert power_roots([1, -4, -3, 18], 5) == [1, -454, 43497, 1889568]
@@ -138,7 +186,8 @@ def verify():
         assert frobenius_check(shifted_binomial(A, r, sign * C**s), p)
         assert frobenius_check(shifted_binomial(C, s, sign * A**r), p)
     verify_inertia()
-    print("Powered roots, signed controls, weighted units and cyclotomic descent checks passed.")
+    verify_designations()
+    print("Powered roots, inertia, six signed norm and trace tests, and lift counts passed.")
 
 
 if __name__ == "__main__":

@@ -6,11 +6,11 @@
 
 ## Current direction
 
-### Can choosing a different exponent remove ramification at that prime?
+### Does the proposed height bound hold for coprime sums with two exact powers?
 
-When the largest exponent $p$ occurs twice, write the equality as $A^p+b^p=\pm C^s$ with signed $b$ and $s<p$. Two explicit tests decide whether a weighted product of the factors gives an everywhere-unramified extension of degree $p$. Every prime over $pAbC$ splits in that extension. When all three bases are units at $p$ and the finite dilogarithm test is nonzero, some prime $\ell\equiv1\bmod p$ must divide $C$ to a multiplicity indivisible by $p$. [Weighted product, both tests and base restriction](Results.md#an-unramified-extension-at-a-repeated-largest-exponent)
+A primitive counterexample would have height $H=C^u\ge2^{80}$ and $R^{105}<H^{71}$, where $R$ is the product of the distinct base primes. The estimate $H^6\le2^{96}R^7$ would put it below $2^{80}$. The proposed estimate covers a wider class of positive coprime sums in which at least two terms are perfect powers of exponent at least three and every prime dividing the product of the three terms occurs at least three times. The current test asks whether an example above the cutoff violates this inequality, or whether one can prove it along an infinite family. Cohn’s construction gives coprime examples with two exact cubes. The one already checked satisfies the inequality. [Sufficient bound and first example](FullConjecture.md#a-height-estimate-that-would-suffice) · [Cohn’s construction](https://pub.math.leidenuniv.nl/~smitbde/edu/bachsem/3-powerful_abc-triple.pdf)
 
-For three distinct odd primes, suppose both binomials attached to the other two terms are irreducible and each ordering supplies a factor ramified at the largest prime. Then every nontrivial product from their combined spans ramifies somewhere over that prime. The same hypothetical equality supplies three choices of designated term. Does at least one choice force a globally nontrivial product unramified at every place over its own exponent prime? This requires checking ramification afresh when that prime is smaller. [Obstruction for distinct exponents and surviving cases](Results.md#ramification-for-three-distinct-exponents) · [Definition of the factors](Results.md#ramification-at-the-proposed-third-exponent)
+The preceding test considered all three choices of designated exponent. For every triple of distinct odd prime exponents there are balanced integer equalities with all three terms exact powers and all six norm identities, yet each choice fails to produce a nontrivial product unramified above its exponent. A common divisor can escape any finite list of primes chosen in advance. Removing that divisor can destroy one of the powers. [Selection bound, examples and scope](Results.md#testing-all-three-choices-of-exponent)
 
 ## Pathways to resolving the conjecture
 
@@ -27,7 +27,7 @@ config:
 ---
 flowchart TD
     accTitle: Which arguments reach a primitive Beal equality
-    accDescr: A weighted product at a repeated largest exponent can give an everywhere-unramified extension or force a divisor of the third base. For three distinct primes, combining two ramified irreducible spans cannot cancel their inertia. The active test compares the three choices of designated term.
+    accDescr: Three distinct odd exponents give a size bound for an unramified product. Exact power sums with a common divisor outside any prescribed prime list can defeat all three choices. The active question tests a sufficient height bound on genuinely coprime sums.
     B["A hypothetical primitive equality"]
     B -->|Squarefree parts of all three terms| SC["A smaller positive primitive sum exists<br/>in the same three square classes"]
     SC --> SM["Retired · Use a minimum-height conic point<br/>to descend with all three powers"]
@@ -49,7 +49,8 @@ flowchart TD
     KI -->|A deep outside base and a height condition| KH["Trivial factors leave a finite range<br/>for each fixed outside exponent r"]
     KN -->|Repeated largest exponent| KT["Two arithmetic tests on a weighted product<br/>give class group or base restrictions"]
     KN -->|Three distinct odd primes and irreducible binomials| KC["Retired · Cancel ramification by combining<br/>two orderings that both ramify at p"]
-    KC -.->|Choose a different designated term| A["Active · Does one choice force a nontrivial<br/>product unramified above its exponent?"]
+    KI -->|Three distinct odd primes and base conditions| KO["An unramified product requires a<br/>large enough designated exponent"]
+    KI -->|Compare all choices on exact three-power sums| RS["Retired · Select an exponent using the<br/>six norm identities and finite prime tests"]
     M -->|Even cube or power of two at least height| RI["The Frey curve has irreducible 3-torsion"]
     M -->|Three rational subgroups of order two| SQ["Another triple requires the sum<br/>and a summand to be squares"]
     SQ -->|Exact height and power test| IS["Retired · Isogeny descent for an even cube<br/>or power of two at least height"]
@@ -79,6 +80,7 @@ flowchart TD
     B -->|All reduced signatures| H["Known height and radical inequalities"]
     H -->|Lattice of arithmetic derivatives| WR["Retired · Bound the height from the<br/>product of derivative sizes"]
     H -.-> F["Fallback · Prove a uniform height bound<br/>and clear the finite range"]
+    H -.->|Test the sufficient inequality on coprime sums| A["Active · Does the height bound hold<br/>along a primitive family with two cubes?"]
     classDef active fill:#d9f4e9,stroke:#24624c,color:#123c2f,stroke-width:3px
     class A active
     click B href "Beal.lean"
@@ -98,6 +100,8 @@ flowchart TD
     click KN href "#nontrivial-radicals-at-the-largest-exponent"
     click KT href "#weighted-product-at-a-repeated-exponent"
     click KC href "#combining-two-ramified-orderings"
+    click KO href "#exponent-bound-for-an-unramified-product"
+    click RS href "#selecting-an-exponent-by-finite-prime-tests"
     click KH href "#a-height-bound-for-trivial-radicals"
     click CU href "#excluded-cube-free-products"
     click RI href "#irreducible-three-torsion-at-least-height"
@@ -138,6 +142,7 @@ Each route links to its hypotheses and evidence. The [full results catalogue](Re
 
 | Route | Result and evidence |
 | --- | --- |
+| <a name="exponent-bound-for-an-unramified-product"></a>Exponent bound for an unramified product | With three distinct odd prime exponents, no exponent dividing another base and no base a power of either other exponent, a product unramified above a designated $p$ can use companion degree $r$ only if $p>r(r-1)/2$. If the largest exponent is below $m(m-1)/2$, with $m$ the smallest, none of the three designations can supply a nontrivial such product. [Selection bound and hypotheses](Results.md#testing-all-three-choices-of-exponent) |
 | <a name="weighted-product-at-a-repeated-exponent"></a>Weighted product at a repeated exponent | For $A^p+b^p=\pm C^s$ with $s<p$, exact tests at the cyclotomic cofactor and at $p$ decide when the product gives an everywhere-unramified degree-$p$ extension split over $pAbC$. A nonzero finite dilogarithm in the all-unit case forces a prime divisor of $C$ congruent to one modulo $p$ whose multiplicity is indivisible by $p$. [Criteria, proof and examples](Results.md#an-unramified-extension-at-a-repeated-largest-exponent) |
 | <a name="nontrivial-radicals-at-the-largest-exponent"></a>Nontrivial radicals at the largest exponent | For $r,s<p$ with $r>2\lfloor p/r\rfloor+1$ and $p^2\nmid AC$, some specified factor in the two orderings has nonzero class modulo roots of unity and $p$th powers. For a tie $r=p$, every factor in that ordering has nonzero class when $s\,v_p(C)\le p$. [Nontriviality theorem and surviving cases](Results.md#specified-radicals-at-the-largest-exponent) |
 | <a name="a-height-bound-for-trivial-radicals"></a>A height bound for trivial radicals | Suppose $p\mid C$, $k=v_p(C)$, $r<p-1$, and $\max(A^r,C^s)\le p^{2sk}$. If the factors all have trivial class in this ordering, then $p<256r^2$ and $H<2(256r^2)^{8r}$. For $p\ge7$ and $sk\ge2r$, triviality is already impossible in this range. [Height proof and hypotheses](PowerRadicals.md#the-global-restriction-at-a-deeply-divisible-outside-base) |
@@ -225,6 +230,7 @@ Each route links to its hypotheses and evidence. The [full results catalogue](Re
 
 | Route | Demonstrated obstacle and evidence |
 | --- | --- |
+| <a name="selecting-an-exponent-by-finite-prime-tests"></a>Selecting an exponent by finite prime tests | For every distinct odd prime signature and every finite set of primes chosen in advance, some balanced positive three-power equalities have all six norm identities and no nontrivial product unramified above any of the three designated exponents. Each equality has a common prime divisor outside the prescribed set. [Construction and explicit example](RadicalOrientations.md#a-positive-integer-control-with-all-six-norm-identities) |
 | <a name="combining-two-ramified-orderings"></a>Combining two ramified orderings | For three distinct odd primes with both outside binomials irreducible, a ramified factor in each ordering makes inertia at the largest prime injective on their combined span. Every nontrivial product then ramifies there. Equal outside degrees, reducible binomials and fourth powers can behave differently. [Proof and exact scope](Results.md#ramification-for-three-distinct-exponents) |
 | <a name="the-three-roots-in-the-marked-class-group"></a>The three roots in the marked class group | With full mod-3 image and $48\mid XYH$, tripling produces larger primitive sums with the same quadratic character and new primes at which it splits. There are infinite sequences with two odd cubes and an even term that never becomes a proper power. Taking the three rational ideal roots adds only principal ideals. The tested ideal away from the product gives the existing marked class. [Proof, geometric scope and certified example](Results.md#why-the-three-ideal-roots-do-not-distinguish-the-third-power) |
 | <a name="height-from-the-product-of-derivative-sizes"></a>Height from the product of derivative sizes | The exact product of the successive minima with zero Wronskian leaves room for the elementary lower bound on the shortest derivative with nonzero Wronskian. The comparison gives no stronger height bound for any reduced signature. [Covolume calculation, integer bounds and verification](Results.md#why-the-derivative-product-does-not-bound-the-height) |
@@ -255,7 +261,7 @@ Each route links to its hypotheses and evidence. The [full results catalogue](Re
 
 ## Reproduce
 
-Run the commands from the repository root. Lean checks the weighted cyclic product and the inversion identity for the finite dilogarithm. Python checks the unit expansion and a specialization at a completely split prime, as well as the earlier polynomial and signed tests. The class field and inertia arguments have written proofs. The remaining commands reproduce the earlier halving, conductor and tripling checks. [Weighted-product verification](Results.md#an-unramified-extension-at-a-repeated-largest-exponent) · [Largest-exponent checks](Results.md#specified-radicals-at-the-largest-exponent) · [Tripling verification](Results.md#why-the-three-ideal-roots-do-not-distinguish-the-third-power)
+Run the commands from the repository root. Lean checks the count of lifts, the integer rescaling identity and the earlier weighted-product identities. Python checks all six norm and trace calculations in a balanced integer example. The local-field and representation arguments have written proofs. The remaining commands reproduce the earlier halving, conductor and tripling checks. [All three choices](Results.md#testing-all-three-choices-of-exponent) · [Weighted-product verification](Results.md#an-unramified-extension-at-a-repeated-largest-exponent) · [Tripling verification](Results.md#why-the-three-ideal-roots-do-not-distinguish-the-third-power)
 
 ```sh
 python3 -B verify_power_radicals.py
