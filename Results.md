@@ -2,6 +2,23 @@
 
 The proof notes below give the hypotheses, deductions and certificates for each route. The README records which question is being pursued. [Current direction](README.md#current-direction) · [Proof pathway](README.md#pathways-to-resolving-the-conjecture)
 
+## When a rational 3-isogeny forces descent
+
+Suppose $X+Y=H$ is a primitive Beal counterexample of **least height among all counterexamples**. If its even term is a cube or a power of two, the Frey curve $E:y^2=x(x-X)(x+Y)$ has **irreducible $E[3]$**, meaning it has no rational cyclic subgroup of order three. This holds with the even term on either side and with any reduced exponents on the two odd terms. The base of an even cube can have arbitrary prime factors and multiplicities. [Proof](ModularDegree.md#descent-from-a-rational-3-isogeny)
+
+A rational subgroup of order three would give coprime $u>v>0$. The original terms, after reordering, have the form $a_i b_i^3$ with $(a_1,a_2,a_3)=(u,v,u+v)$ and $\gcd(a_i,b_i)=\gcd(a_i,2)$. Thus each odd $a_i$ inherits its original exponent. If the even term is a cube, its $a_i$ is also a cube, even at the prime 2. Since $H=u b_1^3$ and $b_1\ge2$, the resulting primitive three-power equality has height $u+v<2u\le H/4$, contradicting minimality. For a power of two, the two even factors are themselves powers of two, and the small remaining exponents are excluded separately. At any height a rational 3-isogeny requires $2^5$ to divide the even term. For other even terms with odd prime divisors, the two odd powers still descend, but the even factor can lose its required exponent. [Normalization, height and exact power criterion](ModularDegree.md#descent-from-a-rational-3-isogeny)
+
+For an even cube $B^3$ at least height, the earlier modular degree comparison now gives
+
+$$
+v_3(\delta_{1,N})\ \ge\
+\sum_{\substack{\ell\mid B\\\ell\ {\rm odd}}}\bigl(1+v_3(v_\ell(B))\bigr).
+$$
+
+For every even-cardinality subset of those primes, the valuation of the corresponding degree ratio equals the sum over that subset, including subsets containing 3. A contradiction on the irreducible branch would require further information, such as an incompatible upper bound. [Degree comparison, equations (1) and (2)](ModularDegree.md)
+
+The complete Lean file checks six algebraic steps, from the completed square and converse root of the division polynomial through the strict height bound. The isogeny correspondence, primitive normalization and irreducibility deduction have written proofs. [Lean certificates](ThreePowers.lean) · [Written descent](ModularDegree.md#descent-from-a-rational-3-isogeny)
+
 ## The smallest sum in the three square classes
 
 Let $X+Y=H$ be a positive primitive Beal counterexample. Write the terms as $F x_0^2,G y_0^2,K z_0^2$, with $F,G,K$ squarefree. There is a **positive primitive sum in the same ordered square classes of height below $H^{71/105}$**. In **every** minimum-height positive primitive sum in those classes, some prime occurs with multiplicity exactly one or two in one of the terms. That term cannot be a perfect power of exponent greater than two. Both statements apply to all reduced exponents, including repetitions and fourth powers in any position. [Proof](LeastHeightDescent.md#descent-on-the-conic-of-the-three-square-classes)
@@ -63,7 +80,7 @@ $$
 v_p(\delta_{1,N})\ \ge\ \sum_{q\in S}\bigl(1+v_p(v_q(B))\bigr).
 $$
 
-Thus $k$ distinct odd divisors force $p^k$ into this one degree. A divisor whose multiplicity in $B$ is itself divisible by $p$ contributes more. The result includes $q=p$, either placement of the even term, and every choice of the two other exponents. It requires no rational half of the earlier cubic point. For a power-of-two base the sum is empty. For an even cube the same formula holds if $E[3]$ is irreducible. The unconditional cube and fourth-power comparisons retain a correction factor. [Theorem and proof](ModularDegree.md)
+Thus $k$ distinct odd divisors force $p^k$ into this one degree. A divisor whose multiplicity in $B$ is itself divisible by $p$ contributes more. The result includes $q=p$, either placement of the even term, and every choice of the two other exponents. It requires no rational half of the earlier cubic point. For a power-of-two base the sum is empty. For an even cube the same formula holds whenever $E[3]$ is irreducible, which the descent proves at least height. At arbitrary height, the general cube and fourth-power comparisons allow a correction factor. [Degree theorem](ModularDegree.md) · [Least-height deduction](#when-a-rational-3-isogeny-forces-descent)
 
 For an even-cardinality subset $T$ of $S$, set $D=\prod_{q\in T}q$ and $M=N/D$. The increase in valuation from the Shimura degree $\delta_{D,M}$ to $\delta_{1,N}$ equals the sum over $T$ **exactly**. Two facts remove the possible correction at $p$. Full rational two-torsion and the rational isogeny classification imply that $E[p]$ is irreducible. Also, some prime $r$ of an odd term has $p\nmid 2v_r(XYH)$, since otherwise all three terms would be $p$-th powers, contrary to Fermat's Last Theorem. In Pasten's formula one can interchange two primes. Putting $r$ into the comparison makes the cokernel orders prime to $p$. When $|S|$ is odd, adjoining $r$ allows all of $S$ into a single comparison with no extra contribution at $p$. [Switching argument](ModularDegree.md) · [Pasten, Proposition 6.13](https://arxiv.org/pdf/1705.09251#page=30) · [Rational isogeny classification, Theorem 4.6](https://doi.org/10.1112/tlm3.12024)
 
