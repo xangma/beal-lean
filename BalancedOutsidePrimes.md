@@ -93,3 +93,57 @@ For each fixed $r,s$ these intervals for $a,b$ have fixed positive relative widt
 For the positive choice of $v$, the fixed prime $\lambda$ contributes asymptotically half of $\log A$, violating (1) for large $s$. Both outside bases still have unbounded primes of multiplicity one. In comparison, Bugeaud's greatest-prime-factor theorem bounds $s$ if the squarefree part $g$ of $A^r$ is fixed, by writing $H=B^s+gz^2$. Its constant depends on $g$. If the primes of $g$ belong to a fixed finite set, the finitely many $g$ give an effective height bound by the fixed-exponent theorem. For $v=0$, the large outside primes carry asymptotically all of each logarithm, passing the small-prime restriction on both sides (take $L$ arbitrarily large at each stage). Their actual units fail the remaining congruence digits despite having equal orders at all precisions. Thus the estimates give no general bound for $\min(r,s)$ depending on $S$ alone. In the middle third the sum is between $2H/3$ and $4H/3$, so satisfying the full congruence at every prime of $C$ would already give equality. Excluding it when both outside bases carry their weight at large primes remains open in this argument. [Bugeaud’s greatest-prime-factor theorem](https://www.sciencedirect.com/science/article/pii/S0764444298800268)
 
 Lean checks the exact outside valuation, cancellation in the two branches of the local estimate, the prime sum, its square-root specialization and the base-separation inequality. The logarithmic estimates, prime count and construction enter the written proof through the cited results. [Lean lemmas](ThreePowers.lean)
+
+## Height from all three prime supports
+
+Let $(Z_1,Z_2,Z_3)=(A^r,B^s,C^u)$ and $Z_1+Z_2=Z_3=H$ be primitive and positive. Write $e_i=r,s,u$ in that order, $R_i=\operatorname{rad}(Z_i)$, $k_i=\omega(R_i)$, $R=R_1R_2R_3=\operatorname{rad}(ABC)$ and $T=1+\log R$. Each base exceeds one, so each $k_i\ge1$. Repeated exponents, fourth powers and arbitrary prime multiplicities are allowed. Set
+
+$$
+ V=\prod_i(1+e_i)^{k_i},\qquad k=\sum_i k_i,\qquad
+ E=k+2(k_1k_2+k_1k_3+k_2k_3).
+$$
+
+**Theorem.** For an effective absolute $K\ge2$ and a constant $K_\epsilon\ge1$ for each $\epsilon>0$,
+$$
+ V\ \le\ V\prod_{i=1}^3
+ \frac{1+\log Z_i/\log R_i}{1+e_i}
+ \ \le\ \tau(Z_1Z_2Z_3)
+ \le\ \min\{R(KT)^E,\ K_\epsilon R^{8/3+\epsilon}\}. \tag{5}
+$$
+Here $\tau$ counts positive divisors. For each fixed rational $\eta>0$, the extra condition $V\ge R T^{(1+\eta)E}$ gives the effective cutoff $1+\log R\le K^{1/\eta}$. Stewart–Yu then bounds $H$ effectively in terms of $\eta$ alone. This also covers $V\ge R^{1+\gamma}$ whenever $2E\log T\le\gamma\log R$, by taking $\eta=1$. For any fixed bound on $k$ and any fixed $\gamma>0$, the latter inequality holds above a computable radical. For example, $1+e_i\ge\ell^{1+\gamma}$ at each prime $\ell\mid Z_i$ suffices for the product condition. The primes themselves can move. With $k$ unrestricted, $V\ge R^{8/3+\eta}$ gives $R\le K_{\eta/2}^{2/\eta}$. This cutoff uses Pastén's unevaluated constant. Each condition also suffices with the larger lower bound in (5) in place of $V$. These are finiteness statements at every summand size. Their finite ranges have not been searched.
+
+**Proof.** Each prime of $Z_i$ contributes at least $1+e_i$ to $\tau$. At one of these primes $v_\ell(Z_i)$ is at least $\log Z_i/\log R_i$, the mean of the valuations with weights $\log\ell$. Use this prime in each of the three disjoint supports. This proves the two lower bounds. In particular the exact right power contributes $(1+u)^{k_3}$ even when $C$ has large prime divisors of multiplicity one.
+
+For $\ell\mid Z_i$, take the other two terms $Z_j,Z_h$. They are distinct coprime $\ell$-units. The equality gives $Z_i\mid Z_j^2-Z_h^2$, including when $Z_i=H$. Express $(Z_j/Z_h)^2$ using their $n=k_j+k_h\ge2$ rational prime divisors. Its coefficients have absolute value at most $2L/\log2$, where $L=\log H$. The first, unrestricted inequality of Yu's estimate in Bugeaud's Theorem 1.3 gives
+$$
+ v_\ell(Z_i)\ \le\ v_\ell((Z_j/Z_h)^2-1)
+ < c^n\ell\,T^n\log\max(3,2L/\log2).
+$$
+Here $c\ge2$ is effective and absolute in degree one, since each generator has modified height at most $T$. This inequality applies also at $2$ and at primes dividing the exponents. [Yu's logarithmic forms](https://doi.org/10.1515/FORUM.2007.009) · [Bugeaud, Theorem 1.3, first inequality](https://arxiv.org/pdf/2209.00275#page=4)
+
+Take $c_0\ge1$ in Stewart–Yu's $L\le c_0 R^{1/3}(\log R)^3$ for this same sum. Then $\log\max(3,2L/\log2)\le J T$ with $J=4+\log(3+2c_0/\log2)$. Since $1+v_\ell(Z_i)\le2v_\ell(Z_i)$, we obtain $1+v_\ell(Z_i)\le\ell(KT)^{n+1}$ for $K=\max(c,2J)$. Multiplying over the actual primes gives $\prod\ell=R$ and $\sum_i k_i(1+k-k_i)=E$. Pastén gives the second upper bound directly for the divisor count of this same coprime sum. Dividing the first upper bound by $R T^E$ proves the effective cutoff. All constants in it come from degree-one estimates, with the support dependence displayed in $E$. [Stewart–Yu, Theorem 1](https://uwaterloo.ca/pure-mathematics/sites/default/files/uploads/documents/s0012-7094-01-10815-6.pdf#page=2) · [Pastén, Theorem 1.11 and Proposition 15.1](https://arxiv.org/pdf/1705.09251#page=9)
+
+When both summands exceed or equal $\sqrt H$, put $V_0=\prod_i(1+e_i)^{k_i-1}$. The lower bound in (5) gives the height inequality
+$$
+ L^3\le \frac{4\,\tau(Z_1Z_2Z_3)}{V_0}
+               \log R_1\log R_2\log R_3 . \tag{6}
+$$
+In particular, if $0<\gamma<1$, $T\ge K$, $4E\log T\le\gamma\log R$ and $V_0\ge R^\gamma$, then $L\le (4/27)^{1/3}R^{1/3-\gamma/6}\log R$. Indeed (5) gives $\tau\le R^{1+\gamma/2}$, and the three radical logarithms have sum $\log R$. This improves the Stewart–Yu exponent for **$\log H$** on the stated family.
+
+### The complementary height range
+
+On an actual equality with all three bases squarefree, $\tau=V$ and $\log R_i=(\log Z_i)/e_i$. Substituting the **exact** divisor count into (6) cancels all prime counts and yields
+$$
+ L^2\le4(1+1/r)(1+1/s)(1+1/u)\log Z_1\log Z_2.
+$$
+This follows already from $\log Z_1,\log Z_2\ge L/2$. Any gain for such an equality has to use the upper bounds in (5) or another arithmetic input.
+
+The earlier fixed-exponent bound $L_r(R_3)$ and gap bound $U(R_3,\delta)$ depend on the primes of the right base. If $H/3\le\min(Z_1,Z_2)\le H/2$, the greatest admissible gap exponent is $\log(H/\min(Z_1,Z_2))/L\le\log3/L$. At unbounded heights this leaves no fixed positive $\delta$. The small-prime share bound (1) also retains the support of $C$ in $K_S$. [Perfect-power gap bounds](PerfectPowerGap.md#bounding-the-height-from-the-right-base)
+
+These numerical restrictions can coexist with unbounded $L/\log R$. At stage $j>30$ choose three distinct odd primes $r,s,u>j$. Keeping them fixed, take $C=2q$ for an arbitrarily large odd prime $q$, and $H=C^u$. Choose different odd primes $A,B$ outside $C$ with
+$$
+ 3/5-1/j<A^r/H<3/5,\qquad 2/5-1/j<B^s/H<2/5.
+$$
+For each root the interval has fixed positive relative width at this stage, so the prime number theorem supplies the choices as $q$ grows. Take $q$ large enough that $L>jrs$, both outside primes exceed $r^2+s^2$, and $L=u\log(2q)$ lies below both fixed-exponent bounds (2) of the gap note, which grow at least as a positive power of $2q$ for each fixed left label. Then (1) has zero small-prime share on both sides, and (4) holds by taking $q$ still larger. All bases are squarefree, hence $\tau=V=(1+r)(1+s)(1+u)^2$ is fixed at each stage. Take $R>V$ to satisfy both upper bounds in (5). Moreover $\log R=(1/r+1/s+1/u)L+O(1/r+1/s)$, so $L/\log R\to\infty$. Eventually $H\ge2^{80}$ and $R^{105}<H^{71}$ while $H^6>2^{96}R^7$. The positive sums approach $H$ in relative size from below. Their strict inequality $A^r+B^s<H$ limits this control to the numerical implications.
+
+No implication from the equality to either lower threshold for $V$ is established. To conclude from (6) in the balanced case, one still needs control of the divisor count relative to $V_0$ and the three radical logarithms strong enough to bound $L$ linearly in $\log R$ with the required coefficient. The absolute estimate $H^6\le2^{96}R^7$ remains open. Lean checks the three difference-of-squares divisibilities, the weighted product lower bound, the multiplication of local bounds and the cutoff deduction. The logarithmic estimates enter through the cited theorems. [Height target](FullConjecture.md#a-height-estimate-that-would-suffice) · [Lean lemmas](ThreePowers.lean)

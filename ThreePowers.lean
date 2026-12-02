@@ -4873,4 +4873,54 @@ theorem rational_cusp_cover_indices : ∀ a b c : Fin 4, 0 < a → a ≤ b → b
 #print axioms rational_cusp_quadratic_ratio
 #print axioms rational_cusp_cover_indices
 
+/-- At a prime of any one term, the squared ratio of the two units detects
+at least the valuation of that term. These are the three integer divisibilities. -/
+theorem support_squared_differences (x y : ℤ) :
+    x ∣ (x+y)^2-y^2 ∧ y ∣ (x+y)^2-x^2 ∧ x+y ∣ x^2-y^2 :=
+  ⟨⟨x+2*y, by ring⟩, ⟨2*x+y, by ring⟩, ⟨x-y, by ring⟩⟩
+
+/-- The prime multiplicities of an exact power contribute their common lower
+bound at all but one prime, while retaining the full weighted mean. -/
+theorem support_weighted_divisor_product {ι : Type*} [DecidableEq ι]
+    (S : Finset ι) (v w : ι → ℝ) {b : ℝ} (hb : 0 ≤ b)
+    (hv : ∀ i ∈ S, b ≤ v i) (hw : ∀ i ∈ S, 0 ≤ w i) :
+    b ^ (S.card - 1) * (∑ i ∈ S, v i * w i) ≤
+      (∏ i ∈ S, v i) * ∑ i ∈ S, w i := by
+  rw [Finset.mul_sum, Finset.mul_sum]
+  apply Finset.sum_le_sum
+  intro i hi
+  have hp : b ^ (S.card - 1) ≤ ∏ j ∈ S.erase i, v j := calc
+    _ = ∏ _j ∈ S.erase i, b := by simp [Finset.card_erase_of_mem hi]
+    _ ≤ _ := Finset.prod_le_prod₀ (fun _ _ => hb)
+      (fun j hj => hv j (Finset.mem_of_mem_erase hj))
+  have h := mul_le_mul_of_nonneg_right hp (hb.trans (hv i hi))
+  rw [Finset.prod_erase_mul S v hi] at h
+  rw [← mul_assoc]
+  exact mul_le_mul_of_nonneg_right h (hw i hi)
+
+/-- Multiplying the local estimates retains the sum of their individual
+numbers of generators, even when the prime support varies. -/
+theorem support_local_divisor_product {ι : Type*} (S : Finset ι)
+    (v q : ι → ℝ) (n : ι → ℕ) (t : ℝ) (hv : ∀ i ∈ S, 0 ≤ v i)
+    (h : ∀ i ∈ S, v i ≤ q i * t ^ (n i + 1)) :
+    (∏ i ∈ S, v i) ≤ (∏ i ∈ S, q i) * t ^ (∑ i ∈ S, (n i + 1)) := calc
+  _ ≤ ∏ i ∈ S, (q i * t ^ (n i + 1)) := Finset.prod_le_prod₀ hv h
+  _ = _ := by rw [Finset.prod_mul_distrib, Finset.prod_pow_eq_pow_sum]
+
+/-- The uniform cutoff after cancellation of the positive support count. -/
+theorem support_weight_height_cutoff {R T K η V : ℝ} {n : ℕ}
+    (hR : 0 < R) (hT : 0 < T) (hK : 0 ≤ K) (hn : n ≠ 0)
+    (hlo : R * (T ^ (1+η)) ^ n ≤ V) (hhi : V ≤ R * (K*T) ^ n) :
+    T ^ η ≤ K := by
+  rw [Real.rpow_add hT, Real.rpow_one] at hlo
+  by_contra! h
+  have hmul : K*T < T*T^η := by simpa [mul_comm K T] using mul_lt_mul_of_pos_left h hT
+  have hp := pow_lt_pow_left₀ hmul (mul_nonneg hK hT.le) hn
+  exact (not_lt_of_ge (hlo.trans hhi)) (mul_lt_mul_of_pos_left hp hR)
+
+#print axioms support_squared_differences
+#print axioms support_weighted_divisor_product
+#print axioms support_local_divisor_product
+#print axioms support_weight_height_cutoff
+
 end Beal

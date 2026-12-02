@@ -38,9 +38,21 @@
       "covers": "support",
       "source": "BalancedOutsidePrimes.md",
       "scope": "The small-prime share estimate depends on the chosen support of the right base."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "research/records/height-from-three-prime-supports.json",
+      "scope": "The narrower result bounds height when the product of (exponent+1) over the actual base primes exceeds its stated threshold. It permits moving supports and gives a stronger subexponential estimate on part of the balanced range."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "BalancedOutsidePrimes.md#the-complementary-height-range",
+      "scope": "For genuine squarefree-base equalities the exact divisor count cancels out of the balanced height inequality (6). Balanced triples of coprime powers satisfy the numerical upper estimates while log H/log R grows without bound. Their left sum is strictly below H, so they leave the claim for equalities open."
     }
   ],
-  "remaining": "An estimate uniform in the moving exponents and support is missing. A result for only some triples must identify the complementary cases and leave them open.",
+  "remaining": "Large base primes can keep the product of (exponent+1) below both support thresholds. In the middle third the smaller summand supplies no fixed power-saving gap. The missing step is a uniform upper bound on log H linear in log rad(ABC) at the required slope on those actual equalities, including treatment of any finite remainder.",
   "related": [
     {
       "relation": "consults",
