@@ -663,6 +663,79 @@ theorem height_lt_of_radical_bound {H R : ℕ} (hR : R ^ 105 < H ^ 71)
   rw [pow_add] at hprod
   exact (not_lt_of_ge (Nat.mul_le_mul_right _ hlarge)) hprod
 
+/-- The Cohn point on the diagonal cubic also lies on the tangent at its input. -/
+theorem cohn_cubic_tangent {K : Type*} [CommRing K] (u v : K) :
+    (u * (u^3 + 2*v^3))^3 + (-v * (2*u^3 + v^3))^3 =
+        (u^3 + v^3) * (u^3 - v^3)^3 ∧
+    u^2 * (u * (u^3 + 2*v^3)) + v^2 * (-v * (2*u^3 + v^3)) =
+        (u^3 + v^3) * (u^3 - v^3) := by
+  constructor <;> ring
+
+/-- For positive summands s and s+d, compare the doubled height and the
+product of the three linear factors with powers of the original height. -/
+theorem cohn_height_and_factors (s d : ℕ) :
+    (2*s + d)^4 ≤ (s+d) * (3*s+d)^3 ∧
+    (3*s+2*d) * (3*s+d) * d ≤ 2 * (2*s+d)^3 := by
+  constructor
+  · calc
+      _ ≤ (2*s+d)^4 + (11*s^4 + 22*s^3*d + 12*s^2*d^2 + 2*s*d^3) :=
+        Nat.le_add_right _ _
+      _ = _ := by ring
+  · calc
+      _ ≤ (3*s+2*d)*(3*s+d)*d + (16*s^3 + 15*s^2*d + 3*s*d^2) :=
+        Nat.le_add_right _ _
+      _ = _ := by ring
+
+/-- A prime occurring once needs one extra copy to supply the radical squared. -/
+theorem radical_sq_le_mul_simple_primes {J : ℕ} (hJ : J ≠ 0) :
+    (∏ p ∈ J.primeFactors, p)^2 ≤
+    J * ∏ p ∈ J.primeFactors with J.factorization p = 1, p := by
+  classical
+  calc
+    _ = ∏ p ∈ J.primeFactors, p^2 := by rw [Finset.prod_pow]
+    _ ≤ ∏ p ∈ J.primeFactors, p^(J.factorization p) *
+        (if J.factorization p = 1 then p else 1) := by
+      apply Finset.prod_le_prod
+      intro p hp
+      have pp := Nat.prime_of_mem_primeFactors hp
+      have hpos := pp.factorization_pos_of_dvd hJ (Nat.dvd_of_mem_primeFactors hp)
+      split_ifs with h
+      · simp [h, pow_two]
+      · rw [mul_one]
+        exact Nat.pow_le_pow_right pp.pos (by omega)
+    _ = _ := by
+      rw [Finset.prod_mul_distrib, ← Nat.prod_primeFactors_pow_factorization hJ,
+        Finset.prod_filter]
+
+/-- The proposed bound at the next height forces a lower bound on the
+product of new primes occurring once in the Cohn factors. -/
+theorem cohn_simple_prime_product {H H' R J : ℕ} (hH : 0 < H) (hJ : J ≠ 0)
+    (hstep : H^4 ≤ H') (hold : R ≤ H) (hnew : J ≤ H^3)
+    (hbound : H'^6 ≤ 2^96 * (R * ∏ p ∈ J.primeFactors, p)^7) :
+    H^13 ≤ 2^192 * (∏ p ∈ J.primeFactors with J.factorization p = 1, p)^7 := by
+  let R' := R * ∏ p ∈ J.primeFactors, p
+  let Q := ∏ p ∈ J.primeFactors with J.factorization p = 1, p
+  have hrad : R'^2 ≤ H^5 * Q := calc
+    _ = R^2 * (∏ p ∈ J.primeFactors, p)^2 := mul_pow _ _ _
+    _ ≤ H^2 * (J * Q) :=
+      Nat.mul_le_mul (Nat.pow_le_pow_left hold 2) (radical_sq_le_mul_simple_primes hJ)
+    _ ≤ H^2 * (H^3 * Q) := Nat.mul_le_mul_left _ (Nat.mul_le_mul_right _ hnew)
+    _ = _ := by ring
+  change H^13 ≤ 2^192 * Q^7
+  apply Nat.le_of_mul_le_mul_left _ (show 0 < H^35 from pow_pos hH _)
+  calc
+    H^35 * H^13 = (H^4)^12 := by ring
+    _ ≤ H'^12 := Nat.pow_le_pow_left hstep _
+    _ = (H'^6)^2 := by rw [← pow_mul]
+    _ ≤ (2^96 * R'^7)^2 := Nat.pow_le_pow_left hbound _
+    _ = 2^192 * (R'^2)^7 := by rw [mul_pow, ← pow_mul, ← pow_mul, ← pow_mul]
+    _ ≤ 2^192 * (H^5 * Q)^7 := Nat.mul_le_mul_left _ (Nat.pow_le_pow_left hrad _)
+    _ = _ := by ring
+
+#print axioms cohn_cubic_tangent
+#print axioms cohn_height_and_factors
+#print axioms radical_sq_le_mul_simple_primes
+#print axioms cohn_simple_prime_product
 #print axioms height_lt_of_radical_bound
 #print axioms radical_pow_lt_of_exponent_sum
 #print axioms degree_one_of_three_marked_fibres

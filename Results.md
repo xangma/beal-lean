@@ -2,6 +2,20 @@
 
 The proof notes below give the hypotheses, deductions and certificates for each route. The README records which question is being pursued. [Current direction](README.md#current-direction) · [Proof pathway](README.md#pathways-to-resolving-the-conjecture)
 
+## Prime divisors required by the wider height estimate
+
+Start with $9\cdot438^3+271^3=919^3$ and iterate Cohn’s doubling formula. After each step, put the positive sum in the form $X+Y=H_n$ and let $R_n$ be the product of the distinct primes dividing $XYH_n$. The sum stays primitive. Two terms are cubes, and every prime in the third has multiplicity at least three. That third term always has multiplicities five at 3 and three at 73, so it can never be a perfect power. All doubled sums have $H_n\ge2^{80}$ and belong to the wider class on which the sufficient height estimate was proposed. [Normalization and radical recurrence](CohnHeight.md#primitive-normalization-and-the-size-of-the-new-factors) · [Sufficient height estimate](FullConjecture.md#a-height-estimate-that-would-suffice)
+
+Let $Q_n$ be the product of the new odd primes that occur exactly once in the three factors introduced by the next doubling. They enter the resulting terms to the third power. The sets of these primes are disjoint across steps. The estimate at the next height would force
+
+$$
+H_{n+1}^6\le 2^{96}R_{n+1}^7 \quad\Longrightarrow\quad H_n^{13}\le 2^{192}Q_n^7.
+$$
+
+For the point $P=(73,595)$ on $E:y^2=x^3-34992$, these are precisely the good primes $\ell\ge5$ at which $P$ has order $2^{n+1}$ or $3\cdot2^{n+1}$ modulo $\ell$ and $[\#E(\mathbb F_\ell)]P$ remains nonzero modulo $\ell^2$. In particular, even proving the wider estimate along infinitely many iterates would give infinitely many elliptic non-Wieferich primes for this point with those restricted orders. Any fixed estimate $H_{n+1}\le K R_{n+1}^{\kappa}$ with $0<\kappa<105/71$ would also require a growing $Q_n$. Unconditionally, the orbit gives $\log R_n\gg(\log\log H_n)^2$. The proposed estimate requires growth proportional to $\log H_n$. Its truth on the orbit and on primitive three-power sums remains open. [Prime-product theorem](CohnHeight.md) · [Reduction orders and unconditional bound](CohnHeight.md#which-primes-occur-once)
+
+The first two doublings give bit lengths $(H_n,R_n)$ of $(119,116)$ and $(474,470)$. Both pass. Of 241 triples in de Smit’s archived high-quality table, all 21 with $H\ge2^{80}$ have a prime of multiplicity one or two. All 21 therefore fall outside the proposed domain. At worker revision `6542ea6` Lean checked the tangent identities, the height and radical inequalities, and the implication for $Q_n$. The elliptic-curve argument has a written proof. Run `lake env lean Beal.lean` and `python3 -B verify_cohn_height.py`. To reproduce the table check, download the linked HTML and pass its path with `--quality-table`. The checker verifies its SHA-256 hash. [Lean certificates](Beal.lean) · [Integer checker](verify_cohn_height.py) · [Archived table](https://numberdb.org/files/T62/abc-quality.html)
+
 ## Testing all three choices of exponent
 
 Let the three reduced exponents be distinct odd primes. Suppose no exponent divides a base on another term and no base is a rational power of either of the other two exponents. Choose one exponent $p$. Either ordering of the other terms gives factors whose product is a signed $p$th power. A nontrivial product unramified at all primes over $p$ can use an ordering of degree $r$ only if $p>r(r-1)/2$ and its polynomial passes the Frobenius test modulo $p^2$. Thus the smallest exponent never works. If the smallest exponent is $m$ and the largest is below $m(m-1)/2$, all three choices fail, even after allowing roots of unity. This covers infinitely many exponent triples under the two base hypotheses. [Selection theorem and field hypotheses](RadicalOrientations.md#the-two-orderings-in-each-designated-characteristic)
