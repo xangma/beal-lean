@@ -6,11 +6,11 @@
 
 ## Current direction
 
-### When is the quadratic extension from the marked point unramified?
+### Can the three perfect powers give a new class group restriction?
 
-Every primitive equality $X+Y=H$ gives a classical Frey curve $F$ and a marked rational point $P$ on a second elliptic curve. The four order-three subgroups of $F$ correspond to the four halves of $P$ over exactly the same fields. For a Beal equality with no rational half, the Galois action on $F[3]$ is the full group $\mathrm{GL}_2(\mathbb F_3)$. This includes a fourth power anywhere at least height and a repeated prime exponent at least five at any height. [Correspondence, full-image theorem and surviving cases](Results.md#the-four-halves-determine-the-frey-mod-3-image)
+For a primitive positive sum $X+Y=H$, remove the largest cube factor from $XYH$ and call the remaining integer $n$. When the product contains exactly three factors of two, infinitely many explicit values of $n$ are impossible. A unit in the cubic field $\mathbb Q(\sqrt[3]{4n})$ violates the reciprocity law that every such sum must satisfy. A Beal equality in this range would have an even cube and two odd powers. [Excluded family and proof](Results.md#the-marked-conductor-and-an-infinite-family-of-excluded-cube-classes)
 
-On the full-image branch, write $XYH=nt^3$ with $n$ cube-free. The marked point gives a nontrivial quadratic extension of the cubic field $K=\mathbb Q(\sqrt[3]{4n})$. If the extension is unramified everywhere, $K$ must have even class number. It remains to determine ramification at 2 when the even term has valuation exactly three, and at 3 when $3\nmid XYH$. What conductor do these cases force, and what is the resulting discriminant of the quartic field of a Frey subgroup? [Local square classes and known splitting](PrimitiveCubicPoint.md#a-quadratic-character-that-must-split-at-the-base-primes) · [Quartic fields with a given cubic resolvent](https://doi.org/10.1007/s40993-015-0001-y)
+When $16\mid XYH$ and $3\mid XYH$, the marked quadratic extension on the full-image branch is everywhere unramified. Its character is trivial on every local unit and on the classes of primes over odd divisors of the product. Do the individual roots $A,B,C$ in $X=A^r$, $Y=B^s$, $H=C^u$ impose a further relation in the ideal class group modulo squares? Such a relation would have to distinguish three global powers from the known sums where two terms are exact powers and the third passes tests at any finite set of primes chosen in advance. [Exact quotient and local behavior](PrimitiveCubicPoint.md#exact-conductor-and-the-frey-quartic) · [Two-power controls](PrimitiveCubicPoint.md#finitely-many-halves-and-splitting-at-prescribed-primes)
 
 ## Pathways to resolving the conjecture
 
@@ -27,7 +27,7 @@ config:
 ---
 flowchart TD
     accTitle: Which arguments reach a primitive Beal equality
-    accDescr: The four order-three subgroups of the Frey curve and the four halves of the marked point have the same Galois action. If there is no rational half, the Frey curve has full mod-3 image. The active test determines ramification at 2 and 3 in the quadratic extension then supplied by the point.
+    accDescr: The exact conductor of the marked quadratic extension excludes infinitely many cube classes when the product contains exactly three factors of two. The active question asks what further obstruction follows from all three inputs being perfect powers.
     B["A hypothetical primitive equality"]
     B -->|Squarefree parts of all three terms| SC["A smaller positive primitive sum exists<br/>in the same three square classes"]
     SC --> SM["Retired · Use a minimum-height conic point<br/>to descend with all three powers"]
@@ -41,7 +41,9 @@ flowchart TD
     U -->|Four geometric halves| EQ
     EQ -->|No rational half| FI["The Frey curve has full mod-3 image"]
     Q --> FI
-    FI -.->|Quadratic extension from the marked point| A["Active · Where does the extension<br/>ramify at 2 and 3?"]
+    FI -->|Quadratic extension from the marked point| CF["Exact conductor at 2 and 3<br/>and quartic field discriminant"]
+    B -->|Exactly three factors of 2 in the even term| CU["Infinitely many cube classes are<br/>impossible for any primitive sum"]
+    CF -.-> A["Active · Do the three powers impose<br/>a new class group restriction?"]
     M -->|Even cube or power of two at least height| RI["The Frey curve has irreducible 3-torsion"]
     M -->|Three rational subgroups of order two| SQ["Another triple requires the sum<br/>and a summand to be squares"]
     SQ -->|Exact height and power test| IS["Retired · Isogeny descent for an even cube<br/>or power of two at least height"]
@@ -84,6 +86,8 @@ flowchart TD
     click M href "#the-frey-discriminant-at-odd-base-primes"
     click EQ href "#frey-subgroups-and-marked-halves"
     click FI href "#full-mod-3-image"
+    click CF href "#conductor-of-the-marked-extension"
+    click CU href "#excluded-cube-free-products"
     click RI href "#irreducible-three-torsion-at-least-height"
     click SQ href "#rational-two-isogeny-endpoints"
     click IS href "#isogeny-descent-for-an-even-cube-or-power-of-two"
@@ -122,6 +126,8 @@ Each route links to its hypotheses and evidence. The [full results catalogue](Re
 
 | Route | Result and evidence |
 | --- | --- |
+| <a name="excluded-cube-free-products"></a>Excluded cube-free products | For infinitely many explicit cube-free integers $n$, no primitive positive $X+Y=H$ satisfies $XYH=nt^3$ and $v_2(XYH)=3$. For Beal this excludes an even cube with base twice an odd integer in these classes for all choices of the odd exponents. [Family and unit proof](Results.md#the-marked-conductor-and-an-infinite-family-of-excluded-cube-classes) |
+| <a name="conductor-of-the-marked-extension"></a>Conductor of the marked extension | With full mod-3 image, the quadratic extension is everywhere unramified exactly when $v_2(XYH)\ge4$ and $3\mid XYH$. Its conductor gives the exact discriminant of the quartic field of a Frey subgroup. [Local behavior, class group restrictions and field discriminant](Results.md#the-marked-conductor-and-an-infinite-family-of-excluded-cube-classes) |
 | <a name="frey-subgroups-and-marked-halves"></a>Frey subgroups and marked halves | For every primitive positive equality $X+Y=H$, the four order-three subgroups of the Frey curve correspond to the four halves of the marked point. The explicit inverse maps preserve each individual field of definition. [Four-point theorem and proof](Results.md#the-four-halves-determine-the-frey-mod-3-image) |
 | <a name="full-mod-3-image"></a>Full mod-3 image | For a Beal equality without a rational half, the Frey curve has full $\mathrm{GL}_2(\mathbb F_3)$ image. This is forced by a repeated prime exponent at least five at any height, and by any fourth power, an even cube or an even power of two at least height. With a rational half the projective image is $S_3$. [Image calculation and hypotheses](Results.md#the-four-halves-determine-the-frey-mod-3-image) |
 | <a name="complete-rational-isogeny-test"></a>Complete rational-isogeny test | For every primitive three-power equality, the full rational isogeny class gives at most one strictly smaller triple of root differences. The degree-two and degree-three formulas decide whether it retains all three powers. [Both cases and verification](Results.md#the-complete-test-for-rational-isogeny-descent) |
@@ -231,10 +237,11 @@ Each route links to its hypotheses and evidence. The [full results catalogue](Re
 
 ## Reproduce
 
-Run the commands from the repository root. Lean checks the half-tangent equation, the inverse maps between the two quartic root sets and the signed reordering identity. The Galois-image classification and the transfer of the no-half theorems have written proofs. The Python command checks the earlier rational-halving calculation on all 8,771 unordered primitive inputs of heights 3 through 240. [Four-point verification](Results.md#the-four-halves-determine-the-frey-mod-3-image) · [Halving verification](Results.md#what-rational-halving-forces-at-least-height)
+Run the commands from the repository root. Lean checks the four-point correspondence's algebraic identities and the identities used at two and three. PARI/GP tests the conductor and field discriminants on six additive triples and the obstructing unit at $k=29$. The classification of the Galois action, the conductor and the infinite exclusion have written proofs. The Python command checks rational halving on all 8,771 unordered primitive inputs of heights 3 through 240. [Conductor and exclusion](Results.md#the-marked-conductor-and-an-infinite-family-of-excluded-cube-classes) · [Four-point verification](Results.md#the-four-halves-determine-the-frey-mod-3-image) · [Halving verification](Results.md#what-rational-halving-forces-at-least-height)
 
 ```sh
 python3 -B verify_cubic_halving.py
+gp -q -f verify_marked_conductor.gp
 lake exe cache get
 lake build
 lake env lean ThreePowers.lean

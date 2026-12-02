@@ -4441,4 +4441,36 @@ theorem frey_half_signed_cycle {R : Type*} [CommRing R] (X Y z : R) :
 #print axioms freyLineHalfRootsEquiv
 #print axioms frey_half_signed_cycle
 
+/-- Evaluating the tangent of a half at a two-torsion abscissa gives a
+square root of the marked descent class after clearing its denominator. -/
+theorem marked_half_edge_square {R : Type*} [CommRing R] (a b k m θ : R)
+    (hp : b^2 = a^3+k) (hθ : θ^3+k = 0)
+    (hm : m^4-6*a*m^2-8*b*m-3*a^2 = 0) :
+    (2*(m*(θ-a)-b))^2 = (a-θ)*(2*θ+a-m^2)^2 := by
+  have h := marked_half_tangent_factor a b k m θ hp
+  rw [hθ, hm] at h
+  linear_combination -h
+
+/-- At dyadic valuation three, removing a square leaves a unit at
+uniformizer depth five. The second identity gives its integral generator. -/
+theorem marked_dyadic_eisenstein {R : Type*} [CommRing R] (π h v z : R) (hπ : π^3 = 2) :
+    (let b := π^4*(1+2*h)
+     1+b+b^2-(1+π^2)^2 = π^5*(-1+π^2*h+π^3*(1+2*h)^2)) ∧
+    (1+π^2*z)^2-(1+π^5*v) = π^4*(z^2+π*z-π*v) := by
+  constructor
+  · dsimp
+    linear_combination (π^2-π^4*h)*hπ
+  · linear_combination -(π^2*z)*hπ
+
+/-- The two identities selecting the cubic completions and the rational
+square class when the three terms are units at three. -/
+theorem marked_three_local_norm {R : Type*} [CommRing R] (X Y θ h : R) :
+    4*X*Y*(X+Y)+Y^3 = Y*(2*X+Y)^2 ∧
+    (θ+3*h)^2+(θ+3*h)*θ+θ^2 = 3*(θ^2+3*θ*h+3*h^2) := by
+  constructor <;> ring
+
+#print axioms marked_half_edge_square
+#print axioms marked_dyadic_eisenstein
+#print axioms marked_three_local_norm
+
 end Beal

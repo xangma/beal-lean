@@ -2,6 +2,20 @@
 
 The proof notes below give the hypotheses, deductions and certificates for each route. The README records which question is being pursued. [Current direction](README.md#current-direction) · [Proof pathway](README.md#pathways-to-resolving-the-conjecture)
 
+## The marked conductor and an infinite family of excluded cube classes
+
+For a primitive positive sum $X+Y=H$, write $XYH=nt^3$ with $n$ cube-free and let $m=v_2(XYH)\ge3$. For each positive $k\equiv29\bmod36$, take $n$ to be the cube-free part of $((k^3+1)/2)^2$. **No such sum has this $n$ and $m=3$.** Infinitely many distinct $n$ occur. For Beal, $m=3$ means that the even term is the cube of twice an odd integer. The exclusion works on either side of the equality and for every choice of the two odd exponents. A general counterexample could have a different cube-free product or a larger $m$. [Unit obstruction and infinitude proof](PrimitiveCubicPoint.md#exact-conductor-and-the-frey-quartic)
+
+The previous four-point correspondence identifies the quadratic extension $L/K$ supplied by the marked point, with $K=\mathbb Q(\sqrt[3]{4n})$, in the splitting field of the four Frey subgroups of order three. On the full mod-3 image branch, the field $J$ of one subgroup has signed discriminant
+
+$$
+\operatorname{Disc}(J)=\operatorname{Disc}(K)\,4^{[m=3]}\,9^{[3\nmid XYH]}.
+$$
+
+Brackets denote an indicator. The conductor at two has exponent two for $m=3$. For $m=4$ the two primes over two are inert in $L/K$, and for $m\ge5$ all primes over two split. At three the two primes ramify precisely when $3\nmid XYH$. The real place and every prime over an odd divisor of $XYH$ split. Hence the character factors through the ordinary ideal class group exactly when $m\ge4$ and $3\mid XYH$, forcing that class group to have even order. In the excluded family above, the explicit norm-one unit $\sqrt[3]{k^3+1}-k$ has local sign $-1$ at two and $+1$ everywhere else, contradicting reciprocity. The local calculation already forces a nontrivial character there. [Local proof and class group conditions](PrimitiveCubicPoint.md#exact-conductor-and-the-frey-quartic) · [Cohen–Thorne, Theorem 2.2](https://arxiv.org/pdf/1302.5728#page=5)
+
+Lean checks the tangent, dyadic and norm identities. The conductor, global reciprocity argument and infinitude have written proofs. On six primitive additive controls, PARI/GP checks maximal-order field discriminants and the local square classes. It also checks the obstructing unit at $k=29$. [Lean identities](ThreePowers.lean) · [PARI/GP certificate](verify_marked_conductor.gp)
+
 ## The four halves determine the Frey mod-3 image
 
 For every primitive positive equality $X+Y=H$, set $XYH=nt^3$ with $n$ cube-free. The Frey curve $F:y^2=x(x-X)(x+Y)$ has four cyclic subgroups of order three over the algebraic closure. On $E'_n:y^2=x^3+16n^2$ the equality supplies a marked point $P$ and four points $Q$ satisfying $2Q=P$. **The two sets of four are isomorphic as Galois sets over $\mathbb Q$.** Each subgroup has the same field of definition as its corresponding half. If $x$ is the abscissa of a generator of the subgroup and $m$ is the tangent slope at the half, the bijection is given by
@@ -863,6 +877,8 @@ At $p=31$, a primitive solution with $3\mid BC$ and $5\mid AC$ would give a four
 ## Reproduce
 
 ### Lean and PARI/GP
+
+Run `gp -q -f verify_marked_conductor.gp` and `lake env lean ThreePowers.lean` for the marked conductor calculation. The GP script tests the six inputs $1+(2^m-1)=2^m$ and $1+2^m=2^m+1$ for $m=3,4,5$, including certified odd ordinary class numbers at each of the ramified conductor norms. The written proof covers unrestricted inputs under its stated hypotheses. [Proof and verification scope](#the-marked-conductor-and-an-infinite-family-of-excluded-cube-classes)
 
 For the rational-root result, run `lake env lean ThreePowers.lean`. Lean 4.36.0 checked the full file at research commit `2761552`. The declarations `dickson_root_both_factors`, `dickson_root_coprime` and `dickson_root_exponent_bound` check the reflected identities, coprimality and the dyadic bound given a finite set of pairs. The binary-form finiteness and modular comparison are written arguments. [Lean declarations](ThreePowers.lean) · [Proof](MovingPrimePlus.md#using-both-powers-at-one-dickson-root)
 
