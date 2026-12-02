@@ -1,0 +1,48 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "height-from-a-power-s-unit-equation",
+  "question": "Can a power S-unit equation bound the height as the base primes vary?",
+  "source": "README.md#current-direction",
+  "based_on": "5b5c2b35b3207c4b317642137ec0e7194de59dcb",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Take a least-height positive primitive equality A^r+B^s=C^u=H with each label either 4 or an odd prime and with arbitrary base primes and multiplicities. Put R=rad(ABC)."
+    },
+    {
+      "role": "reported",
+      "statement": "Győry and Le Fourn bound solutions of x^n+y=1 in S-units under the field and support hypotheses of their theorem.",
+      "source": "https://doi.org/10.4064/aa230530-24-8"
+    }
+  ],
+  "claim": "For each such equality outside the three exceptional sets in the reciprocal partition, some ordering and an original exponent n on the numerator give x^n+y=1 for which the published height estimate implies H≤K R^(3/2), with a single effective K independent of the equality. Here x is an n-th root of the chosen signed ratio and the other signed ratio is y.",
+  "connection": "On the proved complement this would bound H by K^104. Any finite range beyond the published search and the three exceptional sets would still require separate treatment. An effective slope below 105/71 on all signatures would give a finite search on the full domain.",
+  "method": "For the admissible signed normalizations determine the root field, its archimedean places, the prime ideals above the support of the ratios and the Galois orbits of the roots of unity. Check the small-support height bound and the dependence of the general estimate on the ordered prime norms and the S-regulator. Compare with the exact height of the same ratios and the known finite search for two specified prime supports.",
+  "outcome": "open",
+  "evidence": [
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "ReciprocalRadical.md#the-independent-height-estimate",
+      "scope": "The radical margin on the complement gives the target slope and the conditional finite cutoff."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "ExponentGap.md#using-the-primes-of-the-other-summands",
+      "scope": "A previously established superelliptic argument gives an effective search when the primes of two bases belong to specified finite sets."
+    }
+  ],
+  "remaining": "Does the equality supply a choice satisfying the quantitative hypotheses with a uniform height gain when the primes can move? The cost of adjoining a root and the size of the regulator may depend on the same height.",
+  "related": [
+    {
+      "relation": "depends_on",
+      "id": "reciprocal-radical-partition"
+    },
+    {
+      "relation": "consults",
+      "id": "height-bound-for-three-exact-powers"
+    }
+  ]
+}

@@ -6,13 +6,13 @@
 
 ## Current direction
 
-### Does one radical bound with exponent below two thirds cover every reduced signature?
+### Can a power S-unit equation bound the height as the base primes vary?
 
-Write $H=A^r+B^s=C^u$ and let $R$ be the product of the distinct primes dividing $ABC$. Every primitive counterexample would satisfy $R<H^{71/105}$. The next question is whether $R<H^{2/3-\delta}$ holds for some explicit $\delta>0$ independent of all three exponents. The comparison $R<H^{1/r+1/s+1/u}$ gives a way to identify exactly which exponent triples still need a stronger argument. [Existing bound](FullConjecture.md#a-height-estimate-that-would-suffice) · [Research record](research/records/radical-below-two-thirds.json)
+Write $H=A^r+B^s=C^u$ and let $R$ be the product of the distinct primes dividing $ABC$. Every primitive counterexample satisfies $R<H^{103/156}$ unless its sorted exponents are $(3,5,7)$, $(3,4,11)$ or two cubes with a prime exponent $q>10^9$ that passes the published congruence tests. The exponent $103/156$ is $1/156$ below two thirds. The strongest bound established here across all signatures remains $R<H^{71/105}$. [Proof and exact exceptions](ReciprocalRadical.md#the-partition)
 
-The threshold matters because a separate estimate $H\le K R^{3/2}$ would then imply $H^{3\delta/2}<K$, leaving an explicit finite check for an effective uniform $K$. Both the radical improvement and that height estimate are open. The existing height theorem already bounds families where the exponents are sufficiently large relative to the primes. Balanced sums with large primes in squarefree bases remain a central difficulty. [Full height question](research/records/height-bound-for-three-exact-powers.json) · [Height theorem and remaining families](Results.md#height-from-the-prime-factors-of-all-three-terms)
+On the proved complement, an independent estimate $H\le K R^{3/2}$ with an explicit universal $K$ would leave only $2^{80}\le H<K^{104}$ to check. A slope below $105/71$ would suffice across all signatures. Both upper height estimates are open. [Height calculation](ReciprocalRadical.md#the-independent-height-estimate) · [Full height question](research/records/height-bound-for-three-exact-powers.json)
 
-The latest even-base test is complete. For fixed distinct outside primes $d,e\ge7$ the available superelliptic estimate retains every prime of the even base after rational rescaling. For squarefree even bases it is compatible with the known cubic growth of the logarithm of the base. [Retired comparison](Results.md#why-the-superelliptic-estimate-leaves-the-even-base-unbounded)
+Dividing the equality by one term gives two signed ratios that sum to one. The next test asks whether writing one ratio as an exact $n$th power gives a height bound strong enough to use above. Győry and Le Fourn's estimate depends on the field containing that root and the places where the ratios have prime factors in their numerators or denominators. Both can vary with the equality. [Published power S-unit bound](https://doi.org/10.4064/aa230530-24-8) · [Research record](research/records/height-from-a-power-s-unit-equation.json)
 
 ## Pathways to resolving the conjecture
 
@@ -29,7 +29,7 @@ config:
 ---
 flowchart TD
     accTitle: Which arguments reach a primitive Beal equality
-    accDescr: The height and radical restrictions apply to every counterexample. The active question asks which exponent triples still stand in the way of a radical exponent strictly below two thirds. The uniform height bound remains open.
+    accDescr: The radical exponent is strictly below two thirds outside two individual signatures and a specified family with two cubes. The active question asks whether normalizing the three powers gives an independent upper height bound.
     B["A hypothetical primitive equality"]
     B -->|Squarefree parts of all three terms| SC["A smaller positive primitive sum exists<br/>in the same three square classes"]
     SC --> SM["Retired · Use a minimum-height conic point<br/>to descend with all three powers"]
@@ -84,7 +84,9 @@ flowchart TD
     H -->|Lattice of arithmetic derivatives| WR["Retired · Bound the height from the<br/>product of derivative sizes"]
     H -->|Use each exponent at every prime of its base| HC["Height is bounded when the exponents are large<br/>relative to the product of the base primes"]
     HC -.-> A["Open · Bound the height on the remaining equalities<br/>with all exponents and base primes free"]
-    H -.-> RD["Open · Can the radical exponent fall<br/>strictly below two thirds for all signatures?"]
+    H --> RP["Radical exponent at most 103/156<br/>outside three exceptional sets of labels"]
+    RP -.-> RD["Parked · Extend the radical margin<br/>to the three exceptional sets"]
+    B -.-> SU["Open · Bound the height using<br/>a power S-unit equation"]
     H -.-> F["Fallback · Use a weaker uniform estimate<br/>and check the remaining finite range"]
     H -->|Test the wider estimate on Nitaj’s cubic| CP["On the Cohn family the estimate forces<br/>a large product of new primes of multiplicity one"]
     CP -.-> CH["Parked · Prove the wider height estimate<br/>along the Cohn family"]
@@ -99,7 +101,7 @@ flowchart TD
     CG --> RG["Retired · Recover the parameter from varying<br/>rank-two polarized moduli over Q"]
     DA -.-> DP["Parked · Exclude the remaining cases<br/>where p is the only odd witness"]
     classDef active fill:#d9f4e9,stroke:#24624c,color:#123c2f,stroke-width:3px
-    class RD active
+    class SU active
     click B href "Beal.lean"
     click SC href "#a-smaller-sum-in-the-same-square-classes"
     click SM href "#minimum-height-conic-descent"
@@ -144,7 +146,9 @@ flowchart TD
     click E href "#finiteness-with-an-elliptic-quotient"
     click J href "#forcing-an-elliptic-quotient"
     click A href "research/records/height-bound-for-three-exact-powers.json"
-    click RD href "#current-direction"
+    click RP href "#radical-margin-by-signature"
+    click RD href "#uniform-radical-margin"
+    click SU href "#current-direction"
     click P href "#the-common-lift-modulo-p-squared"
     click H href "FullConjecture.md#a-height-estimate-that-would-suffice"
     click HC href "#height-from-three-prime-supports"
@@ -174,6 +178,7 @@ Each route links to its hypotheses and evidence. The [full results catalogue](Re
 
 | Route | Result and evidence |
 | --- | --- |
+| <a name="radical-margin-by-signature"></a>Radical bound by exponent triple | Every reduced signature outside $(3,5,7)$, $(3,4,11)$ and the indicated two-cube family satisfies $R^{156}<H^{103}$. The first prime label in the two-cube family is $1\,000\,000\,009$. It passes the exponent tests. The existence of a corresponding equality remains open. [Partition, hypotheses and verification](ReciprocalRadical.md#the-partition) |
 | <a name="height-from-three-prime-supports"></a>Height from the primes of all three bases | Let $R=\operatorname{rad}(ABC)$ and $V=(1+r)^{\omega(A)}(1+s)^{\omega(B)}(1+u)^{\omega(C)}$. For fixed $m,\eta>0$, the conditions $\omega(R)\le m$ and $V\ge R^{1+\eta}$ bound the height effectively in terms of $m,\eta$. The prime divisors, multiplicities and all three exponents may vary. With arbitrarily many primes, $V\ge R^{8/3+\eta}$ also gives finiteness. [Proof, remaining range and checks](Results.md#height-from-the-prime-factors-of-all-three-terms) |
 | <a name="prime-divisors-excluded-from-the-designated-base"></a>Prime divisors excluded from the designated base | An odd witness $\ell\ne p$ gives a positive-density set of primes that cannot divide the base of the chosen $p$th power. The result allows varying exponents, levels and other prime divisors. The set depends on the two extracted coefficients, $p$ and $\ell$. [Theorem and scope](Results.md#prime-divisors-excluded-from-the-designated-base) · [Proof and example](FreyWitnessFrobenius.md) |
 | <a name="an-odd-prime-away-from-the-largest-exponent"></a>An odd prime away from the largest exponent | Let $5\le p<350$ be the largest reduced exponent. If $p\equiv3,5\pmod8$ or $p\mid v_2(XYH)$, some odd prime $\ell\ne p$ has multiplicity indivisible by $p$ in $XYH$. This holds at every height with arbitrary odd prime divisors. Explicit class-number and Bernoulli conditions extend the tests to larger $p$. [Theorem and scope](Results.md#an-odd-prime-away-from-the-largest-exponent) · [Proof](DiagonalFreyPrime.md) |
@@ -249,6 +254,7 @@ Each route links to its hypotheses and evidence. The [full results catalogue](Re
 
 | Route | Reopening condition and evidence |
 | --- | --- |
+| <a name="uniform-radical-margin"></a>Radical exponent below two thirds for every signature | A stronger radical bound or established exclusions on the three exceptional sets would extend the result. Recent preprints claim the necessary exclusions and would give the global margin if verified. [Exact dependencies and the published GRH alternative](ReciprocalRadical.md#what-the-newer-inputs-would-change) |
 | <a name="forcing-a-forbidden-base-divisor"></a>Forcing a forbidden divisor of an actual base | The Frey comparison excludes a positive-density set. A particular base may miss that entire set. Reopen when all three powers supply a global relation forcing a hit for some choice of term and witness. [Open question](research/records/force-forbidden-base-divisor.json) |
 | <a name="the-exponent-as-sole-odd-witness"></a>The exponent as sole odd witness | When $2$ and $p$ divide the same term, the remaining cases require a cyclotomic cofactor of the exact form $p Z^{rp}$ with $Z>1$. A second case at base-two Wieferich primes passes the local power tests at $2,p$ to every depth. Reopen with a global exclusion that handles a surviving case uniformly. [Cofactor, local construction and scope](DiagonalFreyPrime.md#the-unresolved-cases) |
 | <a name="the-height-bound-on-nitajs-cubic"></a>The height bound on Nitaj’s cubic | Two doublings pass. The unconditional lower bound for $\log R_n$ grows as $(\log\log H_n)^2$, while the proposed inequality needs a lower bound proportional to $\log H_n$. Reopen with an independent estimate on the new prime factors strong enough to bridge this gap, or an exact violation. The family has two perfect powers at every step. [Proof and remaining gap](CohnHeight.md#which-primes-occur-once) |

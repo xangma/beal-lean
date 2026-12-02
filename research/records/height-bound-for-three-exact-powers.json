@@ -56,6 +56,12 @@
       "covers": "support",
       "source": "research/records/even-base-superelliptic-height-comparison.json",
       "scope": "For fixed distinct outside primes at least seven, every rational diagonal rescaling in the tested superelliptic theorem incurs the even-base radical. The squarefree-even-base height comparison is automatic, and the earlier exponent product V stays below R even for arbitrary multiplicities at large p."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "ReciprocalRadical.md#the-independent-height-estimate",
+      "scope": "The radical partition gives R^156<H^103 outside two individual signatures and a specified family with two cubes. On that complement an independent effective H≤K R^(3/2) would bound H by K^104."
     }
   ],
   "remaining": "Large base primes can keep the product of (exponent+1) below both support thresholds. In the middle third the smaller summand supplies no fixed power-saving gap. The missing step is a uniform upper bound on log H linear in log rad(ABC) at the required slope on those actual equalities, including treatment of any finite remainder.",

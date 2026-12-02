@@ -1109,7 +1109,7 @@ For pairwise coprime squarefree bases with distinct prime exponents greater than
 
 [Height and radical restrictions](research/records/height-and-radical.json)
 
-Outside $(3,5,7)$, $(3,4,11)$ and a specified tail of $(3,3,q)$, every primitive equality satisfies $R^{156}<H^{103}$. This saves $1/156$ below two thirds. On that domain an independent estimate $H\le K R^{3/2}$ would give $H<K^{104}$. [Proof and precise prime conditions](ReciprocalRadical.md) · [Proved partition](research/records/reciprocal-radical-partition.json) · [Open uniform bound](research/records/radical-below-two-thirds.json)
+Outside $(3,5,7)$, $(3,4,11)$ and the remaining two-cube family, every primitive equality satisfies $R^{156}<H^{103}$. In that family the third exponent is prime, above $10^9$, congruent to 1 modulo 3 and outside the four lists of Chen and Siksek. The first such label is $1\,000\,000\,009$. On the complement an independent effective estimate $H\le K R^{3/2}$ would give $H<K^{104}$. The partition excludes no previously open signature. [Proof and precise prime conditions](ReciprocalRadical.md) · [Proved partition](research/records/reciprocal-radical-partition.json) · [Open uniform bound](research/records/radical-below-two-thirds.json)
 
 ## Base sizes and balanced powers
 
@@ -1197,6 +1197,8 @@ At $p=31$, a primitive solution with $3\mid BC$ and $5\mid AC$ would give a four
 ## Reproduce
 
 ### Lean and PARI/GP
+
+For the radical partition, run `python3 -B verify_reciprocal_radical.py` and `lake env lean Beal.lean`. The Python check reproduces the two margins, their extremal exponent triples, the first surviving two-cube prime label and the conditional height ranges. At worker revision `5b5c2b3`, Lean 4.36.0 verified `Beal.reduced_reciprocal_partition` for all sorted reduced labels. The applications of the signed exclusion theorems and their published congruence lists have a written proof. [Proof and source audit](ReciprocalRadical.md) · [Verification scope](research/records/reciprocal-radical-partition.json)
 
 For tripling, the same two commands below check the new polynomial identities and the example $32+49=81$. The full Lean file passed at worker revision `e18ce8a`. PARI/GP checked the elliptic group law, equality of the two square classes, splitting on both prime supports and the nonsquare ideal class of order two. The general ideal, divisor and varying-exponent ramification arguments have written proofs. [Lean identities](ThreePowers.lean) · [PARI/GP certificate](verify_marked_conductor.gp) · [Mathematical scope](#why-the-three-ideal-roots-do-not-distinguish-the-third-power)
 

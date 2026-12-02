@@ -3,7 +3,7 @@
   "schema_version": 2,
   "id": "radical-below-two-thirds",
   "question": "Does one radical bound with exponent below two thirds cover every reduced signature?",
-  "source": "README.md#current-direction",
+  "source": "ReciprocalRadical.md#what-the-newer-inputs-would-change",
   "based_on": "0562a6546c7a8fe56b7a21961af1a57a2cba91f0",
   "hypotheses": [
     {
