@@ -2,6 +2,22 @@
 
 The proof notes below give the hypotheses, deductions and certificates for each route. The README records which question is being pursued. [Current direction](README.md#current-direction) · [Proof pathway](README.md#pathways-to-resolving-the-conjecture)
 
+## Why the derivative product does not bound the height
+
+Let $X+Y=H$ be a primitive positive sum with all three terms greater than one. Integer arithmetic derivatives additive on this sum form a lattice $T$. Those with Wronskian $W=X\,dY-Y\,dX=0$ form a sublattice $K$ of rank one less. An upper bound on the size of a derivative with $W\ne0$ could constrain $H$ for a Beal equality. The product estimate for independent derivatives always accommodates the elementary lower bound on that size, even when the exact successive minima of $K$ are used. This applies to all reduced signatures and all base multiplicities. [Written proof](PowerWronskian.md#the-full-lattice-and-its-zero-wronskian-sublattice) · [Pastén, Theorem 2.6 and Lemma 3.5](https://arxiv.org/pdf/2106.16165#page=5)
+
+Use the sup norm on the coordinates indexed by primes dividing $XYH$. Write $M$ for the smallest norm of an integer derivative with nonzero Wronskian. Let $M_*$ be the real minimum at the smallest positive Wronskian value attained by an integer derivative. Let $\Pi_K$ be the product of the successive minima of $K$, which measure how large a set of independent vectors must be. With $U_T$ the Minkowski upper bound for the full product and $R=\operatorname{rad}(XYH)$, the comparison gives
+
+$$
+ M_*\Pi_K\le U_T,\qquad M\ge M_*\ge\frac{H}{R\log_2 H}.
+$$
+
+The first inequality comes from slicing the unit cube in the actual norm. The proof covers both possible orderings of the first nonzero Wronskian among the independent vectors. The factor of $H/R$ needed for a contradiction already occurs in the product allowance. [Covolumes, cube sections and ordering](PowerWronskian.md#the-full-lattice-and-its-zero-wronskian-sublattice)
+
+For three powers with exponents at least four, the integer and real minima satisfy $1\le M/M_*\le1+H^{-31/420}(\log_2 H)^3$, using the established radical bound for a hypothetical Beal counterexample. With a cube, a nonzero Wronskian can enter before the last minimum only when $H^{2/3}/(\log_2 H)^3<R<H^{71/105}$. These estimates constrain the derivatives. They eliminate no previously open signature. An independent effective bound $M\le C H^{34/105-\epsilon}$, with uniform explicit $C$ and $\epsilon>0$, would bound the height and leave a finite range to check. [Integer estimate](PowerWronskian.md#the-full-lattice-and-its-zero-wronskian-sublattice) · [Radical bound](FullConjecture.md#a-height-estimate-that-would-suffice)
+
+Run `lake env lean ThreePowers.lean`. The full file passed with `Beal.wronskian_kernel_minors`, `Beal.wronskian_gram` and `Beal.wronskian_section_ratio`. These check the minor criterion, the three-block Gram determinant and the algebraic inequality for the section volumes. The volume estimates, lattice minima and integer rounding have written proofs. [Lean certificates](ThreePowers.lean) · [Written argument](PowerWronskian.md#the-full-lattice-and-its-zero-wronskian-sublattice)
+
 ## The complete test for rational-isogeny descent
 
 For **every** positive primitive equality $X+Y=H$ of three powers with independently reduced exponents, the rational isogeny class of its Frey curve contains **at most one strictly smaller primitive triple of root differences**. This includes paths of arbitrary length, with triples taken up to quadratic twist, primitive normalization and exchange of summands. There is an exact test for the smaller triple to have three power exponents greater than two. [Full statement and proof](ModularDegree.md#the-degree-three-quotient-and-the-complete-rational-isogeny-test)

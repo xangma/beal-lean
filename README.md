@@ -6,11 +6,11 @@
 
 ## Current direction
 
-### Can arithmetic derivatives bound the height of a counterexample?
+### Do the Frey curve’s order-three subgroups correspond to halves of the marked point?
 
-Every primitive equality $X+Y=H$ gives a lattice of integer arithmetic derivatives satisfying $dX+dY=dH$. To bound the height $H$ using $R=\operatorname{rad}(XYH)$, we need a short derivative for which $W=X\,dY-Y\,dX$ is nonzero. Pastén bounds the product of the sizes of a full set of independent derivatives. At least one has $W\ne0$. Can the sizes of the independent derivatives with $W=0$ force a strong enough bound on one with $W\ne0$? The test allows every reduced exponent and every multiplicity in the bases. [Pastén, Theorem 2.6 and Lemma 3.5](https://arxiv.org/pdf/2106.16165#page=5) · [Existing calculation for squarefree bases](PowerWronskian.md) · [Height bound that would suffice](FullConjecture.md#a-height-estimate-that-would-suffice)
+Every primitive equality $X+Y=H$ gives a Frey curve $F:y^2=x(x-X)(x+Y)$ and a marked rational point $P$ on a second elliptic curve constructed from the cube-free part of $XYH$. Over the algebraic closure, $F$ has four cyclic subgroups of order three, and $P$ has four halves, the points $Q$ with $2Q=P$. A rational subgroup and a rational half, when they exist, each give factorizations of the original terms as a linear factor times a cube. Is there a correspondence defined over the rationals between the subgroups and the halves? [Order-three parameters](ModularDegree.md#descent-from-a-rational-3-isogeny) · [Halving parameters](PrimitiveCubicPoint.md#rational-halving-at-least-height)
 
-The search for a smaller equality in the rational isogeny class of the Frey curve is complete. For any starting equality there is at most one smaller primitive triple, and its prime multiplicities determine exactly whether it keeps three powers. Some cases have no smaller triple at all. This leaves those original equalities open and gives a reason to seek a height bound that applies directly to them. [Complete isogeny test and surviving cases](Results.md#the-complete-test-for-rational-isogeny-descent)
+If a rational subgroup exists exactly when a rational half does, the existing no-half theorems would rule out a rational 3-isogeny for any fourth power at least height and any repeated prime exponent at least five at arbitrary height. The test compares the four individual objects and how Galois acts on them. It allows all exponents and base multiplicities. [No-half theorems](Results.md#fourth-powers-and-repeated-exponents-rule-out-rational-halves) · [Complete rational-isogeny test](Results.md#the-complete-test-for-rational-isogeny-descent)
 
 ## Pathways to resolving the conjecture
 
@@ -27,7 +27,7 @@ config:
 ---
 flowchart TD
     accTitle: Which arguments reach a primitive Beal equality
-    accDescr: The full rational isogeny class contains at most one smaller primitive triple, with an exact power test. The active height calculation uses the lattice of arithmetic derivatives supplied by every equality and tests whether its independent vectors force a short derivative with nonzero Wronskian.
+    accDescr: Every equality gives a Frey curve and a marked point on a second elliptic curve. The active test compares the four order-three subgroups on the first curve with the four halves of the point on the second. The product estimate for arithmetic derivatives leaves all reduced signatures open.
     B["A hypothetical primitive equality"]
     B -->|Squarefree parts of all three terms| SC["A smaller positive primitive sum exists<br/>in the same three square classes"]
     SC --> SM["Retired · Use a minimum-height conic point<br/>to descend with all three powers"]
@@ -37,6 +37,8 @@ flowchart TD
     D -->|Fixed outside exponents prime to three| L["For sufficiently large p the cubic point<br/>gives a nontrivial quadratic extension"]
     D -->|Shared gap and Ribet's theorem| Q["No half for any fourth power at least height<br/>or a repeated prime exponent ≥ 5"]
     B -->|All reduced signatures| M["The Frey discriminant records every<br/>odd prime's multiplicity in the even term"]
+    M -.->|Four order-three subgroups| A["Active · Do the subgroups correspond to<br/>the four halves of the marked point?"]
+    U -.->|Four geometric halves| A
     M -->|Even cube or power of two at least height| RI["The Frey curve has irreducible 3-torsion"]
     M -->|Three rational subgroups of order two| SQ["Another triple requires the sum<br/>and a summand to be squares"]
     SQ -->|Exact height and power test| IS["Retired · Isogeny descent for an even cube<br/>or power of two at least height"]
@@ -64,7 +66,7 @@ flowchart TD
     E -.-> J["Parked · Force an elliptic quotient<br/>from the original equality"]
     B -->|Selected even bases in the reducible case| P["Parked · The boundary class admits<br/>a common lift modulo p²"]
     B -->|All reduced signatures| H["Known height and radical inequalities"]
-    H -.->|Lattice of arithmetic derivatives| A["Active · Can a derivative with nonzero<br/>Wronskian bound the height?"]
+    H -->|Lattice of arithmetic derivatives| WR["Retired · Bound the height from the<br/>product of derivative sizes"]
     H -.-> F["Fallback · Prove a uniform height bound<br/>and clear the finite range"]
     classDef active fill:#d9f4e9,stroke:#24624c,color:#123c2f,stroke-width:3px
     class A active
@@ -81,6 +83,7 @@ flowchart TD
     click SQ href "#rational-two-isogeny-endpoints"
     click IS href "#isogeny-descent-for-an-even-cube-or-power-of-two"
     click IT href "#complete-rational-isogeny-test"
+    click WR href "#height-from-the-product-of-derivative-sizes"
     click K href "#the-even-exponent-in-the-modular-degree"
     click W href "#modular-degree-for-fixed-outside-exponents"
     click I href "#bounded-trace-degree"
@@ -193,6 +196,7 @@ Each route links to its hypotheses and evidence. The [full results catalogue](Re
 
 | Route | Demonstrated obstacle and evidence |
 | --- | --- |
+| <a name="height-from-the-product-of-derivative-sizes"></a>Height from the product of derivative sizes | The exact product of the successive minima with zero Wronskian leaves room for the elementary lower bound on the shortest derivative with nonzero Wronskian. The comparison gives no stronger height bound for any reduced signature. [Covolume calculation, integer bounds and verification](Results.md#why-the-derivative-product-does-not-bound-the-height) |
 | <a name="isogeny-descent-for-an-even-cube-or-power-of-two"></a>Isogeny descent for an even cube or power of two | For either even term at least height, irreducibility at 3 makes the degree-two list exhaustive. The arithmetic of the two square roots rules out a smaller three-power neighbor on that list. The original equalities remain open. [Exhaustion and obstruction](Results.md#primitive-triples-reached-by-rational-2-isogenies) |
 | <a name="minimum-height-conic-descent"></a>Descent through a minimum-height conic point | In every sum of least height in the three square classes, a prime occurs exactly once or twice. If the original right side is the cube of a squarefree base, even changing exponents and permuting classes cannot give a smaller three-power sum in those classes. In general a point at an intermediate height remains possible. [Size obstruction and finite-congruence examples](Results.md#the-smallest-sum-in-the-three-square-classes) |
 | <a name="finite-brauer-conditions"></a>Exclusion by finitely many Brauer–Manin conditions | For every reduced exponent triple and every finite list of Brauer classes, there are locally primitive solutions at all primes passing the whole list, with any positive real solution. One can give each base a prime divisor of its own. Imposing the full group recovers exactly the finite coordinates of positive primitive integer solutions. [Theorem and the case with first base 1](Results.md#what-a-finite-list-of-brauer-conditions-can-detect) |
@@ -214,13 +218,13 @@ Each route links to its hypotheses and evidence. The [full results catalogue](Re
 
 | Route | Sufficient bound and evidence |
 | --- | --- |
-| <a name="height-and-radical"></a>Height and radical | For every primitive counterexample, $H=C^u\ge2^{80}$ and $R^{105}<H^{71}$, where $R=\operatorname{rad}(ABC)$ is the product of the distinct base primes. An effective $H\le K R^\kappa$ with explicit $K$ and $0<\kappa<105/71$, uniform in the exponents, would leave a finite range to check. The unproved bound $H\le2^{16}R^{7/6}$ would already force $H<2^{80}$, inside the verified range. In the distinct-prime regime studied by the derivative method, the known norm estimate can hold with zero Wronskian. [Height argument](FullConjecture.md#a-height-estimate-that-would-suffice) · [Limit of the derivative estimate](PowerWronskian.md) |
+| <a name="height-and-radical"></a>Height and radical | For every primitive counterexample, $H=C^u\ge2^{80}$ and $R^{105}<H^{71}$, where $R=\operatorname{rad}(ABC)$ is the product of the distinct base primes. An effective $H\le K R^\kappa$ with explicit $K$ and $0<\kappa<105/71$, uniform in the exponents, would leave a finite range to check. The unproved bound $H\le2^{16}R^{7/6}$ would already force $H<2^{80}$, inside the verified range. The product estimate for arithmetic derivatives leaves the required height bound open. [Height argument](FullConjecture.md#a-height-estimate-that-would-suffice) · [Limit of the derivative estimate](Results.md#why-the-derivative-product-does-not-bound-the-height) |
 
 </details>
 
 ## Reproduce
 
-Run the commands from the repository root. For the degree-three quotient, Lean checks the images of the three roots, the height comparison, the divisibility test at 2 and the transfer of fourth powers. The exhaustion of the isogeny class and the least-height deductions have written proofs. The Python command checks the earlier rational-halving calculation on all 8,771 unordered primitive inputs of heights 3 through 240. [Quotient verification](Results.md#the-complete-test-for-rational-isogeny-descent) · [Degree-two verification](Results.md#primitive-triples-reached-by-rational-2-isogenies) · [Halving verification](Results.md#what-rational-halving-forces-at-least-height)
+Run the commands from the repository root. For the derivative comparison, Lean checks the integer minors, the Gram determinant and the algebraic section bounds. The convex geometry, ordering of the successive minima and rounding to integer vectors have written proofs. The Python command checks the rational-halving calculation on all 8,771 unordered primitive inputs of heights 3 through 240. [Derivative verification](Results.md#why-the-derivative-product-does-not-bound-the-height) · [Isogeny verification](Results.md#the-complete-test-for-rational-isogeny-descent) · [Halving verification](Results.md#what-rational-halving-forces-at-least-height)
 
 ```sh
 python3 -B verify_cubic_halving.py
