@@ -1115,7 +1115,7 @@ For every signed power S-unit normalization of a primitive equality, the places 
 
 ## Counting primitive equalities by height
 
-For each $\epsilon>0$, the number of distinct primitive positive three-power sums of height at most $T$ is at most $C_\epsilon T^\epsilon$, uniformly over all reduced exponents and bases. A constant is computable given an integer $k$ with $1/k\le\epsilon$. The proof counts all representations by two fixed powers whose signed sum has prime divisors in a given support, then sums over supports of the third term. A sparse infinite set of counterexamples remains possible. [Proof](PrimitiveEqualityCount.md) · [Counting theorem](research/records/counting-primitive-equalities-by-height.json) · [Signed support bound](research/records/counting-diagonal-sums-on-prime-support.json)
+For each $\epsilon>0$, the number of distinct primitive positive three-power sums of height at most $T$ is at most $C_\epsilon T^\epsilon$, uniformly over all reduced exponents and bases. Yi Yu's preprint derives this growth rate for the broader Fermat–Catalan count. The proof here counts representations by two fixed powers whose signed sum has prime divisors in a given support, then sums over supports of the third term. A constant is computable given an integer $k$ with $1/k\le\epsilon$. A sparse infinite set of counterexamples remains possible. [Yu's preprint](https://doi.org/10.5281/zenodo.24700489) · [Proof](PrimitiveEqualityCount.md) · [Counting theorem](research/records/counting-primitive-equalities-by-height.json) · [Signed support bound](research/records/counting-diagonal-sums-on-prime-support.json)
 
 ## Base sizes and balanced powers
 
@@ -1203,6 +1203,8 @@ At $p=31$, a primitive solution with $3\mid BC$ and $5\mid AC$ would give a four
 ## Reproduce
 
 ### Lean and PARI/GP
+
+For the primitive equality count, run `lake env lean ThreePowers.lean`. At worker revision `db3d625`, Lean 4.36.0 checked `Beal.primitive_count_scaled_equation`, `Beal.primitive_count_coordinate_injective` and `Beal.primitive_count_exponent_cutoff`. These verify the signed rescaling, recovery of a coprime numerator and denominator root, and the exponent inequality. The uniform count and the procedure for its constant have written proofs. [Proof](PrimitiveEqualityCount.md) · [Counting record](research/records/counting-primitive-equalities-by-height.json) · [Support record](research/records/counting-diagonal-sums-on-prime-support.json)
 
 For the power S-unit comparison, run `gp -q -f verify_power_s_unit.gp` and `lake env lean ThreePowers.lean`. At worker revision `444da5e`, PARI/GP checked 12 signed ratios over 18 irreducible factors, including the exceptional quadratic and cyclotomic splitting cases. Lean verified the finite-product inequality `Beal.power_sunit_product_card`. The general place count and regulator lower bound have written proofs. The height comparison cites Le Fourn's theorem statement on slide 14, which leaves the field-dependent prefactor symbolic. [Scoped proof](PowerSUnitHeight.md) · [Verification record](research/records/power-s-unit-place-and-regulator-bounds.json)
 

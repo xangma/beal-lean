@@ -1,0 +1,50 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "primitive-counterexample-amplification",
+  "question": "Would one primitive counterexample force polynomially many others?",
+  "source": "README.md#current-direction",
+  "based_on": "db3d625f346e1f43ec2d9d416ac8fbc40407a51e",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Assume X=A^r, Y=B^s and H=C^u are positive, X+Y=H and gcd(X,Y)=1. The reduced exponents r,s,u can each be 4 or any odd prime. All bases, their prime divisors and their multiplicities are free."
+    },
+    {
+      "role": "reported",
+      "statement": "For every epsilon>0 the number N(T) of distinct primitive three-power sums of height at most T is at most C_epsilon T^epsilon, with one constant over all signatures.",
+      "source": "PrimitiveEqualityCount.md"
+    }
+  ],
+  "claim": "From every such starting equality one can deduce constants c,delta>0 and arbitrarily large T with N(T)≥c T^delta. The constants may depend on that equality.",
+  "connection": "Taking epsilon smaller than delta contradicts the counting theorem. Proving this implication for an arbitrary starting equality would therefore prove the full Beal conjecture.",
+  "method": "Test Xm^d+Yn^d with d=lcm(r,s), m,n positive and gcd(Xm,Yn)=1. The two summands keep exponents r,s. The starting equality supplies the value C^u at (1,1). For arbitrarily large L, at least c' L^eta distinct pairs up to L yielding an exact third power of exponent greater than two would suffice. Their heights are at most H L^d and at most two pairs give the same unordered term triple. Identify the arithmetic consequence of the initial third power that forces additional pairs. Test whether a step also holds for inputs with only two powers.",
+  "outcome": "open",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "PrimitiveEqualityCount.md",
+      "scope": "Gives the upper bound against which a lower bound from one starting equality could be compared."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "MovingPrimeRunge.md#an-independent-restriction-from-the-two-outside-bases",
+      "scope": "For one integer parameter and two fixed coprime polynomial bases with fixed exponents the existing argument gives an effective finite list. It does not treat both free coprime multipliers in this test."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://doi.org/10.1112/blms/27.6.513",
+      "scope": "For each fixed hyperbolic target signature there are finitely many primitive triples. Any proposed lower bound in this family must account for the varying output exponent. The all-cube target is excluded by Fermat's theorem for cubes."
+    }
+  ],
+  "remaining": "Only the pair (1,1) is supplied. There is no lower bound for additional pairs giving exact powers. A failure of this construction would leave the general implication open.",
+  "related": [
+    {
+      "relation": "depends_on",
+      "id": "counting-primitive-equalities-by-height"
+    }
+  ]
+}

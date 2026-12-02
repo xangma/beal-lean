@@ -6,11 +6,11 @@
 
 ## Current direction
 
-### How many primitive three-power equalities can occur up to a given height?
+### Would one primitive counterexample force polynomially many others?
 
-Let $N(T)$ count distinct primitive positive sums $X+Y=H\le T$ in which all three terms are powers with reduced exponents. Count each sum once, with $X\le Y$. The current question is whether, for every $\varepsilon>0$, there is a constant $C_\varepsilon$ such that $N(T)\le C_\varepsilon T^\varepsilon$ for all $T\ge2$. This would limit how frequently counterexamples could occur across all signatures. It would still allow isolated counterexamples or a sparse infinite set. [Research record](research/records/counting-primitive-equalities-by-height.json)
+Suppose $X+Y=H$ were a primitive counterexample. If its existence forced at least $cT^\delta$ distinct primitive counterexamples up to height $T$ for arbitrarily large $T$, with some $c,\delta>0$, the counting theorem would give a contradiction. Even $c$ and $\delta$ depending on the starting equality would suffice. No construction achieving this is known here. [Research record](research/records/primitive-counterexample-amplification.json) · [Counting theorem](PrimitiveEqualityCount.md)
 
-When two exponents are large, their bases have few possible values below the height limit. The test that matters is a single large exponent with two smaller labels. Can the number of representations be bounded in terms of the base of that high power, uniformly in its exponent? A uniform count of rational points on curves of genus at least two is available once the rank of the Jacobian is controlled. [Dimitrov–Gao–Habegger, Theorem 1.1](https://annals.math.princeton.edu/2021/194-1/p04)
+Write $X=A^r$, $Y=B^s$, and $d=\operatorname{lcm}(r,s)$. Test the sums $Xm^d+Yn^d$ for positive $m,n$ with $\gcd(Xm,Yn)=1$. The two summands remain exact powers, and $(1,1)$ recovers $H$. The missing step is to use the fact that $H$ is itself a power to force sufficiently many other sums to be powers of exponent greater than two. Both multipliers and the output exponent may vary. [Earlier result for one integer parameter](MovingPrimeRunge.md#an-independent-restriction-from-the-two-outside-bases)
 
 The separate height route still needs an upper bound. Put $R=\operatorname{rad}(ABC)$ for $X=A^r$, $Y=B^s$ and $H=C^u$. Outside the three exceptional sets of labels, the established $R^{156}<H^{103}$ would turn an independent effective $H\le K R^{3/2}$ into the finite check $2^{80}\le H<K^{104}$. The latest power S-unit test misses its strict place-count condition in every ordering. [Radical partition and exceptions](ReciprocalRadical.md#the-partition) · [Height implication](ReciprocalRadical.md#the-independent-height-estimate) · [S-unit obstruction](PowerSUnitHeight.md)
 
@@ -29,7 +29,7 @@ config:
 ---
 flowchart TD
     accTitle: Which arguments reach a primitive Beal equality
-    accDescr: The active question asks how fast the count of primitive equalities can grow across all signatures. The height route has a radical margin outside three exceptional sets. Every tested power S-unit normalization misses its strict place-count condition.
+    accDescr: The count of primitive equalities grows more slowly than any positive power of height. The active question asks whether one equality forces enough others to contradict this bound. The separate height route has a radical margin outside three exceptional sets.
     B["A hypothetical primitive equality"]
     B -->|Squarefree parts of all three terms| SC["A smaller positive primitive sum exists<br/>in the same three square classes"]
     SC --> SM["Retired · Use a minimum-height conic point<br/>to descend with all three powers"]
@@ -87,7 +87,8 @@ flowchart TD
     H --> RP["Radical exponent at most 103/156<br/>outside three exceptional sets of labels"]
     RP -.-> RD["Parked · Extend the radical margin<br/>to the three exceptional sets"]
     B --> SU["Retired · Every power S-unit normalization<br/>misses the strict place-count bound"]
-    B -.-> CT["Open · Bound the count of equalities by height<br/>with all three exponents free"]
+    B --> CT["Across all exponents the count grows more slowly<br/>than every positive power of height"]
+    CT -.-> CA["Open · Would one counterexample force<br/>polynomially many others?"]
     H -.-> F["Fallback · Use a weaker uniform estimate<br/>and check the remaining finite range"]
     H -->|Test the wider estimate on Nitaj’s cubic| CP["On the Cohn family the estimate forces<br/>a large product of new primes of multiplicity one"]
     CP -.-> CH["Parked · Prove the wider height estimate<br/>along the Cohn family"]
@@ -102,7 +103,7 @@ flowchart TD
     CG --> RG["Retired · Recover the parameter from varying<br/>rank-two polarized moduli over Q"]
     DA -.-> DP["Parked · Exclude the remaining cases<br/>where p is the only odd witness"]
     classDef active fill:#d9f4e9,stroke:#24624c,color:#123c2f,stroke-width:3px
-    class CT active
+    class CA active
     click B href "Beal.lean"
     click SC href "#a-smaller-sum-in-the-same-square-classes"
     click SM href "#minimum-height-conic-descent"
@@ -150,7 +151,8 @@ flowchart TD
     click RP href "#radical-margin-by-signature"
     click RD href "#uniform-radical-margin"
     click SU href "#power-s-unit-height-comparison"
-    click CT href "#current-direction"
+    click CT href "#counting-primitive-equalities-by-height"
+    click CA href "#current-direction"
     click P href "#the-common-lift-modulo-p-squared"
     click H href "FullConjecture.md#a-height-estimate-that-would-suffice"
     click HC href "#height-from-three-prime-supports"
@@ -180,6 +182,7 @@ Each route links to its hypotheses and evidence. The [full results catalogue](Re
 
 | Route | Result and evidence |
 | --- | --- |
+| <a name="counting-primitive-equalities-by-height"></a>Counting primitive equalities by height | For every $\varepsilon>0$, at most $C_\varepsilon T^\varepsilon$ distinct primitive term triples have height at most $T$, across all exponents and bases. The written proof gives a procedure for the constant. The bound permits isolated counterexamples and sparse infinite sets. Yi Yu's preprint obtained the growth rate for the broader Fermat–Catalan problem. [Proof and scope](PrimitiveEqualityCount.md) · [Yu's preprint](https://doi.org/10.5281/zenodo.24700489) |
 | <a name="radical-margin-by-signature"></a>Radical bound by exponent triple | Every reduced signature outside $(3,5,7)$, $(3,4,11)$ and the indicated two-cube family satisfies $R^{156}<H^{103}$. The first prime label in the two-cube family is $1\,000\,000\,009$. It passes the exponent tests. The existence of a corresponding equality remains open. [Partition, hypotheses and verification](ReciprocalRadical.md#the-partition) |
 | <a name="height-from-three-prime-supports"></a>Height from the primes of all three bases | Let $R=\operatorname{rad}(ABC)$ and $V=(1+r)^{\omega(A)}(1+s)^{\omega(B)}(1+u)^{\omega(C)}$. For fixed $m,\eta>0$, the conditions $\omega(R)\le m$ and $V\ge R^{1+\eta}$ bound the height effectively in terms of $m,\eta$. The prime divisors, multiplicities and all three exponents may vary. With arbitrarily many primes, $V\ge R^{8/3+\eta}$ also gives finiteness. [Proof, remaining range and checks](Results.md#height-from-the-prime-factors-of-all-three-terms) |
 | <a name="prime-divisors-excluded-from-the-designated-base"></a>Prime divisors excluded from the designated base | An odd witness $\ell\ne p$ gives a positive-density set of primes that cannot divide the base of the chosen $p$th power. The result allows varying exponents, levels and other prime divisors. The set depends on the two extracted coefficients, $p$ and $\ell$. [Theorem and scope](Results.md#prime-divisors-excluded-from-the-designated-base) · [Proof and example](FreyWitnessFrobenius.md) |
