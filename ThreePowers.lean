@@ -4263,4 +4263,55 @@ theorem frey_two_half_descent {m n z A C k q : ℕ} (hm : 0 < m) (hc : m.Coprime
 #print axioms frey_two_normalized_differences
 #print axioms frey_two_half_descent
 
+/-- Differences of Vélu's images at the three roots. The same translation
+by twice the kernel x-coordinate has been added to each image. -/
+theorem frey_three_quotient_roots {u v : ℚ} (hv : 0 < v) (hu : v < u) :
+    let L := u+2*v
+    let M := 2*u+v
+    let P := u*L^3
+    let Q := v*M^3
+    let T := (L*M)^2/3
+    let z₀ := 2*(P*Q)/T
+    let zQ := 3*Q + 2*(Q*(Q-P))/(T-Q)
+    let zP := 3*P + 2*(P*(P-Q))/(T-P)
+    zQ-z₀ = 9*v^3*M ∧ zP-z₀ = 9*u^3*L ∧ zP-zQ = 9*(u+v)^3*(u-v) := by
+  dsimp only
+  have hL : u+2*v ≠ 0 := by linarith
+  have hM : 2*u+v ≠ 0 := by linarith
+  have hD : u-v ≠ 0 := by linarith
+  have hP : ((u+2*v)*(2*u+v))^2/3 - u*(u+2*v)^3 =
+      ((u+2*v)*(u-v))^2/3 := by ring
+  have hQ : ((u+2*v)*(2*u+v))^2/3 - v*(2*u+v)^3 =
+      ((2*u+v)*(u-v))^2/3 := by ring
+  rw [hP, hQ]
+  refine ⟨?_, ?_, ?_⟩ <;> field_simp [hL, hM, hD] <;> ring
+
+/-- The normalized heights change order with the content at three. -/
+theorem frey_three_quotient_height (u v g b : ℤ) (hb : g*b = u+2*v) :
+    g*(u*b^3-u^3*b) = u*b*(u+b)*(2*v-(g-1)*u) := by
+  linear_combination u*b*(u+b)*hb
+
+/-- At the even prime the original multiplicity determines exactly when
+the swapped multiplicity is divisible by the same exponent. -/
+theorem frey_three_quotient_multiplicity {t h k : ℤ} (hold : k ∣ t+3*h) :
+    k ∣ 3*t+h ↔ k ∣ 8*h := by
+  obtain ⟨x, hx⟩ := hold
+  constructor <;> rintro ⟨y, hy⟩ <;> refine ⟨3*x-y, ?_⟩ <;> linear_combination 3*hx-hy
+
+/-- Fourth powers survive the exchange even when the two factors have common primes. -/
+theorem frey_three_quotient_fourth {a b w : ℕ} (hb : 0 < b) (h : a*b^3 = w^4) :
+    ∃ z : ℕ, a^3*b = z^4 := by
+  have he : (b^2)^4*(a^3*b) = (w^3)^4 := calc
+    _ = (a*b^3)^3 := by ring
+    _ = _ := by rw [h]; ring
+  have hd : (b^2)^4 ∣ (w^3)^4 := ⟨a^3*b, he.symm⟩
+  obtain ⟨z, hz⟩ := (UniqueFactorizationMonoid.pow_dvd_pow_iff_dvd (by decide : 4 ≠ 0)).mp hd
+  rw [hz, mul_pow] at he
+  exact ⟨z, Nat.eq_of_mul_eq_mul_left (pow_pos (pow_pos hb _) _) he⟩
+
+#print axioms frey_three_quotient_roots
+#print axioms frey_three_quotient_height
+#print axioms frey_three_quotient_multiplicity
+#print axioms frey_three_quotient_fourth
+
 end Beal

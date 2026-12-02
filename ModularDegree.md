@@ -173,3 +173,47 @@ For varying distinct odd primes $q,s,k\ge5$ this applies, for instance, to $Y=(2
 **The earlier irreducible branches.** If the even term is a cube, any smaller neighbor requires $Y=B^3$ and $a,c$ odd. A perfect power $ac$ would force $a=\alpha^q,c=\gamma^q$ for a common odd prime $q$. Then $(\gamma^2)^q+(-\alpha^2)^q=B^3$ contradicts Darmon–Merel for nonzero coprime signed bases, using modularity over $\mathbb Q$. Thus $\nu(ac)=1$ here even without minimality. If the even term is a power of two, a smaller neighbor would require $Y=2^j$ and $a,c$ odd. The coprime halves of product $2^{j-2}$ give $a=2^{j-2}-1,c=2^{j-2}+1$. For $j=3$ this has $a=1$. For $j\ge4$ it requires three consecutive nontrivial perfect powers, since $a,c$ are themselves powers of exponents at least two. This contradicts the theorem on consecutive powers. Hence on both least-height branches, where irreducibility at 3 was proved above, rational isogenies yield no strictly smaller Beal equality. This exhausts this descent on those branches and leaves the original equations open. [Darmon–Merel, Main Theorem (3)](https://www.math.mcgill.ca/darmon/pub/Articles/Research/18.Merel/paper.pdf#page=2) · [Breuil–Conrad–Diamond–Taylor, Theorem A](https://doi.org/10.1090/S0894-0347-01-00370-8) · [Mihăilescu](https://doi.org/10.1515/crll.2004.048)
 
 Lean checks the quotient equation, the square criterion, the gcd bound, the inverse normalization identities and the explicit smaller power equality. The graph exhaustion and the use of published Diophantine theorems are written proofs. [Lean certificates](ThreePowers.lean)
+
+## The degree-three quotient and the complete rational-isogeny test
+
+Let $X+Y=H$ be any primitive positive equality of powers with independently reduced exponents (4 or an odd prime). Up to quadratic twist, primitive normalization and exchange of summands, the rational isogeny class of its Frey curve contains **at most one strictly smaller root-difference triple**. On the irreducible $E[3]$ branch it is the odd-square case of (6). On the reducible branch there is exactly one other endpoint with full rational 2-torsion. Use the positive ordering from the rational 3-isogeny parameterization above and put
+\[
+ L=u+2v,\quad M=2u+v,\quad D=u-v,\quad g=\gcd(D,3),\qquad
+ (a_1,a_2,a_3)=(u,v,u+v),\quad (b_1,b_2,b_3)=(L,M,D)/g,
+\]
+where $u>v>0$ are coprime. The original terms $W_i=a_i b_i^3$ satisfy $W_2+W_3=W_1=H$. The other primitive triple is
+\[
+        W'_2+W'_3=W'_1,\qquad W'_i=a_i^3 b_i,\qquad
+        \frac{W'_1}{H}=\left(\frac{gu}{u+2v}\right)^2.                 \tag{7}
+\]
+It is smaller exactly for $g=1$, and larger for $g=3$.
+
+**Images of the marked roots.** Before dividing by $g^3$, use the model $y^2=f(x)=x(x-Q)(x-P)$ with $P=uL^3$, $Q=vM^3$. The kernel points $\pm S$ have abscissa $T=(LM)^2/3$ by the Legendre formula above. For each root $e=0,Q,P$, the addition law gives $x((e,0)\pm S)=e+f'(e)/(T-e)$. Vélu's formula (7) therefore gives the image abscissa $\xi_e=3e-2T+2f'(e)/(T-e)$. The denominators are nonzero since $3(T-Q)=M^2D^2$ and $3(T-P)=L^2D^2$. Substitution gives
+\[
+ \xi_0=-2T+6uvLM,\qquad \xi_Q-\xi_0=9v^3M,\qquad
+ \xi_P-\xi_0=9u^3L,\qquad \xi_P-\xi_Q=9(u+v)^3D .
+\]
+An odd isogeny identifies the full 2-torsion of source and quotient. Dividing the source coordinates $e,T$ by $g^3$ scales all the image differences by $1/g^3$. Their common factor on that model is $9/g^2$, since $a_i^3 b_i$ has exactly the same prime support as $W_i$ for each $i$. The three $W_i$ are pairwise coprime. This proves the primitive normalization, positivity and height in (7). For the dual take $(u',v')=(b_1,b_3)$. Then $g'=3/g$ because $b_1-b_3=3v/g$ and $3\nmid v$ when $g=3$. Its two factor triples are $(b_1,b_3,b_2)$ and $(u,u+v,v)$, recovering the original terms. [Vélu, §2, equation (7)](https://aghitza.github.io/publications/translation-velu.pdf#page=2)
+
+**All rational paths.** The trivial subgroup and the three rational order-two subgroups, each multiplied by either the trivial subgroup or the given 3-line, already give eight distinct rational cyclic subgroups. Kenku's bound exhausts them. A degree-two quotient with full rational 2-torsion would give a rational cyclic subgroup of order four as above. The degree-three quotient has a rational dual 3-line and full rational 2-torsion, so the same count applies to it. Every cyclic degree-six quotient factors through this degree-three curve and then a degree-two quotient with just one rational point of order two. Removing multiplication maps from noncyclic kernels accounts for longer paths. Quadratic twisting preserves rational subgroups and the primitive absolute root differences, and commutes with their quotients. [Chiloyan–Lozano-Robledo, Table 4 and Theorem 4.3](https://arxiv.org/pdf/2001.05616#page=6)
+
+**Exact powers on the quotient.** Write $W_i=B_i^{k_i}$, $t_i=v_2(a_i)$, $h_i=v_2(b_i)$ and let $A_i,C_i$ be the odd parts of $a_i,b_i$. Use $\nu(n)=\gcd_{\ell\mid n}v_\ell(n)$ and $\nu(1)=0$. The odd parts are coprime even at 3. Thus
+\[
+       \nu(W'_i)=\gcd\bigl(3t_i+h_i,\ 3\nu(A_i),\ \nu(C_i)\bigr).       \tag{8}
+\]
+Every original term exceeds one by the theorem on consecutive powers, so each $W'_i>1$ as well. The complete test for a smaller three-power equality on this branch is $g=1$ and all three values in (8) at least three. This allows different exponents on the quotient.
+
+At an odd term, every $k_i$ coprime to 3 survives, since the original divisibilities are $k_i\mid v_\ell(a_i)$ at primes of $a_i$ and $k_i\mid3v_\ell(b_i)$ at primes of $b_i$. An assigned cube survives exactly when $b_i$ is a cube. At the unique even term write $t=t_i$, $h=h_i$, $k=k_i$ with $\min(t,h)=1$ and $\max(t,h)\ge2$. Since $k\mid t+3h$, divisibility of $3t+h$ by $k$ is equivalent to $k\mid8h$. For $k$ prime to 3 one has $\gcd(h,k)=1$, so a fourth power survives and an assigned odd prime $k\ge5$ always fails at 2. For $k=3$ one has $3\mid t$ and $h=1$, which also loses the cube at 2. Formula (8) still tests every alternative exponent.
+
+**A restriction on a least counterexample.** Suppose the even term is a fourth power and both odd terms admit exponents at least three coprime to 3. The fourth-power transfer also follows directly from $ab^3=w^4$, since $a^3b=(w^3/b^2)^4$ is an integer and its rational fourth root is integral. In a least counterexample a rational 3-line forces $g=3$, because with $g=1$ all three powers survive on the strictly smaller quotient. In particular $v_3(XYH)$ must be a **positive multiple of three** on this branch. Indeed, for $g=1$ all $b_i$ are units at 3 and exactly one of $u,v,u+v$ is divisible by 3. For $g=3$ all $a_i$ are units there, and exactly one $b_i$ is divisible by 3 because $b_1-b_3=v$ is a unit and $b_2=b_1+b_3$. In the two cases (7) triples or divides by three, respectively, the valuation of the unique affected term. Thus $3\nmid XYH$ rules out the rational 3-line at any height and for every signature. In the fourth-power family the same line is also excluded for a least counterexample when $3\nmid v_3(XYH)$.
+
+Together (6)–(8) give the following necessary and sufficient test for a strictly smaller isogenous primitive three-power equality.
+
+| Source | Condition for descent |
+| --- | --- |
+| $E[3]$ irreducible | $H=c^2$ and a summand is $a^2$ with $a,c$ odd. For the even integer $D_2$ among $(c-a)/2,(c+a)/2$, one has $\nu(D_2)\ge2$ and $\nu(ac)\ge3$. |
+| $E[3]$ reducible | $g=1$ and each of the three gcds in (8) is at least three. |
+
+A least counterexample must fail the condition in its row. On the reducible branch this leaves $g=3$ or a gcd equal to one or two. Both rows allow every placement of the even term, repeated exponents and arbitrary prime multiplicities. The smaller sum of the linear factors gives separate restrictions. The existence of primitive three-power equalities in the remaining configurations stays open.
+
+Lean verifies the differences of the three Vélu images, the signed height comparison, the dyadic divisibility equivalence and the integral fourth-power transfer. The group count and the use of minimality are written proofs. [Lean certificates](ThreePowers.lean)
