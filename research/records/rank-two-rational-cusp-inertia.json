@@ -1,0 +1,50 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "rank-two-rational-cusp-inertia",
+  "question": "Can a nonconstant rank-two abelian family with coefficient endomorphisms over Q use the three power contacts to give signature-only good reduction?",
+  "source": "CyclicCoverReduction.md#rank-two-with-coefficient-endomorphisms-over-the-rational-base",
+  "based_on": "1b7a4e52355913397d10176f87d3f6fcdc4f305f",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "A primitive positive equality A^r+B^s=C^u supplies t=A^r/C^u and contact orders r v(A), s v(B), u v(C) at the respective base primes. Each label is 4 or an odd prime, with arbitrary repetitions, multiplicities and support. The obstruction itself does not require a solution or least height."
+    },
+    {
+      "role": "extra",
+      "statement": "The proposed factor is a polarized abelian scheme of dimension g on the rational line minus 0, 1 and infinity with an action, up to isogeny, of a number field of degree g defined over that whole Q-base. The constancy test assumes one projectively trivial cusp or three projectively finite cusps."
+    },
+    {
+      "role": "reported",
+      "statement": "At a rational cusp, conjugation on geometric inertia by the local arithmetic fundamental group is given by the full cyclotomic character.",
+      "source": "https://arxiv.org/pdf/0809.0017#page=2"
+    }
+  ],
+  "claim": "For every such family the only finite projective cusp inertia orders are 1, 2 and 3. The geometric polarized moduli map is constant if any cusp has order 1, or if all three have finite projective inertia. The result allows any deck group.",
+  "connection": "This closes the proposed recovery of the rational Beal parameter from a varying Q-defined GL2-type factor whose three cusp actions are killed by contact. It gives no height or exponent bound on a primitive equality.",
+  "method": "Use complex conjugation on a scalar power of the cusp matrix, then the cyclotomic orbit of its two eigenvalues. Three elliptic maps of degrees 4, 3 and 6 cover every finite order triple. On their universal cover, scalar puncture monodromy makes the bounded period map single-valued and constant. Filling one scalar cusp gives the same argument on the universal cover of the twice-punctured line.",
+  "outcome": "proved",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "CyclicCoverReduction.md#rank-two-with-coefficient-endomorphisms-over-the-rational-base",
+      "scope": "Proves the local order classification and sharpness, passage to full Betti homology, ramification of the three maps and constancy of polarized periods. Separates arithmetic twists, accidental fibre endomorphisms and coefficient actions defined only after extension."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "ThreePowers.lean",
+      "declaration": "Beal.rational_cusp_scalar_square, Beal.rational_cusp_quadratic_ratio, Beal.rational_cusp_cover_indices",
+      "command": "ssh len 'cd /opt/lean/mathlib && PATH=/opt/lean/bin:$PATH lake env lean -j1 --stdin' < ThreePowers.lean",
+      "scope": "Checks the scalar-square identity under inversion, the quadratic eigenvalue identities for all integral traces strictly between -2 and 2, and index divisibility for every sorted triple of finite projective orders. The geometric arguments are written."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://www.jmilne.org/math/xnotes/svh.pdf#page=21",
+      "scope": "The Siegel period domain describes marked polarized complex abelian varieties and the holomorphic period map. Section 2 gives its bounded realization."
+    }
+  ],
+  "remaining": "No primitive equality is excluded. The equality alone supplies no family action from endomorphisms occurring only on a special fibre, no restriction of the base prime support at an infinite-inertia cusp, and no recovery of parameters from an arithmetic twist of a constant moduli point."
+}
