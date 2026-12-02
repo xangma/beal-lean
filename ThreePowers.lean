@@ -4581,4 +4581,51 @@ theorem radical_exponent_cutoff {p r : ℕ} (hp : 5 ≤ p) (hr : 1 ≤ r)
 
 #print axioms radical_exponent_cutoff
 
+/-- A cyclic shift of the weighted product divides out precisely the
+unweighted norm. Taking this norm to be a p-th power gives the descent
+identity for the tied radicals. -/
+theorem radical_weighted_cycle {M : Type*} [CommMonoid M]
+    (g : ℕ → M) (n : ℕ) (h : g n = g 0) :
+    (∏ i ∈ Finset.range n, g (i+1)^i) * (∏ i ∈ Finset.range n, g i) =
+      g 0^n * (∏ i ∈ Finset.range n, g i^i) := by
+  have aux (m : ℕ) :
+      (∏ i ∈ Finset.range m, g (i+1)^i) * (∏ i ∈ Finset.range m, g (i+1)) =
+        g m^m * (∏ i ∈ Finset.range m, g i^i) := by
+    induction m with
+    | zero => simp
+    | succ m ih =>
+      simp only [Finset.prod_range_succ, pow_succ]
+      calc
+        _ = ((∏ i ∈ Finset.range m, g (i+1)^i) * (∏ i ∈ Finset.range m, g (i+1))) *
+            (g (m+1)^m * g (m+1)) := by ac_rfl
+        _ = _ := by rw [ih]; ac_rfl
+  have rot : (∏ i ∈ Finset.range n, g (i+1)) = ∏ i ∈ Finset.range n, g i := by
+    cases n with
+    | zero => simp
+    | succ n =>
+      rw [Finset.prod_range_succ, Finset.prod_range_succ' g, h]
+  simpa only [rot, h] using aux n
+
+/-- Exchanging the two signed p-th powers inverts the finite
+dilogarithm argument. At -1 this forces vanishing in odd characteristic. -/
+theorem radical_dilog_inversion {K : Type*} [Field K] (p : ℕ) (hp : (p : K) = 0)
+    (z : K) (hz : z ≠ 0) :
+    (∑ i ∈ Finset.Ico 1 p, z^i/(i : K)^2) =
+      z^p * ∑ i ∈ Finset.Ico 1 p, (z⁻¹)^i/(i : K)^2 := by
+  have h := Finset.sum_Ico_reflect (fun i : ℕ => z^i/(i : K)^2)
+    1 (m := p) (n := p) (by omega)
+  rw [show p+1-p = 1 by omega, show p+1-1 = p by omega] at h
+  rw [← h, Finset.mul_sum]
+  apply Finset.sum_congr rfl
+  intro i hi
+  have hle := (Finset.mem_Ico.mp hi).2.le
+  have hpow : z^p * (z⁻¹)^i = z^(p-i) := by
+    rw [inv_pow, ← div_eq_mul_inv]
+    nth_rw 1 [← Nat.sub_add_cancel hle]
+    rw [pow_add, mul_div_cancel_right₀ _ (pow_ne_zero i hz)]
+  rw [Nat.cast_sub hle, hp, zero_sub, neg_sq, ← mul_div_assoc, hpow]
+
+#print axioms radical_weighted_cycle
+#print axioms radical_dilog_inversion
+
 end Beal

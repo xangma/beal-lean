@@ -2,6 +2,36 @@
 
 The proof notes below give the hypotheses, deductions and certificates for each route. The README records which question is being pursued. [Current direction](README.md#current-direction) · [Proof pathway](README.md#pathways-to-resolving-the-conjecture)
 
+## An unramified extension at a repeated largest exponent
+
+Write a primitive equality with a repeated largest prime exponent as $A^p+b^p=\pm C^s$, with $p\ge5$, $s<p$ reduced, and $b$ signed so that both placements are covered. Let $\alpha^p=A^p+b^p$, choose a primitive $p$th root of unity $\zeta$, and set $F=\mathbb Q(\zeta,\alpha)=\mathbb Q(\zeta,\sqrt[p]{C})$. The particular product supplied by this equality and the integer cofactor used to test it are
+
+$$
+R=\prod_{i=1}^{p-1}(\zeta^i\alpha-A)^i,\qquad
+Q=\frac{A^p+b^p}{(A+b)\,p^{\mathbf1_{p\mid C}}}.
+$$
+
+The extension $F(\sqrt[p]{R})/F$ is unramified away from $p$. Every prime over a divisor of $AbC$ splits, including the primes over $p$ when $p\mid AbC$. [Global descent and local calculation](RadicalInertia.md#a-weighted-product-when-the-largest-exponent-occurs-twice)
+
+| Test | Consequence for the actual weighted product |
+| --- | --- |
+| Is $Q$ an integer $p$th power? | Exactly when it is, $R$ has trivial class modulo roots of unity and $p$th powers. Otherwise $R$ generates a nontrivial degree-$p$ extension on adjoining its $p$th root. |
+| Does $p\mid AbC$, or do all three bases have valuation zero at $p$ and $L_2(-b/A)=0$ in $\mathbb F_p$? | Exactly in these cases the extension is unramified above $p$, and every place above $p$ then splits. Here $L_2(z)=\sum_{i=1}^{p-1}z^i/i^2$. |
+
+If $Q$ fails the power test and the places over $p$ split, the ordinary class group of $F$ has a quotient of order $p$ killing the classes of all primes above $pAbC$. An independent obstruction to this quotient would exclude the equality. For example, $A\equiv1$ and $b\equiv1+p\bmod p^2$ force this quotient when all three bases are units at $p$. These congruences are additional hypotheses. The field and the splitting conditions depend on the actual bases. [Class group quotient and hypotheses](RadicalInertia.md#a-weighted-product-when-the-largest-exponent-occurs-twice) · [Gras, §3, on the cyclotomic calculation](https://www.numdam.org/article/PMB_2010____85_0.pdf#page=19)
+
+When the three bases are units and $L_2(-b/A)\ne0$, inertia at $p$ is injective on the span of the factors in this tied ordering. The cofactor test then forces an actual prime $\ell\mid C$ with $\ell\equiv1\bmod p$ and $p\nmid v_\ell(C)$. This excludes, in this case, any $C$ in which every prime congruent to one modulo $p$ occurs to a multiple of $p$. All other prime divisors are unrestricted by this conclusion. [Forced prime divisor and proof](RadicalInertia.md#a-weighted-product-when-the-largest-exponent-occurs-twice)
+
+Run `python3 -B verify_power_radicals.py` and `lake env lean ThreePowers.lean`. The full Lean file passed at worker revision `be1f6ac`, including the cyclic product identity and finite-dilogarithm inversion. The exact checker compares the full truncated unit expansion against $L_2$ at $p=5,7,11,17$. In the control $2^5+7^5=16839$, reduction at the split prime 1451 detects a nontrivial weighted class and checks its cyclotomic comparison. The term 16839 has 3-adic valuation two, so this control has only two powers of exponent greater than two. The global nontriviality, class group and inertia theorems have written proofs. [Python checks](verify_power_radicals.py) · [Lean identities](ThreePowers.lean) · [Written proof](RadicalInertia.md)
+
+## Ramification for three distinct exponents
+
+Let $B^p$ have largest reduced exponent, with outside terms $A^r,C^s$ and $r,s<p$. In one ordering put $D=\pm C^s$, $f(Z)=(Z+A)^r-D$ and take the factors $\beta-A$ over all $\beta^r=D$. If $p\nmid C$, all factors split above $p$ exactly when raising the roots of $f$ to their $p$th powers returns $f$ modulo $p^2$. If $p\mid C$, all split when $s\,v_p(C)>r$, and every individual factor is ramified there when $s\,v_p(C)\le r$. These local decisions also allow $r=4$ and reducible binomials. [Local criteria and exceptional degree four](RadicalInertia.md#when-both-outside-degrees-are-prime-to-the-largest-exponent)
+
+In the splitting range at $p\mid C$, any globally nontrivial factor gives a degree-$p$ extension split above $pAC$. Only the unique prime dividing $r$ can ramify, and only if it divides $B$. If it does not divide $B$, the extension gives an ordinary class group quotient. Global nontriviality must still be established, for example by the earlier height test in its range. [Split primes and possible conductor](RadicalInertia.md#when-both-outside-degrees-are-prime-to-the-largest-exponent) · [Global criteria](#specified-radicals-at-the-largest-exponent)
+
+For three distinct odd primes, assume both outside radical binomials are irreducible and each ordering has a factor ramified above $p$. Then **no globally nontrivial product in the combined span is unramified at every place over $p$**, even allowing a cyclotomic multiplier. The rational product relation removes the constant vector in each permutation module. The two remaining modules are simple, of distinct dimensions $r-1$ and $s-1$, so their two inertia images cannot cancel. These hypotheses hold, for instance, for the irreducible binomials when $p\nmid AC$ and each $t\in\{r,s\}$ satisfies $t>2\lfloor p/t\rfloor+1$. This rules out the proposed cancellation at the largest prime for this range. Testing a different designated term requires new local and field-degree arguments. [Module proof and remaining cases](RadicalInertia.md#when-both-outside-degrees-are-prime-to-the-largest-exponent)
+
 ## Specified radicals at the largest exponent
 
 In a hypothetical primitive equality, choose a term $B^p$ with largest reduced exponent $p\ge5$ prime. Denote the other terms by $A^r,C^s$ with $r,s\le p$. Choose the sign so that $B^p=|\varepsilon C^s-A^r|$. Put $D=\varepsilon C^s$, and let $F$ contain all the $r$th roots $\beta$ of $D$ and the $p$th roots of unity, taking $F=\mathbb Q(\mu_r,\mu_p,D^{1/r})$. The specified factors in this ordering are the $\beta-A$. A nonzero class in $F^\times/(\mu(F)F^{\times p})$ gives a degree-$p$ Kummer extension, even after accounting for the roots of unity in $F$. The second ordering interchanges the outside terms and has its own field. The tests allow both placements of $B^p$ and arbitrary prime multiplicities. [Definitions and descent of the factors](PowerRadicals.md#descent-of-the-individual-factors)

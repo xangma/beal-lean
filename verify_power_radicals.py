@@ -1,6 +1,6 @@
-"""Exact checks for PowerRadicals.md. Run with python3 -B verify_power_radicals.py."""
+"""Exact checks for PowerRadicals.md and RadicalInertia.md."""
 
-from math import comb, gcd
+from math import comb, gcd, isqrt, prod
 
 
 def power_roots(poly, exponent):
@@ -49,6 +49,52 @@ def unit_residues(degree, prime):
     return residues
 
 
+def weighted_unit_mod_p(ratio, prime):
+    """Expand T/(A+b)^sum(j) for b/A=ratio in F_p[lambda]/lambda^(p-1)."""
+    width = prime - 1
+    fraction = ratio * pow(1 + ratio, -1, prime) % prime
+    result = [1] + [0] * (width - 1)
+    for j in range(1, prime):
+        # 1 + fraction * ((1+lambda)^j - 1)
+        factor = [1] + [fraction * comb(j, i) % prime for i in range(1, width)]
+        for _ in range(j):
+            result = [
+                sum(factor[i] * result[d - i] for i in range(d + 1)) % prime
+                for d in range(width)
+            ]
+    return result
+
+
+def verify_inertia():
+    # Compare the actual product coefficients with the finite dilogarithm,
+    # including the entire lower-degree vanishing, for every allowed ratio.
+    for p in (5, 7, 11, 17):
+        for w in range(p - 1):
+            dilog = sum(pow(-w, i, p) * pow(i, -2, p) for i in range(1, p)) % p
+            coefficient = dilog * pow(1 + w, -1, p) % p
+            assert weighted_unit_mod_p(w, p) == [1] + [0] * (p - 3) + [coefficient]
+            if w == 1:
+                assert dilog == 0
+
+    # A primitive two-power control. D is the exact norm radicand, and the
+    # factors multiply to b^p. The independent Frobenius witness is at 1451,
+    # where even mu_p consists of p-th powers.
+    p, A, b = 5, 2, 7
+    D = A**p + b**p
+    assert D == 16839 and divmod(D, A + b) == (1871, 0)
+    assert gcd(A, b) == 1 and (b - A) % p == 0 and 1871 % p**2 == 21
+    ell, zeta, alpha = 1451, 545, 250
+    assert all(ell % i for i in range(2, isqrt(ell) + 1)) and (ell - 1) % p**2 == 0
+    assert zeta != 1 and pow(zeta, p, ell) == 1 and pow(alpha, p, ell) == D % ell
+    gamma = [(pow(zeta, i, ell) * alpha - A) % ell for i in range(p)]
+    assert prod(gamma) % ell == pow(b, p, ell)
+    radical = prod(pow(gamma[i], i, ell) for i in range(1, p)) % ell
+    cyclotomic = prod(pow(A + pow(zeta, i, ell) * b, i, ell) for i in range(1, p)) % ell
+    assert (radical, cyclotomic) == (127, 928)
+    assert pow(radical, (ell - 1) // p, ell) == 1021
+    assert pow(radical * cyclotomic, (ell - 1) // p, ell) == 1
+
+
 def verify():
     # Known roots -2, 3, 3 check signs and repeated roots independently of Newton.
     assert power_roots([1, -4, -3, 18], 5) == [1, -454, 43497, 1889568]
@@ -91,7 +137,8 @@ def verify():
         assert p**(p * (s * k - r)) <= 2**(r * (p + 1)) * max(A**r, C**s)
         assert frobenius_check(shifted_binomial(A, r, sign * C**s), p)
         assert frobenius_check(shifted_binomial(C, s, sign * A**r), p)
-    print("Exact powered-root polynomials, reciprocal residues and both signed controls passed.")
+    verify_inertia()
+    print("Powered roots, signed controls, weighted units and cyclotomic descent checks passed.")
 
 
 if __name__ == "__main__":
