@@ -6,13 +6,13 @@
 
 ## Current direction
 
-### Can a power S-unit equation bound the height as the base primes vary?
+### How many primitive three-power equalities can occur up to a given height?
 
-Write $H=A^r+B^s=C^u$ and let $R$ be the product of the distinct primes dividing $ABC$. Every primitive counterexample satisfies $R<H^{103/156}$ unless its sorted exponents are $(3,5,7)$, $(3,4,11)$ or two cubes with a prime exponent $q>10^9$ that passes the published congruence tests. The exponent $103/156$ is $1/156$ below two thirds. The strongest bound established here across all signatures remains $R<H^{71/105}$. [Proof and exact exceptions](ReciprocalRadical.md#the-partition)
+Let $N(T)$ count distinct primitive positive sums $X+Y=H\le T$ in which all three terms are powers with reduced exponents. Count each sum once, with $X\le Y$. The current question is whether, for every $\varepsilon>0$, there is a constant $C_\varepsilon$ such that $N(T)\le C_\varepsilon T^\varepsilon$ for all $T\ge2$. This would limit how frequently counterexamples could occur across all signatures. It would still allow isolated counterexamples or a sparse infinite set. [Research record](research/records/counting-primitive-equalities-by-height.json)
 
-On the proved complement, an independent estimate $H\le K R^{3/2}$ with an explicit universal $K$ would leave only $2^{80}\le H<K^{104}$ to check. A slope below $105/71$ would suffice across all signatures. Both upper height estimates are open. [Height calculation](ReciprocalRadical.md#the-independent-height-estimate) · [Full height question](research/records/height-bound-for-three-exact-powers.json)
+When two exponents are large, their bases have few possible values below the height limit. The test that matters is a single large exponent with two smaller labels. Can the number of representations be bounded in terms of the base of that high power, uniformly in its exponent? A uniform count of rational points on curves of genus at least two is available once the rank of the Jacobian is controlled. [Dimitrov–Gao–Habegger, Theorem 1.1](https://annals.math.princeton.edu/2021/194-1/p04)
 
-Dividing the equality by one term gives two signed ratios that sum to one. The next test asks whether writing one ratio as an exact $n$th power gives a height bound strong enough to use above. Győry and Le Fourn's estimate depends on the field containing that root and the places where the ratios have prime factors in their numerators or denominators. Both can vary with the equality. [Published power S-unit bound](https://doi.org/10.4064/aa230530-24-8) · [Research record](research/records/height-from-a-power-s-unit-equation.json)
+The separate height route still needs an upper bound. Put $R=\operatorname{rad}(ABC)$ for $X=A^r$, $Y=B^s$ and $H=C^u$. Outside the three exceptional sets of labels, the established $R^{156}<H^{103}$ would turn an independent effective $H\le K R^{3/2}$ into the finite check $2^{80}\le H<K^{104}$. The latest power S-unit test misses its strict place-count condition in every ordering. [Radical partition and exceptions](ReciprocalRadical.md#the-partition) · [Height implication](ReciprocalRadical.md#the-independent-height-estimate) · [S-unit obstruction](PowerSUnitHeight.md)
 
 ## Pathways to resolving the conjecture
 
@@ -29,7 +29,7 @@ config:
 ---
 flowchart TD
     accTitle: Which arguments reach a primitive Beal equality
-    accDescr: The radical exponent is strictly below two thirds outside two individual signatures and a specified family with two cubes. The active question asks whether normalizing the three powers gives an independent upper height bound.
+    accDescr: The active question asks how fast the count of primitive equalities can grow across all signatures. The height route has a radical margin outside three exceptional sets. Every tested power S-unit normalization misses its strict place-count condition.
     B["A hypothetical primitive equality"]
     B -->|Squarefree parts of all three terms| SC["A smaller positive primitive sum exists<br/>in the same three square classes"]
     SC --> SM["Retired · Use a minimum-height conic point<br/>to descend with all three powers"]
@@ -86,7 +86,8 @@ flowchart TD
     HC -.-> A["Open · Bound the height on the remaining equalities<br/>with all exponents and base primes free"]
     H --> RP["Radical exponent at most 103/156<br/>outside three exceptional sets of labels"]
     RP -.-> RD["Parked · Extend the radical margin<br/>to the three exceptional sets"]
-    B -.-> SU["Open · Bound the height using<br/>a power S-unit equation"]
+    B --> SU["Retired · Every power S-unit normalization<br/>misses the strict place-count bound"]
+    B -.-> CT["Open · Bound the count of equalities by height<br/>with all three exponents free"]
     H -.-> F["Fallback · Use a weaker uniform estimate<br/>and check the remaining finite range"]
     H -->|Test the wider estimate on Nitaj’s cubic| CP["On the Cohn family the estimate forces<br/>a large product of new primes of multiplicity one"]
     CP -.-> CH["Parked · Prove the wider height estimate<br/>along the Cohn family"]
@@ -101,7 +102,7 @@ flowchart TD
     CG --> RG["Retired · Recover the parameter from varying<br/>rank-two polarized moduli over Q"]
     DA -.-> DP["Parked · Exclude the remaining cases<br/>where p is the only odd witness"]
     classDef active fill:#d9f4e9,stroke:#24624c,color:#123c2f,stroke-width:3px
-    class SU active
+    class CT active
     click B href "Beal.lean"
     click SC href "#a-smaller-sum-in-the-same-square-classes"
     click SM href "#minimum-height-conic-descent"
@@ -148,7 +149,8 @@ flowchart TD
     click A href "research/records/height-bound-for-three-exact-powers.json"
     click RP href "#radical-margin-by-signature"
     click RD href "#uniform-radical-margin"
-    click SU href "#current-direction"
+    click SU href "#power-s-unit-height-comparison"
+    click CT href "#current-direction"
     click P href "#the-common-lift-modulo-p-squared"
     click H href "FullConjecture.md#a-height-estimate-that-would-suffice"
     click HC href "#height-from-three-prime-supports"
@@ -277,6 +279,7 @@ Each route links to its hypotheses and evidence. The [full results catalogue](Re
 
 | Route | Demonstrated obstacle and evidence |
 | --- | --- |
+| <a name="power-s-unit-height-comparison"></a>Height from a power S-unit equation | Every signed choice has at least as many required places as cusp orbits. In balanced sums with squarefree bases the regulator alone exceeds the normalized height when the second-largest prime is sufficiently large. No new family of equalities was excluded. [Proof and scope of the external estimate](PowerSUnitHeight.md#comparison-with-the-height-estimates) · [Research record](research/records/power-s-unit-place-and-regulator-bounds.json) |
 | <a name="superelliptic-estimate-for-the-even-base"></a>Superelliptic estimate for the even base | For fixed distinct primes $d,e\ge7$ the tested upper bound for the rescaled coordinate is at least $\operatorname{rad}(B)^{3d^2e^2}$ in both outside orderings. It holds automatically at large $p$ when $B$ is squarefree. [Proof, divisor-count obstruction and checks](Results.md#why-the-superelliptic-estimate-leaves-the-even-base-unbounded) |
 | <a name="companion-reciprocity-for-forbidden-divisors"></a>Companion reciprocity for forbidden divisors | When the designated prime is coprime to both companion labels, the full product of local symbols cancels above each actual base prime separately. Solvable-field Frobenius prescriptions remain compatible on switching labels. [Proof and limits](Results.md#what-companion-reciprocity-at-a-base-prime-decides) |
 | <a name="rank-two-inertia-at-rational-cusps"></a>Rank-two recovery from three rational cusps | A global degree-$g$ coefficient action on a polarized family of dimension $g$ leaves only finite projective orders $1,2,3$. Three finite cusps, or one projectively trivial cusp, give constant polarized moduli. [Theorem and scope](Results.md#the-rank-two-family-at-three-rational-cusps) |

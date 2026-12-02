@@ -1,0 +1,43 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "counting-primitive-equalities-by-height",
+  "question": "How many primitive three-power equalities can occur up to a given height?",
+  "source": "README.md#current-direction",
+  "based_on": "444da5e49a2a5d32410a1875e3a90b2b65c67575",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "For real T≥2, count distinct triples of positive coprime terms X≤Y with X+Y=H≤T, in which each of X,Y,H has an exponent equal to 4 or an odd prime. All bases, labels and multiplicities are free. Count a triple with several power representations only once."
+    }
+  ],
+  "claim": "For every real epsilon>0 there exists C_epsilon>0 such that N(T)≤C_epsilon T^epsilon for all T≥2, with one constant for the full domain.",
+  "connection": "This would rule out any collection of distinct primitive counterexamples whose count grows as a fixed positive power of the height limit. An isolated counterexample or a sparse infinite collection could still satisfy this bound.",
+  "method": "Separate the range with two large labels from the range with one large label and a bounded pair. For the latter, test whether normalizing by powers of the base of the high power reduces the number of representations to a point count on twists with genus bounded for that pair. Track Jacobian ranks, dependence on that base and the order of the exponent cutoffs. Account for every ordering and any low-genus cases.",
+  "outcome": "open",
+  "evidence": [
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://doi.org/10.1112/blms/27.6.513",
+      "scope": "Darmon and Granville give finiteness for a fixed hyperbolic signature. Dependence on that signature must be addressed when counting over variable labels."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://annals.math.princeton.edu/2021/194-1/p04",
+      "scope": "Dimitrov, Gao and Habegger bound the rational-point count of a smooth projective curve of genus at least two in terms of the genus, base-field degree and Mordell–Weil rank of the Jacobian."
+    }
+  ],
+  "remaining": "Establish a uniform bound for the one-large-label range, sum it without constants depending on the moving exponent and determine effectivity. A growth estimate alone leaves the conjecture open.",
+  "related": [
+    {
+      "relation": "consults",
+      "id": "height-bound-for-three-exact-powers"
+    },
+    {
+      "relation": "consults",
+      "id": "reciprocal-radical-partition"
+    }
+  ]
+}

@@ -46,7 +46,7 @@
       "scope": "The coauthor states the normalized power height, ordered prime norm, regulator dependence and strict small-support alternative. The numerical constant in the final 2024 article was not independently verified."
     }
   ],
-  "remaining": "The regulator-form estimate does not give a uniform slope. Bounded Q was already effectively covered by the two-support theorem. With unrestricted Q an independent upper bound on log H linear in log R with the required slope is missing. No new equality was excluded.",
+  "remaining": "The tested comparison supplies no uniform slope. Its full regulator is already too large in the balanced squarefree test, and the coauthor's statement leaves the field-dependent prefactor symbolic. Bounded Q was already effectively covered by the two-support theorem. An independent effective upper bound for unrestricted Q remains open. No new equality was excluded.",
   "related": [
     {
       "relation": "depends_on",

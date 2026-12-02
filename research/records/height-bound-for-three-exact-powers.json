@@ -62,6 +62,12 @@
       "covers": "support",
       "source": "ReciprocalRadical.md#the-independent-height-estimate",
       "scope": "The radical partition gives R^156<H^103 outside two individual signatures and a specified family with two cubes. On that complement an independent effective H≤K R^(3/2) would bound H by K^104."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "PowerSUnitHeight.md",
+      "scope": "Every signed power S-unit normalization misses the strict place-count test. In the balanced squarefree range the full S-regulator alone exceeds the normalized height when the second-largest prime is sufficiently large."
     }
   ],
   "remaining": "Large base primes can keep the product of (exponent+1) below both support thresholds. In the middle third the smaller summand supplies no fixed power-saving gap. The missing step is a uniform upper bound on log H linear in log rad(ABC) at the required slope on those actual equalities, including treatment of any finite remainder.",
