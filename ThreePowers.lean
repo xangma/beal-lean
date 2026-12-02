@@ -4763,4 +4763,39 @@ theorem diagonal_prime_nonwieferich_below_350 :
 #print axioms diagonal_prime_order_bound
 #print axioms diagonal_prime_nonwieferich_below_350
 
+/-- At a removed prime the unit of the inverse Frey j-invariant depends
+on one surviving summand and the unit of the vanishing term. -/
+theorem frey_removed_prime_unit {F : Type*} [Field F] {x y : F} (w : F)
+    (h₂ : (2 : F) ≠ 0) (hx : x ≠ 0) (hy : y = -x) :
+    (x*y*w)^2 / (2^8*(x^2+x*y+y^2)^3) = (w/(16*x))^2 := by
+  subst y
+  have h₁₆ : (16:F) ≠ 0 := by
+    rw [show (16:F) = 2^4 by norm_num]
+    exact pow_ne_zero _ h₂
+  rw [show x^2+x*(-x)+(-x)^2=x^2 by ring]
+  field_simp [hx, h₂, h₁₆]
+  ring
+
+/-- Valuation at an actual odd witness detects exactly when the removed
+prime's Kummer digit is already fixed by the equality of the two units. -/
+theorem frey_removed_prime_span {F V : Type*} [Field F] [AddCommGroup V] [Module F V]
+    (w a b : V) (v : V →ₗ[F] F) (hw : v w = 0) (ha : v a ≠ 0) (hb : v b = 0) :
+    (∃ t : F, w+a=t • (a-b)) ↔ w+b=0 := by
+  constructor
+  · rintro ⟨t, ht⟩
+    have he : v a = t * v a := by simpa [hw, hb] using congrArg v ht
+    have hz : (1-t)*v a = 0 := by linear_combination he
+    have h₁ := sub_eq_zero.mp ((mul_eq_zero.mp hz).resolve_right ha)
+    rw [← h₁, one_smul] at ht
+    calc
+      w+b = (w+a)-(a-b) := by abel
+      _ = 0 := sub_eq_zero.mpr ht
+  · intro h
+    refine ⟨1, ?_⟩
+    have he : w = -b := eq_neg_of_add_eq_zero_left h
+    simp [he, sub_eq_add_neg, add_comm]
+
+#print axioms frey_removed_prime_unit
+#print axioms frey_removed_prime_span
+
 end Beal
