@@ -6,13 +6,13 @@
 
 ## Current direction
 
-### Can roots modulo the cubic denominator force a new exponent on a term?
+### Do nearly equal summands bound the product of the two largest exponents?
 
-Take a primitive three-power equality $X+Y=H$. The integer $G=X^2+XY+Y^2$ exceeds every term and is coprime to all three. Modulo $G$, the ratio $t=X/Y$ satisfies $t^2+t+1=0$ and $H/Y=-t^2$. Thus the three terms differ by sixth roots of unity. If one of them is a $p$-th power for a prime $p\ge5$, its known root gives an explicit $p$-th root of each other term modulo $G$. [Research record](research/records/short-common-root-at-the-cubic-denominator.json) · [Origin of the modulus](FermatCubicDenominator.md#the-forward-denominator)
+Write $X=A^r$, $Y=B^s$ and $X+Y=H=C^u$ for a hypothetical primitive equality, and order its three exponents as $e_1\le e_2\le e_3$. If the summands differ by at most $H^{1-\varepsilon}$ for a fixed $0<\varepsilon<1$, must $e_2e_3\le C(\varepsilon)\log H$ for an effective constant independent of the bases and exponents? The earlier height inequality controls the two smallest exponents across all summand sizes. [Research record](research/records/largest-exponent-pair-near-equal-summands.json) · [Earlier height bound](Results.md#height-and-the-product-of-the-two-smallest-exponents)
 
-For distinct prime labels at least five, let $n$ be the product of the selected labels and choose a target term $Z$. A positive representative $c$ with $c^n\equiv Z\pmod G$ and $c^n<G$ would give $c^n=Z$. Can the known integer roots select such a representative when a power must transfer from a different term?
+Exact addition gives $|X-Y|=|H-2X|=|H-2Y|$. A small difference therefore gives three close ratios, $X/Y$, $2X/H$ and $2Y/H$. The last two use the third integer power and the fixed factor $2$. The first test is to bound every exponent pair using these three ratios, keeping track of any factor that grows with the height.
 
-The modular-degree comparison has been settled for every prime label at least five, including repeated labels on different terms. All their forced factors divide a single optimal degree $\delta$. The full forced divisor is at most $\delta^\eta$ for every fixed $\eta>0$ at sufficiently large conductor. Comparing sizes leaves the unrestricted equalities open. [Divisibility and size theorem](Results.md#all-prime-labels-in-one-modular-degree)
+The cubic denominator test is closed. At $G=X^2+XY+Y^2$, the modular roots supplied by the equation are too large to transfer an exponent between distinct terms by size. When two terms already share a prime exponent $p\ge5$, they do force a prime $q\equiv1\pmod{3p}$ dividing $G$ and coprime to all three terms. The third term remains unrestricted. [Proof and scope](Results.md#transferring-integer-roots-at-the-cubic-denominator)
 
 ## Pathways to resolving the conjecture
 
@@ -29,7 +29,7 @@ config:
 ---
 flowchart TD
     accTitle: Which arguments reach a primitive Beal equality
-    accDescr: All prime labels at least five contribute to one modular degree, which can accommodate the full divisor. The active question tests whether the actual roots give a small integer representative modulo the cubic denominator factor.
+    accDescr: Transferred roots at the cubic denominator are too large to give an integer power. The active question asks whether a small difference between the summands bounds the product of the two largest exponents.
     B["A hypothetical primitive equality"]
     B -->|Squarefree parts of all three terms| SC["A smaller positive primitive sum exists<br/>in the same three square classes"]
     SC --> SM["Retired · Use a minimum-height conic point<br/>to descend with all three powers"]
@@ -112,7 +112,8 @@ flowchart TD
     FI5 --> FJ
     FJ -.-> JB["Parked · Put a prime with both actions<br/>below the required bound"]
     U --> FD["The three translates have one denominator<br/>with a factor coprime to every term"]
-    FD -.-> CDR["Can the supplied roots lift to an integer<br/>at the cubic denominator factor?"]
+    FD --> CDR["Retired · Lift the supplied roots between<br/>distinct terms using their size"]
+    FD --> CDT["Two terms with the same prime exponent p ≥ 5<br/>force a prime congruent to 1 modulo 3p in G"]
     FD --> FR["Retired · Obtain a contradiction from the<br/>index three supplied by the natural lift"]
     D -->|At least height| HR["A rational half gives R^35 &lt; H^22<br/>for every reduced signature"]
     HR -->|If the radical target fails| FI
@@ -134,6 +135,7 @@ flowchart TD
     LPM --> LWR["Large designated exponent products supply<br/>an odd retained prime in a companion"]
     LWR -->|Supplies the retained prime| WF
     B -->|Valuation of the even term| LPH["A bound for the two smallest exponents<br/>at every height and every dyadic depth"]
+    B -.->|Difference between the two summands| LCG["Do nearly equal summands bound<br/>the two largest exponents?"]
     LPH --> LDC["Retired · Full precision at 2 and the real sizes<br/>allow near sums with unbounded exponent ratio"]
     LPM -->|The same examples pass the size estimates| LDC
     FX -.-> FA["Parked · Force a divisor by excluding<br/>every smooth trace-two fibre at a short prime"]
@@ -142,7 +144,7 @@ flowchart TD
     CG --> RG["Retired · Recover the parameter from varying<br/>rank-two polarized moduli over Q"]
     DA -.-> DP["Parked · Exclude the remaining cases<br/>where p is the only odd witness"]
     classDef active fill:#d9f4e9,stroke:#24624c,color:#123c2f,stroke-width:3px
-    class CDR active
+    class LCG active
     click B href "Beal.lean"
     click SC href "#a-smaller-sum-in-the-same-square-classes"
     click SM href "#minimum-height-conic-descent"
@@ -219,7 +221,9 @@ flowchart TD
     click LDC href "#full-precision-at-two-and-the-real-sizes"
     click JMD href "#joint-divisor-of-the-modular-degree"
     click JMS href "#size-of-the-modular-degree-divisor"
-    click CDR href "#current-direction"
+    click CDR href "#short-root-transfer-at-the-cubic-denominator"
+    click CDT href "#a-detecting-prime-for-a-repeated-exponent"
+    click LCG href "#current-direction"
     click P href "#the-common-lift-modulo-p-squared"
     click H href "FullConjecture.md#a-height-estimate-that-would-suffice"
     click HC href "#height-from-three-prime-supports"
@@ -249,6 +253,7 @@ Each route links to its hypotheses and evidence. The [full results catalogue](Re
 
 | Route | Result and evidence |
 | --- | --- |
+| <a name="a-detecting-prime-for-a-repeated-exponent"></a>A detecting prime for a repeated exponent | If two distinct terms in a primitive sum $X+Y=H$ are $p$-th powers for a prime $p\ge5$, their integer roots give an element of order $p$ modulo some prime $q\mid X^2+XY+Y^2$ with $3p\mid q-1$. The equation supplies this prime even if $p$ itself divides the denominator. [Proof of detection](FermatCubicDenominator.md#simultaneous-roots-at-the-cubic-denominator) |
 | <a name="joint-divisor-of-the-modular-degree"></a>Joint divisor of the modular degree | Write $m_\ell=v_\ell(XYH)$. For any positive primitive sum with $8\mid XYH$, the part prime to six of the product of the $m_\ell$ over odd primes dividing $XYH$ divides the classical optimal Frey modular degree. This includes contributions from every base carrying a prime label $p\ge5$, including repeated labels. [Proof, size and scope](Results.md#all-prime-labels-in-one-modular-degree) |
 | <a name="height-and-the-two-smallest-exponents"></a>Height and the two smallest exponents | With $L=\log H$ and $\beta$ the multiplicity of 2 in the even base $w$, every primitive equality satisfies $\beta(e_1e_2)^{3/2}<6{,}000{,}000L^2(1+\log L)$. A linear bound holds at unequal odd-base depths and when the common available depth is at least $\log(w)/\beta$. [Bounds, scope and verification](Results.md#height-and-the-product-of-the-two-smallest-exponents) |
 | <a name="retained-primes-from-large-exponent-products"></a>Retained primes from large exponent products | Choose a prime exponent $p\ge5$ and let $h$ be the smallest different exponent. A companion supplies an odd retained prime if $ph\ge 10{,}000\log H$, or if $p$ occurs twice and $ph\log p\ge\log H$. For sufficiently large $ph/\log H$, these primes in one companion account for almost all of $\log H$ when counted with multiplicity. [Proof and thresholds](Results.md#retained-primes-from-large-exponent-products) |
@@ -371,6 +376,7 @@ Each route links to its hypotheses and evidence. The [full results catalogue](Re
 
 | Route | Demonstrated obstacle and evidence |
 | --- | --- |
+| <a name="short-root-transfer-at-the-cubic-denominator"></a>Short root transfer at the cubic denominator | The integer roots at distinct selected prime labels $p_i\ge5$ determine a unique simultaneous residue modulo $G=X^2+XY+Y^2$. If a selected term differs from the target $Z$, every positive representative $c$ satisfies $c^{\prod_i p_i}\ge G+Z$. An alternative short root would already make $Z$ an integer power of that product exponent. [Proof and scope](Results.md#transferring-integer-roots-at-the-cubic-denominator) |
 | <a name="size-of-the-modular-degree-divisor"></a>Size of the modular-degree divisor | At effectively large conductor, the entire forced divisor is at most $\delta^\eta$ for any fixed $\eta>0$. An exclusion would require an independent arithmetic restriction on the prime factors of that same degree. [Size comparison](ModularDegree.md#all-prime-labels-in-the-classical-modular-degree) |
 | <a name="full-precision-at-two-and-the-real-sizes"></a>Full precision at two and the real sizes | For every sufficiently large prime $k$, triples with three distinct prime exponents have summands on opposite sides of $H/2$ and meet the full congruence at 2 with nonzero error less than $\min(X,Y)/(4k)$. The least exponent product divided by $\log H$ grows like $\sqrt{k}/(2\log 2)$. The smaller summand has vanishing share of $H$. [Proof and scope](ThreePowers.md#the-full-congruence-at-two-and-the-real-sizes) |
 | <a name="mod-three-at-a-forced-cube-base-prime"></a>Mod-three Frobenius at a forced cube-base prime | At every supplied prime, the common cubic field fixes the orientation when the prime is $1\bmod 3$. For primes $2\bmod 3$ there is only one symplectic class. The comparison adds no restriction on the base. [Proof and verification](Results.md#mod-three-frobenius-at-the-forced-primes) |

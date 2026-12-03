@@ -52,9 +52,11 @@ A rational lift through the dual isogeny exists exactly when two terms are cubes
 
 ## Transferring integer roots at the cubic denominator
 
-For \(G=X^2+XY+Y^2\), the positive integer roots at any selection of distinct prime labels \(p_i\ge5\) determine one simultaneous residue for a target term \(Z\). If even one root comes from a term different from \(Z\), every positive representative \(c\) satisfies \(c^{\prod_i p_i}\ge G+Z\). Taking sixth powers removes the adjustment between terms, and every root's sixth power is already smaller than \(G\). A different short root exists exactly when \(Z\) already has the product exponent over the integers. [Proof](FermatCubicDenominator.md#simultaneous-roots-at-the-cubic-denominator) · [Short-root record](research/records/short-common-root-at-the-cubic-denominator.json)
+For $G=X^2+XY+Y^2$, the positive integer roots at any selection of distinct prime labels $p_i\ge5$ determine one simultaneous residue for a target term $Z$. If even one root comes from a term different from $Z$, every positive representative $c$ satisfies $c^{\prod_i p_i}\ge G+Z$. Taking sixth powers removes the adjustment between terms, and every root's sixth power is already smaller than $G$. A different short root exists exactly when $Z$ already has the product exponent over the integers. [Proof](FermatCubicDenominator.md#simultaneous-roots-at-the-cubic-denominator) · [Short-root record](research/records/short-common-root-at-the-cubic-denominator.json)
 
-If two distinct terms actually share a prime exponent \(p\ge5\), their two integer roots exhibit order \(p\) modulo a prime \(q\mid G\) with \(q\equiv1\bmod 3p\). This prime is away from \(XYH\). The third term is unrestricted, and three distinct labels alone supply only one integer root per label. No Beal equality is excluded. [Detecting-prime record](research/records/repeated-power-torsion-at-the-cubic-denominator.json)
+If two distinct terms actually share a prime exponent $p\ge5$, their two integer roots exhibit order $p$ modulo a prime $q\mid G$ with $q\equiv1\bmod 3p$. This prime is away from $XYH$. The third term is unrestricted, and three distinct labels alone supply only one integer root per label. No Beal equality is excluded. [Detecting-prime record](research/records/repeated-power-torsion-at-the-cubic-denominator.json)
+
+Run `lake env lean ThreePowers.lean` for `Beal.cubic_denominator_scaled_sixth` and `Beal.cubic_denominator_no_short_root`. The full Lean 4.36.0 run completed at worker revision `31d90c0`. The simultaneous residue construction and the detecting-prime argument have written proofs.
 
 ## Large prime powers when the companion exponents vary
 
@@ -67,6 +69,8 @@ Write $L=\log H$, order the labels as $e_1\le e_2\le e_3$, and denote the even t
 Even the full congruence $2^{k\beta+1}\mid D$, where $D=X+Y-H$, allows $e_1e_2/\log H$ to grow like $\sqrt{k}/(2\log2)$. In these squarefree examples the summands straddle $H/2$, both odd-base depths are three, and $0<|D|<\min(X,Y)/(4k)$. The even power $(2Q)^k$ can lie on either side. Its odd prime power $Q^k$ never divides $D$. The smaller summand has vanishing share of $H$ and the two odd exponents grow faster than $k$. Four Lean lemmas check the dyadic arithmetic and the threshold below which the size test already forces $D=0$. [Proof and prime estimates](ThreePowers.md#the-full-congruence-at-two-and-the-real-sizes) · [Refuted relaxation](research/records/least-exponent-product-at-full-dyadic-precision.json)
 
 Reproduce the four supporting dyadic lemmas with `lake env lean ThreePowers.lean`. The prime-distribution estimates and the infinite family are proved in the written construction.
+
+The open question for the two largest exponents uses the summand difference $D=\lvert X-Y\rvert$. In an exact equality the same difference is $\lvert H-2X\rvert=\lvert H-2Y\rvert$. For fixed $0<\varepsilon<1$, can the range $D\le H^{1-\varepsilon}$ contain an equality with $e_2e_3/\log H$ arbitrarily large? The earlier dyadic examples have $D/H$ tending to one. [Question and quantitative target](research/records/largest-exponent-pair-near-equal-summands.json)
 
 ## Height from the prime factors of all three terms
 
