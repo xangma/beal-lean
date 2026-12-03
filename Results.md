@@ -40,7 +40,15 @@ For example, every primitive $3u^7+125v^7=w^7$ with even $w$ has $9157\nmid w$. 
 
 [Research record](research/records/frey-forbidden-base-divisors.json)
 
-For fixed distinct primes $d,e\ge7$, every primitive signed $a^d+c^e=B^p$ with even $B$ and sufficiently large prime $p$ has a distinct odd witness at $p$, including Wieferich exponents. At a degree-one prime $q\nmid2dep$ with $q\equiv1\bmod p$ and $2\sqrt q+2<p$, both outside bases are units. Absence from $B$ requires the smooth Euler factor to be isogenous over $\mathbb F_q$ to a power of an elliptic curve with trace $2\epsilon(v)$. A unit-splitting test forces $q\mid B$ under an additional checkable hypothesis. Its occurrence in the eligible range for unbounded $p$ and membership of the same $q$ in the classical forbidden set remain open. [Exact trace proof](ExactTracePrimes.md) · [Witness record](research/records/distinct-witness-at-the-even-exponent.json) · [Cusp and divisor criteria](research/records/exact-trace-excludes-outside-cusps.json) · [Scope of the forcing test](research/records/exact-trace-forced-base-prime.json)
+## A distinct witness at the even exponent
+
+Fix distinct primes $d,e\ge7$. Every primitive signed $a^d+c^e=B^p$ with $ac\ne0$, $B>1$ even and $p$ sufficiently large for the pair has an odd prime $\ell\ne p$ whose multiplicity in $|a|^d|c|^eB^p$ is indivisible by $p$. It divides an outside base. If $p$ were the sole witness, cyclotomic reciprocity would put every prime divisor of $B$ in just $p-1$ residue classes modulo $p^2$. The earlier lower bound already forces more than $p-1$ distinct primes below $p^2$ into $B$. This rules out the sole-witness case even for Wieferich $p$ and arbitrary multiplicities. The cutoff depends on $d,e$ and is ineffective. A forbidden divisor of the same $B$ is still needed. [Proof and prime count](ExactTracePrimes.md#a-distinct-witness-at-the-even-exponent) · [Research record](research/records/distinct-witness-at-the-even-exponent.json)
+
+## Exact traces at possible divisors of the even base
+
+In the same family take $q\nmid2dep$ with residue degree one in $K=\mathbb Q(\zeta_d)^+\mathbb Q(\zeta_e)^+$, $q\equiv1\pmod p$ and $2\sqrt q+2<p$. Then $q$ divides neither outside base. If $q\nmid B$, the signed Euler trace at $v\mid q$ equals 2 and the smooth factor is isogenous over $\mathbb F_q$ to a power of an ordinary elliptic curve of trace $2\epsilon(v)$. The residual extension on the original lattice is nonsplit there. If every unit of $K$ away from the places over $2de$ reduces to a $p$th power at one such $v$, this forces $q\mid B$. For each fixed $d,e$, infinitely many eligible pairs $(p,q)$ exist with unbounded $p$. The proof leaves open whether any unbounded family passes the additional divisor test. [Proof and supply of primes](ExactTracePrimes.md) · [Cusp and divisor criteria](research/records/exact-trace-excludes-outside-cusps.json)
+
+At $(d,e,p,q)=(7,23,107,643)$ all 641 smooth parameters fail the required trace condition. Only $t=267$ passes the first character, and its second trace is $240\bmod643$ where $4$ is required. Together with the outside-base exclusions this forces $643\mid B$ **if** the residual character comparison holds at 107. The pair-dependent cutoff has not been verified there. Every smooth residue, even at finitely many eligible primes together, is locally compatible with the three exact powers in a globally nonprimitive construction. Thus a smooth-fibre exclusion must use the actual Euler traces or additional global information. [Certificate and controls](ExactTracePrimes.md#which-smooth-parameters-the-powers-permit) · [Scope and remaining gap](research/records/exact-trace-forced-base-prime.json)
 
 ## An odd prime away from the largest exponent
 
@@ -1219,6 +1227,8 @@ At $p=31$, a primitive solution with $3\mid BC$ and $5\mid AC$ would give a four
 ## Reproduce
 
 ### Lean and PARI/GP
+
+At worker revision `80a29cd`, `python3 -B verify_exact_trace_prime.py` checks all 641 parameters and independently recomputes the two traces at 267 by direct sums over $\mathbb F_{643^2}$. Run `lake env lean ThreePowers.lean` for `Beal.exact_trace_euler_swap` and `Beal.exact_trace_adjacent_digits`. They check the change of variables between the two orderings and the determinant identity on the two lattices. The cusp analysis, auxiliary-prime count and witness theorem have written proofs. [Finite checker](verify_exact_trace_prime.py) · [Proof](ExactTracePrimes.md)
 
 At worker revision `f9f59b9`, Lean 4.36.0 checked the complete `ThreePowers.lean` file. Run `lake env lean ThreePowers.lean` to reproduce it. `Beal.singleton_even_prime_switch` checks the change of exponent given the two reciprocity hypotheses. `Beal.singleton_wieferich_through_1093` checks primality and the modular powers throughout the stated finite range. The signed factorization, both applications of reciprocity and the exclusions of a square or a cube have written proofs. [Verification record](research/records/simultaneous-singleton-witnesses.json)
 

@@ -17,6 +17,11 @@
     },
     {
       "role": "reported",
+      "statement": "When the odd terms have distinct prime labels d,e≥7, every sufficiently large even exponent p for that pair has a distinct witness on an outside base, including Wieferich p. All prime factors and multiplicities are free.",
+      "source": "ExactTracePrimes.md#a-distinct-witness-at-the-even-exponent"
+    },
+    {
+      "role": "reported",
       "statement": "Given such a witness and a choice of w^p, the forbidden set depends on p, ℓ and the extracted coefficients of the companion terms.",
       "source": "FreyWitnessFrobenius.md"
     }

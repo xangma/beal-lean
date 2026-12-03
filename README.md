@@ -6,11 +6,11 @@
 
 ## Current direction
 
-### Can an exact trace force a prime congruent to one into the even base?
+### Can the two Frobenius traces force and forbid the same prime divisor?
 
-Two results concern the same even base $B$ in a primitive signed equality $a^d+c^e=B^p$. For distinct primes $d,e\ge7$ and sufficiently large prime $p$ for the pair, a trace inequality forces many primes to divide $B$. Given a distinct odd witness at $p$, the classical Frey curve also forbids a set of primes $q\equiv1\pmod p$ from dividing $B$. At these $q$ the existing forcing inequality always fails. [Research record](research/records/exact-trace-forced-base-prime.json) · [Forced-prime inequality](ToricIsogenyHeight.md#forced-primes-up-to-the-square-of-the-exponent) · [Forbidden divisors](FreyWitnessFrobenius.md)
+Start with a primitive equality and its unique even term. Whenever that term has prime exponent $p\ge5$, an odd divisor $q\ne p$ of its base $B$ gives the classical Frey curve residual Frobenius trace $\pm(q+1)$ modulo $p$. In the family $a^d+c^e=B^p$, with distinct primes $d,e\ge7$ and sufficiently large $p$ for the pair, the equality also supplies an Euler representation and a distinct classical witness at $p$, including for Wieferich exponents. Can the Euler representation force a divisor at which the classical trace has neither allowed value? [Research record](research/records/one-prime-for-both-frobenius-traces.json) · [Classical local comparison](FreyWitnessFrobenius.md#what-the-equality-supplies-at-two-places) · [Witness at the even exponent](ExactTracePrimes.md#a-distinct-witness-at-the-even-exponent)
 
-Take such a $q$ of residue degree one in the real multiplication field, with $q\nmid 2dep$ and $2\sqrt q+2<p$. If $q\nmid B$, good reduction would require the signed Frobenius trace to equal **exactly 2**. Can the three power conditions rule out that value at every possible reduction and ordering? This would force $q\mid B$. A contradiction would require that **same** $q$ to be forbidden for the actual equality. There is a distinct witness at the even exponent whenever $p$ is non-Wieferich to base two. [Trace comparison](ToricIsogenyHeight.md#forced-primes-up-to-the-square-of-the-exponent) · [Witness theorem for all three exponents](DiagonalFreyPrime.md#using-all-labels-on-the-same-equality) · [Remaining divisor question](research/records/force-forbidden-base-divisor.json)
+The proposed test takes $q\equiv1\pmod p$ of residue degree one where the relevant global units become $p$th powers. If $q\nmid B$, ask whether the determinant forces the signed Euler trace to equal $q+1$ modulo $p^2$. The Weil bound would rule this out when $q+1$ is farther than $2\sqrt q$ from every multiple of $p^2$. The question is whether a prime in this size range can also have classical trace outside $\{2,-2\}$ modulo $p$ on the actual curve. A positive-density class alone gives no such size bound. [Euler unit criterion](ExactTracePrimes.md#a-divisor-criterion-from-the-actual-lattice) · [Full classical image](FreyDivisionFields.md#the-equality-supplies-a-transvection)
 
 On the separate height route, write $X=A^r$, $Y=B^s$, $H=C^u$ and $R=\operatorname{rad}(ABC)$. Outside three exceptional sets of labels, the established $R^{156}<H^{103}$ would turn an effective upper bound $H\le K R^{3/2}$ into the finite check $2^{80}\le H<K^{104}$. This upper bound remains open. At level 129 a congruence prime escapes the proposed restriction on a sum with two exact powers. [Radical partition and height implication](ReciprocalRadical.md) · [Exact congruence and its scope](FullLevelFreyCongruences.md)
 
@@ -103,14 +103,18 @@ flowchart TD
     DA -->|Compare inertia and Frobenius| WF["A positive-density set of primes<br/>cannot divide the chosen base"]
     SW -->|A distinct witness in the covered cases| WF
     WF -.-> PF["Parked · Force an actual divisor of a base<br/>into its forbidden set"]
-    G -.-> FX["Open · Can the exact trace force a divisor<br/>congruent to one modulo the even exponent?"]
-    FX -.->|The same prime must be forbidden| PF
+    G --> EW["At a sufficiently large even-term exponent<br/>a distinct odd witness is forced"]
+    EW --> WF
+    G --> FX["Exact trace excludes both outside bases<br/>and gives a test for a divisor of the even base"]
+    FX -.-> FJ["Open · Can the Euler and classical traces<br/>force and forbid the same prime divisor?"]
+    FI5 -.-> FJ
+    FX -.-> FA["Parked · Force a divisor by excluding<br/>every smooth trace-two fibre at a short prime"]
     WF --> RC["Retired · Force this divisor by<br/>companion-power reciprocity"]
     B --> CG["The four-point factor has good reduction<br/>away from the signature primes and 2"]
     CG --> RG["Retired · Recover the parameter from varying<br/>rank-two polarized moduli over Q"]
     DA -.-> DP["Parked · Exclude the remaining cases<br/>where p is the only odd witness"]
     classDef active fill:#d9f4e9,stroke:#24624c,color:#123c2f,stroke-width:3px
-    class FX active
+    class FJ active
     click B href "Beal.lean"
     click SC href "#a-smaller-sum-in-the-same-square-classes"
     click SM href "#minimum-height-conic-descent"
@@ -164,7 +168,10 @@ flowchart TD
     click FS href "#opposite-signs-at-the-full-level"
     click FC href "#same-sign-full-level-congruences"
     click SW href "#witnesses-for-all-three-exponents"
-    click FX href "#current-direction"
+    click EW href "#the-witness-at-the-even-exponent"
+    click FX href "#exact-traces-at-possible-base-divisors"
+    click FA href "#forcing-by-smooth-fibre-exclusion"
+    click FJ href "#current-direction"
     click P href "#the-common-lift-modulo-p-squared"
     click H href "FullConjecture.md#a-height-estimate-that-would-suffice"
     click HC href "#height-from-three-prime-supports"
@@ -194,6 +201,8 @@ Each route links to its hypotheses and evidence. The [full results catalogue](Re
 
 | Route | Result and evidence |
 | --- | --- |
+| <a name="the-witness-at-the-even-exponent"></a>The witness at the even exponent | For each fixed pair of distinct primes $d,e\ge7$, every primitive signed $a^d+c^e=B^p$ with $B$ even and $p$ sufficiently large has an odd prime $\ell\ne p$ of multiplicity indivisible by $p$ on an outside term. This includes Wieferich $p$ and unrestricted base multiplicities. [Counting argument and scope](Results.md#a-distinct-witness-at-the-even-exponent) |
+| <a name="exact-traces-at-possible-base-divisors"></a>Exact traces at possible base divisors | For fixed distinct primes $d,e\ge7$ and sufficiently large even-term exponent $p$, an eligible short prime $q\equiv1\pmod p$ divides neither outside base. If it also misses $B$, the smooth Euler factor is isogenous to a power of an ordinary elliptic curve of known trace. Splitting of the specified units forces $q$ into $B$. [Eligibility, criterion and certificate](Results.md#exact-traces-at-possible-divisors-of-the-even-base) |
 | <a name="witnesses-for-all-three-exponents"></a>Witnesses for all three exponents | Suppose some label is a prime at least five. At any height, if each such prime is its own only odd witness, one label must be Wieferich to base two. In the mixed case the even label must be Wieferich and satisfy two reciprocal congruences with each non-Wieferich label. Through 1093 the only possible failure has 1093 once on an odd term and labels 3 or 4 on the other two. [Theorem and scope](Results.md#witnesses-for-all-three-exponents) |
 | <a name="opposite-signs-at-the-full-level"></a>Opposite signs at the Frey curve’s level | Suppose a prime $q\ge5$ outside the conductor divides a full-level congruence index. At every multiplicative prime $\ell$ where the two forms have opposite signs, $q$ divides both $\ell+1$ and $v_\ell(\Delta_{\min})$. This applies across all reduced signatures. [Proof](FullLevelFreyCongruences.md#the-condition-at-a-retained-prime) |
 | <a name="counting-primitive-equalities-by-height"></a>Counting primitive equalities by height | For every $\varepsilon>0$, at most $C_\varepsilon T^\varepsilon$ distinct primitive term triples have height at most $T$, across all exponents and bases. The written proof gives a procedure for the constant. The bound permits isolated counterexamples and sparse infinite sets. Yi Yu's preprint obtained the growth rate for the broader Fermat–Catalan problem. [Proof and scope](PrimitiveEqualityCount.md) · [Yu's preprint](https://doi.org/10.5281/zenodo.24700489) |
@@ -273,6 +282,7 @@ Each route links to its hypotheses and evidence. The [full results catalogue](Re
 
 | Route | Reopening condition and evidence |
 | --- | --- |
+| <a name="forcing-by-smooth-fibre-exclusion"></a>Forcing a divisor by excluding smooth fibres | All 641 smooth parameters fail at $q=643$ for $(d,e,p)=(7,23,107)$ under an unverified residual comparison at 107. Each smooth parameter can occur on a locally primitive three-power model. Reopen with a proof excluding the required isogeny class for all parameters along an unbounded family. [Certificate and surviving case](ExactTracePrimes.md#which-smooth-parameters-the-powers-permit) |
 | <a name="same-sign-full-level-congruences"></a>Full-level congruences with matching signs | For $2^4+3^3=43$ the index is exactly 5 at level 129. Both forms have the same signs at 3 and 43, and 5 divides neither bad discriminant valuation. Since 43 is prime, the three-power question remains open. An additional restriction supplied by the third power in a Beal equality could reopen the height argument. [Example and certificate](FullLevelFreyCongruences.md#an-exact-index-at-level-129) · [Three-power question](research/records/full-level-frey-congruence-primes.json) |
 | <a name="forcing-many-primitive-equalities"></a>Forcing many primitive equalities | An arithmetic construction taking one counterexample to at least $cT^\delta$ others up to arbitrarily large $T$, for some $c,\delta>0$, would contradict the counting theorem. A construction outside the classified polynomial identities would reopen this route. [Missing implication](PrimitivePowerAmplification.md#what-would-suffice-for-beal) |
 | <a name="uniform-radical-margin"></a>Radical exponent below two thirds for every signature | A stronger radical bound or established exclusions on the three exceptional sets would extend the result. Recent preprints claim the necessary exclusions and would give the global margin if verified. [Exact dependencies and the published GRH alternative](ReciprocalRadical.md#what-the-newer-inputs-would-change) |
