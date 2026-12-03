@@ -6,13 +6,13 @@
 
 ## Current direction
 
-### Would one primitive counterexample force polynomially many others?
+### Do the three powers restrict congruences at the Frey curve’s own level?
 
-Suppose $X+Y=H$ were a primitive counterexample. If its existence forced at least $cT^\delta$ distinct primitive counterexamples up to height $T$ for arbitrarily large $T$, with some $c,\delta>0$, the counting theorem would give a contradiction. Even $c$ and $\delta$ depending on the starting equality would suffice. No construction achieving this is known here. [Research record](research/records/primitive-counterexample-amplification.json) · [Counting theorem](PrimitiveEqualityCount.md)
+Take a least-height primitive equality $A^r+B^s=C^u=H$. Its Frey elliptic curve has a modular form at level $N$, the conductor of the curve. A different form at the same level can agree with it modulo a prime. Pasten bounds the curve’s height using the sizes of these congruences alongside those from lower levels. Can the three exact powers restrict which primes occur at the full level? [Research record](research/records/full-level-frey-congruence-primes.json) · [Pasten, §2](https://arxiv.org/html/2609.17390v1#S2)
 
-Write $X=A^r$, $Y=B^s$, and $d=\operatorname{lcm}(r,s)$. Test the sums $Xm^d+Yn^d$ for positive $m,n$ with $\gcd(Xm,Yn)=1$. The two summands remain exact powers, and $(1,1)$ recovers $H$. The missing step is to use the fact that $H$ is itself a power to force sufficiently many other sums to be powers of exponent greater than two. Both multipliers and the output exponent may vary. [Earlier result for one integer parameter](MovingPrimeRunge.md#an-independent-restriction-from-the-two-outside-bases)
+Test a prime $q\ge5$ dividing none of $N,r,s,u$ or the multiplicities of bad primes in the minimal discriminant. At each odd bad prime the multiplicity is twice its multiplicity in $A^r B^s C^u$. At those primes the residual representation still detects the bad reduction. The question is whether a congruence at the same level can survive. Even a restriction on the primes would leave their contributions and the total height to bound. [Discriminant formula](FreyDivisionFields.md#the-equality-supplies-a-transvection) · [Earlier result for a lowered form](ModularDegree.md#what-one-lowered-eigenform-detects)
 
-The separate height route still needs an upper bound. Put $R=\operatorname{rad}(ABC)$ for $X=A^r$, $Y=B^s$ and $H=C^u$. Outside the three exceptional sets of labels, the established $R^{156}<H^{103}$ would turn an independent effective $H\le K R^{3/2}$ into the finite check $2^{80}\le H<K^{104}$. The latest power S-unit test misses its strict place-count condition in every ordering. [Radical partition and exceptions](ReciprocalRadical.md#the-partition) · [Height implication](ReciprocalRadical.md#the-independent-height-estimate) · [S-unit obstruction](PowerSUnitHeight.md)
+Put $R=\operatorname{rad}(ABC)$. Outside three exceptional sets of labels, the established $R^{156}<H^{103}$ would turn an effective upper bound $H\le K R^{3/2}$ into the finite check $2^{80}\le H<K^{104}$. No such upper bound is known here. The counting theorem still permits an isolated counterexample. [Radical partition and exceptions](ReciprocalRadical.md#the-partition) · [Height implication](ReciprocalRadical.md#the-independent-height-estimate) · [Counting theorem](PrimitiveEqualityCount.md)
 
 ## Pathways to resolving the conjecture
 
@@ -29,7 +29,7 @@ config:
 ---
 flowchart TD
     accTitle: Which arguments reach a primitive Beal equality
-    accDescr: The count of primitive equalities grows more slowly than any positive power of height. The active question asks whether one equality forces enough others to contradict this bound. The separate height route has a radical margin outside three exceptional sets.
+    accDescr: The active question tests congruences of the Frey curve at its own conductor. The height route has a radical margin outside three exceptional sets. Polynomial identities on the multiplier surface cannot produce a second primitive pair.
     B["A hypothetical primitive equality"]
     B -->|Squarefree parts of all three terms| SC["A smaller positive primitive sum exists<br/>in the same three square classes"]
     SC --> SM["Retired · Use a minimum-height conic point<br/>to descend with all three powers"]
@@ -88,7 +88,9 @@ flowchart TD
     RP -.-> RD["Parked · Extend the radical margin<br/>to the three exceptional sets"]
     B --> SU["Retired · Every power S-unit normalization<br/>misses the strict place-count bound"]
     B --> CT["Across all exponents the count grows more slowly<br/>than every positive power of height"]
-    CT -.-> CA["Open · Would one counterexample force<br/>polynomially many others?"]
+    CT -.-> CA["Parked · Would one counterexample force<br/>polynomially many others?"]
+    B --> PS["Retired · Polynomial substitutions on the multiplier<br/>surface return only the original primitive pair"]
+    M -.-> FC["Open · Can a newform at the same level<br/>agree at a prime outside the discriminant data?"]
     H -.-> F["Fallback · Use a weaker uniform estimate<br/>and check the remaining finite range"]
     H -->|Test the wider estimate on Nitaj’s cubic| CP["On the Cohn family the estimate forces<br/>a large product of new primes of multiplicity one"]
     CP -.-> CH["Parked · Prove the wider height estimate<br/>along the Cohn family"]
@@ -103,7 +105,7 @@ flowchart TD
     CG --> RG["Retired · Recover the parameter from varying<br/>rank-two polarized moduli over Q"]
     DA -.-> DP["Parked · Exclude the remaining cases<br/>where p is the only odd witness"]
     classDef active fill:#d9f4e9,stroke:#24624c,color:#123c2f,stroke-width:3px
-    class CA active
+    class FC active
     click B href "Beal.lean"
     click SC href "#a-smaller-sum-in-the-same-square-classes"
     click SM href "#minimum-height-conic-descent"
@@ -152,7 +154,9 @@ flowchart TD
     click RD href "#uniform-radical-margin"
     click SU href "#power-s-unit-height-comparison"
     click CT href "#counting-primitive-equalities-by-height"
-    click CA href "#current-direction"
+    click CA href "#forcing-many-primitive-equalities"
+    click PS href "#polynomial-substitutions-from-one-equality"
+    click FC href "#current-direction"
     click P href "#the-common-lift-modulo-p-squared"
     click H href "FullConjecture.md#a-height-estimate-that-would-suffice"
     click HC href "#height-from-three-prime-supports"
@@ -259,6 +263,7 @@ Each route links to its hypotheses and evidence. The [full results catalogue](Re
 
 | Route | Reopening condition and evidence |
 | --- | --- |
+| <a name="forcing-many-primitive-equalities"></a>Forcing many primitive equalities | An arithmetic construction taking one counterexample to at least $cT^\delta$ others up to arbitrarily large $T$, for some $c,\delta>0$, would contradict the counting theorem. A construction outside the classified polynomial identities would reopen this route. [Missing implication](PrimitivePowerAmplification.md#what-would-suffice-for-beal) |
 | <a name="uniform-radical-margin"></a>Radical exponent below two thirds for every signature | A stronger radical bound or established exclusions on the three exceptional sets would extend the result. Recent preprints claim the necessary exclusions and would give the global margin if verified. [Exact dependencies and the published GRH alternative](ReciprocalRadical.md#what-the-newer-inputs-would-change) |
 | <a name="forcing-a-forbidden-base-divisor"></a>Forcing a forbidden divisor of an actual base | The Frey comparison excludes a positive-density set. A particular base may miss that entire set. Reopen when all three powers supply a global relation forcing a hit for some choice of term and witness. [Open question](research/records/force-forbidden-base-divisor.json) |
 | <a name="the-exponent-as-sole-odd-witness"></a>The exponent as sole odd witness | When $2$ and $p$ divide the same term, the remaining cases require a cyclotomic cofactor of the exact form $p Z^{rp}$ with $Z>1$. A second case at base-two Wieferich primes passes the local power tests at $2,p$ to every depth. Reopen with a global exclusion that handles a surviving case uniformly. [Cofactor, local construction and scope](DiagonalFreyPrime.md#the-unresolved-cases) |
@@ -282,6 +287,7 @@ Each route links to its hypotheses and evidence. The [full results catalogue](Re
 
 | Route | Demonstrated obstacle and evidence |
 | --- | --- |
+| <a name="polynomial-substitutions-from-one-equality"></a>Polynomial substitutions from one equality | On $Z^u=XM^d+YN^d$ with $d=\operatorname{lcm}(r,s)$, take two polynomial multipliers with nonconstant ratio and no common curve of zeros. If they give a power identically, the only positive primitive pair they can produce from $(1,1,C)$ is $(1,1)$. Powers occurring only at individual integer points remain possible. [Proof and hypotheses](PrimitivePowerAmplification.md#polynomial-substitutions-using-the-third-root) |
 | <a name="power-s-unit-height-comparison"></a>Height from a power S-unit equation | Every signed choice has at least as many required places as cusp orbits. In balanced sums with squarefree bases the regulator alone exceeds the normalized height when the second-largest prime is sufficiently large. No new family of equalities was excluded. [Proof and scope of the external estimate](PowerSUnitHeight.md#comparison-with-the-height-estimates) · [Research record](research/records/power-s-unit-place-and-regulator-bounds.json) |
 | <a name="superelliptic-estimate-for-the-even-base"></a>Superelliptic estimate for the even base | For fixed distinct primes $d,e\ge7$ the tested upper bound for the rescaled coordinate is at least $\operatorname{rad}(B)^{3d^2e^2}$ in both outside orderings. It holds automatically at large $p$ when $B$ is squarefree. [Proof, divisor-count obstruction and checks](Results.md#why-the-superelliptic-estimate-leaves-the-even-base-unbounded) |
 | <a name="companion-reciprocity-for-forbidden-divisors"></a>Companion reciprocity for forbidden divisors | When the designated prime is coprime to both companion labels, the full product of local symbols cancels above each actual base prime separately. Solvable-field Frobenius prescriptions remain compatible on switching labels. [Proof and limits](Results.md#what-companion-reciprocity-at-a-base-prime-decides) |

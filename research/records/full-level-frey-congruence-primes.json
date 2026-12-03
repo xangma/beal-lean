@@ -1,0 +1,59 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "full-level-frey-congruence-primes",
+  "question": "Do the three powers restrict congruences at the Frey curve’s own level?",
+  "source": "README.md#current-direction",
+  "based_on": "542eaf36413c963b581b9f3ae17dcb16e8a179bf",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Take a least-height primitive positive Beal equality A^r+B^s=C^u, with r,s,u independently 4 or an odd prime. Use the dyadically normalized classical Frey curve E, its minimal discriminant Δ, conductor N and weight-two newform f. Permit every prime factor and multiplicity in the bases.",
+      "source": "JointFreyComparisons.md#the-two-lowered-levels"
+    },
+    {
+      "role": "setting",
+      "statement": "Use Pasten’s away-from-N Hecke algebra with D=1 and M=N. For each Galois orbit [g] of weight-two newforms of trivial character and exact level N different from f, let η_f([g]) be the index of the image under f of the kernel of the eigencharacter for g in Z. Allow arbitrary coefficient fields.",
+      "source": "https://arxiv.org/html/2609.17390v1#S2"
+    }
+  ],
+  "claim": "For every such E and [g], every prime q≥5 dividing η_f([g]) divides N r s u or v_l(Δ) for at least one prime l dividing N.",
+  "connection": "This would restrict the primes contributing to the full-level part of Pasten’s height estimate for an individual Beal equality. An upper bound for their exponents, the contributions from all forms and an effective height slope small enough to use the radical inequality would still be needed.",
+  "method": "Test a prime q outside the listed factors. The Frey discriminant makes inertia nontrivial modulo q at every odd bad prime. Determine whether the three power conditions also preclude a distinct form new at every prime of the same conductor. Check how a congruence modulo a coefficient prime above q is detected by η. If the local data leave a same-level congruence possible, seek a certified example on a primitive sum with two exact powers or a structural obstruction to the proposed inference. State exactly which power conditions a control satisfies.",
+  "outcome": "open",
+  "evidence": [
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://arxiv.org/html/2609.17390v1#S2",
+      "scope": "Pasten bounds the Faltings height using a sum of log congruence indices over other systems of Hecke eigenvalues. When D=1 the space includes the exact-level newforms. The paper gives no Beal-specific restriction on their congruence primes."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "FreyDivisionFields.md#the-equality-supplies-a-transvection",
+      "scope": "At each odd prime l dividing the term product the Frey curve has multiplicative reduction with minimal discriminant valuation twice the valuation of that product. For q distinct from l and not dividing that valuation, inertia on q-torsion is nontrivial."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "ModularDegree.md#what-one-lowered-eigenform-detects",
+      "scope": "A removed multiplicative prime can bound the depth of a congruence with one lowered form. A form of exact level N supplies no removed prime by its level."
+    }
+  ],
+  "remaining": "No argument yet uses all three exact powers to bound the full-level congruences. A two-power example or a finite search alone would leave the three-power claim open.",
+  "related": [
+    {
+      "relation": "consults",
+      "id": "precision-of-a-single-lowered-eigenform"
+    },
+    {
+      "relation": "consults",
+      "id": "the-even-exponent-in-the-classical-modular-degree"
+    },
+    {
+      "relation": "consults",
+      "id": "height-bound-for-three-exact-powers"
+    }
+  ]
+}

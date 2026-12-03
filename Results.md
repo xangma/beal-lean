@@ -1117,7 +1117,9 @@ For every signed power S-unit normalization of a primitive equality, the places 
 
 For each $\epsilon>0$, the number of distinct primitive positive three-power sums of height at most $T$ is at most $C_\epsilon T^\epsilon$, uniformly over all reduced exponents and bases. Yi Yu's preprint derives this growth rate for the broader Fermat–Catalan count. The proof here counts representations by two fixed powers whose signed sum has prime divisors in a given support, then sums over supports of the third term. A constant is computable given an integer $k$ with $1/k\le\epsilon$. A sparse infinite set of counterexamples remains possible. [Yu's preprint](https://doi.org/10.5281/zenodo.24700489) · [Proof](PrimitiveEqualityCount.md) · [Counting theorem](research/records/counting-primitive-equalities-by-height.json) · [Signed support bound](research/records/counting-diagonal-sums-on-prime-support.json)
 
-On the surface $Z^u=XM^d+YN^d$ with $d=\operatorname{lcm}(r,s)$, a nonconstant polynomial substitution whose two multipliers have no common curve of zeros and whose output is identically a power of exponent at least three can only return the original positive primitive pair at a Beal seed. This includes substitutions using $Z$ and changing the output exponent. Whether one seed forces further exact powers by integer arithmetic remains open. [Proof and exceptional cases](PrimitivePowerAmplification.md) · [Polynomial substitution theorem](research/records/primitive-multiplier-substitutions.json) · [Amplification question](research/records/primitive-counterexample-amplification.json)
+## Polynomial substitutions from one primitive equality
+
+On the surface $Z^u=XM^d+YN^d$ with $d=\operatorname{lcm}(r,s)$, take polynomial multipliers with nonconstant ratio and no common curve of zeros. If their output is identically a power of exponent at least three, the only positive primitive pair obtainable at the starting equality is $(1,1)$. This includes formulas using $Z$ and allows a choice of output exponent for each formula. The original equality gives local powers at any prescribed finite set of primes. A second global integral power remains open. [Proof and exceptional cases](PrimitivePowerAmplification.md) · [Polynomial substitution theorem](research/records/primitive-multiplier-substitutions.json) · [Amplification question](research/records/primitive-counterexample-amplification.json)
 
 ## Base sizes and balanced powers
 
@@ -1205,6 +1207,8 @@ At $p=31$, a primitive solution with $3\mid BC$ and $5\mid AC$ would give a four
 ## Reproduce
 
 ### Lean and PARI/GP
+
+For the polynomial substitutions, run `lake env lean ThreePowers.lean`. On the complete file from worker revision `542eaf3`, Lean 4.36.0 verified `Beal.amplification_scaling_orbit`, `Beal.amplification_tied_weight` and `Beal.amplification_binary_degree`. These are the three numerical consequences of the ramification inequalities. The geometric classification, the coprimality argument at the starting point and the local lifting argument have written proofs. [Proof](PrimitivePowerAmplification.md) · [Verification record](research/records/primitive-multiplier-substitutions.json)
 
 For the primitive equality count, run `lake env lean ThreePowers.lean`. At worker revision `db3d625`, Lean 4.36.0 checked `Beal.primitive_count_scaled_equation`, `Beal.primitive_count_coordinate_injective` and `Beal.primitive_count_exponent_cutoff`. These verify the signed rescaling, recovery of a coprime numerator and denominator root, and the exponent inequality. The uniform count and the procedure for its constant have written proofs. [Proof](PrimitiveEqualityCount.md) · [Counting record](research/records/counting-primitive-equalities-by-height.json) · [Support record](research/records/counting-diagonal-sums-on-prime-support.json)
 
