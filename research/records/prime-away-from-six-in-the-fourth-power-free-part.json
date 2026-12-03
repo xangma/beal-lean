@@ -1,0 +1,26 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "prime-away-from-six-in-the-fourth-power-free-part",
+  "question": "Must a prime at least five survive after removing fourth powers?",
+  "source": "Results.md#a-prime-away-from-six-after-removing-fourth-powers",
+  "based_on": "cc47e924589aad97ebe8f2f1c50e63e1faf77366",
+  "hypotheses": [
+    {"role": "setting", "statement": "Let X=Aʳ, Y=Bˢ and H=Cᵘ=X+Y be positive and primitive. The three reduced exponents independently range over 4 and all odd primes. The bases exceed one, the terms are pairwise coprime and the even term is divisible by eight. These facts hold at every height."},
+    {"role": "setting", "statement": "For each positive integer N, let K₄(N) be the product of the prime powers with exponent vℓ(N) reduced modulo four to 0,1,2,3. The primes and valuations in the three original bases are unrestricted."}
+  ],
+  "claim": "For every equality in this setting there is a prime ℓ≥5 dividing K₄(XYH), equivalently a prime ℓ≥5 for which 4 does not divide vℓ(XYH).",
+  "connection": "A proof would rule out every primitive counterexample whose fourth-power-free factors use only 2 and 3, with arbitrary prime support in the fourth powers. It would supply an actual prime outside six at which the minimal Frey discriminant valuation is indivisible by eight. Equalities with such a prime would still require an exclusion.",
+  "method": "Under the negation write the three terms as ax⁴, by⁴ and cz⁴. At each of 2 and 3, primitivity allows either no remainder or a remainder of 1,2,3 on exactly one term. Reduce the at most 100 ordered coefficient triples by exact local arithmetic and existing theorems about quartic equations. Check both signs or summand placements, rational-to-primitive normalization, units and the three original power requirements on every surviving point.",
+  "outcome": "open",
+  "evidence": [
+    {"kind": "written_proof", "covers": "support", "source": "Results.md#a-prime-away-from-six-after-removing-fourth-powers", "scope": "Unique factorization and pairwise coprimality give a finite list of coefficients independently of all three labels. This counts quartic equations and places no upper bound on their rational points or heights."},
+    {"kind": "written_proof", "covers": "support", "source": "ModularDegree.md", "scope": "At each odd prime dividing XYH a primitive sum gives multiplicative reduction and minimal Frey discriminant valuation twice the valuation of XYH."}
+  ],
+  "remaining": "Check whether the quartics on the complementary support admit a positive primitive point satisfying all three higher-power conditions. A finite height search could only certify its tested range. A proof of the proposed witness would leave its size, its location among the three bases and the contradiction needed for Beal open.",
+  "related": [
+    {"relation": "consults", "id": "isogeny-lift-after-adjoining-the-three-power-roots"},
+    {"relation": "consults", "id": "odd-witness-away-from-exponent"},
+    {"relation": "consults", "id": "fourth-powers-and-repeated-exponents-rule-out-rational-halves"}
+  ]
+}

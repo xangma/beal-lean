@@ -6,13 +6,13 @@
 
 ## Current direction
 
-### Can the three power roots lift the generic point of the cubic through an isogeny?
+### Must a prime at least five survive after removing fourth powers?
 
-Every primitive equality $X+Y=H$ gives a point on a cubic. Remove cubes from each term to write $X=ax^3$, $Y=by^3$, $H=cz^3$. Then $[x:y:z]$ lies on $ax^3+by^3=cz^3$. The original equality also supplies a power root of each term. Can those three roots give a formula for lifting this point through a map of elliptic curves of degree greater than one, called an isogeny? All three exponents may vary independently. [Research record](research/records/isogeny-lift-after-adjoining-the-three-power-roots.json)
+For a primitive equality $X+Y=H$, divide $XYH$ by its largest fourth-power divisor. Must the result have a prime factor $\ell\ge5$? This would force an actual prime whose multiplicity in one of the three terms is indivisible by four, whatever the original exponents or base primes. [Research record](research/records/prime-away-from-six-in-the-fourth-power-free-part.json)
 
-The test uses the generic point, so a formula must work as the coordinates vary. A lift would give a candidate for descent. Using it for Beal would also require a rational specialization producing a smaller primitive three-power equality. An obstruction at the generic point would leave divisibility at individual integer points open. [Precise test](Results.md#isogeny-lifts-from-the-three-power-roots)
+If every prime $\ell\ge5$ disappears, write $X=ax^4$, $Y=by^4$, $H=cz^4$. The coefficients $a,b,c$ have only the primes 2 and 3, with each prime assigned to at most one term. This gives a finite list of quartic equations. The test is whether any of their positive primitive points can give all three original powers. [Coefficient reduction and scope](Results.md#a-prime-away-from-six-after-removing-fourth-powers)
 
-The last checkpoint bounded $H$ when the least $q>0$ with $qX\equiv\pm1\bmod H$ is bounded and either one term has a bounded power exponent or two terms share a power exponent. The case $q=2$ is impossible. For $q\ge3$ the unrestricted height cutoff is parked. [Height bounds and remaining case](Results.md#a-unit-difference-for-every-primitive-sum)
+The previous test ruled out a general formula that lifts the point on a diagonal cubic through an isogeny using the three power roots. A particular integer point can still have a rational lift. [Theorem and remaining arithmetic question](CubicSupport.md#isogeny-lifts-from-the-three-power-roots)
 
 ## Pathways to resolving the conjecture
 
@@ -29,7 +29,7 @@ config:
 ---
 flowchart TD
     accTitle: Which arguments reach a primitive Beal equality
-    accDescr: A bounded inverse denominator gives an effective height bound for a bounded or shared power exponent. The active question asks whether the three power roots lift the generic point on a diagonal cubic through an isogeny.
+    accDescr: The three power roots cannot lift the generic point of the diagonal cubic through an isogeny. The active question asks whether every primitive equality has a prime at least five left after removing fourth powers.
     B["A hypothetical primitive equality"]
     B -->|Squarefree parts of all three terms| SC["A smaller positive primitive sum exists<br/>in the same three square classes"]
     SC --> SM["Retired · Use a minimum-height conic point<br/>to descend with all three powers"]
@@ -139,7 +139,9 @@ flowchart TD
     LCG -.-> LCL["Parked · Remove the logarithmic factor<br/>when the exponent remainder grows"]
     B -->|Bounded least signed inverse modulo H| FINV["A bounded or shared power exponent<br/>gives an effective height cutoff"]
     FINV -.-> FINQ["Parked · Bound the height when all three<br/>power exponents grow independently"]
-    B -.->|Remove cubes from each term and retain all three roots| GKL["Can the three power roots lift the<br/>generic cubic point through an isogeny?"]
+    B -->|Adjoin the three roots on the diagonal cubic| CIN["The three coordinate inertia groups<br/>generate the full root extension"]
+    CIN --> GKL["Retired · Lift the generic cubic point<br/>through an isogeny using these roots"]
+    B -.->|Remove fourth powers from all three terms| KFW["Must a prime at least five survive?"]
     LPH --> LDC["Retired · Full precision at 2 and the real sizes<br/>allow near sums with unbounded exponent ratio"]
     LPM -->|The same examples pass the size estimates| LDC
     FX -.-> FA["Parked · Force a divisor by excluding<br/>every smooth trace-two fibre at a short prime"]
@@ -148,7 +150,7 @@ flowchart TD
     CG --> RG["Retired · Recover the parameter from varying<br/>rank-two polarized moduli over Q"]
     DA -.-> DP["Parked · Exclude the remaining cases<br/>where p is the only odd witness"]
     classDef active fill:#d9f4e9,stroke:#24624c,color:#123c2f,stroke-width:3px
-    class GKL active
+    class KFW active
     click B href "Beal.lean"
     click SC href "#a-smaller-sum-in-the-same-square-classes"
     click SM href "#minimum-height-conic-descent"
@@ -231,7 +233,9 @@ flowchart TD
     click LCL href "#linear-bound-with-growing-exponent-remainder"
     click FINV href "#height-at-a-bounded-inverse-denominator"
     click FINQ href "#bounded-inverse-with-independent-exponents"
-    click GKL href "#current-direction"
+    click CIN href "#ramification-after-adjoining-the-three-power-roots"
+    click GKL href "#generic-isogeny-descent-on-the-cubic"
+    click KFW href "#current-direction"
     click P href "#the-common-lift-modulo-p-squared"
     click H href "FullConjecture.md#a-height-estimate-that-would-suffice"
     click HC href "#height-from-three-prime-supports"
@@ -261,6 +265,7 @@ Each route links to its hypotheses and evidence. The [full results catalogue](Re
 
 | Route | Result and evidence |
 | --- | --- |
+| <a name="ramification-after-adjoining-the-three-power-roots"></a>Ramification after adjoining the three power roots | Over $\overline{\mathbb Q}$ on the cone $ax^3+by^3=cz^3$, at a zero of a coordinate with root degree $d$, the inertia subgroup has order $d/\gcd(d,3)$ and fixes the other two roots. The three subgroups generate the whole Galois group, even for repeated degrees. [Proof for all positive root degrees](CubicSupport.md#isogeny-lifts-from-the-three-power-roots) |
 | <a name="height-at-a-bounded-inverse-denominator"></a>Height at a bounded inverse denominator | Let $q$ be the least positive integer with $qX\equiv\pm1\bmod H$. For $q\le Q$, if any term is a $k$-th power with $2\le k\le E$, then $H\le F(Q,E)$ explicitly. If two terms share any $k\ge2$, then $k\le(5040\max(1,\log q))^2$, giving a height cutoff depending only on $Q$. Both tests use the actual terms, including extra powers in the bases. The finite ranges are unsearched. [Proof and constants](ThreePowers.md#height-from-the-least-inverse-denominator) · [Shared powers](ThreePowers.md#when-two-terms-share-a-power-exponent) |
 | <a name="largest-exponents-at-near-equal-summands"></a>Largest exponents at near-equal summands | Put $L=\log H$ and order the labels $e_1\le e_2\le e_3$. If the summands differ by at most $H^{1-\varepsilon}$, their own exponent product satisfies $rs\le10^9\varepsilon^{-2}L$, and $e_2e_3\le10^{12}\varepsilon^{-2}(1+\log e_2)L$ in every placement. The bound is linear in $L$ when a largest pair has bounded exponent remainder, any label repeats, or any base is a power of two. [Proof and constants](ThreePowers.md#the-two-largest-exponents-near-equal-summands) |
 | <a name="a-detecting-prime-for-a-repeated-exponent"></a>A detecting prime for a repeated exponent | If two distinct terms in a primitive sum $X+Y=H$ are $p$-th powers for a prime $p\ge5$, their integer roots give an element of order $p$ modulo some prime $q\mid X^2+XY+Y^2$ with $3p\mid q-1$. The equation supplies this prime even if $p$ itself divides the denominator. [Proof of detection](FermatCubicDenominator.md#simultaneous-roots-at-the-cubic-denominator) |
@@ -388,6 +393,7 @@ Each route links to its hypotheses and evidence. The [full results catalogue](Re
 
 | Route | Demonstrated obstacle and evidence |
 | --- | --- |
+| <a name="generic-isogeny-descent-on-the-cubic"></a>Generic isogeny descent on the cubic | Every nontrivial subextension of the three-root field ramifies at a coordinate divisor. An isogeny of degree greater than one gives an unramified cover, so the original generic point cannot lift through it over this field. A descent at an integer point still needs a rational point in the specialized fibre and a smaller primitive sum of three powers. [Theorem and scope](research/records/isogeny-lift-after-adjoining-the-three-power-roots.json) |
 | <a name="short-root-transfer-at-the-cubic-denominator"></a>Short root transfer at the cubic denominator | The integer roots at distinct selected prime labels $p_i\ge5$ determine a unique simultaneous residue modulo $G=X^2+XY+Y^2$. If a selected term differs from the target $Z$, every positive representative $c$ satisfies $c^{\prod_i p_i}\ge G+Z$. An alternative short root would already make $Z$ an integer power of that product exponent. [Proof and scope](Results.md#transferring-integer-roots-at-the-cubic-denominator) |
 | <a name="size-of-the-modular-degree-divisor"></a>Size of the modular-degree divisor | At effectively large conductor, the entire forced divisor is at most $\delta^\eta$ for any fixed $\eta>0$. An exclusion would require an independent arithmetic restriction on the prime factors of that same degree. [Size comparison](ModularDegree.md#all-prime-labels-in-the-classical-modular-degree) |
 | <a name="full-precision-at-two-and-the-real-sizes"></a>Full precision at two and the real sizes | For every sufficiently large prime $k$, triples with three distinct prime exponents have summands on opposite sides of $H/2$ and meet the full congruence at 2 with nonzero error less than $\min(X,Y)/(4k)$. The least exponent product divided by $\log H$ grows like $\sqrt{k}/(2\log 2)$. The smaller summand has vanishing share of $H$. [Proof and scope](ThreePowers.md#the-full-congruence-at-two-and-the-real-sizes) |
