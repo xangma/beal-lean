@@ -2476,6 +2476,54 @@ theorem power_gap_radical_exception_cutoff {H R ρ V Y : ℕ} (hH : 0 < H) (hρ 
     _ = H^103 := by ring
   exact (Nat.lt_irrefl _) hf
 
+/-- The binary cubic splits into three linear factors at a root of Φ₃. -/
+theorem prime_growth_cube_form_split {K : Type*} [CommRing K] (x y z : K)
+    (hz : z^2 + z + 1 = 0) :
+    (x + y) * (x + z*y) * (x + z^2*y) = x^3 + y^3 := by
+  linear_combination (x^2*y + z*x*y^2 + (z-1)*y^3) * hz
+
+/-- In both placements the represented value N satisfies H² ≤ N³. -/
+theorem prime_growth_cube_value_height {H N x y : ℕ} (hH : 1 ≤ H)
+    (h : N = H ∨ (H = x^3 ∧ y < x ∧ y^3 + N = H)) : H^2 ≤ N^3 := by
+  rcases h with h | ⟨rfl, hxy, hs⟩
+  · rw [h, pow_succ H 2]
+    simpa using (Nat.mul_le_mul_left (H^2) hH)
+  · obtain ⟨d, hd⟩ := Nat.exists_eq_add_of_le (Nat.succ_le_of_lt hxy)
+    have hdiff : x^3 = y^3 + (d+1)*(x^2 + x*y + y^2) := by
+      rw [hd, Nat.succ_eq_add_one]
+      ring
+    have hN := Nat.add_left_cancel (hs.trans hdiff)
+    have hx2 : x^2 ≤ N := calc
+      x^2 ≤ x^2 + x*y + y^2 := by omega
+      _ ≤ (d+1)*(x^2 + x*y + y^2) := by
+        simpa using (Nat.mul_le_mul_right (x^2 + x*y + y^2) (show 1 ≤ d+1 by omega))
+      _ = N := hN.symm
+    calc
+      (x^3)^2 = (x^2)^3 := by ring
+      _ ≤ N^3 := Nat.pow_le_pow_left hx2 3
+
+/-- Replace the log of P in the product bound by the log of L = log H
+to obtain an explicit lower bound at a given number w of prime divisors. -/
+theorem prime_growth_few_factors {L P D : ℝ} {w : ℕ} (hL : 1 ≤ L) (hP : 1 ≤ P)
+    (hD : 0 ≤ D) (hDL : 1 ≤ D * Real.log L)
+    (h : L ≤ (P * (D * Real.log P)^w)^2) :
+    Real.sqrt L ≤ P * (D * Real.log L)^w := by
+  have hP₀ : 0 < P := lt_of_lt_of_le zero_lt_one hP
+  have hDP : 0 ≤ D * Real.log P := mul_nonneg hD (Real.log_nonneg hP)
+  by_cases hpL : P ≤ L
+  · calc
+      Real.sqrt L ≤ P * (D * Real.log P)^w :=
+        Real.sqrt_le_iff.mpr ⟨mul_nonneg hP₀.le (pow_nonneg hDP _), h⟩
+      _ ≤ P * (D * Real.log L)^w := by
+        apply mul_le_mul_of_nonneg_left _ hP₀.le
+        exact pow_le_pow_left₀ hDP (mul_le_mul_of_nonneg_left (Real.log_le_log hP₀ hpL) hD) w
+  · have hL₀ : 0 ≤ L := zero_le_one.trans hL
+    calc
+      Real.sqrt L ≤ L := Real.sqrt_le_iff.mpr
+        ⟨hL₀, by simpa [pow_two] using le_mul_of_one_le_right hL₀ hL⟩
+      _ ≤ P := le_of_lt (lt_of_not_ge hpL)
+      _ ≤ P * (D * Real.log L)^w := le_mul_of_one_le_right hP₀.le (one_le_pow₀ hDL)
+
 /-- Solve the weighted logarithmic inequality with a cutoff independent of
 the valuations of H and of both outside exponents. -/
 theorem power_gap_log_cutoff {X K δ : ℝ} (hX : 0 < X) (hK : 0 < K) (hδ : 0 < δ)
@@ -3834,6 +3882,9 @@ theorem cyclic_cover_two_lifts {R : Type*} [CommRing R]
 #print axioms power_gap_signed_normalization
 #print axioms power_gap_signed_height_recovery
 #print axioms power_gap_radical_exception_cutoff
+#print axioms prime_growth_cube_form_split
+#print axioms prime_growth_cube_value_height
+#print axioms prime_growth_few_factors
 #print axioms power_gap_log_cutoff
 #print axioms power_gap_dyadic_units
 #print axioms ridout_gap_approximation

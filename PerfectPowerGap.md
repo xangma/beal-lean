@@ -66,6 +66,55 @@ $$
 
 This extends the fixed-degree right-base estimate to a smooth summand with an odd companion of bounded degree, including comparable summands. For each fixed prime cutoff the indicated ranges are effectively searchable, since every label is at most $\log_2 H$. An unbounded sequence of radical exceptions would require the largest prime of **each** base to tend to infinity with $H$. Whether such exceptions exist remains open. [Bérczes et al., Theorem 2.2](https://arxiv.org/pdf/2310.09704#page=5) · [Earlier square-companion bound](ExponentGap.md#using-the-primes-of-the-other-summands)
 
+## Prime growth in each base on the radical exceptions
+
+Suppose $H^{103}\le\operatorname{rad}(ABC)^{156}$ in a primitive positive equality with all labels at least three. Choose any base $U$, put $P=\max_{\ell\mid U}\ell$ and $w=\omega(U)$, and write $\log_j$ for the $j$-fold natural logarithm. There is an effectively computable absolute $D\ge2$ such that
+
+$$
+ \log H\ \le\ D^w\left(P\prod_{\ell\mid U}\log\ell\right)^2. \tag{P1}
+$$
+
+In particular the proposed bound $\log_2 H\le K[\log(2P)+(1+w)\log(2+\log P)]$ holds at every height with $K=2+\log D/\log2$. This follows by taking a logarithm in (P1) and using $\log(2+\log P)\ge\log2$. All three bases satisfy the same bound with their own primes and the same constant.
+
+**The two placements of the cubic form.** If both companion labels are three, the chosen term $N=U^a$ is a value of $F(X,Y)=X^3+Y^3$ at a primitive integer pair. For $N=H$ the pair is the two positive cube roots. For $N$ a summand, write $H=x^3$ and the other summand as $y^3$. Then $N=F(x,-y)=(x-y)(x^2+xy+y^2)>x^2$ since $x>y>0$ are integers. Thus $H^{2/3}\le N\le H$ in both placements. Primitivity gives coprime roots, and $N$ and $U$ have precisely the same prime divisors with any $a\ge3$. For this chosen base the estimates below hold with either radical inequality.
+
+Over $\mathbb Q(\zeta_3)$ the factors are $X+Y$, $X+\zeta_3Y$ and $X+\zeta_3^2Y$. Their slopes give splitting degree $d=2$. Any two are independent, and their unique relation up to scale has three nonzero coefficients. Thus their graph is connected and has rank-two span, as required in (2.12)–(2.13). For $N\ge C_6(F)$, Corollary 7.1 gives $\log N<(P(\log P)^{2w})^2$. Its two alternatives give $P>(\log N)^{1/6}$ for $w\le\log P/\log_2 P$, and $P>C_5(F)\log_2 N\log_3 N/\log_4 N$ otherwise. The constants are effective for this one fixed form. Taking $H\ge C_6(F)^{3/2}$ and enlarging the threshold for the iterated logarithms suffices in both placements. [Bugeaud–Evertse–Győry, Corollary 7.1](https://irma.math.unistra.fr/~bugeaud/travaux/BuEvGy-AAdef.pdf#page=34)
+
+To retain the dependence on $w$ also at small heights, take $S$ to be the prime divisors of $N$ in Theorem 2.10. The $S$-part is all of $N$. Formula (2.14) gives $\log N\le(\log\kappa_6)c_3^w(P\prod_{\ell\mid U}\log\ell)^2$. Together with $\log H\le(3/2)\log N$, this proves (P1) in the cube case. If either companion label exceeds three, the preceding theorem gives $\log H<13\log\operatorname{rad}(U)\le13w\log P\le13P^2$. The product of the $\log\ell$ is at least $\log 2$, since every factor other than $\log 2$ exceeds one. In both cases one may take
+
+$$
+ D=\max\{2,\;13/(\log2)^2,\;\max(1,c_3)\max(1,\tfrac32\log\max(e,\kappa_6))\}.
+$$
+
+The published constants are effective and need no input from the other bases or exponents. [Bugeaud–Evertse–Győry, Theorem 2.10](https://irma.math.unistra.fr/~bugeaud/travaux/BuEvGy-AAdef.pdf#page=12)
+
+**Unrestricted number of primes.** For every $0<c<1/2$ and all $H$ above an effectively computable threshold depending only on $c$, every base satisfies
+
+$$
+ P>c\,\frac{\log_2 H\,\log_3 H}{\log_4 H}. \tag{P2}
+$$
+
+To see the coefficient, put $L=\log_2 H$ and $g(v)=v\log_2 v/\log v$ for $v\ge e^e$. By (P1) and the bound $\pi(P)<(P/\log P)(1+3/(2\log P))$, for $P\ge e^e$ we have
+
+$$
+ \frac{L}{g(P)}\le
+ \frac{2(\log P)^2}{P\log_2 P}
+ +\left(1+\frac{3}{2\log P}\right)
+  \left(2+\frac{\log D}{\log_2 P}\right).
+$$
+
+The right side decreases to $2$. Choose $P_0\ge e^e$ where it is less than $1/c$. Bounded $P\le P_0$ gives $\log H\le P_0^2[D(1+\log P_0)^2]^{P_0}$ by (P1). For $L$ sufficiently large, $v=cL\log L/\log_2 L\ge L\ge e^e$. On this interval $g$ increases since $(\log v)^2g'(v)=(\log v-1)\log_2 v+1>0$. Also $g(v)/v$ is nonincreasing since its derivative has the sign of $1-\log_2 v$. Thus $g(v)\le v g(L)/L=cL$. The assumption $P\le v$ would give $L<g(P)/c\le L$. All thresholds in this inversion use monotone elementary functions and the effective $D$. [Rosser–Schoenfeld, Theorem 1, (3.2)](https://projecteuclid.org/journals/illinois-journal-of-mathematics/volume-6/issue-1/Approximate-formulas-for-some-functions-of-prime-numbers/10.1215/ijm/1255631807.pdf#page=6)
+
+**Few primes and stronger placements.** For $\log_2 H\ge1$, (P1) gives
+
+$$
+ P\ge \frac{\sqrt{\log H}}{(\sqrt D\,\log_2 H)^w}.
+$$
+
+Indeed either $P\ge\sqrt{\log H}$ or $\log P\le\log_2 H$ in (P1). Thus for $w\le W$ the bound is $\gg_W\sqrt{\log H}/(\log_2 H)^W$. Even for growing $w\le\log P/\log_2 P$ at large $P$, (P1) yields $\log_2 H\le(4+\log D/\log_2 P)\log P$. For each $\eta>0$ this gives $P\ge(\log H)^{1/(4+\eta)}$ beyond an effective threshold.
+
+If either companion label exceeds three, $P>H^{1/(13w)}$ already and $\log H<13\vartheta(P)<14P$ at every height, where $\vartheta(v)=\sum_{\ell\le v}\log\ell$ sums over primes. Thus only a base opposite two cube labels needs the weaker rate (P2). For fixed $0<c<1/2$, the heights of equalities in which any base fails (P2) are effectively bounded. These lower bounds permit simultaneous growth and give no absolute upper bound on $H$. [Rosser–Schoenfeld, Theorem 9, (3.32)](https://projecteuclid.org/journals/illinois-journal-of-mathematics/volume-6/issue-1/Approximate-formulas-for-some-functions-of-prime-numbers/10.1215/ijm/1255631807.pdf#page=8)
+
 ## Allowing the exponent of the larger summand to vary
 
 Assume $B^s\le H^{1-\delta}$. If $H^\delta<2$ then $\log H<(\log 2)/\delta$. Otherwise set $X=\log H/\log A>r$ and

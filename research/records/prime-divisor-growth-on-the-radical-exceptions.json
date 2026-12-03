@@ -3,8 +3,8 @@
   "schema_version": 2,
   "id": "prime-divisor-growth-on-the-radical-exceptions",
   "question": "How large a prime divisor must each base have when the radical estimate fails?",
-  "source": "README.md#current-direction",
-  "based_on": "8dfdedf3c6340f15db8dc612a4c857e57213db15",
+  "source": "PerfectPowerGap.md#prime-growth-in-each-base-on-the-radical-exceptions",
+  "based_on": "a06431d11097e031c07503683f0f9ad21b194fbe",
   "hypotheses": [
     {
       "role": "setting",
@@ -20,11 +20,17 @@
       "source": "PerfectPowerGap.md#a-height-cutoff-from-any-one-base"
     }
   ],
-  "claim": "Test whether there is an effectively computable absolute K such that log log H≤K[log(2P)+(1+w)log(2+log P)] for every chosen base, and determine the resulting lower bound for P in terms of H with w unrestricted. All logarithms are natural.",
-  "connection": "This would quantify the prime growth forced in each of the three bases even when their prime divisors grow together. It would also constrain candidates with few prime divisors in a base regardless of their multiplicities. Excluding simultaneous growth would still require a separate argument.",
-  "method": "Use the established radical bound for a base with a companion label above three. With two cube companions, test Corollary 7.1 of Bugeaud–Evertse–Győry on the fixed binary form x³+y³ at a primitive signed pair. Relate the absolute value of that form to H for every placement, including the difference of two positive cubes. Track small heights and all dependencies of the constants.",
-  "outcome": "open",
+  "claim": "An effective absolute D≥2 gives log H≤D^w(P∏_{ℓ|U}log ℓ)² for every base U. Hence the proposed log log H inequality holds with K=2+log D/log 2. For every 0<c<1/2 all three P exceed c log₂H log₃H/log₄H above an effective height depending only on c. Here logⱼ denotes j-fold natural logarithm. With w≤W the bound strengthens to P≫_W √(log H)/(log₂H)^W. If a companion label exceeds three then P>max{H^(1/(13w)),log H/14} at every height.",
+  "connection": "Even one base growing below the stated rate prevents unbounded radical-exception heights in that range. The bounds hold simultaneously in all three bases while every prime, multiplicity and exponent is free.",
+  "method": "For a companion label above three, use H<rad(U)^13. Otherwise represent U^a by x³+y³ at coprime signed integers. For a difference of cubes the represented value exceeds H^(2/3). Apply the fixed binary form theorem with splitting degree two to its entire set of prime divisors. The product bound handles small heights. An explicit prime-counting estimate and monotone inversion yield the unrestricted coefficient, and keeping w in the product yields the sparse-support rate.",
+  "outcome": "proved",
   "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "PerfectPowerGap.md#prime-growth-in-each-base-on-the-radical-exceptions",
+      "scope": "Proves the product inequality, the proposed all-height bound, the effective large-height threshold for each c<1/2 and the stronger estimates for sparse prime factors. Checks the signed primitive representations, splitting field, threshold transfer and constants independently of all supports and labels."
+    },
     {
       "kind": "written_proof",
       "covers": "support",
@@ -35,10 +41,40 @@
       "kind": "reference",
       "covers": "support",
       "source": "https://irma.math.unistra.fr/~bugeaud/travaux/BuEvGy-AAdef.pdf#page=34",
-      "scope": "Bugeaud–Evertse–Győry, Theorem 2.10 and Corollary 7.1, bound the largest prime factor of a value represented by a fixed decomposable form at a primitive vector. The corollary distinguishes the number of prime factors and gives effective constants depending on the form."
+      "scope": "Bugeaud–Evertse–Győry, Acta Arithmetica 184 (2018), Theorem 2.10 (2.14) and Corollary 7.1 (7.1)–(7.2). The effective constants depend only on the fixed form x³+y³. The sharper product estimate (2.14) applies at every nonzero primitive value."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://doi.org/10.1215/ijm/1255631807",
+      "scope": "Rosser–Schoenfeld, Theorems 1 and 9. Bounds (3.2) and (3.32) give the leading large-height comparison and the all-height noncubic-companion estimate."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "ThreePowers.lean",
+      "declaration": "Beal.prime_growth_cube_form_split",
+      "command": "lake env lean ThreePowers.lean",
+      "scope": "The three linear factors multiply to the binary cubic over any commutative ring at a root of Φ₃."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "ThreePowers.lean",
+      "declaration": "Beal.prime_growth_cube_value_height",
+      "command": "lake env lean ThreePowers.lean",
+      "scope": "For natural inputs, H²≤N³ both when N=H≥1 and when N is the positive difference of two cubes with larger cube H."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "ThreePowers.lean",
+      "declaration": "Beal.prime_growth_few_factors",
+      "command": "lake env lean ThreePowers.lean",
+      "scope": "The real inequality replacing log P by log log H in the square-root bound, retaining the actual number w of prime factors. The published arithmetic estimates and unrestricted inversion are in the written proof."
     }
   ],
-  "remaining": "Verify the height transfer, derive a rate for every base and identify what it rules out even when the supports grow. No absolute upper bound for H is known on this branch or on its complement.",
+  "remaining": "The inequalities permit all three largest primes to grow together. Existence of any such equality remains open. No absolute height cutoff or exclusion of an entire Beal signature follows. The effective constants have not been evaluated numerically. The statement about every base requires the radical hypothesis. The binary form estimate on a chosen base opposite two cubes holds independently of it.",
   "related": [
     {"relation": "extends", "id": "height-from-one-base-on-the-radical-exceptions"},
     {"relation": "consults", "id": "height-from-any-base-with-bounded-median"}
