@@ -1,0 +1,28 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "prime-to-six-valuation-product-in-the-modular-degree",
+  "question": "Which product of the odd-prime multiplicities of a primitive sum divides its classical modular degree?",
+  "source": "ModularDegree.md#all-prime-labels-in-the-classical-modular-degree",
+  "based_on": "6fc61677066c788ac8051edbad00b013baf0f0f0",
+  "hypotheses": [
+    {"role": "setting", "statement": "X,Y,H are positive integers, X+Y=H and gcd(X,Y)=1. Set T=XYH, E: y²=x(x−X)(x+Y), N its conductor and δ the classical optimal modular degree of its rational isogeny class."},
+    {"role": "extra", "statement": "Assume 8 divides T for the general additive statement. Every primitive equality of three powers of exponents at least three supplies this condition through its unique even term."},
+    {"role": "reported", "statement": "For every p≥5, E[p] is irreducible and there is an odd w dividing T with p not dividing v_w(T).", "source": "FreyDivisionFields.md#the-equality-supplies-a-transvection"}
+  ],
+  "claim": "The largest divisor J prime to six of the product of vℓ(T) over all odd primes ℓ dividing T divides δ. For each η>0, J≤δ^η once N exceeds an effective threshold depending only on η.",
+  "connection": "The theorem gives an exact divisibility on one curve even when the only available odd witness for a characteristic p is p itself. Three-power presentations specify simultaneous prime factors of this integer.",
+  "method": "Use Pastén's two-prime comparison with one prime of zero valuation. For a positive support of even size keep one contributor on the level side. Functoriality gives multiplication by the intermediate modular degree on its component cokernel, which is cyclic with the full p-primary order. For the size comparison bound J by the divisor count of the minimal discriminant and apply the classical case of Pastén's Theorem 7.6.",
+  "outcome": "proved",
+  "evidence": [
+    {"kind": "written_proof", "covers": "claim", "source": "ModularDegree.md#all-prime-labels-in-the-classical-modular-degree", "scope": "Proves the divisibility and the effective estimate log J < 7.49 log δ / log log N at sufficiently large N, independently of the supports. Includes nonsplit multiplicative reduction, q=p and both parities of the switched set."},
+    {"kind": "reference", "covers": "support", "source": "https://arxiv.org/pdf/1705.09251v4#page=30", "scope": "H. Pastén, Proposition 6.13 and proof of Lemma 6.14, including the Eisenstein action at a prime exactly dividing the complementary level. Section 3 defines the optimal degree. Equation (16) and Theorem 7.6 give the quantitative size comparison."},
+    {"kind": "lean_proof", "covers": "support", "source": "ThreePowers.lean", "declaration": "Beal.shimura_component_cokernel_order", "command": "ssh len 'cd /opt/lean/physlib && /opt/lean/bin/lake env /opt/lean/bin/lean -j1 --stdin' < ThreePowers.lean", "scope": "For additive groups, a map annihilating the image of f sends each element to one of order dividing d when f composed with g acts by multiplication by d. Applied to a generator of the cyclic component cokernel."},
+    {"kind": "lean_proof", "covers": "support", "source": "ThreePowers.lean", "declaration": "Beal.shimura_degree_all_contributions", "command": "ssh len 'cd /opt/lean/physlib && /opt/lean/bin/lake env /opt/lean/bin/lean -j1 --stdin' < ThreePowers.lean", "scope": "Derives the complete support sum from the equality for even sets containing the zero witness and the level-side lower bound at an omitted prime, including empty support. The geometric and analytic inputs are written."}
+  ],
+  "remaining": "The guaranteed integer can occupy an arbitrarily small fraction of log δ at growing conductor in the precise sense of the upper estimate. The comparison supplies neither a height cutoff nor an incompatible upper p-valuation for actual three-power equalities.",
+  "related": [
+    {"relation": "extends", "id": "the-even-exponent-in-the-classical-modular-degree"},
+    {"relation": "depends_on", "id": "full-galois-image-for-the-classical-frey-curve"}
+  ]
+}

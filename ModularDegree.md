@@ -52,6 +52,56 @@ In fact fix $d,e\ge7$ distinct, $p\ge5$ prime, and any nonempty even set $T$ of 
 
 Lean checks the equality of cokernel valuations from the switched formulas, the sum over successive pairs retaining the witness, and the valuation of the component product. The geometric comparison and the isogeny and finiteness results enter through the cited written proofs. [Lean declarations](ThreePowers.lean)
 
+## All prime labels in the classical modular degree
+
+Let \(T=XYH\) for a primitive positive sum \(X+Y=H\) with \(8\mid T\). Use the curve \(E:y^2=x(x-X)(x+Y)\) in this order, its conductor \(N\) and its **classical optimal** modular degree \(\delta=\delta_{1,N}\). Write \(m_\ell=v_\ell(T)\) and \(a_{6'}=a/(2^{v_2(a)}3^{v_3(a)})\). Then
+
+$$
+ J=\left(\prod_{\substack{\ell\mid T\\ \ell\ {\rm odd}}}m_\ell\right)_{6'}
+ \ \mid\ \delta .
+$$
+
+In particular, present the three terms as \(U_i^{e_i}\), with each \(e_i\) independently 4 or an odd prime. The unique even term gives \(8\mid T\). On the **same** curve, simultaneously for every prime label \(p\ge5\),
+
+$$
+ v_p(\delta)\ \ge\
+ \sum_{i:e_i=p}\ \sum_{\substack{\ell\mid U_i\\ \ell\ {\rm odd}}}
+             \bigl(1+v_p(v_\ell(U_i))\bigr).
+$$
+
+Indeed the three bases have disjoint prime support, and \(m_\ell=p\,v_\ell(U_i)\) on each such base. This includes \(\ell=p\), repeated labels, and either placement of the even term. A base that is a power of two contributes an empty sum. Labels 3 and 4 impose no assertion at characteristics 3 and 2 here. Their base multiplicities can still contribute to \(J\) at other characteristics.
+
+**The auxiliary prime.** Fix *any* prime \(p\ge5\). Some odd \(w\mid T\) has \(p\nmid m_w\). Otherwise, put the even term in the middle of the signed sum and absorb signs into the odd powers. Removing \(p\)-th powers gives \(a^p+2^k b^p+c^p=0\) with coprime nonzero integer roots, \(k=v_2(T)\bmod p\), \(0\le k<p\). Fermat's last theorem rules out \(k=0\). Ribet's Theorem 3 rules out \(2\le k<p\), and also \(k=1\) because \(v_2(T)\ge3\) then gives \(2\mid b\). This argument supplies one \(w\), possibly \(p\) itself. [Witness proof](FreyDivisionFields.md#the-equality-supplies-a-transvection) · [Ribet, Theorem 3](https://math.berkeley.edu/~ribet/Articles/acta.pdf#page=3)
+
+**The prime left on the level side.** Let \(F\) be any even-cardinality set of odd primes dividing \(T\). Put \(D=\prod_{\ell\in F}\ell,\ M=N/D\), write \(\delta_F=\delta_{D,M}\), and let \(\pi:J_0^D(M)\to A_F\) be the optimal quotient attached to \(E\). As above, every odd \(\ell\mid T\) exactly divides \(N\) and has cyclic geometric component group of order \(2m_\ell\) on \(E\), even for nonsplit reduction. The full dyadic conductor stays in \(M\). The irreducibility of \(E[p]\) gives a prime-to-\(p\) isogeny from \(E\) to \(A_F\), so their component groups have the same \(p\)-primary order. [Isogeny and switching proof](#the-even-exponent-in-the-classical-modular-degree) · [Rational isogeny classification, Theorem 4.6](https://doi.org/10.1112/tlm3.12024)
+
+For \(q\mid T\) odd with \(q\notin F\), we have \(q\parallel M\). The image of \(\pi_*\) on geometric components at \(q\) has order prime to \(p\). Indeed the Hecke operator at each prime \(v\nmid pN\) acts on this image both by \(v+1\) and by \(a_v(E)\). An image of order divisible by \(p\) would give the residual characteristic polynomials of \(1\oplus\chi_p\) at all such \(v\), contrary to irreducibility by Chebotarev and Brauer–Nesbitt. Now \(\pi\pi^\vee=[\delta_F]\). Functoriality of Néron models gives \(\pi_*(\pi^\vee)_*=[\delta_F]\) on \(\Phi_q(A_F)\). Thus \(\delta_F\) kills the cokernel of \(\pi_*\). This cyclic cokernel has the full \(p\)-primary order of \(\Phi_q(A_F)\). In particular
+
+$$
+                         v_p(\delta_F)\ \ge\ v_p(m_q).
+$$
+
+This uses geometric components at \(q\) and good Frobenius traces away from \(pN\), so also works for \(q=p\). [Pastén, definition of the modular degree](https://arxiv.org/pdf/1705.09251v4#page=15) · [Proof of Lemma 6.14](https://arxiv.org/pdf/1705.09251v4#page=31)
+
+**Combining the primes.** When \(w\in F\), the switched comparison above gives
+\[
+ v_p(\delta)-v_p(\delta_F)=\sum_{\ell\in F}v_p(m_\ell).
+\]
+Indeed interchanging any pair of primes of \(F\) in Proposition 6.13 equates the \(p\)-valuations of their component cokernels, since the two level-side images have prime-to-\(p\) order. The cokernel at \(w\) divides the component order there, a \(p\)-unit. Switching in pairs beginning with \(w\) now gives the displayed identity at every even size. Only the switched primes need multiplicative reduction. [Pastén, Proposition 6.13](https://arxiv.org/pdf/1705.09251v4#page=30)
+
+Take \(S=\{\ell\mid T:\ell\text{ odd},\ p\mid m_\ell\}\). If \(S\) is empty the lower bound is zero. If \(|S|\) is odd, use \(F=S\cup\{w\}\). If \(|S|\) is positive and even, choose \(q\in S\) and use \(F=(S\setminus\{q\})\cup\{w\}\). The remaining \(\delta_F\) supplies \(v_p(m_q)\) by the level-side inequality. This proves \(v_p(J)\le v_p(\delta)\) in every case, even if \(w\) is the sole odd prime of \(T\) outside \(S\). The choices of \(F\) may depend on \(p\). Since \(\delta\) is fixed, the prime powers multiply.
+
+**Size of the divisor.** The known numerical bounds leave room for \(J\) uniformly as the conductor grows. In fact let \(\Delta_{\min}\) be the minimal discriminant of this \(E\). Since \(v_\ell(\Delta_{\min})=2m_\ell\) at the odd primes of \(T\), \(J\le\tau(|\Delta_{\min}|)\), where \(\tau\) counts positive divisors. Pastén's divisor estimate (16), \(N\le|\Delta_{\min}|\), and his Theorem 7.6 at \(D=1\) with \(\epsilon=1\) give, for effectively sufficiently large \(N\),
+\[
+ \log J \ \le\ \frac{1.07\log|\Delta_{\min}|}{\log\log N}
+       \ <\ \frac{7.49}{\log\log N}\log\delta .
+\]
+Thus \(J\le\delta^\eta\) for each \(\eta>0\) once \(N\) exceeds an effective threshold depending only on \(\eta\). Also Theorem 16.7 gives \(J\ll_\epsilon \operatorname{rad}(T)^{8/3+\epsilon}\) with \(\operatorname{rad}(T)\le2N\). Its logarithm is already \(O(\log N)\), within the classical upper bound of order \(N\log N\) for \(\log\delta\). [Pastén, (16)](https://arxiv.org/pdf/1705.09251v4#page=35) · [Theorem 7.6 and its proof](https://arxiv.org/pdf/1705.09251v4#page=36) · [Theorem 16.7](https://arxiv.org/pdf/1705.09251v4#page=69) · [Theorem 7.2](https://arxiv.org/pdf/1705.09251v4#page=34)
+
+The divisibility is an arithmetic restriction on the whole optimal degree. No individual eigenform of a prescribed congruence depth is produced. The cap for one target at a prime omitted from its level and the sign test for exact-level targets give no upper valuation on this degree. An exclusion for the original equality still requires an independent arithmetic restriction incompatible with the divisor on the same curve. [Single-form precision](#what-one-lowered-eigenform-detects) · [Exact-level indices](FullLevelFreyCongruences.md#what-one-index-detects)
+
+Lean checks the order of an element in the component cokernel from the composition identity, and the parity argument from the two valuation comparisons. The geometry, the odd witness and the size estimates have written proofs. [Lean declarations](ThreePowers.lean)
+
 ## What one lowered eigenform detects
 
 Let $W=B^p$ be the even term, $p\ge5$ prime. If $3\mid B$, **every** minimal weight-two target $g$ satisfies

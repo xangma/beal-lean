@@ -456,7 +456,11 @@ Run `lake env lean ThreePowers.lean`. The declarations `Beal.shimura_cokernel_at
 
 [Research record](research/records/the-even-exponent-in-the-classical-modular-degree.json)
 
-The open comparison asks whether all terms with a prime label $p\ge5$ contribute to this same degree, including repeated labels. A joint divisor would still require an independent bound on the degree to exclude a counterexample. [Joint modular-degree question](research/records/exponent-labels-in-one-modular-degree.json)
+## All prime labels in one modular degree
+
+For every primitive three-power equality, each odd prime \(\ell\) in a base \(U\) with prime label \(p\ge5\) contributes \(1+v_p(v_\ell(U))\) to a lower bound for \(v_p(\delta_{1,N})\). Sum over **all** bases carrying \(p\), including odd terms, and multiply across labels. This holds at every height, including \(\ell=p\). In fact, on any primitive positive sum \(X+Y=H\) with \(8\mid XYH\), the part prime to six of \(\prod_{\ell\mid XYH,\ \ell\ {\rm odd}}v_\ell(XYH)\) divides the optimal degree. One witness suffices. If parity leaves a contributing prime on the level side, the degree there annihilates a cyclic component cokernel carrying the missing contribution. [Proof](ModularDegree.md#all-prime-labels-in-the-classical-modular-degree) · [Simultaneous labels](research/records/exponent-labels-in-one-modular-degree.json) · [Valuation product](research/records/prime-to-six-valuation-product-in-the-modular-degree.json)
+
+For each \(\eta>0\) this entire divisor is at most \(\delta_{1,N}^{\eta}\) at effectively large conductor. The degree restriction gives no individual congruence of the summed depth and excludes no new family of Beal equalities by size. Lean checks the cokernel-order implication and the assembly of both parities. [Size comparison and scope](ModularDegree.md#all-prime-labels-in-the-classical-modular-degree) · [Lean declarations](ThreePowers.lean)
 
 ## Fourth powers and repeated exponents rule out rational halves
 

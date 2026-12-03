@@ -3,24 +3,27 @@
   "schema_version": 2,
   "id": "exponent-labels-in-one-modular-degree",
   "question": "Do the prime exponents force a common divisor of the Frey modular degree?",
-  "source": "Results.md#the-even-exponent-in-the-classical-modular-degree",
-  "based_on": "b7d8bfb095943f45670e027f6dc468f4bf8952c7",
+  "source": "Results.md#all-prime-labels-in-one-modular-degree",
+  "based_on": "6fc61677066c788ac8051edbad00b013baf0f0f0",
   "hypotheses": [
     {"role": "setting", "statement": "Start with one primitive positive equality X+Y=H, with terms Uᵢ^eᵢ and reduced labels eᵢ each 4 or an odd prime. The Frey curve y²=x(x−X)(x+Y) has conductor N. Write δ for the degree of the modular parametrization from X₀(N) to its optimal elliptic curve. Allow every placement, all repeated labels and arbitrary prime factors and multiplicities."},
     {"role": "reported", "statement": "At each odd prime ℓ dividing a base Uᵢ, the minimal discriminant valuation of this curve is 2eᵢvℓ(Uᵢ). For an even term with prime label p≥5 the sum of 1+vₚ(vℓ(Uᵢ)) over its odd base primes already bounds vₚ(δ) from below.", "source": "ModularDegree.md"},
     {"role": "reported", "statement": "For each p≥5 the equality supplies an odd prime whose valuation in XYH is indivisible by p. That prime may equal p.", "source": "FreyDivisionFields.md#the-equality-supplies-a-transvection"}
   ],
   "claim": "For each prime label p≥5, vₚ(δ) is at least the sum of 1+vₚ(vℓ(Uᵢ)) over every term with eᵢ=p and every odd prime ℓ dividing its base. All these inequalities hold for the same δ.",
-  "connection": "The product of the specified prime powers would divide one global integer attached to the exact addition. To exclude an actual counterexample one must also show that this degree cannot contain the forced product in an identified range.",
-  "method": "Check the modular-degree comparison for all eligible terms on the same Frey curve, tracking parity of the switched primes and the correction factors. Include repeated labels, ℓ=p and sparse supports. Compare any resulting divisor with independently justified degree or congruence bounds at the actual conductor.",
-  "outcome": "open",
+  "connection": "The labelled valuations contribute simultaneously to the same optimal degree at every height. The result adds odd terms, repeated labels and sparse supports to the even-term theorem.",
+  "method": "Use the valuation product for the same positive sum. Primitivity makes the base supports disjoint and vℓ(XYH)=p vℓ(Uᵢ) for every odd ℓ dividing a p-labelled base. The even power supplies 8 dividing XYH. Different labels may use different Shimura discriminants.",
+  "outcome": "proved",
   "evidence": [
     {"kind": "written_proof", "covers": "support", "source": "ModularDegree.md", "scope": "Proves the contribution from the even term when its exponent is a prime at least five, using component groups and admissible pairs of primes. Powers of two contribute an empty product over odd divisors."},
-    {"kind": "written_proof", "covers": "support", "source": "FreyDivisionFields.md#the-equality-supplies-a-transvection", "scope": "Gives an odd prime with indivisible valuation for each p≥5 and irreducibility of the actual p-torsion. This does not prescribe a second prime or the parity of the other support."}
+    {"kind": "written_proof", "covers": "support", "source": "FreyDivisionFields.md#the-equality-supplies-a-transvection", "scope": "Gives an odd prime with indivisible valuation for each p≥5 and irreducibility of the actual p-torsion. This does not prescribe a second prime or the parity of the other support."},
+    {"kind": "written_proof", "covers": "claim", "source": "ModularDegree.md#all-prime-labels-in-the-classical-modular-degree", "scope": "The prime-to-six valuation product gives the simultaneous bound for every eligible label and every placement, with arbitrary multiplicities. It counts odd primes, including ℓ=p. The proof separately compares the size of the divisor and the degree."},
+    {"kind": "lean_proof", "covers": "support", "source": "ThreePowers.lean", "declaration": "Beal.frey_component_product", "command": "ssh len 'cd /opt/lean/physlib && /opt/lean/bin/lake env /opt/lean/bin/lean -j1 --stdin' < ThreePowers.lean", "scope": "Valuation of a product of 2p times the base multiplicities on a finite support. The new component and parity lemmas are recorded with the stronger valuation-product result."}
   ],
-  "remaining": "It remains to justify all contributions on odd terms and at repeated labels with the available comparison primes, and to determine whether an independent bound conflicts with the resulting divisor at variable conductor.",
+  "remaining": "The size of the entire divisor is at most δ^η for each η>0 at effectively large conductor. No independent upper valuation on this same degree contradicts the lower bound here. No individual eigenform of the summed precision or new exclusion of a three-power equality follows.",
   "related": [
-    {"relation": "depends_on", "id": "the-even-exponent-in-the-classical-modular-degree"},
+    {"relation": "extends", "id": "the-even-exponent-in-the-classical-modular-degree"},
+    {"relation": "depends_on", "id": "prime-to-six-valuation-product-in-the-modular-degree"},
     {"relation": "consults", "id": "full-galois-image-for-the-classical-frey-curve"},
     {"relation": "consults", "id": "full-level-frey-congruence-primes"}
   ]

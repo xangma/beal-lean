@@ -4249,6 +4249,50 @@ theorem frey_component_product {ι : Type*} (S : Finset ι) (k : ι → ℕ) {p 
 #print axioms shimura_degree_with_witness
 #print axioms frey_component_product
 
+/-- On geometric component groups, the quotient by the image kills the
+composite of an optimal quotient and its dual. -/
+theorem shimura_component_cokernel_order {J A Q : Type*}
+    [AddCommGroup J] [AddCommGroup A] [AddCommGroup Q]
+    (f : J →+ A) (g : A →+ J) (π : A →+ Q) (d : ℕ)
+    (hcomp : ∀ a, f (g a) = d • a) (hkill : ∀ j, π (f j) = 0) (a : A) :
+    addOrderOf (π a) ∣ d := by
+  apply addOrderOf_dvd_of_nsmul_eq_zero
+  rw [← map_nsmul, ← hcomp a, hkill]
+
+/-- A single zero-valuation witness suffices for either parity. When the
+positive support is even, the degree at the intermediate level carries
+the contribution of the one omitted prime. -/
+theorem shimura_degree_all_contributions {ι : Type*} [DecidableEq ι]
+    (S : Finset ι) (w : ι) (hw : w ∉ S) (c : ι → ℕ) (hc : c w = 0)
+    (v : Finset ι → ℕ)
+    (switch : ∀ F : Finset ι, w ∈ F → F.card % 2 = 0 →
+      v ∅ = v F + ∑ q ∈ F, c q)
+    (onLevel : ∀ (F : Finset ι) (q : ι), F.card % 2 = 0 → q ∈ S → q ∉ F →
+      c q ≤ v F) : ∑ q ∈ S, c q ≤ v ∅ := by
+  by_cases he : S.card % 2 = 0
+  · rcases S.eq_empty_or_nonempty with hS | ⟨q, hq⟩
+    · simp [hS]
+    have hw' : w ∉ S.erase q := fun h => hw (Finset.mem_of_mem_erase h)
+    have hlen : (insert w (S.erase q)).card % 2 = 0 := by
+      rw [Finset.card_insert_of_notMem hw', Finset.card_erase_of_mem hq]
+      have hpos := Finset.card_pos.mpr ⟨q, hq⟩
+      omega
+    have hswitch := switch _ (Finset.mem_insert_self _ _) hlen
+    rw [Finset.sum_insert hw', hc, zero_add] at hswitch
+    have hqw : q ≠ w := fun h => hw (h ▸ hq)
+    have hlast := onLevel _ q hlen hq (by simp [hqw])
+    have hsum := Finset.sum_erase_add S c hq
+    omega
+  · have hlen : (insert w S).card % 2 = 0 := by
+      rw [Finset.card_insert_of_notMem hw]
+      omega
+    have hswitch := switch _ (Finset.mem_insert_self _ _) hlen
+    rw [Finset.sum_insert hw, hc, zero_add] at hswitch
+    omega
+
+#print axioms shimura_component_cokernel_order
+#print axioms shimura_degree_all_contributions
+
 /-- Agreement of traces after multiplying by one global matrix detects
 Tate inertia even over a nonreduced coefficient ring. -/
 theorem single_form_inertia_trace {R : Type*} [CommRing R] (G : Matrix (Fin 2) (Fin 2) R)
