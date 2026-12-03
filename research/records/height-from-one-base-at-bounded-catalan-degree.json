@@ -1,0 +1,27 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "height-from-one-base-at-bounded-catalan-degree",
+  "question": "When do the two normalized Catalan roots give a uniform height cutoff?",
+  "source": "PerfectPowerGap.md#a-catalan-cutoff-when-both-companion-exponents-vary",
+  "based_on": "536b276cfe5f37373e9ad7848e11bf9f6c4f7bb3",
+  "hypotheses": [
+    {"role": "setting", "statement": "Choose any term N=U^a in a primitive positive reduced equality of height H and write the companions as V^k,Y^m. All multiplicities and placements are free. Put b=gcd of vℓ(N) over ℓ|U and d(i,j)=lcm(i,j)/gcd(lcm(i,j),b)."},
+    {"role": "extra", "statement": "For fixed integers B₀≥2,D₀≥1, every prime of U is at most B₀ and d(p,q)≤D₀, where p=k and q=m with each label 4 replaced by 2. The case of two fourth powers needs only the prime cutoff."},
+    {"role": "reported", "statement": "The signed superelliptic bound at a bounded companion label handles two fourth powers without reducing both indices to 2.", "source": "PerfectPowerGap.md#a-height-cutoff-from-any-one-base"}
+  ],
+  "claim": "The height H is bounded by a computable function of B₀,D₀, with no restriction on the radical or the companion supports. In particular, when lcm(k,m) divides b there is a B₀-only cutoff even when all three labels are independently large. The least degree for the two literal normalized roots is d(k,m).",
+  "connection": "This gives a finite search on a family beyond the bounded-median hypothesis. For two distinct companion primes above max(4,D₀), bounded degree occurs precisely when N is a power of both indices. An unbounded-height sequence with one uniformly smooth base must have unbounded degree there, with an effective threshold for each degree bound.",
+  "method": "Recover N^(1/lcm(k,m)) by Bézout and use both norm divisibilities at all denominator primes. Reduce the radicand prime by prime and bound the discriminant, archimedean places, prime norms and their product. Apply Koymans (1.2)–(1.3) to the nontorsion S-integers and use exact rational heights. Use the earlier bound separately if prime reduction would yield (2,2).",
+  "outcome": "proved",
+  "evidence": [
+    {"kind": "written_proof", "covers": "claim", "source": "PerfectPowerGap.md#a-catalan-cutoff-when-both-companion-exponents-vary", "scope": "Proves the sharp degree formula for the specified radicals in every placement and gives the uniform majorants and height recovery for all reduced labels in the theorem, including the rational-field case with unbounded companion primes."},
+    {"kind": "lean_proof", "covers": "support", "source": "ThreePowers.lean", "declaration": "Beal.catalan_joint_norm_degree, Beal.catalan_unabsorbed_prime", "command": "lake env lean ThreePowers.lean", "scope": "For any finite valuation set, verifies that the two per-place norm divisibilities are equivalent to the predicted degree divisor. Also proves that a prime factor of the lcm absent from the multiplicity gcd divides the residual degree."},
+    {"kind": "reference", "covers": "support", "source": "https://arxiv.org/html/1610.06440v1#S1", "scope": "Koymans, Theorem 1.1, inequalities (1.2) and (1.3) for prime indices and (4.1) for the signed S-integral equation with nonzero nontorsion coordinates and product of the indices greater than four."}
+  ],
+  "remaining": "The finite range has not been evaluated or discharged. No bound for the joint degree in terms of B₀ alone is supplied in the distinct-prime case. All three base supports may grow in the full conjecture.",
+  "related": [
+    {"relation": "consults", "id": "height-from-one-base-with-varying-companion-exponents"},
+    {"relation": "depends_on", "id": "height-from-any-base-with-bounded-median"}
+  ]
+}

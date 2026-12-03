@@ -5272,4 +5272,28 @@ theorem cube_frobenius_quaternion_coset :
 #print axioms cube_frobenius_digit
 #print axioms cube_frobenius_quaternion_coset
 
+/-- Combine the norm divisibilities from every denominator valuation of
+both Catalan roots into the exact divisor of the field degree. -/
+theorem catalan_joint_norm_degree {ι : Type*} (S : Finset ι) (v : ι → ℕ)
+    {k m D : ℕ} (hn : 0 < k.lcm m) :
+    k.lcm m / Nat.gcd (k.lcm m) (S.gcd v) ∣ D ↔
+      ∀ ℓ ∈ S, k ∣ v ℓ * D ∧ m ∣ v ℓ * D := by
+  rw [Nat.div_dvd_iff_dvd_mul (Nat.gcd_dvd_left _ _) (Nat.gcd_pos_of_pos_left _ hn),
+    Nat.dvd_gcd_mul_iff_dvd_mul]
+  have hg : (S.gcd fun ℓ => v ℓ * D) = S.gcd v * D := by
+    simp [Finset.gcd_mul_right]
+  rw [← hg, Finset.dvd_gcd_iff]
+  simp only [Nat.lcm_dvd_iff]
+
+/-- A prime label missing from the gcd of the multiplicities remains in
+the degree of the joint root field. -/
+theorem catalan_unabsorbed_prime {p n b : ℕ} (hp : p.Prime) (hn : p ∣ n)
+    (hb : ¬p ∣ b) : p ∣ n / n.gcd b := by
+  have h : p ∣ (n / n.gcd b) * n.gcd b := by
+    rwa [Nat.div_mul_cancel (Nat.gcd_dvd_left _ _)]
+  exact (hp.dvd_mul.mp h).resolve_right fun hd => hb (hd.trans (Nat.gcd_dvd_right _ _))
+
+#print axioms catalan_joint_norm_degree
+#print axioms catalan_unabsorbed_prime
+
 end Beal

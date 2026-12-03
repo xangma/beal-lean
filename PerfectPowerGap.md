@@ -66,6 +66,49 @@ $$
 
 This extends the fixed-degree right-base estimate to a smooth summand with an odd companion of bounded degree, including comparable summands. For each fixed prime cutoff the indicated ranges are effectively searchable, since every label is at most $\log_2 H$. An unbounded sequence of radical exceptions would require the largest prime of **each** base to tend to infinity with $H$. Whether such exceptions exist remains open. [Bérczes et al., Theorem 2.2](https://arxiv.org/pdf/2310.09704#page=5) · [Earlier square-companion bound](ExponentGap.md#using-the-primes-of-the-other-summands)
 
+## A Catalan cutoff when both companion exponents vary
+
+Choose any term $N=U^a$ of a primitive positive three-power equality of height $H$, and denote the other two by $V^k,Y^m$. The reduced labels independently range over $4$ and the odd primes. Put $\rho=\operatorname{rad}(U)$ and $b=\gcd_{\ell\mid U}v_\ell(N)=a\gcd_{\ell\mid U}v_\ell(U)$. For positive indices $i,j$ write
+$$
+ n=\operatorname{lcm}(i,j),\qquad d(i,j)=\frac{n}{\gcd(n,b)}.
+$$
+
+**Theorem.** For integers $B_0\ge2,D_0\ge1$, if every prime of $U$ is at most $B_0$ and $d(k,m)\le D_0$, then $H$ has an effective bound depending only on $B_0,D_0$. The bound also works with each $4$ replaced by $2$ in the degree condition. In particular, if $N$ is both a $k$-th and an $m$-th power, the cutoff depends only on $B_0$. This permits three independently large distinct prime labels, for example under the base condition $U=T^{km}$ with $T$ supported on primes at most $B_0$. The other bases have unrestricted support and multiplicities. There is no radical or balance condition.
+
+**Exact field.** Put $x=V/N^{1/k}$ and $y=Y/N^{1/m}$ using positive real roots. Their joint field is $\mathbb Q(\theta)$ for $\theta=N^{1/n}$ and $n=\operatorname{lcm}(k,m)$, since $n/k,n/m$ are coprime and Bézout recovers $\theta$ from its two powers. With $g=\gcd(n,b)$ and $d=n/g$, the generator satisfies $\theta^d=N^{1/g}\in\mathbb Z$, so the degree is at most $d$. Conversely, let a number field of degree $D$ contain any roots of the prescribed ratios, even allowing signs and other choices of conjugates. Taking norms of the $k$-th and $m$-th powers and then valuations at each $\ell\mid U$ gives
+$$
+ k\mid Dv_\ell(N),\qquad m\mid Dv_\ell(N).
+$$
+Here primitivity gives $v_\ell(V)=v_\ell(Y)=0$. These divisibilities together are equivalent to $n\mid Db$, hence to $d\mid D$. The positive roots attain this minimum. This argument applies to the two prime indices used below as well.
+
+**Signs and height.** When $N=H$ the equation is $x^k+y^m=1$. When $N$ is a summand, order the companions with the larger first to get $x^k-y^m=1$. Koymans's equation (4.1) includes both signs. All bases exceed one by the unit-case argument above. Each rational ratio has reduced denominator $N>1$, so its roots are nonzero and nontorsion. They are integral outside the places over $U$ and have negative valuation at **every** finite place over $U$. The absolute logarithmic height gives the exact recovery
+$$
+ k h(x)=\log\max(V^k,N),\qquad m h(y)=\log\max(Y^m,N),
+ \qquad \log H=\max\{k h(x),m h(y)\}.
+$$
+
+Keep each odd companion label and replace a fourth power by the square of its squared base. Denote the resulting prime indices by $p,q$ and the normalized roots by $x'=x^{k/p},y'=y^{m/q}$. The same height identity holds with $p,q,x',y'$. If $k=m=4$, the bounded-median theorem above already gives its explicit cutoff with median bound four. In every other case $pq>4$ as required by (4.1). The height bound (1.3) of Koymans's Theorem 1.1 is stated for prime indices. [Koymans, Theorem 1.1](https://arxiv.org/html/1610.06440v1#S1) · [Equation (4.1) and its hypotheses](https://arxiv.org/html/1610.06440v1#S4)
+
+**Uniform constants for bounded degree.** Now take $n=\operatorname{lcm}(p,q)$, $g=\gcd(n,b)$, $d=d(p,q)$ and $K=\mathbb Q(x',y')$. In $N^{1/g}$ reduce each prime multiplicity modulo $d$ to obtain $W\le\rho^{d-1}$. Removing the resulting rational $d$-th power gives $K=\mathbb Q(W^{1/d})$. The degree calculation makes $T^d-W$ its minimal polynomial. Hence $|D_K|\le d^d\rho^{(d-1)^2}$ by the polynomial discriminant. Since $W>0$, there are $\lfloor d/2\rfloor+1$ archimedean places, including when $d=1$. Use all these places and all primes above $U$ for $S$. Writing $s=|S|$, $P=\max(2,\max_{\mathfrak p\in S_f}N\mathfrak p)$ and $Q=\prod_{\mathfrak p\in S_f}N\mathfrak p$, we get
+$$
+ s\le \lfloor d/2\rfloor+1+d\omega(U),\qquad
+ P\le B_0^d,\qquad Q\le\rho^d.
+$$
+For the last bound use $\sum_{\mathfrak p\mid\ell}f_{\mathfrak p}\le d$. Primes of $d$ away from $U$ can affect the discriminant and need not be inverted.
+
+For an effective absolute constant $c\ge1$, Koymans's (1.2)–(1.3) give $\max(p,q)<C_1$ and $\max(h(x'),h(y'))<C_2$, where
+$$
+ C_1=(P^2s)^{cPs}|D_K|^{6P}P^{P^2},\qquad
+ C_2=(C_1s)^{C_1^6}(|D_K|Q)^{C_1^4}.
+$$
+Thus $\log H<C_1 C_2$. In these increasing expressions use the displayed upper bounds with $d=D_0$, $\omega(U)$ replaced by $\pi(B_0)$ and $\rho$ by the product of the primes at most $B_0$. The maximum of $\lceil\exp(C_1 C_2)\rceil$ so obtained and the earlier fourth-power cutoff is a computable function. Since the prime-index root field is a subfield of the original one, $d(p,q)\mid d(k,m)$. All bases and labels below the cutoff can be searched in principle. Its numerical value has not been evaluated. [Koymans, *The Catalan equation*](https://doi.org/10.1016/j.indag.2016.08.001)
+
+**Coverage and obstruction.** One bounded companion label already suffices in the earlier signed polynomial argument. If both companion primes exceed $\max(4,D_0)$, each must divide $b$ for $d(k,m)\le D_0$, since any prime dividing $n$ and missing from $b$ divides $d(k,m)$. Thus for two distinct such primes the bounded-degree test covers exactly $km\mid b$, when the joint field is rational. Repeated odd companion labels $k=m=t$ also satisfy $t<P(U)$ from the original equality, where $P(U)$ is the largest prime of $U$. Order the coprime bases with $V>Y$. In the sum case a primitive prime divisor of $V^{2t}-Y^{2t}$ gives $V/Y$ order $2t$ modulo that prime, so the prime divides $V^t+Y^t=N$. In the difference case a primitive prime divisor of $V^t-Y^t=N$ gives $V/Y$ order $t$. Both exceed one, so the Bang–Zsigmondy exceptions do not occur. The bounded-companion estimate then applies. [Common-exponent factorization](OddOrderDescent.md#where-the-test-stops)
+
+For distinct odd prime labels $a,k,m$, a single prime occurring once in $U$ already gives $b=a$ and $d(k,m)=km$. In particular, take the field calculation at $U=2$. Then $K=\mathbb Q(2^{1/(km)})$, $d=km$, $P=Q=2$ and $s=(d+3)/2$. The polynomial $T^d-2$ is Eisenstein at two. In its local power basis the nonzero terms $c_j2^{j/d}$ for $0\le j<d$ have distinct valuation classes modulo $\mathbb Z$, so their sum is integral precisely when all $c_j\in\mathbb Z_2$. Thus the power basis is maximal there and $v_2(D_K)=d-1$ by its discriminant, as $d$ is odd. The factor $|D_K|^{6P}$ alone is at least $2^{12(d-1)}$. For arbitrarily large $k$, Bertrand's postulate permits primes $k<m<2k$ and $2km<a<4km$. Then even $\log N<4d\log 2$ fits the numerical bounds. For any odd $V>1$ with $V^k<N-1$, the positive odd integer $N-V^k$ has an $m$-th root in $\mathbb Z_2$ by Hensel at $1$, and a positive real root. This checks the field cost and the condition at the denominator prime. A global integer $m$-th root would still have to be proved or excluded.
+
+Consequently the cutoff still depends on $d$ for the unrestricted question. Eliminating that dependence would need a bound on the uncancelled degree at this same smooth base, or an estimate uniform in that degree for points whose two powers are rational with common denominator $N$. If the primes of all three bases grow, even the rational-field bound varies with their support. [Lean checks of the valuation criterion and the uncancelled prime](ThreePowers.lean)
+
 ## Prime growth in each base on the radical exceptions
 
 Suppose $H^{103}\le\operatorname{rad}(ABC)^{156}$ in a primitive positive equality with all labels at least three. Choose any base $U$, put $P=\max_{\ell\mid U}\ell$ and $w=\omega(U)$, and write $\log_j$ for the $j$-fold natural logarithm. There is an effectively computable absolute $D\ge2$ such that
