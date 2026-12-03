@@ -6,13 +6,13 @@
 
 ## Current direction
 
-### Can an exact difference of one bound the height?
+### Can the three power roots lift the generic point of the cubic through an isogeny?
 
-Write $X=A^r$, $Y=B^s$ and $X+Y=H=C^u$ for a hypothetical primitive equality. Since $X$ and $H$ are coprime, there is a least positive denominator $q$ for which $qX-aH=\pm1$ for some integer $a$. If $q$ stays below a fixed number, can the height $H$ grow without bound? The target is an effective height cutoff depending only on that number, with all three exponents free. [Research record](research/records/height-from-the-least-inverse-denominator.json)
+Every primitive equality $X+Y=H$ gives a point on a cubic. Remove cubes from each term to write $X=ax^3$, $Y=by^3$, $H=cz^3$. Then $[x:y:z]$ lies on $ax^3+by^3=cz^3$. The original equality also supplies a power root of each term. Can those three roots give a formula for lifting this point through a map of elliptic curves of degree greater than one, called an isogeny? All three exponents may vary independently. [Research record](research/records/isogeny-lift-after-adjoining-the-three-power-roots.json)
 
-The same denominator gives $qY-(q-a)H=\mp1$ and $(q-a)X-aY=\pm1$. These identities hold however the summands split the total. The first test is whether a bound on any one exponent gives a height cutoff, and whether the two signed equations together can remove that extra hypothesis. [Identities and exact scope](Results.md#a-unit-difference-for-every-primitive-sum)
+The test uses the generic point, so a formula must work as the coordinates vary. A lift would give a candidate for descent. Using it for Beal would also require a rational specialization producing a smaller primitive three-power equality. An obstruction at the generic point would leave divisibility at individual integer points open. [Precise test](Results.md#isogeny-lifts-from-the-three-power-roots)
 
-When the summands differ by at most $H^{1-\varepsilon}$, the product of the two largest exponents $e_2e_3$ is at most $10^{12}\varepsilon^{-2}(1+\log e_2)\log H$. The extra logarithm can be removed in several cases, including when any exponent repeats. The question for growing exponent remainders is parked. [Theorem and remaining case](Results.md#the-two-largest-exponents-near-equal-summands)
+The last checkpoint bounded $H$ when the least $q>0$ with $qX\equiv\pm1\bmod H$ is bounded and either one term has a bounded power exponent or two terms share a power exponent. The case $q=2$ is impossible. For $q\ge3$ the unrestricted height cutoff is parked. [Height bounds and remaining case](Results.md#a-unit-difference-for-every-primitive-sum)
 
 ## Pathways to resolving the conjecture
 
@@ -29,7 +29,7 @@ config:
 ---
 flowchart TD
     accTitle: Which arguments reach a primitive Beal equality
-    accDescr: Nearly equal summands bound the two largest exponents. The active question asks whether the least denominator giving an exact difference of one can bound the height for any split of the two summands.
+    accDescr: A bounded inverse denominator gives an effective height bound for a bounded or shared power exponent. The active question asks whether the three power roots lift the generic point on a diagonal cubic through an isogeny.
     B["A hypothetical primitive equality"]
     B -->|Squarefree parts of all three terms| SC["A smaller positive primitive sum exists<br/>in the same three square classes"]
     SC --> SM["Retired · Use a minimum-height conic point<br/>to descend with all three powers"]
@@ -137,7 +137,9 @@ flowchart TD
     B -->|Valuation of the even term| LPH["A bound for the two smallest exponents<br/>at every height and every dyadic depth"]
     B -->|Nearly equal summands| LCG["The two largest exponents have a product<br/>bounded by log H times a logarithmic factor"]
     LCG -.-> LCL["Parked · Remove the logarithmic factor<br/>when the exponent remainder grows"]
-    B -.->|Least signed inverse of a summand modulo H| FINV["Can the denominator giving an exact<br/>difference of one bound the height?"]
+    B -->|Bounded least signed inverse modulo H| FINV["A bounded or shared power exponent<br/>gives an effective height cutoff"]
+    FINV -.-> FINQ["Parked · Bound the height when all three<br/>power exponents grow independently"]
+    B -.->|Remove cubes from each term and retain all three roots| GKL["Can the three power roots lift the<br/>generic cubic point through an isogeny?"]
     LPH --> LDC["Retired · Full precision at 2 and the real sizes<br/>allow near sums with unbounded exponent ratio"]
     LPM -->|The same examples pass the size estimates| LDC
     FX -.-> FA["Parked · Force a divisor by excluding<br/>every smooth trace-two fibre at a short prime"]
@@ -146,7 +148,7 @@ flowchart TD
     CG --> RG["Retired · Recover the parameter from varying<br/>rank-two polarized moduli over Q"]
     DA -.-> DP["Parked · Exclude the remaining cases<br/>where p is the only odd witness"]
     classDef active fill:#d9f4e9,stroke:#24624c,color:#123c2f,stroke-width:3px
-    class FINV active
+    class GKL active
     click B href "Beal.lean"
     click SC href "#a-smaller-sum-in-the-same-square-classes"
     click SM href "#minimum-height-conic-descent"
@@ -227,7 +229,9 @@ flowchart TD
     click CDT href "#a-detecting-prime-for-a-repeated-exponent"
     click LCG href "#largest-exponents-at-near-equal-summands"
     click LCL href "#linear-bound-with-growing-exponent-remainder"
-    click FINV href "#current-direction"
+    click FINV href "#height-at-a-bounded-inverse-denominator"
+    click FINQ href "#bounded-inverse-with-independent-exponents"
+    click GKL href "#current-direction"
     click P href "#the-common-lift-modulo-p-squared"
     click H href "FullConjecture.md#a-height-estimate-that-would-suffice"
     click HC href "#height-from-three-prime-supports"
@@ -257,6 +261,7 @@ Each route links to its hypotheses and evidence. The [full results catalogue](Re
 
 | Route | Result and evidence |
 | --- | --- |
+| <a name="height-at-a-bounded-inverse-denominator"></a>Height at a bounded inverse denominator | Let $q$ be the least positive integer with $qX\equiv\pm1\bmod H$. For $q\le Q$, if any term is a $k$-th power with $2\le k\le E$, then $H\le F(Q,E)$ explicitly. If two terms share any $k\ge2$, then $k\le(5040\max(1,\log q))^2$, giving a height cutoff depending only on $Q$. Both tests use the actual terms, including extra powers in the bases. The finite ranges are unsearched. [Proof and constants](ThreePowers.md#height-from-the-least-inverse-denominator) · [Shared powers](ThreePowers.md#when-two-terms-share-a-power-exponent) |
 | <a name="largest-exponents-at-near-equal-summands"></a>Largest exponents at near-equal summands | Put $L=\log H$ and order the labels $e_1\le e_2\le e_3$. If the summands differ by at most $H^{1-\varepsilon}$, their own exponent product satisfies $rs\le10^9\varepsilon^{-2}L$, and $e_2e_3\le10^{12}\varepsilon^{-2}(1+\log e_2)L$ in every placement. The bound is linear in $L$ when a largest pair has bounded exponent remainder, any label repeats, or any base is a power of two. [Proof and constants](ThreePowers.md#the-two-largest-exponents-near-equal-summands) |
 | <a name="a-detecting-prime-for-a-repeated-exponent"></a>A detecting prime for a repeated exponent | If two distinct terms in a primitive sum $X+Y=H$ are $p$-th powers for a prime $p\ge5$, their integer roots give an element of order $p$ modulo some prime $q\mid X^2+XY+Y^2$ with $3p\mid q-1$. The equation supplies this prime even if $p$ itself divides the denominator. [Proof of detection](FermatCubicDenominator.md#simultaneous-roots-at-the-cubic-denominator) |
 | <a name="joint-divisor-of-the-modular-degree"></a>Joint divisor of the modular degree | Write $m_\ell=v_\ell(XYH)$. For any positive primitive sum with $8\mid XYH$, the part prime to six of the product of the $m_\ell$ over odd primes dividing $XYH$ divides the classical optimal Frey modular degree. This includes contributions from every base carrying a prime label $p\ge5$, including repeated labels. [Proof, size and scope](Results.md#all-prime-labels-in-one-modular-degree) |
@@ -353,6 +358,7 @@ Each route links to its hypotheses and evidence. The [full results catalogue](Re
 
 | Route | Reopening condition and evidence |
 | --- | --- |
+| <a name="bounded-inverse-with-independent-exponents"></a>Bounded inverse with independent exponents | For $q=2$ the summands would be consecutive perfect powers and the only pair, $8,9$, is inadmissible. For bounded $q\ge3$, along any sequence of increasing height the maximal exponents must eventually be pairwise coprime and their least prime factors must tend to infinity. Reopen with a global restriction on the two summands in the exact arithmetic progression. Every prescribed finite set of local power tests still admits examples with the right-hand power exact. [Proof and local examples](ThreePowers.md#what-the-three-unit-differences-leave-open) · [Open cutoff](research/records/height-from-the-least-inverse-denominator.json) |
 | <a name="linear-bound-with-growing-exponent-remainder"></a>Linear bound with a growing exponent remainder | When a largest pair includes the right-hand exponent, the coefficient $2$ enters both comparisons with $H$. Cancelling it removes that exponent as well. Exponent and height parameters alone permit $e_2e_3/\log H$ to grow. Reopening this step needs a further constraint on the integer bases in an exact equality. [Scope and open implication](research/records/largest-exponent-pair-near-equal-summands.json) |
 | <a name="unrestricted-height-from-one-base"></a>Unrestricted height from one base | At $U=2$ with distinct odd prime labels the required root degree equals the product of the two companion labels. The argument needs control of this degree at the same base, or a height estimate uniform in it. [Exact degree and local example](PerfectPowerGap.md#a-catalan-cutoff-when-both-companion-exponents-vary) · [Unrestricted question](research/records/height-from-one-base-with-varying-companion-exponents.json) |
 | <a name="small-prime-for-the-two-traces"></a>A sufficiently small prime for the two traces | For any search bound, primitive sums with both outside powers and the required local roots can miss the entire range. Reopen with a bound for the field of a genuine primitive three-power equality that puts a prime with both actions inside the Weil range. [Construction and missing global input](JointTracePrime.md#how-far-the-least-prime-can-move-on-controls) · [Unresolved question](research/records/one-prime-for-both-frobenius-traces.json) |
