@@ -43,6 +43,51 @@ For $x\ge1$ one has $M(Tx)\le M(T)\sqrt{x}$ by $\log x\le2(\sqrt{x}-1)$. Thus a 
 
 Rubin’s height example has a term of valuation one at 79. In the doubled Nitaj example the two odd cubes do give a 2-adic logarithm of valuation six, but the even term has valuation five at 3. Those two valuations have gcd one, so it has no exponent $k\ge3$. The identities $2^7+17^3=71^2$ and $7^3+13^2=2^9$ check both placements of the even power in the signed-logarithm step. [Exact checks](verify_full_support.py)
 
+## The two smallest exponents and the height
+
+Order the three reduced labels as $e_1\le e_2\le e_3$, counting ties, and set $T_*=e_1e_2/L$. Keep $w^k$ for the even term, $a^m,b^n$ for the odd terms, $L=\log H$, $P=\log a\log b$, $\beta=v_2(w)$ and $d=\log w/\beta$. Define
+$$
+ E=\min\{v_2(a^2-1),v_2(b^2-1)\},\qquad G=\max\{1,d/E\}.
+$$
+Every primitive positive equality supplies these quantities, with $E\ge3$. The following bounds allow either placement of the even term, repeated labels, fourth powers and arbitrary prime multiplicities:
+$$
+ T_* < 400000\,\frac{k}{e_3}\,G(1+\log G)^2,\qquad
+ \beta(e_1e_2)^{3/2}<6\,000\,000\,L^2(1+\log L).                 \tag{1}
+$$
+In particular $e_1e_2<400000\log H$ whenever $\log w\le\beta E$, or more generally whenever $kG(1+\log G)^2\le e_3$. The first condition allows $d$ to grow without bound. For example, with $w=2q$ for an odd prime $q$, the odd-base conditions $a\equiv1,\ b\equiv-1\bmod 2^j$ with $j\ge\log(2q)$ suffice. They specify residues and allow additional primes of arbitrary size. On the old range $d\le2$ the earlier constant $10000$ is smaller. [Earlier even-term bound](#a-height-restriction-from-the-even-term) · [Scoped theorem](research/records/least-exponent-product-at-common-dyadic-depth.json)
+
+**The estimate for one solution.** Choose signs $s_a=\pm a,s_b=\pm b$ congruent to $1\bmod4$. Their powers have difference divisible by four. Of $a^m+b^n$ and $|a^m-b^n|$ exactly one is divisible by four, and the equality identifies it with $w^k$. The difference is nonzero by coprimality and the unit cases above. Thus $v_2(s_a^m-s_b^n)=k\beta$ in every placement.
+
+Apply Miyazaki–Pink, Proposition 3.1, to these two coprime odd integers of absolute value greater than one, with positive exponents $m,n$, $g=2$ and the above $E>2$. Both $s_i^g-1$ are divisible by $2^E$, and $4\mid s_b-1$. The logarithmic heights required are $H_a=\log\max(a,2^E)$ and $H_b=\log\max(b,2^E)$. Since $v_2(s_i+1)=1$, we have $2^{E-1}\le |s_i-1|\le |s_i|+1$ and $2^E\le2(|s_i|+1)\le |s_i|^2$. Hence $H_aH_b\le4P$. Put $t=L/P$ and $M(v)=\max(10,\log(5v))$, writing $M$ for $M(t)$ below. The proposition gives
+$$
+ k\beta\le\frac{36.1g\,H_aH_b}{(\log2)^4 E^3}
+ \max\!\left\{\log(m/H_b+n/H_a)+\log(E\log2)+0.4,\ 6E\log2\right\}^{\!2}.
+$$
+Here $m/H_b+n/H_a\le2t$. The maximum is at most $EM$ since its first entry is at most $M+\log E$ and $M\ge10$. Using $\log2>2/3$ gives $k\beta E<1500P M^2$. This application uses the signed proposition directly, including when $w^k$ is a summand. [Miyazaki–Pink, Proposition 3.1, journal version](https://preprint.press.jhu.edu/ajm/sites/default/files/AJM-miyazaki-pink-FINAL.pdf#page=7)
+
+If $w^k<H/2$, the logarithmic difference of the two odd powers is positive in absolute value and at most $2w^k/H$. Hu–Le's real estimate gives $\log(H/w^k)\le\log2+32.31P M^2$. If $w^k\ge H/2$, the left side is at most $\log2$. Since $P>1$,
+$$
+ t\le1+(33+1500d/E)M^2\le1+1600G M^2 .
+$$
+Put $T=400000G(1+\log G)^2$. Then $M(T)\le15(1+\log G)$ and $1+1600G M(T)^2<T$. The scaling $M(Tx)\le M(T)\sqrt x$ for $x\ge1$, proved above, gives $t<T$. Finally $mnP\le L^2$ and $e_1e_2=kmn/e_3$, proving the first bound in (1). The third power supplies $k$ in this comparison of the three labels. [Hu–Le, Lemma 2.1](https://arxiv.org/pdf/1702.03424#page=2) · [Lean checks for the depth saving and cutoff](ThreePowers.lean)
+
+For the unrestricted bound take $D=\max(1,d)$. The earlier estimate $t<4\,000\,000D(1+\log D)$ gives $mn<4\,000\,000L D(1+\log D)$. Since $d\ge\log2$, $\beta kD\le k\log w/\log2\le L/\log2$, and $D\le L$. Now $(e_1e_2)^{3/2}\le e_1e_2e_3=kmn$. This proves the second bound. It excludes least pair products of order larger than $L^{4/3}(1+\log L)^{2/3}$ even when the dyadic depth is minimal. [Even-term estimate](#a-height-restriction-from-the-even-term) · [Lean check for ordered labels](ThreePowers.lean)
+
+There is a simple restriction on the remaining depths. A label at most four already gives $T_*\le4/\log2$ since $e_2\log2\le L$. Otherwise all labels are odd. In that case $v_2(s_a^m-1)=v_2(a^2-1)-1$ and likewise for $b$. If the two depths differ, $k\beta=E-1$, the lesser of these valuations. Thus $k\log2\le\log(a+1)\le2\log a$ and $e_1e_2\le km\le2L/\log2$. A large $T_*$ therefore requires equal depths at the two odd bases. Equal depths can both be three.
+
+### What the estimates allow at equal depths
+
+Hu–Le, Theorem 2.1, gives $e_3<6500(\log\max(a,b,w))^3$ for **one** positive solution on coprime bases greater than one. Direct substitution gives $e_1^3 e_3<6500L^3$, which still grows with $L$. Bennett's Theorem 1.1 bounds the number of positive exponent pairs for fixed $A_0^{x}-B_0^{y}=c\ne0$, $A_0,B_0\ge2$, by two. Applying it with $c$ the remaining signed power counts possible pairs. Only one pair is supplied. The determinant inequalities in Styer's Lemmas 2.2 and 2.3 explicitly assume two distinct exponent vectors for the same ordered bases. For example, when $A_0$ is the even summand base in $A_0^x+B_0^y=C_0^z$ and $A_0^{\min(x_1,x_2)}>2$, the proof of the latter lemma compares $v_2(A_0)\min(x_1,x_2)$ with $v_2(B_0^2-1)-1+v_2(|y_1z_2-y_2z_1|)$. Its proof uses a nonzero determinant. Permuting one equality supplies no such determinant on the same bases. [Hu–Le, Theorem 2.1](https://arxiv.org/pdf/1702.03424#page=2) · [Bennett, Theorem 1.1](https://personal.math.ubc.ca/~bennett/B-CJM-Pillai.pdf#page=2) · [Styer, Lemmas 2.2–2.3](https://hrcak.srce.hr/file/470066#page=4)
+
+The following control realizes $e_1e_2\asymp L^{4/3}$ in the numerical bounds. Take an integer $J$ tending to infinity. By Bertrand's theorem take primes $m,n,k$ in $(J,2J),(3J,6J),(16J,32J)$ and a prime $Q$ between $\exp(100\sqrt J)$ and twice that quantity, for all large $J$. Set $w=2Q$, $H=w^k$. For $(i,j)=(m,3),(n,5)$ put $z=((2H/5)^{1/i}/j)^{1/2}$. For large $J$, $\log z>100\sqrt J$. By Dusart, Proposition 6.8, the first five primes above $z$ are at most $z(1+1/(25\log^2 z))^5$. Two are equal modulo eight. Form the base $j$ times their product, calling it $a$ or $b$ according to $i$. Its $i$-th power lies strictly between $2H/5$ and $H/2$, since the ratio to $2H/5$ is at most $\exp(10i/(25\log^2 z))<5/4$. The prime intervals for the two constructions are disjoint and lie above $Q$ for large $J$: their lower-endpoint logarithms are asymptotic to $L/(2m)$ and $L/(2n)$, with $n/m>3/2$ and $k/(2n)>4/3$. The three bases are squarefree and pairwise coprime. Their odd bases are $3,5\bmod8$, respectively, so both depths are exactly three and their odd powers add to zero modulo eight. [Dusart, Proposition 6.8](https://arxiv.org/pdf/1002.0442#page=8)
+
+Here $L\asymp J^{3/2}$, all three base logarithms are $\asymp\sqrt J$, and $T_*\asymp\sqrt J$. Hu–Le's one-solution bound holds numerically. In the dyadic inequality the valuation required of $w^k$ is $k\asymp J$, while $P\asymp J$, $E=3$ and the coefficient maximum grows as $\log J$. The older single-solution height bound and (1) also hold numerically. The support estimates give no contrary inequality:
+
+- For each term $N$ the two companion exponents give $T\asymp\sqrt J$ and $t_N=L/(\log V\log Y)\asymp\sqrt J$. At $T^{1/4}$ the omitted prime powers and the loss $\log(H/N)$ together cost $O(J)$ in logarithmic size. This is a fraction $O(J^{-1/2})$ of $L$, smaller than the allowance $500K/T^{1/4}$. In (8) of the large-prime proof the same loss bound applies at every $y\ge2$ below the first moving prime of $N$. Above that prime $y\ge\exp(c\sqrt J)$ for some absolute $c>0$ and the right side of (8) exceeds one. Thus all three cutoff comparisons hold simultaneously.
+- The exact divisor count on these squarefree bases is $(1+m)^3(1+n)^3(1+k)^2=O(J^8)$, whereas $\log\operatorname{rad}(abw)\asymp\sqrt J$. It satisfies both radical upper bounds in (5) of the support comparison for all large $J$. The fixed-right-support bound (4) has a constant depending on $Q$.
+
+Both summands are strictly below $H/2$. These controls test the consequences for sizes, depths and prime-power contributions. They do not satisfy the addition equation or certify its full congruences. Even in this balanced range an absolute bound for $T_*$ would require a further consequence of exact addition when both odd bases have equal shallow depth and large primes carry almost all three terms. This checkpoint leaves that implication open. [Simultaneous prime-power estimates](BalancedOutsidePrimes.md#large-prime-powers-when-the-companion-exponents-vary) · [Divisor-count estimates](BalancedOutsidePrimes.md#height-from-all-three-prime-supports) · [Unrestricted question](research/records/least-exponent-product-against-height.json)
+
 ## A modular restriction on prime multiplicities
 
 For a prime $p\ge5$ put $T=XYH$ and

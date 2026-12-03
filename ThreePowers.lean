@@ -125,6 +125,73 @@ theorem height_cutoff_all_bases {t D : ℝ} (hD : 1 ≤ D)
   change 1 + 26 * logFactor T ^ 2 + 200000 * D * logFactor T < 4000000 * D * L
   nlinarith [mul_le_mul_of_nonneg_right hLD hLp.le, mul_le_mul_of_nonneg_left hm hDp.le]
 
+/-- The common depth of the two signed units saves a factor E after inserting
+the height and coefficient bounds in Miyazaki–Pink, Proposition 3.1. -/
+theorem least_exponent_depth_saving {E M B V P : ℝ} (hE : 0 < E) (hP : 0 ≤ P)
+    (hB : 0 ≤ B) (hBM : B ≤ E*M)
+    (hv : V * (Real.log 2)^4 * E^3 ≤ 36.1 * 8 * P * B^2) :
+    V * E ≤ 1500 * P * M^2 := by
+  have hlog : (2:ℝ)/3 ≤ Real.log 2 := by linarith [Real.log_two_gt_d9]
+  have hc : (36.1:ℝ) * 8 ≤ 1500 * (Real.log 2)^4 := by
+    linarith [pow_le_pow_left₀ (by norm_num : (0:ℝ) ≤ 2/3) hlog 4]
+  have hpos : 0 < (Real.log 2)^4 * E^2 := by positivity
+  apply (mul_le_mul_iff_left₀ hpos).mp
+  calc
+    V*E * ((Real.log 2)^4 * E^2) = V * (Real.log 2)^4 * E^3 := by ring
+    _ ≤ _ := hv
+    _ ≤ 36.1 * 8 * P * (E*M)^2 :=
+      mul_le_mul_of_nonneg_left (pow_le_pow_left₀ hB hBM 2) (by positivity)
+    _ ≤ 1500 * P * M^2 * ((Real.log 2)^4 * E^2) := by
+      have h := mul_le_mul_of_nonneg_right hc (mul_nonneg hP (sq_nonneg (E*M)))
+      nlinarith only [h]
+
+/-- Resolve the height inequality including the odd-base depths and the
+even-base multiplicity, retaining the dependence on their ratio G. -/
+theorem least_exponent_depth_cutoff {t G : ℝ} (hG : 1 ≤ G)
+    (h : t ≤ 1 + 1600 * G * logFactor t ^ 2) :
+    t < 400000 * G * (1 + Real.log G)^2 := by
+  let w := 1 + Real.log G
+  have hGp : 0 < G := by linarith
+  have hw : 1 ≤ w := by dsimp [w]; linarith [Real.log_nonneg hG]
+  have hwp : 0 < w := by linarith
+  have hwG : w ≤ G := by dsimp [w]; linarith [Real.log_le_sub_one_of_pos hGp]
+  have hn := log_lt_nat_of_decimal (n := 15) (z := 2000000) (by norm_num) (by norm_num)
+  let T := 400000 * G * w^2
+  have hT : 0 < T := by dsimp [T]; positivity
+  have hm : logFactor T ≤ 15*w := by
+    apply max_le (by linarith)
+    have heq : 5*T = 2000000 * G * w^2 := by dsimp [T]; ring
+    rw [heq, Real.log_mul (by positivity) (pow_ne_zero 2 hwp.ne'),
+      Real.log_pow, Real.log_mul (by norm_num) hGp.ne']
+    have hl := Real.log_le_log hwp hwG
+    norm_num at hn ⊢
+    dsimp [w] at hl ⊢
+    linarith [Real.log_nonneg hG]
+  have hm0 : 0 ≤ logFactor T :=
+    (by norm_num : (0:ℝ) ≤ 10).trans (le_max_left _ _)
+  have hsq := mul_le_mul_of_nonneg_left (pow_le_pow_left₀ hm0 hm 2)
+    (show 0 ≤ 1600*G by positivity)
+  have hbase : 1 ≤ G*w^2 :=
+    one_le_mul_of_one_le_of_one_le hG (by nlinarith [sq_nonneg (w-1)])
+  apply logFactor_cutoff (T := T) (c := 1600*G) (d := 0) hT
+    (by positivity) (by norm_num) (by simpa using h)
+  dsimp [T] at ⊢
+  nlinarith only [hsq, hbase]
+
+/-- The cube of the least pair product is bounded by the square of the
+product of all three ordered exponents, including ties. -/
+theorem least_exponent_pair_cube {a b c : ℝ} (ha : 0 ≤ a) (hab : a ≤ b) (hbc : b ≤ c) :
+    (a*b)^3 ≤ (a*b*c)^2 := by
+  have h := mul_le_mul (hab.trans hbc) hbc (ha.trans hab) (ha.trans (hab.trans hbc))
+  calc
+    (a*b)^3 = (a*b)^2 * (a*b) := by ring
+    _ ≤ (a*b)^2 * (c*c) := mul_le_mul_of_nonneg_left h (sq_nonneg _)
+    _ = (a*b*c)^2 := by ring
+
+#print axioms least_exponent_depth_saving
+#print axioms least_exponent_depth_cutoff
+#print axioms least_exponent_pair_cube
+
 /-- Positive odd root distances with this prime support force the even distance
 to have valuation exactly one. All three possible placements are included. -/
 theorem even_distance_mod_four {a b e : ℕ} (ha : a % 12 = 1) (hb : b % 12 = 1)

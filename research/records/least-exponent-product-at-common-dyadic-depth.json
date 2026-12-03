@@ -1,0 +1,27 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "least-exponent-product-at-common-dyadic-depth",
+  "question": "How does the common dyadic depth of the odd bases restrict the two smallest exponents?",
+  "source": "ThreePowers.md#the-two-smallest-exponents-and-the-height",
+  "based_on": "6da84c0a3504d0bdfc3139dfffa6fd3eef29a5bd",
+  "hypotheses": [
+    {"role": "setting", "statement": "Take one primitive positive equality A^r+B^s=C^u=H, all three labels independently 4 or an odd prime. Order them as e₁≤e₂≤e₃. The equation supplies one even term w^k and two odd terms a^m,b^n on pairwise coprime bases greater than one. Define L=log H, β=v₂(w), E=min(v₂(a²−1),v₂(b²−1))≥3, and G=max(1,log(w)/(βE))."},
+    {"role": "extra", "statement": "For the absolute linear subrange assume kG(1+log G)²≤e₃, in particular if log(w)≤βE. The general bounds impose no such restriction."},
+    {"role": "reported", "statement": "Miyazaki–Pink's signed two-adic bound applies at depth E to coprime odd units with a controlled nonzero difference of powers.", "source": "https://preprint.press.jhu.edu/ajm/sites/default/files/AJM-miyazaki-pink-FINAL.pdf#page=7"},
+    {"role": "reported", "statement": "The real two-logarithm bound controls a small even summand. The earlier unrestricted even-term comparison is linear in D(1+log D) for D=max(1,log(w)/β).", "source": "ThreePowers.md#a-height-restriction-from-the-even-term"}
+  ],
+  "claim": "The same equality satisfies e₁e₂/L < 400000(k/e₃)G(1+log G)² and β(e₁e₂)^(3/2) < 6000000 L²(1+log L). Thus it is impossible to have e₁e₂≥400000 L in the indicated linear subrange, including for unbounded log(w)/β when the odd-base depths grow.",
+  "connection": "This excludes actual equality throughout a range of exponent products with all labels and supports free and gives an absolute linear cutoff under an additional condition on the actual bases. It applies with the even power on either side and includes least-height counterexamples.",
+  "method": "Use g=2 in Proposition 3.1, insert the true common depth E and control the two logarithmic heights by twice the root logarithms. Exact addition identifies the signed difference with w^k and controls the real loss at a small even summand. Resolve the implicit bound at 400000G(1+log G)² and use e₁e₂=kmn/e₃. For the second inequality multiply the earlier unrestricted estimate by βk and use the ordered labels.",
+  "outcome": "proved",
+  "evidence": [
+    {"kind": "written_proof", "covers": "claim", "source": "ThreePowers.md#the-two-smallest-exponents-and-the-height", "scope": "Checks both signed placements, all height parameters and constants, the linear range, the unrestricted power bound and the elementary bound when the two odd-base depths differ."},
+    {"kind": "lean_proof", "covers": "support", "source": "ThreePowers.lean", "declaration": "Beal.least_exponent_depth_saving, Beal.least_exponent_depth_cutoff, Beal.least_exponent_pair_cube", "command": "lake env lean ThreePowers.lean", "scope": "Checks cancellation of the depth in the local numerical estimate, the effective logarithmic cutoff, and the ordered-label product inequality. The published analytic inputs, valuation argument and control construction are used in the written proof."}
+  ],
+  "remaining": "The ratio G can grow when the odd parts of the even base grow and the two odd bases have equal shallow depth. Even the linear subrange permits arbitrarily large heights below its exponent-product cutoff. No individual primitive equality or full signature has been resolved by this comparison.",
+  "related": [
+    {"relation": "consults", "id": "least-exponent-product-against-height"},
+    {"relation": "consults", "id": "large-prime-factors-with-varying-companion-exponents"}
+  ]
+}
