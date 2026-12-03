@@ -3,7 +3,7 @@
   "schema_version": 2,
   "id": "radical-bound-from-the-four-conjugate-halves",
   "question": "Can the four conjugate halves give a radical bound over the rationals?",
-  "source": "README.md#current-direction",
+  "source": "ConjugateHalfNorms.md#the-radical-loss",
   "based_on": "ea8d6204682c0bd1815f9216734d3de9abbec977",
   "hypotheses": [
     {
@@ -23,9 +23,18 @@
   ],
   "claim": "On the complementary full-image branch, the smaller products formed at the four conjugate halves imply R^156<H^103 over the rationals. The saving and all constants must be uniform in the original equality and its quartic field.",
   "connection": "Combined with the rational-half theorem this would give R^156<H^103 for every least counterexample. An independent effective height bound H≤K₀ R^(3/2) would then leave only H<K₀^104 to check.",
-  "method": "Form the smaller projective products at a half over its quartic field. Compute their norms or norm ratios across the four conjugates. Relate their absolute heights to H, track the ideals above rational base primes with their ramification and residue degrees, common factors at 2 and 3 and any loss from projective normalization. Compare the resulting bound with the integer radical of the three original terms, including a cube or a fourth-power label. If the saving disappears, give the exact identity or correction and specify which configurations it leaves open.",
-  "outcome": "open",
+  "method": "Compute the minimal polynomial of the ratio of smaller products on the quartic orbit. Normalize coordinate ideals at all finite places and bound both complex embeddings. Use Newton polygons and the cubic resolvent to compute the norm of the ideal radical. Compare its local valuations with each rational term's original multiplicities, including a cube or fourth-power label.",
+  "outcome": "inconclusive",
   "evidence": [
+    {
+      "kind": "written_proof", "covers": "support", "source": "ConjugateHalfNorms.md",
+      "scope": "The norm ratios are exactly X²:Y²:H². The absolute projective height is half log H up to a bounded archimedean contribution. For every rational prime ℓ>3 with 3 not dividing v_ℓ(XYH), the residue-degree sum is two. The proof computes the corrections at 2 and 3."
+    },
+    {
+      "kind": "computation", "covers": "support", "source": "verify_conjugate_half_norms.gp", "command": "gp -q -f verify_conjugate_half_norms.gp",
+      "domain": "Symbolic resultants for the degree-four family and 15 specified primitive additive fibres with irreducible quartic and cubic resolvent.",
+      "scope": "Checks the generic norms and polynomial discriminant, then the ideal norms, valuation distribution and maximal-order field discriminant on the controls."
+    },
     {
       "kind": "written_proof",
       "covers": "support",
@@ -45,8 +54,9 @@
       "scope": "Gives the discriminant of the quartic field of a Frey line in terms of the rational input, including its factors at 2 and 3."
     }
   ],
-  "remaining": "It is unknown whether the savings over the quartic field survive when expressed in the original rational radical, or whether the norms and ramification recover only the pre-existing integer estimates. The two-cube family allows an unbounded third exponent. The independent height estimate remains open.",
+  "remaining": "At a good prime of multiplicity equal to its label p coprime to three, the p-th power of the ideal radical exhausts the squared norm. At a cube label the three conjugates of smaller valuation can lose the factor three. An independent constraint on the actual multiplicities or prime support is needed. The target remains open on (3,5,7), (3,4,11) and the surviving two-cube family with unbounded third exponent. The independent upper height estimate is also open.",
   "related": [
+    {"relation": "consults", "id": "quartic-half-norms-and-ramification"},
     {"relation": "extends", "id": "radical-bound-on-the-rational-half-branch"},
     {"relation": "depends_on", "id": "the-four-halves-determine-the-frey-mod-3-image"},
     {"relation": "depends_on", "id": "the-marked-conductor-and-an-infinite-family-of-excluded-cube-classes"},

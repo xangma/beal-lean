@@ -905,4 +905,32 @@ theorem half_radical_uniform_exponents {R H : ℕ} (h7 : 2^7 ≤ H)
 #print axioms half_radical_product
 #print axioms half_radical_uniform_exponents
 
+/-- The labelled ordinate of the double gives t=X/H after adding one. -/
+theorem conjugate_half_fibre {k : Type*} [CommRing k] (z : k) :
+    (z+1)*(z-1)^3 + (2*z+1)^3 = z*(z+2)^3 := by ring
+
+/-- The quartic and its rational inverse after clearing denominators.
+Here j=n/d and t=u/d³ on the nonboundary fibre. -/
+theorem conjugate_half_elimination {k : Type*} [CommRing k] (z : k) :
+    let d := 2*z+1
+    let n := z*(z+2)
+    let u := z*(z+2)^3
+    (n^2*d-u)^2 = 4*u*n*(d-n)^2 ∧ 2*u*(d-n)*z = n*(u-n^2*d) := by
+  dsimp only
+  constructor <;> ring
+
+/-- Reciprocity and exchange of summands on the polynomial for the smaller ratio. -/
+theorem conjugate_half_reorderings {k : Type*} [Field k] (t j : k) (ht : t ≠ 0) (hj : j ≠ 0) :
+    let F : k → k → k := fun s x => (x^2-s)^2 - 4*s*x*(1-x)^2
+    F (1-t) (1-j) = F t j ∧ t^2*j^4 * F t⁻¹ j⁻¹ = F t j := by
+  dsimp only
+  constructor
+  · ring
+  · field_simp [ht, hj]
+    ring
+
+#print axioms conjugate_half_fibre
+#print axioms conjugate_half_elimination
+#print axioms conjugate_half_reorderings
+
 end Beal
