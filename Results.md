@@ -60,6 +60,8 @@ Write $L=\log H$, order the labels as $e_1\le e_2\le e_3$, and denote the even t
 
 Even the full congruence $2^{k\beta+1}\mid D$, where $D=X+Y-H$, allows $e_1e_2/\log H$ to grow like $\sqrt{k}/(2\log2)$. In these squarefree examples the summands straddle $H/2$, both odd-base depths are three, and $0<|D|<\min(X,Y)/(4k)$. The even power $(2Q)^k$ can lie on either side. Its odd prime power $Q^k$ never divides $D$. The smaller summand has vanishing share of $H$ and the two odd exponents grow faster than $k$. Four Lean lemmas check the dyadic arithmetic and the threshold below which the size test already forces $D=0$. [Proof and prime estimates](ThreePowers.md#the-full-congruence-at-two-and-the-real-sizes) · [Refuted relaxation](research/records/least-exponent-product-at-full-dyadic-precision.json)
 
+Reproduce the four supporting dyadic lemmas with `lake env lean ThreePowers.lean`. The prime-distribution estimates and the infinite family are proved in the written construction.
+
 ## Height from the prime factors of all three terms
 
 Let $A^r+B^s=C^u=H$ be primitive with nonunit bases. Let $R=\operatorname{rad}(ABC)$ and let $\omega$ count distinct prime factors. Put $V=(1+r)^{\omega(A)}(1+s)^{\omega(B)}(1+u)^{\omega(C)}$. For fixed $m$ and $\eta>0$, the two conditions $\omega(R)\le m$ and $V\ge R^{1+\eta}$ give an effective bound for $H$ depending only on $m,\eta$. All prime divisors, multiplicities and exponent labels may vary. With arbitrarily many prime divisors, $V\ge R^{8/3+\eta}$ gives finiteness by Pastén’s divisor-count theorem. The proof gives a further effective criterion allowing the number of primes to grow. The finite remainders have yet to be evaluated. [Theorem and analytic inputs](BalancedOutsidePrimes.md#height-from-all-three-prime-supports) · [Research record](research/records/height-from-three-prime-supports.json)
@@ -453,6 +455,8 @@ The known upper bounds grow with the conductor or the product of the distinct ba
 Run `lake env lean ThreePowers.lean`. The declarations `Beal.shimura_cokernel_at_witness`, `Beal.shimura_degree_with_witness` and `Beal.frey_component_product` check the arithmetic of switching two primes, summing successive comparisons with a witness and taking the valuation of a product. The complete Lean file passed with the three new declarations. The modular-curve comparison, irreducibility and finiteness arguments have written proofs. [Lean declarations](ThreePowers.lean) · [Verification setup](#lean-and-parigp)
 
 [Research record](research/records/the-even-exponent-in-the-classical-modular-degree.json)
+
+The open comparison asks whether all terms with a prime label $p\ge5$ contribute to this same degree, including repeated labels. A joint divisor would still require an independent bound on the degree to exclude a counterexample. [Joint modular-degree question](research/records/exponent-labels-in-one-modular-degree.json)
 
 ## Fourth powers and repeated exponents rule out rational halves
 

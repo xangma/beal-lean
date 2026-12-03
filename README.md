@@ -6,13 +6,13 @@
 
 ## Current direction
 
-### Does the full congruence at 2 bound the two smallest exponents?
+### Do the prime exponents force a common divisor of the Frey modular degree?
 
-Write $X=A^r$, $Y=B^s$, $H=C^u$, order the exponents as $e_1\le e_2\le e_3$ and put $L=\log H$. Every primitive equality $X+Y=H$ has one even term $w^k$. With $\beta=v_2(w)$ it satisfies $\beta(e_1e_2)^{3/2}<6{,}000{,}000 L^2(1+\log L)$. The stronger bound $e_1e_2<400{,}000L$ holds when $\log w\le\beta\min(v_2(a^2-1),v_2(b^2-1))$, where $a,b$ are the odd bases. Unequal odd-base depths also give a linear bound. [Proof and remaining range](Results.md#height-and-the-product-of-the-two-smallest-exponents)
+For a primitive equality $X+Y=H$, the three root differences of the Frey curve $y^2=x(x-X)(x+Y)$ are $X,Y,H$ up to sign. Its optimal modular degree $\delta$ is one integer attached to this curve. At an odd prime $\ell$ dividing a base $U$ with prime label $p\ge5$, the minimal discriminant has valuation $2p\,v_\ell(U)$. Can every such occurrence force $p^{1+v_p(v_\ell(U))}$ into $\delta$, with the contributions multiplying even when two terms have the same label? [Research record](research/records/exponent-labels-in-one-modular-degree.json)
 
-At equal depths, can one bound $e_1e_2/L$ using the exact residue of addition at 2? Allow an error $D=X+Y-H$. Require $2^{k\beta+1}\mid D$, place $H/2$ between $\min(X,Y)$ and $\max(X,Y)$ inclusive, and require $2|D|\le\min(X,Y)$. Every genuine equality meets these tests with $D=0$. The earlier examples have both summands below $H/2$ and certify only a congruence modulo eight. [Research record](research/records/least-exponent-product-at-full-dyadic-precision.json) · [Earlier examples](ThreePowers.md#what-the-estimates-allow-at-equal-depths)
+The degree theorem already gives the product over odd prime divisors of the even base when its label is prime and at least five. The next test includes the odd bases and checks what happens when few primes are available for the comparison. A contradiction would also need an independent restriction on how large a divisor the degree can contain. [Even-base theorem and limits](Results.md#the-even-exponent-in-the-classical-modular-degree) · [Prime supplied by the equality](FreyDivisionFields.md#the-equality-supplies-a-transvection)
 
-An absolute bound for these triples would exclude a range across all signatures. An explicit family passing the tests with unbounded $e_1e_2/L$ would identify where further information from exact addition is needed. The question for genuine equalities allows arbitrarily large heights at fixed exponents. [Underlying height question](research/records/least-exponent-product-against-height.json)
+The exponent–height bound at 2 still holds for genuine equalities. The full congruence at 2 and the real sizes together admit infinitely many near sums with unbounded exponent product divided by $\log H$. In these examples an odd prime power in the even term fails to divide the error. Their three proposed terms therefore cannot be the three root differences of this curve. [Construction and surviving cases](ThreePowers.md#the-full-congruence-at-two-and-the-real-sizes) · [Bound for genuine equalities](Results.md#height-and-the-product-of-the-two-smallest-exponents)
 
 ## Pathways to resolving the conjecture
 
@@ -29,7 +29,7 @@ config:
 ---
 flowchart TD
     accTitle: Which arguments reach a primitive Beal equality
-    accDescr: Every primitive equality satisfies a bound on its two smallest exponents. The active test asks whether the exact congruence from the even term and the real size of the summands force a linear bound in the logarithmic height.
+    accDescr: The full congruence at two allows near sums with unbounded exponent product. The active question tests whether the prime labels together force a divisor of the optimal modular degree of the Frey curve of an exact equality.
     B["A hypothetical primitive equality"]
     B -->|Squarefree parts of all three terms| SC["A smaller positive primitive sum exists<br/>in the same three square classes"]
     SC --> SM["Retired · Use a minimum-height conic point<br/>to descend with all three powers"]
@@ -60,6 +60,7 @@ flowchart TD
     M -->|Degree-three quotient and subgroup count| IT["The rational isogeny class has at most one<br/>smaller triple, with an exact power test"]
     SQ --> IT
     M -->|Compare parametrization degrees| K["Each odd divisor of the even base forces<br/>a factor p in the modular degree for p ≥ 5"]
+    K -.-> JMD["Do all prime labels at least five force<br/>a common divisor of the modular degree?"]
     K --> W["For fixed outside primes d,e ≥ 7 every fixed<br/>power p^m divides the degree at sufficiently large p"]
     M -->|Level lowering and the trace at 3| I["For fixed d,e ≥ 7 and any fixed trace-degree cap<br/>only finitely many equalities admit such a target"]
     I -.-> Y["Parked · Bound the trace degree<br/>of at least one target from above"]
@@ -131,15 +132,15 @@ flowchart TD
     LPM --> LWR["Large designated exponent products supply<br/>an odd retained prime in a companion"]
     LWR -->|Supplies the retained prime| WF
     B -->|Valuation of the even term| LPH["A bound for the two smallest exponents<br/>at every height and every dyadic depth"]
-    LPH -.-> LDC["Does the full congruence at 2 force<br/>a linear exponent-product bound?"]
-    LPM -.->|Size controls to test| LDC
+    LPH --> LDC["Retired · Full precision at 2 and the real sizes<br/>allow near sums with unbounded exponent ratio"]
+    LPM -->|The same examples pass the size estimates| LDC
     FX -.-> FA["Parked · Force a divisor by excluding<br/>every smooth trace-two fibre at a short prime"]
     WF --> RC["Retired · Force this divisor by<br/>companion-power reciprocity"]
     B --> CG["The four-point factor has good reduction<br/>away from the signature primes and 2"]
     CG --> RG["Retired · Recover the parameter from varying<br/>rank-two polarized moduli over Q"]
     DA -.-> DP["Parked · Exclude the remaining cases<br/>where p is the only odd witness"]
     classDef active fill:#d9f4e9,stroke:#24624c,color:#123c2f,stroke-width:3px
-    class LDC active
+    class JMD active
     click B href "Beal.lean"
     click SC href "#a-smaller-sum-in-the-same-square-classes"
     click SM href "#minimum-height-conic-descent"
@@ -213,7 +214,8 @@ flowchart TD
     click LPM href "#large-prime-powers-in-each-term"
     click LWR href "#retained-primes-from-large-exponent-products"
     click LPH href "#height-and-the-two-smallest-exponents"
-    click LDC href "#current-direction"
+    click LDC href "#full-precision-at-two-and-the-real-sizes"
+    click JMD href "#current-direction"
     click P href "#the-common-lift-modulo-p-squared"
     click H href "FullConjecture.md#a-height-estimate-that-would-suffice"
     click HC href "#height-from-three-prime-supports"
@@ -364,6 +366,7 @@ Each route links to its hypotheses and evidence. The [full results catalogue](Re
 
 | Route | Demonstrated obstacle and evidence |
 | --- | --- |
+| <a name="full-precision-at-two-and-the-real-sizes"></a>Full precision at two and the real sizes | For every sufficiently large prime $k$, triples with three distinct prime exponents have summands on opposite sides of $H/2$ and meet the full congruence at 2 with nonzero error less than $\min(X,Y)/(4k)$. The least exponent product divided by $\log H$ grows like $\sqrt{k}/(2\log 2)$. The smaller summand has vanishing share of $H$. [Proof and scope](ThreePowers.md#the-full-congruence-at-two-and-the-real-sizes) |
 | <a name="mod-three-at-a-forced-cube-base-prime"></a>Mod-three Frobenius at a forced cube-base prime | At every supplied prime, the common cubic field fixes the orientation when the prime is $1\bmod 3$. For primes $2\bmod 3$ there is only one symplectic class. The comparison adds no restriction on the base. [Proof and verification](Results.md#mod-three-frobenius-at-the-forced-primes) |
 | <a name="the-radical-bound-from-four-norms"></a>Transferring the radical bound through all four norms | The norm at a base prime of multiplicity equal to its noncubic label can be exhausted by the original divisibility. At multiplicity three a cube can yield ideal valuation one. The three exceptional signature sets still admit a failure of the target bound. [Exact calculation](ConjugateHalfNorms.md#the-radical-loss) · [Transfer record](research/records/radical-bound-from-the-four-conjugate-halves.json) |
 | <a name="the-natural-index-three-on-the-fermat-cubic"></a>A contradiction from the natural index three | At the triple of a rational point with even first denominator, the power of two in the denominator is unchanged. Every perfect-power denominator there already meets Reynolds’s necessary divisibility. An independently supplied rational half gives a different test under an explicit condition. [Proof and scope](FermatCubicDenominator.md#where-reynolds-gives-a-restriction) · [Transfer record](research/records/perfect-power-denominator-on-the-fermat-cubic.json) |
