@@ -5078,4 +5078,28 @@ theorem singleton_wieferich_through_1093 :
 #print axioms singleton_even_prime_switch
 #print axioms singleton_wieferich_through_1093
 
+/-- The two rational factors of the Euler equation interchange and invert
+under (t,x) ↦ (1/t,tx). -/
+theorem exact_trace_euler_swap {F : Type*} [Field F] {t x : F}
+    (ht : t ≠ 0) (hx : x ≠ 0) (h₁ : 1 - x ≠ 0) (h₂ : 1 - t*x ≠ 0) :
+    (t*x*(1-t⁻¹*(t*x))/(1-t*x)) * ((1-t*x)/(t*x*(1-x))) = 1 ∧
+    ((1-t⁻¹*(t*x))/(t⁻¹*(t*x)*(1-t*x))) * (x*(1-t*x)/(1-x)) = 1 := by
+  have h : t⁻¹*(t*x) = x := by simp [ht]
+  have h₂' : 1 - x*t ≠ 0 := by simpa only [mul_comm x t] using h₂
+  rw [h]
+  constructor <;> field_simp [h₂']
+
+/-- At exact trace two the determinant fixes the product of the two
+off-diagonal digits, including its sign. -/
+theorem exact_trace_adjacent_digits {R : Type*} [CommRing R] [IsDomain R]
+    {a b c k s : R} (hk : k ≠ 0)
+    (h : (1+k*a)*(1-k*a)-b*(k*c) = 1+k*s) :
+    b*c + k*a^2 = -s := by
+  have hz : k*(b*c + k*a^2 + s) = 0 := by linear_combination -h
+  have hzero := (mul_eq_zero.mp hz).resolve_left hk
+  linear_combination hzero
+
+#print axioms exact_trace_euler_swap
+#print axioms exact_trace_adjacent_digits
+
 end Beal

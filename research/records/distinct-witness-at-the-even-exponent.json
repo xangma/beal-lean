@@ -1,0 +1,28 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "distinct-witness-at-the-even-exponent",
+  "question": "Does the large exponent on the even term always have an odd witness different from itself?",
+  "source": "ExactTracePrimes.md#a-distinct-witness-at-the-even-exponent",
+  "based_on": "9429368847c030e5fef6894a551a69adb707ae3e",
+  "hypotheses": [
+    {"role": "setting", "statement": "For every fixed pair of distinct primes d,e≥7, take a primitive signed a^d+c^e=B^p with ac nonzero, B>1 even and prime p sufficiently large depending only on d,e. All prime factors and multiplicities are free."},
+    {"role": "reported", "statement": "With X=10^(-6)p², the earlier distance inequality forces distinct primes of total log weight at least X/(4φ(de)) below X into this same B. The equality supplies its reducible ordering above a pair-dependent ineffective cutoff.", "source": "ToricIsogenyHeight.md#forced-primes-up-to-the-square-of-the-exponent"},
+    {"role": "reported", "statement": "The classical Frey curve of the primitive sum has an odd prime of multiplicity indivisible by p.", "source": "FreyDivisionFields.md#the-equality-supplies-a-transvection"}
+  ],
+  "claim": "There exists an odd prime l different from p dividing an outside base for which p does not divide v_l(|a|^d |c|^e B^p). This holds also when p is Wieferich to base two and requires no eligible auxiliary prime.",
+  "connection": "Every such equality now supplies the distinct witness needed for the forbidden-divisor theorem at the even exponent itself. The base with a forbidden set is the same B whose divisors the Euler method seeks to force.",
+  "method": "If the sole witness were p, isolate the odd power containing it as a signed sum of two pth powers with one root ±B. The special cyclotomic ideal gives r^(p−1)=1 modulo p² at every r dividing B. For large p the forced primes below p² outnumber the p−1 allowable residue classes.",
+  "outcome": "proved",
+  "evidence": [
+    {"kind": "written_proof", "covers": "claim", "source": "ExactTracePrimes.md#a-distinct-witness-at-the-even-exponent", "scope": "Combines the signed ideal calculation for the actual even base with the distinct forced prime count and simple roots modulo p². Primitivity, arbitrary multiplicities, both sign placements and the dependence on d,e are included."},
+    {"kind": "reference", "covers": "support", "source": "https://www.numdam.org/item/10.5802/pmb.a-146.pdf#page=10", "scope": "Gras–Quême, Corollary 2.15(ii), after verifying the nontrivial special ideal case. The conclusion concerns each prime dividing either of the two signed pth roots."}
+  ],
+  "remaining": "The equality must still force one divisor of B into the forbidden set determined by its actual witness and outside coefficients. Exponents below the ineffective pair-dependent cutoff and other reduced signatures remain outside the theorem.",
+  "related": [
+    {"relation": "extends", "id": "odd-witness-away-from-exponent"},
+    {"relation": "consults", "id": "exact-trace-forced-base-prime"},
+    {"relation": "depends_on", "id": "even-base-superelliptic-height-comparison"},
+    {"relation": "consults", "id": "frey-forbidden-base-divisors"}
+  ]
+}

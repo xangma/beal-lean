@@ -1,0 +1,27 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "exact-trace-excludes-outside-cusps",
+  "question": "Where can a small prime congruent to one divide the three bases?",
+  "source": "ExactTracePrimes.md",
+  "based_on": "9429368847c030e5fef6894a551a69adb707ae3e",
+  "hypotheses": [
+    {"role": "setting", "statement": "For fixed distinct primes d,e≥7, take a primitive signed a^d+c^e=B^p with ac nonzero, B>1 even and p a sufficiently large prime for the pair. All valuations are free."},
+    {"role": "reported", "statement": "The full weight-one Euler factor in an ordering supplied by the equality has signed residual characters 1 and cyclotomic at every coefficient prime above p. Its geometric extension comes from the units of K away from the primes above 2de, where K is the compositum of the two real cyclotomic fields.", "source": "EisensteinSupport.md#what-the-original-lattice-still-supplies"},
+    {"role": "extra", "statement": "q is prime away from 2dep, of residue degree one in K, q≡1 modulo p and 2√q+2<p. The sufficient divisor test additionally asks that every unit away from 2de be a pth power in the residue field at one v above q."}
+  ],
+  "claim": "Every eligible q is prime to ac. If q does not divide B, the smooth quotient at v is isogenous over F_q to the gth power of an ordinary elliptic curve of trace 2ε(v), where g=[K:Q]. The signed original residual extension is nonsplit there at every coefficient prime. Consequently the stated unit test forces q to divide B. For each fixed d,e, infinitely many eligible pairs with unbounded p occur in each of the four sign classes for q; the extra unit test is not asserted in this supply result.",
+  "connection": "This eliminates both outside-base placements of q for unbounded eligible exponents. It gives two ways to certify an even-base divisor, either by the unit test or by excluding the required smooth isogeny class.",
+  "method": "All coefficient places give the exact trace. Its Frobenius discriminant has p-valuation one, which excludes the split cusp centralizer as well as the cusp eigenline exchange. At a smooth place the digit product on two lattices is −(q−1)/p modulo p. Counting large prime factors of q−1 in a fixed progression proves the auxiliary supply.",
+  "outcome": "proved",
+  "evidence": [
+    {"kind": "written_proof", "covers": "claim", "source": "ExactTracePrimes.md", "scope": "Good reduction and horizontal Frobenius at either outer cusp, the two integral digits on the geometric and adjacent lattices, the unit criterion, the isomorphism of the full Euler quotients, and the fixed-progression prime supply."},
+    {"kind": "lean_proof", "covers": "support", "source": "ThreePowers.lean", "declaration": "Beal.exact_trace_euler_swap", "command": "lake env lean ThreePowers.lean", "scope": "Both rational factors interchange and invert under the change (t,x) to (1/t,tx) on the smooth Euler chart."},
+    {"kind": "lean_proof", "covers": "support", "source": "ThreePowers.lean", "declaration": "Beal.exact_trace_adjacent_digits", "command": "lake env lean ThreePowers.lean", "scope": "The exact determinant identity fixes the signed product of the two off-diagonal digits modulo a uniformizer. The geometric hypotheses have written proofs."}
+  ],
+  "remaining": "A smooth fibre in the required isogeny class with nonzero unit evaluation is the surviving possibility. No unbounded supply of eligible q passing either sufficient divisor test has been shown. A forced divisor still needs the classical forbidden Frobenius for the actual coefficients.",
+  "related": [
+    {"relation": "extends", "id": "exact-trace-forced-base-prime"},
+    {"relation": "depends_on", "id": "both-outside-primes-divide-the-even-base-at-large-exponents"}
+  ]
+}
