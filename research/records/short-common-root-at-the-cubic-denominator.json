@@ -3,20 +3,22 @@
   "schema_version": 2,
   "id": "short-common-root-at-the-cubic-denominator",
   "question": "Can roots modulo the cubic denominator force a new exponent on a term?",
-  "source": "Results.md#the-denominator-on-the-fermat-cubic",
-  "based_on": "d5a662d5b251eb2a8d1b8bbf8d4b4b36debf83e9",
+  "source": "Results.md#transferring-integer-roots-at-the-cubic-denominator",
+  "based_on": "9d1ceadff36400f99db660e893423aaf92f886f9",
   "hypotheses": [
     {"role": "setting", "statement": "Let X+Y=H be primitive and positive, with X,Y>1, and set G=X²+XY+Y². Choose a target Z among X,Y,H. Select one term Wᵢ=Uᵢ^pᵢ for each of a nonempty selection of distinct prime labels pᵢ≥5. At least one selected Wᵢ differs from Z. Unselected terms may be arbitrary. On a Beal equality the test can use all three roots when the labels are distinct primes at least five."},
     {"role": "setting", "statement": "In the units modulo G put t=X/Y and μ=⟨−1,t⟩. The three terms are units, t²+t+1=0 and H/Y=−t². Thus Z/Wᵢ belongs to μ. Raising to pᵢ is invertible on μ. Write ηᵢ for the unique element of μ with ηᵢ^pᵢ=Z/Wᵢ, put Rᵢ=ηᵢUᵢ and n=∏pᵢ."}
   ],
   "claim": "Whenever a selected term differs from Z, the simultaneous congruences c^(n/pᵢ)=Rᵢ modulo G have no positive integer representative c with c^n<G.",
-  "connection": "Since Z<G, any such representative would give c^n=Z and put each selected prime exponent onto the target term. A proof of the stated obstruction would identify a limit of this root transfer. To apply Fermat’s last theorem by this route one would need a common exponent greater than two on all three terms.",
-  "method": "Derive the simultaneous class using the actual roots and coprimality of the selected labels. Bound its least positive representative or exhibit transfers in the integer range. Compare with alternative roots differing by a unit whose order divides n, including at prime powers in G. State which alternatives the other supplied integer roots actually select.",
-  "outcome": "open",
+  "connection": "The canonical class cannot transfer a global exponent to a different term by choosing a short representative. A different short root is equivalent to the target already having the product exponent. Fermat would require a common exponent on all three terms.",
+  "method": "Use Bézout on the complementary products n/pᵢ to assemble the unique residue. A short c would satisfy cⁿ=Z. Taking sixth powers erases ηᵢ and the bounds on both positive sixth powers turn their congruence into equality over the integers.",
+  "outcome": "proved",
   "evidence": [
-    {"kind": "written_proof", "covers": "support", "source": "FermatCubicDenominator.md#the-forward-denominator", "scope": "G is coprime to XYH, and the part after its possible factor of three is coprime to 6XYH and occurs in the reduced cubic denominator. The identity for G gives the order-three ratio modulo G."}
+    {"kind": "written_proof", "covers": "support", "source": "FermatCubicDenominator.md#the-forward-denominator", "scope": "G is coprime to XYH, and the part after its possible factor of three is coprime to 6XYH and occurs in the reduced cubic denominator. The identity for G gives the order-three ratio modulo G."},
+    {"kind": "written_proof", "covers": "claim", "source": "FermatCubicDenominator.md#simultaneous-roots-at-the-cubic-denominator", "scope": "Proves existence and uniqueness of the oriented class for any nonempty selection and the bound cⁿ≥G+Z for every positive representative if some Wᵢ≠Z. For any different short root the ratio of the two classes has order exactly the product of the transferred labels."},
+    {"kind": "lean_proof", "covers": "support", "source": "ThreePowers.lean", "declaration": "Beal.cubic_denominator_no_short_root", "command": "ssh len 'cd /opt/lean/physlib && /opt/lean/bin/lake env /opt/lean/bin/lean -j1 --stdin' < ThreePowers.lean", "scope": "For p≥5 and n=mp, a sixth-root adjustment and the target congruence imply cⁿ≥G whenever Uᵖ and Z are distinct and at most X+Y. The Bézout construction furnishing those inputs for all labels is written."}
   ],
-  "remaining": "The congruences alone do not give a representative of small height. Determine the exact obstruction for the supplied roots and what additional global information, if any, selects an alternative small root. The sixth-root adjustment does not include exponent labels 3 or 4.",
+  "remaining": "At distinct labels only one positive integer root per label is supplied. To choose a different short root one must independently prove the extra powers on Z. With a repeated power one sees torsion at a divisor of G, while the third term's exponent stays free. No primitive Beal equality is excluded. Labels 3 and 4 may be unselected.",
   "related": [
     {"relation": "depends_on", "id": "fermat-cubic-denominator-and-lift"},
     {"relation": "consults", "id": "perfect-power-denominator-on-the-fermat-cubic"},

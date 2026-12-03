@@ -5426,6 +5426,65 @@ theorem fermat_denominator_at_three {R : Type*} [CommRing R] (Y k : R) :
 #print axioms fermat_dual_plane_coordinates
 #print axioms fermat_denominator_at_three
 
+/-- Even p times the sixth power of a nonunit root lies below the full
+cubic denominator when the p-th power is at most the height. -/
+theorem cubic_denominator_scaled_sixth {X Y b p : ℕ} (hx : 0 < X)
+    (hb : 2 ≤ b) (hp : 5 ≤ p) (h : b ^ p ≤ X + Y) :
+    p * b ^ 6 < X ^ 2 + X * Y + Y ^ 2 := by
+  have two_bound (k : ℕ) : 2 * (5 + k) ≤ 2 ^ (4 + k) := by
+    induction k with
+    | zero => decide
+    | succ k ih =>
+      rw [Nat.add_succ 4 k, pow_succ]
+      omega
+  obtain ⟨k, rfl⟩ := Nat.exists_eq_add_of_le hp
+  have hpow : 2 * (5 + k) ≤ b ^ (4 + 2*k) := calc
+    _ ≤ 2 ^ (4 + k) := two_bound k
+    _ ≤ b ^ (4 + k) := Nat.pow_le_pow_left hb _
+    _ ≤ b ^ (4 + 2*k) := Nat.pow_le_pow_right (by omega) (by omega)
+  have hsize : 2 * ((5 + k) * b ^ 6) ≤ (X + Y) ^ 2 := calc
+    _ = (2 * (5 + k)) * b ^ 6 := by ring
+    _ ≤ b ^ (4 + 2*k) * b ^ 6 := Nat.mul_le_mul_right _ hpow
+    _ = (b ^ (5 + k)) ^ 2 := by rw [← pow_add, ← pow_mul, show 4 + 2*k + 6 = (5+k)*2 by omega]
+    _ ≤ _ := Nat.pow_le_pow_left h 2
+  have hgap : (X + Y) ^ 2 < 2 * (X ^ 2 + X * Y + Y ^ 2) := by
+    nlinarith [show 0 < X^2 from Nat.pow_pos hx, Nat.zero_le (Y^2)]
+  omega
+
+/-- At a transferred label, a compatible integral representative whose
+power is below G would identify two distinct original terms. -/
+theorem cubic_denominator_no_short_root {X Y U Z c m p : ℕ}
+    (hx : 0 < X) (hy : 0 < Y) (hp : 5 ≤ p)
+    (hu : U ^ p ≤ X + Y) (hz : Z ≤ X + Y) (hne : U ^ p ≠ Z)
+    (η : ZMod (X^2 + X*Y + Y^2)) (hη : η ^ 6 = 1)
+    (hroot : ((c ^ m : ℕ) : ZMod (X^2 + X*Y + Y^2)) = η * (U : ZMod _))
+    (htarget : c ^ (m*p) ≡ Z [MOD X^2 + X*Y + Y^2]) :
+    X^2 + X*Y + Y^2 ≤ c ^ (m*p) := by
+  have hG : X+Y < X^2 + X*Y + Y^2 := by
+    have hxx : X ≤ X^2 := by simpa [sq] using Nat.mul_le_mul_left X hx
+    have hyy : Y ≤ Y^2 := by simpa [sq] using Nat.mul_le_mul_left Y hy
+    have hxy := Nat.mul_pos hx hy
+    omega
+  have small (b : ℕ) (h : b^p ≤ X+Y) : b^6 < X^2 + X*Y + Y^2 := by
+    by_cases hb : 2 ≤ b
+    · exact lt_of_le_of_lt (Nat.le_mul_of_pos_left _ (by omega : 0 < p))
+        (cubic_denominator_scaled_sixth hx hb hp h)
+    · interval_cases b <;> norm_num <;> omega
+  apply Nat.le_of_not_gt
+  intro hshort
+  have hcz : (c^m)^p = Z := by
+    rw [← pow_mul]
+    exact htarget.eq_of_lt_of_lt hshort (lt_of_le_of_lt hz hG)
+  have hcong : (c^m)^6 ≡ U^6 [MOD X^2 + X*Y + Y^2] := by
+    apply (ZMod.natCast_eq_natCast_iff _ _ _).mp
+    rw [Nat.cast_pow (c^m), Nat.cast_pow U, hroot, mul_pow, hη, one_mul]
+  have hsame : c^m = U := Nat.pow_left_injective (by decide : 6 ≠ 0)
+    (hcong.eq_of_lt_of_lt (small _ (hcz.le.trans hz)) (small _ hu))
+  exact hne (hsame ▸ hcz)
+
+#print axioms cubic_denominator_scaled_sixth
+#print axioms cubic_denominator_no_short_root
+
 /-- With equal companion cubic characters, the Tate digit is the negative
 of the character on the cube root of 4ab. -/
 theorem cube_frobenius_digit :

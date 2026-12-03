@@ -50,7 +50,11 @@ For a primitive Beal equality write $X+Y=H$, $XYH=nt^3$ with $n$ cube-free, and 
 
 A rational lift through the dual isogeny exists exactly when two terms are cubes. The image is then three times the lift. At index three the power of two in an even first denominator stays the same, so every perfect-power denominator at this index already satisfies Reynolds’s necessary divisibility. On this branch a squarefree base for the third term also prevents the lift from satisfying the required reduction hypothesis. If the marked point independently has a rational half and 24 divides the product of its normalized half triple, the entire forward denominator cannot be a proper power. No new primitive Beal equality is excluded. [Proof and exact two-cube example](FermatCubicDenominator.md#where-reynolds-gives-a-restriction) · [Original transfer question](research/records/perfect-power-denominator-on-the-fermat-cubic.json)
 
-The factor $G$ also puts the three original terms in the same class up to sixth roots of unity modulo $G$. The new question asks whether known roots for prime labels at least five give an integer root of another term by size. [Root-transfer question](research/records/short-common-root-at-the-cubic-denominator.json)
+## Transferring integer roots at the cubic denominator
+
+For \(G=X^2+XY+Y^2\), the positive integer roots at any selection of distinct prime labels \(p_i\ge5\) determine one simultaneous residue for a target term \(Z\). If even one root comes from a term different from \(Z\), every positive representative \(c\) satisfies \(c^{\prod_i p_i}\ge G+Z\). Taking sixth powers removes the adjustment between terms, and every root's sixth power is already smaller than \(G\). A different short root exists exactly when \(Z\) already has the product exponent over the integers. [Proof](FermatCubicDenominator.md#simultaneous-roots-at-the-cubic-denominator) · [Short-root record](research/records/short-common-root-at-the-cubic-denominator.json)
+
+If two distinct terms actually share a prime exponent \(p\ge5\), their two integer roots exhibit order \(p\) modulo a prime \(q\mid G\) with \(q\equiv1\bmod 3p\). This prime is away from \(XYH\). The third term is unrestricted, and three distinct labels alone supply only one integer root per label. No Beal equality is excluded. [Detecting-prime record](research/records/repeated-power-torsion-at-the-cubic-denominator.json)
 
 ## Large prime powers when the companion exponents vary
 
