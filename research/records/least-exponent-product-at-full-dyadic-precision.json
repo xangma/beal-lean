@@ -1,0 +1,26 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "least-exponent-product-at-full-dyadic-precision",
+  "question": "Does the full congruence at 2 bound the two smallest exponents?",
+  "source": "Results.md#height-and-the-product-of-the-two-smallest-exponents",
+  "based_on": "92e891704d6a366d73347a32f0a1d63cce5cec7d",
+  "hypotheses": [
+    {"role": "setting", "statement": "Consider triples X=A^r, Y=B^s, H=C^u on pairwise coprime integer bases greater than one, with exactly one even term w^k. The exponents are each 4 or an odd prime. Order them as e₁≤e₂≤e₃ and put β=v₂(w). Allow every placement, every prime support and arbitrary multiplicities."},
+    {"role": "setting", "statement": "Require X,Y<H, min(X,Y)≤H/2≤max(X,Y), and twice the absolute difference between X+Y and H to be at most min(X,Y). Require 2^(kβ+1) to divide X+Y−H. All these conditions follow from exact addition. In the test, X+Y may differ from H."},
+    {"role": "extra", "statement": "Restrict to equal values of v₂(a²−1) and v₂(b²−1) for the two odd bases a,b. The common value can vary. An actual equality with unequal values already satisfies an absolute linear bound."}
+  ],
+  "claim": "An effective absolute K bounds e₁e₂/log H for every triple satisfying the stated size, depth and congruence conditions.",
+  "connection": "A positive result transfers to actual equalities of equal depth. Together with the known bounds for unequal depths and a label at most four, it would exclude e₁e₂>K′ log H for an effective absolute K′. All smaller ratios remain possible by this argument.",
+  "method": "Test the necessary residue at the full power of 2 contributed by the even term while preserving the real size comparison. To refute the claim, seek an explicit sequence with unbounded ratio and certify the growing modulus and sizes. Compare any examples with the earlier height and prime-factor estimates at their stated scope.",
+  "outcome": "open",
+  "evidence": [
+    {"kind": "written_proof", "covers": "support", "source": "ThreePowers.md#the-two-smallest-exponents-and-the-height", "scope": "Exact addition makes the signed odd-power sum or difference have valuation kβ. Unequal odd-base depths or a label at most four bound the ratio on genuine equalities."},
+    {"kind": "written_proof", "covers": "support", "source": "ThreePowers.md#what-the-estimates-allow-at-equal-depths", "scope": "The earlier squarefree examples have equal depth three, unbounded exponent product divided by log H, and both summands strictly below H/2. Their construction establishes a residue modulo eight and leaves the full dyadic valuation unchecked."}
+  ],
+  "remaining": "Neither an absolute bound on the relaxed triples nor examples meeting all the relaxed conditions with unbounded ratio have been established. A counterexample to the relaxation would leave the bound for genuine addition open.",
+  "related": [
+    {"relation": "consults", "id": "least-exponent-product-against-height"},
+    {"relation": "depends_on", "id": "least-exponent-product-at-common-dyadic-depth"}
+  ]
+}

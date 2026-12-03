@@ -6,13 +6,13 @@
 
 ## Current direction
 
-### Can the height bound the product of the two smallest exponents?
+### Does the full congruence at 2 bound the two smallest exponents?
 
-Order the reduced exponents in a primitive equality $A^r+B^s=C^u=H$ as $e_1\le e_2\le e_3$. Can one prove $e_1e_2\le K\log H$ for an effective absolute constant $K$, allowing all three bases and exponents to vary? This would exclude every equality above that ratio. At a fixed signature the question still allows arbitrarily large heights. [Research record](research/records/least-exponent-product-against-height.json)
+Write $X=A^r$, $Y=B^s$, $H=C^u$, order the exponents as $e_1\le e_2\le e_3$ and put $L=\log H$. Every primitive equality $X+Y=H$ has one even term $w^k$. With $\beta=v_2(w)$ it satisfies $\beta(e_1e_2)^{3/2}<6{,}000{,}000 L^2(1+\log L)$. The stronger bound $e_1e_2<400{,}000L$ holds when $\log w\le\beta\min(v_2(a^2-1),v_2(b^2-1))$, where $a,b$ are the odd bases. Unequal odd-base depths also give a linear bound. [Proof and remaining range](Results.md#height-and-the-product-of-the-two-smallest-exponents)
 
-When $e_1e_2/\log H$ is sufficiently large, large prime powers already account for almost all of the logarithmic height in each term. Their supports are disjoint. The first test is whether an estimate for a single equation with three exact powers forces an upper bound on that ratio. Any dependence on the bases must be accounted for. [Size theorem](Results.md#large-prime-powers-when-the-companion-exponents-vary) · [What the existing numerical bounds allow](BalancedOutsidePrimes.md#the-complementary-height-range)
+At equal depths, can one bound $e_1e_2/L$ using the exact residue of addition at 2? Allow an error $D=X+Y-H$. Require $2^{k\beta+1}\mid D$, place $H/2$ between $\min(X,Y)$ and $\max(X,Y)$ inclusive, and require $2|D|\le\min(X,Y)$. Every genuine equality meets these tests with $D=0$. The earlier examples have both summands below $H/2$ and certify only a congruence modulo eight. [Research record](research/records/least-exponent-product-at-full-dyadic-precision.json) · [Earlier examples](ThreePowers.md#what-the-estimates-allow-at-equal-depths)
 
-The modular test proved that a companion supplies a retained prime when $ph\ge10{,}000\log H$, where $p\ge5$ is the designated prime exponent and $h$ is the smallest different exponent. When $p$ occurs twice, $ph\log p\ge\log H$ suffices. In both cases a contradiction still requires a separate prime dividing the designated base. That step is parked pending a way to control its actual divisors. [Witness proof](Results.md#retained-primes-from-large-exponent-products) · [Open divisor question](research/records/force-forbidden-base-divisor.json)
+An absolute bound for these triples would exclude a range across all signatures. An explicit family passing the tests with unbounded $e_1e_2/L$ would identify where further information from exact addition is needed. The question for genuine equalities allows arbitrarily large heights at fixed exponents. [Underlying height question](research/records/least-exponent-product-against-height.json)
 
 ## Pathways to resolving the conjecture
 
@@ -29,7 +29,7 @@ config:
 ---
 flowchart TD
     accTitle: Which arguments reach a primitive Beal equality
-    accDescr: Large exponent products supply retained primes in companion terms. Forcing a forbidden divisor of the designated base is parked. The active question asks whether the product of the two smallest exponents is bounded by a constant times the logarithmic height.
+    accDescr: Every primitive equality satisfies a bound on its two smallest exponents. The active test asks whether the exact congruence from the even term and the real size of the summands force a linear bound in the logarithmic height.
     B["A hypothetical primitive equality"]
     B -->|Squarefree parts of all three terms| SC["A smaller positive primitive sum exists<br/>in the same three square classes"]
     SC --> SM["Retired · Use a minimum-height conic point<br/>to descend with all three powers"]
@@ -130,14 +130,16 @@ flowchart TD
     B -->|Large companion exponent product relative to log height| LPM["Large prime powers account for almost<br/>all of the logarithmic height in a term"]
     LPM --> LWR["Large designated exponent products supply<br/>an odd retained prime in a companion"]
     LWR -->|Supplies the retained prime| WF
-    LPM -.-> LPH["Can the height bound the product<br/>of the two smallest exponents?"]
+    B -->|Valuation of the even term| LPH["A bound for the two smallest exponents<br/>at every height and every dyadic depth"]
+    LPH -.-> LDC["Does the full congruence at 2 force<br/>a linear exponent-product bound?"]
+    LPM -.->|Size controls to test| LDC
     FX -.-> FA["Parked · Force a divisor by excluding<br/>every smooth trace-two fibre at a short prime"]
     WF --> RC["Retired · Force this divisor by<br/>companion-power reciprocity"]
     B --> CG["The four-point factor has good reduction<br/>away from the signature primes and 2"]
     CG --> RG["Retired · Recover the parameter from varying<br/>rank-two polarized moduli over Q"]
     DA -.-> DP["Parked · Exclude the remaining cases<br/>where p is the only odd witness"]
     classDef active fill:#d9f4e9,stroke:#24624c,color:#123c2f,stroke-width:3px
-    class LPH active
+    class LDC active
     click B href "Beal.lean"
     click SC href "#a-smaller-sum-in-the-same-square-classes"
     click SM href "#minimum-height-conic-descent"
@@ -210,7 +212,8 @@ flowchart TD
     click CDG href "#unrestricted-height-from-one-base"
     click LPM href "#large-prime-powers-in-each-term"
     click LWR href "#retained-primes-from-large-exponent-products"
-    click LPH href "#current-direction"
+    click LPH href "#height-and-the-two-smallest-exponents"
+    click LDC href "#current-direction"
     click P href "#the-common-lift-modulo-p-squared"
     click H href "FullConjecture.md#a-height-estimate-that-would-suffice"
     click HC href "#height-from-three-prime-supports"
@@ -240,6 +243,7 @@ Each route links to its hypotheses and evidence. The [full results catalogue](Re
 
 | Route | Result and evidence |
 | --- | --- |
+| <a name="height-and-the-two-smallest-exponents"></a>Height and the two smallest exponents | With $L=\log H$ and $\beta$ the multiplicity of 2 in the even base $w$, every primitive equality satisfies $\beta(e_1e_2)^{3/2}<6{,}000{,}000L^2(1+\log L)$. A linear bound holds at unequal odd-base depths and when the common available depth is at least $\log(w)/\beta$. [Bounds, scope and verification](Results.md#height-and-the-product-of-the-two-smallest-exponents) |
 | <a name="retained-primes-from-large-exponent-products"></a>Retained primes from large exponent products | Choose a prime exponent $p\ge5$ and let $h$ be the smallest different exponent. A companion supplies an odd retained prime if $ph\ge 10{,}000\log H$, or if $p$ occurs twice and $ph\log p\ge\log H$. For sufficiently large $ph/\log H$, these primes in one companion account for almost all of $\log H$ when counted with multiplicity. [Proof and thresholds](Results.md#retained-primes-from-large-exponent-products) |
 | <a name="large-prime-powers-in-each-term"></a>Large prime powers in each term | For any term, let $T$ be the product of the companion exponents divided by $\log H$. Above an effective threshold, its prime-power factors at primes greater than $T^{1/4}$ have product at least $H^{1-\varepsilon}$. When all three ratios qualify, the conclusion holds in every term at a common cutoff, with disjoint prime supports. [Proof and threshold](Results.md#large-prime-powers-when-the-companion-exponents-vary) |
 | <a name="the-joint-root-degree-and-height"></a>The joint root degree and height | A bound on the primes of one base gives a height cutoff when its two normalized roots have bounded joint degree. If both companion exponents equal an odd prime, the equation forces a larger prime in the chosen base. This also gives a cutoff for equal companions in any placement. [Theorems and evidence](Results.md#height-from-one-base-when-both-companion-exponents-vary) |
