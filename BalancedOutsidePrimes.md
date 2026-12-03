@@ -94,6 +94,53 @@ For the positive choice of $v$, the fixed prime $\lambda$ contributes asymptotic
 
 Lean checks the exact outside valuation, cancellation in the two branches of the local estimate, the prime sum, its square-root specialization and the base-separation inequality. The logarithmic estimates, prime count and construction enter the written proof through the cited results. [Lean lemmas](ThreePowers.lean)
 
+## Large prime powers when the companion exponents vary
+
+In a primitive positive equality $A^r+B^s=C^u=H$, choose any term $N=U^a$ and denote its companions by $V^k,Y^m$. Write $L=\log H$, $T=km/L$ and $N_{>y}=\prod_{\ell\mid N,\,\ell>y}\ell^{v_\ell(N)}$. All logarithms are natural. The labels may independently be $4$ or odd primes, with arbitrary prime multiplicities. The bases exceed one by the consecutive-power theorem, since $9$ has no representation with exponent at least three. [Unit cases](ThreePowers.md)
+
+**Theorem.** There is an effectively computable absolute $K\ge35$ such that, for $T\ge16$,
+$$
+ \frac{\log(H/N_{>T^{1/4}})}{L}\le\frac{500K}{T^{1/4}}. \tag{7}
+$$
+Consequently for each $0<\varepsilon<1$ a threshold is
+$$
+ T_0(\varepsilon)=\max\{2,500K/\varepsilon\}^4.
+$$
+If $T\ge T_0(\varepsilon)$, the prime powers of $N$ above $T^{1/4}$ have product at least $H^{1-\varepsilon}$. The constant is uniform in all three prime supports and in the relative sizes of the summands.
+
+**The cost at each place.** Put $D=(\log V)(\log Y)$, $t=L/D$ and $M=10+\log t$. Since $k\log V,m\log Y\le L$, we have $t\ge T$ and $k/\log Y+m/\log V\le2t$. Work with $T\ge16$.
+
+For every prime $\ell\mid N$, both $V,Y$ are $\ell$-units. They are multiplicatively independent since they are coprime integers greater than one. When $N$ is the sum, $N$ divides the difference of the squares of its two summands. When $N$ is a summand, it is the absolute difference of its companions and again divides the difference of their squares. In each placement the squared difference is nonzero. Thus
+$$
+ v_\ell(N)\le v_\ell(V^{2k}-Y^{2m})
+       \le c\,\ell\, h^*(V)h^*(Y)(\log B')^2,\qquad
+ B'=\max\{3,2k/h^*(Y)+2m/h^*(V)\}.
+$$
+The second inequality is Bugeaud's Theorem 1.4 in field degree one, with effective absolute $c$. Here $h^*(V)=\max(1,\log V)\le\log V/\log2$, and likewise for $Y$. We have $B'\le4t$ and $\log(4t)\le M$. This applies also at $\ell=2$ and at primes dividing $km$. [Bugeaud, Theorem 1.4](https://arxiv.org/pdf/2209.00275#page=5)
+
+At the real place, $N\ge H/2$ gives $\log(H/N)\le\log2$, including $N=H$. If $N<H/2$, the companions are $H$ and $H-N$. Then $0<\Lambda=|k\log V-m\log Y|=\log(1+N/(H-N))\le2N/H$. By Hu–Le's Lemma 2.1,
+$$
+ -\log\Lambda\le32.31D\,\max\{10,\,0.18+\log(k/\log Y+m/\log V)\}^2
+ \le32.31D M^2 .
+$$
+It follows that $\log(H/N)\le\log2+32.31D M^2$ in every placement. Since $D\ge(\log2)^2$, we may take $K=\max\{35,c/(\log2)^2\}$ for both estimates. [Hu–Le, Lemma 2.1 and (2.7)](https://arxiv.org/pdf/1702.03424#page=2) · [Earlier real estimate at the even term](ThreePowers.md#a-height-restriction-from-the-even-term)
+
+**Summing through a growing cutoff.** For real $y\ge2$, $\sum_{\ell\le y}\ell\log\ell\le4y^2$, with the sum over primes. Indeed, choose $2^{j-1}<y\le2^j$. The primes in $(2^{h-1},2^h]$ have product dividing $\binom{2^h}{2^{h-1}}\le2^{2^h}$. Summing their logarithms for $1\le h\le j$ gives $\sum_{\ell\le y}\log\ell<2^{j+1}\log2<4y$. Multiplying by $y$ proves the bound. Adding the loss at the real place and the actual local contributions gives
+$$
+ \frac{\log(H/N_{>y})}{L}
+ =\frac{\log(H/N)+\sum_{\ell\mid N,\,\ell\le y}v_\ell(N)\log\ell}{L}
+ \le K(1+4y^2)\frac{(10+\log t)^2}{t}. \tag{8}
+$$
+Take $y=T^{1/4}$ and $w=t^{1/8}$. Then $1\le y\le w^2$, and $\log w\le w-1$ gives $10+\log t=10+8\log w\le10w$. Consequently
+$$
+ y(1+4y^2)(10+\log t)^2\le500 y^3 w^2\le500w^8=500t.
+$$
+This proves (7) with all multiplicities included. The constant $c$ is effective in the cited theorem and is left unevaluated. [Lean checks for the three divisibilities, sum and cutoff](ThreePowers.lean)
+
+**Use of the three powers.** For one choice of $N$, the proof only needs its two companions to be exact powers with coprime bases greater than one. It applies equally to their sum and positive difference, with $H$ the largest of the three terms. In a three-power equality it applies at every term with its own $T$. In particular let $T_*=\min(rs,ru,su)/L$. If $T_*\ge T_0(\varepsilon)$, then at the common cutoff $y=T_*^{1/4}$ each term contributes at least $H^{1-\varepsilon}$. The three supports are disjoint, so $(A^r B^s C^u)_{>y}\ge H^{3(1-\varepsilon)}$ and each base supplies a different prime greater than $y$. The conclusion allows one prime of high multiplicity to supply this size in each term.
+
+The earlier fixed-support estimate (4) bounds $rs/L$ with a constant depending on all the primes of $C$. Estimate (1) controls a small-prime share of a large summand with that same support fixed. Here all supports may grow: in any chosen term, even a small summand, $(H/N)\,N_{\le y}\le H^\varepsilon$ at $y=T^{1/4}$ once $T\ge T_0(\varepsilon)$. This excludes a larger combined loss from the summand's size and its small primes even if its remaining support is unbounded. The unresolved cases include bounded $T$ and terms whose prime powers above the cutoff already supply the required size. An absolute height bound would require additional information on those alternatives. [Research record](research/records/large-prime-factors-with-varying-companion-exponents.json)
+
 ## Height from all three prime supports
 
 Let $(Z_1,Z_2,Z_3)=(A^r,B^s,C^u)$ and $Z_1+Z_2=Z_3=H$ be primitive and positive. Write $e_i=r,s,u$ in that order, $R_i=\operatorname{rad}(Z_i)$, $k_i=\omega(R_i)$, $R=R_1R_2R_3=\operatorname{rad}(ABC)$ and $T=1+\log R$. Each base exceeds one, so each $k_i\ge1$. Repeated exponents, fourth powers and arbitrary prime multiplicities are allowed. Set

@@ -5296,4 +5296,62 @@ theorem catalan_unabsorbed_prime {p n b : ℕ} (hp : p.Prime) (hn : p ∣ n)
 #print axioms catalan_joint_norm_degree
 #print axioms catalan_unabsorbed_prime
 
+/-- Combine the real loss and all small-prime contributions at their actual weights. -/
+theorem moving_prime_log_loss {ι : Type*} (S : Finset ι) (mass weight : ι → ℝ)
+    {arch cost totalWeight : ℝ} (hc : 0 ≤ cost) (ha : arch ≤ cost)
+    (hp : ∀ i ∈ S, mass i ≤ cost * weight i) (hw : ∑ i ∈ S, weight i ≤ totalWeight) :
+    arch + ∑ i ∈ S, mass i ≤ cost * (1 + totalWeight) := by
+  calc
+    _ ≤ cost + ∑ i ∈ S, cost * weight i := add_le_add ha (Finset.sum_le_sum hp)
+    _ = cost + cost * ∑ i ∈ S, weight i := by rw [Finset.mul_sum]
+    _ ≤ cost * (1 + totalWeight) := by
+      rw [mul_add, mul_one]
+      exact add_le_add le_rfl (mul_le_mul_of_nonneg_left hw hc)
+
+/-- For t = w⁸ and y⁴ ≤ t, the combined error is at most 500/y
+after dividing by t. -/
+theorem moving_prime_fourth_root_bound {y w : ℝ} (hy : 1 ≤ y) (hw : 1 ≤ w)
+    (hyw : y ≤ w^2) : y * (1 + 4*y^2) * (10 + Real.log (w^8))^2 ≤ 500*w^8 := by
+  have hy0 : 0 ≤ y := by linarith
+  have hw0 : 0 < w := by linarith
+  have hpow : 1 ≤ w^8 := one_le_pow₀ hw
+  have hl : 0 ≤ 10 + Real.log (w^8) := by
+    linarith [Real.log_nonneg hpow]
+  have hlog : 10 + Real.log (w^8) ≤ 10*w := by
+    rw [Real.log_pow]
+    norm_num only [Nat.cast_ofNat]
+    linarith [Real.log_le_sub_one_of_pos hw0]
+  have hmass : y * (1 + 4*y^2) ≤ 5*y^3 := calc
+    _ ≤ y * (5*y^2) := mul_le_mul_of_nonneg_left (by nlinarith [sq_nonneg (y-1)]) hy0
+    _ = _ := by ring
+  calc
+    _ ≤ (5*y^3) * (10*w)^2 :=
+      mul_le_mul hmass (pow_le_pow_left₀ hl hlog 2) (sq_nonneg _) (by positivity)
+    _ ≤ (5*(w^2)^3) * (10*w)^2 := by
+      exact mul_le_mul_of_nonneg_right
+        (mul_le_mul_of_nonneg_left (pow_le_pow_left₀ hy0 hyw 3) (by norm_num)) (sq_nonneg _)
+    _ = _ := by ring
+
+/-- The individual lower bounds at larger cutoffs add at a common smaller cutoff. -/
+theorem moving_prime_common_cutoff {ι γ : Type*} (I : Finset ι) (primes : ι → Finset γ)
+    (size : γ → ℝ) (mass : ι → γ → ℝ) (cutoff : ι → ℝ) {y lower : ℝ}
+    (hy : ∀ i ∈ I, y ≤ cutoff i) (hm : ∀ i ∈ I, ∀ q ∈ primes i, 0 ≤ mass i q)
+    (h : ∀ i ∈ I, lower ≤ ∑ q ∈ (primes i).filter (fun q => cutoff i < size q), mass i q) :
+    (I.card : ℝ) * lower ≤ ∑ i ∈ I, ∑ q ∈ (primes i).filter (fun q => y < size q), mass i q := by
+  calc
+    _ = ∑ _i ∈ I, lower := by simp
+    _ ≤ _ := by
+      apply Finset.sum_le_sum
+      intro i hi
+      apply (h i hi).trans (Finset.sum_le_sum_of_subset_of_nonneg ?_ ?_)
+      · intro q hq
+        obtain ⟨hqmem, hqcut⟩ := Finset.mem_filter.mp hq
+        exact Finset.mem_filter.mpr ⟨hqmem, lt_of_le_of_lt (hy i hi) hqcut⟩
+      · intro q hq _
+        exact hm i hi q (Finset.mem_filter.mp hq).1
+
+#print axioms moving_prime_log_loss
+#print axioms moving_prime_fourth_root_bound
+#print axioms moving_prime_common_cutoff
+
 end Beal
