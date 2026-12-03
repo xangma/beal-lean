@@ -1,0 +1,27 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "height-from-the-least-inverse-denominator",
+  "question": "Can an exact difference of one bound the height?",
+  "source": "Results.md#a-unit-difference-for-every-primitive-sum",
+  "based_on": "1e1883dfb9048254ecd604117d513302e1f18cb7",
+  "hypotheses": [
+    {"role": "setting", "statement": "Take a positive primitive equality X=Aʳ, Y=Bˢ, X+Y=H=Cᵘ on pairwise coprime bases greater than one. Each label is independently 4 or an odd prime, and all prime factors and multiplicities are free."},
+    {"role": "setting", "statement": "Let q be the least positive integer with qX≡±1 modulo H. Since X and H are coprime there are integers 1≤a<q≤H/2 and δ∈{−1,1} with qX−aH=δ. The same q works for Y with the opposite sign. The equation supplies q for every summand size."},
+    {"role": "extra", "statement": "For the uniform cutoff fix Q₀≥2 and take q≤Q₀. The checkpoint should test bounded least exponent as an intermediate case and identify any remaining dependence upon it."}
+  ],
+  "claim": "There is an effectively computable function F such that H≤F(Q₀) for every equality in the stated family with q≤Q₀, independently of all three labels and base primes.",
+  "connection": "A proof would give a finite computable search for every fixed Q₀. In an unbounded-height sequence of counterexamples, the least inverse denominator would then have to tend to infinity effectively. A finite search for the full conjecture would still need a bound on that denominator or a separate argument for large values.",
+  "method": "Use the simultaneous unit differences qAʳ−aCᵘ=δ, qBˢ−(q−a)Cᵘ=−δ and (q−a)Aʳ−aBˢ=δ. First test a uniform height cutoff when any one label and Q₀ are bounded, in all three placements, using an integral polynomial with simple roots. Then test whether the two signed differences on the same terms force a bound on the least label depending only on Q₀. Distinguish an exponent estimate involving log H from a height cutoff.",
+  "outcome": "open",
+  "evidence": [
+    {"kind": "written_proof", "covers": "support", "source": "Results.md#a-unit-difference-for-every-primitive-sum", "scope": "Coprimality supplies the least signed inverse and the three unit differences for every placement. It gives q≤H/2."},
+    {"kind": "reference", "covers": "support", "source": "https://publi.math.unideb.hu/paper/1797/download/10_5486_PMD_2013_5748.pdf#page=4", "scope": "Bérczes, Evertse and Győry, Theorems 2.1 and 2.3 give effective height and exponent bounds for f(x)=b yᵐ with f separable. Their bounds depend on the polynomial degree and coefficients."}
+  ],
+  "remaining": "Bound the height at fixed denominator with the least exponent free, or give the strongest effective intermediate result and the exact dependence that prevents this deduction. The equation gives no fixed ceiling on q in this argument.",
+  "related": [
+    {"relation": "consults", "id": "exponent-remainders-for-near-equal-summands"},
+    {"relation": "consults", "id": "height-from-one-base-at-bounded-catalan-degree"},
+    {"relation": "consults", "id": "height-from-any-base-with-bounded-median"}
+  ]
+}

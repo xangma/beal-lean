@@ -6,13 +6,13 @@
 
 ## Current direction
 
-### Do nearly equal summands bound the product of the two largest exponents?
+### Can an exact difference of one bound the height?
 
-Write $X=A^r$, $Y=B^s$ and $X+Y=H=C^u$ for a hypothetical primitive equality, and order its three exponents as $e_1\le e_2\le e_3$. If the summands differ by at most $H^{1-\varepsilon}$ for a fixed $0<\varepsilon<1$, must $e_2e_3\le C(\varepsilon)\log H$ for an effective constant independent of the bases and exponents? The earlier height inequality controls the two smallest exponents across all summand sizes. [Research record](research/records/largest-exponent-pair-near-equal-summands.json) · [Earlier height bound](Results.md#height-and-the-product-of-the-two-smallest-exponents)
+Write $X=A^r$, $Y=B^s$ and $X+Y=H=C^u$ for a hypothetical primitive equality. Since $X$ and $H$ are coprime, there is a least positive denominator $q$ for which $qX-aH=\pm1$ for some integer $a$. If $q$ stays below a fixed number, can the height $H$ grow without bound? The target is an effective height cutoff depending only on that number, with all three exponents free. [Research record](research/records/height-from-the-least-inverse-denominator.json)
 
-Exact addition gives $|X-Y|=|H-2X|=|H-2Y|$. A small difference therefore gives three close ratios, $X/Y$, $2X/H$ and $2Y/H$. The last two use the third integer power and the fixed factor $2$. The first test is to bound every exponent pair using these three ratios, keeping track of any factor that grows with the height.
+The same denominator gives $qY-(q-a)H=\mp1$ and $(q-a)X-aY=\pm1$. These identities hold however the summands split the total. The first test is whether a bound on any one exponent gives a height cutoff, and whether the two signed equations together can remove that extra hypothesis. [Identities and exact scope](Results.md#a-unit-difference-for-every-primitive-sum)
 
-The cubic denominator test is closed. At $G=X^2+XY+Y^2$, the modular roots supplied by the equation are too large to transfer an exponent between distinct terms by size. When two terms already share a prime exponent $p\ge5$, they do force a prime $q\equiv1\pmod{3p}$ dividing $G$ and coprime to all three terms. The third term remains unrestricted. [Proof and scope](Results.md#transferring-integer-roots-at-the-cubic-denominator)
+When the summands differ by at most $H^{1-\varepsilon}$, the product of the two largest exponents $e_2e_3$ is at most $10^{12}\varepsilon^{-2}(1+\log e_2)\log H$. The extra logarithm can be removed in several cases, including when any exponent repeats. The question for growing exponent remainders is parked. [Theorem and remaining case](Results.md#the-two-largest-exponents-near-equal-summands)
 
 ## Pathways to resolving the conjecture
 
@@ -29,7 +29,7 @@ config:
 ---
 flowchart TD
     accTitle: Which arguments reach a primitive Beal equality
-    accDescr: Transferred roots at the cubic denominator are too large to give an integer power. The active question asks whether a small difference between the summands bounds the product of the two largest exponents.
+    accDescr: Nearly equal summands bound the two largest exponents. The active question asks whether the least denominator giving an exact difference of one can bound the height for any split of the two summands.
     B["A hypothetical primitive equality"]
     B -->|Squarefree parts of all three terms| SC["A smaller positive primitive sum exists<br/>in the same three square classes"]
     SC --> SM["Retired · Use a minimum-height conic point<br/>to descend with all three powers"]
@@ -135,7 +135,9 @@ flowchart TD
     LPM --> LWR["Large designated exponent products supply<br/>an odd retained prime in a companion"]
     LWR -->|Supplies the retained prime| WF
     B -->|Valuation of the even term| LPH["A bound for the two smallest exponents<br/>at every height and every dyadic depth"]
-    B -.->|Difference between the two summands| LCG["Do nearly equal summands bound<br/>the two largest exponents?"]
+    B -->|Nearly equal summands| LCG["The two largest exponents have a product<br/>bounded by log H times a logarithmic factor"]
+    LCG -.-> LCL["Parked · Remove the logarithmic factor<br/>when the exponent remainder grows"]
+    B -.->|Least signed inverse of a summand modulo H| FINV["Can the denominator giving an exact<br/>difference of one bound the height?"]
     LPH --> LDC["Retired · Full precision at 2 and the real sizes<br/>allow near sums with unbounded exponent ratio"]
     LPM -->|The same examples pass the size estimates| LDC
     FX -.-> FA["Parked · Force a divisor by excluding<br/>every smooth trace-two fibre at a short prime"]
@@ -144,7 +146,7 @@ flowchart TD
     CG --> RG["Retired · Recover the parameter from varying<br/>rank-two polarized moduli over Q"]
     DA -.-> DP["Parked · Exclude the remaining cases<br/>where p is the only odd witness"]
     classDef active fill:#d9f4e9,stroke:#24624c,color:#123c2f,stroke-width:3px
-    class LCG active
+    class FINV active
     click B href "Beal.lean"
     click SC href "#a-smaller-sum-in-the-same-square-classes"
     click SM href "#minimum-height-conic-descent"
@@ -223,7 +225,9 @@ flowchart TD
     click JMS href "#size-of-the-modular-degree-divisor"
     click CDR href "#short-root-transfer-at-the-cubic-denominator"
     click CDT href "#a-detecting-prime-for-a-repeated-exponent"
-    click LCG href "#current-direction"
+    click LCG href "#largest-exponents-at-near-equal-summands"
+    click LCL href "#linear-bound-with-growing-exponent-remainder"
+    click FINV href "#current-direction"
     click P href "#the-common-lift-modulo-p-squared"
     click H href "FullConjecture.md#a-height-estimate-that-would-suffice"
     click HC href "#height-from-three-prime-supports"
@@ -253,6 +257,7 @@ Each route links to its hypotheses and evidence. The [full results catalogue](Re
 
 | Route | Result and evidence |
 | --- | --- |
+| <a name="largest-exponents-at-near-equal-summands"></a>Largest exponents at near-equal summands | Put $L=\log H$ and order the labels $e_1\le e_2\le e_3$. If the summands differ by at most $H^{1-\varepsilon}$, their own exponent product satisfies $rs\le10^9\varepsilon^{-2}L$, and $e_2e_3\le10^{12}\varepsilon^{-2}(1+\log e_2)L$ in every placement. The bound is linear in $L$ when a largest pair has bounded exponent remainder, any label repeats, or any base is a power of two. [Proof and constants](ThreePowers.md#the-two-largest-exponents-near-equal-summands) |
 | <a name="a-detecting-prime-for-a-repeated-exponent"></a>A detecting prime for a repeated exponent | If two distinct terms in a primitive sum $X+Y=H$ are $p$-th powers for a prime $p\ge5$, their integer roots give an element of order $p$ modulo some prime $q\mid X^2+XY+Y^2$ with $3p\mid q-1$. The equation supplies this prime even if $p$ itself divides the denominator. [Proof of detection](FermatCubicDenominator.md#simultaneous-roots-at-the-cubic-denominator) |
 | <a name="joint-divisor-of-the-modular-degree"></a>Joint divisor of the modular degree | Write $m_\ell=v_\ell(XYH)$. For any positive primitive sum with $8\mid XYH$, the part prime to six of the product of the $m_\ell$ over odd primes dividing $XYH$ divides the classical optimal Frey modular degree. This includes contributions from every base carrying a prime label $p\ge5$, including repeated labels. [Proof, size and scope](Results.md#all-prime-labels-in-one-modular-degree) |
 | <a name="height-and-the-two-smallest-exponents"></a>Height and the two smallest exponents | With $L=\log H$ and $\beta$ the multiplicity of 2 in the even base $w$, every primitive equality satisfies $\beta(e_1e_2)^{3/2}<6{,}000{,}000L^2(1+\log L)$. A linear bound holds at unequal odd-base depths and when the common available depth is at least $\log(w)/\beta$. [Bounds, scope and verification](Results.md#height-and-the-product-of-the-two-smallest-exponents) |
@@ -348,6 +353,7 @@ Each route links to its hypotheses and evidence. The [full results catalogue](Re
 
 | Route | Reopening condition and evidence |
 | --- | --- |
+| <a name="linear-bound-with-growing-exponent-remainder"></a>Linear bound with a growing exponent remainder | When a largest pair includes the right-hand exponent, the coefficient $2$ enters both comparisons with $H$. Cancelling it removes that exponent as well. Exponent and height parameters alone permit $e_2e_3/\log H$ to grow. Reopening this step needs a further constraint on the integer bases in an exact equality. [Scope and open implication](research/records/largest-exponent-pair-near-equal-summands.json) |
 | <a name="unrestricted-height-from-one-base"></a>Unrestricted height from one base | At $U=2$ with distinct odd prime labels the required root degree equals the product of the two companion labels. The argument needs control of this degree at the same base, or a height estimate uniform in it. [Exact degree and local example](PerfectPowerGap.md#a-catalan-cutoff-when-both-companion-exponents-vary) · [Unrestricted question](research/records/height-from-one-base-with-varying-companion-exponents.json) |
 | <a name="small-prime-for-the-two-traces"></a>A sufficiently small prime for the two traces | For any search bound, primitive sums with both outside powers and the required local roots can miss the entire range. Reopen with a bound for the field of a genuine primitive three-power equality that puts a prime with both actions inside the Weil range. [Construction and missing global input](JointTracePrime.md#how-far-the-least-prime-can-move-on-controls) · [Unresolved question](research/records/one-prime-for-both-frobenius-traces.json) |
 | <a name="forcing-by-smooth-fibre-exclusion"></a>Forcing a divisor by excluding smooth fibres | All 641 smooth parameters fail at $q=643$ for $(d,e,p)=(7,23,107)$ under an unverified residual comparison at 107. Each smooth parameter can occur on a locally primitive three-power model. Reopen with a proof excluding the required isogeny class for all parameters along an unbounded family. [Certificate and surviving case](ExactTracePrimes.md#which-smooth-parameters-the-powers-permit) |
