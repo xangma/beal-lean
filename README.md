@@ -6,13 +6,13 @@
 
 ## Current direction
 
-### Does the Frey curve modulo three give a new test at the forced cube-base primes?
+### Can the primes of one base bound the height when both companion exponents grow?
 
-Let $A^r+B^s=C^u=H$ be a least-height primitive counterexample and $R=\operatorname{rad}(ABC)$. Either $R^{156}<H^{103}$, or the equation supplies the prime required for the Frey comparison at the largest exponent $p$. On this second branch a cube-labelled term exists. In each such term $U^3$, the product of primes $\ell$ occurring once in $U$ and dividing none of $6rsu$ exceeds $H^{1/10}$. Each has valuation three in $A^rB^sC^u$. The comparison at $p$ forbids a set of primes from dividing the base carrying $p$. It remains open whether that base must contain a forbidden prime. [Retained-prime theorem](Results.md#the-radical-exceptions-supply-a-retained-frey-prime) · [Forbidden-divisor theorem](FreyWitnessFrobenius.md#forcing-the-incompatibility-for-every-target)
+Take any primitive equality $A^r+B^s=C^u=H$. Choose one of its three terms $N=U^a$ and let $P$ be the largest prime divisor of $U$. The repository gives an effective height bound from $P$ alone when $H^{103}\le\operatorname{rad}(ABC)^{156}$. At any radical it also gives a bound if the median exponent is bounded. Does $P$ alone give an effective height bound across all three independently varying exponents? [Earlier height bounds](PerfectPowerGap.md#a-height-cutoff-from-any-one-base) · [Research record](research/records/height-from-one-base-with-varying-companion-exponents.json)
 
-Can the same curve give a restriction at a prime known to divide $U$? It has full mod-three image on this branch. At each of the primes $\ell$ above, its 3-torsion is unramified, so Frobenius can be tested there. The test asks whether its action on the points of order three gives information beyond the known splitting of the four lines, the split multiplicative sign and the cubic residues of the companion terms. It covers both possible residues of $\ell$ modulo three. [Research record](research/records/mod-three-frobenius-at-the-forced-cube-primes.json) · [Known splitting at base primes](ConjugateHalfNorms.md#residue-degrees-at-the-actual-base-primes) · [Cubic quotient of the 3-division field](https://kclpure.kcl.ac.uk/portal/files/100287607/2018_Bisatt_Matthew_David_1681190_ethesis.pdf#page=94)
+Write the other terms as $V^k$ and $Y^m$. Dividing by $N$ and taking roots gives a signed Catalan equation over a number field. The only primes allowed in the denominators lie above primes of $U$. Koymans gives effective bounds over a fixed field with fixed allowed primes. The test is whether the multiplicities of primes in $N$ control the field needed for both roots as $k$ and $m$ vary. A height bound depending on $P$ would leave candidates where all three bases acquire larger primes. [Koymans, Theorem 1.1](https://arxiv.org/pdf/1610.06440#page=2)
 
-An additional restriction would still need to be violated at an actual prime of the cube base to give a contradiction. Candidates satisfying $R^{156}<H^{103}$ also need a height bound or a separate exclusion. [Unrestricted height question](FullConjecture.md#a-height-estimate-that-would-suffice)
+The previous modular argument still supplies a retained prime on every least-height radical exception. The test modulo three at that prime recovers information already fixed by the equation. To use the forbidden-divisor theorem, the equation must also force a prime from the forbidden set to divide the base carrying the largest exponent. [Retained-prime theorem](Results.md#the-radical-exceptions-supply-a-retained-frey-prime) · [Mod-three comparison](Results.md#mod-three-frobenius-at-the-forced-primes)
 
 ## Pathways to resolving the conjecture
 
@@ -29,7 +29,7 @@ config:
 ---
 flowchart TD
     accTitle: Which arguments reach a primitive Beal equality
-    accDescr: When the radical estimate fails, primes of multiplicity three supply the witness for the comparison at the largest exponent. The active question tests Frobenius modulo three at these actual primes of a cube base.
+    accDescr: The active question asks whether the primes of one base bound the height as both companion exponents vary. On the radical exceptions, the witness for the Frey comparison is established and its mod-three Frobenius is fixed by the cubic residues.
     B["A hypothetical primitive equality"]
     B -->|Squarefree parts of all three terms| SC["A smaller positive primitive sum exists<br/>in the same three square classes"]
     SC --> SM["Retired · Use a minimum-height conic point<br/>to descend with all three powers"]
@@ -123,15 +123,16 @@ flowchart TD
     RP -->|If the radical estimate fails| RW["Each cube base supplies primes that survive<br/>level lowering at the largest exponent"]
     PG -->|Size relative to the exponent| RW
     RW -->|Supplies the retained prime| WF
-    RW -.-> MF["Does the action on 3-torsion add a test<br/>at these actual primes of a cube base?"]
-    FI -.-> MF
+    RW --> MF["Retired · Extract a further restriction<br/>from 3-torsion at a forced cube-base prime"]
+    FI --> MF
+    B -.-> CAT["Can the primes of one base bound the height<br/>when both companion exponents grow?"]
     FX -.-> FA["Parked · Force a divisor by excluding<br/>every smooth trace-two fibre at a short prime"]
     WF --> RC["Retired · Force this divisor by<br/>companion-power reciprocity"]
     B --> CG["The four-point factor has good reduction<br/>away from the signature primes and 2"]
     CG --> RG["Retired · Recover the parameter from varying<br/>rank-two polarized moduli over Q"]
     DA -.-> DP["Parked · Exclude the remaining cases<br/>where p is the only odd witness"]
     classDef active fill:#d9f4e9,stroke:#24624c,color:#123c2f,stroke-width:3px
-    class MF active
+    class CAT active
     click B href "Beal.lean"
     click SC href "#a-smaller-sum-in-the-same-square-classes"
     click SM href "#minimum-height-conic-descent"
@@ -199,7 +200,8 @@ flowchart TD
     click HB href "#height-from-the-primes-of-any-one-base"
     click PG href "#prime-growth-in-each-base"
     click RW href "#retained-primes-from-the-cube-bases"
-    click MF href "#current-direction"
+    click MF href "#mod-three-at-a-forced-cube-base-prime"
+    click CAT href "#current-direction"
     click P href "#the-common-lift-modulo-p-squared"
     click H href "FullConjecture.md#a-height-estimate-that-would-suffice"
     click HC href "#height-from-three-prime-supports"
@@ -345,6 +347,7 @@ Each route links to its hypotheses and evidence. The [full results catalogue](Re
 
 | Route | Demonstrated obstacle and evidence |
 | --- | --- |
+| <a name="mod-three-at-a-forced-cube-base-prime"></a>Mod-three Frobenius at a forced cube-base prime | At every supplied prime, the common cubic field fixes the orientation when the prime is $1\bmod 3$. For primes $2\bmod 3$ there is only one symplectic class. The comparison adds no restriction on the base. [Proof and verification](Results.md#mod-three-frobenius-at-the-forced-primes) |
 | <a name="the-radical-bound-from-four-norms"></a>Transferring the radical bound through all four norms | The norm at a base prime of multiplicity equal to its noncubic label can be exhausted by the original divisibility. At multiplicity three a cube can yield ideal valuation one. The three exceptional signature sets still admit a failure of the target bound. [Exact calculation](ConjugateHalfNorms.md#the-radical-loss) · [Transfer record](research/records/radical-bound-from-the-four-conjugate-halves.json) |
 | <a name="the-natural-index-three-on-the-fermat-cubic"></a>A contradiction from the natural index three | At the triple of a rational point with even first denominator, the power of two in the denominator is unchanged. Every perfect-power denominator there already meets Reynolds’s necessary divisibility. An independently supplied rational half gives a different test under an explicit condition. [Proof and scope](FermatCubicDenominator.md#where-reynolds-gives-a-restriction) · [Transfer record](research/records/perfect-power-denominator-on-the-fermat-cubic.json) |
 | <a name="polynomial-substitutions-from-one-equality"></a>Polynomial substitutions from one equality | On $Z^u=XM^d+YN^d$ with $d=\operatorname{lcm}(r,s)$, take two polynomial multipliers with nonconstant ratio and no common curve of zeros. If they give a power identically, the only positive primitive pair they can produce from $(1,1,C)$ is $(1,1)$. Powers occurring only at individual integer points remain possible. [Proof and hypotheses](PrimitivePowerAmplification.md#polynomial-substitutions-using-the-third-root) |

@@ -16,7 +16,9 @@ On the same radical exceptions, the largest prime $P$ of **each** base satisfies
 
 If a least-height primitive counterexample fails $R^{156}<H^{103}$, it has a cube-labelled term. In **each** such term $U^3$, the product of the primes $\ell$ occurring once in $U$ and dividing none of $6rsu$ exceeds $H^{1/10}$. Each has valuation three in $A^rB^sC^u$ and supplies a retained prime for the largest prime label $p$, including at base-two Wieferich exponents. The largest such $\ell$ satisfies $\ell/p>(\log\log H)/(11K)$ with an effective absolute $K$. The product bound holds from the published height floor $2^{80}$. The forbidden-divisor theorem now applies throughout this branch. A contradiction still needs an actual prime divisor of the $p$-labelled base in the resulting forbidden set. [Proof and thresholds](FreyWitnessFrobenius.md#a-cube-base-supplies-a-retained-prime) · [Research record](research/records/cubic-primes-retained-on-the-radical-exceptions.json)
 
-At each supplied $\ell$ the mod-three symplectic comparison adds no further restriction. Over $\mathbb Q(\zeta_3)$ the Frey division field and the companion cube-root field intersect exactly in the cubic discriminant field. For $\ell\equiv1\bmod3$ its character already fixes which of the two nonzero transvections occurs, or gives a scalar when the character vanishes. For $\ell\equiv2\bmod3$ the eigenvalues $1,-1$ give one symplectic conjugacy class. [Proof and Lean checks](FreyWitnessFrobenius.md#mod-three-frobenius-at-a-prime-of-the-cube-base) · [Research record](research/records/mod-three-frobenius-at-the-forced-cube-primes.json)
+## Mod-three Frobenius at the forced primes
+
+At each prime $\ell$ supplied by the retained-prime theorem, the mod-three symplectic comparison adds no further restriction. Over $\mathbb Q(\zeta_3)$ the Frey division field and the companion cube-root field intersect exactly in the cubic discriminant field. For $\ell\equiv1\bmod3$ its character already fixes which of the two nonzero transvections occurs, or gives a scalar when the character vanishes. For $\ell\equiv2\bmod3$ the eigenvalues $1,-1$ give one symplectic conjugacy class. [Proof and Lean checks](FreyWitnessFrobenius.md#mod-three-frobenius-at-a-prime-of-the-cube-base) · [Research record](research/records/mod-three-frobenius-at-the-forced-cube-primes.json)
 
 ## The radical on the rational-half branch
 
@@ -1267,6 +1269,8 @@ At $p=31$, a primitive solution with $3\mid BC$ and $5\mid AC$ would give a four
 ## Reproduce
 
 ### Lean and PARI/GP
+
+At worker revision `adaf6ed`, Lean 4.36.0 checks `Beal.cube_frobenius_digit` and `Beal.cube_frobenius_quaternion_coset` with `lake env lean ThreePowers.lean`. They verify the sign of the cubic character and the conjugacy criterion for determinant-one trace-two matrices. The field intersection, its orientation and the inert-prime case have written proofs. [Proof and research record](#mod-three-frobenius-at-the-forced-primes)
 
 At worker revision `e28def5`, `lake env lean Beal.lean` with Lean 4.36.0 checks `Beal.cubic_companion_product_bound`, `Beal.cubic_simple_prime_mass`, `Beal.cubic_removed_label_bound`, `Beal.cubic_retained_prime_product` and `Beal.cubic_retained_multiplicity`. They give the estimate for the two companions, the multiplicity-one product before and after removing the label primes, the cost of that removal and the resulting valuation three. The relative size of the largest witness and the Frey inertia comparison have written proofs. Run `python3 -B verify_reciprocal_radical.py` for the exponent partition and `python3 -B verify_full_support.py` for the supporting finite checks. The height floor itself comes from the published search. [Proof and research record](#the-radical-exceptions-supply-a-retained-frey-prime) · [Sikora, §2](https://arxiv.org/pdf/2410.21552#page=2)
 
