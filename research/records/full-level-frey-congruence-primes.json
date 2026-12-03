@@ -3,7 +3,7 @@
   "schema_version": 2,
   "id": "full-level-frey-congruence-primes",
   "question": "Do the three powers restrict congruences at the Frey curve’s own level?",
-  "source": "README.md#current-direction",
+  "source": "FullLevelFreyCongruences.md",
   "based_on": "542eaf36413c963b581b9f3ae17dcb16e8a179bf",
   "hypotheses": [
     {
@@ -19,8 +19,8 @@
   ],
   "claim": "For every such E and [g], every prime q≥5 dividing η_f([g]) divides N r s u or v_l(Δ) for at least one prime l dividing N.",
   "connection": "This would restrict the primes contributing to the full-level part of Pasten’s height estimate for an individual Beal equality. An upper bound for their exponents, the contributions from all forms and an effective height slope small enough to use the radical inequality would still be needed.",
-  "method": "Test a prime q outside the listed factors. The Frey discriminant makes inertia nontrivial modulo q at every odd bad prime. Determine whether the three power conditions also preclude a distinct form new at every prime of the same conductor. Check how a congruence modulo a coefficient prime above q is detected by η. If the local data leave a same-level congruence possible, seek a certified example on a primitive sum with two exact powers or a structural obstruction to the proposed inference. State exactly which power conditions a control satisfies.",
-  "outcome": "open",
+  "method": "Factor the rational eigencharacter modulo q through the image of the other orbit's eigencharacter. Compare Frobenius on the unique quotient by the inertia-fixed line at each ramified multiplicative prime. Test the same-sign case on a primitive two-power sum by computing the exact newspace, reducing at a single coefficient prime and evaluating an operator away from the level.",
+  "outcome": "inconclusive",
   "evidence": [
     {
       "kind": "reference",
@@ -39,9 +39,29 @@
       "covers": "support",
       "source": "ModularDegree.md#what-one-lowered-eigenform-detects",
       "scope": "A removed multiplicative prime can bound the depth of a congruence with one lowered form. A form of exact level N supplies no removed prime by its level."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "FullLevelFreyCongruences.md#the-condition-at-a-retained-prime",
+      "scope": "For q≥5 away from N dividing the index, every multiplicative ℓ with differing signs satisfies q | gcd(ℓ+1,vℓ(Δ)). Two forms new at the same level can carry the same ramified local representation. The conclusion allows all three labels, all prime supports and every placement of the even term."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "ThreePowers.lean",
+      "declaration": "Beal.full_level_kernel_factors",
+      "command": "lake env lean ThreePowers.lean",
+      "scope": "Checks the equivalence between divisibility of all integer values on an ideal and factorization of the character modulo q through that ideal's quotient. Lying over to a single coefficient prime is the written step."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "FullLevelFreyCongruences.md#an-exact-index-at-level-129",
+      "scope": "The index is exactly 5 for 16+27=43 and a cubic target of exact level 129. This exhibits a same-sign full-level congruence with both odd bad primes ramified. The right term 43 has no reduced-power presentation."
     }
   ],
-  "remaining": "No argument yet uses all three exact powers to bound the full-level congruences. A two-power example or a finite search alone would leave the three-power claim open.",
+  "remaining": "An argument using the third global root would have to rule out same-sign congruences at primes outside the proposed set. The retained local data permit them and the certificate realizes one for two powers. No primitive three-power equality is excluded by this test, and the full-level contribution to the required height bound remains uncontrolled.",
   "related": [
     {
       "relation": "consults",

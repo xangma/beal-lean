@@ -19,6 +19,7 @@ public import Mathlib.LinearAlgebra.Matrix.Trace
 public import Mathlib.LinearAlgebra.Matrix.SpecialLinearGroup
 public import Mathlib.NumberTheory.Padics.Hensel
 public import Mathlib.NumberTheory.Padics.PadicVal.Basic
+public import Mathlib.RingTheory.Ideal.Quotient.Defs
 public import Mathlib.RingTheory.Polynomial.Dickson
 public import Mathlib.RingTheory.UniqueFactorizationDomain.Nat
 public import Mathlib.Tactic.LinearCombination
@@ -5030,5 +5031,22 @@ theorem amplification_tied_weight {d c h : ℚ} (hd : 6 < d) (hc : 2 / 3 ≤ c)
 #print axioms amplification_scaling_orbit
 #print axioms amplification_binary_degree
 #print axioms amplification_tied_weight
+
+/-- Modulo q the rational eigencharacter factors through the quotient by I
+exactly when every value it takes on I is divisible by q. -/
+theorem full_level_kernel_factors {T : Type*} [CommRing T] (I : Ideal T)
+    (f : T →+* ℤ) (q : ℕ) :
+    (∀ t ∈ I, (q : ℤ) ∣ f t) ↔
+    ∃ φ : (T ⧸ I) →+* ZMod q, ∀ t, φ (Ideal.Quotient.mk I t) = (f t : ZMod q) := by
+  constructor
+  · intro h
+    refine ⟨Ideal.Quotient.lift I ((Int.castRingHom (ZMod q)).comp f) ?_, fun _ => rfl⟩
+    intro t ht
+    exact (ZMod.intCast_zmod_eq_zero_iff_dvd (f t) q).2 (h t ht)
+  · rintro ⟨φ, hφ⟩ t ht
+    apply (ZMod.intCast_zmod_eq_zero_iff_dvd (f t) q).1
+    rw [← hφ, Ideal.Quotient.eq_zero_iff_mem.mpr ht, map_zero]
+
+#print axioms full_level_kernel_factors
 
 end Beal

@@ -350,6 +350,8 @@ Run `lake env lean ThreePowers.lean`. The complete file passed on Lean 4.36.0. T
 
 [Trace degree and fixed-pair finiteness](research/records/finiteness-when-one-lowered-form-has-bounded-trace-degree.json) · [Precision for a single eigenform](research/records/precision-of-a-single-lowered-eigenform.json)
 
+At the Frey curve's exact level, an index prime $q\ge5$ away from the level must divide both $\ell+1$ and $v_\ell(\Delta_{\min})$ at every multiplicative prime $\ell$ where the two signs differ. All signs can agree. For $2^4+3^3=43$ the Frey form and the cubic orbit at level $129$ have congruence index exactly $5$, with signs $+1$ at $3$ and $-1$ at $43$. The sum $43$ is prime, so the proposed restriction for three powers remains open. [Proof and certificate](FullLevelFreyCongruences.md) · [Level-129 index](research/records/level-129-frey-congruence-index.json) · [Three-power question](research/records/full-level-frey-congruence-primes.json)
+
 ## The even exponent in the classical modular degree
 
 Let $X+Y=H$ be a primitive positive equality of three powers of exponents greater than two. Write its unique even term as $B^p$ with $p\ge5$ prime. The Frey curve $E:y^2=x(x-X)(x+Y)$ has conductor $N$. Let $\delta_{1,N}$ be the degree of the parametrization from $X_0(N)$ to the optimal elliptic curve in the isogeny class of $E$. If $S$ is the set of odd primes dividing $B$, then
