@@ -350,7 +350,9 @@ Run `lake env lean ThreePowers.lean`. The complete file passed on Lean 4.36.0. T
 
 [Trace degree and fixed-pair finiteness](research/records/finiteness-when-one-lowered-form-has-bounded-trace-degree.json) · [Precision for a single eigenform](research/records/precision-of-a-single-lowered-eigenform.json)
 
-At the Frey curve's exact level, an index prime $q\ge5$ away from the level must divide both $\ell+1$ and $v_\ell(\Delta_{\min})$ at every multiplicative prime $\ell$ where the two signs differ. All signs can agree. For $2^4+3^3=43$ the Frey form and the cubic orbit at level $129$ have congruence index exactly $5$, with signs $+1$ at $3$ and $-1$ at $43$. The sum $43$ is prime, so the proposed restriction for three powers remains open. [Proof and certificate](FullLevelFreyCongruences.md) · [Level-129 index](research/records/level-129-frey-congruence-index.json) · [Three-power question](research/records/full-level-frey-congruence-primes.json)
+## Congruences at the Frey curve’s exact level
+
+For any reduced signature, an index prime $q\ge5$ outside the conductor must divide both $\ell+1$ and $v_\ell(\Delta_{\min})$ at every multiplicative prime $\ell$ where the two newforms have opposite signs. For $2^4+3^3=43$, the Frey form and the cubic-coefficient orbit at level $129$ have congruence index exactly $5$, with matching signs $+1$ at $3$ and $-1$ at $43$. The bad discriminant valuations are $6$ and $2$. Since $43$ is prime, the proposed restriction for three powers remains open. [Proof and certificate](FullLevelFreyCongruences.md) · [Opposite-sign condition](research/records/opposite-signs-at-full-frey-level.json) · [Level-129 index](research/records/level-129-frey-congruence-index.json) · [Three-power question](research/records/full-level-frey-congruence-primes.json)
 
 ## The even exponent in the classical modular degree
 
@@ -1209,6 +1211,8 @@ At $p=31$, a primitive solution with $3\mid BC$ and $5\mid AC$ would give a four
 ## Reproduce
 
 ### Lean and PARI/GP
+
+For the exact-level congruence, run `gp -q -f verify_full_level_congruence.gp` and `lake env lean ThreePowers.lean`. At worker revision `fe57bc8`, PARI/GP 2.15.4 checked all 29 Sturm coefficients at the same prime above 5. The operator $T_7+T_2^2-6$ takes values $-5$ and $0$ on the two forms, proving the other divisibility needed for the exact index. Lean 4.36.0 checked `Beal.full_level_kernel_factors` on the full file. It verifies the quotient factorization step. The passage to one coefficient prime and the general sign condition have written proofs. [Exact certificate](verify_full_level_congruence.gp) · [Verification record](research/records/level-129-frey-congruence-index.json) · [Proof](FullLevelFreyCongruences.md)
 
 For the polynomial substitutions, run `lake env lean ThreePowers.lean`. On the complete file from worker revision `542eaf3`, Lean 4.36.0 verified `Beal.amplification_scaling_orbit`, `Beal.amplification_tied_weight` and `Beal.amplification_binary_degree`. These are the three numerical consequences of the ramification inequalities. The geometric classification, the coprimality argument at the starting point and the local lifting argument have written proofs. [Proof](PrimitivePowerAmplification.md) · [Verification record](research/records/primitive-multiplier-substitutions.json)
 

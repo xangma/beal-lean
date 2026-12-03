@@ -1,0 +1,47 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "opposite-signs-at-full-frey-level",
+  "question": "What must a full-level congruence prime divide where the two multiplicative signs differ?",
+  "source": "FullLevelFreyCongruences.md#the-condition-at-a-retained-prime",
+  "based_on": "fe57bc8e217f339d20b2918ff73b20ca80ba6e81",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Take the normalized Frey curve E of a positive primitive Beal equality with any reduced labels, its weight-two newform f, conductor N and minimal discriminant Δ. Let g be a different exact-level weight-two newform of trivial character. Allow arbitrary coefficient fields."
+    },
+    {
+      "role": "extra",
+      "statement": "A prime q≥5 not dividing N divides the away-from-N congruence index η_f([g]). The prime l is any multiplicative prime at which a_l(f) and a_l(g) have opposite signs."
+    }
+  ],
+  "claim": "For every such l, q divides both l+1 and v_l(Δ).",
+  "connection": "Opposite signs rule out a candidate congruence whenever either divisibility fails. There is no deduction that a given congruence must have a sign difference, so this result alone excludes no primitive Beal equality.",
+  "method": "Use one coefficient prime above q for the congruence, irreducibility and the local Steinberg representations. Nontrivial inertia would identify the signs through its unique fixed line. Trivial inertia on the Frey curve requires q to divide the discriminant valuation. Comparing Frobenius traces with opposite signs then forces q to divide l+1.",
+  "outcome": "proved",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "FullLevelFreyCongruences.md#the-condition-at-a-retained-prime",
+      "scope": "Derives both necessary divisibilities for all reduced signatures, any multiplicative prime, and any exact-level orbit as stated."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://arxiv.org/pdf/1505.07883#page=4",
+      "scope": "Dieulefait and Soto, Lemma 4.3 and Theorem 4.4, give the local representation and its sign-change criterion for an irreducible residual representation at a Steinberg prime."
+    }
+  ],
+  "remaining": "If every multiplicative sign agrees, this implication places no restriction on q. The three-power full-level question remains open.",
+  "related": [
+    {
+      "relation": "consults",
+      "id": "full-level-frey-congruence-primes"
+    },
+    {
+      "relation": "consults",
+      "id": "level-129-frey-congruence-index"
+    }
+  ]
+}

@@ -6,13 +6,13 @@
 
 ## Current direction
 
-### Do the three powers restrict congruences at the Frey curve’s own level?
+### Can all eligible exponents fail the prime-divisor test at once?
 
-Take a least-height primitive equality $A^r+B^s=C^u=H$. Its Frey elliptic curve has a modular form at level $N$, the conductor of the curve. A different form at the same level can agree with it modulo a prime. Pasten bounds the curve’s height using the sizes of these congruences alongside those from lower levels. Can the three exact powers restrict which primes occur at the full level? [Research record](research/records/full-level-frey-congruence-primes.json) · [Pasten, §2](https://arxiv.org/html/2609.17390v1#S2)
+Take a least-height primitive equality $X+Y=H$ and choose one reduced exponent for each term. For each prime exponent $p\ge5$ among the three, some odd prime $\ell$ occurs in $XYH$ with multiplicity indivisible by $p$. When $\ell\ne p$, the Frey curve rules out a positive-density set of prime divisors for the base of the chosen power. Could $p$ itself be the only such prime for every eligible choice of $p$? [Research record](research/records/simultaneous-singleton-witnesses.json) · [Existence of an odd witness](FreyDivisionFields.md#the-equality-supplies-a-transvection) · [Forbidden base divisors](FreyWitnessFrobenius.md)
 
-Test a prime $q\ge5$ dividing none of $N,r,s,u$ or the multiplicities of bad primes in the minimal discriminant. At each odd bad prime the multiplicity is twice its multiplicity in $A^r B^s C^u$. At those primes the residual representation still detects the bad reduction. The question is whether a congruence at the same level can survive. Even a restriction on the primes would leave their contributions and the total height to bound. [Discriminant formula](FreyDivisionFields.md#the-equality-supplies-a-transvection) · [Earlier result for a lowered form](ModularDegree.md#what-one-lowered-eigenform-detects)
+All choices use the same even term and the same prime multiplicities. Test whether simultaneous failure requires a base-two Wieferich exponent $w$, meaning $2^{w-1}\equiv1\pmod{w^2}$. If some other eligible $p$ fails this congruence, must the even term carry $w$, with $w^{p-1}\equiv1\pmod{p^2}$ and $p^{w-1}\equiv1\pmod{w^2}$? Even a guaranteed witness would leave the separate task of forcing a forbidden prime into the actual base. [Single-exponent result](DiagonalFreyPrime.md#signed-normalization-and-reciprocity) · [Remaining divisor question](research/records/force-forbidden-base-divisor.json)
 
-Put $R=\operatorname{rad}(ABC)$. Outside three exceptional sets of labels, the established $R^{156}<H^{103}$ would turn an effective upper bound $H\le K R^{3/2}$ into the finite check $2^{80}\le H<K^{104}$. No such upper bound is known here. The counting theorem still permits an isolated counterexample. [Radical partition and exceptions](ReciprocalRadical.md#the-partition) · [Height implication](ReciprocalRadical.md#the-independent-height-estimate) · [Counting theorem](PrimitiveEqualityCount.md)
+On the separate height route, write $X=A^r$, $Y=B^s$, $H=C^u$ and $R=\operatorname{rad}(ABC)$. Outside three exceptional sets of labels, the established $R^{156}<H^{103}$ would turn an effective upper bound $H\le K R^{3/2}$ into the finite check $2^{80}\le H<K^{104}$. This upper bound remains open. At level 129 a congruence prime escapes the proposed restriction on a sum with two exact powers. [Radical partition and height implication](ReciprocalRadical.md) · [Exact congruence and its scope](FullLevelFreyCongruences.md)
 
 ## Pathways to resolving the conjecture
 
@@ -29,7 +29,7 @@ config:
 ---
 flowchart TD
     accTitle: Which arguments reach a primitive Beal equality
-    accDescr: The active question tests congruences of the Frey curve at its own conductor. The height route has a radical margin outside three exceptional sets. Polynomial identities on the multiplier surface cannot produce a second primitive pair.
+    accDescr: The active question compares the possible odd-prime witnesses for all eligible exponents of the same equality. Opposite signs restrict full-level congruences. With two exact powers a same-sign congruence can survive at a prime outside the discriminant data.
     B["A hypothetical primitive equality"]
     B -->|Squarefree parts of all three terms| SC["A smaller positive primitive sum exists<br/>in the same three square classes"]
     SC --> SM["Retired · Use a minimum-height conic point<br/>to descend with all three powers"]
@@ -90,7 +90,8 @@ flowchart TD
     B --> CT["Across all exponents the count grows more slowly<br/>than every positive power of height"]
     CT -.-> CA["Parked · Would one counterexample force<br/>polynomially many others?"]
     B --> PS["Retired · Polynomial substitutions on the multiplier<br/>surface return only the original primitive pair"]
-    M -.-> FC["Open · Can a newform at the same level<br/>agree at a prime outside the discriminant data?"]
+    M --> FS["Opposite signs at a multiplicative prime<br/>restrict the congruence prime"]
+    FS -.-> FC["Parked · Control full-level congruences<br/>when all multiplicative signs agree"]
     H -.-> F["Fallback · Use a weaker uniform estimate<br/>and check the remaining finite range"]
     H -->|Test the wider estimate on Nitaj’s cubic| CP["On the Cohn family the estimate forces<br/>a large product of new primes of multiplicity one"]
     CP -.-> CH["Parked · Prove the wider height estimate<br/>along the Cohn family"]
@@ -98,6 +99,7 @@ flowchart TD
     FI5 -->|Compare the actual torsion fields| FO["Fields at distinct odd primes are independent<br/>and the possible quadratic overlap is explicit"]
     FO --> FT["Retired · Exclude additional bases from<br/>the division-field intersection"]
     FI5 -->|Use the original powers when p is the sole witness| DA["An odd prime away from p is forced<br/>under explicit conditions on p and the even term"]
+    DA -.-> SW["Open · Can every eligible exponent<br/>be its own only odd-prime witness?"]
     DA -->|Compare inertia and Frobenius| WF["A positive-density set of primes<br/>cannot divide the chosen base"]
     WF -.-> PF["Parked · Force an actual divisor of a base<br/>into its forbidden set"]
     WF --> RC["Retired · Force this divisor by<br/>companion-power reciprocity"]
@@ -105,7 +107,7 @@ flowchart TD
     CG --> RG["Retired · Recover the parameter from varying<br/>rank-two polarized moduli over Q"]
     DA -.-> DP["Parked · Exclude the remaining cases<br/>where p is the only odd witness"]
     classDef active fill:#d9f4e9,stroke:#24624c,color:#123c2f,stroke-width:3px
-    class FC active
+    class SW active
     click B href "Beal.lean"
     click SC href "#a-smaller-sum-in-the-same-square-classes"
     click SM href "#minimum-height-conic-descent"
@@ -156,7 +158,9 @@ flowchart TD
     click CT href "#counting-primitive-equalities-by-height"
     click CA href "#forcing-many-primitive-equalities"
     click PS href "#polynomial-substitutions-from-one-equality"
-    click FC href "#current-direction"
+    click FS href "#opposite-signs-at-the-full-level"
+    click FC href "#same-sign-full-level-congruences"
+    click SW href "#current-direction"
     click P href "#the-common-lift-modulo-p-squared"
     click H href "FullConjecture.md#a-height-estimate-that-would-suffice"
     click HC href "#height-from-three-prime-supports"
@@ -186,6 +190,7 @@ Each route links to its hypotheses and evidence. The [full results catalogue](Re
 
 | Route | Result and evidence |
 | --- | --- |
+| <a name="opposite-signs-at-the-full-level"></a>Opposite signs at the Frey curve’s level | Suppose a prime $q\ge5$ outside the conductor divides a full-level congruence index. At every multiplicative prime $\ell$ where the two forms have opposite signs, $q$ divides both $\ell+1$ and $v_\ell(\Delta_{\min})$. This applies across all reduced signatures. [Proof](FullLevelFreyCongruences.md#the-condition-at-a-retained-prime) |
 | <a name="counting-primitive-equalities-by-height"></a>Counting primitive equalities by height | For every $\varepsilon>0$, at most $C_\varepsilon T^\varepsilon$ distinct primitive term triples have height at most $T$, across all exponents and bases. The written proof gives a procedure for the constant. The bound permits isolated counterexamples and sparse infinite sets. Yi Yu's preprint obtained the growth rate for the broader Fermat–Catalan problem. [Proof and scope](PrimitiveEqualityCount.md) · [Yu's preprint](https://doi.org/10.5281/zenodo.24700489) |
 | <a name="radical-margin-by-signature"></a>Radical bound by exponent triple | Every reduced signature outside $(3,5,7)$, $(3,4,11)$ and the indicated two-cube family satisfies $R^{156}<H^{103}$. The first prime label in the two-cube family is $1\,000\,000\,009$. It passes the exponent tests. The existence of a corresponding equality remains open. [Partition, hypotheses and verification](ReciprocalRadical.md#the-partition) |
 | <a name="height-from-three-prime-supports"></a>Height from the primes of all three bases | Let $R=\operatorname{rad}(ABC)$ and $V=(1+r)^{\omega(A)}(1+s)^{\omega(B)}(1+u)^{\omega(C)}$. For fixed $m,\eta>0$, the conditions $\omega(R)\le m$ and $V\ge R^{1+\eta}$ bound the height effectively in terms of $m,\eta$. The prime divisors, multiplicities and all three exponents may vary. With arbitrarily many primes, $V\ge R^{8/3+\eta}$ also gives finiteness. [Proof, remaining range and checks](Results.md#height-from-the-prime-factors-of-all-three-terms) |
@@ -263,6 +268,7 @@ Each route links to its hypotheses and evidence. The [full results catalogue](Re
 
 | Route | Reopening condition and evidence |
 | --- | --- |
+| <a name="same-sign-full-level-congruences"></a>Full-level congruences with matching signs | For $2^4+3^3=43$ the index is exactly 5 at level 129. Both forms have the same signs at 3 and 43, and 5 divides neither bad discriminant valuation. Since 43 is prime, the three-power question remains open. An additional restriction supplied by the third power in a Beal equality could reopen the height argument. [Example and certificate](FullLevelFreyCongruences.md#an-exact-index-at-level-129) · [Three-power question](research/records/full-level-frey-congruence-primes.json) |
 | <a name="forcing-many-primitive-equalities"></a>Forcing many primitive equalities | An arithmetic construction taking one counterexample to at least $cT^\delta$ others up to arbitrarily large $T$, for some $c,\delta>0$, would contradict the counting theorem. A construction outside the classified polynomial identities would reopen this route. [Missing implication](PrimitivePowerAmplification.md#what-would-suffice-for-beal) |
 | <a name="uniform-radical-margin"></a>Radical exponent below two thirds for every signature | A stronger radical bound or established exclusions on the three exceptional sets would extend the result. Recent preprints claim the necessary exclusions and would give the global margin if verified. [Exact dependencies and the published GRH alternative](ReciprocalRadical.md#what-the-newer-inputs-would-change) |
 | <a name="forcing-a-forbidden-base-divisor"></a>Forcing a forbidden divisor of an actual base | The Frey comparison excludes a positive-density set. A particular base may miss that entire set. Reopen when all three powers supply a global relation forcing a hit for some choice of term and witness. [Open question](research/records/force-forbidden-base-divisor.json) |

@@ -1,0 +1,58 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "simultaneous-singleton-witnesses",
+  "question": "Can all eligible exponents fail the prime-divisor test at once?",
+  "source": "README.md#current-direction",
+  "based_on": "fe57bc8e217f339d20b2918ff73b20ca80ba6e81",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Start with a least-height primitive positive equality X+Y=H and a reduced label for each term, independently 4 or an odd prime. Let I be the set of distinct labels p≥5 and V=XYH. The claim concerns I nonempty. For each p in I put T_p={odd primes l dividing V such that p does not divide v_l(V)}."
+    },
+    {
+      "role": "reported",
+      "statement": "Every T_p is nonempty for the same equality, since 8 divides V.",
+      "source": "FreyDivisionFields.md#the-equality-supplies-a-transvection"
+    }
+  ],
+  "claim": "If T_p={p} for every p in I, at least one w in I satisfies 2^(w−1)≡1 modulo w². If I also contains a p with 2^(p−1)≠1 modulo p², the label w of the unique even term is such a prime, and for every such p both w^(p−1)≡1 modulo p² and p^(w−1)≡1 modulo w².",
+  "connection": "If proved, a signature with none of its eligible labels Wieferich to base 2 must supply a distinct odd witness for at least one label. The mutual congruences would restrict the mixed case further. The witness allows a set of forbidden base primes to be constructed. An actual divisor in that set would still have to be forced.",
+  "method": "Assume all T_p are singletons on the same integer V. Audit the one-label signed normalization and cyclotomic reciprocity for a non-Wieferich p without assuming it is the largest label. Locate p and 2 in the terms. Then use the actual label of that even term and its own witness set. Check which primes divide the two roots in each application of Gras–Quême before deducing either congruence. Address repeated labels, 3 and 4, the case I is empty and the all-Wieferich case.",
+  "outcome": "open",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "DiagonalFreyPrime.md#signed-normalization-and-reciprocity",
+      "scope": "For a largest eligible label p that is non-Wieferich to base 2, the singleton case puts 2 and p in the same term and restricts every prime divisor of the other two terms. The ordering hypothesis needs checking when a smaller label is chosen."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://www.numdam.org/item/10.5802/pmb.a-146.pdf#page=10",
+      "scope": "Gras and Quême, Corollaries 2.15–2.16. Their necessary prime-power congruences in the special cyclotomic case require a specific ideal factorization."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "FreyWitnessFrobenius.md#can-the-two-companion-powers-force-a-forbidden-divisor",
+      "scope": "The forbidden-divisor argument applies at any designated label p≥5 once a distinct retained odd prime exists. It leaves open whether a forbidden prime divides the designated base."
+    }
+  ],
+  "remaining": "Prove the simultaneous implication or identify which step fails. No assumed list of all Wieferich primes, numerical search, or result for a single designated exponent establishes it.",
+  "related": [
+    {
+      "relation": "extends",
+      "id": "odd-witness-away-from-exponent"
+    },
+    {
+      "relation": "depends_on",
+      "id": "full-galois-image-for-the-classical-frey-curve"
+    },
+    {
+      "relation": "consults",
+      "id": "frey-forbidden-base-divisors"
+    }
+  ]
+}
