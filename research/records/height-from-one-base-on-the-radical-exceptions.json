@@ -1,0 +1,54 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "height-from-one-base-on-the-radical-exceptions",
+  "question": "Can the prime factors of any one base bound the height when the radical estimate fails?",
+  "source": "README.md#current-direction",
+  "based_on": "cfa393e81bf4e394a908ec8872397539dae2cc4e",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Consider a least-height primitive positive A^r+B^s=C^u=H with independently reduced labels 4 or odd primes and R=rad(ABC). Allow all placements and all base multiplicities. For any base D>1 write P(D) for its largest prime divisor, and put P*=min(P(A),P(B),P(C))."
+    },
+    {
+      "role": "extra",
+      "statement": "Test the implication on candidates that fail R^156<H^103. There is no a priori upper bound on P*. For a chosen threshold B₀, the additional hypothesis P*≤B₀ means at least one base uses only primes ≤B₀."
+    },
+    {
+      "role": "reported",
+      "statement": "Failure of the radical bound requires one of the three exceptional sets of sorted labels. At least two labels are then at most five, including throughout the two-cube family. At least height there is also no rational half.",
+      "source": "Results.md#the-radical-on-the-rational-half-branch"
+    }
+  ],
+  "claim": "There is one explicitly computable nondecreasing F such that H≤F(P*) for every least counterexample failing R^156<H^103. Equivalently, for each B₀ the heights of these candidates are effectively bounded if any one of their three bases is supported on primes ≤B₀. The bound is independent of the other two supports and of the unbounded third label.",
+  "connection": "Along any sequence of such candidates with unbounded height, the largest prime divisor of each base would have to tend to infinity as height tends to infinity. This would restrict the remaining candidates and leave an explicit finite range for each B₀. It would still allow the three supports to grow together.",
+  "method": "Choose a base attaining P*. Of the two companion terms at least one has a label k in {3,4,5}. Test the signed analogue of the fixed-degree superelliptic height argument for every placement of the chosen base. Track the polynomial coefficient, the inverted primes, the unit multiplier, nonunit power base, the exponent bound and reconstruction of H. Establish an explicit dependence only on P*, or identify the first uncontrolled quantity. Treat the known case with the chosen base on the right separately when reporting what is new.",
+  "outcome": "open",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "ReciprocalRadical.md#the-partition",
+      "scope": "The three exceptional sets yield the two bounded labels without choosing a numerical signature or capping the third exponent."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "PerfectPowerGap.md#bounding-the-height-from-the-right-base",
+      "scope": "For fixed degree of a summand, the radical of the right base bounds the height effectively via a polynomial with simple roots and an S-unit multiplier."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://arxiv.org/pdf/2310.09704#page=4",
+      "scope": "Bérczes–Bugeaud–Győry–Mello–Ostafe–Sha, Theorems 2.1 and 2.2, give bounds for solutions and exponents of superelliptic equations over S-integers under their stated hypotheses."
+    }
+  ],
+  "remaining": "The signed placements, recovery of the original largest term and a uniform effective function for the entire exceptional set require verification. Even a positive answer leaves growing P* and candidates already satisfying the radical estimate open.",
+  "related": [
+    {"relation": "depends_on", "id": "reciprocal-radical-partition"},
+    {"relation": "extends", "id": "when-the-right-hand-primes-give-a-finite-search"},
+    {"relation": "consults", "id": "radical-bound-on-the-rational-half-branch"},
+    {"relation": "consults", "id": "quartic-half-norms-and-ramification"}
+  ]
+}

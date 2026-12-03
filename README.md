@@ -6,13 +6,13 @@
 
 ## Current direction
 
-### Can the four conjugate halves give a radical bound over the rationals?
+### Can the prime factors of any one base bound the height when the radical estimate fails?
 
-For a least-height primitive $A^r+B^s=C^u=H$, let $R=\operatorname{rad}(ABC)$ be the product of the distinct base primes. If the marked point $P$ on the associated cubic curve has a rational half, then $R^{35}<H^{22}$. This is stronger than the target $R^{156}<H^{103}$. Any failure of the target must therefore have full Frey mod-3 image and sorted labels $(3,5,7)$, $(3,4,11)$ or $(3,3,q)$ in the surviving prime family. Two actual cubes force this full image at every height. [Half-branch bound and proof](HalfRadical.md) · [Exceptions from the exponent count](ReciprocalRadical.md#the-partition)
+For a least-height primitive $A^r+B^s=C^u=H$, put $R=\operatorname{rad}(ABC)$. A rational half of its marked point gives $R^{35}<H^{22}$, stronger than the target $R^{156}<H^{103}$. On the other branch the four conjugate halves have coordinate norms $A^{2r}, B^{2s}, H^2$. At a base prime occurring with multiplicity equal to its noncubic exponent, taking norms can use up the entire saving from the smaller coordinates. That comparison has been closed. [Rational-half theorem](HalfRadical.md) · [Quartic norm calculation](ConjugateHalfNorms.md#the-radical-loss)
 
-When $P$ has no rational half, its four halves still exist and are conjugate. The coordinates of any one of them generate a degree-four field. Can the smaller factors used in the rational proof give $R^{156}<H^{103}$ after taking norms to the rationals? The test compares how a base prime splits or ramifies across the four halves with the saving in the sizes of the factors. It must include the primes 2 and 3 and the unbounded two-cube family. [Research record](research/records/radical-bound-from-the-four-conjugate-halves.json) · [Fields of the four halves](ModularDegree.md#the-four-frey-lines-and-the-four-marked-halves) · [Exact quartic discriminant](PrimitiveCubicPoint.md#exact-conductor-and-the-frey-quartic)
+Any least counterexample failing the target has full Frey mod-3 image and sorted labels $(3,5,7)$, $(3,4,11)$ or $(3,3,q)$ in the surviving prime family. In each set at least two labels are at most five. Suppose any one of the three bases has all its prime divisors at most $B_0$. Can a published bound for perfect powers represented by a polynomial give $H\le F(B_0)$, with one computable function for all three placements and every allowed third label? The other two bases and their primes can vary freely. The test uses a companion power of degree at most five and keeps the primes of the chosen base out of the other two. [Research record](research/records/height-from-one-base-on-the-radical-exceptions.json) · [Signature partition](ReciprocalRadical.md#the-partition) · [Existing height bound when the right base is specified](PerfectPowerGap.md#bounding-the-height-from-the-right-base) · [Bérczes et al., Theorems 2.1–2.2](https://arxiv.org/pdf/2310.09704#page=4)
 
-A bound on both branches would leave a separate height problem. For example, an effective $H\le K R^{3/2}$ would then leave only $H<K^{104}$ to check. On the rational-half branch the proved margin and the published height floor already improve this conditional cutoff to $H<K^{560/127}$. [Height implication](ReciprocalRadical.md#the-independent-height-estimate) · [Half-branch cutoff](HalfRadical.md#the-sizes-and-prime-factors-of-the-three-products)
+If the test succeeds, sufficiently large candidates failing the radical estimate must have a large prime divisor in **each** base. An upper bound as all three sets of primes grow remains open. Counterexamples satisfying the radical estimate would also need a height argument. [Unrestricted height question](FullConjecture.md#a-height-estimate-that-would-suffice)
 
 ## Pathways to resolving the conjecture
 
@@ -29,7 +29,7 @@ config:
 ---
 flowchart TD
     accTitle: Which arguments reach a primitive Beal equality
-    accDescr: A rational half of the marked cubic point gives a radical exponent below two thirds at least height. Two cube terms rule out a rational half. When the four halves are conjugate, the active question asks whether their factorizations yield the radical bound over the rationals.
+    accDescr: Rational halves give a radical bound. Taking norms from the four conjugate halves recovers the squares of the original terms. The active question tests a separate height bound from the support of any one base on all exceptional signatures.
     B["A hypothetical primitive equality"]
     B -->|Squarefree parts of all three terms| SC["A smaller positive primitive sum exists<br/>in the same three square classes"]
     SC --> SM["Retired · Use a minimum-height conic point<br/>to descend with all three powers"]
@@ -115,15 +115,18 @@ flowchart TD
     HR -->|If the radical target fails| FI
     B -->|Two actual cubes at any height| TC["The even term has 2-adic valuation three<br/>and the marked point has no rational half"]
     TC --> FI
-    FI -.-> QR["Open · Do the four conjugate halves give<br/>the radical bound over the rationals?"]
-    CF -.-> QR
+    FI --> QR["The three quartic ideal norms are the<br/>squares of the original terms"]
+    CF --> QR
+    QR --> QN["Retired · Carry the rational radical saving<br/>through all four norms"]
+    RP -.-> HB["Open · Can the primes of any one base bound<br/>the height on all radical exceptions?"]
+    HR -.-> HB
     FX -.-> FA["Parked · Force a divisor by excluding<br/>every smooth trace-two fibre at a short prime"]
     WF --> RC["Retired · Force this divisor by<br/>companion-power reciprocity"]
     B --> CG["The four-point factor has good reduction<br/>away from the signature primes and 2"]
     CG --> RG["Retired · Recover the parameter from varying<br/>rank-two polarized moduli over Q"]
     DA -.-> DP["Parked · Exclude the remaining cases<br/>where p is the only odd witness"]
     classDef active fill:#d9f4e9,stroke:#24624c,color:#123c2f,stroke-width:3px
-    class QR active
+    class HB active
     click B href "Beal.lean"
     click SC href "#a-smaller-sum-in-the-same-square-classes"
     click SM href "#minimum-height-conic-descent"
@@ -186,7 +189,9 @@ flowchart TD
     click FR href "#the-natural-index-three-on-the-fermat-cubic"
     click HR href "#the-radical-at-a-rational-half"
     click TC href "#two-cubes-and-rational-halving"
-    click QR href "#current-direction"
+    click QR href "#the-norms-of-the-four-halves"
+    click QN href "#the-radical-bound-from-four-norms"
+    click HB href "#current-direction"
     click P href "#the-common-lift-modulo-p-squared"
     click H href "FullConjecture.md#a-height-estimate-that-would-suffice"
     click HC href "#height-from-three-prime-supports"
@@ -216,6 +221,7 @@ Each route links to its hypotheses and evidence. The [full results catalogue](Re
 
 | Route | Result and evidence |
 | --- | --- |
+| <a name="the-norms-of-the-four-halves"></a>The norms of the four halves | With no rational half the normalized coordinate ideals have norms $X^2,Y^2,H^2$. For a prime $\ell>3$ of multiplicity prime to three, the two primes above it each have residue degree one. Their contribution explains the loss on returning to the rational radical. [Proof and exact local factors](Results.md#the-radical-at-the-four-conjugate-halves) |
 | <a name="the-radical-at-a-rational-half"></a>The radical at a rational half | For every least-height primitive equality with a rational half, $R^{105}<2^{60}3^{18}H^{53}$ and $R^{35}<H^{22}$. The published height floor gives $R^{840}<H^{433}$. Any least counterexample failing $R^{156}<H^{103}$ must have full Frey mod-3 image. [Proof, surviving cases and verification](Results.md#the-radical-on-the-rational-half-branch) |
 | <a name="two-cubes-and-rational-halving"></a>Two cubes and rational halving | If two terms are cubes, the unique even term is a cube of 2-adic valuation three. A rational half requires the even term to have valuation at least five. Thus this entire family has full Frey mod-3 image at any height. [Parity theorem and its application](HalfRadical.md#two-cube-terms-at-any-height) · [Research record](research/records/two-cube-terms-exclude-a-rational-half.json) |
 | <a name="the-marked-fermat-cubic-denominator"></a>The marked denominator on the Fermat cubic | All three translates give the same denominator. It contains a factor greater than one coprime to all three terms. A translate lifts through the dual isogeny exactly when two of the terms are cubes. [Formula, lift and verification](Results.md#the-denominator-on-the-fermat-cubic) |
@@ -328,6 +334,7 @@ Each route links to its hypotheses and evidence. The [full results catalogue](Re
 
 | Route | Demonstrated obstacle and evidence |
 | --- | --- |
+| <a name="the-radical-bound-from-four-norms"></a>Transferring the radical bound through all four norms | The norm at a base prime of multiplicity equal to its noncubic label can be exhausted by the original divisibility. At multiplicity three a cube can yield ideal valuation one. The three exceptional signature sets still admit a failure of the target bound. [Exact calculation](ConjugateHalfNorms.md#the-radical-loss) · [Transfer record](research/records/radical-bound-from-the-four-conjugate-halves.json) |
 | <a name="the-natural-index-three-on-the-fermat-cubic"></a>A contradiction from the natural index three | At the triple of a rational point with even first denominator, the power of two in the denominator is unchanged. Every perfect-power denominator there already meets Reynolds’s necessary divisibility. An independently supplied rational half gives a different test under an explicit condition. [Proof and scope](FermatCubicDenominator.md#where-reynolds-gives-a-restriction) · [Transfer record](research/records/perfect-power-denominator-on-the-fermat-cubic.json) |
 | <a name="polynomial-substitutions-from-one-equality"></a>Polynomial substitutions from one equality | On $Z^u=XM^d+YN^d$ with $d=\operatorname{lcm}(r,s)$, take two polynomial multipliers with nonconstant ratio and no common curve of zeros. If they give a power identically, the only positive primitive pair they can produce from $(1,1,C)$ is $(1,1)$. Powers occurring only at individual integer points remain possible. [Proof and hypotheses](PrimitivePowerAmplification.md#polynomial-substitutions-using-the-third-root) |
 | <a name="power-s-unit-height-comparison"></a>Height from a power S-unit equation | Every signed choice has at least as many required places as cusp orbits. In balanced sums with squarefree bases the regulator alone exceeds the normalized height when the second-largest prime is sufficiently large. No new family of equalities was excluded. [Proof and scope of the external estimate](PowerSUnitHeight.md#comparison-with-the-height-estimates) · [Research record](research/records/power-s-unit-place-and-regulator-bounds.json) |

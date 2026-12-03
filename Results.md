@@ -12,7 +12,9 @@ There is a separate consequence at any height. If two terms are actual cubes, th
 
 ## The radical at the four conjugate halves
 
-When the marked point has no rational half, the smaller products at its four conjugate halves have projective norms $[X^2:Y^2:H^2]$. Away from six their ideal radical has norm $R_{>3}^4/|\operatorname{Disc}K|_{>3}$, where $K$ is the quartic field of a half. A prime of multiplicity prime to three contributes with exponent two. This cancels the gain from halving the logarithmic height in the test at such primes. The three exceptional signature sets remain open. [Proof and factors at 2 and 3](ConjugateHalfNorms.md) · [Quartic norm theorem](research/records/quartic-half-norms-and-ramification.json) · [Rational radical question](research/records/radical-bound-from-the-four-conjugate-halves.json)
+When the marked point has no rational half, the smaller products at its four conjugate halves have projective norms $[X^2:Y^2:H^2]$. Their absolute logarithmic height differs from $\frac12\log H$ by at most $\frac12\log 7$. For the quartic field $K$ of a half, the norm of the product of the distinct prime ideals in the coordinates, away from 2 and 3, is $R_{>3}^4/|\operatorname{Disc}K|_{>3}$. The proof also gives the exact factors at 2 and 3. [Norm and height formulas](ConjugateHalfNorms.md#common-ideals-and-absolute-height) · [Research record](research/records/quartic-half-norms-and-ramification.json)
+
+If a rational base prime $\ell>3$ occurs to multiplicity $m$ prime to three, there are two primes above it, both of residue degree one. Both coordinate-ideal valuations equal $m$. When $m$ equals the original noncubic label $p$, their norm already uses the full contribution $\ell^{2p}$. For a cube at multiplicity three, the smaller root valuations include one. The norm comparison leaves the rational inequality open on $(3,5,7)$, $(3,4,11)$ and the surviving $(3,3,q)$ family. The rational-half theorem is unaffected. [Ramification and the radical loss](ConjugateHalfNorms.md#the-radical-loss) · [Record of the transfer test](research/records/radical-bound-from-the-four-conjugate-halves.json)
 
 ## The denominator on the Fermat cubic
 
@@ -1251,6 +1253,8 @@ At $p=31$, a primitive solution with $3\mid BC$ and $5\mid AC$ would give a four
 ## Reproduce
 
 ### Lean and PARI/GP
+
+At worker revision `cfa393e`, `gp -q -f verify_conjugate_half_norms.gp` checks the generic coordinate norms and discriminant by resultants. PARI/GP 2.19.1 also checks the maximal-order prime ideals, valuations and norms on 15 primitive additive triples. Lean 4.36.0 checks `Beal.conjugate_half_fibre`, `Beal.conjugate_half_elimination` and `Beal.conjugate_half_reorderings` with `lake env lean Beal.lean`. The height and ramification theorems have written proofs. [PARI replay](verify_conjugate_half_norms.gp) · [Inputs and verification scope](research/records/quartic-half-norms-and-ramification.json)
 
 At worker revision `ea8d620`, `python3 -B verify_cubic_halving.py` checks 1,101 doubles and inverse reconstruction on 8,771 primitive sums. The added checks cover the three smaller products, their size bounds and the dyadic factor. Running `lake env lean Beal.lean` with Lean 4.36.0 verifies six supporting lemmas. They cover valuation transfer, multiplication of primewise bounds, the linear identity and size inequality, the combined radical bound and absorption of its constant. The statements about which equalities admit a half and the use of the published height floor have written proofs. [Replay](verify_cubic_halving.py) · [Declarations and proof scope](research/records/radical-bound-on-the-rational-half-branch.json)
 
