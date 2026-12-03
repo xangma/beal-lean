@@ -5126,4 +5126,30 @@ theorem joint_frobenius_largest_digit {n k : ℤ} (hn : 2 ≤ n) :
 #print axioms joint_frobenius_trace_square
 #print axioms joint_frobenius_largest_digit
 
+/-- In plane Fermat coordinates the dual isogeny is
+(-4uv, 4(u³-v³)). These identities clear the two Weierstrass denominators. -/
+theorem fermat_dual_plane_coordinates {R : Type*} [CommRing R] (u v : R) :
+    let n := u^3 + v^3
+    let k := u^2 - u*v + v^2
+    let x := 12*k
+    let y := 36*k*(u-v)
+    y^2 = x^3 - 432*n^2 ∧
+    x^3 - 1728*n^2 = 9*x^2*(-4*u*v) ∧
+    y*(x^3 + 3456*n^2) = 27*x^3*(4*(u^3-v^3)) := by
+  dsimp
+  repeat' apply And.intro
+  all_goals ring
+
+/-- When neither summand nor their sum is divisible by three, write X=Y+3k.
+These factorizations determine the exact common content at three. -/
+theorem fermat_denominator_at_three {R : Type*} [CommRing R] (Y k : R) :
+    let X := Y + 3*k
+    X^2 + X*Y + Y^2 = 3*(Y^2 + 3*k*Y + 3*k^2) ∧
+    (X-Y)*(2*X+Y)*(X+2*Y) = 27*k*(Y+2*k)*(Y+k) := by
+  dsimp
+  constructor <;> ring
+
+#print axioms fermat_dual_plane_coordinates
+#print axioms fermat_denominator_at_three
+
 end Beal

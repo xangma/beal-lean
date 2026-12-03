@@ -3,7 +3,7 @@
   "schema_version": 2,
   "id": "perfect-power-denominator-on-the-fermat-cubic",
   "question": "Does a Beal power survive as the denominator of a multiple on the Fermat cubic?",
-  "source": "README.md#current-direction",
+  "source": "FermatCubicDenominator.md",
   "based_on": "73a26178b5fa3dd31a497ea77ad522d6e873ed79",
   "hypotheses": [
     {
@@ -24,7 +24,7 @@
   "claim": "For every such least-height equality, one of the marked translates gives, by its image under the rational 3-isogeny to F_n or by a rational lift through the dual map, a point [m]Q with m>1 whose actual denominator W_m is a nontrivial ℓth power inherited from a Beal term. The same choice satisfies the hypotheses of Reynolds's Theorem 1.3 and ℓ does not divide v₂(W_1).",
   "connection": "Such a transfer for every reduced presentation would contradict the theorem on the Fermat cubic and exclude a least-height counterexample. A transfer with additional hypotheses would apply only to the family in which the equality supplies them.",
   "method": "Compute the reduced affine denominator of the isogeny image of each translate and characterize the rational lifts through the dual map using 3-descent. Track common factors, especially 2 and 3, any factor introduced away from XYH, and which prime labels carry through (including 2 for a fourth power). Verify the rational multiple and reduction hypotheses without assuming that an image under an isogeny is a multiple. Compare with a primitive sum having two exact powers where useful.",
-  "outcome": "open",
+  "outcome": "inconclusive",
   "evidence": [
     {
       "kind": "written_proof",
@@ -37,9 +37,15 @@
       "covers": "support",
       "source": "https://arxiv.org/pdf/1102.2793#page=2",
       "scope": "Reynolds, Theorem 1.3, constrains the prime exponent of a perfect-power denominator of a multiple of Q on the Fermat cubic. Theorem 1.1 gives finiteness for a fixed sequence when W_1>1."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "FermatCubicDenominator.md",
+      "scope": "All three images coincide. Their reduced denominator and all dual lifts are explicit. A forced triple index never violates the dyadic condition. Squarefree third bases obstruct the reduction hypothesis at the lift. An independently supplied half can exclude perfectness of the full forward denominator."
     }
   ],
-  "remaining": "Find a transfer with a genuine index m>1 and its exact range, or identify a proved obstruction to it in the reduced denominator, rational lift or reduction hypotheses. Fixed-sequence finiteness allows a single solution on each varying twist.",
+  "remaining": "The universal transfer is unproved. A restriction on an equality would require the same target to carry every prime multiplicity of a proper power and to have a suitable even index. The natural forward image acquires a new coprime factor, and a rational dual lift supplies only the odd index three. The proved restrictions eliminate uses of the denominator theorem, without excluding a primitive Beal equality.",
   "related": [
     {"relation": "consults", "id": "indivisible-cubic-point-from-two-squarefree-bases"},
     {"relation": "consults", "id": "joint-trace-class-and-size-barrier"}
