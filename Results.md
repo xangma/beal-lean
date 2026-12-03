@@ -4,6 +4,12 @@ The proof notes below give the hypotheses, deductions and certificates for each 
 
 Each research section links to a structured account of its claim, assumptions, evidence and remaining gap. [Research record guide](research/README.md)
 
+## The radical on the rational-half branch
+
+Let $R=\operatorname{rad}(ABC)$ and $H=C^u$ for a least-height primitive Beal equality. If the marked point has a rational half, then $R^{105}<2^{60}3^{18}H^{53}$ and $R^{35}<H^{22}$. The factorization supplied by the half gives three smaller products $J_i=iF_i$ with the same primes as the original terms and $J_i^2<3H$. For a term labelled by a prime $p\ge5$, every odd prime in its smaller product still occurs with multiplicity divisible by $p$. The explicit loss at two allows every placement and arbitrary base multiplicities. The published search bound $H\ge2^{80}$ gives $R^{840}<H^{433}$. [Proof and constants](HalfRadical.md#the-sizes-and-prime-factors-of-the-three-products) · [Research record](research/records/radical-bound-on-the-rational-half-branch.json) · [Sikora, §2](https://arxiv.org/pdf/2410.21552#page=2)
+
+There is a separate consequence at any height. If two terms are actual cubes, the signed two-cube results force the unique even term to be a cube of 2-adic valuation three. A rational half requires valuation at least five. Such an equality must have full Frey mod-3 image. More generally every least counterexample failing $R^{156}<H^{103}$ has full mod-3 image and belongs to one of the three exceptional signature sets. Existence on that branch and an effective upper bound on $H$ on the rational-half branch remain open. [Two-cube proof](HalfRadical.md#two-cube-terms-at-any-height) · [Two-cube record](research/records/two-cube-terms-exclude-a-rational-half.json) · [Chen–Siksek, Proposition 2.1](https://samirsiksek.github.io/siksek.github.io/papers/qr8.pdf#page=4) · [Exceptional signatures](ReciprocalRadical.md#the-partition)
+
 ## The denominator on the Fermat cubic
 
 For a primitive Beal equality write $X+Y=H$, $XYH=nt^3$ with $n$ cube-free, and $G=X^2+XY+Y^2$. All three marked translates have the same image on $u^3+v^3=n$. Its reduced denominator is $3tG$ if $3\mid XYH$ and $tG/3$ otherwise. The factor $G/\gcd(3,G)>1$ is coprime to $6XYH$. If the whole denominator carries an original prime exponent $p\ge5$, the term with that label must also be a cube and prime to three. [Formula and exact valuation test](FermatCubicDenominator.md#the-forward-denominator) · [Research record](research/records/fermat-cubic-denominator-and-lift.json)
@@ -1145,8 +1151,6 @@ For pairwise coprime squarefree bases with distinct prime exponents greater than
 
 Outside $(3,5,7)$, $(3,4,11)$ and the remaining two-cube family, every primitive equality satisfies $R^{156}<H^{103}$. In that family the third exponent is prime, above $10^9$, congruent to 1 modulo 3 and outside the four lists of Chen and Siksek. The first such label is $1\,000\,000\,009$. On the complement an independent effective estimate $H\le K R^{3/2}$ would give $H<K^{104}$. The partition excludes no previously open signature. [Proof and precise prime conditions](ReciprocalRadical.md) · [Proved partition](research/records/reciprocal-radical-partition.json) · [Open uniform bound](research/records/radical-below-two-thirds.json)
 
-If the marked point of a least-height primitive equality has a rational half, then $R^{105}<2^{60}3^{18}H^{53}$ and hence $R^{35}<H^{22}$. The height floor $H\ge2^{80}$ gives $R^{840}<H^{433}$. Two cube terms already exclude a half at every height. A least counterexample failing $R^{156}<H^{103}$ must have full Frey mod-three image. [Proof](HalfRadical.md) · [Half-branch radical bound](research/records/radical-bound-on-the-rational-half-branch.json) · [Two-cube exclusion](research/records/two-cube-terms-exclude-a-rational-half.json)
-
 For every signed power S-unit normalization of a primitive equality, the places in its root field already meet or exceed the number of cusp orbits. Its $S$-regulator is at least $(\log2)^4(\log Q)\log R/20$, with $Q$ the second-largest prime of $R$. On balanced squarefree bases this cost alone can exceed the height being bounded. [Proof](PowerSUnitHeight.md) · [Place and regulator theorem](research/records/power-s-unit-place-and-regulator-bounds.json) · [Height comparison](research/records/height-from-a-power-s-unit-equation.json)
 
 ## Counting primitive equalities by height
@@ -1243,6 +1247,8 @@ At $p=31$, a primitive solution with $3\mid BC$ and $5\mid AC$ would give a four
 ## Reproduce
 
 ### Lean and PARI/GP
+
+At worker revision `ea8d620`, `python3 -B verify_cubic_halving.py` checks 1,101 doubles and inverse reconstruction on 8,771 primitive sums. The added checks cover the three smaller products, their size bounds and the dyadic factor. Running `lake env lean Beal.lean` with Lean 4.36.0 verifies six supporting lemmas. They cover valuation transfer, multiplication of primewise bounds, the linear identity and size inequality, the combined radical bound and absorption of its constant. The statements about which equalities admit a half and the use of the published height floor have written proofs. [Replay](verify_cubic_halving.py) · [Declarations and proof scope](research/records/radical-bound-on-the-rational-half-branch.json)
 
 At worker revision `41430be`, `python3 -B verify_fermat_cubic_denominator.py` checks the denominator at all three translates for all 793 coprime pairs $0<X<Y$ with $X+Y\le72$. It also checks signed lifts on twists 19, 35 and 133. Lean 4.36.0 checks `Beal.fermat_dual_plane_coordinates` and `Beal.fermat_denominator_at_three` with `lake env lean ThreePowers.lean`. These declarations cover the coordinate identity and factorizations at three. The lift criterion and its implications have written proofs. [Exact checker](verify_fermat_cubic_denominator.py) · [Evidence and scope](research/records/fermat-cubic-denominator-and-lift.json)
 

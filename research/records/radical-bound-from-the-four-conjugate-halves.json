@@ -1,0 +1,56 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "radical-bound-from-the-four-conjugate-halves",
+  "question": "Can the four conjugate halves give a radical bound over the rationals?",
+  "source": "README.md#current-direction",
+  "based_on": "ea8d6204682c0bd1815f9216734d3de9abbec977",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Take a least-height positive primitive A^r+B^s=C^u=H with R=rad(ABC). Independently allow 4 or an odd prime at each term, all placements and arbitrary base-prime multiplicities."
+    },
+    {
+      "role": "extra",
+      "statement": "Consider the branch on which the marked point P has no rational half. Then the classical Frey mod-3 image is full. The equation supplies the four conjugate halves, and the coordinates of any one generate a degree-four field K.",
+      "source": "ModularDegree.md#the-four-frey-lines-and-the-four-marked-halves"
+    },
+    {
+      "role": "reported",
+      "statement": "A rational half already implies R^35<H^22 at least height. Independently, R^156<H^103 holds outside the three exceptional sets of reduced labels.",
+      "source": "Results.md#the-radical-on-the-rational-half-branch"
+    }
+  ],
+  "claim": "On the complementary full-image branch, the smaller products formed at the four conjugate halves imply R^156<H^103 over the rationals. The saving and all constants must be uniform in the original equality and its quartic field.",
+  "connection": "Combined with the rational-half theorem this would give R^156<H^103 for every least counterexample. An independent effective height bound H≤K₀ R^(3/2) would then leave only H<K₀^104 to check.",
+  "method": "Form the smaller projective products at a half over its quartic field. Compute their norms or norm ratios across the four conjugates. Relate their absolute heights to H, track the ideals above rational base primes with their ramification and residue degrees, common factors at 2 and 3 and any loss from projective normalization. Compare the resulting bound with the integer radical of the three original terms, including a cube or a fourth-power label. If the saving disappears, give the exact identity or correction and specify which configurations it leaves open.",
+  "outcome": "open",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "HalfRadical.md#the-sizes-and-prime-factors-of-the-three-products",
+      "scope": "Gives the reduced products, size bound and valuation transfer when the half is rational."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "ModularDegree.md#the-four-frey-lines-and-the-four-marked-halves",
+      "scope": "Identifies the four halves and four Frey lines together with their fields of definition and the full mod-3 criterion."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "PrimitiveCubicPoint.md#exact-conductor-and-the-frey-quartic",
+      "scope": "Gives the discriminant of the quartic field of a Frey line in terms of the rational input, including its factors at 2 and 3."
+    }
+  ],
+  "remaining": "It is unknown whether the savings over the quartic field survive when expressed in the original rational radical, or whether the norms and ramification recover only the pre-existing integer estimates. The two-cube family allows an unbounded third exponent. The independent height estimate remains open.",
+  "related": [
+    {"relation": "extends", "id": "radical-bound-on-the-rational-half-branch"},
+    {"relation": "depends_on", "id": "the-four-halves-determine-the-frey-mod-3-image"},
+    {"relation": "depends_on", "id": "the-marked-conductor-and-an-infinite-family-of-excluded-cube-classes"},
+    {"relation": "depends_on", "id": "reciprocal-radical-partition"},
+    {"relation": "consults", "id": "two-cube-terms-exclude-a-rational-half"}
+  ]
+}
