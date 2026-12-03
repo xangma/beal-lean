@@ -1,0 +1,55 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "cubic-primes-retained-on-the-radical-exceptions",
+  "question": "Does failure of the radical estimate force a prime that survives level lowering?",
+  "source": "README.md#current-direction",
+  "based_on": "1836967009729c8f6ac550312ff4b4e19a1b80cc",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Start from any least-height primitive positive A^r+B^s=C^u=H with r,s,u independently 4 or an odd prime. Write R=rad(ABC) and M=A^r B^s C^u. Allow any prime support, multiplicities and ordering of the terms."
+    },
+    {
+      "role": "extra",
+      "statement": "Consider the branch H^103≤R^156. No base, prime divisor, exponent or bound on their size is prescribed."
+    },
+    {
+      "role": "reported",
+      "statement": "Failure of the radical target forces at least one term labelled three and a largest prime label of at least five.",
+      "source": "ReciprocalRadical.md#the-partition"
+    },
+    {
+      "role": "reported",
+      "statement": "The established signature exclusions give 1/r+1/s+1/u≤71/105, and the published exhaustive range gives H≥2^80.",
+      "source": "FullConjecture.md#a-height-estimate-that-would-suffice"
+    }
+  ],
+  "claim": "For every cube-labelled term U³ on this branch, test whether the product J(U) of primes ℓ dividing U exactly once with ℓ∤6rsu exceeds H^(1/10). The same primes then have vℓ(M)=3 and supply witnesses away from every prime label p≥5. Determine also whether the largest of these primes divided by max(r,s,u) must tend to infinity along an unbounded sequence of exceptions.",
+  "connection": "A positive result would supply the previously required auxiliary prime in the Frey forbidden-divisor theorem for every radical exception, including when the largest exponent is Wieferich to base two. It would place every least candidate either under the radical estimate or within the scope of that modular theorem.",
+  "method": "Compare rad(U)² with U times the product of the primes dividing U once. Use the reciprocal-sum bound for the three actual terms, remove the primes of 6rsu, and check the loss at the published lower endpoint. Compare a resulting largest prime with the exponent bound from the prime growth theorem for each base. Check the exact inertia hypothesis of the modular theorem for the same equality.",
+  "outcome": "open",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "PerfectPowerGap.md#prime-growth-in-each-base-on-the-radical-exceptions",
+      "scope": "All three largest base primes must grow at a quantified rate with H on this branch. This result leaves their multiplicities unrestricted."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "FreyWitnessFrobenius.md#what-the-equality-supplies-at-two-places",
+      "scope": "An odd ℓ distinct from the largest prime label p and satisfying p∤vℓ(M) supplies the retained prime for the inertia and Frobenius comparison. The set of excluded divisors depends on the equality and the witness."
+    }
+  ],
+  "remaining": "Prove or refute the lower bound in every required placement and verify its modular implication. A retained prime alone leaves open whether an actual divisor of the designated base lies in its forbidden set. Candidates on the other radical branch still require an effective height bound or another exclusion.",
+  "related": [
+    {"relation": "consults", "id": "prime-divisor-growth-on-the-radical-exceptions"},
+    {"relation": "depends_on", "id": "reciprocal-radical-partition"},
+    {"relation": "consults", "id": "odd-witness-away-from-exponent"},
+    {"relation": "consults", "id": "simultaneous-singleton-witnesses"},
+    {"relation": "consults", "id": "frey-forbidden-base-divisors"},
+    {"relation": "consults", "id": "force-forbidden-base-divisor"}
+  ]
+}

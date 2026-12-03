@@ -6,13 +6,13 @@
 
 ## Current direction
 
-### How large a prime divisor must each base have when the radical estimate fails?
+### Does failure of the radical estimate force a prime that survives level lowering?
 
-Let $A^r+B^s=C^u=H$ be primitive and put $R=\operatorname{rad}(ABC)$, the product of the distinct primes in the bases. Whenever $H^{103}\le R^{156}$, a bound on the primes of **any one base** gives an explicit upper bound on $H$. For a chosen base $U$, the stronger $H<\operatorname{rad}(U)^{13}$ holds if either of the other exponents exceeds three. Two cube companions have a separate effective bound. Thus as the heights of such equalities tend to infinity, the largest prime in each base must tend to infinity. [Proof and bounds](Results.md#height-from-one-base-on-the-radical-exceptions)
+Let $A^r+B^s=C^u=H$ be a primitive equality and $R=\operatorname{rad}(ABC)$ the product of the distinct primes in its bases. If $H^{103}\le R^{156}$, the largest prime in **each base** must grow at an effective rate with $H$. For a base whose two companions include a label above three, that prime exceeds $(\log H)/14$ at every height. A weaker rate covers two cube companions. All three sets of primes can still grow together. [Prime growth theorem](Results.md#how-quickly-the-largest-prime-in-each-base-must-grow)
 
-How fast must those primes grow when all three bases vary? For a chosen $U$, write $P$ for its largest prime divisor and $w$ for its number of distinct primes. The target is an effective absolute $K$ such that $\log\log H\le K[\log(2P)+(1+w)\log(2+\log P)]$ for every base, with any prime multiplicities. In the two-cube case the chosen power is a value of the fixed binary form $x^3+y^3$ at coprime signed integers. A published estimate controls the largest prime of that value. Its transfer to the original height in every placement is the test. [Research record](research/records/prime-divisor-growth-on-the-radical-exceptions.json) · [Bugeaud–Evertse–Győry, Corollary 7.1](https://irma.math.unistra.fr/~bugeaud/travaux/BuEvGy-AAdef.pdf#page=34)
+Every least-height counterexample missing $R^{156}<H^{103}$ has a term labelled three. A prime $\ell$ occurring once in that base occurs exactly three times in $A^rB^sC^u$. If $\ell$ divides none of $6rsu$, it supplies a prime of ramification for the Frey curve modulo every prime label $p\ge5$. Does the equation force the product of these primes in **each cube-labelled base** to exceed $H^{1/10}$, already from the known height floor $2^{80}$? [Research record](research/records/cubic-primes-retained-on-the-radical-exceptions.json) · [Signature partition](ReciprocalRadical.md#the-partition) · [Ramification criterion](FreyWitnessFrobenius.md#what-the-equality-supplies-at-two-places)
 
-Even a sharp lower bound for these primes leaves room for all three to grow. A proof of Beal still needs to exclude this possibility or bound its height for a finite check. Equalities satisfying $R^{156}<H^{103}$ also need a height argument. [Unrestricted height question](FullConjecture.md#a-height-estimate-that-would-suffice)
+Such a prime would let the modular argument forbid a set of divisors of the base carrying the largest exponent. A contradiction would then require an actual divisor of that base to belong to the forbidden set. Equalities satisfying $R^{156}<H^{103}$ still need a height bound or a separate exclusion. [Forbidden-divisor theorem](Results.md#prime-divisors-excluded-from-the-designated-base) · [Unrestricted height question](FullConjecture.md#a-height-estimate-that-would-suffice)
 
 ## Pathways to resolving the conjecture
 
@@ -29,7 +29,7 @@ config:
 ---
 flowchart TD
     accTitle: Which arguments reach a primitive Beal equality
-    accDescr: If the radical bound fails, a bound on the primes of any one base gives an effective height cutoff. The active question asks how quickly the largest prime in each base must grow when all three bases vary.
+    accDescr: When the radical estimate fails, the largest prime in each base must grow with height. The active question asks whether primes of multiplicity three always supply the ramification needed for the Frey comparison.
     B["A hypothetical primitive equality"]
     B -->|Squarefree parts of all three terms| SC["A smaller positive primitive sum exists<br/>in the same three square classes"]
     SC --> SM["Retired · Use a minimum-height conic point<br/>to descend with all three powers"]
@@ -119,14 +119,17 @@ flowchart TD
     CF --> QR
     QR --> QN["Retired · Carry the rational radical saving<br/>through all four norms"]
     B -->|If the radical estimate fails| HB["The primes of any one base give<br/>an explicit height cutoff"]
-    HB -.-> PG["How fast must the largest prime<br/>in each base grow with the height?"]
+    HB --> PG["The largest prime in each base grows<br/>at an effective rate with the height"]
+    RP -.-> RW["Does failure of the radical estimate force<br/>a prime that survives level lowering?"]
+    PG -.-> RW
+    RW -.->|Would supply a retained prime| WF
     FX -.-> FA["Parked · Force a divisor by excluding<br/>every smooth trace-two fibre at a short prime"]
     WF --> RC["Retired · Force this divisor by<br/>companion-power reciprocity"]
     B --> CG["The four-point factor has good reduction<br/>away from the signature primes and 2"]
     CG --> RG["Retired · Recover the parameter from varying<br/>rank-two polarized moduli over Q"]
     DA -.-> DP["Parked · Exclude the remaining cases<br/>where p is the only odd witness"]
     classDef active fill:#d9f4e9,stroke:#24624c,color:#123c2f,stroke-width:3px
-    class PG active
+    class RW active
     click B href "Beal.lean"
     click SC href "#a-smaller-sum-in-the-same-square-classes"
     click SM href "#minimum-height-conic-descent"
@@ -192,7 +195,8 @@ flowchart TD
     click QR href "#the-norms-of-the-four-halves"
     click QN href "#the-radical-bound-from-four-norms"
     click HB href "#height-from-the-primes-of-any-one-base"
-    click PG href "#current-direction"
+    click PG href "#prime-growth-in-each-base"
+    click RW href "#current-direction"
     click P href "#the-common-lift-modulo-p-squared"
     click H href "FullConjecture.md#a-height-estimate-that-would-suffice"
     click HC href "#height-from-three-prime-supports"
@@ -222,6 +226,7 @@ Each route links to its hypotheses and evidence. The [full results catalogue](Re
 
 | Route | Result and evidence |
 | --- | --- |
+| <a name="prime-growth-in-each-base"></a>Prime growth in each base | Whenever $H^{103}\le R^{156}$, each largest base prime $P$ exceeds $c\,\log_2 H\,\log_3 H/\log_4 H$ for every fixed $0<c<1/2$ above an effective threshold. Here $\log_j$ is the $j$-fold natural logarithm. If either companion label exceeds three, $P>(\log H)/14$ at every height. [Proof, stronger bounds and research record](Results.md#how-quickly-the-largest-prime-in-each-base-must-grow) |
 | <a name="height-from-the-primes-of-any-one-base"></a>Height from the primes of any one base | On every primitive equality with $H^{103}\le R^{156}$, a prime cutoff on any one base gives an explicit height cutoff. If either companion label exceeds three, $H<\operatorname{rad}(U)^{13}$. A bound on the median label also gives a cutoff from one base at any radical. [Proof and two research records](Results.md#height-from-one-base-on-the-radical-exceptions) |
 | <a name="the-norms-of-the-four-halves"></a>The norms of the four halves | With no rational half the normalized coordinate ideals have norms $X^2,Y^2,H^2$. For a prime $\ell>3$ of multiplicity prime to three, the two primes above it each have residue degree one. Their contribution explains the loss on returning to the rational radical. [Proof and exact local factors](Results.md#the-radical-at-the-four-conjugate-halves) |
 | <a name="the-radical-at-a-rational-half"></a>The radical at a rational half | For every least-height primitive equality with a rational half, $R^{105}<2^{60}3^{18}H^{53}$ and $R^{35}<H^{22}$. The published height floor gives $R^{840}<H^{433}$. Any least counterexample failing $R^{156}<H^{103}$ must have full Frey mod-3 image. [Proof, surviving cases and verification](Results.md#the-radical-on-the-rational-half-branch) |
