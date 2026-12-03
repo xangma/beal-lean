@@ -5658,4 +5658,78 @@ theorem retained_prime_cofactor_log_loss {w L : ℝ} (hw : 1 ≤ w)
 #print axioms retained_prime_signed_cofactor
 #print axioms retained_prime_cofactor_log_loss
 
+/-- The same signed relative difference controls both shifts by 2 and
+the ratio of the summands. Here t = (X-Y)/(X+Y). -/
+theorem close_summand_logs {t : ℝ} (ht : |t| ≤ 1/2) :
+    |Real.log (1+t)| ≤ 2*|t| ∧ |Real.log (1-t)| ≤ 2*|t| ∧
+      |Real.log ((1+t)/(1-t))| ≤ 4*|t| := by
+  have one (v : ℝ) (hv : |v| ≤ 1/2) : |Real.log (1+v)| ≤ 2*|v| := by
+    have hhalf : 1/2 ≤ 1+v := by linarith [(abs_le.mp hv).1]
+    have hz : 0 < 1+v := by linarith
+    have hlow := Real.log_le_sub_one_of_pos (inv_pos.mpr hz)
+    rw [Real.log_inv] at hlow
+    have hfrac : (1+v)⁻¹-1 ≤ 2*|v| := by
+      rw [sub_le_iff_le_add, inv_eq_one_div, div_le_iff₀ hz]
+      nlinarith [mul_nonneg (abs_nonneg v) (show 0 ≤ 2*(1+v)-1 by linarith),
+        neg_abs_le v]
+    apply abs_le.mpr
+    constructor
+    · linarith
+    · linarith [Real.log_le_sub_one_of_pos hz, le_abs_self v, abs_nonneg v]
+  have hplus := one t ht
+  have hminus : |Real.log (1-t)| ≤ 2*|t| := by
+    simpa [sub_eq_add_neg] using one (-t) (by simpa using ht)
+  refine ⟨hplus, hminus, ?_⟩
+  rw [Real.log_div (by linarith [(abs_le.mp ht).1]) (by linarith [(abs_le.mp ht).2])]
+  have htriangle := abs_add_le (Real.log (1+t)) (-Real.log (1-t))
+  rw [← sub_eq_add_neg, abs_neg] at htriangle
+  linarith
+
+/-- The reduced coefficient d replaces n in the three-logarithm bound.
+P and Q are the original modified heights, g the height of Q_base/P_base^j. -/
+theorem shifted_exponent_parameter {P Q g L n m d : ℝ}
+    (hp : 1 ≤ P) (hq : 1 ≤ Q) (hg : Q ≤ g) (hd : 0 ≤ d) (hdn : d ≤ n)
+    (hn : n*P ≤ 2*L) (hm : m*Q ≤ 2*L) :
+    max 3 (max (d+1/P) (d/g+m/P)) ≤ max (3+d) (4*(L/(P*Q))) := by
+  have hp' : 0 < P := by linarith
+  have hq' : 0 < Q := by linarith
+  refine max_le ((by linarith : 3 ≤ 3+d).trans (le_max_left _ _)) (max_le ?_ ?_)
+  · apply le_trans _ (le_max_left _ _)
+    linarith [(div_le_one hp').mpr hp]
+  · apply le_trans _ (le_max_right _ _)
+    calc
+      d/g+m/P ≤ d/Q+m/P := add_le_add (div_le_div_of_nonneg_left hd hq' hg) le_rfl
+      _ = (d*P+m*Q)/(P*Q) := by field_simp
+      _ ≤ (4*L)/(P*Q) := by
+        apply div_le_div_of_nonneg_right _ (le_of_lt (mul_pos hp' hq'))
+        linarith [mul_le_mul_of_nonneg_right hdn hp'.le]
+      _ = _ := by ring
+
+/-- Absorb the height-dependent alternative in the sharpened coefficient
+parameter, keeping the dependence on the absolute exponent remainder. -/
+theorem exponent_remainder_log_cutoff {x a d : ℝ} (hx : 0 < x) (ha : 1 ≤ a)
+    (hd : 0 ≤ d) (h : x ≤ a*Real.log (max (3+d) (4*x))) :
+    x ≤ 16*a^2*(1+Real.log (3+d)) := by
+  have ha0 : 0 ≤ a := by linarith
+  have hlog := Real.log_nonneg (by linarith : 1 ≤ 3+d)
+  rcases le_total (4*x) (3+d) with hb | hb
+  · rw [max_eq_left hb] at h
+    nlinarith [mul_nonneg hlog (show 0 ≤ 16*a^2-a by nlinarith [sq_nonneg (a-1)])]
+  · rw [max_eq_right hb] at h
+    have hs := Real.sq_sqrt hx.le
+    have hroot := Real.sqrt_pos.mpr hx
+    have hlogx : Real.log (4*x) ≤ 4*Real.sqrt x := by
+      rw [show 4*x = (2*Real.sqrt x)^2 by nlinarith only [hs], Real.log_pow]
+      norm_num
+      linarith [Real.log_le_sub_one_of_pos (by positivity : 0 < 2*Real.sqrt x)]
+    have hbound := h.trans (mul_le_mul_of_nonneg_left hlogx ha0)
+    have hs' : Real.sqrt x ≤ 4*a := by
+      by_contra! hbad
+      nlinarith only [mul_pos hroot (sub_pos.mpr hbad), hs, hbound]
+    nlinarith only [mul_self_le_mul_self hroot.le hs', hs, mul_nonneg (sq_nonneg a) hlog]
+
+#print axioms close_summand_logs
+#print axioms shifted_exponent_parameter
+#print axioms exponent_remainder_log_cutoff
+
 end Beal

@@ -70,7 +70,9 @@ Even the full congruence $2^{k\beta+1}\mid D$, where $D=X+Y-H$, allows $e_1e_2/\
 
 Reproduce the four supporting dyadic lemmas with `lake env lean ThreePowers.lean`. The prime-distribution estimates and the infinite family are proved in the written construction.
 
-The open question for the two largest exponents uses the summand difference $D=\lvert X-Y\rvert$. In an exact equality the same difference is $\lvert H-2X\rvert=\lvert H-2Y\rvert$. For fixed $0<\varepsilon<1$, can the range $D\le H^{1-\varepsilon}$ contain an equality with $e_2e_3/\log H$ arbitrarily large? The earlier dyadic examples have $D/H$ tending to one. [Question and quantitative target](research/records/largest-exponent-pair-near-equal-summands.json)
+## The two largest exponents near equal summands
+
+If $A^r+B^s=C^u=H$ is primitive and $|A^r-B^s|\le H^{1-\varepsilon}$ for $0<\varepsilon<1$, then $rs\le10^9\varepsilon^{-2}\log H$ and $e_2e_3\le10^{12}\varepsilon^{-2}(1+\log e_2)\log H$. A pair involving the right side has the stronger effective bound $mn\ll_\varepsilon (1+\log(3+\operatorname{dist}(n,m\mathbb Z)))\log H$ for its two labels $n\ge m$. The linear bound follows when this remainder is bounded, when the largest pair consists of the two left labels, when a label repeats, or when any base is a power of two. With unrestricted primes and growing remainders, the linear estimate remains open. Three Lean lemmas verify the common gap inequalities and the scalar estimates in the remainder argument. [Proof and constants](ThreePowers.md#the-two-largest-exponents-near-equal-summands) · [Proved bounds](research/records/exponent-remainders-for-near-equal-summands.json) · [Unrestricted linear question](research/records/largest-exponent-pair-near-equal-summands.json)
 
 ## Height from the prime factors of all three terms
 

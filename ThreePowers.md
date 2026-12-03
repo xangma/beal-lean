@@ -88,6 +88,58 @@ Here $L\asymp J^{3/2}$, all three base logarithms are $\asymp\sqrt J$, and $T_*\
 
 Both summands are strictly below $H/2$. These controls test the consequences for sizes, depths and prime-power contributions. They do not satisfy the addition equation or certify its full congruences. Even in this balanced range an absolute bound for $T_*$ would require a further consequence of exact addition when both odd bases have equal shallow depth and large primes carry almost all three terms. This checkpoint leaves that implication open. [Simultaneous prime-power estimates](BalancedOutsidePrimes.md#large-prime-powers-when-the-companion-exponents-vary) · [Divisor-count estimates](BalancedOutsidePrimes.md#height-from-all-three-prime-supports) · [Unrestricted question](research/records/least-exponent-product-against-height.json)
 
+## The two largest exponents near equal summands
+
+Write $X=A^r,\ Y=B^s,\ H=C^u=X+Y$, $L=\log H$ and $e_1\le e_2\le e_3$ for the sorted labels. Fix $0<\varepsilon<1$. For any primitive equality with $0<D=|X-Y|\le H^{1-\varepsilon}$,
+$$
+ rs\le 10^9\varepsilon^{-2}L,\qquad
+ e_2e_3\le 10^{12}\varepsilon^{-2}L(1+\log e_2).
+ \tag{2}
+$$
+For either $k=r$ or $k=s$, let $n=\max(k,u)$, $m=\min(k,u)$ and $b=\operatorname{dist}(n,m\mathbb Z)$. There is also an effective bound
+$$
+ ku\le C_\varepsilon L\bigl(1+\log(3+b)\bigr).                 \tag{3}
+$$
+In particular the linear bound holds for the largest pair if both labels are on the left, if one base is a power of two, if a label repeats, or if the larger label in a largest pair involving $H$ is within a fixed distance of a multiple of the smaller. The last condition includes $n\equiv\pm1\bmod m$ with both labels and their quotient unbounded. The constants are independent of the bases, their prime factors and the unselected label. There is no least-height assumption or restriction on the placement of a fourth power.
+
+**One gap for three comparisons.** Each label is at most $L/\log2<2L$. When $L<8/\varepsilon$, every pair product is at most $32L/\varepsilon$. Otherwise put $t=(X-Y)/H$. Then $|t|\le e^{-\varepsilon L}<1/2$. Each term has logarithm in $[L/2,L]$, since $X,Y\ge H/4$. The three ratios $2X/H,2Y/H,X/Y$ are $1+t,1-t,(1+t)/(1-t)$ respectively. All differ from one by primitivity and the nonunit bases. The inequalities $|\log(1\pm t)|\le2|t|$ show that each of their logarithms $\Lambda$ satisfies $-\log|\Lambda|\ge\varepsilon L-\log4\ge\varepsilon L/2$.
+
+For a positive rational $a$ use $h(a)=\max(1,\log\operatorname{num}(a),\log\operatorname{den}(a))$ in lowest terms. For multiplicatively independent positive rationals $a,b_0$ and positive integers $i,j$, the two-logarithm theorem bounds $-\log|i\log a-j\log b_0|$ by
+$$
+ 25.2 h(a)h(b_0)\max\{10,\,0.38+\log(i/h(b_0)+j/h(a))\}^2.
+$$
+When this form has the preceding gap estimate and $ih(a)+jh(b_0)\le8L$, put $x=L/(h(a)h(b_0))$. Then $\varepsilon x/2\le25.2\max(10,\log(16x))^2$. For $x\ge1$, $\log(16x)\le10x^{1/4}$ by $\log y\le y-1$ at $y=x^{1/4}$. Hence $x\le T_\varepsilon=(5100/\varepsilon)^2$, also valid for $x<1$. Apply this to the coprime nonunit bases $A,B$. For every integer $a\ge2$, $h(a)\le2\log a$, so $rh(A)+sh(B)\le4L$ and $rs\le4xL$. This proves the first inequality in (2). In particular $e_2e_3\le 10^9\varepsilon^{-2}L\max(1,u/\min(r,s))$. [Bennett–Bugeaud–Mignotte, Theorem 4](https://irma.math.unistra.fr/~bugeaud/travaux/BBM-Cambridge.pdf#page=3)
+
+**The factor two.** If any base is $2^v$, compare its term against each of the other two. With dyadic label $i$ and other term $M^j$, the form up to sign is $(vi+\eta)\log2-j\log M$. Here $\eta=0$ for the two summands, $+1$ for a dyadic summand compared with $H$ and $-1$ for dyadic $H$. The coefficient $vi+\eta$ is positive. The odd base $M>1$ is independent of 2 and $(vi+\eta)h(2)+jh(M)\le8L$. The preceding bound gives $j\le2L/h(M)\le2T_\varepsilon$ for each nondyadic label. Thus $e_2e_3\le4T_\varepsilon L$.
+
+Suppose henceforth that no base is a power of two. In a pair involving $H$ let $P,Q$ be the bases carrying $n,m$. Up to overall sign the form is
+$$
+ \Lambda=n\log P-m\log Q+\sigma\log2,\qquad \sigma\in\{1,-1\}.
+$$
+Each base has its own odd prime, so $\log P,\log Q,\log2$ are linearly independent over $\mathbb Q$. Use Matveev's three-logarithm theorem over $\mathbb Q$, taking the three height parameters to be the actual logarithms and putting $A_1=\max(\log P,\log Q)$ first. Its coefficient parameter is $B_*=L/A_1$ because one of the terms is $H$. The interval for the term logarithms gives $m\le B_*\le2m$. The real, degree-one constant is $(5\cdot16^5/6)e^3\cdot9(3e/2)26.25<10^{11}$. Thus
+$$
+ \varepsilon L/2\le 10^{11}\log P\log Q\log2\,\log(1.5e B_*).
+$$
+Using $mn\log P\log Q\le L^2$ gives $mn\le10^{12}\varepsilon^{-2}L(1+\log m)$. This proves (2), including whichever pair gives the largest product. In particular $e_2<2L$ gives the bound $2\cdot10^{12}\varepsilon^{-2}L(1+\log L)$. [Mignotte–Voutier, Theorem 3.1](https://arxiv.org/pdf/2205.08899#page=6) · [Matveev, Theorem 2.1](https://www.mathnet.ru/eng/im314)
+
+**The exponent remainder.** Choose a nearest integer $j$ to $n/m$ and put $d=n-jm$, $\gamma=Q/P^j$. Then $\Lambda=\sigma\log2+d\log P-m\log\gamma$. Primitivity and the inequalities $jm\le3n/2$, $m\log Q\ge L/2$ give
+$$
+ h(Q)\le h(\gamma)=\max(1,\log Q,j\log P)\le 3h(Q).
+$$
+If $d=0$, apply the two-logarithm estimate with $2^\sigma,\gamma$ and coefficients $1,m$. The odd prime of $Q$ proves independence, and $1+mh(\gamma)\le1+6L\le8L$. Thus $L\le3T_\varepsilon h(Q)$, $m\le6T_\varepsilon$ and $mn\le12T_\varepsilon L$.
+
+If $d\ne0$, put the number $P$ with coefficient $d$ last in Bugeaud's three-logarithm estimate (1.3). Write $x=L/(h(P)h(Q))$ and $K=3^9 c_2(1)^3$ for its effectively computable rational-field constant. With $b=|d|$ its precise coefficient parameter satisfies
+$$
+ B'=\max\{3,b+1/h(P),b/h(\gamma)+m/h(P)\}\le\max(3+b,4x).
+$$
+Indeed $b\le n$ and $nh(P)+mh(Q)\le4L$. The height product is at most $3h(P)h(Q)$ and the form is nonzero. Consequently $x\le a\log\max(3+b,4x)$ with $a=\max(1,6K/\varepsilon)$. If $4x$ is larger, $\log(4x)\le4\sqrt{x}$ gives $x\le16a^2$. Otherwise $x\le a\log(3+b)$. Now $mn\le4xL$ proves (3) with $C_\varepsilon=\max(10^{12}\varepsilon^{-2},64a^2)$, covering the previous cases as well. [Bugeaud, Theorem 1.1, (1.3)](https://arxiv.org/pdf/2209.00275#page=2)
+
+If $r=s=k$, the gap between the distinct integer powers is at least $\max(A,B)^{k-1}\ge(H/2)^{1-1/k}$. Thus $\varepsilon L\le L/k+\log2$, so $k\le2/\varepsilon$ in the large-$L$ range. For a repeat involving $u$, the largest pair can either be taken on the left or consists of equal labels in a pair involving $H$, already covered by $d=0$.
+
+**Remaining implication.** In the independent case, cancelling $\log2$ between the two shifted forms also cancels $u\log C$ and leaves a multiple of $\log(X/Y)$. The direct coefficient parameter is at least $m$ and the remainder parameter is at least $b$. Putting the coefficient $\pm1$ last in Bugeaud's bound (1.5) gives a height denominator of $h(2)=1$. The three resulting exponent bounds can all hold numerically with $e_2e_3/L$ unbounded. For example, take primes $s\to\infty$, prime $r=m>s^2$, and a prime $u=n>m$ congruent to $\lfloor(\sqrt2-1)m\rfloor\bmod m$ by Dirichlet's theorem. At the real scale $L=mn/\log m$ both $rs/L$ and $su/L$ tend to zero, while $ru/L=\log m$ and $\operatorname{dist}(n,m\mathbb Z)\asymp m$. This tests the exponent inequalities alone. An actual equality would additionally have to realize the common tiny difference on integer bases. Without a further restriction on that equality the absolute linear estimate for an unbounded remainder is open. The range $D>H^{1-\varepsilon}$ is outside this test. [Dirichlet's theorem](https://arxiv.org/abs/0808.1408)
+
+The three Lean declarations at the end of ThreePowers.lean check the common logarithmic gap estimates, the upper bound on $B'$ and the scalar cutoff for $x$. Application of the published linear form bounds and the resulting equation-level theorem have written proofs above.
+
 ## The full congruence at two and the real sizes
 
 Write $D=X+Y-H$, with $X=A^r,\ Y=B^s,\ H=C^u$ on pairwise coprime bases greater than one, and let $e_1\le e_2\le e_3$ be the sorted labels. The relaxed conditions
