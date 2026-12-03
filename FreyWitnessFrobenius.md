@@ -62,6 +62,44 @@ The pairing convention matters at 7. PARI uses $(-1)^p f_P(Q)/f_Q(P)$ for distin
 
 The [Lean certificates](ThreePowers.lean) verify the reciprocal-$j$ unit, the valuation argument for the Kummer span, and the determinant identity for a transvection. The local Galois arguments, disjointness and density are written proofs. A designated base supported outside the forbidden set, including a power of two, still needs a global obstruction.
 
+## A cube base supplies a retained prime
+
+Let $A^r+B^s=C^u=H$ be a primitive positive equality with reduced labels, $R=\operatorname{rad}(ABC)$ and $M=A^r B^s C^u$. Consider the branch $H^{103}\le R^{156}$. The established partition supplies a cube label and a largest prime label $p=\max(r,s,u)\ge5$. It also gives $1/r+1/s+1/u\le71/105$. All bases exceed one, and the published height floor is $H\ge2^{80}$. These facts apply to any least counterexample and every placement of the terms. [Signature partition](ReciprocalRadical.md#the-partition) · [Height floor and unit cases](FullConjecture.md#a-height-estimate-that-would-suffice) · [Sikora, §2](https://arxiv.org/pdf/2410.21552#page=2)
+
+For **each** cube-labelled term $U^3$, define
+
+$$
+ J(U)=\prod_{\substack{\ell\ {\rm prime},\ v_\ell(U)=1\\ \ell\nmid 6rsu}}\ell .
+$$
+
+Then $J(U)>H^{1/10}$. Write the companion terms as $V^a,W^b$ and let $Q$ be the product before deleting the primes of $6rsu$. Prime by prime, $\operatorname{rad}(U)^2\le UQ$. A prime occurring once gets its second copy from $Q$, and higher multiplicities supply both copies in $U$. We have $R\le\operatorname{rad}(U)VW$, $U\le H^{1/3}$ and $VW\le H^{1/a+1/b}\le H^{12/35}$, since $71/105-1/3=12/35$. Consequently
+
+$$
+ Q\ \ge\ H^{\,2(103/156)-2(12/35)-1/3}
+   =H^{823/2730}>H^{3/10}.
+$$
+
+The deleted product divides $6ab$ because $6rsu=18ab$ has the same prime divisors. It is at most $6p^2$. A term with label $p$ has base at least two, so $p\le t=\log H/\log2$. At $t=80$ we have $6\cdot80^2=38\,400<2^{16}$. For $t\ge80$, $2^{t/5}/t^2$ increases since its logarithmic derivative is $(\log2)/5-2/t>0$. Thus $6p^2<H^{1/5}$ throughout the stated range. Dividing the two bounds proves the claim, also when one companion is a fourth power or when both cube labels occur.
+
+**Size relative to the largest label.** Let $L$ be the largest prime in $J(U)$. Then $(\log H)/10<\log J(U)\le\vartheta(L)<1.01624L$, so $L>(\log H)/11$ throughout this range. For a term $Z^p$ carrying the largest label, let $P(Z)$ be the largest prime of $Z$ and apply the prime-growth theorem to this base. Its effective absolute constant $D\ge2$ gives
+
+$$
+ \log H\le D^{\omega(Z)}
+   \left(P(Z)\prod_{\ell\mid Z}\log\ell\right)^2
+ \le Z^K,\qquad K=4+\frac{\log D}{\log2}.
+$$
+
+Indeed $P(Z)\le Z$, $\prod_{\ell\mid Z}\log\ell\le\operatorname{rad}(Z)\le Z$ and $2^{\omega(Z)}\le Z$. Since $Z^p\le H$,
+
+$$
+ \frac{L}{p}>\frac{\log H}{11p}\ge\frac{\log Z}{11}
+ \ge\frac{\log\log H}{11K}.
+$$
+
+The constants are uniform in the labels and supports. In particular $L/p>T$ for every $T>0$ once $H\ge\max\{2^{80},\exp(\exp(11KT))\}$. This threshold is effective and has not been evaluated numerically. [Prime-growth theorem, (P1)](PerfectPowerGap.md#prime-growth-in-each-base-on-the-radical-exceptions) · [Rosser–Schoenfeld, Theorem 9](https://projecteuclid.org/journals/illinois-journal-of-mathematics/volume-6/issue-1/Approximate-formulas-for-some-functions-of-prime-numbers/10.1215/ijm/1255631807.pdf#page=8)
+
+**The modular consequence.** Every $\ell\mid J(U)$ is odd, divides no label and has $v_\ell(M)=3$ by pairwise primitivity. If there are two cube-labelled bases, their witness sets are disjoint. For any prime label $p'\ge5$ this gives $\ell\ne p'$ and $p'\nmid v_\ell(M)$. The classical Frey curve has multiplicative reduction at $\ell$ and $v_\ell(\Delta_{\min})=6$, so inertia on $E[p']$ is nontrivial. In particular, when isolating $Z^p$, the coefficient from the cube has valuation $3$ after removing $p$th powers. This supplies the retained prime even when $2^{p-1}\equiv1\bmod p^2$. Hence every least counterexample either satisfies $R^{156}<H^{103}$ or meets the retained-prime hypothesis. In the second case the forbidden-divisor theorem excludes a set of primes $q\equiv1\bmod p$ from $Z$. These $q$ are distinct from $\ell$, which divides a companion coefficient. A contradiction would require the equality to force an actual divisor of $Z$ into that set. [Inertia calculation](#what-the-equality-supplies-at-two-places) · [Forbidden set](#forcing-the-incompatibility-for-every-target)
+
 ## Can the two companion powers force a forbidden divisor?
 
 A divisor theorem for a least counterexample would have to put **an actual prime of some designated base** into its forbidden set. Consider the factorization that uses both original integer roots. For coprime companion labels $r,s$, primitivity and the signs give coprime integers $x,y$ with $x^r-y^s=\pm w^p$. If a label is 4, place it first and use the sign of the odd power and the overall sign. Every placement of the even base is allowed.

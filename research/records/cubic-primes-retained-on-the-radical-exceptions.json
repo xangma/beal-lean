@@ -3,8 +3,8 @@
   "schema_version": 2,
   "id": "cubic-primes-retained-on-the-radical-exceptions",
   "question": "Does failure of the radical estimate force a prime that survives level lowering?",
-  "source": "README.md#current-direction",
-  "based_on": "1836967009729c8f6ac550312ff4b4e19a1b80cc",
+  "source": "FreyWitnessFrobenius.md#a-cube-base-supplies-a-retained-prime",
+  "based_on": "0012b7e1d7df275bfd60ad8e285df0a0b14e0d35",
   "hypotheses": [
     {
       "role": "setting",
@@ -25,16 +25,74 @@
       "source": "FullConjecture.md#a-height-estimate-that-would-suffice"
     }
   ],
-  "claim": "For every cube-labelled term U³ on this branch, test whether the product J(U) of primes ℓ dividing U exactly once with ℓ∤6rsu exceeds H^(1/10). The same primes then have vℓ(M)=3 and supply witnesses away from every prime label p≥5. Determine also whether the largest of these primes divided by max(r,s,u) must tend to infinity along an unbounded sequence of exceptions.",
-  "connection": "A positive result would supply the previously required auxiliary prime in the Frey forbidden-divisor theorem for every radical exception, including when the largest exponent is Wieferich to base two. It would place every least candidate either under the radical estimate or within the scope of that modular theorem.",
-  "method": "Compare rad(U)² with U times the product of the primes dividing U once. Use the reciprocal-sum bound for the three actual terms, remove the primes of 6rsu, and check the loss at the published lower endpoint. Compare a resulting largest prime with the exponent bound from the prime growth theorem for each base. Check the exact inertia hypothesis of the modular theorem for the same equality.",
-  "outcome": "open",
+  "claim": "On the stated radical branch a cube label exists. For each such U³, the product J(U) over primes ℓ with vℓ(U)=1 and ℓ∤6rsu exceeds H^(1/10) for every H≥2^80. Each has vℓ(M)=3 and survives at every prime label ≥5. For L the largest prime of J(U) and p=max(r,s,u), L/p>(log log H)/(11K) with one effectively computable absolute K. Thus the ratio tends uniformly to infinity.",
+  "connection": "Either the radical estimate holds or the equality supplies actual witnesses for the Frey forbidden-divisor theorem, including when the largest label is Wieferich to base two. This discharges the retained-prime hypothesis for the whole radical-exception branch with unrestricted bases.",
+  "method": "Use rad(U)²≤UQ for the unfiltered multiplicity-one product Q. The companion reciprocal sum is at most 12/35, which gives Q>H^(3/10). Removing primes of 6rsu costs at most 6p²<H^(1/5) throughout H≥2^80. The Chebyshev bound gives L>(log H)/11. Apply the earlier prime-product height inequality to the actual base Z of Z^p to bound log H by Z^K. The two companion terms are units at each resulting witness, giving exact valuation three.",
+  "outcome": "proved",
   "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "FreyWitnessFrobenius.md#a-cube-base-supplies-a-retained-prime",
+      "scope": "Every cube-labelled term in each radical exception, including a cube on the right or two cube labels. Gives the product bound from the height floor, the uniform ratio, K in terms of the effective constant in (P1), an effective threshold for L/p>T, and the implication for the actual Frey curve."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "Beal.lean",
+      "declaration": "Beal.cubic_companion_product_bound",
+      "command": "lake env lean Beal.lean",
+      "scope": "For a pair of positive labels with reciprocal sum at most 12/35, their two actual roots V,W satisfy (VW)^35≤H^12 whenever their powers are at most H."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "Beal.lean",
+      "declaration": "Beal.cubic_simple_prime_mass",
+      "command": "lake env lean Beal.lean",
+      "scope": "Derives H³<Q^10 for the unfiltered multiplicity-one product from the radical exception, U³≤H and the companion product bound. Uses the existing primewise radical-square lemma."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "Beal.lean",
+      "declaration": "Beal.cubic_removed_label_bound",
+      "command": "lake env lean Beal.lean",
+      "scope": "Proves (6p²)^5<H for all natural p,H with 2^80≤H and 2^p≤H, including the endpoint."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "Beal.lean",
+      "declaration": "Beal.cubic_retained_prime_product",
+      "command": "lake env lean Beal.lean",
+      "scope": "For any positive N≤6p², discards exactly the primes of N from the multiplicity-one product and proves H<J^10 under the stated bounds. The proof note takes N=6ab, which has exactly the prime support of 6rsu."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "Beal.lean",
+      "declaration": "Beal.cubic_retained_multiplicity",
+      "command": "lake env lean Beal.lean",
+      "scope": "For positive U,T and a prime occurring once in U but absent from T, its valuation in U³T is exactly three."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://arxiv.org/pdf/2410.21552#page=2",
+      "scope": "Sikora, §2, reports the exhaustive range with height below 2^80 and minimum exponent three. Together with the recorded exclusion of the ten listed triples this supplies the lower endpoint."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://doi.org/10.1215/ijm/1255631807",
+      "scope": "Rosser–Schoenfeld, Theorem 9 (3.32), bounds θ(x) by 1.01624x and turns log J(U) into an all-height lower bound on the largest retained prime."
+    },
     {
       "kind": "written_proof",
       "covers": "support",
       "source": "PerfectPowerGap.md#prime-growth-in-each-base-on-the-radical-exceptions",
-      "scope": "All three largest base primes must grow at a quantified rate with H on this branch. This result leaves their multiplicities unrestricted."
+      "scope": "Formula (P1) with its effective absolute D gives log H≤Z^(4+log D/log 2) at the base Z of any term with a largest label. It allows all multiplicities and growing prime support."
     },
     {
       "kind": "written_proof",
@@ -43,9 +101,9 @@
       "scope": "An odd ℓ distinct from the largest prime label p and satisfying p∤vℓ(M) supplies the retained prime for the inertia and Frobenius comparison. The set of excluded divisors depends on the equality and the witness."
     }
   ],
-  "remaining": "Prove or refute the lower bound in every required placement and verify its modular implication. A retained prime alone leaves open whether an actual divisor of the designated base lies in its forbidden set. Candidates on the other radical branch still require an effective height bound or another exclusion.",
+  "remaining": "There is no implication here forcing a prime divisor q of the designated base into its forbidden set. The witness ℓ divides a companion coefficient, so it is distinct from every such q. The complementary small-radical branch still needs an effective height bound or a separate exclusion.",
   "related": [
-    {"relation": "consults", "id": "prime-divisor-growth-on-the-radical-exceptions"},
+    {"relation": "depends_on", "id": "prime-divisor-growth-on-the-radical-exceptions"},
     {"relation": "depends_on", "id": "reciprocal-radical-partition"},
     {"relation": "consults", "id": "odd-witness-away-from-exponent"},
     {"relation": "consults", "id": "simultaneous-singleton-witnesses"},

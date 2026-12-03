@@ -933,4 +933,113 @@ theorem conjugate_half_reorderings {k : Type*} [Field k] (t j : k) (ht : t ≠ 0
 #print axioms conjugate_half_elimination
 #print axioms conjugate_half_reorderings
 
+/-- Clear the two companion labels in the reciprocal sum bound 12/35. -/
+theorem cubic_companion_product_bound {V W a b H : ℕ} (hH : 0 < H)
+    (ha : 0 < a) (hb : 0 < b) (hV : V^a ≤ H) (hW : W^b ≤ H)
+    (hs : 35*(a+b) ≤ 12*(a*b)) : (V*W)^35 ≤ H^12 := by
+  have hprod : (V*W)^(a*b) ≤ H^(a+b) := calc
+    _ = (V^a)^b * (W^b)^a := by rw [mul_pow, ← pow_mul, ← pow_mul, Nat.mul_comm b a]
+    _ ≤ H^b * H^a := Nat.mul_le_mul (Nat.pow_le_pow_left hV _) (Nat.pow_le_pow_left hW _)
+    _ = _ := by rw [← pow_add, Nat.add_comm]
+  have hbound : ((V*W)^35)^(a*b) ≤ (H^12)^(a*b) := calc
+    _ = ((V*W)^(a*b))^35 := by rw [← pow_mul, ← pow_mul, Nat.mul_comm 35]
+    _ ≤ (H^(a+b))^35 := Nat.pow_le_pow_left hprod _
+    _ = H^(35*(a+b)) := by rw [← pow_mul, Nat.mul_comm 35]
+    _ ≤ H^(12*(a*b)) := Nat.pow_le_pow_right hH hs
+    _ = _ := pow_mul H 12 (a*b)
+  by_contra! h
+  exact (not_le_of_gt (Nat.pow_lt_pow_left h (Nat.mul_ne_zero ha.ne' hb.ne'))) hbound
+
+set_option exponentiation.threshold 5460 in
+/-- The radical exception gives more than H^(3/10) in primes occurring once in U. -/
+theorem cubic_simple_prime_mass {H R U T : ℕ} (hH : 1 < H) (hU : U ≠ 0)
+    (hcube : U^3 ≤ H) (hcomp : T^35 ≤ H^12)
+    (hR : R ≤ (∏ l ∈ U.primeFactors, l) * T) (hex : H^103 ≤ R^156) :
+    H^3 < (∏ l ∈ U.primeFactors with U.factorization l = 1, l)^10 := by
+  let ρ := ∏ l ∈ U.primeFactors, l
+  let Q := ∏ l ∈ U.primeFactors with U.factorization l = 1, l
+  change R ≤ ρ*T at hR
+  have hrad : ρ^2 ≤ U*Q := radical_sq_le_mul_simple_primes hU
+  change H^3 < Q^10
+  by_contra! hQ
+  have hf : H^3605 ≤ H^3601 := calc
+    H^3605 = (H^103)^35 := by ring
+    _ ≤ (R^156)^35 := Nat.pow_le_pow_left hex _
+    _ ≤ ((ρ*T)^156)^35 := Nat.pow_le_pow_left (Nat.pow_le_pow_left hR 156) 35
+    _ = (ρ^2)^2730 * (T^35)^156 := by ring
+    _ ≤ (U*Q)^2730 * (H^12)^156 :=
+      Nat.mul_le_mul (Nat.pow_le_pow_left hrad _) (Nat.pow_le_pow_left hcomp _)
+    _ = (U^3)^910 * (Q^10)^273 * (H^12)^156 := by ring
+    _ ≤ H^910 * (H^3)^273 * (H^12)^156 := Nat.mul_le_mul_right _
+      (Nat.mul_le_mul (Nat.pow_le_pow_left hcube _) (Nat.pow_le_pow_left hQ _))
+    _ = H^3601 := by ring
+  exact (not_le_of_gt (Nat.pow_lt_pow_right hH (by decide : 3601 < 3605))) hf
+
+/-- The height floor and the base of a largest power pay for all excluded labels. -/
+theorem cubic_removed_label_bound {p H : ℕ} (hfloor : 2^80 ≤ H) (hp : 2^p ≤ H) :
+    (6*p^2)^5 < H := by
+  have grow (d : ℕ) : (6*(80+d)^2)^5 < 2^(80+d) := by
+    induction d with
+    | zero => decide
+    | succ d ih =>
+      calc
+        (6*(80+d.succ)^2)^5 ≤ 2*(6*(80+d)^2)^5 := by
+          rw [Nat.succ_eq_add_one]
+          ring_nf
+          omega
+        _ < 2*2^(80+d) := Nat.mul_lt_mul_of_pos_left ih (by decide)
+        _ = 2^(80+d.succ) := by rw [Nat.add_succ, pow_succ, Nat.mul_comm]
+  by_cases h : p ≤ 80
+  · exact (Nat.pow_le_pow_left (Nat.mul_le_mul_left 6 (Nat.pow_le_pow_left h 2)) 5).trans_lt
+      ((grow 0).trans_le hfloor)
+  · obtain ⟨d, rfl⟩ := Nat.exists_eq_add_of_le (Nat.le_of_lt (lt_of_not_ge h))
+    exact (grow d).trans_le hp
+
+/-- Remove exactly the primes dividing N from the multiplicity-one product.
+For a cube with companion labels a,b take N=6ab. -/
+theorem cubic_retained_prime_product {H R U T N p : ℕ} (hfloor : 2^80 ≤ H)
+    (hp : 2^p ≤ H) (hN : 0 < N) (hlabels : N ≤ 6*p^2) (hU : U ≠ 0)
+    (hcube : U^3 ≤ H) (hcomp : T^35 ≤ H^12)
+    (hR : R ≤ (∏ l ∈ U.primeFactors, l) * T) (hex : H^103 ≤ R^156) :
+    H < (∏ l ∈ U.primeFactors with U.factorization l = 1 ∧ ¬l ∣ N, l)^10 := by
+  classical
+  let S := U.primeFactors.filter (fun l => U.factorization l = 1)
+  let J := ∏ l ∈ S with ¬l ∣ N, l
+  have hmass : H^3 < (∏ l ∈ S, l)^10 := cubic_simple_prime_mass
+    (lt_of_lt_of_le (by decide : 1 < (2:ℕ)^80) hfloor) hU hcube hcomp hR hex
+  have hsub : S.filter (fun l => l ∣ N) ⊆ N.primeFactors := by
+    intro l hl
+    obtain ⟨hs, hdiv⟩ := Finset.mem_filter.mp hl
+    exact Nat.mem_primeFactors.mpr
+      ⟨Nat.prime_of_mem_primeFactors (Finset.mem_filter.mp hs).1, hdiv, hN.ne'⟩
+  have hdrop : (∏ l ∈ S with l ∣ N, l) ∣ N :=
+    (Finset.prod_dvd_prod_of_subset _ _ _ hsub).trans (Nat.prod_primeFactors_dvd N)
+  have hprod : (∏ l ∈ S, l) ≤ N*J := calc
+    _ = (∏ l ∈ S with l ∣ N, l) * J :=
+      (Finset.prod_filter_mul_prod_filter_not S (fun l => l ∣ N) (fun l => l)).symm
+    _ ≤ _ := Nat.mul_le_mul_right J (Nat.le_of_dvd hN hdrop)
+  have hcost : N^5 ≤ H := (Nat.pow_le_pow_left hlabels _).trans
+    (cubic_removed_label_bound hfloor hp).le
+  suffices hJ : H < J^10 by simpa [J, S, Finset.filter_filter] using hJ
+  by_contra! h
+  exact (Nat.lt_irrefl (H^3)) <| calc
+    H^3 < (∏ l ∈ S, l)^10 := hmass
+    _ ≤ (N*J)^10 := Nat.pow_le_pow_left hprod _
+    _ = (N^5)^2 * J^10 := by ring
+    _ ≤ H^2 * H := Nat.mul_le_mul (Nat.pow_le_pow_left hcost _) h
+    _ = H^3 := by ring
+
+/-- The other two terms are units at a prime dividing a primitive cube base once. -/
+theorem cubic_retained_multiplicity {U T l : ℕ} (hU : U ≠ 0) (hT : T ≠ 0)
+    (hone : U.factorization l = 1) (hunit : ¬l ∣ T) : (U^3*T).factorization l = 3 := by
+  simp [Nat.factorization_mul (pow_ne_zero 3 hU) hT, Nat.factorization_pow,
+    Finsupp.add_apply, Finsupp.smul_apply, smul_eq_mul, hone,
+    Nat.factorization_eq_zero_of_not_dvd hunit]
+
+#print axioms cubic_companion_product_bound
+#print axioms cubic_simple_prime_mass
+#print axioms cubic_removed_label_bound
+#print axioms cubic_retained_prime_product
+#print axioms cubic_retained_multiplicity
+
 end Beal
