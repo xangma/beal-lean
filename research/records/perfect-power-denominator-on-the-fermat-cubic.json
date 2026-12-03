@@ -1,0 +1,47 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "perfect-power-denominator-on-the-fermat-cubic",
+  "question": "Does a Beal power survive as the denominator of a multiple on the Fermat cubic?",
+  "source": "README.md#current-direction",
+  "based_on": "73a26178b5fa3dd31a497ea77ad522d6e873ed79",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Take any least-height primitive positive X+Y=H with actual powers X=A^r, Y=B^s and H=C^u. The exponents are independently 4 or an odd prime, with arbitrary placements, repetitions and base multiplicities. Write XYH=nt³ with n cube-free."
+    },
+    {
+      "role": "reported",
+      "statement": "The equality supplies a rational point P on E'_n: y²=x³+16n². For its three translates by the marked 3-torsion, the denominators of z³ on the fixed model are X²,Y²,H² in lowest terms. The isogenous Fermat cubic F_n has equation u³+v³=n.",
+      "source": "PrimitiveCubicPoint.md#denominators-and-height"
+    },
+    {
+      "role": "extra",
+      "statement": "On F_n, write W_m for the positive common denominator of the affine coordinates of [m]Q in lowest terms. Reynolds's Theorem 1.3 requires Q rational nontorsion, 6|W_1 and either Q∈3F_n(Q) or nonsingular reduction of Q at all primes greater than three on the minimal Weierstrass model. A contradiction for a nontrivial perfect power W_m=D^ℓ, D>1, ℓ prime, requires ℓ not dividing v₂(W_1). These conditions need deductions from the equality.",
+      "source": "https://arxiv.org/pdf/1102.2793#page=2"
+    }
+  ],
+  "claim": "For every such least-height equality, one of the marked translates gives, by its image under the rational 3-isogeny to F_n or by a rational lift through the dual map, a point [m]Q with m>1 whose actual denominator W_m is a nontrivial ℓth power inherited from a Beal term. The same choice satisfies the hypotheses of Reynolds's Theorem 1.3 and ℓ does not divide v₂(W_1).",
+  "connection": "Such a transfer for every reduced presentation would contradict the theorem on the Fermat cubic and exclude a least-height counterexample. A transfer with additional hypotheses would apply only to the family in which the equality supplies them.",
+  "method": "Compute the reduced affine denominator of the isogeny image of each translate and characterize the rational lifts through the dual map using 3-descent. Track common factors, especially 2 and 3, any factor introduced away from XYH, and which prime labels carry through (including 2 for a fourth power). Verify the rational multiple and reduction hypotheses without assuming that an image under an isogeny is a multiple. Compare with a primitive sum having two exact powers where useful.",
+  "outcome": "open",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "PrimitiveCubicPoint.md#tripling-and-the-ordinary-class-group",
+      "scope": "The two isogeny formulas underlying tripling produce an additional factor X²+XY+Y². The existing result tracks the primitive triple of 3P under its stated hypotheses. It does not identify a denominator W_m satisfying Reynolds's hypotheses."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://arxiv.org/pdf/1102.2793#page=2",
+      "scope": "Reynolds, Theorem 1.3, constrains the prime exponent of a perfect-power denominator of a multiple of Q on the Fermat cubic. Theorem 1.1 gives finiteness for a fixed sequence when W_1>1."
+    }
+  ],
+  "remaining": "Find a transfer with a genuine index m>1 and its exact range, or identify a proved obstruction to it in the reduced denominator, rational lift or reduction hypotheses. Fixed-sequence finiteness allows a single solution on each varying twist.",
+  "related": [
+    {"relation": "consults", "id": "indivisible-cubic-point-from-two-squarefree-bases"},
+    {"relation": "consults", "id": "joint-trace-class-and-size-barrier"}
+  ]
+}

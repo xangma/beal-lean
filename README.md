@@ -6,11 +6,11 @@
 
 ## Current direction
 
-### Can the two Frobenius traces force and forbid the same prime divisor?
+### Does a Beal power survive as the denominator of a multiple on the Fermat cubic?
 
-Start with a primitive equality and its unique even term. Whenever that term has prime exponent $p\ge5$, an odd divisor $q\ne p$ of its base $B$ gives the classical Frey curve residual Frobenius trace $\pm(q+1)$ modulo $p$. In the family $a^d+c^e=B^p$, with distinct primes $d,e\ge7$ and sufficiently large $p$ for the pair, the equality also supplies an Euler representation and a distinct classical witness at $p$, including for Wieferich exponents. Can the Euler representation force a divisor at which the classical trace has neither allowed value? [Research record](research/records/one-prime-for-both-frobenius-traces.json) · [Classical local comparison](FreyWitnessFrobenius.md#what-the-equality-supplies-at-two-places) · [Witness at the even exponent](ExactTracePrimes.md#a-distinct-witness-at-the-even-exponent)
+Every hypothetical least-height counterexample $X+Y=H$ gives a rational point $P$ on $y^2=x^3+16n^2$, where $XYH=nt^3$ with $n$ cube-free. Three translates of $P$ by rational torsion recover the three terms. In fixed cubic coordinates the reduced denominators of $z^3$ are exactly $X^2,Y^2,H^2$. The curve has a degree-three isogeny to the Fermat cubic $u^3+v^3=n$. The question is which of those powers persist in the reduced common denominator on the Fermat cubic itself. [Research record](research/records/perfect-power-denominator-on-the-fermat-cubic.json) · [Marked point and exact denominators](PrimitiveCubicPoint.md#denominators-and-height) · [The two cubic models](CubicSupport.md)
 
-The proposed test takes $q\equiv1\pmod p$ of residue degree one where the relevant global units become $p$th powers. If $q\nmid B$, ask whether the determinant forces the signed Euler trace to equal $q+1$ modulo $p^2$. The Weil bound would rule this out when $q+1$ is farther than $2\sqrt q$ from every multiple of $p^2$. The question is whether a prime in this size range can also have classical trace outside $\{2,-2\}$ modulo $p$ on the actual curve. A positive-density class alone gives no such size bound. [Euler unit criterion](ExactTracePrimes.md#a-divisor-criterion-from-the-actual-lattice) · [Full classical image](FreyDivisionFields.md#the-equality-supplies-a-transvection)
+Write $W_m$ for this common denominator at $[m]Q$ for a rational nontorsion point $Q$. Reynolds proved that if $6\mid W_1$ and $Q$ has nonsingular reduction at every prime greater than 3 on a minimal model or is three times a rational point, then an $\ell$th-power $W_m$ with $\ell$ prime requires $\ell\mid v_2(W_1)$. Does the isogeny, or a rational lift through its dual, supply $m>1$ and an exponent violating this divisibility? The first check is to compute the denominators in lowest terms, including at 2 and 3, for all three choices of term. [Reynolds, Theorem 1.3](https://arxiv.org/pdf/1102.2793#page=2) · [Isogeny formulas at the marked point](PrimitiveCubicPoint.md#tripling-and-the-ordinary-class-group)
 
 On the separate height route, write $X=A^r$, $Y=B^s$, $H=C^u$ and $R=\operatorname{rad}(ABC)$. Outside three exceptional sets of labels, the established $R^{156}<H^{103}$ would turn an effective upper bound $H\le K R^{3/2}$ into the finite check $2^{80}\le H<K^{104}$. This upper bound remains open. At level 129 a congruence prime escapes the proposed restriction on a sum with two exact powers. [Radical partition and height implication](ReciprocalRadical.md) · [Exact congruence and its scope](FullLevelFreyCongruences.md)
 
@@ -106,15 +106,17 @@ flowchart TD
     G --> EW["At a sufficiently large even-term exponent<br/>a distinct odd witness is forced"]
     EW --> WF
     G --> FX["Exact trace excludes both outside bases<br/>and gives a test for a divisor of the even base"]
-    FX -.-> FJ["Open · Can the Euler and classical traces<br/>force and forbid the same prime divisor?"]
-    FI5 -.-> FJ
+    FX --> FJ["The two Frobenius actions are compatible<br/>at a positive-density set of primes"]
+    FI5 --> FJ
+    FJ -.-> JB["Parked · Put a prime with both actions<br/>below the required bound"]
+    U -.-> FD["Open · Does an original power survive as the<br/>denominator of a multiple on the Fermat cubic?"]
     FX -.-> FA["Parked · Force a divisor by excluding<br/>every smooth trace-two fibre at a short prime"]
     WF --> RC["Retired · Force this divisor by<br/>companion-power reciprocity"]
     B --> CG["The four-point factor has good reduction<br/>away from the signature primes and 2"]
     CG --> RG["Retired · Recover the parameter from varying<br/>rank-two polarized moduli over Q"]
     DA -.-> DP["Parked · Exclude the remaining cases<br/>where p is the only odd witness"]
     classDef active fill:#d9f4e9,stroke:#24624c,color:#123c2f,stroke-width:3px
-    class FJ active
+    class FD active
     click B href "Beal.lean"
     click SC href "#a-smaller-sum-in-the-same-square-classes"
     click SM href "#minimum-height-conic-descent"
@@ -171,7 +173,9 @@ flowchart TD
     click EW href "#the-witness-at-the-even-exponent"
     click FX href "#exact-traces-at-possible-base-divisors"
     click FA href "#forcing-by-smooth-fibre-exclusion"
-    click FJ href "#current-direction"
+    click FJ href "#two-frobenius-traces-at-one-prime"
+    click JB href "#small-prime-for-the-two-traces"
+    click FD href "#current-direction"
     click P href "#the-common-lift-modulo-p-squared"
     click H href "FullConjecture.md#a-height-estimate-that-would-suffice"
     click HC href "#height-from-three-prime-supports"
@@ -201,6 +205,7 @@ Each route links to its hypotheses and evidence. The [full results catalogue](Re
 
 | Route | Result and evidence |
 | --- | --- |
+| <a name="two-frobenius-traces-at-one-prime"></a>Two Frobenius traces at one prime | For fixed distinct outside primes $d,e\ge7$ and sufficiently large even-term exponent $p$, splitting of the Euler units gives a good trace congruence modulo $p^2$. For the actual classical curve the contrary trace prescription is compatible at a positive-density set of primes. The Weil inequality needs $q<(p^2-p+4)^2/16$. [Proof, bound and controls](Results.md#the-size-limit-for-comparing-two-traces-at-one-prime) |
 | <a name="the-witness-at-the-even-exponent"></a>The witness at the even exponent | For each fixed pair of distinct primes $d,e\ge7$, every primitive signed $a^d+c^e=B^p$ with $B$ even and $p$ sufficiently large has an odd prime $\ell\ne p$ of multiplicity indivisible by $p$ on an outside term. This includes Wieferich $p$ and unrestricted base multiplicities. [Counting argument and scope](Results.md#a-distinct-witness-at-the-even-exponent) |
 | <a name="exact-traces-at-possible-base-divisors"></a>Exact traces at possible base divisors | For fixed distinct primes $d,e\ge7$ and sufficiently large even-term exponent $p$, an eligible short prime $q\equiv1\pmod p$ divides neither outside base. If it also misses $B$, the smooth Euler factor is isogenous to a power of an ordinary elliptic curve of known trace. Splitting of the specified units forces $q$ into $B$. [Eligibility, criterion and certificate](Results.md#exact-traces-at-possible-divisors-of-the-even-base) |
 | <a name="witnesses-for-all-three-exponents"></a>Witnesses for all three exponents | Suppose some label is a prime at least five. At any height, if each such prime is its own only odd witness, one label must be Wieferich to base two. In the mixed case the even label must be Wieferich and satisfy two reciprocal congruences with each non-Wieferich label. Through 1093 the only possible failure has 1093 once on an odd term and labels 3 or 4 on the other two. [Theorem and scope](Results.md#witnesses-for-all-three-exponents) |
@@ -282,6 +287,7 @@ Each route links to its hypotheses and evidence. The [full results catalogue](Re
 
 | Route | Reopening condition and evidence |
 | --- | --- |
+| <a name="small-prime-for-the-two-traces"></a>A sufficiently small prime for the two traces | For any search bound, primitive sums with both outside powers and the required local roots can miss the entire range. Reopen with a bound for the field of a genuine primitive three-power equality that puts a prime with both actions inside the Weil range. [Construction and missing global input](JointTracePrime.md#how-far-the-least-prime-can-move-on-controls) · [Unresolved question](research/records/one-prime-for-both-frobenius-traces.json) |
 | <a name="forcing-by-smooth-fibre-exclusion"></a>Forcing a divisor by excluding smooth fibres | All 641 smooth parameters fail at $q=643$ for $(d,e,p)=(7,23,107)$ under an unverified residual comparison at 107. Each smooth parameter can occur on a locally primitive three-power model. Reopen with a proof excluding the required isogeny class for all parameters along an unbounded family. [Certificate and surviving case](ExactTracePrimes.md#which-smooth-parameters-the-powers-permit) |
 | <a name="same-sign-full-level-congruences"></a>Full-level congruences with matching signs | For $2^4+3^3=43$ the index is exactly 5 at level 129. Both forms have the same signs at 3 and 43, and 5 divides neither bad discriminant valuation. Since 43 is prime, the three-power question remains open. An additional restriction supplied by the third power in a Beal equality could reopen the height argument. [Example and certificate](FullLevelFreyCongruences.md#an-exact-index-at-level-129) · [Three-power question](research/records/full-level-frey-congruence-primes.json) |
 | <a name="forcing-many-primitive-equalities"></a>Forcing many primitive equalities | An arithmetic construction taking one counterexample to at least $cT^\delta$ others up to arbitrarily large $T$, for some $c,\delta>0$, would contradict the counting theorem. A construction outside the classified polynomial identities would reopen this route. [Missing implication](PrimitivePowerAmplification.md#what-would-suffice-for-beal) |
