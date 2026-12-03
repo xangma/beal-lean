@@ -3,7 +3,7 @@
   "schema_version": 2,
   "id": "simultaneous-singleton-witnesses",
   "question": "Can all eligible exponents fail the prime-divisor test at once?",
-  "source": "README.md#current-direction",
+  "source": "DiagonalFreyPrime.md#using-all-labels-on-the-same-equality",
   "based_on": "fe57bc8e217f339d20b2918ff73b20ca80ba6e81",
   "hypotheses": [
     {
@@ -17,15 +17,15 @@
     }
   ],
   "claim": "If T_p={p} for every p in I, at least one w in I satisfies 2^(w−1)≡1 modulo w². If I also contains a p with 2^(p−1)≠1 modulo p², the label w of the unique even term is such a prime, and for every such p both w^(p−1)≡1 modulo p² and p^(w−1)≡1 modulo w².",
-  "connection": "If proved, a signature with none of its eligible labels Wieferich to base 2 must supply a distinct odd witness for at least one label. The mutual congruences would restrict the mixed case further. The witness allows a set of forbidden base primes to be constructed. An actual divisor in that set would still have to be forced.",
-  "method": "Assume all T_p are singletons on the same integer V. Audit the one-label signed normalization and cyclotomic reciprocity for a non-Wieferich p without assuming it is the largest label. Locate p and 2 in the terms. Then use the actual label of that even term and its own witness set. Check which primes divide the two roots in each application of Gras–Quême before deducing either congruence. Address repeated labels, 3 and 4, the case I is empty and the all-Wieferich case.",
-  "outcome": "open",
+  "connection": "If no eligible label is Wieferich to base 2, some eligible exponent must have a distinct odd witness. In a mixed presentation the same conclusion follows if the even label or either mutual congruence fails the test. A witness gives a set of forbidden divisors of an actual power base. Forcing a divisor into that set remains a separate implication.",
+  "method": "At a non-Wieferich singleton p, isolate the term carrying p. The signed cyclotomic ideal and Darmon–Merel put p on the even term b^w with w≥5 distinct from p. At a singleton w the exceptional valuation puts w on an odd term. Applying reciprocity first to w on the odd side, then to 2 and p in the same even root b, gives all three congruences.",
+  "outcome": "proved",
   "evidence": [
     {
       "kind": "written_proof",
       "covers": "support",
       "source": "DiagonalFreyPrime.md#signed-normalization-and-reciprocity",
-      "scope": "For a largest eligible label p that is non-Wieferich to base 2, the singleton case puts 2 and p in the same term and restricts every prime divisor of the other two terms. The ordering hypothesis needs checking when a smaller label is chosen."
+      "scope": "For a largest non-Wieferich label p the singleton case puts 2 and p in the same term and restricts every prime divisor of the other terms. In the simultaneous proof only the resulting size comparison between labels uses maximality."
     },
     {
       "kind": "reference",
@@ -38,9 +38,31 @@
       "covers": "support",
       "source": "FreyWitnessFrobenius.md#can-the-two-companion-powers-force-a-forbidden-divisor",
       "scope": "The forbidden-divisor argument applies at any designated label p≥5 once a distinct retained odd prime exists. It leaves open whether a forbidden prime divides the designated base."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "DiagonalFreyPrime.md#using-all-labels-on-the-same-equality",
+      "scope": "Proves the claim at every height for a fixed presentation, including repeated labels and all sign placements. Both applications verify the special ideal and use primes on the respective outside roots. The proof also identifies the remaining possibilities for a sole Wieferich label."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "ThreePowers.lean",
+      "declaration": "Beal.singleton_even_prime_switch",
+      "command": "lake env lean ThreePowers.lean",
+      "scope": "For V=b^w O, the exceptional w-adic valuation forces w | O. Given the two reciprocity statements on primes dividing O and b and 2,p | b^w, the lemma derives the three prime-square congruences. The hypotheses from cyclotomic reciprocity have written proofs."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "ThreePowers.lean",
+      "declaration": "Beal.singleton_wieferich_through_1093",
+      "command": "lake env lean ThreePowers.lean",
+      "scope": "Kernel computation proves 1093 is prime and Wieferich to base two. Every prime 5≤p<1093 fails both the base-two test at p and the base-p test at 1093. For nonempty I with max I≤1093, only I={1093} escapes this label calculation."
     }
   ],
-  "remaining": "Prove the simultaneous implication or identify which step fails. No assumed list of all Wieferich primes, numerical search, or result for a single designated exponent establishes it.",
+  "remaining": "Mixed presentations satisfying both reciprocal congruences and all-Wieferich presentations still need an obstruction where the stated placement conditions hold. If I is empty, existing small-signature results apply. No distribution theorem for Wieferich primes is assumed. Even on a branch with a guaranteed distinct witness there is no proof that the designated base contains a forbidden prime.",
   "related": [
     {
       "relation": "extends",

@@ -64,3 +64,37 @@ Run the full Lean check from this checkout with
 ~~~sh
 ssh len 'cd /opt/lean/mathlib && export PATH=/opt/lean/bin:$PATH && lake env lean -j1 --stdin' < ThreePowers.lean
 ~~~
+
+## Using all labels on the same equality
+
+Fix one primitive positive equality $X+Y=H$ and one reduced presentation of its three terms, at any height. Let $I$ be the set of distinct prime labels at least five, $V=XYH$, $E$ the unique even term, $w$ its label and $n=v_2(E)$. For $t\in I$ write $T_t=\{\ell\mid V:\ell\text{ odd prime},\ t\nmid v_\ell(V)\}$. Since $8\mid V$, every $T_t$ is nonempty. [Existence of a witness at each exponent](FreyDivisionFields.md#the-equality-supplies-a-transvection)
+
+**Theorem.** Suppose $I\ne\varnothing$ and $T_t=\{t\}$ for every $t\in I$. At least one label $t\in I$ is Wieferich to base two, meaning $2^{t-1}\equiv1\bmod t^2$. For every non-Wieferich $p\in I$, we then have $p\mid E$, the even label $w\in I$ is Wieferich to base two, and
+
+$$
+w^{p-1}\equiv1\pmod{p^2},\qquad p^{w-1}\equiv1\pmod{w^2}.
+$$
+
+The same $w$ works for every such $p$. Its prime divides an odd term with label in $I\setminus\{w\}$. The two congruences already follow from $T_p=\{p\}$ and $T_w=\{w\}$ once the first condition has located $w$.
+
+**The ideal for one label.** Suppose $T_t=\{t\}$ and let $M$ be the unique term divisible by $t$. Its label $h$ divides $v_t(M)$, so $h\ne t$ and $v_t(M)\ge3$. If $M=E$ or $t\mid n$, every valuation on both other terms is divisible by $t$. Isolating the positive $M$ gives $M=U^t+Z^t$ with nonzero coprime signed integer roots and $t\nmid UZ$. Oddness of $t$ permits this for either placement of $M$ in the original sum.
+
+In $\mathbb Z[\zeta_t]$ one has
+
+$$
+(U+\zeta_t Z)=(1-\zeta_t)\,\mathfrak a^{\,t}.
+$$
+
+Indeed $\prod_{i=0}^{t-1}(U+\zeta_t^i Z)=M$. Away from $t$ the factors are pairwise coprime by subtraction and $\gcd(U,Z)=1$. At odd primes other than $t$ the multiplicities in $M$ are multiples of $t$. If $2\mid M$, both roots are odd and the quotient $M/(U+Z)$ is odd (its alternating sum has $t$ odd terms). Thus no prime above $2$ occurs in the displayed ideal. Finally $t\mid U+Z$ by Fermat, so $U+\zeta_t Z=(U+Z)+(\zeta_t-1)Z$ has valuation exactly one above $t$. The pair is nontrivial since $|U|=|Z|$ would give $M=0$ or $|M|=2$. This verifies the special ideal case of Gras–Quême, Corollary 2.15(ii). It gives $q^{\operatorname{ord}_t(q)}\equiv1\bmod t^2$, hence $q^{t-1}\equiv1\bmod t^2$, for **every prime $q\mid UZ$**. Darmon–Merel excludes $h=3,4$ since $M$ would be a cube or a square divisible by $t$ in this primitive signed equation. The cube case uses the modularity theorem over $\mathbb Q$. [Gras–Quême, Corollary 2.15](https://www.numdam.org/item/10.5802/pmb.a-146.pdf#page=10) · [Darmon–Merel, Main Theorem, parts 2–3](https://www.math.mcgill.ca/darmon/pub/Articles/Research/18.Merel/paper.pdf#page=2) · [Breuil–Conrad–Diamond–Taylor, Theorem A](https://math.stanford.edu/~conrad/papers/tswfinal.pdf)
+
+If $M\ne E$, write $M=x^t+2^n y^t$ with $x,y$ signed units at $t$. Modulo $t^2$, $2^n\equiv(-x/y)^t$. Raising to $t-1$ gives $nF_t(2)=0\bmod t$. For non-Wieferich $t$ this forces $t\mid n$, so the ideal argument applies with $2\mid UZ$ and gives $F_t(2)=0$, a contradiction. Thus a non-Wieferich singleton puts $t$ in $E$, forces its label $h$ into $I\setminus\{t\}$, and gives $F_t(q)=0$ for every prime on the two odd terms. Maximality was used in the earlier theorem solely to write $h<t$ from $h\ne t$. The root extraction, including $\gcd(h,t)=1$, and the reciprocity and square/cube arguments work in either order. [Single-label normalization](#signed-normalization-and-reciprocity)
+
+**Change of designation.** Apply the last conclusion to $t=p$, so $M=E=b^w$. Now $T_w=\{w\}$ gives $w\mid V$ and $w\nmid v_w(V)$. Since $v_w(E)=w\,v_w(b)$, primitivity puts $w$ on an odd term $M_w$. It therefore divides one of the odd roots at designation $p$, proving $F_p(w)=0$. At designation $w$, the same even term gives $w\mid n$. Isolating $M_w$ gives the special ideal above in $\mathbb Q(\zeta_w)$, with one outside root equal to $\pm b$. Both $2$ and $p$ divide $b$. Reciprocity gives $F_w(2)=F_w(p)=0$, and Darmon–Merel gives the asserted label restriction on $M_w$. If every label in $I$ was already Wieferich to base two, the first assertion follows from $I\ne\varnothing$.
+
+**Coverage.** With no Wieferich label, some $T_p$ contains an odd prime different from $p$. In a mixed presentation a distinct witness also follows if the even label is unsuitable or either mutual congruence fails for any non-Wieferich $p$. If the even label is $3$ or $4$, **each** non-Wieferich $p$ supplies a distinct witness. If the even label is itself a non-Wieferich $w\ge5$, $T_w$ supplies one. Repeated labels count once and a term carrying prime $t$ with $t\nmid v_t(V)$ can never have label $t$.
+
+With only Wieferich labels in $I$, the even-label argument still applies whenever $w\in I$. A singleton $T_w$ requires a different eligible label on $M_w$, and $F_w(q)=0$ for all primes $q\mid E$. The earlier coefficient test also excludes this singleton if $C(w)$ holds. Indeed $w\mid n$, the coefficient is $w^{v_w(M_w)}$, and its valuation is at least five by the label restriction. [Coefficient test](#the-coefficient-supported-on-2p) · [Bennett–Győry–Mignotte–Pintér, Theorem 4.2](https://doi.org/10.1017/S0010437X06002181)
+
+If $w=3$ or $4$, every singleton prime $t$ must lie on an odd term of different label by the square/cube exclusion when $M=E$. If $t\mid n$ that odd label must also belong to $I$. If $t\nmid n$, the only possible position for label $t$ is the other odd term, and the even term has no integral $t$-th root. In particular, for $I=\{t\}$ with $t$ Wieferich, failure requires one occurrence of $t$, on an odd term, small labels $3$ or $4$ on both other terms, and $t$ dividing the other odd term with $t\nmid n$. These necessary conditions give no existence claim. With $I$ empty the four unordered signatures on $3,4$ are already excluded in every placement. [Small-signature proofs](FullConjecture.md#a-height-estimate-that-would-suffice)
+
+For a bounded illustration, $1093$ is the only base-two Wieferich prime in $[5,1093]$. Every prime $5\le p<1093$ also has $p^{1092}\not\equiv1\bmod1093^2$. Thus for nonempty $I$ with $\max I\le1093$, the sole eligible-label set left by these two numerical tests is $\{1093\}$. Lean checks both finite statements and the valuation step locating $w$ and the primes in the even root. The special ideal, reciprocity application and signed square/cube exclusion have written proofs above. A distinct witness activates the forbidden-divisor theorem for a term carrying that label. Forcing an actual divisor of its base into the forbidden set remains open. [Lean certificates](ThreePowers.lean) · [Change of designation in the divisor theorem](FreyWitnessFrobenius.md#can-the-two-companion-powers-force-a-forbidden-divisor)

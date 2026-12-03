@@ -50,6 +50,8 @@ Run `lake env lean ThreePowers.lean` for the supporting multiplicity, prime-squa
 
 [Research record](research/records/odd-witness-away-from-exponent.json)
 
+For a fixed reduced presentation let $I$ consist of its distinct prime labels $p\ge5$ and $T_p$ of the odd primes with multiplicity indivisible by $p$ in $XYH$. If $I\ne\varnothing$ and all $T_p=\{p\}$, some label in $I$ is Wieferich to base two. If there is a non-Wieferich $p$, the even term carries a Wieferich prime label $w$ and every such $p$ satisfies $w^{p-1}\equiv1\bmod p^2$ and $p^{w-1}\equiv1\bmod w^2$. Failure of any required condition supplies a distinct odd witness at some eligible exponent. Whether its forbidden set contains a divisor of the designated base remains open. [Proof with all placements](DiagonalFreyPrime.md#using-all-labels-on-the-same-equality) · [Simultaneous witness record](research/records/simultaneous-singleton-witnesses.json)
+
 ## Full Galois image for the classical Frey curve
 
 Let $X+Y=H$ be a positive primitive sum with $8\mid XYH$, and let $E:y^2=x(x-X)(x+Y)$. For **every** prime $p\ge5$, Galois acts on $E[p]$ through the full group $\mathrm{GL}_2(\mathbb F_p)$. Every hypothetical Beal equality satisfies the divisibility by 8, since its even term is a power of exponent at least three. The result applies at every height, including when $p$ divides a base. It rules out every classical newform with complex multiplication as a source for this residual representation, even after a scalar twist. [Proof and CM exclusion](FreyDivisionFields.md#the-equality-supplies-a-transvection)

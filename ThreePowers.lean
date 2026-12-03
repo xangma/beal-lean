@@ -5049,4 +5049,33 @@ theorem full_level_kernel_factors {T : Type*} [CommRing T] (I : Ideal T)
 
 #print axioms full_level_kernel_factors
 
+/-- With even term b^w and odd-term product O, the valuation exceptional at w
+puts w in O. The two reciprocity hypotheses then apply to the actual primes
+w on the odd side and 2,p in the even root. -/
+theorem singleton_even_prime_switch {p w b O : ℕ} (hp : p.Prime) (hw : w.Prime)
+    (hb : b ≠ 0) (hO : O ≠ 0) (hex : ¬ w ∣ (b^w * O).factorization w)
+    (h2 : 2 ∣ b^w) (hpe : p ∣ b^w)
+    (hpr : ∀ q : ℕ, q.Prime → q ∣ O → q^(p-1) ≡ 1 [MOD p^2])
+    (hwr : ∀ q : ℕ, q.Prime → q ∣ b → q^(w-1) ≡ 1 [MOD w^2]) :
+    w ∣ O ∧ 2^(w-1) ≡ 1 [MOD w^2] ∧
+    w^(p-1) ≡ 1 [MOD p^2] ∧ p^(w-1) ≡ 1 [MOD w^2] := by
+  have hwO : w ∣ O := by
+    by_contra h
+    apply hex
+    simp [Nat.factorization_mul (pow_ne_zero _ hb) hO, Nat.factorization_pow,
+      Finsupp.add_apply, Finsupp.smul_apply, smul_eq_mul, Nat.factorization_eq_zero_of_not_dvd h]
+  exact ⟨hwO, hwr 2 Nat.prime_two (Nat.prime_two.dvd_of_dvd_pow h2),
+    hpr w hw hwO, hwr p hp (hp.dvd_of_dvd_pow hpe)⟩
+
+set_option maxRecDepth 8192 in
+/-- Up to the first base-two Wieferich prime, the reverse reciprocity
+condition fails for every smaller eligible prime. -/
+theorem singleton_wieferich_through_1093 :
+    Nat.Prime 1093 ∧ 2^1092 % 1093^2 = 1 ∧
+    ∀ p : Fin 1093, p.val.Prime → 5 ≤ p.val →
+      2^(p.val-1) % p.val^2 ≠ 1 ∧ p.val^1092 % 1093^2 ≠ 1 := by decide +kernel
+
+#print axioms singleton_even_prime_switch
+#print axioms singleton_wieferich_through_1093
+
 end Beal
