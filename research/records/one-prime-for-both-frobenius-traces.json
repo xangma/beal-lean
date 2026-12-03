@@ -3,7 +3,7 @@
   "schema_version": 2,
   "id": "one-prime-for-both-frobenius-traces",
   "question": "Can the two Frobenius traces force and forbid the same prime divisor?",
-  "source": "README.md#current-direction",
+  "source": "JointTracePrime.md",
   "based_on": "80a29cdcab95663bb640b2bad7319a15cfe50cb4",
   "hypotheses": [
     {
@@ -28,7 +28,7 @@
   "claim": "For each fixed pair of distinct primes d,e≥7, every putative equality in the stated sufficiently-large-p range supplies at least one q satisfying the joint conditions. Such a q would simultaneously force q|B on the Euler representation and q∤B on the actual classical Frey representation.",
   "connection": "A proof would exclude all sufficiently large p for each such outside pair. Other outside labels and the exponents below the pair-dependent threshold still require arguments. The classical test itself applies whenever an even term has prime exponent p≥5.",
   "method": "Check whether splitting the geometric extension gives identity modulo p at every coefficient place if q misses B. Use det(1−Frobenius) to test a signed trace congruence modulo p² and compare it with the Weil bound. Test compatibility of the unit splitting, the q residue modulo p² and the classical trace in the field of the actual E[p]. Separate existence of a Frobenius class from the required bound for its least prime. Identify any dependence on the outside bases.",
-  "outcome": "open",
+  "outcome": "inconclusive",
   "evidence": [
     {
       "kind": "written_proof",
@@ -41,9 +41,21 @@
       "covers": "support",
       "source": "EulerPeriodTest.md#where-the-unit-comparison-stops",
       "scope": "The cyclotomic digit modulo p² and the splitting of units can be compared in the earlier Kummer construction. That construction does not bound the prime or prescribe its classical trace."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "JointTracePrime.md#the-joint-frobenius-class-and-its-size",
+      "scope": "The single actual Frey field is disjoint over Q(μ_p) from the solvable unit and second cyclotomic field. The joint class has positive density. Even the cyclotomic discriminant contribution in this compositum makes the cited ERH upper expression exceed the optimal Euler ceiling. Ramification at the actual retained outside primes adds an explicit term."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "JointTracePrime.md#how-far-the-least-prime-can-move-on-controls",
+      "scope": "For any finite prime range the two outside powers can be exact on a primitive sum whose actual full classical image has no required trace in that range. The even term is locally a pth power at all those primes. In the globally three-power presentation on the same curve, a common factor remains outside the range."
     }
   ],
-  "remaining": "Determine whether the local comparison and all Frobenius prescriptions are compatible and whether a theorem puts such a prime in the numerical range for the actual field. A positive-density result without the size estimate would leave the Beal implication open.",
+  "remaining": "For a genuine equality, obtain a unit-splitting prime with the required trace on its actual E[p] and dist(q+1,p²Z)>2√q. Even in the optimal residue this needs q<(p²−p+4)²/16. No estimate here forces one that small. The control lacks the simultaneous global power and primitivity that distinguish the Beal case. The arbitrary-multiplicity threshold remains ineffective and depends on d,e.",
   "related": [
     {"relation": "extends", "id": "exact-trace-forced-base-prime"},
     {"relation": "depends_on", "id": "exact-trace-excludes-outside-cusps"},

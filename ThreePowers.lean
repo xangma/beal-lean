@@ -5102,4 +5102,28 @@ theorem exact_trace_adjacent_digits {R : Type*} [CommRing R] [IsDomain R]
 #print axioms exact_trace_euler_swap
 #print axioms exact_trace_adjacent_digits
 
+/-- On a rank-two lattice, identity modulo p upgrades the trace congruence
+to a congruence modulo p². -/
+theorem joint_frobenius_trace_square {R : Type*} [CommRing R] (p : R)
+    (C : Matrix (Fin 2) (Fin 2) R) :
+    1 + (1 + p • C).det - (1 + p • C).trace = p^2 * C.det := by
+  simp [Matrix.det_fin_two, Matrix.trace, Matrix.diag, Fin.sum_univ_two, smul_eq_mul]
+  ring
+
+/-- For p = 2n+1 ≥ 5, the optimal residue q=1+pk (mod p²) has k=n. -/
+theorem joint_frobenius_largest_digit {n k : ℤ} (hn : 2 ≤ n) :
+    min (2+(2*n+1)*k) ((2*n+1)^2-(2+(2*n+1)*k)) ≤ 2+(2*n+1)*n ∧
+    min (2+(2*n+1)*n) ((2*n+1)^2-(2+(2*n+1)*n)) = 2+(2*n+1)*n := by
+  have hp : 0 ≤ 2*n+1 := by omega
+  constructor
+  · by_cases hk : k ≤ n
+    · exact (min_le_left _ _).trans (by nlinarith [mul_nonneg hp (sub_nonneg.mpr hk)])
+    · have hk' : n+1 ≤ k := by omega
+      exact (min_le_right _ _).trans (by nlinarith [mul_nonneg hp (sub_nonneg.mpr hk')])
+  · apply min_eq_left
+    nlinarith
+
+#print axioms joint_frobenius_trace_square
+#print axioms joint_frobenius_largest_digit
+
 end Beal
