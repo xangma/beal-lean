@@ -6,13 +6,13 @@
 
 ## Current direction
 
-### Can the prime factors of any one base bound the height when the radical estimate fails?
+### How large a prime divisor must each base have when the radical estimate fails?
 
-For a least-height primitive $A^r+B^s=C^u=H$, put $R=\operatorname{rad}(ABC)$. A rational half of its marked point gives $R^{35}<H^{22}$, stronger than the target $R^{156}<H^{103}$. On the other branch the four conjugate halves have coordinate norms $A^{2r}, B^{2s}, H^2$. At a base prime occurring with multiplicity equal to its noncubic exponent, taking norms can use up the entire saving from the smaller coordinates. That comparison has been closed. [Rational-half theorem](HalfRadical.md) · [Quartic norm calculation](ConjugateHalfNorms.md#the-radical-loss)
+Let $A^r+B^s=C^u=H$ be primitive and put $R=\operatorname{rad}(ABC)$, the product of the distinct primes in the bases. Whenever $H^{103}\le R^{156}$, a bound on the primes of **any one base** gives an explicit upper bound on $H$. For a chosen base $U$, the stronger $H<\operatorname{rad}(U)^{13}$ holds if either of the other exponents exceeds three. Two cube companions have a separate effective bound. Thus as the heights of such equalities tend to infinity, the largest prime in each base must tend to infinity. [Proof and bounds](Results.md#height-from-one-base-on-the-radical-exceptions)
 
-Any least counterexample failing the target has full Frey mod-3 image and sorted labels $(3,5,7)$, $(3,4,11)$ or $(3,3,q)$ in the surviving prime family. In each set at least two labels are at most five. Suppose any one of the three bases has all its prime divisors at most $B_0$. Can a published bound for perfect powers represented by a polynomial give $H\le F(B_0)$, with one computable function for all three placements and every allowed third label? The other two bases and their primes can vary freely. The test uses a companion power of degree at most five and keeps the primes of the chosen base out of the other two. [Research record](research/records/height-from-one-base-on-the-radical-exceptions.json) · [Signature partition](ReciprocalRadical.md#the-partition) · [Existing height bound when the right base is specified](PerfectPowerGap.md#bounding-the-height-from-the-right-base) · [Bérczes et al., Theorems 2.1–2.2](https://arxiv.org/pdf/2310.09704#page=4)
+How fast must those primes grow when all three bases vary? For a chosen $U$, write $P$ for its largest prime divisor and $w$ for its number of distinct primes. The target is an effective absolute $K$ such that $\log\log H\le K[\log(2P)+(1+w)\log(2+\log P)]$ for every base, with any prime multiplicities. In the two-cube case the chosen power is a value of the fixed binary form $x^3+y^3$ at coprime signed integers. A published estimate controls the largest prime of that value. Its transfer to the original height in every placement is the test. [Research record](research/records/prime-divisor-growth-on-the-radical-exceptions.json) · [Bugeaud–Evertse–Győry, Corollary 7.1](https://irma.math.unistra.fr/~bugeaud/travaux/BuEvGy-AAdef.pdf#page=34)
 
-If the test succeeds, sufficiently large candidates failing the radical estimate must have a large prime divisor in **each** base. An upper bound as all three sets of primes grow remains open. Counterexamples satisfying the radical estimate would also need a height argument. [Unrestricted height question](FullConjecture.md#a-height-estimate-that-would-suffice)
+Even a sharp lower bound for these primes leaves room for all three to grow. A proof of Beal still needs to exclude this possibility or bound its height for a finite check. Equalities satisfying $R^{156}<H^{103}$ also need a height argument. [Unrestricted height question](FullConjecture.md#a-height-estimate-that-would-suffice)
 
 ## Pathways to resolving the conjecture
 
@@ -29,7 +29,7 @@ config:
 ---
 flowchart TD
     accTitle: Which arguments reach a primitive Beal equality
-    accDescr: Rational halves give a radical bound. Taking norms from the four conjugate halves recovers the squares of the original terms. The active question tests a separate height bound from the support of any one base on all exceptional signatures.
+    accDescr: If the radical bound fails, a bound on the primes of any one base gives an effective height cutoff. The active question asks how quickly the largest prime in each base must grow when all three bases vary.
     B["A hypothetical primitive equality"]
     B -->|Squarefree parts of all three terms| SC["A smaller positive primitive sum exists<br/>in the same three square classes"]
     SC --> SM["Retired · Use a minimum-height conic point<br/>to descend with all three powers"]
@@ -118,15 +118,15 @@ flowchart TD
     FI --> QR["The three quartic ideal norms are the<br/>squares of the original terms"]
     CF --> QR
     QR --> QN["Retired · Carry the rational radical saving<br/>through all four norms"]
-    RP -.-> HB["Open · Can the primes of any one base bound<br/>the height on all radical exceptions?"]
-    HR -.-> HB
+    B -->|If the radical estimate fails| HB["The primes of any one base give<br/>an explicit height cutoff"]
+    HB -.-> PG["How fast must the largest prime<br/>in each base grow with the height?"]
     FX -.-> FA["Parked · Force a divisor by excluding<br/>every smooth trace-two fibre at a short prime"]
     WF --> RC["Retired · Force this divisor by<br/>companion-power reciprocity"]
     B --> CG["The four-point factor has good reduction<br/>away from the signature primes and 2"]
     CG --> RG["Retired · Recover the parameter from varying<br/>rank-two polarized moduli over Q"]
     DA -.-> DP["Parked · Exclude the remaining cases<br/>where p is the only odd witness"]
     classDef active fill:#d9f4e9,stroke:#24624c,color:#123c2f,stroke-width:3px
-    class HB active
+    class PG active
     click B href "Beal.lean"
     click SC href "#a-smaller-sum-in-the-same-square-classes"
     click SM href "#minimum-height-conic-descent"
@@ -191,7 +191,8 @@ flowchart TD
     click TC href "#two-cubes-and-rational-halving"
     click QR href "#the-norms-of-the-four-halves"
     click QN href "#the-radical-bound-from-four-norms"
-    click HB href "#current-direction"
+    click HB href "#height-from-the-primes-of-any-one-base"
+    click PG href "#current-direction"
     click P href "#the-common-lift-modulo-p-squared"
     click H href "FullConjecture.md#a-height-estimate-that-would-suffice"
     click HC href "#height-from-three-prime-supports"
@@ -221,6 +222,7 @@ Each route links to its hypotheses and evidence. The [full results catalogue](Re
 
 | Route | Result and evidence |
 | --- | --- |
+| <a name="height-from-the-primes-of-any-one-base"></a>Height from the primes of any one base | On every primitive equality with $H^{103}\le R^{156}$, a prime cutoff on any one base gives an explicit height cutoff. If either companion label exceeds three, $H<\operatorname{rad}(U)^{13}$. A bound on the median label also gives a cutoff from one base at any radical. [Proof and two research records](Results.md#height-from-one-base-on-the-radical-exceptions) |
 | <a name="the-norms-of-the-four-halves"></a>The norms of the four halves | With no rational half the normalized coordinate ideals have norms $X^2,Y^2,H^2$. For a prime $\ell>3$ of multiplicity prime to three, the two primes above it each have residue degree one. Their contribution explains the loss on returning to the rational radical. [Proof and exact local factors](Results.md#the-radical-at-the-four-conjugate-halves) |
 | <a name="the-radical-at-a-rational-half"></a>The radical at a rational half | For every least-height primitive equality with a rational half, $R^{105}<2^{60}3^{18}H^{53}$ and $R^{35}<H^{22}$. The published height floor gives $R^{840}<H^{433}$. Any least counterexample failing $R^{156}<H^{103}$ must have full Frey mod-3 image. [Proof, surviving cases and verification](Results.md#the-radical-on-the-rational-half-branch) |
 | <a name="two-cubes-and-rational-halving"></a>Two cubes and rational halving | If two terms are cubes, the unique even term is a cube of 2-adic valuation three. A rational half requires the even term to have valuation at least five. Thus this entire family has full Frey mod-3 image at any height. [Parity theorem and its application](HalfRadical.md#two-cube-terms-at-any-height) · [Research record](research/records/two-cube-terms-exclude-a-rational-half.json) |
@@ -311,7 +313,7 @@ Each route links to its hypotheses and evidence. The [full results catalogue](Re
 | <a name="forcing-by-smooth-fibre-exclusion"></a>Forcing a divisor by excluding smooth fibres | All 641 smooth parameters fail at $q=643$ for $(d,e,p)=(7,23,107)$ under an unverified residual comparison at 107. Each smooth parameter can occur on a locally primitive three-power model. Reopen with a proof excluding the required isogeny class for all parameters along an unbounded family. [Certificate and surviving case](ExactTracePrimes.md#which-smooth-parameters-the-powers-permit) |
 | <a name="same-sign-full-level-congruences"></a>Full-level congruences with matching signs | For $2^4+3^3=43$ the index is exactly 5 at level 129. Both forms have the same signs at 3 and 43, and 5 divides neither bad discriminant valuation. Since 43 is prime, the three-power question remains open. An additional restriction supplied by the third power in a Beal equality could reopen the height argument. [Example and certificate](FullLevelFreyCongruences.md#an-exact-index-at-level-129) · [Three-power question](research/records/full-level-frey-congruence-primes.json) |
 | <a name="forcing-many-primitive-equalities"></a>Forcing many primitive equalities | An arithmetic construction taking one counterexample to at least $cT^\delta$ others up to arbitrarily large $T$, for some $c,\delta>0$, would contradict the counting theorem. A construction outside the classified polynomial identities would reopen this route. [Missing implication](PrimitivePowerAmplification.md#what-would-suffice-for-beal) |
-| <a name="uniform-radical-margin"></a>Extending the radical bound by classifying exceptional signatures | The classification route would give the global margin if the remaining signature exclusions claimed in the cited preprints are verified. The active quartic-half test uses the geometry of the equality. [Exact dependencies and the published GRH alternative](ReciprocalRadical.md#what-the-newer-inputs-would-change) |
+| <a name="uniform-radical-margin"></a>Extending the radical bound by classifying exceptional signatures | The classification route would give the global margin if the remaining signature exclusions claimed in the cited preprints are verified. [Exact dependencies and the published GRH alternative](ReciprocalRadical.md#what-the-newer-inputs-would-change) |
 | <a name="forcing-a-forbidden-base-divisor"></a>Forcing a forbidden divisor of an actual base | The Frey comparison excludes a positive-density set. A particular base may miss that entire set. Reopen when all three powers supply a global relation forcing a hit for some choice of term and witness. [Open question](research/records/force-forbidden-base-divisor.json) |
 | <a name="the-exponent-as-sole-odd-witness"></a>The exponent as sole odd witness | When $2$ and $p$ divide the same term, the remaining cases require a cyclotomic cofactor of the exact form $p Z^{rp}$ with $Z>1$. A second case at base-two Wieferich primes passes the local power tests at $2,p$ to every depth. Reopen with a global exclusion that handles a surviving case uniformly. [Cofactor, local construction and scope](DiagonalFreyPrime.md#the-unresolved-cases) |
 | <a name="the-height-bound-on-nitajs-cubic"></a>The height bound on Nitaj’s cubic | Two doublings pass. The unconditional lower bound for $\log R_n$ grows as $(\log\log H_n)^2$, while the proposed inequality needs a lower bound proportional to $\log H_n$. Reopen with an independent estimate on the new prime factors strong enough to bridge this gap, or an exact violation. The family has two perfect powers at every step. [Proof and remaining gap](CohnHeight.md#which-primes-occur-once) |

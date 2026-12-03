@@ -8,7 +8,7 @@
   "hypotheses": [
     {
       "role": "setting",
-      "statement": "Consider a least-height primitive positive A^r+B^s=C^u=H with independently reduced labels 4 or odd primes and R=rad(ABC). Allow all placements and all base multiplicities. For any base D>1 write P(D) for its largest prime divisor, and put P*=min(P(A),P(B),P(C))."
+      "statement": "Consider any primitive positive A^r+B^s=C^u=H with integer labels r,s,u≥3 and R=rad(ABC). Allow all placements, heights and base multiplicities. Each base exceeds one. Write P(D) for the largest prime divisor of D and put P*=min(P(A),P(B),P(C))."
     },
     {
       "role": "extra",
@@ -16,7 +16,7 @@
     },
     {
       "role": "reported",
-      "statement": "Failure of the radical bound requires one of the three exceptional sets of sorted labels. At least two labels are then at most five, including throughout the two-cube family. At least height there is also no rational half.",
+      "statement": "For the original application to least-height candidates with reduced labels, failure requires one of three exceptional sets of sorted labels and rules out a rational half. The height proof also applies directly before exponent reduction and at any height.",
       "source": "Results.md#the-radical-on-the-rational-half-branch"
     }
   ],

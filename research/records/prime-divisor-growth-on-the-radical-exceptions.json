@@ -1,0 +1,46 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "prime-divisor-growth-on-the-radical-exceptions",
+  "question": "How large a prime divisor must each base have when the radical estimate fails?",
+  "source": "README.md#current-direction",
+  "based_on": "8dfdedf3c6340f15db8dc612a4c857e57213db15",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Take any positive primitive A^r+B^s=C^u=H with all integer labels ≥3. For each base U write P for its largest prime divisor and w for its number of distinct prime divisors. Allow all three supports, all exponent labels and every multiplicity to vary."
+    },
+    {
+      "role": "extra",
+      "statement": "The equality satisfies H^103≤rad(ABC)^156."
+    },
+    {
+      "role": "reported",
+      "statement": "The primes in any one base bound the height effectively on this branch. In particular H<rad(U)^13 whenever either of the two companion labels is at least four.",
+      "source": "PerfectPowerGap.md#a-height-cutoff-from-any-one-base"
+    }
+  ],
+  "claim": "Test whether there is an effectively computable absolute K such that log log H≤K[log(2P)+(1+w)log(2+log P)] for every chosen base, and determine the resulting lower bound for P in terms of H with w unrestricted. All logarithms are natural.",
+  "connection": "This would quantify the prime growth forced in each of the three bases even when their prime divisors grow together. It would also constrain candidates with few prime divisors in a base regardless of their multiplicities. Excluding simultaneous growth would still require a separate argument.",
+  "method": "Use the established radical bound for a base with a companion label above three. With two cube companions, test Corollary 7.1 of Bugeaud–Evertse–Győry on the fixed binary form x³+y³ at a primitive signed pair. Relate the absolute value of that form to H for every placement, including the difference of two positive cubes. Track small heights and all dependencies of the constants.",
+  "outcome": "open",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "PerfectPowerGap.md#a-height-cutoff-from-any-one-base",
+      "scope": "An explicit cutoff depending on P and a separate elementary bound involving rad(U) when a companion label exceeds three."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://irma.math.unistra.fr/~bugeaud/travaux/BuEvGy-AAdef.pdf#page=34",
+      "scope": "Bugeaud–Evertse–Győry, Theorem 2.10 and Corollary 7.1, bound the largest prime factor of a value represented by a fixed decomposable form at a primitive vector. The corollary distinguishes the number of prime factors and gives effective constants depending on the form."
+    }
+  ],
+  "remaining": "Verify the height transfer, derive a rate for every base and identify what it rules out even when the supports grow. No absolute upper bound for H is known on this branch or on its complement.",
+  "related": [
+    {"relation": "extends", "id": "height-from-one-base-on-the-radical-exceptions"},
+    {"relation": "consults", "id": "height-from-any-base-with-bounded-median"}
+  ]
+}
