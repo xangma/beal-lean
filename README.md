@@ -6,13 +6,13 @@
 
 ## Current direction
 
-### Can the primes of one base bound the height when both companion exponents grow?
+### How much of a term must come from large primes when the other two exponents grow?
 
-Take any primitive equality $A^r+B^s=C^u=H$. Choose one of its three terms $N=U^a$ and let $P$ be the largest prime divisor of $U$. The repository gives an effective height bound from $P$ alone when $H^{103}\le\operatorname{rad}(ABC)^{156}$. At any radical it also gives a bound if the median exponent is bounded. Does $P$ alone give an effective height bound across all three independently varying exponents? [Earlier height bounds](PerfectPowerGap.md#a-height-cutoff-from-any-one-base) · [Research record](research/records/height-from-one-base-with-varying-companion-exponents.json)
+In any primitive equality $A^r+B^s=C^u=H$, choose a term $N$. Let $k,m$ be the exponents of the other two terms and put $T=km/\log H$. The question is whether, for large $T$, primes greater than $T^{1/4}$ must account for almost all of $\log H$ in $N$. More precisely, is their product in $N$, counted with multiplicity, at least $H^{1-\varepsilon}$ once $T$ exceeds an effective threshold depending only on $\varepsilon$? This tests each of the three terms with every prime divisor free to vary. [Research record](research/records/large-prime-factors-with-varying-companion-exponents.json)
 
-Write the other terms as $V^k$ and $Y^m$. Dividing by $N$ and taking roots gives a signed Catalan equation over a number field. The only primes allowed in the denominators lie above primes of $U$. Koymans gives effective bounds over a fixed field with fixed allowed primes. The test is whether the multiplicities of primes in $N$ control the field needed for both roots as $k$ and $m$ vary. A height bound depending on $P$ would leave candidates where all three bases acquire larger primes. [Koymans, Theorem 1.1](https://arxiv.org/pdf/1610.06440#page=2)
+Writing the other powers as $V^k,Y^m$ gives $N\mid V^{2k}-Y^{2m}$. Their difference at the real place also measures how small $N$ can be when it is a summand. The test combines these two estimates over the rationals. Earlier results bounded $km$ using all the primes of the right-hand base, or bounded the small-prime share of a summand with the right-hand prime set fixed. [Earlier estimates](BalancedOutsidePrimes.md#the-estimate-at-an-outside-prime) · [Real logarithm bound](ExponentGap.md#a-unique-exponent-pair-when-one-summand-is-small)
 
-The previous modular argument still supplies a retained prime on every least-height radical exception. The test modulo three at that prime recovers information already fixed by the equation. To use the forbidden-divisor theorem, the equation must also force a prime from the forbidden set to divide the base carrying the largest exponent. [Retained-prime theorem](Results.md#the-radical-exceptions-supply-a-retained-frey-prime) · [Mod-three comparison](Results.md#mod-three-frobenius-at-the-forced-primes)
+The previous height argument gives a finite search when the primes of one base are bounded and its term is a power of both companion exponents. A finite search also follows when the companion exponents coincide. For distinct exponents, the number field needed by the argument can grow even for the base $2$. The unrestricted one-base cutoff and an absolute height bound remain open. [Height theorem and exact degree](Results.md#height-from-one-base-when-both-companion-exponents-vary)
 
 ## Pathways to resolving the conjecture
 
@@ -29,7 +29,7 @@ config:
 ---
 flowchart TD
     accTitle: Which arguments reach a primitive Beal equality
-    accDescr: The active question asks whether the primes of one base bound the height as both companion exponents vary. On the radical exceptions, the witness for the Frey comparison is established and its mod-three Frobenius is fixed by the cubic residues.
+    accDescr: One base gives a height cutoff under a bounded root degree or equal companion labels. The active question asks how much of an actual term must come from large primes when the product of the other two exponents is large relative to log height.
     B["A hypothetical primitive equality"]
     B -->|Squarefree parts of all three terms| SC["A smaller positive primitive sum exists<br/>in the same three square classes"]
     SC --> SM["Retired · Use a minimum-height conic point<br/>to descend with all three powers"]
@@ -125,14 +125,16 @@ flowchart TD
     RW -->|Supplies the retained prime| WF
     RW --> MF["Retired · Extract a further restriction<br/>from 3-torsion at a forced cube-base prime"]
     FI --> MF
-    B -.-> CAT["Can the primes of one base bound the height<br/>when both companion exponents grow?"]
+    B -->|Primes of one base bounded| CAT["Height is bounded for a bounded root degree<br/>or equal companion exponents"]
+    CAT -.-> CDG["Parked · Remove the degree condition<br/>for distinct companion exponents"]
+    B -.-> LPM["Must large primes account for most of a term<br/>when the other two exponents grow?"]
     FX -.-> FA["Parked · Force a divisor by excluding<br/>every smooth trace-two fibre at a short prime"]
     WF --> RC["Retired · Force this divisor by<br/>companion-power reciprocity"]
     B --> CG["The four-point factor has good reduction<br/>away from the signature primes and 2"]
     CG --> RG["Retired · Recover the parameter from varying<br/>rank-two polarized moduli over Q"]
     DA -.-> DP["Parked · Exclude the remaining cases<br/>where p is the only odd witness"]
     classDef active fill:#d9f4e9,stroke:#24624c,color:#123c2f,stroke-width:3px
-    class CAT active
+    class LPM active
     click B href "Beal.lean"
     click SC href "#a-smaller-sum-in-the-same-square-classes"
     click SM href "#minimum-height-conic-descent"
@@ -201,7 +203,9 @@ flowchart TD
     click PG href "#prime-growth-in-each-base"
     click RW href "#retained-primes-from-the-cube-bases"
     click MF href "#mod-three-at-a-forced-cube-base-prime"
-    click CAT href "#current-direction"
+    click CAT href "#the-joint-root-degree-and-height"
+    click CDG href "#unrestricted-height-from-one-base"
+    click LPM href "#current-direction"
     click P href "#the-common-lift-modulo-p-squared"
     click H href "FullConjecture.md#a-height-estimate-that-would-suffice"
     click HC href "#height-from-three-prime-supports"
@@ -231,6 +235,7 @@ Each route links to its hypotheses and evidence. The [full results catalogue](Re
 
 | Route | Result and evidence |
 | --- | --- |
+| <a name="the-joint-root-degree-and-height"></a>The joint root degree and height | A bound on the primes of one base gives a height cutoff when its two normalized roots have bounded joint degree. If both companion exponents equal an odd prime, the equation forces a larger prime in the chosen base. This also gives a cutoff for equal companions in any placement. [Theorems and evidence](Results.md#height-from-one-base-when-both-companion-exponents-vary) |
 | <a name="retained-primes-from-the-cube-bases"></a>Retained primes from the cube bases | On every radical exception, primes occurring once in each cube-labelled base and away from $6rsu$ have product greater than $H^{1/10}$. Each supplies the retained prime for the comparison at the largest exponent. The largest of them divided by that exponent tends to infinity with $H$. [Proof, height floor and research record](Results.md#the-radical-exceptions-supply-a-retained-frey-prime) |
 | <a name="prime-growth-in-each-base"></a>Prime growth in each base | Whenever $H^{103}\le R^{156}$, each largest base prime $P$ exceeds $c\,\log_2 H\,\log_3 H/\log_4 H$ for every fixed $0<c<1/2$ above an effective threshold. Here $\log_j$ is the $j$-fold natural logarithm. If either companion label exceeds three, $P>(\log H)/14$ at every height. [Proof, stronger bounds and research record](Results.md#how-quickly-the-largest-prime-in-each-base-must-grow) |
 | <a name="height-from-the-primes-of-any-one-base"></a>Height from the primes of any one base | On every primitive equality with $H^{103}\le R^{156}$, a prime cutoff on any one base gives an explicit height cutoff. If either companion label exceeds three, $H<\operatorname{rad}(U)^{13}$. A bound on the median label also gives a cutoff from one base at any radical. [Proof and two research records](Results.md#height-from-one-base-on-the-radical-exceptions) |
@@ -320,6 +325,7 @@ Each route links to its hypotheses and evidence. The [full results catalogue](Re
 
 | Route | Reopening condition and evidence |
 | --- | --- |
+| <a name="unrestricted-height-from-one-base"></a>Unrestricted height from one base | At $U=2$ with distinct odd prime labels the required root degree equals the product of the two companion labels. The argument needs control of this degree at the same base, or a height estimate uniform in it. [Exact degree and local example](PerfectPowerGap.md#a-catalan-cutoff-when-both-companion-exponents-vary) · [Unrestricted question](research/records/height-from-one-base-with-varying-companion-exponents.json) |
 | <a name="small-prime-for-the-two-traces"></a>A sufficiently small prime for the two traces | For any search bound, primitive sums with both outside powers and the required local roots can miss the entire range. Reopen with a bound for the field of a genuine primitive three-power equality that puts a prime with both actions inside the Weil range. [Construction and missing global input](JointTracePrime.md#how-far-the-least-prime-can-move-on-controls) · [Unresolved question](research/records/one-prime-for-both-frobenius-traces.json) |
 | <a name="forcing-by-smooth-fibre-exclusion"></a>Forcing a divisor by excluding smooth fibres | All 641 smooth parameters fail at $q=643$ for $(d,e,p)=(7,23,107)$ under an unverified residual comparison at 107. Each smooth parameter can occur on a locally primitive three-power model. Reopen with a proof excluding the required isogeny class for all parameters along an unbounded family. [Certificate and surviving case](ExactTracePrimes.md#which-smooth-parameters-the-powers-permit) |
 | <a name="same-sign-full-level-congruences"></a>Full-level congruences with matching signs | For $2^4+3^3=43$ the index is exactly 5 at level 129. Both forms have the same signs at 3 and 43, and 5 divides neither bad discriminant valuation. Since 43 is prime, the three-power question remains open. An additional restriction supplied by the third power in a Beal equality could reopen the height argument. [Example and certificate](FullLevelFreyCongruences.md#an-exact-index-at-level-129) · [Three-power question](research/records/full-level-frey-congruence-primes.json) |

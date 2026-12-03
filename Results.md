@@ -12,6 +12,8 @@ If a primitive positive three-power equality has $H^{103}\le\operatorname{rad}(A
 
 Choose any term $N=U^a$, with companions $V^k,Y^m$, and assume every prime of $U$ is at most $B_0$. If $N$ is itself both a $k$-th and an $m$-th power, Koymans's signed Catalan theorem gives an effective height cutoff depending only on $B_0$, even when all three labels grow. More generally the cutoff depends on $B_0$ and the exact joint root degree $d=n/\gcd(n,b)$, where $n=\operatorname{lcm}(k,m)$ and $b=\gcd_{\ell\mid U}v_\ell(N)$. For $U=2$ and three distinct odd prime labels this degree is $km$. The unrestricted one-base height bound remains open. [Proof and field calculation](PerfectPowerGap.md#a-catalan-cutoff-when-both-companion-exponents-vary) · [Bounded-degree theorem](research/records/height-from-one-base-at-bounded-catalan-degree.json) · [Unrestricted question](research/records/height-from-one-base-with-varying-companion-exponents.json)
 
+If the two companion labels coincide, the primes of $U$ alone give an effective cutoff in every placement. For a common odd prime $t$, a primitive divisor of the sum or difference of the two $t$-th powers lies in $U$ and exceeds $t$. This bounds the median label in terms of $B_0$. A common fourth-power label already fixes the median at four. Both finite ranges remain unsearched. [Proof](PerfectPowerGap.md#a-catalan-cutoff-when-both-companion-exponents-vary) · [Equal-companion record](research/records/height-from-one-base-opposite-equal-exponents.json)
+
 ## How quickly the largest prime in each base must grow
 
 On the same radical exceptions, the largest prime $P$ of **each** base satisfies $P>c\,\log_2 H\,\log_3 H/\log_4 H$ for every $0<c<1/2$ beyond an effective height depending only on $c$. Here $\log_j$ is the $j$-fold natural logarithm. For a base with at most $W$ distinct prime factors, $P\gg_W\sqrt{\log H}/(\log_2 H)^W$. If either companion label exceeds three, $P>\log H/14$ at every height. The bound for two cube companions uses the fixed binary form $x^3+y^3$ at a primitive signed pair. All three prime supports can still grow at the allowed rates. [Proof and thresholds](PerfectPowerGap.md#prime-growth-in-each-base-on-the-radical-exceptions) · [Research record](research/records/prime-divisor-growth-on-the-radical-exceptions.json) · [Bugeaud–Evertse–Győry, Corollary 7.1](https://irma.math.unistra.fr/~bugeaud/travaux/BuEvGy-AAdef.pdf#page=34)
@@ -1273,6 +1275,8 @@ At $p=31$, a primitive solution with $3\mid BC$ and $5\mid AC$ would give a four
 ## Reproduce
 
 ### Lean and PARI/GP
+
+At worker revision `b16042f`, Lean 4.36.0 checks `Beal.catalan_joint_norm_degree` and `Beal.catalan_unabsorbed_prime` with `lake env lean ThreePowers.lean`. These verify the divisibilities combining all denominator valuations and the prime factors left in the degree. The field attaining that degree, the signed height bound and the primitive divisor for equal companions have written proofs. [Theorems, references and records](#height-from-one-base-when-both-companion-exponents-vary)
 
 At worker revision `adaf6ed`, Lean 4.36.0 checks `Beal.cube_frobenius_digit` and `Beal.cube_frobenius_quaternion_coset` with `lake env lean ThreePowers.lean`. They verify the sign of the cubic character and the conjugacy criterion for determinant-one trace-two matrices. The field intersection, its orientation and the inert-prime case have written proofs. [Proof and research record](#mod-three-frobenius-at-the-forced-primes)
 

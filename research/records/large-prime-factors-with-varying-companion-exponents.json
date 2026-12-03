@@ -1,0 +1,27 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "large-prime-factors-with-varying-companion-exponents",
+  "question": "How much of a term must come from large primes when the other two exponents grow?",
+  "source": "README.md#current-direction",
+  "based_on": "b16042fc925db338e4c17045ccfbca2ab2a29f91",
+  "hypotheses": [
+    {"role": "setting", "statement": "Choose any term N=U^a of a primitive positive equality A^r+B^s=C^u=H. Reduced labels independently range over 4 and the odd primes. Denote the other terms by V^k,Y^m and put T=km/log H. Define N_{>y} as the product of ℓ^vℓ(N) over primes ℓ>y dividing N. Allow arbitrary base multiplicities, either radical regime and every placement."},
+    {"role": "extra", "statement": "For the proposed quantitative implication take 0<ε<1 and T above an effective threshold depending only on ε. The equality supplies T but need not make it large."}
+  ],
+  "claim": "For every 0<ε<1 there is an effective T₀(ε) such that N_{>T^(1/4)}≥H^(1−ε) whenever T≥T₀(ε), uniformly over all three choices of N and all prime supports.",
+  "connection": "This would exclude a substantial contribution from small primes to a term when its companion exponents have large product relative to log H. All three prime supports could grow. The estimate would concern the full prime powers in the term, so a few primes of high multiplicity could still supply the required size.",
+  "method": "Sum the two-logarithm valuation estimates at the actual small prime divisors of N using N | V^(2k)−Y^(2m). Bound log(H/N) at the real place when N is a summand. Track the dependence on the moving prime cutoff and on the two companion heights. Compare the result with the earlier fixed-support inequality before asserting a new exclusion.",
+  "outcome": "open",
+  "evidence": [
+    {"kind": "written_proof", "covers": "support", "source": "BalancedOutsidePrimes.md#testing-what-the-estimates-leave-open", "scope": "Earlier fixed-support estimates and controls allow balanced candidates with all three exponents growing. The control bases need not give exact three-power equalities."},
+    {"kind": "reference", "covers": "support", "source": "https://arxiv.org/pdf/2209.00275#page=5", "scope": "Bugeaud, Theorem 1.4, gives the effective bound for the valuation of a difference of powers of two multiplicatively independent units, with explicit dependence on the prime and the two exponents."},
+    {"kind": "reference", "covers": "support", "source": "https://arxiv.org/pdf/1702.03424#page=2", "scope": "Hu–Le, Lemma 2.1 and its application in (2.7), use the corresponding real estimate to bound how close two rational integer powers can be."}
+  ],
+  "remaining": "Prove a uniform estimate with a growing cutoff or identify where it fails. Even the proposed conclusion allows bounded T and bases whose large prime powers already supply almost all their size.",
+  "related": [
+    {"relation": "consults", "id": "what-small-primes-contribute-to-the-left-bases"},
+    {"relation": "consults", "id": "height-from-three-prime-supports"},
+    {"relation": "consults", "id": "height-from-one-base-with-varying-companion-exponents"}
+  ]
+}
