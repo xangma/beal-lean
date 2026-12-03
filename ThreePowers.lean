@@ -5774,4 +5774,25 @@ theorem inverse_shared_exponent_cutoff {k U : ℝ} (hk : 2 ≤ k)
 #print axioms inverse_binomial_root_simple
 #print axioms inverse_shared_exponent_cutoff
 
+/-- Recover a coordinate radical from two powers with a Bézout identity. -/
+theorem cubic_radical_bezout {G : Type*} [Group G] (g : G) {n h : ℕ} {i j : ℤ}
+    (hbez : (n : ℤ) * i + (h : ℤ) * j = 1) : (g ^ n) ^ i * (g ^ h) ^ j = g := by
+  calc
+    _ = g ^ ((n : ℤ) * i + (h : ℤ) * j) := by
+      simp only [zpow_add, zpow_mul, zpow_natCast]
+    _ = g := by rw [hbez, zpow_one]
+
+/-- The three coordinate subgroups generate the whole product, even with shared orders. -/
+theorem cubic_coordinate_inertia_generates {A B C : Type*} [Group A] [Group B] [Group C]
+    (S : Subgroup (A × B × C)) (hx : ∀ a : A, (a, 1, 1) ∈ S)
+    (hy : ∀ b : B, (1, b, 1) ∈ S) (hz : ∀ c : C, (1, 1, c) ∈ S) : S = ⊤ := by
+  apply top_unique
+  rintro ⟨a, b, c⟩ _
+  have h := S.mul_mem (S.mul_mem (hx a) (hy b)) (hz c)
+  change (a * 1 * 1, 1 * b * 1, 1 * 1 * c) ∈ S at h
+  simpa only [mul_one, one_mul] using h
+
+#print axioms cubic_radical_bezout
+#print axioms cubic_coordinate_inertia_generates
+
 end Beal
