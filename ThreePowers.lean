@@ -5795,4 +5795,35 @@ theorem cubic_coordinate_inertia_generates {A B C : Type*} [Group A] [Group B] [
 #print axioms cubic_radical_bezout
 #print axioms cubic_coordinate_inertia_generates
 
+/-- For odd fourth powers, reduction at two eliminates their sum and
+leaves just the coefficients one and nine in their difference. -/
+theorem fourth_remainder_odd_terms :
+    (∀ a : ZMod 16, (2*a+1)^4 = 1) ∧
+    (∀ j : Fin 4, 1 + (3 : ZMod 8)^j.val ≠ 0 ∧
+      ((3 : ZMod 8)^j.val = 1 ↔ j.val = 0 ∨ j.val = 2)) := by decide
+
+/-- For coefficient nine either difference has residue eight modulo sixteen.
+The sign putting the pure fourth power on the right fails modulo three. -/
+theorem fourth_remainder_nine_signs :
+    (∀ i : Fin 4, ∀ y : ZMod 16,
+      ((2 : ZMod 16)^i.val * y^4 = 9-1 ∨ (2 : ZMod 16)^i.val * y^4 = 1-9) →
+      i.val = 3 ∧ y^4 = 1) ∧
+    (∀ x y z : ZMod 3, y ≠ 0 → x^4 ≠ 9*z^4 + 8*y^4) := by decide
+
+/-- Nine cannot carry any of the permitted Beal exponents. -/
+theorem nine_not_higher_power (a d : ℕ) (hd : 3 ≤ d) : a^d ≠ 9 := by
+  intro h
+  have he := congrArg (fun n : ℕ => n.factorization 3) h
+  have h9 : (9 : ℕ).factorization 3 = 2 := by
+    rw [show (9 : ℕ) = 3^2 by decide, Nat.factorization_pow, Finsupp.smul_apply,
+      smul_eq_mul, Nat.prime_three.factorization_self, mul_one]
+  simp only [Nat.factorization_pow, Finsupp.smul_apply, smul_eq_mul, h9] at he
+  have hdiv : d ∣ 2 := ⟨a.factorization 3, he.symm⟩
+  have := Nat.le_of_dvd (by decide : 0 < 2) hdiv
+  omega
+
+#print axioms fourth_remainder_odd_terms
+#print axioms fourth_remainder_nine_signs
+#print axioms nine_not_higher_power
+
 end Beal
