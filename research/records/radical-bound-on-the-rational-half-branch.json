@@ -1,0 +1,56 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "radical-bound-on-the-rational-half-branch",
+  "question": "Does a rational half force a uniform radical bound below two thirds?",
+  "source": "README.md#current-direction",
+  "based_on": "41430bef2e93c5a3daa4c756be7002ca7707610f",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Consider any least-height primitive positive A^r+B^s=C^u=H. The labels independently range over 4 and the odd primes. Allow every placement, repetition and prime multiplicity. Set R=rad(ABC) and let P be the marked rational point attached to the three terms."
+    },
+    {
+      "role": "reported",
+      "statement": "The bound R^156<H^103 holds outside three explicit sets of reduced labels. Another presentation of the same terms on the complement suffices.",
+      "source": "ReciprocalRadical.md#the-partition"
+    },
+    {
+      "role": "extra",
+      "statement": "Assume P has a rational half, meaning P=2Q for a rational point Q. This restricts the proposed bound to one branch of the full problem. When there is no rational half the classical Frey curve has full mod-3 image.",
+      "source": "Results.md#the-four-halves-determine-the-frey-mod-3-image"
+    }
+  ],
+  "claim": "There is an explicit constant κ<2/3, independent of all exponents, bases and heights, such that every least-height primitive equality admitting a rational half satisfies R<H^κ. Test κ=103/156 first.",
+  "connection": "A proof would force every least-height counterexample failing this radical inequality into the full mod-3 image case. On the covered branch, an independent effective upper bound H≤K R^(3/2) would leave a bounded range of heights to check.",
+  "method": "Use the two coprime factors i and F_i in each odd output i F_i³ and the exact even output 16uv³. Measure repeated prime factors of the actual three bases and bound the sizes of the forms relative to H in every placement. Distinguish an odd cube label from an exponent coprime to three. Use the earlier partition and no-half theorem to restrict the remaining configurations. If the target remains open, identify the strongest proved saving and the exact configurations where it falls short.",
+  "outcome": "open",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "PrimitiveCubicPoint.md#rational-halving-at-least-height",
+      "scope": "The normalized half gives the factorizations for both odd outputs, their coprimality and the exact coefficient at two in the even output."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "PrimitiveCubicPoint.md#the-shared-gap-for-an-even-power-of-prime-exponent",
+      "scope": "An existing no-half result covers all fourth powers and all repeated prime exponents at least five at least height."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "ReciprocalRadical.md#the-partition",
+      "scope": "The elementary radical comparison and published signature exclusions give 103/156 outside the three listed sets of signatures, independently of rational halving."
+    }
+  ],
+  "remaining": "The half gives exact prime multiplicities in its factored outputs. A uniform saving in terms of H has yet to be shown in the surviving cases, including the unbounded two-cube family. A radical inequality alone gives neither an upper bound for H nor a contradiction on the full-image branch.",
+  "related": [
+    {"relation": "depends_on", "id": "reciprocal-radical-partition"},
+    {"relation": "depends_on", "id": "what-rational-halving-forces-at-least-height"},
+    {"relation": "depends_on", "id": "fourth-powers-and-repeated-exponents-rule-out-rational-halves"},
+    {"relation": "depends_on", "id": "the-four-halves-determine-the-frey-mod-3-image"},
+    {"relation": "consults", "id": "fermat-cubic-denominator-and-lift"}
+  ]
+}

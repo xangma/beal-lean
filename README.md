@@ -6,13 +6,11 @@
 
 ## Current direction
 
-### Does a Beal power survive as the denominator of a multiple on the Fermat cubic?
+### Does a rational half force a uniform radical bound below two thirds?
 
-Every hypothetical least-height counterexample $X+Y=H$ gives a rational point $P$ on $y^2=x^3+16n^2$, where $XYH=nt^3$ with $n$ cube-free. Three translates of $P$ by rational torsion recover the three terms. In fixed cubic coordinates the reduced denominators of $z^3$ are exactly $X^2,Y^2,H^2$. The curve has a degree-three isogeny to the Fermat cubic $u^3+v^3=n$. The question is which of those powers persist in the reduced common denominator on the Fermat cubic itself. [Research record](research/records/perfect-power-denominator-on-the-fermat-cubic.json) · [Marked point and exact denominators](PrimitiveCubicPoint.md#denominators-and-height) · [The two cubic models](CubicSupport.md)
+Suppose $A^r+B^s=C^u=H$ is a primitive counterexample of least height. Write $R=\operatorname{rad}(ABC)$ for the product of the distinct primes in the three bases. The existing exponent count gives $R^{156}<H^{103}$ except possibly for $(3,5,7)$, $(3,4,11)$ and a family $(3,3,q)$ with unbounded prime $q$. A separate result attaches a rational point $P$ on a cubic curve to every such equality. If $P=2Q$ for a rational point $Q$, each odd term factors as $iF_i^3$ with $\gcd(i,F_i)=1$. Repeated primes in the original bases can then reduce $R$. Does this saving give the same bound, or an explicit uniform exponent below $2/3$, whenever $P$ has a rational half? [Research record](research/records/radical-bound-on-the-rational-half-branch.json) · [Radical bound by signature](ReciprocalRadical.md#the-partition) · [Factorization from a half](PrimitiveCubicPoint.md#rational-halving-at-least-height)
 
-Write $W_m$ for this common denominator at $[m]Q$ for a rational nontorsion point $Q$. Reynolds proved that if $6\mid W_1$ and $Q$ has nonsingular reduction at every prime greater than 3 on a minimal model or is three times a rational point, then an $\ell$th-power $W_m$ with $\ell$ prime requires $\ell\mid v_2(W_1)$. Does the isogeny, or a rational lift through its dual, supply $m>1$ and an exponent violating this divisibility? The first check is to compute the denominators in lowest terms, including at 2 and 3, for all three choices of term. [Reynolds, Theorem 1.3](https://arxiv.org/pdf/1102.2793#page=2) · [Isogeny formulas at the marked point](PrimitiveCubicPoint.md#tripling-and-the-ordinary-class-group)
-
-On the separate height route, write $X=A^r$, $Y=B^s$, $H=C^u$ and $R=\operatorname{rad}(ABC)$. Outside three exceptional sets of labels, the established $R^{156}<H^{103}$ would turn an effective upper bound $H\le K R^{3/2}$ into the finite check $2^{80}\le H<K^{104}$. This upper bound remains open. At level 129 a congruence prime escapes the proposed restriction on a sum with two exact powers. [Radical partition and height implication](ReciprocalRadical.md) · [Exact congruence and its scope](FullLevelFreyCongruences.md)
+This would join the two branches of the proof map. A least-height counterexample exceeding the new radical bound would have to give a Frey curve with full mod-3 image. The existing no-half theorem already covers every fourth power. The new test compares the sizes and multiplicities of the factors when a half remains possible, including two odd cubes. An effective height bound is a separate open step. For example, $H\le K R^{3/2}$ together with $R^{156}<H^{103}$ would leave $H<K^{104}$ to check. [The two mod-3 cases](Results.md#the-four-halves-determine-the-frey-mod-3-image) · [Height implication](ReciprocalRadical.md#the-independent-height-estimate)
 
 ## Pathways to resolving the conjecture
 
@@ -29,7 +27,7 @@ config:
 ---
 flowchart TD
     accTitle: Which arguments reach a primitive Beal equality
-    accDescr: The active question compares the possible odd-prime witnesses for all eligible exponents of the same equality. Opposite signs restrict full-level congruences. With two exact powers a same-sign congruence can survive at a prime outside the discriminant data.
+    accDescr: Every primitive equality gives a cubic point. Its rational halves impose factorizations on the three terms. The active question asks whether these give a radical bound below two thirds. Without a half the Frey curve has full mod-3 image.
     B["A hypothetical primitive equality"]
     B -->|Squarefree parts of all three terms| SC["A smaller positive primitive sum exists<br/>in the same three square classes"]
     SC --> SM["Retired · Use a minimum-height conic point<br/>to descend with all three powers"]
@@ -109,14 +107,17 @@ flowchart TD
     FX --> FJ["The two Frobenius actions are compatible<br/>at a positive-density set of primes"]
     FI5 --> FJ
     FJ -.-> JB["Parked · Put a prime with both actions<br/>below the required bound"]
-    U -.-> FD["Open · Does an original power survive as the<br/>denominator of a multiple on the Fermat cubic?"]
+    U --> FD["The three translates have one denominator<br/>with a factor coprime to every term"]
+    FD --> FR["Retired · Obtain a contradiction from the<br/>index three supplied by the natural lift"]
+    D -.-> HR["Open · Does rational halving force the<br/>radical below the two-thirds threshold?"]
+    RP -.-> HR
     FX -.-> FA["Parked · Force a divisor by excluding<br/>every smooth trace-two fibre at a short prime"]
     WF --> RC["Retired · Force this divisor by<br/>companion-power reciprocity"]
     B --> CG["The four-point factor has good reduction<br/>away from the signature primes and 2"]
     CG --> RG["Retired · Recover the parameter from varying<br/>rank-two polarized moduli over Q"]
     DA -.-> DP["Parked · Exclude the remaining cases<br/>where p is the only odd witness"]
     classDef active fill:#d9f4e9,stroke:#24624c,color:#123c2f,stroke-width:3px
-    class FD active
+    class HR active
     click B href "Beal.lean"
     click SC href "#a-smaller-sum-in-the-same-square-classes"
     click SM href "#minimum-height-conic-descent"
@@ -175,7 +176,9 @@ flowchart TD
     click FA href "#forcing-by-smooth-fibre-exclusion"
     click FJ href "#two-frobenius-traces-at-one-prime"
     click JB href "#small-prime-for-the-two-traces"
-    click FD href "#current-direction"
+    click FD href "#the-marked-fermat-cubic-denominator"
+    click FR href "#the-natural-index-three-on-the-fermat-cubic"
+    click HR href "#current-direction"
     click P href "#the-common-lift-modulo-p-squared"
     click H href "FullConjecture.md#a-height-estimate-that-would-suffice"
     click HC href "#height-from-three-prime-supports"
@@ -205,6 +208,7 @@ Each route links to its hypotheses and evidence. The [full results catalogue](Re
 
 | Route | Result and evidence |
 | --- | --- |
+| <a name="the-marked-fermat-cubic-denominator"></a>The marked denominator on the Fermat cubic | All three translates give the same denominator. It contains a factor greater than one coprime to all three terms. A translate lifts through the dual isogeny exactly when two of the terms are cubes. [Formula, lift and verification](Results.md#the-denominator-on-the-fermat-cubic) |
 | <a name="two-frobenius-traces-at-one-prime"></a>Two Frobenius traces at one prime | For fixed distinct outside primes $d,e\ge7$ and sufficiently large even-term exponent $p$, splitting of the Euler units gives a good trace congruence modulo $p^2$. For the actual classical curve the contrary trace prescription is compatible at a positive-density set of primes. The Weil inequality needs $q<(p^2-p+4)^2/16$. [Proof, bound and controls](Results.md#the-size-limit-for-comparing-two-traces-at-one-prime) |
 | <a name="the-witness-at-the-even-exponent"></a>The witness at the even exponent | For each fixed pair of distinct primes $d,e\ge7$, every primitive signed $a^d+c^e=B^p$ with $B$ even and $p$ sufficiently large has an odd prime $\ell\ne p$ of multiplicity indivisible by $p$ on an outside term. This includes Wieferich $p$ and unrestricted base multiplicities. [Counting argument and scope](Results.md#a-distinct-witness-at-the-even-exponent) |
 | <a name="exact-traces-at-possible-base-divisors"></a>Exact traces at possible base divisors | For fixed distinct primes $d,e\ge7$ and sufficiently large even-term exponent $p$, an eligible short prime $q\equiv1\pmod p$ divides neither outside base. If it also misses $B$, the smooth Euler factor is isogenous to a power of an ordinary elliptic curve of known trace. Splitting of the specified units forces $q$ into $B$. [Eligibility, criterion and certificate](Results.md#exact-traces-at-possible-divisors-of-the-even-base) |
@@ -314,6 +318,7 @@ Each route links to its hypotheses and evidence. The [full results catalogue](Re
 
 | Route | Demonstrated obstacle and evidence |
 | --- | --- |
+| <a name="the-natural-index-three-on-the-fermat-cubic"></a>A contradiction from the natural index three | At the triple of a rational point with even first denominator, the power of two in the denominator is unchanged. Every perfect-power denominator there already meets Reynolds’s necessary divisibility. An independently supplied rational half gives a different test under an explicit condition. [Proof and scope](FermatCubicDenominator.md#where-reynolds-gives-a-restriction) · [Transfer record](research/records/perfect-power-denominator-on-the-fermat-cubic.json) |
 | <a name="polynomial-substitutions-from-one-equality"></a>Polynomial substitutions from one equality | On $Z^u=XM^d+YN^d$ with $d=\operatorname{lcm}(r,s)$, take two polynomial multipliers with nonconstant ratio and no common curve of zeros. If they give a power identically, the only positive primitive pair they can produce from $(1,1,C)$ is $(1,1)$. Powers occurring only at individual integer points remain possible. [Proof and hypotheses](PrimitivePowerAmplification.md#polynomial-substitutions-using-the-third-root) |
 | <a name="power-s-unit-height-comparison"></a>Height from a power S-unit equation | Every signed choice has at least as many required places as cusp orbits. In balanced sums with squarefree bases the regulator alone exceeds the normalized height when the second-largest prime is sufficiently large. No new family of equalities was excluded. [Proof and scope of the external estimate](PowerSUnitHeight.md#comparison-with-the-height-estimates) · [Research record](research/records/power-s-unit-place-and-regulator-bounds.json) |
 | <a name="superelliptic-estimate-for-the-even-base"></a>Superelliptic estimate for the even base | For fixed distinct primes $d,e\ge7$ the tested upper bound for the rescaled coordinate is at least $\operatorname{rad}(B)^{3d^2e^2}$ in both outside orderings. It holds automatically at large $p$ when $B$ is squarefree. [Proof, divisor-count obstruction and checks](Results.md#why-the-superelliptic-estimate-leaves-the-even-base-unbounded) |

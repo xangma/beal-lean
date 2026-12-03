@@ -4,6 +4,12 @@ The proof notes below give the hypotheses, deductions and certificates for each 
 
 Each research section links to a structured account of its claim, assumptions, evidence and remaining gap. [Research record guide](research/README.md)
 
+## The denominator on the Fermat cubic
+
+For a primitive Beal equality write $X+Y=H$, $XYH=nt^3$ with $n$ cube-free, and $G=X^2+XY+Y^2$. All three marked translates have the same image on $u^3+v^3=n$. Its reduced denominator is $3tG$ if $3\mid XYH$ and $tG/3$ otherwise. The factor $G/\gcd(3,G)>1$ is coprime to $6XYH$. If the whole denominator carries an original prime exponent $p\ge5$, the term with that label must also be a cube and prime to three. [Formula and exact valuation test](FermatCubicDenominator.md#the-forward-denominator) · [Research record](research/records/fermat-cubic-denominator-and-lift.json)
+
+A rational lift through the dual isogeny exists exactly when two terms are cubes. The image is then three times the lift. At index three the power of two in an even first denominator stays the same, so every perfect-power denominator at this index already satisfies Reynolds’s necessary divisibility. On this branch a squarefree base for the third term also prevents the lift from satisfying the required reduction hypothesis. If the marked point independently has a rational half and 24 divides the product of its normalized half triple, the entire forward denominator cannot be a proper power. No new primitive Beal equality is excluded. [Proof and exact two-cube example](FermatCubicDenominator.md#where-reynolds-gives-a-restriction) · [Original transfer question](research/records/perfect-power-denominator-on-the-fermat-cubic.json)
+
 ## Height from the prime factors of all three terms
 
 Let $A^r+B^s=C^u=H$ be primitive with nonunit bases. Let $R=\operatorname{rad}(ABC)$ and let $\omega$ count distinct prime factors. Put $V=(1+r)^{\omega(A)}(1+s)^{\omega(B)}(1+u)^{\omega(C)}$. For fixed $m$ and $\eta>0$, the two conditions $\omega(R)\le m$ and $V\ge R^{1+\eta}$ give an effective bound for $H$ depending only on $m,\eta$. All prime divisors, multiplicities and exponent labels may vary. With arbitrarily many prime divisors, $V\ge R^{8/3+\eta}$ gives finiteness by Pastén’s divisor-count theorem. The proof gives a further effective criterion allowing the number of primes to grow. The finite remainders have yet to be evaluated. [Theorem and analytic inputs](BalancedOutsidePrimes.md#height-from-all-three-prime-supports) · [Research record](research/records/height-from-three-prime-supports.json)
@@ -1161,7 +1167,6 @@ On the surface $Z^u=XM^d+YN^d$ with $d=\operatorname{lcm}(r,s)$, take polynomial
 
 ## Cubic descent
 
-- **The three marked points give one denominator on the Fermat cubic.** A dual lift exists exactly when two terms are cubes. Its index three preserves the dyadic valuation tested by Reynolds. If the third term is $Z^h$ with squarefree $Z$, the lift also has singular reduction at a prime greater than three. With an independently known rational half, the full forward denominator admits a stronger test. [Denominator and lift theorem](FermatCubicDenominator.md) · [Proved scope](research/records/fermat-cubic-denominator-and-lift.json) · [Transfer question](research/records/perfect-power-denominator-on-the-fermat-cubic.json)
 - **A rank-zero elliptic curve can exclude a single candidate.** Write $A^r B^s C^u=nt^3$ with $n$ cube-free. Equality forces $n$ to be a sum of two rational cubes. For $n>2$, the curve $y^2=x^3-432n^2$ must therefore have positive rank over $\mathbb Q$. One application rules out integer cubes among the sums and differences of $17^s$ and $521^u$ for all positive $s,u$ with $3\nmid su$. [Cube-sum proof](CubicSupport.md) · [Certified exclusion](CubicSupport.md#a-checkable-exclusion-independent-of-the-prime-support)
 - **Two squarefree bases force a primitive elliptic-curve point.** If two bases exceed one, are squarefree and have exponents prime to three, the equality supplies a point on $y^2=x^3+16n^2$ that is indivisible modulo torsion. This holds for all relative sizes of the summands. At rank one, at most one unordered triple of power values in this scope can occur for each $n$. [Primitivity proof](PrimitiveCubicPoint.md) · [Rank-one consequence](PrimitiveCubicPoint.md#a-second-additive-triple-on-a-rank-one-curve)
 
@@ -1236,6 +1241,8 @@ At $p=31$, a primitive solution with $3\mid BC$ and $5\mid AC$ would give a four
 ## Reproduce
 
 ### Lean and PARI/GP
+
+At worker revision `41430be`, `python3 -B verify_fermat_cubic_denominator.py` checks the denominator at all three translates for all 793 coprime pairs $0<X<Y$ with $X+Y\le72$. It also checks signed lifts on twists 19, 35 and 133. Lean 4.36.0 checks `Beal.fermat_dual_plane_coordinates` and `Beal.fermat_denominator_at_three` with `lake env lean ThreePowers.lean`. These declarations cover the coordinate identity and factorizations at three. The lift criterion and its implications have written proofs. [Exact checker](verify_fermat_cubic_denominator.py) · [Evidence and scope](research/records/fermat-cubic-denominator-and-lift.json)
 
 At worker revision `73a2617`, `python3 -B verify_joint_trace_control.py` checks both even-term placements for $(d,e,p)=(11,7,13)$ at all 251 primes below 1600. All 20 primes congruent to one modulo 13 have the multiplicative trace. The construction checks valuation one at 1607. `lake env lean ThreePowers.lean` checks `Beal.joint_frobenius_trace_square` and `Beal.joint_frobenius_largest_digit`, covering the determinant identity and optimal residue. The field intersections, prime density and general construction have written proofs. [Exact checker](verify_joint_trace_control.py) · [Proof and verification scope](research/records/joint-trace-class-and-size-barrier.json)
 
