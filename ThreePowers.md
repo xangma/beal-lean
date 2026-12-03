@@ -140,6 +140,63 @@ If $r=s=k$, the gap between the distinct integer powers is at least $\max(A,B)^{
 
 The three Lean declarations at the end of ThreePowers.lean check the common logarithmic gap estimates, the upper bound on $B'$ and the scalar cutoff for $x$. Application of the published linear form bounds and the resulting equation-level theorem have written proofs above.
 
+## Height from the least inverse denominator
+
+Let $X=A^r,\ Y=B^s,\ H=C^u=X+Y$ be primitive and positive, with nonunit bases and independently reduced labels. Let $q$ be the least positive integer with $qX\equiv\pm1\bmod H$. The two inverse residues are negatives of one another, and $X,Y>1$ rules out $q=1$. Thus $2\le q\le H/2$. Write $qX-aH=\delta$ with $\delta=\pm1$, and put $b=q-a$. The bounds $qX,qY>1$ give $a,b\ge1$, and $\gcd(a,q)=\gcd(a,b)=1$. Exact addition gives all three unit differences
+$$
+ qX-aH=\delta,\qquad qY-bH=-\delta,\qquad bX-aY=\delta .
+$$
+In particular $H\le qT+1$ for **each** $T\in\{X,Y,H\}$. Nothing here prescribes the even term, a prime divisor or a summand proportion.
+
+**A bounded power exponent in any term.** Take integers $Q,E\ge2$. If $q\le Q$ and any term is $V^k$ with $V\ge2$ and $2\le k\le E$, then $H\le F(Q,E)$, with the explicit integer bound given by
+$$
+ M=(10E^2)^{40E}Q^{11E},\qquad
+ J=(6E)^{14M^3 E^3}Q^{8M^2 E^3},\qquad F(Q,E)=1+Q\,3^{EJ}.
+$$
+This includes a square in any position even when all three displayed labels are large odd primes. Choose another term $W^m$ with its original label $m\ge3$. For any such pair, orient its unit difference to put $V^k$ first, obtaining $\alpha V^k-\beta W^m=\eta$ with $1\le\alpha,\beta\le Q$ and $\eta=\pm1$. The polynomial $f(Z)=\alpha Z^k-\eta$ has degree $k\ge2$ and simple roots, since its constant term is nonzero and its derivative vanishes only at zero. Apply Bérczes–Evertse–Győry to $f(V)=\beta W^m$ in $\mathbb Z$. The number field is $\mathbb Q$, the only place in $S$ is real, $|D_K|=P_S=Q_S=1$, and their joint coefficient height is $\widehat h=\log\max(1,\alpha,\beta)\le\log Q$. The integer $W>1$ meets the nontorsion hypothesis. Theorem 2.3, (2.7), gives $m\le M$. Theorem 2.1, (2.4), then gives $\max(\log V,\log W)\le J$. Thus $H\le1+Q V^k\le F(Q,E)$. Every original base is at most $F(Q,E)$ and every original label at most $\log_2 F(Q,E)$, giving a finite search in principle. The integral roots of the selected pair suffice. Exact addition makes such a pair available in each placement and recovers the height of the whole triple. [Bérczes–Evertse–Győry, Theorems 2.1 and 2.3](https://publi.math.unideb.hu/paper/1797/download/10_5486_PMD_2013_5748.pdf#page=4)
+
+For $H>e^e$ the same formula gives $\log\log\log H\le 280k\log(2kq)$ for every such power exponent. Indeed take $E=k$, $Q=q$ and $z=2kq$. Then $\log M\le91k\log z$, $\log J\le36M^3k^3\log z$, and $\log H\le z^2J$. Taking two more logarithms gives the claimed bound from $\log 38+3\log M+3\log k+\log\log z$. Along any sequence with bounded $q$ and $H\to\infty$, the smallest available power exponent must tend to infinity.
+
+### When two terms share a power exponent
+
+If two terms are actual $k$-th powers, for any common $k\ge2$, their unit difference forces
+$$
+ k\le\bigl(5040\max(1,\log q)\bigr)^2.
+$$
+Consequently $H\le F(Q,(5040Q)^2)$ whenever $q\le Q$ on this branch, independently of all original labels. This includes repeated labels and shared powers arising from the multiplicities in the bases. For $k\ge3$ the unit difference is a binomial Thue equation of the type treated by Tijdeman. For $k=2$ the height conclusion uses another term with its original exponent at least three in the preceding superelliptic bound. [Tijdeman, pp. 34–35](https://hrj.episciences.org/6458/pdf#page=5)
+
+Write $|\alpha V^k-\beta W^k|=1$ and $Z=\max(V,W)\ge3$. For $\Lambda=k\log(V/W)-\log(\beta/\alpha)$, taking the ratio of the larger weighted power to the smaller gives
+$$
+ 0<|\Lambda|\le1/(Z^k-1),\qquad -\log|\Lambda|\ge(k-1)\log Z .
+$$
+The two positive rationals $V/W,\beta/\alpha$ must be multiplicatively independent. Otherwise their nontrivial subgroup is cyclic by unique factorization. Write its generator $t=N/D>1$ in lowest terms. Since $V/W=t^i$ with $i\ne0$, $N\le Z$. The nonzero $\Lambda$ is an integer multiple of $\log t\ge1-D/N\ge1/Z$, which contradicts the preceding upper bound. This also rules out $\alpha=\beta$.
+
+In the two-logarithm theorem the modified heights are $\log Z$ for $V/W$ by coprimality, and at most $U=\max(1,\log q)$ for $\beta/\alpha$. The coefficient parameter is at most $k+1$ since both modified heights are at least one. After cancelling $\log Z$, this gives $k-1\le25.2\,U\max(10,0.38+\log(k+1))^2\le2520\,U\sqrt k$. The second inequality uses $\log k\le4(k^{1/4}-1)$. Now $k/2\le k-1$ proves the claim. [Bennett–Bugeaud–Mignotte, Theorem 4](https://irma.math.unistra.fr/~bugeaud/travaux/BBM-Cambridge.pdf#page=3)
+
+Equivalently, put $g(T)=\gcd_{\ell\mid T}v_\ell(T)$ for each term. At $q\le Q$ and $H>F(Q,(5040Q)^2)$, the three integers $g(X),g(Y),g(H)$ are pairwise coprime. Above $F(Q,E)$ every prime dividing any of them exceeds $E$, since each such prime is itself an available power exponent.
+
+### What the three unit differences leave open
+
+For $q=2$ the last difference gives $|X-Y|=1$. The only consecutive nonunit positive powers are $8,9$, and $9$ has no reduced-power presentation here. For $q\ge3$, fix coprime $a,q$ and a sign. All the identities are equivalent to
+$$
+ X=(aH+\delta)/q,\qquad Y=(bH-\delta)/q,\qquad aH\equiv-\delta\bmod q .
+$$
+For $H>2q$ in this progression and $X,Y>1$, the resulting sum is primitive, and the least signed inverse really is $q$. Thus the third difference holds throughout an affine progression. The remaining condition on it is that the three specified values be global powers. Fixed-base results on Pillai's equation count exponent pairs for *given* bases. The three unit differences concern different pairs of bases. [Mihăilescu](https://doi.org/10.1515/crll.2004.048) · [Bugeaud–Luca, §1](https://nyjm.albany.edu/j/2006/12-12.pdf#page=1)
+
+One can absorb the coefficients of a pair into its roots to obtain an ordinary Catalan equation in algebraic integers. For distinct prime labels $k,m>\max(4,\log_2 q)$, the least possible degree for these two roots is exactly
+$$
+ k^{[\alpha>1]}\,m^{[\beta>1]} .
+$$
+Indeed, a field $K$ containing a root of $\alpha V^k$ contains a $k$-th root of $\alpha$. If $\alpha>1$, choose $\ell\mid\alpha$. Taking norms gives $k\mid [K:\mathbb Q]v_\ell(\alpha)$ and $0<v_\ell(\alpha)<k$. Apply the same argument to $\beta$, and use that $k,m$ are distinct primes. Adjoining the positive radicals attains the resulting lower bound. The weighted roots are algebraic integers greater than one, and ordering their powers by size gives difference one. For $q\ge3$ every pair of coefficients contains a nonunit. Even with only infinite places, Koymans's bound uses the field discriminant and the number of those places, at least $[K:\mathbb Q]/2$. It supplies no cutoff in $q$ alone on this branch. The direct polynomial bound instead retains $k$ in its degree. [Koymans, Theorem 1.1 and (4.1)](https://arxiv.org/pdf/1610.06440#page=2) · [Tijdeman, §5 on distinct exponents](https://numdam.org/item/SDPP_1974-1975__16_2_A3_0.pdf#page=6)
+
+The three real logarithmic comparisons also retain a height. For each pair $\alpha V^k,\beta W^m$ the smaller weighted power is at least $(H-1)/q$, so the absolute logarithm of their ratio is at most $2q/H$. If $H\ge(2q)^2$, Bugeaud's general three-logarithm bound (1.2), which only requires a nonzero form, gives
+$$
+ km\le 8c_1(1)^3\max(1,\log q)\,L\log\max(3,k,m),\qquad L=\log H .
+$$
+Indeed the modified heights are at most $2\log V,2\log W,\max(1,\log q)$, and $k\log V,m\log W\le L$. For distinct labels the logarithms of the two bases enter this bound as a product. All three numerical inequalities permit arbitrarily large distinct labels as $L$ grows. [Bugeaud, Theorem 1.1, (1.2)](https://arxiv.org/pdf/2209.00275#page=2)
+
+Fix any finite set of primes $S$, and add the primes of $q$ to it. Choose distinct primes $t,t'$ outside $S$ and away from $qab$. For **any** distinct prime labels $r,s,u$ exceeding these primes and all primes of $S$, the following construction gives unbounded $H=C^u$ with the *same* $q,a,\delta$ and with $X,Y$ respectively $r$-th and $s$-th powers over every $\mathbb Z_\ell$ for $\ell\in S$. At $\ell\in S$ away from $q$ take $C\equiv0\bmod\ell$, making $X,Y$ units. At $\ell^v\Vert q$ require $aC^u+\delta\equiv\ell^{v+r}\bmod\ell^{v+r+1}$, giving $v_\ell(X)=r$ and $Y$ a unit. This prescribes a unit residue for $C^u$. Each of the three power maps is bijective on local units, including at $2$, since its prime exponent is coprime to $\ell(\ell-1)$. Finally impose $aC^u+\delta\equiv t\bmod t^2$ and $bC^u-\delta\equiv t'\bmod {t'}^2$ by the same unit argument. The Chinese remainder theorem gives an unbounded progression of positive $C$. Then $v_t(X)=v_{t'}(Y)=1$. These points have exactly one global perfect power. They prove that the determinant identities and prescribed finite local powers can coexist with large labels. On the original affine progression, before imposing the two valuation-one conditions, a $q$-only height bound when both summands are genuine integer powers remains open for distinct, unbounded exponents.
+
 ## The full congruence at two and the real sizes
 
 Write $D=X+Y-H$, with $X=A^r,\ Y=B^s,\ H=C^u$ on pairwise coprime bases greater than one, and let $e_1\le e_2\le e_3$ be the sorted labels. The relaxed conditions

@@ -5732,4 +5732,46 @@ theorem exponent_remainder_log_cutoff {x a d : ℝ} (hx : 0 < x) (ha : 1 ≤ a)
 #print axioms shifted_exponent_parameter
 #print axioms exponent_remainder_log_cutoff
 
+/-- One signed inverse and exact addition determine the other two differences. -/
+theorem inverse_unit_differences {q a X Y H δ : ℤ}
+    (hsum : X + Y = H) (hinv : q * X - a * H = δ) :
+    q * Y - (q - a) * H = -δ ∧ (q - a) * X - a * Y = δ := by
+  constructor
+  · linear_combination q * hsum - hinv
+  · linear_combination hinv - a * hsum
+
+/-- Recover the full height from either summand in a unit difference. -/
+theorem inverse_unit_height {q a T H δ : ℤ} (ha : 1 ≤ a) (hH : 0 ≤ H)
+    (hδ : -1 ≤ δ) (h : q * T - a * H = δ) : H ≤ q * T + 1 := by
+  nlinarith [mul_nonneg (sub_nonneg.mpr ha) hH]
+
+/-- The binomial used in the superelliptic bound has nonzero derivative
+at each of its roots, over any field of characteristic zero. -/
+theorem inverse_binomial_root_simple {K : Type*} [Field K] [CharZero K]
+    {c δ z : K} {k : ℕ} (hk : 0 < k) (hδ : δ ≠ 0) (hr : c * z ^ k = δ) :
+    (k : K) * c * z ^ (k - 1) ≠ 0 := by
+  have hc : c ≠ 0 := by
+    intro hz
+    exact hδ (by simpa [hz] using hr.symm)
+  have hz : z ≠ 0 := by
+    intro h
+    exact hδ (by simpa [h, zero_pow hk.ne'] using hr.symm)
+  exact mul_ne_zero (mul_ne_zero (Nat.cast_ne_zero.mpr hk.ne') hc) (pow_ne_zero _ hz)
+
+/-- The height of the two integer roots has cancelled from the common-exponent bound. -/
+theorem inverse_shared_exponent_cutoff {k U : ℝ} (hk : 2 ≤ k)
+    (h : k - 1 ≤ 2520 * U * Real.sqrt k) : k ≤ (5040 * U)^2 := by
+  have hpos : 0 < Real.sqrt k := Real.sqrt_pos.mpr (by linarith)
+  have hs := Real.sq_sqrt (show 0 ≤ k by linarith)
+  have hmid : k ≤ 5040 * U * Real.sqrt k := by linarith
+  have hroot : Real.sqrt k ≤ 5040 * U := by
+    by_contra! hbad
+    nlinarith only [mul_pos hpos (sub_pos.mpr hbad), hs, hmid]
+  nlinarith only [mul_self_le_mul_self hpos.le hroot, hs]
+
+#print axioms inverse_unit_differences
+#print axioms inverse_unit_height
+#print axioms inverse_binomial_root_simple
+#print axioms inverse_shared_exponent_cutoff
+
 end Beal
