@@ -62,6 +62,60 @@ The pairing convention matters at 7. PARI uses $(-1)^p f_P(Q)/f_Q(P)$ for distin
 
 The [Lean certificates](ThreePowers.lean) verify the reciprocal-$j$ unit, the valuation argument for the Kummer span, and the determinant identity for a transvection. The local Galois arguments, disjointness and density are written proofs. A designated base supported outside the forbidden set, including a power of two, still needs a global obstruction.
 
+## Retained primes from large exponent products
+
+Let $X+Y=H$ be a primitive positive equality with independently reduced labels (each $4$ or an odd prime) and put $M=XYH$, $L=\log H$. Designate any occurrence of a prime label $p\ge5$. Let $h$ be the least label different from $p$ and $\lambda=ph/L$. If all three labels are $p$, Fermat's Last Theorem excludes the equality. All bases exceed one by the consecutive-power theorem. In particular $L\ge\max(p,h)\log2$, so $\lambda\le\min(p,h)/\log2$. [Reduction and unit cases](ThreePowers.md)
+
+**Theorem.** If $\lambda\ge10{,}000$, some differently labelled term $N$ has an odd prime divisor $\ell\ne p$ with $p\nmid v_\ell(M)$. More quantitatively, for $0<\varepsilon<1$ take
+$$
+ \Lambda_0(\varepsilon)=\max\{T_0(\varepsilon),32/\varepsilon^2\},
+$$
+where $T_0$ is the effective absolute threshold in the large-prime theorem. For $\lambda\ge\Lambda_0(\varepsilon)$, some differently labelled $N$ satisfies
+$$
+ \prod_{\substack{\ell\mid N,\ \ell>\lambda^{1/4}\\
+                    \ell\nmid 2p,\ p\nmid v_\ell(M)}}\ell^{v_\ell(N)}
+       \ \ge\ H^{1-\varepsilon}. \tag{1}
+$$
+The cutoffs apply at every height, for all prime supports and multiplicities, including base-two Wieferich $p$. Only products involving the designated label enter $\lambda$. [Large-prime theorem and its threshold](BalancedOutsidePrimes.md#large-prime-powers-when-the-companion-exponents-vary)
+
+**Valuations.** For any differently labelled term $N=U^a$ and any $\ell\mid U$, primitivity gives $v_\ell(M)=a v_\ell(U)$, with $p\nmid a$. Furthermore
+$$
+  1\le v_\ell(U)\le \frac{L}{a\log\ell}
+       \le \frac{p}{\lambda\log\ell}.
+$$
+Thus $\lambda\log\ell>1$ gives $p\nmid v_\ell(M)$. At $\lambda\ge2$ this holds at every prime of both differently labelled terms if there are two, and of the sole such term otherwise. At a $p$-labelled term all valuations are multiples of $p$.
+
+**One occurrence of $p$.** At $\lambda\ge2$, absence of an odd witness away from $p$ is equivalent to the two other terms having supports $\{2\}$ and $\{p\}$, in either order. Necessity follows from the ceiling and their nonempty disjoint supports. Conversely, every prime divisor of $M$ outside $2p$ then belongs to the $p$-labelled term. In this configuration the two odd terms have exponents $p$ and some $a\ge h$. Denote their respective bases by $b,c$. Since the even term is a pure power of two, the dyadic height theorem in either placement gives
+$$
+ L<10{,}000\log b\log c\le \frac{10{,}000 L^2}{pa}.
+$$
+This gives $\lambda\le pa/L<10{,}000$ and excludes this configuration at the endpoint as well. [Pure dyadic height bound](ThreePowers.md#a-height-restriction-from-the-even-term)
+
+For (1), choose either differently labelled $N$ coprime to $p$. At least one is available since the two supports are disjoint. If the remaining term has label $a'$, the companion product at $N$ is $T=pa'/L\ge\lambda$. Once $\lambda\ge T_0(\varepsilon)$, the full prime powers of $N$ above $T^{1/4}$ contribute at least $H^{1-\varepsilon}$. Each such prime exceeds $\lambda^{1/4}\ge2$, differs from $p$ and has the required valuation by the ceiling. Here $pa'/L$ is the only companion product used.
+
+**Two occurrences of $p$.** The remaining term is $N=U^h$. Order the two $p$-th power bases as $x>y>1$. They are coprime. Set $z=-y$ if $N=x^p+y^p=H$, and $z=y$ if $N=x^p-y^p$ with $H=x^p$. Write
+$$
+ N=(x-z)\Phi,\qquad \Phi=\sum_{i=0}^{p-1}x^i z^{p-1-i}>0 .
+$$
+At opposite parities a single summand of $\Phi$ is odd, and at equal parities all $p$ summands are odd. Thus $2\nmid\Phi$. If $p\nmid x-z$, Fermat's little theorem gives $\Phi\equiv1\bmod p$. If $p\mid x-z$, write $x=z+d$. In $((z+d)^p-z^p)/d$ every term after $p z^{p-1}$ is divisible by $p^2$, and $p\nmid z$. Hence $v_p(\Phi)=1$ in this case.
+
+Every other prime $\ell\mid\Phi$ is prime to $xz(x-z)$. Indeed $\gcd(x,z)=1$, and reduction at a divisor of $x-z$ gives $\Phi\equiv p z^{p-1}$. Thus $x/z\bmod\ell$ has order $p$, so $\ell\equiv1\bmod p$, and $v_\ell(\Phi)=v_\ell(N)$. These primes all exceed $p>\lambda^{1/4}$ since $\lambda\le p/\log2<2p<p^4$. Since $\ell>p$, the ceiling shows that every such prime is retained whenever $\lambda\log p\ge1$. Discarding the linear factor loses any powers of $2$ or $p$ in it. In $\Phi$ itself only a single factor $p$ can be lost.
+
+In the sum case $x+y\le2H^{1/p}$, so $\Phi\ge H^{1-1/p}/2$. In the difference case $\Phi\ge x^{p-1}=H^{1-1/p}$. The retained product in (1) is therefore at least $H^{1-1/p}/(2p)$ for $\lambda\log p\ge1$. This exceeds one because $H\ge2^p$ and $2^{p-2}>p$ for integers $p\ge5$. Thus either designation has a witness whenever $\lambda\log p\ge1$, in particular at $\lambda\ge2$.
+
+The fraction of $L$ lost in this bound is at most
+$$
+ \frac1p+\frac{\log(2p)}L
+ \le \frac{2+\log p/\log2}{p}
+ \le \frac4{\sqrt p}
+ \le 4\sqrt{2/\lambda}.
+$$
+Here $\log p\le2(\sqrt p-1)$ and $\log2>1/2$. This proves (1) for the repeated case at $\lambda\ge32/\varepsilon^2$, even if $p^2/L$ is small. [Lean checks of the ceiling, dyadic threshold, signed cofactor and logarithmic loss](ThreePowers.lean)
+
+**Conductor and forbidden divisors.** At each witness $\ell$, the normalized classical Frey curve has multiplicative reduction with $v_\ell(\Delta_{\min})=2v_\ell(M)$. Since $\ell\nmid2p$ and $p\nmid v_\ell(M)$, tame inertia on $E[p]$ is a nontrivial transvection. The prime-to-$p$ conductor of this representation, hence its minimal lowered level away from $p$, contains $\ell$ to exponent one. The estimate (1) counts the full integer valuations $v_\ell(N)$. [Tate inertia at a retained prime](#what-the-equality-supplies-at-two-places)
+
+Extract the $p$-th powers from the two signed companion terms for the chosen designation. The extracted coefficients, $p$ and the actual witness $\ell$ now give the positive-density forbidden set of primes $q\equiv1\bmod p$ for the designated base. Its primes are away from $\ell$, which divides a companion coefficient. The argument applies to any prime label $p\ge5$, including either occurrence of a repeated label. The equality still has to supply a divisor $q$ of the designated base in this set to give a contradiction. Within this test, at $2\le\lambda<10{,}000$ a single occurrence can lack a witness only in the two-support configuration above. With a repeated $p$, witness failure requires $\lambda\log p<1$. In particular a label $3$ or $4$ forces $\lambda\le4/\log2$, below the $10{,}000$ range. [Forbidden-divisor theorem](#forcing-the-incompatibility-for-every-target) · [Changing the designation](#can-the-two-companion-powers-force-a-forbidden-divisor) · [Research record](research/records/retained-primes-from-large-exponent-products.json)
+
 ## A cube base supplies a retained prime
 
 Let $A^r+B^s=C^u=H$ be a primitive positive equality with reduced labels, $R=\operatorname{rad}(ABC)$ and $M=A^r B^s C^u$. Consider the branch $H^{103}\le R^{156}$. The established partition supplies a cube label and a largest prime label $p=\max(r,s,u)\ge5$. It also gives $1/r+1/s+1/u\le71/105$. All bases exceed one, and the published height floor is $H\ge2^{80}$. These facts apply to any least counterexample and every placement of the terms. [Signature partition](ReciprocalRadical.md#the-partition) · [Height floor and unit cases](FullConjecture.md#a-height-estimate-that-would-suffice) · [Sikora, §2](https://arxiv.org/pdf/2410.21552#page=2)

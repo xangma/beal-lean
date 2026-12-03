@@ -12,11 +12,13 @@ public import Mathlib.Data.Nat.Factorization.Basic
 public import Mathlib.Data.Rat.Lemmas
 public import Mathlib.Data.ZMod.Basic
 public import Mathlib.Dynamics.PeriodicPts.Lemmas
+public import Mathlib.FieldTheory.Finite.Basic
 public import Mathlib.GroupTheory.Goursat
 public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 public import Mathlib.LinearAlgebra.Matrix.Trace
 public import Mathlib.LinearAlgebra.Matrix.SpecialLinearGroup
+public import Mathlib.NumberTheory.Multiplicity
 public import Mathlib.NumberTheory.Padics.Hensel
 public import Mathlib.NumberTheory.Padics.PadicVal.Basic
 public import Mathlib.RingTheory.Ideal.Quotient.Defs
@@ -5353,5 +5355,77 @@ theorem moving_prime_common_cutoff {ι γ : Type*} (I : Finset ι) (primes : ι 
 #print axioms moving_prime_log_loss
 #print axioms moving_prime_fourth_root_bound
 #print axioms moving_prime_common_cutoff
+
+/-- The size ceiling on a base multiplicity prevents cancellation modulo p
+for any companion label prime to p. Here D is the logarithm of the divisor. -/
+theorem retained_prime_valuation_ceiling {p a v : ℕ} (hp : p.Prime) (ha : ¬p ∣ a)
+    (hv : 0 < v) {h L D : ℝ} (hh : h ≤ (a : ℝ)) (hD : 0 ≤ D)
+    (hsize : (a : ℝ) * v * D ≤ L) (hcut : L < (p : ℝ) * h * D) :
+    v < p ∧ ¬p ∣ a*v := by
+  have hlt : v < p := by
+    by_contra! hge
+    have hprod := mul_le_mul hh (show (p : ℝ) ≤ v by exact_mod_cast hge)
+      (Nat.cast_nonneg p) (Nat.cast_nonneg a)
+    have := mul_le_mul_of_nonneg_right hprod hD
+    nlinarith only [hsize, hcut, this]
+  exact ⟨hlt, fun hd => hlt.not_ge (Nat.le_of_dvd hv ((hp.dvd_mul.mp hd).resolve_left ha))⟩
+
+/-- A pure dyadic even term bounds p times the smaller different label when
+the odd terms have exponents p and a. The quantities x and y are their base logs. -/
+theorem retained_prime_dyadic_threshold {L p a h x y : ℝ}
+    (hL : 0 < L) (hp : 0 < p) (ha : 0 < a) (hy : 0 ≤ y) (hh : h ≤ a)
+    (hxL : p*x ≤ L) (hyL : a*y ≤ L) (hdyadic : L < 10000*x*y) :
+    p*h < 10000*L := by
+  by_contra! hbad
+  have hpa := hbad.trans (mul_le_mul_of_nonneg_left hh hp.le)
+  have hprod := mul_le_mul hxL hyL (mul_nonneg ha.le hy) hL.le
+  nlinarith only [mul_le_mul_of_nonneg_right hpa hL.le, hprod,
+    mul_lt_mul_of_pos_right hdyadic (mul_pos hp ha)]
+
+/-- For either sign of z, the p-th cyclotomic cofactor loses exactly one
+factor of p when p divides the linear factor, and zero otherwise. -/
+theorem retained_prime_signed_cofactor {p : ℕ} (hp : p.Prime) (ho : Odd p)
+    {x z : ℤ} (hunit : (p : ℤ) ∣ x-z → ¬(p : ℤ) ∣ x) :
+    emultiplicity (p : ℤ) (∑ i ∈ Finset.range p, x^i * z^(p-1-i)) =
+      if (p : ℤ) ∣ x-z then 1 else 0 := by
+  split_ifs with h
+  · exact emultiplicity_geom_sum₂_eq_one (Nat.prime_iff_prime_int.mp hp) ho h (hunit h)
+  · apply emultiplicity_eq_zero.mpr
+    intro hQ
+    have hpow : (p : ℤ) ∣ x^p-z^p := by
+      rw [← geom_sum₂_mul]
+      exact dvd_mul_of_dvd_left hQ _
+    let : Fact p.Prime := ⟨hp⟩
+    apply h
+    apply (ZMod.intCast_zmod_eq_zero_iff_dvd (x-z) p).mp
+    simpa only [Int.cast_sub, Int.cast_pow, ZMod.pow_card] using
+      (ZMod.intCast_zmod_eq_zero_iff_dvd (x^p-z^p) p).mpr hpow
+
+/-- In the repeated-label case write p = w². Removing the linear factor
+and the possible factor p costs at most 4/w of the logarithmic height. -/
+theorem retained_prime_cofactor_log_loss {w L : ℝ} (hw : 1 ≤ w)
+    (hL : w^2 * Real.log 2 ≤ L) : 1/w^2 + Real.log (2*w^2)/L ≤ 4/w := by
+  have hw0 : 0 < w := by linarith
+  have htwo : (1:ℝ)/2 < Real.log 2 := by linarith [Real.log_two_gt_d9]
+  have hpos : 0 < Real.log 2 := by linarith
+  have hden : 0 < w^2 * Real.log 2 := mul_pos (sq_pos_of_pos hw0) hpos
+  have hl : 0 ≤ Real.log (2*w^2) := Real.log_nonneg (by nlinarith [sq_nonneg (w-1)])
+  have hcoef : 2*Real.log 2 + 2*Real.log w ≤ 4*w*Real.log 2 := by
+    nlinarith only [Real.log_le_sub_one_of_pos hw0, hpos,
+      mul_nonneg (sub_nonneg.mpr hw) (sub_nonneg.mpr htwo.le)]
+  calc
+    _ ≤ 1/w^2 + Real.log (2*w^2)/(w^2*Real.log 2) :=
+      add_le_add le_rfl (div_le_div_of_nonneg_left hl hden hL)
+    _ = (2*Real.log 2 + 2*Real.log w)/(w^2*Real.log 2) := by
+      rw [Real.log_mul (by norm_num) (pow_ne_zero 2 hw0.ne'), Real.log_pow]
+      field_simp [hw0.ne', hpos.ne']
+      ring
+    _ ≤ (4*w*Real.log 2)/(w^2*Real.log 2) := (div_le_div_iff_of_pos_right hden).mpr hcoef
+    _ = 4/w := by field_simp [hw0.ne', hpos.ne']
+
+#print axioms retained_prime_valuation_ceiling
+#print axioms retained_prime_dyadic_threshold
+#print axioms retained_prime_signed_cofactor
+#print axioms retained_prime_cofactor_log_loss
 
 end Beal
