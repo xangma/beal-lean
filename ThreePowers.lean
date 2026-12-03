@@ -5253,4 +5253,23 @@ theorem fermat_denominator_at_three {R : Type*} [CommRing R] (Y k : R) :
 #print axioms fermat_dual_plane_coordinates
 #print axioms fermat_denominator_at_three
 
+/-- With equal companion cubic characters, the Tate digit is the negative
+of the character on the cube root of 4ab. -/
+theorem cube_frobenius_digit :
+    ∀ t x y : ZMod 3, x = y → -2 * (4*t + x) = -(2*t + x + y) := by
+  decide +kernel
+
+/-- For a determinant-one, trace-two matrix M, the left side tests whether
+M U(-h) is in Q₈. The right side gives the conjugates of U(h) by a
+determinant-one matrix with first column (v,w), including h = 0. -/
+theorem cube_frobenius_quaternion_coset :
+    ∀ a b c d h : ZMod 3, a*d - b*c = 1 → a+d = 2 →
+      (((a = 1 ∧ b = h ∧ c = 0 ∧ d = 1) ∨ a+d-h*c = 0) ↔
+        ∃ v w : ZMod 3, (v ≠ 0 ∨ w ≠ 0) ∧
+          a = 1-h*v*w ∧ b = h*v^2 ∧ c = -h*w^2 ∧ d = 1+h*v*w) := by
+  decide +kernel
+
+#print axioms cube_frobenius_digit
+#print axioms cube_frobenius_quaternion_coset
+
 end Beal

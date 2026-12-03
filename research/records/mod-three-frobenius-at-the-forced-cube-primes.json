@@ -3,8 +3,8 @@
   "schema_version": 2,
   "id": "mod-three-frobenius-at-the-forced-cube-primes",
   "question": "Does the Frey curve modulo three give a new test at the forced cube-base primes?",
-  "source": "README.md#current-direction",
-  "based_on": "e28def5fb9c00c08241b98fc73edcfb7ded363ec",
+  "source": "FreyWitnessFrobenius.md#mod-three-frobenius-at-a-prime-of-the-cube-base",
+  "based_on": "cf6854e9564b4c910e2aa5a85fecb53909188290",
   "hypotheses": [
     {
       "role": "setting",
@@ -30,11 +30,31 @@
       "source": "ConjugateHalfNorms.md#residue-degrees-at-the-actual-base-primes"
     }
   ],
-  "claim": "Determine whether the oriented action on E[3] excludes any Frobenius prescription at the forced cube-base primes after imposing the known quartic splitting type, the split multiplicative sign and the elementary cubic residue condition. At ℓ≡1 mod 3 the specific test is whether one can prescribe the opposite symplectic transvection class while respecting the intersection with the companion Kummer field. Account also for zero unipotent entry and for ℓ≡2 mod 3.",
-  "connection": "The largest-exponent argument still needs a prime of a different base. This test addresses primes already forced in the cube base. An independent exclusion here would need evidence that some actual prime violates it. Exact compatibility would close this particular use of the symplectic comparison at three.",
-  "method": "Normalize the same signed equality as a x³+b y³=U³ with cube-free companion coefficients and signed roots. Over K=Q(ζ₃), identify the intersection of K(E[3]) with K(∛2,∛a,∛b) using the known cubic resolvent and the abelian quotient of SL₂(F₃). Compare Frobenius prescriptions in that joint field at the same place and choice of ζ₃ with the local Tate parameter at ℓ. Separate what the projective splitting type determines from what requires a linear lift.",
-  "outcome": "open",
+  "claim": "For every supplied ℓ, the oriented mod-three Frobenius comparison imposes no independent restriction after projective splitting, the multiplicative sign and the elementary cubic residues. In a x³+b y³=U³ the common field of Q(E[3]) and K(∛2,∛a,∛b) is K(∛(4ab)), K=Q(ζ₃). At ℓ≡1 mod 3 the signed transvection digit is −Lℓ(4ab), including zero, with Lℓ the cubic residue character at the same place. At ℓ≡2 mod 3 there is a single symplectic conjugacy class with eigenvalues 1,−1.",
+  "connection": "The intersection prevents prescribing an opposite transvection on the actual Frey field while keeping the companion characters fixed. This closes the proposed transfer at three for all least radical exceptions, including two cube labels and a fourth-power companion. No primitive equality is excluded by the extra comparison.",
+  "method": "Use the quaternion fixed field and the Weil-pairing identification of the three partitions with the cube roots of the discriminant to orient the common quotient. Independently compute the arithmetic Frobenius digit in a Tate basis and use a/b being a local cube. For inert primes diagonalize with a symplectic eigenbasis and track restriction to the three reflections.",
+  "outcome": "proved",
   "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "FreyWitnessFrobenius.md#mod-three-frobenius-at-a-prime-of-the-cube-base",
+      "scope": "Computes the exact intersection, its globally oriented quotient and the local conjugacy classes for every primitive signed cubic normalization with full GL₂(F₃) image and ℓ>3 dividing U, of any multiplicity. The published hypotheses supply each of these conditions at all the primes in J(U)."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "ThreePowers.lean",
+      "declaration": "Beal.cube_frobenius_digit, Beal.cube_frobenius_quaternion_coset",
+      "command": "lake env lean ThreePowers.lean",
+      "scope": "Checks the sign for every triple of cubic character values with equal companion digits, and the quaternion-coset criterion for symplectic conjugacy to U(h) for all h and all determinant-one trace-two matrices over F₃. Multiplying by the central sign gives the other trace."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://arxiv.org/html/1503.06449v1#S5",
+      "scope": "Fukuda–Yoshikawa, Proposition 3.10, Remark 3.13 and Theorem 5.1. With e₃(P,Q)=ζ₃, the shear Q↦Q+P acts on a cube root of the discriminant by multiplication by ζ₃."
+    },
     {
       "kind": "written_proof",
       "covers": "support",
@@ -54,7 +74,7 @@
       "scope": "For p≥5 the proof can prescribe Kummer and residual Frobenius independently using the composition factors of SL₂(Fₚ). The argument at three requires a separate field-intersection check."
     }
   ],
-  "remaining": "Determine the exact compatibility or obstruction for each local type. Track which fields depend on the unknown cube base if proposing a test based on the companion coefficients. The absolute height and the actual forbidden-divisor implication remain open.",
+  "remaining": "The product bound selects no class modulo three. Compatibility in the joint field gives no new elimination of an actual cube-base prime. At every prime label p≥5 the same ℓ is still a retained witness. A contradiction there requires a different prime divisor of the p-labelled base in the forbidden set for the actual coefficients. No absolute height bound follows.",
   "related": [
     {"relation": "depends_on", "id": "cubic-primes-retained-on-the-radical-exceptions"},
     {"relation": "depends_on", "id": "radical-bound-on-the-rational-half-branch"},
