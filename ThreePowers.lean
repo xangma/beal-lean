@@ -192,6 +192,66 @@ theorem least_exponent_pair_cube {a b c : ℝ} (ha : 0 ≤ a) (hab : a ≤ b) (h
 #print axioms least_exponent_depth_cutoff
 #print axioms least_exponent_pair_cube
 
+/-- Successive squarings of any residue 5 modulo 8 gain exactly one dyadic
+digit each. This gives its order in the subgroup congruent to 1 modulo 4. -/
+theorem full_dyadic_generator_squares (z : ℤ) (j : ℕ) :
+    ∃ h : ℤ, (5+8*z)^(2^j) = 1 + (2:ℤ)^(j+2)*(2*h+1) := by
+  induction j with
+  | zero => exact ⟨z, by norm_num; ring⟩
+  | succ j ih =>
+    obtain ⟨h, hh⟩ := ih
+    refine ⟨h + (2:ℤ)^j*(2*h+1)^2, ?_⟩
+    rw [pow_succ (2:ℕ) j, pow_mul, hh]
+    simp only [pow_succ]
+    ring
+
+/-- The chosen odd exponent class gives the required residue for the signed
+difference, where M denotes the exact 2-part of the even power. -/
+theorem full_dyadic_signed_residue {A B M : ℤ} (ha : Odd A)
+    (hb : B ≡ A*(1+M) [ZMOD 2*M]) : A-B ≡ M [ZMOD 2*M] := by
+  obtain ⟨j, hj⟩ := ha
+  rw [Int.modEq_iff_dvd] at hb ⊢
+  obtain ⟨t, ht⟩ := hb
+  refine ⟨j+1-t, ?_⟩
+  rw [hj] at ht ⊢
+  linear_combination -ht
+
+/-- Congruence to an odd multiple of M modulo 2M specifies the exact
+dyadic valuation when M is a power of two. -/
+theorem full_dyadic_exact_part {M V : ℤ} (hM : M ≠ 0) (u : ℤ) :
+    2*M ∣ V - M*(2*u+1) ↔ M ∣ V ∧ ¬ 2*M ∣ V := by
+  constructor
+  · rintro ⟨t, ht⟩
+    have h : V = M*(2*(u+t)+1) := by linear_combination ht
+    refine ⟨⟨_, h⟩, ?_⟩
+    rintro ⟨z, hz⟩
+    have heq : M*(2*(u+t)+1) = M*(2*z) := by rw [← h, hz]; ring
+    have := mul_left_cancel₀ hM heq
+    omega
+  · rintro ⟨⟨x, rfl⟩, h⟩
+    have hx : ¬ (2:ℤ) ∣ x := by
+      rintro ⟨t, rfl⟩
+      exact h ⟨t, by ring⟩
+    have hodd : x = 2*(x/2)+1 := by omega
+    refine ⟨x/2-u, ?_⟩
+    linear_combination M*hodd
+
+/-- Below twice the required modulus, the size condition forces zero defect. -/
+theorem full_dyadic_small_defect {D modulus smaller : ℤ} (hmod : 0 < modulus)
+    (hD : modulus ∣ D) (hsize : 2*|D| ≤ smaller) (hsmall : smaller < 2*modulus) :
+    D = 0 := by
+  obtain ⟨z, rfl⟩ := hD
+  by_contra hn
+  have hz : z ≠ 0 := fun h => hn (by simp [h])
+  have hzabs : 1 ≤ |z| := by have := abs_pos.mpr hz; omega
+  rw [abs_mul, abs_of_pos hmod] at hsize
+  linarith [mul_le_mul_of_nonneg_left hzabs hmod.le]
+
+#print axioms full_dyadic_generator_squares
+#print axioms full_dyadic_signed_residue
+#print axioms full_dyadic_exact_part
+#print axioms full_dyadic_small_defect
+
 /-- Positive odd root distances with this prime support force the even distance
 to have valuation exactly one. All three possible placements are included. -/
 theorem even_distance_mod_four {a b e : ℕ} (ha : a % 12 = 1) (hb : b % 12 = 1)

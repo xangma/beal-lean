@@ -88,6 +88,62 @@ Here $L\asymp J^{3/2}$, all three base logarithms are $\asymp\sqrt J$, and $T_*\
 
 Both summands are strictly below $H/2$. These controls test the consequences for sizes, depths and prime-power contributions. They do not satisfy the addition equation or certify its full congruences. Even in this balanced range an absolute bound for $T_*$ would require a further consequence of exact addition when both odd bases have equal shallow depth and large primes carry almost all three terms. This checkpoint leaves that implication open. [Simultaneous prime-power estimates](BalancedOutsidePrimes.md#large-prime-powers-when-the-companion-exponents-vary) · [Divisor-count estimates](BalancedOutsidePrimes.md#height-from-all-three-prime-supports) · [Unrestricted question](research/records/least-exponent-product-against-height.json)
 
+## The full congruence at two and the real sizes
+
+Write $D=X+Y-H$, with $X=A^r,\ Y=B^s,\ H=C^u$ on pairwise coprime bases greater than one, and let $e_1\le e_2\le e_3$ be the sorted labels. The relaxed conditions
+$$
+ X,Y<H,\quad \min(X,Y)\le H/2\le\max(X,Y),\quad
+ 2|D|\le\min(X,Y),\quad 2^{k\beta+1}\mid D
+$$
+admit **unbounded** $e_1e_2/\log H$. Here $w^k$ is the even term and $\beta=v_2(w)$. For every sufficiently large prime $k$, there are examples with the even power on either side, three distinct prime labels, pairwise coprime squarefree bases, $\beta=1$, and both odd-base depths $v_2(a^2-1),v_2(b^2-1)$ exactly three. Along either construction
+$$
+ \frac{e_1e_2}{\sqrt{k}\log H}\longrightarrow\frac1{2\log 2},
+ \qquad 0<\frac{|D|}{\min(X,Y)}<\frac1{4k}.
+$$
+
+**When the test forces equality.** Put $M=2^{k\beta}$. The even power is $M$ times an odd integer. Let $V$ be the sum of the odd terms when $H$ is even and their positive difference when a summand is even. Then $D=\pm(V-w^k)$, so $2M\mid D$ is equivalent to $V\equiv M\bmod 2M$, or $v_2(V)=k\beta$. This includes all placements and multiplicities. Under the size test, a nonzero multiple of $2M$ requires $\min(X,Y)\ge4M$. Below this threshold the test gives $D=0$ directly. The endpoint $\min(X,Y)=4M$ is impossible because the unique even term has valuation $k\beta$. In particular a pure dyadic even base forces equality here. These observations give no independent contradiction on an actual equality. [Lean valuation and size lemmas](ThreePowers.lean)
+
+**Construction.** Fix a sign $\sigma\in\{1,-1\}$ and a sufficiently large prime $k$. In the construction $r,s$ denote the labels of the two odd terms in either placement. Put $h=\lceil\sqrt{k}\rceil$. Take primes
+$$
+ 2^h<a<2^{h+1},\quad a\equiv5\bmod8,\qquad
+ 2^{2h}<b<2^{2h+1},\quad b\equiv-5\sigma\bmod8 .
+$$
+The prime number theorem in the fixed progressions modulo eight gives both. Thus both depths are three. Let $m=2^{k-1}$. Any integer $c\equiv5\bmod8$ satisfies $v_2(c^{2^j}-1)=j+2$ for $j\ge0$, by successive squaring. Its order modulo $2^{k+1}$ is $m$ and it generates the $m$ residues congruent to one modulo four. Apply this to $c=-\sigma b$. There is a unique class $s_0\bmod m$ such that
+$$
+ (-\sigma b)^{s_0}\equiv a(1+2^k)\pmod{2^{k+1}}.
+$$
+The right side is five modulo eight, so $s_0$ is odd. For primes $r\equiv1\bmod m$ and $s\equiv s_0\bmod m$, put $S=a^r$ and $Z=b^s$. Since $s$ is odd,
+$$
+ S+\sigma Z=a^r-(-\sigma b)^s\equiv -a\,2^k\equiv2^k\pmod{2^{k+1}}.
+$$
+This fixes the exact valuation before choosing the even base. [Lean generator and residue calculations](ThreePowers.lean)
+
+For this fixed $k$, take $r>2^{k^2}$ arbitrarily large in its progression. Choose $s$ in its progression with
+$$
+ (1-1/(4k))\,\frac{r\log a}{\log b}<s<
+ (1-1/(8k))\,\frac{r\log a}{\log b}.
+$$
+The interval has positive relative width for fixed $k$ and the residue is prime to $m$, so every sufficiently large eligible $r$ works. In particular $k<s<r$ and $S^{1-1/(4k)}<Z<S^{1-1/(8k)}$. Take $r$ large enough that $Z<S/8$. The progression modulus grows only after this choice has been justified for each $k$. [Bennett–Martin–O’Bryant–Rechnitzer, Theorem 1.3](https://personal.math.ubc.ca/~bennett/BeMaObRe-IJM-2018.pdf#page=5)
+
+Choose a prime $Q$ such that $W=(2Q)^k$ lies in
+$$
+ S+\sigma Z+\frac{Z}{8k}<W<S+\sigma Z+\frac{Z}{4k}.
+$$
+To see existence, take the positive $k$-th roots of these endpoints and divide by two, giving an interval $(x_0,x_1)$ for $Q$. Both endpoints are of order $S^{1/k}$ for fixed $k$. By the mean value theorem its length is $\gg_k Z S^{1/k-1}\gg_k x_1^{3/4}$. Baker–Harman–Pintz give a prime in $[x-x^{0.525},x]$ for all sufficiently large $x$. Apply this at the midpoint. The prime exceeds $2,a,b$ for large $r$. For a deterministic choice, take the least eligible $a,b$ and then the first eligible $r$ admitting $s,Q$, searching each finite interval in order. The two size tests on $s$ are $S^{4k-1}<Z^{4k}$ and $Z^{8k}<S^{8k-1}$. Multiplication by $8k$ gives integer tests on $Q$. [Baker–Harman–Pintz, Theorem 1](https://www.cs.umd.edu/~gasarch/BLOGPAPERS/BakerHarmanPintz.pdf#page=1)
+
+| $\sigma$ | $(X,Y,H)$ | Defect $D$ |
+| --- | --- | --- |
+| $+1$ | $(S,Z,W)$ | $-(W-S-Z)$ |
+| $-1$ | $(W,Z,S)$ | $W-S+Z$ |
+
+In both rows $0<|D|<Z/(4k)$ and $Z<H/2<X<H$. Also $W\equiv2^k\bmod 2^{k+1}$ since $Q$ is odd. The signed congruence above gives $2^{k+1}\mid D$. Exchanging $X,Y$ includes the other summand position. Write $L=\log H$. We have $L=\log S+O(1)$, $\log Z/L\to1$, and $\log b=2\sqrt{k}\log2+O(1)$. Thus $e_1e_2/L=ks/L=(k/\log b)(\log Z/L)$ gives the stated limit.
+
+**Comparison on the same triples.** The least two labels and the odd-base depth enter the estimates of the preceding section with $E=3$, $e_3=r$, and $\log w\asymp L/k$. Their general upper bounds hold numerically: $(k/r)G\asymp\sqrt{k}$ and $(ks)^{3/2}=O(L^{3/2}k^{3/4})=o(L^2)$. Hu–Le's bound $r<6500(\log\max(a,b,w))^3$ also holds. The extra hypothesis $\log w\le\beta E$ fails.
+
+For the prime-power estimates (7)–(8), write $T$ for the product of the two companion labels divided by $L$, and $t$ for $L$ divided by the product of their base logarithms. At each odd term $N$, $t\asymp T\asymp\sqrt{k}$. Its prime base exceeds $T^{1/4}$ and $\log(H/N)/L=O(1/k)$. In (8) this same loss applies at all cutoffs below the base. At or above it the right side exceeds one for large $k$. At $N=W$, $t\asymp T\asymp L/k$ and $Q>T^{1/4}$. At every cutoff $2\le y<Q$ the loss is $(\log(H/W)+k\log2)/L=O(1/t)$. Above or at $Q$ the right side of (8) again exceeds one. Thus all three terms satisfy both numerical comparisons. Since the bases are squarefree, $\tau(XYH)=(1+r)(1+s)(1+k)^2$. Its logarithm is $O(\log r+\log k)=o(\log\operatorname{rad}(XYH))$, since $\log Q\sim L/k$ and $r>2^{k^2}$. This passes both radical upper bounds in (5). The lower comparisons follow from the displayed exact divisor count, and both summand logarithms exceed $L/2$ for large $k$. [Prime-power and divisor bounds](BalancedOutsidePrimes.md#large-prime-powers-when-the-companion-exponents-vary)
+
+The smaller summand satisfies $Z/H\to0$, even though $\log Z/\log H\to1$. Here $s/r\to1/2$, while the progression for $r$ alone gives $r\ge1+2^{k-1}$. A fixed positive share for both summands or three comparable labels is a stricter test. The missing congruence is explicit here: $Q^k\nmid D$, since otherwise $2^{k+1}Q^k\mid D$ whereas $0<|D|<W$. Consequently these triples refute the relaxation and leave the exponent-product bound for exact addition open. [Full-precision record](research/records/least-exponent-product-at-full-dyadic-precision.json) · [Exact-equality question](research/records/least-exponent-product-against-height.json)
+
 ## A modular restriction on prime multiplicities
 
 For a prime $p\ge5$ put $T=XYH$ and
