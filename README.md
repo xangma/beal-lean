@@ -6,13 +6,13 @@
 
 ## Current direction
 
-### When do large exponent products force a prime that survives level lowering?
+### Can the height bound the product of the two smallest exponents?
 
-In a primitive equality $A^r+B^s=C^u=H$, choose any prime exponent $p\ge5$ and let $h$ be the smallest exponent different from $p$. Fermat's Last Theorem covers three equal exponents. Put $\lambda_p=ph/\log H$. Does $\lambda_p\ge10{,}000$ force an odd prime $\ell\ne p$ whose multiplicity in a companion term is indivisible by $p$? Such a prime survives level lowering on the classical Frey curve. The comparison at $p$ then forbids a set of primes from dividing the base of the chosen $p$-th power. [Research record](research/records/retained-primes-from-large-exponent-products.json) · [Forbidden-divisor theorem](FreyWitnessFrobenius.md#forcing-the-incompatibility-for-every-target)
+Order the reduced exponents in a primitive equality $A^r+B^s=C^u=H$ as $e_1\le e_2\le e_3$. Can one prove $e_1e_2\le K\log H$ for an effective absolute constant $K$, allowing all three bases and exponents to vary? This would exclude every equality above that ratio. At a fixed signature the question still allows arbitrarily large heights. [Research record](research/records/least-exponent-product-against-height.json)
 
-The new size estimate applies to any term $N$ with companion exponents $k,m$. Once $km/\log H$ is sufficiently large, primes above $(km/\log H)^{1/4}$ account for almost all of $\log H$ in $N$, counted with multiplicity. The question is whether the primes that survive at $p$ can account for that much in at least one term with a different exponent. It matters whether $p$ occurs once or twice. [Size estimate and common cutoff for all three bases](Results.md#large-prime-powers-when-the-companion-exponents-vary) · [Equal-exponent factorization](PerfectPowerGap.md#a-catalan-cutoff-when-both-companion-exponents-vary)
+When $e_1e_2/\log H$ is sufficiently large, large prime powers already account for almost all of the logarithmic height in each term. Their supports are disjoint. The first test is whether an estimate for a single equation with three exact powers forces an upper bound on that ratio. Any dependence on the bases must be accounted for. [Size theorem](Results.md#large-prime-powers-when-the-companion-exponents-vary) · [What the existing numerical bounds allow](BalancedOutsidePrimes.md#the-complementary-height-range)
 
-The earlier radical-exception theorem already supplies a retained prime from a cube base on that branch. The new test uses the exponents and the height with no radical condition. A modular contradiction would still require a divisor of the designated base to lie in its forbidden set. [Earlier witness and remaining gap](Results.md#the-radical-exceptions-supply-a-retained-frey-prime)
+The modular test proved that a companion supplies a retained prime when $ph\ge10{,}000\log H$, where $p\ge5$ is the designated prime exponent and $h$ is the smallest different exponent. When $p$ occurs twice, $ph\log p\ge\log H$ suffices. In both cases a contradiction still requires a separate prime dividing the designated base. That step is parked pending a way to control its actual divisors. [Witness proof](Results.md#retained-primes-from-large-exponent-products) · [Open divisor question](research/records/force-forbidden-base-divisor.json)
 
 ## Pathways to resolving the conjecture
 
@@ -29,7 +29,7 @@ config:
 ---
 flowchart TD
     accTitle: Which arguments reach a primitive Beal equality
-    accDescr: Large products of companion exponents force most of a term's logarithmic size into large prime powers. The active question asks when those primes supply the retained prime needed for the comparison at a chosen exponent.
+    accDescr: Large exponent products supply retained primes in companion terms. Forcing a forbidden divisor of the designated base is parked. The active question asks whether the product of the two smallest exponents is bounded by a constant times the logarithmic height.
     B["A hypothetical primitive equality"]
     B -->|Squarefree parts of all three terms| SC["A smaller positive primitive sum exists<br/>in the same three square classes"]
     SC --> SM["Retired · Use a minimum-height conic point<br/>to descend with all three powers"]
@@ -128,15 +128,16 @@ flowchart TD
     B -->|Primes of one base bounded| CAT["Height is bounded for a bounded root degree<br/>or equal companion exponents"]
     CAT -.-> CDG["Parked · Remove the degree condition<br/>for distinct companion exponents"]
     B -->|Large companion exponent product relative to log height| LPM["Large prime powers account for almost<br/>all of the logarithmic height in a term"]
-    LPM -.-> LWR["When does the exponent product force<br/>an odd retained prime away from p?"]
-    LWR -.->|Would supply the retained prime| WF
+    LPM --> LWR["Large designated exponent products supply<br/>an odd retained prime in a companion"]
+    LWR -->|Supplies the retained prime| WF
+    LPM -.-> LPH["Can the height bound the product<br/>of the two smallest exponents?"]
     FX -.-> FA["Parked · Force a divisor by excluding<br/>every smooth trace-two fibre at a short prime"]
     WF --> RC["Retired · Force this divisor by<br/>companion-power reciprocity"]
     B --> CG["The four-point factor has good reduction<br/>away from the signature primes and 2"]
     CG --> RG["Retired · Recover the parameter from varying<br/>rank-two polarized moduli over Q"]
     DA -.-> DP["Parked · Exclude the remaining cases<br/>where p is the only odd witness"]
     classDef active fill:#d9f4e9,stroke:#24624c,color:#123c2f,stroke-width:3px
-    class LWR active
+    class LPH active
     click B href "Beal.lean"
     click SC href "#a-smaller-sum-in-the-same-square-classes"
     click SM href "#minimum-height-conic-descent"
@@ -208,7 +209,8 @@ flowchart TD
     click CAT href "#the-joint-root-degree-and-height"
     click CDG href "#unrestricted-height-from-one-base"
     click LPM href "#large-prime-powers-in-each-term"
-    click LWR href "#current-direction"
+    click LWR href "#retained-primes-from-large-exponent-products"
+    click LPH href "#current-direction"
     click P href "#the-common-lift-modulo-p-squared"
     click H href "FullConjecture.md#a-height-estimate-that-would-suffice"
     click HC href "#height-from-three-prime-supports"
@@ -238,6 +240,7 @@ Each route links to its hypotheses and evidence. The [full results catalogue](Re
 
 | Route | Result and evidence |
 | --- | --- |
+| <a name="retained-primes-from-large-exponent-products"></a>Retained primes from large exponent products | Choose a prime exponent $p\ge5$ and let $h$ be the smallest different exponent. A companion supplies an odd retained prime if $ph\ge 10{,}000\log H$, or if $p$ occurs twice and $ph\log p\ge\log H$. For sufficiently large $ph/\log H$, these primes in one companion account for almost all of $\log H$ when counted with multiplicity. [Proof and thresholds](Results.md#retained-primes-from-large-exponent-products) |
 | <a name="large-prime-powers-in-each-term"></a>Large prime powers in each term | For any term, let $T$ be the product of the companion exponents divided by $\log H$. Above an effective threshold, its prime-power factors at primes greater than $T^{1/4}$ have product at least $H^{1-\varepsilon}$. When all three ratios qualify, the conclusion holds in every term at a common cutoff, with disjoint prime supports. [Proof and threshold](Results.md#large-prime-powers-when-the-companion-exponents-vary) |
 | <a name="the-joint-root-degree-and-height"></a>The joint root degree and height | A bound on the primes of one base gives a height cutoff when its two normalized roots have bounded joint degree. If both companion exponents equal an odd prime, the equation forces a larger prime in the chosen base. This also gives a cutoff for equal companions in any placement. [Theorems and evidence](Results.md#height-from-one-base-when-both-companion-exponents-vary) |
 | <a name="retained-primes-from-the-cube-bases"></a>Retained primes from the cube bases | On every radical exception, primes occurring once in each cube-labelled base and away from $6rsu$ have product greater than $H^{1/10}$. Each supplies the retained prime for the comparison at the largest exponent. The largest of them divided by that exponent tends to infinity with $H$. [Proof, height floor and research record](Results.md#the-radical-exceptions-supply-a-retained-frey-prime) |
@@ -335,7 +338,7 @@ Each route links to its hypotheses and evidence. The [full results catalogue](Re
 | <a name="same-sign-full-level-congruences"></a>Full-level congruences with matching signs | For $2^4+3^3=43$ the index is exactly 5 at level 129. Both forms have the same signs at 3 and 43, and 5 divides neither bad discriminant valuation. Since 43 is prime, the three-power question remains open. An additional restriction supplied by the third power in a Beal equality could reopen the height argument. [Example and certificate](FullLevelFreyCongruences.md#an-exact-index-at-level-129) · [Three-power question](research/records/full-level-frey-congruence-primes.json) |
 | <a name="forcing-many-primitive-equalities"></a>Forcing many primitive equalities | An arithmetic construction taking one counterexample to at least $cT^\delta$ others up to arbitrarily large $T$, for some $c,\delta>0$, would contradict the counting theorem. A construction outside the classified polynomial identities would reopen this route. [Missing implication](PrimitivePowerAmplification.md#what-would-suffice-for-beal) |
 | <a name="uniform-radical-margin"></a>Extending the radical bound by classifying exceptional signatures | The classification route would give the global margin if the remaining signature exclusions claimed in the cited preprints are verified. [Exact dependencies and the published GRH alternative](ReciprocalRadical.md#what-the-newer-inputs-would-change) |
-| <a name="forcing-a-forbidden-base-divisor"></a>Forcing a forbidden divisor of an actual base | The Frey comparison excludes a positive-density set. A particular base may miss that entire set. Reopen when all three powers supply a global relation forcing a hit for some choice of term and witness. [Open question](research/records/force-forbidden-base-divisor.json) |
+| <a name="forcing-a-forbidden-base-divisor"></a>Forcing a forbidden divisor of an actual base | The witness is guaranteed on the radical exceptions and in the exponent-product ranges above. The designated base may still miss the entire forbidden set. Reopen when all three powers supply a global relation forcing a hit for some choice of term and witness. [Open question](research/records/force-forbidden-base-divisor.json) |
 | <a name="the-exponent-as-sole-odd-witness"></a>The exponent as sole odd witness | When $2$ and $p$ divide the same term, the remaining cases require a cyclotomic cofactor of the exact form $p Z^{rp}$ with $Z>1$. A second case at base-two Wieferich primes passes the local power tests at $2,p$ to every depth. Reopen with a global exclusion that handles a surviving case uniformly. [Cofactor, local construction and scope](DiagonalFreyPrime.md#the-unresolved-cases) |
 | <a name="the-height-bound-on-nitajs-cubic"></a>The height bound on Nitaj’s cubic | Two doublings pass. The unconditional lower bound for $\log R_n$ grows as $(\log\log H_n)^2$, while the proposed inequality needs a lower bound proportional to $\log H_n$. Reopen with an independent estimate on the new prime factors strong enough to bridge this gap, or an exact violation. The family has two perfect powers at every step. [Proof and remaining gap](CohnHeight.md#which-primes-occur-once) |
 | <a name="a-uniform-upper-bound-on-trace-degree"></a>A uniform upper bound on trace degree | For each fixed outside pair $d,e\ge7$, a bound in terms of $d,e$ on the degree of $a_3$ of at least one minimal-level target per equality would bound the even-term prime $p$. The dimension of the space of forms grows with the unrestricted level. Two-power controls already force large trace degrees. [Lower bound and missing upper bound](Results.md#finiteness-when-one-lowered-form-has-bounded-trace-degree) |

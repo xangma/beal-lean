@@ -1,0 +1,26 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "least-exponent-product-against-height",
+  "question": "Can the height bound the product of the two smallest exponents?",
+  "source": "Results.md#large-prime-powers-when-the-companion-exponents-vary",
+  "based_on": "faabb8132c693f298ab3d256098102dec943a449",
+  "hypotheses": [
+    {"role": "setting", "statement": "Let A^r+B^s=C^u=H be a primitive positive integer equality. Each reduced exponent is 4 or an odd prime. Let e₁≤e₂≤e₃ be r,s,u in increasing order, including repetitions, and put T*=e₁e₂/log H. Allow all three labels, all base primes and all their multiplicities to vary."},
+    {"role": "reported", "statement": "For sufficiently large T* depending only on ε, the prime powers above (T*)^(1/4) in each term have product at least H^(1−ε).", "source": "BalancedOutsidePrimes.md#large-prime-powers-when-the-companion-exponents-vary"}
+  ],
+  "claim": "There is an effectively computable absolute constant K such that every equality in the stated domain satisfies e₁e₂≤K log H.",
+  "connection": "A proof excludes the entire range T*>K across varying signatures and heights. The range T*≤K and arbitrarily large heights at any fixed signature remain open.",
+  "method": "Test whether estimates applicable to a single three-power equation give this bound when their dependence on all three bases is retained. Compare the resulting inequality with existing concentration, support and height estimates. Identify the step using the exact addition or show which uncontrolled parameter prevents the deduction.",
+  "outcome": "open",
+  "evidence": [
+    {"kind": "written_proof", "covers": "support", "source": "BalancedOutsidePrimes.md#large-prime-powers-when-the-companion-exponents-vary", "scope": "At a growing cutoff the large prime powers in the three terms contribute on disjoint supports. The size estimates allow the contribution to concentrate in one prime power per term."},
+    {"kind": "written_proof", "covers": "support", "source": "BalancedOutsidePrimes.md#the-complementary-height-range", "scope": "The earlier divisor-count comparison allows balanced coprime powers on squarefree bases at the level of its numerical inequalities. The control triples do not solve the addition equation."}
+  ],
+  "remaining": "An upper bound for T* independent of the bases and exponents is missing. A bound with a moving constant or one requiring a second solution of the same exponential equation would leave this question open.",
+  "related": [
+    {"relation": "consults", "id": "large-prime-factors-with-varying-companion-exponents"},
+    {"relation": "consults", "id": "height-from-three-prime-supports"},
+    {"relation": "consults", "id": "retained-primes-from-large-exponent-products"}
+  ]
+}
