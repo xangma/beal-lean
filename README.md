@@ -6,13 +6,13 @@
 
 ## Current direction
 
-### Must a prime at least five survive after removing fourth powers?
+### Can the largest prime left after removing fourth powers give a computable height bound?
 
-For a primitive equality $X+Y=H$, divide $XYH$ by its largest fourth-power divisor. Must the result have a prime factor $\ell\ge5$? This would force an actual prime whose multiplicity in one of the three terms is indivisible by four, whatever the original exponents or base primes. [Research record](research/records/prime-away-from-six-in-the-fourth-power-free-part.json)
+For a primitive equality $X+Y=H$, divide $XYH$ by its largest fourth-power divisor and let $P_4$ be the largest prime left. The last checkpoint proved $P_4\ge5$ for all reduced exponents. Can one compute an upper bound for $H$ from $P_4$ alone? [Research record](research/records/effective-height-from-the-fourth-power-free-part.json)
 
-If every prime $\ell\ge5$ disappears, write $X=ax^4$, $Y=by^4$, $H=cz^4$. The coefficients $a,b,c$ have only the primes 2 and 3, with each prime assigned to at most one term. This gives a finite list of quartic equations. The test is whether any of their positive primitive points can give all three original powers. [Coefficient reduction and scope](Results.md#a-prime-away-from-six-after-removing-fourth-powers)
+For a given bound $P_4\le B_0$, writing $X=ax^4$, $Y=by^4$, $H=cz^4$ gives a finite list of coefficient triples. Each quartic has finitely many primitive points by a classical theorem. The missing step is a terminating procedure that gives a height beyond which there are none satisfying the three original power conditions. [Finiteness input and effective question](Results.md#height-from-the-largest-prime-left-after-removing-fourth-powers)
 
-The previous test ruled out a general formula that lifts the point on a diagonal cubic through an isogeny using the three power roots. A particular integer point can still have a rational lift. [Theorem and remaining arithmetic question](CubicSupport.md#isogeny-lifts-from-the-three-power-roots)
+The forced prime divides a single term with an odd reduced exponent. At that prime inertia on the Frey curve's $8$-torsion has order two or four. The theorem rules out every counterexample whose fourth-power-free factors use only 2 and 3. [Proof and scope](FreyDivisionFields.md#a-prime-away-from-six-after-removing-fourth-powers)
 
 ## Pathways to resolving the conjecture
 
@@ -29,7 +29,7 @@ config:
 ---
 flowchart TD
     accTitle: Which arguments reach a primitive Beal equality
-    accDescr: The three power roots cannot lift the generic point of the diagonal cubic through an isogeny. The active question asks whether every primitive equality has a prime at least five left after removing fourth powers.
+    accDescr: Every primitive equality has a prime at least five left after removing fourth powers. The active question asks whether the largest such prime gives a computable upper bound for the height.
     B["A hypothetical primitive equality"]
     B -->|Squarefree parts of all three terms| SC["A smaller positive primitive sum exists<br/>in the same three square classes"]
     SC --> SM["Retired · Use a minimum-height conic point<br/>to descend with all three powers"]
@@ -141,7 +141,9 @@ flowchart TD
     FINV -.-> FINQ["Parked · Bound the height when all three<br/>power exponents grow independently"]
     B -->|Adjoin the three roots on the diagonal cubic| CIN["The three coordinate inertia groups<br/>generate the full root extension"]
     CIN --> GKL["Retired · Lift the generic cubic point<br/>through an isogeny using these roots"]
-    B -.->|Remove fourth powers from all three terms| KFW["Must a prime at least five survive?"]
+    B -->|Remove fourth powers from all three terms| KFW["A prime at least five survives<br/>in a term with an odd reduced exponent"]
+    KFW --> KFI["At that prime inertia on the Frey<br/>8-torsion has order two or four"]
+    KFW -.-> KFH["Can the largest surviving prime give<br/>a computable height bound?"]
     LPH --> LDC["Retired · Full precision at 2 and the real sizes<br/>allow near sums with unbounded exponent ratio"]
     LPM -->|The same examples pass the size estimates| LDC
     FX -.-> FA["Parked · Force a divisor by excluding<br/>every smooth trace-two fibre at a short prime"]
@@ -150,7 +152,7 @@ flowchart TD
     CG --> RG["Retired · Recover the parameter from varying<br/>rank-two polarized moduli over Q"]
     DA -.-> DP["Parked · Exclude the remaining cases<br/>where p is the only odd witness"]
     classDef active fill:#d9f4e9,stroke:#24624c,color:#123c2f,stroke-width:3px
-    class KFW active
+    class KFH active
     click B href "Beal.lean"
     click SC href "#a-smaller-sum-in-the-same-square-classes"
     click SM href "#minimum-height-conic-descent"
@@ -235,7 +237,9 @@ flowchart TD
     click FINQ href "#bounded-inverse-with-independent-exponents"
     click CIN href "#ramification-after-adjoining-the-three-power-roots"
     click GKL href "#generic-isogeny-descent-on-the-cubic"
-    click KFW href "#current-direction"
+    click KFW href "#a-prime-survives-fourth-powers"
+    click KFI href "#ramification-on-the-frey-eight-torsion"
+    click KFH href "#current-direction"
     click P href "#the-common-lift-modulo-p-squared"
     click H href "FullConjecture.md#a-height-estimate-that-would-suffice"
     click HC href "#height-from-three-prime-supports"
@@ -265,6 +269,8 @@ Each route links to its hypotheses and evidence. The [full results catalogue](Re
 
 | Route | Result and evidence |
 | --- | --- |
+| <a name="a-prime-survives-fourth-powers"></a>A prime survives fourth powers | In every primitive three-power equality $X+Y=H$, some prime $\ell\ge5$ divides $XYH$ with multiplicity indivisible by four. It divides exactly one term, whose label is an odd prime. The proof eliminates all 100 ways to assign fourth-power remainders at 2 and 3 when no larger prime survives. [Proof and sources](FreyDivisionFields.md#a-prime-away-from-six-after-removing-fourth-powers) |
+| <a name="ramification-on-the-frey-eight-torsion"></a>Ramification on the Frey eight-torsion | At the forced prime let $m=v_\ell(XYH)$. The Frey curve has multiplicative reduction with minimal discriminant valuation $2m$. Inertia on its $8$-torsion has order $4/\gcd(4,m)$, hence order four for odd $m$ and order two for $m\equiv2\bmod4$. [Tate calculation and hypotheses](FreyDivisionFields.md#a-prime-away-from-six-after-removing-fourth-powers) |
 | <a name="ramification-after-adjoining-the-three-power-roots"></a>Ramification after adjoining the three power roots | Over $\overline{\mathbb Q}$ on the cone $ax^3+by^3=cz^3$, at a zero of a coordinate with root degree $d$, the inertia subgroup has order $d/\gcd(d,3)$ and fixes the other two roots. The three subgroups generate the whole Galois group, even for repeated degrees. [Proof for all positive root degrees](CubicSupport.md#isogeny-lifts-from-the-three-power-roots) |
 | <a name="height-at-a-bounded-inverse-denominator"></a>Height at a bounded inverse denominator | Let $q$ be the least positive integer with $qX\equiv\pm1\bmod H$. For $q\le Q$, if any term is a $k$-th power with $2\le k\le E$, then $H\le F(Q,E)$ explicitly. If two terms share any $k\ge2$, then $k\le(5040\max(1,\log q))^2$, giving a height cutoff depending only on $Q$. Both tests use the actual terms, including extra powers in the bases. The finite ranges are unsearched. [Proof and constants](ThreePowers.md#height-from-the-least-inverse-denominator) · [Shared powers](ThreePowers.md#when-two-terms-share-a-power-exponent) |
 | <a name="largest-exponents-at-near-equal-summands"></a>Largest exponents at near-equal summands | Put $L=\log H$ and order the labels $e_1\le e_2\le e_3$. If the summands differ by at most $H^{1-\varepsilon}$, their own exponent product satisfies $rs\le10^9\varepsilon^{-2}L$, and $e_2e_3\le10^{12}\varepsilon^{-2}(1+\log e_2)L$ in every placement. The bound is linear in $L$ when a largest pair has bounded exponent remainder, any label repeats, or any base is a power of two. [Proof and constants](ThreePowers.md#the-two-largest-exponents-near-equal-summands) |
