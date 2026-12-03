@@ -42,9 +42,16 @@
       "covers": "support",
       "source": "FreyWitnessFrobenius.md#can-the-two-companion-powers-force-a-forbidden-divisor",
       "scope": "The companion-power orbit and the disjointness of the solvable fields explain why these specifications do not force a divisor of the designated base."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "FreyWitnessFrobenius.md#a-cube-base-supplies-a-retained-prime",
+      "revision": "e28def5fb9c00c08241b98fc73edcfb7ded363ec",
+      "scope": "On every least counterexample with H^103≤rad(ABC)^156, each cube-labelled term supplies retained primes for the largest prime exponent p, including Wieferich p. These primes divide a companion to the term labelled p."
     }
   ],
-  "remaining": "An unrestricted equality would have to force an actual forbidden divisor for some available witness. The companion orbit product cancels above each prime in its coprime range. A base supported on 2 also avoids the entire forbidden set.",
+  "remaining": "On the radical exceptions the retained witness is supplied. A further argument must put an actual divisor of the p-labelled base into its forbidden set. On the complementary branch only the previously stated witness results apply. The companion orbit product cancels in its coprime range, and a base supported on 2 avoids the forbidden set.",
   "related": [
     {
       "relation": "depends_on",

@@ -6,13 +6,13 @@
 
 ## Current direction
 
-### Does failure of the radical estimate force a prime that survives level lowering?
+### Does the Frey curve modulo three give a new test at the forced cube-base primes?
 
-Let $A^r+B^s=C^u=H$ be a primitive equality and $R=\operatorname{rad}(ABC)$ the product of the distinct primes in its bases. If $H^{103}\le R^{156}$, the largest prime in **each base** must grow at an effective rate with $H$. For a base whose two companions include a label above three, that prime exceeds $(\log H)/14$ at every height. A weaker rate covers two cube companions. All three sets of primes can still grow together. [Prime growth theorem](Results.md#how-quickly-the-largest-prime-in-each-base-must-grow)
+Let $A^r+B^s=C^u=H$ be a least-height primitive counterexample and $R=\operatorname{rad}(ABC)$. Either $R^{156}<H^{103}$, or the equation supplies the prime required for the Frey comparison at the largest exponent $p$. On this second branch a cube-labelled term exists. In each such term $U^3$, the product of primes $\ell$ occurring once in $U$ and dividing none of $6rsu$ exceeds $H^{1/10}$. Each has valuation three in $A^rB^sC^u$. The comparison at $p$ forbids a set of primes from dividing the base carrying $p$. It remains open whether that base must contain a forbidden prime. [Retained-prime theorem](Results.md#the-radical-exceptions-supply-a-retained-frey-prime) · [Forbidden-divisor theorem](FreyWitnessFrobenius.md#forcing-the-incompatibility-for-every-target)
 
-Every least-height counterexample missing $R^{156}<H^{103}$ has a term labelled three. A prime $\ell$ occurring once in that base occurs exactly three times in $A^rB^sC^u$. If $\ell$ divides none of $6rsu$, it supplies a prime of ramification for the Frey curve modulo every prime label $p\ge5$. Does the equation force the product of these primes in **each cube-labelled base** to exceed $H^{1/10}$, already from the known height floor $2^{80}$? [Research record](research/records/cubic-primes-retained-on-the-radical-exceptions.json) · [Signature partition](ReciprocalRadical.md#the-partition) · [Ramification criterion](FreyWitnessFrobenius.md#what-the-equality-supplies-at-two-places)
+Can the same curve give a restriction at a prime known to divide $U$? It has full mod-three image on this branch. At each of the primes $\ell$ above, its 3-torsion is unramified, so Frobenius can be tested there. The test asks whether its action on the points of order three gives information beyond the known splitting of the four lines, the split multiplicative sign and the cubic residues of the companion terms. It covers both possible residues of $\ell$ modulo three. [Research record](research/records/mod-three-frobenius-at-the-forced-cube-primes.json) · [Known splitting at base primes](ConjugateHalfNorms.md#residue-degrees-at-the-actual-base-primes) · [Cubic quotient of the 3-division field](https://kclpure.kcl.ac.uk/portal/files/100287607/2018_Bisatt_Matthew_David_1681190_ethesis.pdf#page=94)
 
-Such a prime would let the modular argument forbid a set of divisors of the base carrying the largest exponent. A contradiction would then require an actual divisor of that base to belong to the forbidden set. Equalities satisfying $R^{156}<H^{103}$ still need a height bound or a separate exclusion. [Forbidden-divisor theorem](Results.md#prime-divisors-excluded-from-the-designated-base) · [Unrestricted height question](FullConjecture.md#a-height-estimate-that-would-suffice)
+An additional restriction would still need to be violated at an actual prime of the cube base to give a contradiction. Candidates satisfying $R^{156}<H^{103}$ also need a height bound or a separate exclusion. [Unrestricted height question](FullConjecture.md#a-height-estimate-that-would-suffice)
 
 ## Pathways to resolving the conjecture
 
@@ -29,7 +29,7 @@ config:
 ---
 flowchart TD
     accTitle: Which arguments reach a primitive Beal equality
-    accDescr: When the radical estimate fails, the largest prime in each base must grow with height. The active question asks whether primes of multiplicity three always supply the ramification needed for the Frey comparison.
+    accDescr: When the radical estimate fails, primes of multiplicity three supply the witness for the comparison at the largest exponent. The active question tests Frobenius modulo three at these actual primes of a cube base.
     B["A hypothetical primitive equality"]
     B -->|Squarefree parts of all three terms| SC["A smaller positive primitive sum exists<br/>in the same three square classes"]
     SC --> SM["Retired · Use a minimum-height conic point<br/>to descend with all three powers"]
@@ -120,16 +120,18 @@ flowchart TD
     QR --> QN["Retired · Carry the rational radical saving<br/>through all four norms"]
     B -->|If the radical estimate fails| HB["The primes of any one base give<br/>an explicit height cutoff"]
     HB --> PG["The largest prime in each base grows<br/>at an effective rate with the height"]
-    RP -.-> RW["Does failure of the radical estimate force<br/>a prime that survives level lowering?"]
-    PG -.-> RW
-    RW -.->|Would supply a retained prime| WF
+    RP -->|If the radical estimate fails| RW["Each cube base supplies primes that survive<br/>level lowering at the largest exponent"]
+    PG -->|Size relative to the exponent| RW
+    RW -->|Supplies the retained prime| WF
+    RW -.-> MF["Does the action on 3-torsion add a test<br/>at these actual primes of a cube base?"]
+    FI -.-> MF
     FX -.-> FA["Parked · Force a divisor by excluding<br/>every smooth trace-two fibre at a short prime"]
     WF --> RC["Retired · Force this divisor by<br/>companion-power reciprocity"]
     B --> CG["The four-point factor has good reduction<br/>away from the signature primes and 2"]
     CG --> RG["Retired · Recover the parameter from varying<br/>rank-two polarized moduli over Q"]
     DA -.-> DP["Parked · Exclude the remaining cases<br/>where p is the only odd witness"]
     classDef active fill:#d9f4e9,stroke:#24624c,color:#123c2f,stroke-width:3px
-    class RW active
+    class MF active
     click B href "Beal.lean"
     click SC href "#a-smaller-sum-in-the-same-square-classes"
     click SM href "#minimum-height-conic-descent"
@@ -196,7 +198,8 @@ flowchart TD
     click QN href "#the-radical-bound-from-four-norms"
     click HB href "#height-from-the-primes-of-any-one-base"
     click PG href "#prime-growth-in-each-base"
-    click RW href "#current-direction"
+    click RW href "#retained-primes-from-the-cube-bases"
+    click MF href "#current-direction"
     click P href "#the-common-lift-modulo-p-squared"
     click H href "FullConjecture.md#a-height-estimate-that-would-suffice"
     click HC href "#height-from-three-prime-supports"
@@ -226,6 +229,7 @@ Each route links to its hypotheses and evidence. The [full results catalogue](Re
 
 | Route | Result and evidence |
 | --- | --- |
+| <a name="retained-primes-from-the-cube-bases"></a>Retained primes from the cube bases | On every radical exception, primes occurring once in each cube-labelled base and away from $6rsu$ have product greater than $H^{1/10}$. Each supplies the retained prime for the comparison at the largest exponent. The largest of them divided by that exponent tends to infinity with $H$. [Proof, height floor and research record](Results.md#the-radical-exceptions-supply-a-retained-frey-prime) |
 | <a name="prime-growth-in-each-base"></a>Prime growth in each base | Whenever $H^{103}\le R^{156}$, each largest base prime $P$ exceeds $c\,\log_2 H\,\log_3 H/\log_4 H$ for every fixed $0<c<1/2$ above an effective threshold. Here $\log_j$ is the $j$-fold natural logarithm. If either companion label exceeds three, $P>(\log H)/14$ at every height. [Proof, stronger bounds and research record](Results.md#how-quickly-the-largest-prime-in-each-base-must-grow) |
 | <a name="height-from-the-primes-of-any-one-base"></a>Height from the primes of any one base | On every primitive equality with $H^{103}\le R^{156}$, a prime cutoff on any one base gives an explicit height cutoff. If either companion label exceeds three, $H<\operatorname{rad}(U)^{13}$. A bound on the median label also gives a cutoff from one base at any radical. [Proof and two research records](Results.md#height-from-one-base-on-the-radical-exceptions) |
 | <a name="the-norms-of-the-four-halves"></a>The norms of the four halves | With no rational half the normalized coordinate ideals have norms $X^2,Y^2,H^2$. For a prime $\ell>3$ of multiplicity prime to three, the two primes above it each have residue degree one. Their contribution explains the loss on returning to the rational radical. [Proof and exact local factors](Results.md#the-radical-at-the-four-conjugate-halves) |

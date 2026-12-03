@@ -1,0 +1,66 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "mod-three-frobenius-at-the-forced-cube-primes",
+  "question": "Does the Frey curve modulo three give a new test at the forced cube-base primes?",
+  "source": "README.md#current-direction",
+  "based_on": "e28def5fb9c00c08241b98fc73edcfb7ded363ec",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Start with a least-height primitive positive X+Y=H with all three terms powers of independently reduced exponents r,s,u. Set R=rad(XYH) and use the classical Frey curve E. Allow all placements and prime multiplicities."
+    },
+    {
+      "role": "extra",
+      "statement": "Take the branch H^103≤R^156."
+    },
+    {
+      "role": "reported",
+      "statement": "This branch supplies a cube U³ and primes ℓ∤6rsu occurring once in U with product exceeding H^(1/10). Each has vℓ(XYH)=3. The 3-torsion is unramified at ℓ by the multiplicative Tate description.",
+      "source": "FreyWitnessFrobenius.md#a-cube-base-supplies-a-retained-prime"
+    },
+    {
+      "role": "reported",
+      "statement": "Every least radical exception has full Frey mod-three image.",
+      "source": "Results.md#the-radical-on-the-rational-half-branch"
+    },
+    {
+      "role": "reported",
+      "statement": "The cubic resolvent of the four projective lines is Q(∛(4XYH)).",
+      "source": "ConjugateHalfNorms.md#residue-degrees-at-the-actual-base-primes"
+    }
+  ],
+  "claim": "Determine whether the oriented action on E[3] excludes any Frobenius prescription at the forced cube-base primes after imposing the known quartic splitting type, the split multiplicative sign and the elementary cubic residue condition. At ℓ≡1 mod 3 the specific test is whether one can prescribe the opposite symplectic transvection class while respecting the intersection with the companion Kummer field. Account also for zero unipotent entry and for ℓ≡2 mod 3.",
+  "connection": "The largest-exponent argument still needs a prime of a different base. This test addresses primes already forced in the cube base. An independent exclusion here would need evidence that some actual prime violates it. Exact compatibility would close this particular use of the symplectic comparison at three.",
+  "method": "Normalize the same signed equality as a x³+b y³=U³ with cube-free companion coefficients and signed roots. Over K=Q(ζ₃), identify the intersection of K(E[3]) with K(∛2,∛a,∛b) using the known cubic resolvent and the abelian quotient of SL₂(F₃). Compare Frobenius prescriptions in that joint field at the same place and choice of ζ₃ with the local Tate parameter at ℓ. Separate what the projective splitting type determines from what requires a linear lift.",
+  "outcome": "open",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "ConjugateHalfNorms.md#residue-degrees-at-the-actual-base-primes",
+      "scope": "At a prime ℓ>3 of valuation three the quartic projective field has a rational root locally. The other three local factors are given by the cubic resolvent."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://kclpure.kcl.ac.uk/portal/files/100287607/2018_Bisatt_Matthew_David_1681190_ethesis.pdf#page=94",
+      "scope": "Bisatt, Lemmas 6.3.2–6.3.3, identifies the quaternion subgroup and the quotient field given by the cube roots of the elliptic discriminant for surjective mod-three image."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "FreyWitnessFrobenius.md#forcing-the-incompatibility-for-every-target",
+      "scope": "For p≥5 the proof can prescribe Kummer and residual Frobenius independently using the composition factors of SL₂(Fₚ). The argument at three requires a separate field-intersection check."
+    }
+  ],
+  "remaining": "Determine the exact compatibility or obstruction for each local type. Track which fields depend on the unknown cube base if proposing a test based on the companion coefficients. The absolute height and the actual forbidden-divisor implication remain open.",
+  "related": [
+    {"relation": "depends_on", "id": "cubic-primes-retained-on-the-radical-exceptions"},
+    {"relation": "depends_on", "id": "radical-bound-on-the-rational-half-branch"},
+    {"relation": "consults", "id": "the-four-halves-determine-the-frey-mod-3-image"},
+    {"relation": "consults", "id": "quartic-half-norms-and-ramification"},
+    {"relation": "consults", "id": "frey-forbidden-base-divisors"},
+    {"relation": "consults", "id": "force-forbidden-base-divisor"}
+  ]
+}
