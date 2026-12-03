@@ -129,6 +129,7 @@
   function textOf(node) {
     const copy = node.cloneNode(true);
     copy.querySelectorAll("annotation,annotation-xml").forEach(item => item.remove());
+    copy.querySelectorAll("br").forEach(lineBreak => lineBreak.replaceWith(" "));
     for (const item of Array.from(copy.querySelectorAll("msup,msub")).reverse()) {
       const [base, index] = item.children;
       item.replaceWith(base.textContent + (item.localName === "msup" ? "^" : "_") + index.textContent);
