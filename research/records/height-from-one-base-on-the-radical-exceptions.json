@@ -3,8 +3,8 @@
   "schema_version": 2,
   "id": "height-from-one-base-on-the-radical-exceptions",
   "question": "Can the prime factors of any one base bound the height when the radical estimate fails?",
-  "source": "README.md#current-direction",
-  "based_on": "cfa393e81bf4e394a908ec8872397539dae2cc4e",
+  "source": "PerfectPowerGap.md#a-height-cutoff-from-any-one-base",
+  "based_on": "03f1d9183493660110a5303692260ab3489cec9c",
   "hypotheses": [
     {
       "role": "setting",
@@ -20,11 +20,25 @@
       "source": "Results.md#the-radical-on-the-rational-half-branch"
     }
   ],
-  "claim": "There is one explicitly computable nondecreasing F such that H≤F(P*) for every least counterexample failing R^156<H^103. Equivalently, for each B₀ the heights of these candidates are effectively bounded if any one of their three bases is supported on primes ≤B₀. The bound is independent of the other two supports and of the unbounded third label.",
-  "connection": "Along any sequence of such candidates with unbounded height, the largest prime divisor of each base would have to tend to infinity as height tends to infinity. This would restrict the remaining candidates and leave an explicit finite range for each B₀. It would still allow the three supports to grow together.",
-  "method": "Choose a base attaining P*. Of the two companion terms at least one has a label k in {3,4,5}. Test the signed analogue of the fixed-degree superelliptic height argument for every placement of the chosen base. Track the polynomial coefficient, the inverted primes, the unit multiplier, nonunit power base, the exponent bound and reconstruction of H. Establish an explicit dependence only on P*, or identify the first uncontrolled quantity. Treat the known case with the chosen base on the right separately when reporting what is new.",
-  "outcome": "open",
+  "claim": "For every primitive positive equality of height H with integer labels ≥3 and H^103≤R^156, H≤F(P*), where the written proof gives an explicit integer function. For each chosen base U whose two companions are not both labelled 3, H<rad(U)^13. Both conclusions allow every placement, all prime multiplicities and unrestricted companion bases.",
+  "connection": "For each cutoff on P* there are only effectively finitely many radical exceptions to check. Along any sequence of exceptions whose heights tend to infinity, the largest prime in each of the three bases must tend to infinity.",
+  "method": "For a chosen base U, the two companion roots contribute at most H^(7/12) to the radical, strictly, whenever one label exceeds three. Subtract 7/12 from 103/156. For two cube labels write U^a=WD³. Apply the published simple-root height bound over the rationals to ±W±(V/D)³=D^(−3)Y³. Primitivity makes V/D reduced. Its numerator and denominator recover H in each signed placement.",
+  "outcome": "proved",
   "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "PerfectPowerGap.md#a-height-cutoff-from-any-one-base",
+      "scope": "Gives the polynomial cutoff and a separate explicit integer F for arbitrary placements of the two cube companions. Includes the unbounded label on the smooth term, every choice attaining P*, and the finite-search implication."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "ThreePowers.lean",
+      "declaration": "Beal.power_gap_radical_exception_cutoff",
+      "command": "lake env lean ThreePowers.lean",
+      "scope": "Derives H<ρ^13 over the naturals from H^103≤R^156, R≤ρVY and the strict/nonstrict cube and fourth-power companion bounds in either order."
+    },
     {
       "kind": "written_proof",
       "covers": "support",
@@ -44,9 +58,9 @@
       "scope": "Bérczes–Bugeaud–Győry–Mello–Ostafe–Sha, Theorems 2.1 and 2.2, give bounds for solutions and exponents of superelliptic equations over S-integers under their stated hypotheses."
     }
   ],
-  "remaining": "The signed placements, recovery of the original largest term and a uniform effective function for the entire exceptional set require verification. Even a positive answer leaves growing P* and candidates already satisfying the radical estimate open.",
+  "remaining": "No absolute bound on P* is known. Growing primes in all three bases, the unsearched finite ranges for a fixed P*, and the complementary radical regime remain unresolved.",
   "related": [
-    {"relation": "depends_on", "id": "reciprocal-radical-partition"},
+    {"relation": "consults", "id": "reciprocal-radical-partition"},
     {"relation": "extends", "id": "when-the-right-hand-primes-give-a-finite-search"},
     {"relation": "consults", "id": "radical-bound-on-the-rational-half-branch"},
     {"relation": "consults", "id": "quartic-half-norms-and-ramification"}

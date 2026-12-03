@@ -1,0 +1,27 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "height-from-any-base-with-bounded-median",
+  "question": "Does bounding the median label give an effective height cutoff from the prime divisors of any one base?",
+  "source": "PerfectPowerGap.md#a-height-cutoff-from-any-one-base",
+  "based_on": "03f1d9183493660110a5303692260ab3489cec9c",
+  "hypotheses": [
+    {"role": "setting", "statement": "Take any primitive positive A^r+B^s=C^u=H with integer labels ≥3. Primitivity and the unit cases give pairwise coprime bases greater than one."},
+    {"role": "extra", "statement": "Fix integers K≥3 and B₀≥2. The median label is at most K and at least one base is supported on primes ≤B₀. Multiplicities and the other two supports are free."}
+  ],
+  "claim": "Under these hypotheses H is bounded by an explicit integer function of K and B₀ for every placement of the chosen base, with no size or radical condition on the equality.",
+  "connection": "The fixed-right-base height theorem extends to a smooth summand even when the bounded companion label is odd. This gives an effective finite search while the third label and both companion prime supports vary.",
+  "method": "Write the chosen term as WD^k with k≤K a companion label and W≤rad(U)^(k−1). Over the rational S-integers for the actual primes of U the polynomial ±W±T^k has k simple roots and the right side is a unit multiplier times a nonunit mth power. The exponent bound followed by the reduced-fraction height bound controls the original largest term for every sign choice.",
+  "outcome": "proved",
+  "evidence": [
+    {"kind": "written_proof", "covers": "claim", "source": "PerfectPowerGap.md#a-height-cutoff-from-any-one-base", "scope": "Gives a computable integer cutoff for every K and B₀, with the actual prime support used before monotone enlargement of the numerical constants."},
+    {"kind": "reference", "covers": "support", "source": "https://arxiv.org/pdf/2310.09704#page=4", "scope": "Bérczes–Bugeaud–Győry–Mello–Ostafe–Sha, Theorem 2.1(ii), formula (2.9), and Theorem 2.2 supply the bounds on h(x) and m. The multiplier enters through its S-norm, which is one here."},
+    {"kind": "lean_proof", "covers": "support", "source": "ThreePowers.lean", "declaration": "Beal.power_gap_signed_normalization", "command": "lake env lean ThreePowers.lean", "scope": "The signed polynomial identity for arbitrary rational coefficients and nonzero denominator."},
+    {"kind": "lean_proof", "covers": "support", "source": "ThreePowers.lean", "declaration": "Beal.power_gap_signed_height_recovery", "command": "lake env lean ThreePowers.lean", "scope": "Bounds H by (1+W)max(V,D)^k for each possible largest term."}
+  ],
+  "remaining": "Neither K nor the least largest base prime has a known absolute bound for all Beal equalities. The indicated finite searches have not been performed.",
+  "related": [
+    {"relation": "extends", "id": "when-the-right-hand-primes-give-a-finite-search"},
+    {"relation": "consults", "id": "height-from-one-base-on-the-radical-exceptions"}
+  ]
+}

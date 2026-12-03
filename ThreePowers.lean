@@ -2429,6 +2429,53 @@ theorem power_gap_height_transfer {W D R T : ℝ} {r : ℕ}
   rw [Real.log_mul hW.ne' (pow_ne_zero r hD.ne'), Real.log_pow]
   exact add_le_add hc (mul_le_mul_of_nonneg_left hden (Nat.cast_nonneg r))
 
+/-- Signed normalization when any one of the three terms supplies the denominator. -/
+theorem power_gap_signed_normalization {V Y D W ε η : ℚ} {k m : ℕ} (hD : D ≠ 0)
+    (h : ε * (W * D^k) + η * V^k = Y^m) :
+    ε * W + η * (V/D)^k = Y^m / D^k := by
+  rw [div_pow]
+  apply (eq_div_iff (pow_ne_zero k hD)).2
+  calc
+    _ = ε * (W * D^k) + η * ((V^k / D^k) * D^k) := by ring
+    _ = _ := by rw [div_mul_cancel₀ _ (pow_ne_zero k hD), h]
+
+/-- The reduced numerator and denominator bound the largest term in every placement. -/
+theorem power_gap_signed_height_recovery {H W D V k : ℕ}
+    (h : H = W * D^k ∨ H = V^k ∨ H = W * D^k + V^k) :
+    H ≤ (W + 1) * (max V D)^k := by
+  have hd := Nat.pow_le_pow_left (le_max_right V D) k
+  have hv := Nat.pow_le_pow_left (le_max_left V D) k
+  calc
+    H ≤ W * D^k + V^k := by rcases h with h | h | h <;> omega
+    _ ≤ W * (max V D)^k + (max V D)^k := Nat.add_le_add (Nat.mul_le_mul_left W hd) hv
+    _ = _ := by ring
+
+/-- On a radical exception, companion powers with labels at least 3 and 4
+bound the height by the thirteenth power of the chosen base radical. -/
+theorem power_gap_radical_exception_cutoff {H R ρ V Y : ℕ} (hH : 0 < H) (hρ : 0 < ρ)
+    (hR : R ≤ ρ * (V * Y)) (hfail : H^103 ≤ R^156)
+    (hcomp : (V^3 < H ∧ Y^4 ≤ H) ∨ (V^3 ≤ H ∧ Y^4 < H)) : H < ρ^13 := by
+  have hroot : (V * Y)^12 < H^7 := calc
+    (V * Y)^12 = (V^3)^4 * (Y^4)^3 := by ring
+    _ < H^4 * H^3 := by
+      rcases hcomp with ⟨hV, hY⟩ | ⟨hV, hY⟩
+      · exact (Nat.mul_le_mul_left _ (Nat.pow_le_pow_left hY 3)).trans_lt
+          (Nat.mul_lt_mul_of_pos_right (Nat.pow_lt_pow_left hV (by decide)) (by positivity))
+      · exact (Nat.mul_le_mul_right _ (Nat.pow_le_pow_left hV 4)).trans_lt
+          (Nat.mul_lt_mul_of_pos_left (Nat.pow_lt_pow_left hY (by decide)) (by positivity))
+    _ = H^7 := by ring
+  by_contra! hle
+  have hf : H^103 < H^103 := calc
+    H^103 ≤ R^156 := hfail
+    _ ≤ (ρ * (V * Y))^156 := Nat.pow_le_pow_left hR _
+    _ = ρ^156 * ((V * Y)^12)^13 := by ring
+    _ < ρ^156 * (H^7)^13 :=
+      Nat.mul_lt_mul_of_pos_left (Nat.pow_lt_pow_left hroot (by decide)) (by positivity)
+    _ = (ρ^13)^12 * H^91 := by ring
+    _ ≤ H^12 * H^91 := Nat.mul_le_mul_right _ (Nat.pow_le_pow_left hle _)
+    _ = H^103 := by ring
+  exact (Nat.lt_irrefl _) hf
+
 /-- Solve the weighted logarithmic inequality with a cutoff independent of
 the valuations of H and of both outside exponents. -/
 theorem power_gap_log_cutoff {X K δ : ℝ} (hX : 0 < X) (hK : 0 < K) (hδ : 0 < δ)
@@ -3784,6 +3831,9 @@ theorem cyclic_cover_two_lifts {R : Type*} [CommRing R]
 #print axioms power_gap_support_split
 #print axioms power_gap_normalized_equation
 #print axioms power_gap_height_transfer
+#print axioms power_gap_signed_normalization
+#print axioms power_gap_signed_height_recovery
+#print axioms power_gap_radical_exception_cutoff
 #print axioms power_gap_log_cutoff
 #print axioms power_gap_dyadic_units
 #print axioms ridout_gap_approximation

@@ -4,6 +4,10 @@ The proof notes below give the hypotheses, deductions and certificates for each 
 
 Each research section links to a structured account of its claim, assumptions, evidence and remaining gap. [Research record guide](research/README.md)
 
+## Height from one base on the radical exceptions
+
+If a primitive positive three-power equality has $H^{103}\le\operatorname{rad}(ABC)^{156}$, its height is bounded by an explicit function of the least of the largest prime divisors of its three bases. For any chosen base $U$, one gets $H<\operatorname{rad}(U)^{13}$ whenever a companion label exceeds three. If both companions are cubes, a signed superelliptic equation gives the remaining bound independently of the exponent on $U$. More generally, a bound on the median label and a bound on the primes of any one base give an effective height cutoff with no radical condition. All three supports can still grow together. [Proof and explicit functions](PerfectPowerGap.md#a-height-cutoff-from-any-one-base) · [Radical-exception record](research/records/height-from-one-base-on-the-radical-exceptions.json) · [Bounded-median record](research/records/height-from-any-base-with-bounded-median.json)
+
 ## The radical on the rational-half branch
 
 Let $R=\operatorname{rad}(ABC)$ and $H=C^u$ for a least-height primitive Beal equality. If the marked point has a rational half, then $R^{105}<2^{60}3^{18}H^{53}$ and $R^{35}<H^{22}$. The factorization supplied by the half gives three smaller products $J_i=iF_i$ with the same primes as the original terms and $J_i^2<3H$. For a term labelled by a prime $p\ge5$, every odd prime in its smaller product still occurs with multiplicity divisible by $p$. The explicit loss at two allows every placement and arbitrary base multiplicities. The published search bound $H\ge2^{80}$ gives $R^{840}<H^{433}$. [Proof and constants](HalfRadical.md#the-sizes-and-prime-factors-of-the-three-products) · [Research record](research/records/radical-bound-on-the-rational-half-branch.json) · [Sikora, §2](https://arxiv.org/pdf/2410.21552#page=2)

@@ -29,6 +29,43 @@ $$
 
 In Theorem 2.2 of Bérczes et al., the degree of the number field and its absolute discriminant are both one. Their $P_S=P$, $Q_S=R$, and $\log^* N_S(D^{-r})=1$. Bounding $\log^*P$ by $P$ gives $s\le 2J\log J\le M$. In Theorem 2.1(ii) the root multiplicity parameters all equal $s\ge3$. Substituting in (2.9) gives $h(x)=\log\max(A,D)\le T$. Hence $\log H=\log W+r\log D\le L_r(R)$. The constants involve only rational prime data. [Bérczes–Bugeaud–Győry–Mello–Ostafe–Sha, Theorems 2.1(ii) and 2.2](https://arxiv.org/pdf/2310.09704#page=4)
 
+## A height cutoff from any one base
+
+Here write $R_{\rm all}=\operatorname{rad}(ABC)$. Choose **any** of the three terms $N=U^a$, and write the other two as $V^k,Y^m$. The chosen term may be either summand or the right-hand power. Put $\rho=\operatorname{rad}(U)$, $t=1+\omega(\rho)$ and $P=\max_{\ell\mid\rho}\ell$. All bases exceed one. For $B_0\ge2$ let $L$ be the product of the primes $\le B_0$ and $t_0=1+\omega(L)$.
+
+**Theorem.** If $H^{103}\le R_{\rm all}^{156}$ and $P\le B_0$, then
+
+$$
+ H\le F(B_0)=\max\!\left\{L^{13},\ (1+L^2)\,3^{\,3(18t_0)^{10206t_0}L^{4131}}\right\}.
+$$
+
+This holds at any height, for arbitrary multiplicities and all integer labels at least three. In particular one can take $B_0$ to be the least of the largest prime divisors of the three bases. If at least one of the two companion labels exceeds three, the much smaller bound $H<\rho^{13}$ holds.
+
+Indeed $R_{\rm all}\le\rho VY$. Both companion powers are at most $H$ and at least one is strictly smaller, so $VY<H^{1/k+1/m}$. If $\max(k,m)\ge4$, their reciprocal sum is at most $7/12$. Thus $H^{103/156}\le R_{\rm all}<\rho H^{7/12}$. The difference $103/156-7/12=1/13$ proves the strict bound. The only remaining placement has $k=m=3$, even when the exponent on $U$ is arbitrarily large. [Radical partition for reduced labels](ReciprocalRadical.md#the-partition)
+
+**Signed equation.** Divide each valuation of $N$ by $k$ with remainder to obtain $N=WD^k$, where $1\le W\le\rho^{k-1}$ and every prime of $D$ divides $U$. Write $Y^m=\epsilon N+\eta V^k$. When $H$ is $N$, $V^k$ or $Y^m$, respectively, $(\epsilon,\eta)$ is $(+1,-1)$, $(-1,+1)$ or $(+1,+1)$. These signs belong to the coefficients, including for an even label. With $S=\{\infty\}\cup\{\ell:\ell\mid U\}$ over $\mathbb Q$, take
+
+$$
+ x=V/D,\qquad f(T)=\epsilon W+\eta T^k,\qquad f(x)=D^{-k}Y^m.
+$$
+
+Primitivity makes $x$ reduced. Every prime divisor of $Y>1$ lies outside $S$, so $Y$ is a nonunit. The multiplier $D^{-k}$ is an $S$-unit of $S$-norm one, also when $D=1$. The polynomial has $k$ simple roots since $W\ne0$, and its multiplicative coefficient height is $W$. Every root multiplicity parameter in Theorem 2.1(ii) is $m\ge3$. The field degree and absolute discriminant are one, $Q_S=\rho$ and $|S|=t$. Substitution into (2.9) gives
+
+$$
+ \log\max(V,D)=h(x)\le T(k,m;\rho,t)
+ :=(6kt)^{14m^3 k^3t}\rho^{8(k-1)m^2 k^3+3m^2k^2}.
+$$
+
+The original height satisfies $H\le N+V^k\le(1+W)\max(V,D)^k$ in all three placements. For $k=m=3$ the bound for $h(x)$ is $(18t)^{10206t}\rho^{4131}$. Using $\exp(1)<3$, $\rho\mid L$ and $t\le t_0$ proves the asserted $F$. Only the constants are enlarged to the full set of primes $\le B_0$. Inverting all those primes at the outset could turn $Y$ into a unit. [Bérczes et al., Theorem 2.1(ii), (2.9)](https://arxiv.org/pdf/2310.09704#page=4)
+
+**Bounded median.** For any fixed integer $K\ge3$, suppose the median label is at most $K$, with arbitrary $R_{\rm all}$. Whichever base supplies $U$, one can choose a companion with $3\le k\le K$. Theorem 2.2 applies to the same $f,x,Y$ since $Y\ne0$ is a nonunit. Substituting $r=k$, $R=\rho$ in (2) above yields $m\le2J\log J\le M$. This uses $P_S=P$, $\log^*P\le P$ and $\log^*N_S(D^{-k})=1$. Write $M_K(L)$ for $M$ in (2) with $r=K$, $R=L$, $t=t_0$ and $P$ the largest prime of $L$. Monotonicity gives the integer bound
+
+$$
+ H\le (1+L^{K-1})\,3^{\,K T(K,M_K(L);L,t_0)}.
+$$
+
+This extends the fixed-degree right-base estimate to a smooth summand with an odd companion of bounded degree, including comparable summands. For each fixed prime cutoff the indicated ranges are effectively searchable, since every label is at most $\log_2 H$. An unbounded sequence of radical exceptions would require the largest prime of **each** base to tend to infinity with $H$. Whether such exceptions exist remains open. [Bérczes et al., Theorem 2.2](https://arxiv.org/pdf/2310.09704#page=5) · [Earlier square-companion bound](ExponentGap.md#using-the-primes-of-the-other-summands)
+
 ## Allowing the exponent of the larger summand to vary
 
 Assume $B^s\le H^{1-\delta}$. If $H^\delta<2$ then $\log H<(\log 2)/\delta$. Otherwise set $X=\log H/\log A>r$ and
