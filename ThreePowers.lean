@@ -5826,4 +5826,35 @@ theorem nine_not_higher_power (a d : ℕ) (hd : 3 ≤ d) : a^d ≠ 9 := by
 #print axioms fourth_remainder_nine_signs
 #print axioms nine_not_higher_power
 
+/-- Divide a signed binary quartic by the fourth power of the supported denominator. -/
+theorem quartic_outside_normalize {K : Type*} [Field K] (a b c x y v w : K)
+    (hv : v ≠ 0) (h : a*x^4 + b*y^4 = c*(v*w)^4) :
+    a*(x/v)^4 + b*(y/v)^4 = c*w^4 := by
+  field_simp [hv]
+  linear_combination h
+
+/-- Bound the original height from the two numerators, including a difference chart. -/
+theorem quartic_outside_height_recovery {a b x y M H : ℕ}
+    (ha : a ≤ M) (hb : b ≤ M) (hH : H ≤ a*x^4 + b*y^4) :
+    H ≤ 2*M*(max x y)^4 := by
+  calc
+    H ≤ a*x^4 + b*y^4 := hH
+    _ ≤ M*(max x y)^4 + M*(max x y)^4 :=
+      Nat.add_le_add (Nat.mul_le_mul ha (Nat.pow_le_pow_left (le_max_left x y) 4))
+        (Nat.mul_le_mul hb (Nat.pow_le_pow_left (le_max_right x y) 4))
+    _ = 2*M*(max x y)^4 := by ring
+
+/-- At an outside prime an odd label and the extracted fourth root have linked valuations. -/
+theorem quartic_outside_multiplicities {d a b : ℕ} (hc : Nat.Coprime 4 d)
+    (h : d*a = 4*b) : ∃ k, a = 4*k ∧ b = d*k := by
+  have h4 : 4 ∣ a := hc.dvd_of_dvd_mul_left ⟨b, h⟩
+  obtain ⟨k, hk⟩ := h4
+  refine ⟨k, hk, Nat.eq_of_mul_eq_mul_left (by decide : 0 < 4) ?_⟩
+  rw [← h, hk]
+  ring
+
+#print axioms quartic_outside_normalize
+#print axioms quartic_outside_height_recovery
+#print axioms quartic_outside_multiplicities
+
 end Beal
