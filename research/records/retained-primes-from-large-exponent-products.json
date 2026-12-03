@@ -1,0 +1,31 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "retained-primes-from-large-exponent-products",
+  "question": "When do large exponent products force a prime that survives level lowering?",
+  "source": "README.md#current-direction",
+  "based_on": "a153f170b51b2f7ad9590f7636531c05c61362c4",
+  "hypotheses": [
+    {"role": "setting", "statement": "Take any primitive positive A^r+B^s=C^u=H with reduced labels independently 4 or an odd prime. Choose any label p≥5 that is prime, write h for the least label different from p, and set λ_p=ph/log H. The all-equal case is covered by Fermat. Allow repeated labels, all placements, all prime multiplicities and either radical regime."},
+    {"role": "extra", "statement": "Test λ_p≥10000 for existence of one witness. For the quantitative refinement take 0<ε<1 and λ_p above an effective threshold depending only on ε. The equality determines λ_p but need not make it large."},
+    {"role": "reported", "statement": "For each term with companion labels k,m, putting T=km/log H above an effective threshold forces the product of its prime powers at primes above T^(1/4) to be at least H^(1−ε).", "source": "BalancedOutsidePrimes.md#large-prime-powers-when-the-companion-exponents-vary"}
+  ],
+  "claim": "At λ_p≥10000 a term N with label different from p supplies an odd prime ℓ≠p with p not dividing vℓ(N). For all sufficiently large λ_p in terms of ε, some such N satisfies ∏ ℓ^vℓ(N)≥H^(1−ε), where the product is over primes ℓ dividing N with ℓ>λ_p^(1/4), ℓ∤2p and p not dividing vℓ(N).",
+  "connection": "This would give the retained-prime hypothesis of the modular comparison across varying exponent triples on an explicit height range, including Wieferich exponents and growing prime supports. The quantitative product uses the original valuations. The conductor counts a retained prime once, and forcing a divisor of the p-labelled base into its forbidden set remains a separate step.",
+  "method": "Use the height ceiling for valuations in each differently labelled base and compare it with p. If p occurs once, use the two disjoint companion supports and the large-prime estimate. Test the single-witness endpoint using the known bound at a pure power of two if both supports collapse to {2,p}. If p occurs twice, examine the cyclotomic factor of the sum or difference of the two p-th powers and the factors it can lose at 2 and p.",
+  "outcome": "open",
+  "evidence": [
+    {"kind": "written_proof", "covers": "support", "source": "BalancedOutsidePrimes.md#large-prime-powers-when-the-companion-exponents-vary", "scope": "Controls size with multiplicity at a growing prime cutoff in every placement. It makes no assertion about the valuations modulo a chosen label."},
+    {"kind": "written_proof", "covers": "support", "source": "ThreePowers.md#a-height-restriction-from-the-even-term", "scope": "When the even base is a power of two, log H is less than 10000 times the product of the logarithms of the two odd bases, in either placement."},
+    {"kind": "written_proof", "covers": "support", "source": "PerfectPowerGap.md#a-catalan-cutoff-when-both-companion-exponents-vary", "scope": "The equal-companion case supplies a prime larger than the repeated odd exponent, by the sum or difference factorization and the primitive-divisor theorem."},
+    {"kind": "written_proof", "covers": "support", "source": "FreyWitnessFrobenius.md#can-the-two-companion-powers-force-a-forbidden-divisor", "scope": "At any designated prime label at least five, an odd prime away from that label with indivisible multiplicity suffices as a witness for the forbidden-divisor theorem."}
+  ],
+  "remaining": "Establish or delimit both thresholds for the actual exponents and bases, including two occurrences of p. Even a positive result leaves small λ_p and the occurrence of a forbidden divisor in the chosen base unresolved.",
+  "related": [
+    {"relation": "depends_on", "id": "large-prime-factors-with-varying-companion-exponents"},
+    {"relation": "consults", "id": "simultaneous-singleton-witnesses"},
+    {"relation": "consults", "id": "height-from-one-base-opposite-equal-exponents"},
+    {"relation": "consults", "id": "cubic-primes-retained-on-the-radical-exceptions"},
+    {"relation": "consults", "id": "frey-forbidden-base-divisors"}
+  ]
+}

@@ -6,13 +6,13 @@
 
 ## Current direction
 
-### How much of a term must come from large primes when the other two exponents grow?
+### When do large exponent products force a prime that survives level lowering?
 
-In any primitive equality $A^r+B^s=C^u=H$, choose a term $N$. Let $k,m$ be the exponents of the other two terms and put $T=km/\log H$. The question is whether, for large $T$, primes greater than $T^{1/4}$ must account for almost all of $\log H$ in $N$. More precisely, is their product in $N$, counted with multiplicity, at least $H^{1-\varepsilon}$ once $T$ exceeds an effective threshold depending only on $\varepsilon$? This tests each of the three terms with every prime divisor free to vary. [Research record](research/records/large-prime-factors-with-varying-companion-exponents.json)
+In a primitive equality $A^r+B^s=C^u=H$, choose any prime exponent $p\ge5$ and let $h$ be the smallest exponent different from $p$. Fermat's Last Theorem covers three equal exponents. Put $\lambda_p=ph/\log H$. Does $\lambda_p\ge10{,}000$ force an odd prime $\ell\ne p$ whose multiplicity in a companion term is indivisible by $p$? Such a prime survives level lowering on the classical Frey curve. The comparison at $p$ then forbids a set of primes from dividing the base of the chosen $p$-th power. [Research record](research/records/retained-primes-from-large-exponent-products.json) · [Forbidden-divisor theorem](FreyWitnessFrobenius.md#forcing-the-incompatibility-for-every-target)
 
-Writing the other powers as $V^k,Y^m$ gives $N\mid V^{2k}-Y^{2m}$. Their difference at the real place also measures how small $N$ can be when it is a summand. The test combines these two estimates over the rationals. Earlier results bounded $km$ using all the primes of the right-hand base, or bounded the small-prime share of a summand with the right-hand prime set fixed. [Earlier estimates](BalancedOutsidePrimes.md#the-estimate-at-an-outside-prime) · [Real logarithm bound](ExponentGap.md#a-unique-exponent-pair-when-one-summand-is-small)
+The new size estimate applies to any term $N$ with companion exponents $k,m$. Once $km/\log H$ is sufficiently large, primes above $(km/\log H)^{1/4}$ account for almost all of $\log H$ in $N$, counted with multiplicity. The question is whether the primes that survive at $p$ can account for that much in at least one term with a different exponent. It matters whether $p$ occurs once or twice. [Size estimate and common cutoff for all three bases](Results.md#large-prime-powers-when-the-companion-exponents-vary) · [Equal-exponent factorization](PerfectPowerGap.md#a-catalan-cutoff-when-both-companion-exponents-vary)
 
-The previous height argument gives a finite search when the primes of one base are bounded and its term is a power of both companion exponents. A finite search also follows when the companion exponents coincide. For distinct exponents, the number field needed by the argument can grow even for the base $2$. The unrestricted one-base cutoff and an absolute height bound remain open. [Height theorem and exact degree](Results.md#height-from-one-base-when-both-companion-exponents-vary)
+The earlier radical-exception theorem already supplies a retained prime from a cube base on that branch. The new test uses the exponents and the height with no radical condition. A modular contradiction would still require a divisor of the designated base to lie in its forbidden set. [Earlier witness and remaining gap](Results.md#the-radical-exceptions-supply-a-retained-frey-prime)
 
 ## Pathways to resolving the conjecture
 
@@ -29,7 +29,7 @@ config:
 ---
 flowchart TD
     accTitle: Which arguments reach a primitive Beal equality
-    accDescr: One base gives a height cutoff under a bounded root degree or equal companion labels. The active question asks how much of an actual term must come from large primes when the product of the other two exponents is large relative to log height.
+    accDescr: Large products of companion exponents force most of a term's logarithmic size into large prime powers. The active question asks when those primes supply the retained prime needed for the comparison at a chosen exponent.
     B["A hypothetical primitive equality"]
     B -->|Squarefree parts of all three terms| SC["A smaller positive primitive sum exists<br/>in the same three square classes"]
     SC --> SM["Retired · Use a minimum-height conic point<br/>to descend with all three powers"]
@@ -127,14 +127,16 @@ flowchart TD
     FI --> MF
     B -->|Primes of one base bounded| CAT["Height is bounded for a bounded root degree<br/>or equal companion exponents"]
     CAT -.-> CDG["Parked · Remove the degree condition<br/>for distinct companion exponents"]
-    B -.-> LPM["Must large primes account for most of a term<br/>when the other two exponents grow?"]
+    B -->|Large companion exponent product relative to log height| LPM["Large prime powers account for almost<br/>all of the logarithmic height in a term"]
+    LPM -.-> LWR["When does the exponent product force<br/>an odd retained prime away from p?"]
+    LWR -.->|Would supply the retained prime| WF
     FX -.-> FA["Parked · Force a divisor by excluding<br/>every smooth trace-two fibre at a short prime"]
     WF --> RC["Retired · Force this divisor by<br/>companion-power reciprocity"]
     B --> CG["The four-point factor has good reduction<br/>away from the signature primes and 2"]
     CG --> RG["Retired · Recover the parameter from varying<br/>rank-two polarized moduli over Q"]
     DA -.-> DP["Parked · Exclude the remaining cases<br/>where p is the only odd witness"]
     classDef active fill:#d9f4e9,stroke:#24624c,color:#123c2f,stroke-width:3px
-    class LPM active
+    class LWR active
     click B href "Beal.lean"
     click SC href "#a-smaller-sum-in-the-same-square-classes"
     click SM href "#minimum-height-conic-descent"
@@ -205,7 +207,8 @@ flowchart TD
     click MF href "#mod-three-at-a-forced-cube-base-prime"
     click CAT href "#the-joint-root-degree-and-height"
     click CDG href "#unrestricted-height-from-one-base"
-    click LPM href "#current-direction"
+    click LPM href "#large-prime-powers-in-each-term"
+    click LWR href "#current-direction"
     click P href "#the-common-lift-modulo-p-squared"
     click H href "FullConjecture.md#a-height-estimate-that-would-suffice"
     click HC href "#height-from-three-prime-supports"
@@ -235,6 +238,7 @@ Each route links to its hypotheses and evidence. The [full results catalogue](Re
 
 | Route | Result and evidence |
 | --- | --- |
+| <a name="large-prime-powers-in-each-term"></a>Large prime powers in each term | For any term, let $T$ be the product of the companion exponents divided by $\log H$. Above an effective threshold, its prime-power factors at primes greater than $T^{1/4}$ have product at least $H^{1-\varepsilon}$. When all three ratios qualify, the conclusion holds in every term at a common cutoff, with disjoint prime supports. [Proof and threshold](Results.md#large-prime-powers-when-the-companion-exponents-vary) |
 | <a name="the-joint-root-degree-and-height"></a>The joint root degree and height | A bound on the primes of one base gives a height cutoff when its two normalized roots have bounded joint degree. If both companion exponents equal an odd prime, the equation forces a larger prime in the chosen base. This also gives a cutoff for equal companions in any placement. [Theorems and evidence](Results.md#height-from-one-base-when-both-companion-exponents-vary) |
 | <a name="retained-primes-from-the-cube-bases"></a>Retained primes from the cube bases | On every radical exception, primes occurring once in each cube-labelled base and away from $6rsu$ have product greater than $H^{1/10}$. Each supplies the retained prime for the comparison at the largest exponent. The largest of them divided by that exponent tends to infinity with $H$. [Proof, height floor and research record](Results.md#the-radical-exceptions-supply-a-retained-frey-prime) |
 | <a name="prime-growth-in-each-base"></a>Prime growth in each base | Whenever $H^{103}\le R^{156}$, each largest base prime $P$ exceeds $c\,\log_2 H\,\log_3 H/\log_4 H$ for every fixed $0<c<1/2$ above an effective threshold. Here $\log_j$ is the $j$-fold natural logarithm. If either companion label exceeds three, $P>(\log H)/14$ at every height. [Proof, stronger bounds and research record](Results.md#how-quickly-the-largest-prime-in-each-base-must-grow) |

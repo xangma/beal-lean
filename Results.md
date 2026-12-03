@@ -46,7 +46,7 @@ A rational lift through the dual isogeny exists exactly when two terms are cubes
 
 ## Large prime powers when the companion exponents vary
 
-Choose any term $N$ in a primitive three-power equality of height $H$, and let $k,m$ be its companion exponents. Write $T=km/\log H$. For each $0<\varepsilon<1$, once $T$ exceeds an effective threshold depending only on $\varepsilon$, the prime powers in $N$ at primes greater than $T^{1/4}$ have product at least $H^{1-\varepsilon}$. This applies even to the smaller summand and allows all prime supports to grow. If the least of the three exponent products divided by $\log H$ exceeds the threshold, every base supplies a distinct prime above its common fourth-root cutoff. Small exponent products and terms with enough size at larger primes remain open. [Proof and effective threshold](BalancedOutsidePrimes.md#large-prime-powers-when-the-companion-exponents-vary) · [Research record](research/records/large-prime-factors-with-varying-companion-exponents.json)
+Choose any term $N$ in a primitive three-power equality of height $H$, and let $k,m$ be its companion exponents. Write $T=km/\log H$. For each $0<\varepsilon<1$, once $T$ exceeds an effective threshold depending only on $\varepsilon$, the prime powers in $N$ at primes greater than $T^{1/4}$ have product at least $H^{1-\varepsilon}$. This one-term bound uses only the two companion powers. It applies even to the smaller summand and allows all prime supports to grow. When $T_*=\min(rs,ru,su)/\log H$ reaches the threshold, each of the three terms contributes at least $H^{1-\varepsilon}$ at primes above $T_*^{1/4}$. Primitivity makes those supports disjoint. One prime of high multiplicity in each term could supply the size required. Small exponent products also remain open. [Proof and effective threshold](BalancedOutsidePrimes.md#large-prime-powers-when-the-companion-exponents-vary) · [Research record](research/records/large-prime-factors-with-varying-companion-exponents.json)
 
 ## Height from the prime factors of all three terms
 
@@ -1279,6 +1279,8 @@ At $p=31$, a primitive solution with $3\mid BC$ and $5\mid AC$ would give a four
 ## Reproduce
 
 ### Lean and PARI/GP
+
+At worker revision `a153f17`, Lean 4.36.0 checks `Beal.moving_prime_log_loss`, `Beal.moving_prime_fourth_root_bound` and `Beal.moving_prime_common_cutoff` with `lake env lean ThreePowers.lean`. They verify the sum of the local and real losses, the fourth-root inequality with constant 500 and the simultaneous conclusion at a common cutoff. The same file checks the three signed divisibilities in `Beal.support_squared_differences`. The bounds for logarithmic forms and the sum over primes enter the written proof. [Proof, primary sources and research record](#large-prime-powers-when-the-companion-exponents-vary)
 
 At worker revision `b16042f`, Lean 4.36.0 checks `Beal.catalan_joint_norm_degree` and `Beal.catalan_unabsorbed_prime` with `lake env lean ThreePowers.lean`. These verify the divisibilities combining all denominator valuations and the prime factors left in the degree. The field attaining that degree, the signed height bound and the primitive divisor for equal companions have written proofs. [Theorems, references and records](#height-from-one-base-when-both-companion-exponents-vary)
 
