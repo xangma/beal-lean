@@ -12,8 +12,8 @@
     },
     {
       "role": "reported",
-      "statement": "For a largest reduced exponent p ≥ 5, an odd witness ℓ ≠ p with p ∤ vℓ(XYH) exists in the ranges of the diagonal-prime theorem.",
-      "source": "DiagonalFreyPrime.md"
+      "statement": "A distinct odd witness ℓ with p ∤ vℓ(XYH) exists for some eligible prime label p≥5 if no eligible label is Wieferich to base two. The theorem gives additional cases and guarantees a witness specifically at the even label whenever that label is a non-Wieferich prime p≥5.",
+      "source": "DiagonalFreyPrime.md#using-all-labels-on-the-same-equality"
     },
     {
       "role": "reported",

@@ -6,11 +6,11 @@
 
 ## Current direction
 
-### Can all eligible exponents fail the prime-divisor test at once?
+### Can an exact trace force a prime congruent to one into the even base?
 
-Take a least-height primitive equality $X+Y=H$ and choose one reduced exponent for each term. For each prime exponent $p\ge5$ among the three, some odd prime $\ell$ occurs in $XYH$ with multiplicity indivisible by $p$. When $\ell\ne p$, the Frey curve rules out a positive-density set of prime divisors for the base of the chosen power. Could $p$ itself be the only such prime for every eligible choice of $p$? [Research record](research/records/simultaneous-singleton-witnesses.json) · [Existence of an odd witness](FreyDivisionFields.md#the-equality-supplies-a-transvection) · [Forbidden base divisors](FreyWitnessFrobenius.md)
+Two results concern the same even base $B$ in a primitive signed equality $a^d+c^e=B^p$. For distinct primes $d,e\ge7$ and sufficiently large prime $p$ for the pair, a trace inequality forces many primes to divide $B$. Given a distinct odd witness at $p$, the classical Frey curve also forbids a set of primes $q\equiv1\pmod p$ from dividing $B$. At these $q$ the existing forcing inequality always fails. [Research record](research/records/exact-trace-forced-base-prime.json) · [Forced-prime inequality](ToricIsogenyHeight.md#forced-primes-up-to-the-square-of-the-exponent) · [Forbidden divisors](FreyWitnessFrobenius.md)
 
-All choices use the same even term and the same prime multiplicities. Test whether simultaneous failure requires a base-two Wieferich exponent $w$, meaning $2^{w-1}\equiv1\pmod{w^2}$. If some other eligible $p$ fails this congruence, must the even term carry $w$, with $w^{p-1}\equiv1\pmod{p^2}$ and $p^{w-1}\equiv1\pmod{w^2}$? Even a guaranteed witness would leave the separate task of forcing a forbidden prime into the actual base. [Single-exponent result](DiagonalFreyPrime.md#signed-normalization-and-reciprocity) · [Remaining divisor question](research/records/force-forbidden-base-divisor.json)
+Take such a $q$ of residue degree one in the real multiplication field, with $q\nmid 2dep$ and $2\sqrt q+2<p$. If $q\nmid B$, good reduction would require the signed Frobenius trace to equal **exactly 2**. Can the three power conditions rule out that value at every possible reduction and ordering? This would force $q\mid B$. A contradiction would require that **same** $q$ to be forbidden for the actual equality. There is a distinct witness at the even exponent whenever $p$ is non-Wieferich to base two. [Trace comparison](ToricIsogenyHeight.md#forced-primes-up-to-the-square-of-the-exponent) · [Witness theorem for all three exponents](DiagonalFreyPrime.md#using-all-labels-on-the-same-equality) · [Remaining divisor question](research/records/force-forbidden-base-divisor.json)
 
 On the separate height route, write $X=A^r$, $Y=B^s$, $H=C^u$ and $R=\operatorname{rad}(ABC)$. Outside three exceptional sets of labels, the established $R^{156}<H^{103}$ would turn an effective upper bound $H\le K R^{3/2}$ into the finite check $2^{80}\le H<K^{104}$. This upper bound remains open. At level 129 a congruence prime escapes the proposed restriction on a sum with two exact powers. [Radical partition and height implication](ReciprocalRadical.md) · [Exact congruence and its scope](FullLevelFreyCongruences.md)
 
@@ -99,15 +99,18 @@ flowchart TD
     FI5 -->|Compare the actual torsion fields| FO["Fields at distinct odd primes are independent<br/>and the possible quadratic overlap is explicit"]
     FO --> FT["Retired · Exclude additional bases from<br/>the division-field intersection"]
     FI5 -->|Use the original powers when p is the sole witness| DA["An odd prime away from p is forced<br/>under explicit conditions on p and the even term"]
-    DA -.-> SW["Open · Can every eligible exponent<br/>be its own only odd-prime witness?"]
+    DA --> SW["Simultaneous witness failure requires<br/>a base-two Wieferich exponent"]
     DA -->|Compare inertia and Frobenius| WF["A positive-density set of primes<br/>cannot divide the chosen base"]
+    SW -->|A distinct witness in the covered cases| WF
     WF -.-> PF["Parked · Force an actual divisor of a base<br/>into its forbidden set"]
+    G -.-> FX["Open · Can the exact trace force a divisor<br/>congruent to one modulo the even exponent?"]
+    FX -.->|The same prime must be forbidden| PF
     WF --> RC["Retired · Force this divisor by<br/>companion-power reciprocity"]
     B --> CG["The four-point factor has good reduction<br/>away from the signature primes and 2"]
     CG --> RG["Retired · Recover the parameter from varying<br/>rank-two polarized moduli over Q"]
     DA -.-> DP["Parked · Exclude the remaining cases<br/>where p is the only odd witness"]
     classDef active fill:#d9f4e9,stroke:#24624c,color:#123c2f,stroke-width:3px
-    class SW active
+    class FX active
     click B href "Beal.lean"
     click SC href "#a-smaller-sum-in-the-same-square-classes"
     click SM href "#minimum-height-conic-descent"
@@ -160,7 +163,8 @@ flowchart TD
     click PS href "#polynomial-substitutions-from-one-equality"
     click FS href "#opposite-signs-at-the-full-level"
     click FC href "#same-sign-full-level-congruences"
-    click SW href "#current-direction"
+    click SW href "#witnesses-for-all-three-exponents"
+    click FX href "#current-direction"
     click P href "#the-common-lift-modulo-p-squared"
     click H href "FullConjecture.md#a-height-estimate-that-would-suffice"
     click HC href "#height-from-three-prime-supports"
@@ -190,6 +194,7 @@ Each route links to its hypotheses and evidence. The [full results catalogue](Re
 
 | Route | Result and evidence |
 | --- | --- |
+| <a name="witnesses-for-all-three-exponents"></a>Witnesses for all three exponents | Suppose some label is a prime at least five. At any height, if each such prime is its own only odd witness, one label must be Wieferich to base two. In the mixed case the even label must be Wieferich and satisfy two reciprocal congruences with each non-Wieferich label. Through 1093 the only possible failure has 1093 once on an odd term and labels 3 or 4 on the other two. [Theorem and scope](Results.md#witnesses-for-all-three-exponents) |
 | <a name="opposite-signs-at-the-full-level"></a>Opposite signs at the Frey curve’s level | Suppose a prime $q\ge5$ outside the conductor divides a full-level congruence index. At every multiplicative prime $\ell$ where the two forms have opposite signs, $q$ divides both $\ell+1$ and $v_\ell(\Delta_{\min})$. This applies across all reduced signatures. [Proof](FullLevelFreyCongruences.md#the-condition-at-a-retained-prime) |
 | <a name="counting-primitive-equalities-by-height"></a>Counting primitive equalities by height | For every $\varepsilon>0$, at most $C_\varepsilon T^\varepsilon$ distinct primitive term triples have height at most $T$, across all exponents and bases. The written proof gives a procedure for the constant. The bound permits isolated counterexamples and sparse infinite sets. Yi Yu's preprint obtained the growth rate for the broader Fermat–Catalan problem. [Proof and scope](PrimitiveEqualityCount.md) · [Yu's preprint](https://doi.org/10.5281/zenodo.24700489) |
 | <a name="radical-margin-by-signature"></a>Radical bound by exponent triple | Every reduced signature outside $(3,5,7)$, $(3,4,11)$ and the indicated two-cube family satisfies $R^{156}<H^{103}$. The first prime label in the two-cube family is $1\,000\,000\,009$. It passes the exponent tests. The existence of a corresponding equality remains open. [Partition, hypotheses and verification](ReciprocalRadical.md#the-partition) |

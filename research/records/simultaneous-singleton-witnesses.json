@@ -8,7 +8,7 @@
   "hypotheses": [
     {
       "role": "setting",
-      "statement": "Start with a least-height primitive positive equality X+Y=H and a reduced label for each term, independently 4 or an odd prime. Let I be the set of distinct labels p≥5 and V=XYH. The claim concerns I nonempty. For each p in I put T_p={odd primes l dividing V such that p does not divide v_l(V)}."
+      "statement": "Start with a primitive positive equality X+Y=H of any height and a reduced label for each term, independently 4 or an odd prime. Let I be the set of distinct labels p≥5 and V=XYH. The claim concerns I nonempty. For each p in I put T_p={odd primes l dividing V such that p does not divide v_l(V)}."
     },
     {
       "role": "reported",

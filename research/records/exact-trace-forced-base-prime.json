@@ -1,0 +1,48 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "exact-trace-forced-base-prime",
+  "question": "Can an exact trace force a prime congruent to one into the even base?",
+  "source": "README.md#current-direction",
+  "based_on": "f9f59b9da58c83a423beef341c93fafa8fb17622",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Fix distinct primes d,e≥7. Consider a primitive signed equality a^d+c^e=B^p with ac nonzero, B>1 even and prime p. All prime divisors and multiplicities are free."
+    },
+    {
+      "role": "reported",
+      "statement": "Above a pair-dependent ineffective cutoff for p, the full plus system in an ordering supplied by the equality is residually reducible at every coefficient prime above p. At a good place of norm Q its signed trace is Q+1 modulo p in the ring of integers of the real multiplication field, with all conjugates of absolute value at most 2√Q.",
+      "source": "ToricIsogenyHeight.md#forced-primes-up-to-the-square-of-the-exponent"
+    },
+    {
+      "role": "extra",
+      "statement": "Test auxiliary primes q outside 2dep of residue degree one in Q(ζ_d)^+ Q(ζ_e)^+, with q≡1 modulo p and 2√q+2<p. Existence in the required range or in a specified forbidden set is a separate question."
+    }
+  ],
+  "claim": "For a family of admissible (d,e,p,q) with unbounded p, every locally primitive reduction with q not dividing B and all three prescribed powers fails to have signed trace 2 in every ordering that could supply residual reducibility. In that family the equation and residual reducibility force q to divide B.",
+  "connection": "This would force a divisor in the residue class used by the classical Frey obstruction. Excluding the equality also requires a distinct witness at the even exponent and membership of this same q in its coefficient-dependent forbidden set.",
+  "method": "At q not dividing B the signed trace s is 2 modulo p and every conjugate of (s−2)/p has absolute value below one. Test the exact value s=2 on all locally admissible reductions, including when an outside base is divisible by q. Look for a criterion over varying exponents or a family of compatible reductions that sets its limit.",
+  "outcome": "open",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "ToricIsogenyHeight.md#forced-primes-up-to-the-square-of-the-exponent",
+      "scope": "The existing distance inequality cannot force q≡1 modulo p, for which Q+1 is 2 modulo p. Its good-reduction statement and bound at all coefficient primes supply the exact-trace test."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "FreyWitnessFrobenius.md#what-the-equality-supplies-at-two-places",
+      "scope": "Every prime in the forbidden set is 1 modulo p. The local comparison also depends on the extracted coefficients and the retained witness."
+    }
+  ],
+  "remaining": "Determine which admissible primes exclude every trace-two reduction in all allowed orderings. A bounded calculation would establish only its tested range. A forced prime still needs the forbidden Frobenius action for the actual coefficients. The large-p cutoff depends on d,e, and this approach gives no conclusion here for a small or repeated outside label.",
+  "related": [
+    {"relation": "depends_on", "id": "both-outside-primes-divide-the-even-base-at-large-exponents"},
+    {"relation": "consults", "id": "even-base-superelliptic-height-comparison"},
+    {"relation": "consults", "id": "simultaneous-singleton-witnesses"},
+    {"relation": "consults", "id": "force-forbidden-base-divisor"}
+  ]
+}
