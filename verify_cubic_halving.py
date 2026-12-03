@@ -62,8 +62,11 @@ def verify_double(a, b):
 
     pairs = ((a, f), (b, g), (c, h))
     even_index = next(i for i, (term, _) in enumerate(pairs) if term % 2 == 0)
+    assert a * f + c * h == b * g
+    assert all((i * form)**2 < 3 * height for i, form in pairs)
     u, v = (value // 2 for value in pairs[even_index])
     assert gcd(u, v) == 1 and (u + v) % 2
+    assert (4 * u * v) % 8 == 0
     center, step = (v, u) if delta == 1 else (u, v)
     progression = [abs(center + j * step) for j in (-3, -1, 1, 3)]
     labels = sorted(sorted(pair) for pair in pairs if pair[0] % 2)

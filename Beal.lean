@@ -791,4 +791,118 @@ theorem cohn_simple_prime_product {H H' R J : ℕ} (hH : 0 < H) (hJ : J ≠ 0)
 #print axioms primitive_congruence_witness
 #print axioms exists_solution_with_parameter
 
+/-- Multiply the primewise bounds for a half factor. Only 2 may need
+a correction to recover the indicated power of the radical. -/
+theorem half_factor_radical {J m d : ℕ} (hJ : J ≠ 0)
+    (hv : ∀ j ∈ J.primeFactors, m ≤ J.factorization j + if j = 2 then d else 0) :
+    (∏ j ∈ J.primeFactors, j)^m ≤ J * 2^d := by
+  classical
+  calc
+    _ = ∏ j ∈ J.primeFactors, j^m := by rw [Finset.prod_pow]
+    _ ≤ ∏ j ∈ J.primeFactors, j^(J.factorization j) * (if j = 2 then 2^d else 1) := by
+      apply Finset.prod_le_prod
+      intro j hj
+      have h := hv j hj
+      by_cases htwo : j = 2
+      · subst j
+        have h' : m ≤ J.factorization 2 + d := by simpa using h
+        simpa [pow_add] using Nat.pow_le_pow_right (by decide : 0 < 2) h'
+      · have h' : m ≤ J.factorization j := by simpa [htwo] using h
+        simpa [htwo] using Nat.pow_le_pow_right (Nat.prime_of_mem_primeFactors hj).pos h'
+    _ ≤ J * 2^d := by
+      rw [Finset.prod_mul_distrib, ← Nat.prod_primeFactors_pow_factorization hJ]
+      apply Nat.mul_le_mul_left
+      by_cases htwo : 2 ∈ J.primeFactors <;> simp [Finset.prod_ite_eq', htwo]
+      exact Nat.succ_le_of_lt (by positivity)
+
+/-- At a prime supported on exactly one half factor, a label prime to three
+survives in the product with the cubic weight removed. -/
+theorem half_noncubic_valuation {i F z p j : ℕ} (hi : i ≠ 0) (hF : F ≠ 0)
+    (hp : p.Prime) (hp3 : p ≠ 3) (he : i*F^3 = z^p)
+    (hdis : i.factorization j = 0 ∨ F.factorization j = 0)
+    (hpos : 0 < (i*F).factorization j) : p ≤ (i*F).factorization j := by
+  have hv := congrArg (fun t : ℕ => t.factorization j) he
+  simp only [Nat.factorization_mul hi (pow_ne_zero _ hF), Nat.factorization_pow,
+    Finsupp.add_apply, Finsupp.smul_apply, smul_eq_mul] at hv
+  rw [Nat.factorization_mul hi hF, Finsupp.add_apply] at hpos ⊢
+  apply Nat.le_of_dvd hpos
+  rcases hdis with h | h
+  · rw [h, Nat.zero_add] at hv ⊢
+    have hdiv : p ∣ 3*F.factorization j := ⟨_, hv⟩
+    exact (hp.dvd_mul.mp hdiv).resolve_left fun hd =>
+      hp3 ((Nat.prime_dvd_prime_iff_eq hp Nat.prime_three).mp hd)
+  · rw [h, Nat.mul_zero, Nat.add_zero] at hv
+    rw [h, Nat.add_zero]
+    exact ⟨_, hv⟩
+
+/-- With b=a+k, the two linear products add to the one indexed by b.
+The common normalization divides every product by the same delta. -/
+theorem half_linear_product_sum (a k : ℕ) :
+    a*(a+2*(a+k)) + (2*a+k)*k = (a+k)*(2*a+(a+k)) := by ring
+
+/-- Every normalized linear product has square below three times the
+original height, independent of which output carries which label. -/
+theorem half_linear_product_size {J b F : ℕ} (hb : 0 < b) (hF : 0 < F)
+    (hJ : J ≤ b*F) (hscale : b < 3*F) : J^2 < 3*(b*F^3) := calc
+  _ ≤ (b*F)^2 := Nat.pow_le_pow_left hJ _
+  _ = (b*F^2)*b := by ring
+  _ < (b*F^2)*(3*F) := Nat.mul_lt_mul_of_pos_left hscale (by positivity)
+  _ = _ := by ring
+
+/-- Combine the actual radical factors. The two possible dyadic losses
+after raising to a common power are 2^84 and 2^120. -/
+theorem half_radical_product {r x y H J K c d : ℕ}
+    (hr : r^3 ≤ H) (hx : x^5 ≤ c*J) (hy : y^7 ≤ d*K)
+    (hJ : J^2 < 3*H) (hK : K^2 < 3*H) (hcd : c^42*d^30 ≤ 2^120) :
+    (r*x*y)^105 < 2^60*3^18*H^53 := by
+  have hH : 0 < H := by omega
+  have hlarge : (r*x*y)^210 < 2^120*3^36*H^106 := calc
+    _ = (r^3)^70 * (x^5)^42 * (y^7)^30 := by ring
+    _ ≤ H^70 * (c*J)^42 * (d*K)^30 :=
+      Nat.mul_le_mul (Nat.mul_le_mul (Nat.pow_le_pow_left hr _) (Nat.pow_le_pow_left hx _))
+        (Nat.pow_le_pow_left hy _)
+    _ = (c^42*d^30*H^70) * (J^2)^21 * (K^2)^15 := by ring
+    _ ≤ (2^120*H^70) * (3*H)^21 * (K^2)^15 :=
+      Nat.mul_le_mul_right _ (Nat.mul_le_mul (Nat.mul_le_mul_right _ hcd)
+        (Nat.pow_le_pow_left hJ.le _))
+    _ < (2^120*H^70) * (3*H)^21 * (3*H)^15 :=
+      Nat.mul_lt_mul_of_pos_left (Nat.pow_lt_pow_left hK (by decide)) (by positivity)
+    _ = _ := by ring
+  by_contra! h
+  exact hlarge.not_ge (calc
+    2^120*3^36*H^106 = (2^60*3^18*H^53)^2 := by ring
+    _ ≤ ((r*x*y)^105)^2 := Nat.pow_le_pow_left h 2
+    _ = (r*x*y)^210 := by ring)
+
+/-- Absorb the absolute factor with the elementary height floor, then
+with the stronger published height floor. -/
+theorem half_radical_uniform_exponents {R H : ℕ} (h7 : 2^7 ≤ H)
+    (h : R^105 < 2^60*3^18*H^53) :
+    R^35 < H^22 ∧ (2^80 ≤ H → R^840 < H^433) := by
+  have h90 : R^105 < 2^90*H^53 :=
+    h.trans_le (Nat.mul_le_mul_right _ (by decide : 2^60*3^18 ≤ (2:ℕ)^90))
+  constructor
+  · have hc : (2:ℕ)^90 ≤ H^13 :=
+      (by decide : (2:ℕ)^90 ≤ (2^7)^13).trans (Nat.pow_le_pow_left h7 13)
+    by_contra! hcontra
+    exact h90.not_ge (calc
+      2^90*H^53 ≤ H^13*H^53 := Nat.mul_le_mul_right _ hc
+      _ = (H^22)^3 := by ring
+      _ ≤ (R^35)^3 := Nat.pow_le_pow_left hcontra 3
+      _ = R^105 := by ring)
+  · intro h80
+    calc
+      R^840 = (R^105)^8 := by ring
+      _ < (2^90*H^53)^8 := Nat.pow_lt_pow_left h90 (by decide)
+      _ = (2^80)^9*H^424 := by ring
+      _ ≤ H^9*H^424 := Nat.mul_le_mul_right _ (Nat.pow_le_pow_left h80 9)
+      _ = H^433 := by ring
+
+#print axioms half_factor_radical
+#print axioms half_noncubic_valuation
+#print axioms half_linear_product_sum
+#print axioms half_linear_product_size
+#print axioms half_radical_product
+#print axioms half_radical_uniform_exponents
+
 end Beal

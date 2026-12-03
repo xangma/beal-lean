@@ -3,7 +3,7 @@
   "schema_version": 2,
   "id": "radical-bound-on-the-rational-half-branch",
   "question": "Does a rational half force a uniform radical bound below two thirds?",
-  "source": "README.md#current-direction",
+  "source": "HalfRadical.md",
   "based_on": "41430bef2e93c5a3daa4c756be7002ca7707610f",
   "hypotheses": [
     {
@@ -21,11 +21,32 @@
       "source": "Results.md#the-four-halves-determine-the-frey-mod-3-image"
     }
   ],
-  "claim": "There is an explicit constant κ<2/3, independent of all exponents, bases and heights, such that every least-height primitive equality admitting a rational half satisfies R<H^κ. Test κ=103/156 first.",
-  "connection": "A proof would force every least-height counterexample failing this radical inequality into the full mod-3 image case. On the covered branch, an independent effective upper bound H≤K R^(3/2) would leave a bounded range of heights to check.",
-  "method": "Use the two coprime factors i and F_i in each odd output i F_i³ and the exact even output 16uv³. Measure repeated prime factors of the actual three bases and bound the sizes of the forms relative to H in every placement. Distinguish an odd cube label from an exponent coprime to three. Use the earlier partition and no-half theorem to restrict the remaining configurations. If the target remains open, identify the strongest proved saving and the exact configurations where it falls short.",
-  "outcome": "open",
+  "claim": "Every such equality satisfies R^105 < 2^60·3^18 H^53 and R^35 < H^22. This proves the requested R^156 < H^103 without a numerical height search. The established H≥2^80 yields R^840 < H^433, a margin of 127/840 below two thirds.",
+  "connection": "Every least counterexample failing R^156<H^103 must have full classical Frey mod-3 image and be in the exceptional signature sets of the reciprocal partition. An independent effective H≤K R^(3/2) would give H<K^(560/127) on the rational-half branch.",
+  "method": "Use the two-cube dyadic exclusion and the earlier fourth-power and repeated-label exclusions. The smaller products J_i=i F_i satisfy J_a+J_c=J_b and J_i²<3H in every placement. At labels p≥5 every odd prime of J_i occurs there to multiplicity divisible by p. At two the one even product has valuation at least three. Combine the bounds for the radicals of the three genuine powers using their sorted labels.",
+  "outcome": "proved",
   "evidence": [
+    {
+      "kind": "written_proof", "covers": "claim", "source": "HalfRadical.md",
+      "scope": "Uniform bound in all placements and multiplicities, unconditional elimination of the two-cube half case, absorption of the constant and the full-image consequence."
+    },
+    {
+      "kind": "lean_proof", "covers": "support", "source": "Beal.lean", "declaration": "Beal.half_noncubic_valuation", "command": "lake env lean Beal.lean",
+      "scope": "Transfers divisibility from the output valuation to iF_i at a prime supported on just one factor. Beal.half_factor_radical combines the valuations with the dyadic correction."
+    },
+    {
+      "kind": "lean_proof", "covers": "support", "source": "Beal.lean", "declaration": "Beal.half_radical_product", "command": "lake env lean Beal.lean",
+      "scope": "Combines the three radical inequalities to give the constant 2^60·3^18. Beal.half_linear_product_sum and Beal.half_linear_product_size verify the size identities."
+    },
+    {
+      "kind": "lean_proof", "covers": "support", "source": "Beal.lean", "declaration": "Beal.half_radical_uniform_exponents", "command": "lake env lean Beal.lean",
+      "scope": "Deduces both pure-power bounds from their respective height floors. The geometric and published signature results are inputs to the written proof."
+    },
+    {
+      "kind": "computation", "covers": "support", "source": "verify_cubic_halving.py", "command": "python3 -B verify_cubic_halving.py",
+      "domain": "All 1,101 coprime pairs 0<a<b≤60. The inverse test also covers all 8,771 primitive unordered positive sums with 3≤H≤240.",
+      "scope": "Checks the normalized group-law outputs, linear-product identity, all three square bounds and the factor eight across 12 parity and normalization cases. These doubles need not be three powers."
+    },
     {
       "kind": "written_proof",
       "covers": "support",
@@ -45,9 +66,10 @@
       "scope": "The elementary radical comparison and published signature exclusions give 103/156 outside the three listed sets of signatures, independently of rational halving."
     }
   ],
-  "remaining": "The half gives exact prime multiplicities in its factored outputs. A uniform saving in terms of H has yet to be shown in the surviving cases, including the unbounded two-cube family. A radical inequality alone gives neither an upper bound for H nor a contradiction on the full-image branch.",
+  "remaining": "The full mod-3 image branch still admits the exceptional signature sets of the general partition. On the half branch neither an independent height upper bound nor exclusion of the remaining distinct odd prime signatures is established.",
   "related": [
     {"relation": "depends_on", "id": "reciprocal-radical-partition"},
+    {"relation": "depends_on", "id": "two-cube-terms-exclude-a-rational-half"},
     {"relation": "depends_on", "id": "what-rational-halving-forces-at-least-height"},
     {"relation": "depends_on", "id": "fourth-powers-and-repeated-exponents-rule-out-rational-halves"},
     {"relation": "depends_on", "id": "the-four-halves-determine-the-frey-mod-3-image"},
