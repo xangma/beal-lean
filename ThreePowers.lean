@@ -6223,4 +6223,35 @@ theorem odd_neighbors_double_descent {D O : ℕ} (hO : 0 < O) (hc : 2 < O+D) :
 #print axioms odd_neighbors_four
 #print axioms odd_neighbors_double_descent
 
+/-- A signed cubic character row is the difference of the two companion sums. -/
+theorem cube_partition_signed_row {ι : Type*} (s : Finset ι) (w f : ι → ZMod 3)
+    (i : ZMod 3) :
+    (∑ t ∈ s, w t * (f t - i)) =
+      (∑ t ∈ s, if f t = i+1 then w t else 0) -
+      (∑ t ∈ s, if f t = i-1 then w t else 0) := by
+  have colors : ∀ a b : ZMod 3, a-b =
+      (if a = b+1 then 1 else 0) - (if a = b-1 then 1 else 0) := by decide
+  rw [← Finset.sum_sub_distrib]
+  apply Finset.sum_congr rfl
+  intro t _
+  rw [colors (f t) i]
+  split_ifs <;> ring
+
+/-- A row with one nonzero off-diagonal weight forces the two primes onto one term. -/
+theorem cube_partition_one_weight {ι : Type*} [DecidableEq ι] (s : Finset ι)
+    (w f : ι → ZMod 3) {q t : ι} (ht : t ∈ s) (hw : w t ≠ 0)
+    (hzero : ∀ j ∈ s, j ≠ t → w j = 0)
+    (hr : (∑ j ∈ s, w j * (f j - f q)) = 0) : f t = f q := by
+  rw [Finset.sum_eq_single_of_mem t ht (fun j hj h => by rw [hzero j hj h, zero_mul])] at hr
+  exact sub_eq_zero.mp ((mul_eq_zero.mp hr).resolve_left hw)
+
+/-- Integral scaling of a marked abscissa removes the coefficient in its denominator. -/
+theorem cube_partition_dilation {A d z : ℚ} (e : ℕ) (hd : d ≠ 0) (hz : z ≠ 0) :
+    d^2 * (A / (d*z^e)^2) = A / (z^e)^2 := by
+  field_simp
+
+#print axioms cube_partition_signed_row
+#print axioms cube_partition_one_weight
+#print axioms cube_partition_dilation
+
 end Beal

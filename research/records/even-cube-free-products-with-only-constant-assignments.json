@@ -1,0 +1,31 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "even-cube-free-products-with-only-constant-assignments",
+  "question": "Which even cube-free products force all coefficient primes onto one term and exclude a primitive equality?",
+  "source": "FixedCubeHeight.md#the-coefficient-assignment-as-a-linear-equation",
+  "based_on": "60598e85f47fdfb3e8208406f5004da22820df44",
+  "hypotheses": [
+    {"role": "setting", "statement": "Write XYH=nt³ for any positive primitive equality X+Y=H in three nonunit powers of independently reduced label 4 or an odd prime. Each prime q of the cube-free integer n belongs to exactly one term, recorded by f(q) in F₃."},
+    {"role": "extra", "statement": "For the exclusion take n even with matrix nullity one. The matrix uses the weights v_q(n), the nontrivial cubic character at each q≡1 modulo 3 in n, and the cubic character modulo 9 if 3 divides n. All other prime support, coordinate multiplicities and the rank are unrestricted."},
+    {"role": "reported", "statement": "The signed primitive two-cube equation has no nontrivial solutions for label 4 or prime labels through 13. For prime label at least 17 its target is odd, divisible by three, and the even cube has valuation three.", "source": "https://samirsiksek.github.io/siksek.github.io/papers/qr8.pdf#page=4"}
+  ],
+  "claim": "The coefficient assignment is in the kernel. Consequently every equality with even n requires nullity at least two. In particular one can return K(n)=0 on the stated nullity-one inputs. They include n=2^α 3^β ∏q_j^γ with any number of recursively chosen q_j≡1 modulo 9, at which 2 is a noncube and 3 and each other q_i are cubes, for α,γ in {1,2} and β in {0,1,2}.",
+  "connection": "This excludes all primitive Beal equalities on a computable class of cube-free products, including throughout unbounded support. No least-height or rank hypothesis is needed.",
+  "method": "Apply a cubic character to the two unit terms in the signed sum at each row prime. At 3 the occupied term is a true power divisible by nine. Signed companion weights give a linear row over F₃. A constant assignment gives two genuine cubes with the entire coefficient n on the designated power. Chen–Siksek excludes an even target. To extend the family, Chebotarev separates the cube root of 2 from the splitting field for the existing odd primes and their cube roots by ramification at 2.",
+  "outcome": "proved",
+  "evidence": [
+    {"kind": "written_proof", "covers": "claim", "source": "FixedCubeHeight.md#the-coefficient-assignment-as-a-linear-equation", "scope": "All signed placements, all independent labels and coefficient weights. Proves necessity and the even-input exclusion from the signed two-cube parity theorem."},
+    {"kind": "written_proof", "covers": "claim", "source": "FixedCubeHeight.md#an-unbounded-family-of-excluded-inputs", "scope": "Constructs the excluded inputs for every number of factors by successive finite splitting conditions and Eisenstein at 2."},
+    {"kind": "lean_proof", "covers": "support", "source": "ThreePowers.lean", "declaration": "Beal.cube_partition_signed_row", "command": "lake env lean ThreePowers.lean", "scope": "The signed row equals the difference of the two companion weights."},
+    {"kind": "lean_proof", "covers": "support", "source": "ThreePowers.lean", "declaration": "Beal.cube_partition_one_weight", "command": "lake env lean ThreePowers.lean", "scope": "A row with a single nonzero off-diagonal weight forces equal assignments at its two prime indices."},
+    {"kind": "computation", "covers": "support", "source": "verify_cube_product_partition.py", "domain": "Two arithmetic replays on 42 and 98, including both valuation weights and both row types.", "command": "python3 -B verify_cube_product_partition.py 42 && python3 -B verify_cube_product_partition.py 98", "scope": "At n=42 the rows mod 9 and mod 7 are (1,1,1) and (1,2,0), of rank two. At n=98 the mod-7 row is (1,2), of rank one. Both have nullity one. The primitive control 5³−3³=98 has two cubes and a third term that fails the proper-power requirement."},
+    {"kind": "reference", "covers": "support", "source": "https://samirsiksek.github.io/siksek.github.io/papers/qr8.pdf#page=4", "scope": "Chen–Siksek, Theorem 2 and Proposition 2.1(i)–(iii), for signed nontrivial primitive solutions."},
+    {"kind": "reference", "covers": "support", "source": "https://websites.math.leidenuniv.nl/algebra/Lenstra-Chebotarev.pdf#page=3", "scope": "Chebotarev guarantees infinitely many unramified primes realizing the specified nonidentity Frobenius conjugacy class."}
+  ],
+  "remaining": "A nonconstant kernel vector need not come from any integer terms. Odd n with only constant assignments still allow the odd two-cube target, subject to its independently proved restrictions. The general effective bound is open.",
+  "related": [
+    {"relation": "extends", "id": "effective-height-at-fixed-cube-free-product"},
+    {"relation": "consults", "id": "prime-beyond-three-in-the-cube-free-product"}
+  ]
+}
