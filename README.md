@@ -6,11 +6,11 @@
 
 ## Current direction
 
-### Which of the 54 mixed equations do known primitive-solution lists exclude?
+### Can the two Frey curves rule out a global match at large target exponents?
 
-In a primitive counterexample, remove all factors of 2 and 3 from each of the three terms. If each remainder is a cube or a fourth power, the counterexample must occur on one of 54 signed equations. This list allows the original exponents to vary. The new test asks which equations can be settled at every height using the primitive solutions in Jaswal’s Theorem 1.1(d)–(g). [Research record](research/records/primitive-reductions-of-the-mixed-coefficient-equations.json) · [The 54 equations](MixedPowerAssignments.md#the-remaining-coefficient-equations)
+Choose a term $Z^p$ of prime exponent in a primitive counterexample and write the other two terms with signs as $A=ax^3$ and $B=by^3$, so $A+B=Z^p$. The equality gives two elliptic curves, the classical Frey curve and the curve attached to the cubic form $ax^3+by^3$. Fix the two cube-free parts $a,b$ other than $(1,1)$. At sufficiently large $p$, the cubic curve must have the same Galois action on its $p$-torsion as one of the rational comparison curves of Bennett–Dahmen. The choice of comparison curve is part of the problem. [Research record](research/records/two-frey-curves-at-primes-of-the-cubic-target.json) · [Modular comparison](FixedCompanionCubes.md#the-actual-comparison)
 
-One row has terms $2x^3$, $3y^3$ and $z^4$, with $z>1$. Part (e) lists the primitive solutions of $z^4+3y^3+2x^3=0$. The worker is checking all three placements and which other rows can be transferred while keeping the coordinates integral and coprime. Eliminating every row would force at least one term of every counterexample to have a remainder that is neither a cube nor a fourth power. [Scope of the test](Results.md#primitive-reductions-of-the-mixed-coefficient-equations) · [Jaswal, Theorem 1.1](https://manvirjaswal.github.io/papers/seven-equations/jaswal-seven-generalized-fermat-equations.pdf#page=2)
+Every prime dividing $Z$ occurs in the same target on both curves. Can their local Galois actions at those primes, together with the two original companion powers, bound $p$ for a fixed non-CM comparison whose $j$-invariant is integral at 2 and 3? The reference $E_{8,-1}$ is a test case. Earlier examples match it at the coefficient primes and have both companion powers, but a prime dividing their sum exactly once prevents the third power. The current test keeps the true third power and allows every prime divisor of its base to vary. [Test and remaining cases](Results.md#two-frey-curves-at-the-primes-of-the-cubic-target) · [Earlier comparison](FixedCompanionCubes.md#a-nonaxis-rational-comparison)
 
 ## Pathways to resolving the conjecture
 
@@ -27,7 +27,7 @@ config:
 ---
 flowchart TD
     accTitle: Which arguments reach a primitive Beal equality
-    accDescr: A small term bounds the exponent when two cube-free parts are fixed. The active question asks which of the 54 possible failures of the same-term prime tests are excluded by known primitive-solution lists.
+    accDescr: Three of the 54 possible mixed equations are excluded at every height. The active question compares the two Frey curves at primes dividing a genuine target power.
     B["A hypothetical primitive equality"]
     B -->|Squarefree parts of all three terms| SC["A smaller positive primitive sum exists<br/>in the same three square classes"]
     SC --> SM["Retired · Use a minimum-height conic point<br/>to descend with all three powers"]
@@ -156,6 +156,8 @@ flowchart TD
     CBS -->|Modulo nine excludes both| CBQ["Every counterexample has a prime at least five<br/>left after removing cubes"]
     C2L["Two genuine companion powers can pass<br/>all comparisons at the fixed coefficient primes"]
     C2L --> C2F["Parked · Bound heights from<br/>those local comparisons alone"]
+    C2L -.-> C2G["Can both Frey curves exclude a global<br/>torsion match at large target exponents?"]
+    M -.-> C2G
     B -->|Factor the signed cubic norm| C2I["Two valuations or one ideal class and one unit<br/>decide whether the cubic factor has a root"]
     C2I --> C2H["One small term bounds the target exponent<br/>at two fixed cube-free parts"]
     C2H -.-> C2U["Parked · Bound the target exponent when<br/>all three logarithmic sizes are close"]
@@ -169,7 +171,8 @@ flowchart TD
     B -->|Test all mixed coefficient assignments| C34M["Every failure puts distinct prime exponents<br/>on the even term and the odd multiple of three"]
     C34T --> C34M
     C34M -.-> C34A
-    C34M -.-> C34J["Which mixed equations reduce to known<br/>lists of primitive solutions?"]
+    C34M --> C34J["Three signed equations are excluded<br/>at every height"]
+    C34J -.-> C34A
     CBQ -.-> PQL["Parked · Bound the largest exponent<br/>from the two forced primes"]
     KFO -.-> PQL
     CBQ -->|Both companions are cubes outside 2 and 3| PQB["The least cube witness gives<br/>an effective exponent bound"]
@@ -185,7 +188,7 @@ flowchart TD
     CG --> RG["Retired · Recover the parameter from varying<br/>rank-two polarized moduli over Q"]
     DA -.-> DP["Parked · Exclude the remaining cases<br/>where p is the only odd witness"]
     classDef active fill:#d9f4e9,stroke:#24624c,color:#123c2f,stroke-width:3px
-    class C34J active
+    class C2G active
     click B href "Beal.lean"
     click SC href "#a-smaller-sum-in-the-same-square-classes"
     click SM href "#minimum-height-conic-descent"
@@ -282,6 +285,7 @@ flowchart TD
     click CBS href "#cube-free-parts-supported-on-two-and-three"
     click CBQ href "#a-prime-beyond-three-in-every-cube-free-product"
     click C2L href "#local-comparisons-at-two-fixed-cube-free-parts"
+    click C2G href "#current-direction"
     click C2F href "#finiteness-from-the-coefficient-primes-alone"
     click C2I href "#the-root-criterion-for-the-cubic-factor"
     click C2N href "#a-root-for-every-large-target-exponent"
@@ -293,7 +297,7 @@ flowchart TD
     click C34M href "#mixed-power-assignments"
     click C34 href "#one-prime-for-both-power-tests-at-every-height"
     click C34A href "#same-term-exceptions"
-    click C34J href "#current-direction"
+    click C34J href "#three-mixed-equations-excluded-at-every-height"
     click PQL href "#two-witness-exponent-bound"
     click PQB href "#exponent-bounds-at-the-least-witnesses"
     click PQD href "#trace-degrees-at-fixed-witnesses"
@@ -332,6 +336,7 @@ Each route links to its hypotheses and evidence. The [full results catalogue](Re
 
 | Route | Result and evidence |
 | --- | --- |
+| <a name="three-mixed-equations-excluded-at-every-height"></a>Three mixed equations excluded at every height | In a possible failure of the two prime tests, the terms cannot be $2x^3,3y^3,z^4$ in any placement. Their signs give a primitive point of $w^4+3v^3+2u^3=0$ with even $u$ and $\lvert w\rvert>1$. The two rational parameters in the relevant descent branch each make a cube coordinate zero. The classification covers every permitted original exponent. [Proof and source replay](MixedPrimitiveLists.md#the-three-exclusions) · [Research record](research/records/primitive-reductions-of-the-mixed-coefficient-equations.json) |
 | <a name="a-small-term-bounds-the-cubic-target-exponent"></a>A small term bounds the cubic target exponent | Fix two coprime cube-free parts $a,b$ other than $(1,1)$ in a primitive signed equality $ax^3+by^3=Z^p$, with $Z>1$ coprime to 3 and prime $p\ge5$. If the smallest absolute term is at most $H^{1-\delta}$ for fixed $0<\delta<1$, the proof gives a computable exponent cutoff and finitely many heights. The maximum height is ineffective. [Size bound](CubicUnitHeights.md#three-archimedean-distances) · [Research record](research/records/logarithmic-sizes-with-two-fixed-cube-free-parts.json) |
 | <a name="even-cube-free-products-excluded-by-the-matrix"></a>Even cube-free products excluded by the matrix | Write $XYH=nt^3$ with $n$ cube-free. A cubic residue matrix computed from $n$ restricts which term can contain each prime. For even $n$, if only constant assignments survive, the other two terms must be cubes and the even target is impossible. This excludes an infinite family at every height, with arbitrarily many prime divisors and all exponents free. [Proof and examples](FixedCubeHeight.md#the-coefficient-assignment-as-a-linear-equation) · [Research record](research/records/even-cube-free-products-with-only-constant-assignments.json) |
 | <a name="two-odd-primes-in-the-even-base"></a>Two odd squares force two odd prime divisors | In a least-height counterexample with two odd squares, at least two distinct odd primes divide the even base. If the even term is a square or a cube, this holds at every height. For a cube one of the primes is 3. A separate descent works with arbitrarily many prime divisors when the even base is $2Z^{e-1}$, its exponent is $e\ge4$ and the odd squares carry odd prime exponents. [Proof](OddSquareNeighbors.md) · [Even-base record](research/records/two-odd-primes-in-the-even-base-of-an-odd-square-equality.json) · [Descent record](research/records/descent-from-twice-the-even-half.json) |
@@ -455,7 +460,7 @@ Each route links to its hypotheses and evidence. The [full results catalogue](Re
 | <a name="an-effective-height-for-every-cube-free-product"></a>An effective height for every cube-free product | An effective bound for any one of the three cube coordinates would suffice. Starting from a nonboundary point on $x^3+y^3=nw^3$ with cube-free $n>2$, all three coordinates can acquire arbitrarily many new prime divisors while preserving their valuations at any prescribed finite set. Reopen with an argument using the third global power on the inputs that survive the matrix. [Proof and exact scope](FixedCubeHeight.md#what-finite-denominator-data-can-preserve) · [Height question](research/records/effective-height-at-fixed-cube-free-product.json) |
 | <a name="excluding-two-odd-squares"></a>Excluding two odd squares | With several odd primes in the even base, both the sum and the difference of the coprime halves can still be required to be powers while neither the even half nor its double supplies the power needed for descent. A restriction on both odd roots that covers these bases would reopen the route. [Remaining cases](OddSquareNeighbors.md#scope-of-the-descent) · [Research record](research/records/odd-multiplicity-prime-on-an-odd-term.json) |
 | <a name="two-witness-exponent-bound"></a>A bound from the two least witnesses alone | A uniform bound for the largest exponent would require control from the third global power when both modular traces have growing degree, or a different argument that also covers retained primes. [Remaining implication](TwoWitnessExponents.md#what-the-classical-comparison-gives-at-both-primes) · [Research record](research/records/largest-exponent-from-two-forced-primes.json) |
-| <a name="same-term-exceptions"></a>Both tests on one term at every height | Only finitely many heights can fail. The local tests leave 54 signed equations, each with solutions at 2 and 3 to arbitrary precision. The current test compares these equations with known primitive-solution lists. A global obstruction is still needed for any survivors with distinct prime exponents on the even term and the odd multiple of three. [Remaining equations](MixedPowerAssignments.md#the-remaining-coefficient-equations) · [Research record](research/records/both-power-tests-on-one-term-at-every-height.json) |
+| <a name="same-term-exceptions"></a>Both tests on one term at every height | Only finitely many heights can fail. The local tests leave 54 signed equations, and the primitive-solution lists exclude three. Of the 51 survivors, 21 force a common factor on the comparison model and 30 have no allowed rational rescaling to it. Reopen with a global argument covering the remaining equations with their two distinct original prime powers. [Surviving patterns](MixedPrimitiveLists.md#rational-and-primitive-matches) · [Research record](research/records/both-power-tests-on-one-term-at-every-height.json) |
 | <a name="one-prime-for-both-power-tests-at-every-height"></a>One prime for both power tests at every height | Distinct primes on a single base can satisfy the two tests separately. To force a common prime at every height requires excluding disjointness even in that configuration and at the possible isolated exceptional heights. [Remaining implication](CommonPowerFreePrimes.md#remaining-implication) · [Research record](research/records/one-prime-in-the-cube-free-and-fourth-power-free-parts.json) |
 | <a name="an-exponent-bound-from-the-two-coefficients-alone"></a>An exponent bound from the two coefficients alone | When $3\mid Z$, unbounded $p$ forces unbounded retained companion primes. If the primes other than $p$ stay bounded, $p$ must itself pass an explicit trace test from a fixed finite list of curves. Bounding both possibilities would give finite heights on this branch. [What must grow](CubicTargetAtThree.md#what-must-grow) · [Fixed-pair question](research/records/target-exponent-at-a-base-divisible-by-three.json) |
 | <a name="a-root-for-every-large-target-exponent"></a>A root for every large target exponent | For each fixed pair, the proposed universal root requires a bound for $p$ on genuine equalities with $3\mid Z$ and vanishing of the unit exponent on the other branch for all large $p$. Two exact companion powers alone can pass all their local tests with a nonzero unit class. [Proof and examples](CubicNormFactor.md#a-nonzero-unit-compatible-at-all-companion-primes) · [Universal root question](research/records/norm-one-class-of-the-designated-power.json) |
