@@ -6,11 +6,11 @@
 
 ## Current direction
 
-### Can the two Frey curves rule out a global match at large target exponents?
+### Can the prime 2 bound the exponent on the even term?
 
-Choose a term $Z^p$ of prime exponent in a primitive counterexample and write the other two terms with signs as $A=ax^3$ and $B=by^3$, so $A+B=Z^p$. The equality gives two elliptic curves, the classical Frey curve and the curve attached to the cubic form $ax^3+by^3$. Fix the two cube-free parts $a,b$ other than $(1,1)$. At sufficiently large $p$, the cubic curve must have the same Galois action on its $p$-torsion as one of the rational comparison curves of Bennett–Dahmen. The choice of comparison curve is part of the problem. [Research record](research/records/two-frey-curves-at-primes-of-the-cubic-target.json) · [Modular comparison](FixedCompanionCubes.md#the-actual-comparison)
+Exactly one term of a primitive counterexample is even. Choose that term as the target and write $ax^3+by^3=Z^p$ with $Z$ even. The signed odd terms retain their original power labels. For each fixed pair of their cube-free parts $a,b$, other than $(1,1)$, can one compute a bound on the prime exponent $p$? The new theorem gives such a bound whenever $p\mid Z$. The even term also occurs when $p$ is coprime to its base. [Research record](research/records/pairing-at-two-for-the-even-target.json) · [Proved exponent bound](TwoFreyTargetPrimes.md#two-torsion-on-every-permitted-reference)
 
-Every prime dividing $Z$ occurs in the same target on both curves. Can their local Galois actions at those primes, together with the two original companion powers, bound $p$ for a fixed non-CM comparison whose $j$-invariant is integral at 2 and 3? The reference $E_{8,-1}$ is a test case. Earlier examples match it at the coefficient primes and have both companion powers, but a prime dividing their sum exactly once prevents the third power. The current test keeps the true third power and allows every prime divisor of its base to vary. [Test and remaining cases](Results.md#two-frey-curves-at-the-primes-of-the-cubic-target) · [Earlier comparison](FixedCompanionCubes.md#a-nonaxis-rational-comparison)
+For sufficiently large $p$, the cubic curve of the equality must match a rational comparison curve on its $p$-torsion. Since $2\mid Z$, both curves must have a $j$-invariant with a denominator divisible by 2. The comparison parameters also solve an equation whose value has prime factors only in $6ab$. The test asks whether a single global isomorphism can give compatible Weil pairings at 2 and at the other primes of $6ab$ for any of those candidates. [Precise test](Results.md#the-weil-pairing-at-two-for-the-even-target) · [Galois action at target divisors](TwoFreyTargetPrimes.md#the-two-tate-parameters)
 
 ## Pathways to resolving the conjecture
 
@@ -27,7 +27,7 @@ config:
 ---
 flowchart TD
     accTitle: Which arguments reach a primitive Beal equality
-    accDescr: Three of the 54 possible mixed equations are excluded at every height. The active question compares the two Frey curves at primes dividing a genuine target power.
+    accDescr: For two fixed cube-free parts, a prime exponent dividing its own target base is effectively bounded. The active question chooses the unique even term and tests the rational comparison at 2.
     B["A hypothetical primitive equality"]
     B -->|Squarefree parts of all three terms| SC["A smaller positive primitive sum exists<br/>in the same three square classes"]
     SC --> SM["Retired · Use a minimum-height conic point<br/>to descend with all three powers"]
@@ -156,8 +156,10 @@ flowchart TD
     CBS -->|Modulo nine excludes both| CBQ["Every counterexample has a prime at least five<br/>left after removing cubes"]
     C2L["Two genuine companion powers can pass<br/>all comparisons at the fixed coefficient primes"]
     C2L --> C2F["Parked · Bound heights from<br/>those local comparisons alone"]
-    C2L -.-> C2G["Can both Frey curves exclude a global<br/>torsion match at large target exponents?"]
+    C2L -.-> C2G["Parked · Exclude a fixed global comparison<br/>when the target is prime to 6abp"]
     M -.-> C2G
+    B -->|Two fixed cube-free parts and p divides its target base| C2P["The target exponent has<br/>a computable upper bound"]
+    B -.->|Choose the unique even term| C2E["Can the pairing at 2 rule out all<br/>comparisons at large target exponents?"]
     B -->|Factor the signed cubic norm| C2I["Two valuations or one ideal class and one unit<br/>decide whether the cubic factor has a root"]
     C2I --> C2H["One small term bounds the target exponent<br/>at two fixed cube-free parts"]
     C2H -.-> C2U["Parked · Bound the target exponent when<br/>all three logarithmic sizes are close"]
@@ -188,7 +190,7 @@ flowchart TD
     CG --> RG["Retired · Recover the parameter from varying<br/>rank-two polarized moduli over Q"]
     DA -.-> DP["Parked · Exclude the remaining cases<br/>where p is the only odd witness"]
     classDef active fill:#d9f4e9,stroke:#24624c,color:#123c2f,stroke-width:3px
-    class C2G active
+    class C2E active
     click B href "Beal.lean"
     click SC href "#a-smaller-sum-in-the-same-square-classes"
     click SM href "#minimum-height-conic-descent"
@@ -285,7 +287,9 @@ flowchart TD
     click CBS href "#cube-free-parts-supported-on-two-and-three"
     click CBQ href "#a-prime-beyond-three-in-every-cube-free-product"
     click C2L href "#local-comparisons-at-two-fixed-cube-free-parts"
-    click C2G href "#current-direction"
+    click C2G href "#global-match-on-a-target-prime-to-six-and-its-exponent"
+    click C2P href "#a-target-exponent-dividing-its-own-base"
+    click C2E href "#current-direction"
     click C2F href "#finiteness-from-the-coefficient-primes-alone"
     click C2I href "#the-root-criterion-for-the-cubic-factor"
     click C2N href "#a-root-for-every-large-target-exponent"
@@ -336,6 +340,7 @@ Each route links to its hypotheses and evidence. The [full results catalogue](Re
 
 | Route | Result and evidence |
 | --- | --- |
+| <a name="a-target-exponent-dividing-its-own-base"></a>A target exponent dividing its own base | Fix the two cube-free parts $a,b$ other than $(1,1)$ in a primitive signed equality $ax^3+by^3=Z^p$. If $p\ge5$ is prime and divides $Z$, it has a computable upper bound depending only on the primes in $6ab$. This covers every placement and arbitrary additional factors of $Z$. For each fixed pair there are finitely many heights on this branch. [Proof](TwoFreyTargetPrimes.md#two-torsion-on-every-permitted-reference) · [Research record](research/records/bounded-exponent-dividing-the-cubic-target.json) |
 | <a name="three-mixed-equations-excluded-at-every-height"></a>Three mixed equations excluded at every height | In a possible failure of the two prime tests, the terms cannot be $2x^3,3y^3,z^4$ in any placement. Their signs give a primitive point of $w^4+3v^3+2u^3=0$ with even $u$ and $\lvert w\rvert>1$. The two rational parameters in the relevant descent branch each make a cube coordinate zero. The classification covers every permitted original exponent. [Proof and source replay](MixedPrimitiveLists.md#the-three-exclusions) · [Research record](research/records/primitive-reductions-of-the-mixed-coefficient-equations.json) |
 | <a name="a-small-term-bounds-the-cubic-target-exponent"></a>A small term bounds the cubic target exponent | Fix two coprime cube-free parts $a,b$ other than $(1,1)$ in a primitive signed equality $ax^3+by^3=Z^p$, with $Z>1$ coprime to 3 and prime $p\ge5$. If the smallest absolute term is at most $H^{1-\delta}$ for fixed $0<\delta<1$, the proof gives a computable exponent cutoff and finitely many heights. The maximum height is ineffective. [Size bound](CubicUnitHeights.md#three-archimedean-distances) · [Research record](research/records/logarithmic-sizes-with-two-fixed-cube-free-parts.json) |
 | <a name="even-cube-free-products-excluded-by-the-matrix"></a>Even cube-free products excluded by the matrix | Write $XYH=nt^3$ with $n$ cube-free. A cubic residue matrix computed from $n$ restricts which term can contain each prime. For even $n$, if only constant assignments survive, the other two terms must be cubes and the even target is impossible. This excludes an infinite family at every height, with arbitrarily many prime divisors and all exponents free. [Proof and examples](FixedCubeHeight.md#the-coefficient-assignment-as-a-linear-equation) · [Research record](research/records/even-cube-free-products-with-only-constant-assignments.json) |
@@ -456,6 +461,7 @@ Each route links to its hypotheses and evidence. The [full results catalogue](Re
 
 | Route | Reopening condition and evidence |
 | --- | --- |
+| <a name="global-match-on-a-target-prime-to-six-and-its-exponent"></a>A fixed global comparison with the target prime to $6abp$ | For a fixed non-CM reference integral at 2 and 3, all sufficiently large target exponents require $\gcd(Z,6abp)=1$. The two companion powers and the local data can agree with the reference at any finite selection from an infinite set of split primes. Reopen with a contradiction on the divisors of a genuine target or a global condition that couples them. [Scope of the controls](TwoFreyTargetPrimes.md#what-both-original-companion-powers-supply) · [Research record](research/records/two-frey-curves-at-primes-of-the-cubic-target.json) |
 | <a name="the-cubic-unit-bound-for-terms-of-similar-size"></a>The cubic unit bound for terms of similar size | At fixed cube-free parts $a,b$, the proved bound allows large target exponents when the smallest term has nearly the full logarithmic height. Reopen with an argument using the two companion powers together with the target power to bound the exponent in this range. [Remaining gap](CubicUnitHeights.md#where-the-two-companion-powers-enter) · [Research record](research/records/target-exponent-with-a-cubic-unit-factor.json) |
 | <a name="an-effective-height-for-every-cube-free-product"></a>An effective height for every cube-free product | An effective bound for any one of the three cube coordinates would suffice. Starting from a nonboundary point on $x^3+y^3=nw^3$ with cube-free $n>2$, all three coordinates can acquire arbitrarily many new prime divisors while preserving their valuations at any prescribed finite set. Reopen with an argument using the third global power on the inputs that survive the matrix. [Proof and exact scope](FixedCubeHeight.md#what-finite-denominator-data-can-preserve) · [Height question](research/records/effective-height-at-fixed-cube-free-product.json) |
 | <a name="excluding-two-odd-squares"></a>Excluding two odd squares | With several odd primes in the even base, both the sum and the difference of the coprime halves can still be required to be powers while neither the even half nor its double supplies the power needed for descent. A restriction on both odd roots that covers these bases would reopen the route. [Remaining cases](OddSquareNeighbors.md#scope-of-the-descent) · [Research record](research/records/odd-multiplicity-prime-on-an-odd-term.json) |
