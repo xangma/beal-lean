@@ -1,0 +1,30 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "target-exponent-with-a-cubic-unit-factor",
+  "question": "Can two cube-free parts bound the exponent of a target coprime to three?",
+  "source": "Results.md#the-target-exponent-with-a-cubic-unit-factor",
+  "based_on": "3dad53200cd35516d7afec27b672c34b8e69c993",
+  "hypotheses": [
+    {"role": "setting", "statement": "From a positive primitive equality in three nonunit powers choose two terms, remove their cube factors to obtain positive coprime cube-free coefficients a,b, and use signed coordinates x,y so that ax³+by³=Zᵖ is the positive designated term. Both a|x|³ and b|y|³ carry their actual independent reduced labels, each 4 or an odd prime. The bases are pairwise coprime."},
+    {"role": "extra", "statement": "Fix a,b with (a,b)≠(1,1), take Z>1 coprime to 3, and consider prime target exponents p≥5. No bound is imposed on the third cube-free coefficient, the prime factors of Zxy, or their multiplicities. Restricting a specified placement to 3∤Z is an extra condition."},
+    {"role": "reported", "statement": "Put θ³=a²b, K=Q(θ), α=ax+θy and η=α³/(a²Zᵖ). For p greater than the computable class number of K, η=εᵏγᵖ for an ordinary fundamental norm-one unit ε and some norm-one γ. The residue k mod p need not be assumed zero.", "source": "CubicNormFactor.md#the-complete-obstruction"}
+  ],
+  "claim": "There is an algorithm which takes each allowed pair a,b and returns P(a,b) such that every equality in the stated branch has p≤P(a,b), including every unit exponent k which can arise above the class number.",
+  "connection": "An exponent bound followed by fixed-coefficient hyperbolic finiteness would give finitely many heights for this branch with the third cube-free coefficient unrestricted. Any isolated counterexample would still matter. Arbitrary growing a,b, the branch 3|Z and the two-cube pair (1,1) are outside this conclusion.",
+  "method": "Keep the power of the unit when using the three conjugates of α. Test whether the vanishing θ² coefficient together with the two companion powers controls p uniformly over the unit residue and the changing root. Identify which valuations or heights a proposed bound still depends on. Use the documented non-CM comparison as a control for local arguments.",
+  "outcome": "open",
+  "evidence": [
+    {"kind": "written_proof", "covers": "support", "source": "CubicNormFactor.md#the-complete-obstruction", "scope": "Gives the principal-ideal and unit decomposition and the relation between the three conjugates of the actual cubic factor. Its reduction to a common rational scalar assumes that the unit class vanishes."},
+    {"kind": "written_proof", "covers": "support", "source": "CubicNormFactor.md#checks-with-genuine-global-norm-powers", "scope": "The example 3⁴−7²=2⁵ has a genuine target and a nonzero unit residue, with one companion exponent below the Beal range. It tests the unit normalization."},
+    {"kind": "written_proof", "covers": "support", "source": "FixedCompanionCubes.md#a-nonaxis-rational-comparison", "scope": "For infinitely many fixed pairs the two companion powers and the relevant local data are compatible with a non-CM rational comparison. The third global power is missing in the constructed examples."}
+  ],
+  "remaining": "The exact conjugate relation still involves the unit exponent and the changing field element γ. An inequality or obstruction whose final constants depend only on a,b is missing. Neither vanishing of a coefficient by itself nor a finite set of locally compatible powers gives the proposed bound.",
+  "related": [
+    {"relation": "consults", "id": "finiteness-at-two-fixed-cube-free-parts"},
+    {"relation": "depends_on", "id": "ideal-and-unit-criterion-for-the-cubic-factor"},
+    {"relation": "consults", "id": "nonzero-unit-compatible-at-the-companion-primes"},
+    {"relation": "consults", "id": "nonaxis-comparison-at-two-fixed-cube-free-parts"},
+    {"relation": "consults", "id": "effective-height-at-fixed-cube-free-product"}
+  ]
+}
