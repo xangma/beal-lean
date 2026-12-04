@@ -18,6 +18,7 @@ public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 public import Mathlib.LinearAlgebra.Matrix.Trace
 public import Mathlib.LinearAlgebra.Matrix.SpecialLinearGroup
+public import Mathlib.NumberTheory.FLT.Three
 public import Mathlib.NumberTheory.Multiplicity
 public import Mathlib.NumberTheory.Padics.Hensel
 public import Mathlib.NumberTheory.Padics.PadicVal.Basic
@@ -5856,5 +5857,56 @@ theorem quartic_outside_multiplicities {d a b : ℕ} (hc : Nat.Coprime 4 d)
 #print axioms quartic_outside_normalize
 #print axioms quartic_outside_height_recovery
 #print axioms quartic_outside_multiplicities
+
+/-- The signed cube equation from the two coprime factors at coefficient nine. -/
+theorem odd_term_witness_cube_descent {a b t : ℤ} (ha : 0 < a) (hb : 0 < b)
+    (ht : 0 < t) (hs : a^6 + 3*t^2 = 4*b^6) : a = b ∧ t = a^3 := by
+  have he : (a^3+t)^3 + (a^3-t)^3 = (2*a*b^2)^3 := by
+    linear_combination 2*a^3 * hs
+  have hz : a^3-t = 0 := by
+    by_contra hn
+    exact (fermatLastTheoremFor_iff_int.mp fermatLastTheoremThree) _ _ _
+      (by positivity) hn (by positivity) he
+  have ht' : t = a^3 := by omega
+  rw [ht'] at hs
+  have heq : a^6 = b^6 := by linarith only [show 4*a^6 = 4*b^6 by linear_combination hs]
+  refine ⟨?_, ht'⟩
+  rcases lt_trichotomy a b with h | h | h
+  · exact (ne_of_lt (pow_lt_pow_left₀ h ha.le (by decide : 6 ≠ 0)) heq).elim
+  · exact h
+  · exact (ne_of_lt (pow_lt_pow_left₀ h hb.le (by decide : 6 ≠ 0)) heq.symm).elim
+
+/-- The coprime positive factors of the even cube must both equal one. -/
+theorem odd_term_witness_coprime_factors {F G t y : ℕ} (hF : 0 < F) (hG : 0 < G)
+    (ht : 0 < t) (hc : F.Coprime G) (hcube : F*G = y^3)
+    (hs : F^2 + 3*t^2 = 4*G^2) : F = 1 ∧ G = 1 := by
+  obtain ⟨a, ha⟩ := exists_eq_pow_of_mul_eq_pow (Nat.isUnit_iff.mpr hc.gcd_eq_one) hcube
+  obtain ⟨b, hb⟩ := exists_eq_pow_of_mul_eq_pow (Nat.isUnit_iff.mpr hc.symm.gcd_eq_one)
+    (mul_comm F G ▸ hcube)
+  have ha0 : 0 < a := Nat.pos_of_ne_zero (fun h => by simp [ha, h] at hF)
+  have hb0 : 0 < b := Nat.pos_of_ne_zero (fun h => by simp [hb, h] at hG)
+  have hh : a^6 + 3*t^2 = 4*b^6 := by simpa [ha, hb, ← pow_mul] using hs
+  have he := odd_term_witness_cube_descent (a := (a : ℤ)) (b := (b : ℤ)) (t := (t : ℤ))
+    (by exact_mod_cast ha0) (by exact_mod_cast hb0) (by exact_mod_cast ht) (by exact_mod_cast hh)
+  have hab : a = b := by exact_mod_cast he.1
+  have hFG : F = G := by rw [ha, hb, hab]
+  have h1 : F = 1 := by simpa [← hFG] using hc.gcd_eq_one
+  exact ⟨h1, hFG.symm.trans h1⟩
+
+/-- In the coordinate based at a rational two-torsion point, the duplication
+numerator is a square after multiplying by the squared tangent denominator. -/
+theorem frey_quadratic_witness_duplication {R : Type*} [CommRing R] (x a b : R) :
+    (3*x^2+2*a*x+b)^2 - 4*(a+2*x)*(x*(x^2+a*x+b)) = (x^2-b)^2 := by ring
+
+/-- The rational point above the root with square differences has the claimed
+ordinate and vanishing duplication numerator. -/
+theorem frey_quadratic_witness_four_point {R : Type*} [CommRing R] (u v : R) :
+    (u*v*(u+v))^2 = (u*v)*(u*v+u^2)*(u*v+v^2) ∧
+    (u*v)^2 - u^2*v^2 = 0 := by constructor <;> ring
+
+#print axioms odd_term_witness_cube_descent
+#print axioms odd_term_witness_coprime_factors
+#print axioms frey_quadratic_witness_duplication
+#print axioms frey_quadratic_witness_four_point
 
 end Beal

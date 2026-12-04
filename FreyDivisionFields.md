@@ -105,3 +105,49 @@ Indeed $H\le 2M e^{4JV}c^{4J}w_T^{16J}\le K w_T^D$ for each target. The lower bo
 At every prime $\ell\mid w_T$, dividing by the *full* $z$ gives both $x/z$ and $y/z$ valuation $-v_\ell(z)<0$, by primitivity. Such a denominator persists in every number field extension. The fully normalized point is $S$-integral precisely when $w_T=1$. Partial normalization leaves the input height $\log c+4\log w_T$ in (6.2), even when $w_T=g^d$. An effective upper bound for $m$ on the actual three-power points would give the requested $F(B_0)$ by this theorem. Conversely $m^4\le H$ makes such a bound necessary. The three power identities give no upper estimate for $g$ in this calculation. The unrestricted cutoff remains open.
 
 The signed normalization, the recovery of $H$ from the numerators, and the coprime valuation identity are checked in Lean. The integral-point estimate, field hypotheses and finiteness argument have written proofs above. [Lean declarations](ThreePowers.lean) · [Effective comparison record](research/records/quartic-height-from-one-outside-fourth-power-factor.json) · [Unrestricted height question](research/records/effective-height-from-the-fourth-power-free-part.json)
+
+## A fourth-power witness on an odd term
+
+**Theorem.** Let $X+Y=H$ be a positive primitive integer sum. Suppose its even term $W$ is a perfect power of exponent at least two and $8\mid W$. Unless the sum is $1+8=9$ up to exchanging summands, some prime $\ell\ge5$ on an **odd** term $O$ satisfies $4\nmid v_\ell(O)$. The odd terms may be arbitrary integers.
+
+Suppose both odd terms have fourth-power-free parts supported at three. By coprimality they are $x^4$ and $3^jz^4$ in some order, with odd positive coprime $x,z$ and $0\le j<4$. Their sum is $2$ or $4\bmod8$, so $W$ is a summand. Their difference is divisible by eight, giving $j=0$ or $2$. For $j=0$ a difference of coprime positive fourth powers would be a perfect power, excluded for every exponent at least two. [Bennett, opening of §1](https://personal.math.ubc.ca/~bennett/Bennett-BullAusMS-2021.pdf#page=1)
+
+For $j=2$, $3\nmid x$ and $W=|9z^4-x^4|\equiv8\bmod16$. Its exponent divides $v_2(W)=3$, so $W=(2y)^3$ for an odd positive $y$. Put
+$$
+ F=\frac{|3z^2-x^2|}{2},\qquad G=\frac{3z^2+x^2}{4}.
+$$
+Both are positive integers since odd squares are $1\bmod8$ and $3z^2\ne x^2$. In both orders, $\{2G-F,2G+F\}=\{x^2,3z^2\}$. Thus $\gcd(F,G)=1$ since a common divisor would divide the two coprime members on the right. Also $FG=W/8=y^3$, so $F=a^3$ and $G=b^3$ for positive coprime $a,b$. Multiplying the two members of the unordered pair gives $a^6+3(xz)^2=4b^6$. Hence
+$$
+              (a^3+xz)^3+(a^3-xz)^3=(2ab^2)^3 .
+$$
+Fermat's theorem for exponent three over the integers forces $a^3-xz=0$, since the first base and the right base are positive. Substitution gives $a=b$, hence $a=b=1$. Now $xz=1$, $y=1$ and the only sum is $1+8=9$. This sum has no permitted exponent on $9$. [Formal cube descent](ThreePowers.lean) · [Mathlib's proof of Fermat's theorem for three](https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/FLT/Three.html)
+
+Lucas's uniqueness theorem on p. 414 requires $2v^2-u^2$ to be a **fourth** power while $2v^2+u^2=3z^2$. His square example $(u,v,w,z)=(23,37,47,33)$ on p. 413 satisfies $2v^2-u^2=w^2$. His example gives $FG=(23\cdot37)^2$. The cube condition $FG=y^3$ above comes from the actual even term and resolves both orderings. [Lucas, pp. 413–414](https://www.numdam.org/article/NAM_1877_2_16__409_1.pdf#page=6)
+
+## The quadratic field from the two odd terms
+
+Let $E:y^2=x(x-X)(x+Y)$ and $L_n=\mathbb Q(E[n])$. In any primitive Beal equality, let $M$ be the product of the two odd terms. The following **real quadratic field** inside $L_8$ ramifies at a prime $\ell\ge5$ on an odd term with $4\nmid v_\ell(XYH)$:
+$$
+ D=
+ \begin{cases}
+ \mathbb Q(\sqrt M), & M\text{ is nonsquare},\\
+ \mathbb Q(\sqrt[4]{M}), & M\text{ is square}.
+ \end{cases}
+$$
+In either case $D\cap L_3=\mathbb Q$. The statement holds at every height, with independent or repeated reduced labels and arbitrary base multiplicities.
+
+If $M$ is nonsquare, the odd terms are equal or opposite modulo eight, so $M\equiv1$ or $7\bmod8$. If every prime $\ell\ge5$ had even valuation in $M$, then $M$ would be three times an odd square, which is $3\bmod8$. Thus some $\ell\ge5$ has odd valuation, and every such prime ramifies in $\mathbb Q(\sqrt M)\subseteq L_4=\mathbb Q(i,\sqrt X,\sqrt Y,\sqrt H)$. [Yelton, Theorem 1(a)](https://arxiv.org/pdf/1704.06190#page=1)
+
+If $M$ is square, coprimality makes both odd terms squares. Their sum is $2\bmod8$, so the even term is a summand and the odd terms are $H=u^2$ and the summand $v^2$, with $u>v>0$. The preceding theorem supplies some $\ell\ge5$ with $v_\ell(M)\equiv2\bmod4$. Thus $v_\ell(uv)$ is odd, and $\mathbb Q(\sqrt{uv})$ ramifies at every such $\ell$. It remains to place this particular square root in the division field.
+
+Order the summands with $X=v^2$ and $Y=W$. Swapping them gives an isomorphism $(x,y)\mapsto(-x,iy)$ of the two Frey curves over $\mathbb Q(i)$. Both 8-division fields contain $i$ by the Weil pairing, so they coincide inside a fixed algebraic closure. At the root $e=v^2$ the coordinate $h=x-e$ gives
+$$
+ y^2=h(h+v^2)(h+u^2)=h(h^2+A h+B),\qquad A=u^2+v^2,\quad B=u^2v^2.
+$$
+For a point $R$ with $y(R)\ne0$, the tangent slope $(3h^2+2Ah+B)/(2y)$ gives
+$$
+                  h(2R)=\left(\frac{h(R)^2-B}{2y(R)}\right)^2 .
+$$
+The point $Q$ with $(h,y)=(uv,uv(u+v))$ lies on this curve. The formula gives $2Q=(e,0)$ in the original coordinates, so $Q$ has order four. Choose any half $R$ of $Q$ over the algebraic closure. It has order eight and $y(R)\ne0$. The same formula gives an element of $L_8$ whose square is $h(Q)=uv$. This puts $D=\mathbb Q(\sqrt{uv})$ in $L_8$ over $\mathbb Q$. Here $L_4=\mathbb Q(i,\sqrt W)$ is unramified at $\ell$ because $\ell$ is odd and coprime to $W$. Thus this character first appears at level eight, and the order-two inertia at $\ell$ acts faithfully on $D$. [Duplication and point identities in Lean](ThreePowers.lean)
+
+At the supplied prime, $v_\ell(XYH)=v_\ell(M)$ by primitivity. Its odd term must carry an odd prime label, and its original base has multiplicity indivisible by four there. The Frey curve has multiplicative reduction at $\ell\ne3$, so inertia on $E[3]$ is trivial or unipotent of order three. Every quadratic subfield of $L_3$ is unramified there, giving $D\cap L_3=\mathbb Q$. The explicit field proves that the indicated inertia survives in a quadratic quotient. An equality exhibiting this ramification is still open. [Division field at three](#the-intersection) · [Quadratic ramification record](research/records/quadratic-ramification-at-a-forced-fourth-power-prime.json) · [Odd-term witness record](research/records/fourth-power-witness-on-an-odd-term.json)
