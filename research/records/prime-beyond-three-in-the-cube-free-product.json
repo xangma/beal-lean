@@ -1,0 +1,28 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "prime-beyond-three-in-the-cube-free-product",
+  "question": "Does every counterexample have a prime at least five left after removing cubes?",
+  "source": "Results.md#a-prime-beyond-three-in-the-cube-free-product",
+  "based_on": "b0d8acd76f24d8296d7f09f004ef0792d4310b06",
+  "hypotheses": [
+    {"role": "setting", "statement": "Take any primitive positive three-power equality X=Aʳ, Y=Bˢ, H=Cᵘ=X+Y in nonunit bases, with each reduced exponent independently 4 or an odd prime. Write XYH=nt³ with n positive and cube-free. No upper bound on height, multiplicities or prime divisors is imposed."},
+    {"role": "reported", "statement": "If all primes of n are at most three, then n is 6 or 12 and 2 and 3 divide distinct terms. The cube-free coefficients are therefore (1,2,3) or (1,4,3) in arbitrary order.", "source": "CubicSupport.md#the-nine-cube-classes-supported-on-two-and-three"},
+    {"role": "setting", "statement": "In the remaining assignments each of the two terms with nontrivial cube-free coefficient has an actual exponent greater than three. A term c v³=Zᵉ forces 3vₛ(v)=e vₛ(Z)−vₛ(c) at every s dividing c."}
+  ],
+  "claim": "For every equality in the setting there exists a prime q≥5 such that 3 does not divide v_q(XYH), equivalently q divides n.",
+  "connection": "This would exclude every primitive Beal equality for which removing cubes leaves only factors of 2 and 3. It would supply a prime in the designated term for the removed-prime trace bound in every remaining presentation, including an isolated counterexample.",
+  "method": "For the two split coefficient assignments, identify the rational points on the certified rank-one Mordell curve obtained by designating the 2-term and the 3-term of the same equality. Under signed reordering these are related by rational 3-torsion and negation. Compare their exact permitted denominator depths and torsion translates, including small exponents and shallow valuations. For a surviving joint class identify the remaining integer-power equations. Index cutoffs alone give only finite evidence.",
+  "outcome": "open",
+  "evidence": [
+    {"kind": "written_proof", "covers": "support", "source": "CubicSupport.md#finiteness-at-fixed-cube-free-product", "scope": "For each fixed cube-free n there are only finitely many primitive triples across all exponents. Seven of the nine n supported on 2 and 3 and the unsplit assignments for 6 and 12 are excluded. The two split coefficient assignments can still contain isolated candidates."},
+    {"kind": "written_proof", "covers": "support", "source": "CubicSupport.md#the-nine-cube-classes-supported-on-two-and-three", "scope": "In each remaining cube class, the marked denominator for a designated term is the square of its cube coordinate. The certified groups and the separate local subgroup inclusions are given on the integral model."},
+    {"kind": "written_proof", "covers": "support", "source": "PrimitiveCubicPoint.md#denominators-and-height", "scope": "The three signed charts on the marked curve correspond to one rational point and its translates, up to negation. Their original terms and denominators are determined by the same equality."}
+  ],
+  "remaining": "Exclude simultaneous realization of the two occupied coefficients as genuine powers in all permutations at n=6,12, keeping the third term and pairwise coprimality. The fixed-n finiteness theorem supplies no general enumeration of its finite sets. Beyond this claim, an unbounded prime in n and unbounded companion coefficients still allow hypothetical counterexamples.",
+  "related": [
+    {"relation": "depends_on", "id": "finiteness-at-fixed-cube-free-product"},
+    {"relation": "depends_on", "id": "forced-denominator-primes-at-small-cube-classes"},
+    {"relation": "consults", "id": "indivisible-cubic-point-from-two-squarefree-bases"}
+  ]
+}

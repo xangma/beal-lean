@@ -6,13 +6,13 @@
 
 ## Current direction
 
-### Does fixing the cube-free part of the product leave only finitely many heights?
+### Does every counterexample have a prime at least five left after removing cubes?
 
-Write $XYH=nt^3$ for a primitive three-power equality $X+Y=H$, with $n$ cube-free. Every equality supplies its own $n$. For each fixed $n$, are there only finitely many possible heights $H$ as all three exponents and all base primes vary? A positive answer would force $n$ to grow along every sequence of counterexamples of increasing, unbounded height. [Research record](research/records/finiteness-at-fixed-cube-free-product.json)
+Write $XYH=nt^3$ for a primitive three-power equality $X+Y=H$, with $n$ cube-free. Must some prime $q\ge5$ divide $n$, even for a single counterexample? Such a prime belongs to one term whose exponent exceeds three, and gives a modular bound on that exponent in terms of $q$ and the cube-free coefficients of the other two terms. [Research record](research/records/prime-beyond-three-in-the-cube-free-product.json)
 
-After extracting cubes from each term, $n$ permits only finitely many coefficient triples. Taking one term with exponent $e\ge4$ gives a signed equation $a x^3\pm b y^3=z^e$. Finiteness is known for each fixed $e$. For varying $e$, the test uses the original powers to examine the comparison curves in Bennett and Dahmen’s theorem for irreducible cubics. Reducible cubics require a separate argument. [Cubic reduction and open step](Results.md#finiteness-at-a-fixed-cube-free-product)
+For each fixed $n$ there are now only finitely many possible heights, with all three exponents and all base primes free. A sequence of counterexamples of increasing, unbounded height would therefore need arbitrarily large primes in $n$. The proof gives no computable height cutoff in general. [Finiteness theorem](CubicSupport.md#finiteness-at-fixed-cube-free-product)
 
-The previous test found a common prime for quadratic ramification and level lowering throughout a specified radical range except when the cube is even and the odd terms have labels $4,11$. More generally, an even cube with odd labels $4,p$ makes this overlap impossible at every prime exponent $p\ge5$. Those equalities remain open. [Classification and obstruction](FreyWitnessFrobenius.md#when-a-ramified-odd-prime-survives-level-lowering)
+If $n$ has no prime factor above three, only $n=6,12$ remain, and 2 and 3 must divide different terms. The next test compares the rational points obtained by designating those two terms in the same equality. Both marked points must obey the restrictions coming from their original integer powers. [The two surviving coefficient triples](Results.md#a-prime-beyond-three-in-the-cube-free-product)
 
 ## Pathways to resolving the conjecture
 
@@ -151,7 +151,9 @@ flowchart TD
     KQC -->|Apply the radical and height criteria| KRC["A ramified prime survives level lowering<br/>in the proved ranges"]
     KRC -->|A retained prime in the covered placements| WF
     KRC -.-> KRJ["Parked · Force a common prime<br/>for every least counterexample"]
-    B -.->|Extract cubes from all three terms| CBF["For each cube-free product, are there<br/>only finitely many possible heights?"]
+    B -->|Extract cubes from all three terms| CBF["Fixing the cube-free part gives finitely many<br/>heights across all exponents"]
+    B -->|If only two and three survive| CBS["Only cube-free parts 6 and 12 remain<br/>with 2 and 3 on different terms"]
+    CBS -.-> CBQ["Must a prime at least five survive<br/>after removing cubes?"]
     LPH --> LDC["Retired · Full precision at 2 and the real sizes<br/>allow near sums with unbounded exponent ratio"]
     LPM -->|The same examples pass the size estimates| LDC
     FX -.-> FA["Parked · Force a divisor by excluding<br/>every smooth trace-two fibre at a short prime"]
@@ -160,7 +162,7 @@ flowchart TD
     CG --> RG["Retired · Recover the parameter from varying<br/>rank-two polarized moduli over Q"]
     DA -.-> DP["Parked · Exclude the remaining cases<br/>where p is the only odd witness"]
     classDef active fill:#d9f4e9,stroke:#24624c,color:#123c2f,stroke-width:3px
-    class CBF active
+    class CBQ active
     click B href "Beal.lean"
     click SC href "#a-smaller-sum-in-the-same-square-classes"
     click SM href "#minimum-height-conic-descent"
@@ -253,7 +255,9 @@ flowchart TD
     click KQC href "#the-real-quadratic-field-from-the-odd-terms"
     click KRC href "#where-a-ramified-prime-survives-level-lowering"
     click KRJ href "#a-common-prime-in-every-least-counterexample"
-    click CBF href "#current-direction"
+    click CBF href "#finiteness-at-a-fixed-cube-free-product"
+    click CBS href "#cube-free-parts-supported-on-two-and-three"
+    click CBQ href "#current-direction"
     click P href "#the-common-lift-modulo-p-squared"
     click H href "FullConjecture.md#a-height-estimate-that-would-suffice"
     click HC href "#height-from-three-prime-supports"
@@ -283,6 +287,8 @@ Each route links to its hypotheses and evidence. The [full results catalogue](Re
 
 | Route | Result and evidence |
 | --- | --- |
+| <a name="finiteness-at-a-fixed-cube-free-product"></a>Finiteness at a fixed cube-free product | For every fixed cube-free $n$, only finitely many primitive three-power triples have $XYH=nt^3$. One exponent from the equality has an effective bound in terms of $n$. Fixed-exponent finiteness then applies. The resulting finite sets can still contain a counterexample. [Proof and hypotheses](CubicSupport.md#finiteness-at-fixed-cube-free-product) · [Research record](research/records/finiteness-at-fixed-cube-free-product.json) |
+| <a name="cube-free-parts-supported-on-two-and-three"></a>Cube-free parts supported on two and three | Seven of the nine possibilities for $n=2^i3^j$, $0\le i,j\le2$, are excluded. The remaining cube-free coefficients, in any order, are $(1,2,3)$ or $(1,4,3)$. The calculation uses all nine Mordell–Weil groups and five implications between denominator primes. [Proof and exact calculations](CubicSupport.md#the-nine-cube-classes-supported-on-two-and-three) · [Denominator record](research/records/forced-denominator-primes-at-small-cube-classes.json) |
 | <a name="where-a-ramified-prime-survives-level-lowering"></a>Where a ramified prime survives level lowering | Put $R=\operatorname{rad}(ABC)$. On $H^{103}\le R^{156}$ a common prime exists in every surviving placement except an even cube with odd labels $4,11$. Without this radical condition, three distinct prime labels $5\le e_1<e_2<e_3$ suffice when $\log H<e_1e_2\log e_3$. These give a prime for the divisor test. Its forbidden set must still meet the base carrying the chosen exponent. [Proof and bounds](FreyWitnessFrobenius.md#when-a-ramified-odd-prime-survives-level-lowering) · [Research record](research/records/ramified-retained-primes-on-the-radical-exceptions.json) |
 | <a name="a-fourth-power-witness-on-an-odd-term"></a>A fourth-power witness on an odd term | If the even term of a positive primitive sum is a perfect power divisible by eight, one of the odd terms has a prime $\ell\ge5$ with multiplicity indivisible by four, except in $1+8=9$. Thus a Beal counterexample cannot confine all such primes to the even term. [Arithmetic proof](FreyDivisionFields.md#a-fourth-power-witness-on-an-odd-term) · [Research record](research/records/fourth-power-witness-on-an-odd-term.json) |
 | <a name="the-real-quadratic-field-from-the-odd-terms"></a>The real quadratic field from the odd terms | Let $M$ be the product of the two odd terms. For nonsquare $M$ the field $\mathbb Q(\sqrt M)$ lies in the 4-division field. For square $M$ the field $\mathbb Q(\sqrt[4]{M})$ lies in the 8-division field and ramifies at a prime unramified at level four. In both cases the field is quadratic, ramifies at a prime $\ell\ge5$ on an odd term, and intersects the 3-division field in $\mathbb Q$. [Field construction](FreyDivisionFields.md#the-quadratic-field-from-the-two-odd-terms) · [Research record](research/records/quadratic-ramification-at-a-forced-fourth-power-prime.json) |
@@ -469,6 +475,7 @@ Run the commands from the repository root. PARI/GP checks the incompatible local
 python3 -B verify_cohn_height.py
 python3 -B verify_power_radicals.py
 python3 -B verify_cubic_halving.py
+python3 -B verify_fixed_cube_product.py
 gp -q -f verify_marked_conductor.gp
 gp -q -f verify_witness_frobenius.gp
 lake exe cache get
