@@ -1,0 +1,28 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "primitive-reductions-of-the-mixed-coefficient-equations",
+  "question": "Which of the 54 mixed equations do known primitive-solution lists exclude?",
+  "source": "Results.md#primitive-reductions-of-the-mixed-coefficient-equations",
+  "based_on": "907823f8d8c957da87258f153f9d980e8689b486",
+  "hypotheses": [
+    {"role": "setting", "statement": "Start with any positive primitive equality in nonunit powers with independently chosen reduced exponents, each four or an odd prime. The heights and the prime support of the bases are unrestricted."},
+    {"role": "extra", "statement": "Consider the possible failure of the same-term prime tests: after removing all factors of 2 and 3 from each term, every remainder is a cube or a fourth power."},
+    {"role": "reported", "statement": "Such a failure has E=2ⁱxᵃ, M=3ʲyᵇ, O=zᵍ, with E even, M an odd multiple of 3, O coprime to 6 and z>1. E and M are powers of distinct primes P,p≥5 with unbounded permitted depths. The 54 signed equations have the three degree patterns in the existing table.", "source": "MixedPowerAssignments.md#the-remaining-coefficient-equations"},
+    {"role": "extra", "statement": "For this test, a transfer permutes coordinates, changes permitted signs, multiplies the equation by a common rational factor and rescales each coordinate by a nonzero rational number supported at 2 and 3. A transfer used for a whole row must give integral primitive target coordinates for all allowed source depths covered by that row."}
+  ],
+  "claim": "Determine the exact subset of the 54 signed rows excluded by transfers to Theorem 1.1(d)–(g) of Jaswal under the stated rules. For each exclusion every primitive point with the two original prime-power conditions must map to a listed primitive solution incompatible with its depths or with the nonunit terms.",
+  "connection": "Each excluded row removes an exceptional coefficient pattern at every height across the admissible original exponents. Eliminating all 54 would force a term whose remainder outside 2 and 3 is neither a cube nor a fourth power in every counterexample. Equalities satisfying that necessary condition would still be open.",
+  "method": "Start with part (e) and all placements of 2x³, 3y³, z⁴. Compare the full list of rows with parts (d)–(g), track the valuations of images at 2 and 3 and the primitive normalization, and check each point of the applicable lists. Record the exact rows excluded and a coefficient or primitivity obstruction for the remainder.",
+  "outcome": "open",
+  "evidence": [
+    {"kind": "written_proof", "covers": "support", "source": "MixedPowerAssignments.md#the-remaining-coefficient-equations", "scope": "The complete necessary inventory and the exact allowed depths of its two original high powers. Thirty signed equations have two cube coordinates and twenty-four have two fourth-power coordinates."},
+    {"kind": "reference", "covers": "support", "source": "https://manvirjaswal.github.io/papers/seven-equations/jaswal-seven-generalized-fermat-equations.pdf#page=2", "scope": "Theorem 1.1(d)–(g) in the author's preprint states four complete lists for primitive integer coordinates. Part (e) lists only (±1,−1,1) for w⁴+3v³+2u³=0. The theorem is stated for gcd of coordinates one."},
+    {"kind": "computation", "covers": "support", "source": "verify_mixed_power_assignments.py", "command": "python3 -B verify_mixed_power_assignments.py --list", "domain": "All 435 original ordered assignments before the established filters and all 54 signed rows after exchanging summands.", "scope": "Enumerates the 12, 18 and 24 signed rows of the three respective degree patterns. The enumeration supplies the inputs to the transfer test."}
+  ],
+  "remaining": "Establish primitive coverage and exact exclusions, including signs and the original depths. A rational rescaling can give coordinates with a common factor at 2 or 3. Any row or nonunit point surviving the transfers needs an independent global argument.",
+  "related": [
+    {"relation": "depends_on", "id": "mixed-power-assignments-on-three-primitive-terms"},
+    {"relation": "extends", "id": "both-power-tests-on-one-term-at-every-height"}
+  ]
+}
