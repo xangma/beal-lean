@@ -1,0 +1,28 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "norm-one-class-of-the-designated-power",
+  "question": "Is the normalized cubic factor itself a p-th power?",
+  "source": "Results.md#the-normalized-factor-of-a-cubic-norm",
+  "based_on": "4443d338efa231f325878b2a1463fb3b6289ed9a",
+  "hypotheses": [
+    {"role": "setting", "statement": "Take a primitive positive equality of three nonunit integer powers with independently reduced exponents. Designate a term Zᵖ of prime label p>3, and write a x³+b y³=Zᵖ with signed nonzero coordinates, gcd(ax,by)=1, and a|x|³ and b|y|³ genuine powers of their own labels."},
+    {"role": "extra", "statement": "Fix the two coprime positive cube-free coefficients a,b, with (a,b) different from (1,1) so that T³−a²b is irreducible. The third cube-free part and the prime support of Z remain free. In particular 3 is allowed to divide Z."},
+    {"role": "setting", "statement": "Let K=Q(θ), θ³=a²b, α=ax+θy and η=α³/(a²Zᵖ). The equality supplies N(α)=a²Zᵖ and N(η)=1."}
+  ],
+  "claim": "For each such pair a,b there is a computable P(a,b) such that for every primitive equality in the setting with p>P(a,b), there exists a nonzero γ in K with η=γᵖ.",
+  "connection": "This would give a rational d and β in K with α=dβᵖ. Its three conjugates would then give a relation among p-th powers in the fixed splitting field. Bounding p using the actual conjugate roots, or independently obtaining finite heights, would still be required. Even fixed-pair finiteness would leave varying pairs and isolated candidates.",
+  "method": "Factor the actual norm in the pure cubic field. Account for all primes above 6ab, particularly those above 3 when 3 divides Z, and the finite set of primes dividing the relevant ideal class number. Determine the surviving norm-one unit classes modulo p-th powers and test them against the two original companion powers. If vanishing cannot be proved, identify an explicit residual unit condition or an obstruction at its exact scope.",
+  "outcome": "open",
+  "evidence": [
+    {"kind": "written_proof", "covers": "support", "source": "Results.md#the-normalized-factor-of-a-cubic-norm", "scope": "The norm identity, the degree-one ideal above each divisor of Z away from 6ab, and principalization away from the localized class number give a localized unit representative. Bézout identifies the stronger global vanishing with a common rational multiplier of a p-th power."},
+    {"kind": "reference", "covers": "support", "source": "https://math.mit.edu/classes/18.785/2025/LectureNotes6.pdf#page=9", "scope": "Theorem 6.14 identifies the residue-degree-one factor from θ≡−ax/y at a prime outside the index and discriminant."},
+    {"kind": "written_proof", "covers": "support", "source": "FixedCompanionCubes.md#a-nonaxis-rational-comparison", "scope": "Both companion powers and all retained local comparisons can occur with the designated value having a prime divisor of multiplicity one. Those controls fail the global norm-power hypothesis here."}
+  ],
+  "remaining": "A localized unit or a norm-one element need not have a p-th root. The behavior at the omitted primes, the surviving unit exponent classes, and their restrictions from both original companion powers need a proof. The case a=b=1 is the separate signed two-cube problem.",
+  "related": [
+    {"relation": "consults", "id": "finiteness-at-two-fixed-cube-free-parts"},
+    {"relation": "consults", "id": "nonaxis-comparison-at-two-fixed-cube-free-parts"},
+    {"relation": "consults", "id": "why-the-three-ideal-roots-do-not-distinguish-the-third-power"}
+  ]
+}

@@ -6,13 +6,13 @@
 
 ## Current direction
 
-### Do the cube-free parts of two terms suffice for finiteness?
+### Is the normalized cubic factor itself a p-th power?
 
-Fix the cube-free parts $a,b$ of any two terms in a primitive equality $X+Y=H$. Can the height grow without bound when the third cube-free part varies? All three original exponents and all other prime factors are free. Finiteness for every pair $a,b$ would mean that at large heights at least two different terms must contribute growing primes after cubes are removed. [Research record](research/records/finiteness-at-two-fixed-cube-free-parts.json)
+Fix the cube-free parts $a,b$ of two terms in a primitive three-power equality. The question is whether the height can grow without bound as the third part varies. Write the signed equality $a x^3+b y^3=Z^p$. For fixed $a,b$, only unbounded prime labels $p$ could give unbounded heights. [Finiteness question and known ranges](Results.md#finiteness-with-two-fixed-cube-free-parts)
 
-Finiteness holds when all three cube-free parts are fixed. Every counterexample, even an isolated one, has a prime $q\ge5$ whose multiplicity in $XYH$ is indivisible by three. The last two possibilities without such a prime had cube-free products 6 and 12. Both are impossible modulo 9. [Finiteness theorem](CubicSupport.md#finiteness-at-fixed-cube-free-product) · [Universal prime and final exclusions](CubicSupport.md#a-prime-beyond-three-in-the-cube-free-product)
+For $(a,b)\ne(1,1)$ let $\theta^3=a^2b$ and $\alpha=ax+\theta y$. In the cubic field $\mathbb Q(\theta)$ its norm is $a^2 Z^p$. At large $p$, do the three integer powers force $\alpha^3/(a^2 Z^p)$ to have a $p$-th root in that field? A positive answer would turn the relation among the three conjugates into an equation among $p$-th powers. Bounding the exponent would still require another step. [Research record](research/records/norm-one-class-of-the-designated-power.json) · [Norm equation and gap](Results.md#the-normalized-factor-of-a-cubic-norm)
 
-With only $a,b$ fixed, write the signed equation $a x^3+b y^3=Z^e$. A fixed prime $q\ge5$ dividing $Z$ bounds $e$ when $e>3$. That prime may grow or the prime furnished by the theorem may lie on a different term. The next test uses the original powers at primes dividing $a,b$ to distinguish the possible rational elliptic curves in the modular comparison. [Reduction and open step](Results.md#finiteness-with-two-fixed-cube-free-parts)
+The previous test found infinitely many coefficient pairs for which two genuine powers pass every local comparison at the primes dividing $6ab$, even with a prime occurring exactly once in their sum. The norm equation uses the multiplicities at every prime of the designated term. Finiteness is already proved when all three cube-free parts are fixed. [Local construction](FixedCompanionCubes.md#a-nonaxis-rational-comparison) · [Fixed-product theorem](CubicSupport.md#finiteness-at-fixed-cube-free-product)
 
 ## Pathways to resolving the conjecture
 
@@ -29,7 +29,7 @@ config:
 ---
 flowchart TD
     accTitle: Which arguments reach a primitive Beal equality
-    accDescr: Finiteness holds at a fixed cube-free product. In every counterexample a prime at least five survives after cubes are removed. The active question asks whether fixing the cube-free parts of only two terms gives finitely many heights.
+    accDescr: Finiteness holds at a fixed cube-free product. Local tests on two fixed coefficients admit sums with only two genuine powers. The active question uses the exact third power in a cubic norm.
     B["A hypothetical primitive equality"]
     B -->|Squarefree parts of all three terms| SC["A smaller positive primitive sum exists<br/>in the same three square classes"]
     SC --> SM["Retired · Use a minimum-height conic point<br/>to descend with all three powers"]
@@ -154,7 +154,9 @@ flowchart TD
     B -->|Extract cubes from all three terms| CBF["Fixing the cube-free part gives finitely many<br/>heights across all exponents"]
     B -->|Test cube-free parts supported on two and three| CBS["The rank and denominator tests reduce<br/>nine cube classes to two assignments"]
     CBS -->|Modulo nine excludes both| CBQ["Every counterexample has a prime at least five<br/>left after removing cubes"]
-    CBF -.->|Allow the third cube-free part to vary| C2F["Do the cube-free parts of two terms<br/>suffice for finiteness?"]
+    C2L["Two genuine companion powers can pass<br/>all comparisons at the fixed coefficient primes"]
+    C2L --> C2F["Parked · Bound heights from<br/>those local comparisons alone"]
+    CBF -.->|Allow the third cube-free part to vary| C2N["Does the exact third power give a root<br/>of the normalized factor in the cubic field?"]
     LPH --> LDC["Retired · Full precision at 2 and the real sizes<br/>allow near sums with unbounded exponent ratio"]
     LPM -->|The same examples pass the size estimates| LDC
     FX -.-> FA["Parked · Force a divisor by excluding<br/>every smooth trace-two fibre at a short prime"]
@@ -163,7 +165,7 @@ flowchart TD
     CG --> RG["Retired · Recover the parameter from varying<br/>rank-two polarized moduli over Q"]
     DA -.-> DP["Parked · Exclude the remaining cases<br/>where p is the only odd witness"]
     classDef active fill:#d9f4e9,stroke:#24624c,color:#123c2f,stroke-width:3px
-    class C2F active
+    class C2N active
     click B href "Beal.lean"
     click SC href "#a-smaller-sum-in-the-same-square-classes"
     click SM href "#minimum-height-conic-descent"
@@ -259,7 +261,9 @@ flowchart TD
     click CBF href "#finiteness-at-a-fixed-cube-free-product"
     click CBS href "#cube-free-parts-supported-on-two-and-three"
     click CBQ href "#a-prime-beyond-three-in-every-cube-free-product"
-    click C2F href "#current-direction"
+    click C2L href "#local-comparisons-at-two-fixed-cube-free-parts"
+    click C2F href "#finiteness-from-the-coefficient-primes-alone"
+    click C2N href "#current-direction"
     click P href "#the-common-lift-modulo-p-squared"
     click H href "FullConjecture.md#a-height-estimate-that-would-suffice"
     click HC href "#height-from-three-prime-supports"
@@ -289,6 +293,7 @@ Each route links to its hypotheses and evidence. The [full results catalogue](Re
 
 | Route | Result and evidence |
 | --- | --- |
+| <a name="local-comparisons-at-two-fixed-cube-free-parts"></a>Local comparisons at two fixed cube-free parts | For infinitely many pairs $a,b$, two powers with independently chosen prime exponents pass the local torsion comparisons at every prime dividing $6ab$ for arbitrarily large target labels. A prime of valuation one prevents the third term from being that power. For a genuine target $Z^p$ with $p>163$, a divisor 2 or 3 of $Z$ rules out every comparison curve with integral $j$ at that divisor. [Construction](FixedCompanionCubes.md#a-nonaxis-rational-comparison) · [Small-prime exclusion](FixedCompanionCubes.md#unit-coefficients-and-the-finiteness-gap) · [Research record](research/records/nonaxis-comparison-at-two-fixed-cube-free-parts.json) |
 | <a name="a-prime-beyond-three-in-every-cube-free-product"></a>A prime beyond three in every cube-free product | Every primitive three-power equality has a prime $q\ge5$ with $3\nmid v_q(XYH)$. It belongs to a term of exponent greater than three. The modular trace bound there depends on $q$ and the other two cube-free parts. [Proof and scope](CubicSupport.md#a-prime-beyond-three-in-the-cube-free-product) · [Research record](research/records/prime-beyond-three-in-the-cube-free-product.json) |
 | <a name="finiteness-at-a-fixed-cube-free-product"></a>Finiteness at a fixed cube-free product | For every fixed cube-free $n$, only finitely many primitive three-power triples have $XYH=nt^3$. One exponent from the equality has an effective bound in terms of $n$. Fixed-exponent finiteness then applies. The resulting finite sets can still contain a counterexample. [Proof and hypotheses](CubicSupport.md#finiteness-at-fixed-cube-free-product) · [Research record](research/records/finiteness-at-fixed-cube-free-product.json) |
 | <a name="cube-free-parts-supported-on-two-and-three"></a>Cube-free parts supported on two and three | Among the nine possibilities for $n=2^i3^j$, $0\le i,j\le2$, the rank and denominator tests leave only the split coefficients $(1,2,3)$ and $(1,4,3)$. The power on the term divisible by 3 eliminates both modulo 9. The marked-point computation also excludes simultaneous positive denominator depths at 2 and 3. [Classification](CubicSupport.md#the-nine-cube-classes-supported-on-two-and-three) · [Exact joint depths](CubicSupport.md#the-two-denominators-on-the-same-marked-curve) · [Denominator record](research/records/joint-denominator-depths-at-six-and-twelve.json) |
@@ -396,6 +401,7 @@ Each route links to its hypotheses and evidence. The [full results catalogue](Re
 
 | Route | Reopening condition and evidence |
 | --- | --- |
+| <a name="finiteness-from-the-coefficient-primes-alone"></a>Finiteness from the coefficient primes alone | A rational comparison curve can survive all local tests at the primes of $6ab$, and for infinitely many target primes $p$ the test at $p$ as well. To use this comparison for finiteness, one must exclude the global match on the actual $p$-th power or independently bound $p$. [Scope and remaining gap](FixedCompanionCubes.md#unit-coefficients-and-the-finiteness-gap) · [Finiteness record](research/records/finiteness-at-two-fixed-cube-free-parts.json) |
 | <a name="a-common-prime-in-every-least-counterexample"></a>A common prime in every least counterexample | An even cube with odd terms labelled $4,p$ puts every ramified prime at least five on the $p$-th power, where the multiplicity is divisible by $p$. A universal proof must exclude these placements for every $p\ge5$. Other placements admit two-power examples with disjoint prime sets even when the even term has the required root at all prescribed primes. [Structural obstruction](FreyWitnessFrobenius.md#when-a-ramified-odd-prime-survives-level-lowering) · [Local examples](FreyWitnessFrobenius.md#local-power-conditions-with-disjoint-prime-sets) · [Universal question](research/records/ramified-quadratic-prime-retained-at-an-exponent.json) |
 | <a name="effective-height-from-the-surviving-primes-alone"></a>Effective height from the surviving primes alone | If every prime left after removing fourth powers is at most $B_0$, only finitely many primitive points occur. To compute a height cutoff from $B_0$ alone, it suffices to bound the least of the three fourth-power factors supported above $B_0$. The original exponent labels restrict their multiplicities but leave their sizes uncontrolled. [Proof and remaining gap](FreyDivisionFields.md#height-from-one-fourth-power-factor) · [Unrestricted question](research/records/effective-height-from-the-fourth-power-free-part.json) |
 | <a name="bounded-inverse-with-independent-exponents"></a>Bounded inverse with independent exponents | For $q=2$ the summands would be consecutive perfect powers and the only pair, $8,9$, is inadmissible. For bounded $q\ge3$, along any sequence of increasing height the maximal exponents must eventually be pairwise coprime and their least prime factors must tend to infinity. Reopen with a global restriction on the two summands in the exact arithmetic progression. Every prescribed finite set of local power tests still admits examples with the right-hand power exact. [Proof and local examples](ThreePowers.md#what-the-three-unit-differences-leave-open) · [Open cutoff](research/records/height-from-the-least-inverse-denominator.json) |
