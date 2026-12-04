@@ -1,0 +1,25 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "perfect-powers-neighboring-an-even-integer-with-one-odd-prime",
+  "question": "Can both neighbors of an even integer with at most one odd prime divisor be proper powers?",
+  "source": "Results.md#odd-multiplicity-on-an-odd-term",
+  "based_on": "f372015c2e1c717cf1a0fe931d4a45330ac42717",
+  "hypotheses": [
+    {"role": "setting", "statement": "Let N be a positive even integer with at most one distinct odd prime divisor and N−1,N+1 nonunit integral powers of independently chosen exponents at least two."}
+  ],
+  "claim": "The unique such integer is N=26, with N−1=5² and N+1=3³.",
+  "connection": "When the odd half of the two odd roots is 1, this forces the even term to be 104, which has valuation one at 13 and so cannot be any reduced power.",
+  "method": "The geometric cofactor at each odd exponent forces its base to be 2^v₂(N)±1. If neither neighbor is square, an odd-index Pell coordinate would be supported on d²−1, impossible by its pair of coprime nonunit factors at each odd prime index. Nagell handles the lower square, and the factorization of the upper square bounds its root in the reverse placement.",
+  "outcome": "proved",
+  "evidence": [
+    {"kind": "written_proof", "covers": "claim", "source": "OddSquareNeighbors.md#perfect-powers-on-either-side-of-an-even-integer", "scope": "All even heights, moving support, different exponents, both nonsquares and either square. Proves the supported Pell-coordinate obstruction and checks the converse."},
+    {"kind": "reference", "covers": "support", "source": "https://azjm.org/volumes/1002/pdf/1002-5.pdf#page=1", "scope": "R. R. and N. Andruszkiewicz prove Nagell's theorem on x²+2=yⁿ, giving the only lower-square case."},
+    {"kind": "lean_proof", "covers": "support", "source": "ThreePowers.lean", "scope": "Verifies the polynomial factorization of the second coordinate at index 2i+1.", "declaration": "Beal.odd_neighbors_pell_factor", "command": "lake env lean -j1 ThreePowers.lean"},
+    {"kind": "lean_proof", "covers": "support", "source": "ThreePowers.lean", "scope": "Two coprime positive factors exceeding one cannot have product dividing any power of one prime.", "declaration": "Beal.odd_neighbors_two_factors", "command": "lake env lean -j1 ThreePowers.lean"}
+  ],
+  "remaining": "The one-odd-prime hypothesis is essential to the cofactor and upper-square arguments given here. No classification for arbitrary support is claimed.",
+  "related": [
+    {"relation": "consults", "id": "primitive-triples-reached-by-rational-2-isogenies"}
+  ]
+}

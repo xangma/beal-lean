@@ -6172,4 +6172,55 @@ theorem mixed_fourth_difference (z x : ℤ) :
 #print axioms mixed_fourth_trace_seven
 #print axioms mixed_fourth_difference
 
+/-- The second coordinate of (d + √(d²−1))(x + y√(d²−1))². -/
+theorem odd_neighbors_pell_factor (d x y : ℤ) :
+    x^2 + (d^2-1)*y^2 + 2*d*x*y = (x + d*y - y)*(x + d*y + y) := by ring
+
+/-- Two coprime nonunit factors cannot be supported on one prime. -/
+theorem odd_neighbors_two_factors {a b t j : ℕ}
+    (ha : 1 < a) (hb : 1 < b) (hab : a.Coprime b) (ht : t.Prime) :
+    ¬ a*b ∣ t^j := by
+  intro h
+  have forced : ∀ n : ℕ, 1 < n → n ∣ a*b → t ∣ n := by
+    intro n hn hd
+    obtain ⟨l, hl, hln⟩ := Nat.exists_prime_and_dvd (by omega : n ≠ 1)
+    have hlt := hl.dvd_of_dvd_pow (hln.trans (hd.trans h))
+    exact (Nat.prime_dvd_prime_iff_eq hl ht).mp hlt ▸ hln
+  exact ht.not_dvd_one (hab.gcd_eq_one ▸ Nat.dvd_gcd
+    (forced a ha (dvd_mul_right a b)) (forced b hb (dvd_mul_left b a)))
+
+/-- If both cube bases are units at three, one signed odd root has valuation one. -/
+theorem odd_neighbors_cube_units : ∀ u v : Fin 9, u.val % 3 ≠ 0 → v.val % 3 ≠ 0 →
+    let plus := (v.val^3 + 2*u.val^3) % 9
+    let minus := (v.val^3 + 7*u.val^3) % 9
+    plus = 3 ∨ plus = 6 ∨ minus = 3 ∨ minus = 6 := by decide
+
+/-- At the even half four, neither odd root can be a square. -/
+theorem odd_neighbors_four : ∀ v x : Fin 16, v.val % 2 = 1 →
+    (v.val^4 + 4) % 16 ≠ x.val^2 % 16 ∧ (v.val^4 + 12) % 16 ≠ x.val^2 % 16 := by
+  decide
+
+/-- Both additive orderings of the doubled even half have smaller height. -/
+theorem odd_neighbors_double_descent {D O : ℕ} (hO : 0 < O) (hc : 2 < O+D) :
+    let a := max O D - min O D
+    (a + 2*D = O+D ∨ a + (O+D) = 2*D) ∧ max (O+D) (2*D) < (O+D)^2 := by
+  dsimp
+  constructor
+  · rcases le_total O D with h | h
+    · right
+      rw [max_eq_right h, min_eq_left h]
+      omega
+    · left
+      rw [max_eq_left h, min_eq_right h]
+      omega
+  · have h := Nat.mul_lt_mul_of_pos_right hc (by omega : 0 < O+D)
+    rw [pow_two]
+    omega
+
+#print axioms odd_neighbors_pell_factor
+#print axioms odd_neighbors_two_factors
+#print axioms odd_neighbors_cube_units
+#print axioms odd_neighbors_four
+#print axioms odd_neighbors_double_descent
+
 end Beal
