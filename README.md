@@ -6,13 +6,13 @@
 
 ## Current direction
 
-### Does every counterexample have a prime at least five left after removing cubes?
+### Do the cube-free parts of two terms suffice for finiteness?
 
-Write $XYH=nt^3$ for a primitive three-power equality $X+Y=H$, with $n$ cube-free. Must some prime $q\ge5$ divide $n$, even for a single counterexample? Such a prime belongs to one term whose exponent exceeds three, and gives a modular bound on that exponent in terms of $q$ and the cube-free coefficients of the other two terms. [Research record](research/records/prime-beyond-three-in-the-cube-free-product.json)
+Fix the cube-free parts $a,b$ of any two terms in a primitive equality $X+Y=H$. Can the height grow without bound when the third cube-free part varies? All three original exponents and all other prime factors are free. Finiteness for every pair $a,b$ would mean that at large heights at least two different terms must contribute growing primes after cubes are removed. [Research record](research/records/finiteness-at-two-fixed-cube-free-parts.json)
 
-For each fixed $n$ there are now only finitely many possible heights, with all three exponents and all base primes free. A sequence of counterexamples of increasing, unbounded height would therefore need arbitrarily large primes in $n$. The proof gives no computable height cutoff in general. [Finiteness theorem](CubicSupport.md#finiteness-at-fixed-cube-free-product)
+Finiteness holds when all three cube-free parts are fixed. Every counterexample, even an isolated one, has a prime $q\ge5$ whose multiplicity in $XYH$ is indivisible by three. The last two possibilities without such a prime had cube-free products 6 and 12. Both are impossible modulo 9. [Finiteness theorem](CubicSupport.md#finiteness-at-fixed-cube-free-product) · [Universal prime and final exclusions](CubicSupport.md#a-prime-beyond-three-in-the-cube-free-product)
 
-If $n$ has no prime factor above three, only $n=6,12$ remain, and 2 and 3 must divide different terms. The next test compares the rational points obtained by designating those two terms in the same equality. Both marked points must obey the restrictions coming from their original integer powers. [The two surviving coefficient triples](Results.md#a-prime-beyond-three-in-the-cube-free-product)
+With only $a,b$ fixed, write the signed equation $a x^3+b y^3=Z^e$. A fixed prime $q\ge5$ dividing $Z$ bounds $e$ when $e>3$. That prime may grow or the prime furnished by the theorem may lie on a different term. The next test uses the original powers at primes dividing $a,b$ to distinguish the possible rational elliptic curves in the modular comparison. [Reduction and open step](Results.md#finiteness-with-two-fixed-cube-free-parts)
 
 ## Pathways to resolving the conjecture
 
@@ -29,7 +29,7 @@ config:
 ---
 flowchart TD
     accTitle: Which arguments reach a primitive Beal equality
-    accDescr: Ramification and level lowering have a common prime in a specified radical range with one exceptional placement. The active question asks whether the heights of three-power equalities are finite for each fixed cube-free part of their product.
+    accDescr: Finiteness holds at a fixed cube-free product. In every counterexample a prime at least five survives after cubes are removed. The active question asks whether fixing the cube-free parts of only two terms gives finitely many heights.
     B["A hypothetical primitive equality"]
     B -->|Squarefree parts of all three terms| SC["A smaller positive primitive sum exists<br/>in the same three square classes"]
     SC --> SM["Retired · Use a minimum-height conic point<br/>to descend with all three powers"]
@@ -152,8 +152,9 @@ flowchart TD
     KRC -->|A retained prime in the covered placements| WF
     KRC -.-> KRJ["Parked · Force a common prime<br/>for every least counterexample"]
     B -->|Extract cubes from all three terms| CBF["Fixing the cube-free part gives finitely many<br/>heights across all exponents"]
-    B -->|If only two and three survive| CBS["Only cube-free parts 6 and 12 remain<br/>with 2 and 3 on different terms"]
-    CBS -.-> CBQ["Must a prime at least five survive<br/>after removing cubes?"]
+    B -->|Test cube-free parts supported on two and three| CBS["The rank and denominator tests reduce<br/>nine cube classes to two assignments"]
+    CBS -->|Modulo nine excludes both| CBQ["Every counterexample has a prime at least five<br/>left after removing cubes"]
+    CBF -.->|Allow the third cube-free part to vary| C2F["Do the cube-free parts of two terms<br/>suffice for finiteness?"]
     LPH --> LDC["Retired · Full precision at 2 and the real sizes<br/>allow near sums with unbounded exponent ratio"]
     LPM -->|The same examples pass the size estimates| LDC
     FX -.-> FA["Parked · Force a divisor by excluding<br/>every smooth trace-two fibre at a short prime"]
@@ -162,7 +163,7 @@ flowchart TD
     CG --> RG["Retired · Recover the parameter from varying<br/>rank-two polarized moduli over Q"]
     DA -.-> DP["Parked · Exclude the remaining cases<br/>where p is the only odd witness"]
     classDef active fill:#d9f4e9,stroke:#24624c,color:#123c2f,stroke-width:3px
-    class CBQ active
+    class C2F active
     click B href "Beal.lean"
     click SC href "#a-smaller-sum-in-the-same-square-classes"
     click SM href "#minimum-height-conic-descent"
@@ -257,7 +258,8 @@ flowchart TD
     click KRJ href "#a-common-prime-in-every-least-counterexample"
     click CBF href "#finiteness-at-a-fixed-cube-free-product"
     click CBS href "#cube-free-parts-supported-on-two-and-three"
-    click CBQ href "#current-direction"
+    click CBQ href "#a-prime-beyond-three-in-every-cube-free-product"
+    click C2F href "#current-direction"
     click P href "#the-common-lift-modulo-p-squared"
     click H href "FullConjecture.md#a-height-estimate-that-would-suffice"
     click HC href "#height-from-three-prime-supports"
@@ -287,8 +289,9 @@ Each route links to its hypotheses and evidence. The [full results catalogue](Re
 
 | Route | Result and evidence |
 | --- | --- |
+| <a name="a-prime-beyond-three-in-every-cube-free-product"></a>A prime beyond three in every cube-free product | Every primitive three-power equality has a prime $q\ge5$ with $3\nmid v_q(XYH)$. It belongs to a term of exponent greater than three. The modular trace bound there depends on $q$ and the other two cube-free parts. [Proof and scope](CubicSupport.md#a-prime-beyond-three-in-the-cube-free-product) · [Research record](research/records/prime-beyond-three-in-the-cube-free-product.json) |
 | <a name="finiteness-at-a-fixed-cube-free-product"></a>Finiteness at a fixed cube-free product | For every fixed cube-free $n$, only finitely many primitive three-power triples have $XYH=nt^3$. One exponent from the equality has an effective bound in terms of $n$. Fixed-exponent finiteness then applies. The resulting finite sets can still contain a counterexample. [Proof and hypotheses](CubicSupport.md#finiteness-at-fixed-cube-free-product) · [Research record](research/records/finiteness-at-fixed-cube-free-product.json) |
-| <a name="cube-free-parts-supported-on-two-and-three"></a>Cube-free parts supported on two and three | Seven of the nine possibilities for $n=2^i3^j$, $0\le i,j\le2$, are excluded. The remaining cube-free coefficients, in any order, are $(1,2,3)$ or $(1,4,3)$. The calculation uses all nine Mordell–Weil groups and five implications between denominator primes. [Proof and exact calculations](CubicSupport.md#the-nine-cube-classes-supported-on-two-and-three) · [Denominator record](research/records/forced-denominator-primes-at-small-cube-classes.json) |
+| <a name="cube-free-parts-supported-on-two-and-three"></a>Cube-free parts supported on two and three | Among the nine possibilities for $n=2^i3^j$, $0\le i,j\le2$, the rank and denominator tests leave only the split coefficients $(1,2,3)$ and $(1,4,3)$. The power on the term divisible by 3 eliminates both modulo 9. The marked-point computation also excludes simultaneous positive denominator depths at 2 and 3. [Classification](CubicSupport.md#the-nine-cube-classes-supported-on-two-and-three) · [Exact joint depths](CubicSupport.md#the-two-denominators-on-the-same-marked-curve) · [Denominator record](research/records/joint-denominator-depths-at-six-and-twelve.json) |
 | <a name="where-a-ramified-prime-survives-level-lowering"></a>Where a ramified prime survives level lowering | Put $R=\operatorname{rad}(ABC)$. On $H^{103}\le R^{156}$ a common prime exists in every surviving placement except an even cube with odd labels $4,11$. Without this radical condition, three distinct prime labels $5\le e_1<e_2<e_3$ suffice when $\log H<e_1e_2\log e_3$. These give a prime for the divisor test. Its forbidden set must still meet the base carrying the chosen exponent. [Proof and bounds](FreyWitnessFrobenius.md#when-a-ramified-odd-prime-survives-level-lowering) · [Research record](research/records/ramified-retained-primes-on-the-radical-exceptions.json) |
 | <a name="a-fourth-power-witness-on-an-odd-term"></a>A fourth-power witness on an odd term | If the even term of a positive primitive sum is a perfect power divisible by eight, one of the odd terms has a prime $\ell\ge5$ with multiplicity indivisible by four, except in $1+8=9$. Thus a Beal counterexample cannot confine all such primes to the even term. [Arithmetic proof](FreyDivisionFields.md#a-fourth-power-witness-on-an-odd-term) · [Research record](research/records/fourth-power-witness-on-an-odd-term.json) |
 | <a name="the-real-quadratic-field-from-the-odd-terms"></a>The real quadratic field from the odd terms | Let $M$ be the product of the two odd terms. For nonsquare $M$ the field $\mathbb Q(\sqrt M)$ lies in the 4-division field. For square $M$ the field $\mathbb Q(\sqrt[4]{M})$ lies in the 8-division field and ramifies at a prime unramified at level four. In both cases the field is quadratic, ramifies at a prime $\ell\ge5$ on an odd term, and intersects the 3-division field in $\mathbb Q$. [Field construction](FreyDivisionFields.md#the-quadratic-field-from-the-two-odd-terms) · [Research record](research/records/quadratic-ramification-at-a-forced-fourth-power-prime.json) |
