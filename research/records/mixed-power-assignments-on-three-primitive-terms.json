@@ -1,0 +1,29 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "mixed-power-assignments-on-three-primitive-terms",
+  "question": "Where must 2, 3 and the original exponents occur if both prime tests fail to meet on one term?",
+  "source": "MixedPowerAssignments.md#the-remaining-coefficient-equations",
+  "based_on": "90a83ec35ab1e738c9fab5f04afc18778ef71b33",
+  "hypotheses": [
+    {"role": "setting", "statement": "X+Y=H is primitive and positive in three nonunit powers of independently reduced labels. All heights, placements and prime multiplicities are allowed."},
+    {"role": "extra", "statement": "Assume each term is either a cube or a fourth power after removing all its factors of 2 and 3."}
+  ],
+  "claim": "The even term E and the odd multiple M of three have different prime labels P,p≥5. The remaining odd term O, coprime to six, is the only genuine cube or fourth power. Outside six E and O have opposite and unique choices of auxiliary degree. The stated tests leave 108 of the 435 ordered coefficient assignments, or 54 up to exchanging summands, with the exponent restrictions in the table.",
+  "connection": "This proves the same-term witness at every height in particular when two terms are genuine cubes or fourth powers, when 2 and 3 do not occupy two separate terms, or when the even term is a power of two. It applies to an isolated least counterexample.",
+  "method": "Normalize all cube and fourth-power choices and retain the two full valuations Pk,ph. Combine the signed (3,4,p) proposition, the odd-term and two-cube theorems, reduction modulo 9, the quartic difference factors, Bennett–Ellenberg–Ng and Darmon–Merel. Apply the (2,3,p) comparison to the two coefficient-square cases. Lift the remaining local equations at both 2 and 3.",
+  "outcome": "proved",
+  "evidence": [
+    {"kind": "written_proof", "covers": "claim", "source": "MixedPowerAssignments.md#the-remaining-coefficient-equations", "scope": "Arbitrary independent presentations, all genuine exponents and valuations, both nonzero coefficients, and every placement. The coefficient inventory is an exhaustive necessary list for the stated reductions."},
+    {"kind": "written_proof", "covers": "support", "source": "MixedPowerAssignments.md#what-the-local-conditions-leave-open", "scope": "For each retained row, height placement, allowed exponents and compatible full depths there are simultaneous primitive local data at 2 and 3."},
+    {"kind": "computation", "covers": "support", "source": "verify_mixed_power_assignments.py", "command": "python3 -B verify_mixed_power_assignments.py --list", "domain": "435 ordered coefficient assignments. Each of the 54 surviving signed rows is also checked at 2 and 3 for one compatible exponent pair and with or without an extra prime label 19 on the third term to four digits beyond the full depth.", "scope": "The three surviving degree triples have 12, 18 and 24 signed equations. The script checks counts, prints every row and tests local lifts without searching integer heights."},
+    {"kind": "lean_proof", "covers": "support", "source": "ThreePowers.lean", "declaration": "Beal.mixed_fourth_difference", "command": "lake env lean ThreePowers.lean", "scope": "The integer product and difference of the two signed factors when the even auxiliary coefficient is four."}
+  ],
+  "remaining": "Whether any retained equation admits a global primitive nonunit integer point with both specified large powers is undecided by these tests. The earlier fixed-coefficient finiteness theorem gives no list of the possible exceptional heights.",
+  "related": [
+    {"relation": "depends_on", "id": "target-coprime-to-six-for-a-cube-and-a-fourth"},
+    {"relation": "depends_on", "id": "a-fourth-power-free-prime-on-the-two-cube-target"},
+    {"relation": "depends_on", "id": "fourth-power-witness-on-an-odd-term"},
+    {"relation": "consults", "id": "both-power-tests-on-one-term-at-every-height"}
+  ]
+}

@@ -11,19 +11,23 @@
   ],
   "claim": "In every such equality some T₀ is neither a cube nor a fourth power. Equivalently there exist primes q,ℓ≥5 on one term T with 3 not dividing v_q(T) and 4 not dividing v_ℓ(T), possibly with q=ℓ.",
   "connection": "A proof would exclude all exceptional primitive heights at which every term is separately a cube or fourth power outside 2 and 3. Every individual counterexample would then supply one term of genuine prime exponent at least five with both kinds of prime. Distinct primes on that term and the equalities that meet this requirement would still remain.",
-  "method": "In the complementary case write each term as c_T u_T^d for d=3 or 4, with only the reduced valuations at 2 and 3 in c_T. Pairwise coprimality gives 435 formal ordered coefficient assignments for the two mixed patterns before further restrictions. Use the additive equation, primitivity, local conditions and the three original power labels to eliminate assignments or determine the remaining global equations. Distinguish the finite list of coefficients from the as-yet undetermined integral solutions.",
-  "outcome": "open",
+  "method": "Reduce all 435 mixed ordered coefficient assignments using the genuine exponents. For a genuine cube and fourth power compare the (2,3,p) Frey curve at 7 or 17 and its pairing type at 2 and 3. For the remaining coefficients use the signs modulo 3 or 9, the quartic factorization and published signed equations. Keep both full prime-power depths and lift at 2 and 3.",
+  "outcome": "inconclusive",
   "evidence": [
     {"kind": "written_proof", "covers": "support", "source": "CommonPowerFreePrimes.md#what-must-grow-on-one-term", "scope": "With S={2,3}, only finitely many heights can fail the proposed statement. The proof gives no list of these heights. The all-cube and all-fourth assignments are already impossible."},
     {"kind": "written_proof", "covers": "support", "source": "CommonPowerFreePrimes.md#both-multiplicity-conditions-on-the-target-of-two-cubes", "scope": "For a genuine signed sum of two cubes equalling cᵖ with p≥5 prime, both kinds of prime occur on c at every height. The mixed coefficient assignments are possible descriptions of terms and do not require two genuine cube labels."},
     {"kind": "written_proof", "covers": "support", "source": "Results.md#both-power-tests-on-one-term-at-every-height", "scope": "Three placements of each mixed tuple and 8 or 9 choices independently for each of 2 and 3 give 192+243 formal assignments. The coordinate variables in each equation are still unrestricted."},
-    {"kind": "reference", "covers": "support", "source": "https://www.math.mcgill.ca/darmon/pub/Articles/Research/12.Granville/pub12.pdf#page=3", "scope": "Theorem 2 gives finite proper integral solutions for each fixed mixed coefficient equation since the three reciprocals sum to less than one."}
+    {"kind": "reference", "covers": "support", "source": "https://www.math.mcgill.ca/darmon/pub/Articles/Research/12.Granville/pub12.pdf#page=3", "scope": "Theorem 2 gives finite proper integral solutions for each fixed mixed coefficient equation since the three reciprocals sum to less than one."},
+    {"kind": "written_proof", "covers": "support", "source": "MixedPowerAssignments.md#a-cube-and-a-fourth-power", "scope": "A primitive signed fourth power plus cube equalling a nonunit pth power, p≥5 prime, forces its target prime to six and gives both tests on the target itself."},
+    {"kind": "written_proof", "covers": "support", "source": "MixedPowerAssignments.md#the-remaining-coefficient-equations", "scope": "At every possible failure the even term and odd multiple of three carry distinct prime labels at least five. Exactly one term is a genuine cube or fourth power. The three degree patterns and all placements are explicit."},
+    {"kind": "computation", "covers": "support", "source": "verify_mixed_power_assignments.py", "command": "python3 -B verify_mixed_power_assignments.py --list", "domain": "All 435 ordered assignments and the complete residue fields at 7 and 17 for the indicated comparisons.", "scope": "108 ordered assignments remain after the proved tests, or 54 signed rows modulo exchange of summands. Local lifts illustrate the full-depth argument at 2 and 3."}
   ],
-  "remaining": "The existing finiteness proof permits an isolated admissible point in the mixed equations. Resolving the assertion at every height requires excluding those points using the original power hypotheses or finding a genuine primitive three-power counterexample.",
+  "remaining": "In the 54 signed coefficient equations, exclude global primitive nonunit points with two different genuine prime-power exponents on the terms divisible by 2 and 3. Every listed ordering meets the full two local depth conditions for each allowed prime pair. The earlier finiteness theorem leaves a possible isolated counterexample. Even success here would still allow distinct primes on its one witnessing term.",
   "related": [
     {"relation": "depends_on", "id": "finiteness-with-cubes-or-fourths-outside-fixed-primes"},
     {"relation": "consults", "id": "one-prime-in-the-cube-free-and-fourth-power-free-parts"},
     {"relation": "consults", "id": "a-fourth-power-free-prime-on-the-two-cube-target"},
-    {"relation": "consults", "id": "common-power-free-prime-from-the-radical"}
+    {"relation": "consults", "id": "common-power-free-prime-from-the-radical"},
+    {"relation": "depends_on", "id": "mixed-power-assignments-on-three-primitive-terms"}
   ]
 }

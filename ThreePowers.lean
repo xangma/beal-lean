@@ -6137,4 +6137,24 @@ theorem common_power_free_cube_pair (x y v : ℤ) :
 #print axioms common_power_free_margins
 #print axioms common_power_free_cube_pair
 
+/-- Number of affine points on y² = x³ + 3 b x − 2 a over F₇. -/
+def mixedFreyAffineSeven (a b : Fin 7) : ℕ :=
+  ((List.range 7).map fun x =>
+    ((List.range 7).filter fun y =>
+      y^2 % 7 == (x^3 + 3*b.val*x + 5*a.val) % 7).length).sum
+
+set_option maxRecDepth 8192 in
+/-- For a square parameter at good reduction, the trace at seven cannot be minus one. -/
+theorem mixed_fourth_trace_seven : ∀ u b : Fin 7,
+    u^4 + b^3 ≠ 0 → mixedFreyAffineSeven (u^2) b ≠ 8 := by decide
+
+/-- The signed factors of a difference with quartic coefficient four. -/
+theorem mixed_fourth_difference (z x : ℤ) :
+    (z^2 + 2*x^2)*(z^2 - 2*x^2) = z^4 - 4*x^4 ∧
+    (z^2 + 2*x^2) - (z^2 - 2*x^2) = (2*x)^2 := by
+  constructor <;> ring
+
+#print axioms mixed_fourth_trace_seven
+#print axioms mixed_fourth_difference
+
 end Beal
