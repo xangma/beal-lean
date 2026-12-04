@@ -6028,4 +6028,33 @@ theorem fixed_companion_triadic_model {R : Type*} [CommRing R] (π α A D X Y : 
 #print axioms fixed_companion_dyadic_model
 #print axioms fixed_companion_triadic_model
 
+/-- The depth of the normalized binomial is read on its actual two coordinates. -/
+theorem norm_one_binomial_difference {K : Type*} [Field K] (u v : K)
+    (h : u^3 + v^3 ≠ 0) :
+    ((u+v)^3/(u^3+v^3)-1)*(u^2-u*v+v^2) = 3*u*v := by
+  field_simp
+  ring
+
+/-- When the two units cancel modulo three, their quadratic cofactor has
+exactly one rational factor three. The second factor reduces to v². -/
+theorem norm_one_triadic_cofactor {R : Type*} [CommRing R] (v w : R) :
+    (3*w-v)^2-(3*w-v)*v+v^2 = 3*(v^2-3*v*w+3*w^2) := by ring
+
+/-- Bézout recovers a common scalar when the normalized cube is a power. -/
+theorem norm_one_bezout_scalar {G : Type*} [CommGroup G] (u v d : G)
+    (p i j : ℤ) (hbez : 3*i+p*j = 1) (h : u^(3:ℤ) = d*v^p) :
+    u = d^i*(v^i*u^j)^p := by
+  calc
+    u = u^(3*i+p*j) := by rw [hbez, zpow_one]
+    _ = (u^(3:ℤ))^i*(u^p)^j := by simp only [zpow_add, zpow_mul]
+    _ = d^i*(v^i*u^j)^p := by
+      rw [h, mul_zpow, mul_zpow]
+      simp only [← zpow_mul]
+      rw [Int.mul_comm p i, Int.mul_comm p j]
+      ac_rfl
+
+#print axioms norm_one_binomial_difference
+#print axioms norm_one_triadic_cofactor
+#print axioms norm_one_bezout_scalar
+
 end Beal

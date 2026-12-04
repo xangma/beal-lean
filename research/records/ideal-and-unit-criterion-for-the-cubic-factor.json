@@ -1,0 +1,28 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "ideal-and-unit-criterion-for-the-cubic-factor",
+  "question": "What exactly obstructs a p-th root of the primitive cubic norm-one factor?",
+  "source": "CubicNormFactor.md#the-complete-obstruction",
+  "based_on": "b8f4699113a33347a9c6c0386b9784372518afa5",
+  "hypotheses": [
+    {"role": "setting", "statement": "Fix coprime positive cube-free a,b other than (1,1). Let signed nonzero x,y satisfy gcd(ax,by)=1 and ax³+by³=Zᵖ with Z>1 and p>3 prime. Put θ³=a²b, K=Q(θ), α=ax+θy and η=α³/(a²Zᵖ). The norm equation alone suffices for the ideal criterion."},
+    {"role": "setting", "statement": "For the depth consequences on a Beal equality also take a|x|³=Aʳ, b|y|³=Bˢ with independently reduced labels 4 or odd primes. There is no restriction on their supports or multiplicities."}
+  ],
+  "claim": "When 3 divides Z, η has valuations 2p v₃(Z)−3 and 3−2p v₃(Z) at the two places of K above 3, hence cannot be a p-th power. Otherwise form I as the cube of the product of the selected degree-one primes above Z to their rational multiplicities, divided by (Z). Then (η)=Iᵖ and N(I)=1. A root of η requires the class of I in Cl(K)[p] to vanish. If I is principal, write η=εᵏγᵖ with γ a norm-one generator of I and ε an ordinary norm-one fundamental unit. The remaining necessary and sufficient condition is p dividing k. For p prime to the class number only this unit condition remains. These tests are effective for supplied coordinates.",
+  "connection": "This identifies the class that must vanish to express the particular binomial α as a rational scalar times a p-th power. It also excludes that expression on every possible equality with 3 dividing Z, and explains what must be shown before it can provide a uniform reduction.",
+  "method": "Factor the norm at the actual support, including both factors of K tensor Q₃ when 3 divides Z. Cancel the totally ramified coefficient ideals and use the ordinary rank-one norm-one unit group. The identity for η−1 yields exact depths from the original power labels, including the local p-th power test at the residual prime.",
+  "outcome": "proved",
+  "evidence": [
+    {"kind": "written_proof", "covers": "claim", "source": "CubicNormFactor.md#the-complete-obstruction", "scope": "All normalized valuations, the ideal and class obstruction and unit exponent, a common rational scalar and the effect of localization, for both signed placements and arbitrary multiplicities."},
+    {"kind": "written_proof", "covers": "support", "source": "CubicNormFactor.md#what-the-two-companion-powers-impose", "scope": "A detecting place among the actual companion primes away from p forces unit vanishing on the principal branch. At p dividing ab the class is locally trivial, and at p dividing xy away from ab depth one detects nonvanishing while depth at least two gives local vanishing."},
+    {"kind": "computation", "covers": "support", "source": "verify_norm_one_cubic_factor.gp", "command": "gp -fq < verify_norm_one_cubic_factor.gp", "domain": "The two primitive norm-power equations 3⁴−7²=2⁵ and 5³+118=3⁵.", "scope": "PARI/GP 2.15.4 certifies h(Q(∛21))=3, an explicit normalized ideal generator and fundamental unit exponent 2 modulo 5. In Q(∛118) it checks the two valuations 7 and −7 over 3. Each equality lacks one companion of admissible exponent."},
+    {"kind": "lean_proof", "covers": "support", "source": "ThreePowers.lean", "declaration": "Beal.norm_one_binomial_difference", "command": "lake env lean ThreePowers.lean", "scope": "The universal field identity for η−1 used to compute companion-prime depths."},
+    {"kind": "lean_proof", "covers": "support", "source": "ThreePowers.lean", "declaration": "Beal.norm_one_triadic_cofactor", "command": "lake env lean ThreePowers.lean", "scope": "The polynomial identity for the quadratic cofactor after the two units cancel modulo three. The field splitting and valuations are written."},
+    {"kind": "lean_proof", "covers": "support", "source": "ThreePowers.lean", "declaration": "Beal.norm_one_bezout_scalar", "command": "lake env lean ThreePowers.lean", "scope": "The integer-power Bézout identity yielding the common scalar in the multiplicative group."}
+  ],
+  "remaining": "A nonzero unit exponent is possible on a true norm equation with one Beal companion. For all genuine three-power equalities at fixed a,b, ruling out the valuation obstruction and forcing the unit exponent to vanish at all large p remain open.",
+  "related": [
+    {"relation": "consults", "id": "norm-one-class-of-the-designated-power"}
+  ]
+}
