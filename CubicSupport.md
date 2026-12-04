@@ -95,3 +95,68 @@ At any line in row $i$, adjoining the two unit radicals gives an unramified exte
 **The isogeny fibre.** An isogeny in characteristic zero is separable. Riemann–Hurwitz for the two genus-one curves gives its effective ramification divisor degree zero, so the isogeny is finite étale. Its pullback along the projection of the punctured cone to $E$ stays finite étale. Its generic fibre has field $k(E')(z)$ of degree $\deg\phi$ over $F$, since adjoining a transcendental preserves the degree of $k(E')/k(E)$. An $L$-point above $P$ would embed this field in $L$ over $F$. The image would be unramified at all the lines in the table, forcing $\deg\phi=1$. [Riemann–Hurwitz, Stacks Project, §53.12](https://stacks.math.columbia.edu/tag/0C1B)
 
 **Arithmetic scope.** For a primitive equality $X+Y=H$, removing cubes gives $X=ax^3$, $Y=by^3$ and $H=cz^3$ with positive cube-free coefficients. The three labelled roots are integers. The theorem rules out a generic division formula using those roots. For a particular rational point $P_0$ with a fixed rational origin and isogeny, take any geometric lift $S_0$. Its Galois cocycle $\sigma\mapsto\sigma S_0-S_0$ gives the class of the fibre in $H^1(\mathbb Q,\ker\phi)$. A rational lift exists exactly when that class vanishes, or equivalently when the finite étale algebra of the fibre has a degree-one factor. A descent would still need that arithmetic vanishing and a smaller positive primitive equality in three powers. Starting at the image $\phi(S)$ already supplies a preimage $S$ and changes the point being tested. [Earlier lift on the Fermat cubic](FermatCubicDenominator.md#the-rational-lift-and-its-index)
+
+## Finiteness at fixed cube-free product
+
+**Theorem.** Fix a positive cube-free integer $n$. There are only finitely many primitive positive term triples $X+Y=H$ in three powers of independently reduced exponents with $XYH=nt^3$. The bases, their prime supports and their multiplicities are unrestricted. For each $n$ one can bound effectively at least one actual label $e\ge4$. The final finiteness of the heights uses Darmon–Granville's fixed-exponent theorem.
+
+Write the terms as $a x^3,b y^3,c w^3$ in absolute value, with positive cube-free coefficients. Each prime power of $n$ belongs to exactly one coefficient, and $abc=n$. There are at most $3^{\omega(n)}$ ordered assignments. Place any chosen term on the right and absorb the sign of a moved term in its cube coordinate. This gives
+$$
+             F(x,y)=a x^3+b y^3=cw^3=Z^e,\qquad w,Z>0.                 \tag{1}
+$$
+Primitivity gives $\gcd(x,y)=1$ and $\gcd(abxy,wZ)=1$. A prime $s\mid c$ divides $Z$, and $e$ cannot be 3, because $v_s(c)$ is 1 or 2. Thus selecting a divisor of $n$ selects an actual noncubic label on a uniquely determined term. This works when the designated term is either summand or the right side, and when other labels repeat or equal 4. For $n=1$ the original terms are all cubes and Fermat's theorem at 3 excludes the equality. Unit bases are already excluded by the consecutive-powers theorem. [Unit cases](ReciprocalRadical.md#the-partition)
+
+### The comparison at a divisor of the designated power
+
+Here $\Delta_F=-27(ab)^2$ and the finite primes in Bennett–Dahmen's $S_F$ are exactly the divisors of $6ab$. Their Theorem 1.1 requires an irreducible cubic with no integral $S_F$-unit value. Both axes give unit values in this ring. For an irreducible cubic their Theorem 8.4, with index 2 and multiplier 1, instead gives the effective exponent bound (41) or a residual isomorphism with a rational elliptic curve from an $S_F$-unit specialization, at the precise lowered conductor and with the specified twist. At index 2 the companion family is the same. The existence of an axis model alone gives no isomorphism on $p$-torsion. For coprime cube-free $a,b$, reducibility means $a/b$ is a rational cube, equivalently $a=b=1$. Proposition 8.1 applies to every nondegenerate binary cubic, including this one. [Bennett–Dahmen, Theorem 1.1](https://annals.math.princeton.edu/wp-content/uploads/annals-v177-n1-p04-p.pdf#page=3) · [Theorem 8.4](https://annals.math.princeton.edu/wp-content/uploads/annals-v177-n1-p04-p.pdf#page=28)
+
+Suppose (1) has prime label $p>163$ and a known prime $q\ge5$ divides $Z$ with $q\nmid ab$. Set
+$$
+ N_*=2^8 3^5\prod_{\substack{l\mid ab\\l\ge5\ \mathrm{prime}}}l^2,
+ \qquad d_* = \max\{1,\dim S_2(\Gamma_0(N_*))\}.
+$$
+For the twist of the covariant Frey curve $E_0$ supplied by Proposition 4.2, reduction at $q$ is multiplicative and $v_q(\Delta_{\min})=2p v_q(Z)$. Its conductor $N_0$ therefore contains $q$. Proposition 8.1 supplies a weight-two newform $f$ of trivial character and level $N_1=\prod_{l\mid6ab}l^{v_l(N_0)}$ dividing $N_*$. The bound on the conductor exponents includes 2 and 3. For $q\ne p$, (38) of that proposition gives $a_q(f)\equiv\pm(q+1)$ at one coefficient prime above $p$. Every conjugate has absolute value at most $2\sqrt q<q+1$. The nonzero integral norm of the difference is divisible by $p$. The degree of the coefficient field is at most $d_*$ by Galois conjugation and inclusion of the levels. The genus formula bounds $d_*$ by the explicit index $N_*\prod_{l\mid N_*,\ l\ {\rm prime}}(1+1/l)$. Hence
+$$
+                      p\le(q+1+2\sqrt q)^{d_*}.                        \tag{2}
+$$
+The bound also includes $q=p$ directly. For a rational comparison curve the exponent in (2) is one. This excludes every actual residual match above the bound, including boundary models. The bound is effective and includes nonrational newforms. [Bennett–Dahmen, Propositions 4.2, 8.1, 8.3 and (38), (42)](https://annals.math.princeton.edu/wp-content/uploads/annals-v177-n1-p04-p.pdf#page=25)
+
+If $n$ has a prime factor $q\ge5$, designate its term. Then $q\mid c$ and $q\nmid ab$ by primitivity. Formula (2), together with the fourth power and the primes up to 163, bounds this label in terms of $n$. No upper bound on the primes of $t$ enters.
+
+### The nine cube classes supported on two and three
+
+A different source of $q$ covers the nine remaining $n=2^i3^j$, $0\le i,j\le2$. From the **same** signed equality (1) take
+$$
+ \xi=-\frac{abxy}{w^2},\qquad
+ \zeta=\frac{ab(a x^3-b y^3)}{w^3}.
+$$
+Squaring gives $\zeta^2=4\xi^3+n^2$. Put $m=\lfloor n/2\rfloor$, $\epsilon=n-2m$ and $\eta=(\zeta-\epsilon)/2$. Then $P=(\xi,\eta)$ lies on the integral model
+$$
+       J_n:\quad \eta^2+\epsilon\eta=\xi^3+m(n-m),\qquad
+       \Delta(J_n)=-27n^4 .
+$$
+All discriminant valuations are below 12, so this integral model is minimal. The reduced denominator of $\xi$ is **exactly** $w^2$ since $\gcd(abxy,w)=1$. This is the marked point in the chart of the designated term. Switching the term changes the numerator and recovers the denominator of that term. [Coordinate identities in Lean](ThreePowers.lean) · [Earlier marked-point construction](#a-cubic-descent-for-one-exponent-triple)
+
+The following are full algebraic Mordell–Weil groups. The rank is zero for $n=1,2,3,4,18,36$, and every affine torsion point in these six groups has integral abscissa. When $c>1$ this would give $w=1$ and the cube-free integer $c=Z^e$ with $Z>1$, which is impossible. For $n=6,9,12$ the free generators on the displayed model are respectively $(3,6),(-2,3),(-3,3)$. The torsion in each is generated by $T=(0,\lfloor n/2\rfloor)$ of order three. These assertions use Cremona's curves $972\mathrm{c}1,243\mathrm{a}2,972\mathrm{d}1$ for the three positive ranks. Independent two-descent and saturation with mwrank certified all nine ranks and the three free generators modulo sign and torsion. The checker also verifies the torsion orders by exact addition and good reduction at $5,7,13$. [Cremona, tables 1 and 2](https://johncremona.github.io/ecdata/) · [Pinned generator data](https://raw.githubusercontent.com/JohnCremona/ecdata/6fedd3ab463a70e52061ebc0b04832ad19fd2e01/allgens/allgens.00000-09999) · [Exact replay](verify_fixed_cube_product.py)
+
+For $s\mid n$ and depth $h\ge1$, let $K_s(h)$ consist of $O$ and the rational points with $v_s(\xi)\le-2h$. This is a subgroup, including at bad reduction. In the formal parameter $-\xi/\eta$ at $O$ it is the subgroup with parameter in $s^h\mathbb Z_s$ intersected with $J_n(\mathbb Q)$. At a good prime $q$, $K_q(1)$ is the kernel of reduction. Write $B(P)=\sqrt{\operatorname{den}(\xi(P))}$ for affine $P$. The table gives the full subgroup for each required pair, with $G$ the indicated free generator. [Formal filtration, Husemöller, Chapter 14 §1](https://www.sas.rochester.edu/mth/sites/doug-ravenel/otherpapers/Husemoller.pdf#page=299)
+
+| $n$ | $s$ | $h$ | $K_s(h)$ | $B(kG)$ for its generator | $q\mid B(kG)$ |
+|---:|---:|---:|---|---:|---:|
+| 6 | 2 | 3 | $\mathbb Z(4G)$ | 488 | 61 |
+| 6 | 3 | 1 | $\mathbb Z(3G)$ | 21 | 7 |
+| 9 | 3 | 1 | $\mathbb Z(3G)$ | 438 | 73 |
+| 12 | 2 | 2 | $\mathbb Z(4G)$ | 1436 | 359 |
+| 12 | 3 | 1 | $\mathbb Z(3G)$ | 39 | 13 |
+
+For each row the [checker](verify_fixed_cube_product.py) adds $iG+jT$ for $0\le i\le k$, $0\le j<3$. Exactly $O,kG$ lie in $K_s(h)$ in this range. Subtracting multiples of $kG$ reduces every free coefficient modulo $k$, proving the asserted subgroup at **all** indices. The displayed $q\nmid6n$ is a prime of good reduction, and $kG$ reduces to $O$ there. Thus $K_s(h)\subseteq K_q(1)$. This inclusion forces $q$ into the original $w$ for every marked point with $s^h\mid w$.
+
+Select any $s\mid c$ in (1). The equation gives $3v_s(w)=p v_s(Z)-v_s(c)\ge p-2$ for prime label $p$. Every row requires $h\le3$, so $p>163$ gives $P\in K_s(h)$ and forces its $q\mid w\mid Z^e$. In particular $q\mid Z$ and $q\nmid ab$. Formula (2) now bounds $p$ even for these last three $n$.
+
+At $n=9$ the occupied term has $c=9$ and both companions are genuine cubes. For $x^3+y^3=Z^p$, interchange the two signed cube roots if needed to make $xZ$ even. For prime $p\ge17$, Kraus's comparison, as stated in Chen–Siksek, Proposition 2.1, gives the rational target $72\mathrm{a}1$ and the congruence at every prime $q\ge5$ dividing $Z$ with $q\ne p$. At the forced prime 73 the rational trace bound gives $p\le74+2\sqrt{73}<92$. This eliminates the match for $p>163$. Chen–Siksek's Theorem 2 covers every remaining label from 4 to 163. The same argument covers the assignments $a=b=1$ for $n=6,12$ using the rows at 3. Other assignments at $n=6,12$ retain the finite-exponent conclusion from (2). [Chen–Siksek, Theorem 2 and Proposition 2.1](https://samirsiksek.github.io/siksek.github.io/papers/qr8.pdf#page=3)
+
+### From the exponent bound to finiteness
+
+For any fixed $n$ the assignments and placements are finite. The proof bounds one available $e$ by an effective number depending only on $n$, by taking the maximum of 163 and (2) over the designated coefficients and supplied primes. For each resulting $a,b,e$ the signed equation $a x^3+b y^3=Z^e$ has only finitely many proper solutions by Darmon–Granville, Theorem 2, since $2/3+1/e<1$. Primitivity in (1) gives proper solutions even when $F$ factors. Each determines the three original absolute terms, hence its height. No separate bound on either companion label is used. The three original power conditions guarantee an integer root on whichever occupied term the proof selects. [Darmon–Granville, Theorem 2](https://www.math.mcgill.ca/darmon/pub/Articles/Research/12.Granville/pub12.pdf#page=3)
+
+It follows that along any sequence of hypothetical counterexamples with $H\to\infty$, the largest prime of $n$ must tend to infinity. A bound on that prime leaves only finitely many cube-free $n$. The last use of Faltings gives finiteness without an effective general height cutoff. The proof leaves the individual heights in those finite sets and the possibility of isolated counterexamples unresolved. [Research record](research/records/finiteness-at-fixed-cube-free-product.json)

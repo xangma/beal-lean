@@ -5941,4 +5941,28 @@ theorem ramified_retained_radical_margins :
 #print axioms ramified_retained_fourth_mask
 #print axioms ramified_retained_radical_margins
 
+/-- The signed diagonal-cubic identity underlying the covariant discriminant. -/
+theorem fixed_cube_product_covariant {R : Type*} [CommRing R] (a b x y : R) :
+    4*(3*a*b*x*y)^3 + 27*(a*b*(a*x^3-b*y^3))^2 =
+      27*(a*b)^2*(a*x^3+b*y^3)^2 := by ring
+
+/-- The coordinates before the integral change to the tabulated Mordell model. -/
+theorem fixed_cube_product_marked_point {a b c x y w : ℚ} (hw : w ≠ 0)
+    (hs : a*x^3 + b*y^3 = c*w^3) :
+    (a*b*(a*x^3-b*y^3)/w^3)^2 = 4*(-(a*b*x*y)/w^2)^3 + (a*b*c)^2 := by
+  have hc : c = (a*x^3+b*y^3)/w^3 := (eq_div_iff (pow_ne_zero 3 hw)).2 hs.symm
+  rw [hc]
+  field_simp
+  ring
+
+/-- An occupied cube-free coefficient forces depth three at large exponent. -/
+theorem fixed_cube_product_forced_depth {e h j k : ℕ} (he : 9 ≤ e)
+    (hj : 0 < j) (hh : h ≤ 2) (hv : e*j = h+3*k) : 3 ≤ k := by
+  have hle : e ≤ e*j := by simpa using Nat.mul_le_mul_left e hj
+  omega
+
+#print axioms fixed_cube_product_covariant
+#print axioms fixed_cube_product_marked_point
+#print axioms fixed_cube_product_forced_depth
+
 end Beal
