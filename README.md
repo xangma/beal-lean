@@ -6,11 +6,11 @@
 
 ## Current direction
 
-### Can rational points exclude cube-free products that pass the local tests?
+### Can primes other than 3 obstruct the required multiplicities in a rational partition?
 
-Every primitive equality $X+Y=H$ gives $XYH=nt^3$ with $n$ cube-free. It also gives a rational point on $y^2=x^3+16n^2$. The point records which of the three terms contains each prime of $n$. If $n$ is even, its primes must occupy at least two terms. Otherwise two terms are cubes and the signed sum of those cubes is an even perfect power, which the two-cube theorem excludes. [Research record](research/records/rational-descent-for-locally-soluble-cube-partitions.json) · [Point and prime assignments](CubicSupport.md) · [Two-cube argument](FixedCubeHeight.md#the-coefficient-assignment-as-a-linear-equation)
+Every primitive equality $X+Y=H$ gives $XYH=nt^3$ with $n$ cube-free. A rational point on its marked elliptic curve records which term contains each prime of $n$. This rules out $n=2540$ at every height, even though all its partitions pass at every place. For other $n$, a rational point may assign the primes to more than one term. A term labelled $e$ must then contain each of its assigned primes with multiplicity divisible by $e$. [Research record](research/records/power-multiplicities-in-a-rational-cube-partition.json) · [Exclusion at 2540](RationalCubePartitions.md#the-certificate-at-2540)
 
-Can the rational points rule out every such assignment even when the curve has positive rank and a nonconstant assignment passes at every place? A certificate would exclude that entire $n$ at every height and for all three exponents. The first test is to certify one even $n$ meeting those conditions and identify the arithmetic criterion that could apply to others. Odd $n$ and assignments represented by rational points still require the original three powers. [Precise test](Results.md#rational-descent-on-the-primes-of-the-cube-free-product) · [Earlier local matrix](FixedCubeHeight.md#the-coefficient-assignment-as-a-linear-equation)
+Starting from a rational point with that partition, can a multiple of the point meet these multiplicities simultaneously at every prime of $n$ other than 3? If 3 divides $n$, the test also asks to preserve the starting multiplicity there. A positive answer would identify where these tests can still exclude a candidate. Primes in $t$ outside $n$ also matter for all three terms to be powers. [Precise test](Results.md#power-multiplicities-in-a-rational-cube-partition) · [Exact valuation formula](FixedCubeHeight.md#exact-denominators-and-the-effective-step-still-needed)
 
 ## Pathways to resolving the conjecture
 
@@ -151,7 +151,8 @@ flowchart TD
     KRC -.-> KRJ["Parked · Force a common prime<br/>for every least counterexample"]
     B -->|Extract cubes from all three terms| CBF["Fixing the cube-free part gives finitely many<br/>heights across all exponents"]
     B -->|Assign each cube-free prime to its term| CBM["Even cube-free products require a matrix<br/>kernel of dimension at least two"]
-    CBM -.-> CBR["Can the rational points exclude assignments<br/>that pass at every place?"]
+    B -->|Use the rational cubic descent| CBR["Cube-free product 2540 is excluded<br/>although all its partitions pass locally"]
+    B -.->|Use a nonconstant rational partition| CBD["Can a prime other than 3 obstruct<br/>the required power multiplicities?"]
     CBF -.-> CBH["Parked · Compute a height cutoff<br/>for every cube-free product"]
     B -->|Test cube-free parts supported on two and three| CBS["The rank and denominator tests reduce<br/>nine cube classes to two assignments"]
     CBS -->|Modulo nine excludes both| CBQ["Every counterexample has a prime at least five<br/>left after removing cubes"]
@@ -192,7 +193,7 @@ flowchart TD
     CG --> RG["Retired · Recover the parameter from varying<br/>rank-two polarized moduli over Q"]
     DA -.-> DP["Parked · Exclude the remaining cases<br/>where p is the only odd witness"]
     classDef active fill:#d9f4e9,stroke:#24624c,color:#123c2f,stroke-width:3px
-    class CBR active
+    class CBD active
     click B href "Beal.lean"
     click SC href "#a-smaller-sum-in-the-same-square-classes"
     click SM href "#minimum-height-conic-descent"
@@ -286,7 +287,8 @@ flowchart TD
     click KRC href "#where-a-ramified-prime-survives-level-lowering"
     click KRJ href "#a-common-prime-in-every-least-counterexample"
     click CBF href "#finiteness-at-a-fixed-cube-free-product"
-    click CBR href "#current-direction"
+    click CBR href "#cube-free-product-2540"
+    click CBD href "#current-direction"
     click CBS href "#cube-free-parts-supported-on-two-and-three"
     click CBQ href "#a-prime-beyond-three-in-every-cube-free-product"
     click C2L href "#local-comparisons-at-two-fixed-cube-free-parts"
@@ -344,6 +346,7 @@ Each route links to its hypotheses and evidence. The [full results catalogue](Re
 
 | Route | Result and evidence |
 | --- | --- |
+| <a name="cube-free-product-2540"></a>Cube-free product 2540 | No primitive equality has $XYH=2540t^3$, at any height or choice of reduced exponents. The four cubics from nonconstant partitions of $2^2,5,127$ have points at every place. The rank-one rational descent puts all three factors on the same term, forcing an excluded even power from two cubes. At other even $n$, the criterion requires a rank bound of one and a sum of two rational cubes whose point passes a reduction test at one good prime. [Proof and certificate](RationalCubePartitions.md#the-certificate-at-2540) · [General criterion](research/records/rank-one-cube-sums-with-constant-rational-assignments.json) |
 | <a name="the-weil-pairing-at-the-unique-even-term"></a>The Weil pairing at the unique even term | For an even target $Z^p=ax^3+by^3$ with $p\ge5$ prime, write $h=v_2(au^3+bv^3)$ for the primitive reference parameters $(u,v)$. A reference scaled by $g$ with a pole at 2 matches there exactly when $p\nmid h-4$ and $x/(gu)$ is a dyadic square. Its pairing multiplier then has square class $4-h$ modulo $p$, independent of $v_2(Z)$. [Proof](EvenCubicPairing.md#normalization-and-the-exact-dyadic-test) · [Research record](research/records/dyadic-multiplier-of-a-cubic-comparison.json) |
 | <a name="a-target-exponent-dividing-its-own-base"></a>A target exponent dividing its own base | Fix the two cube-free parts $a,b$ other than $(1,1)$ in a primitive signed equality $ax^3+by^3=Z^p$. If $p\ge5$ is prime and divides $Z$, it has a computable upper bound depending only on the primes in $6ab$. This covers every placement and arbitrary additional factors of $Z$. For each fixed pair there are finitely many heights on this branch. [Proof](TwoFreyTargetPrimes.md#two-torsion-on-every-permitted-reference) · [Research record](research/records/bounded-exponent-dividing-the-cubic-target.json) |
 | <a name="three-mixed-equations-excluded-at-every-height"></a>Three mixed equations excluded at every height | In a possible failure of the two prime tests, the terms cannot be $2x^3,3y^3,z^4$ in any placement. Their signs give a primitive point of $w^4+3v^3+2u^3=0$ with even $u$ and $\lvert w\rvert>1$. The two rational parameters in the relevant descent branch each make a cube coordinate zero. The classification covers every permitted original exponent. [Proof and source replay](MixedPrimitiveLists.md#the-three-exclusions) · [Research record](research/records/primitive-reductions-of-the-mixed-coefficient-equations.json) |
