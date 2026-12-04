@@ -1,0 +1,32 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "primitive-denominator-primes-at-the-largest-index-prime-power",
+  "question": "Can a new denominator prime bound the index of a three-power point?",
+  "source": "Results.md#new-denominator-primes-at-the-largest-prime-power-in-the-index",
+  "based_on": "2ca1c8ed4654d8454b7392560ec0d880ce600082",
+  "hypotheses": [
+    {"role": "setting", "statement": "A hypothetical primitive positive equality X+Y=H in nonunit powers gives XYH=nt³ with n cube-free. Each term is cᵢuᵢ³ in absolute value, with pairwise coprime positive cube-free cᵢ of product n. The three labels eᵢ are independently 4 or odd primes. An actual power has multiplicity divisible by eᵢ at every prime. At q outside 6n and eᵢ≠3 this requires eᵢ to divide v_q(uᵢ)."},
+    {"role": "extra", "statement": "Fix n and a rational direction on Jₙ given by a point G primitive in the free Mordell–Weil group. Consider every nonboundary point [k]G+jT with k>1, T=(0,0) of order three, whose primitive additive triple has nonunit absolute terms and at least two cᵢ>1. Allow every sign placement and label tuple that passes all original multiplicity conditions at primes dividing 6n. The nonconstant descent class implies 3 does not divide k. Rank one is only needed to turn a bound for one direction into an enumeration for this n."},
+    {"role": "reported", "statement": "The three marked translates of the point give the three term coordinates. On the integral model Jₙ: v(v+n)=ξ³, the positive square root of each reduced abscissa denominator is the corresponding uᵢ in absolute value.", "source": "FixedCubeHeight.md#exact-denominators-and-the-effective-step-still-needed"},
+    {"role": "reported", "statement": "Every rationally represented nonconstant assignment admits simultaneous label-compatible multiplicities at the primes of n away from 3. At 3 the full rational partition can have a fixed depth.", "source": "CubePartitionDepths.md#choosing-the-same-index-at-every-prime"}
+  ],
+  "claim": "Is there an effective M(n,G) such that for every candidate and label tuple above, when the largest exact prime power m=ℓ^{v_ℓ(k)} dividing k exceeds M(n,G), at least one term with eᵢ≠3 has a prime q outside 6n, with q not dividing k, first dividing B_s(Qᵢ) at s=m and with eᵢ not dividing v_q(B_m(Qᵢ))? Here B_s(Q) is the positive square root of the reduced abscissa denominator of [s]Q on Jₙ, and the translates Qᵢ of G are chosen so that [k]Qᵢ gives term i.",
+  "connection": "If the first multiplicity persists to k, this witness excludes the candidate. A computable bound on m bounds k by divisibility into lcm(1,…,⌊M⌋). With a certified rank-one generator this gives a finite list to test for all three original exponents on every nonconstant assignment at n. Index one is directly checkable. The fixed-product finiteness theorem already exists without an effective height. Constant assignments for odd n, infinitely many primitive directions in higher rank and unbounded n still matter for full Beal.",
+  "method": "At a prime power m compare B_m(Qᵢ) with B_{m/ℓ}(Qᵢ) on the same integral chart. Separate first occurrences from old primes, including ℓ and bad primes. At a good first occurrence test exact reduction order m, the additional rational 3-torsion, the Hasse bound and the formal group to determine when the first multiplicity persists. Then test the multiplicities of the primitive parts across all required translates at the same k. Account for both nonzero residues of k modulo 3. Compare what primitive-divisor and perfect-power-denominator theorems actually imply.",
+  "outcome": "open",
+  "evidence": [
+    {"kind": "written_proof", "covers": "support", "source": "RationalCubePartitions.md#the-image-criterion", "scope": "The rational descent map and its torsion translates recover the labelled coefficient assignment and reconstruct primitive additive triples."},
+    {"kind": "written_proof", "covers": "support", "source": "FixedCubeHeight.md#exact-denominators-and-the-effective-step-still-needed", "scope": "Identifies the three denominators on the same marked curve and the power conditions on each term. An effective bound for a cube coordinate would bound heights at fixed n."},
+    {"kind": "written_proof", "covers": "support", "source": "CubePartitionDepths.md#a-partition-with-positive-depth-at-3", "scope": "For the assignment of 32+49=81, examples at n=588 meet the required multiplicities in n while primes outside n violate every proposed power. These examples say nothing about first occurrence at arbitrarily large prime-power indices."},
+    {"kind": "reference", "covers": "support", "source": "https://arxiv.org/abs/2001.02987", "scope": "Verzobio gives an effective bound beyond which the denominator of the multiple of a nontorsion point has a primitive divisor. This controls the existence of a prime first appearing at that index. Its first valuation modulo an original Beal label is a further requirement."}
+  ],
+  "remaining": "Derive the exact quotient at prime-power indices, isolate the primes whose valuations must persist to the equality, and decide whether the first valuations across the eligible translates can force a label violation effectively. Existence of a primitive prime by itself leaves its first multiplicity undetermined. Even a positive result on a fixed direction leaves the other directions and cube-free products to handle.",
+  "related": [
+    {"relation": "extends", "id": "power-multiplicities-in-a-rational-cube-partition"},
+    {"relation": "consults", "id": "three-adic-depths-in-a-rational-cube-partition"},
+    {"relation": "consults", "id": "effective-height-at-fixed-cube-free-product"},
+    {"relation": "consults", "id": "perfect-power-denominator-on-the-fermat-cubic"},
+    {"relation": "consults", "id": "indivisible-cubic-point-from-two-squarefree-bases"}
+  ]
+}

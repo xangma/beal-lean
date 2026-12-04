@@ -6,11 +6,11 @@
 
 ## Current direction
 
-### Can primes other than 3 obstruct the required multiplicities in a rational partition?
+### Can a new denominator prime bound the index of a three-power point?
 
-Every primitive equality $X+Y=H$ gives $XYH=nt^3$ with $n$ cube-free. A rational point on its marked elliptic curve records which term contains each prime of $n$. This rules out $n=2540$ at every height, even though all its partitions pass at every place. For other $n$, a rational point may assign the primes to more than one term. A term labelled $e$ must then contain each of its assigned primes with multiplicity divisible by $e$. [Research record](research/records/power-multiplicities-in-a-rational-cube-partition.json) · [Exclusion at 2540](RationalCubePartitions.md#the-certificate-at-2540)
+Every primitive equality $X+Y=H$ gives $XYH=nt^3$ with $n$ cube-free. Suppose the primes of $n$ occupy at least two terms. Once a rational point represents this assignment, multiples of that point can meet every required multiplicity at the primes of $n$ other than 3 simultaneously. A genuine power also needs its exponent to divide the multiplicity of every prime outside $n$. [Research record](research/records/primitive-denominator-primes-at-the-largest-index-prime-power.json) · [Coefficient-prime theorem](CubePartitionDepths.md#choosing-the-same-index-at-every-prime)
 
-Starting from a rational point with that partition, can a multiple of the point meet these multiplicities simultaneously at every prime of $n$ other than 3? If 3 divides $n$, the test also asks to preserve the starting multiplicity there. A positive answer would identify where these tests can still exclude a candidate. Primes in $t$ outside $n$ also matter for all three terms to be powers. [Precise test](Results.md#power-multiplicities-in-a-rational-cube-partition) · [Exact valuation formula](FixedCubeHeight.md#exact-denominators-and-the-effective-step-still-needed)
+Fix a direction in the rational points of the marked elliptic curve and write $k$ for the multiplication index. Each of the three terms has its own denominator sequence. At the largest prime power dividing $k$, does a prime outside $6n$ first enter one sequence with a multiplicity incompatible with that term’s exponent? An effective cutoff would give a finite list of indices to check along that direction. At rank one this would cover every represented assignment occupying at least two terms for the given $n$. Higher ranks and unbounded $n$ would still require additional arguments. [Precise test](Results.md#new-denominator-primes-at-the-largest-prime-power-in-the-index) · [Primitive-divisor theorem](https://arxiv.org/abs/2001.02987)
 
 ## Pathways to resolving the conjecture
 
@@ -27,7 +27,7 @@ config:
 ---
 flowchart TD
     accTitle: Which arguments reach a primitive Beal equality
-    accDescr: For two fixed cube-free parts, a prime exponent dividing its own target base is effectively bounded. The active question chooses the unique even term and tests the rational comparison at 2.
+    accDescr: The diagram traces the consequences of a hypothetical primitive Beal equality. The active question tests the multiplicity of a prime that first appears in a denominator of a multiple of the marked elliptic point.
     B["A hypothetical primitive equality"]
     B -->|Squarefree parts of all three terms| SC["A smaller positive primitive sum exists<br/>in the same three square classes"]
     SC --> SM["Retired · Use a minimum-height conic point<br/>to descend with all three powers"]
@@ -152,7 +152,8 @@ flowchart TD
     B -->|Extract cubes from all three terms| CBF["Fixing the cube-free part gives finitely many<br/>heights across all exponents"]
     B -->|Assign each cube-free prime to its term| CBM["Even cube-free products require a matrix<br/>kernel of dimension at least two"]
     B -->|Use the rational cubic descent| CBR["Cube-free product 2540 is excluded<br/>although all its partitions pass locally"]
-    B -.->|Use a nonconstant rational partition| CBD["Can a prime other than 3 obstruct<br/>the required power multiplicities?"]
+    B -->|Use a nonconstant rational partition| CBD["All coefficient primes away from 3 can meet<br/>their required multiplicities simultaneously"]
+    CBD -.-> CDI["Can a new denominator prime bound<br/>the multiplication index?"]
     CBF -.-> CBH["Parked · Compute a height cutoff<br/>for every cube-free product"]
     B -->|Test cube-free parts supported on two and three| CBS["The rank and denominator tests reduce<br/>nine cube classes to two assignments"]
     CBS -->|Modulo nine excludes both| CBQ["Every counterexample has a prime at least five<br/>left after removing cubes"]
@@ -193,7 +194,7 @@ flowchart TD
     CG --> RG["Retired · Recover the parameter from varying<br/>rank-two polarized moduli over Q"]
     DA -.-> DP["Parked · Exclude the remaining cases<br/>where p is the only odd witness"]
     classDef active fill:#d9f4e9,stroke:#24624c,color:#123c2f,stroke-width:3px
-    class CBD active
+    class CDI active
     click B href "Beal.lean"
     click SC href "#a-smaller-sum-in-the-same-square-classes"
     click SM href "#minimum-height-conic-descent"
@@ -288,7 +289,8 @@ flowchart TD
     click KRJ href "#a-common-prime-in-every-least-counterexample"
     click CBF href "#finiteness-at-a-fixed-cube-free-product"
     click CBR href "#cube-free-product-2540"
-    click CBD href "#current-direction"
+    click CBD href "#coefficient-prime-multiplicities-in-a-rational-partition"
+    click CDI href "#current-direction"
     click CBS href "#cube-free-parts-supported-on-two-and-three"
     click CBQ href "#a-prime-beyond-three-in-every-cube-free-product"
     click C2L href "#local-comparisons-at-two-fixed-cube-free-parts"
@@ -346,6 +348,7 @@ Each route links to its hypotheses and evidence. The [full results catalogue](Re
 
 | Route | Result and evidence |
 | --- | --- |
+| <a name="coefficient-prime-multiplicities-in-a-rational-partition"></a>Coefficient-prime multiplicities in a rational partition | At any rank, if the primes of $n$ occupy at least two terms and the assignment has a rational representative, infinitely many multiples meet all required multiplicities at the primes of $n$ other than 3. When $3\mid n$, its depth on the whole assignment is either fixed or takes every value above a threshold. At rank one it is fixed. For the partition represented by $32+49=81$ this forces a fourth power on the term carrying 3 in any Beal counterexample with that partition. [Simultaneous multiplicities](CubePartitionDepths.md#choosing-the-same-index-at-every-prime) · [What 3 detects](CubePartitionDepths.md#what-3-detects-on-the-whole-partition) |
 | <a name="cube-free-product-2540"></a>Cube-free product 2540 | No primitive equality has $XYH=2540t^3$, at any height or choice of reduced exponents. The four cubics from nonconstant partitions of $2^2,5,127$ have points at every place. The rank-one rational descent puts all three factors on the same term, forcing an excluded even power from two cubes. At other even $n$, the criterion requires a rank bound of one and a sum of two rational cubes whose point passes a reduction test at one good prime. [Proof and certificate](RationalCubePartitions.md#the-certificate-at-2540) · [General criterion](research/records/rank-one-cube-sums-with-constant-rational-assignments.json) |
 | <a name="the-weil-pairing-at-the-unique-even-term"></a>The Weil pairing at the unique even term | For an even target $Z^p=ax^3+by^3$ with $p\ge5$ prime, write $h=v_2(au^3+bv^3)$ for the primitive reference parameters $(u,v)$. A reference scaled by $g$ with a pole at 2 matches there exactly when $p\nmid h-4$ and $x/(gu)$ is a dyadic square. Its pairing multiplier then has square class $4-h$ modulo $p$, independent of $v_2(Z)$. [Proof](EvenCubicPairing.md#normalization-and-the-exact-dyadic-test) · [Research record](research/records/dyadic-multiplier-of-a-cubic-comparison.json) |
 | <a name="a-target-exponent-dividing-its-own-base"></a>A target exponent dividing its own base | Fix the two cube-free parts $a,b$ other than $(1,1)$ in a primitive signed equality $ax^3+by^3=Z^p$. If $p\ge5$ is prime and divides $Z$, it has a computable upper bound depending only on the primes in $6ab$. This covers every placement and arbitrary additional factors of $Z$. For each fixed pair there are finitely many heights on this branch. [Proof](TwoFreyTargetPrimes.md#two-torsion-on-every-permitted-reference) · [Research record](research/records/bounded-exponent-dividing-the-cubic-target.json) |
