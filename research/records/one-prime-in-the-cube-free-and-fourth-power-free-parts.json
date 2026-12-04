@@ -1,0 +1,29 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "one-prime-in-the-cube-free-and-fourth-power-free-parts",
+  "question": "Must one prime survive removal of both cubes and fourth powers?",
+  "source": "Results.md#one-prime-in-both-power-free-parts",
+  "based_on": "e6c792fdba6b3aafca278a650b4bc91998a05b4f",
+  "hypotheses": [
+    {"role": "setting", "statement": "Suppose a positive primitive three-power equality exists. Take any such equality X+Y=H of least height H, with nonunit bases and each reduced exponent independently 4 or an odd prime. Put V=XYH. Primitivity puts each divisor prime of V on exactly one term."},
+    {"role": "reported", "statement": "At least one prime q≥5 has multiplicity in V indivisible by three.", "source": "CubicSupport.md#a-prime-beyond-three-in-the-cube-free-product"},
+    {"role": "reported", "statement": "At least one prime ℓ≥5 on an odd term has multiplicity indivisible by four.", "source": "FreyDivisionFields.md#a-fourth-power-witness-on-an-odd-term"}
+  ],
+  "claim": "For every least-height primitive counterexample there exists a prime q≥5 such that neither 3 nor 4 divides v_q(V).",
+  "connection": "This would rule out least counterexamples whose cube-free and fourth-power-free parts have disjoint prime supports outside 2 and 3. The unique term containing q would have a genuine prime label p≥5, giving a designated base and an actual prime divisor for the modular comparison. Bounds can still depend on q and the other primes in the level. A common prime by itself would not exclude the equality.",
+  "method": "Analyze the complementary multiplicity pattern on the three actual powers. On a term of prime label p≥5, each prime divisor ℓ≥5 would have multiplicity divisible by 3p or 4p, with different choices possible across primes. Use the additive relation, with attention to signs, to test whether that pattern can persist. Distinguish a common prime from separate witnesses on the same term. Distinguish q=p from an ordinary removed prime in any modular consequence.",
+  "outcome": "open",
+  "evidence": [
+    {"kind": "written_proof", "covers": "support", "source": "CubicSupport.md#a-prime-beyond-three-in-the-cube-free-product", "scope": "The signed congruence at 9 completes the proof that the cube-free part always has a divisor at least five. Its term may carry the label 4."},
+    {"kind": "written_proof", "covers": "support", "source": "FreyDivisionFields.md#a-fourth-power-witness-on-an-odd-term", "scope": "The unique even power and the two odd terms force a fourth-power-free prime at least five on an odd term. Its label can be 3."},
+    {"kind": "written_proof", "covers": "support", "source": "CubicSupport.md#the-comparison-at-a-divisor-of-the-designated-power", "scope": "For a large prime label and an actual divisor q≥5 of its target base, the cubic covariant gives a bound in terms of q and the two companion coefficients. At q=p the displayed numerical bound already includes p directly."}
+  ],
+  "remaining": "The two existence proofs choose their primes separately. Excluding or sharply restricting disjoint support on the signed three-power equality is open. The question makes no assumption on divisibility by 3 and fixes no cube-free coefficient or prime support.",
+  "related": [
+    {"relation": "depends_on", "id": "prime-beyond-three-in-the-cube-free-product"},
+    {"relation": "depends_on", "id": "fourth-power-witness-on-an-odd-term"},
+    {"relation": "consults", "id": "classical-level-bound-at-a-target-divisible-by-three"},
+    {"relation": "consults", "id": "ramified-quadratic-prime-retained-at-an-exponent"}
+  ]
+}
