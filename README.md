@@ -6,13 +6,13 @@
 
 ## Current direction
 
-### Must one prime survive removal of both cubes and fourth powers?
+### Must the cube and fourth-power tests succeed on the same term?
 
-Take a least-height primitive counterexample and call its three terms $X+Y=H$. The equation forces a prime $q\ge5$ whose multiplicity in $XYH$ is indivisible by 3. It also forces a prime at least five whose multiplicity is indivisible by 4. Must some prime satisfy both tests? The three original exponents, the prime divisors of the bases and the height are all free. [Research record](research/records/one-prime-in-the-cube-free-and-fourth-power-free-parts.json) · [Cube-free prime](CubicSupport.md#a-prime-beyond-three-in-the-cube-free-product) · [Fourth-power-free prime](FreyDivisionFields.md#a-fourth-power-witness-on-an-odd-term)
+Take any primitive three-power equality $X+Y=H$. Must one of its terms have a prime $q\ge5$ whose multiplicity is indivisible by 3 and a prime $\ell\ge5$ whose multiplicity is indivisible by 4? The primes may differ. Such a term would have a prime exponent at least five. All three original exponents are free. [Research record](research/records/both-power-tests-on-one-term-at-every-height.json) · [Separate cube test](CubicSupport.md#a-prime-beyond-three-in-the-cube-free-product) · [Separate fourth-power test](FreyDivisionFields.md#a-fourth-power-witness-on-an-odd-term)
 
-A common prime would divide a term whose reduced exponent is a prime $p\ge5$. It would identify a place for the modular comparison on that term. If the two sets of primes are disjoint, the multiplicity of every prime $\ell\ge5$ dividing a term with prime label $p\ge5$ must be divisible by $3p$ or $4p$. The question is whether the additive equality permits that pattern. [Precise test and consequence](Results.md#one-prime-in-both-power-free-parts)
+The two tests already succeed on the same term except at finitely many heights. If they fail to do so, removing all factors of 2 and 3 leaves each term a cube or a fourth power, with the choice made separately for each term. The two mixed exponent patterns give 435 ordered coefficient assignments before imposing the addition and the original powers. The question is whether any of these equations can still contain a Beal counterexample, including one of least height. [Finite-height theorem](CommonPowerFreePrimes.md#what-must-grow-on-one-term) · [Coefficient count and remaining test](Results.md#both-power-tests-on-one-term-at-every-height)
 
-The previous comparison gives finite heights for $a x^3+b y^3=Z^p$ when $3\mid Z$, the two cube-free coefficients are fixed and the companion primes retained in the classical level stay bounded. The exponent $p$ itself can divide $xy$ only in a computable set of primes of density zero for that pair. Other companion primes can still grow. [Bound and hypotheses](CubicTargetAtThree.md#an-effective-bound-from-the-retained-companion-primes) · [The exceptional primes](CubicTargetAtThree.md#when-the-residual-prime-divides-a-companion)
+Two cases already go further. In a signed sum of two cubes equal to $c^p$, both tests succeed on $c^p$ at every height. With at most one cube label, a *single* prime passes both tests whenever $R^{11}\ge H^7$, where $R$ is the product of the distinct primes in $XYH$. Whether a single prime always suffices remains open. [Two-cube target](CommonPowerFreePrimes.md#both-multiplicity-conditions-on-the-target-of-two-cubes) · [Radical bound](CommonPowerFreePrimes.md#a-size-test-on-the-actual-bases)
 
 ## Pathways to resolving the conjecture
 
@@ -29,7 +29,7 @@ config:
 ---
 flowchart TD
     accTitle: Which arguments reach a primitive Beal equality
-    accDescr: Every counterexample has a prime remaining after cubes are removed and a prime remaining after fourth powers are removed. The active question asks whether one prime must remain in both. With two fixed cube-free parts and three dividing the target base, retained companion primes bound the exponent.
+    accDescr: The cube and fourth-power tests both succeed on the same term outside finitely many heights. They succeed on the target of two cubes at every height. The active question asks whether any exceptional height can occur.
     B["A hypothetical primitive equality"]
     B -->|Squarefree parts of all three terms| SC["A smaller positive primitive sum exists<br/>in the same three square classes"]
     SC --> SM["Retired · Use a minimum-height conic point<br/>to descend with all three powers"]
@@ -160,8 +160,12 @@ flowchart TD
     C2I --> C2N["Parked · Force a root for every<br/>sufficiently large target exponent"]
     M -->|Classical level and the trace at a removed three| C3R["The retained companion primes<br/>bound the target exponent"]
     C3R -.-> C3P["Parked · Bound the exponent<br/>using only the two cube-free coefficients"]
-    CBQ -.-> C34["Must one prime remain after removing<br/>both cubes and fourth powers?"]
-    KFW -.-> C34
+    B -->|At most one cube and a radical bound| C34R["A single prime survives<br/>both power removals"]
+    CBQ -->|Factor the signed sum of two cubes| C34T["Both kinds of prime divide<br/>the target of two cubes"]
+    B -->|Extract a cube or fourth power from each term| C34H["Both kinds occur on one term<br/>except at finitely many heights"]
+    C34H -.-> C34A["Must both kinds occur on one term<br/>at every height?"]
+    C34T -.-> C34A
+    C34R -.-> C34["Parked · Force one prime to survive<br/>both power removals at every height"]
     LPH --> LDC["Retired · Full precision at 2 and the real sizes<br/>allow near sums with unbounded exponent ratio"]
     LPM -->|The same examples pass the size estimates| LDC
     FX -.-> FA["Parked · Force a divisor by excluding<br/>every smooth trace-two fibre at a short prime"]
@@ -170,7 +174,7 @@ flowchart TD
     CG --> RG["Retired · Recover the parameter from varying<br/>rank-two polarized moduli over Q"]
     DA -.-> DP["Parked · Exclude the remaining cases<br/>where p is the only odd witness"]
     classDef active fill:#d9f4e9,stroke:#24624c,color:#123c2f,stroke-width:3px
-    class C34 active
+    class C34A active
     click B href "Beal.lean"
     click SC href "#a-smaller-sum-in-the-same-square-classes"
     click SM href "#minimum-height-conic-descent"
@@ -272,7 +276,11 @@ flowchart TD
     click C2N href "#a-root-for-every-large-target-exponent"
     click C3R href "#retained-companion-primes-at-a-target-divisible-by-three"
     click C3P href "#an-exponent-bound-from-the-two-coefficients-alone"
-    click C34 href "#current-direction"
+    click C34R href "#a-common-prime-from-the-radical"
+    click C34T href "#both-kinds-of-prime-on-a-two-cube-target"
+    click C34H href "#cubes-and-fourth-powers-outside-a-finite-prime-set"
+    click C34 href "#one-prime-for-both-power-tests-at-every-height"
+    click C34A href "#current-direction"
     click P href "#the-common-lift-modulo-p-squared"
     click H href "FullConjecture.md#a-height-estimate-that-would-suffice"
     click HC href "#height-from-three-prime-supports"
@@ -302,6 +310,9 @@ Each route links to its hypotheses and evidence. The [full results catalogue](Re
 
 | Route | Result and evidence |
 | --- | --- |
+| <a name="cubes-and-fourth-powers-outside-a-finite-prime-set"></a>Cubes and fourth powers outside a finite prime set | Fix a finite set of primes containing 2 and 3. Only finitely many primitive heights allow each term to be a cube or a fourth power away from that set. Thus in any unbounded sequence lacking a common prime, two distinct primes of the two kinds must grow on the same term. [Proof](CommonPowerFreePrimes.md#what-must-grow-on-one-term) · [Research record](research/records/finiteness-with-cubes-or-fourths-outside-fixed-primes.json) |
+| <a name="a-common-prime-from-the-radical"></a>A common prime from the radical | If at most one term is cube-labelled and $R^{11}\ge H^7$, some prime at least five has multiplicity divisible by neither three nor four. Under $R^{156}\ge H^{103}$ the proof gives a prime of multiplicity one in each base with label at least five at $(3,5,7)$ and $(3,4,11)$. [Proof and two-cube size condition](CommonPowerFreePrimes.md#a-size-test-on-the-actual-bases) · [Research record](research/records/common-power-free-prime-from-the-radical.json) |
+| <a name="both-kinds-of-prime-on-a-two-cube-target"></a>Both kinds of prime on a two-cube target | In any primitive signed $x^3+y^3=c^p$ with prime $p\ge5$ and nonunit bases, the target base $c$ has both kinds of prime outside 2 and 3. If the two sets are disjoint on $c$, distinct $q,\ell\ge(\sqrt p-1)^2$ satisfy $q^4\ell^3\mid c$. [Proof](CommonPowerFreePrimes.md#both-multiplicity-conditions-on-the-target-of-two-cubes) · [Research record](research/records/a-fourth-power-free-prime-on-the-two-cube-target.json) |
 | <a name="retained-companion-primes-at-a-target-divisible-by-three"></a>Retained companion primes at a target divisible by three | For fixed coprime cube-free $a,b$ other than $(1,1)$ and $3\mid Z$ in $ax^3+by^3=Z^p$, a bound on the primes retained from $xy$ gives a computable bound on $p$ and finite heights. For $p$ outside a density-zero set depending on $a,b$, every retained prime is different from $p$. [Exponent bound](CubicTargetAtThree.md#an-effective-bound-from-the-retained-companion-primes) · [Moving-prime test](CubicTargetAtThree.md#when-the-residual-prime-divides-a-companion) · [Research record](research/records/classical-level-bound-at-a-target-divisible-by-three.json) |
 | <a name="the-root-criterion-for-the-cubic-factor"></a>The root criterion for the cubic factor | For the primitive cubic norm with $p>3$ and $(a,b)\ne(1,1)$, divisibility of $Z$ by 3 gives two valuations indivisible by $p$. Otherwise an ideal class and one unit exponent decide whether the root exists. When $p$ is prime to the class number, only the unit exponent remains. [Proof](CubicNormFactor.md#the-complete-obstruction) · [Criterion record](research/records/ideal-and-unit-criterion-for-the-cubic-factor.json) · [Limits of the companion tests](research/records/nonzero-unit-compatible-at-the-companion-primes.json) |
 | <a name="local-comparisons-at-two-fixed-cube-free-parts"></a>Local comparisons at two fixed cube-free parts | For infinitely many pairs $a,b$, two powers with independently chosen prime exponents pass the local torsion comparisons at every prime dividing $6ab$ for arbitrarily large target labels. A prime of valuation one prevents the third term from being that power. For a genuine target $Z^p$ with $p>163$, a divisor 2 or 3 of $Z$ rules out every comparison curve with integral $j$ at that divisor. [Construction](FixedCompanionCubes.md#a-nonaxis-rational-comparison) · [Small-prime exclusion](FixedCompanionCubes.md#unit-coefficients-and-the-finiteness-gap) · [Research record](research/records/nonaxis-comparison-at-two-fixed-cube-free-parts.json) |
@@ -412,6 +423,7 @@ Each route links to its hypotheses and evidence. The [full results catalogue](Re
 
 | Route | Reopening condition and evidence |
 | --- | --- |
+| <a name="one-prime-for-both-power-tests-at-every-height"></a>One prime for both power tests at every height | Distinct primes on a single base can satisfy the two tests separately. To force a common prime at every height requires excluding disjointness even in that configuration and at the possible isolated exceptional heights. [Remaining implication](CommonPowerFreePrimes.md#remaining-implication) · [Research record](research/records/one-prime-in-the-cube-free-and-fourth-power-free-parts.json) |
 | <a name="an-exponent-bound-from-the-two-coefficients-alone"></a>An exponent bound from the two coefficients alone | When $3\mid Z$, unbounded $p$ forces unbounded retained companion primes. If the primes other than $p$ stay bounded, $p$ must itself pass an explicit trace test from a fixed finite list of curves. Bounding both possibilities would give finite heights on this branch. [What must grow](CubicTargetAtThree.md#what-must-grow) · [Fixed-pair question](research/records/target-exponent-at-a-base-divisible-by-three.json) |
 | <a name="a-root-for-every-large-target-exponent"></a>A root for every large target exponent | For each fixed pair, the proposed universal root requires a bound for $p$ on genuine equalities with $3\mid Z$ and vanishing of the unit exponent on the other branch for all large $p$. Two exact companion powers alone can pass all their local tests with a nonzero unit class. [Proof and examples](CubicNormFactor.md#a-nonzero-unit-compatible-at-all-companion-primes) · [Universal root question](research/records/norm-one-class-of-the-designated-power.json) |
 | <a name="finiteness-from-the-coefficient-primes-alone"></a>Finiteness from the coefficient primes alone | A rational comparison curve can survive all local tests at the primes of $6ab$, and for infinitely many target primes $p$ the test at $p$ as well. To use this comparison for finiteness, one must exclude the global match on the actual $p$-th power or independently bound $p$. [Scope and remaining gap](FixedCompanionCubes.md#unit-coefficients-and-the-finiteness-gap) · [Finiteness record](research/records/finiteness-at-two-fixed-cube-free-parts.json) |
