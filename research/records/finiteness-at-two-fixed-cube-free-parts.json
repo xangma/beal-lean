@@ -4,7 +4,7 @@
   "id": "finiteness-at-two-fixed-cube-free-parts",
   "question": "Do the cube-free parts of two terms suffice for finiteness?",
   "source": "Results.md#finiteness-with-two-fixed-cube-free-parts",
-  "based_on": "106fb59a0fe1416cfbb9e3b988b9301b1ede9ecf",
+  "based_on": "eb86f6553eae16c6e1bf5099261e4191c48476df",
   "hypotheses": [
     {"role": "setting", "statement": "Consider primitive positive X+Y=H in nonunit integer powers, with three independently reduced exponents each 4 or an odd prime. Choose any two distinct terms and take signed cube roots of their cube parts so that a x³+b y³=Zᵉ=c w³ is the positive third term. The absolute values of both companion terms retain their original integer power labels."},
     {"role": "extra", "statement": "Fix only the two positive cube-free coefficients a,b, necessarily coprime. The third cube-free coefficient c, all three labels, all cube coordinates, prime multiplicities, placements and the height remain unrestricted."},
@@ -13,13 +13,14 @@
   "claim": "For every fixed pair of positive coprime cube-free integers a,b there are only finitely many heights of primitive Beal equalities in which two terms have these respective cube-free parts.",
   "connection": "For any fixed prime cutoff this would leave only finitely many triples in which two terms have cube-free parts supported below the cutoff. Along a sequence tending to infinite height, the second largest of the three largest cube-free prime factors would therefore tend to infinity, counting an empty support as 1. Individual counterexamples and sequences with two growing supports could still survive.",
   "method": "In the signed diagonal cubic with fixed a,b, bound the designated exponent e or identify a precise obstruction. Beyond the bounded nonrational-newform range, compare the remaining rational targets with the local representations forced at the primes dividing a,b. Track twists, exact conductors, and boundary and non-boundary specializations. Treat unit coefficients and the reducible case separately. An admissible comparison model or a match of local types alone need not come from a global solution.",
-  "outcome": "open",
+  "outcome": "inconclusive",
   "evidence": [
     {"kind": "written_proof", "covers": "support", "source": "Results.md#finiteness-with-two-fixed-cube-free-parts", "scope": "The fixed-product theorem handles e=3 and Darmon–Granville handles each fixed e≥4. A divisor q≥5 of Z in any prescribed finite set gives a uniform bound for e at fixed a,b and hence finite heights. The earlier universal prime in abc can lie on either companion or grow with c."},
     {"kind": "reference", "covers": "support", "source": "https://annals.math.princeton.edu/wp-content/uploads/annals-v177-n1-p04-p.pdf#page=26", "scope": "Proposition 8.3 bounds the exponent for nonrational newforms in terms of the primes dividing 6ab. For irreducible cubics Theorem 8.4 gives residual-isomorphism alternatives at the specified twist and conductor."},
-    {"kind": "written_proof", "covers": "support", "source": "CubicSupport.md#a-prime-beyond-three-in-the-cube-free-product", "scope": "A q≥5 divides some cube-free coefficient in every individual equality. The proof does not fix q or designate its term in advance."}
+    {"kind": "written_proof", "covers": "support", "source": "CubicSupport.md#a-prime-beyond-three-in-the-cube-free-product", "scope": "A q≥5 divides some cube-free coefficient in every individual equality. The proof does not fix q or designate its term in advance."},
+    {"kind": "written_proof", "covers": "support", "source": "FixedCompanionCubes.md", "scope": "At every rational prime ℓ≥5 dividing ab the depth disappears from the good reduction with descent. For infinitely many fixed pairs a nonaxis non-CM comparison of the correct conductor passes both exact companion powers at every retained place, and for infinitely many target primes also at the residual place. If a genuine designated base is divisible by 2 or 3, its mod-p inertia there excludes comparisons with integral j there. The construction has a global defect and its value is prime to 6. One unit coefficient and the signed two-cube boundary are treated separately."}
   ],
-  "remaining": "Decide whether the fixed companion primes and their forced depths rule out every rational comparison at unbounded target exponent. If rational comparisons survive, give the exact local or global condition still required. When a=b=1 the target is the two-cube equation and the irreducible-cubic comparison theorem has no application.",
+  "remaining": "A genuine designated power Zᵖ must give a global torsion isomorphism to a rational specialization after (41). Even prescribed depths at all coefficient primes and both exact companion powers can match a non-CM rational target at the exact candidate level. No bound for p follows from these places. With two unit coefficients the published two-cube tail remains, and large heights with growing cube-free primes on multiple terms also remain open.",
   "related": [
     {"relation": "extends", "id": "finiteness-at-fixed-cube-free-product"},
     {"relation": "consults", "id": "prime-beyond-three-in-the-cube-free-product"},

@@ -6003,4 +6003,29 @@ theorem split_cube_product_chart_chord {a b c u v w : ℚ} (hu : u ≠ 0) (hv : 
 #print axioms split_cube_product_three_unit
 #print axioms split_cube_product_chart_chord
 
+/-- The companion cube retains its prescribed original power at every prime. -/
+theorem fixed_companion_power_parameter {R : Type*} [CommMonoid R] (a u : R)
+    {i r m : ℕ} (hi : i*3+1 = m*r) : a*(a^i*u^r)^3 = (a^m*u^3)^r := by
+  calc
+    a*(a^i*u^r)^3 = a^(i*3+1)*u^(r*3) := by
+      rw [mul_pow, ← pow_mul, ← pow_mul, pow_succ]
+      ac_rfl
+    _ = (a^m*u^3)^r := by rw [mul_pow, ← pow_mul, ← pow_mul, hi, Nat.mul_comm r 3]
+
+/-- Integral change of variables over a cube root of two at the dyadic place. -/
+theorem fixed_companion_dyadic_model {R : Type*} [CommRing R] (π d A X Y : R)
+    (hπ : π^3 = 2) :
+    (π^3*Y+d)^2-((π^2*X)^3+(π^4*A)*(π^2*X)+d^2) =
+      π^6*(Y^2+d*Y-X^3-A*X) := by
+  linear_combination -(π^3*d*Y)*hπ
+
+/-- Translation by a root of the reference cubic and rescaling at three. -/
+theorem fixed_companion_triadic_model {R : Type*} [CommRing R] (π α A D X Y : R) :
+    (π^3*Y)^2-((π^2*X+α)^3+A*(π^2*X+α)+D) =
+    π^6*(Y^2-X^3)-3*α*π^4*X^2-(3*α^2+A)*π^2*X-(α^3+A*α+D) := by ring
+
+#print axioms fixed_companion_power_parameter
+#print axioms fixed_companion_dyadic_model
+#print axioms fixed_companion_triadic_model
+
 end Beal
