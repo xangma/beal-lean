@@ -1,0 +1,28 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "forced-fifth-power-on-the-588-partition",
+  "question": "Which companion label can occur on the even term of the 588 partition?",
+  "source": "Results.md#genus-two-curves-for-a-forced-fourth-power",
+  "based_on": "9c775634e08b456fc8d2fe8e6144ccaa9af2692c",
+  "hypotheses": [
+    {"role": "setting", "statement": "Consider signed nonzero 4u³+49v³=w⁴ with w>1, 3|w, gcd(4u,49v)=1 and 4|u|³ a genuine nonunit reduced power. No companion label, index or bound on supports is prescribed."},
+    {"role": "extra", "statement": "For the final curve test take the labelled partition (4,49,3) of 588 with 49|v|³ also a genuine nonunit power. The cube class and fixed 3-adic depth then give w=3h³ with positive h and 3∤h. The dyadic label exclusion itself only uses the broader setting."},
+    {"role": "reported", "statement": "For this partition every rational representative has valuation four on the term carrying 3, and hence every actual Beal equality there supplies a fourth-power target.", "source": "CubePartitionDepths.md#a-partition-with-positive-depth-at-3"}
+  ],
+  "claim": "At every height in the setting v₂(u)=1, forcing label 5 and u=2z⁵ for signed odd z. Under the additional partition hypotheses only δ₀=8+t², d=567 and the positive sign survive for the specified parametrization in Q(t), t³=28. The problem on the whole partition is equivalent to the displayed curve Y²=N(A,B) with |Y|=h³, L(A,B)=z⁵, the independent nonunit power 49|M(A,B)|³, and the stated integral coprimality tests.",
+  "connection": "This excludes an entire twist and every label other than 5 on the even companion. The label exclusion extends to the same pair with any cube-free part of the fourth-power target when its root is divisible by 3. A decision about the last curve would settle the labelled partition at 588 across all original exponents.",
+  "method": "Compare the factor with that of 32+49=81. The ratio has square ideal, the class group has odd order and the unit gives precisely two square classes. On their parametrizing conics one twist always makes the primitive v even. A genuine power on the surviving twist forces odd first parameter and depth one for u. The 3- and 7-adic quartic contents, the sextic at 2 and v₃(w)=1 fix the scale, sign and final change of variables.",
+  "outcome": "proved",
+  "evidence": [
+    {"kind": "written_proof", "covers": "claim", "source": "FourthPowerCovers.md#the-two-twists-at-588", "scope": "Classifies both square classes and their conics, proves the dyadic label exclusion independently of the fourth-power target's cube-free part, and derives the only allowable primitive scale and sign."},
+    {"kind": "written_proof", "covers": "claim", "source": "FourthPowerCovers.md#the-surviving-rational-point-problem", "scope": "The explicit integral substitution and its inverse recover all heights and sign placements with the forced fourth power and fifth power and the remaining unrestricted-label test."},
+    {"kind": "computation", "covers": "support", "source": "verify_fourth_power_covers.py", "domain": "The field Q(cuberoot(28)), the two fixed conics and all primitive parameter residues modulo 32, with symbolic identities for 3 and 7. The seed and one separate 7-adic test are included.", "command": "uv run --python 3.13 --with cypari==2.5.7 --with sympy==1.14.0 python -B verify_fourth_power_covers.py", "scope": "PARI 2.15.4 certifies the class group C3, unit and decomposition. Exact arithmetic verifies completeness of matching the general square classes, the conic matrices, primitive normalization, sextic, seed recovery and the finite-place conclusions. No height search or certified rational-point list is used."}
+  ],
+  "remaining": "Decide whether Y²=N has an eligible rational point. The known point (A,B)=(1,0) has 49|v|³=49 and fails. At 7 the independent local point passes even with labels (5,5,4). Neither implies a global decision, and other partitions at this n and all other coefficient pairs need their own arithmetic.",
+  "related": [
+    {"relation": "depends_on", "id": "explicit-genus-two-covers-for-two-cubic-coefficients"},
+    {"relation": "depends_on", "id": "three-adic-depths-in-a-rational-cube-partition"},
+    {"relation": "extends", "id": "genus-two-covers-for-a-forced-fourth-power"}
+  ]
+}

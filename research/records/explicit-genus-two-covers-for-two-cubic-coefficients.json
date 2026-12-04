@@ -1,0 +1,27 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "explicit-genus-two-covers-for-two-cubic-coefficients",
+  "question": "How are the genus-two covers and their primitive scales computed?",
+  "source": "Results.md#genus-two-curves-for-a-forced-fourth-power",
+  "based_on": "9c775634e08b456fc8d2fe8e6144ccaa9af2692c",
+  "hypotheses": [
+    {"role": "setting", "statement": "A positive primitive equality in three nonunit powers has independently reduced labels 4 or odd primes. The cube-free parts of two different terms are coprime."},
+    {"role": "extra", "statement": "Choose a term actually equal to w⁴ with w>1, and fix the two coprime positive cube-free companion coefficients a,b. This gives signed nonzero cube coordinates u,v with au³+bv³=w⁴ and gcd(au,bv)=1. The construction also enumerates candidates before imposing nonunit and original companion-power tests."},
+    {"role": "reported", "statement": "The spherical signature (2,3,3) has finite polynomial parametrizations at fixed coefficients. For unit coefficients there are classical explicit sextics and quartics.", "source": "https://webspace.science.uu.nl/~beuke106/Fermatlectures.pdf#page=2"}
+  ],
+  "claim": "For every such a,b, an effective finite list of binary sextic double covers over Q and stated integer filters is equivalent to the full signed primitive equation. In the cubic étale algebra with θ³=a²b, the factor au+θv has even ideal valuations everywhere except the two odd valuations over 3 when 3∤ab and 3|w. Each admissible square class δ gives a rational conic and, if soluble, binary quartics U,V and a squarefree binary sextic S with aU³+bV³=S². Both signs of W²=±dS, with d² dividing Res(U,V), suffice. At primitive parameters test gcd(U,V)=d² and reconstruct (u,v,w)=(U/d²,V/d²,|W|/d²), imposing all original labels prime by prime.",
+  "connection": "This converts any fourth-power branch, in any position and at any height or index, to specified rational-point computations with no unproved coefficient rescaling. Independent original labels and all multiplicities are retained in the inverse tests.",
+  "method": "Compute ideal parity by local norm factorization, including the ramified coefficient primes and the split completion at 3. Use the class group and units modulo squares to enumerate the square classes. The missing θ² coefficient is a smooth ternary conic, and the norm of a parametrizing vector has six simple geometric zeros. The homogeneous resultant bounds the precise common square scale of the two primitive coordinates.",
+  "outcome": "proved",
+  "evidence": [
+    {"kind": "written_proof", "covers": "claim", "source": "FourthPowerCovers.md", "scope": "Proves the parity alternatives, twist enumeration, conic parametrization, genus, reconstruction and equivalence for arbitrary a,b, including the split étale algebra at (1,1), both signs and every prime in the scale."},
+    {"kind": "computation", "covers": "support", "source": "fourth_power_covers.py", "domain": "An arbitrary coprime positive cube-free pair supplied as arguments. Replayed on the diagnostic pair (4,49) and the classical split algebra at (1,1).", "command": "uv run --python 3.13 --with cypari==2.5.7 --with sympy==1.14.0 python -B fourth_power_covers.py 4 49", "scope": "Computes certified field data, soluble conics, integral U,V,S and the resultant encoding all scales. The two concrete replays each returned three soluble conic parametrizations before the primitivity and target filters. The written argument proves completeness."},
+    {"kind": "reference", "covers": "support", "source": "https://www.mathe2.uni-bayreuth.de/stoll/papers/2_3_15-2014-04-17.pdf#page=2", "scope": "Siksek–Stoll, Theorem 2.1, give the classical primitive parametrizations up to exchange of the cubes for unit coefficients. This theorem is a comparison for the spherical step."}
+  ],
+  "remaining": "The list is effective in the two chosen coefficients. Determining its rational points with the integer power filters is separate. The primitive equation need not supply a fourth power, and the pair a,b can vary.",
+  "related": [
+    {"relation": "extends", "id": "genus-two-covers-for-a-forced-fourth-power"},
+    {"relation": "consults", "id": "finiteness-at-two-fixed-cube-free-parts"}
+  ]
+}
