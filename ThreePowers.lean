@@ -6057,4 +6057,39 @@ theorem norm_one_bezout_scalar {G : Type*} [CommGroup G] (u v d : G)
 #print axioms norm_one_triadic_cofactor
 #print axioms norm_one_bezout_scalar
 
+/-- The two j-invariants from the same signed sum satisfy this relation. -/
+theorem cubic_target_classical_j {K : Type*} [Field K] (x y : K)
+    (hx : x ≠ 0) (hy : y ≠ 0) (hs : x + y ≠ 0) :
+    27 * (256 * (x^2+x*y+y^2)^3 / (x^2*y^2*(x+y)^2)) *
+        (6912*x*y/(x+y)^2)^2 = (6912 - 6912*x*y/(x+y)^2)^3 := by
+  field_simp [hx, hy, hs]
+  ring
+
+/-- An integral congruence between two good traces at their own prime
+is an equality once the two Hasse intervals have combined width below p. -/
+theorem cubic_target_equal_hasse_traces {p a b : ℤ} (hp : 16 < p)
+    (ha : a^2 ≤ 4*p) (hb : b^2 ≤ 4*p) (hd : p ∣ a-b) : a = b := by
+  obtain ⟨k, hk⟩ := hd
+  by_contra hab
+  have hk0 : k ≠ 0 := by
+    intro heq
+    rw [heq, mul_zero] at hk
+    omega
+  have hk1 : 1 ≤ k^2 := by
+    have := sq_pos_of_ne_zero hk0
+    omega
+  have hlarge : p^2 ≤ (a-b)^2 := by
+    rw [hk, mul_pow]
+    nlinarith only [mul_nonneg (sq_nonneg p) (show 0 ≤ k^2-1 by omega)]
+  nlinarith only [hlarge, ha, hb, sq_nonneg (a+b),
+    mul_pos (show 0 < p by omega) (show 0 < p-16 by omega)]
+
+/-- Trace discriminant of an Eisenstein integer u + v ζ₃. -/
+theorem cubic_target_eisenstein_discriminant (u v : ℤ) :
+    (2*u-v)^2 - 4*(u^2-u*v+v^2) = -3*v^2 := by ring
+
+#print axioms cubic_target_classical_j
+#print axioms cubic_target_equal_hasse_traces
+#print axioms cubic_target_eisenstein_discriminant
+
 end Beal

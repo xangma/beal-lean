@@ -1,0 +1,27 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "classical-level-bound-at-a-target-divisible-by-three",
+  "question": "How large must the product of retained companion primes be at a target divisible by three?",
+  "source": "CubicTargetAtThree.md#an-effective-bound-from-the-retained-companion-primes",
+  "based_on": "a86cabd6957494c9b567fc44128c1227776186fb",
+  "hypotheses": [
+    {"role": "setting", "statement": "Take signed nonzero ax³+by³=Zᵖ with gcd(ax,by)=1, positive coprime cube-free a,b other than (1,1), Z>1, prime p>3, and both absolute companions genuine nonunit reduced powers. This supplies a unique even term of valuation at least three, with arbitrary further multiplicities."},
+    {"role": "extra", "statement": "Assume 3 divides Z. Write D for the product of primes at least 5 dividing ab. Define R as the square-free product of primes ℓ≥5 outside ab dividing xy with p not dividing vℓ(xy). Include p if it qualifies."}
+  ],
+  "claim": "Every such equality satisfies 12 log p ≤ (8DR+1) log(4+2√3), with 2 in place of 8 when Z is even. The sharpened factor 2^σDₚR is the exact weight-two classical level given in (2). At each fixed a,b, bounding just the primes in R gives an effective cutoff for p and finitely many primitive heights.",
+  "connection": "An unbounded sequence at fixed a,b forces unbounded primes of the actual companions with multiplicities indivisible by p, regardless of the prime support of Z or the sizes of discarded prime powers.",
+  "method": "Extract p-th powers from the signed terms and apply the exact classical level theorem, including additive reduction of depth three at 2 and the finite-flat criterion at p. Take the norm of the signed trace difference at the removed prime 3 and apply Martin's exact-level newspace dimension bound. Use Darmon–Granville for finiteness at the finitely many labels.",
+  "outcome": "proved",
+  "evidence": [
+    {"kind": "written_proof", "covers": "claim", "source": "CubicTargetAtThree.md#an-effective-bound-from-the-retained-companion-primes", "scope": "All p≥5, both parities and every placement, the exact multiplicity rule at coefficient primes and at p, the dimension inequality and the fixed-signature finiteness implication."},
+    {"kind": "reference", "covers": "support", "source": "https://arxiv.org/pdf/1811.05957#page=11", "scope": "Proposition 3.1, Lemmas 3.2–3.3, Theorem 3.4 and Proposition B.1 handle irreducibility and the exact level, including a non-finite-flat residual prime."},
+    {"kind": "reference", "covers": "support", "source": "https://personal.math.ubc.ca/~gerg/papers/downloads/DSCFN.pdf#page=5", "scope": "Martin's Theorem 2 bounds the weight-two newspace of trivial character by (N+1)/12 for every level N."},
+    {"kind": "lean_proof", "covers": "support", "source": "ThreePowers.lean", "declaration": "Beal.removed_three_trace_degree", "command": "lake env lean ThreePowers.lean", "scope": "The degree inequality from norm divisibility and the individual conjugate bounds. Identifying the norm and the newform uses the written proof."}
+  ],
+  "remaining": "The growing product R can include p. This bound alone leaves that case and unrestricted moving companion primes open. Fixed-signature finiteness does not compute the remaining heights.",
+  "related": [
+    {"relation": "consults", "id": "target-exponent-at-a-base-divisible-by-three"},
+    {"relation": "extends", "id": "finiteness-when-one-lowered-form-has-bounded-trace-degree"}
+  ]
+}

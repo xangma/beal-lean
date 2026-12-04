@@ -1,0 +1,30 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "moving-target-prime-dividing-a-cubic-companion",
+  "question": "Which target exponents can themselves divide a cubic companion?",
+  "source": "CubicTargetAtThree.md#when-the-residual-prime-divides-a-companion",
+  "based_on": "a86cabd6957494c9b567fc44128c1227776186fb",
+  "hypotheses": [
+    {"role": "setting", "statement": "Fix positive coprime cube-free a,b other than (1,1). Let signed, nonzero, primitive ax³+by³=Zᵖ have Z>1 and prime p>3. For the explicit dyadic menu require v₂(|ab(xy)³|Zᵖ)≥3, as supplied by the three Beal powers."},
+    {"role": "extra", "statement": "Assume 3 divides Z. The trace implication tests p dividing xy, including p dividing the multiplicity of a coordinate. All other primes and multiplicities are free."}
+  ],
+  "claim": "For every fixed a,b the primes p dividing xy in this setting belong to a computable set of natural density zero among rational primes. Above the given effective cutoff the actual rational cubic comparison has potentially multiplicative reduction at 3, and its integer trace at p equals the trace of the y-twist of Y²=X³−ab² if p divides x, or the x-twist of Y²=X³+a²b if p divides y. Hence outside the exceptional set the classical lower bound for the retained-prime product holds using only primes different from p.",
+  "connection": "The residual characteristic can account for the entire growth in the classical level only on this sparse, pointwise testable set for the fixed pair. The test uses good reduction at the moving prime on the other Frey curve supplied by the same equality.",
+  "method": "Apply Bennett–Dahmen's effective nonrational bound. Compute the cubic conductor by Tate's algorithm, exclude CM targets by order-p inertia at 3, and extend the target's actual p-torsion isomorphism at good p to finite flat models by Raynaud. The trace on the special-fibre geometric p-torsion and the Hasse interval give equality of traces. Use Serre open image and Chebotarev separately for each of the finitely many non-CM targets.",
+  "outcome": "proved",
+  "evidence": [
+    {"kind": "written_proof", "covers": "claim", "source": "CubicTargetAtThree.md#when-the-residual-prime-divides-a-companion", "scope": "Finite computable list, signed axis twists, integer trace equality at p, and density zero for each target and the finite union. The same rational comparison must also give the signed integer axis trace at every other companion prime ℓ outside 6ab with 4√ℓ<p."},
+    {"kind": "written_proof", "covers": "support", "source": "CubicTargetAtThree.md#conductor-of-the-cubic-comparison", "scope": "The actual comparison level is 2^τ 3²D² for the stated dyadic depths. The proof gives τ for even Z and all possible coefficient depths when Z is odd."},
+    {"kind": "computation", "covers": "support", "source": "verify_cubic_target_conductors.gp", "domain": "All 336 allowed coefficient pairs L,M modulo 32 represented in [1,32] for the odd-target dyadic test. Sixteen signed sums with F=2ʰ3⁵, h=3,4,5,6 and a=1,5,7,11 for local conductor tests, including eight even-target torus cases.", "command": "gp -fq < verify_cubic_target_conductors.gp", "scope": "PARI/GP 2.19.1 confirms the conductor exponents and the odd-target Kodaira types on this local domain. These sums serve as local checks, independently of a three-power equality."},
+    {"kind": "lean_proof", "covers": "support", "source": "ThreePowers.lean", "declaration": "Beal.cubic_target_classical_j", "command": "lake env lean ThreePowers.lean", "scope": "The relation between the two rational j-functions on all nonboundary signed sums."},
+    {"kind": "lean_proof", "covers": "support", "source": "ThreePowers.lean", "declaration": "Beal.cubic_target_equal_hasse_traces", "command": "lake env lean ThreePowers.lean", "scope": "Two congruent integral Hasse traces are equal for p>16."},
+    {"kind": "lean_proof", "covers": "support", "source": "ThreePowers.lean", "declaration": "Beal.cubic_target_eisenstein_discriminant", "command": "lake env lean ThreePowers.lean", "scope": "Trace discriminant of an Eisenstein integer. Full faithfulness and the Frobenius distribution are written arguments."}
+  ],
+  "remaining": "Density zero does not give finiteness of the moving-prime matches or the existence of any equality. For exponents outside the set the non-p retained primes can still grow. The branch 3 prime to Z does not give the same forced non-CM comparison.",
+  "related": [
+    {"relation": "consults", "id": "target-exponent-at-a-base-divisible-by-three"},
+    {"relation": "depends_on", "id": "classical-level-bound-at-a-target-divisible-by-three"},
+    {"relation": "consults", "id": "finiteness-at-two-fixed-cube-free-parts"}
+  ]
+}
