@@ -6254,4 +6254,41 @@ theorem cube_partition_dilation {A d z : ℚ} (e : ℕ) (hd : d ≠ 0) (hz : z �
 #print axioms cube_partition_one_weight
 #print axioms cube_partition_dilation
 
+/-- The three signed linear factors read from a pair of complex cubic conjugates. -/
+theorem cubic_unit_three_forms (u v z : ℂ) (hz : z^2 + z + 1 = 0) :
+    (u + z*v) - (u + z^2*v) = (z-z^2)*v ∧
+    (u + z^2*v) - z*(u + z*v) = (1-z)*u ∧
+    (u+v) + z*(u + z*v) + z^2*(u + z^2*v) = 0 := by
+  refine ⟨by ring, by ring, ?_⟩
+  linear_combination (u + v*(z^2-z+1)) * hz
+
+/-- Centering the unit exponent controls the moving logarithmic height. -/
+theorem cubic_unit_centered_height {p U h w g k : ℝ} (hp : 0 < p) (hg : 0 ≤ g)
+    (hk : |k| ≤ p/2) (hw : p*w ≤ 3*h + |k| * g) (hh : 3*h ≤ 2*p*U) :
+    w ≤ 2*U + g/2 := by
+  by_contra! hbad
+  nlinarith only [hw, hh, mul_le_mul_of_nonneg_right hk hg, mul_pos hp (sub_pos.mpr hbad)]
+
+/-- An exponent cutoff when one term loses a fixed share of the logarithmic height. -/
+theorem cubic_unit_deficit_cutoff {p δ C : ℝ} (hp : 0 < p) (hd : 0 < δ)
+    (hC : 0 ≤ C) (h : δ*p ≤ C*Real.log (2*p)) : p ≤ 8*(C/δ)^2 := by
+  have ht : 0 < 2*p := by positivity
+  have hlog := Real.log_le_sub_one_of_pos (Real.sqrt_pos.2 ht)
+  rw [Real.log_sqrt ht.le] at hlog
+  have h' : δ*p ≤ C*(2*Real.sqrt (2*p)) :=
+    h.trans (mul_le_mul_of_nonneg_left (by linarith) hC)
+  have hsq : p*δ^2 ≤ 8*C^2 := by
+    apply le_of_mul_le_mul_left (a := p) _ hp
+    calc p*(p*δ^2) = (δ*p)*(δ*p) := by ring
+         _ ≤ (C*(2*Real.sqrt (2*p)))*(C*(2*Real.sqrt (2*p))) :=
+           mul_self_le_mul_self (mul_nonneg hd.le hp.le) h'
+         _ = (4*C^2)*(Real.sqrt (2*p))^2 := by ring
+         _ = p*(8*C^2) := by rw [Real.sq_sqrt ht.le]; ring
+  rw [div_pow, ← mul_div_assoc]
+  exact (le_div_iff₀ (sq_pos_of_pos hd)).mpr hsq
+
+#print axioms cubic_unit_three_forms
+#print axioms cubic_unit_centered_height
+#print axioms cubic_unit_deficit_cutoff
+
 end Beal
