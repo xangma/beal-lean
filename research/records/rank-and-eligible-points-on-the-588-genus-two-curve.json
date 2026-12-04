@@ -4,7 +4,7 @@
   "id": "rank-and-eligible-points-on-the-588-genus-two-curve",
   "question": "Can the rank of the genus-two Jacobian decide the remaining partition at 588?",
   "source": "Results.md#the-remaining-label-and-the-rank-at-588",
-  "based_on": "9b792206f61c5ebd350803ac1c000692e9a97d53",
+  "based_on": "6dba36366944f55e7df1c8fd478c555830eac687",
   "hypotheses": [
     {
       "role": "setting",
@@ -27,8 +27,8 @@
   ],
   "claim": "Does a certified 2-descent bound rank J(Q) above by one, and if so, can Chabauty and the Mordell–Weil sieve decide whether C(Q) contains a point satisfying every original power and primitivity condition?",
   "connection": "Ruling out all eligible rational points would exclude this entire partition at all heights. An eligible point, with all signs, nonunit values, powers and primitivity independently verified, would instead provide a Beal counterexample. The genus-two construction applies to other fourth-power branches. A rank or point calculation for this curve alone has no implication for their Jacobians or for an equality with no fourth power.",
-  "method": "Perform a certified descent on the exact sextic, recording the field data and all local conditions. Distinguish an upper bound from a computed rank. If the rank is one, certify the subgroup information required for the chosen primes and use Chabauty and a sieve on the eligible residue classes, including infinity. The seed is a required control. If the upper bound remains at least two and no explicit further descent or quotient reduces it, stop the fixed-curve investigation and retain the unresolved step.",
-  "outcome": "open",
+  "method": "Compute the local images of the even-degree descent at 2 and 3, bound the global image using the certified root field, and realize its nonidentity class by a rational quadratic divisor. Test the zero class separately against the original power conditions at every bad prime.",
+  "outcome": "refuted",
   "evidence": [
     {
       "kind": "written_proof",
@@ -55,9 +55,23 @@
       "covers": "support",
       "source": "https://arxiv.org/abs/0906.1934",
       "scope": "Bruin and Stoll give the requirements and tools for combining a Mordell–Weil sieve with local information and Chabauty. Applicability and completion must be demonstrated on this Jacobian."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "FourthPowerCovers.md#exact-rank-of-the-genus-two-jacobian",
+      "scope": "Refutes the proposed rank-at-most-one premise by proving rank exactly two. The bad-prime controls satisfy the original conditions locally for each remaining prime label. The point-existence question remains open."
+    },
+    {
+      "kind": "computation",
+      "covers": "support",
+      "source": "verify_genus_two_rank_588.gp",
+      "command": "uv run --python 3.13 --with cypari==2.5.7 python -B -c 'from cypari import pari; pari.read(\"verify_genus_two_rank_588.gp\")'",
+      "domain": "PARI 2.15.4. The exact sextic N(x,1), all 512 valuation and unit products in its certified root field, all rational square-class multipliers at 2 and 3, and the displayed degree-two divisor.",
+      "scope": "Certifies the class group, tests local generators and gives 64 square norms, 32 locally compatible products before the 16 rational scalars, and one realized nonidentity projective class. Checks the good-prime torsion orders, the seed and the Hensel identities at 7."
     }
   ],
-  "remaining": "A certified rank upper bound and a decision on the remaining global rational-point filters are missing. Failure of an individual rank computation would leave this partition open. The coefficient pair and a fourth-power term are additional restrictions in the full conjecture.",
+  "remaining": "The rank-one premise is false. Rank two equals the genus. No eligible rational point has been exhibited or ruled out, and the two known infinities fail the power test at 49. The elliptic rank-one input remains valid. A full point determination or a global exclusion with the reconstruction and all three powers would reopen this fixed-curve branch.",
   "related": [
     {
       "relation": "depends_on",

@@ -1,0 +1,51 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "rank-two-on-the-588-genus-two-curve",
+  "question": "What is the exact rational rank of the Jacobian of the surviving sextic at 588?",
+  "source": "Results.md#the-remaining-label-and-the-rank-at-588",
+  "based_on": "6dba36366944f55e7df1c8fd478c555830eac687",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "C is the smooth projective model of Y²=N(A,B) over Q for exactly the sextic in the reconstruction at (4,49,3). The rank statement needs no Beal solution."
+    },
+    {
+      "role": "extra",
+      "statement": "Its application requires this labelled partition, the absolute cube condition on Y, signed fifth power L, both reconstructed coprimalities and a nonunit prime power of label at least seven on 49|M|³."
+    }
+  ],
+  "claim": "The Jacobian has rank two over Q. The difference of the infinities and the trace of the displayed quadratic point, based at twice one infinity, generate a subgroup of odd index.",
+  "connection": "The rank-one Chabauty test cannot decide whether the partition occurs. The separate elliptic curve selecting the fourth power has rank one.",
+  "method": "Use the finite global norm-square group and the actual local images of the descent map. Use the absence of a quadratic subfield to account for the kernel. Construct an explicit second divisor on the reduced model and check its nonzero local descent class.",
+  "outcome": "proved",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "FourthPowerCovers.md#exact-rank-of-the-genus-two-jacobian",
+      "scope": "Proves the exact rank and the odd index by bounding and realizing the projective descent image and identifying the nontrivial kernel class."
+    },
+    {
+      "kind": "computation",
+      "covers": "support",
+      "source": "verify_genus_two_rank_588.gp",
+      "command": "uv run --python 3.13 --with cypari==2.5.7 python -B -c 'from cypari import pari; pari.read(\"verify_genus_two_rank_588.gp\")'",
+      "domain": "PARI 2.15.4. The exact sextic N(x,1), all 512 valuation and unit products in its certified root field, all rational square-class multipliers at 2 and 3, and the displayed degree-two divisor.",
+      "scope": "Certifies the class group, tests local generators and gives 64 square norms, 32 locally compatible products before the 16 rational scalars, and one realized nonidentity projective class. Checks the good-prime torsion orders, the seed and the Hensel identities at 7."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://www.impan.pl/shop/publication/transaction/download/product/83397#page=13",
+      "scope": "Stoll, §5, Lemmas 5.1 and 5.6 and Proposition 5.10 for the even-genus descent map, global and local kernels, local two-torsion and good-prime valuations."
+    }
+  ],
+  "remaining": "The exact odd index and the eligible rational points are undetermined. Separate local points on the zero 2-Kummer class exist at 2,3,7 for every prime label at least seven. No higher-rank Chabauty or global sieve exclusion is asserted.",
+  "related": [
+    {
+      "relation": "extends",
+      "id": "rank-and-eligible-points-on-the-588-genus-two-curve"
+    }
+  ]
+}
