@@ -6,13 +6,11 @@
 
 ## Current direction
 
-### Must the cube and fourth-power tests succeed on the same term?
+### Do two primes forced by the equality bound the largest exponent?
 
-Take any primitive three-power equality $X+Y=H$. Must one of its terms have a prime $q\ge5$ whose multiplicity is indivisible by 3 and a prime $\ell\ge5$ whose multiplicity is indivisible by 4? The primes may differ. Such a term would have a prime exponent at least five. All three original exponents are free. [Research record](research/records/both-power-tests-on-one-term-at-every-height.json) · [Separate cube test](CubicSupport.md#a-prime-beyond-three-in-the-cube-free-product) · [Separate fourth-power test](FreyDivisionFields.md#a-fourth-power-witness-on-an-odd-term)
+In any primitive three-power equality $X+Y=H$, take the least prime $q\ge5$ whose multiplicity in $XYH$ is indivisible by 3, and the least prime $\ell\ge5$ on an odd term whose multiplicity is indivisible by 4. Both exist at every height. Can these two numbers alone give a computable bound for the largest of the three reduced exponents, even when the primes lie on different terms? Such a bound would give finitely many heights whenever both primes stay bounded. [Research record](research/records/largest-exponent-from-two-forced-primes.json) · [Cube witness](CubicSupport.md#a-prime-beyond-three-in-the-cube-free-product) · [Odd-term fourth-power witness](FreyDivisionFields.md#a-fourth-power-witness-on-an-odd-term)
 
-Only finitely many heights can fail the test. At any failure, the even term and the odd multiple of 3 must have **distinct prime exponents at least five**. The third term, coprime to 6, is the only genuine cube or fourth power. These restrictions reduce 435 ordered coefficient assignments to 108, or 54 signed equations after exchanging summands. All 54 have solutions at 2 and 3 to arbitrary precision. The open question is whether any has a primitive integer solution with both original prime powers. [Finite-height theorem](CommonPowerFreePrimes.md#what-must-grow-on-one-term) · [Remaining equations and local solutions](MixedPowerAssignments.md#the-remaining-coefficient-equations)
-
-Two cases already go further. In a signed sum of two cubes equal to $c^p$, both tests succeed on $c^p$ at every height. With at most one cube label, a *single* prime passes both tests whenever $R^{11}\ge H^7$, where $R$ is the product of the distinct primes in $XYH$. Whether a single prime always suffices remains open. [Two-cube target](CommonPowerFreePrimes.md#both-multiplicity-conditions-on-the-target-of-two-cubes) · [Radical bound](CommonPowerFreePrimes.md#a-size-test-on-the-actual-bases)
+For a signed sum of two cubes equal to $c^p$ with prime $p\ge5$, the first prime divides $c$ and gives $p\le(1+\sqrt q)^2$. For arbitrary exponents, the known modular bound also depends on the other terms. The question is whether that dependence can be removed. [Two-cube bound](CommonPowerFreePrimes.md#both-multiplicity-conditions-on-the-target-of-two-cubes) · [General comparison and its dependence](CubicSupport.md#the-comparison-at-a-divisor-of-the-designated-power)
 
 ## Pathways to resolving the conjecture
 
@@ -29,7 +27,7 @@ config:
 ---
 flowchart TD
     accTitle: Which arguments reach a primitive Beal equality
-    accDescr: The cube and fourth-power tests succeed on the same term outside finitely many heights. A failure must put distinct prime exponents on the even term and the odd multiple of three. The 54 remaining signed equations admit solutions at two and three.
+    accDescr: Every primitive equality supplies a cube-free prime and an odd-term fourth-power-free prime. Whether their sizes bound the largest exponent is open. The 54 signed equations for the separate same-term question are parked.
     B["A hypothetical primitive equality"]
     B -->|Squarefree parts of all three terms| SC["A smaller positive primitive sum exists<br/>in the same three square classes"]
     SC --> SM["Retired · Use a minimum-height conic point<br/>to descend with all three powers"]
@@ -163,10 +161,12 @@ flowchart TD
     B -->|At most one cube and a radical bound| C34R["A single prime survives<br/>both power removals"]
     CBQ -->|Factor the signed sum of two cubes| C34T["Both kinds of prime divide<br/>the target of two cubes"]
     B -->|Extract a cube or fourth power from each term| C34H["Both kinds occur on one term<br/>except at finitely many heights"]
-    C34H -.-> C34A["Do the remaining 54 signed equations<br/>admit a primitive three-power solution?"]
+    C34H -.-> C34A["Parked · Exclude primitive three-power points<br/>on the 54 remaining signed equations"]
     B -->|Test all mixed coefficient assignments| C34M["Every failure puts distinct prime exponents<br/>on the even term and the odd multiple of three"]
     C34T --> C34M
     C34M -.-> C34A
+    CBQ -.-> PQL["Do the two supplied primes bound<br/>the largest exponent?"]
+    KFO -.-> PQL
     C34R -.-> C34["Parked · Force one prime to survive<br/>both power removals at every height"]
     LPH --> LDC["Retired · Full precision at 2 and the real sizes<br/>allow near sums with unbounded exponent ratio"]
     LPM -->|The same examples pass the size estimates| LDC
@@ -176,7 +176,7 @@ flowchart TD
     CG --> RG["Retired · Recover the parameter from varying<br/>rank-two polarized moduli over Q"]
     DA -.-> DP["Parked · Exclude the remaining cases<br/>where p is the only odd witness"]
     classDef active fill:#d9f4e9,stroke:#24624c,color:#123c2f,stroke-width:3px
-    class C34A active
+    class PQL active
     click B href "Beal.lean"
     click SC href "#a-smaller-sum-in-the-same-square-classes"
     click SM href "#minimum-height-conic-descent"
@@ -283,7 +283,8 @@ flowchart TD
     click C34H href "#cubes-and-fourth-powers-outside-a-finite-prime-set"
     click C34M href "#mixed-power-assignments"
     click C34 href "#one-prime-for-both-power-tests-at-every-height"
-    click C34A href "#current-direction"
+    click C34A href "#same-term-exceptions"
+    click PQL href "#current-direction"
     click P href "#the-common-lift-modulo-p-squared"
     click H href "FullConjecture.md#a-height-estimate-that-would-suffice"
     click HC href "#height-from-three-prime-supports"
@@ -427,6 +428,7 @@ Each route links to its hypotheses and evidence. The [full results catalogue](Re
 
 | Route | Reopening condition and evidence |
 | --- | --- |
+| <a name="same-term-exceptions"></a>Both tests on one term at every height | Only finitely many heights can fail. Of the 435 ordered coefficient assignments, 108 survive, or 54 signed equations after exchanging summands. Every one has solutions at 2 and 3 to arbitrary precision. Reopen with a global obstruction using the two distinct prime exponents on the same addition. [Remaining equations](MixedPowerAssignments.md#the-remaining-coefficient-equations) · [Research record](research/records/both-power-tests-on-one-term-at-every-height.json) |
 | <a name="one-prime-for-both-power-tests-at-every-height"></a>One prime for both power tests at every height | Distinct primes on a single base can satisfy the two tests separately. To force a common prime at every height requires excluding disjointness even in that configuration and at the possible isolated exceptional heights. [Remaining implication](CommonPowerFreePrimes.md#remaining-implication) · [Research record](research/records/one-prime-in-the-cube-free-and-fourth-power-free-parts.json) |
 | <a name="an-exponent-bound-from-the-two-coefficients-alone"></a>An exponent bound from the two coefficients alone | When $3\mid Z$, unbounded $p$ forces unbounded retained companion primes. If the primes other than $p$ stay bounded, $p$ must itself pass an explicit trace test from a fixed finite list of curves. Bounding both possibilities would give finite heights on this branch. [What must grow](CubicTargetAtThree.md#what-must-grow) · [Fixed-pair question](research/records/target-exponent-at-a-base-divisible-by-three.json) |
 | <a name="a-root-for-every-large-target-exponent"></a>A root for every large target exponent | For each fixed pair, the proposed universal root requires a bound for $p$ on genuine equalities with $3\mid Z$ and vanishing of the unit exponent on the other branch for all large $p$. Two exact companion powers alone can pass all their local tests with a nonzero unit class. [Proof and examples](CubicNormFactor.md#a-nonzero-unit-compatible-at-all-companion-primes) · [Universal root question](research/records/norm-one-class-of-the-designated-power.json) |
