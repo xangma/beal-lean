@@ -1,0 +1,31 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "rational-descent-for-locally-soluble-cube-partitions",
+  "question": "Can rational points exclude cube-free products that pass the local tests?",
+  "source": "Results.md#rational-descent-on-the-primes-of-the-cube-free-product",
+  "based_on": "84962bd35bb4cb7a3bd7766da26136eadb8585cf",
+  "hypotheses": [
+    {"role": "setting", "statement": "Take any primitive positive X+Y=H in three nonunit powers. Their reduced labels, each 4 or an odd prime, vary independently. Write XYH=nt³ with n positive and cube-free. Primitivity assigns each prime q of n to exactly one of X,Y,H."},
+    {"role": "reported", "statement": "The equation gives a rational point on E′ₙ: y²=x³+16n² with descent class [XY²] in Q×/Q×³. The normalized valuations on primes of n are the assignments to the three terms. Translation by rational 3-torsion adds a constant vector.", "source": "CubicSupport.md"},
+    {"role": "reported", "statement": "A constant assignment puts all the cube-free factors on one term and makes the other two genuine cubes. When n is even, the resulting primitive signed two-cube equation has even perfect-power target and is excluded. The earlier local matrix eliminates even n when its kernel consists only of constants.", "source": "FixedCubeHeight.md#the-coefficient-assignment-as-a-linear-equation"},
+    {"role": "extra", "statement": "To test for a strict improvement, seek even cube-free n>2 with positive Mordell–Weil rank on E′ₙ and at least one nonconstant assignment whose diagonal cubic has a nonzero projective point over every completion of Q. These are conditions on a proposed example. The original equality does not force n even."}
+  ],
+  "claim": "There exists an even cube-free n>2 with positive rank, local matrix nullity at least two and an everywhere locally soluble nonconstant partition, for which the global 3-descent image of E′ₙ(Q), projected to the valuations v_q(·)/v_q(n) modulo 3 and then modulo the constant vectors, is zero.",
+  "connection": "At any even n satisfying the zero-image criterion, no primitive equality in three powers is possible at any height or choice of labels. A certificate under the additional hypotheses would extend the earlier matrix and rank exclusions. Odd n and n with nonconstant rational image can still require the three original power conditions.",
+  "method": "Use the rational 3-isogeny descent on the marked curve. Establish both bounds on the relevant image using a certified Mordell–Weil rank and generators saturated at 3, or an unconditional isogeny descent or Selmer pairing. For a strict example, certify the earlier local matrix, local solubility of a nonconstant partition at every place, the positive rank and the upper bound on the rational image. Look for an arithmetic condition extending the certificate across n.",
+  "outcome": "open",
+  "evidence": [
+    {"kind": "written_proof", "covers": "support", "source": "CubicSupport.md", "scope": "Constructs the marked point and its class at every cube-free product, identifies the effect of the torsion line and bounds the number of nonconstant partitions in terms of rank."},
+    {"kind": "written_proof", "covers": "support", "source": "FixedCubeHeight.md#the-coefficient-assignment-as-a-linear-equation", "scope": "Gives the local matrix and covers all constant assignments for even n by the primitive signed two-cube theorem."},
+    {"kind": "reference", "covers": "support", "source": "https://arxiv.org/pdf/0903.4963#page=7", "scope": "Cohen–Pazuki, Theorem 3.1, identifies membership in the rational descent image with rational solubility of the associated homogeneous cubic for rational 3-torsion."},
+    {"kind": "reference", "covers": "support", "source": "https://arxiv.org/abs/1711.02432", "scope": "Van Beek–Fisher give a way to sharpen isogeny Selmer bounds by computing a Cassels–Tate pairing. A rank or image bound on a particular twist still needs its own certificate."}
+  ],
+  "remaining": "A nonconstant vector in the local matrix does not by itself give local points everywhere. Positive rank does not calculate the projected rational image. The checkpoint needs a certified strict example or a precise obstruction to getting one, before any unbounded family or full-conjecture inference.",
+  "related": [
+    {"relation": "extends", "id": "even-cube-free-products-with-only-constant-assignments"},
+    {"relation": "consults", "id": "cubic-descent"},
+    {"relation": "consults", "id": "finiteness-at-fixed-cube-free-product"},
+    {"relation": "consults", "id": "pairing-at-two-for-the-even-target"}
+  ]
+}
