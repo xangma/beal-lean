@@ -96,7 +96,7 @@ def check_local_depths(row, extra_label):
             modulus = next_modulus
 
 
-def check_inventory(list_rows):
+def coefficient_inventory():
     before, after = Counter(), Counter()
     rows = Counter()
     for ds in product((3, 4), repeat=3):
@@ -118,7 +118,11 @@ def check_inventory(list_rows):
             if condition is not None:
                 after[sum(ds)] += 1
                 rows[a, b, g, i, j, height, condition] += 1
+    return before, after, rows
 
+
+def check_inventory(list_rows):
+    before, after, rows = coefficient_inventory()
     assert before == {10: 192, 11: 243} and after == {10: 60, 11: 48}
     assert set(rows.values()) == {2}  # exchanging positive summands
     counts = Counter(row[:3] for row in rows)

@@ -1,0 +1,24 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "primitive-rescaling-at-a-prime-of-one-term",
+  "question": "Which local coefficient valuations can a primitive diagonal rescaling change at a prime dividing one term?",
+  "source": "MixedPrimitiveLists.md#primitive-rescaling-at-a-prime-of-one-term",
+  "based_on": "8f256bf22a38802e38d07ae53d98dca308e725a1",
+  "hypotheses": [
+    {"role": "setting", "statement": "Fix a prime, three nonzero terms with integral coordinates and coefficients and positive degrees d_i, and a degree-preserving permutation. Exactly one source term o has positive valuation D_o, with reduced coefficient valuation 0<s_o<d_o. The other two terms are units."},
+    {"role": "extra", "statement": "A diagonal rescaling uses a common scalar and rational coordinate multipliers. The target coefficient valuations t_i are nonnegative, at most one is positive, and max(t_i) is smaller than each degree and than D_o. Require an integral target with at least one coordinate a unit at this prime."}
+  ],
+  "claim": "The common scalar has valuation zero, each target coefficient valuation equals the corresponding source valuation, and every coordinate multiplier is a unit at the prime. Matching valuations permit zero multiplier valuations in the valuation equations.",
+  "connection": "At 2 and 3 these hypotheses follow from the original depths for each proposed primitive transfer of the 54 mixed Beal rows to Jaswal's four models. The lemma detects when all three image coordinates would acquire a common factor.",
+  "method": "The two source-unit terms bound the scalar valuation below. The full depth on the third term forces a unit image on one of the first two. The difference of the scalar and coefficient valuations at the other is a multiple of its degree smaller than that degree.",
+  "outcome": "proved",
+  "evidence": [
+    {"kind": "written_proof", "covers": "claim", "source": "MixedPrimitiveLists.md#primitive-rescaling-at-a-prime-of-one-term", "scope": "Local argument for three terms and arbitrary degrees under the stated size and support hypotheses, allowing a scalar chosen after seeing the point."},
+    {"kind": "computation", "covers": "support", "source": "verify_mixed_list_transfers.py", "command": "python3 -B verify_mixed_list_transfers.py", "domain": "All 54 signed rows and four target models, at both primes 2 and 3.", "scope": "Finds the three primitive transfers and the precise common primes on the 21 rational-only rows."}
+  ],
+  "remaining": "The lemma supplies valuation conditions for this class of rescalings. Arithmetic information on nonprimitive points or the original global powers is still needed on the other 51 signed equations.",
+  "related": [
+    {"relation": "consults", "id": "mixed-power-assignments-on-three-primitive-terms"}
+  ]
+}

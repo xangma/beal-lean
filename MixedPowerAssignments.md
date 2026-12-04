@@ -4,6 +4,8 @@ Let $X+Y=H$ be positive and primitive, with all three terms nonunit powers of in
 
 **Theorem.** If this fails, exactly one of the three terms is a genuine cube or fourth power. It is the odd term prime to 6. The even term and the odd multiple of 3 must be powers of **distinct** primes at least five. In particular the requested witnesses exist on one term at every height if two terms are genuine cubes or fourth powers, if $3\nmid XYH$, or if 6 divides one term. The table below gives 54 remaining signed coefficient equations up to exchanging summands. The earlier finiteness theorem covers these equations but permits isolated points. [Finiteness outside fixed primes](CommonPowerFreePrimes.md#what-must-grow-on-one-term)
 
+The subsequent primitive-list comparison excludes all three placements of $2x^3,3y^3,z^4$, leaving 51 signed equations in the table below. [Classification and exclusions](MixedPrimitiveLists.md)
+
 ## A cube and a fourth power
 
 **Proposition.** For a prime $p\ge5$, a primitive signed equation $u^4+v^3=c^p$, with $|u|,|v|,|c|>1$, forces $\gcd(c,6)=1$. All placements of a positive equality with these labels are included. Multiply its signed relation by the sign of the fourth power and absorb the other two signs into their odd roots. The signed $(3,4,5)$ theorem excludes $p=5$. At $p=7$ the complete primitive $(2,3,7)$ list has no nonzero solution with its square coordinate a square in absolute value. [Siksek–Stoll, Theorem 1.1](https://arxiv.org/pdf/1103.1979#page=2) · [Poonen–Schaefer–Stoll, Theorem 1.1](https://math.mit.edu/~poonen/papers/pss.pdf#page=1)
