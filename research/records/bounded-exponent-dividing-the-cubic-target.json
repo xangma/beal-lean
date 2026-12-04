@@ -1,0 +1,28 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "bounded-exponent-dividing-the-cubic-target",
+  "question": "Can a large exponent divide the base of its own cubic target?",
+  "source": "TwoFreyTargetPrimes.md#two-torsion-on-every-permitted-reference",
+  "based_on": "8fe2e7b194884b048613d01333667b08fe05deaa",
+  "hypotheses": [
+    {"role": "setting", "statement": "Fix coprime positive cube-free a,b with (a,b)≠(1,1). Take signed nonzero x,y, gcd(ax,by)=1, ax³+by³=Zᵖ, Z>1, with p≥5 prime. This includes every signed designation in a primitive Beal equality with those coefficients, independently of the other labels and the height."},
+    {"role": "extra", "statement": "Assume p divides Z. All other prime factors and all multiplicities are unrestricted. The implication uses no extra perfect-power label on either companion."},
+    {"role": "reported", "statement": "Above the effective bound (41) and 163, the irreducible binary cubic with multiplier 1 supplies a global p-torsion isomorphism to a rational S-unit specialization in the same family at the truncated conductor, S the primes dividing 6ab. The curve has good reduction outside S.", "source": "https://annals.math.princeton.edu/wp-content/uploads/annals-v177-n1-p04-p.pdf#page=27"}
+  ],
+  "claim": "With D=rad(6ab) and the effective absolute c of Bennett–Dahmen's Theorem 8.4, p≤max(163, exp(c D² log D)). Already for p≥7 dividing Z, a local isomorphism at p to the p-torsion of any permitted S-unit specialization is impossible. For fixed a,b there are only finitely many primitive heights on this branch.",
+  "connection": "Eliminates every large target exponent dividing its own base at each fixed irreducible coefficient pair, including Z=pʲ and targets with further unbounded support. It applies to both signs, a unit companion coefficient, CM and non-CM references, and any of the three designated positions.",
+  "method": "The root −ax/y modulo p lifts to θ³=a²b. The same θ constructs a rational 2-torsion point on every good reference over Q_p. Transfer the split Tate quotient Z/p to the good unramified twist by Raynaud, then use rational 2-torsion and the Hasse interval. Combine this local exclusion with Bennett–Dahmen and fixed-signature finiteness.",
+  "outcome": "proved",
+  "evidence": [
+    {"kind": "written_proof", "covers": "claim", "source": "TwoFreyTargetPrimes.md#two-torsion-on-every-permitted-reference", "scope": "Proves the local exclusion at every p≥7 on this branch, the effective bound (including the smaller primes), and finite heights by the fixed-signature theorem. The unramified twist is taken on both modules. The geometric p-torsion of its good special fibre maps bijectively onto the p constant points."},
+    {"kind": "computation", "covers": "support", "source": "verify_two_frey_target_primes.py", "domain": "Generic integral polynomial identities, including all reference parameters and the Hasse inequality for p=k+7, k≥0.", "command": "uv run --with sympy python -B verify_two_frey_target_primes.py", "scope": "Computes the resultant of the three reference 2-torsion roots, its discriminant, the invariants of the two models and the strict Hasse comparison symbolically."},
+    {"kind": "reference", "covers": "support", "source": "https://www.numdam.org/article/BSMF_1974__102__241_0.pdf#page=29", "scope": "Raynaud, Corollary 3.3.6 extends the generic surjection between the indicated finite flat models with flat cokernel at absolute ramification index 1<p−1."},
+    {"kind": "reference", "covers": "support", "source": "https://www.math.mcgill.ca/darmon/pub/Articles/Research/12.Granville/pub12.pdf#page=3", "scope": "Darmon–Granville, Theorem 2 applies to each fixed signature (3,3,p), p>3, and fixed a,b."}
+  ],
+  "remaining": "There is no effective maximum height here from fixed-signature finiteness. For p∤Z the finite-flat comparison at a target divisor over the residual characteristic is unavailable. A bound at that fixed coefficient pair for arbitrary Z, the reducible pair (1,1), and a cutoff across unbounded coefficient pairs need other inputs.",
+  "related": [
+    {"relation": "extends", "id": "two-frey-curves-at-primes-of-the-cubic-target"},
+    {"relation": "consults", "id": "finiteness-at-two-fixed-cube-free-parts"}
+  ]
+}
