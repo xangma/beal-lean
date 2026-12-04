@@ -6,11 +6,11 @@
 
 ## Current direction
 
-### Can a forced fourth power be tested on an explicit list of genus-two curves?
+### Can the rank of the genus-two Jacobian decide the remaining partition at 588?
 
-If any term of a primitive equality is a fourth power $w^4$, removing cubes from the other two gives $a u^3+b v^3=w^4$. The signed cube roots allow the fourth power to occur in any position. Its two companions must still satisfy their own power conditions. This branch is forced in one rational partition at $n=588$, the cube-free part of the product of the terms. Throughout that partition the term containing 3 has multiplicity exactly four at 3. Only a fourth-power label can pass. [Research record](research/records/genus-two-covers-for-a-forced-fourth-power.json) · [What forces the fourth power](CubePartitionDepths.md#a-partition-with-positive-depth-at-3)
+For any primitive equality containing a fourth power, the other terms have the form $au^3,bv^3$. For each fixed pair of cube-free coefficients $a,b$, explicit genus-two curves now recover every candidate and both companions’ power conditions. On the partition $(4,49,3)$ at $588$, the term carrying 3 must be a fourth power and the term carrying 2 must be a fifth power. The remaining exponent is a prime at least seven. One curve survives. Its known point gives $32+49=81$ and fails at $49=7^2$. [Research record](research/records/rank-and-eligible-points-on-the-588-genus-two-curve.json) · [Curve and reconstruction](FourthPowerCovers.md#the-surviving-rational-point-problem) · [Remaining exponent](FourthPowerCovers.md#the-remaining-exponent)
 
-For fixed $a,b$, parametrize the primitive solutions of $a u^3+b v^3=s^2$, then require $s$ itself to be a square. Can one write down all the resulting genus-two curves, recover the original terms, and use their rational points to exclude candidates? The first test is $4u^3+49v^3=w^4$. It must recover $32+49=81$, where 49 fails the original power condition. A complete answer there would settle this partition at every height. Other cube-free parts and equalities with no fourth power remain. [Precise test](Results.md#genus-two-curves-for-a-forced-fourth-power) · [Parametrizations for the spherical equation](https://webspace.science.uu.nl/~beuke106/Fermatlectures.pdf#page=2)
+The curve’s two rational points at infinity give rank at least one on its Jacobian. A certified upper bound of one would allow a Chabauty computation to test the remaining rational points. An all-height exclusion would settle this partition. If descent leaves an upper bound of two or more and no concrete way to lower it, the investigation returns to the varying coefficients. The conjecture also allows equalities with no fourth-power term. [Rank calculation and checkpoint](Results.md#the-remaining-label-and-the-rank-at-588) · [Genus-two construction](FourthPowerCovers.md#the-finite-list-and-its-inverse)
 
 ## Pathways to resolving the conjecture
 
@@ -27,7 +27,7 @@ config:
 ---
 flowchart TD
     accTitle: Which arguments reach a primitive Beal equality
-    accDescr: The diagram traces the consequences of a hypothetical primitive Beal equality. The active question uses a term known to be a fourth power to test the three original power conditions on explicit curves.
+    accDescr: The diagram traces the consequences of a hypothetical primitive Beal equality. The active question tests the Jacobian rank of a single genus-two curve on the partition where a fourth power and a fifth power are forced.
     B["A hypothetical primitive equality"]
     B -->|Squarefree parts of all three terms| SC["A smaller positive primitive sum exists<br/>in the same three square classes"]
     SC --> SM["Retired · Use a minimum-height conic point<br/>to descend with all three powers"]
@@ -155,8 +155,10 @@ flowchart TD
     B -->|Use a nonconstant rational partition| CBD["All coefficient primes away from 3 can meet<br/>their required multiplicities simultaneously"]
     B -->|Nonconstant partition and a large prime power in the index| CDF["Each term gains a distinct new prime<br/>whose first multiplicity persists"]
     CDF -.-> CDI["Parked · Force a wrong multiplicity<br/>beyond a computable index"]
-    B -.->|When one term is a fourth power| C4G["Can a forced fourth power be tested<br/>on explicit genus-two curves?"]
-    CBD -.->|The term carrying 3 at 588| C4G
+    B -->|When one term is a fourth power| C4G["Each fixed pair of cube-free companions<br/>gives explicit genus-two curves"]
+    C4G -->|Coefficients 4 and 49 with 3 dividing the fourth-power root| C4F["The term carrying 2<br/>must be a fifth power"]
+    CBD -->|The 588 partition forces a fourth power| C4F
+    C4F -.->|One genus-two curve on that partition| C4J["Can a certified rank-one bound<br/>decide the remaining power conditions?"]
     CBF -.-> CBH["Parked · Compute a height cutoff<br/>for every cube-free product"]
     B -->|Test cube-free parts supported on two and three| CBS["The rank and denominator tests reduce<br/>nine cube classes to two assignments"]
     CBS -->|Modulo nine excludes both| CBQ["Every counterexample has a prime at least five<br/>left after removing cubes"]
@@ -197,7 +199,7 @@ flowchart TD
     CG --> RG["Retired · Recover the parameter from varying<br/>rank-two polarized moduli over Q"]
     DA -.-> DP["Parked · Exclude the remaining cases<br/>where p is the only odd witness"]
     classDef active fill:#d9f4e9,stroke:#24624c,color:#123c2f,stroke-width:3px
-    class C4G active
+    class C4J active
     click B href "Beal.lean"
     click SC href "#a-smaller-sum-in-the-same-square-classes"
     click SM href "#minimum-height-conic-descent"
@@ -295,7 +297,9 @@ flowchart TD
     click CBD href "#coefficient-prime-multiplicities-in-a-rational-partition"
     click CDF href "#three-distinct-new-primes-on-the-marked-cubic"
     click CDI href "#an-index-bound-from-first-prime-multiplicities"
-    click C4G href "#current-direction"
+    click C4G href "#genus-two-covers-with-a-fourth-power"
+    click C4F href "#a-fifth-power-for-coefficients-4-and-49"
+    click C4J href "#current-direction"
     click CBS href "#cube-free-parts-supported-on-two-and-three"
     click CBQ href "#a-prime-beyond-three-in-every-cube-free-product"
     click C2L href "#local-comparisons-at-two-fixed-cube-free-parts"
@@ -353,6 +357,8 @@ Each route links to its hypotheses and evidence. The [full results catalogue](Re
 
 | Route | Result and evidence |
 | --- | --- |
+| <a name="genus-two-covers-with-a-fourth-power"></a>Genus-two covers with a fourth power | For every fixed coprime positive cube-free pair $a,b$, explicit curves and reconstruction tests cover all primitive signed $au^3+bv^3=w^4$. They preserve the independent power conditions on both companions. Computing every eligible rational point on these curves remains a separate problem. [Construction and inverse](FourthPowerCovers.md#the-finite-list-and-its-inverse) · [Cover record](research/records/explicit-genus-two-covers-for-two-cubic-coefficients.json) |
+| <a name="a-fifth-power-for-coefficients-4-and-49"></a>A fifth power for coefficients 4 and 49 | If $4u^3+49v^3=w^4$ is primitive, $3\mid w$, and $4\lvert u\rvert^3$ is a genuine Beal power, then its multiplicity at 2 is exactly five. Thus $u=2z^5$ for signed odd $z$. If $49\lvert v\rvert^3$ is also a Beal power, its reduced exponent is a prime at least seven. The third cube-free part may vary. The partition $(4,49,3)$ at $588$ further forces $w=3h^3$ and leaves one explicit genus-two curve. [Proof and surviving equation](FourthPowerCovers.md#the-two-twists-at-588) · [Fifth-power record](research/records/forced-fifth-power-on-the-588-partition.json) · [Remaining exponent](FourthPowerCovers.md#the-remaining-exponent) |
 | <a name="three-distinct-new-primes-on-the-marked-cubic"></a>Three distinct new primes on the marked cubic | Suppose the primes of the cube-free product $n$ occupy at least two terms. Let $m$ be the largest exact prime power in the free index $k>1$ of the marked point. Above a computable threshold in $n$, each term acquires a distinct prime $q>m$ outside $6n$. Its multiplicity in the term is three times its first denominator multiplicity, independent of the other factors of $k$. Each noncubic label must divide that first multiplicity. [Quotient and persistence](MarkedPrimitiveDivisors.md#exact-quotient-at-a-prime-power) · [Existence on all three terms](MarkedPrimitiveDivisors.md#what-the-three-charts-share) |
 | <a name="coefficient-prime-multiplicities-in-a-rational-partition"></a>Coefficient-prime multiplicities in a rational partition | At any rank, if the primes of $n$ occupy at least two terms and the assignment has a rational representative, infinitely many multiples meet all required multiplicities at the primes of $n$ other than 3. When $3\mid n$, its depth on the whole assignment is either fixed or takes every value above a threshold. At rank one it is fixed. For the partition represented by $32+49=81$ this forces a fourth power on the term carrying 3 in any Beal counterexample with that partition. [Simultaneous multiplicities](CubePartitionDepths.md#choosing-the-same-index-at-every-prime) · [What 3 detects](CubePartitionDepths.md#what-3-detects-on-the-whole-partition) |
 | <a name="cube-free-product-2540"></a>Cube-free product 2540 | No primitive equality has $XYH=2540t^3$, at any height or choice of reduced exponents. The four cubics from nonconstant partitions of $2^2,5,127$ have points at every place. The rank-one rational descent puts all three factors on the same term, forcing an excluded even power from two cubes. At other even $n$, the criterion requires a rank bound of one and a sum of two rational cubes whose point passes a reduction test at one good prime. [Proof and certificate](RationalCubePartitions.md#the-certificate-at-2540) · [General criterion](research/records/rank-one-cube-sums-with-constant-rational-assignments.json) |

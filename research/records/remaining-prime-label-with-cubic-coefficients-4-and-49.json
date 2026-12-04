@@ -1,0 +1,58 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "remaining-prime-label-with-cubic-coefficients-4-and-49",
+  "question": "Which reduced exponents can still occur on the term carrying 7?",
+  "source": "Results.md#the-remaining-label-and-the-rank-at-588",
+  "based_on": "9b792206f61c5ebd350803ac1c000692e9a97d53",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Consider a primitive positive equality of three nonunit powers, with independently reduced labels 4 or odd primes. Signed odd powers allow either placement of the term selected as a fourth power."
+    },
+    {
+      "role": "extra",
+      "statement": "Assume the signed equality is 4u³+49v³=w⁴, gcd(4u,49v)=1, w>1 and 3|w. Both companions are actual powers in absolute value. No choice of cube-free part of w⁴, rank or height is required."
+    },
+    {
+      "role": "reported",
+      "statement": "The term carrying 2 then has valuation five at 2 and is a fifth power. The remaining companion is 49|v|³.",
+      "source": "FourthPowerCovers.md#the-two-twists-at-588"
+    }
+  ],
+  "claim": "Under these hypotheses every reduced label on 49|v|³ is a prime at least seven, in every sign placement.",
+  "connection": "The independent labels 3, 4 and 5 are excluded from the remaining term at every height. On the partition (4,49,3) the only remaining signatures have a fifth power, a fourth power, and a prime exponent at least seven. The same label restriction holds for 3|w with its cube-free part unrestricted.",
+  "method": "The multiplicity at 7 excludes a cube. A second fifth power would give two signed fifth powers summing to a square. A second fourth power would make the two odd terms fourth powers. Their sum has 2-adic valuation one, and their coprime positive difference cannot be a perfect power.",
+  "outcome": "proved",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "FourthPowerCovers.md#the-remaining-exponent",
+      "scope": "Applies the forced fifth power and the two signed-power exclusions with their precise sign and primitivity conditions."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://doi.org/10.4064/aa-86-3-193-205",
+      "scope": "Poonen, Theorem 1, excludes nontrivial primitive signed fifth powers summing to a square."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://personal.math.ubc.ca/~bennett/Bennett-BullAusMS-2021.pdf#page=1",
+      "scope": "The introduction states the exclusion of nontrivial perfect powers among positive differences of coprime fourth powers."
+    }
+  ],
+  "remaining": "Candidates with prime exponent at least seven still require exclusion. The hypothesis on the two coefficients and on the fourth power does not reach arbitrary Beal equalities.",
+  "related": [
+    {
+      "relation": "depends_on",
+      "id": "forced-fifth-power-on-the-588-partition"
+    },
+    {
+      "relation": "consults",
+      "id": "explicit-genus-two-covers-for-two-cubic-coefficients"
+    }
+  ]
+}

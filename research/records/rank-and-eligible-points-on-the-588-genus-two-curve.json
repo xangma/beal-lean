@@ -1,0 +1,75 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "rank-and-eligible-points-on-the-588-genus-two-curve",
+  "question": "Can the rank of the genus-two Jacobian decide the remaining partition at 588?",
+  "source": "Results.md#the-remaining-label-and-the-rank-at-588",
+  "based_on": "9b792206f61c5ebd350803ac1c000692e9a97d53",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "All positive primitive Beal equalities have independently reduced labels 4 or odd primes and nonunit bases."
+    },
+    {
+      "role": "extra",
+      "statement": "Fix the labelled cube partition (4,49,3) at n=588 and allow all sign placements. C is the particular smooth genus-two curve Y²=N(A,B) in the cited proof, with the integral reconstruction, primitivity and power filters stated there. Its Jacobian J is a two-dimensional abelian variety over Q."
+    },
+    {
+      "role": "reported",
+      "statement": "The target on this partition has a forced fourth-power label; its root is 3h³ with 3∤h. The first companion has forced label 5, and the other must have a prime label at least seven.",
+      "source": "FourthPowerCovers.md#the-remaining-exponent"
+    },
+    {
+      "role": "reported",
+      "statement": "J(Q) has trivial torsion; the difference of the two rational points at infinity is nontorsion, so the rank is at least one.",
+      "source": "FourthPowerCovers.md#a-rank-lower-bound-on-the-remaining-curve"
+    }
+  ],
+  "claim": "Does a certified 2-descent bound rank J(Q) above by one, and if so, can Chabauty and the Mordell–Weil sieve decide whether C(Q) contains a point satisfying every original power and primitivity condition?",
+  "connection": "Ruling out all eligible rational points would exclude this entire partition at all heights. An eligible point, with all signs, nonunit values, powers and primitivity independently verified, would instead provide a Beal counterexample. The genus-two construction applies to other fourth-power branches. A rank or point calculation for this curve alone has no implication for their Jacobians or for an equality with no fourth power.",
+  "method": "Perform a certified descent on the exact sextic, recording the field data and all local conditions. Distinguish an upper bound from a computed rank. If the rank is one, certify the subgroup information required for the chosen primes and use Chabauty and a sieve on the eligible residue classes, including infinity. The seed is a required control. If the upper bound remains at least two and no explicit further descent or quotient reduces it, stop the fixed-curve investigation and retain the unresolved step.",
+  "outcome": "open",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "FourthPowerCovers.md#the-surviving-rational-point-problem",
+      "scope": "Provides the single nonsingular sextic, the inverse tests, and the rational parameter that yields 32+49=81 and fails at 49."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "FourthPowerCovers.md#a-rank-lower-bound-on-the-remaining-curve",
+      "scope": "Good reduction kills rational torsion. The two rational infinities give one independent nontorsion divisor class."
+    },
+    {
+      "kind": "computation",
+      "covers": "support",
+      "source": "FourthPowerCovers.md#a-rank-lower-bound-on-the-remaining-curve",
+      "command": "uv run --python 3.13 --with cypari==2.5.7 python -B -c 'from cypari import pari; print(pari(\"f=x^6+26*x^5+935*x^4+15420*x^3+25615*x^2-443510*x-3797527; apply(p->subst(hyperellcharpoly(Mod(1,p)*f),x,1),[5,11,13])\"))'",
+      "domain": "The stated binary sextic over F_q and F_q² at the three good primes q=5,11,13, using PARI 2.15.4 and independent field enumeration.",
+      "scope": "The Jacobian orders are 26, 178 and 183. The corresponding pairs of curve point counts are (6,26), (16,122), and (14,196). These reduction computations give no rank upper bound."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://arxiv.org/abs/0906.1934",
+      "scope": "Bruin and Stoll give the requirements and tools for combining a Mordell–Weil sieve with local information and Chabauty. Applicability and completion must be demonstrated on this Jacobian."
+    }
+  ],
+  "remaining": "A certified rank upper bound and a decision on the remaining global rational-point filters are missing. Failure of an individual rank computation would leave this partition open. The coefficient pair and a fourth-power term are additional restrictions in the full conjecture.",
+  "related": [
+    {
+      "relation": "depends_on",
+      "id": "forced-fifth-power-on-the-588-partition"
+    },
+    {
+      "relation": "depends_on",
+      "id": "remaining-prime-label-with-cubic-coefficients-4-and-49"
+    },
+    {
+      "relation": "extends",
+      "id": "genus-two-covers-for-a-forced-fourth-power"
+    }
+  ]
+}

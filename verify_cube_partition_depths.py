@@ -35,9 +35,13 @@ def main():
         assert curve.ellisoncurve(point)
         assert curve.elladd(point, [0, 0]) == points[(i + 1) % 3]
     assert points[1] == pari([72, 384]) and points[1][1] == 6 * 4**3
-    lower, upper, _, _ = curve.ellrank(0, [points[1]])
+    descent = curve.ellrankinit()
+    # PARI 2.15.4 stores the cubic fields for 2-descent in the third component.
+    two_division_field, = descent[2]
+    assert pari.bnfcertify(two_division_field) == 1
+    lower, upper, _, _ = descent.ellrank(0, [points[1]])
     assert (int(lower), int(upper)) == (1, 1)
-    print(f"n={n}, PARI {pari('version()')}, rank bounds [{lower},{upper}]")
+    print(f"n={n}, PARI {pari('version()')}, certified cubic field, rank bounds [{lower},{upper}]")
 
     multiples = [curve.ellmul(point, 28) for point in points]
     roots = [denominator_root(point) for point in multiples]
