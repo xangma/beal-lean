@@ -5965,4 +5965,42 @@ theorem fixed_cube_product_forced_depth {e h j k : ℕ} (he : 9 ≤ e)
 #print axioms fixed_cube_product_marked_point
 #print axioms fixed_cube_product_forced_depth
 
+/-- A signed primitive split cubic with coefficient two or four has 3-adic
+valuation exactly one on its term with coefficient three. -/
+theorem split_cube_product_three_unit {d u v w : ℤ} (hd : d = 2 ∨ d = 4)
+    (hu : ¬ 3 ∣ u) (hs : d*u^3 + 3*v^3 + w^3 = 0) : ¬ 3 ∣ v := by
+  rintro ⟨t, rfl⟩
+  have hunit : 3 * (u : ZMod 9) ≠ 0 := by
+    intro h
+    have h9 : (9 : ℤ) ∣ 3*u := (ZMod.intCast_zmod_eq_zero_iff_dvd (3*u) 9).mp
+      (by push_cast; exact h)
+    omega
+  have hc := congrArg (fun z : ℤ => (z : ZMod 9)) hs
+  push_cast at hc
+  have hz : ∀ b : ZMod 9, 3*(3*b)^3 = 0 := by decide
+  rw [hz, add_zero] at hc
+  have hres : ∀ a b : ZMod 9, 3*a ≠ 0 →
+      (2*a^3+b^3 ≠ 0 ∧ 4*a^3+b^3 ≠ 0) := by decide
+  rcases hd with rfl | rfl
+  · exact (hres _ _ hunit).1 (by simpa using hc)
+  · exact (hres _ _ hunit).2 (by simpa using hc)
+
+/-- The chord through the first signed chart and (0,abc/2) gives the next
+chart on the same Mordell model. -/
+theorem split_cube_product_chart_chord {a b c u v w : ℚ} (hu : u ≠ 0) (hv : v ≠ 0)
+    (hs : a*u^3 + b*v^3 + c*w^3 = 0) :
+    let x₀ := -b*c*v*w/u^2
+    let y₀ := -b*c*(b*v^3-c*w^3)/(2*u^3)
+    let x₁ := -c*a*w*u/v^2
+    let y₁ := -c*a*(c*w^3-a*u^3)/(2*v^3)
+    let m := -c*w^2/(u*v)
+    y₀-a*b*c/2 = m*x₀ ∧ m^2-x₀ = x₁ ∧ -(a*b*c/2)-m*x₁ = y₁ := by
+  have ha : a = -(b*v^3+c*w^3)/u^3 := (eq_div_iff (pow_ne_zero 3 hu)).2 (by linarith)
+  dsimp
+  rw [ha]
+  refine ⟨?_, ?_, ?_⟩ <;> field_simp <;> ring
+
+#print axioms split_cube_product_three_unit
+#print axioms split_cube_product_chart_chord
+
 end Beal

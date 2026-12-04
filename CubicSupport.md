@@ -160,3 +160,41 @@ At $n=9$ the occupied term has $c=9$ and both companions are genuine cubes. For 
 For any fixed $n$ the assignments and placements are finite. The proof bounds one available $e$ by an effective number depending only on $n$, by taking the maximum of 163 and (2) over the designated coefficients and supplied primes. For each resulting $a,b,e$ the signed equation $a x^3+b y^3=Z^e$ has only finitely many proper solutions by Darmon–Granville, Theorem 2, since $2/3+1/e<1$. Primitivity in (1) gives proper solutions even when $F$ factors. Each determines the three original absolute terms, hence its height. No separate bound on either companion label is used. The three original power conditions guarantee an integer root on whichever occupied term the proof selects. [Darmon–Granville, Theorem 2](https://www.math.mcgill.ca/darmon/pub/Articles/Research/12.Granville/pub12.pdf#page=3)
 
 It follows that along any sequence of hypothetical counterexamples with $H\to\infty$, the largest prime of $n$ must tend to infinity. A bound on that prime leaves only finitely many cube-free $n$. The last use of Faltings gives finiteness without an effective general height cutoff. The proof leaves the individual heights in those finite sets and the possibility of isolated counterexamples unresolved. [Research record](research/records/finiteness-at-fixed-cube-free-product.json)
+
+## A prime beyond three in the cube-free product
+
+**Theorem.** Every primitive positive equality $X+Y=H$ in three integer powers with independently reduced exponents has a prime $q\ge5$ with $3\nmid v_q(XYH)$. This includes a single equality at any height, arbitrary multiplicities, fourth powers and repeated labels.
+
+Write $XYH=nt^3$ with $n$ cube-free. The preceding classification leaves only $n=6,12$ if $n$ has no prime above three. In either case, put a minus sign on the largest term and absorb the three signs into signed cube coordinates. After reordering, the equation is
+$$
+                 2^\nu u^3+3v^3+w^3=0,\qquad \nu=1\ \text{or}\ 2.
+$$
+Primitivity gives $3\nmid uw$. The term $3|v|^3$ is an actual power of exponent $e\ge3$, so $1+3v_3(v)$ is a positive multiple of $e$. Thus $3\mid v$. Modulo 9 both $u^3$ and $w^3$ are $\pm1$, so the equation requires $2^\nu\equiv\pm1\bmod9$. Neither 2 nor 4 has this residue. In fact every primitive signed point on either of these diagonal cubics has $v_3(3v^3)=1$. Requiring the original power just on that term already excludes it. [Earlier classification](#the-nine-cube-classes-supported-on-two-and-three) · [Signed integer lemma in Lean](ThreePowers.lean) · [Research record](research/records/prime-beyond-three-in-the-cube-free-product.json)
+
+Such a $q$ divides the cube-free coefficient of a unique term. Designating it in (1) selects an actual exponent $e\ne3$. For prime $e>163$ distinct from $q$, the removed-prime comparison (2) now applies at a divisor of that coefficient in every counterexample. If $e\le163$ or $e=q$, the bound $e\le\max(163,q)$ is immediate. The size of $q$ and the other two cube-free coefficients can grow. [Trace bound and its dependence](#the-comparison-at-a-divisor-of-the-designated-power)
+
+### The two denominators on the same marked curve
+
+Let $(c_0,c_1,c_2)=(2^\nu,3,1)$, $(u_0,u_1,u_2)=(u,v,w)$, $M_i=c_i u_i^3$ with the subscript cyclic, $n=c_0c_1c_2$ and $m=n/2$. For $(i,j,k)$ in cyclic order mark the chart with denominator $|u_i|^2$ on $J_n:\eta^2=\xi^3+m^2$ by
+$$
+  \xi_i=-c_jc_k u_j u_k/u_i^2,\qquad
+  \eta_i=-m(M_j-M_k)/M_i,\qquad P_i=(\xi_i,\eta_i).
+$$
+These are the signed coordinates from (1) with $-u_i$ on the right. Coprimality gives the reduced denominator exactly. Put $T=(0,m)$. Since $M_i+M_j+M_k=0$, the slope from $T$ to $P_i$ is $b=(\eta_i-m)/\xi_i=-c_k u_k^2/(u_i u_j)$. The chord rule gives $b^2-\xi_i=\xi_j$ and $-m-b\xi_j=\eta_j$, hence **$P_j=P_i+T$**. All coordinates $u_i$ are nonzero. Reversing the order of the two companions negates the marked point. Reversing the cyclic convention changes the translation to $-T$. A simultaneous change of signs of all cube roots fixes the points. This accounts for each placement of the positive terms without choosing the two points independently. [Chord identities in Lean](ThreePowers.lean)
+
+Use the [certified groups](#the-nine-cube-classes-supported-on-two-and-three) $J_n(\mathbb Q)=\mathbb ZG\oplus\langle T\rangle$ with $3T=O$. Write $P_0=kG+jT$, $j\bmod3$. Its abscissa is nonzero, so $k\ne0$ since the only torsion points are $O,\pm T$. The following table gives the **exact** depths $h_2=v_2(u)$ and $h_3=v_3(v)$ for the marked coordinates. Each depth is zero outside the indicated condition.
+
+| $n$ | Condition for $h_2>0$ at $P_0$ | $h_2$ | Condition for $h_3>0$ at $P_1=P_0+T$ | $h_3$ |
+|---:|---|---|---|---|
+| 6 | $2\mid k,\ j=0$ | $1+v_2(k)$ | $3\mid k,\ j=2$ | $v_3(k)$ |
+| 12 | $2\mid k,\ j=0$ | $v_2(k)$ | $3\mid k,\ j=2$ | $v_3(k)$ |
+
+For the proof, let $B(P)$ denote the square root of the reduced abscissa denominator, and recall that the points with $s\mid B(P)$, together with $O$, form a subgroup $K_s(1)$. With $G=(3,6)$ at $n=6$ and $G=(-3,3)$ at $n=12$, the pairs $(B(2G),B(3G))$ are $(4,21)$ and $(2,39)$ respectively. Thus $6G$ belongs to both subgroups. Exact addition on all $kG+jT$ for $0\le k<6$, $0\le j<3$ gives $K_2(1)=\mathbb Z(2G)$ and $K_3(1)=\mathbb Z(3G)$ in both groups. These are complete coset representatives modulo $6G$, so the test covers every positive and negative index. [Exact replay](verify_fixed_cube_product.py)
+
+To obtain all positive depths, use the integral formal group parameter $z=-\xi/\eta$ on $K_s(1)$, with $v_s(z)=v_s(B(P))$. On these short models negation sends $z$ to $-z$. The multiplication series $[a](z)$ therefore has integral coefficients, linear term $az$, and zero quadratic term. At depth $h\ge1$ its higher terms have valuations at least $3h>h+1$. Multiplication by $s$ increases the depth by exactly one, and multiplication by an integer prime to $s$ preserves it. Applying this to $2G$ and $3G$ with the denominators above proves the table. [Silverman, Chapters IV and VII §2](https://www.math.brown.edu/johsilve/AECHome.html)
+
+The signed diagonal cubic itself picks out exactly **$j=0$ and $k\equiv1\bmod3$** in the indicated even-term chart, before imposing either additional power. Negating the chart sends $k$ to $-k$. Indeed the rational 3-descent homomorphism is $\alpha(P)=[\eta-m]\in\mathbb Q^\times/\mathbb Q^{\times3}$ off $O,T$, with $\alpha(T)=[1/n]$. On both curves $\eta(G)-m=\pm3$, whereas $\eta_0-m=n M_2/M_0=3(w/u)^3$. Hence $[3]^k[n]^{-j}=[3]$. The valuations at 2 and 3 give the two asserted congruences, and these imply the class equality. [Cohen–Pazuki, Definition 1.3 and Proposition 1.4](https://arxiv.org/pdf/0903.4963#page=4)
+
+Conversely take any such $P=(\xi,\eta)$, and choose $b\in\mathbb Q$ with $3b^3=\eta-m$. This nontorsion point has $b\xi\ne0$. Put $w/u=b$ and $v/u=-\xi/(3b)$. Then $(v/u)^3=-(\eta+m)/9$ and $2^\nu+3(v/u)^3+(w/u)^3=0$. The even-term chart recovers $\xi,\eta$. Clear denominators to relatively prime coordinates taken together. If a prime divides two terms, it divides all three. Outside 2 and 3 it would divide all coordinates. At 2 it divides $v,w$, so $8\mid 2^\nu u^3$ forces $2\mid u$. At 3 it divides $u,w$, so $27\mid 3v^3$ forces $3\mid v$. Thus the terms are pairwise coprime. These are primitive signed additive triples, with no further power condition imposed.
+
+On an actual equality the two occupied labels $e_2,e_3$ divide $\nu+3h_2$ and $1+3h_3$ respectively, and both exceed three. Hence $h_2,h_3\ge1$. At $h_2=1$ the divisibility allows only label 4 for $n=6$ and 5 for $n=12$. At $h_3=1$ it allows only 4. Simultaneous positive depths would require $6\mid k$ with both $j=0$ and $j=2\bmod3$. In the reversed convention the latter condition is $j=1$, with the same exclusion. On the actual signed cubic even the single requirement $h_3>0$ fails throughout the coefficient class. [Joint denominator record](research/records/joint-denominator-depths-at-six-and-twelve.json)
