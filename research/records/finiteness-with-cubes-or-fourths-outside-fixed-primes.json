@@ -1,0 +1,28 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "finiteness-with-cubes-or-fourths-outside-fixed-primes",
+  "question": "Can each term be a cube or fourth power outside fixed primes at infinitely many primitive heights?",
+  "source": "Results.md#one-prime-in-both-power-free-parts",
+  "based_on": "8c79340c5f5244c595bb1638f9bfc5de1a87fee6",
+  "hypotheses": [
+    {"role": "setting", "statement": "Take any primitive positive equality X+Y=H in three nonunit integer powers. The reduced labels 4 and odd primes may vary, repeat, or occupy any term. Write V=XYH and R=rad(V). Each divisor prime belongs to just one term."},
+    {"role": "extra", "statement": "Fix a finite set S of rational primes containing 2 and 3. Each term separately admits a single choice d=3 or 4 dividing every valuation of that term outside S. The three choices may differ. No base support, original exponent or coefficient at a prime of S is fixed."}
+  ],
+  "claim": "Only finitely many primitive three-power heights meet the stated condition. Consequently, for each finite S and outside finitely many heights, disjointness forces two distinct primes outside S on the same high-labelled base, one of multiplicity divisible only by 3 among {3,4} and the other only by 4. At every height, if on each high-labelled base the valuations at 2,3 are multiples of 12 and at most one outside prime has multiplicity indivisible by 12, a common prime exists.",
+  "connection": "The two formerly separate compulsory primes must escape fixed sets together on one base along every disjoint sequence whose height tends to infinity. This covers arbitrary additional primes of multiplicity divisible by twelve. The all-height subcase gives an exclusion of disjointness for independently varying high exponents.",
+  "method": "Extract cubes or fourth powers separately and retain the signed additive equation and pairwise primitivity. A fourth-power choice makes the signature hyperbolic. When all choices are cubes, use finiteness for the fixed cube-free product at its finitely many values supported on S. For the all-height corollary all three coefficients can be taken equal to one and the known signed exclusions apply.",
+  "evidence": [
+    {"kind": "written_proof", "covers": "claim", "source": "CommonPowerFreePrimes.md#what-must-grow-on-one-term", "scope": "Finite choices of coefficients, all-cube and hyperbolic proofs, qualitative simultaneous growth, and all-height small-prime corollary."},
+    {"kind": "reference", "covers": "support", "source": "https://www.math.mcgill.ca/darmon/pub/Articles/Research/12.Granville/pub12.pdf#page=3", "scope": "Darmon–Granville Theorem 2 gives finiteness of proper integer solutions at fixed nonzero coefficients and fixed hyperbolic signature."},
+    {"kind": "written_proof", "covers": "support", "source": "CubicSupport.md#finiteness-at-fixed-cube-free-product", "scope": "Finiteness for each of the finitely many all-cube coefficient products, using the original three powers."},
+    {"kind": "written_proof", "covers": "support", "source": "ReciprocalRadical.md#the-partition", "scope": "The signed small-label results rule out all coefficient-one presentations with labels in {3,4}."}
+  ],
+  "remaining": "The finite set is ineffective and can contain a least counterexample. When both exclusive kinds grow together on one base, the coefficient support in this proof grows too.",
+  "related": [
+    {"relation": "consults", "id": "one-prime-in-the-cube-free-and-fourth-power-free-parts"},
+    {"relation": "depends_on", "id": "finiteness-at-fixed-cube-free-product"},
+    {"relation": "consults", "id": "radical-below-two-thirds"}
+  ],
+  "outcome": "proved"
+}

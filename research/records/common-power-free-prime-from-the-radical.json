@@ -1,0 +1,30 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "common-power-free-prime-from-the-radical",
+  "question": "When does the radical force a prime that survives removal of both powers?",
+  "source": "Results.md#one-prime-in-both-power-free-parts",
+  "based_on": "8c79340c5f5244c595bb1638f9bfc5de1a87fee6",
+  "hypotheses": [
+    {"role": "setting", "statement": "Take any primitive positive equality X+Y=H in three nonunit integer powers. The reduced labels 4 and odd primes may vary, repeat, or occupy any term. Write V=XYH and R=rad(V). Each divisor prime belongs to just one term."},
+    {"role": "reported", "statement": "All primitive three-power heights satisfy H≥2^80. The published signature partition eliminates (3,4,5), (3,4,7) and all presentations using only 3 and 4. Under R^156≥H^103 it leaves (3,5,7), (3,4,11) and a specified tail (3,3,p), p>10^9.", "source": "ReciprocalRadical.md#the-partition"},
+    {"role": "extra", "statement": "The first threshold applies when the presentation has at most one cube label. The simple-prime consequences assume R^156≥H^103 and, in the two-cube row, bound the smaller cube for the stated sufficient criterion."}
+  ],
+  "claim": "If every prime q≥5 has multiplicity in V divisible by three or four and there is at most one cube label, then R^11<H^7. Under R^156≥H^103 each 5- and 7-labelled base at (3,5,7) and the 11-labelled base at (3,4,11) has a simple prime q outside 6rsu. The p-labelled base at (3,3,p) also has one when the smaller cube is at most H^(49/50). Each such prime has v_q(V)=p for its own label p.",
+  "connection": "These hypotheses force a common prime on the actual designated term. Each simple-prime conclusion gives an ordinary removed prime different from every exponent label, including when the designated base is even. A comparison bound still depends on that prime and the companion coefficients.",
+  "method": "Bound rad(U)^3 prime by prime on a high-labelled base when every multiplicity away from six is at least three. For the simple-prime conclusion retain rad(U)^2 and its simple-prime product away from all labels. On the eleven-labelled base exploit the second copy of the entire support outside 66. On the two-cube row keep the smaller term in the bound.",
+  "evidence": [
+    {"kind": "written_proof", "covers": "claim", "source": "CommonPowerFreePrimes.md#a-size-test-on-the-actual-bases", "scope": "The uniform weight inequality, the 7/11 threshold and all three simple-prime results, including every ordering and repeated prime factors."},
+    {"kind": "lean_proof", "covers": "support", "source": "ThreePowers.lean", "declaration": "Beal.common_power_free_simple", "command": "lake env lean ThreePowers.lean", "scope": "The valuation of a power at a simple prime of its base and its indivisibility by three and four."},
+    {"kind": "lean_proof", "covers": "support", "source": "ThreePowers.lean", "declaration": "Beal.common_power_free_eleven", "command": "lake env lean ThreePowers.lean", "scope": "The eleven-labelled base inequality from d≤66, s≥5 and ds²≤U."},
+    {"kind": "lean_proof", "covers": "support", "source": "ThreePowers.lean", "declaration": "Beal.common_power_free_margins", "command": "lake env lean ThreePowers.lean", "scope": "Exact numerical margins for the radical-exception estimates."},
+    {"kind": "computation", "covers": "support", "source": "verify_common_power_free_primes.py", "domain": "The rational weights and constants in the proof, including the three label rows left by the published partition.", "command": "python3 -B verify_common_power_free_primes.py", "scope": "Checks the arithmetic of the inequalities and the two-cube logarithm comparison at the start of the allowed range."}
+  ],
+  "remaining": "The bounds permit small radicals or two large cubes. The modular comparison still has no unconditional contradiction on these families merely from the existence of a target prime.",
+  "related": [
+    {"relation": "consults", "id": "one-prime-in-the-cube-free-and-fourth-power-free-parts"},
+    {"relation": "depends_on", "id": "radical-below-two-thirds"},
+    {"relation": "consults", "id": "cubic-primes-retained-on-the-radical-exceptions"}
+  ],
+  "outcome": "proved"
+}

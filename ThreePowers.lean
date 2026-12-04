@@ -6092,4 +6092,49 @@ theorem cubic_target_eisenstein_discriminant (u v : ℤ) :
 #print axioms cubic_target_equal_hasse_traces
 #print axioms cubic_target_eisenstein_discriminant
 
+/-- A simple prime of a base with prime label at least five survives both power removals. -/
+theorem common_power_free_simple {U q p : ℕ} (hp : p.Prime) (hp5 : 5 ≤ p)
+    (hq : U.factorization q = 1) :
+    (U^p).factorization q = p ∧ ¬ 3 ∣ p ∧ ¬ 4 ∣ p := by
+  refine ⟨by simp [Nat.factorization_pow, Finsupp.smul_apply, smul_eq_mul, hq], ?_, ?_⟩
+  · intro h
+    have := (Nat.prime_dvd_prime_iff_eq (by decide : Nat.Prime 3) hp).mp h
+    omega
+  · intro h
+    have := (Nat.prime_dvd_prime_iff_eq Nat.prime_two hp).mp
+      (dvd_trans (by decide : 2 ∣ 4) h)
+    omega
+
+/-- The gap at the eleven-labelled base uses the support outside 66 twice. -/
+theorem common_power_free_eleven {d s U H : ℕ} (hd : d ≤ 66) (hs : 5 ≤ s)
+    (hU : d*s^2 ≤ U) (hH : U^11 ≤ H) : (d*s)^13 ≤ H := by
+  have hds : d^2 ≤ s^9 := calc
+    d^2 ≤ 66^2 := Nat.pow_le_pow_left hd _
+    _ ≤ 5^9 := by decide
+    _ ≤ s^9 := Nat.pow_le_pow_left hs _
+  calc
+    (d*s)^13 = d^11*s^13*d^2 := by ring
+    _ ≤ d^11*s^13*s^9 := Nat.mul_le_mul_left _ hds
+    _ = (d*s^2)^11 := by ring
+    _ ≤ U^11 := Nat.pow_le_pow_left hU _
+    _ ≤ H := hH
+
+/-- Numerical margins for a simple prime, including the unbounded two-cube row. -/
+theorem common_power_free_margins :
+    8 < (80*101/910 : ℚ) ∧ 210 < (2:ℕ)^8 ∧
+    (103/156 - (1/3+1/4) : ℚ) = 1/13 ∧ (66:ℕ)^13 < 2^80 ∧
+    (103/78 - (1/11+2/3+2/4) : ℚ) = 9/143 ∧
+    (3/2 * (103/78 - 2/3) : ℚ) = 51/52 ∧
+    (51/52 - 49/50 : ℚ) = 1/1300 := by norm_num
+
+/-- The coprime cofactor pair when the quadratic cofactor is three times a square. -/
+theorem common_power_free_cube_pair (x y v : ℤ) :
+    3*((2*v-(x-y))*(2*v+(x-y))) =
+      (x+y)^2 + 4*(3*v^2-(x^2-x*y+y^2)) := by ring
+
+#print axioms common_power_free_simple
+#print axioms common_power_free_eleven
+#print axioms common_power_free_margins
+#print axioms common_power_free_cube_pair
+
 end Beal
