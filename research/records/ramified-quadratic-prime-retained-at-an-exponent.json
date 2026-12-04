@@ -1,0 +1,31 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "ramified-quadratic-prime-retained-at-an-exponent",
+  "question": "Must one ramified prime also survive level lowering at an exponent of the same equality?",
+  "source": "Results.md#one-prime-for-quadratic-ramification-and-level-lowering",
+  "based_on": "dcc87f9135d4da408242b3130d68298a24348b1d",
+  "hypotheses": [
+    {"role": "setting", "statement": "If Beal counterexamples exist, take any positive primitive one X+Y=H of least height H and any presentation with each exponent independently reduced to 4 or an odd prime. Put V=XYH, let M be the product of its two odd terms, and let I consist of its distinct exponent labels at least five. All placements and base multiplicities are allowed."},
+    {"role": "reported", "statement": "The four signatures using only 3 and 4 have been excluded, hence I is nonempty.", "source": "FullConjecture.md#a-height-estimate-that-would-suffice"},
+    {"role": "reported", "statement": "For nonsquare M take D=ℚ(√M) and for square M take D=ℚ(√[4]M). This real quadratic field is contained in ℚ(E[8]), and a prime at least five on an odd term divides its discriminant.", "source": "FreyDivisionFields.md#the-quadratic-field-from-the-two-odd-terms"}
+  ],
+  "claim": "There are a prime ℓ≥5 dividing disc(D) and a label p∈I of this presentation for which ℓ≠p and p does not divide vℓ(V).",
+  "connection": "The same place would supply quadratic ramification and nontrivial inertia on the Frey p-torsion. It would give a retained companion prime for the forbidden-divisor theorem for at least one base of every least counterexample. One would still need to force an actual divisor of that base into the resulting forbidden set.",
+  "method": "Use the square class defining D to identify its odd ramified primes in each of the two cases for M. Compare their actual multiplicities with all eligible labels of the same equality. If every choice fails, test the resulting simultaneous divisibilities against the original power identities and the existing retained-prime results.",
+  "outcome": "open",
+  "evidence": [
+    {"kind": "written_proof", "covers": "support", "source": "FreyDivisionFields.md#the-quadratic-field-from-the-two-odd-terms", "scope": "In nonsquare M the ramified odd primes have odd valuation in M. In square M they have valuation two modulo four. Each set has a member at least five and all its members lie on odd terms."},
+    {"kind": "written_proof", "covers": "support", "source": "DiagonalFreyPrime.md#using-all-labels-on-the-same-equality", "scope": "Analyzes distinct retained primes across all eligible labels and restricts simultaneous failure using Wieferich congruences. These primes may lie outside the quadratic discriminant."},
+    {"kind": "written_proof", "covers": "support", "source": "FreyWitnessFrobenius.md#what-the-equality-supplies-at-two-places", "scope": "At an odd prime ℓ≠p of multiplicative reduction, inertia on E[p] has parameter 2vℓ(V) modulo p."},
+    {"kind": "written_proof", "covers": "support", "source": "FreyWitnessFrobenius.md#can-the-two-companion-powers-force-a-forbidden-divisor", "scope": "The comparison producing forbidden divisors applies at any actual prime label p≥5 with a distinct retained prime. It leaves open whether a forbidden divisor occurs."}
+  ],
+  "remaining": "The known existence statements allow different primes. If the claim fails, then for each ℓ≥5 dividing disc(D), every actual prime label other than ℓ in I divides vℓ(V). The open step is to rule out this simultaneous failure using the exact three-power equality.",
+  "related": [
+    {"relation": "depends_on", "id": "quadratic-ramification-at-a-forced-fourth-power-prime"},
+    {"relation": "consults", "id": "simultaneous-singleton-witnesses"},
+    {"relation": "consults", "id": "distinct-witness-at-the-even-exponent"},
+    {"relation": "consults", "id": "frey-forbidden-base-divisors"},
+    {"relation": "consults", "id": "force-forbidden-base-divisor"}
+  ]
+}
