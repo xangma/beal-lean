@@ -6,11 +6,11 @@
 
 ## Current direction
 
-### Can a new denominator prime bound the index of a three-power point?
+### Can a forced fourth power be tested on an explicit list of genus-two curves?
 
-Every primitive equality $X+Y=H$ gives $XYH=nt^3$ with $n$ cube-free. Suppose the primes of $n$ occupy at least two terms. Once a rational point represents this assignment, multiples of that point can meet every required multiplicity at the primes of $n$ other than 3 simultaneously. A genuine power also needs its exponent to divide the multiplicity of every prime outside $n$. [Research record](research/records/primitive-denominator-primes-at-the-largest-index-prime-power.json) · [Coefficient-prime theorem](CubePartitionDepths.md#choosing-the-same-index-at-every-prime)
+If any term of a primitive equality is a fourth power $w^4$, removing cubes from the other two gives $a u^3+b v^3=w^4$. The signed cube roots allow the fourth power to occur in any position. Its two companions must still satisfy their own power conditions. This branch is forced in one rational partition at $n=588$, the cube-free part of the product of the terms. Throughout that partition the term containing 3 has multiplicity exactly four at 3. Only a fourth-power label can pass. [Research record](research/records/genus-two-covers-for-a-forced-fourth-power.json) · [What forces the fourth power](CubePartitionDepths.md#a-partition-with-positive-depth-at-3)
 
-Fix a direction in the rational points of the marked elliptic curve and write $k$ for the multiplication index. Each of the three terms has its own denominator sequence. At the largest prime power dividing $k$, does a prime outside $6n$ first enter one sequence with a multiplicity incompatible with that term’s exponent? An effective cutoff would give a finite list of indices to check along that direction. At rank one this would cover every represented assignment occupying at least two terms for the given $n$. Higher ranks and unbounded $n$ would still require additional arguments. [Precise test](Results.md#new-denominator-primes-at-the-largest-prime-power-in-the-index) · [Primitive-divisor theorem](https://arxiv.org/abs/2001.02987)
+For fixed $a,b$, parametrize the primitive solutions of $a u^3+b v^3=s^2$, then require $s$ itself to be a square. Can one write down all the resulting genus-two curves, recover the original terms, and use their rational points to exclude candidates? The first test is $4u^3+49v^3=w^4$. It must recover $32+49=81$, where 49 fails the original power condition. A complete answer there would settle this partition at every height. Other cube-free parts and equalities with no fourth power remain. [Precise test](Results.md#genus-two-curves-for-a-forced-fourth-power) · [Parametrizations for the spherical equation](https://webspace.science.uu.nl/~beuke106/Fermatlectures.pdf#page=2)
 
 ## Pathways to resolving the conjecture
 
@@ -27,7 +27,7 @@ config:
 ---
 flowchart TD
     accTitle: Which arguments reach a primitive Beal equality
-    accDescr: The diagram traces the consequences of a hypothetical primitive Beal equality. The active question tests the multiplicity of a prime that first appears in a denominator of a multiple of the marked elliptic point.
+    accDescr: The diagram traces the consequences of a hypothetical primitive Beal equality. The active question uses a term known to be a fourth power to test the three original power conditions on explicit curves.
     B["A hypothetical primitive equality"]
     B -->|Squarefree parts of all three terms| SC["A smaller positive primitive sum exists<br/>in the same three square classes"]
     SC --> SM["Retired · Use a minimum-height conic point<br/>to descend with all three powers"]
@@ -153,7 +153,10 @@ flowchart TD
     B -->|Assign each cube-free prime to its term| CBM["Even cube-free products require a matrix<br/>kernel of dimension at least two"]
     B -->|Use the rational cubic descent| CBR["Cube-free product 2540 is excluded<br/>although all its partitions pass locally"]
     B -->|Use a nonconstant rational partition| CBD["All coefficient primes away from 3 can meet<br/>their required multiplicities simultaneously"]
-    CBD -.-> CDI["Can a new denominator prime bound<br/>the multiplication index?"]
+    B -->|Nonconstant partition and a large prime power in the index| CDF["Each term gains a distinct new prime<br/>whose first multiplicity persists"]
+    CDF -.-> CDI["Parked · Force a wrong multiplicity<br/>beyond a computable index"]
+    B -.->|When one term is a fourth power| C4G["Can a forced fourth power be tested<br/>on explicit genus-two curves?"]
+    CBD -.->|The term carrying 3 at 588| C4G
     CBF -.-> CBH["Parked · Compute a height cutoff<br/>for every cube-free product"]
     B -->|Test cube-free parts supported on two and three| CBS["The rank and denominator tests reduce<br/>nine cube classes to two assignments"]
     CBS -->|Modulo nine excludes both| CBQ["Every counterexample has a prime at least five<br/>left after removing cubes"]
@@ -194,7 +197,7 @@ flowchart TD
     CG --> RG["Retired · Recover the parameter from varying<br/>rank-two polarized moduli over Q"]
     DA -.-> DP["Parked · Exclude the remaining cases<br/>where p is the only odd witness"]
     classDef active fill:#d9f4e9,stroke:#24624c,color:#123c2f,stroke-width:3px
-    class CDI active
+    class C4G active
     click B href "Beal.lean"
     click SC href "#a-smaller-sum-in-the-same-square-classes"
     click SM href "#minimum-height-conic-descent"
@@ -290,7 +293,9 @@ flowchart TD
     click CBF href "#finiteness-at-a-fixed-cube-free-product"
     click CBR href "#cube-free-product-2540"
     click CBD href "#coefficient-prime-multiplicities-in-a-rational-partition"
-    click CDI href "#current-direction"
+    click CDF href "#three-distinct-new-primes-on-the-marked-cubic"
+    click CDI href "#an-index-bound-from-first-prime-multiplicities"
+    click C4G href "#current-direction"
     click CBS href "#cube-free-parts-supported-on-two-and-three"
     click CBQ href "#a-prime-beyond-three-in-every-cube-free-product"
     click C2L href "#local-comparisons-at-two-fixed-cube-free-parts"
@@ -348,6 +353,7 @@ Each route links to its hypotheses and evidence. The [full results catalogue](Re
 
 | Route | Result and evidence |
 | --- | --- |
+| <a name="three-distinct-new-primes-on-the-marked-cubic"></a>Three distinct new primes on the marked cubic | Suppose the primes of the cube-free product $n$ occupy at least two terms. Let $m$ be the largest exact prime power in the free index $k>1$ of the marked point. Above a computable threshold in $n$, each term acquires a distinct prime $q>m$ outside $6n$. Its multiplicity in the term is three times its first denominator multiplicity, independent of the other factors of $k$. Each noncubic label must divide that first multiplicity. [Quotient and persistence](MarkedPrimitiveDivisors.md#exact-quotient-at-a-prime-power) · [Existence on all three terms](MarkedPrimitiveDivisors.md#what-the-three-charts-share) |
 | <a name="coefficient-prime-multiplicities-in-a-rational-partition"></a>Coefficient-prime multiplicities in a rational partition | At any rank, if the primes of $n$ occupy at least two terms and the assignment has a rational representative, infinitely many multiples meet all required multiplicities at the primes of $n$ other than 3. When $3\mid n$, its depth on the whole assignment is either fixed or takes every value above a threshold. At rank one it is fixed. For the partition represented by $32+49=81$ this forces a fourth power on the term carrying 3 in any Beal counterexample with that partition. [Simultaneous multiplicities](CubePartitionDepths.md#choosing-the-same-index-at-every-prime) · [What 3 detects](CubePartitionDepths.md#what-3-detects-on-the-whole-partition) |
 | <a name="cube-free-product-2540"></a>Cube-free product 2540 | No primitive equality has $XYH=2540t^3$, at any height or choice of reduced exponents. The four cubics from nonconstant partitions of $2^2,5,127$ have points at every place. The rank-one rational descent puts all three factors on the same term, forcing an excluded even power from two cubes. At other even $n$, the criterion requires a rank bound of one and a sum of two rational cubes whose point passes a reduction test at one good prime. [Proof and certificate](RationalCubePartitions.md#the-certificate-at-2540) · [General criterion](research/records/rank-one-cube-sums-with-constant-rational-assignments.json) |
 | <a name="the-weil-pairing-at-the-unique-even-term"></a>The Weil pairing at the unique even term | For an even target $Z^p=ax^3+by^3$ with $p\ge5$ prime, write $h=v_2(au^3+bv^3)$ for the primitive reference parameters $(u,v)$. A reference scaled by $g$ with a pole at 2 matches there exactly when $p\nmid h-4$ and $x/(gu)$ is a dyadic square. Its pairing multiplier then has square class $4-h$ modulo $p$, independent of $v_2(Z)$. [Proof](EvenCubicPairing.md#normalization-and-the-exact-dyadic-test) · [Research record](research/records/dyadic-multiplier-of-a-cubic-comparison.json) |
@@ -472,6 +478,7 @@ Each route links to its hypotheses and evidence. The [full results catalogue](Re
 
 | Route | Reopening condition and evidence |
 | --- | --- |
+| <a name="an-index-bound-from-first-prime-multiplicities"></a>An index bound from first-prime multiplicities | A new prime is guaranteed on each term at a sufficiently large prime-power index. Its first multiplicity can locally be any positive integer. In the partition of $32+49=81$, one rational reindexing raises all eleven previously identified multiplicities to multiples of the required labels and introduces larger primes into the true index. Reopen with a proof that some required label fails whenever the largest prime power in the index exceeds a computable bound along the primitive direction. [Control and open implication](MarkedPrimitiveDivisors.md#what-the-three-charts-share) · [Index-bound record](research/records/primitive-denominator-primes-at-the-largest-index-prime-power.json) |
 | <a name="an-exponent-bound-from-the-even-term-pairing"></a>An exponent bound from the even-term pairing | For infinitely many fixed odd pairs $a,b$, two genuine odd powers can match one reference at every prime of $6abp$ for unbounded $p$ and any prescribed depth of the even base at 2. A prime elsewhere divides their sum exactly once. An exponent bound for a genuine $Z^p$ with $p\nmid Z$ still needs a condition involving the third global power. [Construction](EvenCubicPairing.md#a-reference-passing-at-every-tested-place) · [Research record](research/records/pairing-at-two-for-the-even-target.json) |
 | <a name="global-match-on-a-target-prime-to-six-and-its-exponent"></a>A fixed global comparison with the target prime to $6abp$ | For a fixed non-CM reference integral at 2 and 3, all sufficiently large target exponents require $\gcd(Z,6abp)=1$. The two companion powers and the local data can agree with the reference at any finite selection from an infinite set of split primes. Reopen with a contradiction on the divisors of a genuine target or a global condition that couples them. [Scope of the controls](TwoFreyTargetPrimes.md#what-both-original-companion-powers-supply) · [Research record](research/records/two-frey-curves-at-primes-of-the-cubic-target.json) |
 | <a name="the-cubic-unit-bound-for-terms-of-similar-size"></a>The cubic unit bound for terms of similar size | At fixed cube-free parts $a,b$, the proved bound allows large target exponents when the smallest term has nearly the full logarithmic height. Reopen with an argument using the two companion powers together with the target power to bound the exponent in this range. [Remaining gap](CubicUnitHeights.md#where-the-two-companion-powers-enter) · [Research record](research/records/target-exponent-with-a-cubic-unit-factor.json) |

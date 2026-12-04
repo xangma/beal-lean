@@ -1,0 +1,31 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "genus-two-covers-for-a-forced-fourth-power",
+  "question": "Can a forced fourth power be tested on an explicit list of genus-two curves?",
+  "source": "Results.md#genus-two-curves-for-a-forced-fourth-power",
+  "based_on": "12a6205b4c2047f01b97ab1f9af9e5f6faf8063c",
+  "hypotheses": [
+    {"role": "setting", "statement": "Start from any positive primitive equality in three nonunit powers with independent reduced exponents, each 4 or an odd prime. Every term has an integer cube root after removing its positive cube-free coefficient. The coefficients of two distinct terms are coprime. Signs may be absorbed into the cube roots."},
+    {"role": "extra", "statement": "Work on the branch where one absolute term is a fourth power w⁴, w>1. This can come from its original label, from its base, or from a proved constraint on its partition. Fix only the two companion cube-free parts a,b for each construction. The argument must preserve all placements, ordinary primitivity, the independent companion labels and arbitrary prime factors in their bases. No rank or nontrivial index is assumed."},
+    {"role": "reported", "statement": "On the rational partition with coefficients (4,49,3) at cube-free product 588, the term carrying 3 has valuation four there at every height. Its only possible reduced label in a Beal equality is 4. The seed 32+49=81 already has a fourth power and one genuine companion power.", "source": "CubePartitionDepths.md#a-partition-with-positive-depth-at-3"},
+    {"role": "reported", "statement": "Fixed coefficients and fixed hyperbolic signature (3,3,4) already give finiteness of proper solutions. That statement leaves their heights and individual points undetermined.", "source": "CubicSupport.md#from-the-exponent-bound-to-finiteness"}
+  ],
+  "claim": "For every fixed coprime positive cube-free pair a,b, can one construct a finite, explicit list of genus-two curves over the rationals with reconstruction and integral primitivity tests that cover all signed primitive solutions to a u³+b v³=w⁴? Can the tests retain the original conditions on the two companion powers and give an all-height decision on a forced fourth-power partition? The first test is the assignment (4,49,3) at n=588.",
+  "connection": "A complete list of eligible rational points for one pair decides that fourth-power branch after testing the companion terms. The construction would also reach index one and directions of any Mordell–Weil rank. A complete exclusion at 588 would exclude that partition at every height across all original exponents. The conjecture supplies no fixed pair a,b and need not supply a fourth-power term.",
+  "method": "Use the spherical equation a u³+b v³=s². For fixed coefficients, identify a complete set of parameter families and twists, the degree-six form giving s, the two degree-four forms giving u,v, and all scale and coprimality conditions. Impose s=w² with the allowable sign to get the double covers. Verify nonsingularity, coverage and reconstruction before testing rational points. At 588 retain w=3h³, 3∤h, w>1, and the original companion powers. Recover (u,v,w)=(2,1,3) as a positive control. Seek a certified exclusion or identify the first precise outstanding curve and rational-point problem.",
+  "outcome": "open",
+  "evidence": [
+    {"kind": "written_proof", "covers": "support", "source": "CubePartitionDepths.md#a-partition-with-positive-depth-at-3", "scope": "Forces the fourth-power label on this whole partition without assuming any exponent in advance. It does not determine its fourth-power points."},
+    {"kind": "reference", "covers": "support", "source": "https://webspace.science.uu.nl/~beuke106/Fermatlectures.pdf#page=2", "scope": "Beukers describes finite polynomial parametrizations of the primitive solutions in the spherical case for fixed coefficients. Explicit coefficient twists, reconstruction and primitive filters for this test remain to be worked out."},
+    {"kind": "reference", "covers": "support", "source": "https://www.mathe2.uni-bayreuth.de/stoll/papers/2_3_15-2014-04-17.pdf#page=2", "scope": "Siksek and Stoll, Theorem 2.1, display all primitive parametrizations of x²=y³+z³, with a sextic for x, quartics for y,z, and the required congruences. Their displayed forms concern unit coefficients."},
+    {"kind": "written_proof", "covers": "support", "source": "MixedPrimitiveLists.md#rational-and-primitive-matches", "scope": "A rational coefficient rescaling can force a common factor on every integral image. This makes integral reconstruction a substantive requirement when transferring a known parametrization."}
+  ],
+  "remaining": "Construct the relevant coefficient twists and prove completeness with finite normalization factors. Determine what the rational-point and companion-power tests eliminate on the forced branch at 588. Genus two and fixed-signature finiteness by themselves give no effective rational-point list. Varying coefficients and counterexamples with no fourth power remain.",
+  "related": [
+    {"relation": "depends_on", "id": "three-adic-depths-in-a-rational-cube-partition"},
+    {"relation": "consults", "id": "primitive-denominator-primes-at-the-largest-index-prime-power"},
+    {"relation": "consults", "id": "finiteness-at-two-fixed-cube-free-parts"},
+    {"relation": "consults", "id": "primitive-reductions-of-the-mixed-coefficient-equations"}
+  ]
+}
