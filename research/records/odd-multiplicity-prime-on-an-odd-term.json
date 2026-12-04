@@ -1,0 +1,28 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "odd-multiplicity-prime-on-an-odd-term",
+  "question": "Must a prime at least five have odd multiplicity on an odd term?",
+  "source": "Results.md#odd-multiplicity-on-an-odd-term",
+  "based_on": "13bdfe5080fbe24da5b559e90786d22ec97264dc",
+  "hypotheses": [
+    {"role": "setting", "statement": "Consider any primitive positive equality X+Y=H of three nonunit powers with independent reduced exponents, each 4 or an odd prime. Let M be the product of its two odd terms."},
+    {"role": "reported", "statement": "If M is nonsquare, some prime t≥5 has odd valuation in M. If M is square, both odd terms are squares and their positive difference is the even term.", "source": "FreyDivisionFields.md#the-quadratic-field-from-the-two-odd-terms"},
+    {"role": "reported", "statement": "For odd coprime square roots c>a, the half-sum and half-difference are coprime, have opposite parity and have product (c²−a²)/4. The previous rational-isogeny analysis identifies exactly when the resulting smaller equality is itself in three powers.", "source": "ModularDegree.md#all-full-rational-2-torsion-endpoints"}
+  ],
+  "claim": "At every height, some prime t≥5 on an odd term has odd multiplicity. Equivalently M is never a square in a primitive Beal equality.",
+  "connection": "This would rule out the entire family where both odd terms are squares, with all three original exponents free. Every remaining counterexample would supply a prime ramified in the real quadratic field Q(√M) already inside the Frey 4-division field. The nonsquare family would still require exclusion.",
+  "method": "At a square M, write the even term as B^e with its actual exponent. Of the two integers (c−a)/2 and (c+a)/2, the odd one is v^e and the even one is 2^(e−2)u^e. Their sum c and absolute difference a must both be exact nonunit powers from the two odd terms. Test the two simultaneous integer equations with the same coprime u,v, allowing different exponents on c and a.",
+  "outcome": "open",
+  "evidence": [
+    {"kind": "written_proof", "covers": "support", "source": "FreyDivisionFields.md#the-quadratic-field-from-the-two-odd-terms", "scope": "The nonsquare case supplies the required prime by reduction modulo eight. In the square case the established theorem supplies a prime of valuation 2 modulo 4."},
+    {"kind": "written_proof", "covers": "support", "source": "ModularDegree.md#all-full-rational-2-torsion-endpoints", "scope": "Gives the exact coprime factorization when the odd terms are squares, the smaller-neighbor criterion, and the power-of-two and common-exponent cases covered there."}
+  ],
+  "remaining": "Exclude simultaneous nonunit powers for the sum and absolute difference of the two specified halves under the original global power conditions. The known descent can stop when the product ac of the two odd square roots is not a perfect power. Local solvability or an exclusion for fixed labels would leave the unrestricted question open.",
+  "related": [
+    {"relation": "depends_on", "id": "quadratic-ramification-at-a-forced-fourth-power-prime"},
+    {"relation": "depends_on", "id": "primitive-triples-reached-by-rational-2-isogenies"},
+    {"relation": "consults", "id": "fourth-power-witness-on-an-odd-term"},
+    {"relation": "consults", "id": "unbounded-trace-degrees-at-two-fixed-witnesses"}
+  ]
+}

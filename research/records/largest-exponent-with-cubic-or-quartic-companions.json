@@ -11,7 +11,7 @@
     {"role": "reported", "statement": "Both least witnesses exist, and with labels 3,4,P, P≥5 prime, the P-labelled target is prime to six.", "source": "MixedPowerAssignments.md#a-cube-and-a-fourth-power"}
   ],
   "claim": "If both companions are cubes outside six, P≤(1+√q)^248832. If the companions are a square and a cube, every prime t≥5 on the target gives P≤(1+√t)². Consequently a 3,4,P equality with P>(1+√Q)² must have an even fourth power containing q and an odd cube containing ℓ distinct from q.",
-  "connection": "Bounds all three labels when the least witnesses are bounded in the stated families, with arbitrary other primes. It excludes an even cube or coincident witnesses above the explicit numerical bound for the 3,4,P signature.",
+  "connection": "Bounded q bounds all three labels when the two companions are cubes outside six. With square and cube companions the bound uses a prime on the target. In the 3,4,P signature it excludes an even cube or coincident witnesses above the explicit threshold in Q. The least witnesses may both miss the target in the surviving placement.",
   "method": "The cubic covariant has level dividing 2^8 3^5 in the first family and q divides the target. In the second, the twist for the signed 2,3,P equation has a rational elliptic comparison good at t. Bound the nonzero trace norm and then locate both least witnesses using the actual multiplicities.",
   "outcome": "proved",
   "evidence": [

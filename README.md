@@ -6,11 +6,11 @@
 
 ## Current direction
 
-### Do two primes forced by the equality bound the largest exponent?
+### Must a prime at least five have odd multiplicity on an odd term?
 
-In any primitive three-power equality $X+Y=H$, take the least prime $q\ge5$ whose multiplicity in $XYH$ is indivisible by 3, and the least prime $\ell\ge5$ on an odd term whose multiplicity is indivisible by 4. Both exist at every height. Can these two numbers alone give a computable bound for the largest of the three reduced exponents, even when the primes lie on different terms? Such a bound would give finitely many heights whenever both primes stay bounded. [Research record](research/records/largest-exponent-from-two-forced-primes.json) · [Cube witness](CubicSupport.md#a-prime-beyond-three-in-the-cube-free-product) · [Odd-term fourth-power witness](FreyDivisionFields.md#a-fourth-power-witness-on-an-odd-term)
+Let $M$ be the product of the two odd terms of a primitive three-power equality. If $M$ is nonsquare, reduction modulo eight already gives a prime at least five of odd multiplicity. Can both odd terms be squares? Ruling this out would exclude that entire family, with the three exponents free. A counterexample with nonsquare $M$ would still be possible. [Research record](research/records/odd-multiplicity-prime-on-an-odd-term.json) · [Nonsquare case](FreyDivisionFields.md#the-quadratic-field-from-the-two-odd-terms)
 
-For a signed sum of two cubes equal to $c^p$ with prime $p\ge5$, the first prime divides $c$ and gives $p\le(1+\sqrt q)^2$. For arbitrary exponents, the known modular bound also depends on the other terms. The question is whether that dependence can be removed. [Two-cube bound](CommonPowerFreePrimes.md#both-multiplicity-conditions-on-the-target-of-two-cubes) · [General comparison and its dependence](CubicSupport.md#the-comparison-at-a-divisor-of-the-designated-power)
+If both odd terms are squares, write them as $c^2>a^2$. The even term is $c^2-a^2=B^e$. The coprime halves $(c-a)/2$ and $(c+a)/2$ are $v^e$ and $2^{e-2}u^e$ in some order. Their sum $c$ and their absolute difference $a$ must both be nonunit perfect powers. The question uses these two conditions together, including when the exponents of $a$ and $c$ differ. [Factorization and previous descent](ModularDegree.md#all-full-rational-2-torsion-endpoints) · [Simultaneous equations](Results.md#odd-multiplicity-on-an-odd-term)
 
 ## Pathways to resolving the conjecture
 
@@ -27,7 +27,7 @@ config:
 ---
 flowchart TD
     accTitle: Which arguments reach a primitive Beal equality
-    accDescr: Every primitive equality supplies a cube-free prime and an odd-term fourth-power-free prime. Whether their sizes bound the largest exponent is open. The 54 signed equations for the separate same-term question are parked.
+    accDescr: The least cube and fourth-power witnesses bound the largest exponent with suitable companion terms. Their trace degrees can grow when the third power holds only locally. The active question tests whether the two odd terms of a primitive equality can both be squares.
     B["A hypothetical primitive equality"]
     B -->|Squarefree parts of all three terms| SC["A smaller positive primitive sum exists<br/>in the same three square classes"]
     SC --> SM["Retired · Use a minimum-height conic point<br/>to descend with all three powers"]
@@ -165,8 +165,11 @@ flowchart TD
     B -->|Test all mixed coefficient assignments| C34M["Every failure puts distinct prime exponents<br/>on the even term and the odd multiple of three"]
     C34T --> C34M
     C34M -.-> C34A
-    CBQ -.-> PQL["Do the two supplied primes bound<br/>the largest exponent?"]
+    CBQ -.-> PQL["Parked · Bound the largest exponent<br/>from the two forced primes"]
     KFO -.-> PQL
+    CBQ -->|Both companions are cubes outside 2 and 3| PQB["The least cube witness gives<br/>an effective exponent bound"]
+    M -->|Two global powers and fixed witnesses| PQD["Both trace degrees can grow<br/>on every matching form"]
+    KQC -.-> OSQ["Can both odd terms be squares<br/>when all three powers are exact?"]
     C34R -.-> C34["Parked · Force one prime to survive<br/>both power removals at every height"]
     LPH --> LDC["Retired · Full precision at 2 and the real sizes<br/>allow near sums with unbounded exponent ratio"]
     LPM -->|The same examples pass the size estimates| LDC
@@ -176,7 +179,7 @@ flowchart TD
     CG --> RG["Retired · Recover the parameter from varying<br/>rank-two polarized moduli over Q"]
     DA -.-> DP["Parked · Exclude the remaining cases<br/>where p is the only odd witness"]
     classDef active fill:#d9f4e9,stroke:#24624c,color:#123c2f,stroke-width:3px
-    class PQL active
+    class OSQ active
     click B href "Beal.lean"
     click SC href "#a-smaller-sum-in-the-same-square-classes"
     click SM href "#minimum-height-conic-descent"
@@ -284,7 +287,10 @@ flowchart TD
     click C34M href "#mixed-power-assignments"
     click C34 href "#one-prime-for-both-power-tests-at-every-height"
     click C34A href "#same-term-exceptions"
-    click PQL href "#current-direction"
+    click PQL href "#two-witness-exponent-bound"
+    click PQB href "#exponent-bounds-at-the-least-witnesses"
+    click PQD href "#trace-degrees-at-fixed-witnesses"
+    click OSQ href "#current-direction"
     click P href "#the-common-lift-modulo-p-squared"
     click H href "FullConjecture.md#a-height-estimate-that-would-suffice"
     click HC href "#height-from-three-prime-supports"
@@ -314,6 +320,8 @@ Each route links to its hypotheses and evidence. The [full results catalogue](Re
 
 | Route | Result and evidence |
 | --- | --- |
+| <a name="exponent-bounds-at-the-least-witnesses"></a>Exponent bounds at the least witnesses | If both companions of a term of largest exponent $P$ are cubes outside 2 and 3, the least cube witness $q\ge5$ bounds $P$ effectively even when all the original labels vary. With a square and a cube as companions, any prime $t\ge5$ on the target gives $P\le(1+\sqrt t)^2$. [Bounds and placements](TwoWitnessExponents.md#when-the-companions-put-a-bound-on-the-target) · [Research record](research/records/largest-exponent-with-cubic-or-quartic-companions.json) |
+| <a name="trace-degrees-at-fixed-witnesses"></a>Trace degrees at two fixed primes | Primitive sums with two exact powers can keep both least primes fixed while every matching form has growing trace degrees at both. The third term is locally a power at every prime through the larger witness and has multiplicity one at a prime farther out. [Construction](TwoWitnessExponents.md#fixed-least-witnesses-and-unbounded-trace-degrees) · [Research record](research/records/unbounded-trace-degrees-at-two-fixed-witnesses.json) |
 | <a name="mixed-power-assignments"></a>When no term passes both tests | The odd term coprime to 6 is the only genuine cube or fourth power. The even term and the odd multiple of 3 have distinct prime exponents. The proof uses the fact that a primitive signed equation $u^4+v^3=c^p$ in nonunit powers forces $\gcd(c,6)=1$ for every prime $p\ge5$. [Proof](MixedPowerAssignments.md) · [Inventory record](research/records/mixed-power-assignments-on-three-primitive-terms.json) · [Target record](research/records/target-coprime-to-six-for-a-cube-and-a-fourth.json) |
 | <a name="cubes-and-fourth-powers-outside-a-finite-prime-set"></a>Cubes and fourth powers outside a finite prime set | Fix a finite set of primes containing 2 and 3. Only finitely many primitive heights allow each term to be a cube or a fourth power away from that set. Thus in any unbounded sequence lacking a common prime, two distinct primes of the two kinds must grow on the same term. [Proof](CommonPowerFreePrimes.md#what-must-grow-on-one-term) · [Research record](research/records/finiteness-with-cubes-or-fourths-outside-fixed-primes.json) |
 | <a name="a-common-prime-from-the-radical"></a>A common prime from the radical | If at most one term is cube-labelled and $R^{11}\ge H^7$, some prime at least five has multiplicity divisible by neither three nor four. Under $R^{156}\ge H^{103}$ the proof gives a prime of multiplicity one in each base with label at least five at $(3,5,7)$ and $(3,4,11)$. [Proof and two-cube size condition](CommonPowerFreePrimes.md#a-size-test-on-the-actual-bases) · [Research record](research/records/common-power-free-prime-from-the-radical.json) |
@@ -428,6 +436,7 @@ Each route links to its hypotheses and evidence. The [full results catalogue](Re
 
 | Route | Reopening condition and evidence |
 | --- | --- |
+| <a name="two-witness-exponent-bound"></a>A bound from the two least witnesses alone | A uniform bound for the largest exponent would require control from the third global power when both modular traces have growing degree, or a different argument that also covers retained primes. [Remaining implication](TwoWitnessExponents.md#what-the-classical-comparison-gives-at-both-primes) · [Research record](research/records/largest-exponent-from-two-forced-primes.json) |
 | <a name="same-term-exceptions"></a>Both tests on one term at every height | Only finitely many heights can fail. Of the 435 ordered coefficient assignments, 108 survive, or 54 signed equations after exchanging summands. Every one has solutions at 2 and 3 to arbitrary precision. Reopen with a global obstruction using the two distinct prime exponents on the same addition. [Remaining equations](MixedPowerAssignments.md#the-remaining-coefficient-equations) · [Research record](research/records/both-power-tests-on-one-term-at-every-height.json) |
 | <a name="one-prime-for-both-power-tests-at-every-height"></a>One prime for both power tests at every height | Distinct primes on a single base can satisfy the two tests separately. To force a common prime at every height requires excluding disjointness even in that configuration and at the possible isolated exceptional heights. [Remaining implication](CommonPowerFreePrimes.md#remaining-implication) · [Research record](research/records/one-prime-in-the-cube-free-and-fourth-power-free-parts.json) |
 | <a name="an-exponent-bound-from-the-two-coefficients-alone"></a>An exponent bound from the two coefficients alone | When $3\mid Z$, unbounded $p$ forces unbounded retained companion primes. If the primes other than $p$ stay bounded, $p$ must itself pass an explicit trace test from a fixed finite list of curves. Bounding both possibilities would give finite heights on this branch. [What must grow](CubicTargetAtThree.md#what-must-grow) · [Fixed-pair question](research/records/target-exponent-at-a-base-divisible-by-three.json) |
