@@ -1,0 +1,32 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "ramified-retained-primes-on-the-radical-exceptions",
+  "question": "On the radical exceptions, exactly which placements give a ramified odd prime retained at an actual label?",
+  "source": "FreyWitnessFrobenius.md#when-a-ramified-odd-prime-survives-level-lowering",
+  "based_on": "45acd896d3ffcc7e818aa9850e0ff80d782394eb",
+  "hypotheses": [
+    {"role": "setting", "statement": "Take any primitive A^r+B^s=C^u=H with positive nonunit bases and independently reduced labels (4 or an odd prime). Put R=rad(ABC), V=A^r B^s H and let M be the product of the two odd terms. Put δ=1 for nonsquare M and δ=2 for square M, and D=ℚ(√(M^(1/δ))). All placements, multiplicities and prime supports are allowed."},
+    {"role": "extra", "statement": "For the exact classification assume H^103≤R^156. The auxiliary product and label-size criteria in the proof hold without this inequality."},
+    {"role": "reported", "statement": "Every counterexample has H≥2^80. On the specified radical branch the established partition leaves (3,5,7), (3,4,11) and the stated two-cube tail.", "source": "ReciprocalRadical.md#the-partition"},
+    {"role": "reported", "statement": "D is a real quadratic field in the Frey 8-division field. Some ℓ≥5 ramifies, and its odd ramified primes have multiplicity δ times an odd integer in M.", "source": "FreyDivisionFields.md#the-quadratic-field-from-the-two-odd-terms"}
+  ],
+  "claim": "On the radical branch, there are a prime ℓ≥5 dividing disc(D) and an actual prime label p≥5 with ℓ≠p and p∤vℓ(V) if and only if the presentation is outside the placement with even cube and odd labels 4 and 11. When the cube is even in (3,5,7), each odd power supplies such a prime at the other odd power's label.",
+  "connection": "In the covered placements the same prime witnesses quadratic ramification and nontrivial residual inertia away from the designated characteristic. This supplies the companion-prime hypothesis of the existing forbidden-divisor theorem.",
+  "method": "For an odd-labelled odd term U^a=T^(δa), bound rad(T)^2 by T times the product of its simple primes. Remove 3 and the designated prime p and bound the other two actual bases by their powers of H. Use the cube-base theorem for an odd cube, the resulting quantitative bound in both orderings for the even cube in (3,5,7), and the exact support of D for odd fourth powers.",
+  "outcome": "proved",
+  "evidence": [
+    {"kind": "written_proof", "covers": "claim", "source": "FreyWitnessFrobenius.md#when-a-ramified-odd-prime-survives-level-lowering", "scope": "Exhausts the radical placements. In the even-cube (3,5,7) case the products on the 5- and 7-terms exceed H^(153/910)/21 and H^(101/910)/15. In the exceptional placement every ramified prime lies on the 11-term. The odd-term product is nonsquare throughout the radical branch. Includes sufficient criteria without a radical restriction and the even-cube obstruction for variable p."},
+    {"kind": "written_proof", "covers": "support", "source": "FreyWitnessFrobenius.md#a-cube-base-supplies-a-retained-prime", "scope": "On the radical branch each cube base supplies a product > H^(1/10) of simple prime divisors away from 6rsu. When the cube is odd these primes also ramify in D."},
+    {"kind": "lean_proof", "covers": "support", "source": "ThreePowers.lean", "declaration": "Beal.ramified_retained_simple_prime", "command": "lake env lean ThreePowers.lean", "scope": "A simple factor of T has exact valuation δa in its term and this is prime to each distinct prime label p≥5, for δ=1,2."},
+    {"kind": "lean_proof", "covers": "support", "source": "ThreePowers.lean", "declaration": "Beal.ramified_retained_radical_margins", "command": "lake env lean ThreePowers.lean", "scope": "Checks the two rational margins for (3,5,7) and the constants at height 2^80."},
+    {"kind": "lean_proof", "covers": "support", "source": "ThreePowers.lean", "declaration": "Beal.ramified_retained_fourth_mask", "command": "lake env lean ThreePowers.lean", "scope": "Covers both possible ramified multiplicities in the fourth-power obstruction."}
+  ],
+  "remaining": "The result classifies a modular input, without proving existence or exclusion of a three-power equality in any placement. A forbidden divisor of the designated base and a universal overlap or a different argument outside the proved ranges remain open.",
+  "related": [
+    {"relation": "extends", "id": "ramified-quadratic-prime-retained-at-an-exponent"},
+    {"relation": "depends_on", "id": "quadratic-ramification-at-a-forced-fourth-power-prime"},
+    {"relation": "depends_on", "id": "reciprocal-radical-partition"},
+    {"relation": "depends_on", "id": "cubic-primes-retained-on-the-radical-exceptions"}
+  ]
+}

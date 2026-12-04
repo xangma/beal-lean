@@ -5909,4 +5909,36 @@ theorem frey_quadratic_witness_four_point {R : Type*} [CommRing R] (u v : R) :
 #print axioms frey_quadratic_witness_duplication
 #print axioms frey_quadratic_witness_four_point
 
+/-- A simple prime of the reduced odd base has the exact original multiplicity. -/
+theorem ramified_retained_simple_prime {t l a p d : ℕ}
+    (ht : t.factorization l = 1) (ha : a.Prime) (hp : p.Prime)
+    (hne : p ≠ a) (h5 : 5 ≤ p) (hd : d = 1 ∨ d = 2) :
+    ((t^d)^a).factorization l = d*a ∧ ¬ p ∣ d*a := by
+  constructor
+  · simp [Nat.factorization_pow, Finsupp.smul_apply, smul_eq_mul, ht, Nat.mul_comm]
+  · intro h
+    rcases hp.dvd_mul.mp h with h | h
+    · have hd0 : 0 < d := by omega
+      have := Nat.le_of_dvd hd0 h
+      omega
+    · exact hne ((Nat.prime_dvd_prime_iff_eq hp ha).mp h)
+
+/-- Neither possible ramified multiplicity can come from an odd fourth power. -/
+theorem ramified_retained_fourth_mask {v d j p : ℕ} (hd : d = 1 ∨ d = 2)
+    (hv : v = d*(2*j+1)) (ht : 4 ∣ v ∨ p ∣ v) : p ∣ v := by
+  rcases ht with ⟨k, hk⟩ | h
+  · rcases hd with rfl | rfl <;> omega
+  · exact h
+
+/-- The two radical margins when the even term is the cube in (3,5,7). -/
+theorem ramified_retained_radical_margins :
+    (103/78 - (1/5 + 2/3 + 2/7) = (153/910 : ℚ)) ∧
+    (103/78 - (1/7 + 2/3 + 2/5) = (101/910 : ℚ)) ∧
+    5 < (80*153/910 : ℚ) ∧ 4 < (80*101/910 : ℚ) ∧
+    21 < (2:ℕ)^5 ∧ 15 < (2:ℕ)^4 := by norm_num
+
+#print axioms ramified_retained_simple_prime
+#print axioms ramified_retained_fourth_mask
+#print axioms ramified_retained_radical_margins
+
 end Beal
