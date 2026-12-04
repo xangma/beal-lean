@@ -10,7 +10,7 @@
 
 Take any primitive three-power equality $X+Y=H$. Must one of its terms have a prime $q\ge5$ whose multiplicity is indivisible by 3 and a prime $\ell\ge5$ whose multiplicity is indivisible by 4? The primes may differ. Such a term would have a prime exponent at least five. All three original exponents are free. [Research record](research/records/both-power-tests-on-one-term-at-every-height.json) · [Separate cube test](CubicSupport.md#a-prime-beyond-three-in-the-cube-free-product) · [Separate fourth-power test](FreyDivisionFields.md#a-fourth-power-witness-on-an-odd-term)
 
-The two tests already succeed on the same term except at finitely many heights. If they fail to do so, removing all factors of 2 and 3 leaves each term a cube or a fourth power, with the choice made separately for each term. The two mixed exponent patterns give 435 ordered coefficient assignments before imposing the addition and the original powers. The question is whether any of these equations can still contain a Beal counterexample, including one of least height. [Finite-height theorem](CommonPowerFreePrimes.md#what-must-grow-on-one-term) · [Coefficient count and remaining test](Results.md#both-power-tests-on-one-term-at-every-height)
+Only finitely many heights can fail the test. At any failure, the even term and the odd multiple of 3 must have **distinct prime exponents at least five**. The third term, coprime to 6, is the only genuine cube or fourth power. These restrictions reduce 435 ordered coefficient assignments to 108, or 54 signed equations after exchanging summands. All 54 have solutions at 2 and 3 to arbitrary precision. The open question is whether any has a primitive integer solution with both original prime powers. [Finite-height theorem](CommonPowerFreePrimes.md#what-must-grow-on-one-term) · [Remaining equations and local solutions](MixedPowerAssignments.md#the-remaining-coefficient-equations)
 
 Two cases already go further. In a signed sum of two cubes equal to $c^p$, both tests succeed on $c^p$ at every height. With at most one cube label, a *single* prime passes both tests whenever $R^{11}\ge H^7$, where $R$ is the product of the distinct primes in $XYH$. Whether a single prime always suffices remains open. [Two-cube target](CommonPowerFreePrimes.md#both-multiplicity-conditions-on-the-target-of-two-cubes) · [Radical bound](CommonPowerFreePrimes.md#a-size-test-on-the-actual-bases)
 
@@ -29,7 +29,7 @@ config:
 ---
 flowchart TD
     accTitle: Which arguments reach a primitive Beal equality
-    accDescr: The cube and fourth-power tests both succeed on the same term outside finitely many heights. They succeed on the target of two cubes at every height. The active question asks whether any exceptional height can occur.
+    accDescr: The cube and fourth-power tests succeed on the same term outside finitely many heights. A failure must put distinct prime exponents on the even term and the odd multiple of three. The 54 remaining signed equations admit solutions at two and three.
     B["A hypothetical primitive equality"]
     B -->|Squarefree parts of all three terms| SC["A smaller positive primitive sum exists<br/>in the same three square classes"]
     SC --> SM["Retired · Use a minimum-height conic point<br/>to descend with all three powers"]
@@ -163,8 +163,10 @@ flowchart TD
     B -->|At most one cube and a radical bound| C34R["A single prime survives<br/>both power removals"]
     CBQ -->|Factor the signed sum of two cubes| C34T["Both kinds of prime divide<br/>the target of two cubes"]
     B -->|Extract a cube or fourth power from each term| C34H["Both kinds occur on one term<br/>except at finitely many heights"]
-    C34H -.-> C34A["Must both kinds occur on one term<br/>at every height?"]
-    C34T -.-> C34A
+    C34H -.-> C34A["Do the remaining 54 signed equations<br/>admit a primitive three-power solution?"]
+    B -->|Test all mixed coefficient assignments| C34M["Every failure puts distinct prime exponents<br/>on the even term and the odd multiple of three"]
+    C34T --> C34M
+    C34M -.-> C34A
     C34R -.-> C34["Parked · Force one prime to survive<br/>both power removals at every height"]
     LPH --> LDC["Retired · Full precision at 2 and the real sizes<br/>allow near sums with unbounded exponent ratio"]
     LPM -->|The same examples pass the size estimates| LDC
@@ -279,6 +281,7 @@ flowchart TD
     click C34R href "#a-common-prime-from-the-radical"
     click C34T href "#both-kinds-of-prime-on-a-two-cube-target"
     click C34H href "#cubes-and-fourth-powers-outside-a-finite-prime-set"
+    click C34M href "#mixed-power-assignments"
     click C34 href "#one-prime-for-both-power-tests-at-every-height"
     click C34A href "#current-direction"
     click P href "#the-common-lift-modulo-p-squared"
@@ -310,6 +313,7 @@ Each route links to its hypotheses and evidence. The [full results catalogue](Re
 
 | Route | Result and evidence |
 | --- | --- |
+| <a name="mixed-power-assignments"></a>When no term passes both tests | The odd term coprime to 6 is the only genuine cube or fourth power. The even term and the odd multiple of 3 have distinct prime exponents. The proof uses the fact that a primitive signed equation $u^4+v^3=c^p$ in nonunit powers forces $\gcd(c,6)=1$ for every prime $p\ge5$. [Proof](MixedPowerAssignments.md) · [Inventory record](research/records/mixed-power-assignments-on-three-primitive-terms.json) · [Target record](research/records/target-coprime-to-six-for-a-cube-and-a-fourth.json) |
 | <a name="cubes-and-fourth-powers-outside-a-finite-prime-set"></a>Cubes and fourth powers outside a finite prime set | Fix a finite set of primes containing 2 and 3. Only finitely many primitive heights allow each term to be a cube or a fourth power away from that set. Thus in any unbounded sequence lacking a common prime, two distinct primes of the two kinds must grow on the same term. [Proof](CommonPowerFreePrimes.md#what-must-grow-on-one-term) · [Research record](research/records/finiteness-with-cubes-or-fourths-outside-fixed-primes.json) |
 | <a name="a-common-prime-from-the-radical"></a>A common prime from the radical | If at most one term is cube-labelled and $R^{11}\ge H^7$, some prime at least five has multiplicity divisible by neither three nor four. Under $R^{156}\ge H^{103}$ the proof gives a prime of multiplicity one in each base with label at least five at $(3,5,7)$ and $(3,4,11)$. [Proof and two-cube size condition](CommonPowerFreePrimes.md#a-size-test-on-the-actual-bases) · [Research record](research/records/common-power-free-prime-from-the-radical.json) |
 | <a name="both-kinds-of-prime-on-a-two-cube-target"></a>Both kinds of prime on a two-cube target | In any primitive signed $x^3+y^3=c^p$ with prime $p\ge5$ and nonunit bases, the target base $c$ has both kinds of prime outside 2 and 3. If the two sets are disjoint on $c$, distinct $q,\ell\ge(\sqrt p-1)^2$ satisfy $q^4\ell^3\mid c$. [Proof](CommonPowerFreePrimes.md#both-multiplicity-conditions-on-the-target-of-two-cubes) · [Research record](research/records/a-fourth-power-free-prime-on-the-two-cube-target.json) |
