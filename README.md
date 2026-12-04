@@ -6,13 +6,13 @@
 
 ## Current direction
 
-### Must one ramified prime also survive level lowering at an exponent of the same equality?
+### Does fixing the cube-free part of the product leave only finitely many heights?
 
-Start with a primitive counterexample of least height, $X+Y=H$. The two odd terms determine a real quadratic field $D$ in the Frey 8-division field. At least one prime $\ell\ge5$ divides the discriminant of $D$, and each such prime divides an odd term. Can one choose such an $\ell$ and a prime exponent $p\ge5$ of the same equality with $\ell\ne p$ and $p\nmid v_\ell(XYH)$? [Research record](research/records/ramified-quadratic-prime-retained-at-an-exponent.json)
+Write $XYH=nt^3$ for a primitive three-power equality $X+Y=H$, with $n$ cube-free. Every equality supplies its own $n$. For each fixed $n$, are there only finitely many possible heights $H$ as all three exponents and all base primes vary? A positive answer would force $n$ to grow along every sequence of counterexamples of increasing, unbounded height. [Research record](research/records/finiteness-at-fixed-cube-free-product.json)
 
-Write $M$ for the product of the odd terms. The field is $\mathbb Q(\sqrt M)$ when $M$ is nonsquare and $\mathbb Q(\sqrt[4]{M})$ when $M$ is square. In the second case the ramification is first detected at level eight. The only primitive sum in which the even term is a perfect power divisible by eight and both odd terms are fourth powers away from 3 is $1+8=9$. Its right side has no Beal exponent. [Arithmetic exclusion and field construction](Results.md#a-quadratic-subfield-ramified-at-a-fourth-power-witness)
+After extracting cubes from each term, $n$ permits only finitely many coefficient triples. Taking one term with exponent $e\ge4$ gives a signed equation $a x^3\pm b y^3=z^e$. Finiteness is known for each fixed $e$. For varying $e$, the test uses the original powers to examine the comparison curves in Bennett and Dahmen’s theorem for irreducible cubics. Reducible cubics require a separate argument. [Cubic reduction and open step](Results.md#finiteness-at-a-fixed-cube-free-product)
 
-A common prime would survive in the conductor of the Frey curve modulo $p$. The existing divisor theorem would then exclude a specified set of prime factors from the base carrying $p$. To contradict the equality, one would still have to show that an actual divisor of that base belongs to the excluded set. [Prime comparison and remaining gap](Results.md#one-prime-for-quadratic-ramification-and-level-lowering)
+The previous test found a common prime for quadratic ramification and level lowering throughout a specified radical range except when the cube is even and the odd terms have labels $4,11$. More generally, an even cube with odd labels $4,p$ makes this overlap impossible at every prime exponent $p\ge5$. Those equalities remain open. [Classification and obstruction](FreyWitnessFrobenius.md#when-a-ramified-odd-prime-survives-level-lowering)
 
 ## Pathways to resolving the conjecture
 
@@ -29,7 +29,7 @@ config:
 ---
 flowchart TD
     accTitle: Which arguments reach a primitive Beal equality
-    accDescr: The two odd terms force ramification at a prime at least five in an explicit real quadratic field. The active question asks whether one such prime remains in the conductor after reduction at a prime exponent of the same equality.
+    accDescr: Ramification and level lowering have a common prime in a specified radical range with one exceptional placement. The active question asks whether the heights of three-power equalities are finite for each fixed cube-free part of their product.
     B["A hypothetical primitive equality"]
     B -->|Squarefree parts of all three terms| SC["A smaller positive primitive sum exists<br/>in the same three square classes"]
     SC --> SM["Retired · Use a minimum-height conic point<br/>to descend with all three powers"]
@@ -148,8 +148,10 @@ flowchart TD
     KFW -->|Use the power on the even term| KFO["A prime at least five with multiplicity<br/>indivisible by four lies on an odd term"]
     KFO --> KQC["The odd terms give a real quadratic field<br/>ramified at one of these primes"]
     KFI -->|Locate the quadratic field in the 8-division field| KQC
-    KQC -.-> KRJ["Must one ramified prime also survive<br/>level lowering at an actual exponent?"]
-    KRJ -.->|A common prime would supply the divisor test| WF
+    KQC -->|Apply the radical and height criteria| KRC["A ramified prime survives level lowering<br/>in the proved ranges"]
+    KRC -->|A retained prime in the covered placements| WF
+    KRC -.-> KRJ["Parked · Force a common prime<br/>for every least counterexample"]
+    B -.->|Extract cubes from all three terms| CBF["For each cube-free product, are there<br/>only finitely many possible heights?"]
     LPH --> LDC["Retired · Full precision at 2 and the real sizes<br/>allow near sums with unbounded exponent ratio"]
     LPM -->|The same examples pass the size estimates| LDC
     FX -.-> FA["Parked · Force a divisor by excluding<br/>every smooth trace-two fibre at a short prime"]
@@ -158,7 +160,7 @@ flowchart TD
     CG --> RG["Retired · Recover the parameter from varying<br/>rank-two polarized moduli over Q"]
     DA -.-> DP["Parked · Exclude the remaining cases<br/>where p is the only odd witness"]
     classDef active fill:#d9f4e9,stroke:#24624c,color:#123c2f,stroke-width:3px
-    class KRJ active
+    class CBF active
     click B href "Beal.lean"
     click SC href "#a-smaller-sum-in-the-same-square-classes"
     click SM href "#minimum-height-conic-descent"
@@ -249,7 +251,9 @@ flowchart TD
     click KFH href "#effective-height-from-the-surviving-primes-alone"
     click KFO href "#a-fourth-power-witness-on-an-odd-term"
     click KQC href "#the-real-quadratic-field-from-the-odd-terms"
-    click KRJ href "#current-direction"
+    click KRC href "#where-a-ramified-prime-survives-level-lowering"
+    click KRJ href "#a-common-prime-in-every-least-counterexample"
+    click CBF href "#current-direction"
     click P href "#the-common-lift-modulo-p-squared"
     click H href "FullConjecture.md#a-height-estimate-that-would-suffice"
     click HC href "#height-from-three-prime-supports"
@@ -279,6 +283,7 @@ Each route links to its hypotheses and evidence. The [full results catalogue](Re
 
 | Route | Result and evidence |
 | --- | --- |
+| <a name="where-a-ramified-prime-survives-level-lowering"></a>Where a ramified prime survives level lowering | Put $R=\operatorname{rad}(ABC)$. On $H^{103}\le R^{156}$ a common prime exists in every surviving placement except an even cube with odd labels $4,11$. Without this radical condition, three distinct prime labels $5\le e_1<e_2<e_3$ suffice when $\log H<e_1e_2\log e_3$. These give a prime for the divisor test. Its forbidden set must still meet the base carrying the chosen exponent. [Proof and bounds](FreyWitnessFrobenius.md#when-a-ramified-odd-prime-survives-level-lowering) · [Research record](research/records/ramified-retained-primes-on-the-radical-exceptions.json) |
 | <a name="a-fourth-power-witness-on-an-odd-term"></a>A fourth-power witness on an odd term | If the even term of a positive primitive sum is a perfect power divisible by eight, one of the odd terms has a prime $\ell\ge5$ with multiplicity indivisible by four, except in $1+8=9$. Thus a Beal counterexample cannot confine all such primes to the even term. [Arithmetic proof](FreyDivisionFields.md#a-fourth-power-witness-on-an-odd-term) · [Research record](research/records/fourth-power-witness-on-an-odd-term.json) |
 | <a name="the-real-quadratic-field-from-the-odd-terms"></a>The real quadratic field from the odd terms | Let $M$ be the product of the two odd terms. For nonsquare $M$ the field $\mathbb Q(\sqrt M)$ lies in the 4-division field. For square $M$ the field $\mathbb Q(\sqrt[4]{M})$ lies in the 8-division field and ramifies at a prime unramified at level four. In both cases the field is quadratic, ramifies at a prime $\ell\ge5$ on an odd term, and intersects the 3-division field in $\mathbb Q$. [Field construction](FreyDivisionFields.md#the-quadratic-field-from-the-two-odd-terms) · [Research record](research/records/quadratic-ramification-at-a-forced-fourth-power-prime.json) |
 | <a name="height-from-the-fourth-power-factors"></a>Height from the fourth-power factors | Suppose every prime left after removing fourth powers from $XYH$ is at most $B_0$, with $B_0\ge5$. Write the part of each term supported at primes above $B_0$ as $w_T^4$. For $m=\min_T w_T$ there are computable $K,D$ depending only on $B_0$ with $m^4\le H\le K m^D$. If even one term uses only primes up to $B_0$, then $H\le K$. [Proof and hypotheses](FreyDivisionFields.md#height-from-one-fourth-power-factor) · [Research record](research/records/quartic-height-from-one-outside-fourth-power-factor.json) |
@@ -382,6 +387,7 @@ Each route links to its hypotheses and evidence. The [full results catalogue](Re
 
 | Route | Reopening condition and evidence |
 | --- | --- |
+| <a name="a-common-prime-in-every-least-counterexample"></a>A common prime in every least counterexample | An even cube with odd terms labelled $4,p$ puts every ramified prime at least five on the $p$-th power, where the multiplicity is divisible by $p$. A universal proof must exclude these placements for every $p\ge5$. Other placements admit two-power examples with disjoint prime sets even when the even term has the required root at all prescribed primes. [Structural obstruction](FreyWitnessFrobenius.md#when-a-ramified-odd-prime-survives-level-lowering) · [Local examples](FreyWitnessFrobenius.md#local-power-conditions-with-disjoint-prime-sets) · [Universal question](research/records/ramified-quadratic-prime-retained-at-an-exponent.json) |
 | <a name="effective-height-from-the-surviving-primes-alone"></a>Effective height from the surviving primes alone | If every prime left after removing fourth powers is at most $B_0$, only finitely many primitive points occur. To compute a height cutoff from $B_0$ alone, it suffices to bound the least of the three fourth-power factors supported above $B_0$. The original exponent labels restrict their multiplicities but leave their sizes uncontrolled. [Proof and remaining gap](FreyDivisionFields.md#height-from-one-fourth-power-factor) · [Unrestricted question](research/records/effective-height-from-the-fourth-power-free-part.json) |
 | <a name="bounded-inverse-with-independent-exponents"></a>Bounded inverse with independent exponents | For $q=2$ the summands would be consecutive perfect powers and the only pair, $8,9$, is inadmissible. For bounded $q\ge3$, along any sequence of increasing height the maximal exponents must eventually be pairwise coprime and their least prime factors must tend to infinity. Reopen with a global restriction on the two summands in the exact arithmetic progression. Every prescribed finite set of local power tests still admits examples with the right-hand power exact. [Proof and local examples](ThreePowers.md#what-the-three-unit-differences-leave-open) · [Open cutoff](research/records/height-from-the-least-inverse-denominator.json) |
 | <a name="linear-bound-with-growing-exponent-remainder"></a>Linear bound with a growing exponent remainder | When a largest pair includes the right-hand exponent, the coefficient $2$ enters both comparisons with $H$. Cancelling it removes that exponent as well. Exponent and height parameters alone permit $e_2e_3/\log H$ to grow. Reopening this step needs a further constraint on the integer bases in an exact equality. [Scope and open implication](research/records/largest-exponent-pair-near-equal-summands.json) |
