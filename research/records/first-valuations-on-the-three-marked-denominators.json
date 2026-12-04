@@ -1,0 +1,28 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "first-valuations-on-the-three-marked-denominators",
+  "question": "Which first valuations persist on all three marked charts?",
+  "source": "Results.md#new-denominator-primes-at-the-largest-prime-power-in-the-index",
+  "based_on": "d956cc9fb16592c8d79b23af63a6b83fd49bf877",
+  "hypotheses": [
+    {"role": "setting", "statement": "For a primitive positive additive triple X+Y=H, write XYH=nt³ with n positive cube-free. In signed notation Mᵢ=cᵢuᵢ³, where the pairwise coprime positive cube-free coefficients have product n. An actual reduced power on |Mᵢ| has label eᵢ independently 4 or an odd prime, and eᵢ≠3 whenever cᵢ>1."},
+    {"role": "extra", "statement": "At least two coefficients exceed one. Write the marked chart P₀=[k]G+jT along its primitive free direction with k positive, and take k>1. No restrictions on rank, signs, base support or multiplicity are needed."},
+    {"role": "reported", "statement": "The rational class of P₀ modulo the torsion line is nonzero. The three charts Pᵢ=P₀+iT have reduced abscissa denominator uᵢ² on Jₙ: v(v+n)=ξ³.", "source": "CubePartitionDepths.md#choosing-the-same-index-at-every-prime"}
+  ],
+  "claim": "Let m=ℓ^{v_ℓ(k)} be the largest exact prime power in k. There are marked translates Qᵢ with [k]Qᵢ=Pᵢ in both allowed residue classes of k mod 3. The quotient B_m/B_{m/ℓ} is the complete first part times ℓ if ℓ divides B_{m/ℓ}, and times one otherwise. Every first valuation persists unchanged at k. The first parts away from 6n are pairwise coprime and their product, with multiplicities, is the good first part of [m]φG on Jₙ/⟨T⟩. For m above an effective bound depending only on n all three are nontrivial, and an actual equality requires every factor with eᵢ≠3 to be an eᵢ-th power.",
+  "connection": "A label violation on any required primitive part excludes all candidate points with the same chart designation and largest exact prime power. This supplies three distinct moving primes of a hypothetical equality at large index, two or more on required noncubic charts, and certifies the exact exponents that must be tested.",
+  "method": "Use the formal group at every prime, including explicit duplication at 2, and classify reduction at 3 and the coefficient primes. At a good first prime, coprime orders m and 3 give 3m dividing the residue group order, whence q>m and q∤k. On the degree-three quotient precisely one chart has order m in each fibre and the isogeny preserves its first formal depth.",
+  "outcome": "proved",
+  "evidence": [
+    {"kind": "written_proof", "covers": "claim", "source": "MarkedPrimitiveDivisors.md", "scope": "Proves the exact quotient, all bad-prime exceptions, persistence, the coprime isogeny identity, effective existence of three first good primes, and the exponent test for all labels and placements."},
+    {"kind": "reference", "covers": "support", "source": "https://msp.org/pjm/2023/325-2/pjm-v325-n2-p07-s.pdf#page=1", "scope": "Verzobio, Theorem 1.2, bounds the last index without a primitive denominator prime effectively for any rational nontorsion point on a fixed model. Squaring the denominator root leaves first support unchanged."},
+    {"kind": "computation", "covers": "support", "source": "verify_marked_primitive_divisors.py", "command": "uv run --python 3.13 --with cypari==2.5.7 python -B verify_marked_primitive_divisors.py", "domain": "The marked triple 32+49=81 and its primitive direction on J₅₈₈, m=4,7 and both residue classes at k=14,28. One nonprimitive reindexing tests all eleven previously identified good first primes at m=7.", "scope": "PARI 2.15.4 factors the exact first parts, checks good reduction orders 7 and 21, and verifies the isogeny product and first depths. At index 28 the term multiplicities at (2,7,3) are (11,5,4), while a good first prime on each term has multiplicity three. CRT and (1) verify the eleven raised depths, with a 41-adic check of one and an unchanged failure at 5."}
+  ],
+  "remaining": "No effective bound is proved for the largest index at which the three primitive parts can pass all the label conditions. In the finite-place reindexing control, any increase of a first valuation increases the largest prime power in the actual free index. The absence of a bound here is a limitation of the multiplicity comparison.",
+  "related": [
+    {"relation": "extends", "id": "primitive-denominator-primes-at-the-largest-index-prime-power"},
+    {"relation": "depends_on", "id": "power-multiplicities-in-a-rational-cube-partition"},
+    {"relation": "consults", "id": "effective-height-at-fixed-cube-free-product"}
+  ]
+}
