@@ -6,11 +6,11 @@
 
 ## Current direction
 
-### Can two terms already rule out every common exponent above two after removing 2 and 3?
+### Must a shared exponent survive when the factors of 2 and 3 are restored?
 
-In any primitive equality $X+Y=H$ in three nonunit powers, remove every factor of 2 and 3 from its terms. The product that remains has prime multiplicities with gcd one or two. Does the same hold for the product of **some two terms** in every counterexample of least height? If so, each selected term has a prime above 3 whose multiplicity is indivisible by the exponent on the other. This would locate a prime on each of two actual terms with no prescribed signature, prime divisor or modular comparison. [Research record](research/records/two-terms-detect-common-exponents-outside-two-and-three.json) · [Exact question and remaining case](Results.md#common-exponents-on-pairs-of-terms-outside-two-and-three)
+Start with any least-height primitive three-power equality $X+Y=H$. Remove all factors of 2 and 3 from each term. Suppose **every pair** of the resulting terms shares a power exponent greater than two. Must some pair of the **whole terms** also be powers of the same exponent greater than two? A proof would give every least counterexample one of two properties. Either two terms supply primes detecting one another's actual exponents, or the equality has a presentation with a repeated exponent. Both cases still need a contradiction. [Research record](research/records/shared-exponent-on-two-whole-terms.json) · [Exact test at 2 and 3](Results.md#a-shared-exponent-on-two-whole-terms)
 
-The latest theorem applies when a prime $p$ divides every multiplicity at primes above a chosen bound $B$, and at least one such prime divides $XYH$. Above an explicit cutoff $P_0(B)$, the equality's Frey curve has the same $p$-torsion Galois module as a nonisogenous curve on a finite list. In that range $p$ cannot divide $XYH$, and every prime $\ell>B$ dividing $XYH$ must satisfy $4p\le(1+\sqrt{\ell})^2$. An arbitrary counterexample need not supply this common exponent. [Proof and cutoff](FixedFreyTargets.md) · [Verification](Results.md#rational-elliptic-curves-for-a-common-exponent-outside-bounded-primes)
+If the product after removing 2 and 3 is a square, the worker has proved the first property **at every height**. Two terms have multiplicity gcd exactly two at primes above 3. Each therefore contains a prime whose multiplicity is indivisible by the exponent on its partner. If the stripped product is nonsquare and all three pairs fail, the second property already holds whenever 2 and 3 divide the same term or 3 divides no term. The open test concerns 2 and 3 dividing different terms. [Square-branch proof](PairedMultiplicities.md#proof-for-the-two-values-of-the-total-gcd) · [Remaining equation](PairedMultiplicities.md#the-remaining-global-equation)
 
 ## Pathways to resolving the conjecture
 
@@ -27,7 +27,7 @@ config:
 ---
 flowchart TD
     accTitle: Which arguments reach a primitive Beal equality
-    accDescr: A large common prime exponent outside bounded primes forces a finite list of elliptic curves. The active question asks whether two of the three terms at least height already have multiplicity gcd one or two beyond the primes 2 and 3.
+    accDescr: When the product away from 2 and 3 is square, two terms have multiplicity gcd two at every height. In the remaining case the active question asks whether some pair shares an exponent on the whole terms.
     B["A hypothetical primitive equality"]
     B -->|Squarefree parts of all three terms| SC["A smaller positive primitive sum exists<br/>in the same three square classes"]
     SC --> SM["Retired · Use a minimum-height conic point<br/>to descend with all three powers"]
@@ -234,9 +234,12 @@ flowchart TD
     B -->|Large common exponent beyond a chosen prime bound| FRC["The Frey curve matches a rational curve<br/>on an explicitly bounded list"]
     FRC --> OPR["The exponent divides none of the terms<br/>and omitted odd primes have a lower bound"]
     FRC -.-> FRG["Parked · Exclude nonisogenous curves<br/>with matching p-torsion"]
-    GCDV -.-> TPW["At least height, do two terms already have<br/>multiplicity gcd one or two beyond 2 and 3?"]
+    GCDV -->|The product beyond 2 and 3 is square| TPW["At every height two terms already have<br/>multiplicity gcd exactly two"]
+    TPW -.-> PNS["Parked · Prove a pair gcd of one or two<br/>in all remaining nonsquare cases"]
+    B -->|Specified cube-free or squarefree part of the even term| ODP["The two odd terms give<br/>the two companion primes"]
+    GCDV -.->|If every pair has gcd greater than two| HSP["Must some pair share an exponent<br/>on the whole terms?"]
     classDef active fill:#d9f4e9,stroke:#24624c,color:#123c2f,stroke-width:3px
-    class TPW active
+    class HSP active
     click B href "Beal.lean"
     click SC href "#a-smaller-sum-in-the-same-square-classes"
     click SM href "#minimum-height-conic-descent"
@@ -322,7 +325,10 @@ flowchart TD
     click FRC href "#finite-rational-comparison-curves"
     click OPR href "#primes-omitted-from-the-comparison"
     click FRG href "#excluding-the-rational-comparisons"
-    click TPW href "#current-direction"
+    click TPW href "#two-terms-on-the-square-branch"
+    click PNS href "#two-terms-on-every-nonsquare-product"
+    click ODP href "#when-the-two-odd-terms-detect-the-exponents"
+    click HSP href "#current-direction"
     click RW href "#retained-primes-from-the-cube-bases"
     click MF href "#mod-three-at-a-forced-cube-base-prime"
     click CAT href "#the-joint-root-degree-and-height"
@@ -427,6 +433,8 @@ Each route links to its hypotheses and evidence. The [full results catalogue](Re
 
 | Route | Result and evidence |
 | --- | --- |
+| <a name="two-terms-on-the-square-branch"></a>Two terms on the square branch | If the gcd of the prime multiplicities above 3 in $XYH$ is two, a pair of terms already has gcd two, at every height. For gcd one with both odd terms squares, some pair has gcd one or two unless the even term $E$ has $v_2(E)=5$ and $3\mid E$. [Proof using the coprime halves](PairedMultiplicities.md#proof-for-the-two-values-of-the-total-gcd) · [Research record](research/records/pair-detection-from-the-two-odd-squares.json) |
+| <a name="when-the-two-odd-terms-detect-the-exponents"></a>When the two odd terms detect the exponents | The odd pair itself has multiplicity gcd one or two when the even term has cube-free part $1,2,3,4$ or $9$. It also suffices when neither odd term contains 3 and the squarefree part of the even term belongs to $\{1,2,3,5,6,10,11,13,17\}$. [Proof and hypotheses](PairedMultiplicities.md#when-the-two-odd-terms-suffice) · [Research record](research/records/odd-pair-detection-from-the-even-term.json) |
 | <a name="finite-rational-comparison-curves"></a>Finite rational comparison curves | Fix $B\ge3$. Suppose $p>P_0(B)$ divides every multiplicity above $B$ and some prime there divides $XYH$. The Frey curve then matches a nonisogenous rational elliptic curve on a computable list depending only on $B$. The comparison has full rational 2-torsion, good reduction above $B$, and multiplicative reduction at some prime between 5 and $B$. [Proof, cutoff and algorithm](FixedFreyTargets.md) · [Research record](research/records/fixed-rational-curves-for-a-common-prime-exponent.json) |
 | <a name="primes-omitted-from-the-comparison"></a>Primes omitted from the comparison | Under the same bounded-prime hypothesis and cutoff, $p\nmid XYH$. Each odd prime at most $B$ dividing $XYH$ stays in the conductor. Each prime $\ell>B$ dividing $XYH$ satisfies $4p\le(1+\sqrt{\ell})^2$. [Local proof](FixedFreyTargets.md#what-the-comparison-forces-on-the-same-equality) · [Research record](research/records/omitted-primes-in-a-bounded-conductor-frey-comparison.json) |
 | <a name="companion-factors-at-the-designated-base"></a>Companion factors at the designated base | For any actual $w^p$ with prime $p\ge5$, write the companions as $U^h,V^h$ using the gcd of their maximal exponents. Both $\gcd(w^p,\Phi_p(U,\pm V))$ divide $p$. Thus neither factor can supply a prime congruent to one modulo $p$ on this base. [Proof and criterion for equality](BaseDivisorOrders.md#the-order-supplied-by-the-companion-roots) · [Research record](research/records/companion-root-orders-at-a-designated-base.json) |
@@ -574,6 +582,7 @@ Each route links to its hypotheses and evidence. The [full results catalogue](Re
 
 | Route | Reopening condition and evidence |
 | --- | --- |
+| <a name="two-terms-on-every-nonsquare-product"></a>Two terms on every nonsquare product | For total multiplicity gcd one, the two-term conclusion still needs a contradiction or descent when every pair has gcd greater than two. Even finding a shared exponent on two whole terms would leave the corresponding repeated-exponent equations. [Remaining signed equation](PairedMultiplicities.md#the-remaining-global-equation) · [Unrestricted question](research/records/two-terms-detect-common-exponents-outside-two-and-three.json) |
 | <a name="excluding-the-rational-comparisons"></a>Excluding the rational comparisons | The remaining rational curves can have the required reduction types. Reopen with an unconditional way to use the three original powers to exclude their torsion matches. A bounded list alone supplies neither an exponent cutoff for those matches nor a deduction that every least counterexample enters this case. [Exact comparison and gap](FixedFreyTargets.md#what-the-comparison-forces-on-the-same-equality) |
 | <a name="a-divisor-congruent-to-one-on-its-own-base"></a>A divisor congruent to one on its own base | The existence of such a prime on at least one actual $w^p$ remains open, including when the multiplicities above 3 have gcd one. A relation using three global powers and forcing a divisor of that same base would reopen the route. The modular contradiction would also need a retained companion prime and forbidden Frobenius at the divisor obtained. [Test and obstruction](Results.md#a-prime-divisor-congruent-to-one-modulo-the-exponent-on-its-base) · [Research record](research/records/base-divisor-congruent-to-one-modulo-its-exponent.json) |
 | <a name="odd-multiplicity-above-three-at-least-height"></a>Odd multiplicity above three at least height | After removing 2 and 3, the square case is still open in a least counterexample. The smaller even half can lack a third power, and the prescribed first prime multiplicities can all occur on a square norm. Reopen with a way to force a power of the entire smaller half or to force failure on an entire coordinate. [Descent and obstruction](SquareNormHalves.md) · [Standing question](research/records/odd-multiplicity-above-three-at-least-height.json) |

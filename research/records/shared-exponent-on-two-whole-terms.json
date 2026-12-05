@@ -1,0 +1,56 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "shared-exponent-on-two-whole-terms",
+  "question": "Must a shared exponent survive when the factors of 2 and 3 are restored?",
+  "source": "Results.md#a-shared-exponent-on-two-whole-terms",
+  "based_on": "b9d8933313159c1d954a658197be490313c22ef5",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Choose any least-height primitive positive equality in three nonunit integer powers across all reduced signatures. For term i put mᵢ=gcd of its prime multiplicities above 3 and Mᵢ=gcd of all its prime multiplicities, using zero for an empty gcd."
+    },
+    {
+      "role": "extra",
+      "statement": "Assume gcd(mᵢ,mⱼ)>2 on each of the three pairs. This selects the complementary case to the two-term test."
+    },
+    {
+      "role": "reported",
+      "statement": "Failure of the two-term test requires total gcd one, three nonempty supports above 3, and pairwise coprime pair gcds greater than two. When both odd terms are squares, failure also requires that the even term have dyadic valuation five and be divisible by three.",
+      "source": "PairedMultiplicities.md#the-remaining-global-equation"
+    }
+  ],
+  "claim": "Every least-height equality satisfying the extra hypothesis has gcd(Mᵢ,Mⱼ)>2 for some pair. Equivalently two whole terms admit a common reduced exponent, either 4 or an odd prime.",
+  "connection": "This would give every least counterexample either primes on two terms detecting their partner’s label or a presentation with a repeated reduced exponent. In particular an equality having only presentations with three distinct labels would have two companion witnesses. Neither alternative alone excludes that equality.",
+  "method": "It suffices to examine separate terms U,V carrying 2,3, with W prime to six. Keep the exact α=v₂(U), β=v₃(V), the pair gcds a,b,c and all actual whole-term labels. Use the signed additive equation with the two coprime exponents on W to test whether gcd(a,α,β), gcd(b,α) and gcd(c,β) can all be at most two.",
+  "outcome": "open",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "Results.md#a-shared-exponent-on-two-whole-terms",
+      "scope": "If three is absent or lies on the even term, both odd terms retain their shared exponent. For separate owners the three gcd formulas follow from restoring the full valuations. The example 165,21,35 with depths 11,3 tests these formulas alone."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "PairedMultiplicities.md#the-remaining-global-equation",
+      "scope": "A single rational scale cannot absorb a missing prime valuation in the three weighted powers. A primitive sum with two whole powers tests the local conditions at two and three while lacking the third global power."
+    }
+  ],
+  "remaining": "Use the three whole powers and their exact signed equality to force a common exponent on a whole pair or identify a global obstruction to the proposed transfer. In the unresolved placement at least one odd term is nonsquare. The two-term question also remains open on repeated-exponent equalities.",
+  "related": [
+    {
+      "relation": "depends_on",
+      "id": "two-terms-detect-common-exponents-outside-two-and-three"
+    },
+    {
+      "relation": "depends_on",
+      "id": "pair-detection-from-the-two-odd-squares"
+    },
+    {
+      "relation": "consults",
+      "id": "common-powers-at-a-bounded-inverse-denominator"
+    }
+  ]
+}
