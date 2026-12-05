@@ -1,0 +1,52 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "two-terms-detect-common-exponents-outside-two-and-three",
+  "question": "Can two terms already rule out every common exponent above two after removing 2 and 3?",
+  "source": "Results.md#common-exponents-on-pairs-of-terms-outside-two-and-three",
+  "based_on": "83dd372c58deaa83a5cf3eceed7696af6f760e84",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "If any primitive positive equality X+Y=H exists with three nonunit integer bases and independently varying reduced exponents (4 or an odd prime), take any such equality minimizing H over all signatures. Let mᵢ be the gcd of the valuations at primes greater than 3 of term i, with gcd of an empty set defined to be zero."
+    },
+    {
+      "role": "reported",
+      "statement": "For every such equality at every height G=gcd(m₁,m₂,m₃) is one or two. Each prime belongs to at most one term by primitivity.",
+      "source": "FreyDivisionFields.md#the-common-exponent-outside-two-and-three"
+    }
+  ],
+  "claim": "Every least-height equality in the setting has a pair i≠j with gcd(mᵢ,mⱼ) equal to one or two. The choice of pair may depend on the equality.",
+  "connection": "This would eliminate the case where every pair of terms shares an exponent greater than two outside 2 and 3. For each member of the selected pair, the other supplies a prime greater than 3 of multiplicity indivisible by the first member’s actual label. A further argument is needed to turn those primes into a contradiction.",
+  "method": "In a failure with all three mᵢ positive, analyze the three pairwise coprime factors dᵢⱼ=gcd(mᵢ/G,mⱼ/G)>1. Track the factors of 2 and 3 separately on the actual terms and use the signed additive equation or a strict descent. Examine both G=1 and G=2 and distinguish powers of a whole term from powers of its part above 3.",
+  "outcome": "open",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "Results.md#common-exponents-on-pairs-of-terms-outside-two-and-three",
+      "scope": "The gcd identities give the selected pair when one mᵢ is zero. In any remaining failure the part of term i supported on primes above 3 is a (G dᵢⱼ dᵢₖ)th power with pairwise coprime dᵢⱼ. The example 15,21,35 is a pattern of multiplicities and makes no assertion of an additive equality."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "SquareProductDescent.md#which-labels-remain",
+      "scope": "On the branch G=2, genuine prime exponents at least five cannot be shared by two whole terms. Exponents shared after removing 2 and 3 need not apply to whole terms."
+    }
+  ],
+  "remaining": "An unrestricted least counterexample could have positive mᵢ and all three pair gcds greater than two. Handle the actual dyadic and triadic factors for that case. Even the desired pair would leave open the placement of a prime in the forbidden set for an actual base.",
+  "related": [
+    {
+      "relation": "depends_on",
+      "id": "common-exponent-of-multiplicities-outside-two-and-three"
+    },
+    {
+      "relation": "consults",
+      "id": "label-restrictions-with-even-multiplicities-above-three"
+    },
+    {
+      "relation": "consults",
+      "id": "fixed-rational-curves-for-a-common-prime-exponent"
+    }
+  ]
+}

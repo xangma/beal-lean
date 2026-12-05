@@ -6,11 +6,11 @@
 
 ## Current direction
 
-### Do bounded prime exceptions force a comparison with finitely many rational elliptic curves?
+### Can two terms already rule out every common exponent above two after removing 2 and 3?
 
-Write $T=XYH$ for the product in a primitive three-power equality $X+Y=H$. After removing 2 and 3, the remaining prime multiplicities have gcd one or two. Now choose **any** bound $B\ge3$ and suppose at least one prime above $B$ divides $T$. What if every such prime has multiplicity divisible by the same large prime $p$? Must the Frey curve of the equality have the same Galois action on its $p$-torsion as one of finitely many rational elliptic curves computable from $B$ alone? Each comparison curve should have good reduction above $B$, where the actual curve has at least one bad prime. This tests every signature and height under the stated divisibility condition. [Research record](research/records/fixed-rational-curves-for-a-common-prime-exponent.json) · [Precise target](Results.md#rational-elliptic-curves-for-a-common-exponent-outside-bounded-primes)
+In any primitive equality $X+Y=H$ in three nonunit powers, remove every factor of 2 and 3 from its terms. The product that remains has prime multiplicities with gcd one or two. Does the same hold for the product of **some two terms** in every counterexample of least height? If so, each selected term has a prime above 3 whose multiplicity is indivisible by the exponent on the other. This would locate a prime on each of two actual terms with no prescribed signature, prime divisor or modular comparison. [Research record](research/records/two-terms-detect-common-exponents-outside-two-and-three.json) · [Exact question and remaining case](Results.md#common-exponents-on-pairs-of-terms-outside-two-and-three)
 
-The previous test asked for a prime $q\equiv1\bmod p$ dividing an actual base $w$ carrying exponent $p\ge5$. At every height, the two natural signed cyclotomic factors from the companion powers can share only 1 or $p$ with $w^p$. Explicit sums also pass the power tests at every prime of the three proposed bases to arbitrary precision while another prime occurs just once in the prospective third power. Forcing the divisor from three genuine integer powers remains open on both the square and nonsquare branches. [Proof and examples](BaseDivisorOrders.md) · [Square-branch descent](SquareNormHalves.md)
+The latest theorem applies when a prime $p$ divides every multiplicity at primes above a chosen bound $B$, and at least one such prime divides $XYH$. Above an explicit cutoff $P_0(B)$, the equality's Frey curve has the same $p$-torsion Galois module as a nonisogenous curve on a finite list. In that range $p$ cannot divide $XYH$, and every prime $\ell>B$ dividing $XYH$ must satisfy $4p\le(1+\sqrt{\ell})^2$. An arbitrary counterexample need not supply this common exponent. [Proof and cutoff](FixedFreyTargets.md) · [Verification](Results.md#rational-elliptic-curves-for-a-common-exponent-outside-bounded-primes)
 
 ## Pathways to resolving the conjecture
 
@@ -27,7 +27,7 @@ config:
 ---
 flowchart TD
     accTitle: Which arguments reach a primitive Beal equality
-    accDescr: The companion factors meet a designated power only in one or its exponent. The active question asks whether a common prime exponent outside bounded primes forces a comparison with a finite list of rational elliptic curves.
+    accDescr: A large common prime exponent outside bounded primes forces a finite list of elliptic curves. The active question asks whether two of the three terms at least height already have multiplicity gcd one or two beyond the primes 2 and 3.
     B["A hypothetical primitive equality"]
     B -->|Squarefree parts of all three terms| SC["A smaller positive primitive sum exists<br/>in the same three square classes"]
     SC --> SM["Retired · Use a minimum-height conic point<br/>to descend with all three powers"]
@@ -231,9 +231,12 @@ flowchart TD
     COF -.-> BSD["Parked · Force a base divisor congruent<br/>to one modulo its own exponent"]
     B -->|Two true powers pass every tested precision| COT["Retired · Detect the third power using<br/>only the primes of the candidate bases"]
     BSD -.->|Need a retained witness and forbidden class| PF
-    GCDV -.->|Allow any bound on the omitted primes| FRC["Does a large common prime exponent force<br/>a match with a fixed rational elliptic curve?"]
+    B -->|Large common exponent beyond a chosen prime bound| FRC["The Frey curve matches a rational curve<br/>on an explicitly bounded list"]
+    FRC --> OPR["The exponent divides none of the terms<br/>and omitted odd primes have a lower bound"]
+    FRC -.-> FRG["Parked · Exclude nonisogenous curves<br/>with matching p-torsion"]
+    GCDV -.-> TPW["At least height, do two terms already have<br/>multiplicity gcd one or two beyond 2 and 3?"]
     classDef active fill:#d9f4e9,stroke:#24624c,color:#123c2f,stroke-width:3px
-    class FRC active
+    class TPW active
     click B href "Beal.lean"
     click SC href "#a-smaller-sum-in-the-same-square-classes"
     click SM href "#minimum-height-conic-descent"
@@ -316,7 +319,10 @@ flowchart TD
     click COF href "#companion-factors-at-the-designated-base"
     click COT href "#power-tests-at-the-candidate-bases"
     click BSD href "#a-divisor-congruent-to-one-on-its-own-base"
-    click FRC href "#current-direction"
+    click FRC href "#finite-rational-comparison-curves"
+    click OPR href "#primes-omitted-from-the-comparison"
+    click FRG href "#excluding-the-rational-comparisons"
+    click TPW href "#current-direction"
     click RW href "#retained-primes-from-the-cube-bases"
     click MF href "#mod-three-at-a-forced-cube-base-prime"
     click CAT href "#the-joint-root-degree-and-height"
@@ -421,6 +427,8 @@ Each route links to its hypotheses and evidence. The [full results catalogue](Re
 
 | Route | Result and evidence |
 | --- | --- |
+| <a name="finite-rational-comparison-curves"></a>Finite rational comparison curves | Fix $B\ge3$. Suppose $p>P_0(B)$ divides every multiplicity above $B$ and some prime there divides $XYH$. The Frey curve then matches a nonisogenous rational elliptic curve on a computable list depending only on $B$. The comparison has full rational 2-torsion, good reduction above $B$, and multiplicative reduction at some prime between 5 and $B$. [Proof, cutoff and algorithm](FixedFreyTargets.md) · [Research record](research/records/fixed-rational-curves-for-a-common-prime-exponent.json) |
+| <a name="primes-omitted-from-the-comparison"></a>Primes omitted from the comparison | Under the same bounded-prime hypothesis and cutoff, $p\nmid XYH$. Each odd prime at most $B$ dividing $XYH$ stays in the conductor. Each prime $\ell>B$ dividing $XYH$ satisfies $4p\le(1+\sqrt{\ell})^2$. [Local proof](FixedFreyTargets.md#what-the-comparison-forces-on-the-same-equality) · [Research record](research/records/omitted-primes-in-a-bounded-conductor-frey-comparison.json) |
 | <a name="companion-factors-at-the-designated-base"></a>Companion factors at the designated base | For any actual $w^p$ with prime $p\ge5$, write the companions as $U^h,V^h$ using the gcd of their maximal exponents. Both $\gcd(w^p,\Phi_p(U,\pm V))$ divide $p$. Thus neither factor can supply a prime congruent to one modulo $p$ on this base. [Proof and criterion for equality](BaseDivisorOrders.md#the-order-supplied-by-the-companion-roots) · [Research record](research/records/companion-root-orders-at-a-designated-base.json) |
 | <a name="descent-through-the-smaller-even-half"></a>Descent through the smaller even half | Let the odd terms be $a^2,c^2=H$, with $c=c_0^s$ and $s$ an odd prime. In the three remaining square classes, if $a$ has exponent at least three and $s\nmid aO$ for the odd half $O$ of $c\pm a$, a power of exponent at least three on the smaller even half gives a primitive three-power equality of height $<H^{1/(2s)}$. [Theorem](SquareNormHalves.md#the-strict-descent) · [Research record](research/records/descent-from-the-even-half-of-a-square-norm-root.json) |
 | <a name="three-prime-orders-on-a-square-norm"></a>Three prime orders on a square norm | Write $B^e=c^2-a^2=d b^2$ with $d=2,3,6$ and $c=c_0^s$. For prime $s>30$ the norm-one element has orders $s,2s,4s$ at three distinct primes dividing $(c-a)/2$, $(c+a)/2$ and $a$, respectively. If $B$ has just two odd prime divisors, then $d=2$ and $s\mid a$. At minimum height, $e\ge7$ and $s\nmid aO$ require two odd prime divisors on the even half and a third on the odd half $O$. [Proof and hypotheses](SquareNormHalves.md#three-orders-on-the-actual-coordinates) · [Research record](research/records/three-orders-in-a-square-norm-lehmer-pair.json) |
@@ -566,6 +574,7 @@ Each route links to its hypotheses and evidence. The [full results catalogue](Re
 
 | Route | Reopening condition and evidence |
 | --- | --- |
+| <a name="excluding-the-rational-comparisons"></a>Excluding the rational comparisons | The remaining rational curves can have the required reduction types. Reopen with an unconditional way to use the three original powers to exclude their torsion matches. A bounded list alone supplies neither an exponent cutoff for those matches nor a deduction that every least counterexample enters this case. [Exact comparison and gap](FixedFreyTargets.md#what-the-comparison-forces-on-the-same-equality) |
 | <a name="a-divisor-congruent-to-one-on-its-own-base"></a>A divisor congruent to one on its own base | The existence of such a prime on at least one actual $w^p$ remains open, including when the multiplicities above 3 have gcd one. A relation using three global powers and forcing a divisor of that same base would reopen the route. The modular contradiction would also need a retained companion prime and forbidden Frobenius at the divisor obtained. [Test and obstruction](Results.md#a-prime-divisor-congruent-to-one-modulo-the-exponent-on-its-base) · [Research record](research/records/base-divisor-congruent-to-one-modulo-its-exponent.json) |
 | <a name="odd-multiplicity-above-three-at-least-height"></a>Odd multiplicity above three at least height | After removing 2 and 3, the square case is still open in a least counterexample. The smaller even half can lack a third power, and the prescribed first prime multiplicities can all occur on a square norm. Reopen with a way to force a power of the entire smaller half or to force failure on an entire coordinate. [Descent and obstruction](SquareNormHalves.md) · [Standing question](research/records/odd-multiplicity-above-three-at-least-height.json) |
 | <a name="height-from-the-common-primes"></a>Height from the common primes | The target is $\log\log H\le K(Q+\log J)$ with absolute effective $K$. In any sequence escaping this bound both disjoint products $E_2/J$ and $E_3/J$ must grow on one base. Reopen with an implication from all three powers that controls either product or bounds the height when both grow. [Precise growth conditions](MedianPowerRemainders.md#what-the-three-actual-roots-change) · [Research record](research/records/median-height-from-primes-of-multiplicity-coprime-to-six.json) |
