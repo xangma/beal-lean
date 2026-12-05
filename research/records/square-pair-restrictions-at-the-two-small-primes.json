@@ -1,0 +1,31 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "square-pair-restrictions-at-the-two-small-primes",
+  "question": "Which even pair gcds and dyadic depths survive the square-target comparison?",
+  "source": "SquarePairDetection.md#the-signed-equations-in-the-even-edge-case",
+  "based_on": "2867225b6f778b16864bdbf3fd0ca945bdae4dfe",
+  "hypotheses": [
+    {"role": "setting", "statement": "A primitive positive equality in three nonunit powers of independent reduced labels at any height. For each term m is the gcd of all its multiplicities at primes above three, zero for empty support."},
+    {"role": "extra", "statement": "All three pair gcds exceed two and one is even. In the split placement U owns two, V owns three, W is prime to six, a,b,c are the gcds on UV,UW,VW, and α,β are the full small-prime depths on U,V."},
+    {"role": "reported", "statement": "The three gcds are pairwise coprime. In the split placement c is odd, 3∤m_U, and an even a forces b to be a power of five.", "source": "SharedWholeTerms.md#an-exclusion-at-every-height"}
+  ],
+  "claim": "In the split placement gcd(c,β)=1. For even a, 5∤α. Odd β then forces α=4 and a comparison at level 72, while even β requires a rational 5-isogeny of the square-target curve. For even b one has 2∥b. Even α forces α=4 and V a cube. At α≥6 one has α odd, a a power of five and a rational 5-isogeny. At α=4,5 each prime p≥7 dividing a requires p∤β and the unique level-24 comparison. In the co-owned two-odd-squares exception neither incident edge of the even fifth power contains five. At least one has a prime p≥7 and requires level 24.",
+  "connection": "Rules out families of even-edge failures without bounding labels, prime supports or base multiplicities. The comparison at five distinguishes a forced rational line from an absent newform.",
+  "method": "Keep the signed integer roots in both orderings. Use Bennett–Skinner with the full dyadic depth, the tame inertia action at three for squarefree coefficient 3, and lower conditionally on irreducibility at five. Factor the signed difference of two squares at even depth. For a fourth power on W use the cube-and-fourth theorem and Bennett–Ellenberg–Ng.",
+  "outcome": "proved",
+  "evidence": [
+    {"kind": "written_proof", "covers": "claim", "source": "SquarePairDetection.md#the-signed-equations-in-the-even-edge-case", "scope": "All owners, heights and signs; exact edge and whole-label conditions, signed coprime factors, and discriminant, inertia and weight-two arguments in the following two sections."},
+    {"kind": "reference", "covers": "support", "source": "https://doi.org/10.4153/CJM-2004-002-2", "scope": "Bennett–Skinner Theorems 1.1–1.2, Lemma 2.1, Corollary 3.1 and Lemmas 3.2–3.3. The auxiliary prime can be a stripped exponent. The automatic irreducibility assertion used here starts at seven."},
+    {"kind": "reference", "covers": "support", "source": "https://arxiv.org/pdf/1307.3162#page=7", "scope": "Freitas–Siksek, Theorem 7, over Q for a modular irreducible Frey representation, semistable and finite flat at p, also at p=5."},
+    {"kind": "reference", "covers": "support", "source": "https://people.math.wisc.edu/~ellenberg/BeElNgdraftFINAL.pdf#page=1", "scope": "Bennett–Ellenberg–Ng Theorem 1 excludes the odd-depth positive fourth power plus twice a square when the fourth-power root exceeds one and the target exponent is at least four."},
+    {"kind": "lean_proof", "covers": "support", "source": "SquarePairDetection.lean", "declaration": "Beal.SquarePairDetection.small_modular_curves", "command": "lean SquarePairDetection.lean", "scope": "Exact indices, cusp and elliptic-point counts at levels 6,8,12,18,24,36,72. Level 24 also agrees with LMFDB 24.2.a.a. The lowering and signed Diophantine arguments are written."}
+  ],
+  "remaining": "The forced 5-line or a nonzero comparison space still needs exclusion on the same integer roots. In particular the depth-five co-owned fifth power and the indicated split equations are not decided by this theorem.",
+  "related": [
+    {"relation": "extends", "id": "detecting-pair-when-two-terms-are-squares-outside-six"},
+    {"relation": "extends", "id": "whole-pair-restrictions-in-the-split-placement"},
+    {"relation": "depends_on", "id": "pair-detection-from-the-two-odd-squares"},
+    {"relation": "depends_on", "id": "common-exponent-of-multiplicities-outside-two-and-three"}
+  ]
+}

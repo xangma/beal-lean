@@ -27,8 +27,8 @@
   ],
   "claim": "Whenever at least two stripped terms in such a least equality are squares, some pair has multiplicity gcd at most two. Equivalently, if all three pair gcds exceed two, then all three pair gcds are odd.",
   "connection": "This would exclude the even-pair-gcd branch with no fixed support or exponent. The remaining odd pair gcds would imply R<6H^(1/7), hence an ordinary detecting pair for H≤R^6. Neither a detecting pair nor this height range would in itself exclude a Beal counterexample.",
-  "method": "If an even pair gcd and failure coexist, choose a prime p≥5 from one of the other two pair gcds. The other term is square outside six. Isolate this square term as d z² and retain the actual depths at 2 and 3 on the two terms that are pth powers away from six to obtain a signed primitive equation of signature (p,p,2). Test both the published binary-power theorems and the remaining original whole-power and pair-gcd constraints, for every placement. The chosen p need not be an exponent of a whole term. An admissible modular target in a residual placement must be distinguished from an integer solution.",
-  "outcome": "open",
+  "method": "If an even pair gcd and failure coexist, choose a prime p≥5 from one of the other two pair gcds. The other term is square outside six. Isolate this square term as d z² and retain the actual depths at 2 and 3 on the two terms that are pth powers away from six to obtain a signed primitive equation of signature (p,p,2). Test both the published binary-power theorems and the remaining original whole-power and pair-gcd constraints, for every placement. The chosen p need not be an exponent of a whole term. An admissible modular target in a residual placement must be distinguished from an integer solution. At the two exceptional reciprocal sums also apply the mixed-power assignment theorem to the same three terms.",
+  "outcome": "inconclusive",
   "evidence": [
     {
       "kind": "written_proof",
@@ -47,9 +47,15 @@
       "covers": "support",
       "source": "PairedMultiplicities.md#what-the-two-halves-detect",
       "scope": "The earlier pair proof treats both odd terms square and identifies the exception at dyadic depth five with three on the even term."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "SquarePairDetection.md",
+      "scope": "The direct radical theorem and the remaining even-edge equations. In the deep split case the small level forces reducibility at five; the shallow odd-square comparison can require the unique level-24 form. Whole-label and sign conditions are retained."
     }
   ],
-  "remaining": "Rule out the residual primitive (p,p,2) equations with their actual assigned labels and pairwise power depths or specify which placement and modular comparison still survives. The all-odd failure case and a contradiction on detecting pairs remain open.",
+  "remaining": "The parity implication at unrestricted height remains open. In particular the deep split fifth-power equations require a rational 5-line on the square-target curve, and nonempty shallow comparison spaces remain. Excluding their integer points requires a further use of the whole powers. The linked radical theorem already gives a detecting pair through H≤R^6 regardless of parity.",
   "related": [
     {
       "relation": "extends",
@@ -66,6 +72,14 @@
     {
       "relation": "consults",
       "id": "forced-base-prime-incompatible-with-modular-comparison"
+    },
+    {
+      "relation": "consults",
+      "id": "square-pair-restrictions-at-the-two-small-primes"
+    },
+    {
+      "relation": "consults",
+      "id": "sixth-power-height-exclusion-when-all-three-pairs-fail"
     }
   ]
 }
