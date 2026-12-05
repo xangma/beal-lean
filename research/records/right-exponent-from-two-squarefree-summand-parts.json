@@ -1,0 +1,59 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "right-exponent-from-two-squarefree-summand-parts",
+  "question": "Do the squarefree parts of the two summands bound the exponent on an odd right base?",
+  "source": "Results.md#an-exponent-bound-from-the-two-squarefree-parts",
+  "based_on": "6e7100ff6d258df29b52157843366b5f006c5a32",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Start from any primitive positive equality A^r+B^s=C^p with nonunit integer bases, all three labels independently reduced to four or an odd prime. Use the unique positive squarefree F,G and positive x,y such that A^r=Fx² and B^s=Gy². A,B,C are pairwise coprime. The term heights, prime factors and multiplicities are unrestricted."
+    },
+    {
+      "role": "extra",
+      "statement": "Consider the branch where C is odd and the reduced right label p is a prime greater than 30. Smaller reduced right labels are already bounded by 30. Oddness of the right base is not forced."
+    },
+    {
+      "role": "reported",
+      "statement": "The oriented ideal class in K=Q(√(−FG)) has order dividing p. If it is nontrivial, p divides the computable class number. If it is trivial, there is a conjugate pair giving complementary Lehmer factors at index p and a distinct prime ℓ outside 2FG on each square root such that p divides ℓ−(−FG/ℓ), with the Legendre symbol in parentheses.",
+      "source": "QuadraticPowerDescent.md#odd-right-base-with-other-squarefree-parts"
+    }
+  ],
+  "claim": "There is a computable function P(F,G) that bounds p on this entire odd-right-base branch of primitive three-power equalities, independently of the right base, both summand bases and their labels. Establish or decide the outstanding implication in the principal-class case.",
+  "connection": "A bound would exclude all larger target exponents at each fixed pair of squarefree parts, with both summand exponents and the right support still free. It would leave individual triples below the bound, varying squarefree parts and the even-right-base branch unresolved.",
+  "method": "For p greater than both 30 and the class number, analyze the two Lehmer factors at the actual exponent p of the equality. Determine the valuations of the factors and their prefactors, including primes at 2 and p and any ramified primes. Test whether the original powers force incompatible multiplicities on the pair or bound its index. Use a primitive ordinary norm that is an exact target power to identify precisely where the two summand labels enter. A local test, or an example without both summand powers, can only settle a suitably restricted assertion.",
+  "outcome": "open",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "QuadraticPowerDescent.md#odd-right-base-and-two-squarefree-left-bases",
+      "scope": "For squarefree larger-than-one left bases and odd left exponents the oriented class has exact order twice the right exponent. The proof tracks the complementary coordinates. General base multiplicities fall outside the exact-order theorem."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "QuadraticPowerDescent.md#odd-right-base-with-other-squarefree-parts",
+      "scope": "For general squarefree parts at an odd right base this gives the ideal-class alternative and a different prime on each coordinate in the principal case. It proves existence and an order congruence for the primes, without bounding the index from F and G alone."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://link.springer.com/article/10.1007/s11139-021-00408-9",
+      "scope": "Patel’s construction and primitive-divisor argument apply to a generalized Lebesgue–Ramanujan–Nagell equation under its stated hypotheses. In the present application one of its coefficients contains a varying square, so its fixed-coefficient exponent bound cannot simply be applied."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://oskar-bordeaux.fr/handle/20.500.12278/166397",
+      "scope": "Bilu, Hanrot and Voutier establish the existence of a primitive prime divisor at every index greater than 30 for a Lucas or Lehmer pair meeting their hypotheses. Its multiplicity must be controlled separately."
+    }
+  ],
+  "remaining": "No contradiction or computable P(F,G) is established for a principal oriented class and two arbitrary exact companion powers. Even such a bound would depend on data that can grow in a counterexample and would not address an even right base.",
+  "related": [
+    {"relation": "consults", "id": "squarefree-parts-of-the-two-summands-at-a-dyadic-target"},
+    {"relation": "consults", "id": "primitive-denominator-primes-at-the-largest-index-prime-power"},
+    {"relation": "consults", "id": "rank-ten-from-a-primitive-point-on-the-diagonal-sextic"}
+  ]
+}

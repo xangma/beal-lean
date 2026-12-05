@@ -6,11 +6,11 @@
 
 ## Current direction
 
-### Can the point from a primitive Beal equality have a torsion projection?
+### Do the squarefree parts of the two summands bound the exponent on an odd right base?
 
-Every primitive equality supplies a rational point $P$ on a diagonal sextic by extracting sixth powers from its three terms. The Jacobian of this curve has ten elliptic factors over $\mathbb Q$. On the coefficients of $2^7\cdot378569+13^5=5^{11}$ all ten factors are pairwise nonisogenous. Thus the coefficient identity and two genuine odd powers can leave at most one independent map to any given elliptic curve. The even term in this example has a prime of multiplicity one. [Ten factors and their arithmetic](DiagonalSextic.md#distinguishing-the-coefficient-twists) · [Two-map proposal](research/records/repeated-elliptic-factor-of-the-diagonal-sextic.json)
+For a primitive equality $A^r+B^s=C^p$, write $A^r=F x^2$ and $B^s=G y^2$ with $F,G$ squarefree. Can one give a computable upper bound $P(F,G)$ on $p$ when $C$ is odd, while both summand bases, their exponents and the prime factors of $C$ vary? For a large prime $p$ there are two possibilities in the imaginary quadratic field $\mathbb Q(\sqrt{-FG})$. A nontrivial ideal class of order $p$ already bounds $p$ by the class number. In the other case the two summands give complementary Lehmer factors at the same index $p$. The next test asks whether their prime multiplicities can satisfy both original power conditions. Even right bases and unbounded $F,G$ remain outside a uniform conclusion. [Research record](research/records/right-exponent-from-two-squarefree-summand-parts.json) · [Known alternatives and next test](Results.md#an-exponent-bound-from-the-two-squarefree-parts)
 
-The next test uses the point $P$ itself. Let $H_C$ be the degree-six divisor class cut out by a line. Can the image of $6[P]-H_C$ on any of the ten factors have finite order when all three original terms are genuine Beal powers? The aim is to determine the exceptional ratios of a summand to the total, and to check the three actual terms for each ratio. If all ten images must have infinite order, a rank-zero factor would exclude the whole coefficient tuple. Tuples with ten positive-rank factors would still need a different argument. [Research record](research/records/torsion-projections-of-the-primitive-sextic-point.json) · [Definition of the maps and the finite test](Results.md#torsion-images-of-the-primitive-sextic-point)
+The previous test showed that the diagonal sextic attached to **every** primitive sum $m+n=H$ with $m,n>1$ has ten independent points of infinite order on its genus-ten Jacobian. Even $2+3=5$ has all ten. Only $1+1=2$, $1+3=4$ and $1+8=9$, up to exchange, have a torsion projection. The classical Chabauty rank condition fails throughout the nonunit family. [Rank proof and exceptions](SexticPointProjections.md) · [Verified record](research/records/rank-ten-from-a-primitive-point-on-the-diagonal-sextic.json)
 
 ## Pathways to resolving the conjecture
 
@@ -27,7 +27,7 @@ config:
 ---
 flowchart TD
     accTitle: Which arguments reach a primitive Beal equality
-    accDescr: The diagram traces the consequences of a hypothetical primitive Beal equality. The global diagonal sextic has ten rational elliptic factors. A repeated factor can fail with two genuine powers. The active question tests the torsion images of the point supplied by all three integer powers.
+    accDescr: The diagram traces the consequences of a hypothetical primitive Beal equality. The diagonal sextic Jacobian has rank at least ten on all primitive sums with nonunit summands. The active question tests the two summand powers at the actual exponent on an odd right base.
     B["A hypothetical primitive equality"]
     B -->|Squarefree parts of all three terms| SC["A smaller positive primitive sum exists<br/>in the same three square classes"]
     SC --> SM["Retired · Use a minimum-height conic point<br/>to descend with all three powers"]
@@ -164,7 +164,10 @@ flowchart TD
     C2D -->|A passing pair persists at unbounded depths| C2O["Retired · Bound every even depth<br/>using the two local square classes"]
     B -->|Keep all three sixth-power-free coefficients| S6D["The diagonal sextic has ten elliptic<br/>factors over the rationals"]
     S6D -->|A primitive two-power sum separates all ten factors| S6M["Retired · Force two rational maps to one<br/>elliptic curve from the coefficients alone"]
-    S6D -.->|Use the point from the three global powers| S6T["Can any of its ten elliptic<br/>images have finite order?"]
+    S6D -->|Use the point from any primitive sum with nonunit summands| S6T["Ten independent points give rank at least ten<br/>on the genus-ten Jacobian"]
+    S6T --> S6R["Retired · Apply classical Chabauty<br/>to this realized sextic"]
+    B -->|Odd right base and a large prime exponent| LQD["A class of order p or two distinct primes<br/>in the summand square roots"]
+    LQD -.->|Test both summand powers at the same index p| LQP["Can the two squarefree parts bound<br/>the right exponent?"]
     CBF -.-> CBH["Parked · Compute a height cutoff<br/>for every cube-free product"]
     B -->|Test cube-free parts supported on two and three| CBS["The rank and denominator tests reduce<br/>nine cube classes to two assignments"]
     CBS -->|Modulo nine excludes both| CBQ["Every counterexample has a prime at least five<br/>left after removing cubes"]
@@ -205,7 +208,7 @@ flowchart TD
     CG --> RG["Retired · Recover the parameter from varying<br/>rank-two polarized moduli over Q"]
     DA -.-> DP["Parked · Exclude the remaining cases<br/>where p is the only odd witness"]
     classDef active fill:#d9f4e9,stroke:#24624c,color:#123c2f,stroke-width:3px
-    class S6T active
+    class LQP active
     click B href "Beal.lean"
     click SC href "#a-smaller-sum-in-the-same-square-classes"
     click SM href "#minimum-height-conic-descent"
@@ -311,7 +314,10 @@ flowchart TD
     click C2O href "#a-depth-ceiling-from-the-two-odd-targets"
     click S6D href "#the-ten-elliptic-factors-of-the-diagonal-sextic"
     click S6M href "#two-maps-from-the-sextic-coefficients"
-    click S6T href "#current-direction"
+    click S6T href "#ten-independent-points-on-the-diagonal-sextic"
+    click S6R href "#classical-chabauty-on-the-primitive-sextic"
+    click LQD href "#the-two-primes-at-an-odd-right-base"
+    click LQP href "#current-direction"
     click CBS href "#cube-free-parts-supported-on-two-and-three"
     click CBQ href "#a-prime-beyond-three-in-every-cube-free-product"
     click C2L href "#local-comparisons-at-two-fixed-cube-free-parts"
@@ -369,6 +375,8 @@ Each route links to its hypotheses and evidence. The [full results catalogue](Re
 
 | Route | Result and evidence |
 | --- | --- |
+| <a name="ten-independent-points-on-the-diagonal-sextic"></a>Ten independent points on the diagonal sextic | Every positive coprime sum with both summands greater than one gives ten independent rational points of infinite order on its Jacobian. The only positive primitive sums with a torsion projection are the three unit cases listed in the proof, and each such projection is zero. [Theorem](SexticPointProjections.md) · [Research record](research/records/rank-ten-from-a-primitive-point-on-the-diagonal-sextic.json) |
+| <a name="the-two-primes-at-an-odd-right-base"></a>The two primes at an odd right base | For a primitive Beal sum with an odd right base and a prime $p>30$ dividing its exponent, the oriented quadratic ideal class has order $p$ or each summand square root has its own prime divisor outside $2FG$ of the order prescribed in the proof. Prime multiplicities remain essential to the new question. [Earlier dichotomy](QuadraticPowerDescent.md#odd-right-base-with-other-squarefree-parts) · [Current test](Results.md#an-exponent-bound-from-the-two-squarefree-parts) |
 | <a name="the-ten-elliptic-factors-of-the-diagonal-sextic"></a>The ten elliptic factors of the diagonal sextic | For every nonzero rational coefficient triple, ten elliptic curves give the entire genus-ten Jacobian up to isogeny over $\mathbb Q$. For pairwise coprime positive coefficients, consider on each coefficient the gcd of six and the valuations at its prime divisors greater than three. If each gcd is one, the inertia orders distinguish all ten rational isogeny classes. [Decomposition and criterion](DiagonalSextic.md#the-ten-factors-over-the-rationals) · [Proved record](research/records/rational-elliptic-factors-and-inertia-of-a-diagonal-sextic.json) |
 | <a name="the-two-square-classes-above-depth-six"></a>The two square classes above depth six | At $v_2(E)\ge7$, each cubic factor has the local square class of its odd target’s squarefree part. The signs, a unit test modulo 16 and two divisibility conditions decide every such depth for each fixed pair of global classes. If all large depths fail, the only remaining even labels are $3,4,5$. [Complete criterion](OddTargetDepth.md#the-local-criterion) · [Proved record](research/records/deep-dyadic-classes-for-both-odd-targets.json) |
 | <a name="the-square-class-at-two-for-varying-coefficients"></a>The square class at 2 for varying coefficients | For primitive $4u^3+b^2v^3=w^4$ with $b>1$ odd and squarefree, $3\nmid b$ and $u$ even, write $t^3=4b$. Then $4u+t^2v$ is a square in the cubic field at 2 exactly when $4\mid u$. If $3\mid w$ and every allowed global class is nonsquare there, a genuine Beal power on the even term must have exponent five. The coefficient test passes at $b=7$. Infinitude for such $b$ is open. [Proof](FourthPowerCovers.md#a-dyadic-criterion-with-varying-cubic-coefficients) · [Research record](research/records/dyadic-square-class-for-a-variable-cubic-coefficient.json) |
@@ -543,6 +551,7 @@ Each route links to its hypotheses and evidence. The [full results catalogue](Re
 
 | Route | Demonstrated obstacle and evidence |
 | --- | --- |
+| <a name="classical-chabauty-on-the-primitive-sextic"></a>Classical Chabauty on the primitive sextic | Every realized nonunit primitive sum has Jacobian rank at least the genus, ten. A multiplicity-one elliptic target also has positive rank. Any repeated target still requires a separate rank comparison to give a height bound. [Rank argument](SexticPointProjections.md#rank-and-the-height-test) · [Research record](research/records/torsion-projections-of-the-primitive-sextic-point.json) |
 | <a name="two-maps-from-the-sextic-coefficients"></a>Two maps from the sextic coefficients | The primitive sum $2^7\cdot378569+13^5=5^{11}$ has actual sixth-power-free coefficients $(2\cdot378569,13^5,5^5)$ and two genuine odd powers. Each rational elliptic target admits at most one independent map from its sextic modulo constants. Whether the third global power imposes a further condition remains open. [Witness and proof](DiagonalSextic.md#distinguishing-the-coefficient-twists) · [Refuted guarantee](research/records/repeated-elliptic-factor-of-the-diagonal-sextic.json) |
 | <a name="a-depth-ceiling-from-the-two-odd-targets"></a>A depth ceiling from the two odd targets | The same global classes from $2^7\cdot378569+13^5=5^{11}$ pass both tests at 2 for each depth $7+21j$, $j\ge0$, with labels $(7,5,11)$. Integer lifts keep the two odd powers and fail the even power at $378569$. The lifted even cube-free coefficient is prescribed only in $\mathbb Q_2$. [Construction](OddTargetDepth.md#a-simultaneous-control-with-three-odd-labels) · [Refuted bound](research/records/dyadic-depth-from-both-odd-targets.json) |
 | <a name="rank-one-chabauty-at-588"></a>Rank-one Chabauty at 588 | The surviving genus-two Jacobian has rank two. The difference of the points at infinity and an explicit rational degree-two divisor class generate a subgroup of odd index. Classical Chabauty requires rank below the genus. Every remaining prime exponent passes the tests at $2,3,7$ on the zero class modulo two. The eligible rational points remain open. [Exact rank and local checks](FourthPowerCovers.md#exact-rank-of-the-genus-two-jacobian) · [Rank record](research/records/rank-two-on-the-588-genus-two-curve.json) |
