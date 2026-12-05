@@ -6,11 +6,11 @@
 
 ## Current direction
 
-### Can the prime multiplicities outside 2 and 3 have a common divisor greater than two?
+### Must a least-height counterexample have a prime above three of odd multiplicity?
 
-Multiply the three terms of a primitive equality $X+Y=H$ and remove all factors of 2 and 3. Can the resulting integer be a perfect power of exponent greater than two? The project has excluded cubes and fourth powers. This leaves the prime exponents $p\ge5$. Excluding those too would force, for each $p$, a prime $\ell\ge5$ whose multiplicity in $XYH$ is indivisible by $p$. If $p$ labels an actual term, that prime must divide one of the other two. Every choice of the three Beal exponents is included. [Research record](research/records/common-exponent-of-multiplicities-outside-two-and-three.json) · [Proposed test](Results.md#the-common-exponent-outside-two-and-three)
+Multiply the three terms of a primitive equality $X+Y=H$ and remove all factors of 2 and 3. The resulting integer is never a perfect power of exponent greater than two. For each exponent labelling one of the original terms, some prime at least five occurs on a differently labelled term with multiplicity indivisible by that exponent. Thus at least two of the three bases have a prime factor above three, at every height. [Theorem and proof](FreyDivisionFields.md#the-common-exponent-outside-two-and-three) · [Verified result](Results.md#the-common-exponent-outside-two-and-three)
 
-The last checkpoint gave a height bound for every primitive sum of nonunits. Let $Q$ be the middle of the largest prime factors of its three terms. Above $Q$, multiply the primes of odd multiplicity to obtain $E_2$, and those of multiplicity indivisible by three to obtain $E_3$. Then $\log\log H\le402Q+5\min(\log E_2,\log E_3)$. The two products can contain different primes. Improving the bound to use their gcd still requires an argument that uses the three powers together. [Proof and constants](MedianPowerRemainders.md) · [Where the two field comparisons stop](MedianPowerRemainders.md#what-the-three-actual-roots-change)
+Could the remaining integer be a square in a counterexample of smallest height? If so, the two odd terms are squares $a^2,c^2$, and their difference is the even term $B^e=d b^2$ with $d\in\{1,2,3,6\}$. Both $a$ and $c$ are themselves nonunit perfect powers. The next test uses these powers to seek a smaller equality by factoring $a^2+d b^2$ and $c^2-d b^2$. A successful descent would leave only the case where some prime above three has odd multiplicity. Excluding that case would still be necessary for Beal. [Research record](research/records/odd-multiplicity-above-three-at-least-height.json) · [Scope of the test](Results.md#an-odd-multiplicity-above-three-at-least-height)
 
 ## Pathways to resolving the conjecture
 
@@ -27,7 +27,7 @@ config:
 ---
 flowchart TD
     accTitle: Which arguments reach a primitive Beal equality
-    accDescr: The diagram traces the consequences of a hypothetical primitive Beal equality. Square and cube remainders give separate height bounds. The active question asks whether the multiplicities of the primes above three can share an exponent greater than two.
+    accDescr: At every height the multiplicities on primes above three have gcd one or two. The active question asks whether a smaller three-power equality must exist in the square case.
     B["A hypothetical primitive equality"]
     B -->|Squarefree parts of all three terms| SC["A smaller positive primitive sum exists<br/>in the same three square classes"]
     SC --> SM["Retired · Use a minimum-height conic point<br/>to descend with all three powers"]
@@ -218,10 +218,11 @@ flowchart TD
     B --> CG["The four-point factor has good reduction<br/>away from the signature primes and 2"]
     CG --> RG["Retired · Recover the parameter from varying<br/>rank-two polarized moduli over Q"]
     DA -.-> DP["Parked · Exclude the remaining cases<br/>where p is the only odd witness"]
-    CBQ -.-> GCDV["Can all prime multiplicities outside 2 and 3<br/>share an exponent greater than two?"]
-    KFW -.-> GCDV
+    CBQ --> GCDV["The prime multiplicities outside 2 and 3<br/>have gcd one or two"]
+    KFW --> GCDV
+    GCDV -.-> GD1["Must a least counterexample have a prime<br/>above three of odd multiplicity?"]
     classDef active fill:#d9f4e9,stroke:#24624c,color:#123c2f,stroke-width:3px
-    class GCDV active
+    class GD1 active
     click B href "Beal.lean"
     click SC href "#a-smaller-sum-in-the-same-square-classes"
     click SM href "#minimum-height-conic-descent"
@@ -295,7 +296,8 @@ flowchart TD
     click BPE href "#height-from-either-prime-product"
     click BPK href "#height-from-the-common-primes"
     click BPI href "#removing-both-kinds-of-ramification"
-    click GCDV href "#current-direction"
+    click GCDV href "#the-common-exponent-outside-two-and-three"
+    click GD1 href "#current-direction"
     click RW href "#retained-primes-from-the-cube-bases"
     click MF href "#mod-three-at-a-forced-cube-base-prime"
     click CAT href "#the-joint-root-degree-and-height"
@@ -400,6 +402,7 @@ Each route links to its hypotheses and evidence. The [full results catalogue](Re
 
 | Route | Result and evidence |
 | --- | --- |
+| <a name="the-common-exponent-outside-two-and-three"></a>The common exponent outside two and three | The gcd of the multiplicities at primes $\ell\ge5$ dividing $XYH$ is one or two, at every height. Each actual exponent $d$ has a prime on a differently labelled term whose multiplicity is indivisible by $d$. The prime can depend on $d$. [Proof](FreyDivisionFields.md#the-common-exponent-outside-two-and-three) · [Research record](research/records/common-exponent-of-multiplicities-outside-two-and-three.json) |
 | <a name="height-from-either-prime-product"></a>Height from either prime product | At every height, $\log\log H\le402Q+5\min(\log E_2,\log E_3)$ in every primitive sum of nonunits. If either product divided by their gcd $J$ has logarithm at most $b(Q+\log J)$, the bound improves to $(402+5b)(Q+\log J)$. [Theorem](MedianPowerRemainders.md) · [Research record](research/records/median-height-from-either-power-remainder.json) |
 | <a name="signed-power-tests-at-an-odd-right-base"></a>Signed power tests at an odd right base | For odd $C$ and prime $p\ge5$, suppose an odd summand label $e$ satisfies $e\nmid p-1$ and $p$ does not divide that summand's base. If 2 fails its $e$-th power test modulo $C$, any equality requires $p\mid h(\mathbb Q(\sqrt{-FG}))$. The general criterion accounts for a correction by $p$ and the actual signs for fourth-power labels. [Criterion and hypotheses](LehmerBaseResidues.md#signed-criterion) · [Proved record](research/records/signed-lehmer-power-classes-modulo-the-right-base.json) |
 | <a name="height-from-the-primes-of-two-bases"></a>Height from the primes of two bases | Ordering the three largest base primes puts two entire bases on primes at most the middle value $Q$. A signed superelliptic equation then bounds the height effectively in terms of $Q$ for every choice of labels and every placement. [Explicit inequalities](ExponentGap.md#using-the-primes-of-the-other-summands) |

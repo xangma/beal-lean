@@ -1,0 +1,56 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "odd-multiplicity-above-three-at-least-height",
+  "question": "Must a least-height counterexample have a prime above three of odd multiplicity?",
+  "source": "Results.md#an-odd-multiplicity-above-three-at-least-height",
+  "based_on": "d06735b88108716b15b6bd0ba41755bd97711373",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Assume there exists a primitive positive equality X=A^r, Y=B^s, H=C^u=X+Y with all bases greater than one and each label independently 4 or an odd prime. Choose an equality of minimum H among all such equalities over all labels. Put T=XYH."
+    },
+    {
+      "role": "reported",
+      "statement": "The gcd G of v_ℓ(T) over prime divisors ℓ≥5 is one or two. At least two different bases have a prime above three.",
+      "source": "FreyDivisionFields.md#the-common-exponent-outside-two-and-three"
+    },
+    {
+      "role": "reported",
+      "statement": "If every prime above three has even multiplicity, the odd terms are squares and the even term is their difference. Only two and three can divide the squarefree part of that even term.",
+      "source": "FreyDivisionFields.md#the-quadratic-field-from-the-two-odd-terms"
+    }
+  ],
+  "claim": "Every such minimum-height equality has a prime ℓ≥5 on at least one of its terms with odd v_ℓ(T), equivalently G=1.",
+  "connection": "This would exclude the square case G=2 at minimum height, for arbitrary exponents and base primes. It allows the witness to lie on the even term. A least counterexample with G=1 would still have to be excluded to prove Beal.",
+  "method": "In the G=2 case write the even term B^e=d b²=c²−a² with d squarefree in {1,2,3,6}, H=c² and c>a>1 odd coprime proper powers. Factor a²+d b² in Q(√−d) and c²−d b² in Q(√d), or as rational factors for d=1 on the real side. Test whether the same b and the three genuine powers force a contradiction or an integral primitive three-power equality of smaller height. Account for factors at 2 and 3, units, ideal classes and the degree-two roots possible at a fourth-power label.",
+  "outcome": "open",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "FreyDivisionFields.md#the-common-exponent-outside-two-and-three",
+      "scope": "Reduces the gcd to one or two at every height, independently of all three exponent labels."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "OddSquareNeighbors.md#descent-and-the-exceptional-even-halves",
+      "scope": "Supplies the odd-root and even-term factorization and excludes two odd squares in a least counterexample when the even base has at most one odd prime divisor."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "MedianPowerRemainders.md",
+      "scope": "With G=2 the square remainder product E₂ above the median largest base prime Q is one. The separate height bound then gives log log H≤402Q."
+    }
+  ],
+  "remaining": "The two norm identities are immediate from a hypothetical equality. No general argument produces a smaller primitive equality with all three exponents at least three from them. The outstanding square case permits unbounded height, different exponents on the odd roots and multiple odd prime factors in the even base.",
+  "related": [
+    {"relation": "depends_on", "id": "common-exponent-of-multiplicities-outside-two-and-three"},
+    {"relation": "consults", "id": "odd-multiplicity-prime-on-an-odd-term"},
+    {"relation": "consults", "id": "two-odd-primes-in-the-even-base-of-an-odd-square-equality"},
+    {"relation": "consults", "id": "complementary-lehmer-power-factors-of-a-primitive-sum"},
+    {"relation": "consults", "id": "median-height-from-either-power-remainder"}
+  ]
+}
