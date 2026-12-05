@@ -4,7 +4,7 @@
   "id": "repeated-elliptic-factor-of-the-diagonal-sextic",
   "question": "Does the diagonal sextic always give two independent maps to one elliptic curve?",
   "source": "Results.md#elliptic-maps-from-the-diagonal-sextic",
-  "based_on": "2ef9ff3e4fdfeb9fa0bf747b152eae9df7abd144",
+  "based_on": "7cd366ae025c247f31cd421aaf6f86a7e271737b",
   "hypotheses": [
     {
       "role": "setting",
@@ -21,8 +21,8 @@
   ],
   "claim": "For every such realized coefficient tuple, does there exist an elliptic curve D over Q for which Hom_Q(J_C,D) has rank at least two? Equivalently, since C has a rational point, are there two maps over Q to the same D that are linearly independent over Z modulo constant maps?",
   "connection": "A repeated rational elliptic factor would supply two independent maps. A rank strictly smaller than the number of independent maps, together with explicit height comparisons, could give an effective bound at the given coefficients. A primitive tuple with the two odd powers and no repeated rational elliptic factor would refute the structural guarantee from these data. It would leave open whether the additional global even-power condition forces a different restriction.",
-  "method": "Use the full diagonal sextic, including maps from its lower-degree quotients when useful. Determine the elliptic factors over Q up to Q-isogeny and their multiplicities, or exhibit explicit independent maps to the same elliptic curve. For a negative conclusion certify that all rational elliptic factors occur at most once on one eligible tuple, including any factors missed by visible quotient maps. Distinguish splitting over an extension field from splitting over Q. Retain the integral and original power conditions in any consequence for Beal.",
-  "outcome": "open",
+  "method": "Decompose the full genus-ten Jacobian by ten rational character-pair projectors. Transport the action from the smooth Fermat model, compute exact tame inertia orders at coefficient primes of residue characteristic greater than three, and distinguish all ten on the single prescribed seed. Use End^0 over Q of a rational elliptic curve to pass from multiplicities to ranks of Hom.",
+  "outcome": "refuted",
   "evidence": [
     {
       "kind": "written_proof",
@@ -41,11 +41,39 @@
       "covers": "support",
       "source": "https://people.maths.ox.ac.uk/flynn/arts/art17.pdf#page=2",
       "scope": "Flynn and Wetherell, §1, explain the Dem’janenko–Manin rank condition and explicitness needed for a height bound, illustrated on Fermat quartics. They do not establish the condition for these sextics."
+    },
+    {
+      "kind": "counterexample",
+      "covers": "claim",
+      "source": "DiagonalSextic.md#distinguishing-the-coefficient-twists",
+      "witness": "With q=378569 prime, 2⁷q+13⁵=5¹¹ gives the point (2:1:5) at the global sixth-power-free coefficients (2q,13⁵,5⁵). The ten factors have ten distinct inertia order triples at q,13,5.",
+      "command": "python3 -I -B verify_diagonal_sextic.py",
+      "scope": "The positive primitive sum has two genuine odd powers and all actual coefficient identities. Every rational elliptic target has Hom rank zero or one. The even term has multiplicity one at q and fails every nontrivial global power condition."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "DiagonalSextic.md#the-ten-factors-over-the-rationals",
+      "scope": "The Galois-invariant projectors give actual elliptic subvarieties over Q and exhaust the entire Jacobian up to Q-isogeny. The following inertia calculation proves nonisogeny on the witness."
+    },
+    {
+      "kind": "computation",
+      "covers": "support",
+      "source": "verify_diagonal_sextic.py",
+      "command": "python3 -I -B verify_diagonal_sextic.py",
+      "domain": "All 36 diagonal automorphisms modulo simultaneous scaling, the full 36-character group, 10 positive weights of sum six and their inverses, and the specified primitive seed.",
+      "scope": "Checks all ten projector numerators on every character using integer sixth-root traces, the global coefficients and seed, and the ten distinct inertia order triples from the proved twist formula. No Mordell–Weil ranks are computed."
     }
   ],
-  "remaining": "Prove the structural assertion or exhibit one certified obstruction on the specified input class. No common elliptic target, rational rank bound, effective height, or new exclusion of a primitive Beal equality has been established on this branch.",
+  "remaining": "The relaxed structural guarantee fails. The seed lacks the global even power, so an implication using all three genuine powers is still open. Any height argument on a tuple with a repeated target also needs its rational Mordell–Weil rank strictly below the number of independent maps and effective height comparisons.",
   "related": [
-    {"relation": "consults", "id": "dyadic-depth-from-both-odd-targets"},
-    {"relation": "consults", "id": "effective-height-at-fixed-cube-free-product"}
+    {
+      "relation": "consults",
+      "id": "dyadic-depth-from-both-odd-targets"
+    },
+    {
+      "relation": "consults",
+      "id": "effective-height-at-fixed-cube-free-product"
+    }
   ]
 }

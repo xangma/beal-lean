@@ -1,0 +1,63 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "rational-elliptic-factors-and-inertia-of-a-diagonal-sextic",
+  "question": "How do the three coefficients distinguish all rational elliptic factors of a diagonal sextic?",
+  "source": "Results.md#elliptic-maps-from-the-diagonal-sextic",
+  "based_on": "7cd366ae025c247f31cd421aaf6f86a7e271737b",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "For any nonzero rational c₁,c₂,c₃ let C be the smooth projective diagonal sextic c₁X₁⁶+c₂X₂⁶=c₃X₃⁶. Neither a rational point nor power labels are required for the isogeny and inertia formulas."
+    },
+    {
+      "role": "extra",
+      "statement": "For the sufficient criterion take pairwise coprime positive integer coefficients. At each coefficient require gcd(6, {v_ℓ(cᵢ) for prime divisors ℓ>3})=1. An empty list gives gcd 6. A rational base point is supplied whenever C comes from an integer equality."
+    }
+  ],
+  "claim": "Up to Q-isogeny J_C is the product of ten rational elliptic curves indexed by the ordered positive weight triples w of sum six. At ℓ>3 the factor has inertia image of exact order 6/gcd(6, Σ wᵢv_ℓ(cᵢ)) on its rational 2-adic Tate module. Under the stated gcd criterion the ten rational isogeny classes are all different.",
+  "connection": "This excludes a repeated rational elliptic factor throughout a testable coefficient range in every placement. The primitive two-odd-power seed meets the criterion. It answers the structural height proposal there without excluding any Beal equality.",
+  "method": "Use adjunction on the smooth plane sextic and the conjugate characters in degree-one cohomology. Clear denominators in the rational projectors and check Galois descent. A sixth root of a uniformizer trivializes all coefficient twists over the maximal unramified local extension. Apply the character pair to its inertia generator and separate the three permutation types of weights.",
+  "outcome": "proved",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "DiagonalSextic.md#the-ten-factors-over-the-rationals",
+      "scope": "Constructs the ten Q-defined elliptic subvarieties by explicit endomorphisms and proves their product accounts for all of J_C."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "DiagonalSextic.md#distinguishing-the-coefficient-twists",
+      "scope": "Proves the exact inertia order, the sufficient criterion for pairwise nonisogeny and the ranks of Hom to every rational elliptic target under that criterion."
+    },
+    {
+      "kind": "computation",
+      "covers": "support",
+      "source": "verify_diagonal_sextic.py",
+      "command": "python3 -I -B verify_diagonal_sextic.py",
+      "domain": "All 36 diagonal automorphisms modulo simultaneous scaling, the full 36-character group, 10 positive weights of sum six and their inverses, and the specified primitive seed.",
+      "scope": "Checks all ten projector numerators on every character using integer sixth-root traces, the global coefficients and seed, and the ten distinct inertia order triples from the proved twist formula. No Mordell–Weil ranks are computed."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://doi.org/10.4153/CJM-1978-099-6",
+      "scope": "Koblitz–Rohrlich, §1, describes the classical character-factor decomposition of the complex Fermat Jacobian. Rational descent and the coefficient twists are treated in the written proof."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://annals.math.princeton.edu/1968/88-3/p05",
+      "scope": "Serre–Tate, Theorem 1, supplies the unramified prime-to-residue-characteristic Tate module at good reduction, used for the untwisted model."
+    }
+  ],
+  "remaining": "Matching inertia orders alone do not prove isogeny. Equal summand coefficients give a sufficient symmetry in a different range. The global even power, the rational ranks of possible targets and effective bounds for eligible primitive points remain separate inputs.",
+  "related": [
+    {
+      "relation": "refutes",
+      "id": "repeated-elliptic-factor-of-the-diagonal-sextic"
+    }
+  ]
+}
