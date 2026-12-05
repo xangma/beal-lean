@@ -1,0 +1,30 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "order-prime-on-a-reciprocally-witnessed-square-branch-base",
+  "question": "On the square branch, must a base with reciprocal witnesses have a prime divisor congruent to one modulo its exponent?",
+  "source": "Results.md#an-order-condition-on-a-base-with-reciprocal-witnesses",
+  "based_on": "e0f3459265c3e3ef2b19f0444027739490066f70",
+  "hypotheses": [
+    {"role": "setting", "statement": "Choose a primitive positive equality X+Y=H in nonunit whole powers of least height among all such equalities over all independently varying reduced exponents, each 4 or an odd prime. Put R=rad(XYH) and G equal to the gcd of the valuations of XYH at its prime factors above three."},
+    {"role": "extra", "statement": "Assume G=2 and H≤R^5. No prescribed coefficient, prime divisor of a base, label, norm orientation or modular target is part of the setting."},
+    {"role": "reported", "statement": "Some two terms w^p and U^e admit primes ℓ,t≥5 with ℓ|U, ℓ≠p, p∤v_ℓ(U^e), t|w and e∤v_t(w^p), where p≥5 is an actual prime label. This holds at every height in the stated radical range.", "source": "ReciprocalWitnesses.md"}
+  ],
+  "claim": "For every such least equality, there exists a designation w^p with a reciprocal pair as specified, and a prime d dividing that same w with d≡1 mod p. The prime d may coincide with its reverse witness t.",
+  "connection": "This would force the necessary residue class on a base with a retained companion prime and both original powers on the companions. A contradiction needs the Frobenius at an actual divisor of that base to exclude every allowed modular target. The nonsquare case and heights outside the stated range still require arguments.",
+  "method": "Test whether the two simultaneous global companion power identities in an applicable quadratic norm factorization force p-torsion in the units modulo the prime-to-p part of w. Track the explicit Bézout unit from the companion roots, all placements and signs, and which integer each primitive divisor actually divides. A result for a special choice of principal generator or base must state how that choice is obtained.",
+  "outcome": "open",
+  "evidence": [
+    {"kind": "written_proof", "covers": "support", "source": "BaseDivisorOrders.md#the-order-supplied-by-the-companion-roots", "scope": "Existence of a divisor in the required residue class is equivalent to p-torsion in the full unit group modulo the prime-to-p part of w. The generated subgroup has an explicit unit controlling its p-part. Its order after specialization is unknown."},
+    {"kind": "written_proof", "covers": "support", "source": "ComplementaryLehmerPowers.md#the-exact-power-test", "scope": "In the principal quadratic descent the two higher powers impose simultaneous exact conditions on the complementary factors. Primitive divisors in the norm-one group need not belong to the designated base."},
+    {"kind": "written_proof", "covers": "support", "source": "ForcedFreyDivisor.md#what-a-finite-local-test-can-miss-on-the-square-branch", "scope": "The exact square norms can pass any prescribed finite tests for the two extra odd powers while the even base avoids the desired residue class. These controls do not have all three global powers or a stipulated height-to-radical bound."}
+  ],
+  "remaining": "Prove that a suitable order occurs at a divisor of the same witnessed base using the full integer-power constraints, or establish a precise limit of the proposed transfer. The criterion for the entire unit group remains relevant even when the companion-root subgroup has no p-torsion.",
+  "related": [
+    {"relation": "depends_on", "id": "reciprocal-witnesses-at-bounded-radical-quality"},
+    {"relation": "consults", "id": "base-divisor-congruent-to-one-modulo-its-exponent"},
+    {"relation": "consults", "id": "companion-root-orders-at-a-designated-base"},
+    {"relation": "consults", "id": "forced-base-prime-incompatible-with-modular-comparison"},
+    {"relation": "consults", "id": "retained-companion-prime-when-all-three-pair-tests-fail"}
+  ]
+}

@@ -6,11 +6,11 @@
 
 ## Current direction
 
-### If every pair test fails, does a term prime to six have a prime exponent with a different witness prime?
+### On the square branch, must a base with reciprocal witnesses have a prime divisor congruent to one modulo its exponent?
 
 For a primitive equality $X+Y=H$ in three nonunit powers, a pair detects if the prime multiplicities above three on its two terms have gcd at most two. If two terms become cubes after removing 2 and 3, some pair detects at every height. For all reduced signatures, a pair is guaranteed through $H\le R^{14}$, where $R$ is the product of the distinct primes in $XYH$. Such a pair supplies a witness to each term's exponent on the other term. Deriving a contradiction from these witnesses remains open. [Two-cube theorem and height consequence](CubicPairDetection.md) · [Which witnesses survive in the modular argument](ReciprocalWitnesses.md#which-term-supplies-each-witness)
 
-If all three pairs fail, a term $W$ prime to six is a whole $pq$-th power for two distinct primes $p,q\ge5$ supplied by the equality. Each exponent has a companion prime whose multiplicity it does not divide. Can we choose an exponent with an odd witness different from itself? Three counts whenever it qualifies. This would let the modular argument specify primes forbidden on the base of $W$. A contradiction would still require the equality to put one of those primes on that base. [Research record](research/records/retained-companion-prime-when-all-three-pair-tests-fail.json) · [Two whole exponents and the remaining case](Results.md#two-whole-prime-exponents-on-a-term-prime-to-six) · [Forbidden-divisor theorem](FreyWitnessFrobenius.md#forcing-the-incompatibility-for-every-target)
+Take a least counterexample in which the product becomes square after removing 2 and 3, and suppose $H\le R^5$. The equality then supplies a power $w^p$, with $p\ge5$ prime, a witness on a companion, and a reverse witness on $w$. Can the three whole powers force a prime $d\mid w$ with $d\equiv1\pmod p$ for some such choice? Test the global power conditions in the quadratic factorization on that same base. Finding $d$ would supply the residue class the modular argument needs. Its Frobenius would still have to exclude every allowed target. [Research record](research/records/order-prime-on-a-reciprocally-witnessed-square-branch-base.json) · [Order test and scope](Results.md#an-order-condition-on-a-base-with-reciprocal-witnesses) · [Forbidden-divisor theorem](FreyWitnessFrobenius.md#forcing-the-incompatibility-for-every-target)
 
 
 ## Pathways to resolving the conjecture
@@ -28,7 +28,7 @@ config:
 ---
 flowchart TD
     accTitle: Which arguments reach a primitive Beal equality
-    accDescr: Two cubes outside six guarantee a detecting pair at all heights. Every equality through the fourteenth power of its radical has such a pair. If all pairs fail, the active question asks whether one of two whole prime exponents supplies a different witness prime.
+    accDescr: Two cubes outside six guarantee a detecting pair at all heights. Every equality through the fourteenth power of its radical has such a pair. The active question tests for a prime divisor of the same base where the modular argument has a reciprocal witness.
     B["A hypothetical primitive equality"]
     B -->|Squarefree parts of all three terms| SC["A smaller positive primitive sum exists<br/>in the same three square classes"]
     SC --> SM["Retired · Use a minimum-height conic point<br/>to descend with all three powers"]
@@ -253,6 +253,8 @@ flowchart TD
     TPW -.-> MWP["Parked · Obtain reciprocal witnesses<br/>above the fifth-power range"]
     OWR -.-> BPF["Parked · Force an incompatible base prime<br/>with unrestricted coefficients and level"]
     RWP -.-> BPF
+    RWP -.->|Square outside six, height at most the fifth power of the radical| SWB["Must a prime of the designated base<br/>be one modulo its own exponent?"]
+    SWB -.->|Need an incompatible Frobenius on that divisor| BPF
     BSD -.->|A divisor on the same base| BPF
     B -->|Specified companion coefficients and exponent classes| FBT["The same prime is forced onto the base<br/>and excluded by the level-30 trace"]
     B -->|Coprime companion labels| SCP["Scaling restores the two roots locally<br/>and any prime forced this way is below p⁴"]
@@ -264,8 +266,8 @@ flowchart TD
     CTP -->|One required level divides six| BCP["Two cubes outside six force<br/>a detecting pair at every height"]
     BCP -->|No pair gcd in a failure is divisible by three| RPF
     BCP -->|Three distinct primes in every remaining failure| WDP["Each term prime to six has two<br/>distinct whole prime exponents"]
-    WDP -.-> WRP["Can one whole exponent use a different<br/>odd witness prime on a companion?"]
-    class WRP active
+    WDP -.-> WRP["Parked · Force a different odd witness<br/>at one of the two whole prime exponents"]
+    class SWB active
     click B href "Beal.lean"
     click SC href "#a-smaller-sum-in-the-same-square-classes"
     click SM href "#minimum-height-conic-descent"
@@ -366,6 +368,7 @@ flowchart TD
     click RWP href "#reciprocal-primes-on-two-terms"
     click MWP href "#reciprocal-primes-outside-the-proved-ranges"
     click BPF href "#forcing-a-prime-at-unrestricted-level"
+    click SWB href "#current-direction"
     click FBT href "#a-forced-divisor-at-level-thirty"
     click SCP href "#which-primes-can-be-forced-locally"
     click EPG href "#pair-detection-with-two-stripped-squares"
@@ -375,7 +378,7 @@ flowchart TD
     click CTP href "#the-two-cubic-targets"
     click BCP href "#the-two-cubic-targets"
     click WDP href "#two-whole-prime-exponents"
-    click WRP href "#current-direction"
+    click WRP href "#two-whole-prime-exponents"
     click RW href "#retained-primes-from-the-cube-bases"
     click MF href "#mod-three-at-a-forced-cube-base-prime"
     click CAT href "#the-joint-root-degree-and-height"
@@ -488,7 +491,7 @@ Each route links to its hypotheses and evidence. The [full results catalogue](Re
 | <a name="the-required-rational-isogeny"></a>The required rational isogeny | Suppose all three pairs fail, two terms are squares outside 2 and 3, and the even term is divisible by 64. Then 2 and 3 occur on different terms. In either possible placement of the two stripped squares the associated square-target Frey curve has a rational 5-isogeny. [Signed equations and modular proof](SquarePairDetection.md) · [Research record](research/records/square-pair-restrictions-at-the-two-small-primes.json) |
 | <a name="pair-detection-with-two-stripped-squares"></a>Pair detection with two stripped squares | With two terms square outside six, failure forces $32D^{10}+T^2=H$ with $T$ prime to six, $H$ an odd $s$-th power divisible by three, $s\ge7$ prime, and residues $(2,4,1)$ modulo five. A fourth power anywhere in such a triple guarantees a detecting pair at every height. [Final placement](ShallowSquarePairs.md) · [Research record](research/records/single-split-fifth-power-for-a-failed-square-pair.json) · [Earlier high-depth theorem](MarkedTenSquare.md) |
 | <a name="the-two-cubic-targets"></a>Two cubes outside six | If two terms become cubes on removing 2 and 3, some pair detects at every height. Otherwise one of the two cubic equations has a whole cube prime to six as target and an input divisible by 27. Its Frey curve would require a weight-two cusp form at a level dividing six, where the space is zero. [Proof and exact levels](CubicPairDetection.md#the-two-levels-on-the-same-terms) · [All-height record](research/records/detecting-pair-when-two-terms-are-cubes-outside-six.json) |
-| <a name="two-whole-prime-exponents"></a>Two whole prime exponents on the same term | If all three pairs fail, each term $W$ prime to six is a whole $pq$-th power, for distinct primes $p,q\ge5$ drawn from the two pair gcds containing $W$. The other terms supply one prime witness for each label. A witness can equal its label. [Proof and exact remaining form](Results.md#two-whole-prime-exponents-on-a-term-prime-to-six) · [Research record](research/records/two-whole-prime-labels-in-every-three-pair-failure.json) |
+| <a name="two-whole-prime-exponents"></a>Two whole prime exponents on the same term | If all three pairs fail, each term $W$ prime to six is a whole $pq$-th power, for distinct primes $p,q\ge5$ drawn from the two pair gcds containing $W$. The other terms supply one prime witness for each label. A witness can equal its label. [Proof and exact remaining form](Results.md#two-whole-prime-exponents-on-a-term-prime-to-six) · [Proved record](research/records/two-whole-prime-labels-in-every-three-pair-failure.json) · [Parked witness question](research/records/retained-companion-prime-when-all-three-pair-tests-fail.json) |
 | <a name="finite-heights-at-bounded-radical-quality"></a>Finite heights at bounded radical quality | If all three pairs fail, only finitely many heights satisfy $H\le R^K$ for each fixed rational $K\ge5$. Along any sequence of such failures with $H\to\infty$, $\log R/\log H\to0$. For $5\le K<385/23$, the new radical estimate gives the explicit bound $H<6^{385K/(385-23K)}$. [Finiteness proof](BoundedRadicalQuality.md#two-bounded-pair-gcds) · [Effective bound](Results.md#effective-height-when-all-three-pairs-fail) · [Finiteness record](research/records/finiteness-at-bounded-radical-quality.json) |
 | <a name="two-terms-on-the-square-branch"></a>Two terms on the square branch | If the gcd of the prime multiplicities above 3 in $XYH$ is two, a pair of terms already has gcd two, at every height. For gcd one with both odd terms squares, some pair has gcd one or two unless the even term $E$ has $v_2(E)=5$ and $3\mid E$. [Proof using the coprime halves](PairedMultiplicities.md#proof-for-the-two-values-of-the-total-gcd) · [Research record](research/records/pair-detection-from-the-two-odd-squares.json) |
 | <a name="when-the-two-odd-terms-detect-the-exponents"></a>When the two odd terms detect the exponents | The odd pair itself has multiplicity gcd one or two when the even term has cube-free part $1,2,3,4$ or $9$. It also suffices when neither odd term contains 3 and the squarefree part of the even term belongs to $\{1,2,3,5,6,10,11,13,17\}$. [Proof and hypotheses](PairedMultiplicities.md#when-the-two-odd-terms-suffice) · [Research record](research/records/odd-pair-detection-from-the-even-term.json) |
