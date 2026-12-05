@@ -1,0 +1,51 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "median-height-from-primes-of-multiplicity-coprime-to-six",
+  "question": "Can the height bound use only the large primes whose multiplicities are coprime to six?",
+  "source": "Results.md#large-primes-of-multiplicity-coprime-to-six",
+  "based_on": "9b97cdc36979bee53bb7b8e4dbf71679f5e09cd2",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Let A^r+B^s=C^u=H be positive and primitive with nonunit bases and each exponent independently 4 or an odd prime. Q is the median of the three largest base primes. Write N for the unique term with a prime above Q and D₁,D₂ for the other terms. For d=2,3, let E_d be the product of all primes ℓ>Q on N with d not dividing v_ℓ(N), counted once. Set J=gcd(E₂,E₃), with empty product one. All placements, supports and multiplicities vary."
+    },
+    {
+      "role": "reported",
+      "statement": "Writing N=V^m, the effective inequality log(log H)≪m²Q holds at every height. A sequence with log(log H)/Q tending to infinity would have m,Q tending to infinity, log(rad(ABC))/log H tending to zero, and log(rad(V))/Q tending to infinity.",
+      "source": "MedianBasePrime.md#a-linear-bound-at-positive-radical-exponent"
+    }
+  ],
+  "claim": "There is an effectively computable absolute K>0 such that log(log H)≤K(Q+log J) for every equality in the setting. Logarithms are natural and the multiplicities are taken on the full term N.",
+  "connection": "The claim would prove the double-logarithmic rate for two different bases whenever log J≤cQ, with a constant depending only on c. It would require log J/Q to tend to infinity along any sequence with log(log H)/Q tending to infinity. It would still permit equalities with large J.",
+  "method": "First test separate bounds using Q+log E₃ and Q+log E₂. For cubes, split N and one smooth term into a cube times its cube-free coefficient and use the signed binomial inequality at degree three. For squares, write Z₀+Z₁+Z₂=0 for the signed terms with |Z₀|=N. Take w²=−Z₀/Zᵢ. Use the unit equation with terms (1+w)/2 and (1−w)/2 over Q(w), tracking its discriminant, regulator and places above 2D₁D₂. Then test whether the exact sum and all three genuine powers control the primes appearing in only one E_d.",
+  "outcome": "open",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "MedianBasePrime.md#recovering-the-height-in-every-placement",
+      "scope": "Supplies a signed binomial height inequality with the coefficient and prime-support costs displayed. Its proved application uses the exponent on N."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://irma.math.unistra.fr/~bugeaud/travaux/BuKa1.pdf#page=4",
+      "scope": "Bugeaud–Győry, Proposition 3, applies to binomial Thue–Mahler equations of degree at least three with the stated coefficient and support conditions."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "PowerSUnitHeight.md#comparison-with-the-height-estimates",
+      "scope": "Identifies the effective bounds and field invariants for equations in two S-units. Its application is to a different equation and field."
+    }
+  ],
+  "remaining": "Establish both individual estimates with effective absolute constants, including the quadratic field cost. Even those bounds yield only min(log E₂,log E₃). A further argument using the equality must control separate large primes with odd multiplicity divisible by three and with even multiplicity prime to three. Prescribing such valuations without the exact addition does not decide the claim.",
+  "related": [
+    {"relation": "consults", "id": "median-largest-base-prime-and-height"},
+    {"relation": "consults", "id": "triple-logarithmic-height-from-two-smooth-terms"},
+    {"relation": "consults", "id": "median-base-prime-at-positive-radical-exponent"},
+    {"relation": "consults", "id": "height-from-a-power-s-unit-equation"},
+    {"relation": "consults", "id": "both-power-tests-on-one-term-at-every-height"}
+  ]
+}
