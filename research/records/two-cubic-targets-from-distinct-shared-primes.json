@@ -1,0 +1,53 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "two-cubic-targets-from-distinct-shared-primes",
+  "question": "Which two prime exponents and cubic targets does a pair failure with two stripped cubes supply?",
+  "source": "Results.md#two-cubic-targets-in-the-same-equality",
+  "based_on": "f0ea8a2192b05d563c8dff943d4b7a418f016e72",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "A primitive positive equality X+Y=H of three nonunit powers with independently varying reduced labels, each 4 or an odd prime. For each term N let m_N be the gcd of its valuations at its prime divisors above three, with empty gcd zero. A pair fails the test if its two m-values have gcd greater than two."
+    },
+    {
+      "role": "extra",
+      "statement": "All three pair tests fail. Two specified terms L and M are cubes after stripping 2 and 3. Write N for the third term. There is no height bound or restriction on the original exponents or outside prime supports."
+    },
+    {
+      "role": "reported",
+      "statement": "All outside supports are nonempty in a failure, the collective gcd is one, and the three pair gcds are pairwise coprime. If any pair gcd is even, it has the form 2b₀ with b₀>1 odd and prime to three.",
+      "source": "ShallowSquarePairs.md#the-one-remaining-norm"
+    }
+  ],
+  "claim": "The pair gcds on L,N and M,N each have a prime divisor at least five, and every two primes p,q chosen one from each are distinct. The same signed equality has a presentation of signature (p,p,3) targeting M and a presentation of signature (q,q,3) targeting L, with coefficients supported on 2 and 3 and pairwise coprime weighted roots in each.",
+  "connection": "This supplies both comparison primes and both cubic targets for an all-height investigation in the two-stripped-cube branch. The original three labels remain free.",
+  "method": "The L,M pair accounts for three, so the other pair gcds are coprime to three. An odd one exceeds two. An even one has an odd factor greater than one by the shallow-square reduction. Pairwise coprimality makes the selected primes distinct. Isolate each cubic target and reduce small-prime valuations modulo the power on their actual term.",
+  "outcome": "proved",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "Results.md#two-cubic-targets-in-the-same-equality",
+      "scope": "The prime selection for both odd and even pair gcds, both signed equations from the same triple, and the coefficient-support argument."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "ShallowSquarePairs.md#the-one-remaining-norm",
+      "revision": "f0ea8a2192b05d563c8dff943d4b7a418f016e72",
+      "scope": "Every even pair gcd in a failure has the indicated form. Without this input an even gcd might be a pure power of two."
+    }
+  ],
+  "remaining": "The two supplied prime divisors may both grow. Their two comparisons must give an additional restriction before the fixed-divisor finiteness result can be applied uniformly.",
+  "related": [
+    {
+      "relation": "depends_on",
+      "id": "single-split-fifth-power-for-a-failed-square-pair"
+    },
+    {
+      "relation": "depends_on",
+      "id": "two-terms-detect-common-exponents-outside-two-and-three"
+    }
+  ]
+}

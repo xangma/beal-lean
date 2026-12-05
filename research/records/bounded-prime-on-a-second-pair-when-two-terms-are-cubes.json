@@ -1,0 +1,66 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "bounded-prime-on-a-second-pair-when-two-terms-are-cubes",
+  "question": "If every pair fails and two terms are cubes outside 2 and 3, must another pair share a bounded prime exponent?",
+  "source": "Results.md#two-cubic-targets-in-the-same-equality",
+  "based_on": "f0ea8a2192b05d563c8dff943d4b7a418f016e72",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "A primitive positive equality X+Y=H of three nonunit powers with independently varying reduced labels, each 4 or an odd prime. For each term N let m_N be the gcd of its valuations at its prime divisors above three, with empty gcd zero. A pair fails the test if its two m-values have gcd greater than two."
+    },
+    {
+      "role": "extra",
+      "statement": "All three pair tests fail. Two specified terms L and M are cubes after stripping 2 and 3. Write N for the third term. There is no height bound or restriction on the original exponents or outside prime supports."
+    },
+    {
+      "role": "reported",
+      "statement": "Each of the two remaining pair gcds, on L,N and M,N, has a prime divisor at least five. The selected divisors p,q are distinct, and each gives a signed equation with its own cubic target on the same original triple.",
+      "source": "Results.md#two-cubic-targets-in-the-same-equality"
+    }
+  ],
+  "claim": "There is an explicitly computable absolute integer B such that, for every equality in the stated branch, at least one of gcd(m_L,m_N) and gcd(m_M,m_N) has a prime divisor t with 5≤t≤B. The bound is independent of all roots, labels, small-prime depths and heights.",
+  "connection": "With the shared divisor three, such a t would leave finitely many fixed hyperbolic signatures (3,t,3t) and finitely many coefficient choices, hence only finitely many possible heights on this entire branch. An effective height maximum, exclusion of each possible solution, cases with fewer stripped cubes, and a contradiction from a detecting pair would remain.",
+  "method": "Choose a prime from each of the other pair gcds. Compare the two signature-(p,p,3) and (q,q,3) Frey curves on the same signed input terms. Derive the permitted levels and targets from the valuations, check the published irreducibility and lowering hypotheses, and test simultaneous local traces, including multiplicative alternatives and nonrational Hecke fields. A finite set of small residual characteristics can be included in B. Any uniform bound must cover every allowable placement.",
+  "outcome": "open",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "Results.md#two-cubic-targets-in-the-same-equality",
+      "scope": "Selection of the two distinct primes and the implication of bounding one prime at unrestricted height."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://personal.math.ubc.ca/~bennett/paper33.pdf#page=3",
+      "scope": "Bennett–Vatsal–Yazdani, §2 gives the elliptic curve for a primitive signature-(p,p,3) equation and its rational point of order three under the stated hypotheses."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "BoundedRadicalQuality.md#proper-solutions-on-fixed-curves",
+      "scope": "Restoring the small-prime coefficients at two fixed divisors gives a finite list covering every sign and ownership placement. Darmon–Granville yields finiteness of the proper solutions."
+    }
+  ],
+  "remaining": "No uniform bound for a prime on either of the two remaining pairs has been established. Individual admissible forms or a search at finitely many exponents do not decide the simultaneous comparison.",
+  "related": [
+    {
+      "relation": "depends_on",
+      "id": "two-cubic-targets-from-distinct-shared-primes"
+    },
+    {
+      "relation": "depends_on",
+      "id": "bounded-divisors-on-two-shared-exponent-pairs"
+    },
+    {
+      "relation": "consults",
+      "id": "finiteness-at-two-fixed-cube-free-parts"
+    },
+    {
+      "relation": "consults",
+      "id": "odd-pair-detection-from-the-even-term"
+    }
+  ]
+}
