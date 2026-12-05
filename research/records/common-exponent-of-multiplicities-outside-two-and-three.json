@@ -1,0 +1,56 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "common-exponent-of-multiplicities-outside-two-and-three",
+  "question": "Can the prime multiplicities outside 2 and 3 have a common divisor greater than two?",
+  "source": "Results.md#the-common-exponent-outside-two-and-three",
+  "based_on": "95f8c45c045288bd514911d9a191700e8c0bc4d5",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Take any positive primitive equality X=A^r, Y=B^s, H=C^u=X+Y, with nonunit bases and r,s,u independently 4 or odd primes. Let T=XYH and G be the gcd of the positive multiplicities v_ℓ(T) over its prime divisors ℓ≥5. The prime supports and valuations at 2 and 3 are unrestricted. Exactly one term is even and v₂(T)≥3."
+    },
+    {
+      "role": "reported",
+      "statement": "A prime divisor ℓ≥5 of T has multiplicity indivisible by three. This ensures the gcd exists and excludes 3 as a divisor of G.",
+      "source": "CubicSupport.md#a-prime-beyond-three-in-the-cube-free-product"
+    },
+    {
+      "role": "reported",
+      "statement": "A prime divisor ℓ≥5 of T has multiplicity indivisible by four. It may differ from the prime for the cube test.",
+      "source": "FreyDivisionFields.md#a-prime-away-from-six-after-removing-fourth-powers"
+    }
+  ],
+  "claim": "At every height G belongs to {1,2}. Equivalently the part of T supported on primes ≥5 is never a k-th power for any k≥3. The new obligation is to exclude p dividing G for every prime p≥5, including primes outside the chosen three labels.",
+  "connection": "For each actual label p≥5, a prime divisor ℓ≥5 on a companion term would have multiplicity indivisible by p. An analogous witness exists for labels 3 and 4. Thus at least two different bases must contain a prime above 3. Which prime works can depend on p, and ℓ may equal p. Equalities with G=1 or G=2 would remain possible.",
+  "method": "Assume an auxiliary prime p≥5 divides G. At dyadic depth at least four, test the residual conductor, weight, trivial character and irreducibility for the normalized Frey curve. Check whether level lowering gives weight two at a divisor of 6, including good and multiplicative reduction at 2 and the finite-flat condition when p divides a term. At depth three use the actual cube on the even term. Extract p-th powers from the two odd terms, with a possible power of 3 on one side. Test the signed equation x^p+3^α y^p=z³ using Bennett–Vatsal–Yazdani, Theorem 1.5 with coefficient C=1. Check unit roots, the stated exception, p=5, and every placement of the even term and of the prime 3.",
+  "outcome": "open",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "FreyDivisionFields.md#the-equality-supplies-a-transvection",
+      "scope": "Gives absolute irreducibility and an odd prime of multiplicity indivisible by any p≥5 on a primitive three-power equality. The existing statement permits the prime 3."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "FullLevelFreyCongruences.md#the-condition-at-a-retained-prime",
+      "scope": "Lists the odd multiplicative valuations and the three dyadic reduction cases of the normalized Frey curve."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://doi.org/10.1112/S0010437X04000983",
+      "scope": "Bennett–Vatsal–Yazdani, Theorem 1.5, gives a signed coefficient-cube equation with explicit hypotheses and exceptions."
+    }
+  ],
+  "remaining": "Certify both branches for all auxiliary primes p≥5 and all signs using the actual nonunit powers. The result would restrict a prime multiplicity on a companion for every original label. It leaves the limiting height questions and the full Beal conjecture open.",
+  "related": [
+    {"relation": "depends_on", "id": "prime-beyond-three-in-the-cube-free-product"},
+    {"relation": "depends_on", "id": "prime-away-from-six-in-the-fourth-power-free-part"},
+    {"relation": "consults", "id": "full-galois-image-for-the-classical-frey-curve"},
+    {"relation": "consults", "id": "odd-witness-away-from-exponent"},
+    {"relation": "consults", "id": "median-height-from-primes-of-multiplicity-coprime-to-six"}
+  ]
+}

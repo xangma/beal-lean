@@ -6,11 +6,11 @@
 
 ## Current direction
 
-### Can the height bound use only the large primes whose multiplicities are coprime to six?
+### Can the prime multiplicities outside 2 and 3 have a common divisor greater than two?
 
-For a primitive equality $A^r+B^s=C^u=H$, let $Q$ be the middle of the largest prime factors of the three bases. Every prime greater than $Q$ occurs on the same term $N$. Form $J$ by multiplying, once each, the primes greater than $Q$ whose multiplicity in $N$ is coprime to six. Take $J=1$ if there are none. Can the three power conditions give an effective absolute $K$ with $\log\log H\le K(Q+\log J)$? If so, any sequence with $(\log\log H)/Q$ tending to infinity would require $(\log J)/Q$ to grow without bound. [Research record](research/records/median-height-from-primes-of-multiplicity-coprime-to-six.json) · [The two multiplicity tests](Results.md#large-primes-of-multiplicity-coprime-to-six)
+Multiply the three terms of a primitive equality $X+Y=H$ and remove all factors of 2 and 3. Can the resulting integer be a perfect power of exponent greater than two? The project has excluded cubes and fourth powers. This leaves the prime exponents $p\ge5$. Excluding those too would force, for each $p$, a prime $\ell\ge5$ whose multiplicity in $XYH$ is indivisible by $p$. If $p$ labels an actual term, that prime must divide one of the other two. Every choice of the three Beal exponents is included. [Research record](research/records/common-exponent-of-multiplicities-outside-two-and-three.json) · [Proposed test](Results.md#the-common-exponent-outside-two-and-three)
 
-The worker proved an effective rate at which two different bases must acquire large prime factors as $H$ grows, for every choice of exponents. A stronger bound $Q\gg\gamma^2\log\log H$ holds whenever the product of the distinct base primes is at least $H^\gamma$, for each fixed $0<\gamma\le1$. A sequence escaping the stronger rate would have the product below every fixed positive power of $H$ eventually. The question above asks which prime multiplicities would have to occur in that range. [Unconditional rate](MedianBasePrime.md) · [Remaining range](MedianBasePrime.md#a-linear-bound-at-positive-radical-exponent)
+The last checkpoint gave a height bound for every primitive sum of nonunits. Let $Q$ be the middle of the largest prime factors of its three terms. Above $Q$, multiply the primes of odd multiplicity to obtain $E_2$, and those of multiplicity indivisible by three to obtain $E_3$. Then $\log\log H\le402Q+5\min(\log E_2,\log E_3)$. The two products can contain different primes. Improving the bound to use their gcd still requires an argument that uses the three powers together. [Proof and constants](MedianPowerRemainders.md) · [Where the two field comparisons stop](MedianPowerRemainders.md#what-the-three-actual-roots-change)
 
 ## Pathways to resolving the conjecture
 
@@ -27,7 +27,7 @@ config:
 ---
 flowchart TD
     accTitle: Which arguments reach a primitive Beal equality
-    accDescr: The diagram traces the consequences of a hypothetical primitive Beal equality. Two different bases must contain growing prime factors. The active question concerns prime multiplicities on the term carrying the largest prime.
+    accDescr: The diagram traces the consequences of a hypothetical primitive Beal equality. Square and cube remainders give separate height bounds. The active question asks whether the multiplicities of the primes above three can share an exponent greater than two.
     B["A hypothetical primitive equality"]
     B -->|Squarefree parts of all three terms| SC["A smaller positive primitive sum exists<br/>in the same three square classes"]
     SC --> SM["Retired · Use a minimum-height conic point<br/>to descend with all three powers"]
@@ -126,7 +126,9 @@ flowchart TD
     BPM --> BPR["Two different bases contain growing primes<br/>at an effective iterated-logarithm rate"]
     BPR -->|The radical is at least a fixed power of H| BPG["The middle prime is at least a constant<br/>times log log H"]
     BPR -.-> BPQ["Parked · The same double-logarithmic rate<br/>for every primitive equality"]
-    BPR -.-> BPK["Can the large primes of multiplicity<br/>coprime to six control the height?"]
+    B -->|Separate square and cube remainders| BPE["Either prime product gives an explicit<br/>bound for log log H"]
+    BPE -.-> BPK["Parked · Bound the height using only primes<br/>in both remainder products"]
+    BPE -->|Both products contain exclusive primes| BPI["Retired · Remove both kinds of ramification<br/>in a subfield of the sixth roots"]
     RP -->|If the radical estimate fails| RW["Each cube base supplies primes that survive<br/>level lowering at the largest exponent"]
     PG -->|Size relative to the exponent| RW
     RW -->|Supplies the retained prime| WF
@@ -216,8 +218,10 @@ flowchart TD
     B --> CG["The four-point factor has good reduction<br/>away from the signature primes and 2"]
     CG --> RG["Retired · Recover the parameter from varying<br/>rank-two polarized moduli over Q"]
     DA -.-> DP["Parked · Exclude the remaining cases<br/>where p is the only odd witness"]
+    CBQ -.-> GCDV["Can all prime multiplicities outside 2 and 3<br/>share an exponent greater than two?"]
+    KFW -.-> GCDV
     classDef active fill:#d9f4e9,stroke:#24624c,color:#123c2f,stroke-width:3px
-    class BPK active
+    class GCDV active
     click B href "Beal.lean"
     click SC href "#a-smaller-sum-in-the-same-square-classes"
     click SM href "#minimum-height-conic-descent"
@@ -288,7 +292,10 @@ flowchart TD
     click BPR href "#prime-growth-in-two-different-bases"
     click BPG href "#the-middle-prime-at-positive-radical-exponent"
     click BPQ href "#a-linear-bound-for-the-middle-base-prime"
-    click BPK href "#current-direction"
+    click BPE href "#height-from-either-prime-product"
+    click BPK href "#height-from-the-common-primes"
+    click BPI href "#removing-both-kinds-of-ramification"
+    click GCDV href "#current-direction"
     click RW href "#retained-primes-from-the-cube-bases"
     click MF href "#mod-three-at-a-forced-cube-base-prime"
     click CAT href "#the-joint-root-degree-and-height"
@@ -393,6 +400,7 @@ Each route links to its hypotheses and evidence. The [full results catalogue](Re
 
 | Route | Result and evidence |
 | --- | --- |
+| <a name="height-from-either-prime-product"></a>Height from either prime product | At every height, $\log\log H\le402Q+5\min(\log E_2,\log E_3)$ in every primitive sum of nonunits. If either product divided by their gcd $J$ has logarithm at most $b(Q+\log J)$, the bound improves to $(402+5b)(Q+\log J)$. [Theorem](MedianPowerRemainders.md) · [Research record](research/records/median-height-from-either-power-remainder.json) |
 | <a name="signed-power-tests-at-an-odd-right-base"></a>Signed power tests at an odd right base | For odd $C$ and prime $p\ge5$, suppose an odd summand label $e$ satisfies $e\nmid p-1$ and $p$ does not divide that summand's base. If 2 fails its $e$-th power test modulo $C$, any equality requires $p\mid h(\mathbb Q(\sqrt{-FG}))$. The general criterion accounts for a correction by $p$ and the actual signs for fourth-power labels. [Criterion and hypotheses](LehmerBaseResidues.md#signed-criterion) · [Proved record](research/records/signed-lehmer-power-classes-modulo-the-right-base.json) |
 | <a name="height-from-the-primes-of-two-bases"></a>Height from the primes of two bases | Ordering the three largest base primes puts two entire bases on primes at most the middle value $Q$. A signed superelliptic equation then bounds the height effectively in terms of $Q$ for every choice of labels and every placement. [Explicit inequalities](ExponentGap.md#using-the-primes-of-the-other-summands) |
 | <a name="prime-growth-in-two-different-bases"></a>Prime growth in two different bases | Two distinct bases each contain a prime exceeding $c\,\log_3 H\,\log_4 H/\log_5 H$ for every $0<c<1$ beyond an effective height depending only on $c$. Here $\log_j$ is the $j$-fold natural logarithm. [Proof](MedianBasePrime.md#recovering-the-height-in-every-placement) · [Research record](research/records/triple-logarithmic-height-from-two-smooth-terms.json) |
@@ -531,6 +539,7 @@ Each route links to its hypotheses and evidence. The [full results catalogue](Re
 
 | Route | Reopening condition and evidence |
 | --- | --- |
+| <a name="height-from-the-common-primes"></a>Height from the common primes | The target is $\log\log H\le K(Q+\log J)$ with absolute effective $K$. In any sequence escaping this bound both disjoint products $E_2/J$ and $E_3/J$ must grow on one base. Reopen with an implication from all three powers that controls either product or bounds the height when both grow. [Precise growth conditions](MedianPowerRemainders.md#what-the-three-actual-roots-change) · [Research record](research/records/median-height-from-primes-of-multiplicity-coprime-to-six.json) |
 | <a name="a-linear-bound-for-the-middle-base-prime"></a>A double-logarithmic lower bound for the middle prime at every height | An effective absolute inequality $\log\log H\le KQ$ remains open when the product of the distinct base primes is smaller than every fixed positive power of $H$ along a sequence. Reopen with a bound that controls the primes on the term carrying the largest prime, using the three powers together. [Remaining range](MedianBasePrime.md#a-linear-bound-at-positive-radical-exponent) · [Original question](research/records/median-largest-base-prime-and-height.json) |
 | <a name="a-cutoff-from-two-squarefree-parts"></a>A cutoff from two squarefree parts | A general computable $P(F,G)$ remains open. Selected prime divisors on both sides can simultaneously have the required multiplicities. Reopen with a restriction on a whole factor that covers every sufficiently large $p$ at fixed $F,G$, or a guaranteed positive share of the logarithmic height outside the allowed primes. [Exact obstruction and controls](ComplementaryLehmerPowers.md#what-first-valuations-leave-open) · [Research record](research/records/right-exponent-from-two-squarefree-summand-parts.json) |
 | <a name="an-index-bound-from-first-prime-multiplicities"></a>An index bound from first-prime multiplicities | A new prime is guaranteed on each term at a sufficiently large prime-power index. Its first multiplicity can locally be any positive integer. In the partition of $32+49=81$, one rational reindexing raises all eleven previously identified multiplicities to multiples of the required labels and introduces larger primes into the true index. Reopen with a proof that some required label fails whenever the largest prime power in the index exceeds a computable bound along the primitive direction. [Control and open implication](MarkedPrimitiveDivisors.md#what-the-three-charts-share) · [Index-bound record](research/records/primitive-denominator-primes-at-the-largest-index-prime-power.json) |
@@ -577,6 +586,7 @@ Each route links to its hypotheses and evidence. The [full results catalogue](Re
 
 | Route | Demonstrated obstacle and evidence |
 | --- | --- |
+| <a name="removing-both-kinds-of-ramification"></a>Removing both kinds of ramification with sixth roots | When both exclusive products exceed one and the term carrying them has prime exponent $m\ge5$, every subfield of the tested sixth-root extension outside its comparison base ramifies at all primes in at least one exclusive product. Actual sums with two genuine powers can also meet both kinds of local test at any prescribed finite sets. [Field obstruction](research/records/exclusive-inertia-in-the-two-remainder-fields.json) · [Construction and global failure](MedianPowerRemainders.md#an-additive-control-for-the-exclusive-primes) |
 | <a name="universal-failure-at-an-odd-right-base"></a>Universal failure at an odd right base | For every prime $p\equiv7\bmod60$, a primitive norm with prefactors $2^3,5^5$ passes both power tests modulo $3133=13\cdot241$. The second factor is $4\bmod11$ and fails its fifth-power test over the integers. Passage also occurs for varying companion labels. [Proof and explicit roots](LehmerBaseResidues.md#a-fixed-base-with-passing-and-failing-indices) · [Refuted claim](research/records/complementary-lehmer-power-residues-at-the-right-base.json) |
 | <a name="classical-chabauty-on-the-primitive-sextic"></a>Classical Chabauty on the primitive sextic | Every realized nonunit primitive sum has Jacobian rank at least the genus, ten. A multiplicity-one elliptic target also has positive rank. Any repeated target still requires a separate rank comparison to give a height bound. [Rank argument](SexticPointProjections.md#rank-and-the-height-test) · [Research record](research/records/torsion-projections-of-the-primitive-sextic-point.json) |
 | <a name="two-maps-from-the-sextic-coefficients"></a>Two maps from the sextic coefficients | The primitive sum $2^7\cdot378569+13^5=5^{11}$ has actual sixth-power-free coefficients $(2\cdot378569,13^5,5^5)$ and two genuine odd powers. Each rational elliptic target admits at most one independent map from its sextic modulo constants. Whether the third global power imposes a further condition remains open. [Witness and proof](DiagonalSextic.md#distinguishing-the-coefficient-twists) · [Refuted guarantee](research/records/repeated-elliptic-factor-of-the-diagonal-sextic.json) |
