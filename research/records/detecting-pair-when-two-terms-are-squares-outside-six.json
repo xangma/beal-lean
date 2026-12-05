@@ -26,8 +26,8 @@
     }
   ],
   "claim": "Whenever at least two stripped terms in such a least equality are squares, some pair has multiplicity gcd at most two. Equivalently, if all three pair gcds exceed two, then all three pair gcds are odd.",
-  "connection": "This would exclude the even-pair-gcd branch with no fixed support or exponent. The remaining odd pair gcds would imply R<6H^(1/7), hence an ordinary detecting pair for H≤R^6. Neither a detecting pair nor this height range would in itself exclude a Beal counterexample.",
-  "method": "If an even pair gcd and failure coexist, choose a prime p≥5 from one of the other two pair gcds. The other term is square outside six. Isolate this square term as d z² and retain the actual depths at 2 and 3 on the two terms that are pth powers away from six to obtain a signed primitive equation of signature (p,p,2). Test both the published binary-power theorems and the remaining original whole-power and pair-gcd constraints, for every placement. The chosen p need not be an exponent of a whole term. An admissible modular target in a residual placement must be distinguished from an integer solution. At the two exceptional reciprocal sums also apply the mixed-power assignment theorem to the same three terms.",
+  "connection": "This would give a detecting pair whenever two terms are square outside six, on the entire height range and with all labels free. In any remaining all-pairs failure the three pair gcds would be odd. The sixth-power radical range is already proved for every parity. A contradiction from a detecting pair would still be needed.",
+  "method": "If an even pair gcd and failure coexist, choose a prime p≥5 from one of the other two pair gcds. The other term is square outside six. Isolate this square term as d z² and retain the actual depths at 2 and 3 on the two terms that are pth powers away from six to obtain a signed primitive equation of signature (p,p,2). Test both the published binary-power theorems and the remaining original whole-power and pair-gcd constraints, for every placement. The chosen p need not be an exponent of a whole term. An admissible modular target in a residual placement must be distinguished from an integer solution. At the two exceptional reciprocal sums also apply the mixed-power assignment theorem to the same three terms. For the two remaining depths, write the even term as (2w)^4 or (2w)^5. Factor the signed expression for the two stripped squares as a quadratic norm, or as rational factors in the split case. Carry the coprime factors, the primes over 2 and 3, units and signs, together with the whole-power labels and the exact outside multiplicities. Test for an exclusion or a strictly smaller primitive three-power sum in each surviving placement.",
   "outcome": "inconclusive",
   "evidence": [
     {
@@ -61,7 +61,7 @@
       "scope": "The subsequently proved marked-isogeny exclusion covers every height at dyadic depth at least six."
     }
   ],
-  "remaining": "Only dyadic depths four and five remain on the two-stripped-square branch. Depth three was already excluded for pair failure by the cube criterion. The marked-isogeny theorem excludes both deep placements; the earlier sixth-power radical range remains unconditional.",
+  "remaining": "If every pair fails, the even term must be (2w)^4 or (2w)^5 with w odd. The two stripped squares give coprime squarefree coefficients with product dividing six. It is open whether the resulting signed factorization and the three full powers exclude both depths. The remaining shallow comparisons alone give necessary conditions.",
   "related": [
     {
       "relation": "extends",

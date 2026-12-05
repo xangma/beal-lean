@@ -21,11 +21,12 @@
     {"kind": "reference", "covers": "support", "source": "https://people.math.wisc.edu/~ellenberg/BeElNgdraftFINAL.pdf#page=1", "scope": "Bennett–Ellenberg–Ng Theorem 1 excludes the odd-depth positive fourth power plus twice a square when the fourth-power root exceeds one and the target exponent is at least four."},
     {"kind": "lean_proof", "covers": "support", "source": "SquarePairDetection.lean", "declaration": "Beal.SquarePairDetection.small_modular_curves", "command": "lean SquarePairDetection.lean", "scope": "Exact indices, cusp and elliptic-point counts at levels 6,8,12,18,24,36,72. Level 24 also agrees with LMFDB 24.2.a.a. The lowering and signed Diophantine arguments are written."}
   ],
-  "remaining": "The forced 5-line or a nonzero comparison space still needs exclusion on the same integer roots. In particular the depth-five co-owned fifth power and the indicated split equations are not decided by this theorem.",
+  "remaining": "The marked-isogeny theorem has since excluded both placements at dyadic depth at least six. At depths four and five the indicated split equations and the case with 2 and 3 on the even fifth power remain open.",
   "related": [
     {"relation": "extends", "id": "detecting-pair-when-two-terms-are-squares-outside-six"},
     {"relation": "extends", "id": "whole-pair-restrictions-in-the-split-placement"},
     {"relation": "depends_on", "id": "pair-detection-from-the-two-odd-squares"},
-    {"relation": "depends_on", "id": "common-exponent-of-multiplicities-outside-two-and-three"}
+    {"relation": "depends_on", "id": "common-exponent-of-multiplicities-outside-two-and-three"},
+    {"relation": "consults", "id": "detecting-pair-at-high-dyadic-depth-with-two-stripped-squares"}
   ]
 }
