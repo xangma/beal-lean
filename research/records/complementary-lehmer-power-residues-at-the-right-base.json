@@ -4,7 +4,7 @@
   "id": "complementary-lehmer-power-residues-at-the-right-base",
   "question": "Must one of the two Lehmer factors fail its power test modulo the odd right base?",
   "source": "Results.md#lehmer-power-residues-at-the-right-base",
-  "based_on": "f871ceda2cc007a49033bf3b5cfb7e4401e7bdff",
+  "based_on": "02d87ffba6ca642d27d8675eef9db9e57ab44d93",
   "hypotheses": [
     {
       "role": "setting",
@@ -22,8 +22,8 @@
   ],
   "claim": "For every such primitive norm candidate with both corrected prefactors carrying their prescribed labels and both original norm summands nonunit, at least one of |V|/p^ε and |U|/p^η fails to be a d_r-th or d_s-th power, respectively, in the unit group modulo C. The two global cofactor powers are the conclusion being tested for compatibility and are not input requirements on the control norms.",
   "connection": "Uniform failure would force the oriented class of every actual equality on this odd-base branch to have order p, hence p would divide the class number at every height. A failure confined to a specified family gives this conclusion only for that family. Even right bases and varying class numbers remain.",
-  "method": "Reduce the signed binomial factors at L+M and use the two corrected prefactors. Determine the power tests at the full prime powers dividing C, including primes equal to a label and the sign choices for fourth powers. Test whether the necessary congruences must fail somewhere on the actual C, using primitive global norms with powered prefactors to check whether simultaneous passage is possible.",
-  "outcome": "open",
+  "method": "Reduce both binomial sums modulo L+M, remove the actual powered prefactors, and use the cyclic unit groups at every prime power of C. For the fixed global norm base 8+3125, compare the complete base test with the signed second factor modulo 11. A matrix of order dividing ten there covers a full progression of prime indices.",
+  "outcome": "refuted",
   "evidence": [
     {
       "kind": "written_proof",
@@ -31,9 +31,31 @@
       "source": "ComplementaryLehmerPowers.md#the-exact-power-test",
       "revision": "f871ceda2cc007a49033bf3b5cfb7e4401e7bdff",
       "scope": "Gives the integer expansions, the single possible p correction, and the common nonzero residue of the two factors at primes dividing C. It establishes the necessary global power conditions."
+    },
+    {
+      "kind": "counterexample",
+      "covers": "claim",
+      "source": "LehmerBaseResidues.md#a-fixed-base-with-passing-and-failing-indices",
+      "witness": "F=2, G=5, f=2, g=25, L=8=2³, M=3125=5⁵, C=3133=13·241 and p=67. The norm 8V²+3125U²=C^67 is primitive with positive nonunit terms. Both corrections are 1. The absolute factor residues are 1175=128³=200⁵ modulo all of C. But U≡4 modulo 11 is not a signed fifth power.",
+      "command": "python3 -B verify_lehmer_base_residues.py",
+      "scope": "This satisfies the refuted norm-candidate hypotheses, including both powered prefactors and the actual signs. The exact target power and the whole-base tests coexist with failure of the second integer summand to have its prescribed fifth power. It is not a Beal equality."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "LehmerBaseResidues.md",
+      "scope": "Both tests pass on this same global base for every prime p≥7 with 3|p−1. For every prime p≡7 mod 60 the second factor fails globally. The general criterion also proves passage for varying distinct odd labels and unbounded suitable p on actual Gaussian norms."
+    },
+    {
+      "kind": "computation",
+      "covers": "support",
+      "source": "verify_lehmer_base_residues.py",
+      "command": "python3 -B verify_lehmer_base_residues.py",
+      "domain": "All units modulo q^v for q=3,5,7, v=1,2,3 and d=2,3,5,7. Complete moduli of the written controls, the base 3133 at p=13,47,67,241, the matrix modulo 11, and the Hensel control at index 47.",
+      "scope": "Checks the signed tests against direct powers, exact roots at p=67, both correction placements, the tied-prime case, and two genuine summand powers with exact original depths at 13 and 241 but an unequal global sum. The infinite progression has a written proof."
     }
   ],
-  "remaining": "Determine which pairs of residue conditions are forced and whether one must fail for the candidates above. Passing all residue tests would leave the global integer power conditions on both factors unresolved.",
+  "remaining": "The residue tests exclude principal candidates on specified bases, without forcing an obstructing prime power to occur on every actual C. Global cofactor powers, a computable cutoff from F,G alone, and the separate even-base branch remain unresolved.",
   "related": [
     {"relation": "depends_on", "id": "complementary-lehmer-power-factors-of-a-primitive-sum"},
     {"relation": "consults", "id": "right-exponent-from-two-squarefree-summand-parts"}
