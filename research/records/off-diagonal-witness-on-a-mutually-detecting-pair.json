@@ -4,7 +4,7 @@
   "id": "off-diagonal-witness-on-a-mutually-detecting-pair",
   "question": "Can two terms detect each other’s exponents with a witness away from its prime label?",
   "source": "Results.md#a-witness-away-from-the-prime-label-on-a-detecting-pair",
-  "based_on": "ee16ab2134e01054975dba0b9087c434134455c6",
+  "based_on": "0b81e9c86b688d66268263851a14c0283bf1305e",
   "hypotheses": [
     {
       "role": "setting",
@@ -27,8 +27,8 @@
   ],
   "claim": "In each such equality there exist two distinct whole terms U=w^p and V=t^e, with p a prime at least five and e either 4 or an odd prime, and primes ℓ|V and q|U both at least five, such that ℓ≠p, p∤v_ℓ(V) and e∤v_q(U). Only reduced labels actually supplied by the whole terms may be selected.",
   "connection": "The prime on V would survive in the prime-to-p conductor when U is designated, with a witness on U for the reverse multiplicity test. The modular argument additionally needs a divisor of w in its particular forbidden set. Cases where all three pairs fail at unrestricted heights remain.",
-  "method": "Start in the guaranteed range H≤R^5. Use all possible genuine whole-term labels and identify where the primes occur. Isolate the arrangements where the partner has only a witness equal to p, or where a detecting pair involves only labels 3 and 4. Test the radical and known single-label tests with their exceptional primes kept in the bounds.",
-  "outcome": "open",
+  "method": "Test an ordered pair by deleting p only from its partner's valuation gcd. Track off-p witnesses on the three terms and use the height and radical floors to exclude incompatible exponent products. In the remaining case reduce the same signed equation modulo p² and test every whole-term relabelling.",
+  "outcome": "inconclusive",
   "evidence": [
     {
       "kind": "written_proof",
@@ -47,9 +47,15 @@
       "covers": "support",
       "source": "DiagonalFreyPrime.md#using-all-labels-on-the-same-equality",
       "scope": "Restricts the situation in which the only odd witness is the characteristic for each eligible label. An odd witness may be 3 and need not occur on the chosen partner."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "ReciprocalWitnesses.md",
+      "scope": "Proves the pair exists for H≤R³, also for G=2 and H≤R⁵. For H≤R⁵ all failures lie on 52 fixed proper equations with further restrictions (4)–(6). At unrestricted height the fixed-pair criterion (1), the three-large-label argument under the pair hypothesis and the repeated-label cofactor consequence still apply."
     }
   ],
-  "remaining": "The existing results do not put a retained prime distinct from p and above 3 on a partner that U detects in return. Success on the H≤R^5 subrange would leave higher-quality cases and the separate forbidden-divisor step.",
+  "remaining": "At R³<H≤R⁵ only G=1 remains, with the prime 5 or 7 the sole witness above 3 for its label, on the other odd term. The signed equations have finitely many proper points but the eligible points are undetermined. Above R⁵ a pair of ordinary witnesses can still lose its off-p member or have only small labels. Even two reciprocal witnesses do not place a forbidden divisor on the designated base.",
   "related": [
     {
       "relation": "depends_on",

@@ -1,0 +1,155 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "reciprocal-witnesses-at-bounded-radical-quality",
+  "question": "When does a height-to-radical bound force reciprocal witnesses on one pair with the forward witness away from its label?",
+  "source": "Results.md#a-witness-away-from-the-prime-label-on-a-detecting-pair",
+  "based_on": "0b81e9c86b688d66268263851a14c0283bf1305e",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Any primitive positive X+Y=H in three nonunit powers. Every reduced label of each whole integer, either 4 or an odd prime, may be chosen. Put R=rad(XYH), m_N the gcd of v_q(N) for q≥5 dividing N (empty gcd zero), and G=gcd(m_X,m_Y,m_H)."
+    },
+    {
+      "role": "extra",
+      "statement": "H≤R⁵ for the classification. H≤R³ or G=2 gives the two fully proved ranges within it."
+    },
+    {
+      "role": "reported",
+      "statement": "G is one or two and H≤R⁵ supplies a pair with multiplicity gcd at most two.",
+      "source": "BoundedRadicalQuality.md#the-fifth-power-exclusion"
+    },
+    {
+      "role": "reported",
+      "statement": "Every such equality has H≥2^80 and R>10^7.",
+      "source": "FullConjecture.md#what-the-complete-support-tables-decide"
+    }
+  ],
+  "claim": "If H≤R³ or both G=2 and H≤R⁵, distinct terms U,V have actual labels p≥5 prime and e, with primes ℓ|V, q|U both ≥5, ℓ≠p, p∤v_ℓ(V), e∤v_q(U). At H≤R⁵ any failure has G=1. Its three terms and all available labels obey (4)–(6) in the proof, with p=5 or 7, its prime on the small-labelled odd term, and both 2 and 3 on the remaining even term. Such failures have only finitely many possible heights.",
+  "connection": "Supplies an odd retained prime away from the characteristic on the same partner that has the reciprocal multiplicity witness in the proved ranges. The stage that forces a forbidden divisor of the designated base remains independent. Even in the possible residual family, each prime label of the even term has an off-characteristic witness above 3 on the odd p-term, where the reverse for p fails.",
+  "method": "Analyze the directions of actual witnesses and distinguish a single partner from all three terms. Bound outside radicals by their powered roots with the exceptional prime factors retained. When a label has only itself as a witness above 3, the signed Fermat-quotient congruence fixes both small-prime placements. Account for every whole-term presentation, restore the small-labelled term's actual p-adic depth in the radical, and reduce to proper signed fixed-coefficient equations for finiteness.",
+  "outcome": "proved",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "ReciprocalWitnesses.md",
+      "scope": "Written proof of both all-height witness ranges, the whole-label classification of failure at H≤R⁵ in (4)–(6), and finiteness by reduction to at most 52 fixed coefficient equations."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "ReciprocalWitnesses.lean",
+      "declaration": "Beal.ReciprocalWitnesses.dvd_gcdAway",
+      "command": "lean ReciprocalWitnesses.lean",
+      "scope": "For every finite support list, divisibility of the gcd after deleting p is exactly divisibility of all remaining valuations, including the empty list."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "ReciprocalWitnesses.lean",
+      "declaration": "Beal.ReciprocalWitnesses.detects_both_on_a_pair",
+      "command": "lean ReciprocalWitnesses.lean",
+      "scope": "At any height a pair of positive gcd at most two has a member whose multiplicity gcd is divisible by neither of the other two designated labels. An actual retained prime above 3 for that member can therefore be used on whichever companion contains it."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "ReciprocalWitnesses.lean",
+      "declaration": "Beal.ReciprocalWitnesses.residual_depths_five",
+      "command": "lean ReciprocalWitnesses.lean",
+      "scope": "Full Fermat-quotient equivalence for both depth residues at p=5."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "ReciprocalWitnesses.lean",
+      "declaration": "Beal.ReciprocalWitnesses.residual_depths_seven",
+      "command": "lean ReciprocalWitnesses.lean",
+      "scope": "Full Fermat-quotient equivalence for both depth residues at p=7."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "ReciprocalWitnesses.lean",
+      "declaration": "Beal.ReciprocalWitnesses.radical_endpoints",
+      "command": "lean ReciprocalWitnesses.lean",
+      "scope": "Exact cleared integer comparisons used at the corners, large-label cutoff, height floor, and growing-index estimate. The convexity and valuation argument are written."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "ReciprocalWitnesses.lean",
+      "declaration": "Beal.ReciprocalWitnesses.coefficient_count",
+      "command": "lean ReciprocalWitnesses.lean",
+      "scope": "The 16 and 36 choices of coefficient residues give 52 equations."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "MixedPowerAssignments.md#a-cube-and-a-fourth-power",
+      "scope": "For one cube and one fourth power the signed p-th power target is prime to six, in all placements."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "ReciprocalRadical.md#the-partition",
+      "scope": "Published signed small-label exclusions for the two cubes, the cube with a fourth power, and the two fourth powers used at 5 or 7."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://perso.imj-prg.fr/loic-merel/wp-content/uploads/merel-pub/winding.pdf#page=2",
+      "scope": "Darmon–Merel, Main Theorem (2)–(3). Primitive nontrivial signed sums of two p-th powers equal to a square or a cube are excluded for p≥5, with modularity for the cube."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://math.stanford.edu/~conrad/papers/tswfinal.pdf",
+      "scope": "Modularity of elliptic curves over Q supplies the modularity hypothesis in the cube comparison."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://samirsiksek.github.io/siksek.github.io/papers/qr8.pdf#page=2",
+      "scope": "Chen–Siksek, Theorem 2. The signed two-cube exclusion includes p=5,7,11,13."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://www.math.mcgill.ca/darmon/pub/Articles/Research/12.Granville/pub12.pdf#page=3",
+      "scope": "Darmon–Granville, Theorem 2, proper solutions to fixed-coefficient generalized Fermat equations with reciprocal sum below one. Here 3/p<1."
+    },
+    {
+      "kind": "computation",
+      "covers": "support",
+      "source": "verify_full_support.py",
+      "command": "python3 -B verify_full_support.py",
+      "domain": "The two hash-pinned published support tables with 432,408 and 1,663,449 ordered triples.",
+      "scope": "Replays the known R>10^7 input at every height. Neither table contains a triple with cube-full product. Completeness uses von Känel–Matschke's Theorem B. The H≥2^80 input uses Sikora's independent published search."
+    }
+  ],
+  "remaining": "The 52 equations give qualitative finiteness only. It remains to exclude proper points with all original powers and the reciprocal divisibility alternatives, including a single least counterexample. For H>R⁵ the universal reciprocal implication remains open, including when G=2 supplies an ordinary pair. At G=1 even an ordinary pair is not known in general. A forbidden base divisor remains unforced in all positive cases.",
+  "related": [
+    {
+      "relation": "extends",
+      "id": "off-diagonal-witness-on-a-mutually-detecting-pair"
+    },
+    {
+      "relation": "depends_on",
+      "id": "two-terms-detect-common-exponents-outside-two-and-three"
+    },
+    {
+      "relation": "depends_on",
+      "id": "fifth-power-height-exclusion-when-all-three-pairs-fail"
+    },
+    {
+      "relation": "depends_on",
+      "id": "common-exponent-of-multiplicities-outside-two-and-three"
+    },
+    {
+      "relation": "consults",
+      "id": "retained-primes-from-large-exponent-products"
+    }
+  ]
+}
