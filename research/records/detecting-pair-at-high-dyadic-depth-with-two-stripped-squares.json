@@ -3,12 +3,12 @@
   "schema_version": 2,
   "id": "detecting-pair-at-high-dyadic-depth-with-two-stripped-squares",
   "question": "If two terms are squares outside 2 and 3 and the even term is divisible by 64, must some pair detect both labels?",
-  "source": "Results.md#two-stripped-squares-when-the-even-term-is-divisible-by-64",
-  "based_on": "6a07a9c4cb5c1a90d484a6489ae85ad2a362e644",
+  "source": "MarkedTenSquare.md",
+  "based_on": "cbef44b0b05d57e52c531ddb3d4ebcf6074291ec",
   "hypotheses": [
     {
       "role": "setting",
-      "statement": "A least-height primitive positive equality X+Y=H in nonunit powers with independently chosen reduced labels, each 4 or an odd prime. Let m_N be the gcd of all multiplicities on N at primes above three, with empty gcd zero. A detecting pair has gcd(m_I,m_J) at most two."
+      "statement": "An arbitrary primitive positive equality X+Y=H in nonunit powers with independently chosen reduced labels, each 4 or an odd prime, at any height including the least. Let m_N be the gcd of all multiplicities on N at primes above three, with empty gcd zero. A detecting pair has gcd(m_I,m_J) at most two."
     },
     {
       "role": "extra",
@@ -25,10 +25,10 @@
       "source": "SquarePairDetection.md#the-modular-comparison-and-its-stopping-point"
     }
   ],
-  "claim": "Every equality under the stated hypotheses has a pair with gcd(m_I,m_J) at most two.",
-  "connection": "An exclusion would settle the two-stripped-square branch at every height once the even term is divisible by 64. The smaller dyadic depths, cases with fewer than two stripped squares, and a contradiction from a detecting pair would remain.",
-  "method": "Express the map from X_0(10) to X_0(2) using the rational cyclic subgroup of order ten on the actual square-target Frey curve and its marked 2-subgroup. Pull back the ratios of the original signed terms and impose their coprimality, exact multiplicities and whole-power labels in both possible placements. Determine whether any eligible rational point survives and retain the exact residual equations if necessary.",
-  "outcome": "open",
+  "claim": "Whenever two stripped terms are squares and 64 divides the even term, some pair has gcd(m_I,m_J)≤2. The same pair has on each term a prime above three with multiplicity indivisible by the other term’s reduced label.",
+  "connection": "At every height this excludes simultaneous failure of all three pairs in the stated branch, across all independently reduced signatures. Together with the earlier depth-three result, only dyadic depths four and five remain in the two-stripped-square question.",
+  "method": "In one placement 3 divides the odd square target. In the other the signed even input is negative twice a square, prime to three, both inputs are fifth powers outside six, and the square target also has a genuine Beal label. The linked marked level-ten criterion excludes the 5-line which the previous theorem forces in both placements.",
+  "outcome": "proved",
   "evidence": [
     {
       "kind": "written_proof",
@@ -40,10 +40,16 @@
       "kind": "reference",
       "covers": "support",
       "source": "https://arxiv.org/pdf/math/0611041#page=16",
-      "scope": "Maier, Table 6 gives the rational maps between the level-ten and level-two parameters. Compatibility with the primitive three-power equality is the open step."
+      "scope": "Maier's source-to-source forgetful map is used on the specific marked curve in the proof."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "MarkedTenSquare.md",
+      "scope": "Both signed placements and their forced whole-power and valuation data, the actual source and its 2-subgroup, primitive normalization, and the contradiction in every content. No minimality or search is used."
     }
   ],
-  "remaining": "One must exclude every eligible parameter in both placements or identify the primitive integral power condition the isogeny leaves open. The genus-zero modular curve has rational points.",
+  "remaining": "The shallow square placements at dyadic depths four and five and the case with fewer stripped squares remain open at unrestricted height. The reciprocal witnesses from a detecting pair still do not contradict a Beal equality.",
   "related": [
     {
       "relation": "depends_on",
@@ -56,6 +62,10 @@
     {
       "relation": "consults",
       "id": "sixth-power-height-exclusion-when-all-three-pairs-fail"
+    },
+    {
+      "relation": "depends_on",
+      "id": "marked-ten-isogeny-obstruction-for-a-signed-square-target"
     }
   ]
 }

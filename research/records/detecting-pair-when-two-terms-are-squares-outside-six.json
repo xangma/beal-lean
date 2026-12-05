@@ -53,9 +53,15 @@
       "covers": "support",
       "source": "SquarePairDetection.md",
       "scope": "The direct radical theorem and the remaining even-edge equations. In the deep split case the small level forces reducibility at five; the shallow odd-square comparison can require the unique level-24 form. Whole-label and sign conditions are retained."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "MarkedTenSquare.md",
+      "scope": "The subsequently proved marked-isogeny exclusion covers every height at dyadic depth at least six."
     }
   ],
-  "remaining": "The parity implication at unrestricted height remains open. In particular the deep split fifth-power equations require a rational 5-line on the square-target curve, and nonempty shallow comparison spaces remain. Excluding their integer points requires a further use of the whole powers. The linked radical theorem already gives a detecting pair through H≤R^6 regardless of parity.",
+  "remaining": "Only dyadic depths four and five remain on the two-stripped-square branch. Depth three was already excluded for pair failure by the cube criterion. The marked-isogeny theorem excludes both deep placements; the earlier sixth-power radical range remains unconditional.",
   "related": [
     {
       "relation": "extends",
@@ -80,6 +86,10 @@
     {
       "relation": "consults",
       "id": "sixth-power-height-exclusion-when-all-three-pairs-fail"
+    },
+    {
+      "relation": "consults",
+      "id": "detecting-pair-at-high-dyadic-depth-with-two-stripped-squares"
     }
   ]
 }

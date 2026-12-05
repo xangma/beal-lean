@@ -1,0 +1,34 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "marked-ten-isogeny-obstruction-for-a-signed-square-target",
+  "question": "Which signed square-target inputs exclude a rational 5-line on the marked Frey curve at high dyadic depth?",
+  "source": "MarkedTenSquare.md#the-two-integer-exclusions",
+  "based_on": "cbef44b0b05d57e52c531ddb3d4ebcf6074291ec",
+  "hypotheses": [
+    {"role": "setting", "statement": "Let I,J be nonzero coprime signed integers with I odd, 64|J and I+J=S=k²>0. Choose k≡1 mod 4 and mark (0,0) on the Bennett–Skinner curve y²+xy=x³+(k−1)x²/4+Jx/64."},
+    {"role": "extra", "statement": "For the second exclusion only, assume J<0, −J=2u² is prime to three, all valuations above three on |IJ| are multiples of five, and S is a nonunit power of some exponent at least three. The application supplies these data in its second placement."}
+  ],
+  "claim": "A rational 5-line forces 3∤S in the setting alone. Under the additional conditions of the second exclusion the marked curve has no rational 5-line, including when 3∤S. These criteria allow arbitrary supports and exponents.",
+  "connection": "The separate placements on the failed-pair branch give exactly these two alternatives. An actual rational 5-isogeny would contradict the corresponding criterion.",
+  "method": "Use t₂=64I/J for the source and Maier's forgetful map t₂=t(t+4)⁵/(t+5). After passing to coprime coordinates, the only contents compatible with J even are 1 and 5. In content one, two exact fifth powers differ by ten times a square. In content five, a coprime factor inherits an exponent at least four from the square target and is a sum of a fourth power and a square.",
+  "outcome": "proved",
+  "evidence": [
+    {"kind": "written_proof", "covers": "claim", "source": "MarkedTenSquare.md#primitive-coordinates-on-the-marked-cover", "scope": "Determines the actual marked map and quadratic twists, signed primitive normalization and both contents, followed by the mod-three and two whole-power contradictions."},
+    {"kind": "reference", "covers": "support", "source": "https://arxiv.org/pdf/math/0611041#page=16", "scope": "Maier, Tables 4–6. Table 6 column 3 is the degree-six map X₀(10) to X₀(2) retaining the marked subgroup."},
+    {"kind": "reference", "covers": "support", "source": "https://doi.org/10.4153/CJM-2004-002-2", "scope": "Bennett–Skinner §2(v) gives the Frey curve. Theorem 1.1 covers nonzero signed pairwise coprime roots at n=5, coefficient 10, with no exception."},
+    {"kind": "reference", "covers": "support", "source": "https://people.math.wisc.edu/~ellenberg/BeElNgdraftFINAL.pdf#page=1", "scope": "Bennett–Ellenberg–Ng, Theorem 1, equation (1): no positive primitive A⁴+B²=Cⁿ for AB nonzero and n≥4. The exception in the coefficient-two equation is outside this application."},
+    {"kind": "lean_proof", "covers": "support", "source": "MarkedTenSquare.lean", "declaration": "Beal.MarkedTenSquare.square_target_numerator", "command": "lean MarkedTenSquare.lean", "scope": "Exact sextic factorization for arbitrary signed integral parameters m,n."},
+    {"kind": "lean_proof", "covers": "support", "source": "MarkedTenSquare.lean", "declaration": "Beal.MarkedTenSquare.even_parameter_content", "command": "lean MarkedTenSquare.lean", "scope": "Complete factor 64 in the odd-input numerator for even m, forcing the other normalized input odd."},
+    {"kind": "lean_proof", "covers": "support", "source": "MarkedTenSquare.lean", "declaration": "Beal.MarkedTenSquare.unit_target_at_three", "command": "lean MarkedTenSquare.lean", "scope": "Neither numerator quadratic vanishes on any primitive residue pair modulo three."},
+    {"kind": "lean_proof", "covers": "support", "source": "MarkedTenSquare.lean", "declaration": "Beal.MarkedTenSquare.conic_parity", "command": "lean MarkedTenSquare.lean", "scope": "All odd m and square roots modulo eight for content 1 or 5."},
+    {"kind": "lean_proof", "covers": "support", "source": "MarkedTenSquare.lean", "declaration": "Beal.MarkedTenSquare.common_factor_identities", "command": "lean MarkedTenSquare.lean", "scope": "Integral Bézout identity for the quadratics and reduction of the second quadratic at the cancelled prime five."},
+    {"kind": "lean_proof", "covers": "support", "source": "MarkedTenSquare.lean", "declaration": "Beal.MarkedTenSquare.factor_after_five", "command": "lean MarkedTenSquare.lean", "scope": "The change of linear factors at content five and extraction of the fourth power."},
+    {"kind": "computation", "covers": "support", "source": "verify_marked_ten_square.py", "command": "python3 -B verify_marked_ten_square.py", "domain": "The two rational parameters t+4=−3/2 and −11, one of each primitive content.", "scope": "Checks exact signed triples, the source and 2-quotient j-invariants, and rational five-lines by the doubling action on two abscissas. Neither control is a three-power equality."}
+  ],
+  "remaining": "Other dyadic or square-class placements need separate inputs. In a general primitive equality a detecting pair still leaves the conjecture open.",
+  "related": [
+    {"relation": "extends", "id": "detecting-pair-at-high-dyadic-depth-with-two-stripped-squares"},
+    {"relation": "consults", "id": "square-pair-restrictions-at-the-two-small-primes"}
+  ]
+}
