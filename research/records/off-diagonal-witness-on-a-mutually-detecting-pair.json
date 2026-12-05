@@ -1,0 +1,71 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "off-diagonal-witness-on-a-mutually-detecting-pair",
+  "question": "Can two terms detect each other’s exponents with a witness away from its prime label?",
+  "source": "Results.md#a-witness-away-from-the-prime-label-on-a-detecting-pair",
+  "based_on": "ee16ab2134e01054975dba0b9087c434134455c6",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Take any least-height primitive positive Beal equality in three nonunit powers over all independent reduced labels, each 4 or an odd prime. Put R=rad(XYH) and m_N=gcd of the valuations at primes above 3 on the term N, with empty gcd zero."
+    },
+    {
+      "role": "extra",
+      "statement": "Some two terms I,J have gcd(m_I,m_J) equal to one or two. The chosen pair in the conclusion can be any pair of terms that gives both actual witnesses."
+    },
+    {
+      "role": "reported",
+      "statement": "The pair hypothesis holds at every height for a product square outside 2 and 3. Each member of such a pair supplies a prime of multiplicity indivisible by the partner's label.",
+      "source": "PairedMultiplicities.md#proof-for-the-two-values-of-the-total-gcd"
+    },
+    {
+      "role": "reported",
+      "statement": "The pair hypothesis also holds at every height if H≤R^5, since all three pair gcds exceeding two imply H>R^5.",
+      "source": "BoundedRadicalQuality.md#the-fifth-power-exclusion"
+    }
+  ],
+  "claim": "In each such equality there exist two distinct whole terms U=w^p and V=t^e, with p a prime at least five and e either 4 or an odd prime, and primes ℓ|V and q|U both at least five, such that ℓ≠p, p∤v_ℓ(V) and e∤v_q(U). Only reduced labels actually supplied by the whole terms may be selected.",
+  "connection": "The prime on V would survive in the prime-to-p conductor when U is designated, with a witness on U for the reverse multiplicity test. The modular argument additionally needs a divisor of w in its particular forbidden set. Cases where all three pairs fail at unrestricted heights remain.",
+  "method": "Start in the guaranteed range H≤R^5. Use all possible genuine whole-term labels and identify where the primes occur. Isolate the arrangements where the partner has only a witness equal to p, or where a detecting pair involves only labels 3 and 4. Test the radical and known single-label tests with their exceptional primes kept in the bounds.",
+  "outcome": "open",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "BoundedRadicalQuality.md#the-fifth-power-exclusion",
+      "scope": "Ensures the pair hypothesis in a uniform height-to-radical range without specifying labels, base primes or dyadic depths."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "PairedMultiplicities.md",
+      "scope": "Supplies reciprocal multiplicity witnesses on a pair in the square branch. A witness may equal the tested label."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "DiagonalFreyPrime.md#using-all-labels-on-the-same-equality",
+      "scope": "Restricts the situation in which the only odd witness is the characteristic for each eligible label. An odd witness may be 3 and need not occur on the chosen partner."
+    }
+  ],
+  "remaining": "The existing results do not put a retained prime distinct from p and above 3 on a partner that U detects in return. Success on the H≤R^5 subrange would leave higher-quality cases and the separate forbidden-divisor step.",
+  "related": [
+    {
+      "relation": "depends_on",
+      "id": "two-terms-detect-common-exponents-outside-two-and-three"
+    },
+    {
+      "relation": "depends_on",
+      "id": "fifth-power-height-exclusion-when-all-three-pairs-fail"
+    },
+    {
+      "relation": "consults",
+      "id": "odd-witness-away-from-exponent"
+    },
+    {
+      "relation": "consults",
+      "id": "force-forbidden-base-divisor"
+    }
+  ]
+}
