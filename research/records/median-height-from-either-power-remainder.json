@@ -1,0 +1,71 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "median-height-from-either-power-remainder",
+  "question": "How much of the height can the square or cube remainder of the rough term bound separately?",
+  "source": "MedianPowerRemainders.md",
+  "based_on": "3e8567235310b946d2f569dbfd82d7b1b39197db",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Take any positive primitive X+Y=H with all terms greater than one. Let Q be their median largest prime, N the term with primes above Q and E_d the product of primes above Q with d∤vℓ(N), for d=2,3. Every primitive three-nonunit-power equality supplies these data, irrespective of signs after reordering and of the original labels."
+    },
+    {
+      "role": "reported",
+      "statement": "Bugeaud–Győry Proposition 3 bounds the double logarithm of the larger term in a signed binomial primitive Thue–Mahler equation of degree at least three.",
+      "source": "https://irma.math.unistra.fr/~bugeaud/travaux/BuKa1.pdf#page=4"
+    },
+    {
+      "role": "reported",
+      "statement": "The explicit two-unit height bound and S-regulator inequality apply over the rational, quadratic and cubic splitting fields used here.",
+      "source": "https://publi.math.unideb.hu/paper/2308/download/10_5486_PMD_2019_8557.pdf#page=3"
+    }
+  ],
+  "claim": "Let L=log log H. With x_d=log E_d, at every height L≤400Q+min(x₂/2+2log(2+x₂), 2x₃+6log(2+x₃)). Hence L≤402Q+5min(x₂,x₃). If either log(E_d/J)≤b(Q+log J), for fixed b≥0, then L≤(402+5b)(Q+log J) regardless of the other exclusive support.",
+  "connection": "Supplies explicit necessary sizes of both large-prime products on the same term in every prospective counterexample. Gives the proposed common-product rate on the stated branch, including either exclusive product being one and any rough square or cube. Both supports and all labels remain free in the separate estimates.",
+  "method": "Write the other smooth term as a signed cubic binomial value. For explicit constants also use two conjugate linear factors of 1−w^d in degree at most 2 or 6, bound the S-regulator by ordinary class number times regulator and place norms, and recover the original height. Count the exact discriminant exponents above Q.",
+  "outcome": "proved",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "MedianPowerRemainders.md",
+      "scope": "Proves both explicit and simplified uniform estimates, the positive gcd subrange, and the disjoint multiplicity growth on any violating sequence."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://arxiv.org/pdf/2310.09704#page=7",
+      "scope": "Bérczes et al., Lemma 3.1, bounds the product h_K R_K. Lemma 3.5 bounds the discriminant exponent at 3."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://publi.math.unideb.hu/load_doc.php?p=2418&t=abs",
+      "scope": "The corrigendum corrects the sign in Proposition 5 and preserves the earlier results. The height input here is the restatement of Győry–Yu Theorem 1."
+    },
+    {
+      "kind": "computation",
+      "covers": "support",
+      "source": "verify_median_power_remainders.py",
+      "scope": "Checks the two polynomial unit identities, coefficient signs, unit norms and support, quadratic discriminant support above the median, and height recovery on the signed charts. The analytic estimates have written proofs.",
+      "domain": "Both smooth denominators for 9+16=25, 3+125=128, 243+100=343, 49+28512=28561, 22+3=25. Polynomial factorizations for d=2,3 over the Eisenstein integers.",
+      "command": "python3 -B verify_median_power_remainders.py"
+    }
+  ],
+  "remaining": "A bound by Q+log J with no restriction on the two exclusive products would need further global information. The individual estimates hold even for ordinary primitive sums.",
+  "related": [
+    {
+      "relation": "consults",
+      "id": "median-height-from-primes-of-multiplicity-coprime-to-six"
+    },
+    {
+      "relation": "consults",
+      "id": "triple-logarithmic-height-from-two-smooth-terms"
+    },
+    {
+      "relation": "consults",
+      "id": "height-from-a-power-s-unit-equation"
+    }
+  ]
+}

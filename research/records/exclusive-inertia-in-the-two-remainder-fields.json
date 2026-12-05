@@ -1,0 +1,49 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "exclusive-inertia-in-the-two-remainder-fields",
+  "question": "Can a subfield of the auxiliary radicals remove ramification at both exclusive types?",
+  "source": "MedianPowerRemainders.md#what-the-three-actual-roots-change",
+  "based_on": "3e8567235310b946d2f569dbfd82d7b1b39197db",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Use the median-prime setting and N=V^m with a prime m≥5. Set M₂=E₂/J, M₃=E₃/J. The two other terms, their actual integer roots, and any additional integer roots on them are supported at primes ≤Q."
+    },
+    {
+      "role": "extra",
+      "statement": "M₂ and M₃ both exceed one. For the specified field test put k=Q(ζ₁₂, sixth roots of the primes ≤Q or dividing J)."
+    }
+  ],
+  "claim": "The actual square and cubic root fields for both signs and orderings are contained in k(N^(1/6))=k(V^(1/6)), which is cyclic of degree six over k. Every subfield F of this compositum that is not contained in k has absolute field discriminant divisible by M₂ or M₃.",
+  "connection": "The actual rational roots of the smooth powers and the third global power do not provide a subfield of these radicals whose new ramification detects only J. This identifies the boundary of this field comparison on a genuine equality.",
+  "method": "The comparison base is unramified at all exclusive primes. Over the maximal unramified extension the unit part is a sixth power, giving inertia of order 2 at every prime in M₂ and of order 3 at every prime in M₃. Track the images in every cyclic quotient, using Fk for a subfield F over Q. Bézout uses gcd(m,6)=1.",
+  "outcome": "proved",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "MedianPowerRemainders.md#what-the-three-actual-roots-change",
+      "scope": "Tame inertia, base change, non-Galois rational subfields, actual multiplicities, and the effect of replacing N by its true global root."
+    },
+    {
+      "kind": "computation",
+      "covers": "support",
+      "source": "verify_median_power_remainders.py",
+      "scope": "Checks all six valuation residues in all cyclic quotients, and generation by each pair of exclusive residues.",
+      "domain": "Residues 0–5, cyclic quotients of orders 1, 2, 3, 6 and both pairs (3,2), (3,4).",
+      "command": "python3 -B verify_median_power_remainders.py"
+    }
+  ],
+  "remaining": "The field obstruction neither lower-bounds the actual regulator nor precludes a different use of simultaneous global powers. The quantitative gcd height inequality is open.",
+  "related": [
+    {
+      "relation": "consults",
+      "id": "median-height-from-primes-of-multiplicity-coprime-to-six"
+    },
+    {
+      "relation": "consults",
+      "id": "median-height-from-either-power-remainder"
+    }
+  ]
+}

@@ -4,7 +4,7 @@
   "id": "median-height-from-primes-of-multiplicity-coprime-to-six",
   "question": "Can the height bound use only the large primes whose multiplicities are coprime to six?",
   "source": "Results.md#large-primes-of-multiplicity-coprime-to-six",
-  "based_on": "9b97cdc36979bee53bb7b8e4dbf71679f5e09cd2",
+  "based_on": "3e8567235310b946d2f569dbfd82d7b1b39197db",
   "hypotheses": [
     {
       "role": "setting",
@@ -18,8 +18,8 @@
   ],
   "claim": "There is an effectively computable absolute K>0 such that log(log H)≤K(Q+log J) for every equality in the setting. Logarithms are natural and the multiplicities are taken on the full term N.",
   "connection": "The claim would prove the double-logarithmic rate for two different bases whenever log J≤cQ, with a constant depending only on c. It would require log J/Q to tend to infinity along any sequence with log(log H)/Q tending to infinity. It would still permit equalities with large J.",
-  "method": "First test separate bounds using Q+log E₃ and Q+log E₂. For cubes, split N and one smooth term into a cube times its cube-free coefficient and use the signed binomial inequality at degree three. For squares, write Z₀+Z₁+Z₂=0 for the signed terms with |Z₀|=N. Take w²=−Z₀/Zᵢ. Use the unit equation with terms (1+w)/2 and (1−w)/2 over Q(w), tracking its discriminant, regulator and places above 2D₁D₂. Then test whether the exact sum and all three genuine powers control the primes appearing in only one E_d.",
-  "outcome": "open",
+  "method": "Extract two cubes in a signed binomial. Bound a two-unit equation in each of the quadratic and cubic splitting fields, accounting for support and discriminants. Then test products of the same radicals after adjoining the actual smooth-power roots and compare with primitive two-power differences of prescribed depth.",
+  "outcome": "inconclusive",
   "evidence": [
     {
       "kind": "written_proof",
@@ -38,14 +38,59 @@
       "covers": "support",
       "source": "PowerSUnitHeight.md#comparison-with-the-height-estimates",
       "scope": "Identifies the effective bounds and field invariants for equations in two S-units. Its application is to a different equation and field."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "MedianPowerRemainders.md",
+      "scope": "At every height log log H≤402Q+5log J+5min(log(E₂/J),log(E₃/J)); no power hypothesis is needed for this estimate. Gives the requested rate if either exclusive product has log size O(Q+log J)."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "MedianPowerRemainders.md#what-the-three-actual-roots-change",
+      "scope": "On the coprime-label branch, concurrent order-two and order-three inertia preclude any new subfield of the tested radicals that removes both exclusive products, even with the genuine smooth roots available."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "MedianPowerRemainders.md#an-additive-control-for-the-exclusive-primes",
+      "scope": "Actual primitive addition and two global powers permit arbitrarily assigned finite sets of both exclusive types at local m-th-power depths. The third global power fails and the common product outside the test is uncontrolled."
     }
   ],
-  "remaining": "Establish both individual estimates with effective absolute constants, including the quadratic field cost. Even those bounds yield only min(log E₂,log E₃). A further argument using the equality must control separate large primes with odd multiplicity divisible by three and with even multiplicity prime to three. Prescribing such valuations without the exact addition does not decide the claim.",
+  "remaining": "For a possible violation the label m on N is an unbounded prime ≥5. Both exclusive products on the same base must grow, with liminf log(E₂/J)/(log log H)≥2 and liminf log(E₃/J)/(log log H)≥1/2 along a sequence with (log log H)/(Q+log J) tending to infinity. A uniform bound on the smaller exclusive product in terms of exp(Q)J, or a direct height bound when both grow, is missing. No counterexample to the gcd estimate or to Beal is exhibited.",
   "related": [
-    {"relation": "consults", "id": "median-largest-base-prime-and-height"},
-    {"relation": "consults", "id": "triple-logarithmic-height-from-two-smooth-terms"},
-    {"relation": "consults", "id": "median-base-prime-at-positive-radical-exponent"},
-    {"relation": "consults", "id": "height-from-a-power-s-unit-equation"},
-    {"relation": "consults", "id": "both-power-tests-on-one-term-at-every-height"}
+    {
+      "relation": "consults",
+      "id": "median-largest-base-prime-and-height"
+    },
+    {
+      "relation": "consults",
+      "id": "triple-logarithmic-height-from-two-smooth-terms"
+    },
+    {
+      "relation": "consults",
+      "id": "median-base-prime-at-positive-radical-exponent"
+    },
+    {
+      "relation": "consults",
+      "id": "height-from-a-power-s-unit-equation"
+    },
+    {
+      "relation": "consults",
+      "id": "both-power-tests-on-one-term-at-every-height"
+    },
+    {
+      "relation": "consults",
+      "id": "median-height-from-either-power-remainder"
+    },
+    {
+      "relation": "consults",
+      "id": "exclusive-inertia-in-the-two-remainder-fields"
+    },
+    {
+      "relation": "consults",
+      "id": "two-smooth-powers-with-prescribed-exclusive-depths"
+    }
   ]
 }
