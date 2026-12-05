@@ -3,8 +3,8 @@
   "schema_version": 2,
   "id": "common-exponent-of-multiplicities-outside-two-and-three",
   "question": "Can the prime multiplicities outside 2 and 3 have a common divisor greater than two?",
-  "source": "Results.md#the-common-exponent-outside-two-and-three",
-  "based_on": "95f8c45c045288bd514911d9a191700e8c0bc4d5",
+  "source": "FreyDivisionFields.md#the-common-exponent-outside-two-and-three",
+  "based_on": "9bfe52125784e679f627fc011aaa5031075832b9",
   "hypotheses": [
     {
       "role": "setting",
@@ -21,11 +21,17 @@
       "source": "FreyDivisionFields.md#a-prime-away-from-six-after-removing-fourth-powers"
     }
   ],
-  "claim": "At every height G belongs to {1,2}. Equivalently the part of T supported on primes ≥5 is never a k-th power for any k≥3. The new obligation is to exclude p dividing G for every prime p≥5, including primes outside the chosen three labels.",
-  "connection": "For each actual label p≥5, a prime divisor ℓ≥5 on a companion term would have multiplicity indivisible by p. An analogous witness exists for labels 3 and 4. Thus at least two different bases must contain a prime above 3. Which prime works can depend on p, and ℓ may equal p. Equalities with G=1 or G=2 would remain possible.",
-  "method": "Assume an auxiliary prime p≥5 divides G. At dyadic depth at least four, test the residual conductor, weight, trivial character and irreducibility for the normalized Frey curve. Check whether level lowering gives weight two at a divisor of 6, including good and multiplicative reduction at 2 and the finite-flat condition when p divides a term. At depth three use the actual cube on the even term. Extract p-th powers from the two odd terms, with a possible power of 3 on one side. Test the signed equation x^p+3^α y^p=z³ using Bennett–Vatsal–Yazdani, Theorem 1.5 with coefficient C=1. Check unit roots, the stated exception, p=5, and every placement of the even term and of the prime 3.",
-  "outcome": "open",
+  "claim": "At every height G belongs to {1,2}. Equivalently the part of T supported on primes ≥5 is never a k-th power for any k≥3. This excludes every auxiliary prime p≥5 as a divisor of G, whether or not p is an original label.",
+  "connection": "For each actual label d a prime ℓ≥5 on a differently labelled term has d∤vℓ(T). This forces primes above three on at least two different bases in each equality, including an isolated least counterexample.",
+  "method": "Assume p≥5 divides G. At v₂(T)≥4 normalize the semistable full-two-torsion Frey curve. Irreducibility and finite flatness at p give weight-two lowering to a divisor of 6, where the entire cusp space vanishes. At v₂(T)=3 isolate the forced even cube. Extract signed p-th powers from the two odd terms, including the remainder at 3 on one of them. Theorem 1.5 of Bennett–Vatsal–Yazdani at C=1 covers p=5 and every larger prime. Its sole exceptional tuple has opposite parity to the required terms.",
+  "outcome": "proved",
   "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "FreyDivisionFields.md#the-common-exponent-outside-two-and-three",
+      "scope": "Proves G∈{1,2} for all primitive positive three-nonunit-power equalities. Computes the exact lowered level at depth at least four, including finite flatness when p divides T. At depth three it treats either signed placement, 3 dividing any term or none, and unit compressed roots. The final divisibility argument applies independently to every actual label."
+    },
     {
       "kind": "written_proof",
       "covers": "support",
@@ -41,11 +47,25 @@
     {
       "kind": "reference",
       "covers": "support",
+      "source": "https://arxiv.org/pdf/1307.3162#page=7",
+      "scope": "Freitas–Siksek, Theorem 7 and (11), gives characteristic-zero weight two at N divided by the product of all t exactly dividing N with p|v_t(Δmin). Over Q its ramification and real cyclotomic hypotheses hold for p≥5. Its proof explicitly treats finite-flat lowering at p."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
       "source": "https://doi.org/10.1112/S0010437X04000983",
-      "scope": "Bennett–Vatsal–Yazdani, Theorem 1.5, gives a signed coefficient-cube equation with explicit hypotheses and exceptions."
+      "scope": "Bennett–Vatsal–Yazdani, Theorem 1.5, p. 1400, applies to signed coprime integers, |xy|>1, nonnegative α,β and prime exponent greater than max(C,4). At C=1 its only exception, up to sign, is 2⁷−3=5³."
+    },
+    {
+      "kind": "computation",
+      "covers": "support",
+      "source": "verify_common_multiplicity.py",
+      "command": "python3 -B verify_common_multiplicity.py",
+      "domain": "A 5-by-5 interpolation grid for two polynomials of degree at most four in each variable, all projective lines at levels 1,2,3,6, and all eight sign choices for the published exceptional absolute roots.",
+      "scope": "Checks the normalized invariants, the coset genus calculation at every possible level, and both signs of the unique BVY exception. The universal modular and Diophantine inputs are the cited theorems."
     }
   ],
-  "remaining": "Certify both branches for all auxiliary primes p≥5 and all signs using the actual nonunit powers. The result would restrict a prime multiplicity on a companion for every original label. It leaves the limiting height questions and the full Beal conjecture open.",
+  "remaining": "A prime witness may equal the designated prime label and may change with the label. Its valuation is divisible by the label on its own term. Equalities with G=1 or 2 and arbitrary height remain open for Beal.",
   "related": [
     {"relation": "depends_on", "id": "prime-beyond-three-in-the-cube-free-product"},
     {"relation": "depends_on", "id": "prime-away-from-six-in-the-fourth-power-free-part"},

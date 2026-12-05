@@ -151,3 +151,38 @@ $$
 The point $Q$ with $(h,y)=(uv,uv(u+v))$ lies on this curve. The formula gives $2Q=(e,0)$ in the original coordinates, so $Q$ has order four. Choose any half $R$ of $Q$ over the algebraic closure. It has order eight and $y(R)\ne0$. The same formula gives an element of $L_8$ whose square is $h(Q)=uv$. This puts $D=\mathbb Q(\sqrt{uv})$ in $L_8$ over $\mathbb Q$. Here $L_4=\mathbb Q(i,\sqrt W)$ is unramified at $\ell$ because $\ell$ is odd and coprime to $W$. Thus this character first appears at level eight, and the order-two inertia at $\ell$ acts faithfully on $D$. [Duplication and point identities in Lean](ThreePowers.lean)
 
 At the supplied prime, $v_\ell(XYH)=v_\ell(M)$ by primitivity. Its odd term must carry an odd prime label, and its original base has multiplicity indivisible by four there. The Frey curve has multiplicative reduction at $\ell\ne3$, so inertia on $E[3]$ is trivial or unipotent of order three. Every quadratic subfield of $L_3$ is unramified there, giving $D\cap L_3=\mathbb Q$. The explicit field proves that the indicated inertia survives in a quadratic quotient. An equality exhibiting this ramification is still open. [Division field at three](#the-intersection) · [Quadratic ramification record](research/records/quadratic-ramification-at-a-forced-fourth-power-prime.json) · [Odd-term witness record](research/records/fourth-power-witness-on-an-odd-term.json)
+
+## The common exponent outside two and three
+
+**Theorem.** Let $X=A^r$, $Y=B^s$, $H=C^u=X+Y$ be a primitive positive equality with $A,B,C>1$ and each label independently $4$ or an odd prime. Set $T=XYH$. At every height,
+$$
+             G=\gcd_{\substack{\ell\mid T\\ \ell\ {\rm prime},\ \ell\ge5}}
+                    v_\ell(T)\ \in\ \{1,2\}.
+$$
+The cube-free theorem gives a nonempty set of primes in this gcd and $3\nmid G$. The fourth-power-free theorem gives $4\nmid G$. Suppose that an arbitrary prime $p\ge5$ divides $G$. Put $k=v_2(T)$. Primitivity gives exactly one even term, and its label divides $k$, so $k\ge3$. [Cube-free theorem](CubicSupport.md#a-prime-beyond-three-in-the-cube-free-product) · [Fourth-power-free theorem](#a-prime-away-from-six-after-removing-fourth-powers)
+
+**Dyadic depth $k\ge4$.** Reorder $(X,Y,-H)$ as $(a,b,c)$ with $b$ even and $a\equiv-1\bmod4$. The odd residues are opposite modulo four since $a+c=-b$. For $E:y^2=x(x-a)(x+b)$, the substitution $x=4x'$, $y=8y'+4x'$ gives the integral model
+$$
+  y'^2+x'y'=x'^3+\frac{b-a-1}{4}x'^2-\frac{ab}{16}x',
+  \qquad c_4=a^2+ab+b^2,\qquad \Delta=\frac{T^2}{2^8}.
+$$
+Its $c_4$ is odd and is a unit at every odd $\ell\mid T$ by pairwise coprimality. The model is minimal, with good reduction at $2$ if $k=4$ and multiplicative reduction of discriminant valuation $2k-8$ if $k>4$. Each odd $\ell\mid T$, including $3$ when present, is multiplicative of discriminant valuation $2v_\ell(T)$. All other primes are good. Thus every bad prime occurs once in the conductor $N_E$. [Normalized Frey curve](FullLevelFreyCongruences.md#the-condition-at-a-retained-prime)
+
+Full rational two-torsion makes $E[p]$ irreducible for every $p\ge5$. A rational $p$-line would transport to a quotient by a rational two-line. On that quotient the dual isogeny followed by quotienting $E$ by a different two-line has cyclic kernel of order four. The two kernels together would give the excluded cyclic degree $4p$. Absolute irreducibility follows since complex conjugation has the distinct rational eigenvalues $1,-1$, so any invariant line over $\overline{\mathbb F}_p$ would already be rational. The curve is modular over $\mathbb Q$. [Cyclic kernel argument](#the-equality-supplies-a-transvection) · [Isogeny degree classification, Theorem 4.6](https://arxiv.org/pdf/2001.05616#page=8) · [Breuil–Conrad–Diamond–Taylor, Theorem A](https://math.stanford.edu/~conrad/papers/tswfinal.pdf#page=1)
+
+At a multiplicative $\ell\ne p$, Tate inertia on $E[p]$ is trivial exactly when $p\mid v_\ell(\Delta)$, including for nonsplit reduction by an unramified quadratic twist. At a good $p$, $E[p]$ extends to a finite flat group scheme. If $E$ is multiplicative at $p$, then $p\mid T$ and the assumption on $G$ gives $p\mid 2v_p(T)=v_p(\Delta)$. The Tate parameter is then a unit modulo $p$th powers. Its Kummer extension of $\mathbb Z/p$ by $\mu_p$ extends to a finite flat group scheme over $\mathbb Z_p$, as does its unramified quadratic twist. This gives the local hypothesis for lowering at $p$ in weight two.
+
+Over $\mathbb Q$, the ramification index at $p$ is $1<p-1$ and $[\mathbb Q(\zeta_p)^+:\mathbb Q]=(p-1)/2>1$, including at $p=5$. Freitas–Siksek's Theorem 7 therefore gives a characteristic-zero weight-two eigenform new at the conductor with every prime $t\parallel N_E$ satisfying $p\mid v_t(\Delta)$ removed. Every prime $\ge5$ disappears. The exact level is
+$$
+        2^{[\,k>4\ \mathrm{and}\ p\nmid(2k-8)\,]}
+        3^{[\,p\nmid v_3(T)\,]},
+$$
+where brackets denote indicators. At every divisor of $6$, the only even character is trivial. Already $X_0(6)$ has index $12$ for its modular group, four cusps and no elliptic points, giving genus $1+12/12-4/2=0$. Pullback from each divisor of $6$ gives zero weight-two cusp space there as well. This contradicts the eigenform. [Freitas–Siksek, Theorem 7 and (11)](https://arxiv.org/pdf/1307.3162#page=7)
+
+**Dyadic depth $k=3$.** The even term has label $3$ and equals $z^3$ with $z>0$ and $v_2(z)=1$. Isolate it. The signed odd terms are the two summands when $H$ is even, and $H$ minus the other summand when $H$ is odd. If $3$ divides an odd term, write that term as $3^\alpha y^p$ with $0\le\alpha<p$ its valuation modulo $p$. Otherwise put $\alpha=0$ and use either odd term here. This includes $3\mid z$. Every prime $\ell\ge5$ in either odd term has depth divisible by $p$, and signs pass into the roots since $p$ is odd. We obtain
+$$
+                    x^p+3^\alpha y^p=z^3.
+$$
+The terms $x,3^\alpha y,z$ are pairwise coprime. Both $x$ and $y$ are odd and nonzero, and $|x|^p$ is an entire original nonunit term, so $|xy|>1$ even if $|y|=1$. Apply Bennett–Vatsal–Yazdani's Theorem 1.5 with $C=1$, $\beta=0$ and $p>4$. Its only exception at $C=1$ has $(|x|,|y|,\alpha,p,|z|^3)=(2,1,1,7,125)$, realized by $2^7-3=5^3$. It requires an odd cube and an even $x$, in either overall sign. This rules out $p\mid G$ also at depth three and completes the proof. [Bennett–Vatsal–Yazdani, Theorem 1.5, p. 1400](https://doi.org/10.1112/S0010437X04000983)
+
+For each actual label $d$, some $\ell\ge5$ has $d\nmid v_\ell(T)$. Every prime on a $d$-labelled term has multiplicity divisible by $d$, so the witness lies on a differently labelled term, even for repeated labels. In particular at least two bases have a prime divisor above three. The witness may equal a prime label under test, and its multiplicity is always divisible by the label of its own term. The theorem leaves the cases $G=1,2$ open for Beal. [Finite arithmetic checks](verify_common_multiplicity.py) · [Research record](research/records/common-exponent-of-multiplicities-outside-two-and-three.json)
