@@ -1,0 +1,36 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "omitted-primes-in-a-bounded-conductor-frey-comparison",
+  "question": "Which prime divisors can disappear from the rational comparison at a large common exponent?",
+  "source": "Results.md#rational-elliptic-curves-for-a-common-exponent-outside-bounded-primes",
+  "based_on": "d9f89098d6c15240ed4251cb67d6a4526e29f081",
+  "hypotheses": [
+    {"role": "setting", "statement": "Let X+Y=H be a primitive positive sum, T=XYH and k=v₂(T)≥3. Every primitive equality in three nonunit powers of independent reduced labels has this dyadic depth."},
+    {"role": "extra", "statement": "For an integer B≥3 some prime above B divides T, and a prime p>P₀(B) as defined in FixedFreyTargets.md divides every multiplicity at such primes, including its own if present."},
+    {"role": "reported", "statement": "Under the common multiplicity hypothesis the weight-two argument produces a rational comparison of exact lowered conductor with full rational 2-torsion. The modular argument up to this point only needs the primitive sum and 8|T.", "source": "FixedFreyTargets.md#exact-level-and-effective-removal-of-nonrational-forms"}
+  ],
+  "claim": "One has p∤T. Every odd prime ℓ≤B dividing T occurs with exponent one in the lowered conductor. Every ℓ>B dividing T satisfies 4p≤(1+√ℓ)² and hence ℓ>p. If k>4 then p∤k−4. The surviving conductor exponent at two is 3, 0, 1 at depths k=3, k=4, k>4 respectively.",
+  "connection": "This excludes equality with the comparison prime itself on a base or with an omitted prime too small relative to p. For a genuine three-power equality the known multiplicity gcd also requires a retained prime between 5 and B. The comparison prime can be independent of all labels.",
+  "method": "At p compare Tate and good reduction via the ordinary quotient, following Kraus (32). At other removed odd primes compare the good point counts on the reference and its quadratic twist with the signed Tate trace and full rational 2-torsion. At a removed multiplicative two compare the trace with ±3.",
+  "outcome": "proved",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "FixedFreyTargets.md#what-the-comparison-forces-on-the-same-equality",
+      "scope": "The characteristic-p comparison gives trace ±1, contradicting even trace. At each other omitted odd prime, one of the two positive point counts is divisible by 4p and obeys Hasse. At two the removed multiplicative congruence contradicts Hasse. This covers every place in the assertion."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://doi.org/10.4153/CJM-1997-056-2",
+      "scope": "Kraus, §3 (6) for a removed multiplicative prime away from p, and §5 (32) and Lemma 7 for the different local argument at p."
+    }
+  ],
+  "remaining": "The removed prime divisors of the actual terms can all exceed the lower bound. At genuine three-power inputs the signed local traces and the single multiplier still need an independent obstruction to every remaining rational match.",
+  "related": [
+    {"relation": "depends_on", "id": "fixed-rational-curves-for-a-common-prime-exponent"},
+    {"relation": "consults", "id": "common-exponent-of-multiplicities-outside-two-and-three"}
+  ]
+}

@@ -4,7 +4,7 @@
   "id": "fixed-rational-curves-for-a-common-prime-exponent",
   "question": "Do bounded prime exceptions force a comparison with finitely many rational elliptic curves?",
   "source": "Results.md#rational-elliptic-curves-for-a-common-exponent-outside-bounded-primes",
-  "based_on": "a7e06afa0534ef648d30d7cbee62559d27f72f91",
+  "based_on": "d9f89098d6c15240ed4251cb67d6a4526e29f081",
   "hypotheses": [
     {
       "role": "setting",
@@ -21,9 +21,9 @@
     }
   ],
   "claim": "A single algorithm on input B computes an integer P₀(B)≥max(5,B) and finitely many elliptic curves E₀ over ℚ with good reduction at every prime above B. For each equality in the setting and each p>P₀(B) satisfying the extra hypothesis, there is an E₀ on the list such that E[p] and E₀[p] are isomorphic as Galois modules. Their conductors differ at a prime above B dividing T.",
-  "connection": "A proof would reduce a large common prime exponent beyond any prescribed prime bound, at all heights and signatures, to a congruence with one of finitely many fixed rational curves. Excluding those congruences would bound the common prime exponent in terms of B. This only constrains equalities meeting the extra hypothesis.",
-  "method": "Check the bounded conductor and weight at all primes, including p when it divides T and 2 when the even term has valuation three. At each resulting level test whether finite trace comparisons remove every nonrational newform effectively. Identify exactly what the three whole powers add to the surviving rational matches.",
-  "outcome": "open",
+  "connection": "The common multiplicity condition now forces one of finitely many nonisogenous rational comparisons at all heights, independently of the three original labels. At least one prime from 5 through B must enter the exact conductor by the three-power multiplicity theorem.",
+  "method": "Extract pth powers from the signed root differences. Apply Kraus's weight-two conductor calculation at dyadic depth three and the finite-flat criterion at p. Bound both terms of Kraus's rationality and two-torsion threshold using the index of Γ₀(8 times the odd primorial through B). Normalize the comparison curve's three rational roots and enumerate their two adjacent gaps by von Känel's effective rational S-unit bound.",
+  "outcome": "proved",
   "evidence": [
     {
       "kind": "written_proof",
@@ -35,10 +35,44 @@
       "kind": "reference",
       "covers": "support",
       "source": "https://arxiv.org/pdf/1307.3162#page=7",
-      "scope": "Freitas–Siksek, Theorem 7, gives a level-lowering criterion once the hypotheses on the elliptic curve and the prime are established."
+      "scope": "Freitas–Siksek, Theorem 7 and (11), lower in weight two for modular semistable-at-p curves satisfying the irreducibility, valuation and field conditions checked over ℚ."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "FixedFreyTargets.md",
+      "scope": "For every B the proof gives an integer P₀(B), exact lowered level and an enumeration of models with full rational 2-torsion and good reduction above B. It treats all dyadic depths, p dividing T before the local exclusion, arbitrary coefficient fields and the missing prime distinguishing conductors. The cutoff and smooth-height limit are effective and deliberately coarse."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://doi.org/10.4153/CJM-1997-056-2",
+      "scope": "Kraus, §§3–4, Lemma 1, Theorems 3–4 and Lemmas 2–5. Equations (7)–(9) bound the nonrational forms and yield a rational curve of the exact conductor with full rational 2-torsion. Lemma 3(d) retains 2³ at depth three."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://doi.org/10.1112/tlms/tlu003",
+      "scope": "Von Känel, Corollary 7.2, bounds the absolute logarithmic height in the rational S-unit equation by (3/2)D(log D)²+65, D=128 times the product of the inverted primes. For the normalized positive gaps this height is log(u+v)."
+    },
+    {
+      "kind": "computation",
+      "covers": "support",
+      "source": "verify_fixed_frey_targets.py",
+      "command": "python3 -B verify_fixed_frey_targets.py",
+      "domain": "All candidate level indices for B=5,7 and all normalized model triples with u+v≤128 at those two bounds. Full empty output is checked for B=3,4.",
+      "scope": "Independent gcd and factorization enumeration reproduces 52 and 188 model triples respectively, before optional Tate conductor filtering. The cutoffs are 8^96 and 21^768. The finite replay checks the construction in fixed_frey_targets.py on this prefix. The written proof covers the entire list."
+    },
+    {
+      "kind": "computation",
+      "covers": "support",
+      "source": "verify_common_multiplicity.py",
+      "command": "python3 -B verify_common_multiplicity.py",
+      "domain": "Polynomial interpolation on the normalized integral model, the four divisors of level six, and both signs of the BVY exception in the earlier gcd theorem.",
+      "scope": "Replays the model and B=3 input. The dyadic additive conductor and the universal modular comparison use the cited theorems."
     }
   ],
-  "remaining": "Give the effective list and threshold for every B, or identify where that implication fails. A nonisogenous rational comparison can still share p-torsion. The common-exponent hypothesis need not hold for any large p in an unrestricted least counterexample.",
+  "remaining": "Ruling out all the remaining nonisogenous rational p-torsion matches needs another global input. Frey–Mazur would do so conditionally. The original signed labels constrain residues and multiplicities on the actual Frey curve. No transfer of all three characteristic-zero powers to the reference or general existence of a large common exponent is proved.",
   "related": [
     {
       "relation": "depends_on",
