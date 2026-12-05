@@ -1,0 +1,33 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "single-split-fifth-power-for-a-failed-square-pair",
+  "question": "Which dyadic depths and signed placements can survive failure of all three pairs with two stripped squares?",
+  "source": "ShallowSquarePairs.md",
+  "based_on": "a494384d069bab313af918b3dd16abac2c6d49c8",
+  "hypotheses": [
+    {"role": "setting", "statement": "A primitive positive equality of three nonunit powers at any height, with all reduced exponents independently 4 or an odd prime and no prescribed base primes. On a term N let m_N be the gcd of its multiplicities above three, zero for empty support."},
+    {"role": "extra", "statement": "Two terms are squares away from 2 and 3, and all three pair gcds of the m_N exceed two. The conclusions are necessary conditions on this branch."},
+    {"role": "reported", "statement": "Failure forces three nonempty supports, collective gcd one and pairwise coprime pair gcds. The earlier placements, signs and modular comparison leave depths four and five.", "source": "SquarePairDetection.md#the-signed-equations-in-the-even-edge-case"},
+    {"role": "reported", "statement": "The marked ten-isogeny theorem excludes all depths at least six.", "source": "MarkedTenSquare.md"}
+  ],
+  "claim": "All failures in this branch have the single ordering U+W=V=H of equation (2). The even U=32D^10 has depth five, W=z^(bc) is an odd square prime to six, and V=3^β y^(ac) is a whole s-th power for each of its reduced labels, all primes s≥7. Here a,b,c are the exact edges on UV,UW,VW, 2∥b, gcd(ac,β)=1, and (U,W,V)=(2,4,1) modulo five. No term admits a fourth power. These implications hold at all heights.",
+  "connection": "A detecting pair is forced in all the other two-stripped-square placements, including every fourth-power occurrence and the even fifth power divisible by three. This reduces the least-height question to a single positive norm equation while the outside multiplicities and odd labels can still vary.",
+  "method": "Calculate the dyadic valuation in the marked X₀(10) map on the case (iv) curve. Distinguish inertia at three from the quadratic twist of the level-24 reference. Factor the other depth-four orientation into cubes and use their actual common high-power average. In the co-owned case use the coprime halves or compare the two actual square targets at five in their respective characteristics. Factor the remaining positive norm in ℤ[√−2], including the prime three and the overlap at s. Test ordinary residual comparison also at characteristic five.",
+  "outcome": "proved",
+  "evidence": [
+    {"kind": "written_proof", "covers": "claim", "source": "ShallowSquarePairs.md", "scope": "All-height placement reduction with signed rational and quadratic factorizations, full coefficients, cyclic subgroups, the two simultaneous comparisons, exact residual norm and original powers. The sole surviving equation is a necessary condition."},
+    {"kind": "reference", "covers": "support", "source": "https://personal.math.ubc.ca/~bennett/BS.pdf#page=2", "scope": "Theorem 1.1 at square coefficients 1, 2, 3 and 6. Section 2 gives the actual shallow curve, conductor and quartic good-reduction field, and Lemma 4.2 gives the trace away from the characteristic."},
+    {"kind": "reference", "covers": "support", "source": "https://math.unideb.hu/sites/default/files/inline-files/lhszt.pdf#page=3", "scope": "Hajdu–Tengely Lemma 3.4 excludes the signed cubic average at a nonunit prime-power root prime to three."},
+    {"kind": "reference", "covers": "support", "source": "https://doi.org/10.1112/S0010437X04000983", "scope": "Bennett–Vatsal–Yazdani Theorem 1.5 with α=0, C=2, β=1 on twice the cube half."},
+    {"kind": "lean_proof", "covers": "support", "source": "ShallowSquarePairs.lean", "declaration": "Beal.ShallowSquarePairs.two_square_traces", "command": "lean ShallowSquarePairs.lean", "scope": "All pairs of nonzero roots modulo five with distinct squares. The same file independently counts the reference trace and the residues of the one remaining model, and verifies the discriminant, cubic average and norm identities. Global descent and lowering are written proofs."}
+  ],
+  "remaining": "A solution of the positive norm with s≥7 would still have to realize both corrected coordinate powers on the same generator and all the original edge gcds. The factorization does not bound its height or force the smaller norm to be a whole power. The control 32+49=81 checks the level-24 reference only. Local points with β=s at two, three and five illustrate the loss of the height exponent without supplying global edge multiplicities. Fewer than two stripped squares and a contradiction from a detecting pair remain outside the result.",
+  "related": [
+    {"relation": "extends", "id": "detecting-pair-when-two-terms-are-squares-outside-six"},
+    {"relation": "depends_on", "id": "square-pair-restrictions-at-the-two-small-primes"},
+    {"relation": "depends_on", "id": "detecting-pair-at-high-dyadic-depth-with-two-stripped-squares"},
+    {"relation": "depends_on", "id": "marked-ten-isogeny-obstruction-for-a-signed-square-target"},
+    {"relation": "consults", "id": "right-exponent-from-two-squarefree-summand-parts"}
+  ]
+}

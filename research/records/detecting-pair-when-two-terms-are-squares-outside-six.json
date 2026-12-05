@@ -4,7 +4,7 @@
   "id": "detecting-pair-when-two-terms-are-squares-outside-six",
   "question": "If two terms are squares outside 2 and 3, must some pair have multiplicity gcd at most two?",
   "source": "Results.md#two-terms-that-are-squares-outside-two-and-three",
-  "based_on": "b8cb0cc3158da45d84d9ce6d0bfdc855df530e4e",
+  "based_on": "a494384d069bab313af918b3dd16abac2c6d49c8",
   "hypotheses": [
     {
       "role": "setting",
@@ -59,9 +59,15 @@
       "covers": "support",
       "source": "MarkedTenSquare.md",
       "scope": "The subsequently proved marked-isogeny exclusion covers every height at dyadic depth at least six."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "ShallowSquarePairs.md",
+      "scope": "Both depth-four orientations and the depth-five co-owned case are excluded at every height. The remaining signed equation is positive, with the depth-five even summand twice a square, an odd square prime to six, and an odd power height divisible by three of prime label at least seven. The conductor, two norm coordinates, exceptional primes and limitation of descent are checked on those terms."
     }
   ],
-  "remaining": "If every pair fails, the even term must be (2w)^4 or (2w)^5 with w odd. The two stripped squares give coprime squarefree coefficients with product dividing six. It is open whether the resulting signed factorization and the three full powers exclude both depths. The remaining shallow comparisons alone give necessary conditions.",
+  "remaining": "Decide (2) in ShallowSquarePairs.md with its genuine label and exact edge conditions, or force a smaller primitive three-power equality. The reduced norm has 3-depth β/s and the factor powers away from three do not supply a whole height exponent. The value β=s would leave depth one. The calculation does not exclude a point in this one split depth-five placement. A detecting pair still needs a further contradiction for Beal.",
   "related": [
     {
       "relation": "extends",
@@ -90,6 +96,10 @@
     {
       "relation": "consults",
       "id": "detecting-pair-at-high-dyadic-depth-with-two-stripped-squares"
+    },
+    {
+      "relation": "consults",
+      "id": "single-split-fifth-power-for-a-failed-square-pair"
     }
   ]
 }
