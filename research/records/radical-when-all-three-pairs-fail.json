@@ -1,0 +1,52 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "radical-when-all-three-pairs-fail",
+  "question": "How large can the radical be if all three pairs fail the multiplicity test outside two and three?",
+  "source": "Results.md#the-radical-when-all-three-pairs-fail",
+  "based_on": "458f30acfe6b1ed3f4344f86020cd5dcbb8fc452",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Let X+Y=H be a primitive positive equality in three nonunit powers with independently varying exponents, each 4 or an odd prime. Set R=rad(XYH) and write m_N for the gcd of the valuations at primes above three in N, with empty gcd zero."
+    },
+    {
+      "role": "extra",
+      "statement": "For every pair I,J among X,Y,H, assume gcd(m_I,m_J)>2."
+    },
+    {
+      "role": "reported",
+      "statement": "Under the pairwise failure hypothesis the three pair gcds are pairwise coprime and each stripped term is a power of the product of its two incident pair gcds.",
+      "source": "PairedMultiplicities.md#the-remaining-global-equation"
+    }
+  ],
+  "claim": "At every height under these hypotheses, R<6H^(1/5). Together with the published exclusion below 2^80 this forces H>R^4 on this branch.",
+  "connection": "An independently proved H≤R^4 restricted to this branch would therefore exclude all such equalities for arbitrary original exponents and base primes. Cases in which some pair has gcd at most two remain.",
+  "method": "For the stripped powers of orders ab, ac, bc, bound each product of distinct prime divisors by the integer root. Bound the contribution of two and three by six and order the distinct integers a,b,c from smallest to largest.",
+  "outcome": "proved",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "Results.md#the-radical-when-all-three-pairs-fail",
+      "scope": "The argument uses all three powers after stripping 2 and 3. The sum of the three reciprocal orders is at most 1/5 for every pairwise coprime a,b,c≥3. Assuming H≤R^4 then forces H<6^20<2^80."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://arxiv.org/pdf/2410.21552#page=2",
+      "scope": "Sikora’s Section 2 reports the search excluding primitive Beal counterexamples below 2^80."
+    }
+  ],
+  "remaining": "The power structure bounds R from above. An independent upper bound for H strong enough to contradict it remains open. This observation alone excludes no additional equality in this branch.",
+  "related": [
+    {
+      "relation": "depends_on",
+      "id": "two-terms-detect-common-exponents-outside-two-and-three"
+    },
+    {
+      "relation": "consults",
+      "id": "height-and-radical"
+    }
+  ]
+}

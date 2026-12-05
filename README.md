@@ -6,11 +6,13 @@
 
 ## Current direction
 
-### Must a shared exponent survive when the factors of 2 and 3 are restored?
+### Must a least-height counterexample have a prime above three of odd multiplicity?
 
-Start with any least-height primitive three-power equality $X+Y=H$. Remove all factors of 2 and 3 from each term. Suppose **every pair** of the resulting terms shares a power exponent greater than two. Must some pair of the **whole terms** also be powers of the same exponent greater than two? A proof would give every least counterexample one of two properties. Either two terms supply primes detecting one another's actual exponents, or the equality has a presentation with a repeated exponent. Both cases still need a contradiction. [Research record](research/records/shared-exponent-on-two-whole-terms.json) · [Exact test at 2 and 3](Results.md#a-shared-exponent-on-two-whole-terms)
+If every prime above 3 occurs an even number of times in $XYH$, the odd terms in a least counterexample are squares $a^2,c^2$, and their difference is the even term $B^e=d b^2$ with $d=2,3,6$. A smaller primitive equality in three nonunit powers would contradict least height. The case $d=1$ already gives such a descent. Eliminating the three remaining square classes would leave the nonsquare case of Beal open. [Research record](research/records/odd-multiplicity-above-three-at-least-height.json) · [Descent from three squares](SquareProductDescent.md#the-split-descent)
 
-If the product after removing 2 and 3 is a square, the worker has proved the first property **at every height**. Two terms have multiplicity gcd exactly two at primes above 3. Each therefore contains a prime whose multiplicity is indivisible by the exponent on its partner. If the stripped product is nonsquare and all three pairs fail, the second property already holds whenever 2 and 3 divide the same term or 3 divides no term. The open test concerns 2 and 3 dividing different terms. [Square-branch proof](PairedMultiplicities.md#proof-for-the-two-values-of-the-total-gcd) · [Remaining equation](PairedMultiplicities.md#the-remaining-global-equation)
+The next test takes $d=2$, $e=5$ and lets the odd prime exponents on $a$ and $c$ vary independently. Can the two exact coordinate powers in the square norm force a smaller equality or a contradiction for arbitrary base primes? A step that extends beyond this test must specify how it handles other $d$ or $e$. On the nonsquare branch, unequal triples with three genuine powers pass the proposed congruences at both complete summands to arbitrary prescribed precision. Recovering the exact sum there remains open. [Square norm and remaining gap](SquareNormHalves.md#what-the-multiplicities-leave-open) · [Congruence construction](SharedWholeTerms.md#what-simultaneous-congruences-allow)
+
+<a name="odd-multiplicity-above-three-at-least-height"></a>
 
 ## Pathways to resolving the conjecture
 
@@ -27,7 +29,7 @@ config:
 ---
 flowchart TD
     accTitle: Which arguments reach a primitive Beal equality
-    accDescr: When the product away from 2 and 3 is square, two terms have multiplicity gcd two at every height. In the remaining case the active question asks whether some pair shares an exponent on the whole terms.
+    accDescr: The active question asks whether the whole powers on a square norm force a smaller equality. On the nonsquare branch, unequal triples pass the proposed whole-term congruences.
     B["A hypothetical primitive equality"]
     B -->|Squarefree parts of all three terms| SC["A smaller positive primitive sum exists<br/>in the same three square classes"]
     SC --> SM["Retired · Use a minimum-height conic point<br/>to descend with all three powers"]
@@ -225,7 +227,7 @@ flowchart TD
     SQD --> SQM
     SQM --> SNH["A power on the smaller even half<br/>can give a strict descent"]
     SQM --> SNO["Three distinct orders place primes<br/>on the two halves and the odd leg"]
-    SNH -.-> GD1["Parked · Exclude the remaining cases<br/>with even multiplicities above three"]
+    SNH -.-> GD1["Do whole powers on a square norm<br/>force a contradiction or a descent?"]
     SNO -.-> GD1
     B --> COF["Each signed companion factor meets<br/>the designated power only in 1 or p"]
     COF -.-> BSD["Parked · Force a base divisor congruent<br/>to one modulo its own exponent"]
@@ -237,9 +239,10 @@ flowchart TD
     GCDV -->|The product beyond 2 and 3 is square| TPW["At every height two terms already have<br/>multiplicity gcd exactly two"]
     TPW -.-> PNS["Parked · Prove a pair gcd of one or two<br/>in all remaining nonsquare cases"]
     B -->|Specified cube-free or squarefree part of the even term| ODP["The two odd terms give<br/>the two companion primes"]
-    GCDV -.->|If every pair has gcd greater than two| HSP["Must some pair share an exponent<br/>on the whole terms?"]
+    GCDV -.->|If every pair has gcd greater than two| HSP["Parked · Prove a shared exponent survives<br/>on two whole terms"]
+    B -->|Unequal triples pass both tests| WCT["Retired · Force a shared exponent by congruences<br/>on the two complete summands"]
     classDef active fill:#d9f4e9,stroke:#24624c,color:#123c2f,stroke-width:3px
-    class HSP active
+    class GD1 active
     click B href "Beal.lean"
     click SC href "#a-smaller-sum-in-the-same-square-classes"
     click SM href "#minimum-height-conic-descent"
@@ -318,7 +321,7 @@ flowchart TD
     click SQM href "#squarefree-parts-of-the-even-term-at-least-height"
     click SNH href "#descent-through-the-smaller-even-half"
     click SNO href "#three-prime-orders-on-a-square-norm"
-    click GD1 href "#odd-multiplicity-above-three-at-least-height"
+    click GD1 href "#current-direction"
     click COF href "#companion-factors-at-the-designated-base"
     click COT href "#power-tests-at-the-candidate-bases"
     click BSD href "#a-divisor-congruent-to-one-on-its-own-base"
@@ -328,7 +331,8 @@ flowchart TD
     click TPW href "#two-terms-on-the-square-branch"
     click PNS href "#two-terms-on-every-nonsquare-product"
     click ODP href "#when-the-two-odd-terms-detect-the-exponents"
-    click HSP href "#current-direction"
+    click HSP href "#a-shared-exponent-on-two-whole-terms"
+    click WCT href "#congruences-on-both-complete-summands"
     click RW href "#retained-primes-from-the-cube-bases"
     click MF href "#mod-three-at-a-forced-cube-base-prime"
     click CAT href "#the-joint-root-degree-and-height"
@@ -433,6 +437,7 @@ Each route links to its hypotheses and evidence. The [full results catalogue](Re
 
 | Route | Result and evidence |
 | --- | --- |
+| <a name="radical-when-all-three-pairs-fail"></a>The radical when all three pairs fail | If every pair has multiplicity gcd greater than two after stripping 2 and 3, its three pair gcds force $\operatorname{rad}(XYH)<6H^{1/5}$. An upper bound $H\le\operatorname{rad}(XYH)^4$ on this branch would put it inside the published height search. [Proof](Results.md#the-radical-when-all-three-pairs-fail) · [Research record](research/records/radical-when-all-three-pairs-fail.json) |
 | <a name="two-terms-on-the-square-branch"></a>Two terms on the square branch | If the gcd of the prime multiplicities above 3 in $XYH$ is two, a pair of terms already has gcd two, at every height. For gcd one with both odd terms squares, some pair has gcd one or two unless the even term $E$ has $v_2(E)=5$ and $3\mid E$. [Proof using the coprime halves](PairedMultiplicities.md#proof-for-the-two-values-of-the-total-gcd) · [Research record](research/records/pair-detection-from-the-two-odd-squares.json) |
 | <a name="when-the-two-odd-terms-detect-the-exponents"></a>When the two odd terms detect the exponents | The odd pair itself has multiplicity gcd one or two when the even term has cube-free part $1,2,3,4$ or $9$. It also suffices when neither odd term contains 3 and the squarefree part of the even term belongs to $\{1,2,3,5,6,10,11,13,17\}$. [Proof and hypotheses](PairedMultiplicities.md#when-the-two-odd-terms-suffice) · [Research record](research/records/odd-pair-detection-from-the-even-term.json) |
 | <a name="finite-rational-comparison-curves"></a>Finite rational comparison curves | Fix $B\ge3$. Suppose $p>P_0(B)$ divides every multiplicity above $B$ and some prime there divides $XYH$. The Frey curve then matches a nonisogenous rational elliptic curve on a computable list depending only on $B$. The comparison has full rational 2-torsion, good reduction above $B$, and multiplicative reduction at some prime between 5 and $B$. [Proof, cutoff and algorithm](FixedFreyTargets.md) · [Research record](research/records/fixed-rational-curves-for-a-common-prime-exponent.json) |
@@ -585,7 +590,7 @@ Each route links to its hypotheses and evidence. The [full results catalogue](Re
 | <a name="two-terms-on-every-nonsquare-product"></a>Two terms on every nonsquare product | For total multiplicity gcd one, the two-term conclusion still needs a contradiction or descent when every pair has gcd greater than two. Even finding a shared exponent on two whole terms would leave the corresponding repeated-exponent equations. [Remaining signed equation](PairedMultiplicities.md#the-remaining-global-equation) · [Unrestricted question](research/records/two-terms-detect-common-exponents-outside-two-and-three.json) |
 | <a name="excluding-the-rational-comparisons"></a>Excluding the rational comparisons | The remaining rational curves can have the required reduction types. Reopen with an unconditional way to use the three original powers to exclude their torsion matches. A bounded list alone supplies neither an exponent cutoff for those matches nor a deduction that every least counterexample enters this case. [Exact comparison and gap](FixedFreyTargets.md#what-the-comparison-forces-on-the-same-equality) |
 | <a name="a-divisor-congruent-to-one-on-its-own-base"></a>A divisor congruent to one on its own base | The existence of such a prime on at least one actual $w^p$ remains open, including when the multiplicities above 3 have gcd one. A relation using three global powers and forcing a divisor of that same base would reopen the route. The modular contradiction would also need a retained companion prime and forbidden Frobenius at the divisor obtained. [Test and obstruction](Results.md#a-prime-divisor-congruent-to-one-modulo-the-exponent-on-its-base) · [Research record](research/records/base-divisor-congruent-to-one-modulo-its-exponent.json) |
-| <a name="odd-multiplicity-above-three-at-least-height"></a>Odd multiplicity above three at least height | After removing 2 and 3, the square case is still open in a least counterexample. The smaller even half can lack a third power, and the prescribed first prime multiplicities can all occur on a square norm. Reopen with a way to force a power of the entire smaller half or to force failure on an entire coordinate. [Descent and obstruction](SquareNormHalves.md) · [Standing question](research/records/odd-multiplicity-above-three-at-least-height.json) |
+| <a name="a-shared-exponent-on-two-whole-terms"></a>A shared exponent on two whole terms | When every stripped pair shares an exponent greater than two, transfer to a whole pair remains open if 2 and 3 divide different terms. The two equations can have the same denominator root at every local place. Reopen with a restriction on the global rational point satisfying both numerator-power conditions. [Signed equations](SharedWholeTerms.md#the-two-roots-of-the-same-term) · [Research record](research/records/shared-exponent-on-two-whole-terms.json) |
 | <a name="height-from-the-common-primes"></a>Height from the common primes | The target is $\log\log H\le K(Q+\log J)$ with absolute effective $K$. In any sequence escaping this bound both disjoint products $E_2/J$ and $E_3/J$ must grow on one base. Reopen with an implication from all three powers that controls either product or bounds the height when both grow. [Precise growth conditions](MedianPowerRemainders.md#what-the-three-actual-roots-change) · [Research record](research/records/median-height-from-primes-of-multiplicity-coprime-to-six.json) |
 | <a name="a-linear-bound-for-the-middle-base-prime"></a>A double-logarithmic lower bound for the middle prime at every height | An effective absolute inequality $\log\log H\le KQ$ remains open when the product of the distinct base primes is smaller than every fixed positive power of $H$ along a sequence. Reopen with a bound that controls the primes on the term carrying the largest prime, using the three powers together. [Remaining range](MedianBasePrime.md#a-linear-bound-at-positive-radical-exponent) · [Original question](research/records/median-largest-base-prime-and-height.json) |
 | <a name="a-cutoff-from-two-squarefree-parts"></a>A cutoff from two squarefree parts | A general computable $P(F,G)$ remains open. Selected prime divisors on both sides can simultaneously have the required multiplicities. Reopen with a restriction on a whole factor that covers every sufficiently large $p$ at fixed $F,G$, or a guaranteed positive share of the logarithmic height outside the allowed primes. [Exact obstruction and controls](ComplementaryLehmerPowers.md#what-first-valuations-leave-open) · [Research record](research/records/right-exponent-from-two-squarefree-summand-parts.json) |
@@ -633,6 +638,7 @@ Each route links to its hypotheses and evidence. The [full results catalogue](Re
 
 | Route | Demonstrated obstacle and evidence |
 | --- | --- |
+| <a name="congruences-on-both-complete-summands"></a>Congruences on both complete summands | For any $M,k\ge1$, primitive triples of three nonunit powers can have $H\equiv X+Y\bmod M(XY)^k$, with all whole-pair exponent gcds one and $H>X+Y$. When the largest term is prime to six the same root passes both signed tests. [Construction](SharedWholeTerms.md#what-simultaneous-congruences-allow) · [Research record](research/records/full-summand-congruences-with-no-shared-exponent.json) |
 | <a name="power-tests-at-the-candidate-bases"></a>Power tests at the candidate bases | For every prime $p\ge7$ except 11 and 37, the exact difference $37^r-5^s$ can match $92^p$ to arbitrarily high precision at 2, 5, 23 and 37, with $r,s$ arbitrarily large distinct primes. Its valuation at 11 is exactly one. These tests cannot certify the missing integer power. [Construction and replay](BaseDivisorOrders.md#a-simultaneous-integer-control) · [Research record](research/records/simultaneous-power-congruences-at-the-primes-of-three-bases.json) |
 | <a name="removing-both-kinds-of-ramification"></a>Removing both kinds of ramification with sixth roots | When both exclusive products exceed one and the term carrying them has prime exponent $m\ge5$, every subfield of the tested sixth-root extension outside its comparison base ramifies at all primes in at least one exclusive product. Actual sums with two genuine powers can also meet both kinds of local test at any prescribed finite sets. [Field obstruction](research/records/exclusive-inertia-in-the-two-remainder-fields.json) · [Construction and global failure](MedianPowerRemainders.md#an-additive-control-for-the-exclusive-primes) |
 | <a name="universal-failure-at-an-odd-right-base"></a>Universal failure at an odd right base | For every prime $p\equiv7\bmod60$, a primitive norm with prefactors $2^3,5^5$ passes both power tests modulo $3133=13\cdot241$. The second factor is $4\bmod11$ and fails its fifth-power test over the integers. Passage also occurs for varying companion labels. [Proof and explicit roots](LehmerBaseResidues.md#a-fixed-base-with-passing-and-failing-indices) · [Refuted claim](research/records/complementary-lehmer-power-residues-at-the-right-base.json) |

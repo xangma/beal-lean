@@ -94,6 +94,14 @@ A remaining failure requires $G=1$ and pairwise coprime $d_{ij}=\gcd(m_i,m_j)\ge
 
 At worker revision b9d8933 the supervisor replayed `lean PairedMultiplicities.lean` with Lean 4.36.0. It checked the exclusions modulo 8, 16 and 3 and the residue modulo 25 for the example with two global powers. The all-height pair theorem is a written proof. The prerequisite checks `python3 -B verify_common_multiplicity.py` and `python3 -B verify_square_product_descent.py` also passed, including the four genus-zero levels and both coprime-half allocations. [Reviewed proof](https://github.com/xangma/beal-lean/blob/b9d8933313159c1d954a658197be490313c22ef5/PairedMultiplicities.md) · [Lean statements](PairedMultiplicities.lean)
 
+## The radical when all three pairs fail
+
+Let $R=\operatorname{rad}(XYH)$ be the product of all distinct primes dividing the three terms. If all three pair gcds of the multiplicities above 3 exceed two, then **$R<6H^{1/5}$ at every height**. Order the three pair gcds as $a<b<c$. They are pairwise coprime. The three terms after removing 2 and 3 are powers of orders $ab,ac,bc$ in some order. Their radicals are bounded by their respective roots. Since $X,Y<H$, multiplying these bounds gives
+$$
+ R<6H^{1/(ab)+1/(ac)+1/(bc)}\le 6H^{1/5}.
+$$
+Indeed $a\ge3$, $b\ge4$, $c\ge5$ and $1/12+1/15+1/20=1/5$. An independent estimate $H\le R^4$ on this branch would give $H<6^{20}<2^{80}$, inside Sikora’s completed search. Such an upper estimate remains open. [Pair gcds and powers](PairedMultiplicities.md#the-remaining-global-equation) · [Sikora, Section 2](https://arxiv.org/pdf/2410.21552#page=2) · [Research record](research/records/radical-when-all-three-pairs-fail.json)
+
 ## A shared exponent on two whole terms
 
 Suppose that in a least-height equality every pair of terms has multiplicity gcd greater than two after removing 2 and 3. Must some pair share an exponent greater than two as **whole integer powers**? This would give a presentation in which two reduced labels coincide. Together with the other alternative, it would cover every least counterexample. The two-witness case and the repeated-exponent case would both still require a contradiction. [Research record](research/records/shared-exponent-on-two-whole-terms.json) · [Pair theorem and its remaining case](PairedMultiplicities.md)
@@ -107,6 +115,8 @@ Indeed, restoring its small prime changes $m_U$ to $\gcd(m_U,\alpha)$ and $m_V$ 
 At every height the split placement requires $c$ odd and $3\nmid m_U$, ruling out the displayed pattern. If $m_V$ is even, Bennett–Skinner further forces $b$ to be a power of five. For every fixed $D$, only finitely many heights can have a reduced divisor at most $D$ on each of two distinct pair gcds. The latter conclusion gives no effective height cutoff. [Signed proof](SharedWholeTerms.md) · [All-height restrictions](research/records/whole-pair-restrictions-in-the-split-placement.json) · [Finiteness with two bounded divisors](research/records/bounded-divisors-on-two-shared-exponent-pairs.json)
 
 The two binomials have a common denominator root. For independently varying prime labels one can keep all three global powers and global primitivity, make the defect divisible by $M(XY)^k$ for any prescribed $M,k\ge1$, and still have $H>X+Y$ and all three whole-pair gcds one. Each intended placement is possible. For $H=W$ this passes both signed comparisons modulo the complete $U,V$ on the same data. An actual equality still requires a primitive rational point satisfying the two numerator-power conditions on the normalized curve. [Denominator reconstruction](SharedWholeTerms.md#the-two-roots-of-the-same-term) · [Congruence controls](research/records/full-summand-congruences-with-no-shared-exponent.json)
+
+At worker revision 458f30a, the supervisor replayed all three placements with modulus $97^3(XY)^2$ and checked the finite sign lemma and the common-denominator valuation lemma in Lean. The written construction covers arbitrary prescribed $M,k\ge1$. [Arithmetic replay](verify_shared_whole_terms.py) · [Lean statements](PairedMultiplicities.lean)
 
 ## Retained primes from large exponent products
 
