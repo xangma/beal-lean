@@ -1,0 +1,57 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "base-divisor-congruent-to-one-modulo-its-exponent",
+  "question": "Must some base have a prime divisor congruent to one modulo its own prime exponent?",
+  "source": "Results.md#a-prime-divisor-congruent-to-one-modulo-the-exponent-on-its-base",
+  "based_on": "defabe061ac1838100ba7668d33c74d0cc346201",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "If a primitive positive equality X+Y=H in three nonunit integer powers with independent exponents greater than two exists, choose any such equality of minimum H across all signatures. For a term N, put m(N)=gcd of v_ℓ(N) over its prime divisors and rad(N)=product of those distinct primes. Any prime exponent that N actually admits may be chosen."
+    },
+    {
+      "role": "reported",
+      "statement": "Small-signature exclusions supply a prime exponent p≥5 on some term. For a chosen w^p and an odd companion prime ℓ≠p of multiplicity indivisible by p, the modular comparison forbids a set of primes congruent to one modulo p from dividing w.",
+      "source": "FreyWitnessFrobenius.md"
+    },
+    {
+      "role": "reported",
+      "statement": "At every height the gcd of the multiplicities at all primes ≥5 dividing XYH is one or two. This question allows both cases.",
+      "source": "FreyDivisionFields.md#the-common-exponent-outside-two-and-three"
+    }
+  ],
+  "claim": "For every minimum-height equality there exist a term N, an actual prime exponent p≥5 with N=w^p, and a prime q dividing w satisfying q≡1 mod p. Equivalently gcd(m(N),φ(rad(N))) has a prime divisor at least five for some term N.",
+  "connection": "This would supply a necessary residue condition on a divisor of the designated base in every least counterexample. For a contradiction the equation would still have to supply a retained companion prime and force an actual divisor into the forbidden set for the same designation.",
+  "method": "For each actual w^p strip the p-part of w, leaving n. If no prime q|w is one modulo p, the pth-power map is bijective on the units modulo every positive power of n. Test whether the three global integer powers force two distinct pth roots of one unit on such a modulus, or force a non-p prime of a cyclotomic factor to divide the actual w. Treat n=1, p|w and repeated labels. Separate determinants or multiplicative orders found only on other terms or on an auxiliary denominator.",
+  "outcome": "open",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "Results.md#a-prime-divisor-congruent-to-one-modulo-the-exponent-on-its-base",
+      "scope": "The maximal-power and Euler-totient identities test all exponents actually available on each term. A factor q=p cannot supply the required congruence."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "FermatCubicDenominator.md#simultaneous-roots-at-the-cubic-denominator",
+      "scope": "A repeated prime exponent supplies an element of that order at a prime dividing the cubic denominator, which is coprime to all three terms."
+    },
+    {
+      "kind": "counterexample",
+      "covers": "support",
+      "source": "https://samirsiksek.github.io/siksek.github.io/papers/qr8.pdf#page=1",
+      "witness": "1414³+2213459²=65⁷. The factorizations are 1414=2·7·101, 2213459=479·4621 and 65=5·13.",
+      "scope": "With a square allowed on one term, the gcd outside six is one and the prime 101 is retained at seven, yet neither divisor of the actual seventh-power base is one modulo seven. This example fails the stipulated exponent threshold on the middle term."
+    }
+  ],
+  "remaining": "No result here places a prime q≡1 mod p on an actual p-labelled base for every least counterexample. A congruence class on another base or on the coprime cubic denominator does not supply this divisibility. A residue-compatible divisor alone would still allow an equality.",
+  "related": [
+    {"relation": "consults", "id": "force-forbidden-base-divisor"},
+    {"relation": "depends_on", "id": "frey-forbidden-base-divisors"},
+    {"relation": "consults", "id": "repeated-power-torsion-at-the-cubic-denominator"},
+    {"relation": "consults", "id": "common-exponent-of-multiplicities-outside-two-and-three"},
+    {"relation": "consults", "id": "three-orders-in-a-square-norm-lehmer-pair"}
+  ]
+}

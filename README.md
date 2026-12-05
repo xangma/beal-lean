@@ -6,11 +6,11 @@
 
 ## Current direction
 
-### Must a least-height counterexample have a prime above three of odd multiplicity?
+### Must some base have a prime divisor congruent to one modulo its own prime exponent?
 
-Multiply the three terms of a primitive equality $X+Y=H$ and remove all factors of 2 and 3. The resulting integer is never a perfect power of exponent greater than two. For each exponent labelling one of the original terms, some prime at least five occurs on a differently labelled term with multiplicity indivisible by that exponent. Thus at least two of the three bases have a prime factor above three, at every height. [Theorem and proof](FreyDivisionFields.md#the-common-exponent-outside-two-and-three) · [Verified result](Results.md#the-common-exponent-outside-two-and-three)
+Take a primitive counterexample of smallest height, with all three exponents and prime supports free. Must one of its terms admit a representation $w^p$ with $p\ge5$ prime and a prime divisor $q$ of $w$ congruent to one modulo $p$? The modular argument can forbid primes in this residue class from dividing that very base. A contradiction would require a divisor in the forbidden set for the same exponent and companion prime. The current question tests the first requirement for every possible least counterexample. [Research record](research/records/base-divisor-congruent-to-one-modulo-its-exponent.json) · [Exact criterion and example](Results.md#a-prime-divisor-congruent-to-one-modulo-the-exponent-on-its-base)
 
-In a counterexample of smallest height the **whole product** $XYH$ is nonsquare. When all three terms are squares, their roots give a smaller primitive three-power equality. The product **after removing 2 and 3** could still be a square. In that case the two odd terms are squares $a^2,c^2$ and their difference is the even term $B^e=d b^2$ with $d=2,3,6$. The real square roots used for the descent have irrational ratio in each remaining case. The next test uses an additional constraint on the imaginary factor. When $c=c_0^s$ with $s$ an odd prime, $a+b\sqrt{-d}$ has an $s$th root whose norm is itself the square $c_0^2$. Can its two coordinates enforce a smaller equality in three powers? [Research record](research/records/odd-multiplicity-above-three-at-least-height.json) · [Descent and remaining cases](SquareProductDescent.md)
+If $XYH$ becomes a square after removing all factors of 2 and 3, the two odd terms of the sum are squares and the even term at least height is 2, 3 or 6 times a square. The latest descent gives a smaller equality when a further factor is a power. Under the exponent and divisibility hypotheses in the proof, three distinct odd primes must divide the even base. An explicit example meets the three tested prime multiplicities while both whole legs fail to be higher powers. The active question also covers the case where the multiplicities outside 2 and 3 have gcd one. [Descent and prime orders](SquareNormHalves.md) · [Unrestricted multiplicity theorem](FreyDivisionFields.md#the-common-exponent-outside-two-and-three)
 
 ## Pathways to resolving the conjecture
 
@@ -27,7 +27,7 @@ config:
 ---
 flowchart TD
     accTitle: Which arguments reach a primitive Beal equality
-    accDescr: The multiplicities on primes above three have gcd one or two. A least counterexample has nonsquare product. If its gcd is two, the squarefree part of its even term must be two, three or six.
+    accDescr: The square-norm branch gives a conditional descent and prime divisors on specified terms. The active question asks whether some prime divides a base and is congruent to one modulo an exponent on that base.
     B["A hypothetical primitive equality"]
     B -->|Squarefree parts of all three terms| SC["A smaller positive primitive sum exists<br/>in the same three square classes"]
     SC --> SM["Retired · Use a minimum-height conic point<br/>to descend with all three powers"]
@@ -223,9 +223,14 @@ flowchart TD
     B --> SQD["At least height the whole product<br/>is nonsquare"]
     GCDV --> SQM["If the gcd is two at least height, the even term<br/>is 2, 3 or 6 times a square"]
     SQD --> SQM
-    SQM -.-> GD1["Must a least counterexample have a prime<br/>above three of odd multiplicity?"]
+    SQM --> SNH["A power on the smaller even half<br/>can give a strict descent"]
+    SQM --> SNO["Three distinct orders place primes<br/>on the two halves and the odd leg"]
+    SNH -.-> GD1["Parked · Exclude the remaining cases<br/>with even multiplicities above three"]
+    SNO -.-> GD1
+    B -.-> BSD["Must a prime dividing a base be congruent<br/>to one modulo its own exponent p ≥ 5?"]
+    BSD -.->|Need a retained witness and forbidden class| PF
     classDef active fill:#d9f4e9,stroke:#24624c,color:#123c2f,stroke-width:3px
-    class GD1 active
+    class BSD active
     click B href "Beal.lean"
     click SC href "#a-smaller-sum-in-the-same-square-classes"
     click SM href "#minimum-height-conic-descent"
@@ -302,7 +307,10 @@ flowchart TD
     click GCDV href "#the-common-exponent-outside-two-and-three"
     click SQD href "#descent-from-three-square-terms"
     click SQM href "#squarefree-parts-of-the-even-term-at-least-height"
-    click GD1 href "#current-direction"
+    click SNH href "#descent-through-the-smaller-even-half"
+    click SNO href "#three-prime-orders-on-a-square-norm"
+    click GD1 href "#odd-multiplicity-above-three-at-least-height"
+    click BSD href "#current-direction"
     click RW href "#retained-primes-from-the-cube-bases"
     click MF href "#mod-three-at-a-forced-cube-base-prime"
     click CAT href "#the-joint-root-degree-and-height"
@@ -407,6 +415,8 @@ Each route links to its hypotheses and evidence. The [full results catalogue](Re
 
 | Route | Result and evidence |
 | --- | --- |
+| <a name="descent-through-the-smaller-even-half"></a>Descent through the smaller even half | Let the odd terms be $a^2,c^2=H$, with $c=c_0^s$ and $s$ an odd prime. In the three remaining square classes, if $a$ has exponent at least three and $s\nmid aO$ for the odd half $O$ of $c\pm a$, a power of exponent at least three on the smaller even half gives a primitive three-power equality of height $<H^{1/(2s)}$. [Theorem](SquareNormHalves.md#the-strict-descent) · [Research record](research/records/descent-from-the-even-half-of-a-square-norm-root.json) |
+| <a name="three-prime-orders-on-a-square-norm"></a>Three prime orders on a square norm | Write $B^e=c^2-a^2=d b^2$ with $d=2,3,6$ and $c=c_0^s$. For prime $s>30$ the norm-one element has orders $s,2s,4s$ at three distinct primes dividing $(c-a)/2$, $(c+a)/2$ and $a$, respectively. If $B$ has just two odd prime divisors, then $d=2$ and $s\mid a$. At minimum height, $e\ge7$ and $s\nmid aO$ require two odd prime divisors on the even half and a third on the odd half $O$. [Proof and hypotheses](SquareNormHalves.md#three-orders-on-the-actual-coordinates) · [Research record](research/records/three-orders-in-a-square-norm-lehmer-pair.json) |
 | <a name="the-common-exponent-outside-two-and-three"></a>The common exponent outside two and three | The gcd of the multiplicities at primes $\ell\ge5$ dividing $XYH$ is one or two, at every height. Each actual exponent $d$ has a prime on a differently labelled term whose multiplicity is indivisible by $d$. The prime can depend on $d$. [Proof](FreyDivisionFields.md#the-common-exponent-outside-two-and-three) · [Research record](research/records/common-exponent-of-multiplicities-outside-two-and-three.json) |
 | <a name="descent-from-three-square-terms"></a>Descent from three square terms | When all three terms are squares, a fourth power in any position is excluded. Every other such equality gives a smaller primitive three-power equality of height below $2H^{1/4}$. Thus a least counterexample has nonsquare product. [Proof](SquareProductDescent.md#the-split-descent) · [Research record](research/records/descent-from-a-primitive-equality-in-three-squares.json) |
 | <a name="squarefree-parts-of-the-even-term-at-least-height"></a>Squarefree parts of the even term at least height | If the multiplicity gcd outside 2 and 3 is two, the even term of a least counterexample must be 2, 3 or 6 times a square. Its exponent is an odd prime, and its base has at least two distinct odd prime divisors. No prime exponent at least five can be shared by two terms on this branch. [Proof and hypotheses](SquareProductDescent.md#which-labels-remain) · [Research record](research/records/label-restrictions-with-even-multiplicities-above-three.json) |
@@ -549,6 +559,7 @@ Each route links to its hypotheses and evidence. The [full results catalogue](Re
 
 | Route | Reopening condition and evidence |
 | --- | --- |
+| <a name="odd-multiplicity-above-three-at-least-height"></a>Odd multiplicity above three at least height | After removing 2 and 3, the square case is still open in a least counterexample. The smaller even half can lack a third power, and the prescribed first prime multiplicities can all occur on a square norm. Reopen with a way to force a power of the entire smaller half or to force failure on an entire coordinate. [Descent and obstruction](SquareNormHalves.md) · [Standing question](research/records/odd-multiplicity-above-three-at-least-height.json) |
 | <a name="height-from-the-common-primes"></a>Height from the common primes | The target is $\log\log H\le K(Q+\log J)$ with absolute effective $K$. In any sequence escaping this bound both disjoint products $E_2/J$ and $E_3/J$ must grow on one base. Reopen with an implication from all three powers that controls either product or bounds the height when both grow. [Precise growth conditions](MedianPowerRemainders.md#what-the-three-actual-roots-change) · [Research record](research/records/median-height-from-primes-of-multiplicity-coprime-to-six.json) |
 | <a name="a-linear-bound-for-the-middle-base-prime"></a>A double-logarithmic lower bound for the middle prime at every height | An effective absolute inequality $\log\log H\le KQ$ remains open when the product of the distinct base primes is smaller than every fixed positive power of $H$ along a sequence. Reopen with a bound that controls the primes on the term carrying the largest prime, using the three powers together. [Remaining range](MedianBasePrime.md#a-linear-bound-at-positive-radical-exponent) · [Original question](research/records/median-largest-base-prime-and-height.json) |
 | <a name="a-cutoff-from-two-squarefree-parts"></a>A cutoff from two squarefree parts | A general computable $P(F,G)$ remains open. Selected prime divisors on both sides can simultaneously have the required multiplicities. Reopen with a restriction on a whole factor that covers every sufficiently large $p$ at fixed $F,G$, or a guaranteed positive share of the logarithmic height outside the allowed primes. [Exact obstruction and controls](ComplementaryLehmerPowers.md#what-first-valuations-leave-open) · [Research record](research/records/right-exponent-from-two-squarefree-summand-parts.json) |
