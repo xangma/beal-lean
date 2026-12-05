@@ -1,0 +1,51 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "triple-logarithmic-height-from-two-smooth-terms",
+  "question": "How quickly must the median largest base prime grow using the signed power and both smooth supports?",
+  "source": "MedianBasePrime.md",
+  "based_on": "fa8f6be10f066871fc0de4bd39332d3e698f3abd",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "In a positive primitive sum of three nonunit integers let Q be the median largest prime divisor. The term N on the base with the largest prime above Q is V^m, m≥3. Let n₁,n₂ count the distinct primes on the two other terms, and w=min(n₁,n₂). Primitivity gives nonempty disjoint supports with 2w≤π(Q). The two other terms may be any integers subject to these conditions. A three-power equality satisfies them in every placement."
+    },
+    {
+      "role": "reported",
+      "statement": "Quantitative archimedean and prime-adic bounds for a nonzero multiplicative linear form apply to positive rational generators, also at 2.",
+      "source": "https://doi.org/10.5486/pmd.2004.3312"
+    },
+    {
+      "role": "reported",
+      "statement": "Proposition 3 bounds log log of the larger term of a signed binomial with primitive integer inputs, degree at least three and value supported on actual primes prime to the coefficients.",
+      "source": "https://irma.math.unistra.fr/~bugeaud/travaux/BuKa1.pdf#page=4"
+    }
+  ],
+  "claim": "At every height log₂H≤C₀m²Q and log₃H≤2w log₂Q+O(w+log(2Q)), with effective absolute constants. Hence for each 0<c<1 and H sufficiently large effectively in c, two different terms each have a prime exceeding c log₃H log₄H/log₅H. The finite envelope and the sparse-support linear subrange are given in the proof.",
+  "connection": "This rules out unbounded three-power heights at slower simultaneous growth of the largest primes in two bases, uniformly across all labels, signs of normalization and multiplicities. A fixed list of supports is unnecessary.",
+  "method": "Divide smooth valuations by m and absorb the quotients into one rational generator of height at most (log H)/m. Use the real place when the omitted smooth term is below √H and sum over its actual prime divisors otherwise. Minimize over the two orientations. Apply the signed binomial height theorem then an explicit prime-counting bound. For actual exact powers on the smooth terms there are also two-generator bounds.",
+  "outcome": "proved",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "MedianBasePrime.md",
+      "scope": "Proves the signed exponent and height estimates, their inversion, the effective initial range, and the conditional estimates retaining each smooth base as a generator. The analytic inequalities are written, with primary sources."
+    },
+    {
+      "kind": "computation",
+      "covers": "support",
+      "source": "verify_median_base_prime.py",
+      "scope": "Exact replay of primitive normalization, positive output for all three sign pairs, height and valuation checks, both analytic branches and the label-remainder diagnostic. These are arithmetic controls.",
+      "command": "python3 -B verify_median_base_prime.py",
+      "domain": "Both orientations and both regroupings in 243+100=343, 125+3=128, 2187+10=2197 and 49+28512=28561. All seven label remainders for labels 5 and 11 modulo 7."
+    }
+  ],
+  "remaining": "The exponent estimate still allows exp((1/2+o(1))Q log₂Q/log Q) growth. The height estimate depends quadratically on m. An effective absolute linear bound for log₂H including the low-radical regime remains open.",
+  "related": [
+    {
+      "relation": "extends",
+      "id": "median-largest-base-prime-and-height"
+    }
+  ]
+}
