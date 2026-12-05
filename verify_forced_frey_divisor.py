@@ -1,7 +1,7 @@
 """Exact finite checks accompanying ForcedFreyDivisor.md (standard library)."""
 
 from fractions import Fraction
-from math import gcd, prod
+from math import gcd, isqrt, prod
 
 
 def crt(pairs):
@@ -76,6 +76,36 @@ def check_levels_and_cosets():
     for r, s in ((3, 7), (4, 7), (7, 7)):
         differences = {(r*i - s*j) % 84 for i in range(84) for j in range(84)}
         assert differences == set(range(0, 84, gcd(84, gcd(r, s))))
+
+
+def check_forcing_on_reciprocal_rows():
+    """List primes forcing A=0 on the 52 compressed witness equations."""
+    expected = {
+        5: {(2, 4): [11], (3, 1): [11, 41], (4, 1): [61], (4, 3): [11]},
+        7: {(1, 3): [29], (3, 2): [29], (3, 4): [127],
+            (5, 1): [29], (6, 3): [71], (6, 4): [29]},
+    }
+    for p, expected_rows in expected.items():
+        found = {}
+        for s in range(p + 1, p**4, p):
+            if any(s % d == 0 for d in range(2, isqrt(s) + 1)):
+                continue
+            units = {pow(t, p, s) for t in range(1, s)}
+            powers = units | {0}
+            for i in range(1, p):
+                coeff_b = pow(p, i, s)
+                # If A is nonzero, scale to A=1 and allow B or C to vanish.
+                left = {(1 + coeff_b * b) % s for b in powers}
+                for j in range(1, p):
+                    k = (2 * j) % p
+                    coeff_c = pow(2, j, s) * pow(3, k, s) % s
+                    axis_point = coeff_c * pow(coeff_b, -1, s) % s in units
+                    right = {coeff_c * c % s for c in powers}
+                    if axis_point and left.isdisjoint(right):
+                        found.setdefault((i, j), []).append(s)
+        assert found == expected_rows
+        print(f"p={p}: a prime forces A=0 on {len(found)} of {(p-1)**2} rows: "
+              f"{dict(sorted(found.items()))}")
 
 
 def unit_root_of_D(p, l, depth, target):
@@ -156,4 +186,5 @@ def check_norm():
 
 if __name__ == "__main__":
     check_levels_and_cosets()
+    check_forcing_on_reciprocal_rows()
     check_norm()

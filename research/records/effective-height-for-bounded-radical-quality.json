@@ -60,9 +60,15 @@
       "covers": "support",
       "source": "Results.md#effective-height-when-all-three-pairs-fail",
       "scope": "Combining the seventh-root estimate with H≤R^K gives H<6^(7K/(7-K)) for 5≤K<7. The support bound excludes failures through K=6."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "Results.md#effective-height-when-all-three-pairs-fail",
+      "scope": "For 5≤K<385/23 the exclusion of two stripped cubes gives H<6^(385K/(385-23K)) by substitution into R<6H^(23/385). The complete support bound excludes failures through K=14."
     }
   ],
-  "remaining": "For arbitrary K≥7 in the range σ≥1/K, hence ab<3K, it suffices and is necessary to bound effectively in K the largest prime of the common denominator root on eligible points of the finite menu. The primitive numerators retain their genuine powers, but no such upper bound is established. In particular the fixed-signature finiteness theorem gives no search cutoff.",
+  "remaining": "For arbitrary K≥385/23 in the range σ≥1/K, hence ab<3K, it suffices and is necessary to bound effectively in K the largest prime of the common denominator root on eligible points of the finite menu. The primitive numerators retain their genuine powers, but no such upper bound is established. In particular the fixed-signature finiteness theorem gives no search cutoff.",
   "related": [
     {
       "relation": "depends_on",
@@ -79,6 +85,10 @@
     {
       "relation": "depends_on",
       "id": "sixth-power-height-exclusion-when-all-three-pairs-fail"
+    },
+    {
+      "relation": "depends_on",
+      "id": "fourteenth-power-height-exclusion-when-all-three-pairs-fail"
     }
   ]
 }

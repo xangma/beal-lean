@@ -1,0 +1,26 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "two-whole-prime-labels-in-every-three-pair-failure",
+  "question": "Does every term prime to six carry two distinct whole prime exponents if all three pair tests fail?",
+  "source": "Results.md#two-whole-prime-exponents-on-a-term-prime-to-six",
+  "based_on": "4ce61534b7821144fb1a2bc71dcccb7aeec88ad2",
+  "hypotheses": [
+    {"role": "setting", "statement": "A primitive positive equality X+Y=H in three nonunit powers. Each reduced exponent independently equals 4 or an odd prime. For a term N let m_N be the gcd of its valuations at its prime divisors above 3, zero for empty support."},
+    {"role": "extra", "statement": "All three gcds of pairs of m-values exceed two. The height, coefficients, labels and prime supports are otherwise unrestricted."},
+    {"role": "reported", "statement": "The collective gcd is one, all three outside supports are nonempty, and each pair gcd has a prime factor at least five.", "source": "CubicPairDetection.md#the-radical-in-every-remaining-failure"}
+  ],
+  "claim": "For every term W prime to six and remaining terms U,V, choose any primes p,q,r≥5 from the pair gcds on W,U and W,V and U,V respectively. Such choices exist and are distinct. W is a whole (pq)-th power, and V and U supply primes above three of multiplicity indivisible by p and q respectively. If neither witness can differ from its label, p divides V, q divides U and all valuations of U,V outside 6pq are multiples of pqr.",
+  "connection": "All three pair tests can fail only when at least one term has two genuine prime labels at least five. Either label can be used on that term in the modular method if the equality also supplies a retained odd prime different from the label.",
+  "method": "Apply pairwise coprimality to find W prime to six. Use the three distinct edge primes and collective gcd one. On W stripping 2 and 3 drops no valuation. At each opposite term separate the characteristic from all other prime factors above three.",
+  "outcome": "proved",
+  "evidence": [
+    {"kind": "written_proof", "covers": "claim", "source": "Results.md#two-whole-prime-exponents-on-a-term-prime-to-six", "scope": "All choices of W, p, q and r in the branch, with the exact valuation factorization in the double exception. The conclusion allows each witness to equal the residue characteristic."},
+    {"kind": "counterexample", "covers": "support", "source": "Results.md#two-whole-prime-exponents-on-a-term-prime-to-six", "witness": "W=13^35, U=14^55, V=15^77, with W+U<V.", "scope": "With the addition hypothesis omitted, three coprime whole powers and the exact three pair gcds 5,7,11 can have only diagonal witnesses above three at both labels on W. The prime 3 remains a witness at five."}
+  ],
+  "remaining": "A witness different from the characteristic and above three has yet to be forced on a companion at every height. Even when a modular witness is available, the designated base still needs a divisor in its forbidden set or an independent contradiction.",
+  "related": [
+    {"relation": "depends_on", "id": "fourteenth-power-height-exclusion-when-all-three-pairs-fail"},
+    {"relation": "consults", "id": "off-diagonal-witness-on-a-mutually-detecting-pair"}
+  ]
+}
