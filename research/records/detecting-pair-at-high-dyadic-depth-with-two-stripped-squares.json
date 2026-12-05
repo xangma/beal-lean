@@ -1,0 +1,61 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "detecting-pair-at-high-dyadic-depth-with-two-stripped-squares",
+  "question": "If two terms are squares outside 2 and 3 and the even term is divisible by 64, must some pair detect both labels?",
+  "source": "Results.md#two-stripped-squares-when-the-even-term-is-divisible-by-64",
+  "based_on": "6a07a9c4cb5c1a90d484a6489ae85ad2a362e644",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "A least-height primitive positive equality X+Y=H in nonunit powers with independently chosen reduced labels, each 4 or an odd prime. Let m_N be the gcd of all multiplicities on N at primes above three, with empty gcd zero. A detecting pair has gcd(m_I,m_J) at most two."
+    },
+    {
+      "role": "extra",
+      "statement": "At least two terms are squares after removing the powers of 2 and 3, and the even term is divisible by 64. These are case restrictions. All labels, supports above three and heights are unrestricted."
+    },
+    {
+      "role": "reported",
+      "statement": "If all three pairs fail, the collective gcd is one, the three pair gcds are pairwise coprime, and exactly one of them is even in the stated branch.",
+      "source": "PairedMultiplicities.md#proof-for-the-two-values-of-the-total-gcd"
+    },
+    {
+      "role": "reported",
+      "statement": "In such a failure the even term and the odd multiple of 3 are distinct. Both surviving placements give a signed equation of signature (5,5,2) with square coefficient one. Its Frey curve has a rational point of order two and a rational subgroup of order five.",
+      "source": "SquarePairDetection.md#the-modular-comparison-and-its-stopping-point"
+    }
+  ],
+  "claim": "Every equality under the stated hypotheses has a pair with gcd(m_I,m_J) at most two.",
+  "connection": "An exclusion would settle the two-stripped-square branch at every height once the even term is divisible by 64. The smaller dyadic depths, cases with fewer than two stripped squares, and a contradiction from a detecting pair would remain.",
+  "method": "Express the map from X_0(10) to X_0(2) using the rational cyclic subgroup of order ten on the actual square-target Frey curve and its marked 2-subgroup. Pull back the ratios of the original signed terms and impose their coprimality, exact multiplicities and whole-power labels in both possible placements. Determine whether any eligible rational point survives and retain the exact residual equations if necessary.",
+  "outcome": "open",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "SquarePairDetection.md",
+      "scope": "Placement and reducibility in both cases at depth at least six. Rational subgroups of coprime orders two and five on the same curve generate a rational cyclic subgroup of order ten."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://arxiv.org/pdf/math/0611041#page=16",
+      "scope": "Maier, Table 6 gives the rational maps between the level-ten and level-two parameters. Compatibility with the primitive three-power equality is the open step."
+    }
+  ],
+  "remaining": "One must exclude every eligible parameter in both placements or identify the primitive integral power condition the isogeny leaves open. The genus-zero modular curve has rational points.",
+  "related": [
+    {
+      "relation": "depends_on",
+      "id": "square-pair-restrictions-at-the-two-small-primes"
+    },
+    {
+      "relation": "consults",
+      "id": "detecting-pair-when-two-terms-are-squares-outside-six"
+    },
+    {
+      "relation": "consults",
+      "id": "sixth-power-height-exclusion-when-all-three-pairs-fail"
+    }
+  ]
+}
