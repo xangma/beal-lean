@@ -1,0 +1,61 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "deep-dyadic-classes-for-both-odd-targets",
+  "question": "Which two square classes and unit residues survive above dyadic depth six?",
+  "source": "Results.md#the-two-odd-targets-and-the-multiplicity-at-2",
+  "based_on": "87e59f9e08f33985b9a7d06340bf0d2e8887da19",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Fix E=au³ and Oᵢ=bᵢvᵢ³=sᵢzᵢ², with the positive primitive integer coefficient data, signs and reduced labels of the three terms. In the local test the odd terms are units and E is even and nonzero."
+    },
+    {
+      "role": "extra",
+      "statement": "For the exact local criterion fix a pair of globally allowed cubic norm square classes, in the algebras θⱼ³=a²bⱼ, and take d=v₂(E)≥7. Genuine integer equalities supply their own pair. The claim classifies the primitive 2-adic test, allowing both signed orientations on the same three values."
+    }
+  ],
+  "claim": "At every depth d≥7 the two factor classes are the images of s₁ and s₂. For a fixed admissible pair, the simultaneous test passes exactly when it has these images, d≡v₂(a) mod 3, the even label divides d, and the signed odd-term unit classes intersect modulo 16 as specified in the proof. Thus the test either caps depth at six or admits unbounded depths at the same labels.",
+  "connection": "Failure of the joint conditions above six excludes that depth for a genuine equality and limits the even label to 3, 4 or 5 if every large depth fails. The explicit two-global-power control proves the uniform ceiling from the tests alone is false.",
+  "method": "In every dyadic field component the correction to the odd factor has valuation d/3 in the normalization v(2)=1. Apply Hensel twice and use the same signed addition when reconstructing the local roots. Treat the primes of the squarefree target by first-degree factorization and the separate cubic behavior at 3.",
+  "outcome": "proved",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "OddTargetDepth.md#the-local-criterion",
+      "scope": "All sign placements, cube-free and squarefree coefficients, split and field factors, and all original reduced labels. Gives an exact residue and valuation criterion for each d≥7 on the same primitive 2-adic triple."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "OddTargetDepth.md#global-classes-for-a-squarefree-target",
+      "scope": "Gives the coefficient, target-prime and 3-adic ideal valuations, the split cubic algebra and the associated finite global square-class list."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "OddTargetDepth.md#a-simultaneous-control-with-three-odd-labels",
+      "scope": "Constructs a pair passing the criterion for arbitrarily large depths. The last paragraph of the construction lets the independent odd prime labels vary."
+    },
+    {
+      "kind": "computation",
+      "covers": "support",
+      "source": "verify_odd_target_depth.gp",
+      "command": "uv run --python 3.13 --with cypari==2.5.7 python -B -c 'from cypari import pari; pari.read(\"verify_odd_target_depth.gp\")'",
+      "domain": "PARI 2.15.4. The one seed 2⁷·378569+13⁵=5¹¹, its two actual cubic fields, and one simultaneous integer lift at depth 28.",
+      "scope": "Certifies primality, both norms, all possible supporting ideals and their valuations, and both local comparisons to the same lifted triple. The written CRT and Hensel argument covers the unbounded depths."
+    }
+  ],
+  "remaining": "The identified large-depth local classes can have the necessary ideal parities globally. Excluding a genuine equality in this branch needs information from the integer roots or prime factors outside these dyadic tests. No effective cutoff for the genuine integer problem is asserted.",
+  "related": [
+    {
+      "relation": "extends",
+      "id": "dyadic-depth-from-both-odd-targets"
+    },
+    {
+      "relation": "extends",
+      "id": "dyadic-square-class-for-a-variable-cubic-coefficient"
+    }
+  ]
+}

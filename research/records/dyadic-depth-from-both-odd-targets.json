@@ -4,7 +4,7 @@
   "id": "dyadic-depth-from-both-odd-targets",
   "question": "Can the two odd terms bound the power of 2 in the even term?",
   "source": "Results.md#the-two-odd-targets-and-the-multiplicity-at-2",
-  "based_on": "fad31b679d70bb0fdfb15d2c6629e80c7351dc24",
+  "based_on": "87e59f9e08f33985b9a7d06340bf0d2e8887da19",
   "hypotheses": [
     {
       "role": "setting",
@@ -22,8 +22,8 @@
   ],
   "claim": "For each coefficient tuple (a,b₁,b₂,s₁,s₂) and sign placement, is there a computable bound, independent of the labels, for v₂(E) on all nonzero primitive 2-adic triples that meet both global square-class tests on the same triple and carry their proposed reduced powers locally? Each global list uses the rational norm square class sᵢ and the possible prime-ideal valuation parities from the corresponding primitive norm factorization, with even valuations outside 6abⱼsᵢ.",
   "connection": "Every candidate supplies these two tests. A bound would constrain the even exponent, which divides v₂(E), at the coefficient tuple of that candidate. The coefficients can grow. Arbitrarily high depths at one fixed tuple, with both tests passing, would show that these data alone cannot give such a bound. Local controls do not establish a primitive Beal equality.",
-  "method": "Account for the ideal parities of the squarefree twists in both cubic algebras and localize the allowed global classes at 2. Keep the original labels, unit parts and signed relation on one common local triple. Test whether the allowed points can approach E=0 with unbounded valuation. A negative conclusion needs named global classes, fixed coefficients and signs, and a proved family of compatible local points. Finite sampling cannot settle the bound.",
-  "outcome": "open",
+  "method": "Compute the global ideal parities with the squarefree multiplier retained and compare both local factors to the rational classes of their targets at depth greater than six. Use a single primitive integer seed for the pair of global classes and a simultaneous lift on fixed dyadic data. Keep the original unit roots and test the coefficient primes.",
+  "outcome": "refuted",
   "evidence": [
     {
       "kind": "written_proof",
@@ -42,12 +42,43 @@
       "covers": "support",
       "source": "AdaptedFrey.md#fixed-support-for-the-cube-free-and-squarefree-parts",
       "scope": "A separate finiteness theorem uses cube-free and squarefree remainders of odd terms with fixed distinct odd-term exponents at least seven. It gives no effective bound from this joint square-class test with varying exponents."
+    },
+    {
+      "kind": "counterexample",
+      "covers": "claim",
+      "source": "OddTargetDepth.md#a-simultaneous-control-with-three-odd-labels",
+      "witness": "For q=378569 use (a,b₁,b₂,s₁,s₂)=(2q,169,25,13,5) and E+O₁=O₂. The classes from 13⁵ and 5¹¹ pass together at d=7+21j for every j≥0 with labels (7,5,11).",
+      "scope": "Both classes come from the same positive primitive integer seed which has all five coefficients globally. The unbounded controls keep both odd powers genuine over Z, the even power at 2, and the designated even coefficient at 2. Their even term fails to be a global power at q.",
+      "command": "uv run --python 3.13 --with cypari==2.5.7 python -B -c 'from cypari import pari; pari.read(\"verify_odd_target_depth.gp\")'"
+    },
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "OddTargetDepth.md#the-local-criterion",
+      "scope": "All sign placements, cube-free and squarefree coefficients, split and field factors, and all original reduced labels. Gives an exact residue and valuation criterion for each d≥7 on the same primitive 2-adic triple."
+    },
+    {
+      "kind": "computation",
+      "covers": "support",
+      "source": "verify_odd_target_depth.gp",
+      "command": "uv run --python 3.13 --with cypari==2.5.7 python -B -c 'from cypari import pari; pari.read(\"verify_odd_target_depth.gp\")'",
+      "domain": "PARI 2.15.4. The one seed 2⁷·378569+13⁵=5¹¹, its two actual cubic fields, and one simultaneous integer lift at depth 28.",
+      "scope": "Certifies primality, both norms, all possible supporting ideals and their valuations, and both local comparisons to the same lifted triple. The written CRT and Hensel argument covers the unbounded depths."
     }
   ],
-  "remaining": "Establish the effective bound for the joint test, or give a fixed-coefficient obstruction to deriving it from these two square classes. Even a bound of this form would leave unbounded coefficient tuples and the two odd exponents.",
+  "remaining": "These two square-class tests cannot give a finite bound at every fixed coefficient tuple, even with three distinct odd prime labels. The absolute even term in the controls has an odd prime of valuation one. A genuine equality must also recover its even root and all five exact coefficients globally. The fixed-coefficient (3,6,6) finiteness theorem gives no effective height here.",
   "related": [
-    {"relation": "extends", "id": "dyadic-square-class-for-a-variable-cubic-coefficient"},
-    {"relation": "consults", "id": "finiteness-with-fixed-primes-in-the-cube-free-and-squarefree-parts"},
-    {"relation": "consults", "id": "norm-one-class-of-the-designated-power"}
+    {
+      "relation": "extends",
+      "id": "dyadic-square-class-for-a-variable-cubic-coefficient"
+    },
+    {
+      "relation": "consults",
+      "id": "finiteness-with-fixed-primes-in-the-cube-free-and-squarefree-parts"
+    },
+    {
+      "relation": "consults",
+      "id": "norm-one-class-of-the-designated-power"
+    }
   ]
 }
