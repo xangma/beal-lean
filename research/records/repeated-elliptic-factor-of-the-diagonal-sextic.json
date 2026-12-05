@@ -1,0 +1,51 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "repeated-elliptic-factor-of-the-diagonal-sextic",
+  "question": "Does the diagonal sextic always give two independent maps to one elliptic curve?",
+  "source": "Results.md#elliptic-maps-from-the-diagonal-sextic",
+  "based_on": "2ef9ff3e4fdfeb9fa0bf747b152eae9df7abd144",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Start with any least-height primitive Beal equality of three nonunit terms with three independently reduced exponents. Write each absolute term as Tᵢ=cᵢxᵢ⁶, using its positive sixth-power-free part. The three cᵢ are pairwise coprime and their placements are supplied by the equality. The roots xᵢ may equal one."
+    },
+    {
+      "role": "setting",
+      "statement": "In the order T₁+T₂=T₃ the resulting smooth projective plane curve C is c₁X₁⁶+c₂X₂⁶=c₃X₃⁶. It has a rational point with all coordinates nonzero. The identity and the question make sense at every height, whether the even term is the sum or a summand."
+    },
+    {
+      "role": "extra",
+      "statement": "To test what the coefficient identity and the two genuine odd powers imply on their own, allow primitive nonunit integer sums with both odd terms exact Beal powers of independent labels, while relaxing the requirement that the even term be a global power. The coefficients are still the actual global sixth-power-free parts of all three terms."
+    }
+  ],
+  "claim": "For every such realized coefficient tuple, does there exist an elliptic curve D over Q for which Hom_Q(J_C,D) has rank at least two? Equivalently, since C has a rational point, are there two maps over Q to the same D that are linearly independent over Z modulo constant maps?",
+  "connection": "A repeated rational elliptic factor would supply two independent maps. A rank strictly smaller than the number of independent maps, together with explicit height comparisons, could give an effective bound at the given coefficients. A primitive tuple with the two odd powers and no repeated rational elliptic factor would refute the structural guarantee from these data. It would leave open whether the additional global even-power condition forces a different restriction.",
+  "method": "Use the full diagonal sextic, including maps from its lower-degree quotients when useful. Determine the elliptic factors over Q up to Q-isogeny and their multiplicities, or exhibit explicit independent maps to the same elliptic curve. For a negative conclusion certify that all rational elliptic factors occur at most once on one eligible tuple, including any factors missed by visible quotient maps. Distinguish splitting over an extension field from splitting over Q. Retain the integral and original power conditions in any consequence for Beal.",
+  "outcome": "open",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "OddTargetDepth.md#a-simultaneous-control-with-three-odd-labels",
+      "scope": "The seed 2⁷·378569+13⁵=5¹¹ gives an admissible primitive triple with two genuine odd powers and all coefficient identities over the integers. The even term fails every nontrivial global power condition at 378569. On the sextic the coefficients are (2·378569,13⁵,5⁵) and the point is (2:1:5). This supplies a test input and no Jacobian computation."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://www.math.mcgill.ca/darmon/pub/Articles/Research/12.Granville/pub12.pdf#page=3",
+      "scope": "Darmon–Granville, Theorem 2, gives finiteness for fixed coefficients of a primitive diagonal equation of signature (6,6,6). The effectiveness and elliptic multiplicity questions are separate."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://people.maths.ox.ac.uk/flynn/arts/art17.pdf#page=2",
+      "scope": "Flynn and Wetherell, §1, explain the Dem’janenko–Manin rank condition and explicitness needed for a height bound, illustrated on Fermat quartics. They do not establish the condition for these sextics."
+    }
+  ],
+  "remaining": "Prove the structural assertion or exhibit one certified obstruction on the specified input class. No common elliptic target, rational rank bound, effective height, or new exclusion of a primitive Beal equality has been established on this branch.",
+  "related": [
+    {"relation": "consults", "id": "dyadic-depth-from-both-odd-targets"},
+    {"relation": "consults", "id": "effective-height-at-fixed-cube-free-product"}
+  ]
+}
