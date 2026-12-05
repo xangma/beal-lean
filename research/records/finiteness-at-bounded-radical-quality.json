@@ -1,0 +1,31 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "finiteness-at-bounded-radical-quality",
+  "question": "Are there only finitely many heights of bounded radical quality on which all three pairs fail?",
+  "source": "BoundedRadicalQuality.md#proper-solutions-on-fixed-curves",
+  "based_on": "9e5a37ff00e94187c121e474b530219e1b01f2ab",
+  "hypotheses": [
+    {"role": "setting", "statement": "Start from any primitive positive X+Y=H in three nonunit powers with independently reduced labels, and put R=rad(XYH). The pair gcds are taken on the three within-term gcds of valuations at primes above three, with empty gcd zero."},
+    {"role": "extra", "statement": "All three pair gcds exceed two. Fix a rational K=u/v≥5 in lowest terms and impose H≤R^K. Supports, depths and placement of the small primes remain free."},
+    {"role": "reported", "statement": "The ordered pair gcds a<b<c are pairwise coprime and R<6H^σ with σ=(a+b+c)/(abc).", "source": "Results.md#the-radical-when-all-three-pairs-fail"}
+  ],
+  "claim": "For each K there are only finitely many such heights. In the strict case σ<1/K one has H<6^(6u²(1+6u²)). Any sequence on the all-pairs-failing branch whose heights tend to infinity must have log H/log R tending to infinity.",
+  "connection": "Arbitrarily large counterexamples from this branch cannot keep R≥H^η for any fixed η>0. The remaining finite set at each K may contain an isolated least counterexample.",
+  "method": "Bound ab via the exact reciprocal sum and clear the positive rational gap on its strict side. In the other case ab<3K. For each such pair, reduce the depths at 2 and 3 modulo a,b,ab and apply Darmon–Granville to the finitely many proper signed hyperbolic equations. The largest pair gcd c may remain unbounded in this reduction.",
+  "outcome": "proved",
+  "evidence": [
+    {"kind": "written_proof", "covers": "claim", "source": "BoundedRadicalQuality.md", "scope": "Uniform strict-gap cutoff, bounded two-edge product, all small-prime and height placements, fixed-divisor reduction including composite edges, properness and the limit along sequences."},
+    {"kind": "lean_proof", "covers": "support", "source": "BoundedRadicalQuality.lean", "declaration": "Beal.BoundedRadicalQuality.positive_gap", "command": "lean BoundedRadicalQuality.lean", "scope": "For a positive integer numerator D with wc=D+t and w>0, c≤D(1+t). This controls the reciprocal gap independently of c."},
+    {"kind": "lean_proof", "covers": "support", "source": "BoundedRadicalQuality.lean", "declaration": "Beal.BoundedRadicalQuality.restore_depth", "command": "lean BoundedRadicalQuality.lean", "scope": "The exact integer coefficient and root reconstruction after retaining a divisor of the exponent at one prime, for every depth including zero."},
+    {"kind": "lean_proof", "covers": "support", "source": "BoundedRadicalQuality.lean", "declaration": "Beal.BoundedRadicalQuality.height_from_chart", "command": "lean BoundedRadicalQuality.lean", "scope": "For each positive placement the maximum of the original terms is at most (|A|+C) max(x,z^b)^a."},
+    {"kind": "reference", "covers": "support", "source": "https://www.math.mcgill.ca/darmon/pub/Articles/Research/12.Granville/pub12.pdf#page=3", "scope": "Darmon–Granville, Theorem 2 and its proof in §3. Finiteness of proper integer solutions for each fixed nonzero signed coefficient triple and hyperbolic signature."},
+    {"kind": "written_proof", "covers": "support", "source": "BoundedRadicalQuality.md#the-denominator-in-an-effective-height-bound", "scope": "Both rational numerators and denominators are in lowest terms. The effective S-integral bound recovers the original height once the denominator primes are bounded."}
+  ],
+  "remaining": "For σ≥1/K with ab<3K the fixed curves have no computable eligible-point height bound from this proof. The actual denominator support and the two numerator powers are retained. The proof also permits both H and its radical quality to grow without bound.",
+  "related": [
+    {"relation": "extends", "id": "bounded-divisors-on-two-shared-exponent-pairs"},
+    {"relation": "depends_on", "id": "radical-when-all-three-pairs-fail"},
+    {"relation": "consults", "id": "effective-height-for-bounded-radical-quality"}
+  ]
+}
