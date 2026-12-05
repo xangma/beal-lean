@@ -6,11 +6,11 @@
 
 ## Current direction
 
-### Can the rank of the genus-two Jacobian decide the remaining partition at 588?
+### Can the two odd terms bound the power of 2 in the even term?
 
-For any primitive equality containing a fourth power, the other terms have the form $au^3,bv^3$. For each fixed pair of cube-free coefficients $a,b$, explicit genus-two curves now recover every candidate and both companions’ power conditions. On the partition $(4,49,3)$ at $588$, the term carrying 3 must be a fourth power and the term carrying 2 must be a fifth power. The remaining exponent is a prime at least seven. One curve survives. Its known point gives $32+49=81$ and fails at $49=7^2$. [Research record](research/records/rank-and-eligible-points-on-the-588-genus-two-curve.json) · [Curve and reconstruction](FourthPowerCovers.md#the-surviving-rational-point-problem) · [Remaining exponent](FourthPowerCovers.md#the-remaining-exponent)
+Every primitive counterexample has one even term and two odd terms. Take the cube-free part of each of the three terms and the squarefree part of each odd term. Isolating each odd term in turn gives two cubic norm equations for the same integers, even when all three exponents are odd and there is no fourth power. Do their allowed square classes together bound the multiplicity of 2 in the even term for these fixed coefficients? Such a bound would also bound the even term’s exponent, which divides that multiplicity. The coefficients themselves can grow. [Research record](research/records/dyadic-depth-from-both-odd-targets.json) · [Formulation and success condition](Results.md#the-two-odd-targets-and-the-multiplicity-at-2)
 
-The curve’s two rational points at infinity give rank at least one on its Jacobian. A certified upper bound of one would allow a Chabauty computation to test the remaining rational points. An all-height exclusion would settle this partition. If descent leaves an upper bound of two or more and no concrete way to lower it, the investigation returns to the varying coefficients. The conjecture also allows equalities with no fourth-power term. [Rank calculation and checkpoint](Results.md#the-remaining-label-and-the-rank-at-588) · [Genus-two construction](FourthPowerCovers.md#the-finite-list-and-its-inverse)
+On the partition $(4,49,3)$ at $588$, the surviving genus-two Jacobian has rank two. This closes the rank-one Chabauty route. Each remaining prime label passes the local tests at $2,3,7$, and a point satisfying all three global powers remains to be found or excluded. For coefficients $(4,b^2)$ with a fourth-power target divisible by 3, a test on global square classes can force a fifth power. The active question asks how far that constraint reaches when the coefficients and the two odd targets come from the original equation. [Rank proof](FourthPowerCovers.md#exact-rank-of-the-genus-two-jacobian) · [Coefficient test](FourthPowerCovers.md#a-dyadic-criterion-with-varying-cubic-coefficients)
 
 ## Pathways to resolving the conjecture
 
@@ -27,7 +27,7 @@ config:
 ---
 flowchart TD
     accTitle: Which arguments reach a primitive Beal equality
-    accDescr: The diagram traces the consequences of a hypothetical primitive Beal equality. The active question tests the Jacobian rank of a single genus-two curve on the partition where a fourth power and a fifth power are forced.
+    accDescr: The diagram traces the consequences of a hypothetical primitive Beal equality. The rank of the genus-two Jacobian is two on the 588 partition. The active question uses both odd terms of any primitive counterexample to constrain the even term at 2.
     B["A hypothetical primitive equality"]
     B -->|Squarefree parts of all three terms| SC["A smaller positive primitive sum exists<br/>in the same three square classes"]
     SC --> SM["Retired · Use a minimum-height conic point<br/>to descend with all three powers"]
@@ -158,7 +158,10 @@ flowchart TD
     B -->|When one term is a fourth power| C4G["Each fixed pair of cube-free companions<br/>gives explicit genus-two curves"]
     C4G -->|Coefficients 4 and 49 with 3 dividing the fourth-power root| C4F["The term carrying 2<br/>must be a fifth power"]
     CBD -->|The 588 partition forces a fourth power| C4F
-    C4F -.->|One genus-two curve on that partition| C4J["Can a certified rank-one bound<br/>decide the remaining power conditions?"]
+    C4F -->|Exact descent on the remaining curve at 588| C4J["Retired · Rank-one Chabauty<br/>the Jacobian has rank two"]
+    C4G -->|For coefficients 4 and b squared| C4V["A square-class test at 2<br/>can force the fifth exponent"]
+    B -.->|Use the squarefree part of each odd term| C2O["Do the two odd targets bound<br/>the power of 2 in the even term?"]
+    C4V -.-> C2O
     CBF -.-> CBH["Parked · Compute a height cutoff<br/>for every cube-free product"]
     B -->|Test cube-free parts supported on two and three| CBS["The rank and denominator tests reduce<br/>nine cube classes to two assignments"]
     CBS -->|Modulo nine excludes both| CBQ["Every counterexample has a prime at least five<br/>left after removing cubes"]
@@ -199,7 +202,7 @@ flowchart TD
     CG --> RG["Retired · Recover the parameter from varying<br/>rank-two polarized moduli over Q"]
     DA -.-> DP["Parked · Exclude the remaining cases<br/>where p is the only odd witness"]
     classDef active fill:#d9f4e9,stroke:#24624c,color:#123c2f,stroke-width:3px
-    class C4J active
+    class C2O active
     click B href "Beal.lean"
     click SC href "#a-smaller-sum-in-the-same-square-classes"
     click SM href "#minimum-height-conic-descent"
@@ -299,7 +302,9 @@ flowchart TD
     click CDI href "#an-index-bound-from-first-prime-multiplicities"
     click C4G href "#genus-two-covers-with-a-fourth-power"
     click C4F href "#a-fifth-power-for-coefficients-4-and-49"
-    click C4J href "#current-direction"
+    click C4J href "#rank-one-chabauty-at-588"
+    click C4V href "#the-square-class-at-two-for-varying-coefficients"
+    click C2O href "#current-direction"
     click CBS href "#cube-free-parts-supported-on-two-and-three"
     click CBQ href "#a-prime-beyond-three-in-every-cube-free-product"
     click C2L href "#local-comparisons-at-two-fixed-cube-free-parts"
@@ -357,6 +362,7 @@ Each route links to its hypotheses and evidence. The [full results catalogue](Re
 
 | Route | Result and evidence |
 | --- | --- |
+| <a name="the-square-class-at-two-for-varying-coefficients"></a>The square class at 2 for varying coefficients | For primitive $4u^3+b^2v^3=w^4$ with $b>1$ odd and squarefree, $3\nmid b$ and $u$ even, write $t^3=4b$. Then $4u+t^2v$ is a square in the cubic field at 2 exactly when $4\mid u$. If $3\mid w$ and every allowed global class is nonsquare there, a genuine Beal power on the even term must have exponent five. The coefficient test passes at $b=7$. Infinitude for such $b$ is open. [Proof](FourthPowerCovers.md#a-dyadic-criterion-with-varying-cubic-coefficients) · [Research record](research/records/dyadic-square-class-for-a-variable-cubic-coefficient.json) |
 | <a name="genus-two-covers-with-a-fourth-power"></a>Genus-two covers with a fourth power | For every fixed coprime positive cube-free pair $a,b$, explicit curves and reconstruction tests cover all primitive signed $au^3+bv^3=w^4$. They preserve the independent power conditions on both companions. Computing every eligible rational point on these curves remains a separate problem. [Construction and inverse](FourthPowerCovers.md#the-finite-list-and-its-inverse) · [Cover record](research/records/explicit-genus-two-covers-for-two-cubic-coefficients.json) |
 | <a name="a-fifth-power-for-coefficients-4-and-49"></a>A fifth power for coefficients 4 and 49 | If $4u^3+49v^3=w^4$ is primitive, $3\mid w$, and $4\lvert u\rvert^3$ is a genuine Beal power, then its multiplicity at 2 is exactly five. Thus $u=2z^5$ for signed odd $z$. If $49\lvert v\rvert^3$ is also a Beal power, its reduced exponent is a prime at least seven. The third cube-free part may vary. The partition $(4,49,3)$ at $588$ further forces $w=3h^3$ and leaves one explicit genus-two curve. [Proof and surviving equation](FourthPowerCovers.md#the-two-twists-at-588) · [Fifth-power record](research/records/forced-fifth-power-on-the-588-partition.json) · [Remaining exponent](FourthPowerCovers.md#the-remaining-exponent) |
 | <a name="three-distinct-new-primes-on-the-marked-cubic"></a>Three distinct new primes on the marked cubic | Suppose the primes of the cube-free product $n$ occupy at least two terms. Let $m$ be the largest exact prime power in the free index $k>1$ of the marked point. Above a computable threshold in $n$, each term acquires a distinct prime $q>m$ outside $6n$. Its multiplicity in the term is three times its first denominator multiplicity, independent of the other factors of $k$. Each noncubic label must divide that first multiplicity. [Quotient and persistence](MarkedPrimitiveDivisors.md#exact-quotient-at-a-prime-power) · [Existence on all three terms](MarkedPrimitiveDivisors.md#what-the-three-charts-share) |
@@ -528,6 +534,7 @@ Each route links to its hypotheses and evidence. The [full results catalogue](Re
 
 | Route | Demonstrated obstacle and evidence |
 | --- | --- |
+| <a name="rank-one-chabauty-at-588"></a>Rank-one Chabauty at 588 | The surviving genus-two Jacobian has rank two. The difference of the points at infinity and an explicit rational degree-two divisor class generate a subgroup of odd index. Classical Chabauty requires rank below the genus. Every remaining prime exponent passes the tests at $2,3,7$ on the zero class modulo two. The eligible rational points remain open. [Exact rank and local checks](FourthPowerCovers.md#exact-rank-of-the-genus-two-jacobian) · [Rank record](research/records/rank-two-on-the-588-genus-two-curve.json) |
 | <a name="generic-isogeny-descent-on-the-cubic"></a>Generic isogeny descent on the cubic | Every nontrivial subextension of the three-root field ramifies at a coordinate divisor. An isogeny of degree greater than one gives an unramified cover, so the original generic point cannot lift through it over this field. A descent at an integer point still needs a rational point in the specialized fibre and a smaller primitive sum of three powers. [Theorem and scope](research/records/isogeny-lift-after-adjoining-the-three-power-roots.json) |
 | <a name="short-root-transfer-at-the-cubic-denominator"></a>Short root transfer at the cubic denominator | The integer roots at distinct selected prime labels $p_i\ge5$ determine a unique simultaneous residue modulo $G=X^2+XY+Y^2$. If a selected term differs from the target $Z$, every positive representative $c$ satisfies $c^{\prod_i p_i}\ge G+Z$. An alternative short root would already make $Z$ an integer power of that product exponent. [Proof and scope](Results.md#transferring-integer-roots-at-the-cubic-denominator) |
 | <a name="size-of-the-modular-degree-divisor"></a>Size of the modular-degree divisor | At effectively large conductor, the entire forced divisor is at most $\delta^\eta$ for any fixed $\eta>0$. An exclusion would require an independent arithmetic restriction on the prime factors of that same degree. [Size comparison](ModularDegree.md#all-prime-labels-in-the-classical-modular-degree) |

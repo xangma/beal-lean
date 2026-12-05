@@ -1,0 +1,53 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "dyadic-depth-from-both-odd-targets",
+  "question": "Can the two odd terms bound the power of 2 in the even term?",
+  "source": "Results.md#the-two-odd-targets-and-the-multiplicity-at-2",
+  "based_on": "fad31b679d70bb0fdfb15d2c6629e80c7351dc24",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Take a least-height primitive equality of three nonunit powers with independently reduced exponents, including every sign placement when the even term is singled out. Write the absolute even term as E=a u³ and each absolute odd term as Oᵢ=bᵢ vᵢ³=sᵢ zᵢ² with positive cube-free a,b₁,b₂ and squarefree s₁,s₂. These positive coefficients and the sign placement are supplied by the equality."
+    },
+    {
+      "role": "setting",
+      "statement": "Isolate each odd term in turn with positive sign, absorbing the other signs in the cube roots. For target i and other index j, each αᵢ=a uᵢ+θⱼvⱼᵢ in Q[θⱼ]/(θⱼ³−a²bⱼ) has norm a²sᵢzᵢ². The algebra may split. The same three absolute term values and their original labels must work in both orientations."
+    },
+    {
+      "role": "reported",
+      "statement": "When 4u³+b²v³=w⁴ with odd squarefree b prime to 3, and u even, exclusion of the local square class among the global classes at 2 can force the even-term exponent to be five. This establishes the restricted precedent.",
+      "source": "FourthPowerCovers.md#a-dyadic-criterion-with-varying-cubic-coefficients"
+    }
+  ],
+  "claim": "For each coefficient tuple (a,b₁,b₂,s₁,s₂) and sign placement, is there a computable bound, independent of the labels, for v₂(E) on all nonzero primitive 2-adic triples that meet both global square-class tests on the same triple and carry their proposed reduced powers locally? Each global list uses the rational norm square class sᵢ and the possible prime-ideal valuation parities from the corresponding primitive norm factorization, with even valuations outside 6abⱼsᵢ.",
+  "connection": "Every candidate supplies these two tests. A bound would constrain the even exponent, which divides v₂(E), at the coefficient tuple of that candidate. The coefficients can grow. Arbitrarily high depths at one fixed tuple, with both tests passing, would show that these data alone cannot give such a bound. Local controls do not establish a primitive Beal equality.",
+  "method": "Account for the ideal parities of the squarefree twists in both cubic algebras and localize the allowed global classes at 2. Keep the original labels, unit parts and signed relation on one common local triple. Test whether the allowed points can approach E=0 with unbounded valuation. A negative conclusion needs named global classes, fixed coefficients and signs, and a proved family of compatible local points. Finite sampling cannot settle the bound.",
+  "outcome": "open",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "FourthPowerCovers.md#the-cubic-square-classes",
+      "scope": "Gives the cubic norm identity and the square-norm ideal-parity argument for a genuine fourth-power target. The additional prime ideals from the general squarefree target still need to be handled."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "FourthPowerCovers.md#a-dyadic-criterion-with-varying-cubic-coefficients",
+      "scope": "Identifies the local square class corresponding to deeper even-term multiplicity on the special fourth-power family. Only b=7 is certified there to satisfy the global class-avoidance criterion."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "AdaptedFrey.md#fixed-support-for-the-cube-free-and-squarefree-parts",
+      "scope": "A separate finiteness theorem uses cube-free and squarefree remainders of odd terms with fixed distinct odd-term exponents at least seven. It gives no effective bound from this joint square-class test with varying exponents."
+    }
+  ],
+  "remaining": "Establish the effective bound for the joint test, or give a fixed-coefficient obstruction to deriving it from these two square classes. Even a bound of this form would leave unbounded coefficient tuples and the two odd exponents.",
+  "related": [
+    {"relation": "extends", "id": "dyadic-square-class-for-a-variable-cubic-coefficient"},
+    {"relation": "consults", "id": "finiteness-with-fixed-primes-in-the-cube-free-and-squarefree-parts"},
+    {"relation": "consults", "id": "norm-one-class-of-the-designated-power"}
+  ]
+}
