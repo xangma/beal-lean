@@ -4,7 +4,7 @@
   "id": "base-divisor-congruent-to-one-modulo-its-exponent",
   "question": "Must some base have a prime divisor congruent to one modulo its own prime exponent?",
   "source": "Results.md#a-prime-divisor-congruent-to-one-modulo-the-exponent-on-its-base",
-  "based_on": "defabe061ac1838100ba7668d33c74d0cc346201",
+  "based_on": "012b2071d95999f4f8a8fe8281e265630e71c311",
   "hypotheses": [
     {
       "role": "setting",
@@ -23,8 +23,8 @@
   ],
   "claim": "For every minimum-height equality there exist a term N, an actual prime exponent p≥5 with N=w^p, and a prime q dividing w satisfying q≡1 mod p. Equivalently gcd(m(N),φ(rad(N))) has a prime divisor at least five for some term N.",
   "connection": "This would supply a necessary residue condition on a divisor of the designated base in every least counterexample. For a contradiction the equation would still have to supply a retained companion prime and force an actual divisor into the forbidden set for the same designation.",
-  "method": "For each actual w^p strip the p-part of w, leaving n. If no prime q|w is one modulo p, the pth-power map is bijective on the units modulo every positive power of n. Test whether the three global integer powers force two distinct pth roots of one unit on such a modulus, or force a non-p prime of a cyclotomic factor to divide the actual w. Treat n=1, p|w and repeated labels. Separate determinants or multiplicative orders found only on other terms or on an auxiliary denominator.",
-  "outcome": "open",
+  "method": "Use the full prime-to-p part of each designated term. Change coordinates on the two companion roots by a unimodular matrix and check all components of the signed binomial at the designated root zero, including after the square-class extractions for G=2. Test simultaneous specialization on a composite base with unbounded labels and prescribed depth at every base prime.",
+  "outcome": "inconclusive",
   "evidence": [
     {
       "kind": "written_proof",
@@ -44,14 +44,28 @@
       "source": "https://samirsiksek.github.io/siksek.github.io/papers/qr8.pdf#page=1",
       "witness": "1414³+2213459²=65⁷. The factorizations are 1414=2·7·101, 2213459=479·4621 and 65=5·13.",
       "scope": "With a square allowed on one term, the gcd outside six is one and the prime 101 is retained at seven, yet neither divisor of the actual seventh-power base is one modulo seven. This example fails the stipulated exponent threshold on the middle term."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "BaseDivisorOrders.md#the-order-supplied-by-the-companion-roots",
+      "scope": "For each designation the two natural signed Φ_p values meet the actual designated term only in 1 or a single factor p. The generated p-part depends on the order of an explicit Bézout unit. The signed binomial gives no generically distinct rational pth roots on any component, including with the extra square classes on G=2."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "BaseDivisorOrders.md#a-simultaneous-integer-control",
+      "scope": "With G=1 the genuine odd powers 5^s,37^r have difference locally a pth power at every prime of 5·92·37 and equal to 92^p modulo the whole even term times any prescribed power of the radical. Its valuation one at 11 prevents the third global power. The three proposed terms all miss the required divisor."
     }
   ],
-  "remaining": "No result here places a prime q≡1 mod p on an actual p-labelled base for every least counterexample. A congruence class on another base or on the coprime cubic denominator does not supply this divisibility. A residue-compatible divisor alone would still allow an equality.",
+  "remaining": "For G=1 and G=2 it remains to force p-torsion at an actual base prime by a global condition on a genuine equality. The control supplies arbitrarily deep base congruences and two global powers. The retained prime distinct from p and the forbidden Frobenius at the same base divisor remain separate requirements.",
   "related": [
     {"relation": "consults", "id": "force-forbidden-base-divisor"},
     {"relation": "depends_on", "id": "frey-forbidden-base-divisors"},
     {"relation": "consults", "id": "repeated-power-torsion-at-the-cubic-denominator"},
     {"relation": "consults", "id": "common-exponent-of-multiplicities-outside-two-and-three"},
-    {"relation": "consults", "id": "three-orders-in-a-square-norm-lehmer-pair"}
+    {"relation": "consults", "id": "three-orders-in-a-square-norm-lehmer-pair"},
+    {"relation": "consults", "id": "companion-root-orders-at-a-designated-base"},
+    {"relation": "consults", "id": "simultaneous-power-congruences-at-the-primes-of-three-bases"}
   ]
 }

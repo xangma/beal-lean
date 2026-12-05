@@ -1,0 +1,24 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "simultaneous-power-congruences-at-the-primes-of-three-bases",
+  "question": "Can all base primes admit a local power at full depth on a composite designated summand when every eligible base misses the required divisor?",
+  "source": "BaseDivisorOrders.md#a-simultaneous-integer-control",
+  "based_on": "012b2071d95999f4f8a8fe8281e265630e71c311",
+  "hypotheses": [
+    {"role": "setting", "statement": "Take any prime p≥7 other than 11 and 37, any integer k≥3, and W=92=2²·23. These are control inputs. They are not imposed on a hypothetical counterexample."}
+  ],
+  "claim": "There are arbitrarily large distinct primes r,s>max(37,p,k) with M=37^r−5^s>W^p, M≡W^p mod W^p(2·5·23·37)^k, and v_11(M)=1. The maximal exponents of 5^s,W^p,37^r are s,p,r and each base misses the one residue class modulo its own exponent. The exact primitive sum 5^s+M=37^r has two global powers and M is locally a pth power at all four prescribed primes, including 23 when p=23.",
+  "connection": "Even with multiplicity gcd one, the full designated summand and an arbitrarily prescribed finite precision at the other base primes are compatible with the absence of all three desired divisors. This establishes a limit of the residue test on a weaker class than genuine three-power equalities.",
+  "method": "Compute the orders of 5,37 and the signed coefficient at the four base primes. Their discrete logarithms give compatible reduced progressions on r and s. Dirichlet supplies primes in both, with the required real ordering. Impose an exponent residue modulo five that forces exactly one factor of eleven in M.",
+  "outcome": "proved",
+  "evidence": [
+    {"kind": "written_proof", "covers": "claim", "source": "BaseDivisorOrders.md#a-simultaneous-integer-control", "scope": "Lifts the four congruences for every stated p,k, verifies the exponent overlaps and computes v_11(M) and the local pth roots."},
+    {"kind": "reference", "covers": "support", "source": "https://arxiv.org/abs/0808.1408", "scope": "Dirichlet's theorem gives arbitrarily large primes in each reduced progression for fixed p,k."},
+    {"kind": "computation", "covers": "support", "source": "verify_base_divisor_orders.py", "command": "python3 -B verify_base_divisor_orders.py", "domain": "Group generators at 2,5,23,37 and the first valuation test at 11. One complete specialization p=23,k=3 and the earlier signed example with base 65.", "scope": "Proves primality of both 387-bit companion labels using the factor 7^72 of each label minus one. Replays the simultaneous congruence modulo 2^49·5³·23^26·37³ and obtains M≡110 mod 121. Also checks the base-65 factorization and retained prime."}
+  ],
+  "remaining": "The even summand of the exact sum has maximal exponent one. The construction leaves the assertion for three global powers, and the additional retained-prime and Frobenius conditions, undecided.",
+  "related": [
+    {"relation": "extends", "id": "base-divisor-congruent-to-one-modulo-its-exponent"}
+  ]
+}
