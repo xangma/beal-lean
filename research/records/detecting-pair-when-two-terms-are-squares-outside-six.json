@@ -1,0 +1,71 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "detecting-pair-when-two-terms-are-squares-outside-six",
+  "question": "If two terms are squares outside 2 and 3, must some pair have multiplicity gcd at most two?",
+  "source": "Results.md#two-terms-that-are-squares-outside-two-and-three",
+  "based_on": "b8cb0cc3158da45d84d9ce6d0bfdc855df530e4e",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "A least-height primitive positive equality X+Y=H in three nonunit powers with independent reduced labels, each 4 or an odd prime. Put R=rad(XYH) and m_N=gcd of v_ℓ(N) above 3 on each term, with empty gcd zero. All prime supports are unrestricted."
+    },
+    {
+      "role": "extra",
+      "statement": "At least two terms become squares on removing their full factors at 2 and 3. This case split is testable on the equality. There is no upper bound on H/R or on the labels."
+    },
+    {
+      "role": "reported",
+      "statement": "G=gcd(m_X,m_Y,m_H) is one or two. At G=2 a pair gcd equals two at every height. In any failure all pair gcds exceed two, G=1, and those pair gcds are pairwise coprime. All supports above three are nonempty.",
+      "source": "PairedMultiplicities.md#proof-for-the-two-values-of-the-total-gcd"
+    },
+    {
+      "role": "reported",
+      "statement": "If all three pairs fail, H>R^5 and R<6H^(1/6).",
+      "source": "BoundedRadicalQuality.md#the-fifth-power-exclusion"
+    }
+  ],
+  "claim": "Whenever at least two stripped terms in such a least equality are squares, some pair has multiplicity gcd at most two. Equivalently, if all three pair gcds exceed two, then all three pair gcds are odd.",
+  "connection": "This would exclude the even-pair-gcd branch with no fixed support or exponent. The remaining odd pair gcds would imply R<6H^(1/7), hence an ordinary detecting pair for H≤R^6. Neither a detecting pair nor this height range would in itself exclude a Beal counterexample.",
+  "method": "If an even pair gcd and failure coexist, choose a prime p≥5 from one of the other two pair gcds. The other term is square outside six. Isolate this square term as d z² and retain the actual depths at 2 and 3 on the two terms that are pth powers away from six to obtain a signed primitive equation of signature (p,p,2). Test both the published binary-power theorems and the remaining original whole-power and pair-gcd constraints, for every placement. The chosen p need not be an exponent of a whole term. An admissible modular target in a residual placement must be distinguished from an integer solution.",
+  "outcome": "open",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "Results.md#two-terms-that-are-squares-outside-two-and-three",
+      "scope": "Quantified branch selection and the conditional implication from odd pair gcds to the threshold H≤R^6. The disputed even-gcd branch is not excluded here."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "SharedWholeTerms.md#an-exclusion-at-every-height",
+      "scope": "When 2 and 3 are on different terms, the odd-term pair gcd is odd, and if the odd multiple of three has even m_N, another pair gcd must be a power of five. This covers specified placements."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "PairedMultiplicities.md#what-the-two-halves-detect",
+      "scope": "The earlier pair proof treats both odd terms square and identifies the exception at dyadic depth five with three on the even term."
+    }
+  ],
+  "remaining": "Rule out the residual primitive (p,p,2) equations with their actual assigned labels and pairwise power depths or specify which placement and modular comparison still survives. The all-odd failure case and a contradiction on detecting pairs remain open.",
+  "related": [
+    {
+      "relation": "extends",
+      "id": "two-terms-detect-common-exponents-outside-two-and-three"
+    },
+    {
+      "relation": "depends_on",
+      "id": "fifth-power-height-exclusion-when-all-three-pairs-fail"
+    },
+    {
+      "relation": "consults",
+      "id": "whole-pair-restrictions-in-the-split-placement"
+    },
+    {
+      "relation": "consults",
+      "id": "forced-base-prime-incompatible-with-modular-comparison"
+    }
+  ]
+}
