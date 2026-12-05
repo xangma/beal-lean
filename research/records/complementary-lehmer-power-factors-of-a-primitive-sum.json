@@ -1,0 +1,58 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "complementary-lehmer-power-factors-of-a-primitive-sum",
+  "question": "Which powers survive simultaneously on the two complementary Lehmer factors and their prefactors?",
+  "source": "Results.md#an-exponent-bound-from-the-two-squarefree-parts",
+  "based_on": "86a4a98fd8f0ee9a7aff297128a7a347514a9587",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "In a positive primitive A^r+B^s=C^p with nonunit bases, take the supplied positive squarefree parts F,G and coordinates Fx²=A^r, Gy²=B^s. The labels r,s are independently 4 or odd primes, and may repeat or equal p. Base multiplicities are arbitrary."
+    },
+    {
+      "role": "extra",
+      "statement": "C is odd and p≥5 prime. The factor test assumes the oriented ideal class is principal, which follows if p does not divide h(K) for K=Q(√(−FG)). Both first divisors are guaranteed in the stated range p>30."
+    },
+    {
+      "role": "extra",
+      "statement": "For the descent consequence only, assume least height, p∤AB and C itself a nonunit power of exponent at least three. For the separate all-height size bound assume a fixed positive logarithmic share outside the stated primes on at least one summand."
+    }
+  ],
+  "claim": "In the principal case write C=L+M with L=Ff², M=Gg² and the original terms LV², MU². For ε=1[p|L], η=1[p|M], those terms have labels r,s exactly when p^(2ε)L and p^(2η)M have those labels (allowing 1) and |V|/p^ε, |U|/p^η are powers of r/gcd(r,2), s/gcd(s,2), respectively. The adjusted factors are coprime to 2pFGfgC and each other. For primes outside S={ℓ∤2pFG : 2p divides ℓ−(−FG/ℓ)}, the full parts of LV² and MU² divided respectively by p^(2ε) and p^(2η) sum to at most C. A share τ of log(C^p) on either side gives p≤max(h(K),3/τ) including the nonprincipal branch. Under the extra descent hypotheses a least counterexample must satisfy p|h(K).",
+  "connection": "The two original powers give smaller summands of the same labels when p∤AB. A third power in C turns this into a smaller primitive Beal equality. The all-height support inequality excludes large p on its stated share range even when the permitted primes and all additional base supports vary.",
+  "method": "Take a generator of the oriented ideal and prove integrality in Z[√(−FG)] using the reduction of its p-th power modulo 2. Expand its real and imaginary coordinates together and compute the common-prime valuations. Reduce their ratio in the norm-one group, separate the corrected prefactors from both prime-index factors, and compare their sum with C.",
+  "outcome": "proved",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "ComplementaryLehmerPowers.md",
+      "scope": "Proves the principal alternative with either parity of the summands, exact valuations at p, 2 and ramified primes, and the necessary and sufficient simultaneous power test. It gives both scoped bounds and treats the units in the smaller equality. General multiplicity remains uncontrolled."
+    },
+    {
+      "kind": "computation",
+      "covers": "support",
+      "source": "verify_complementary_lehmer.py",
+      "command": "python3 -I -B verify_complementary_lehmer.py",
+      "domain": "p=31. All homogeneous coefficients of LV²+MU²; seven local-correction inputs; the full primitive Gaussian seed; a global CRT control with the first four primes 1 mod 124 and labels 3 and 5.",
+      "scope": "Certifies the primes 7974687379, 151279, 438589 and their sign, order and first valuation. The powered-prefactor control has orders and depths (62,3),(31,5),(62,1),(31,1) in one exact primitive norm. Neither control has both original summand powers."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://oskar-bordeaux.fr/handle/20.500.12278/166397",
+      "scope": "Bilu–Hanrot–Voutier supplies a primitive divisor for each of the two verified Lehmer pairs at index p>30. It gives no first-valuation restriction of the required kind."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://doi.org/10.1515/crll.2004.048",
+      "scope": "Mihăilescu’s consecutive powers theorem excludes one unit summand when C is itself a nonunit power of exponent at least three."
+    }
+  ],
+  "remaining": "For an unrestricted odd base the prefactors can give a smaller sum whose right side has only exponent one, or a p² correction can remain. The first valuations of both varying whole factors are not bounded by the class number or by existence of primitive divisors. Even right bases require the separate dyadic factorization.",
+  "related": [
+    {"relation": "consults", "id": "right-exponent-from-two-squarefree-summand-parts"}
+  ]
+}

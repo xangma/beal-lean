@@ -81,6 +81,8 @@ Indeed if $\kappa=1$, the generator in Patel's Lemma 3.1 exists for the specifie
 
 For instance, $A^4+167^s=C^p$ with $A$ even and $s\ge3$ odd has $F=1$, $G=167$. The factor $y$ has no prime outside $2D$. The class number is 11, so the only possible prime $p\ge7$ is 11. There the product $J$ must itself have class of order 11. A right base composed of principal split primes is excluded. The split primes 311 and 263 are both $23\bmod48$. The first is principal by $311=12^2+167$. The second has class of order 11, since $126^2\equiv-167\bmod263$ and $m^2+167n^2=4\cdot263$ has no solution ($|n|\le2$). Thus even a fixed nontrivial class group allows some right primes and forbids others. This one-sided primitive-divisor argument leaves $p=3,5$ open for a fourth power on the left. [Lean counts and witnesses](ThreePowers.lean)
 
+In the principal case the two complementary Lehmer factors must be exact powers after removing at most one copy of the index prime on one side. The same calculation preserves both original labels on the coordinates of the generator if \(p\nmid AB\). It gives a strictly smaller Beal equality if the odd base \(C\) is itself a power of exponent at least three. [Power criterion, support bound and descent](ComplementaryLehmerPowers.md)
+
 ## Even right base
 
 Now $F,G,x,y$ are odd, $F+G\equiv0\bmod8$, $D\equiv7\bmod8$, and $(2)=\mathfrak P\bar{\mathfrak P}$ splits. Put

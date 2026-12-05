@@ -4,7 +4,7 @@
   "id": "right-exponent-from-two-squarefree-summand-parts",
   "question": "Do the squarefree parts of the two summands bound the exponent on an odd right base?",
   "source": "Results.md#an-exponent-bound-from-the-two-squarefree-parts",
-  "based_on": "6e7100ff6d258df29b52157843366b5f006c5a32",
+  "based_on": "86a4a98fd8f0ee9a7aff297128a7a347514a9587",
   "hypotheses": [
     {
       "role": "setting",
@@ -20,10 +20,10 @@
       "source": "QuadraticPowerDescent.md#odd-right-base-with-other-squarefree-parts"
     }
   ],
-  "claim": "There is a computable function P(F,G) that bounds p on this entire odd-right-base branch of primitive three-power equalities, independently of the right base, both summand bases and their labels. Establish or decide the outstanding implication in the principal-class case.",
+  "claim": "There is a computable function P(F,G) that bounds p on this entire odd-right-base branch of primitive three-power equalities, independently of the right base, both summand bases and their labels.",
   "connection": "A bound would exclude all larger target exponents at each fixed pair of squarefree parts, with both summand exponents and the right support still free. It would leave individual triples below the bound, varying squarefree parts and the even-right-base branch unresolved.",
-  "method": "For p greater than both 30 and the class number, analyze the two Lehmer factors at the actual exponent p of the equality. Determine the valuations of the factors and their prefactors, including primes at 2 and p and any ramified primes. Test whether the original powers force incompatible multiplicities on the pair or bound its index. Use a primitive ordinary norm that is an exact target power to identify precisely where the two summand labels enter. A local test, or an example without both summand powers, can only settle a suitably restricted assertion.",
-  "outcome": "open",
+  "method": "In the principal case write the two signed binomial factors of the same generator. Strip the possible single copy of p and impose both exact exponent conditions also on the corrected prefactors. Test the smaller sum, the sizes supported outside the two primitive-divisor congruences, and the first valuations in primitive global norms.",
+  "outcome": "inconclusive",
   "evidence": [
     {
       "kind": "written_proof",
@@ -48,9 +48,23 @@
       "covers": "support",
       "source": "https://oskar-bordeaux.fr/handle/20.500.12278/166397",
       "scope": "Bilu, Hanrot and Voutier establish the existence of a primitive prime divisor at every index greater than 30 for a Lucas or Lehmer pair meeting their hypotheses. Its multiplicity must be controlled separately."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "ComplementaryLehmerPowers.md",
+      "scope": "Gives the exact four power conditions and all exceptional primes, an effective bound on a specified support range at any height, and a strict descent at least height if p∤AB and C is itself an admissible power. Constructs primitive global norms with powered prefactors and simultaneous prescribed first valuations. The controls omit the two final summand powers."
+    },
+    {
+      "kind": "computation",
+      "covers": "support",
+      "source": "verify_complementary_lehmer.py",
+      "command": "python3 -I -B verify_complementary_lehmer.py",
+      "domain": "The homogeneous norm identity at p=31, seven choices of generator, the primitive norm of (2+i)^31 and one primitive global CRT norm at p=31 with reduced summand tests 3 and 5.",
+      "scope": "Checks every binomial coefficient of the norm identity, both correction positions, exact factorization and orders at the Gaussian seed, and two allowed and two failing first valuations in one primitive norm. The all-index identities and class-group descent are written proofs."
     }
   ],
-  "remaining": "No contradiction or computable P(F,G) is established for a principal oriented class and two arbitrary exact companion powers. Even such a bound would depend on data that can grow in a counterexample and would not address an even right base.",
+  "remaining": "Above the class number the remaining obligation is to rule out both entire p-adjusted Lehmer factors being powers of the required exponents on the same generator with both corrected prefactors powers. Selected first valuations can meet the tests, and no positive share outside the allowed primes is forced here. An unrestricted odd C need not furnish a third power in the smaller sum. Even C has a different dyadic ideal, and F,G may grow in a counterexample.",
   "related": [
     {"relation": "consults", "id": "squarefree-parts-of-the-two-summands-at-a-dyadic-target"},
     {"relation": "consults", "id": "primitive-denominator-primes-at-the-largest-index-prime-power"},
