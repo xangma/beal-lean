@@ -1,0 +1,28 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "descent-from-a-primitive-equality-in-three-squares",
+  "question": "Can a primitive Beal equality in three squares have minimum height?",
+  "source": "SquareProductDescent.md#the-split-descent",
+  "based_on": "11d5d9f09a47d8ba9256adcd3f3a08b95eeaa8fd",
+  "hypotheses": [
+    {"role": "setting", "statement": "Take a primitive positive equality in three nonunit powers with each label independently 4 or an odd prime. Supports and prime multiplicities are unrestricted."},
+    {"role": "extra", "statement": "Assume all three terms are squares, equivalently their product is square by primitivity. Write a²+b²=c²=H with b even. Minimum height is used only for the final exclusion."}
+  ],
+  "claim": "At every height none of the three terms can be a fourth power. For a=A₀^r and b=B₀^t with any surviving odd prime root labels, there is a smaller primitive positive three-nonunit-power equality with labels r,r,t and height at most √(2(c+a))<2H^(1/4). Thus the product of the three terms of any least counterexample is nonsquare.",
+  "connection": "Removes the square even term at minimum height whenever both odd terms are squares, independently of the number of odd prime factors of the even base or a common label on the odd roots.",
+  "method": "Factor (c+b)(c−b)=a² as coprime positive 2r-th powers h^(2r),j^(2r). Mihăilescu rules out j=1. Divide just the factor of dyadic valuation one in (h^r+j^r)(h^r−j^r)=2b by two. The untouched even factor is a full t-th power. For root label two use Bennett–Skinner and Bruin, or apply the existing odd-prime witness to the secondary primitive sum m²+n² when a is square and t≥5.",
+  "outcome": "proved",
+  "evidence": [
+    {"kind": "written_proof", "covers": "claim", "source": "SquareProductDescent.md#the-split-descent", "scope": "Both signs, the unit smaller factor, all fourth-power placements, coprimality, height and minimality."},
+    {"kind": "reference", "covers": "support", "source": "https://doi.org/10.4153/CJM-2004-002-2", "scope": "Bennett–Skinner Theorem 1.1 for coefficients 1 and 2. The note also checks the rational X₀(14) issue at exponent seven."},
+    {"kind": "reference", "covers": "support", "source": "https://doi.org/10.1023/A:1001529706709", "scope": "Bruin Theorem 1 excludes every nonzero primitive solution at (4,6,2)."},
+    {"kind": "written_proof", "covers": "support", "source": "FreyDivisionFields.md#the-equality-supplies-a-transvection", "scope": "Ribet's theorem supplies an odd prime of multiplicity indivisible by t for every primitive additive sum of dyadic depth at least three and prime t≥5, including the secondary sum."},
+    {"kind": "computation", "covers": "support", "source": "verify_square_product_descent.py", "command": "python3 -B verify_square_product_descent.py", "domain": "All pairs in {0,1,2,3,4}² for identities of degree at most four in each variable, and all odd residues modulo 4.", "scope": "Certifies the polynomial identities by interpolation and the unique dyadic division for both signs. The all-height fourth-power exclusions and the descent use written proofs."}
+  ],
+  "remaining": "The smaller equality need not have square product. An equality of nonminimal height with all three terms squares and no fourth power, or a least equality with nonsquare product, is still open.",
+  "related": [
+    {"relation": "extends", "id": "odd-multiplicity-above-three-at-least-height"},
+    {"relation": "extends", "id": "two-odd-primes-in-the-even-base-of-an-odd-square-equality"}
+  ]
+}

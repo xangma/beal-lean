@@ -4,7 +4,7 @@
   "id": "odd-multiplicity-above-three-at-least-height",
   "question": "Must a least-height counterexample have a prime above three of odd multiplicity?",
   "source": "Results.md#an-odd-multiplicity-above-three-at-least-height",
-  "based_on": "d06735b88108716b15b6bd0ba41755bd97711373",
+  "based_on": "11d5d9f09a47d8ba9256adcd3f3a08b95eeaa8fd",
   "hypotheses": [
     {
       "role": "setting",
@@ -24,7 +24,7 @@
   "claim": "Every such minimum-height equality has a prime ℓ≥5 on at least one of its terms with odd v_ℓ(T), equivalently G=1.",
   "connection": "This would exclude the square case G=2 at minimum height, for arbitrary exponents and base primes. It allows the witness to lie on the even term. A least counterexample with G=1 would still have to be excluded to prove Beal.",
   "method": "In the G=2 case write the even term B^e=d b²=c²−a² with d squarefree in {1,2,3,6}, H=c² and c>a>1 odd coprime proper powers. Factor a²+d b² in Q(√−d) and c²−d b² in Q(√d), or as rational factors for d=1 on the real side. Test whether the same b and the three genuine powers force a contradiction or an integral primitive three-power equality of smaller height. Account for factors at 2 and 3, units, ideal classes and the degree-two roots possible at a fourth-power label.",
-  "outcome": "open",
+  "outcome": "inconclusive",
   "evidence": [
     {
       "kind": "written_proof",
@@ -43,9 +43,23 @@
       "covers": "support",
       "source": "MedianPowerRemainders.md",
       "scope": "With G=2 the square remainder product E₂ above the median largest base prime Q is one. The separate height bound then gives log log H≤402Q."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "SquareProductDescent.md",
+      "scope": "For d=1 the two coprime odd rational factors yield a smaller primitive three-power equality, after ruling out fourth powers. For d=2,3,6 the imaginary factor is an actual s-th power for every odd prime root label s on c. The conjugate real square roots still have irrational ratio and their squared sums and differences give the same absolute values as the imaginary roots. Includes ideals at two and three and the real unit and fourth-power cases."
+    },
+    {
+      "kind": "computation",
+      "covers": "support",
+      "source": "verify_square_product_descent.py",
+      "command": "python3 -B verify_square_product_descent.py",
+      "domain": "All nine ordered squarefree allocations of 1,2,3,6, a 5 by 5 polynomial interpolation grid, the four odd-residue pairs modulo four, the six Eisenstein units modulo two, and 49+32=81.",
+      "scope": "Checks the algebraic identities and two-power control. The control has a square only at 49 and supplies no Beal counterexample."
     }
   ],
-  "remaining": "The two norm identities are immediate from a hypothetical equality. No general argument produces a smaller primitive equality with all three exponents at least three from them. The outstanding square case permits unbounded height, different exponents on the odd roots and multiple odd prime factors in the even base.",
+  "remaining": "G=1 supplies the desired prime. If G=2 at minimum height, the even term must be nonsquare with squarefree part 2, 3 or 6, and its odd-prime-labelled base has at least two distinct odd prime factors. The split descent gives no rational triple of three powers there. No prime label at least five can be repeated, and a prime even-term label e≥7 rules out a fourth power on either odd term. The two odd roots can still be different powers, and the median prime Q is unbounded.",
   "related": [
     {"relation": "depends_on", "id": "common-exponent-of-multiplicities-outside-two-and-three"},
     {"relation": "consults", "id": "odd-multiplicity-prime-on-an-odd-term"},
