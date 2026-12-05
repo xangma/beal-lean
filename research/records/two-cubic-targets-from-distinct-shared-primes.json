@@ -39,7 +39,7 @@
       "scope": "Every even pair gcd in a failure has the indicated form. Without this input an even gcd might be a pure power of two."
     }
   ],
-  "remaining": "The two supplied prime divisors may both grow. Their two comparisons must give an additional restriction before the fixed-divisor finiteness result can be applied uniformly.",
+  "remaining": "Prime selection alone leaves both primes unbounded. The subsequent all-height exclusion uses the level of the whole cubic target opposite the deep three-input.",
   "related": [
     {
       "relation": "depends_on",

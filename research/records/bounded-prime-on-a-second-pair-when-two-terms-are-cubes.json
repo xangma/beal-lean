@@ -4,7 +4,7 @@
   "id": "bounded-prime-on-a-second-pair-when-two-terms-are-cubes",
   "question": "If every pair fails and two terms are cubes outside 2 and 3, must another pair share a bounded prime exponent?",
   "source": "Results.md#two-cubic-targets-in-the-same-equality",
-  "based_on": "f0ea8a2192b05d563c8dff943d4b7a418f016e72",
+  "based_on": "92d04d2703a4ae097aff1e6568e4021322851df7",
   "hypotheses": [
     {
       "role": "setting",
@@ -21,10 +21,16 @@
     }
   ],
   "claim": "There is an explicitly computable absolute integer B such that, for every equality in the stated branch, at least one of gcd(m_L,m_N) and gcd(m_M,m_N) has a prime divisor t with 5≤t≤B. The bound is independent of all roots, labels, small-prime depths and heights.",
-  "connection": "With the shared divisor three, such a t would leave finitely many fixed hyperbolic signatures (3,t,3t) and finitely many coefficient choices, hence only finitely many possible heights on this entire branch. An effective height maximum, exclusion of each possible solution, cases with fewer stripped cubes, and a contradiction from a detecting pair would remain.",
-  "method": "Choose a prime from each of the other pair gcds. Compare the two signature-(p,p,3) and (q,q,3) Frey curves on the same signed input terms. Derive the permitted levels and targets from the valuations, check the published irreducibility and lowering hypotheses, and test simultaneous local traces, including multiplicative alternatives and nonrational Hecke fields. A finite set of small residual characteristics can be included in B. Any uniform bound must cover every allowable placement.",
-  "outcome": "open",
+  "connection": "A bound alone would give finitely many heights by the proper fixed signatures (3,t,3t). The all-height exclusion proves that the branch is empty, so B=5 satisfies the quantified implication vacuously.",
+  "method": "Match the two cubic models to the same signed inputs. The coefficient and parity tests leave a whole cube prime to six opposite an input divisible by 27. On that orientation BVY requires a weight-two newform at a divisor of six for every comparison prime at least five. Both normalized input roots have primes above three, excluding the exceptions at five and seven.",
+  "outcome": "proved",
   "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "CubicPairDetection.md",
+      "scope": "All ownership and sign placements. The required level has no cusp forms, so the explicit conditional bound B=5 holds for an empty branch."
+    },
     {
       "kind": "written_proof",
       "covers": "support",
@@ -44,8 +50,12 @@
       "scope": "Restoring the small-prime coefficients at two fixed divisors gives a finite list covering every sign and ownership placement. Darmon–Granville yields finiteness of the proper solutions."
     }
   ],
-  "remaining": "No uniform bound for a prime on either of the two remaining pairs has been established. Individual admissible forms or a search at finitely many exponents do not decide the simultaneous comparison.",
+  "remaining": "The argument leaves equality possible with a detecting pair. All-pair failure with fewer than two cubes outside six remains open above the improved radical range.",
   "related": [
+    {
+      "relation": "depends_on",
+      "id": "detecting-pair-when-two-terms-are-cubes-outside-six"
+    },
     {
       "relation": "depends_on",
       "id": "two-cubic-targets-from-distinct-shared-primes"
