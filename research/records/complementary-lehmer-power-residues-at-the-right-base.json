@@ -1,0 +1,41 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "complementary-lehmer-power-residues-at-the-right-base",
+  "question": "Must one of the two Lehmer factors fail its power test modulo the odd right base?",
+  "source": "Results.md#lehmer-power-residues-at-the-right-base",
+  "based_on": "f871ceda2cc007a49033bf3b5cfb7e4401e7bdff",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "A hypothetical primitive A^r+B^s=C^p in nonunit positive bases supplies its pairwise coprime terms, positive squarefree parts F,G of the summands and the complete prime factorization of C as mathematical data. The summand labels r,s are independently 4 or odd primes."
+    },
+    {
+      "role": "extra",
+      "statement": "Restrict to odd C and prime p≥5 on the right. Assume the oriented class in Q(√(−FG)) is principal. No further power in C, coprimality of p with AB, support restriction on C or least-height assumption is imposed."
+    },
+    {
+      "role": "reported",
+      "statement": "The principal class gives L=Ff², M=Gg² coprime of opposite parity, C=L+M, and complementary integer factors V,U. The original summands are LV² and MU². Set ε=1[p divides L] and η=1[p divides M]. The two original labels are equivalent to powers of labels r,s on p^(2ε)L and p^(2η)M, together with powers of degrees d_r=r/gcd(r,2), d_s=s/gcd(s,2) on |V|/p^ε and |U|/p^η.",
+      "source": "ComplementaryLehmerPowers.md#the-exact-power-test"
+    }
+  ],
+  "claim": "For every such primitive norm candidate with both corrected prefactors carrying their prescribed labels and both original norm summands nonunit, at least one of |V|/p^ε and |U|/p^η fails to be a d_r-th or d_s-th power, respectively, in the unit group modulo C. The two global cofactor powers are the conclusion being tested for compatibility and are not input requirements on the control norms.",
+  "connection": "Uniform failure would force the oriented class of every actual equality on this odd-base branch to have order p, hence p would divide the class number at every height. A failure confined to a specified family gives this conclusion only for that family. Even right bases and varying class numbers remain.",
+  "method": "Reduce the signed binomial factors at L+M and use the two corrected prefactors. Determine the power tests at the full prime powers dividing C, including primes equal to a label and the sign choices for fourth powers. Test whether the necessary congruences must fail somewhere on the actual C, using primitive global norms with powered prefactors to check whether simultaneous passage is possible.",
+  "outcome": "open",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "ComplementaryLehmerPowers.md#the-exact-power-test",
+      "revision": "f871ceda2cc007a49033bf3b5cfb7e4401e7bdff",
+      "scope": "Gives the integer expansions, the single possible p correction, and the common nonzero residue of the two factors at primes dividing C. It establishes the necessary global power conditions."
+    }
+  ],
+  "remaining": "Determine which pairs of residue conditions are forced and whether one must fail for the candidates above. Passing all residue tests would leave the global integer power conditions on both factors unresolved.",
+  "related": [
+    {"relation": "depends_on", "id": "complementary-lehmer-power-factors-of-a-primitive-sum"},
+    {"relation": "consults", "id": "right-exponent-from-two-squarefree-summand-parts"}
+  ]
+}
