@@ -1,0 +1,54 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "odd-pair-detection-from-the-even-term",
+  "question": "Which small cube-free or squarefree parts of the even power force the two odd terms to detect the partner's exponent?",
+  "source": "PairedMultiplicities.md#when-the-two-odd-terms-suffice",
+  "based_on": "fc276cc9d057a88c2c3b7677717f1300b491ca84",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Take any positive primitive equality in three nonunit powers with independent reduced labels 4 or odd primes. For each term let its multiplicity gcd concern only primes at least five, with empty gcd zero. Denote the unique even term by E."
+    },
+    {
+      "role": "extra",
+      "statement": "Either E has positive cube-free part in {1,2,3,4,9}, or neither odd term contains three and E has squarefree part in {1,2,3,5,6,10,11,13,17}."
+    }
+  ],
+  "claim": "At every height the gcd for the two odd terms is one or two, whether the even term is a summand or the sum.",
+  "connection": "This specifies the actual pair without requiring either odd term to be a square. Each odd term has a prime above three of multiplicity indivisible by the partner's reduced label.",
+  "method": "The three-term gcd and the odd fourth-power witness bound the small factors of the pair gcd. A common prime at least five gives a primitive signed binomial equation with a cubic or quadratic right side. Retaining the full triadic depth avoids an exceptional case in the cubic theorem. The signed two-cube theorem handles the shared exponent three in the quadratic test.",
+  "outcome": "proved",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "PairedMultiplicities.md#when-the-two-odd-terms-suffice",
+      "scope": "Both coefficient criteria, both placements, signs, nonunit and coprimality conditions, and exclusions of each applicable theorem's exceptions."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://doi.org/10.1112/S0010437X04000983",
+      "scope": "Bennett–Vatsal–Yazdani, Theorem 1.5, applied with coefficient base 2 or 3. A positive triadic exponent on an odd term is at least three. The exceptional target 125 is odd."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://doi.org/10.4153/CJM-2004-002-2",
+      "scope": "Bennett–Skinner, Theorem 1.1, for coprime signed odd nonunit roots and the displayed squarefree coefficients. The cited proof note links the exponent-seven qualification."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://samirsiksek.github.io/siksek.github.io/papers/qr8.pdf#page=3",
+      "scope": "Chen–Siksek, Theorem 2 and Proposition 2.1(i), exclude two signed nonunit cubes with genuine even Beal-power target at every reduced target label."
+    }
+  ],
+  "remaining": "The cube-free and squarefree conditions need not hold for an arbitrary even term. Detecting the partner's exponent at a prime does not itself contradict an equality.",
+  "related": [
+    {"relation": "extends", "id": "two-terms-detect-common-exponents-outside-two-and-three"},
+    {"relation": "depends_on", "id": "common-exponent-of-multiplicities-outside-two-and-three"},
+    {"relation": "depends_on", "id": "fourth-power-witness-on-an-odd-term"}
+  ]
+}

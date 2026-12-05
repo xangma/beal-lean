@@ -1,0 +1,62 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "pair-detection-from-the-two-odd-squares",
+  "question": "Do the two coprime halves of the odd square roots force a pair of terms with multiplicity gcd at most two?",
+  "source": "PairedMultiplicities.md#proof-for-the-two-values-of-the-total-gcd",
+  "based_on": "fc276cc9d057a88c2c3b7677717f1300b491ca84",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "In a positive primitive equality of three nonunit powers with independent reduced labels 4 or odd primes, let E be the even term, mᵢ the gcd of the valuations on term i at its primes at least five (empty gcd zero), and G the gcd of the three mᵢ."
+    },
+    {
+      "role": "reported",
+      "statement": "G is one or two. At G=2 the actual signed equality forces both odd terms to be squares.",
+      "source": "SquareProductDescent.md"
+    },
+    {
+      "role": "extra",
+      "statement": "Take G=2, or take G=1 with both odd terms squares and either v₂(E) different from five or E prime to three."
+    }
+  ],
+  "claim": "In every such equality some pair has gcd one or two at every height. When G=2 that pair gcd is exactly two.",
+  "connection": "Eliminates simultaneous failure for all even total gcds and for the stated odd-square branch of total gcd one. The two possibly different primes lie on the actual terms and detect their partners' labels.",
+  "method": "The actual odd square roots give two primitive signed sums on the same coprime halves. A prime shared by the multiplicities of E and an odd square transfers to one of the smaller sums. Apply the level-dividing-six obstruction at dyadic depth at least four, and Ribet or Fermat at depth three when the whole odd part transfers. A second factorization handles four on the smaller odd square at original depth five. The signed cubic and squarefree criteria cover the remaining low depths and triadic placements.",
+  "outcome": "proved",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "PairedMultiplicities.md#proof-for-the-two-values-of-the-total-gcd",
+      "scope": "All heights for G=2, the stated G=1 placements, and the proof that at G=2 and dyadic depth five with three on an odd term, three divides the larger odd square. Neither smaller sum is assumed to be a Beal equality."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "PairedMultiplicities.md#what-the-two-halves-detect",
+      "scope": "The signed smaller sums at depths at least four and at depth three, and the complete fourth-power contradiction for the smaller odd square at original depth five."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "PairedMultiplicities.lean",
+      "declaration": "Beal.PairedMultiplicities.depth_five_halves",
+      "command": "lean PairedMultiplicities.lean",
+      "scope": "The second factorization's final square obstruction for all residues modulo sixteen. The companion declarations depth_five_order and triadic_owner check the opposite ordering modulo eight and the triadic placement, respectively."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://math.berkeley.edu/~ribet/Articles/acta.pdf#page=3",
+      "scope": "Ribet, Theorem 3, rules out the signed equal-exponent equation with coefficient eight and odd prime exponent at least five. The exponent-three case separately absorbs eight into a cube."
+    }
+  ],
+  "remaining": "For G=1 with two odd squares the possible failure requires 2⁵∥E and 3|E. The even term must be a fifth power and the two odd terms must be whole (2t)th powers for some prime t at least seven. The question also remains when an odd term is nonsquare and both odd-pair criteria fail.",
+  "related": [
+    {"relation": "extends", "id": "two-terms-detect-common-exponents-outside-two-and-three"},
+    {"relation": "depends_on", "id": "odd-pair-detection-from-the-even-term"},
+    {"relation": "depends_on", "id": "common-exponent-of-multiplicities-outside-two-and-three"},
+    {"relation": "depends_on", "id": "descent-from-a-primitive-equality-in-three-squares"}
+  ]
+}

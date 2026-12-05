@@ -4,7 +4,7 @@
   "id": "two-terms-detect-common-exponents-outside-two-and-three",
   "question": "Can two terms already rule out every common exponent above two after removing 2 and 3?",
   "source": "Results.md#common-exponents-on-pairs-of-terms-outside-two-and-three",
-  "based_on": "83dd372c58deaa83a5cf3eceed7696af6f760e84",
+  "based_on": "fc276cc9d057a88c2c3b7677717f1300b491ca84",
   "hypotheses": [
     {
       "role": "setting",
@@ -18,8 +18,8 @@
   ],
   "claim": "Every least-height equality in the setting has a pair i≠j with gcd(mᵢ,mⱼ) equal to one or two. The choice of pair may depend on the equality.",
   "connection": "This would eliminate the case where every pair of terms shares an exponent greater than two outside 2 and 3. For each member of the selected pair, the other supplies a prime greater than 3 of multiplicity indivisible by the first member’s actual label. A further argument is needed to turn those primes into a contradiction.",
-  "method": "In a failure with all three mᵢ positive, analyze the three pairwise coprime factors dᵢⱼ=gcd(mᵢ/G,mⱼ/G)>1. Track the factors of 2 and 3 separately on the actual terms and use the signed additive equation or a strict descent. Examine both G=1 and G=2 and distinguish powers of a whole term from powers of its part above 3.",
-  "outcome": "open",
+  "method": "Keep the entire dyadic and triadic valuations on their unique terms. Isolate the even power in signed binomial equations. When the odd terms are squares, transfer each pair involving the even term to one of two primitive sums on the same coprime halves. At depth five use a second factorization for the fourth-power case. At G=1 test a common rational rescaling of the three remaining coefficients.",
+  "outcome": "inconclusive",
   "evidence": [
     {
       "kind": "written_proof",
@@ -32,9 +32,35 @@
       "covers": "support",
       "source": "SquareProductDescent.md#which-labels-remain",
       "scope": "On the branch G=2, genuine prime exponents at least five cannot be shared by two whole terms. Exponents shared after removing 2 and 3 need not apply to whole terms."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "PairedMultiplicities.md#proof-for-the-two-values-of-the-total-gcd",
+      "scope": "Proves the desired pair at all heights on the entire G=2 branch, and on G=1 with two odd squares except possibly when the even term has valuation five at two and is divisible by three. Neither proof fixes a signature, support, or prime in advance."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "PairedMultiplicities.md#when-the-two-odd-terms-suffice",
+      "scope": "At every height the odd pair works if the even term has cube-free part 1,2,3,4 or 9, or satisfies the stated squarefree criterion with neither odd term divisible by three. The full triadic valuation from the original power avoids the possible exception (α,C)=(1,2) in Bennett–Vatsal–Yazdani."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "PairedMultiplicities.md#the-remaining-global-equation",
+      "scope": "Gives the signed G=1 equation with exact small-prime owners, original power conditions and the obstruction to absorbing its coefficients by a common scale. The family 14^(rs)+51^(rt) has two global powers and a local st-th root at two and three. Its sum has valuation one at five, so it supplies no genuine counterexample."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "PairedMultiplicities.lean",
+      "declaration": "Beal.PairedMultiplicities.control_mod_twenty_five",
+      "command": "lean PairedMultiplicities.lean",
+      "scope": "For every pair of exponents congruent to one modulo twenty, the control sum is fifteen modulo twenty-five. Lean also checks the residue lemmas cited in the square-branch record. The written proof covers the global deductions."
     }
   ],
-  "remaining": "An unrestricted least counterexample could have positive mᵢ and all three pair gcds greater than two. Handle the actual dyadic and triadic factors for that case. Even the desired pair would leave open the placement of a prime in the forbidden set for an actual base.",
+  "remaining": "Only G=1 can still have all three pair gcds above two. Both tests on the even term must fail. At least one odd term must be nonsquare unless the even term E satisfies 2⁵∥E and 3|E. No general obstruction to the remaining weighted equation or smaller primitive three-power equality is proved. A successful pair supplies two companion witnesses and no prescribed forbidden base divisor.",
   "related": [
     {
       "relation": "depends_on",
