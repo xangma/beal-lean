@@ -6,13 +6,12 @@
 
 ## Current direction
 
-### Must a least-height counterexample have a prime above three of odd multiplicity?
+### Can heights be bounded effectively when all three pairs fail and the height is at most a fixed power of the radical?
 
-If every prime above 3 occurs an even number of times in $XYH$, the odd terms in a least counterexample are squares $a^2,c^2$, and their difference is the even term $B^e=d b^2$ with $d=2,3,6$. A smaller primitive equality in three nonunit powers would contradict least height. The case $d=1$ already gives such a descent. Eliminating the three remaining square classes would leave the nonsquare case of Beal open. [Research record](research/records/odd-multiplicity-above-three-at-least-height.json) · [Descent from three squares](SquareProductDescent.md#the-split-descent)
+Write $H=X+Y$ and let $R$ be the product of the distinct primes in $XYH$. Take a primitive equality in three powers, with the three exponents and all prime divisors free. Remove 2 and 3 from the terms. If no pair has multiplicity gcd one or two, the three pair gcds $a<b<c$ force $R<6H^{1/(ab)+1/(ac)+1/(bc)}$. For each given rational $K\ge5$, does the additional condition $H\le R^K$ give a computable upper bound on $H$? A bound would make this part of the nonsquare case a finite search. Larger values of $H$ relative to $R$, and all cases where a pair passes, would still require an argument. [Research record](research/records/effective-height-for-bounded-radical-quality.json) · [Radical bound](Results.md#the-radical-when-all-three-pairs-fail)
 
-The next test takes $d=2$, $e=5$ and lets the odd prime exponents on $a$ and $c$ vary independently. Can the two exact coordinate powers in the square norm force a smaller equality or a contradiction for arbitrary base primes? A step that extends beyond this test must specify how it handles other $d$ or $e$. On the nonsquare branch, unequal triples with three genuine powers pass the proposed congruences at both complete summands to arbitrary prescribed precision. Recovering the exact sum there remains open. [Square norm and remaining gap](SquareNormHalves.md#what-the-multiplicities-leave-open) · [Congruence construction](SharedWholeTerms.md#what-simultaneous-congruences-allow)
+The test is whether the exact reciprocal sum bounds two pair gcds and whether the resulting equations give a computable height cutoff for every placement of 2 and 3. Darmon–Granville gives finiteness for fixed coefficients and fixed exponents but supplies no height for the last solution. On the square branch the two orders of extracting roots give distinct points already at 2. They yield a height restriction when both points are rational. [Fixed-divisor argument](SharedWholeTerms.md#two-fixed-divisors) · [Square-branch proof](OrderedSquareRoots.md#a-bound-when-both-extractions-are-integral)
 
-<a name="odd-multiplicity-above-three-at-least-height"></a>
 
 ## Pathways to resolving the conjecture
 
@@ -29,7 +28,7 @@ config:
 ---
 flowchart TD
     accTitle: Which arguments reach a primitive Beal equality
-    accDescr: The active question asks whether the whole powers on a square norm force a smaller equality. On the nonsquare branch, unequal triples pass the proposed whole-term congruences.
+    accDescr: When all three pairs fail, the radical bound leads to the active question of an effective height cutoff. The two orders of quadratic root extraction give different points at two.
     B["A hypothetical primitive equality"]
     B -->|Squarefree parts of all three terms| SC["A smaller positive primitive sum exists<br/>in the same three square classes"]
     SC --> SM["Retired · Use a minimum-height conic point<br/>to descend with all three powers"]
@@ -227,8 +226,10 @@ flowchart TD
     SQD --> SQM
     SQM --> SNH["A power on the smaller even half<br/>can give a strict descent"]
     SQM --> SNO["Three distinct orders place primes<br/>on the two halves and the odd leg"]
-    SNH -.-> GD1["Do whole powers on a square norm<br/>force a contradiction or a descent?"]
+    SNH -.-> GD1["Parked · Force a smaller three-power sum<br/>from a nonsplit square norm"]
     SNO -.-> GD1
+    SQM --> ORT["The two orders give distinct roots at 2<br/>and a height bound when both are rational"]
+    ORT --> OCR["Retired · Identify the two roots<br/>to descend to a common point"]
     B --> COF["Each signed companion factor meets<br/>the designated power only in 1 or p"]
     COF -.-> BSD["Parked · Force a base divisor congruent<br/>to one modulo its own exponent"]
     B -->|Two true powers pass every tested precision| COT["Retired · Detect the third power using<br/>only the primes of the candidate bases"]
@@ -242,7 +243,9 @@ flowchart TD
     GCDV -.->|If every pair has gcd greater than two| HSP["Parked · Prove a shared exponent survives<br/>on two whole terms"]
     B -->|Unequal triples pass both tests| WCT["Retired · Force a shared exponent by congruences<br/>on the two complete summands"]
     classDef active fill:#d9f4e9,stroke:#24624c,color:#123c2f,stroke-width:3px
-    class GD1 active
+    GCDV -->|Every pair gcd exceeds two| RPF["The radical is less than<br/>six times the fifth root of the height"]
+    RPF -.-> RQH["Does height at most a fixed power of the radical<br/>give a computable cutoff?"]
+    class RQH active
     click B href "Beal.lean"
     click SC href "#a-smaller-sum-in-the-same-square-classes"
     click SM href "#minimum-height-conic-descent"
@@ -321,7 +324,9 @@ flowchart TD
     click SQM href "#squarefree-parts-of-the-even-term-at-least-height"
     click SNH href "#descent-through-the-smaller-even-half"
     click SNO href "#three-prime-orders-on-a-square-norm"
-    click GD1 href "#current-direction"
+    click GD1 href "#odd-multiplicity-above-three-at-least-height"
+    click ORT href "#two-orders-of-quadratic-root-extraction"
+    click OCR href "#identifying-the-two-quadratic-roots"
     click COF href "#companion-factors-at-the-designated-base"
     click COT href "#power-tests-at-the-candidate-bases"
     click BSD href "#a-divisor-congruent-to-one-on-its-own-base"
@@ -333,6 +338,8 @@ flowchart TD
     click ODP href "#when-the-two-odd-terms-detect-the-exponents"
     click HSP href "#a-shared-exponent-on-two-whole-terms"
     click WCT href "#congruences-on-both-complete-summands"
+    click RPF href "#radical-when-all-three-pairs-fail"
+    click RQH href "#current-direction"
     click RW href "#retained-primes-from-the-cube-bases"
     click MF href "#mod-three-at-a-forced-cube-base-prime"
     click CAT href "#the-joint-root-degree-and-height"
@@ -437,6 +444,7 @@ Each route links to its hypotheses and evidence. The [full results catalogue](Re
 
 | Route | Result and evidence |
 | --- | --- |
+| <a name="two-orders-of-quadratic-root-extraction"></a>Two orders of quadratic root extraction | On $c^2-a^2=B^e$ with $B=2v^2$, $a=A^r$, $c=C^s$ and $e,r,s$ odd primes, the two orders give distinct points over $\mathbb Q_2$. If both are rational, $\log_2 H>(3e\,v_2(B)+5)rs$. The proof gives the exact rationality tests and allows arbitrary base support. [Written proof](OrderedSquareRoots.md) · [Research record](research/records/ordered-quadratic-roots-on-the-square-branch.json) |
 | <a name="radical-when-all-three-pairs-fail"></a>The radical when all three pairs fail | If every pair has multiplicity gcd greater than two after stripping 2 and 3, its three pair gcds force $\operatorname{rad}(XYH)<6H^{1/5}$. An upper bound $H\le\operatorname{rad}(XYH)^4$ on this branch would put it inside the published height search. [Proof](Results.md#the-radical-when-all-three-pairs-fail) · [Research record](research/records/radical-when-all-three-pairs-fail.json) |
 | <a name="two-terms-on-the-square-branch"></a>Two terms on the square branch | If the gcd of the prime multiplicities above 3 in $XYH$ is two, a pair of terms already has gcd two, at every height. For gcd one with both odd terms squares, some pair has gcd one or two unless the even term $E$ has $v_2(E)=5$ and $3\mid E$. [Proof using the coprime halves](PairedMultiplicities.md#proof-for-the-two-values-of-the-total-gcd) · [Research record](research/records/pair-detection-from-the-two-odd-squares.json) |
 | <a name="when-the-two-odd-terms-detect-the-exponents"></a>When the two odd terms detect the exponents | The odd pair itself has multiplicity gcd one or two when the even term has cube-free part $1,2,3,4$ or $9$. It also suffices when neither odd term contains 3 and the squarefree part of the even term belongs to $\{1,2,3,5,6,10,11,13,17\}$. [Proof and hypotheses](PairedMultiplicities.md#when-the-two-odd-terms-suffice) · [Research record](research/records/odd-pair-detection-from-the-even-term.json) |
@@ -587,6 +595,7 @@ Each route links to its hypotheses and evidence. The [full results catalogue](Re
 
 | Route | Reopening condition and evidence |
 | --- | --- |
+| <a name="odd-multiplicity-above-three-at-least-height"></a>Odd multiplicity above three at least height | For squarefree part $d=2,3,6$ on the even term, a smaller sum still needs to retain three nonunit powers. At $d=2$ the two ordered roots need independent real unit tests to be rational and then give a lower bound for the height. Reopen with a forced third power on a smaller sum or a contradictory upper bound. [Square norm](SquareNormHalves.md) · [Ordered roots](OrderedSquareRoots.md) · [Standing question](research/records/odd-multiplicity-above-three-at-least-height.json) |
 | <a name="two-terms-on-every-nonsquare-product"></a>Two terms on every nonsquare product | For total multiplicity gcd one, the two-term conclusion still needs a contradiction or descent when every pair has gcd greater than two. Even finding a shared exponent on two whole terms would leave the corresponding repeated-exponent equations. [Remaining signed equation](PairedMultiplicities.md#the-remaining-global-equation) · [Unrestricted question](research/records/two-terms-detect-common-exponents-outside-two-and-three.json) |
 | <a name="excluding-the-rational-comparisons"></a>Excluding the rational comparisons | The remaining rational curves can have the required reduction types. Reopen with an unconditional way to use the three original powers to exclude their torsion matches. A bounded list alone supplies neither an exponent cutoff for those matches nor a deduction that every least counterexample enters this case. [Exact comparison and gap](FixedFreyTargets.md#what-the-comparison-forces-on-the-same-equality) |
 | <a name="a-divisor-congruent-to-one-on-its-own-base"></a>A divisor congruent to one on its own base | The existence of such a prime on at least one actual $w^p$ remains open, including when the multiplicities above 3 have gcd one. A relation using three global powers and forcing a divisor of that same base would reopen the route. The modular contradiction would also need a retained companion prime and forbidden Frobenius at the divisor obtained. [Test and obstruction](Results.md#a-prime-divisor-congruent-to-one-modulo-the-exponent-on-its-base) · [Research record](research/records/base-divisor-congruent-to-one-modulo-its-exponent.json) |
@@ -638,6 +647,7 @@ Each route links to its hypotheses and evidence. The [full results catalogue](Re
 
 | Route | Demonstrated obstacle and evidence |
 | --- | --- |
+| <a name="identifying-the-two-quadratic-roots"></a>Identifying the two quadratic roots | In the $d=2$ square branch the real-then-imaginary extraction and its reverse give distinct slopes even over $\mathbb Q_2$, for any odd prime root labels. Their exact separation rules out a common predecessor. [Local proof](OrderedSquareRoots.md#the-exact-difference-at-two) · [Research record](research/records/ordered-quadratic-roots-on-the-square-branch.json) |
 | <a name="congruences-on-both-complete-summands"></a>Congruences on both complete summands | For any $M,k\ge1$, primitive triples of three nonunit powers can have $H\equiv X+Y\bmod M(XY)^k$, with all whole-pair exponent gcds one and $H>X+Y$. When the largest term is prime to six the same root passes both signed tests. [Construction](SharedWholeTerms.md#what-simultaneous-congruences-allow) · [Research record](research/records/full-summand-congruences-with-no-shared-exponent.json) |
 | <a name="power-tests-at-the-candidate-bases"></a>Power tests at the candidate bases | For every prime $p\ge7$ except 11 and 37, the exact difference $37^r-5^s$ can match $92^p$ to arbitrarily high precision at 2, 5, 23 and 37, with $r,s$ arbitrarily large distinct primes. Its valuation at 11 is exactly one. These tests cannot certify the missing integer power. [Construction and replay](BaseDivisorOrders.md#a-simultaneous-integer-control) · [Research record](research/records/simultaneous-power-congruences-at-the-primes-of-three-bases.json) |
 | <a name="removing-both-kinds-of-ramification"></a>Removing both kinds of ramification with sixth roots | When both exclusive products exceed one and the term carrying them has prime exponent $m\ge5$, every subfield of the tested sixth-root extension outside its comparison base ramifies at all primes in at least one exclusive product. Actual sums with two genuine powers can also meet both kinds of local test at any prescribed finite sets. [Field obstruction](research/records/exclusive-inertia-in-the-two-remainder-fields.json) · [Construction and global failure](MedianPowerRemainders.md#an-additive-control-for-the-exclusive-primes) |

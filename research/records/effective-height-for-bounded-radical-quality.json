@@ -1,0 +1,62 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "effective-height-for-bounded-radical-quality",
+  "question": "Can heights be bounded effectively when all three pairs fail and the height is at most a fixed power of the radical?",
+  "source": "Results.md#effective-height-when-all-three-pairs-fail",
+  "based_on": "e64b89c0ef1b8167b096e31f3978278ab147fea9",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Let X+Y=H be a primitive positive equality in three nonunit powers with independently chosen reduced exponents, each 4 or an odd prime. Put R=rad(XYH) and m_N=gcd of the valuations of N at its prime factors above 3, with empty gcd zero."
+    },
+    {
+      "role": "extra",
+      "statement": "Each of the three pair gcds gcd(m_I,m_J) is greater than two. For a given rational K≥5 require H≤R^K. The equation itself supplies neither restriction."
+    },
+    {
+      "role": "reported",
+      "statement": "The three pair gcds a,b,c are pairwise coprime and R<6H^(1/(ab)+1/(ac)+1/(bc)).",
+      "source": "Results.md#the-radical-when-all-three-pairs-fail"
+    }
+  ],
+  "claim": "There is an algorithm which, given any rational K≥5, outputs a finite F(K) such that every equality in the stated branch has H≤F(K), independent of the original labels, depths, placements and prime supports.",
+  "connection": "A computable F(K) would permit an exhaustive search on this height-to-radical range of the nonsquare branch. A proof of Beal would also have to address other height-to-radical ratios, cases passing a pair test and any unchecked finite range.",
+  "method": "Use the reciprocal sum with the ordered pair gcds to bound two for large heights under H≤R^K. Reduce the resulting cases to the coefficient equations of signatures (d,f,df) while tracking the denominator common to the normalized rational powers. Check whether the exact integer powers give an effective procedure bounding the proper points for all small-prime placements.",
+  "outcome": "open",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "Results.md#the-radical-when-all-three-pairs-fail",
+      "scope": "Exact reciprocal radical estimate at all heights; for K=4 the published height search already excludes every equality in this branch."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "SharedWholeTerms.md#two-fixed-divisors",
+      "scope": "For two bounded reduced pair divisors in the split placement, coefficient reduction gives finitely many fixed-signature proper equations. The cited finiteness theorem gives no effective maximum."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://www.math.mcgill.ca/darmon/pub/Articles/Research/12.Granville/pub12.pdf#page=3",
+      "scope": "Darmon–Granville, Theorem 2 proves finiteness of the proper solutions of a fixed hyperbolic generalized Fermat equation."
+    }
+  ],
+  "remaining": "A uniform procedure giving a height ceiling for the primitive rational points that satisfy all three original power conditions is missing. The denominator may vary, and finiteness for fixed signatures alone does not supply this algorithm.",
+  "related": [
+    {
+      "relation": "depends_on",
+      "id": "radical-when-all-three-pairs-fail"
+    },
+    {
+      "relation": "extends",
+      "id": "bounded-divisors-on-two-shared-exponent-pairs"
+    },
+    {
+      "relation": "consults",
+      "id": "two-terms-detect-common-exponents-outside-two-and-three"
+    }
+  ]
+}

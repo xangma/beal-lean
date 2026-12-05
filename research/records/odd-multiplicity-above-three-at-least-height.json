@@ -4,7 +4,7 @@
   "id": "odd-multiplicity-above-three-at-least-height",
   "question": "Must a least-height counterexample have a prime above three of odd multiplicity?",
   "source": "Results.md#an-odd-multiplicity-above-three-at-least-height",
-  "based_on": "5b36a7ef1727adbbd1b8dcf574a19304310215b7",
+  "based_on": "458f30acfe6b1ed3f4344f86020cd5dcbb8fc452",
   "hypotheses": [
     {
       "role": "setting",
@@ -23,7 +23,7 @@
   ],
   "claim": "Every such minimum-height equality has a prime ℓ≥5 on at least one of its terms with odd v_ℓ(T), equivalently G=1.",
   "connection": "This would exclude the square case G=2 at minimum height, for arbitrary exponents and base primes. It allows the witness to lie on the even term. A least counterexample with G=1 would still have to be excluded to prove Beal.",
-  "method": "In the G=2 case write the even term B^e=d b²=c²−a² with d squarefree in {1,2,3,6}, H=c² and c>a>1 odd coprime proper powers. Factor a²+d b² in Q(√−d) and c²−d b² in Q(√d), or as rational factors for d=1 on the real side. The rational factors yield the d=1 descent. For d=2,3,6 and c=c₀^s of odd prime exponent, write γ^s=a+b√−d using the established imaginary factorization. Then N(γ)=c₀² and b=d^((e−1)/2)v^e. Test the square norm jointly with the proper power on a and the prescribed power on b. A smaller equality must retain three rational nonunit powers. Track factors at 2, 3 and s, and identify any remaining fourth-power placement separately. For the current test take d=2 and e=5 with independent odd prime labels on a and c and unrestricted support. Seek a contradiction or a smaller primitive equality from both whole-coordinate powers. Identify the step that could apply with other d or e.",
+  "method": "In the G=2 case write the even term B^e=d b²=c²−a² with d squarefree in {1,2,3,6}, H=c² and c>a>1 odd coprime proper powers. Factor a²+d b² in Q(√−d) and c²−d b² in Q(√d), or as rational factors for d=1 on the real side. The rational factors yield the d=1 descent. For d=2,3,6 and c=c₀^s of odd prime exponent, write γ^s=a+b√−d using the established imaginary factorization. Then N(γ)=c₀² and b=d^((e−1)/2)v^e. Test the square norm jointly with the proper power on a and the prescribed power on b. At d=2 the test began at e=5 with unrestricted support and independent odd prime labels on a and c. For every odd prime e compare both orders of extracting the two whole-coordinate roots on the actual halves, using their dyadic difference, real unit classes and archimedean sizes. A descent must retain three rational nonunit powers.",
   "outcome": "inconclusive",
   "evidence": [
     {
@@ -71,9 +71,15 @@
       "command": "python3 -B verify_square_norm_halves.py",
       "domain": "Polynomial induction for the two halves by an interpolation grid; one exact global norm at s=31 and its reindexing at the three distinct first primes.",
       "scope": "Verifies the identities, orders and first depths, including simultaneous depths 5,5,7. Dyadic depth five holds in the control, but both whole legs have another prime of term valuation two."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "OrderedSquareRoots.md",
+      "scope": "At d=2 with independently odd prime root labels r,s on a,c, the two orders of quadratic root extraction have distinct 2-adic predecessors at every height. Their separate prime and real unit conditions characterize rationality. When both are rational, log₂ H>(3e v₂(B)+5)rs. The sharp local separation also holds when the global roots fail."
     }
   ],
-  "remaining": "G=1 supplies the requested prime and still allows an equality. For G=2 and d=2,3,6, the smaller even half can lack any exponent greater than two while the actual first primes have the required high valuations. A correction can occur at s|aO, and the odd-root orientation may fail for a fourth-power placement at e=3,5. The independent labels, remaining prime supports and median prime Q are unbounded. A contradiction or a forced smaller equality on every surviving branch is still missing.",
+  "remaining": "G=1 supplies the requested prime and still allows an equality. For G=2 and d=2,3,6, the smaller even half can lack any exponent greater than two while the actual first primes have the required high valuations. A correction can occur at s|aO, and the odd-root orientation may fail for a fourth-power placement at e=3,5. On d=2 the two root orders already differ locally and their conditional lower bound permits large c. A new global power on a smaller triple or an independent contradictory height bound remains missing. The labels, base support and median prime Q are unrestricted.",
   "related": [
     {"relation": "depends_on", "id": "common-exponent-of-multiplicities-outside-two-and-three"},
     {"relation": "consults", "id": "odd-multiplicity-prime-on-an-odd-term"},
