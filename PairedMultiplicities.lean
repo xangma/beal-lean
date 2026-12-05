@@ -28,9 +28,29 @@ theorem control_mod_twenty_five (i j : Nat) :
     (14 ^ (20 * i + 1) + 51 ^ (20 * j + 1)) % 25 = 15 := by
   rw [Nat.add_mod, period_twenty 14 i (by decide), period_twenty 51 j (by decide)]
 
+/-- With a common square away from three on both odd terms, their signed
+residues at two force the positive sign and an even triadic exponent. -/
+theorem split_odd_squares : ∀ y z : Fin 8, y.val % 2 = 1 → z.val % 2 = 1 →
+    ∀ sign parity : Fin 2,
+    z.val ^ 2 % 8 = ((if sign = 0 then 1 else 7) * 3 ^ parity.val * y.val ^ 2) % 8 →
+    sign = 0 ∧ parity = 0 := by decide
+
+/-- The reduced denominators at a common pole come from one integer depth. -/
+theorem common_pole_depth {b c i j : Nat} (hc : 0 < c) (cop : b.Coprime c)
+    (depth : b * i = c * j) : ∃ k, i = c * k ∧ j = b * k := by
+  have divides : c ∣ b * i := ⟨j, depth⟩
+  obtain ⟨k, hk⟩ := cop.symm.dvd_of_dvd_mul_left divides
+  refine ⟨k, hk, Nat.eq_of_mul_eq_mul_left hc ?_⟩
+  calc
+    c * j = b * i := depth.symm
+    _ = b * (c * k) := by rw [hk]
+    _ = c * (b * k) := Nat.mul_left_comm _ _ _
+
 #print axioms depth_five_order
 #print axioms depth_five_halves
 #print axioms triadic_owner
 #print axioms control_mod_twenty_five
+#print axioms split_odd_squares
+#print axioms common_pole_depth
 
 end Beal.PairedMultiplicities

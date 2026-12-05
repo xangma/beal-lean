@@ -1,0 +1,26 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "full-summand-congruences-with-no-shared-exponent",
+  "question": "Can simultaneous congruences on both whole summands transfer a shared exponent to a whole pair?",
+  "source": "SharedWholeTerms.md#what-simultaneous-congruences-allow",
+  "based_on": "a9512030e9e5296dd456ac17e26a40ab97a3336e",
+  "hypotheses": [
+    {"role": "setting", "statement": "Choose six distinct primes a,b,c,r,s,t above eleven, and positive α,β with α≡3 mod ab, r|α, β≡2 mod ac, s|β. Use U=2^α u^(abr), V=3^β v^(acs), W=w^(bct)."},
+    {"role": "extra", "statement": "These are control data. Require primitive positivity and all three global powers, but allow the intended right side H to strictly exceed X+Y. Choose any of the three right-side placements, any fixed M≥1 and any k≥1."}
+  ],
+  "claim": "For every such choice, the signed equation is primitively soluble at every completion and there are globally primitive controls with H≡X+Y mod M(XY)^k, H>X+Y, outside pair gcds exactly a,b,c, and all three whole-pair gcds one. Arbitrarily many prime divisors on each term are possible. At H=W the same two roots of W pass both signed tests on the full U,V.",
+  "connection": "The two genuine companion powers, a compatible root of W, full summand congruences and local primitive solubility still permit simultaneous loss. A proof for a genuine equality must use more than these conditions.",
+  "method": "The integral identity 8L+L=9L supplies unit local solutions away from six, including at every exponent prime. Hensel lifting handles two, three and three markers. CRT and Dirichlet give summands with controlled new prime factors. Lift the same right-side root at every new summand prime, then choose it large.",
+  "outcome": "proved",
+  "evidence": [
+    {"kind": "written_proof", "covers": "claim", "source": "SharedWholeTerms.md#what-simultaneous-congruences-allow", "scope": "Uniform construction for every stated modulus, depth, orientation and tuple of labels. The exact identity is imprimitive at two and three. The global primitive controls have a certified nonzero defect."},
+    {"kind": "lean_proof", "covers": "support", "source": "PairedMultiplicities.lean", "declaration": "Beal.PairedMultiplicities.common_pole_depth", "command": "lean PairedMultiplicities.lean", "scope": "At a common pole, b·i=c·j for coprime b,c gives one depth k with i=c·k and j=b·k. The written proof supplies the rational reconstruction."},
+    {"kind": "computation", "covers": "support", "source": "verify_shared_whole_terms.py", "command": "python3 -B verify_shared_whole_terms.py", "domain": "One tuple (13,17,19,23,29,31) with (α,β)=(1771,6177), all three sign placements.", "scope": "Checks the imprimitive scaling in valuations, local roots at 2,3,5,7,11 and the six label primes, and global primitive controls with M=97³ and k=2. The full moduli have bit lengths 129098, 96446 and 86966. For largest W it also verifies both signed unit ratios at the complete U,V on the same root."}
+  ],
+  "remaining": "These controls cannot refute transfer for an exact equality. With X,Y<H, testing the actual defect modulo the largest term itself already forces equality. A rational point with global primitivity, the exact numerator powers and the prescribed valuations is still required.",
+  "related": [
+    {"relation": "extends", "id": "shared-exponent-on-two-whole-terms"},
+    {"relation": "consults", "id": "two-terms-detect-common-exponents-outside-two-and-three"}
+  ]
+}

@@ -4,7 +4,7 @@
   "id": "shared-exponent-on-two-whole-terms",
   "question": "Must a shared exponent survive when the factors of 2 and 3 are restored?",
   "source": "Results.md#a-shared-exponent-on-two-whole-terms",
-  "based_on": "b9d8933313159c1d954a658197be490313c22ef5",
+  "based_on": "a9512030e9e5296dd456ac17e26a40ab97a3336e",
   "hypotheses": [
     {
       "role": "setting",
@@ -22,8 +22,8 @@
   ],
   "claim": "Every least-height equality satisfying the extra hypothesis has gcd(Mᵢ,Mⱼ)>2 for some pair. Equivalently two whole terms admit a common reduced exponent, either 4 or an odd prime.",
   "connection": "This would give every least counterexample either primes on two terms detecting their partner’s label or a presentation with a repeated reduced exponent. In particular an equality having only presentations with three distinct labels would have two companion witnesses. Neither alternative alone excludes that equality.",
-  "method": "It suffices to examine separate terms U,V carrying 2,3, with W prime to six. Keep the exact α=v₂(U), β=v₃(V), the pair gcds a,b,c and all actual whole-term labels. Use the signed additive equation with the two coprime exponents on W to test whether gcd(a,α,β), gcd(b,α) and gcd(c,β) can all be at most two.",
-  "outcome": "open",
+  "method": "Normalize both shares by the same W, reconstruct the common root from their reduced denominators, and retain the exact numerator power and original labels. Apply a signed square-target theorem and fixed-divisor finiteness. Test the residual comparison with everywhere locally primitive points and primitive global powers satisfying both full summand congruences.",
+  "outcome": "inconclusive",
   "evidence": [
     {
       "kind": "written_proof",
@@ -36,9 +36,33 @@
       "covers": "support",
       "source": "PairedMultiplicities.md#the-remaining-global-equation",
       "scope": "A single rational scale cannot absorb a missing prime valuation in the three weighted powers. A primitive sum with two whole powers tests the local conditions at two and three while lacking the third global power."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "SharedWholeTerms.md#an-exclusion-at-every-height",
+      "scope": "In the split placement c is odd, 3 does not divide m_U, and even m_V forces b to be a power of five. The previous illustrative multiplicity pattern has 3 dividing m_U and is impossible for a genuine equality."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "SharedWholeTerms.md#the-two-roots-of-the-same-term",
+      "scope": "A single reduced denominator root gives both roots of W. The rational a-th power of S^b/T^c encodes both numerator powers. The stated valuation checks restore every original label and extra multiplicity."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "SharedWholeTerms.md#two-fixed-divisors",
+      "scope": "Two bounded reduced divisors on distinct pair gcds give only finitely many heights while all original labels vary. Darmon–Granville finiteness leaves isolated points and gives no effective maximum."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "SharedWholeTerms.md#what-simultaneous-congruences-allow",
+      "scope": "For six independently chosen distinct primes above eleven, the same coefficients admit locally primitive solutions everywhere and globally primitive powers passing any prescribed modulus times an arbitrary power of both entire summands. The global powers have positive additive defect and all whole-pair gcds one."
     }
   ],
-  "remaining": "Use the three whole powers and their exact signed equality to force a common exponent on a whole pair or identify a global obstruction to the proposed transfer. In the unresolved placement at least one odd term is nonsquare. The two-term question also remains open on repeated-exponent equalities.",
+  "remaining": "For a split primitive rational point with the prescribed depths, numerator powers and all three genuine labels, it is still open whether a whole pair must share a reduced exponent. The congruence controls miss exact addition. At least one odd term must be nonsquare. No descent from a least counterexample is supplied here. The repeated-exponent and two-witness alternatives would each require another argument for Beal.",
   "related": [
     {
       "relation": "depends_on",

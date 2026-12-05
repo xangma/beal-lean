@@ -1,0 +1,28 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "whole-pair-restrictions-in-the-split-placement",
+  "question": "Which pair gcds can survive when two and three occupy different terms?",
+  "source": "SharedWholeTerms.md#an-exclusion-at-every-height",
+  "based_on": "a9512030e9e5296dd456ac17e26a40ab97a3336e",
+  "hypotheses": [
+    {"role": "setting", "statement": "Take a primitive positive equality of three nonunit powers with independently reduced labels 4 or odd primes. Let m_N be the gcd of prime multiplicities above three on N, with empty gcd zero."},
+    {"role": "extra", "statement": "All three pair gcds exceed two. Two and three occur on different terms U,V, respectively, and W is prime to six. Write a,b,c for the pair gcds on UV,UW,VW."},
+    {"role": "reported", "statement": "The total gcd is one here, the m_N are positive, and two odd squares cannot occur in this split placement with all three pair gcds above two.", "source": "PairedMultiplicities.md#proof-for-the-two-values-of-the-total-gcd"}
+  ],
+  "claim": "At every height and in all three positive orderings, c is odd, 3 does not divide m_U, and if m_V is even then b is a positive power of five. If additionally no whole pair shares a reduced label in this last case, then five does not divide v₂(U).",
+  "connection": "Excludes a square away from three on V whenever b has a prime factor other than five. It also rules out the proposed outside multiplicities 165,21,35 by the earlier cubic criterion.",
+  "method": "Compare the odd terms modulo eight, apply the even-term cube-free criterion, and isolate the square class of V in the b-binomial. Its only possible squarefree coefficients are one and three.",
+  "outcome": "proved",
+  "evidence": [
+    {"kind": "written_proof", "covers": "claim", "source": "SharedWholeTerms.md#an-exclusion-at-every-height", "scope": "All signs, nonunit roots and small-prime depths. At exponent seven the presence of an odd divisor of the inputs outside 2C gives the required pole of the Frey j-invariant."},
+    {"kind": "reference", "covers": "support", "source": "https://doi.org/10.4153/CJM-2004-002-2", "scope": "Bennett–Skinner, Theorem 1.2 with C=1 or 3, coefficient exponent at least three, prime exponent at least seven and pairwise coprime signed inputs with |ij|>1."},
+    {"kind": "lean_proof", "covers": "support", "source": "PairedMultiplicities.lean", "declaration": "Beal.PairedMultiplicities.split_odd_squares", "command": "lean PairedMultiplicities.lean", "scope": "Complete signed square-residue comparison modulo eight, for either parity of the triadic valuation."}
+  ],
+  "remaining": "The split case can have m_V odd, and the power-of-five possibility for b when m_V is even is not eliminated.",
+  "related": [
+    {"relation": "extends", "id": "shared-exponent-on-two-whole-terms"},
+    {"relation": "depends_on", "id": "odd-pair-detection-from-the-even-term"},
+    {"relation": "depends_on", "id": "pair-detection-from-the-two-odd-squares"}
+  ]
+}
