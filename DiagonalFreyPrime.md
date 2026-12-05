@@ -98,3 +98,25 @@ With only Wieferich labels in $I$, the even-label argument still applies wheneve
 If $w=3$ or $4$, every singleton prime $t$ must lie on an odd term of different label by the square/cube exclusion when $M=E$. If $t\mid n$ that odd label must also belong to $I$. If $t\nmid n$, the only possible position for label $t$ is the other odd term, and the even term has no integral $t$-th root. In particular, for $I=\{t\}$ with $t$ Wieferich, failure requires one occurrence of $t$, on an odd term, small labels $3$ or $4$ on both other terms, and $t$ dividing the other odd term with $t\nmid n$. These necessary conditions give no existence claim. With $I$ empty the four unordered signatures on $3,4$ are already excluded in every placement. [Small-signature proofs](FullConjecture.md#a-height-estimate-that-would-suffice)
 
 For a bounded illustration, $1093$ is the only base-two Wieferich prime in $[5,1093]$. Every prime $5\le p<1093$ also has $p^{1092}\not\equiv1\bmod1093^2$. Thus for nonempty $I$ with $\max I\le1093$, the sole eligible-label set left by these two numerical tests is $\{1093\}$. Lean checks both finite statements and the valuation step locating $w$ and the primes in the even root. The special ideal, reciprocity application and signed square/cube exclusion have written proofs above. A distinct witness activates the forbidden-divisor theorem for a term carrying that label. Forcing an actual divisor of its base into the forbidden set remains open. [Lean certificates](ThreePowers.lean) · [Change of designation in the divisor theorem](FreyWitnessFrobenius.md#can-the-two-companion-powers-force-a-forbidden-divisor)
+
+## Reciprocity between two singleton labels on one term
+
+Suppose all three pair gcds of multiplicities above three exceed two. Let \(W\) be prime to six, \(U\) even and \(V\) the remaining odd term. Choose primes \(p,q,r\ge5\) from the edges \(WU,WV,UV\), respectively. They are distinct. If neither designation \(p,q\) on \(W\) has an odd witness different from itself, then
+\[
+ 2^{p-1}\equiv q^{p-1}\equiv1\pmod{p^2},
+ \qquad p^{q-1}\equiv1\pmod{q^2}.
+\]
+This holds at every height, including when \(p\nmid v_2(U)\). The earlier joint theorem assumed singleton sets for all eligible labels of a presentation. Here only the two indicated sets need be singletons. [Gcds and whole powers](Results.md#two-whole-prime-exponents-on-a-term-prime-to-six)
+
+Indeed \(T_p=\{p\},T_q=\{q\}\) give
+\[
+ U=2^n3^h q^{pr i}x^{pqr},\quad
+ V=3^k p^{qr j}y^{pqr},\quad W=z^{pq},
+\]
+with \(hk=0,\ pq\mid h,k\), \(i,j\ge1\), and \(x,y,z\) prime to \(6pq\). The unique \(p\)-exception is on the odd term \(V\), so the single-label argument gives \(2^{p-1}\equiv1\bmod p^2\). Isolate \(U=A^q+B^q\), absorbing signs into \(A=\pm z^p,\ B=\pm3^{k/q}p^{rj}y^{pr}\). The roots are odd, coprime and units at \(q\), with \(q\mid A+B\). The special ideal \((A+\zeta_qB)=(1-\zeta_q)\mathfrak a^q\) follows as above. Away from \(q\) the conjugate factors are coprime, the nontrivial factors have no prime over two, and every other valuation is a multiple of \(q\). At \(1-\zeta_q\) the valuation is one. The nonunit roots have different absolute values. Gras–Quême, Corollary 2.15(ii), at \(p\mid B\) gives \(p^{q-1}\equiv1\bmod q^2\). [Primary statement](https://www.numdam.org/item/10.5802/pmb.a-146.pdf#page=10)
+
+For the reverse congruence set \(\Phi=(A^q+B^q)/(A+B)>0\). Lifting the exponent gives \(v_q(\Phi)=1\). Every other prime of \(\Phi\) has order \(q\) on \(-A/B\), by the homogeneous cyclotomic identity and \(\gcd(A,B)=1\). Thus none is 2 or 3, none divides \(A+B\), and none is \(p\mid B\). Its full valuation in \(U\) is a multiple of \(pqr\). Hence \(\Phi=qY^{pqr}\) and \(A+B=2^n3^h q^{pr i-1}D^{pqr}\), with \(D,Y>0\) coprime and \(DY=x\). Modulo \(|B|\), the cofactor is \(A^{q-1}\) and \(AY\) is a unit. Thus \(q\) is a \(p\)-th power of a unit modulo that entire root. In particular \(p^2\mid B\) gives
+\[
+ qY^{pqr}\equiv A^{q-1}\pmod{p^2}.
+\]
+Since \(A\) is a signed \(p\)-th power, \(q\) is a \(p\)-th power of a unit there. Euler's theorem gives the assertion. When \(3\nmid V\), \(V\) is also prime to six. Failure at every such choice permits the same argument with \(V,W\) exchanged, and gives the two congruences modulo \(r^2\) and the reverse one modulo \(q^2\) with \(r\) in place of \(p\). With 3 on \(V\), the extra designation on \(V\) is unavailable. Simultaneous exceptions satisfying these congruences and the signed equation remain open. [Research record](research/records/mutual-congruences-for-two-singleton-edge-labels.json)
