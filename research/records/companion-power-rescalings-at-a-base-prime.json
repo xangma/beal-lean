@@ -1,0 +1,55 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "companion-power-rescalings-at-a-base-prime",
+  "question": "What can the independent companion roots change in a forced-divisor test modulo a prime?",
+  "source": "ForcedFreyDivisor.md#which-coefficients-force-a-divisor",
+  "based_on": "09c192f0f87aba4f5fccd82944460e435124e256",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Choose a prime label p and positive companion base remainders k₁,k₂ after extracting pth powers. At a prime q≡1 mod p away from k₁k₂, compare signed wᵖ=A₁x^(pr)+A₂y^(ps) with A₁hᵖ+A₂kᵖ=wᵖ, Aᵢ the signed rth or sth power of the corresponding remainder."
+    },
+    {
+      "role": "extra",
+      "statement": "The two companion labels r,s are coprime for equality of all possible zero-coordinate patterns. The value of the designated unit mod q is allowed to vary."
+    }
+  ],
+  "claim": "The powered and compressed reductions have the same possible sets of vanishing coordinates. A primitive axis point w=0 exists exactly for equal coefficient cosets D modulo J=(Fq×)ᵖ. In that case all primitive points have w=0 exactly when D avoids [(1+h)⁻¹] for h∈J∪{0}, h≠−1. For arbitrary r,s the extra condition to scale two nonzero compressed roots h,k is h/k∈(Fq×)^gcd(r,s). In the coprime case every good q≥p⁴ admits an all-unit point over ℚ_q, so a local forced q≡1 mod p satisfies p<q<p⁴.",
+  "connection": "Locates exactly which information from the outside powers can force divisibility uniformly from the coefficients. A same-prime exclusion still needs the actual modular comparison.",
+  "method": "Scale both compressed roots and the designated root by one finite-field unit, using CRT in the exponents. Classify the axis and unit cases by the ratio of the companions. Apply the curve Weil bound to the smooth compressed plane curve and Hensel in w at an all-unit point.",
+  "outcome": "proved",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "ForcedFreyDivisor.md#which-coefficients-force-a-divisor",
+      "scope": "Zero-coordinate criterion including an outside base divisible by q, signs, fourth-power companions, and the repeated-label qualification. The genus and the three coordinate lines give the finite p⁴ cutoff."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "ForcedFreyDivisor.md#what-a-finite-local-test-can-miss-on-the-square-branch",
+      "scope": "For every p>11 and every prescribed finite test set, primitive exact square norms admit both intended power tests and reciprocal valuations on the same terms. An exact perturbation retains two global powers and their two witnesses with no order-class divisor on either genuine base; the third term has maximal exponent one."
+    },
+    {
+      "kind": "computation",
+      "covers": "support",
+      "source": "verify_forced_frey_divisor.py",
+      "scope": "All common cosets in one field, coprime and repeated exponents in a cyclic group, and a certified square-norm and exact two-power control.",
+      "domain": "F₄₇, a cyclic group of order 84, and p=13, r=59, s=61 with test primes 2,3,5,7,11,13,53 and the constructed prime V; valuation checks at 17 and 41.",
+      "command": "python3 -B verify_forced_frey_divisor.py"
+    }
+  ],
+  "remaining": "A common finite-field scaling may change a specified unit w and need not preserve global primitivity. The exact integer norm keeps only the even Beal power globally. The exact sum with a genuine reciprocal pair has the square norm locally at the tested places and multiplicity gcd one globally; no quality bound is asserted on these controls.",
+  "related": [
+    {
+      "relation": "consults",
+      "id": "forced-base-prime-incompatible-with-modular-comparison"
+    },
+    {
+      "relation": "consults",
+      "id": "base-divisor-congruent-to-one-modulo-its-exponent"
+    }
+  ]
+}

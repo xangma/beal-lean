@@ -4,7 +4,7 @@
   "id": "forced-base-prime-incompatible-with-modular-comparison",
   "question": "Can the three powers force a prime on the designated base that its Frey curve rules out?",
   "source": "Results.md#a-forced-prime-on-the-designated-base",
-  "based_on": "658bb200df5a10ff0268ff49de54d4665eac1310",
+  "based_on": "09c192f0f87aba4f5fccd82944460e435124e256",
   "hypotheses": [
     {
       "role": "setting",
@@ -22,14 +22,14 @@
   ],
   "claim": "For every such least equality in the stated range, some designation w^p with p≥5 prime and an odd retained ℓ≠p on a companion admits an auxiliary prime q≡1 mod p. For that choice the three whole powers force q|w, and every modular target for that equality is incompatible at q by its trace or by comparison of the pairing multiplier there and at ℓ.",
   "connection": "Such a contradiction would exclude every least counterexample with H≤R⁵. A result restricted to an explicit family of coefficient patterns would exclude only that family. Larger H relative to R would still require an argument.",
-  "method": "Use reduction of the signed diagonal equation after extracting pth powers, preserving the original powers on all three terms. Test whether every primitive local solution forces q onto the designated base. Compare that q with all allowed modular targets. Use p=5 and q=11 for calibration, then test transfer to varying exponents and support against the known two-power controls.",
-  "outcome": "open",
+  "method": "Audit the exact level of the signed fifth-power row, then characterize which reductions of the compressed coefficients force a designated base divisor. Select infinitely many auxiliary primes and independent companion label progressions for the unique level-30 target. Test the scope on exact primitive square norms and sums retaining a genuine reciprocal pair.",
+  "outcome": "inconclusive",
   "evidence": [
     {
       "kind": "written_proof",
       "covers": "support",
       "source": "Results.md#a-forced-prime-on-the-designated-base",
-      "scope": "For the single p=5, i=3, j=1 coefficient choice, fifth powers modulo 11 force 11 to divide A. The displayed level-30 curve has trace zero there. Establishing it as the sole admissible target and forcing a prime at other coefficients are further steps."
+      "scope": "The initial residue and point-count observations for p=5, q=11. The exact level and all original placements are now proved in the linked calibration."
     },
     {
       "kind": "counterexample",
@@ -43,9 +43,33 @@
       "covers": "support",
       "source": "BaseDivisorOrders.md#the-order-supplied-by-the-companion-roots",
       "scope": "The signed cyclotomic companion factors meet w^p only in 1 or p."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "ForcedFreyDivisor.md#the-level-and-the-fifth-power-calibration",
+      "scope": "A⁵+125B⁵=18C⁵ with pairwise coprime terms and 2|C is impossible at every height. The original power requires 2|C; nonflat 5 gives exact level 30, with a single rational form."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "ForcedFreyDivisor.md#a-family-with-three-varying-prime-labels",
+      "scope": "At infinitely many distinct p, a coset forces q|w in specified whole-power families with arbitrary additional factors. At the same q every minimal target has incompatible trace. A version passes the three-place multiplicity test. The conclusion uses the coefficient placement and level."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "ForcedFreyDivisor.md#which-coefficients-force-a-divisor",
+      "scope": "For coprime companion labels the extra roots do not change which coordinates can vanish modulo q. The surviving test is an explicit condition on the common coefficient coset. Weil's bound on the compressed curve restricts locally forced primes to p<q<p⁴."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "ForcedFreyDivisor.md#what-a-finite-local-test-can-miss-on-the-square-branch",
+      "scope": "On exact primitive square norms at any p>11, both intended odd power tests and reciprocal valuations can hold at a prescribed finite set, although both odd terms have maximal global exponent two. The perturbed exact primitive sum retains a genuine reciprocal pair and misses only the third global power, at multiplicity gcd one. Neither construction assumes H≤R⁵."
     }
   ],
-  "remaining": "Verify the allowed modular targets under the original dyadic and exponent conditions for the calibration. Find a forcing rule supplied by all three powers on an explicit family as exponents and support vary, or identify why even reciprocal witnesses leave the designated base unconstrained. A compatible trace or local point on one row alone leaves the general question open.",
+  "remaining": "H≤R⁵ supplies a witness. No argument forces the two actual coefficient cosets into the required relation at a prime whose trace excludes every target for the same designation when the retained level varies. Formula (1) explains why reinstating coprime companion labels in the same residue test cannot supply that step. The proved trace exclusion does not imply pairing-defined forbidden-set membership.",
   "related": [
     {
       "relation": "depends_on",

@@ -1,0 +1,69 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "forced-divisors-for-three-varying-prime-labels",
+  "question": "Can one prime force and contradict divisibility on the same base with three unbounded prime labels?",
+  "source": "ForcedFreyDivisor.md#a-family-with-three-varying-prime-labels",
+  "based_on": "09c192f0f87aba4f5fccd82944460e435124e256",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Signed additive relations among pairwise coprime positive nonunit terms, in any height placement."
+    },
+    {
+      "role": "extra",
+      "statement": "The base on the p-labelled term is w. The two other bases are 2ᵗ·3·xᵖ and 5·yᵖ. All other primes, their number and their valuations in x,y,w are unrestricted subject to primitivity. The companion prime labels belong to the selected residue classes."
+    },
+    {
+      "role": "reported",
+      "statement": "A positive lower proportion of primes q have largest prime factor of q−1 greater than q^(3/5).",
+      "source": "https://www.numdam.org/article/AST_1987__147-148__79_0.pdf#page=10"
+    },
+    {
+      "role": "reported",
+      "statement": "Bounded index for the torsion images of a fixed non-CM elliptic curve, used with Chebotarev.",
+      "source": "https://wstein.org/sage_summer/bsd_comp/Serre-properties_galoisiennes_des_points_dordre_fini_des_courbes_elliptiques.pdf#page=2"
+    }
+  ],
+  "claim": "For infinitely many distinct p one can enumerate q≡1 mod p, 1≤t<p and nonzero r₀,s₀ mod p such that for all independently chosen distinct primes r,s>q in those classes, the terms wᵖ,(2ᵗ3xᵖ)ʳ,(5yᵖ)ˢ admit no primitive signed equality. The coefficients pass the three-place multiplier equalities, have primitive q-adic points, and force q|w whereas the sole modular target excludes q there. With t=0 an analogous choice works with fixed coefficients 3,5 and the even term in any position, without the multiplier-passage assertion. At the successful p, any distinct prime labels 7≤r,s<p can instead be prescribed by choosing the three coefficient multiplicities at 2,3,5 to have the same powered residues.",
+  "connection": "Gives an all-height ordinary-trace contradiction with three varying prime labels and arbitrary additional prime factors in the underlying roots. The general retained witness in H≤R⁵ does not specify these coefficients.",
+  "method": "Combine the shifted-prime lower bound, elementary order estimates and the density-zero fixed traces of one curve. Choose a coefficient coset outside the sums permitted for w a unit. A quadratic character sum selects depth residues passing the three tame comparisons. At the same q the Tate trace contradicts the unique level-30 form. For a prescribed p the selection can be checked over the finite range 4q<(p−2)².",
+  "outcome": "proved",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "ForcedFreyDivisor.md#a-family-with-three-varying-prime-labels",
+      "scope": "Positive-proportion supply of auxiliary primes q, unbounded characteristic p, nonempty label progressions and the complete trace contradiction on (3) and the fixed-coefficient variant. The retained split signs admit local matches with the common multiplier, and matching coefficient residues also permits p to be largest."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "JointMultiplicities.md#why-one-isomorphism-constrains-three-primes",
+      "scope": "Exact three-place multiplier condition at level 30."
+    },
+    {
+      "kind": "computation",
+      "covers": "support",
+      "source": "verify_forced_frey_divisor.py",
+      "scope": "One finite-field replay of the variable construction, including all common coefficient cosets, the three multiplier classes, and the trace.",
+      "domain": "q=47, p=23, t=17, (r₀,s₀)=(6,1) modulo 23; all 23 common cosets.",
+      "command": "python3 -B verify_forced_frey_divisor.py"
+    }
+  ],
+  "remaining": "General inputs may have different coefficient cosets or additional retained level primes. The method gives neither such a q at every prescribed p nor a contradiction for arbitrary H≤R⁵. At large p the radical size alone already prevents (3) in that quality range. Pairing-defined forbidden-set membership is not needed for the ordinary trace contradiction.",
+  "related": [
+    {
+      "relation": "extends",
+      "id": "forced-base-prime-incompatible-with-modular-comparison"
+    },
+    {
+      "relation": "depends_on",
+      "id": "companion-power-rescalings-at-a-base-prime"
+    },
+    {
+      "relation": "consults",
+      "id": "fifth-power-row-at-the-forced-prime-eleven"
+    }
+  ]
+}

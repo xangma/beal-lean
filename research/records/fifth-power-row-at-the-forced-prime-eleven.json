@@ -1,0 +1,74 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "fifth-power-row-at-the-forced-prime-eleven",
+  "question": "Does the forced prime 11 eliminate the signed fifth-power row at its original depths?",
+  "source": "ForcedFreyDivisor.md#the-level-and-the-fifth-power-calibration",
+  "based_on": "09c192f0f87aba4f5fccd82944460e435124e256",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Nonzero signed integers A,B,C with A⁵+125B⁵=18C⁵, pairwise coprime terms, and 2|C. In a primitive Beal placement the even term's original label forces this last condition and its depth at 3 forces 3|C."
+    },
+    {
+      "role": "reported",
+      "statement": "Weight-two level lowering for an odd modular absolutely irreducible ordinary or flat residual representation, including the extra characteristic factor when it is nonflat.",
+      "source": "https://mat.puc-rio.br/~nicolau/olimp/Wiles.pdf#page=61"
+    }
+  ],
+  "claim": "There is no such signed solution, in any height placement. The same 11 forced to divide A by addition gives a trace incompatible with every target at the exact level 30 in characteristic five.",
+  "connection": "Eliminates this coefficient row, at all heights and for every original companion label it admits. Its tame multiplier tests at 2 and 3 also disagree.",
+  "method": "Normalize the Frey curve at 2, retain 3 and treat multiplicative nonflat 5 at the characteristic. Prove new dimension one with the genus and oldspace formulas. Count on the conductor-30 reference at 11.",
+  "outcome": "proved",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "ForcedFreyDivisor.md#the-level-and-the-fifth-power-calibration",
+      "scope": "All signs, all extra multiples of five in the depths, irreducibility, finite flatness criterion, character and exact level, and ordinary trace contradiction."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "ForcedFreyDivisor.lean",
+      "scope": "All 11³ signed residue triples for the displayed row.",
+      "declaration": "Beal.ForcedFreyDivisor.calibration",
+      "command": "lean ForcedFreyDivisor.lean"
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "ForcedFreyDivisor.lean",
+      "scope": "The reference has eleven affine points at 11.",
+      "declaration": "Beal.ForcedFreyDivisor.calibration_affine_count",
+      "command": "lean ForcedFreyDivisor.lean"
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "ForcedFreyDivisor.lean",
+      "scope": "Both traces ±12 differ from zero modulo five.",
+      "declaration": "Beal.ForcedFreyDivisor.calibration_trace",
+      "command": "lean ForcedFreyDivisor.lean"
+    },
+    {
+      "kind": "computation",
+      "covers": "support",
+      "source": "verify_forced_frey_divisor.py",
+      "scope": "Genus at all divisors of 30, the old contribution, residues and the reference point count.",
+      "domain": "All positive divisors of 30 and all residues and affine pairs modulo 11.",
+      "command": "python3 -B verify_forced_frey_divisor.py"
+    }
+  ],
+  "remaining": "The bare equation with C odd has dyadic depth one. Other rows and unrestricted Beal equalities are outside this calibration.",
+  "related": [
+    {
+      "relation": "depends_on",
+      "id": "forced-base-prime-incompatible-with-modular-comparison"
+    },
+    {
+      "relation": "consults",
+      "id": "reciprocal-witnesses-at-bounded-radical-quality"
+    }
+  ]
+}
