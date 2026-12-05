@@ -1,0 +1,63 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "forced-base-prime-incompatible-with-modular-comparison",
+  "question": "Can the three powers force a prime on the designated base that its Frey curve rules out?",
+  "source": "Results.md#a-forced-prime-on-the-designated-base",
+  "based_on": "658bb200df5a10ff0268ff49de54d4665eac1310",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "A least-height primitive positive equality X+Y=H in three nonunit whole powers, with every available reduced label (4 or an odd prime) and unrestricted prime support. R=rad(XYH). Each choice w^p uses an actual label on a whole term."
+    },
+    {
+      "role": "extra",
+      "statement": "For the first test assume H≤R^5. No general bound of this form has been established."
+    },
+    {
+      "role": "reported",
+      "statement": "In this range some p≥5 has a retained companion prime ℓ≥5 away from p. When H≤R³, or G=2 and H≤R⁵, the same pair supplies a prime on w of multiplicity indivisible by the companion label. A retained odd prime at 3 is also permitted for the modular comparison.",
+      "source": "ReciprocalWitnesses.md#two-ranges-with-a-reciprocal-pair"
+    }
+  ],
+  "claim": "For every such least equality in the stated range, some designation w^p with p≥5 prime and an odd retained ℓ≠p on a companion admits an auxiliary prime q≡1 mod p. For that choice the three whole powers force q|w, and every modular target for that equality is incompatible at q by its trace or by comparison of the pairing multiplier there and at ℓ.",
+  "connection": "Such a contradiction would exclude every least counterexample with H≤R⁵. A result restricted to an explicit family of coefficient patterns would exclude only that family. Larger H relative to R would still require an argument.",
+  "method": "Use reduction of the signed diagonal equation after extracting pth powers, preserving the original powers on all three terms. Test whether every primitive local solution forces q onto the designated base. Compare that q with all allowed modular targets. Use p=5 and q=11 for calibration, then test transfer to varying exponents and support against the known two-power controls.",
+  "outcome": "open",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "Results.md#a-forced-prime-on-the-designated-base",
+      "scope": "For the single p=5, i=3, j=1 coefficient choice, fifth powers modulo 11 force 11 to divide A. The displayed level-30 curve has trace zero there. Establishing it as the sole admissible target and forcing a prime at other coefficients are further steps."
+    },
+    {
+      "kind": "counterexample",
+      "covers": "support",
+      "source": "Results.md#a-witness-away-from-the-prime-label-on-a-detecting-pair",
+      "witness": "1414³+2213459²=65⁷, with ℓ=101 on the cube and q=5 on 65.",
+      "scope": "Both witnesses and H≤R³ hold while 5 and 13 both miss the residue condition modulo 7. The third term is a square of maximal exponent two."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "BaseDivisorOrders.md#the-order-supplied-by-the-companion-roots",
+      "scope": "The signed cyclotomic companion factors meet w^p only in 1 or p."
+    }
+  ],
+  "remaining": "Verify the allowed modular targets under the original dyadic and exponent conditions for the calibration. Find a forcing rule supplied by all three powers on an explicit family as exponents and support vary, or identify why even reciprocal witnesses leave the designated base unconstrained. A compatible trace or local point on one row alone leaves the general question open.",
+  "related": [
+    {
+      "relation": "depends_on",
+      "id": "reciprocal-witnesses-at-bounded-radical-quality"
+    },
+    {
+      "relation": "consults",
+      "id": "force-forbidden-base-divisor"
+    },
+    {
+      "relation": "consults",
+      "id": "base-divisor-congruent-to-one-modulo-its-exponent"
+    }
+  ]
+}

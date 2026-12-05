@@ -56,9 +56,23 @@
       "source": "FreyWitnessFrobenius.md#retained-primes-from-large-exponent-products",
       "revision": "faabb8132c693f298ab3d256098102dec943a449",
       "scope": "For any designated prime label p≥5, let h be the least different label. The retained witness exists if ph≥10000 log H, or if p occurs twice and ph log p≥log H. The prime divides a companion term and supplies the input to the forbidden-divisor theorem."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "ReciprocalWitnesses.md#two-ranges-with-a-reciprocal-pair",
+      "revision": "658bb200df5a10ff0268ff49de54d4665eac1310",
+      "scope": "For every H≤rad(XYH)^5 there is a choice of prime label p≥5 and retained companion prime ℓ≥5 different from p. If H≤rad(XYH)^3, or if the stripped product is square and H≤rad(XYH)^5, the same pair also supplies an actual prime q≥5 on the designated base whose multiplicity is indivisible by the companion label. Its congruence and Frobenius at p are undetermined."
+    },
+    {
+      "kind": "counterexample",
+      "covers": "support",
+      "source": "Results.md#a-witness-away-from-the-prime-label-on-a-detecting-pair",
+      "witness": "1414³+2213459²=65⁷ with 1414=2·7·101, 2213459=479·4621 and 65=5·13.",
+      "scope": "With a square allowed on the third term, H≤R³ and the same pair has reciprocal witnesses ℓ=101 and q=5. Neither prime of the seventh-power base is one modulo seven. The example tests the inference from the pair alone and fails the third-power hypothesis."
     }
   ],
-  "remaining": "The retained witness is supplied on the radical exceptions and in the stated exponent-product ranges. Even there, a further argument must put a divisor of the designated p-labelled base into the forbidden set for that same choice. The companion orbit product cancels in its coprime range, and a base supported on 2 avoids the forbidden set.",
+  "remaining": "Even throughout H≤rad(XYH)^5, where a retained witness is guaranteed, a prime dividing the same designated base must still be forced into its forbidden set. In the two ranges giving a reciprocal witness, the congruence q≡1 mod p is already open. At greater radical quality the earlier exponent-product tests cover additional cases. The companion orbit product cancels in its coprime range.",
   "related": [
     {
       "relation": "depends_on",
@@ -71,6 +85,10 @@
     {
       "relation": "consults",
       "id": "retained-primes-from-large-exponent-products"
+    },
+    {
+      "relation": "consults",
+      "id": "reciprocal-witnesses-at-bounded-radical-quality"
     }
   ]
 }
