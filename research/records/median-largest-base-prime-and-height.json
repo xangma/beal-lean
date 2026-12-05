@@ -1,0 +1,48 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "median-largest-base-prime-and-height",
+  "question": "Must two different bases have prime factors at least a constant times log log of the height?",
+  "source": "Results.md#the-middle-of-the-three-largest-base-primes",
+  "based_on": "736ee1a5a30d4f50c0f43ea5df0c65794f66f81b",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Take any positive primitive equality A^r+B^s=C^u=H with nonunit bases and r,s,u independently 4 or odd primes. For each actual base n take its largest prime divisor P(n), and set Q to the median of P(A), P(B), P(C). Pairwise coprimality puts the three primes on different bases. Any of the three can lie on the right."
+    },
+    {
+      "role": "reported",
+      "statement": "Two of the bases have prime divisors at most Q. Taking their terms as the signed companions in V^m=±Ez²±Fx² gives an effective cutoff for fixed Q via an exponent bound followed by a height bound.",
+      "source": "ExponentGap.md#using-the-primes-of-the-other-summands"
+    },
+    {
+      "role": "reported",
+      "statement": "Under the additional radical inequality H^103≤rad(ABC)^156, a separate theorem gives a stronger asymptotic lower bound on each P(n). The present question includes the complementary range.",
+      "source": "PerfectPowerGap.md#prime-growth-in-each-base-on-the-radical-exceptions"
+    }
+  ],
+  "claim": "There is an effectively computable absolute K>0 such that log(log H)≤K Q for every such primitive equality. The logarithms are natural. All labels, prime supports, base multiplicities and the placement of the largest base prime vary.",
+  "connection": "Every primitive counterexample, including a least-height one, supplies Q itself. The proposed rate would require two distinct bases each to contain a prime at least (log log H)/K for every height. It would still permit counterexamples at growing Q and would give a finite range at bounded Q that would need to be searched for exclusions.",
+  "method": "First quantify the rate already implicit in the two-support inequalities by ordering the actual base supports and tracking the exponent of the remaining term. Test whether the two additional power prescriptions give the proposed absolute rate when that exponent grows. Compare with the fixed-support difference bound, checking its constants, coprimality and sign restrictions before drawing a uniform conclusion.",
+  "outcome": "open",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "ExponentGap.md#using-the-primes-of-the-other-summands",
+      "scope": "Explicit upper bounds on the remaining exponent and on the height for both signs, in terms of the squarefree parts and primes of the companion terms. These give effective finiteness for two fixed supports."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://arxiv.org/pdf/2604.27490#page=2",
+      "scope": "Bugeaud's Theorem 1.1 bounds the greatest prime factor of the difference of a power and a positive integer supported on a fixed prime set. Its effective constants depend on the set. The dependence as the set varies is part of the present question."
+    }
+  ],
+  "remaining": "Determine the quantitative rate on unrestricted equalities, particularly when the exponent on the third term and both companion supports grow. An estimate for fixed supports, a fixed label or a selected radical range needs its hypotheses retained.",
+  "related": [
+    {"relation": "consults", "id": "height-from-a-power-s-unit-equation"},
+    {"relation": "consults", "id": "prime-divisor-growth-on-the-radical-exceptions"},
+    {"relation": "consults", "id": "height-from-any-base-with-bounded-median"}
+  ]
+}

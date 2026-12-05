@@ -6,11 +6,11 @@
 
 ## Current direction
 
-### Must one of the two Lehmer factors fail its power test modulo the odd right base?
+### Must two different bases have prime factors at least a constant times log log of the height?
 
-For a primitive equality $A^r+B^s=C^p$ with $C$ odd and $p\ge5$ prime, the principal ideal case gives $C=L+M$ and two explicit factors $V,U$ with $A^r=LV^2$ and $B^s=MU^2$. After a possible correction by $p$ on one side, each factor must be a power of a prescribed degree. Can the prime powers dividing $C$ detect a failure, even when $C$ has no further power to extract? The test keeps both summand exponents free and uses the entire base supplied by the equation. A uniform failure would force $p$ to divide the class number on this odd-base branch. [Research record](research/records/complementary-lehmer-power-residues-at-the-right-base.json) · [Test and scope](Results.md#lehmer-power-residues-at-the-right-base)
+For any primitive equality $A^r+B^s=C^u=H$, take the largest prime factor of each base and call the middle of those three primes $Q$. Two bases then have all their prime factors at most $Q$, so an existing theorem gives a computable height cutoff for each fixed $Q$. Can the three power conditions give an effective absolute $K$ with $\log\log H\le KQ$ as $Q$ varies? This would force a prime of size at least $(\log\log H)/K$ in *each of two different bases*, in either parity and with all three exponents free. [Research record](research/records/median-largest-base-prime-and-height.json) · [Known bound and proposed rate](Results.md#the-middle-of-the-three-largest-base-primes)
 
-The previous test gave a smaller primitive sum $a^r+b^s=C$ in the principal case whenever $p\nmid AB$. If $C$ itself is a nonunit power of exponent at least three, this contradicts least height. A least counterexample with these properties must therefore satisfy $p\mid h(\mathbb Q(\sqrt{-FG}))$, where $F,G$ are the squarefree parts of the two summands. A bound for all odd bases at fixed $F,G$ remains open. [Descent and unit cases](ComplementaryLehmerPowers.md#prime-support-and-a-smaller-equality) · [General bound](Results.md#an-exponent-bound-from-the-two-squarefree-parts)
+The previous test gave an exponent restriction on the principal branch of the odd-base descent. For an uncorrected summand of odd prime exponent $e$, either $e\mid p-1$ or $2$ must be an $e$-th power modulo $C$. Yet primitive norms of height $3133^p$ pass both summand tests modulo $3133$ for infinitely many prime $p$. A separate prime, $11$, detects the missing fifth power in these examples. The two integer powers remain the open condition. [Signed test](LehmerBaseResidues.md#signed-criterion) · [Passing family and global failure](LehmerBaseResidues.md#a-fixed-base-with-passing-and-failing-indices)
 
 ## Pathways to resolving the conjecture
 
@@ -27,7 +27,7 @@ config:
 ---
 flowchart TD
     accTitle: Which arguments reach a primitive Beal equality
-    accDescr: The diagram traces the consequences of a hypothetical primitive Beal equality. At an odd right base the quadratic descent can preserve both summand powers at smaller height. The active question tests their two complementary factors modulo the right base.
+    accDescr: The diagram traces the consequences of a hypothetical primitive Beal equality. Residue tests at an odd right base can both pass. The active question asks how quickly a prime factor in each of two distinct bases must grow with the height.
     B["A hypothetical primitive equality"]
     B -->|Squarefree parts of all three terms| SC["A smaller positive primitive sum exists<br/>in the same three square classes"]
     SC --> SM["Retired · Use a minimum-height conic point<br/>to descend with all three powers"]
@@ -122,6 +122,8 @@ flowchart TD
     QR --> QN["Retired · Carry the rational radical saving<br/>through all four norms"]
     B -->|If the radical estimate fails| HB["The primes of any one base give<br/>an explicit height cutoff"]
     HB --> PG["The largest prime in each base grows<br/>at an effective rate with the height"]
+    B -->|Order the largest prime factors of the three bases| BPM["Fixing the middle prime gives<br/>an effective height cutoff"]
+    BPM -.-> BPQ["Must two bases each have a prime<br/>at least a constant times log log H?"]
     RP -->|If the radical estimate fails| RW["Each cube base supplies primes that survive<br/>level lowering at the largest exponent"]
     PG -->|Size relative to the exponent| RW
     RW -->|Supplies the retained prime| WF
@@ -170,7 +172,8 @@ flowchart TD
     B -->|Odd right base, principal class and prime p at least five| LQM["Both summand powers split exactly<br/>with at most one correction by p"]
     LQM -->|p divides neither summand base and C is itself a higher power| LQL["A smaller primitive Beal equality<br/>excludes this case at least height"]
     LQM -.-> LQP["Parked · Bound the right exponent<br/>from the two squarefree parts"]
-    LQM -.-> LQR["Must a power test fail<br/>modulo the odd right base?"]
+    LQM --> LQS["The odd right base gives an exact<br/>signed test on each power"]
+    LQS --> LQR["Retired · Force a failed power test<br/>somewhere on every odd right base"]
     CBF -.-> CBH["Parked · Compute a height cutoff<br/>for every cube-free product"]
     B -->|Test cube-free parts supported on two and three| CBS["The rank and denominator tests reduce<br/>nine cube classes to two assignments"]
     CBS -->|Modulo nine excludes both| CBQ["Every counterexample has a prime at least five<br/>left after removing cubes"]
@@ -211,7 +214,7 @@ flowchart TD
     CG --> RG["Retired · Recover the parameter from varying<br/>rank-two polarized moduli over Q"]
     DA -.-> DP["Parked · Exclude the remaining cases<br/>where p is the only odd witness"]
     classDef active fill:#d9f4e9,stroke:#24624c,color:#123c2f,stroke-width:3px
-    class LQR active
+    class BPQ active
     click B href "Beal.lean"
     click SC href "#a-smaller-sum-in-the-same-square-classes"
     click SM href "#minimum-height-conic-descent"
@@ -278,6 +281,8 @@ flowchart TD
     click QN href "#the-radical-bound-from-four-norms"
     click HB href "#height-from-the-primes-of-any-one-base"
     click PG href "#prime-growth-in-each-base"
+    click BPM href "#height-from-the-primes-of-two-bases"
+    click BPQ href "#current-direction"
     click RW href "#retained-primes-from-the-cube-bases"
     click MF href "#mod-three-at-a-forced-cube-base-prime"
     click CAT href "#the-joint-root-degree-and-height"
@@ -323,7 +328,8 @@ flowchart TD
     click LQM href "#two-complementary-powers-at-an-odd-right-base"
     click LQL href "#a-smaller-equality-with-both-summand-exponents"
     click LQP href "#a-cutoff-from-two-squarefree-parts"
-    click LQR href "#current-direction"
+    click LQS href "#signed-power-tests-at-an-odd-right-base"
+    click LQR href "#universal-failure-at-an-odd-right-base"
     click CBS href "#cube-free-parts-supported-on-two-and-three"
     click CBQ href "#a-prime-beyond-three-in-every-cube-free-product"
     click C2L href "#local-comparisons-at-two-fixed-cube-free-parts"
@@ -381,6 +387,8 @@ Each route links to its hypotheses and evidence. The [full results catalogue](Re
 
 | Route | Result and evidence |
 | --- | --- |
+| <a name="signed-power-tests-at-an-odd-right-base"></a>Signed power tests at an odd right base | For odd $C$ and prime $p\ge5$, suppose an odd summand label $e$ satisfies $e\nmid p-1$ and $p$ does not divide that summand's base. If 2 fails its $e$-th power test modulo $C$, any equality requires $p\mid h(\mathbb Q(\sqrt{-FG}))$. The general criterion accounts for a correction by $p$ and the actual signs for fourth-power labels. [Criterion and hypotheses](LehmerBaseResidues.md#signed-criterion) · [Proved record](research/records/signed-lehmer-power-classes-modulo-the-right-base.json) |
+| <a name="height-from-the-primes-of-two-bases"></a>Height from the primes of two bases | Ordering the three largest base primes puts two entire bases on primes at most the middle value $Q$. A signed superelliptic equation then bounds the height effectively in terms of $Q$ for every choice of labels and every placement. [Explicit inequalities](ExponentGap.md#using-the-primes-of-the-other-summands) · [Question about their growth](Results.md#the-middle-of-the-three-largest-base-primes) |
 | <a name="two-complementary-powers-at-an-odd-right-base"></a>Two complementary powers at an odd right base | In the principal case at prime $p\ge5$, each summand splits into two coprime factors after moving one copy of $p$ on at most one side. This gives exact power tests and bounds $p$ when primes outside the permitted set account for a fixed share of the logarithmic height on either summand. [Proof and support inequality](ComplementaryLehmerPowers.md) · [Research record](research/records/complementary-lehmer-power-factors-of-a-primitive-sum.json) |
 | <a name="a-smaller-equality-with-both-summand-exponents"></a>A smaller equality with both summand exponents | If $C$ is odd, $p\ge5$ is prime, $p\nmid AB$ and the oriented class is principal, both summand exponents survive at height $C$. If $C=c^t$ with $c>1$ and $t\ge3$, the smaller equality is a primitive Beal counterexample. At least height this forces $p\mid h(\mathbb Q(\sqrt{-FG}))$. [Proof including unit cases](ComplementaryLehmerPowers.md#prime-support-and-a-smaller-equality) |
 | <a name="ten-independent-points-on-the-diagonal-sextic"></a>Ten independent points on the diagonal sextic | Every positive coprime sum with both summands greater than one gives ten independent rational points of infinite order on its Jacobian. The only positive primitive sums with a torsion projection are the three unit cases listed in the proof, and each such projection is zero. [Theorem](SexticPointProjections.md) · [Research record](research/records/rank-ten-from-a-primitive-point-on-the-diagonal-sextic.json) |
@@ -560,6 +568,7 @@ Each route links to its hypotheses and evidence. The [full results catalogue](Re
 
 | Route | Demonstrated obstacle and evidence |
 | --- | --- |
+| <a name="universal-failure-at-an-odd-right-base"></a>Universal failure at an odd right base | For every prime $p\equiv7\bmod60$, a primitive norm with prefactors $2^3,5^5$ passes both power tests modulo $3133=13\cdot241$. The second factor is $4\bmod11$ and fails its fifth-power test over the integers. Passage also occurs for varying companion labels. [Proof and explicit roots](LehmerBaseResidues.md#a-fixed-base-with-passing-and-failing-indices) · [Refuted claim](research/records/complementary-lehmer-power-residues-at-the-right-base.json) |
 | <a name="classical-chabauty-on-the-primitive-sextic"></a>Classical Chabauty on the primitive sextic | Every realized nonunit primitive sum has Jacobian rank at least the genus, ten. A multiplicity-one elliptic target also has positive rank. Any repeated target still requires a separate rank comparison to give a height bound. [Rank argument](SexticPointProjections.md#rank-and-the-height-test) · [Research record](research/records/torsion-projections-of-the-primitive-sextic-point.json) |
 | <a name="two-maps-from-the-sextic-coefficients"></a>Two maps from the sextic coefficients | The primitive sum $2^7\cdot378569+13^5=5^{11}$ has actual sixth-power-free coefficients $(2\cdot378569,13^5,5^5)$ and two genuine odd powers. Each rational elliptic target admits at most one independent map from its sextic modulo constants. Whether the third global power imposes a further condition remains open. [Witness and proof](DiagonalSextic.md#distinguishing-the-coefficient-twists) · [Refuted guarantee](research/records/repeated-elliptic-factor-of-the-diagonal-sextic.json) |
 | <a name="a-depth-ceiling-from-the-two-odd-targets"></a>A depth ceiling from the two odd targets | The same global classes from $2^7\cdot378569+13^5=5^{11}$ pass both tests at 2 for each depth $7+21j$, $j\ge0$, with labels $(7,5,11)$. Integer lifts keep the two odd powers and fail the even power at $378569$. The lifted even cube-free coefficient is prescribed only in $\mathbb Q_2$. [Construction](OddTargetDepth.md#a-simultaneous-control-with-three-odd-labels) · [Refuted bound](research/records/dyadic-depth-from-both-odd-targets.json) |
