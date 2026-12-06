@@ -4,7 +4,7 @@
   "id": "uniform-exponent-bound-for-the-complementary-cubic-power",
   "question": "Is there an effective upper bound on the prime exponent of the complementary cubic power?",
   "source": "Results.md#bounding-the-exponent-on-the-complementary-cubic-power",
-  "based_on": "b09083e881cfe348e1e3332e163b6c271a44410e",
+  "based_on": "3308ceb81af4efaee6190e196178aa5022f82c9e",
   "hypotheses": [
     {"role": "setting", "statement": "Consider positive primitive three-power equalities with all exponents independently at least three, arbitrary height and unrestricted prime supports."},
     {"role": "extra", "statement": "One whole term is a fourth power and a distinct term is square."},
@@ -12,16 +12,19 @@
   ],
   "claim": "There is an unconditionally computable absolute integer M such that every prime m in every solution of the stated simultaneous equations satisfies m≤M. The bound must be independent of the inputs, their prime divisors and the height.",
   "connection": "This would leave only finitely many fixed signatures (4,2m,3) in the whole fourth-power and second-square case and hence only finitely many primitive equalities by Darmon–Granville. The remaining equalities would still require exclusion, and other Beal configurations lie outside this implication.",
-  "method": "Parametrize the primitive integer solutions of the square equation, using the norm of v+u∛2 in the fixed cubic field as one possible method. Track unit classes, contents, primes above 2 and 3, and both signs. Determine the factorization of the opposite norm at the same parameters and whether its prime multiplicities force a descent, a contradiction or an absolute upper bound on m.",
+  "method": "Parametrize the two unit square classes in Q(∛2) with exact contents. Test the opposite norm at the same parameters, the Bennett–Dahmen Klein-form conditions, the support dependence after dehomogenization, and the CM comparison on both factors when 4 divides u.",
   "outcome": "open",
   "evidence": [
     {"kind": "written_proof", "covers": "support", "source": "FourthPowerAndSquare.md", "scope": "The exact reduction and converse isolate the only unbounded prime label. They give the lower bound 11 and restrictions at two and three."},
     {"kind": "written_proof", "covers": "support", "source": "FourthPowerAndSquare.md#the-even-cube-and-the-two-remaining-heights", "scope": "The primitive control u=−100,v=129 has a=383 and complementary value 4146689 of valuation one at 761. It exhibits the need for the separate power condition."},
-    {"kind": "reference", "covers": "support", "source": "https://www.math.mcgill.ca/darmon/pub/Articles/Research/12.Granville/pub12.pdf#page=3", "scope": "Theorem 2 gives finiteness of proper solutions for fixed signed coefficients and fixed exponents with reciprocal sum below one."}
+    {"kind": "reference", "covers": "support", "source": "https://www.math.mcgill.ca/darmon/pub/Articles/Research/12.Granville/pub12.pdf#page=3", "scope": "Theorem 2 gives finiteness of proper solutions for fixed signed coefficients and fixed exponents with reciprocal sum below one."},
+    {"kind": "written_proof", "covers": "support", "source": "ComplementaryCubicPowers.md", "scope": "Both primitive families, the exact sextic powers or irreducible degree-twelve equation, the uniform CM exclusion and trace-zero alternative. The final section explains the dependence on moving parameter primes and constructs primitive squares passing the two product congruences for unbounded m while failing the opposite global power."}
   ],
-  "remaining": "No upper bound uniform in the primitive inputs has been obtained. Test whether parametrizing the square forces enough structure on the complementary cubic to restrict m for all inputs. A bound for a single input, one prime exponent or a finite height range leaves the uniform claim open.",
+  "remaining": "For odd u one must bound prime exponents in J(r,s)=±g⁶b^m at coprime moving parameters. For 4|u the two coprime nonunit sextics must simultaneously be mth powers and obey the prime-by-prime CM conditions. Here m can divide rs, and the computable trace-zero condition for m∤rs gives no cutoff. Univariate exponent bounds still depend on the denominator primes.",
   "related": [
     {"relation": "depends_on", "id": "even-cubic-reduction-for-a-fourth-power-and-a-square"},
-    {"relation": "extends", "id": "a-fourth-power-and-a-square-on-different-terms"}
+    {"relation": "extends", "id": "a-fourth-power-and-a-square-on-different-terms"},
+    {"relation": "consults", "id": "primitive-binary-forms-for-the-complementary-cubic-power"},
+    {"relation": "consults", "id": "cm-restriction-on-the-complementary-sextic-powers"}
   ]
 }

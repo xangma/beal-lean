@@ -1,0 +1,31 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "cm-restriction-on-the-complementary-sextic-powers",
+  "question": "Which prime exponents does the forced CM comparison exclude on the two complementary sextics?",
+  "source": "ComplementaryCubicPowers.md#an-exponent-restriction-from-the-two-factors",
+  "based_on": "3308ceb81af4efaee6190e196178aa5022f82c9e",
+  "hypotheses": [
+    {"role": "setting", "statement": "Take any primitive simultaneous solution v³+2u³=a² and |v³−2u³|=b^m with a,b,|u|,|v|>1, gcd(2u,v)=1 and m≥11 prime. Allow either sign of uv and all heights."},
+    {"role": "extra", "statement": "Assume 4 divides u."},
+    {"role": "reported", "statement": "The signed tuple (a²,−2uv,b²) forces m≡2 mod 3 and a quadratic twist of its Freitas–Naskręcki–Stoll curve has the mod-m representation of 27a1.", "source": "FourthPowerAndSquare.md#the-even-cube-and-the-two-remaining-heights"},
+    {"role": "reported", "statement": "The same primitive signed parameters r,s give two coprime nonunit signed mth powers F and G, with 3|rs and 3|r exactly when 3|v.", "source": "ComplementaryCubicPowers.md#factorization-of-the-opposite-norm"}
+  ],
+  "claim": "Every prime q|b differs from m and satisfies q≡χ₋₃(q) mod m. If 3|v then m cannot be 23 mod 24. If m≡17 mod 24 then m divides the one of r,s divisible by three and hence divides the even cube. If m∤rs then m is a good trace-zero prime of the fixed non-CM curve Y²=X³−66000X−7436000, a computable set of density zero.",
+  "connection": "Excludes the 4|u, 3|v, m≡23 mod 24 fourth-power and second-square configuration at every height with all base supports free. In the same dyadic family any exponent outside the fixed trace-zero set must divide rs.",
+  "method": "Use the Tate eigenvalues at each actual prime of b and the nonsplit Cartan over Q(√−3), accounting separately for the residual characteristic. Apply the resulting congruences to both sextics, factor their sum and difference, then compare their two forced j-specializations at m using ordinary inertia.",
+  "outcome": "proved",
+  "evidence": [
+    {"kind": "written_proof", "covers": "claim", "source": "ComplementaryCubicPowers.md#an-exponent-restriction-from-the-two-factors", "scope": "The single CM comparison fixes the signed residue of every divisor prime. The two separate product conditions give the quadratic character exclusions, and, for m∤rs, supersingularity at one fixed nonintegral j. Open image and Chebotarev give the density statement."},
+    {"kind": "lean_proof", "covers": "support", "source": "ComplementaryCubicPowers.lean", "declaration": "Beal.ComplementaryCubicPowers.sum_and_difference", "command": "lean ComplementaryCubicPowers.lean", "scope": "Integer identities for the sum and difference of the sextics upon substituting R=r³, S=s³."},
+    {"kind": "computation", "covers": "support", "source": "verify_complementary_cubic_powers.py", "command": "uv run --python 3.13 --with cypari==2.5.7 python -B verify_complementary_cubic_powers.py", "domain": "All four reduced residue classes modulo 24 congruent to 2 modulo 3, both rational specializations t=−4/11,88, one fixed elliptic model and the CRT control modulo 25.", "scope": "Checks the characters of 3,−2,−6, exact equality of j, good-reduction support of E_* and the failure of the global power at five in the product-congruence control."},
+    {"kind": "reference", "covers": "support", "source": "https://www.mathe2.uni-bayreuth.de/stoll/papers/genfermat-final.pdf#page=5", "scope": "Freitas–Naskręcki–Stoll, Lemma 2.3, Proposition 2.4, Tables 1–3 and Lemmas 6.1 and 8.2 supply the unconditional CM comparison in the stated dyadic family."},
+    {"kind": "reference", "covers": "support", "source": "https://wstein.org/sage_summer/bsd_comp/Serre-properties_galoisiennes_des_points_dordre_fini_des_courbes_elliptiques.pdf", "scope": "Serre's inertia description for ordinary and multiplicative reduction and the open image theorem for a non-CM elliptic curve over Q."}
+  ],
+  "remaining": "The implication for m∤rs bounds a density, not the greatest possible exponent. When m|rs the fixed-j conclusion is unavailable. The CRT controls pass both product congruences at m while failing the global mth power at five. Odd u has a different comparison and its degree-twelve equation stays open.",
+  "related": [
+    {"relation": "extends", "id": "uniform-exponent-bound-for-the-complementary-cubic-power"},
+    {"relation": "depends_on", "id": "primitive-binary-forms-for-the-complementary-cubic-power"},
+    {"relation": "depends_on", "id": "even-cubic-reduction-for-a-fourth-power-and-a-square"}
+  ]
+}
