@@ -4,7 +4,7 @@
   "id": "two-bounded-exponents-when-a-prime-label-is-shared",
   "question": "Does the squarefree part bound two exponents when two terms share an odd prime exponent?",
   "source": "Results.md#two-exponents-when-a-prime-label-is-shared",
-  "based_on": "cf749b3a5701acbfebe93e22031afafea39c0ed6",
+  "based_on": "3d48ec5843c7a1a81d486f27748946ade1e9ec81",
   "hypotheses": [
     {"role": "setting", "statement": "Let X+Y=H be any primitive positive equality of three nonunit whole powers of exponents greater than two, including a hypothetical least-height counterexample. Let D be the positive squarefree part of XYH. All actual reduced labels, positions, prime supports and heights are allowed."},
     {"role": "extra", "statement": "At least two distinct terms admit the same odd prime exponent p. They may supply other exponents. The complementary term has its own actual reduced exponent s, either 4 or an odd prime. There is no requirement that p divides a companion base."},
@@ -17,9 +17,12 @@
   "evidence": [
     {"kind": "written_proof", "covers": "support", "source": "Results.md#two-exponents-when-a-prime-label-is-shared", "scope": "For every signed placement with a shared odd prime p>2D, gives the simultaneous exact powers with prime correction epsilon determined by p dividing a−b. The proof uses both global powers, the third whole-power exponent, and even valuation away from D."},
     {"kind": "reference", "covers": "support", "source": "https://maths-people.anu.edu.au/~brent/pd/rpb135.pdf#page=1", "scope": "Gauss's polynomial identity, homogenized in the two integer bases, gives the two conjugate quadratic factors. The identity by itself gives no upper bound for p or s."},
-    {"kind": "written_proof", "covers": "support", "source": "PerfectPowerGap.md#a-catalan-cutoff-when-both-companion-exponents-vary", "scope": "The previous height cutoff opposite two equal exponents assumes a bound on all primes of the remaining base. The present question leaves those primes unrestricted."}
+    {"kind": "written_proof", "covers": "support", "source": "PerfectPowerGap.md#a-catalan-cutoff-when-both-companion-exponents-vary", "scope": "The previous height cutoff opposite two equal exponents assumes a bound on all primes of the remaining base. The present question leaves those primes unrestricted."},
+    {"kind": "written_proof", "covers": "support", "source": "SharedPrimeGauss.md#an-odd-multiplicity-prime-on-the-third-term", "scope": "An odd-multiplicity prime on the third term gives p≤(P(D)−1)/2 on the proved parity, depth, common-index and coefficient-residue ranges. This bounds two genuine labels at all heights on this union."},
+    {"kind": "written_proof", "covers": "support", "source": "SharedPrimeGauss.md#what-remains-with-or-without-the-shared-root", "scope": "The normalized Gauss ideals are conjugate tth powers and the elements are signed squares. A nonprincipal higher ideal root or a real unit can remain. Both norm projections of an adjoined missing root duplicate the third power."},
+    {"kind": "written_proof", "covers": "support", "source": "SharedPrimeGauss.md#residues-from-both-integer-factors", "scope": "Using the true third exponent s on the linear and cyclotomic factors gives an sth-power test for p on the whole |ab| whenever p|W and s≠p. The two-power control distinguishes all the tested modular roots from the third integer power."}
   ],
-  "remaining": "The multiplicity and residue order of each cyclotomic divisor are compatible with a high perfect power. An estimate uniform in the two independent exponents and in both signed bases, or another effective way to bound labels on two terms, is missing. The original equation supplies a shared exponent only when two maximal term exponents have a common odd prime divisor.",
+  "remaining": "Above the new bound a shared p≥5 must divide an even third term. For an odd third term it must avoid that term and its even shared root is divisible by 8. The signed squarefree residue tests must hold for p≡3 mod 4. Independent odd third labels s≥5 distinct from p remain. Even after principalization, there is no bound here uniform in p,s for the same integral Gauss generator with p^ε(a−b)=u^s and the fixed square classes. The universal two-label question stays open, as does the branch with no shared odd exponent.",
   "related": [
     {"relation": "consults", "id": "two-exponents-from-the-squarefree-part-of-the-product"},
     {"relation": "consults", "id": "two-exponents-when-every-large-label-divides-a-companion"},
