@@ -1,0 +1,34 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "order-prime-on-a-base-with-a-shared-multiplicity-witness",
+  "question": "Must some base with a shared witness have a prime divisor congruent to one modulo its exponent?",
+  "source": "Results.md#a-divisor-on-the-base-with-a-shared-witness",
+  "based_on": "0f4bf16b0aed978cfdf052d6d8c5f867564c6069",
+  "hypotheses": [
+    {"role": "setting", "statement": "Suppose X+Y=H is a least-height primitive positive equality of three nonunit integer powers of exponents at least three, minimizing over all signatures. All actual reduced labels of the whole terms are available. Prime factors, multiplicities and placements are unrestricted. Put T=XYH and R=rad(T)."},
+    {"role": "extra", "statement": "Assume the equality admits some term w^p with p≥5 prime and a prime ℓ≥5 on a companion with ℓ≠p and vℓ(T) odd and indivisible by p. Allow every pair satisfying this definition. No bound on H relative to R is assumed."},
+    {"role": "reported", "statement": "Existence of such a pair follows for every signature through H≤R^(11/6), for three labels at least five through H≤R^(25/8), and for three distinct such labels through H≤R⁴. The field of 4-torsion and the field of p-torsion both ramify at the same ℓ.", "source": "OddCompanionWitness.md"},
+    {"role": "reported", "statement": "The classical forbidden-divisor comparison at a retained prime for w^p excludes a set of primes q≡1 mod p from the prime divisors of w.", "source": "FreyWitnessFrobenius.md#forcing-the-incompatibility-for-every-target"}
+  ],
+  "claim": "At least one admissible pair (p,ℓ) on this least equality has a prime q dividing its own designated base w with q≡1 mod p. The choice may use any actual prime exponent p of a whole term and any companion carrying a shared witness.",
+  "connection": "This would put an actual divisor of the witnessed base in the residue class needed for the modular obstruction. Excluding the counterexample would still require incompatibility for every allowed target at an actual divisor. Least equalities without any shared witness require separate treatment.",
+  "method": "Use the signed normalization au^p+bv^p=w^p, retaining the two original whole powers a|u|^p and b|v|^p. Order the coefficients so ℓ divides a, take θ^p=ab^(p−1), and test the prime ideals of bv+uθ in the actual degree-p field. Its norm is b^(p−1)w^p. Compare what its ideal and local ramification force with what requires its specific two-term generator and the companion powers.",
+  "outcome": "open",
+  "evidence": [
+    {"kind": "written_proof", "covers": "support", "source": "OddCompanionWitness.md#bounds-from-the-three-terms", "scope": "Supplies shared pairs in the stated ranges, including repeated labels on large-prime presentations. The companion prime is disjoint from the designated base."},
+    {"kind": "written_proof", "covers": "support", "source": "FreyWitnessFrobenius.md#what-the-equality-supplies-at-two-places", "scope": "Explains the distinct roles of the retained ℓ and the base divisor q and the additional local comparison used for a contradiction."},
+    {"kind": "counterexample", "covers": "support", "source": "Results.md#a-witness-away-from-the-prime-label-on-a-detecting-pair", "witness": "1414³+2213459²=65⁷, with v101(T)=3 and 65=5·13.", "scope": "This primitive sum has a shared witness for p=7 and H≤R³, yet neither divisor of 65 is one modulo seven. The middle square has maximal exponent two, so this example tests only the implication after weakening the third whole-power hypothesis."},
+    {"kind": "written_proof", "covers": "support", "source": "BaseDivisorOrders.md#the-order-supplied-by-the-companion-roots", "scope": "The full unit group of the part of w prime to p detects the desired divisor. Specializing the companion-root subgroup leaves its p-part undetermined."},
+    {"kind": "written_proof", "covers": "support", "source": "FreyWitnessFrobenius.md#can-the-two-companion-powers-force-a-forbidden-divisor", "scope": "In the earlier companion radical field, cyclotomic conjugation cancels full orbits of p-Hilbert symbols place by place when p is prime to the coprime companion labels. A new ideal argument must specify any partial ideal and the global relation on it."}
+  ],
+  "remaining": "Force a prime q≡1 mod p on the same witnessed base from the global perfect powers. It remains possible that every such base is supported at p and primes in the other residue classes. Even a positive result on divisibility would leave the Frobenius test at q and the equalities without a witness open.",
+  "related": [
+    {"relation": "depends_on", "id": "joint-odd-witness-in-radical-and-large-label-ranges"},
+    {"relation": "consults", "id": "odd-multiplicity-witness-away-from-a-companion-exponent"},
+    {"relation": "consults", "id": "base-divisor-congruent-to-one-modulo-its-exponent"},
+    {"relation": "consults", "id": "order-prime-on-a-reciprocally-witnessed-square-branch-base"},
+    {"relation": "consults", "id": "companion-reciprocity-at-each-base-prime"},
+    {"relation": "consults", "id": "force-forbidden-base-divisor"}
+  ]
+}
