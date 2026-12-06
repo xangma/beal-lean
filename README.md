@@ -6,11 +6,11 @@
 
 ## Current direction
 
-### Can symmetry reduce the curve from two exponents to bounded genus?
+### Does reduction at the smaller exponent rule out maps to curves of small genus?
 
-Start with an exact primitive equality and choose terms carrying two distinct odd prime exponents $p,q$. On the conic defined by the three square classes, each chosen term has two linear factors. Outside a fixed set of primes, the multiplicity at every prime of each factor is divisible by its term’s exponent. This retains the information at primes such as the one missed by the previous height test. [Research record](research/records/bounded-genus-quotients-of-the-four-conic-factors.json)
+Choose two terms of an exact primitive equality with distinct odd prime exponents $p<q$. The equality gives a point on a curve over a number field $K$ of degree at most four. Every quotient by a group of symmetries has genus zero or genus at least $(p-1)(q-1)/4$. The next question concerns all maps defined over $K$ or an extension of degree less than $q$, including maps that have no such symmetry. [Research record](research/records/dimension-of-abelian-quotients-at-the-smaller-conic-exponent.json) · [Point and symmetry quotients](FourConicFactorQuotients.md)
 
-The question is whether the four factors yield a curve that symmetry can reduce to bounded positive genus as both exponents grow. The proposed model, after absorbing constants over an algebraic closure, is $y^q=(x^p-1)/(x^p+1)$. A small quotient could provide a curve on which to study the image of the original point. Its field of definition, its twist and its rational points would still need to be controlled. [Precise test](Results.md#quotients-of-the-curve-from-four-conic-factors) · [Factorization on the conic](ConicPowerFactors.md#the-six-linear-factors-at-one-primitive-parameter)
+At the prime $p$, the branch points of the curve collect at two positions. When $p$ lies outside a finite set determined by the square classes, test whether the resulting inertia action forces every nonzero abelian quotient of the curve’s Jacobian to have dimension at least $(q-1)/2$. This would give the same lower bound for the genus of any positive-genus target over those fields. The third whole power constrains the original point and supplies a separate condition to use if the small targets are ruled out. [Exact question](Results.md#abelian-quotients-at-the-smaller-conic-exponent) · [Third-coordinate condition](FourConicFactorQuotients.md#the-twist-from-the-actual-terms)
 
 
 ## Pathways to resolving the conjecture
@@ -298,7 +298,9 @@ flowchart TD
     B -->|Every prime p at least five| BISOR["The p+1 marked quotient pairs have rank p+1<br/>and their two norms sum to less than one"]
     BISOR --> BISCT["Retired · Count marked quotient pairs<br/>to bound an exponent"]
     LPH --> BFDT["Retired · Bound the two smallest labels from<br/>size estimates and the primes of 2D alone"]
-    B -.->|Two distinct odd prime exponents| BHQC["Can symmetry give a bounded-genus quotient<br/>of the curve from four conic factors?"]
+    B -->|Two distinct odd prime exponents| BHQC["The four factors give a point on a twist<br/>over a field of degree at most four"]
+    BHQC --> BHCQG["Retired · The least positive genus of<br/>a symmetry quotient grows with both labels"]
+    BHQC -.-> BHAIQ["Does inertia at the smaller exponent<br/>force every abelian quotient to be large?"]
     ODC -->|Reciprocal sum below two thirds| OPE["The cutoff gives an explicit<br/>upper bound for the height"]
     OPF -.-> OPH["Parked · Compute a height ceiling<br/>on the remaining equations"]
     B -->|Within the proved height ranges| OPW["One companion prime has odd multiplicity<br/>indivisible by the designated exponent"]
@@ -325,7 +327,7 @@ flowchart TD
     BCP -->|Three distinct primes in every remaining failure| WDP["Each term prime to six has two<br/>distinct whole prime exponents"]
     WDP -->|Each label is its only odd witness| WQG["Both primes satisfy mutual congruences<br/>modulo their squares"]
     WDP -.-> WRP["Parked · Force a different odd witness<br/>at one of the two whole prime exponents"]
-    class BHQC active
+    class BHAIQ active
     click B href "Beal.lean"
     click SC href "#a-smaller-sum-in-the-same-square-classes"
     click SM href "#minimum-height-conic-descent"
@@ -467,7 +469,9 @@ flowchart TD
     click BISOR href "#the-rank-of-the-marked-frey-quotients"
     click BISCT href "#counting-the-marked-frey-quotients"
     click BFDT href "#the-combined-height-and-prime-factor-tests"
-    click BHQC href "#current-direction"
+    click BHQC href "#the-point-on-the-four-factor-curve"
+    click BHCQG href "#bounded-genus-from-four-factor-symmetries"
+    click BHAIQ href "#current-direction"
     click OPE href "#bounding-the-primes-of-odd-multiplicity"
     click OPH href "#computing-height-from-odd-multiplicity-primes"
     click OPW href "#one-prime-for-both-multiplicity-tests"
@@ -594,6 +598,7 @@ Each route links to its hypotheses and evidence. The [full results catalogue](Re
 
 | Route | Result and evidence |
 | --- | --- |
+| <a name="the-point-on-the-four-factor-curve"></a>The point on the four-factor curve | Two distinct odd labels $p,q$ give a point on a twist of $y^q=(x^p-1)/(x^p+1)$ over a field of degree at most four. At every prime outside $2D$, the two factor ratios recover half the full multiplicities on the two selected terms. The third exponent constrains the remaining coordinate. [Proof](FourConicFactorQuotients.md#the-twist-from-the-actual-terms) · [Research record](research/records/twist-from-four-marked-conic-factors.json) |
 | <a name="the-rank-of-the-marked-frey-quotients"></a>The rank of the marked Frey quotients | For every prime $p\ge5$, each choice of $k$ marked quotient pairs has multiplicative rank $k$. At $t=X/H$, the products over all $p+1$ quotients are $t^{p+1}$ and $(1-t)^{p+1}$. Their sum is below one. [Rank and norm proofs](FreyIsogenyUnitPairs.md) · [Research record](research/records/independence-of-the-marked-frey-isogeny-pairs.json) |
 | <a name="the-six-ratios-and-their-roots"></a>The six ratios and their roots | The only signed monomial identities in the three roots are the six rearrangements. At an integer point, signed rational powers of those ratios inside the group generated by the bases add pairs only through consecutive equally labelled bases or an actual base equal to 2, including torsion. After rearrangement the count is at most fifteen. [Classification and exceptions](RootUnitPairs.md) · [Integer-point record](research/records/unit-pairs-on-rational-powers-of-the-seed-ratios.json) |
 | <a name="the-exponent-at-an-admissible-base-divisor"></a>The exponent at an admissible base divisor | If the largest base $N\ge64$ satisfies the simultaneous order and coefficient hypotheses, its exponent is at most $3430.4g$ for squared companion roots, where $g$ is their least admissible common residue exponent. The estimate holds at any height. A divisor version keeps the loss from its size and the gain from its multiplicity. [Theorem and hypotheses](WholeBaseLogarithms.md#the-exact-test-on-a-divisor) · [Research record](research/records/exponent-bound-at-an-admissible-base-divisor.json) |
@@ -849,6 +854,7 @@ Each route links to its hypotheses and evidence. The [full results catalogue](Re
 
 | Route | Demonstrated obstacle and evidence |
 | --- | --- |
+| <a name="bounded-genus-from-four-factor-symmetries"></a>Bounded genus from four-factor symmetries | Over the algebraic closure the least positive genus of a symmetry quotient is exactly $(p-1)(q-1)/4$ for every pair of distinct odd primes. The Klein four group attains it on every geometric twist. [Full classification](FourConicFactorQuotients.md#minimum-positive-quotient-genus) · [Research record](research/records/minimum-positive-genus-of-the-four-factor-quotients.json) |
 | <a name="the-combined-height-and-prime-factor-tests"></a>The combined height and prime-factor tests | At squarefree part $D=10$, three coprime integer powers pass the real-size, prime-power and divisor-count estimates, including the full multiplicities plus one digit at 2 and 5. Their two smallest exponents have product growing faster than $\log H$. Their sum misses exact addition at a prime outside $2D$. [Construction and failed divisibility](FixedSquarefreeExponentProduct.md) · [Refuted bound for these tests](research/records/two-smallest-exponents-from-combined-tests-at-fixed-squarefree-part.json) |
 | <a name="counting-the-marked-frey-quotients"></a>Counting the marked Frey quotients | The rank and the number of pairs are both $p+1$. The unit-equation count therefore holds for every $p$, and taking the two full norms gives a sum below one. Bounding this rank at fixed $D$ would already require bounding the exponent. [Consequence for Beal](FreyIsogenyUnitPairs.md#consequence-for-an-actual-equality) · [Research record](research/records/rank-of-unit-pairs-from-cyclic-frey-isogenies.json) |
 | <a name="iteration-by-dyadic-quadratic-moves"></a>Producing larger equalities by dyadic quadratic moves | At most four consecutive moves can preserve the three nonunit powers, even when the signed pair, weight, exponents and prime supports change at every step. Thus if a fixed family contains any counterexample, it contains one with no larger successor by this identity. The existence of the first counterexample remains open. [Written proof](DyadicQuadraticMoves.md#the-chain-bound) · [Proved record](research/records/at-most-four-dyadic-moves-between-three-power-equalities.json) |
