@@ -1,0 +1,53 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "height-from-the-largest-odd-multiplicity-prime",
+  "question": "Can the largest prime of odd multiplicity give a computable height bound in the cubic radical range?",
+  "source": "Results.md#height-from-the-largest-prime-of-odd-multiplicity",
+  "based_on": "b5cbd3ae2e68b1ef2eada6dc6ffd22f21fbf9673",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Take any primitive positive X+Y=H in three nonunit powers of independently varying reduced exponents, each 4 or an odd prime. R is the product of the distinct primes dividing XYH. All term placements and all prime supports are allowed."
+    },
+    {
+      "role": "extra",
+      "statement": "Consider H≤R³. To test a uniform bound, fix an integer L≥5 and allow every equality for which all primes at least five of odd multiplicity in XYH are at most L. Primes of even multiplicity are unrestricted."
+    },
+    {
+      "role": "reported",
+      "statement": "At H≤R³ a prime at least five of odd multiplicity in XYH necessarily exists. Denote the largest by P.",
+      "source": "SquareBranchCubeRadical.md#the-radical-inequality"
+    }
+  ],
+  "claim": "There is an algorithm which, given L alone, returns an upper bound for every height H with H≤R³ and P≤L. In particular one may set L=P for any such equality.",
+  "connection": "An effective bound would allow a finite search for every fixed L, across all reduced exponents and without any restriction on the larger even-multiplicity primes. Qualitative finiteness alone would force P to grow along any sequence of unbounded heights in the range. Neither conclusion on its own excludes an isolated least counterexample or treats H>R³.",
+  "method": "Use squarefree parts of the three actual terms to bound their coefficients in terms of L. Test whether the radical inequality bounds two exponents or bounds H outright. Preserve primitivity and all fourth-power placements when projecting to fixed hyperbolic equations. Determine which available height bounds can be made effective from L alone.",
+  "outcome": "open",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "SquareBranchCubeRadical.md",
+      "scope": "Excludes the case of an empty odd-multiplicity support above three under H≤R³, at arbitrary height and across all original labels."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "Results.md#finite-heights-on-the-square-branch-below-radical-quality-six",
+      "scope": "Gives a finite hyperbolic cover with only primes two and three in the squarefree parts, for fixed radical quality below six. Recovering the heights requires more than finiteness."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "MedianPowerRemainders.md",
+      "scope": "Bounds use the median largest base prime as well as a power remainder. The median can depend on primes of even multiplicity above L."
+    }
+  ],
+  "remaining": "Prove coverage for every fixed L and all possible exponents, and determine whether all remaining proper solutions admit a computable height ceiling from L. If only finiteness is established, identify the exact ineffective step.",
+  "related": [
+    {"relation": "depends_on", "id": "square-branch-height-exceeds-the-cube-of-the-radical"},
+    {"relation": "consults", "id": "finite-square-norm-heights-below-radical-quality-six"},
+    {"relation": "consults", "id": "median-height-from-either-power-remainder"}
+  ]
+}
