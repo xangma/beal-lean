@@ -1,0 +1,27 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "uniform-exponent-bound-for-the-complementary-cubic-power",
+  "question": "Is there an effective upper bound on the prime exponent of the complementary cubic power?",
+  "source": "Results.md#bounding-the-exponent-on-the-complementary-cubic-power",
+  "based_on": "b09083e881cfe348e1e3332e163b6c271a44410e",
+  "hypotheses": [
+    {"role": "setting", "statement": "Consider positive primitive three-power equalities with all exponents independently at least three, arbitrary height and unrestricted prime supports."},
+    {"role": "extra", "statement": "One whole term is a fourth power and a distinct term is square."},
+    {"role": "reported", "statement": "Occurrences correspond to integers a,b,|u|,|v|>1 with gcd(2u,v)=1, a²=v³+2u³ and b^m=|v³−2u³|. Every prime exponent m on the second root is at least 11. Exactly one of u,v is divisible by three. Either u is odd, or 4 divides u and m is 2 modulo 3. The sign of uv determines which odd term is largest.", "source": "FourthPowerAndSquare.md#the-even-cube-and-the-two-remaining-heights"}
+  ],
+  "claim": "There is an unconditionally computable absolute integer M such that every prime m in every solution of the stated simultaneous equations satisfies m≤M. The bound must be independent of the inputs, their prime divisors and the height.",
+  "connection": "This would leave only finitely many fixed signatures (4,2m,3) in the whole fourth-power and second-square case and hence only finitely many primitive equalities by Darmon–Granville. The remaining equalities would still require exclusion, and other Beal configurations lie outside this implication.",
+  "method": "Parametrize the primitive integer solutions of the square equation, using the norm of v+u∛2 in the fixed cubic field as one possible method. Track unit classes, contents, primes above 2 and 3, and both signs. Determine the factorization of the opposite norm at the same parameters and whether its prime multiplicities force a descent, a contradiction or an absolute upper bound on m.",
+  "outcome": "open",
+  "evidence": [
+    {"kind": "written_proof", "covers": "support", "source": "FourthPowerAndSquare.md", "scope": "The exact reduction and converse isolate the only unbounded prime label. They give the lower bound 11 and restrictions at two and three."},
+    {"kind": "written_proof", "covers": "support", "source": "FourthPowerAndSquare.md#the-even-cube-and-the-two-remaining-heights", "scope": "The primitive control u=−100,v=129 has a=383 and complementary value 4146689 of valuation one at 761. It exhibits the need for the separate power condition."},
+    {"kind": "reference", "covers": "support", "source": "https://www.math.mcgill.ca/darmon/pub/Articles/Research/12.Granville/pub12.pdf#page=3", "scope": "Theorem 2 gives finiteness of proper solutions for fixed signed coefficients and fixed exponents with reciprocal sum below one."}
+  ],
+  "remaining": "No upper bound uniform in the primitive inputs has been obtained. Test whether parametrizing the square forces enough structure on the complementary cubic to restrict m for all inputs. A bound for a single input, one prime exponent or a finite height range leaves the uniform claim open.",
+  "related": [
+    {"relation": "depends_on", "id": "even-cubic-reduction-for-a-fourth-power-and-a-square"},
+    {"relation": "extends", "id": "a-fourth-power-and-a-square-on-different-terms"}
+  ]
+}

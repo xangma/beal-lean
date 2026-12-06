@@ -6,11 +6,11 @@
 
 ## Current direction
 
-### Can a fourth power and a square occur on different terms of a primitive Beal equality?
+### Is there an effective upper bound on the prime exponent of the complementary cubic power?
 
-In a primitive equality $X+Y=H$ in three nonunit powers, suppose one whole term is a fourth power. Must each of the other two terms be a nonsquare? This would exclude a configuration at every height, including for a least counterexample, regardless of the original labels or the primes in the bases. Two fourth powers are already excluded. [Research record](research/records/a-fourth-power-and-a-square-on-different-terms.json) · [Earlier fourth-power exclusion](OddMultiplicityHeight.md#the-three-squarefree-parts)
+In any primitive Beal equality containing a fourth power and a square on a different term, those two terms are odd and lie on opposite sides. The third term is the cube of a multiple of six. Either odd term can be the largest in the remaining equations. [Proved reduction](FourthPowerAndSquare.md) · [Standing fourth-power question](research/records/a-fourth-power-and-a-square-on-different-terms.json)
 
-Published theorems exclude a fourth power and a square as the two summands. The remaining test puts them on opposite sides and factors their difference. The square root of the second term must itself be a nonunit perfect power. Both signs and the common factor at two matter. [Summand proof and signed test](Results.md#a-fourth-power-and-a-square-on-distinct-terms) · [Previous norm-ideal obstruction](WitnessedNormIdeals.md#replacing-the-primes-while-keeping-the-global-power-class)
+The same signed integers $u,v$ must satisfy $v^3+2u^3=a^2$ and $|v^3-2u^3|=b^m$. Here $a,b,|u|,|v|>1$, $\gcd(2u,v)=1$, and $m$ is a prime at least 11. Can expressing all solutions to the square condition in parameters force a single computable bound on $m$, independent of the bases? Such a bound would leave finitely many primitive equalities across this whole branch. Excluding those equalities and treating the other Beal configurations would still be necessary. [Research record](research/records/uniform-exponent-bound-for-the-complementary-cubic-power.json) · [Scope of the exponent bound](Results.md#bounding-the-exponent-on-the-complementary-cubic-power)
 
 
 ## Pathways to resolving the conjecture
@@ -28,7 +28,7 @@ config:
 ---
 flowchart TD
     accTitle: Which arguments reach a primitive Beal equality
-    accDescr: A fourth power and a square cannot be the two summands. The active question asks whether they can occur on opposite sides at any height. A separate norm-ideal argument leaves the required base divisor open.
+    accDescr: A fourth power and a second square force an even cubed summand with base divisible by six. At the same inputs one cubic expression must be square and the other a prime power. The active question asks for a uniform upper bound on that exponent.
     B["A hypothetical primitive equality"]
     B -->|Squarefree parts of all three terms| SC["A smaller positive primitive sum exists<br/>in the same three square classes"]
     SC --> SM["Retired · Use a minimum-height conic point<br/>to descend with all three powers"]
@@ -277,7 +277,8 @@ flowchart TD
     NWR -.-> OWD["Parked · Force a divisor one modulo p<br/>on the actual witnessed base"]
     OWD -.->|Need incompatible Frobenius at that divisor| BPF
     B --> FSS["A fourth power and another square<br/>cannot be the two summands"]
-    FSS -.-> FSO["Can the fourth power and the other square<br/>occur on opposite sides?"]
+    FSS -->|Factor both signs and use the power on the square root| FSO["The two odd terms lie on opposite sides<br/>and the cube base is divisible by six"]
+    FSO -.-> FCB["Can the square condition bound the exponent<br/>of the complementary cubic power?"]
     BSD -.->|A divisor on the same base| BPF
     B -->|Specified companion coefficients and exponent classes| FBT["The same prime is forced onto the base<br/>and excluded by the level-30 trace"]
     B -->|Coprime companion labels| SCP["Scaling restores the two roots locally<br/>and any prime forced this way is below p⁴"]
@@ -291,7 +292,7 @@ flowchart TD
     BCP -->|Three distinct primes in every remaining failure| WDP["Each term prime to six has two<br/>distinct whole prime exponents"]
     WDP -->|Each label is its only odd witness| WQG["Both primes satisfy mutual congruences<br/>modulo their squares"]
     WDP -.-> WRP["Parked · Force a different odd witness<br/>at one of the two whole prime exponents"]
-    class FSO active
+    class FCB active
     click B href "Beal.lean"
     click SC href "#a-smaller-sum-in-the-same-square-classes"
     click SM href "#minimum-height-conic-descent"
@@ -412,7 +413,8 @@ flowchart TD
     click NWR href "#replacing-the-primes-of-the-norm-ideal"
     click OWD href "#a-prime-divisor-on-the-actual-witnessed-base"
     click FSS href "#a-fourth-power-and-a-square-as-summands"
-    click FSO href "#current-direction"
+    click FSO href "#fourth-power-square-and-even-cube"
+    click FCB href "#current-direction"
     click FBT href "#a-forced-divisor-at-level-thirty"
     click SCP href "#which-primes-can-be-forced-locally"
     click EPG href "#pair-detection-with-two-stripped-squares"
@@ -529,6 +531,7 @@ Each route links to its hypotheses and evidence. The [full results catalogue](Re
 | Route | Result and evidence |
 | --- | --- |
 | <a name="a-fourth-power-and-a-square-as-summands"></a>A fourth power and a square as summands | If the square is also a whole power of exponent greater than two, it is $b^{2m}$ for some $m\ge2$. Bennett–Chen–Dahmen–Yazdani exclude $a^4+b^{2m}=c^3$, and Bennett–Ellenberg–Ng exclude $a^4+(b^m)^2=c^n$ for $n\ge4$. This covers every height and either order of the summands. [Signed scope and references](Results.md#a-fourth-power-and-a-square-on-distinct-terms) · [Research record](research/records/a-fourth-power-and-a-square-as-summands.json) |
+| <a name="fourth-power-square-and-even-cube"></a>A fourth power, a second square and an even cube | The only surviving placements have $a^4-b^{2m}=(2uv)^3$, with $3\mid uv$ and every prime exponent $m$ on the second square root at least 11. The two equations for $u,v$ reconstruct a primitive equality for either sign of $uv$. This holds at every height. [Proof and converse](FourthPowerAndSquare.md) · [Research record](research/records/even-cubic-reduction-for-a-fourth-power-and-a-square.json) |
 | <a name="one-prime-for-both-multiplicity-tests"></a>One prime for both multiplicity tests | A companion prime $\ell\ne p$ has odd multiplicity indivisible by $p$ in all signatures through $H\le R^{11/6}$, through $R^{25/8}$ when each term has a prime label at least five, and through $R^4$ for three distinct such labels. In the cubic range only finitely many failure heights admit a presentation whose smallest label pair is outside $(3,3),(3,4),(4,5)$. [Proof](OddCompanionWitness.md) · [Range record](research/records/joint-odd-witness-in-radical-and-large-label-ranges.json) · [Finiteness record](research/records/finite-odd-witness-failures-outside-three-small-label-pairs.json) |
 | <a name="bounding-the-primes-of-odd-multiplicity"></a>Bounding the primes of odd multiplicity | Let $P$ be the largest prime above three of odd multiplicity. For each fixed $L\ge5$, only finitely many heights have $H\le R^3$ and $P\le L$, with unrestricted exponents and primes of even multiplicity. If one actual presentation has reciprocal root-index sum below $2/3$, the height is less than the product of the primes up to $P$ raised to the power $1806$. [Proof](OddMultiplicityHeight.md) · [Finiteness record](research/records/finite-heights-with-bounded-odd-multiplicity-primes.json) · [Effective subrange](research/records/effective-height-below-two-thirds-for-square-root-indices.json) |
 | <a name="a-forced-divisor-at-level-thirty"></a>A forced divisor at level 30 | For infinitely many prime $p$, there are computable progressions of distinct primes $r,s$ for which $w^p,(3x^p)^r,(5y^p)^s$ cannot form a primitive signed equality, at any height. A prime forced onto $w$ has a trace incompatible with the unique modular target. A variant with coefficient $2^t3$ passes the three retained-place multiplier tests. The same method excludes $A^5+125B^5=18C^5$ with coprime nonzero terms and even $C$. [Proof](ForcedFreyDivisor.md) · [Varying-label record](research/records/forced-divisors-for-three-varying-prime-labels.json) · [Calibration record](research/records/fifth-power-row-at-the-forced-prime-eleven.json) |
