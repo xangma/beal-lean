@@ -6,11 +6,11 @@
 
 ## Current direction
 
-### Do the combined estimates bound the two smallest exponents at fixed squarefree part?
+### Can symmetry reduce the curve from two exponents to bounded genus?
 
-Write the terms as $X,Y,H$ with $X+Y=H$. Let $D$ be the squarefree part of $XYH$ and $e_1\le e_2\le e_3$ the least reduced exponents on the three terms, sorted by size. The question is whether the known estimates together force $e_1e_2\le K(D)\log H$ for a computable $K$. This would restrict how fast the two smallest exponents can grow at any fixed $D$. [Research record](research/records/two-smallest-exponents-from-combined-tests-at-fixed-squarefree-part.json)
+Start with an exact primitive equality and choose terms carrying two distinct odd prime exponents $p,q$. On the conic defined by the three square classes, each chosen term has two linear factors. Outside a fixed set of primes, the multiplicity at every prime of each factor is divisible by its term’s exponent. This retains the information at primes such as the one missed by the previous height test. [Research record](research/records/bounded-genus-quotients-of-the-four-conic-factors.json)
 
-Apply the real-size, prime-power and divisor-count estimates to the same three integer powers. At every prime dividing $2D$, also require their sum to agree through one digit beyond that prime’s multiplicity in $XYH$. A sequence at one fixed $D$ that passes all these tests, with $e_1e_2/\log H$ unbounded and $X+Y-H$ small but nonzero, would identify a remaining use of exact addition. The preceding Frey-curve count gives one independent generator for every quotient pair. [Combined test](Results.md#the-two-smallest-exponents-at-fixed-squarefree-part) · [Frey quotient rank](FreyIsogenyUnitPairs.md#independence-at-one-bad-prime)
+The question is whether the four factors yield a curve that symmetry can reduce to bounded positive genus as both exponents grow. The proposed model, after absorbing constants over an algebraic closure, is $y^q=(x^p-1)/(x^p+1)$. A small quotient could provide a curve on which to study the image of the original point. Its field of definition, its twist and its rational points would still need to be controlled. [Precise test](Results.md#quotients-of-the-curve-from-four-conic-factors) · [Factorization on the conic](ConicPowerFactors.md#the-six-linear-factors-at-one-primitive-parameter)
 
 
 ## Pathways to resolving the conjecture
@@ -297,7 +297,8 @@ flowchart TD
     BURAT -.-> BUNIT["Parked · Force another unit pair<br/>on the original three bases"]
     B -->|Every prime p at least five| BISOR["The p+1 marked quotient pairs have rank p+1<br/>and their two norms sum to less than one"]
     BISOR --> BISCT["Retired · Count marked quotient pairs<br/>to bound an exponent"]
-    LPH -.-> BFDT["At fixed squarefree part, do the combined estimates<br/>bound the two smallest exponents?"]
+    LPH --> BFDT["Retired · Bound the two smallest labels from<br/>size estimates and the primes of 2D alone"]
+    B -.->|Two distinct odd prime exponents| BHQC["Can symmetry give a bounded-genus quotient<br/>of the curve from four conic factors?"]
     ODC -->|Reciprocal sum below two thirds| OPE["The cutoff gives an explicit<br/>upper bound for the height"]
     OPF -.-> OPH["Parked · Compute a height ceiling<br/>on the remaining equations"]
     B -->|Within the proved height ranges| OPW["One companion prime has odd multiplicity<br/>indivisible by the designated exponent"]
@@ -324,7 +325,7 @@ flowchart TD
     BCP -->|Three distinct primes in every remaining failure| WDP["Each term prime to six has two<br/>distinct whole prime exponents"]
     WDP -->|Each label is its only odd witness| WQG["Both primes satisfy mutual congruences<br/>modulo their squares"]
     WDP -.-> WRP["Parked · Force a different odd witness<br/>at one of the two whole prime exponents"]
-    class BFDT active
+    class BHQC active
     click B href "Beal.lean"
     click SC href "#a-smaller-sum-in-the-same-square-classes"
     click SM href "#minimum-height-conic-descent"
@@ -465,7 +466,8 @@ flowchart TD
     click BUNIT href "#another-unit-pair-on-the-original-bases"
     click BISOR href "#the-rank-of-the-marked-frey-quotients"
     click BISCT href "#counting-the-marked-frey-quotients"
-    click BFDT href "#current-direction"
+    click BFDT href "#the-combined-height-and-prime-factor-tests"
+    click BHQC href "#current-direction"
     click OPE href "#bounding-the-primes-of-odd-multiplicity"
     click OPH href "#computing-height-from-odd-multiplicity-primes"
     click OPW href "#one-prime-for-both-multiplicity-tests"
@@ -847,6 +849,7 @@ Each route links to its hypotheses and evidence. The [full results catalogue](Re
 
 | Route | Demonstrated obstacle and evidence |
 | --- | --- |
+| <a name="the-combined-height-and-prime-factor-tests"></a>The combined height and prime-factor tests | At squarefree part $D=10$, three coprime integer powers pass the real-size, prime-power and divisor-count estimates, including the full multiplicities plus one digit at 2 and 5. Their two smallest exponents have product growing faster than $\log H$. Their sum misses exact addition at a prime outside $2D$. [Construction and failed divisibility](FixedSquarefreeExponentProduct.md) · [Refuted bound for these tests](research/records/two-smallest-exponents-from-combined-tests-at-fixed-squarefree-part.json) |
 | <a name="counting-the-marked-frey-quotients"></a>Counting the marked Frey quotients | The rank and the number of pairs are both $p+1$. The unit-equation count therefore holds for every $p$, and taking the two full norms gives a sum below one. Bounding this rank at fixed $D$ would already require bounding the exponent. [Consequence for Beal](FreyIsogenyUnitPairs.md#consequence-for-an-actual-equality) · [Research record](research/records/rank-of-unit-pairs-from-cyclic-frey-isogenies.json) |
 | <a name="iteration-by-dyadic-quadratic-moves"></a>Producing larger equalities by dyadic quadratic moves | At most four consecutive moves can preserve the three nonunit powers, even when the signed pair, weight, exponents and prime supports change at every step. Thus if a fixed family contains any counterexample, it contains one with no larger successor by this identity. The existence of the first counterexample remains open. [Written proof](DyadicQuadraticMoves.md#the-chain-bound) · [Proved record](research/records/at-most-four-dyadic-moves-between-three-power-equalities.json) |
 | <a name="replacing-the-primes-of-the-norm-ideal"></a>Forcing the base divisor from norm and ray classes alone | Two fresh primes outside $1\bmod p$ can replace all the base primes away from $p$ while preserving the prescribed ray class, the generator modulo $p$-th powers and finite local precision away from the replaced support. Only finitely many disjoint replacements can retain its two-term form. [Replacement theorem](WitnessedNormIdeals.md#replacing-the-primes-while-keeping-the-global-power-class) · [Research record](research/records/ray-replacement-for-the-witnessed-norm-generator.json) |
