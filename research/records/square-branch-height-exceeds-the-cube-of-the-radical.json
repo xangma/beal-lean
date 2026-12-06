@@ -4,7 +4,7 @@
   "id": "square-branch-height-exceeds-the-cube-of-the-radical",
   "question": "Can the square branch be ruled out whenever the height is at most the cube of the radical?",
   "source": "Results.md#the-cube-of-the-radical-on-the-square-branch",
-  "based_on": "cba431eda3327853501bc53e461f255bc2c8af46",
+  "based_on": "4883a85cfb1a1e6cf380d31f9c751762c7e17a3e",
   "hypotheses": [
     {
       "role": "setting",
@@ -26,10 +26,30 @@
     }
   ],
   "claim": "Every such square-branch equality satisfies H>R³, with no fixed numerical bound on the exponents, the prime divisors of the bases or the height.",
-  "connection": "This would exclude every square-branch counterexample in a range defined by its own primes and would apply across all original exponent choices. The branch with an odd multiplicity above three and larger height-to-radical ratios on the square branch remain outside this exclusion.",
-  "method": "Under H≤R³, combine the established radical and height bounds with the repeated-label restrictions. For each surviving assignment, keep the signed equation, parity, square classes and whole powers simultaneously and test the precise hypotheses of any rational-point classification used.",
-  "outcome": "open",
+  "connection": "Every counterexample of height at most the cube of its radical must have a prime at least five of odd multiplicity. This includes an isolated equality and every reduced presentation.",
+  "method": "Exclude repeated labels. Among distinct odd primes only {3,5,7} escapes the upper reciprocal sum 103/165. Two published signed classifications eliminate this triple on the square branch. Raise the strict radical inequality to the power 165 and use 6^165<(2^80)^7≤H^7.",
+  "outcome": "proved",
   "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "SquareBranchCubeRadical.md",
+      "scope": "Derives R³<H for d=1,2,3,6, at arbitrary height and with all placements, allowed exponents and prime multiplicities. Gives the precise unconditional label exclusions used in the calculation."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "SquareBranchCubeRadical.lean",
+      "declaration": "Beal.SquareBranchCubeRadical.reciprocal_tail",
+      "command": "lean SquareBranchCubeRadical.lean",
+      "scope": "Clears the reciprocal sum symbolically for all ordered labels with lower bounds 3,5,11. In the same file Beal.SquareBranchCubeRadical.radical_cube_lt derives R³<H from the cleared strict bound, d≤6 and H≥2^80."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://arxiv.org/pdf/2410.21552#page=2",
+      "scope": "Sikora §2 verifies the relevant height ranges by minimum label. Below 2^80 nonunit labels are below 80 and the listed Fermat–Catalan solutions contain no eligible equality."
+    },
     {
       "kind": "written_proof",
       "covers": "support",
@@ -49,8 +69,9 @@
       "scope": "At arbitrary height no prime label at least five can be shared by two square-branch terms."
     }
   ],
-  "remaining": "Determine whether any of the finite set of candidate heights can actually occur. Account for repeated cubes and every surviving placement of the odd indices, including d=1 away from minimum height. Record any dependency on an unverified input at its exact scope.",
+  "remaining": "The square branch above R³ and the branch with odd multiplicity at some prime above three remain open. The result provides no absolute height cutoff.",
   "related": [
+    {"relation": "depends_on", "id": "possible-prime-labels-on-the-square-branch"},
     {"relation": "depends_on", "id": "fourth-power-on-the-square-branch-at-any-height"},
     {"relation": "depends_on", "id": "finite-square-norm-heights-below-radical-quality-six"},
     {"relation": "depends_on", "id": "label-restrictions-with-even-multiplicities-above-three"},
