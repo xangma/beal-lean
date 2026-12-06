@@ -77,6 +77,13 @@
       "source": "DescendedLehmerObstructions.md#an-order-prime-divisor-of-the-height-base",
       "revision": "fe7df5714412de89df2fd0bce5b312735cfb6d89",
       "scope": "On the uncorrected odd-height branch with one obstruction on each prefactor, the height designation supplies both tame companion witnesses and an actual q|C with q≡1 mod 2p. Its membership in a forbidden set remains open."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "HeightBaseFrobenius.md#what-the-witness-comparison-would-require",
+      "revision": "0a1222f8da7c0a1fb47906b3cc14fe8c2382d3c8",
+      "scope": "Above the square-class cutoff the norm determines the symplectic Frey class at each eligible actual height-base prime for either parity. On the odd branch with two signed cofactor powers the oriented sum has an additional term at primes outside the equality. The action of every comparison target at an actual divisor remains to be constrained."
     }
   ],
   "remaining": "The Frobenius condition is open even where the odd height base has a proved divisor one modulo its exponent and the companions supply retained witnesses. Throughout H≤rad(XYH)^5 a retained witness is guaranteed, but a suitable residue on that same base is open in general, including the reciprocal-witness ranges. At greater radical quality the earlier exponent-product tests cover additional cases. The companion orbit product cancels in its coprime range.",

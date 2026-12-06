@@ -6,11 +6,11 @@
 
 ## Current direction
 
-### Can the three powers force a forbidden Frobenius at a prime of the height base?
+### Can divisibility by the three whole bases bound one exponent at fixed squarefree part?
 
-For a primitive equality $X+Y=C^p$, quadratic descent now forces a prime $q\mid C$ with $q\equiv1\bmod 2p$ in a specific case. The base $C$ is odd, $p$ is a sufficiently large prime, $p\nmid XY$, and both signed Lehmer factors in the descent are integer $p$th powers. Their two short roots give a ratio of order $p$ modulo $q$. The theorem allows arbitrary numbers of prime divisors on the summands. It puts a prime of the required residue class on the actual height base. Determining whether its Frobenius contradicts the modular comparison is a separate step. [Divisor and size theorem](DescendedLehmerObstructions.md#an-order-prime-divisor-of-the-height-base) · [Forbidden-divisor criterion](FreyWitnessFrobenius.md#forcing-the-incompatibility-for-every-target)
+Take a primitive equality $A^r+B^s=C^u$ of least height and let $D$ be the squarefree part of the product of the three terms. The exponent $r$ is exactly the largest $k$ for which $A^k$ divides $C^u-B^s$. The other summand gives the corresponding test at $B$, and $C^u$ divides $A^{2r}-B^{2s}$. These three divisibilities hold for every placement of the prime factors and for three distinct exponents. Can an estimate using all prime powers in a base at once bound the smallest of the three exponents in terms of $D$? [Research record](research/records/one-exponent-from-divisibility-by-the-three-bases.json)
 
-The next test starts from an arbitrary least-height equality. Write $D$ for the squarefree part of $XYH$ and use the smallest reduced exponent on $H$. If it is a large prime $p$, what does the same equality force about the modular action at its actual height-base divisors, for either parity of $C$? In the case above, test all the primes supplied by the two integer roots together. In the other cases, the existence of a suitable divisor also needs proof. A bound on this one exponent in terms of $D$ would still leave the second exponent and isolated equalities open. [Research record](research/records/height-base-frobenius-from-the-squarefree-parts.json)
+The first test uses the largest of $A,B,C$, so the two companion bases have logarithms at most its logarithm. The remaining cost in the simultaneous logarithm estimate includes the residue orders of those companions at the primes of the modulus. The question is whether the three powers control that cost in at least one placement. The previous modular calculation now determines Frobenius at eligible divisors of either an even or an odd height base. A contradiction there still needs an independent restriction on every modular target at the same prime. [Whole-base test](Results.md#divisibility-by-the-three-whole-bases) · [Modular checkpoint](HeightBaseFrobenius.md#what-the-witness-comparison-would-require)
 
 
 ## Pathways to resolving the conjecture
@@ -287,8 +287,11 @@ flowchart TD
     BTGP -.-> BQD["Parked · Bound the odd height exponent<br/>after factoring both summands"]
     B -->|Two uncorrected pth-power factors at odd height| BQORD["An actual prime of the height base<br/>is one modulo 2p"]
     B -->|One obstruction per summand in the mixed placement at p| BQCHAR["The prime on the Lehmer factor<br/>is at least twice p² minus one"]
-    B -.-> BHTF["Can the three powers force a forbidden<br/>Frobenius on the height base?"]
-    BQORD -.->|Test the divisors supplied by the roots| BHTF
+    B -->|At eligible divisors of an even or odd height base| BHFR["The height norm determines<br/>the Frey action at that divisor"]
+    BQORD --> BHOR["The sum of residue digits on the height base<br/>cancels a sum outside all three terms"]
+    BHFR -.-> BHTF["Parked · Force incompatible actions<br/>at the same height-base divisor"]
+    BHOR -.-> BHTF
+    B -.-> BWAD["Can divisibility by the three whole bases<br/>bound one exponent at fixed squarefree part?"]
     ODC -->|Reciprocal sum below two thirds| OPE["The cutoff gives an explicit<br/>upper bound for the height"]
     OPF -.-> OPH["Parked · Compute a height ceiling<br/>on the remaining equations"]
     B -->|Within the proved height ranges| OPW["One companion prime has odd multiplicity<br/>indivisible by the designated exponent"]
@@ -315,7 +318,7 @@ flowchart TD
     BCP -->|Three distinct primes in every remaining failure| WDP["Each term prime to six has two<br/>distinct whole prime exponents"]
     WDP -->|Each label is its only odd witness| WQG["Both primes satisfy mutual congruences<br/>modulo their squares"]
     WDP -.-> WRP["Parked · Force a different odd witness<br/>at one of the two whole prime exponents"]
-    class BHTF active
+    class BWAD active
     click B href "Beal.lean"
     click SC href "#a-smaller-sum-in-the-same-square-classes"
     click SM href "#minimum-height-conic-descent"
@@ -447,7 +450,10 @@ flowchart TD
     click BQD href "#a-bounded-level-on-the-smaller-sum"
     click BQORD href "#order-primes-on-the-height-base"
     click BQCHAR href "#a-constraint-modulo-the-square-of-the-height-exponent"
-    click BHTF href "#current-direction"
+    click BHFR href "#the-frey-action-at-a-height-base-divisor"
+    click BHOR href "#reciprocity-on-the-height-base"
+    click BHTF href "#a-conflict-at-a-height-base-divisor"
+    click BWAD href "#current-direction"
     click OPE href "#bounding-the-primes-of-odd-multiplicity"
     click OPH href "#computing-height-from-odd-multiplicity-primes"
     click OPW href "#one-prime-for-both-multiplicity-tests"
@@ -574,6 +580,8 @@ Each route links to its hypotheses and evidence. The [full results catalogue](Re
 
 | Route | Result and evidence |
 | --- | --- |
+| <a name="the-frey-action-at-a-height-base-divisor"></a>The Frey action at a height-base divisor | Above a computable cutoff in $D$, at each $q\mid C$ with $q\equiv1\bmod p$ the projective residue degree is 1 or $p$. For odd $C$ it is 1 exactly when 2 is a $p$th power modulo $q$. For even $C$ the test uses the generator of a power of the prime above 2 selected by the norm. [Formulas and hypotheses](HeightBaseFrobenius.md#the-two-residue-formulas) |
+| <a name="reciprocity-on-the-height-base"></a>Reciprocity on the height base | On the odd principal branch with $p>30$, $p\nmid XY$ and both signed cofactors integer $p$th powers, the weighted residue digits on the forced order primes of $C$ sum to the negative of those on a complementary factor. Every prime contributing to that second sum lies outside $XYH$. [Product relation and exact controls](HeightBaseFrobenius.md#reciprocity-on-the-whole-oriented-product) |
 | <a name="order-primes-on-the-height-base"></a>Order primes on the height base | Suppose the odd height $C^p$ has principal quadratic descent, $p>30$, $p\nmid XY$, and both Lehmer factors have signed integer $p$th roots $h,j$. The part of $C$ on which $h/j$ has order $p$ at each prime, counted with full multiplicity, exceeds $\sqrt C/(2p^{[p\mid C]})>1$. Every such prime is $1\bmod 2p$. [Proof](DescendedLehmerObstructions.md#an-order-prime-divisor-of-the-height-base) · [Research record](research/records/height-base-divisors-from-complementary-lehmer-powers.json) |
 | <a name="a-constraint-modulo-the-square-of-the-height-exponent"></a>A constraint modulo the square of the height exponent | On the odd-height descent above the cutoffs, suppose $p\mid XYC$ and each summand has one prime outside $2D$ of depth indivisible by $p$. If exactly one of them lies on an adjusted Lehmer factor, it is $\pm1\bmod 2p^2$ with prescribed sign and is at least $2p^2-1$. [Congruence proof](DescendedLehmerObstructions.md#the-two-obstructing-depths-at-the-characteristic) · [Research record](research/records/singleton-lehmer-depths-at-the-height-exponent.json) |
 | <a name="prime-growth-on-both-companions"></a>Prime growth on both companions | At fixed $D$, an unbounded exponent on a term with a small odd divisor forces a growing obstructing prime on each companion. For singleton supports, the smaller prime plus one grows at least logarithmically in the exponent. The two division fields intersect in exactly the cyclotomic field when both supports are nonempty. [Prime-product bound](research/records/both-companion-prime-products-at-a-removed-prime.json) · [Joint-image theorem](research/records/joint-image-of-two-square-target-curves.json) |
@@ -753,6 +761,7 @@ Each route links to its hypotheses and evidence. The [full results catalogue](Re
 
 | Route | Reopening condition and evidence |
 | --- | --- |
+| <a name="a-conflict-at-a-height-base-divisor"></a>A conflict at a height-base divisor | The norm determines the local Frey matrix wherever an eligible divisor exists. The abelian reciprocity relation also involves primes outside the equality. To reopen this route, use the three integer powers to force a conflicting action on every possible comparison target at one actual divisor. [Comparison and remaining gap](HeightBaseFrobenius.md#what-the-witness-comparison-would-require) · [Open record](research/records/height-base-frobenius-from-the-squarefree-parts.json) |
 | <a name="a-bounded-level-on-the-smaller-sum"></a>A bounded level on the smaller sum | Descent moves the small divisor of $C$ to the square side. At the smaller level it can have good or additive reduction. A fixed curve passes the good trace at 3 for unbounded $p$, even with powered prefactors. Both original summand powers fail in that control. A forced multiplicative comparison prime, a new global restriction on the cofactors or a third higher power at the smaller height would reopen this route. [Control](DescendedLehmerObstructions.md#a-fixed-smaller-curve-and-the-remaining-powers) · [Open exponent bound](research/records/exponent-bound-after-quadratic-descent-with-one-obstruction-per-summand.json) |
 | <a name="two-traces-at-growing-levels"></a>Two traces at growing levels | The two signed trace tests can both pass at arbitrarily large exponents. On exact primitive sums at $D=2$ the two comparison fields can have growing trace degrees, with only the marked term a higher power. An upper bound must use an additional restriction on the same three global powers. [Controls and scope](PairedSquareTargetCurves.md#controls-for-the-two-trace-tests) · [Open exponent bound](research/records/one-bounded-exponent-when-both-square-target-levels-grow.json) |
 | <a name="two-bounded-levels-on-disjoint-exponents"></a>Two bounded levels on disjoint exponents | At $D=2$ an exact primitive sum with one genuine large power and two squares can block both choices of companion despite passing the specified local root tests. Forcing two terms to qualify needs a consequence of all three global powers at the same point. [Construction and scope](SquareTargetLevels.md#an-exact-additive-control-at-fixed-squarefree-part) · [Open record](research/records/two-term-level-lowering-at-the-squarefree-part.json) |

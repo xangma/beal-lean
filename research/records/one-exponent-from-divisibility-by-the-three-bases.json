@@ -1,0 +1,28 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "one-exponent-from-divisibility-by-the-three-bases",
+  "question": "Can divisibility by the three whole bases bound one exponent at fixed squarefree part?",
+  "source": "Results.md#divisibility-by-the-three-whole-bases",
+  "based_on": "0a1222f8da7c0a1fb47906b3cc14fe8c2382d3c8",
+  "hypotheses": [
+    {"role": "setting", "statement": "Let X+Y=H be any primitive positive equality in three nonunit whole powers. With the least reduced label (4 or an odd prime) on each term, write X=A^r, Y=B^s, H=C^u. Put D=sf(XYH). In particular, the test applies to a possible counterexample of least height. There is no bound on the primes of A, B or C, no prescribed parity and no assumption that two labels coincide."},
+    {"role": "reported", "statement": "Bugeaud's simultaneous logarithm estimate for a composite modulus has congruence hypotheses H1 and H2 on its two rational units and conditions on their exponent coefficients. Whether a useful modulus and suitable orders follow at any placement of an actual equality is part of this test.", "source": "https://doi.org/10.1023/A:1015825809661"}
+  ],
+  "claim": "There is a computable function F of the positive squarefree integer D such that min(r,s,u)≤F(D) in every equality above. The proposed proof uses the powers of A, B and C dividing the three differences of companion powers on the same point.",
+  "connection": "This would give a first bounded label for every primitive candidate at fixed D, including disjoint odd exponents above all existing cutoffs. A second bounded label would reduce the remaining heights at each fixed D to a finite set. Excluding its members for every D would still be required for Beal.",
+  "method": "Compare the whole-modulus depths ν_A(C^u−B^s)=r, ν_B(C^u−A^r)=s, and ν_C(A^(2r)−B^(2s))≥u. Start with the largest base to control the heights of its companion roots. Track a simultaneous logarithm estimate's precise order, coefficient, dyadic and height costs at all three placements. If restricting to a divisor M of a base, quantify the loss from replacing the base by M. Test whether the exact three powers force one usable bound, or isolate the first uncontrolled parameter with an exact implication or control and state which equality hypotheses the control retains.",
+  "outcome": "open",
+  "evidence": [
+    {"kind": "written_proof", "covers": "support", "source": "Results.md#divisibility-by-the-three-whole-bases", "scope": "The two differences equal the summands. The squared difference is nonzero by primitivity and has the height as one factor. This proves the three divisibilities for nonunit bases."},
+    {"kind": "reference", "covers": "support", "source": "https://doi.org/10.1023/A:1015825809661", "scope": "Bugeaud gives effective upper bounds for the depth of a difference of powers at several prime valuations of one modulus under explicit hypotheses. Their parameters vary with the two units and the modulus."},
+    {"kind": "written_proof", "covers": "support", "source": "BalancedOutsidePrimes.md#large-prime-powers-when-the-companion-exponents-vary", "scope": "Earlier individual-prime estimates place a large part of each term at large primes when the two companion exponents have large product relative to log H. All three prime supports can grow within those bounds."}
+  ],
+  "remaining": "No bound in D on a common residue order or on the effective constant after selecting a divisor has been established for any guaranteed placement. Even a joint estimate must eliminate dependence on the bases, their prime supports and the height before it bounds an exponent at fixed D.",
+  "related": [
+    {"relation": "consults", "id": "two-exponents-from-the-squarefree-part-of-the-product"},
+    {"relation": "consults", "id": "large-prime-factors-with-varying-companion-exponents"},
+    {"relation": "consults", "id": "least-exponent-product-against-height"},
+    {"relation": "consults", "id": "height-base-frobenius-from-the-squarefree-parts"}
+  ]
+}
