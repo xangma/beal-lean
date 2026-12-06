@@ -1,0 +1,29 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "exponent-bound-at-an-admissible-base-divisor",
+  "question": "What effective exponent bound follows at a divisor meeting the two simultaneous order tests?",
+  "source": "Results.md#divisibility-by-the-three-whole-bases",
+  "based_on": "4333e45f8f3e291370f625993750f95e1ab97785",
+  "hypotheses": [
+    {"role": "setting", "statement": "At any height let A^r+B^s=C^u be primitive in three positive nonunit whole powers, in any reduced presentation. Designate W^k with companion bases U,V and labels i,j. Let N=max(A,B,C), 1<m|W, z=log N/log m and ν_m(W) be the integer m-adic depth."},
+    {"role": "extra", "statement": "For the ordered squared roots, define m1=m, m2=rad(m), taking the lcm of each with 4 if m is even. Require gcd(g,m)=1 for g=lcm(ord_m1(U²),ord_m2(V²)). The direct Theorem 2 version also requires gcd(m,i,j)=1. None of the roots, labels, prime supports or heights is fixed."},
+    {"role": "reported", "statement": "Bugeaud's Theorem 2 bounds simultaneous composite depth under H1–H2 and collective coefficient coprimality. Theorem 3 handles a prime-power modulus without the coefficient restriction.", "source": "https://doi.org/10.1023/A:1015825809661"},
+    {"role": "reported", "statement": "Hu–Le give max(r,s,u)<6500(log N)³ for any one genuine positive solution on coprime integer bases exceeding one.", "source": "https://arxiv.org/pdf/1702.03424#page=2"}
+  ],
+  "claim": "For each direct admissible choice, k ν_m(W)≤90000 g z²(1+log z)². For m=W=N≥64 this gives k≤3430.4g, sharpened to 857.6g for signed unsquared roots giving the difference and passing the order test. If the coefficient gcd is nontrivial one can use a divisor m′≥√m, constant 110000, z′=log N/log m′ and the inherited order. For distinct labels the precise order is given by the Bézout generator in the proof.",
+  "connection": "This gives an effective bound on a genuine exponent across signatures when one rotation has bounded order and sufficient modulus size or multiplicity. A D-only bound for such a cost on every genuine equality would settle the standing one-label question.",
+  "method": "Compute the signed difference at each prime of W, including the extra factor at two when both roots are squared. Normalize Bugeaud's logarithms by log m and absorb the coefficient logarithm using Hu–Le. Split off a common coefficient prime if necessary. Use the unimodular Bézout change to express the minimal simultaneous order.",
+  "outcome": "proved",
+  "evidence": [
+    {"kind": "written_proof", "covers": "claim", "source": "WholeBaseLogarithms.md#the-exact-test-on-a-divisor", "scope": "All three placements, repeated labels and fourth powers, exact prime depths, dyadic sign choices, logarithm and divisor cost, a common coefficient prime, and explicit constants."},
+    {"kind": "written_proof", "covers": "claim", "source": "WholeBaseLogarithms.md#what-the-congruence-fixes", "scope": "Derives the minimal common order from the cyclic subgroup for distinct labels and bounds the cost of replacing the generators."},
+    {"kind": "lean_proof", "covers": "support", "source": "WholeBaseLogarithms.lean", "declaration": "Beal.WholeBaseLogarithms.order_from_coprime_powers", "command": "lean WholeBaseLogarithms.lean", "scope": "In exponent coordinates of a cyclic residue image, one integer killing both coprime powers kills their generator."},
+    {"kind": "lean_proof", "covers": "support", "source": "WholeBaseLogarithms.lean", "declaration": "Beal.WholeBaseLogarithms.index_on_residue_exponents", "command": "lean WholeBaseLogarithms.lean", "scope": "The determinant times an annihilating exponent for two transformed residues annihilates both original residues. The height estimate and the analytic theorem remain written inputs."}
+  ],
+  "remaining": "The original equality has not been shown to bound the order and divisor cost in terms of D at any one placement. The theorem alone excludes no full fixed-D branch.",
+  "related": [
+    {"relation": "extends", "id": "one-exponent-from-divisibility-by-the-three-bases"},
+    {"relation": "consults", "id": "base-divisor-congruent-to-one-modulo-its-exponent"}
+  ]
+}
