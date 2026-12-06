@@ -13,19 +13,22 @@
   ],
   "claim": "For every such equality there exist a term w^p with p≥5 prime and a prime ℓ≥5 on a different term such that ℓ≠p and vℓ(V) is odd and indivisible by p. The prime ℓ may divide the even term and need not be the largest prime of odd multiplicity.",
   "connection": "One place would give nontrivial inertia on the Frey curve's 4-torsion and p-torsion for the same individual equality, including a least counterexample in this range. Deriving a contradiction still requires an incompatible comparison or a further restriction.",
-  "method": "Test simultaneous failure for all available choices of p on the three actual powers. Start with all three terms admitting prime labels at least five. Bound each term's contribution to the radical using its actual multiplicities, keeping exceptional primes equal to a candidate exponent. Then determine which parts survive small or repeated labels.",
+  "method": "Test simultaneous failure for all available whole exponents on the same equality. At each prime of odd multiplicity remove only its own characteristic from the product of eligible labels. Bound the radical with the simple primes of the odd-labelled bases and retain the fourth-power term separately. In the two-cube case keep the full p-divisible odd depths in both bases.",
   "outcome": "open",
   "evidence": [
     {"kind": "written_proof", "covers": "support", "source": "SquareBranchCubeRadical.md#the-radical-inequality", "scope": "Rules out the case in which every prime above three has even multiplicity under H≤R³. It does not specify a companion exponent."},
     {"kind": "written_proof", "covers": "support", "source": "ReciprocalWitnesses.md#two-ranges-with-a-reciprocal-pair", "scope": "Forces a prime away from a companion label whose multiplicity is indivisible by it, with a reverse witness in this range. The forward multiplicity can be even under the stated conclusion."},
     {"kind": "written_proof", "covers": "support", "source": "OddMultiplicityHeight.md", "scope": "A fixed upper bound for the primes of odd multiplicity leaves finitely many heights under H≤R³. That statement allows isolated counterexamples."},
-    {"kind": "written_proof", "covers": "support", "source": "FreyDivisionFields.md#the-equality-supplies-a-transvection", "scope": "At odd ℓ dividing V, the Frey curve is multiplicative with minimal discriminant valuation 2vℓ(V). At ℓ different from 2 and p its Tate parameter detects both claimed torsion actions if the same ℓ passes both tests."}
+    {"kind": "written_proof", "covers": "support", "source": "FreyDivisionFields.md#the-equality-supplies-a-transvection", "scope": "At odd ℓ dividing V, the Frey curve is multiplicative with minimal discriminant valuation 2vℓ(V). At ℓ different from 2 and p its Tate parameter detects both claimed torsion actions if the same ℓ passes both tests."},
+    {"kind": "written_proof", "covers": "support", "source": "OddCompanionWitness.md", "scope": "Proves the entire requested range if all three terms admit prime labels ≥5, including repeated labels, and proves every signature through H≤R^(11/6). Gives the signed residual conditions when one or two terms have small labels, an absolute cutoff for failures in the positive-gap mixed rows, and qualitative finiteness of failures outside three smallest-label pairs."}
   ],
-  "remaining": "Prove that at least one prime meets both multiplicity conditions away from its companion exponent, or describe precisely which genuine three-power configurations can still avoid their overlap. The two existence theorems allow their witness primes to differ. Heights above R³ remain outside this question.",
+  "remaining": "For an uncovered equality at H≤R³, every presentation has a cube or fourth power and the product of eligible prime labels other than ℓ divides each odd vℓ(V) above three. With two distinct large labels the positive-gap cases have a finite unchecked range, and the nonpositive-gap cases remain subject to the exact simple-prime bound. If p is the sole eligible prime, every cube companion root must be d u² v^p with squarefree d|6p and gcd(v,6pu)=1. A fourth power contributes no odd multiplicity and the designated p-power can carry one itself. The coupled signed equations and these exact power conditions have not been excluded. A joint witness still leaves the forbidden divisor on the designated base to be forced.",
   "related": [
     {"relation": "depends_on", "id": "square-branch-height-exceeds-the-cube-of-the-radical"},
     {"relation": "depends_on", "id": "reciprocal-witnesses-at-bounded-radical-quality"},
     {"relation": "consults", "id": "finite-heights-with-bounded-odd-multiplicity-primes"},
-    {"relation": "consults", "id": "ramified-quadratic-prime-retained-at-an-exponent"}
+    {"relation": "consults", "id": "ramified-quadratic-prime-retained-at-an-exponent"},
+    {"relation": "consults", "id": "joint-odd-witness-in-radical-and-large-label-ranges"},
+    {"relation": "consults", "id": "finite-odd-witness-failures-outside-three-small-label-pairs"}
   ]
 }

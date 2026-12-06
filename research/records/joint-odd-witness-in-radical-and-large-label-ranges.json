@@ -1,0 +1,34 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "joint-odd-witness-in-radical-and-large-label-ranges",
+  "question": "In which height ranges do the three powers force one off-characteristic prime of odd multiplicity indivisible by a companion label?",
+  "source": "OddCompanionWitness.md#bounds-from-the-three-terms",
+  "based_on": "64964c44e5a407700478dbb6d9c14d7e260f39a4",
+  "hypotheses": [
+    {"role": "setting", "statement": "X+Y=H is a positive primitive sum in three nonunit integer powers. Write T=XYH and R=rad(T). Allow any reduced presentation and all signs upon rearrangement. Supports, depth, the even term's location and the number of presentations are free."},
+    {"role": "extra", "statement": "For the existence conclusion take the stated relation between H and R for any one available presentation. The necessary inequalities under failure have no added height assumption."},
+    {"role": "reported", "statement": "The verified height floor is H≥2^80.", "source": "FullConjecture.md#a-height-estimate-that-would-suffice"},
+    {"role": "reported", "statement": "At most one whole term is fourth. Published signed classifications remove all-small presentations, repeated large primes with a cube or fourth companion, and force p≥11 at (3,4,p) and p>10^9 at (3,3,p).", "source": "OddCompanionWitness.md#bounds-from-the-three-terms"}
+  ],
+  "claim": "Some whole prime label p≥5 and a prime ℓ≥5 on another term have ℓ≠p, vℓ(T) odd, and p∤vℓ(T) whenever H≤R^(11/6). For presentations with three large prime labels the range extends to H≤R^(25/8), and for three distinct ones to H≤R^4. For (3,p,q), (4,p,q), (3,3,p) the respective exponents are 5/2, 2 and 5/2, with p,q distinct large primes when both are shown. At H≤R³ any failure in a mixed row with distinct p,q and 1/j+1/p+1/q<2/3 has H<2^65536, with j=3 or 2 for a cube or fourth respectively. In the two-cube row failure there implies (v₁v₂)^(p−2)<2p rad(Z)², where Z^p is the third term and v_i contains the entire p-th root of the odd depths on cube base i outside 6p.",
+  "connection": "In these ranges an individual Beal equality supplies one place with inertia of orders two and p on the classical Frey curve's 4- and p-torsion. In particular a least counterexample through cubic radical height with three large prime labels supplies it even if a label repeats. Further input would be needed to exclude the equality.",
+  "method": "At each prime of odd valuation, every eligible prime label other than the residue characteristic must divide its valuation under failure. In rad(A)²≤A J(A), keep each prime dividing the base A exactly once in J. A simple prime above three cannot avoid two distinct large labels different from the base label. Bound the remaining actual simple-prime product by 6, 6pq, 2p or 6p as appropriate and use the height floor with moving p,q≤log₂H. Use 3|Z and exact dyadic depth one on one cube base to give the two-cube prefactor 2p^δ, where δ=1 precisely if p divides a cube base exactly once. Retain the full depth from the p-power components on both cubes.",
+  "outcome": "proved",
+  "evidence": [
+    {"kind": "written_proof", "covers": "claim", "source": "OddCompanionWitness.md", "scope": "Exact divisibility criterion for all whole labels, all six possible presentation types, strict inequalities, absorption of moving-label factors, the mixed cutoff and the sharper condition on both cube bases. Includes every placement and arbitrary extra powers in the bases."},
+    {"kind": "lean_proof", "covers": "support", "source": "OddCompanionWitness.lean", "declaration": "Beal.OddCompanionWitness.two_labels", "command": "lean OddCompanionWitness.lean", "scope": "Checks incompatibility of two distinct exceptional labels, the valuation doubling step, the disjoint local square and p-power decomposition, the five height-floor margins and the saving for each prime in the two-cube condition. The global radical proof and the signed classification inputs are written."},
+    {"kind": "computation", "covers": "support", "source": "verify_odd_companion_witness.py", "command": "python3 -B verify_odd_companion_witness.py", "domain": "The five rational height-floor margins, analytic endpoint at 128 for the two-cube row, exact mixed-pair boundaries and the endpoints t=65536 and 1024.", "scope": "Exact integer and fraction comparisons certify the constants after the written monotonicity reductions. No candidate heights or exponent signatures were searched."},
+    {"kind": "written_proof", "covers": "support", "source": "OddMultiplicityHeight.md#explicit-subranges", "scope": "For every positive subcritical reciprocal gap with the permitted root indices the gap is at least 1/1806."},
+    {"kind": "reference", "covers": "support", "source": "https://perso.imj-prg.fr/loic-merel/wp-content/uploads/merel-pub/winding.pdf#page=2", "scope": "Darmon–Merel Main Theorem (2)–(3), including Poonen's small cases and the now-proved modularity hypothesis for a cube. Apply to two like signed odd powers with square or cube target."},
+    {"kind": "reference", "covers": "support", "source": "https://doi.org/10.1016/j.jalgebra.2009.03.010", "scope": "Chen–Siksek Theorem 2 excludes the signed primitive two-cube equation when the remaining exponent is between 3 and 10^9 inclusive. Proposition 2.1(i)–(iii) forces 3|Z, odd Z and exact even cube-base depth one when p≥17 after exchanging the cube terms."}
+  ],
+  "remaining": "Outside these ranges the exact simple-prime inequality can lack the positive reciprocal gap needed at H≤R³. Finite mixed height ranges remain unchecked. In the single-eligible-label case the odd multiplicities on a cube base away from 6p can themselves be multiples of p, with all remaining multiplicities there even. The signed equalities with these restrictions and freely varying Z have not been excluded. No forbidden base divisor is forced by the two inertia calculations.",
+  "related": [
+    {"relation": "consults", "id": "odd-multiplicity-witness-away-from-a-companion-exponent"},
+    {"relation": "depends_on", "id": "at-most-one-whole-fourth-power"},
+    {"relation": "depends_on", "id": "effective-height-below-two-thirds-for-square-root-indices"},
+    {"relation": "consults", "id": "cubic-primes-retained-on-the-radical-exceptions"},
+    {"relation": "consults", "id": "ramified-quadratic-prime-retained-at-an-exponent"}
+  ]
+}

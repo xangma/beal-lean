@@ -1,0 +1,27 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "finite-odd-witness-failures-outside-three-small-label-pairs",
+  "question": "Which pairs of smallest labels can occur along unbounded heights without a companion witness of odd multiplicity?",
+  "source": "OddCompanionWitness.md#what-remains-in-the-cubic-range",
+  "based_on": "64964c44e5a407700478dbb6d9c14d7e260f39a4",
+  "hypotheses": [
+    {"role": "setting", "statement": "X+Y=H is positive, primitive and in three nonunit powers. Put T=XYH, R=rad(T). A witness pairs a whole prime label p≥5 with a prime ℓ≥5 on another term such that ℓ≠p and vℓ(T) is odd and indivisible by p."},
+    {"role": "extra", "statement": "Assume H≤R³, no such witness for any actual whole-power designation, and the availability of a reduced presentation whose two smallest labels are outside (3,3), (3,4), (4,5). Allow all other labels, supports and placements."},
+    {"role": "reported", "statement": "All-large presentations supply the witness at H≤R³. In the mixed (3,p,q), (4,p,q) rows failure requires H^g<6pq, with g=2/3−1/j−1/p−1/q, and j respectively 3, 2.", "source": "OddCompanionWitness.md#bounds-from-the-three-terms"}
+  ],
+  "claim": "Every such presentation has largest label below 1024. Only finitely many distinct heights of such failures exist. Equivalently, if failure persists along heights tending to infinity in H≤R³, eventually every reduced presentation has smallest pair (3,3), (3,4) or (4,5).",
+  "connection": "Outside these three smallest-label pairs the common-inertia prime is guaranteed for a single equality whenever the largest label is at least 1024, and at all but finitely many heights even with bounded labels. This allows isolated failures and leaves the three indicated families open.",
+  "method": "Order the two distinct large labels p<q in a mixed row. For a cube with p≥5 or a fourth with p≥7, g≥1/42−1/1024 once q≥1024. At t=log₂H≥q the exponential 2^(tg) exceeds 6t². This excludes failure there. Apply fixed-signature Darmon–Granville finiteness to the finitely many smaller labels and all three height placements, using their actual coprime roots and coefficient one.",
+  "outcome": "proved",
+  "evidence": [
+    {"kind": "written_proof", "covers": "claim", "source": "OddCompanionWitness.md#what-remains-in-the-cubic-range", "scope": "Uniform largest-label cutoff and finite-height corollary for any presentation outside the three exceptional pairs. Hyperbolicity and properness use the actual three powers. The proof gives an effective exceptional-height bound in the positive-gap rows and qualitative finiteness on the complement."},
+    {"kind": "computation", "covers": "support", "source": "verify_odd_companion_witness.py", "command": "python3 -B verify_odd_companion_witness.py", "domain": "The rational lower bound 1/42 before subtracting 1/q and the single endpoint t=1024.", "scope": "Checks t(1/42−1/t)>23 and 2^23>6t² at 1024. The written monotonicity argument accounts for all larger t."},
+    {"kind": "reference", "covers": "support", "source": "https://www.math.mcgill.ca/darmon/pub/Articles/Research/12.Granville/pub12.pdf#page=3", "scope": "Darmon–Granville Theorem 2 for proper integer solutions of a fixed hyperbolic signature with fixed nonzero coefficients. Each ordering here has coefficient magnitudes one and pairwise coprime roots."}
+  ],
+  "remaining": "The finite set can contain an isolated least counterexample. Fixed-signature finiteness supplies no effective maximum height for the outstanding nonpositive-gap signatures. The (3,3), (3,4), (4,5) families with a growing third label remain subject to the signed restrictions in the proof.",
+  "related": [
+    {"relation": "depends_on", "id": "joint-odd-witness-in-radical-and-large-label-ranges"},
+    {"relation": "consults", "id": "odd-multiplicity-witness-away-from-a-companion-exponent"}
+  ]
+}
