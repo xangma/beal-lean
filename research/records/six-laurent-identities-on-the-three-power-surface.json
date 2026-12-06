@@ -1,0 +1,24 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "six-laurent-identities-on-the-three-power-surface",
+  "question": "Which signed Laurent monomials in the three roots sum identically to one?",
+  "source": "Results.md#unit-solutions-in-the-group-generated-by-the-three-bases",
+  "based_on": "5c5caa5354dd67b015db9574c8eb83da28ddb011",
+  "hypotheses": [
+    {"role": "setting", "statement": "For any positive integers r,s,u, work on the characteristic-zero torus surface a^r+b^s=c^u. All three coordinates are nonzero and the scale is free."},
+    {"role": "extra", "statement": "Seek an identity of two Laurent monomials with integral exponents and individual coefficients +1 or −1, as functions on the surface. The integer-point question also permits relations holding at a particular point."}
+  ],
+  "claim": "The six ordered rearrangements of (a^r/c^u,b^s/c^u) are all such identities, including when the original labels coincide.",
+  "connection": "Rules out a universal seventh ordered pair from two fixed Laurent monomials on the root surface. An arithmetic relation may still hold after specializing to a primitive equality of three actual powers.",
+  "method": "Use the free basis indexed by the three exponent residues over the coordinate ring of x+y=h. Compare the independent cone scale. A nonconstant function of t=x/h for which f and 1−f are monomial units can have preimages of 0,1,∞ only among those three points. Normalize them and compare the distinct roots of t^d=1.",
+  "outcome": "proved",
+  "evidence": [
+    {"kind": "written_proof", "covers": "claim", "source": "RootUnitPairs.md#all-signed-laurent-identities", "scope": "Classifies all signed integer-exponent monomial identities over the generic point, and explains why an identity on the positive real sheet also holds generically. There is no fixed-degree or bounded-monomial search."}
+  ],
+  "remaining": "The ring identity classification does not classify the extra additive relations at an individual primitive integer point.",
+  "related": [
+    {"relation": "extends", "id": "seventh-unit-solution-from-the-three-integer-roots"},
+    {"relation": "consults", "id": "primitive-counterexample-amplification"}
+  ]
+}
