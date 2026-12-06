@@ -1,0 +1,30 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "height-from-one-conic-denominator-at-fixed-squarefree-product",
+  "question": "Does bounded prime support in one of the six conic charts bound the height at fixed squarefree product?",
+  "source": "ConicPowerFactors.md#effective-height-in-a-chart-with-bounded-denominator-primes",
+  "based_on": "b95bc9b217879cbb80ef775c4ef1dae9c1cc52ce",
+  "hypotheses": [
+    {"role": "setting", "statement": "Take every primitive positive X+Y=H in three nonunit whole powers. The labels independently range over 4 and odd primes. Write M_i=d_i x_i², with positive squarefree d_i and D=d_1d_2d_3. Allow D=1, every height and every allocation."},
+    {"role": "extra", "statement": "For an integer B≥1 assume that, for at least one i and one sign, every rational prime outside 2D below a denominator prime of t=x_i/(A_j x_j±λ x_k) is at most B. Here (A_1,A_2,A_3)=(d_1,d_2,−d_3) and λ²=−A_j A_k. In the split case the two signs give separate rational charts."},
+    {"role": "reported", "statement": "At most one term is a fourth power. Thus however a denominator is chosen, one other term admits an odd prime exponent.", "source": "OddMultiplicityHeight.md#the-three-squarefree-parts"}
+  ],
+  "claim": "A computable F(D,B) bounds H and hence every actual label in this setting. In a nonsplit pair either chart's denominator ideal away from 2D has norm exactly the part of x_i prime to 2D. In a split pair the rational denominator prime powers partition that part. In particular a whole base supported outside 2D on primes ≤B suffices at every height. With H=z² and one summand y², it suffices that just one of z+y,z−y has that support property. If the difference of squares has at most one prime outside 2D, B=1 suffices irrespective of the size of the prime. Along every sequence with D fixed and H tending to infinity the largest prime outside 2D below a pole of each of the six charts tends to infinity.",
+  "connection": "This supplies an effective all-height bound for a subfamily with unrestricted exponents, including a split case where all three bases may have prime divisors of unbounded size before the bound is applied. At fixed D, escape to unbounded heights would require large even-multiplicity primes on every term.",
+  "method": "Use the two tangent values at a coordinate cusp of the rational conic. Compute their exact valuations prime by prime. Over the field of degree at most two a bounded pole support gives an S-integer parameter and a quadratic with two simple roots evaluating to an S-unit times an actual odd prime power. Apply both exponent and height estimates, with a separate unit-input argument, and reconstruct the primitive triple projectively.",
+  "outcome": "proved",
+  "evidence": [
+    {"kind": "written_proof", "covers": "claim", "source": "ConicPowerFactors.md", "scope": "Covers all allocations, both signs, rational, real quadratic and imaginary quadratic charts, arbitrary depths and the unit case. Gives a terminating finite height algorithm and the split difference-of-squares consequence."},
+    {"kind": "lean_proof", "covers": "support", "source": "ConicPowerFactors.lean", "declaration": "Beal.ConicPowerFactors.chart_quadratics", "command": "lean ConicPowerFactors.lean", "scope": "The two cleared polynomial equations over a commutative ring. The file also proves the tangent product, signed inverse conic identity and the coordinate discriminants. The S-integer estimates and ideal valuations use the written proof."},
+    {"kind": "reference", "covers": "support", "source": "https://arxiv.org/pdf/2310.09704#page=4", "scope": "Bérczes et al., Theorems 2.1(ii) and 2.2. The height estimate for the parameter depends on the multiplier only through its S-norm. Here it equals one. The variable-exponent estimate is used only for a nonzero nonunit base."},
+    {"kind": "computation", "covers": "support", "source": "verify_conic_power_factors.py", "command": "uv run --python 3.13 --with cypari==2.5.7 python -B verify_conic_power_factors.py", "domain": "The six charts of the single primitive conic point 2·350²+527²=723², including two integral parametrizations of contents 1 and 2.", "scope": "PARI 2.15.4 computes the reduced denominator ideals, residue degrees, ramification indices and depths at all primes outside two. The rational signs select 25 and 14 as denominators. None of the three terms of this arithmetic check has a Beal exponent."}
+  ],
+  "remaining": "One cannot drop the support restriction by passing from a quadratic chart to its conjugate. The primitive three-power hypothesis has yet to bound one actual denominator support, or two labels by another argument, using only D.",
+  "related": [
+    {"relation": "extends", "id": "two-exponents-from-the-squarefree-part-of-the-product"},
+    {"relation": "consults", "id": "height-from-one-base-with-varying-companion-exponents"},
+    {"relation": "depends_on", "id": "at-most-one-whole-fourth-power"},
+    {"relation": "consults", "id": "the-smallest-sum-in-the-three-square-classes"}
+  ]
+}
