@@ -6,11 +6,11 @@
 
 ## Current direction
 
-### Is there an effective upper bound on the prime exponent of the complementary cubic power?
+### Can the squarefree part of the product bound two of the three exponents at every height?
 
-In any primitive Beal equality containing a fourth power and a square on a different term, those two terms are odd and lie on opposite sides. The third term is the cube of a multiple of six. Either odd term can be the largest in the remaining equations. [Proved reduction](FourthPowerAndSquare.md) · [Standing fourth-power question](research/records/a-fourth-power-and-a-square-on-different-terms.json)
+Start with any primitive equality $X+Y=H$ of three nonunit powers, including a hypothetical least counterexample. Let $D$ be the product of the primes occurring to odd multiplicity in $XYH$, with $D=1$ if there are none. Can a computable function of $D$ alone bound reduced exponents on two different whole terms? Each term supplies its own exponent. The question covers all placements and heights. [Research record](research/records/two-exponents-from-the-squarefree-part-of-the-product.json)
 
-The same signed integers $u,v$ must satisfy $v^3+2u^3=a^2$ and $|v^3-2u^3|=b^m$. Here $a,b,|u|,|v|>1$, $\gcd(2u,v)=1$, and $m$ is a prime at least 11. Can expressing all solutions to the square condition in parameters force a single computable bound on $m$, independent of the bases? Such a bound would leave finitely many primitive equalities across this whole branch. Excluding those equalities and treating the other Beal configurations would still be necessary. [Research record](research/records/uniform-exponent-bound-for-the-complementary-cubic-power.json) · [Scope of the exponent bound](Results.md#bounding-the-exponent-on-the-complementary-cubic-power)
+For fixed $D$, the three squarefree parts give finitely many conics $d_X x^2+d_Y y^2=d_H z^2$. The test uses the three coordinates of the original point together, since each must restore a whole power. Bounding two exponents would leave only finitely many possible heights for each $D$, even above the cube of the radical. Excluding individual equalities and controlling $D$ as it varies would remain. [Implication and earlier bounds](Results.md#two-exponents-from-the-squarefree-part-of-the-product) · [Parked fourth-power and second-square route](#the-exponent-of-the-complementary-cubic-power)
 
 
 ## Pathways to resolving the conjecture
@@ -28,7 +28,7 @@ config:
 ---
 flowchart TD
     accTitle: Which arguments reach a primitive Beal equality
-    accDescr: A fourth power and a second square force an even cubed summand with base divisible by six. At the same inputs one cubic expression must be square and the other a prime power. The active question asks for a uniform upper bound on that exponent.
+    accDescr: Every primitive equality gives three squarefree parts. The active question asks whether their product bounds two independently chosen exponents at all heights. A separate fourth-power and second-square branch has a residue-class exclusion and an open exponent bound.
     B["A hypothetical primitive equality"]
     B -->|Squarefree parts of all three terms| SC["A smaller positive primitive sum exists<br/>in the same three square classes"]
     SC --> SM["Retired · Use a minimum-height conic point<br/>to descend with all three powers"]
@@ -267,6 +267,8 @@ flowchart TD
     SNF -->|Use the radical inequality| SQ3
     SQ3 --> ODC["At height at most the cube of the radical<br/>some prime above three has odd multiplicity"]
     ODC --> OPF["Each cutoff on the primes of odd multiplicity<br/>leaves only finitely many heights"]
+    B -.-> SFB["Can the squarefree part of the product<br/>bound two exponents at every height?"]
+    OPF -.->|Extend beyond the cube of the radical| SFB
     ODC -->|Reciprocal sum below two thirds| OPE["The cutoff gives an explicit<br/>upper bound for the height"]
     OPF -.-> OPH["Parked · Compute a height ceiling<br/>on the remaining equations"]
     B -->|Within the proved height ranges| OPW["One companion prime has odd multiplicity<br/>indivisible by the designated exponent"]
@@ -278,7 +280,8 @@ flowchart TD
     OWD -.->|Need incompatible Frobenius at that divisor| BPF
     B --> FSS["A fourth power and another square<br/>cannot be the two summands"]
     FSS -->|Factor both signs and use the power on the square root| FSO["The two odd terms lie on opposite sides<br/>and the cube base is divisible by six"]
-    FSO -.-> FCB["Can the square condition bound the exponent<br/>of the complementary cubic power?"]
+    FSO --> FCF["When eight divides the cube root<br/>two distinct primes divide the other square"]
+    FCF -.-> FCB["Parked · Bound the exponent of the<br/>complementary cubic power"]
     BSD -.->|A divisor on the same base| BPF
     B -->|Specified companion coefficients and exponent classes| FBT["The same prime is forced onto the base<br/>and excluded by the level-30 trace"]
     B -->|Coprime companion labels| SCP["Scaling restores the two roots locally<br/>and any prime forced this way is below p⁴"]
@@ -292,7 +295,7 @@ flowchart TD
     BCP -->|Three distinct primes in every remaining failure| WDP["Each term prime to six has two<br/>distinct whole prime exponents"]
     WDP -->|Each label is its only odd witness| WQG["Both primes satisfy mutual congruences<br/>modulo their squares"]
     WDP -.-> WRP["Parked · Force a different odd witness<br/>at one of the two whole prime exponents"]
-    class FCB active
+    class SFB active
     click B href "Beal.lean"
     click SC href "#a-smaller-sum-in-the-same-square-classes"
     click SM href "#minimum-height-conic-descent"
@@ -405,6 +408,7 @@ flowchart TD
     click SQ3 href "#the-square-branch-above-the-cube-of-the-radical"
     click ODC href "#the-square-branch-above-the-cube-of-the-radical"
     click OPF href "#bounding-the-primes-of-odd-multiplicity"
+    click SFB href "#current-direction"
     click OPE href "#bounding-the-primes-of-odd-multiplicity"
     click OPH href "#computing-height-from-odd-multiplicity-primes"
     click OPW href "#one-prime-for-both-multiplicity-tests"
@@ -414,7 +418,8 @@ flowchart TD
     click OWD href "#a-prime-divisor-on-the-actual-witnessed-base"
     click FSS href "#a-fourth-power-and-a-square-as-summands"
     click FSO href "#fourth-power-square-and-even-cube"
-    click FCB href "#current-direction"
+    click FCF href "#the-two-complementary-sextic-powers"
+    click FCB href "#the-exponent-of-the-complementary-cubic-power"
     click FBT href "#a-forced-divisor-at-level-thirty"
     click SCP href "#which-primes-can-be-forced-locally"
     click EPG href "#pair-detection-with-two-stripped-squares"
@@ -532,6 +537,7 @@ Each route links to its hypotheses and evidence. The [full results catalogue](Re
 | --- | --- |
 | <a name="a-fourth-power-and-a-square-as-summands"></a>A fourth power and a square as summands | If the square is also a whole power of exponent greater than two, it is $b^{2m}$ for some $m\ge2$. Bennett–Chen–Dahmen–Yazdani exclude $a^4+b^{2m}=c^3$, and Bennett–Ellenberg–Ng exclude $a^4+(b^m)^2=c^n$ for $n\ge4$. This covers every height and either order of the summands. [Signed scope and references](Results.md#a-fourth-power-and-a-square-on-distinct-terms) · [Research record](research/records/a-fourth-power-and-a-square-as-summands.json) |
 | <a name="fourth-power-square-and-even-cube"></a>A fourth power, a second square and an even cube | The only surviving placements have $a^4-b^{2m}=(2uv)^3$, with $3\mid uv$ and every prime exponent $m$ on the second square root at least 11. The two equations for $u,v$ reconstruct a primitive equality for either sign of $uv$. This holds at every height. [Proof and converse](FourthPowerAndSquare.md) · [Research record](research/records/even-cubic-reduction-for-a-fourth-power-and-a-square.json) |
+| <a name="the-two-complementary-sextic-powers"></a>Two factors of the second square | In the preceding configuration, if eight divides the cube root, the second square has at least two distinct prime divisors. If also $a^4\equiv4\pmod9$, every prime exponent $m\equiv23\pmod{24}$ on its square root is excluded. Both statements hold at every height and in either order of the odd terms. [Proof](ComplementaryCubicPowers.md) · [Primitive factors](research/records/primitive-binary-forms-for-the-complementary-cubic-power.json) · [Exponent restriction](research/records/cm-restriction-on-the-complementary-sextic-powers.json) |
 | <a name="one-prime-for-both-multiplicity-tests"></a>One prime for both multiplicity tests | A companion prime $\ell\ne p$ has odd multiplicity indivisible by $p$ in all signatures through $H\le R^{11/6}$, through $R^{25/8}$ when each term has a prime label at least five, and through $R^4$ for three distinct such labels. In the cubic range only finitely many failure heights admit a presentation whose smallest label pair is outside $(3,3),(3,4),(4,5)$. [Proof](OddCompanionWitness.md) · [Range record](research/records/joint-odd-witness-in-radical-and-large-label-ranges.json) · [Finiteness record](research/records/finite-odd-witness-failures-outside-three-small-label-pairs.json) |
 | <a name="bounding-the-primes-of-odd-multiplicity"></a>Bounding the primes of odd multiplicity | Let $P$ be the largest prime above three of odd multiplicity. For each fixed $L\ge5$, only finitely many heights have $H\le R^3$ and $P\le L$, with unrestricted exponents and primes of even multiplicity. If one actual presentation has reciprocal root-index sum below $2/3$, the height is less than the product of the primes up to $P$ raised to the power $1806$. [Proof](OddMultiplicityHeight.md) · [Finiteness record](research/records/finite-heights-with-bounded-odd-multiplicity-primes.json) · [Effective subrange](research/records/effective-height-below-two-thirds-for-square-root-indices.json) |
 | <a name="a-forced-divisor-at-level-thirty"></a>A forced divisor at level 30 | For infinitely many prime $p$, there are computable progressions of distinct primes $r,s$ for which $w^p,(3x^p)^r,(5y^p)^s$ cannot form a primitive signed equality, at any height. A prime forced onto $w$ has a trace incompatible with the unique modular target. A variant with coefficient $2^t3$ passes the three retained-place multiplier tests. The same method excludes $A^5+125B^5=18C^5$ with coprime nonzero terms and even $C$. [Proof](ForcedFreyDivisor.md) · [Varying-label record](research/records/forced-divisors-for-three-varying-prime-labels.json) · [Calibration record](research/records/fifth-power-row-at-the-forced-prime-eleven.json) |
@@ -697,6 +703,7 @@ Each route links to its hypotheses and evidence. The [full results catalogue](Re
 
 | Route | Reopening condition and evidence |
 | --- | --- |
+| <a name="the-exponent-of-the-complementary-cubic-power"></a>The exponent of the complementary cubic power | For odd $u$ the remaining value is an irreducible form of degree twelve. For $4\mid u$ the exponent can still divide a parameter or have trace zero on a fixed elliptic curve. Reopen with a restriction on those actual global powers that bounds the exponent independently of the parameter primes. [Exact obstructions](ComplementaryCubicPowers.md#what-still-needs-an-upper-bound) · [Standing question](research/records/uniform-exponent-bound-for-the-complementary-cubic-power.json) |
 | <a name="a-prime-divisor-on-the-actual-witnessed-base"></a>A divisor on the actual witnessed base | The selected prime ideal above each tame base prime can have degree one even if that prime misses $1\bmod p$. Reopen with a restriction using the two powered integer coordinates of the actual generator that forces such a divisor on the same base. [Norm ideal](WitnessedNormIdeals.md#selected-primes-of-the-actual-element) · [Open record](research/records/order-prime-on-a-base-with-a-shared-multiplicity-witness.json) |
 | <a name="a-shared-prime-throughout-the-cubic-range"></a>A shared prime throughout the cubic range | An isolated failure could remain. If one exponent is at least 1024, the two smallest must be $(3,3),(3,4)$ or $(4,5)$ in every presentation containing such a large exponent. Reopen with a global consequence of the signed powers on these families or an exclusion covering the remaining heights. [Residual equations](OddCompanionWitness.md#what-remains-in-the-cubic-range) · [Standing question](research/records/odd-multiplicity-witness-away-from-a-companion-exponent.json) |
 | <a name="computing-height-from-odd-multiplicity-primes"></a>Computing height from the primes of odd multiplicity | The finite list of equations at a fixed prime cutoff supplies no general stopping height. In the two-cube case, each of the two natural rational coordinates would have a denominator prime above the cutoff at sufficiently large height. An effective bound for the eligible points, using the third term's original power or another method, would reopen this route. [Denominator calculation](OddMultiplicityHeight.md#why-a-height-algorithm-is-still-missing) · [Open height question](research/records/height-from-the-largest-odd-multiplicity-prime.json) |

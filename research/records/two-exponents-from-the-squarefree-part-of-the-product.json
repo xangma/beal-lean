@@ -1,0 +1,29 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "two-exponents-from-the-squarefree-part-of-the-product",
+  "question": "Can the squarefree part of the product bound two of the three exponents at every height?",
+  "source": "Results.md#two-exponents-from-the-squarefree-part-of-the-product",
+  "based_on": "1473a21c695afb37768567ab4887fa1f3991350e",
+  "hypotheses": [
+    {"role": "setting", "statement": "Take every primitive positive X+Y=H in three nonunit whole powers with independently reduced exponents (4 or odd primes). For each T write T=d_T x_T² with d_T positive and squarefree. Pairwise coprimality makes D=d_X d_Y d_H the squarefree part of XYH, including D=1."},
+    {"role": "setting", "statement": "Allow every allocation of the primes of D, every prime support in the square factors, all placements and all heights. The claim applies to arbitrary equalities and in particular to a counterexample of least height."},
+    {"role": "reported", "statement": "At most one whole term is a fourth power. A bound on two actual labels at fixed D leaves finitely many equations of reciprocal sum at most 11/12 after retaining the square class on the third term.", "source": "OddMultiplicityHeight.md#a-finite-list-for-every-prime-cutoff"}
+  ],
+  "claim": "There is an unconditionally computable function M of the positive squarefree integer D such that every equality in the setting admits a choice of reduced labels on two distinct terms, both at most M(D). The choice of terms and labels may depend on the equality.",
+  "connection": "For each fixed D this would give finitely many primitive Beal equalities at every height by Darmon–Granville. Every hypothetical counterexample determines a D. A proof would still have to exclude isolated equalities and handle D as it varies.",
+  "method": "Parametrize each fixed conic d_X x²+d_Y y²=d_H z² using data determined by its coefficients. Factor its three quadratic coordinate forms over a fixed splitting field. Test whether the relations among the conjugate linear factors, retaining the three true powers on the same primitive parameter, bound two labels. Track contents, denominators, ideal classes and units explicitly.",
+  "outcome": "open",
+  "evidence": [
+    {"kind": "written_proof", "covers": "support", "source": "OddMultiplicityHeight.md#a-finite-list-for-every-prime-cutoff", "scope": "Once two indices are bounded at fixed squarefree coefficients, the third square class completes a finite collection of fixed hyperbolic equations. The earlier unconditional finiteness at bounded odd-multiplicity primes assumes H≤rad(XYH)³."},
+    {"kind": "written_proof", "covers": "support", "source": "LeastHeightDescent.md#descent-on-the-conic-of-the-three-square-classes", "scope": "Gives a rational conic parametrization and primitive points preserving any fixed congruences while each term acquires a prime of multiplicity two. A smaller conic point need not retain the three powers."},
+    {"kind": "reference", "covers": "support", "source": "https://www.math.mcgill.ca/darmon/pub/Articles/Research/12.Granville/pub12.pdf#page=3", "scope": "Theorem 2 establishes finiteness for fixed signed coefficients and a fixed exponent triple with reciprocal sum below one."}
+  ],
+  "remaining": "Derive two bounds from the three coordinates at the original primitive point, with constants depending only on D. A bound involving an unrestricted parameter or its prime support, a fixed list of tested exponents, or finiteness only after two exponents have been fixed leaves the claim open.",
+  "related": [
+    {"relation": "extends", "id": "finite-heights-with-bounded-odd-multiplicity-primes"},
+    {"relation": "consults", "id": "the-smallest-sum-in-the-three-square-classes"},
+    {"relation": "consults", "id": "right-exponent-from-two-squarefree-summand-parts"},
+    {"relation": "consults", "id": "uniform-exponent-bound-for-the-complementary-cubic-power"}
+  ]
+}
