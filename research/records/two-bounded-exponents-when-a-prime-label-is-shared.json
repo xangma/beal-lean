@@ -1,0 +1,30 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "two-bounded-exponents-when-a-prime-label-is-shared",
+  "question": "Does the squarefree part bound two exponents when two terms share an odd prime exponent?",
+  "source": "Results.md#two-exponents-when-a-prime-label-is-shared",
+  "based_on": "cf749b3a5701acbfebe93e22031afafea39c0ed6",
+  "hypotheses": [
+    {"role": "setting", "statement": "Let X+Y=H be any primitive positive equality of three nonunit whole powers of exponents greater than two, including a hypothetical least-height counterexample. Let D be the positive squarefree part of XYH. All actual reduced labels, positions, prime supports and heights are allowed."},
+    {"role": "extra", "statement": "At least two distinct terms admit the same odd prime exponent p. They may supply other exponents. The complementary term has its own actual reduced exponent s, either 4 or an odd prime. There is no requirement that p divides a companion base."},
+    {"role": "reported", "statement": "Two bounded labels on distinct terms imply finitely many heights per fixed D by projection to signed hyperbolic equations.", "source": "OddMultiplicityHeight.md#a-finite-list-for-every-prime-cutoff"}
+  ],
+  "claim": "There is a computable function M(D) such that each equality on the shared-exponent branch admits reduced labels at most M(D) on two distinct terms. The two labels need not coincide or be the largest labels on their terms.",
+  "connection": "Bounding any one shared prime proves the two-label conclusion for that input. This would give fixed-D finiteness for the entire shared-odd-exponent branch, including pairs across opposite sides and any independently varying third label. An isolated equality inside a finite family and equalities with no shared odd exponent remain possible.",
+  "method": "Normalize the equation on the original integers to W^s=a^p−b^p. For a large shared p, require the true s-th power on p^epsilon(a−b) and the true lcm(2,s)-th power on Φ_p(a,b)/p^epsilon simultaneously. Test whether Gauss's quadratic conjugate factors yield a uniform bound or an additional global obstruction after common ideals, units and signs are accounted for. Check whether adjoining a missing root on a pair with disjoint labels gives new rational information.",
+  "outcome": "open",
+  "evidence": [
+    {"kind": "written_proof", "covers": "support", "source": "Results.md#two-exponents-when-a-prime-label-is-shared", "scope": "For every signed placement with a shared odd prime p>2D, gives the simultaneous exact powers with prime correction epsilon determined by p dividing a−b. The proof uses both global powers, the third whole-power exponent, and even valuation away from D."},
+    {"kind": "reference", "covers": "support", "source": "https://maths-people.anu.edu.au/~brent/pd/rpb135.pdf#page=1", "scope": "Gauss's polynomial identity, homogenized in the two integer bases, gives the two conjugate quadratic factors. The identity by itself gives no upper bound for p or s."},
+    {"kind": "written_proof", "covers": "support", "source": "PerfectPowerGap.md#a-catalan-cutoff-when-both-companion-exponents-vary", "scope": "The previous height cutoff opposite two equal exponents assumes a bound on all primes of the remaining base. The present question leaves those primes unrestricted."}
+  ],
+  "remaining": "The multiplicity and residue order of each cyclotomic divisor are compatible with a high perfect power. An estimate uniform in the two independent exponents and in both signed bases, or another effective way to bound labels on two terms, is missing. The original equation supplies a shared exponent only when two maximal term exponents have a common odd prime divisor.",
+  "related": [
+    {"relation": "consults", "id": "two-exponents-from-the-squarefree-part-of-the-product"},
+    {"relation": "consults", "id": "two-exponents-when-every-large-label-divides-a-companion"},
+    {"relation": "consults", "id": "two-right-base-primes-at-a-shared-odd-exponent"},
+    {"relation": "consults", "id": "height-from-one-base-opposite-equal-exponents"},
+    {"relation": "consults", "id": "shared-exponent-on-two-whole-terms"}
+  ]
+}
