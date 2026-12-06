@@ -1,0 +1,30 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "cyclotomic-inertia-on-the-two-conic-clusters",
+  "question": "What action on the whole first cohomology survives at a unit place over the smaller prime?",
+  "source": "Results.md#abelian-quotients-at-the-smaller-conic-exponent",
+  "based_on": "e07a2a75adde2945494e9b16d7b06cce2dfa5998",
+  "hypotheses": [
+    {"role": "setting", "statement": "For distinct odd primes p<q and a number field K, take the smooth projective curve ηy^q=(εx^p−1)/(εx^p+1). Fix a place over p where ε and η are units. Allow any finite F/K with some place w over it such that q does not divide e(F_w/Q_p)."},
+    {"role": "reported", "statement": "Two selected whole powers on the primitive conic give a marked point on such a twist, with both coefficients units away from a finite set determined by the ordered square classes. K is unramified outside 2D.", "source": "FourConicFactorQuotients.md#the-twist-from-the-actual-terms"},
+    {"role": "reported", "statement": "The normalization of the stable marked line in a tame Kummer cover is semistable when the vertex valuations are all divisible by the covering degree and the required roots of unity are present.", "source": "https://arxiv.org/pdf/1211.4459#page=18"}
+  ],
+  "claim": "The inertia image at w contains an order-q element with characteristic polynomial Φ_q(T)^{2(p−1)} on rational q-adic H¹ of the curve. Each of the two components contributes Φ_q(T)^{p−1} and the dual graph contributes zero. Every abelian quotient defined over F has (q−1)|2 dim A. For the equality's field K, p outside the fixed set and q∤[F:K] suffice.",
+  "connection": "The divisibility applies to every abelian quotient and to the Jacobian of every curve target over the stated fields. It extends the bound for degree less than q to arbitrary degrees with the indicated local ramification. It applies even without the third whole exponent.",
+  "method": "Normalize the unit twists after unramified and prime-to-q ramification. Separate the positive and negative branch clusters at π=ζ_p−1. After adjoining its qth root, both charts reduce to z^q=(u^p−u)/2. Compute their genera and the action on each, including the affine change from the pth-root twist. Cospecialization transfers the two component actions to all H¹. Over Q_q the only irreducible nontrivial representation of the cyclic order-q subgroup has dimension q−1.",
+  "outcome": "proved",
+  "evidence": [
+    {"kind": "written_proof", "covers": "claim", "source": "ConicClusterInertia.md", "scope": "Checks the allowed local base changes, stable marked base and both component valuations, computes the full cohomology action and its polynomial, and proves divisibility for arbitrary quotient dimensions under the one-place hypothesis."},
+    {"kind": "lean_proof", "covers": "support", "source": "ConicClusterInertia.lean", "declaration": "Beal.ConicClusterInertia.cluster_sections", "command": "lean ConicClusterInertia.lean", "scope": "In a commutative ring for every nonnegative index i, (1+π)^i equals 1+iπ up to a multiple of π². This computes the first separated digit of each branch section."},
+    {"kind": "lean_proof", "covers": "support", "source": "ConicClusterInertia.lean", "declaration": "Beal.ConicClusterInertia.node_equation", "command": "lean ConicClusterInertia.lean", "scope": "Verifies the smoothed-node identity on the two reciprocal charts."},
+    {"kind": "lean_proof", "covers": "support", "source": "ConicClusterInertia.lean", "declaration": "Beal.ConicClusterInertia.genus_budget", "command": "lean ConicClusterInertia.lean", "scope": "The two component Riemann–Hurwitz equations, the generic genus equation and semistable genus formula give equal tail genera and zero graph cycles."},
+    {"kind": "computation", "covers": "support", "source": "verify_conic_cluster_inertia.py", "command": "uv run verify_conic_cluster_inertia.py", "domain": "One unit twist with p=3,q=5,ε=4,η=2 at 3. Exact equations modulo Φ₃(1+ρ⁵) and the reduction in F₃[u,z]. All h in F₃* and k in F₃, symbolically for every λ with λ⁵=h.", "scope": "SymPy 1.14.0 verifies both charts, including the inverse ordinate, the residue actions on their equations and the nontrivial fifth-root rotation. This local example carries no hypothesis of a Beal equality."},
+    {"kind": "reference", "covers": "support", "source": "https://arxiv.org/pdf/1211.4459#page=10", "scope": "Bouw–Wewers, Proposition 2.8 and proof of Theorem 2.4. Cospecialization equivariantly identifies the special-fibre cohomology with inertia invariants. Lemma 2.7 gives the normalization sequence for the graph."}
+  ],
+  "remaining": "The calculation supplies a lower bound on target dimension. It neither constructs a target nor determines geometric factors requiring other fields. The independent whole-power restriction at the marked point and the existence of primitive Beal equalities remain open.",
+  "related": [
+    {"relation": "extends", "id": "dimension-of-abelian-quotients-at-the-smaller-conic-exponent"},
+    {"relation": "depends_on", "id": "twist-from-four-marked-conic-factors"}
+  ]
+}
