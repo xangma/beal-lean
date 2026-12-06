@@ -1,0 +1,32 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "a-fourth-power-and-a-square-on-different-terms",
+  "question": "Can a fourth power and a square occur on different terms of a primitive Beal equality?",
+  "source": "Results.md#a-fourth-power-and-a-square-on-distinct-terms",
+  "based_on": "dbf1e08dfd3840bc53d4926cd1a7343ad0c0881f",
+  "hypotheses": [
+    {"role": "setting", "statement": "Take any primitive positive X+Y=H of three nonunit powers, with exponents independently at least three. Any actual fourth power or square of a whole term may be used, regardless of its originally displayed exponent. There is no height, radical, support or parity-placement restriction."},
+    {"role": "extra", "statement": "Consider the case in which one term is a fourth power and a second, distinct term is a square. The equality itself requires that second term to be a whole power with exponent above two as well."},
+    {"role": "reported", "statement": "Two actual fourth powers are excluded at all heights.", "source": "OddMultiplicityHeight.md#the-three-squarefree-parts"},
+    {"role": "reported", "statement": "A least counterexample cannot have all three terms square.", "source": "SquareProductDescent.md#the-split-descent"},
+    {"role": "reported", "statement": "The two positive summands cannot be a fourth power and another square. The still-relevant orderings place those two terms on opposite sides of the equality.", "source": "Results.md#a-fourth-power-and-a-square-on-distinct-terms"}
+  ],
+  "claim": "In every primitive Beal equality with a whole fourth-power term, both remaining terms are nonsquares. Equivalently, no pair as in the extra hypothesis occurs in any placement.",
+  "connection": "This would remove the overlap between a genuine fourth power and any second whole square at every height, including on the nonsquare-product branch of a least counterexample. Cases with no fourth power, or with just the fourth-power term square, would remain.",
+  "method": "Use the published positive-summand exclusion. On opposite sides retain the signed factorization (a²−b^m)(a²+b^m)=±c^n with m≥2, n≥3, and coprime nonunit a,b,c. Distinguish the two parities, track the exact factor at two, and test the resulting equations using the fact that the actual root b^m is a nonunit perfect power. Treat unit factors and exceptions in published theorems explicitly.",
+  "outcome": "open",
+  "evidence": [
+    {"kind": "written_proof", "covers": "support", "source": "Results.md#a-fourth-power-and-a-square-on-distinct-terms", "scope": "The square root of a square term is itself a proper power. The two-summand placement is completely excluded. The signed factorization covers the two remaining choices of the largest term."},
+    {"kind": "written_proof", "covers": "support", "source": "OddMultiplicityHeight.md#the-three-squarefree-parts", "scope": "The earlier result excludes two actual fourth powers in any position."},
+    {"kind": "written_proof", "covers": "support", "source": "SquareProductDescent.md#the-split-descent", "scope": "Eliminates three squares in a least counterexample and, at any height, three squares when one is a fourth power."},
+    {"kind": "written_proof", "covers": "support", "source": "SquareBranchRationalPoints.md#companion-and-scope", "scope": "Excludes a fourth power when all prime factors above three in the product of the three terms have even multiplicity. The new question permits arbitrary such multiplicities."}
+  ],
+  "remaining": "Exclude both signs of the opposite-side equation, or identify a precise surviving signed family. A bound or descent that uses an extra root, parity or divisor must account for all placements to yield the all-height claim.",
+  "related": [
+    {"relation": "depends_on", "id": "a-fourth-power-and-a-square-as-summands"},
+    {"relation": "consults", "id": "at-most-one-whole-fourth-power"},
+    {"relation": "consults", "id": "descent-from-a-primitive-equality-in-three-squares"},
+    {"relation": "consults", "id": "fourth-power-on-the-square-branch-at-any-height"}
+  ]
+}
