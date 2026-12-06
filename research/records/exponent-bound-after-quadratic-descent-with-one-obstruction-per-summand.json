@@ -1,0 +1,30 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "exponent-bound-after-quadratic-descent-with-one-obstruction-per-summand",
+  "question": "Can quadratic descent bound the height exponent when each summand has one obstructing prime?",
+  "source": "Results.md#quadratic-descent-with-one-obstructing-prime-per-summand",
+  "based_on": "420760e2a6d20384631553da1de9fbcb33c34f9c",
+  "hypotheses": [
+    {"role": "setting", "statement": "Suppose X+Y=H is a primitive positive equality of least height across all three nonunit powers with independently varying reduced exponents, each 4 or an odd prime. Write D=sf(XYH), and take P(1)=1."},
+    {"role": "reported", "statement": "At least one term has an odd prime divisor t≤max(3,P(D)). If its least reduced exponent p exceeds the computable K(D), then each companion has a prime outside 2D of depth indivisible by p.", "source": "SquareTargetLevels.md#how-many-terms-can-succeed-above-the-bound"},
+    {"role": "extra", "statement": "In this first test H=C^p is odd, carries such a t, and has least reduced exponent p>K(D). Each summand has exactly one prime outside 2D at which its depth is indivisible by p. The two primes are unrestricted in size and either may equal p. Every other prime, its multiplicity and each true summand exponent are free subject to the stated conditions."},
+    {"role": "reported", "statement": "With F=sf(X) and G=sf(Y), p above the class number of Q(√(−FG)) gives the principal factorization C=L+M, X=L V_p² and Y=M U_p². A factor and its prefactor can overlap only at p, with the explicit correction in each whole-power test.", "source": "ComplementaryLehmerPowers.md#the-exact-power-test"}
+  ],
+  "claim": "There is an unconditionally computable bound p≤F₀(D) for the least height exponent on this branch, independent of the two obstructing primes, the remaining supports, the roots and the summand labels.",
+  "connection": "A bound would exclude an unbounded height exponent on this branch even when no pair shares an exponent. A bound on a second term, the other placements and supports, and isolated equalities as D varies would remain.",
+  "method": "Allocate each obstructing depth between the prefactor and the complementary Lehmer factor on the same smaller sum. Retain both actual root conditions, the correction at p, its possible role as the exceptional prime, and the original divisor t on C. Test for a comparison whose level and nonzero trace estimate both depend only on D, or for a smaller three-power equality. Distinguish loss of an exceptional prime from loss of the original multiplicative trace.",
+  "outcome": "open",
+  "evidence": [
+    {"kind": "written_proof", "covers": "support", "source": "PairedSquareTargetCurves.md#what-the-common-removed-prime-bounds", "scope": "On the original equality each singleton prime plus one has an explicit lower bound growing logarithmically with p at fixed D. No upper bound for either prime follows."},
+    {"kind": "written_proof", "covers": "support", "source": "ComplementaryLehmerPowers.md#prime-support-and-a-smaller-equality", "scope": "When p misses both summands, descent preserves both summand powers in a smaller sum. A further whole power in C gave the third power in the earlier descent."},
+    {"kind": "written_proof", "covers": "support", "source": "OnePrimeOnASummand.md#an-effective-bound-at-odd-height", "scope": "The earlier effective height bound restricts the full large-prime support of a summand. Prime factors of depth divisible by p may occur without restriction in the present question."}
+  ],
+  "remaining": "No placement of either moving prime among the four factors is given in advance. Retaining a bounded level on the smaller sum would still require a nonzero comparison that bounds p, or an independently justified descent. The assumptions that t divides the odd height and that both supports are singletons are additional to the equality.",
+  "related": [
+    {"relation": "extends", "id": "one-bounded-exponent-when-both-square-target-levels-grow"},
+    {"relation": "depends_on", "id": "both-companion-prime-products-at-a-removed-prime"},
+    {"relation": "depends_on", "id": "complementary-lehmer-power-factors-of-a-primitive-sum"},
+    {"relation": "consults", "id": "height-from-a-sparse-summand-at-odd-prime-power-height"}
+  ]
+}

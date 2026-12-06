@@ -6,11 +6,11 @@
 
 ## Current direction
 
-### Can a small prime divisor bound an exponent when both modular levels grow?
+### Can quadratic descent bound the height exponent when each summand has one obstructing prime?
 
-Every primitive three-power equality $X+Y=H$ has a term divisible by an odd prime $t\le\max(3,P(D))$, where $D$ is the squarefree part of $XYH$ and $P(D)$ its largest prime, with $P(1)=1$. A large prime exponent $p$ on that term is effectively bounded in terms of $D$ if either companion has all its prime multiplicities outside $2D$ divisible by $p$. This works even when no two terms share an exponent. [Proof of the comparison and bound](SquareTargetLevels.md#a-bounded-label-from-a-removed-prime) · [Existence of the small prime](SquareTargetLevels.md#how-many-terms-can-succeed-above-the-bound)
+Every primitive three-power equality $X+Y=H$ has a term with an odd prime divisor $t\le\max(3,P(D))$, where $D$ is the squarefree part of $XYH$ and $P(D)$ its largest prime, with $P(1)=1$. A prime exponent $p$ on that term is bounded in terms of $D$ if either companion has all its prime multiplicities outside $2D$ divisible by $p$. When both companions fail that test, a growing $p$ at fixed $D$ forces a growing prime on **each** companion. Both primes can grow together as far as the two trace tests show. [Bounded-level criterion](SquareTargetLevels.md#a-bounded-label-from-a-removed-prime) · [Prime-growth proof](PairedSquareTargetCurves.md#what-the-common-removed-prime-bounds)
 
-Does some term carrying such a $t$ always have a bounded exponent, even when each companion has a prime outside $2D$ whose multiplicity is indivisible by that exponent? The two choices of companion give two modular comparisons at the same exponent. Their levels can grow with different primes, but both curves come from the same three whole powers and both omit $t$ from the prime-to-$p$ conductor. Even a bound on this one term would leave a second exponent to bound before the fixed-$D$ finiteness argument applies. [Research record](research/records/one-bounded-exponent-when-both-square-target-levels-grow.json)
+The next test uses the integer roots of both summands. Start with the case where the term carrying $t$ is the odd height $C^p$ and each summand has just one prime outside $2D$ whose multiplicity is indivisible by $p$. Quadratic descent factors each summand and gives a smaller sum of height $C$. Can those factorizations together bound $p$ using $D$ alone? Both exceptional primes may move and arbitrarily many other primes may divide the terms. Even success would leave the other placements, larger prime supports and the need to bound a second exponent. [Research record](research/records/exponent-bound-after-quadratic-descent-with-one-obstruction-per-summand.json) · [The two factorizations](ComplementaryLehmerPowers.md#the-exact-power-test)
 
 
 ## Pathways to resolving the conjecture
@@ -282,7 +282,9 @@ flowchart TD
     B --> BSL["A companion gives a level supported on 2D<br/>exactly when its outside depths are multiples of p"]
     BSL --> BSO["A removed small prime bounds the label<br/>on its term in a successful comparison"]
     BSL -.-> BSG["Parked · Force two successes<br/>when no two terms share a label"]
-    BSO -.-> BSM["Does the small prime still bound an exponent<br/>when both comparison levels grow?"]
+    BSL -->|Both comparisons fail on a term with a small odd divisor| BTGP["As its exponent grows at fixed D,<br/>a prime on each companion must grow"]
+    BTGP -.-> BSM["Parked · Bound the exponent from<br/>the two modular traces"]
+    BTGP -.-> BQD["Can descent bound the odd height exponent<br/>with one obstructing prime on each summand?"]
     ODC -->|Reciprocal sum below two thirds| OPE["The cutoff gives an explicit<br/>upper bound for the height"]
     OPF -.-> OPH["Parked · Compute a height ceiling<br/>on the remaining equations"]
     B -->|Within the proved height ranges| OPW["One companion prime has odd multiplicity<br/>indivisible by the designated exponent"]
@@ -309,7 +311,7 @@ flowchart TD
     BCP -->|Three distinct primes in every remaining failure| WDP["Each term prime to six has two<br/>distinct whole prime exponents"]
     WDP -->|Each label is its only odd witness| WQG["Both primes satisfy mutual congruences<br/>modulo their squares"]
     WDP -.-> WRP["Parked · Force a different odd witness<br/>at one of the two whole prime exponents"]
-    class BSM active
+    class BQD active
     click B href "Beal.lean"
     click SC href "#a-smaller-sum-in-the-same-square-classes"
     click SM href "#minimum-height-conic-descent"
@@ -436,7 +438,9 @@ flowchart TD
     click BSL href "#when-a-companion-gives-a-bounded-level"
     click BSO href "#a-small-prime-in-a-square-target-comparison"
     click BSG href "#two-bounded-levels-on-disjoint-exponents"
-    click BSM href "#current-direction"
+    click BTGP href "#prime-growth-on-both-companions"
+    click BSM href "#two-traces-at-growing-levels"
+    click BQD href "#current-direction"
     click OPE href "#bounding-the-primes-of-odd-multiplicity"
     click OPH href "#computing-height-from-odd-multiplicity-primes"
     click OPW href "#one-prime-for-both-multiplicity-tests"
@@ -563,6 +567,7 @@ Each route links to its hypotheses and evidence. The [full results catalogue](Re
 
 | Route | Result and evidence |
 | --- | --- |
+| <a name="prime-growth-on-both-companions"></a>Prime growth on both companions | At fixed $D$, an unbounded exponent on a term with a small odd divisor forces a growing obstructing prime on each companion. For singleton supports, the smaller prime plus one grows at least logarithmically in the exponent. The two division fields intersect in exactly the cyclotomic field when both supports are nonempty. [Prime-product bound](research/records/both-companion-prime-products-at-a-removed-prime.json) · [Joint-image theorem](research/records/joint-image-of-two-square-target-curves.json) |
 | <a name="when-a-companion-gives-a-bounded-level"></a>When a companion gives a bounded level | For an actual $p>\max(163,P(D))$, the ordering with weighted companion $V$ gives a weight-two comparison at level dividing $256D_{\mathrm{odd}}^2$ exactly when $p\mid v_\ell(V)$ for every $\ell\mid V$ outside $2D$. This includes $\ell=p$. Whole exponents may be disjoint. [Proof](SquareTargetLevels.md#the-residual-conductor-and-the-weight) · [Research record](research/records/exact-square-target-level-at-the-squarefree-part.json) |
 | <a name="a-small-prime-in-a-square-target-comparison"></a>A small prime in a square-target comparison | Two odd terms with disjoint large labels that succeed using each other have both labels effectively bounded in $D$. If both succeed above that bound, they must instead use the even term, with $3\mid D$ and the same minimal level. No three distinct terms can succeed above the bound at once. [Trace estimate](SquareTargetLevels.md#a-bounded-label-from-a-removed-prime) · [All-height restriction](research/records/three-square-target-comparisons-force-a-bounded-label.json) |
 | <a name="bounding-a-shared-exponent"></a>Bounding a shared exponent | Write $W^s=a^p-b^p$ for a shared prime $p\ge5$. Above $(P(D)-1)/2$, even $W$ requires $p\mid W$, and odd $W$ requires $p\nmid W$ and $8\mid ab$. If $p\equiv7\bmod8$, both odd terms must have squarefree parts $\pm1\bmod8$. Failure of any condition bounds the exponent on two distinct terms and gives finitely many heights at fixed $D$ in that range. [Proof and sharper signed test](SharedPrimeGauss.md#an-odd-multiplicity-prime-on-the-third-term) · [Research record](research/records/odd-multiplicity-divisor-at-a-shared-prime-exponent.json) |
@@ -739,6 +744,7 @@ Each route links to its hypotheses and evidence. The [full results catalogue](Re
 
 | Route | Reopening condition and evidence |
 | --- | --- |
+| <a name="two-traces-at-growing-levels"></a>Two traces at growing levels | The two signed trace tests can both pass at arbitrarily large exponents. On exact primitive sums at $D=2$ the two comparison fields can have growing trace degrees, with only the marked term a higher power. An upper bound must use an additional restriction on the same three global powers. [Controls and scope](PairedSquareTargetCurves.md#controls-for-the-two-trace-tests) · [Open exponent bound](research/records/one-bounded-exponent-when-both-square-target-levels-grow.json) |
 | <a name="two-bounded-levels-on-disjoint-exponents"></a>Two bounded levels on disjoint exponents | At $D=2$ an exact primitive sum with one genuine large power and two squares can block both choices of companion despite passing the specified local root tests. Forcing two terms to qualify needs a consequence of all three global powers at the same point. [Construction and scope](SquareTargetLevels.md#an-exact-additive-control-at-fixed-squarefree-part) · [Open record](research/records/two-term-level-lowering-at-the-squarefree-part.json) |
 | <a name="the-remaining-shared-exponent-placements"></a>The remaining shared-exponent placements | In the surviving placements a bound must use the same signed bases in the linear and cyclotomic factors. Even a principal ideal root leaves the size of the specified quadratic generator uncontrolled. On disjoint labels, adjoining a missing root gives the same norm on both conjugate products. [Exact factors and missing estimate](SharedPrimeGauss.md#what-remains-with-or-without-the-shared-root) · [Open record](research/records/two-bounded-exponents-when-a-prime-label-is-shared.json) |
 | <a name="bounding-labels-that-divide-other-terms"></a>Bounding labels that divide other terms | The fixed-element congruences give no effective bound on the primes that pass. A nonsquare difference also admits a real unit parameter. At $D=17$, primitive sums with a genuine height power realize all permitted arrangements for suitable unbounded labels, while the two summands have maximal global exponent two. A bound must use the whole powers on all three terms together at the same $D$. [Controls and exact scope](CompanionCarrierControls.md) · [Open record](research/records/two-exponents-when-every-large-label-divides-a-companion.json) |
