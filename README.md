@@ -6,13 +6,13 @@
 
 ## Current direction
 
-### Are the four known rational points the only ones on the fourth-power curve?
+### Can the square branch be ruled out whenever the height is at most the cube of the radical?
 
-In a primitive three-power equality $X+Y=H$, suppose every prime above three occurs to even multiplicity in $XYH$. If a term is a fourth power, it must be the smaller odd summand. The even summand is a cube, and the equality has the exact form $z^4+[6(mn)^2]^3=C^{2s}$ with prime $s\ge11$. Eighth and twelfth powers are excluded throughout this branch, at every height. [Reduction and converse](FourthPowerSquareBranch.md) · [Established result](research/records/genus-two-reduction-for-a-square-branch-fourth-power.json)
+Let $X+Y=H$ be a primitive equality in three nonunit powers, and let $R$ be the product of the distinct primes dividing $XYH$. On the square branch, every prime above three occurs to even multiplicity in that product. Only finitely many heights on this branch can satisfy $H\le R^3$. Can all of them be excluded as the exponents and base primes vary? [Research record](research/records/square-branch-height-exceeds-the-cube-of-the-radical.json) · [Finiteness proof](Results.md#finite-heights-on-the-square-branch-below-radical-quality-six)
 
-Every remaining equality gives a rational point on $y^2=27-2x^6$. Writing $|x|=m/n$ in lowest terms, the one additional requirement is that $27n^6+2m^6$ be a proper power. The four sign choices of $(1,5)$ give the prime 29. The two elliptic curves used to study this curve each have rank one, so the next test is a quadratic Chabauty calculation that covers every residue class. A complete point list would let us check every companion value. [Research record](research/records/rational-points-on-the-square-branch-fourth-power-curve.json) · [Point question and proposed calculation](Results.md#rational-points-on-the-fourth-power-curve)
+Fourth powers have been excluded throughout the square branch at every height. The only rational points on $y^2=27-2x^6$ are $(\pm1,\pm5)$. They all give $5^4+6^3=29^2$, where the third term has maximal exponent two. Consequently any Beal counterexample containing a fourth power must have a prime above three of odd multiplicity on another term. [Fourth-power proof](FourthPowerSquareBranch.md) · [Complete point calculation](SquareBranchRationalPoints.md)
 
-For the larger square branch, there are only finitely many heights with $H\le R^K$ for each fixed $1\le K<6$, where $R$ is the product of distinct primes dividing $XYH$. Its all-odd cases and the branch with an odd multiplicity above three remain open. [Finiteness proof](Results.md#finite-heights-on-the-square-branch-below-radical-quality-six) · [Pair theorem](PairedMultiplicities.md)
+The remaining square-branch equations have three odd prime labels. The proposed test uses the radical inequality to identify which labels could occur together, then checks the possible positions of the even term. Even a complete exclusion for $H\le R^3$ would leave larger height-to-radical ratios and the branch with an odd multiplicity above three open. [Current test](Results.md#the-cube-of-the-radical-on-the-square-branch)
 
 
 ## Pathways to resolving the conjecture
@@ -30,7 +30,7 @@ config:
 ---
 flowchart TD
     accTitle: Which arguments reach a primitive Beal equality
-    accDescr: A fourth power on the square branch is a summand in one explicit primitive equation. Eighth and twelfth powers are excluded at all heights. The active question asks for every rational point on the remaining curve.
+    accDescr: The complete rational-point calculation excludes every fourth power on the square branch. The active question asks whether any remaining square-branch height can be at most the cube of the radical.
     B["A hypothetical primitive equality"]
     B -->|Squarefree parts of all three terms| SC["A smaller positive primitive sum exists<br/>in the same three square classes"]
     SC --> SM["Retired · Use a minimum-height conic point<br/>to descend with all three powers"]
@@ -262,7 +262,10 @@ flowchart TD
     GCDV -->|Gcd two and a term is a fourth power| SNQ["Only finitely many heights occur<br/>even without a radical bound"]
     SNQ --> S4R["The fourth power is the odd summand<br/>and the even summand is a cube"]
     S4R --> S4E["No term is an eighth or twelfth power"]
-    S4R -.-> S4P["Are the four known points<br/>all the rational points on this curve?"]
+    S4R --> S4P["Every rational point gives 29<br/>so no fourth power occurs on this branch"]
+    S4P --> S4W["A fourth power forces an odd multiplicity<br/>above three on a companion term"]
+    SNF -.-> SQ3["Can every square-branch height at most<br/>the cube of the radical be excluded?"]
+    S4P -.-> SQ3
     BSD -.->|A divisor on the same base| BPF
     B -->|Specified companion coefficients and exponent classes| FBT["The same prime is forced onto the base<br/>and excluded by the level-30 trace"]
     B -->|Coprime companion labels| SCP["Scaling restores the two roots locally<br/>and any prime forced this way is below p⁴"]
@@ -276,7 +279,7 @@ flowchart TD
     BCP -->|Three distinct primes in every remaining failure| WDP["Each term prime to six has two<br/>distinct whole prime exponents"]
     WDP -->|Each label is its only odd witness| WQG["Both primes satisfy mutual congruences<br/>modulo their squares"]
     WDP -.-> WRP["Parked · Force a different odd witness<br/>at one of the two whole prime exponents"]
-    class S4P active
+    class SQ3 active
     click B href "Beal.lean"
     click SC href "#a-smaller-sum-in-the-same-square-classes"
     click SM href "#minimum-height-conic-descent"
@@ -383,7 +386,9 @@ flowchart TD
     click SNQ href "#finite-heights-on-the-square-branch"
     click S4R href "#fourth-powers-on-the-square-branch"
     click S4E href "#fourth-powers-on-the-square-branch"
-    click S4P href "#current-direction"
+    click S4P href "#fourth-powers-on-the-square-branch"
+    click S4W href "#fourth-powers-on-the-square-branch"
+    click SQ3 href "#current-direction"
     click FBT href "#a-forced-divisor-at-level-thirty"
     click SCP href "#which-primes-can-be-forced-locally"
     click EPG href "#pair-detection-with-two-stripped-squares"
@@ -503,8 +508,8 @@ Each route links to its hypotheses and evidence. The [full results catalogue](Re
 | <a name="which-primes-can-be-forced-locally"></a>Which primes can be forced locally | For coprime companion labels, a common rescaling restores both powers modulo each good $q\equiv1\bmod p$. The coefficient cosets give an exact forcing test, with $p<q<p^4$ for every prime it forces. Applied to the 52 compressed reciprocal-witness equations, it forces a prime onto $A$ on four quintic and six septic rows. [Coset criterion and bound](ForcedFreyDivisor.md#which-coefficients-force-a-divisor) · [Exact finite check](Results.md#forced-divisors-on-the-52-reciprocal-witness-equations) |
 | <a name="reciprocal-primes-on-two-terms"></a>Prime witnesses on two terms | Let $R$ be the product of the distinct primes in $XYH$. Whenever $H\le R^5$, some term $w^p$ with prime exponent $p\ge5$ has a companion prime $\ell\ge5$ different from $p$ whose multiplicity is indivisible by $p$. When $H\le R^3$, or when $H\le R^5$ and the product outside 2 and 3 is square, the same pair has a reverse witness on $w$. In $R^3<H\le R^5$ possible failures of this two-way conclusion lie on 52 fixed equations with finitely many proper solutions. [Proof and residual equations](ReciprocalWitnesses.md) · [Research record](research/records/reciprocal-witnesses-at-bounded-radical-quality.json) |
 | <a name="orders-on-the-witnessed-square-base"></a>Orders on a witnessed square-branch base | In $a^2+B^e=c^2$, for a designated power $w^p$ with prime $p\ge5$, the $p$-part generated by the two companion roots on the prime-to-$p$ part of $w$ is generated by $c$ for the even term and by $B$ for either odd term. An exact primitive norm through $H<R^5$ passes the local power tests on the entire designated base. The two required integer powers fail at 13 and 281. [Subgroup proof and example](WitnessedBaseOrders.md) · [Research record](research/records/companion-root-subgroup-in-the-two-square-norms.json) |
-| <a name="fourth-powers-on-the-square-branch"></a>Fourth powers on the square branch | At every height the surviving fourth power is $z^4$ on the odd summand with $z$ neither square nor cube. The even summand is $[6(mn)^2]^3$ with $m,n$ odd, and the other odd root must be an $s$th power for some prime $s\ge11$. Every rational point of $y^2=27-2x^6$ gives primitive terms. Only the power on the larger odd root remains to check. [Proof](FourthPowerSquareBranch.md) · [Research record](research/records/genus-two-reduction-for-a-square-branch-fourth-power.json) |
-| <a name="finite-heights-on-the-square-branch"></a>Finite heights on the square branch | For each rational $1\le K<6$, the gcd-two equalities with $H\le R^K$ occur on finitely many fixed equations with finitely many proper solutions. When a fourth power occurs the same conclusion holds at every height without this extra condition. The proof gives no numerical cutoff. [Proof](Results.md#finite-heights-on-the-square-branch-below-radical-quality-six) · [Research record](research/records/finite-square-norm-heights-below-radical-quality-six.json) |
+| <a name="fourth-powers-on-the-square-branch"></a>Fourth powers on the square branch | At any height, a fourth power would give a rational point on $y^2=27-2x^6$ whose companion is a proper power. The complete four-point list gives only the prime 29. In any primitive Beal counterexample with a fourth power, some prime $\ell\ge5$ must therefore occur to odd multiplicity on a companion term. [Signed reduction](FourthPowerSquareBranch.md) · [Point certificate](SquareBranchRationalPoints.md) · [Theorem record](research/records/fourth-power-on-the-square-branch-at-any-height.json) |
+| <a name="finite-heights-on-the-square-branch"></a>Finite heights on the square branch | For each rational $1\le K<6$, the gcd-two equalities with $H\le R^K$ occur on finitely many fixed equations with finitely many proper solutions. Computing those heights remains open for the all-odd prime labels. [Proof](Results.md#finite-heights-on-the-square-branch-below-radical-quality-six) · [Research record](research/records/finite-square-norm-heights-below-radical-quality-six.json) |
 | <a name="two-orders-of-quadratic-root-extraction"></a>Two orders of quadratic root extraction | On $c^2-a^2=B^e$ with $B=2v^2$, $a=A^r$, $c=C^s$ and $e,r,s$ odd primes, the two orders give distinct points over $\mathbb Q_2$. If both are rational, $\log_2 H>(3e\,v_2(B)+5)rs$. The proof gives the exact rationality tests and allows arbitrary base support. [Written proof](OrderedSquareRoots.md) · [Research record](research/records/ordered-quadratic-roots-on-the-square-branch.json) |
 | <a name="radical-when-all-three-pairs-fail"></a>The radical when all three pairs fail | Across all reduced signatures, each failed pair has a different prime factor at least five in its multiplicity gcd if all three fail. The sorted gcds are at least $5,7,11$, giving $R<6H^{23/385}$. Since $R>10^7$, failure requires $H>R^{14}$. [Proof](CubicPairDetection.md#the-radical-in-every-remaining-failure) · [Fourteenth-power record](research/records/fourteenth-power-height-exclusion-when-all-three-pairs-fail.json) · [Earlier sixth-power bound](SquarePairDetection.md#the-sixth-power-height-exclusion) |
 | <a name="the-required-rational-isogeny"></a>The required rational isogeny | Suppose all three pairs fail, two terms are squares outside 2 and 3, and the even term is divisible by 64. Then 2 and 3 occur on different terms. In either possible placement of the two stripped squares the associated square-target Frey curve has a rational 5-isogeny. [Signed equations and modular proof](SquarePairDetection.md) · [Research record](research/records/square-pair-restrictions-at-the-two-small-primes.json) |

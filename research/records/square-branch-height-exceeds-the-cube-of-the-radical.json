@@ -1,0 +1,59 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "square-branch-height-exceeds-the-cube-of-the-radical",
+  "question": "Can the square branch be ruled out whenever the height is at most the cube of the radical?",
+  "source": "Results.md#the-cube-of-the-radical-on-the-square-branch",
+  "based_on": "cba431eda3327853501bc53e461f255bc2c8af46",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Let X+Y=H be a positive primitive equality of three nonunit integer powers. Each reduced exponent can independently be 4 or an odd prime. Write R for the product of the distinct prime divisors of XYH. Heights, prime supports and all placements of the even term are unrestricted at the outset."
+    },
+    {
+      "role": "extra",
+      "statement": "Assume that every prime at least five dividing XYH has even valuation in XYH. Test whether H≤R³ is impossible, including equality at the boundary."
+    },
+    {
+      "role": "reported",
+      "statement": "The square branch excludes fourth powers at every height. Its remaining equalities have the form A^(2r)+(d v²)^e=C^(2s)=H with r,e,s odd primes and d in {1,2,3,6}.",
+      "source": "Results.md#fourth-powers-on-the-square-branch-at-every-height"
+    },
+    {
+      "role": "reported",
+      "statement": "The inequality R²<d H^(1/r+1/e+1/s) and finiteness of square-branch heights under H≤R^K apply for rational 1≤K<6.",
+      "source": "Results.md#finite-heights-on-the-square-branch-below-radical-quality-six"
+    }
+  ],
+  "claim": "Every such square-branch equality satisfies H>R³, with no fixed numerical bound on the exponents, the prime divisors of the bases or the height.",
+  "connection": "This would exclude every square-branch counterexample in a range defined by its own primes and would apply across all original exponent choices. The branch with an odd multiplicity above three and larger height-to-radical ratios on the square branch remain outside this exclusion.",
+  "method": "Under H≤R³, combine the established radical and height bounds with the repeated-label restrictions. For each surviving assignment, keep the signed equation, parity, square classes and whole powers simultaneously and test the precise hypotheses of any rational-point classification used.",
+  "outcome": "open",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "SquareBranchRationalPoints.md",
+      "scope": "The complete rational-point list excludes a fourth power at every height on the square branch. It leaves all-odd prime labels open."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "Results.md#finite-heights-on-the-square-branch-below-radical-quality-six",
+      "scope": "Provides the radical inequality and finiteness at K=3. It gives no evaluated list of the eligible heights."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "SquareProductDescent.md#which-labels-remain",
+      "scope": "At arbitrary height no prime label at least five can be shared by two square-branch terms."
+    }
+  ],
+  "remaining": "Determine whether any of the finite set of candidate heights can actually occur. Account for repeated cubes and every surviving placement of the odd indices, including d=1 away from minimum height. Record any dependency on an unverified input at its exact scope.",
+  "related": [
+    {"relation": "depends_on", "id": "fourth-power-on-the-square-branch-at-any-height"},
+    {"relation": "depends_on", "id": "finite-square-norm-heights-below-radical-quality-six"},
+    {"relation": "depends_on", "id": "label-restrictions-with-even-multiplicities-above-three"},
+    {"relation": "consults", "id": "radical-below-two-thirds"}
+  ]
+}
