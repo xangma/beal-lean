@@ -1,0 +1,30 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "joint-image-of-two-square-target-curves",
+  "question": "What field do the two square-target curves share when each weighted input obstructs the bounded level?",
+  "source": "Results.md#a-small-prime-on-a-term-with-two-growing-comparison-levels",
+  "based_on": "be6337f171784e751e6b0c82dd6256c863dd5f5a",
+  "hypotheses": [
+    {"role": "setting", "statement": "Take a primitive positive sum of three nonunits U,V,W in any order, 8|UVW, D=sf(UVW), P(1)=1. Let U be a genuine pth power with p>max(163,P(D)) prime. E_A is the normalized Bennett–Skinner curve with companion A as weighted input and the other companion as square side."},
+    {"role": "extra", "statement": "Each companion A has a prime dividing A outside 2D whose depth is indivisible by p. At most one of these two disjoint supports can contain p."},
+    {"role": "reported", "statement": "These premises follow in the unresolved case on each eligible term U when its least actual label exceeds K(D).", "source": "SquareTargetLevels.md#how-many-terms-can-succeed-above-the-bound"}
+  ],
+  "claim": "The joint image on E_V[p] and E_W[p] consists of every pair in GL₂(F_p)² with equal determinant. The division-field intersection is Q(μ_p). The curves are geometrically nonisogenous. All signs, dyadic depths ≥3 and the case of a singleton obstruction at p are included.",
+  "connection": "The two curves and the integer parameter relating them are supplied by the same equality. A common residual representation at the gcd of the levels cannot replace their two separate comparisons. This establishes no exponent cutoff.",
+  "method": "Compute the signed j-parameters and local models. At an obstructing prime the weighted curve has a Tate transvection and the other has good reduction. Each irreducible projection therefore contains SL₂. At one off-characteristic obstructing prime inertia gives a transvection in just one factor. Its normal closure and the two cyclotomic determinants determine the joint image.",
+  "outcome": "proved",
+  "evidence": [
+    {"kind": "written_proof", "covers": "claim", "source": "PairedSquareTargetCurves.md#conductors-and-joint-image", "scope": "Galois-group and intersection proof for arbitrary disjoint nonempty obstructing supports, including the local calculation at p and all dyadic rows."},
+    {"kind": "written_proof", "covers": "support", "source": "PairedSquareTargetCurves.md#the-two-models-on-the-same-integers", "scope": "Exact signed rational parameter, twists, tangent signs, and the contributions of the independent integer roots to the same two input multiplicities."},
+    {"kind": "lean_proof", "covers": "support", "source": "PairedSquareTargets.lean", "declaration": "Beal.PairedSquareTargets.exchanged_j_coordinates", "command": "lean PairedSquareTargets.lean", "scope": "Numerator and denominator identities for both orders of the companion curve after interchanging the summands in signed coordinates."},
+    {"kind": "lean_proof", "covers": "support", "source": "PairedSquareTargets.lean", "declaration": "Beal.PairedSquareTargets.tangent_first", "command": "lean PairedSquareTargets.lean", "scope": "Expansion about the node when the first input vanishes, over a commutative ring."},
+    {"kind": "lean_proof", "covers": "support", "source": "PairedSquareTargets.lean", "declaration": "Beal.PairedSquareTargets.tangent_second_and_square_side", "command": "lean PairedSquareTargets.lean", "scope": "The second tangent coefficient and the good cubic on the opposite square side. Group theory and level lowering are written proofs."},
+    {"kind": "reference", "covers": "support", "source": "https://doi.org/10.4153/CJM-2004-002-2", "scope": "Bennett–Skinner, §§2–3, supply the three models, conductors and weight-two trivial-character comparisons for these primitive inputs."}
+  ],
+  "remaining": "The intersection does not impose an upper bound on either comparison degree or on the exponent of an eligible term. Local traces at actual divisors can still be related by the original integer equation.",
+  "related": [
+    {"relation": "extends", "id": "one-bounded-exponent-when-both-square-target-levels-grow"},
+    {"relation": "depends_on", "id": "exact-square-target-level-at-the-squarefree-part"}
+  ]
+}
