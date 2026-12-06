@@ -6,11 +6,11 @@
 
 ## Current direction
 
-### Can the unit pairs from the Frey isogenies bound the smallest exponent?
+### Do the combined estimates bound the two smallest exponents at fixed squarefree part?
 
-Start with a primitive equality $A^r+B^s=C^u$ and take its smallest reduced exponent $p$. The open range for a bound on one exponent has $p>5$. The equality defines an elliptic curve, its Frey curve. For each of the $p+1$ cyclic subgroups of order $p$, the quotient curve inherits the ordered points of order two. They give a parameter $\lambda$ and a pair $(\lambda,1-\lambda)$ of algebraic numbers. Every candidate supplies these quotients, including when its three exponents are distinct. [Research record](research/records/rank-of-unit-pairs-from-cyclic-frey-isogenies.json)
+Write the terms as $X,Y,H$ with $X+Y=H$. Let $D$ be the squarefree part of $XYH$ and $e_1\le e_2\le e_3$ the least reduced exponents on the three terms, sorted by size. The question is whether the known estimates together force $e_1e_2\le K(D)\log H$ for a computable $K$. This would restrict how fast the two smallest exponents can grow at any fixed $D$. [Research record](research/records/two-smallest-exponents-from-combined-tests-at-fixed-squarefree-part.json)
 
-The test compares how many distinct pairs occur with how many independent generators their multiplicative group needs. If all $p+1$ are distinct and the rank is bounded in terms of $D$, the squarefree part of the three-term product, a theorem of Beukers and Schlickewei bounds $p$ in terms of $D$. Compute the rank at a prime dividing the actual equality. If it grows with $p$, also check whether multiplying the conjugates gives another pair summing to one. The earlier constructions from rational powers of the original ratios give at most fifteen pairs at every height. [Isogeny test](Results.md#unit-pairs-from-cyclic-isogenies-of-the-frey-curve) · [Rational-pair classification](RootUnitPairs.md#all-signed-rational-powers-of-a-seed-ratio)
+Apply the real-size, prime-power and divisor-count estimates to the same three integer powers. At every prime dividing $2D$, also require their sum to agree through one digit beyond that prime’s multiplicity in $XYH$. A sequence at one fixed $D$ that passes all these tests, with $e_1e_2/\log H$ unbounded and $X+Y-H$ small but nonzero, would identify a remaining use of exact addition. The preceding Frey-curve count gives one independent generator for every quotient pair. [Combined test](Results.md#the-two-smallest-exponents-at-fixed-squarefree-part) · [Frey quotient rank](FreyIsogenyUnitPairs.md#independence-at-one-bad-prime)
 
 
 ## Pathways to resolving the conjecture
@@ -295,7 +295,9 @@ flowchart TD
     BWLG -.-> BWAD["Parked · Bound the order and divisor cost<br/>from the squarefree part alone"]
     B --> BURAT["Powers and roots of the six ratios give<br/>at most fifteen pairs after rearrangement"]
     BURAT -.-> BUNIT["Parked · Force another unit pair<br/>on the original three bases"]
-    B -.-> BISOR["Can the unit pairs from the Frey isogenies<br/>bound the smallest exponent?"]
+    B -->|Every prime p at least five| BISOR["The p+1 marked quotient pairs have rank p+1<br/>and their two norms sum to less than one"]
+    BISOR --> BISCT["Retired · Count marked quotient pairs<br/>to bound an exponent"]
+    LPH -.-> BFDT["At fixed squarefree part, do the combined estimates<br/>bound the two smallest exponents?"]
     ODC -->|Reciprocal sum below two thirds| OPE["The cutoff gives an explicit<br/>upper bound for the height"]
     OPF -.-> OPH["Parked · Compute a height ceiling<br/>on the remaining equations"]
     B -->|Within the proved height ranges| OPW["One companion prime has odd multiplicity<br/>indivisible by the designated exponent"]
@@ -322,7 +324,7 @@ flowchart TD
     BCP -->|Three distinct primes in every remaining failure| WDP["Each term prime to six has two<br/>distinct whole prime exponents"]
     WDP -->|Each label is its only odd witness| WQG["Both primes satisfy mutual congruences<br/>modulo their squares"]
     WDP -.-> WRP["Parked · Force a different odd witness<br/>at one of the two whole prime exponents"]
-    class BISOR active
+    class BFDT active
     click B href "Beal.lean"
     click SC href "#a-smaller-sum-in-the-same-square-classes"
     click SM href "#minimum-height-conic-descent"
@@ -461,7 +463,9 @@ flowchart TD
     click BWAD href "#controlling-the-whole-base-order"
     click BURAT href "#the-six-ratios-and-their-roots"
     click BUNIT href "#another-unit-pair-on-the-original-bases"
-    click BISOR href "#current-direction"
+    click BISOR href "#the-rank-of-the-marked-frey-quotients"
+    click BISCT href "#counting-the-marked-frey-quotients"
+    click BFDT href "#current-direction"
     click OPE href "#bounding-the-primes-of-odd-multiplicity"
     click OPH href "#computing-height-from-odd-multiplicity-primes"
     click OPW href "#one-prime-for-both-multiplicity-tests"
@@ -588,6 +592,7 @@ Each route links to its hypotheses and evidence. The [full results catalogue](Re
 
 | Route | Result and evidence |
 | --- | --- |
+| <a name="the-rank-of-the-marked-frey-quotients"></a>The rank of the marked Frey quotients | For every prime $p\ge5$, each choice of $k$ marked quotient pairs has multiplicative rank $k$. At $t=X/H$, the products over all $p+1$ quotients are $t^{p+1}$ and $(1-t)^{p+1}$. Their sum is below one. [Rank and norm proofs](FreyIsogenyUnitPairs.md) · [Research record](research/records/independence-of-the-marked-frey-isogeny-pairs.json) |
 | <a name="the-six-ratios-and-their-roots"></a>The six ratios and their roots | The only signed monomial identities in the three roots are the six rearrangements. At an integer point, signed rational powers of those ratios inside the group generated by the bases add pairs only through consecutive equally labelled bases or an actual base equal to 2, including torsion. After rearrangement the count is at most fifteen. [Classification and exceptions](RootUnitPairs.md) · [Integer-point record](research/records/unit-pairs-on-rational-powers-of-the-seed-ratios.json) |
 | <a name="the-exponent-at-an-admissible-base-divisor"></a>The exponent at an admissible base divisor | If the largest base $N\ge64$ satisfies the simultaneous order and coefficient hypotheses, its exponent is at most $3430.4g$ for squared companion roots, where $g$ is their least admissible common residue exponent. The estimate holds at any height. A divisor version keeps the loss from its size and the gain from its multiplicity. [Theorem and hypotheses](WholeBaseLogarithms.md#the-exact-test-on-a-divisor) · [Research record](research/records/exponent-bound-at-an-admissible-base-divisor.json) |
 | <a name="the-frey-action-at-a-height-base-divisor"></a>The Frey action at a height-base divisor | Above a computable cutoff in $D$, at each $q\mid C$ with $q\equiv1\bmod p$ the projective residue degree is 1 or $p$. For odd $C$ it is 1 exactly when 2 is a $p$th power modulo $q$. For even $C$ the test uses the generator of a power of the prime above 2 selected by the norm. [Formulas and hypotheses](HeightBaseFrobenius.md#the-two-residue-formulas) |
@@ -842,6 +847,7 @@ Each route links to its hypotheses and evidence. The [full results catalogue](Re
 
 | Route | Demonstrated obstacle and evidence |
 | --- | --- |
+| <a name="counting-the-marked-frey-quotients"></a>Counting the marked Frey quotients | The rank and the number of pairs are both $p+1$. The unit-equation count therefore holds for every $p$, and taking the two full norms gives a sum below one. Bounding this rank at fixed $D$ would already require bounding the exponent. [Consequence for Beal](FreyIsogenyUnitPairs.md#consequence-for-an-actual-equality) · [Research record](research/records/rank-of-unit-pairs-from-cyclic-frey-isogenies.json) |
 | <a name="iteration-by-dyadic-quadratic-moves"></a>Producing larger equalities by dyadic quadratic moves | At most four consecutive moves can preserve the three nonunit powers, even when the signed pair, weight, exponents and prime supports change at every step. Thus if a fixed family contains any counterexample, it contains one with no larger successor by this identity. The existence of the first counterexample remains open. [Written proof](DyadicQuadraticMoves.md#the-chain-bound) · [Proved record](research/records/at-most-four-dyadic-moves-between-three-power-equalities.json) |
 | <a name="replacing-the-primes-of-the-norm-ideal"></a>Forcing the base divisor from norm and ray classes alone | Two fresh primes outside $1\bmod p$ can replace all the base primes away from $p$ while preserving the prescribed ray class, the generator modulo $p$-th powers and finite local precision away from the replaced support. Only finitely many disjoint replacements can retain its two-term form. [Replacement theorem](WitnessedNormIdeals.md#replacing-the-primes-while-keeping-the-global-power-class) · [Research record](research/records/ray-replacement-for-the-witnessed-norm-generator.json) |
 | <a name="identifying-the-two-quadratic-roots"></a>Identifying the two quadratic roots | In the $d=2$ square branch the real-then-imaginary extraction and its reverse give distinct slopes even over $\mathbb Q_2$, for any odd prime root labels. Their exact separation rules out a common predecessor. [Local proof](OrderedSquareRoots.md#the-exact-difference-at-two) · [Research record](research/records/ordered-quadratic-roots-on-the-square-branch.json) |
