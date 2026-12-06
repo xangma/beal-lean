@@ -1,0 +1,31 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "odd-multiplicity-witness-away-from-a-companion-exponent",
+  "question": "Can one prime satisfy both multiplicity tests when the height is at most the cube of the radical?",
+  "source": "Results.md#an-odd-multiplicity-indivisible-by-a-companion-exponent",
+  "based_on": "504f817156682e1b0212f194828a9bbbfa683f80",
+  "hypotheses": [
+    {"role": "setting", "statement": "Let X+Y=H be a primitive positive equality of three nonunit powers of integer exponent at least three. Put V=XYH and R=rad(V). All actual prime exponents are available for each whole term, independently of the original presentation. Allow fourth powers, repeated labels and all placements."},
+    {"role": "extra", "statement": "Assume H≤R³. There is no bound on the primes of odd or even multiplicity and no minimum-height assumption."},
+    {"role": "reported", "statement": "Some prime at least five has odd multiplicity in V.", "source": "SquareBranchCubeRadical.md#the-radical-inequality"},
+    {"role": "reported", "statement": "Some whole term w^p, p≥5 prime, has a prime ℓ≥5 on another term different from p with p not dividing vℓ(V).", "source": "ReciprocalWitnesses.md#two-ranges-with-a-reciprocal-pair"}
+  ],
+  "claim": "For every such equality there exist a term w^p with p≥5 prime and a prime ℓ≥5 on a different term such that ℓ≠p and vℓ(V) is odd and indivisible by p. The prime ℓ may divide the even term and need not be the largest prime of odd multiplicity.",
+  "connection": "One place would give nontrivial inertia on the Frey curve's 4-torsion and p-torsion for the same individual equality, including a least counterexample in this range. Deriving a contradiction still requires an incompatible comparison or a further restriction.",
+  "method": "Test simultaneous failure for all available choices of p on the three actual powers. Start with all three terms admitting prime labels at least five. Bound each term's contribution to the radical using its actual multiplicities, keeping exceptional primes equal to a candidate exponent. Then determine which parts survive small or repeated labels.",
+  "outcome": "open",
+  "evidence": [
+    {"kind": "written_proof", "covers": "support", "source": "SquareBranchCubeRadical.md#the-radical-inequality", "scope": "Rules out the case in which every prime above three has even multiplicity under H≤R³. It does not specify a companion exponent."},
+    {"kind": "written_proof", "covers": "support", "source": "ReciprocalWitnesses.md#two-ranges-with-a-reciprocal-pair", "scope": "Forces a prime away from a companion label whose multiplicity is indivisible by it, with a reverse witness in this range. The forward multiplicity can be even under the stated conclusion."},
+    {"kind": "written_proof", "covers": "support", "source": "OddMultiplicityHeight.md", "scope": "A fixed upper bound for the primes of odd multiplicity leaves finitely many heights under H≤R³. That statement allows isolated counterexamples."},
+    {"kind": "written_proof", "covers": "support", "source": "FreyDivisionFields.md#the-equality-supplies-a-transvection", "scope": "At odd ℓ dividing V, the Frey curve is multiplicative with minimal discriminant valuation 2vℓ(V). At ℓ different from 2 and p its Tate parameter detects both claimed torsion actions if the same ℓ passes both tests."}
+  ],
+  "remaining": "Prove that at least one prime meets both multiplicity conditions away from its companion exponent, or describe precisely which genuine three-power configurations can still avoid their overlap. The two existence theorems allow their witness primes to differ. Heights above R³ remain outside this question.",
+  "related": [
+    {"relation": "depends_on", "id": "square-branch-height-exceeds-the-cube-of-the-radical"},
+    {"relation": "depends_on", "id": "reciprocal-witnesses-at-bounded-radical-quality"},
+    {"relation": "consults", "id": "finite-heights-with-bounded-odd-multiplicity-primes"},
+    {"relation": "consults", "id": "ramified-quadratic-prime-retained-at-an-exponent"}
+  ]
+}

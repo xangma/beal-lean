@@ -6,13 +6,11 @@
 
 ## Current direction
 
-### Can the largest prime of odd multiplicity give a computable height bound in the cubic radical range?
+### Can one prime satisfy both multiplicity tests when the height is at most the cube of the radical?
 
-Let $X+Y=H$ be a primitive equality in three nonunit powers, and let $R$ be the product of the distinct primes dividing $XYH$. Whenever $H\le R^3$, some prime above three occurs to odd multiplicity in $XYH$. Let $P$ be the largest such prime. Can one compute an upper bound for $H$ from $P$ alone? Primes of even multiplicity can be arbitrarily large, and the three exponents may vary independently. [Research record](research/records/height-from-the-largest-odd-multiplicity-prime.json) · [Current test](Results.md#height-from-the-largest-prime-of-odd-multiplicity)
+Let $X+Y=H$ be a primitive equality in three nonunit powers, with $R$ the product of the distinct primes dividing $XYH$. When $H\le R^3$, some prime above three occurs an odd number of times in $XYH$. There is also a term $w^p$ with prime exponent $p\ge5$ and a prime $\ell\ge5$ on another term, different from $p$, whose multiplicity is indivisible by $p$. Can we choose $p$ and $\ell$ so that this multiplicity is also odd? Such a prime would give information about the same equality in two torsion groups of its Frey curve, even for a single least counterexample. [Research record](research/records/odd-multiplicity-witness-away-from-a-companion-exponent.json) · [Current test](Results.md#an-odd-multiplicity-indivisible-by-a-companion-exponent)
 
-The square branch, where every prime above three has even multiplicity, now satisfies $H>R^3$. At every height it also excludes fourth powers, sixth powers, repeated prime labels and the label set $\{3,5,7\}$. A cube could occur only on the nonsquare even summand. These restrictions leave square-branch heights above $R^3$ open. [Height and label proof](SquareBranchCubeRadical.md) · [Fourth-power proof](SquareBranchRationalPoints.md)
-
-Fixing a bound for $P$ gives finitely many possible squarefree parts for each term. The first test is whether these put all candidate heights on finitely many explicit equations with finitely many primitive solutions. To obtain a computable ceiling one must also bound the heights of those solutions. [Earlier square-branch finiteness proof](Results.md#finite-heights-on-the-square-branch-below-radical-quality-six)
+In the same range, fixing any upper bound for the primes of odd multiplicity leaves only finitely many possible heights across all exponent choices. Some exponent ranges have an explicit height bound. In the others the proof gives no numerical ceiling, and a single counterexample could survive. The new question uses the multiplicities on that individual equality. Heights above $R^3$ remain open. [Finiteness proof and bounds](OddMultiplicityHeight.md) · [Earlier square-branch result](SquareBranchCubeRadical.md)
 
 
 ## Pathways to resolving the conjecture
@@ -30,7 +28,7 @@ config:
 ---
 flowchart TD
     accTitle: Which arguments reach a primitive Beal equality
-    accDescr: Every counterexample whose height is at most the cube of its radical has a prime above three of odd multiplicity. The active question asks whether the largest such prime gives a computable height bound.
+    accDescr: Up to the cube of the radical, a fixed cutoff on the primes of odd multiplicity leaves finitely many heights. The active question asks whether one such prime also has multiplicity indivisible by a prime exponent of another term.
     B["A hypothetical primitive equality"]
     B -->|Squarefree parts of all three terms| SC["A smaller positive primitive sum exists<br/>in the same three square classes"]
     SC --> SM["Retired · Use a minimum-height conic point<br/>to descend with all three powers"]
@@ -268,7 +266,11 @@ flowchart TD
     SQL --> SQ3["Every square-branch height exceeds<br/>the cube of its radical"]
     SNF -->|Use the radical inequality| SQ3
     SQ3 --> ODC["At height at most the cube of the radical<br/>some prime above three has odd multiplicity"]
-    ODC -.-> OPH["Does the largest such prime give<br/>a computable height bound?"]
+    ODC --> OPF["Each cutoff on the primes of odd multiplicity<br/>leaves only finitely many heights"]
+    ODC -->|Reciprocal sum below two thirds| OPE["The cutoff gives an explicit<br/>upper bound for the height"]
+    OPF -.-> OPH["Parked · Compute a height ceiling<br/>on the remaining equations"]
+    ODC -.-> OPW["Can the same prime have odd multiplicity<br/>indivisible by a companion exponent?"]
+    RWP -.-> OPW
     BSD -.->|A divisor on the same base| BPF
     B -->|Specified companion coefficients and exponent classes| FBT["The same prime is forced onto the base<br/>and excluded by the level-30 trace"]
     B -->|Coprime companion labels| SCP["Scaling restores the two roots locally<br/>and any prime forced this way is below p⁴"]
@@ -282,7 +284,7 @@ flowchart TD
     BCP -->|Three distinct primes in every remaining failure| WDP["Each term prime to six has two<br/>distinct whole prime exponents"]
     WDP -->|Each label is its only odd witness| WQG["Both primes satisfy mutual congruences<br/>modulo their squares"]
     WDP -.-> WRP["Parked · Force a different odd witness<br/>at one of the two whole prime exponents"]
-    class OPH active
+    class OPW active
     click B href "Beal.lean"
     click SC href "#a-smaller-sum-in-the-same-square-classes"
     click SM href "#minimum-height-conic-descent"
@@ -394,7 +396,10 @@ flowchart TD
     click SQL href "#the-square-branch-above-the-cube-of-the-radical"
     click SQ3 href "#the-square-branch-above-the-cube-of-the-radical"
     click ODC href "#the-square-branch-above-the-cube-of-the-radical"
-    click OPH href "#current-direction"
+    click OPF href "#bounding-the-primes-of-odd-multiplicity"
+    click OPE href "#bounding-the-primes-of-odd-multiplicity"
+    click OPH href "#computing-height-from-odd-multiplicity-primes"
+    click OPW href "#current-direction"
     click FBT href "#a-forced-divisor-at-level-thirty"
     click SCP href "#which-primes-can-be-forced-locally"
     click EPG href "#pair-detection-with-two-stripped-squares"
@@ -510,6 +515,7 @@ Each route links to its hypotheses and evidence. The [full results catalogue](Re
 
 | Route | Result and evidence |
 | --- | --- |
+| <a name="bounding-the-primes-of-odd-multiplicity"></a>Bounding the primes of odd multiplicity | Let $P$ be the largest prime above three of odd multiplicity. For each fixed $L\ge5$, only finitely many heights have $H\le R^3$ and $P\le L$, with unrestricted exponents and primes of even multiplicity. If one actual presentation has reciprocal root-index sum below $2/3$, the height is less than the product of the primes up to $P$ raised to the power $1806$. [Proof](OddMultiplicityHeight.md) · [Finiteness record](research/records/finite-heights-with-bounded-odd-multiplicity-primes.json) · [Effective subrange](research/records/effective-height-below-two-thirds-for-square-root-indices.json) |
 | <a name="a-forced-divisor-at-level-thirty"></a>A forced divisor at level 30 | For infinitely many prime $p$, there are computable progressions of distinct primes $r,s$ for which $w^p,(3x^p)^r,(5y^p)^s$ cannot form a primitive signed equality, at any height. A prime forced onto $w$ has a trace incompatible with the unique modular target. A variant with coefficient $2^t3$ passes the three retained-place multiplier tests. The same method excludes $A^5+125B^5=18C^5$ with coprime nonzero terms and even $C$. [Proof](ForcedFreyDivisor.md) · [Varying-label record](research/records/forced-divisors-for-three-varying-prime-labels.json) · [Calibration record](research/records/fifth-power-row-at-the-forced-prime-eleven.json) |
 | <a name="which-primes-can-be-forced-locally"></a>Which primes can be forced locally | For coprime companion labels, a common rescaling restores both powers modulo each good $q\equiv1\bmod p$. The coefficient cosets give an exact forcing test, with $p<q<p^4$ for every prime it forces. Applied to the 52 compressed reciprocal-witness equations, it forces a prime onto $A$ on four quintic and six septic rows. [Coset criterion and bound](ForcedFreyDivisor.md#which-coefficients-force-a-divisor) · [Exact finite check](Results.md#forced-divisors-on-the-52-reciprocal-witness-equations) |
 | <a name="reciprocal-primes-on-two-terms"></a>Prime witnesses on two terms | Let $R$ be the product of the distinct primes in $XYH$. Whenever $H\le R^5$, some term $w^p$ with prime exponent $p\ge5$ has a companion prime $\ell\ge5$ different from $p$ whose multiplicity is indivisible by $p$. When $H\le R^3$, or when $H\le R^5$ and the product outside 2 and 3 is square, the same pair has a reverse witness on $w$. In $R^3<H\le R^5$ possible failures of this two-way conclusion lie on 52 fixed equations with finitely many proper solutions. [Proof and residual equations](ReciprocalWitnesses.md) · [Research record](research/records/reciprocal-witnesses-at-bounded-radical-quality.json) |
@@ -673,6 +679,7 @@ Each route links to its hypotheses and evidence. The [full results catalogue](Re
 
 | Route | Reopening condition and evidence |
 | --- | --- |
+| <a name="computing-height-from-odd-multiplicity-primes"></a>Computing height from the primes of odd multiplicity | The finite list of equations at a fixed prime cutoff supplies no general stopping height. In the two-cube case, each of the two natural rational coordinates would have a denominator prime above the cutoff at sufficiently large height. An effective bound for the eligible points, using the third term's original power or another method, would reopen this route. [Denominator calculation](OddMultiplicityHeight.md#why-a-height-algorithm-is-still-missing) · [Open height question](research/records/height-from-the-largest-odd-multiplicity-prime.json) |
 | <a name="forcing-a-prime-at-unrestricted-level"></a>Forcing a base prime with unrestricted coefficients | The level-30 example fixes the prime factors of the extracted coefficients. A general equality can have other retained primes, other coefficient cosets and other modular targets. Reopen with a global restriction that forces suitable coefficients and excludes every target at the resulting level on the same base. [What the local test can miss](ForcedFreyDivisor.md#what-a-finite-local-test-can-miss-on-the-square-branch) · [Unrestricted question in the fifth-power range](research/records/forced-base-prime-incompatible-with-modular-comparison.json) |
 | <a name="reciprocal-primes-outside-the-proved-ranges"></a>Reciprocal witnesses outside the proved ranges | An ordinary pair exists through $R^{14}$ in every case. It exists at every height when the product outside six is square or when two terms are cubes outside six. Above $R^5$ its only forward witness might be the chosen prime label. Within $H\le R^5$, 52 auxiliary equations describe possible failures of reciprocity. [Classification](ReciprocalWitnesses.md) · [Ordinary pairs](CubicPairDetection.md) · [Unrestricted question](research/records/off-diagonal-witness-on-a-mutually-detecting-pair.json) |
 | <a name="odd-multiplicity-above-three-at-least-height"></a>Odd multiplicity above three at least height | For squarefree part $d=2,3,6$ on the even term, a smaller sum still needs to retain three nonunit powers. At $d=2$ the two ordered roots need independent real unit tests to be rational and then give a lower bound for the height. Reopen with a forced third power on a smaller sum or a contradictory upper bound. [Square norm](SquareNormHalves.md) · [Ordered roots](OrderedSquareRoots.md) · [Standing question](research/records/odd-multiplicity-above-three-at-least-height.json) |
