@@ -1,0 +1,72 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "rational-points-on-the-square-branch-fourth-power-curve",
+  "question": "Are the four known rational points the only ones on the fourth-power curve?",
+  "source": "Results.md#rational-points-on-the-fourth-power-curve",
+  "based_on": "f3ab42ce7ef2c1942c80f9326928b70baa9825b4",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Take all rational points of the smooth projective genus-two curve D over Q given by y²=27−2x⁶. Both coordinate signs are allowed. There are no rational points at infinity or with x=0, so write |x|=m/n with m,n positive and coprime. No bound on m,n is assumed."
+    },
+    {
+      "role": "reported",
+      "statement": "For every fourth power in a primitive Beal equality with even multiplicities at all primes above three, the equality supplies a rational point of D. Conversely every point gives primitive terms, and gives a three-power equality precisely when 27n⁶+2m⁶ is a proper integer power. Any such power admits an exponent prime s≥11.",
+      "source": "FourthPowerSquareBranch.md#converse-and-the-remaining-rational-points"
+    },
+    {
+      "role": "reported",
+      "statement": "The Jacobian has two rank-one elliptic quotients Y²=X³+108 and Y²=X³−2. The images of (1,5) on both have infinite order.",
+      "source": "FourthPowerSquareBranch.md#converse-and-the-remaining-rational-points"
+    }
+  ],
+  "claim": "D(Q) consists exactly of (1,5), (1,−5), (−1,5), and (−1,−5).",
+  "connection": "Every listed point has companion 29. Completeness would exclude a whole fourth power in every primitive equality of the gcd-two branch at all heights, with the remaining exponent free. A further rational point must satisfy the companion-power condition to give a counterexample. The rest of the gcd-two branch and the gcd-one branch survive.",
+  "method": "Apply the explicit bielliptic quadratic Chabauty criterion of Bianchi–Padurariu to these models and the known infinite-order points. Start at the good ordinary prime seven, track the heights at bad primes, precision, root multiplicities and all residue classes. Use further local information or a Mordell–Weil sieve on any extra classes whose rationality remains undecided.",
+  "outcome": "open",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "FourthPowerSquareBranch.md",
+      "scope": "Establishes the bijective correspondence up to the two signs, all normalization conditions, the lack of rational points at infinity and at zero, and the rank of the Jacobian. Each point still needs the companion power."
+    },
+    {
+      "kind": "computation",
+      "covers": "support",
+      "source": "verify_fourth_power_square_branch.py",
+      "revision": "f3ab42ce7ef2c1942c80f9326928b70baa9825b4",
+      "command": "uv run --python 3.13 --with cypari==2.5.7 python -B verify_fourth_power_square_branch.py",
+      "domain": "All coprime positive m,n≤200 and four elliptic curves over Q with respective constants 4,16,108,−2.",
+      "scope": "Only (1,1) occurs in the finite box, giving z=5 and c=29. Equal algebraic rank bounds for the two quotient curves give rank two on the Jacobian."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "Results.md#rational-points-on-the-fourth-power-curve",
+      "scope": "At seven the twelve residue classes all have nonzero finite x. Enumeration on the two elliptic quotients gives good ordinary reduction."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://arxiv.org/pdf/2212.11635#page=8",
+      "scope": "Bianchi–Padurariu, Theorem 2.3 supplies a finite set of admissible p-adic height values. Sections 3–4 give precision analysis and a possible Mordell–Weil sieve. Their database results do not determine D(Q)."
+    }
+  ],
+  "remaining": "Compute a certified containment for D(Q) and decide any extra p-adic classes, or give the actual additional rational points. For the original Beal question an independent exclusion of the companion power at all rational points would also suffice.",
+  "related": [
+    {
+      "relation": "depends_on",
+      "id": "genus-two-reduction-for-a-square-branch-fourth-power"
+    },
+    {
+      "relation": "consults",
+      "id": "fourth-power-on-the-square-branch-at-any-height"
+    },
+    {
+      "relation": "consults",
+      "id": "finite-square-norm-heights-below-radical-quality-six"
+    }
+  ]
+}

@@ -59,7 +59,7 @@
       "kind": "written_proof",
       "covers": "support",
       "source": "FourthPowerSquareBranch.md",
-      "scope": "At every height the signed reductions and converse give one rational curve y²=27−2x⁶. Every rational point supplies the required primitive coordinates, and only the independent power on their companion is left. The proof excludes an eighth or twelfth power throughout this branch."
+      "scope": "At every height the signed reductions and converse give the genus-two curve y²=27−2x⁶ over the rationals. Every rational point supplies the required primitive coordinates, and only the independent power on their companion is left. The proof excludes an eighth or twelfth power throughout this branch."
     },
     {
       "kind": "computation",
