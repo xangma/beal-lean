@@ -1,0 +1,30 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "oriented-reciprocity-on-the-height-order-prime-product",
+  "question": "What global reciprocity law do the oriented primes on the actual height base satisfy?",
+  "source": "Results.md#frobenius-at-the-actual-primes-of-the-height-base",
+  "based_on": "0c34ace913de2c012e4befa497ab780435913d3d",
+  "hypotheses": [
+    {"role": "setting", "statement": "At arbitrary height take a primitive positive X+Y=C^p in three nonunit powers with both original companion labels free."},
+    {"role": "extra", "statement": "C is odd, p>30 is prime, the oriented quadratic descent is principal, p∤XY and the two signed Lehmer cofactors are actual pth powers V=h^p, U=j^p. Obstructions need not be singletons. The cofactor powers are additional hypotheses."},
+    {"role": "reported", "statement": "With k=(p−1)/2, h^p−j^p=−2C S_k, gcd(C,S_k)=1. The full part C_ord of C where h/j has exact residue order p exceeds √C/(2p^[p|C])>1. All prime divisors of hj are ±1 mod 2p.", "source": "DescendedLehmerObstructions.md#an-order-prime-divisor-of-the-height-base"}
+  ],
+  "claim": "At each order prime reduce ζ_p to h/j. The sum of v_q(C)L_q(2) on every prime of C_ord equals the negative sum of v_q(S_k)L_q(2) over the order primes of S_k in F_p. All complementary order primes are outside XYH. Both the dyadic and wild local symbols of (h−ζ_p j)/(1−ζ_p) are trivial, also in the Wieferich case. If the complementary sum vanishes and only one height order prime has depth prime to p, the actual Frey Frobenius there is scalar.",
+  "connection": "The forced product carries a reciprocity restriction on the actual Frey digits, together with a guaranteed tame companion witness. This identifies the complementary contribution and the remaining comparison action needed for a contradiction.",
+  "method": "Factor the ideal of h−ζ_p j at the unique coherent prime over every order divisor, compute the wild conductor of the Kummer character of 2 and use h≡±j mod p and conjugation. Apply global reciprocity to the principal quotient. Evaluate S_k at primes on either prefactor and use the signed norm at primes of S_k.",
+  "outcome": "proved",
+  "evidence": [
+    {"kind": "written_proof", "covers": "claim", "source": "HeightBaseFrobenius.md#reciprocity-on-the-whole-oriented-product", "scope": "Proves the complete weighted relation using full valuations, all places over 2, the single place over p, the normalized principal element and the complementary prime support. Gives the conditional scalar consequence. A separate uniform CRT construction realizes a complementary prime of depth one with nonzero symbol and both local companion powers on primitive height norms for unbounded p≡1 mod 4. Global cofactor powers are extra."},
+    {"kind": "reference", "covers": "support", "source": "https://kskedlaya.org/cft/sec_filtration.html", "scope": "Theorem 4.4.14 identifies the image of the local unit filtration under reciprocity. The break for the actual radical of 2 is computed in the proof."},
+    {"kind": "reference", "covers": "support", "source": "https://www.jmilne.org/math/CourseNotes/CFT.pdf#page=187", "scope": "V, Theorem 5.3 gives trivial global Artin symbol for a principal idele."},
+    {"kind": "lean_proof", "covers": "support", "source": "HeightBaseFrobenius.lean", "declaration": "Beal.HeightBaseFrobenius.complementary_norm_residue", "command": "lean HeightBaseFrobenius.lean", "scope": "Reduces the common norm once the two signed pth powers agree on a complementary modulus. Ideal factorization and reciprocity are written proofs."},
+    {"kind": "computation", "covers": "support", "source": "verify_height_base_frobenius.py", "command": "python3 -B verify_height_base_frobenius.py", "domain": "Oriented fifth cyclotomic factors for (h,j)=(−7,3),(11,19), and a primitive global fifth-power norm with L=8³, M=7⁷ at the complementary prime 11.", "scope": "The cyclotomic checks exercise both wild congruences, with oriented digits 3+2 and 0. The separate norm has v_11(S_2)=1, nonzero digit 4, local fifth roots of both cofactors and both companion power tests at 11. Its two global companion terms each have a depth two. These are controls of the indicated identities, not instances of a Beal equality."}
+  ],
+  "remaining": "The homogeneous relation controls a weighted sum of Kummer symbols. It does not force a specified comparison matrix on a divisor of C. The extra cofactor powers are also unavailable in other placements.",
+  "related": [
+    {"relation": "extends", "id": "height-base-frobenius-from-the-squarefree-parts"},
+    {"relation": "depends_on", "id": "height-base-divisors-from-complementary-lehmer-powers"},
+    {"relation": "depends_on", "id": "frey-tate-digits-at-primes-of-the-height-base"}
+  ]
+}

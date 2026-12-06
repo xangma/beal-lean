@@ -1,0 +1,29 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "frey-tate-digits-at-primes-of-the-height-base",
+  "question": "Which residue determines the symplectic Frey Frobenius at each eligible divisor of the height base?",
+  "source": "Results.md#frobenius-at-the-actual-primes-of-the-height-base",
+  "based_on": "0c34ace913de2c012e4befa497ab780435913d3d",
+  "hypotheses": [
+    {"role": "setting", "statement": "Take a primitive positive X+Y=C^p, X=A^r=Fx², Y=B^s=Gy², all bases nonunits, F,G squarefree, r,s independently 4 or odd primes, p≥5 prime. Fix any actual prime q|C with q≡1 mod p and a reduction of ζ_p. Include p dividing any term or none."},
+    {"role": "extra", "statement": "For odd C require the principal oriented height descent. For even C require p∤h_K for K=Q(√−FG) and h_K=h(K). Both follow if p exceeds the maximum class number of Q(√−d) over d|D, D=sf(XYC^p). The local identities only use the primitive norm inputs."},
+    {"role": "reported", "statement": "In a symplectic Tate basis the normalized classical curve has unramified Frobenius ε_q U(−2L_q(16X)), where L_q is the discrete log of the pth-power residue and ε_q is the split sign of that curve.", "source": "FreyWitnessFrobenius.md#what-the-equality-supplies-at-two-places"}
+  ],
+  "claim": "For odd C the Tate digit is −4L_q(2) at every such q. For even C let the integral norm element (Fx+y√−FG)/2 select the dyadic prime P and q-adic prime Q at which it vanishes. For (π)=P^h_K the digit is −8 h_K^−1 L_Q(π) mod p. At these actual q the projective Frey residue degree is 1 when the pertinent residue symbol is trivial and p otherwise. The two possible dyadic digits add to −8L_q(2). On either parity the companion root digits satisfy rL_q(A)=sL_q(B)=L_q(X). For disjoint labels from p these equations uniquely determine both root digits for each prescribed common value. A shared p forces that value to vanish. At odd principal height put a tame odd witness on the pth-power-free coefficient a. The two Kummer relations [4a]=[4b]=0 at q force scalar action in the rational character test exactly when the other coefficient b is 2^j with 0≤j<p and j≠p−2.",
+  "connection": "This computes the action on every actual eligible divisor of the same base being tested. A shared p forces a scalar matrix on the odd principal branch, and a pth-power residue of the conjugate dyadic generator at the selected place on the even branch.",
+  "method": "Reduce 4LV² modulo the entire odd C using the signed cofactor residue. At even C principalize the norm ideal and the dyadic ideal at exponent h_K, and reduce the conjugate generator at the place where the original norm element vanishes. Distinct dyadic valuations explain the two orientations.",
+  "outcome": "proved",
+  "evidence": [
+    {"kind": "written_proof", "covers": "claim", "source": "HeightBaseFrobenius.md#the-two-residue-formulas", "scope": "Computes both signs and digits at each eligible q, including the split-place choices, the class-number exponent, conjugation, the odd characteristic correction and the shared-label consequences."},
+    {"kind": "written_proof", "covers": "claim", "source": "HeightBaseFrobenius.md#what-the-witness-comparison-would-require", "scope": "Derives the common root digit, the exact rational-span criterion for forced scalar action, the tame inertia comparison, and its field-theoretic boundary."},
+    {"kind": "lean_proof", "covers": "support", "source": "HeightBaseFrobenius.lean", "declaration": "Beal.HeightBaseFrobenius.odd_norm_residue, Beal.HeightBaseFrobenius.selected_dyadic_digit", "command": "lean HeightBaseFrobenius.lean", "scope": "Ring identities giving the full odd-base congruence and the additive digit equation after the dyadic ideal and local relations are known."},
+    {"kind": "computation", "covers": "support", "source": "verify_height_base_frobenius.py", "command": "python3 -B verify_height_base_frobenius.py", "domain": "p=5, q=101, ζ=95. The Gaussian norm (99+20i)^5 and both z=(3+√−23)(3±2√−23)^10/2 with C=2·101².", "scope": "Checks the stripped reciprocal j, digit 1 with compatible tame depth at 11, the three reduced forms of discriminant −23 and dyadic digits 3 and 4 at the same q. These norms have a genuine height power. Both companions fail the global nonunit power requirements."}
+  ],
+  "remaining": "An eligible q may be absent from the information supplied by a given placement. Even where q and a witness exist, the equality must still force incompatible action on every permissible comparison target for that same q and p.",
+  "related": [
+    {"relation": "extends", "id": "height-base-frobenius-from-the-squarefree-parts"},
+    {"relation": "depends_on", "id": "complementary-lehmer-power-factors-of-a-primitive-sum"},
+    {"relation": "depends_on", "id": "frey-forbidden-base-divisors"}
+  ]
+}
