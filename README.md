@@ -6,11 +6,11 @@
 
 ## Current direction
 
-### Does the squarefree part bound two exponents when two terms share an odd prime exponent?
+### Do two terms always have a bounded exponent or a modular comparison of bounded level?
 
-In a primitive equality $X+Y=H$ of three nonunit powers, let $D$ be the squarefree part of $XYH$. The prime multiplicities tell us exactly which exponents each whole term admits. When two terms admit the same odd prime exponent $p$, can a computable function of $D$ bound exponents on two distinct terms? The shared prime, the third exponent and the positions of the terms may all vary. [Research record](research/records/two-bounded-exponents-when-a-prime-label-is-shared.json)
+Let $D$ be the squarefree part of $XYH$ in a primitive three-power equality $X+Y=H$. A shared prime exponent $p\ge5$ now has the explicit bound $2p+1\le P(D)$ in several placements, where $P(D)$ is the largest prime of $D$ and $P(1)=1$. For example, the bound holds when the unpaired term is even and is prime to $p$. The proof uses both terms being genuine $p$th powers. [Proved range and surviving placements](#bounding-a-shared-exponent)
 
-The third term factors as $a^p-b^p=(a-b)\Phi_p(a,b)$ in signed coprime integers. For $p>2D$, the cyclotomic factor is a whole power of exponent at least four after removal of at most one factor $p$. The test uses Gauss's factorization of this exact value into two quadratic conjugates. A bound would give finitely many heights per $D$ on the shared-exponent branch. Inputs whose exponents are disjoint across all three terms and isolated equalities would remain. [Factorization and missing implication](Results.md#two-exponents-when-a-prime-label-is-shared) · [Previous divisibility test](#bounding-labels-that-divide-other-terms)
+The next test starts from any hypothetical least counterexample, including three disjoint sets of exponents. Take a genuine exponent $p$ on one term. Either companion can supply the square in a signed equation $x^p+B y^p=Cz^2$, with squarefree $C\mid D$. The prime factors left in $B$ can enter the modular level. Does the original equality always give two distinct terms that either have an exponent at most $\max(163,P(D))$ or give a weight-two modular comparison supported only at primes dividing $2D$? Such levels give finitely many forms per $D$. Bounding the exponents that can match those forms would be a further step. [Research record](research/records/two-term-level-lowering-at-the-squarefree-part.json)
 
 
 ## Pathways to resolving the conjecture
@@ -28,7 +28,7 @@ config:
 ---
 flowchart TD
     accTitle: Which arguments reach a primitive Beal equality
-    accDescr: Divisibility of a companion by a large exponent forces a prime-square congruence in specified placements. The active question uses an exact cyclotomic factor of the third term when two terms share any odd prime exponent.
+    accDescr: An odd-multiplicity prime bounds a shared exponent in specified placements. The active question asks whether any primitive equality supplies bounded exponents or fixed-level modular comparisons on two terms.
     B["A hypothetical primitive equality"]
     B -->|Squarefree parts of all three terms| SC["A smaller positive primitive sum exists<br/>in the same three square classes"]
     SC --> SM["Retired · Use a minimum-height conic point<br/>to descend with all three powers"]
@@ -277,7 +277,9 @@ flowchart TD
     SFS -.-> SFP["Parked · Allow one large prime on any<br/>term at every height and exponent"]
     B --> CDW["A large exponent on the even term must pass<br/>a quadratic or base-two test in the proved placements"]
     CDW -.-> XDV["Parked · Bound two exponents when<br/>every large label divides a companion"]
-    B -.-> GQP["Can two exponents be bounded at fixed D<br/>when two terms share an odd prime label?"]
+    B -->|Shared prime exponent in the proved placements| GQB["A prime of D is at least twice<br/>the shared exponent plus one"]
+    GQB -.-> GQP["Parked · Bound the shared exponent<br/>in the remaining placements"]
+    B -.-> BSL["Do two terms have a bounded exponent<br/>or a modular level supported on 2D?"]
     ODC -->|Reciprocal sum below two thirds| OPE["The cutoff gives an explicit<br/>upper bound for the height"]
     OPF -.-> OPH["Parked · Compute a height ceiling<br/>on the remaining equations"]
     B -->|Within the proved height ranges| OPW["One companion prime has odd multiplicity<br/>indivisible by the designated exponent"]
@@ -304,7 +306,7 @@ flowchart TD
     BCP -->|Three distinct primes in every remaining failure| WDP["Each term prime to six has two<br/>distinct whole prime exponents"]
     WDP -->|Each label is its only odd witness| WQG["Both primes satisfy mutual congruences<br/>modulo their squares"]
     WDP -.-> WRP["Parked · Force a different odd witness<br/>at one of the two whole prime exponents"]
-    class GQP active
+    class BSL active
     click B href "Beal.lean"
     click SC href "#a-smaller-sum-in-the-same-square-classes"
     click SM href "#minimum-height-conic-descent"
@@ -426,7 +428,9 @@ flowchart TD
     click SFP href "#one-unrestricted-prime-in-all-placements"
     click CDW href "#congruences-at-exponents-dividing-the-other-terms"
     click XDV href "#bounding-labels-that-divide-other-terms"
-    click GQP href "#current-direction"
+    click GQB href "#bounding-a-shared-exponent"
+    click GQP href "#the-remaining-shared-exponent-placements"
+    click BSL href "#current-direction"
     click OPE href "#bounding-the-primes-of-odd-multiplicity"
     click OPH href "#computing-height-from-odd-multiplicity-primes"
     click OPW href "#one-prime-for-both-multiplicity-tests"
@@ -553,6 +557,7 @@ Each route links to its hypotheses and evidence. The [full results catalogue](Re
 
 | Route | Result and evidence |
 | --- | --- |
+| <a name="bounding-a-shared-exponent"></a>Bounding a shared exponent | Write $W^s=a^p-b^p$ for a shared prime $p\ge5$. Above $(P(D)-1)/2$, even $W$ requires $p\mid W$, and odd $W$ requires $p\nmid W$ and $8\mid ab$. If $p\equiv7\bmod8$, both odd terms must have squarefree parts $\pm1\bmod8$. Failure of any condition bounds the exponent on two distinct terms and gives finitely many heights at fixed $D$ in that range. [Proof and sharper signed test](SharedPrimeGauss.md#an-odd-multiplicity-prime-on-the-third-term) · [Research record](research/records/odd-multiplicity-divisor-at-a-shared-prime-exponent.json) |
 | <a name="congruences-at-exponents-dividing-the-other-terms"></a>Congruences at exponents dividing the other terms | Let a prime $p>L(D)$ on the even term divide an odd companion. At even height the odd squarefree parts determine a quadratic element satisfying a congruence modulo $p^2$. For an even difference of odd squares, $2^{p-1}\equiv1\pmod{p^2}$, with modulus $p^3$ if the even term admits exponent $p^2$. At an odd height of prime exponent $u\ge5$ with principal descent, if both summands have labels $p_i>L(D)$ at least $u$ dividing the height, at least one must pass the base-two test. [Proof and conditions](CompanionExponentDivisors.md) · [Research record](research/records/coefficient-tests-at-large-exponents-dividing-companions.json) |
 | <a name="one-large-prime-on-a-summand-at-odd-height"></a>One large prime on a summand at odd height | Write $X+Y=C^p$ with $C$ odd and $p\ge5$ prime. Let $X$ have at most one prime greater than $B$ outside $2D$. For $p>K_0(D,B)$ a computable height bound independent of that prime holds when $p\nmid Y$ or $C$ itself has a power exponent at least three. For $p\le K_0$ the bound holds when the quadratic ideal class is principal. Both summand exponents are free. [Proof](OnePrimeOnASummand.md#an-effective-bound-at-odd-height) · [Research record](research/records/height-from-a-sparse-summand-at-odd-prime-power-height.json) |
 | <a name="height-index-divisors-force-distinct-primes"></a>Divisors of the height index force distinct primes | For an odd height $C^n$ with $n$ coprime to six times the quadratic class number, each divisor $m\mid n$ with $m>30$ and $2m-1>B$ forces a distinct prime greater than $B$ outside $2D$ on each summand. An actual $p^2$-th power height with $p>K_0(D,B)$ forces two on each. [Proof](OnePrimeOnASummand.md#several-divisors-of-the-height-index) · [Research record](research/records/large-primes-on-each-summand-from-divisors-of-an-odd-height-index.json) |
@@ -726,6 +731,7 @@ Each route links to its hypotheses and evidence. The [full results catalogue](Re
 
 | Route | Reopening condition and evidence |
 | --- | --- |
+| <a name="the-remaining-shared-exponent-placements"></a>The remaining shared-exponent placements | In the surviving placements a bound must use the same signed bases in the linear and cyclotomic factors. Even a principal ideal root leaves the size of the specified quadratic generator uncontrolled. On disjoint labels, adjoining a missing root gives the same norm on both conjugate products. [Exact factors and missing estimate](SharedPrimeGauss.md#what-remains-with-or-without-the-shared-root) · [Open record](research/records/two-bounded-exponents-when-a-prime-label-is-shared.json) |
 | <a name="bounding-labels-that-divide-other-terms"></a>Bounding labels that divide other terms | The fixed-element congruences give no effective bound on the primes that pass. A nonsquare difference also admits a real unit parameter. At $D=17$, primitive sums with a genuine height power realize all permitted arrangements for suitable unbounded labels, while the two summands have maximal global exponent two. A bound must use the whole powers on all three terms together at the same $D$. [Controls and exact scope](CompanionCarrierControls.md) · [Open record](research/records/two-exponents-when-every-large-label-divides-a-companion.json) |
 | <a name="one-unrestricted-prime-in-all-placements"></a>One unrestricted prime in all placements | At large odd height exponent $p$, a designated summand can leave $p$ dividing the opposite summand. The quadratic estimate then introduces $p$ into its bound unless the height base has another power exponent. A prime on the height itself is absent from both Lehmer factors. Controlling these configurations, even heights and the remaining small exponents would extend the bound. [Exact correction and height placement](OnePrimeOnASummand.md#the-remaining-correction) · [Open question](research/records/height-with-one-unrestricted-prime-on-a-term.json) |
 | <a name="two-exponents-at-unrestricted-height"></a>Two exponents from the squarefree part at unrestricted height | The six conic factors do not transfer a prime exponent occurring on just two lines to a third line as an identity. A new argument must use the three powers of the actual integer point when large primes enter every chart denominator. A bound would give finitely many heights for each $D$. [Geometric obstruction](research/records/power-ratios-of-lines-on-the-six-factor-conic-cover.json) · [Open question](research/records/two-exponents-from-the-squarefree-part-of-the-product.json) |
