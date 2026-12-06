@@ -4,7 +4,7 @@
   "id": "fourth-power-on-the-square-branch-at-any-height",
   "question": "Can a fourth power occur on the square branch at any height?",
   "source": "Results.md#fourth-powers-on-the-square-branch-at-every-height",
-  "based_on": "b15ee6cb2e94073f42129e4b1c772e87a5e97498",
+  "based_on": "5ee41276c25d5ddf232f9b632ea11bc93e242ba9",
   "hypotheses": [
     {
       "role": "setting",
@@ -21,9 +21,9 @@
     }
   ],
   "claim": "There is no such primitive equality with a whole fourth power, at any height and with no restriction on the other prime exponents or other base primes.",
-  "connection": "An exclusion removes every fourth power from the gcd-two branch of a least counterexample and also covers nonminimal equalities with these hypotheses. All-odd labels in that branch and gcd one remain.",
-  "method": "Checked the signed fifth-power list and every coprime half at even exponent three. Tested the surviving primitive-sextic parameters in both directions, certified the elliptic factors of its Jacobian, compared the published bielliptic point database and checked the companion power on the finite box.",
-  "outcome": "inconclusive",
+  "connection": "Any primitive three-power equality with a whole fourth power must have a prime above three of odd multiplicity on a different term. This applies at all heights, allowing any exponents and prime factors on the other two terms.",
+  "method": "Combine the signed fifth-power list and coprime cubic halves with the full rational-point determination on the remaining genus-two curve. Its unique positive root parameters give 29, which is prime.",
+  "outcome": "proved",
   "evidence": [
     {
       "kind": "written_proof",
@@ -68,9 +68,15 @@
       "command": "uv run --python 3.13 --with cypari==2.5.7 python -B verify_fourth_power_square_branch.py",
       "scope": "PARI 2.15.4 certifies the actual cubic fields in four algebraic 2-descents. Rank/torsion orders for constants 4,16,108,−2 are (0,3),(0,3),(1,1),(1,1). Also checks the signed rows modulo 24, the mod-nine test, Bruin’s exceptional values, and three minimal genus-two discriminants. Only m=n=1 occurs in the bounded point test.",
       "domain": "Exactly the five square-class pairs, the four specified elliptic curves and three specified genus-two models. For the finite point check every coprime pair of positive integers 1≤m,n≤200 is tested, with both signs of the rational coordinates equivalent."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "SquareBranchRationalPoints.md#companion-and-scope",
+      "scope": "Combines the all-height reduction with the complete rational-point list and evaluates the companion at the unique absolute coordinate pair. Primality of 29 excludes every allowable exponent simultaneously."
     }
   ],
-  "remaining": "No eligible point and no complete list on y²=27−2x⁶ have been established. The remaining condition is that 27n⁶+2m⁶ be an integer s-th power on the same rational point with |x|=m/n in lowest terms and s prime ≥11. Classical Chabauty has rank equal to genus here. This fixed point question concerns G=2 with a whole fourth power only.",
+  "remaining": "The collective gcd-one branch remains, including fourth powers there. On the gcd-two branch an equality with no whole fourth power remains possible under this test.",
   "related": [
     {
       "relation": "depends_on",
@@ -91,6 +97,10 @@
     {
       "relation": "consults",
       "id": "genus-two-reduction-for-a-square-branch-fourth-power"
+    },
+    {
+      "relation": "depends_on",
+      "id": "rational-points-on-the-square-branch-fourth-power-curve"
     }
   ]
 }

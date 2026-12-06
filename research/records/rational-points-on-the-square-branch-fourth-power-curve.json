@@ -4,7 +4,7 @@
   "id": "rational-points-on-the-square-branch-fourth-power-curve",
   "question": "Are the four known rational points the only ones on the fourth-power curve?",
   "source": "Results.md#rational-points-on-the-fourth-power-curve",
-  "based_on": "f3ab42ce7ef2c1942c80f9326928b70baa9825b4",
+  "based_on": "5ee41276c25d5ddf232f9b632ea11bc93e242ba9",
   "hypotheses": [
     {
       "role": "setting",
@@ -22,9 +22,9 @@
     }
   ],
   "claim": "D(Q) consists exactly of (1,5), (1,−5), (−1,5), and (−1,−5).",
-  "connection": "Every listed point has companion 29. Completeness would exclude a whole fourth power in every primitive equality of the gcd-two branch at all heights, with the remaining exponent free. A further rational point must satisfy the companion-power condition to give a counterexample. The rest of the gcd-two branch and the gcd-one branch survive.",
-  "method": "Apply the explicit bielliptic quadratic Chabauty criterion of Bianchi–Padurariu to these models and the known infinite-order points. Start at the good ordinary prime seven, track the heights at bad primes, precision, root multiplicities and all residue classes. Use further local information or a Mordell–Weil sieve on any extra classes whose rationality remains undecided.",
-  "outcome": "open",
+  "connection": "The four points all give companion 29. This excludes a whole fourth power in every primitive equality with even multiplicities above three, at any height.",
+  "method": "Apply Bianchi–Padurariu on the two minimal elliptic quotients with a singleton bad-prime height. Certify the series reductions and simple roots on all twelve disks at seven. Compare both quotient indices modulo seven using the reductions modulo 49 and at 31, with seven-primary saturation proved from the reduction orders.",
+  "outcome": "proved",
   "evidence": [
     {
       "kind": "written_proof",
@@ -52,9 +52,41 @@
       "covers": "support",
       "source": "https://arxiv.org/pdf/2212.11635#page=8",
       "scope": "Bianchi–Padurariu, Theorem 2.3 supplies a finite set of admissible p-adic height values. Sections 3–4 give precision analysis and a possible Mordell–Weil sieve. Their database results do not determine D(Q)."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "SquareBranchRationalPoints.md",
+      "scope": "Computes the local heights for all rational points, including arbitrary denominators at three. Proves completeness of the list from the analytic precision, simple roots, rank-one indices and finite reductions. Tests the actual integer companion at every point."
+    },
+    {
+      "kind": "computation",
+      "covers": "support",
+      "source": "verify_square_branch_rational_points.py",
+      "command": "sage -python verify_square_branch_rational_points.py",
+      "domain": "SageMath 10.9, pinned Bianchi–Padurariu source 209117b1647f1114e10abb99c720bf911eb10e6f. All twelve points over F7 and all 24 over F31. The 7-adic working precision is 22 and all 22 retained coefficients have absolute precision at least 16.",
+      "scope": "Certifies the three reduced height polynomials and their sign translates. All 24 zeros are simple. Computes both formal-group depths, the six pairs of quotient indices modulo 49 and the simultaneous image at 31. Only the known sign orbit passes."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://arxiv.org/pdf/2212.11635#page=17",
+      "scope": "Proposition 3.12 and Lemma 3.13 bound the full analytic tail by 7^18 after scaling the parameter. Hensel's lemma proves uniqueness at each of the observed residue roots."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://github.com/bianchifrancesca/QC_bielliptic/blob/209117b1647f1114e10abb99c720bf911eb10e6f/qc_g2_bielliptic.sage",
+      "scope": "The verified source supplies the quadratic Chabauty function and its minimal-model correction. The replay checks its SHA-256, adapts the infinity convention for SageMath 10.9 and reads the series before point recognition."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://doi.org/10.1090/conm/796/16003",
+      "scope": "Bianchi–Padurariu's published Theorem 2.4 is Theorem 2.3 in the cited preprint. The published precision results are Proposition 3.12 and Lemma 3.13. The rational-point list here uses a separate calculation on this curve."
     }
   ],
-  "remaining": "Compute a certified containment for D(Q) and decide any extra p-adic classes, or give the actual additional rational points. For the original Beal question an independent exclusion of the companion power at all rational points would also suffice.",
+  "remaining": "The rational-point and fourth-power questions on this branch are settled. Primitive equalities with collective gcd one or with gcd two and no fourth power remain outside this exclusion.",
   "related": [
     {
       "relation": "depends_on",

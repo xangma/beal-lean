@@ -66,7 +66,7 @@
       "scope": "Bianchi–Padurariu, database definition and Theorem 1.2. The 411 small-discriminant curves and both named supplementary models are distinguished from the residual curve by their minimal discriminants."
     }
   ],
-  "remaining": "An unrestricted companion-power exclusion on the residual genus-two curve is missing. The point m=n=1 gives 5⁴+6³=29², where 29 is prime. The G=1 branch and the G=2 branch without a fourth power remain outside this claim.",
+  "remaining": "The linked complete rational-point list settles the residual companion condition. Every point gives companion 29, so there is no whole fourth power on the gcd-two branch. The gcd-one branch and gcd two without a whole fourth power remain.",
   "related": [
     {
       "relation": "extends",
@@ -83,6 +83,10 @@
     {
       "relation": "depends_on",
       "id": "common-exponent-of-multiplicities-outside-two-and-three"
+    },
+    {
+      "relation": "consults",
+      "id": "rational-points-on-the-square-branch-fourth-power-curve"
     }
   ]
 }
