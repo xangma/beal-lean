@@ -1,0 +1,26 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "simultaneous-carrier-depths-on-primitive-conic-sums",
+  "question": "Can a single primitive integer sum realize the prescribed depths at all the incident exponent primes?",
+  "source": "CompanionCarrierControls.md",
+  "based_on": "8eed253fefcec02fb1204c8abab99806d4e94f7b",
+  "hypotheses": [
+    {"role": "setting", "statement": "Assign odd prime labels e₁,e₂,r to the even summand, odd summand and height. Prescribe the unique term divisible by each distinct large label, different from all its source terms. For each assigned prime ℓ choose h_ℓ≥1 and prescribe valuation 2h_ℓ times the carrier's label. Also prescribe even-summand depth 2e₁h₂ with h₂≥1."},
+    {"role": "extra", "statement": "Construct controls at D=17. Choose the large labels above L(17) completely split in Q(i,√2,√(1+4i),√(1−4i)). If r labels a summand as well, require the other large labels to split in Q(μ_r,√[r]2). One label may instead be 3 without an assigned prime. Solvability is claimed for these unbounded label choices and every allowed assignment on them."}
+  ],
+  "claim": "Infinitely many positive primitive sums of square classes 1,1,17 realize the prescribed carrier depths and all three prescribed powers locally at the assigned primes, 2 and 17. The height has maximal global exponent r and both summands have maximal exponent two. For distinct labels r may moreover be chosen 1 mod (e₁e₂)² so both incoming Fermat quotient identities pass whenever applicable. A second globalization of the same data makes both summands genuine higher powers of maximal exponents 2e₁ and 2e₂, while a new prime of valuation one on the height certifies failure of the target power and changes the squarefree product.",
+  "connection": "Cycles, two labels on one companion, shared labels and a height with only the small label 3 can satisfy the exact signed depth and local power tests on the same integers. Recovering all three global powers and fixed D simultaneously is the outstanding implication for Beal.",
+  "method": "Use A+iB=((1+4i)(f+ig)²)^r. Control its two independent components at each split prime, impose exact dyadic depth by Hensel lifting, and choose one coprime integral parameter pair by CRT. Two separate simple primes on the coordinates witness the failure of both extra global labels. Alternatively approximate the roots of the two summands globally and force a simple new height prime.",
+  "outcome": "proved",
+  "evidence": [
+    {"kind": "written_proof", "covers": "claim", "source": "CompanionCarrierControls.md", "scope": "Gives the unbounded prime choices and both global constructions with the required exact depths and unit conditions. Includes the loss of v_ℓ(r) in choosing a local parameter, repeated labels, a single small label and arbitrary h_ℓ. The control's local tests do not assert global Lehmer or conic-class identities arising from a missing power."},
+    {"kind": "lean_proof", "covers": "support", "source": "CompanionExponentDivisors.lean", "declaration": "Beal.CompanionExponentDivisors.norm_seventeen", "command": "lean CompanionExponentDivisors.lean", "scope": "Checks the norm of the Gaussian seed for all parameters; the global coprimality, support and CRT are proved in the note."},
+    {"kind": "computation", "covers": "support", "source": "verify_companion_exponent_divisors.py", "command": "python3 -I -B verify_companion_exponent_divisors.py", "domain": "One coprime CRT pair, e₁=281, e₂=353, r=409, with the cycle X→Y→H→X. Two coordinate primes are 569 and 593. For the separate fresh-height prescription t=33889.", "scope": "Checks v₂(X)=562, v₁₇(H)=409 and depths 706,818,562 at the three carriers on the same sum. All three actual local power tests pass at each of the five prescribed places. Depth two at the extra coordinate primes certifies failure of both summand labels globally. At 33889 a separate root satisfies 1+b^(2·353)=33889 mod 33889²; this last check concerns one modulus of the second CRT proof."}
+  ],
+  "remaining": "At fixed D the construction preserves only the height as a global power of exponent greater than two. The second construction preserves two higher powers and loses the fixed global D and third power. Neither establishes unbounded labels on a genuine three-power equality or refutes the requested M(D).",
+  "related": [
+    {"relation": "extends", "id": "two-exponents-when-every-large-label-divides-a-companion"},
+    {"relation": "consults", "id": "coefficient-tests-at-large-exponents-dividing-companions"}
+  ]
+}

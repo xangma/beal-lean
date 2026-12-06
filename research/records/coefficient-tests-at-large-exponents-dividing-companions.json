@@ -1,0 +1,31 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "coefficient-tests-at-large-exponents-dividing-companions",
+  "question": "What coefficient congruences hold at an exponent prime that divides an actual companion?",
+  "source": "CompanionExponentDivisors.md#the-dyadic-condition-at-the-even-terms-own-exponents",
+  "based_on": "8eed253fefcec02fb1204c8abab99806d4e94f7b",
+  "hypotheses": [
+    {"role": "setting", "statement": "Take any primitive positive equality of three nonunit powers at any height. Write D=sf(XYH), L=max(30,2D,max_{d|D} h(Q(√−d))). The reduced labels on each term are 4, when available, and all its actual odd prime exponents. There is no support bound or assumed repeated label."},
+    {"role": "extra", "statement": "For the even-term test, p>L labels the even term and divides an odd companion O. Write a for the valuation of the maximal even-term exponent at p, d=v_p(O)/2, and F,G for the odd terms' squarefree parts. If the even term is a summand, put F on the height. In the real quadratic case the same sign and unit exponent must be used for every such p."},
+    {"role": "extra", "statement": "For the incoming tests at an odd height C^u, use prime u≥5 with principal oriented quadratic class. Principality holds for u>L. Use large summand labels p>L dividing C, with p different from u as ensured on the stated divisibility branch."},
+    {"role": "reported", "statement": "A whole fourth power and a different square force the third term to have only the reduced label 3.", "source": "FourthPowerAndSquare.md"},
+    {"role": "reported", "statement": "At odd prime-power height with principal descent, each powered summand gives a signed factor test on the full base, corrected by u on exactly the side containing u.", "source": "LehmerBaseResidues.md#signed-criterion"}
+  ],
+  "claim": "At even height, take Δ=−FG, h=h(Q(√Δ)), θ=π/π̄ from either dyadic prime to its h-th power, N_p=p−(Δ/p). Then min(v_𝔭(θ^N_p−1),a+1)=min(d,a+1) at either place over p normalized by v_𝔭(p)=1. Thus the fixed quadratic element is Wieferich at every such p. For the difference of two odd squares the same formula holds with θ=2 and N_p=p−1, and a≥2 forces p³|2^(p−1)−1. For a nonsquare difference take Δ=FG and replace θ in the formula by θ^(±2)ε^j for one sign and one exponent of a norm-one fundamental unit, simultaneously at all p. At the specified odd height, (u−1)Q_p(2)=uQ_p(c) mod p, with c=u on the side containing u and c=1 otherwise. Two incoming summand labels both at least u require at least one base-two Wieferich prime.",
+  "connection": "These conditions exclude specified assignments of actual large exponents to companion terms at all heights. On an even height or split difference, a large exponent failing the fixed-element test modulo p² must avoid both companions. On the divisibility branch, if the even term has no large Wieferich exponent and one odd term has a small label, two labels are bounded by L. The coefficient test allows unbounded additional base primes and also distinguishes higher powers of the same exponent.",
+  "method": "Track the norm of (Fx+y√Δ)/2. Its odd trace selects one place over 2, with exponent nv₂(W)−2 for E=W^n. Quotient by the conjugate and principalize with a class number prime to p. At the carrier t differs from +1 or −1 at depth d. Norm-one units raised to n give trivial principal residue through depth a+1. For a real field solve simultaneous unit-exponent congruences in the cyclic norm-one groups. Use rational halves in the split case and the signed Lehmer tests on both odd-height summands at the actual p² dividing C.",
+  "outcome": "proved",
+  "evidence": [
+    {"kind": "written_proof", "covers": "claim", "source": "CompanionExponentDivisors.md", "scope": "Proves the three even-term cases, support and label corrections, exact compatibility for a common real unit in the local norm-one groups, and the simultaneous odd-height implication. Includes the distinction between the local tests, a global generator and a uniform label bound."},
+    {"kind": "lean_proof", "covers": "support", "source": "CompanionExponentDivisors.lean", "declaration": "Beal.CompanionExponentDivisors.signed_norm", "command": "lean CompanionExponentDivisors.lean", "scope": "Verifies the signed polynomial norm identity over a commutative ring; recover_depth proves the untruncation implication for natural-number depths. The ideal and local-group arguments are in the written proof."},
+    {"kind": "computation", "covers": "support", "source": "verify_companion_exponent_divisors.py", "command": "python3 -I -B verify_companion_exponent_divisors.py", "domain": "Δ=−7 at 31, base two at 1093, and the incoming side at 353 in the D=17 control.", "scope": "At 31 the coefficient of √−7 in θ^32 mod 31² is 217 and the constant is 1. At 1093 the depth-two coefficient is 487 mod 1093. The uncorrected 353-test for height label 409 in the control has nonzero residue 163."},
+    {"kind": "reference", "covers": "support", "source": "https://www.jmilne.org/math/CourseNotes/ANT.pdf#page=72", "scope": "Theorem 4.3 gives the quadratic Minkowski bound used to verify h(Q(√Δ))<p in the real case; no analytic class-number assumption is made."}
+  ],
+  "remaining": "Passing the tests permits a global unit and powered generator still to be determined. The exact local class condition need not bound an exponent, and the odd-height implication requires its specified placement. A computable second-label bound from D alone on the full divisibility branch remains open.",
+  "related": [
+    {"relation": "extends", "id": "two-exponents-when-every-large-label-divides-a-companion"},
+    {"relation": "depends_on", "id": "signed-lehmer-power-classes-modulo-the-right-base"},
+    {"relation": "depends_on", "id": "even-cubic-reduction-for-a-fourth-power-and-a-square"}
+  ]
+}
