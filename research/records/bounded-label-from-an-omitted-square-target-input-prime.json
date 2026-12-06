@@ -1,0 +1,28 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "bounded-label-from-an-omitted-square-target-input-prime",
+  "question": "When does a prime on a power input bound an actual label in terms of the squarefree part?",
+  "source": "Results.md#modular-levels-at-the-squarefree-part-on-two-terms",
+  "based_on": "c7583d62da2922fb89df11fb3ab29864cf59fdf3",
+  "hypotheses": [
+    {"role": "setting", "statement": "Any primitive positive equality of three nonunit powers. D=sf(XYH), b=max(163,P(D)), M_D=2^8 D_odd², and h_D is the dimension of the weight-two trivial-character space at M_D."},
+    {"role": "extra", "statement": "For the trace bound use a successful square-target ordering at an actual p>b with an odd t≤b on either power input of p-divisible multiplicity, or t=2 on a power input with full dyadic depth k≥7 and k≡6 mod p. In the shared-label corollary it suffices that either shared term has an odd prime divisor ≤b. In the disjoint-label corollary the weighted odd companion lacking p must itself also admit a successful large designation."}
+  ],
+  "claim": "At the removed t, p≤(1+√t)^(2h_D). A shared odd label on a pair carrying any odd divisor t≤b is therefore bounded by the computable K(D)=max(b,(1+b)^(2h_D)), giving fixed-D finiteness of heights there. If an ordering succeeds using an odd weighted companion which lacks p, every successful large label on that companion is at most K(D).",
+  "connection": "This bounds two genuine labels in a shared-pair subfamily without imposing any residue or odd-multiplicity condition on the cyclotomic cofactor. For independently labelled terms the odd coefficient prime in one comparison is supplied on the input removed in the other.",
+  "method": "Compare the Tate trace ±(t+1) with the conjugate bounds for a_t at the minimal level. The nonzero norm is divisible by p and the degree is bounded by h_D. A nontrivial coefficient in a successful ordering with an odd weighted companion has an odd divisor of D, which is removed when that companion itself is designated. Use the signed hyperbolic projection for height finiteness on the shared subfamily.",
+  "outcome": "proved",
+  "evidence": [
+    {"kind": "written_proof", "covers": "claim", "source": "SquareTargetLevels.md", "scope": "The sections on a bounded label and on coverage give the trace bound for each target, the shared-pair finiteness assertion, and the transfer to a second successful comparison on the same odd term."},
+    {"kind": "reference", "covers": "support", "source": "https://doi.org/10.4153/CJM-2004-002-2", "scope": "Bennett–Skinner Lemma 4.2 and Proposition 4.3 give the odd-prime trace comparisons. At a removed multiplicative 2 the written argument uses Tate uniformization directly."},
+    {"kind": "reference", "covers": "support", "source": "https://www.numdam.org/item/PMIHES_1974__43__273_0.pdf#page=31", "scope": "Deligne, Théorème 8.2, applied to each conjugate normalized cuspidal newform of weight two at t prime to its level."},
+    {"kind": "written_proof", "covers": "support", "source": "OddMultiplicityHeight.md#a-finite-list-for-every-prime-cutoff", "scope": "Proper signed diagonal projection and Darmon–Granville finiteness, here with fixed (2p,2p,2) after bounding the shared p."}
+  ],
+  "remaining": "There is no uniform supply here of two successful orderings or of a bounded removed prime on each one. Odd primes of D can all be on the square side, and a successful coefficient on an even input can be supported at two. The height finiteness assertion is qualitative and leaves isolated equalities possible.",
+  "related": [
+    {"relation": "depends_on", "id": "exact-square-target-level-at-the-squarefree-part"},
+    {"relation": "extends", "id": "two-bounded-exponents-when-a-prime-label-is-shared"},
+    {"relation": "consults", "id": "odd-multiplicity-divisor-at-a-shared-prime-exponent"}
+  ]
+}

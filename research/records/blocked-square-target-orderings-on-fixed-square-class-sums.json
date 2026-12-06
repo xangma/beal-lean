@@ -1,0 +1,25 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "blocked-square-target-orderings-on-fixed-square-class-sums",
+  "question": "Can both companion choices fail the valuation test on an exact sum with fixed D and locally compatible labels?",
+  "source": "Results.md#modular-levels-at-the-squarefree-part-on-two-terms",
+  "based_on": "c7583d62da2922fb89df11fb3ab29864cf59fdf3",
+  "hypotheses": [
+    {"role": "setting", "statement": "Prescribe any distinct primes p,q>163 and r=3 or any further prime r>163. The example class consists of primitive positive integer sums of squarefree product part D=2. Only the even term is required to carry its assigned higher power globally."}
+  ],
+  "claim": "Infinitely many such sums have terms X,E,H of maximal exponents 2,r,2, depths v17(X)=2p, v5(E)=10r and v41(H)=2q, and all the assigned p,r,q powers locally at 2,3,5,17,41,p,q,r. The designated labels each encounter a valuation indivisible by that label on both other terms. For large r this blocks both orderings of a genuine whole r-power.",
+  "connection": "Exact addition at fixed D, one genuine whole power and simultaneous local tests at both the blocking primes and the exponent primes allow the first uncovered valuation pattern. The two odd labels would have to hold over the integers in a Beal equality.",
+  "method": "Choose 4k=(2^j c^10)^r with k a fifth power, and use (k−1)²+4k=(k+1)². Hensel lifting at 17 and 41 and CRT impose the two exact odd-term depths and the local conditions at all labels. The even term's depths at 2 and 5 give its maximal exponent. Mihăilescu's theorem gives the two odd maximal exponents.",
+  "outcome": "proved",
+  "evidence": [
+    {"kind": "written_proof", "covers": "claim", "source": "SquareTargetLevels.md#an-exact-additive-control-at-fixed-squarefree-part", "scope": "Parameter-uniform Hensel and CRT construction for the full stated label range and rigorous verification of the local and global powers actually present."},
+    {"kind": "lean_proof", "covers": "support", "source": "SquareTargetLevels.lean", "command": "lean SquareTargetLevels.lean", "declaration": "Beal.SquareTargetLevels.fixed_square_class_sum", "scope": "Polynomial addition identity over a commutative ring."},
+    {"kind": "computation", "covers": "support", "source": "verify_square_target_levels.py", "command": "python3 -B verify_square_target_levels.py", "domain": "(p,q,r)=(167,173,3),(167,173,179), constructed by exact Newton lifting and CRT.", "scope": "Verifies the integer sums, pairwise gcds, D=2, exact global rth powers, required local root conditions and blocking depths (334,30,346) and (334,1790,346), respectively."}
+  ],
+  "remaining": "The examples cannot refute the two-term claim on genuine three-power equalities. They lack both odd global powers, and they impose local power tests only at the named places.",
+  "related": [
+    {"relation": "extends", "id": "two-term-level-lowering-at-the-squarefree-part"},
+    {"relation": "consults", "id": "simultaneous-carrier-depths-on-primitive-conic-sums"}
+  ]
+}

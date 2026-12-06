@@ -1,0 +1,28 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "exact-square-target-level-at-the-squarefree-part",
+  "question": "Which signed orderings give a weight-two comparison at a level supported on the squarefree part and two?",
+  "source": "Results.md#modular-levels-at-the-squarefree-part-on-two-terms",
+  "based_on": "c7583d62da2922fb89df11fb3ab29864cf59fdf3",
+  "hypotheses": [
+    {"role": "setting", "statement": "Any primitive positive X+Y=H in three nonunit whole powers, of any height. All actual reduced labels are allowed. Put D=sf(XYH) and b=max(163,P(D)), with P(1)=1."},
+    {"role": "extra", "statement": "Designate any whole term U with an actual prime exponent p>b. Choose either remaining term V as the weighted power input, leaving the third as the positive square side Cz². Signs are absorbed into the input roots."},
+    {"role": "reported", "statement": "Bennett–Skinner's three models and Lemma 2.1 determine discriminants and conductors for the normalized signed equation.", "source": "https://doi.org/10.4153/CJM-2004-002-2"},
+    {"role": "reported", "statement": "Freitas–Siksek Theorem 7 gives weight-two lowering at the minimal level for a modular irreducible elliptic curve satisfying its ramification, semistability and discriminant hypotheses at p.", "source": "https://arxiv.org/pdf/1307.3162#page=7"}
+  ],
+  "claim": "The resulting Bennett–Skinner representation occurs in weight two with trivial character and level prime to p supported on 2D exactly when p divides v_l(V) at every prime l of V outside 2D, including p itself. On success its minimal level divides 2^8 D_odd². The written formula gives the prime-to-p conductor at every ordering and its precise dyadic exponent. Every actual shared odd prime counts both of its terms under the direct-or-comparison rule.",
+  "connection": "This identifies the exact extra divisibility an uncounted term requires of either companion and gives a computable set of levels for all successful orderings at fixed D. It applies independently of all three labels, placements and multiplicities.",
+  "method": "Use the full pth-power-free coefficient, the minimal discriminant and the Tate parameter. At p compare finite flatness with the unit Kummer classes. Check the full even depth in the multiplicative case, use Mazur at p>163 and apply weight-two level lowering. The determinant and p coprime to phi of the level remove the character.",
+  "outcome": "proved",
+  "evidence": [
+    {"kind": "written_proof", "covers": "claim", "source": "SquareTargetLevels.md#the-residual-conductor-and-the-weight", "scope": "Necessary and sufficient conductor and finite-flat test, exact dyadic cases, all signs and shared presentations. Absolute irreducibility allows arbitrary residue fields of comparison forms."},
+    {"kind": "lean_proof", "covers": "support", "source": "SquareTargetLevels.lean", "command": "lean SquareTargetLevels.lean", "declaration": "Beal.SquareTargetLevels.first_model_invariants; Beal.SquareTargetLevels.companion_root_depth", "scope": "Two polynomial invariants over a commutative ring and the exact cancellation of 2e from a companion valuation coprime to p. The local conductor and modularity deductions are written proofs."},
+    {"kind": "computation", "covers": "support", "source": "verify_square_target_levels.py", "command": "python3 -B verify_square_target_levels.py", "domain": "Dyadic input depths 3,4,5,6,7,167,173, both even-square-side parities, and depths 6,334 in both input roles or a square-side root at characteristic 167.", "scope": "Checks discriminants, c4 and the multiplicative depth test, including the loss of 2 at depth 6+p and the local valuation entering finite flatness. These invariant checks impose no three-power hypothesis."}
+  ],
+  "remaining": "The original powers on a differently labelled companion imply even multiples of its own odd label outside 2D, or multiples of four for a fourth power. They do not supply the additional divisibility in this argument. Whether two distinct terms must always count remains open.",
+  "related": [
+    {"relation": "extends", "id": "two-term-level-lowering-at-the-squarefree-part"},
+    {"relation": "consults", "id": "fixed-rational-curves-for-a-common-prime-exponent"}
+  ]
+}
