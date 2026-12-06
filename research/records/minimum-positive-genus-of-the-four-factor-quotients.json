@@ -1,0 +1,29 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "minimum-positive-genus-of-the-four-factor-quotients",
+  "question": "What is the exact minimum positive genus over all geometric symmetry quotients of the four-factor curve?",
+  "source": "Results.md#quotients-of-the-curve-from-four-conic-factors",
+  "based_on": "ce82d6f5a58b04d8a43497c0e4aee5465423911b",
+  "hypotheses": [
+    {"role": "setting", "statement": "For every two distinct odd primes p,q, take the smooth projective model over Q̄ of y^q=(x^p−1)/(x^p+1), or any curve geometrically isomorphic to it. Allow every subgroup J of the full geometric automorphism group."},
+    {"role": "reported", "statement": "Two generating rational subfields of indices m,m give genus at most (m−1)² by Castelnuovo–Severi.", "source": "https://intlpress.com/site/pub/files/_fulltext/journals/mrl/2007/0014/0004/MRL-2007-0014-0004-a014.pdf#page=3"},
+    {"role": "reported", "statement": "In characteristic zero Riemann–Hurwitz for a finite automorphism group counts the sum of |J_P|−1 over all points.", "source": "https://stacks.math.columbia.edu/tag/0C1B"}
+  ],
+  "claim": "Write g=(p−1)(q−1). The full group is the product of dihedral groups of orders 2p,2q. Every J meeting the rotation group μ_p×μ_q nontrivially gives genus zero. Every other J has order 1, 2 or 4 and gives genus g/|J|. All three positive genera occur, so the exact minimum is g/4.",
+  "connection": "Even after passage from the arithmetic coefficient field to the algebraic closure, these symmetry quotients cannot have bounded positive genus as the two selected labels grow. This closes the proposed bounded-genus step on genuine twist points without excluding a Beal equality.",
+  "method": "Riemann–Hurwitz gives g from the simple zeros and poles. The smaller prime-degree rational subfield is unique by Castelnuovo–Severi and primality of its index. The faithful base action preserves a regular polygon on the complex unit circle, giving the sharp automorphism bound 4pq. Count the fixed points of the three visible involutions and their rotation conjugates and apply Riemann–Hurwitz to each subgroup disjoint from rotations.",
+  "outcome": "proved",
+  "evidence": [
+    {"kind": "written_proof", "covers": "claim", "source": "FourConicFactorQuotients.md#the-full-geometric-automorphism-group", "scope": "All distinct odd primes in either order. Proves that every automorphism descends to the same smaller-degree projection and that the visible rotations and involutions attain the full bound."},
+    {"kind": "written_proof", "covers": "claim", "source": "FourConicFactorQuotients.md#minimum-positive-quotient-genus", "scope": "All geometric subgroups, including conjugate lifts, the projective boundary and the attaining Klein four group. Gives the entire quotient-genus classification."},
+    {"kind": "lean_proof", "covers": "support", "source": "FourConicFactorQuotients.lean", "declaration": "Beal.FourConicFactorQuotients.signed_branch_symmetries", "command": "lean FourConicFactorQuotients.lean", "scope": "Both generators preserve the bihomogeneous equation on the powered coordinates with the indicated signs."},
+    {"kind": "lean_proof", "covers": "support", "source": "FourConicFactorQuotients.lean", "declaration": "Beal.FourConicFactorQuotients.quotient_genus_product", "command": "lean FourConicFactorQuotients.lean", "scope": "The integral Riemann–Hurwitz equation with two fixed points per nonidentity element implies g=|J|g_J."},
+    {"kind": "computation", "covers": "support", "source": "verify_four_conic_factor_quotients.py", "command": "uv run verify_four_conic_factor_quotients.py", "domain": "Exact homogeneous coordinates in Q(i) on {0,∞,1,−1,i,−i} in both slots. For each visible involution all fixed candidates lie here. The four possible pairs of odd residue classes modulo four cover the evaluations for every odd p,q.", "scope": "Checks the exact fixed sets of all three involutions including boundary points, using SymPy 1.14.0. Completeness of the automorphism group is proved in the note."}
+  ],
+  "remaining": "This classification covers quotients by geometric automorphisms. General maps, Jacobian factors, and the arithmetic conditions on positive primitive twist points require separate input.",
+  "related": [
+    {"relation": "refutes", "id": "bounded-genus-quotients-of-the-four-conic-factors"},
+    {"relation": "consults", "id": "twist-from-four-marked-conic-factors"}
+  ]
+}

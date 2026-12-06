@@ -1,0 +1,26 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "twist-from-four-marked-conic-factors",
+  "question": "What point on the four-factor twist and which exact valuations does the original primitive equality supply?",
+  "source": "Results.md#quotients-of-the-curve-from-four-conic-factors",
+  "based_on": "ce82d6f5a58b04d8a43497c0e4aee5465423911b",
+  "hypotheses": [
+    {"role": "setting", "statement": "Any primitive positive three-nonunit-power equality M₁+M₂=M₃ at any height. Write Mᵢ=dᵢzᵢ² with positive squarefree dᵢ, D=d₁d₂d₃, and (A₁,A₂,A₃)=(d₁,d₂,−d₃). The equation supplies these data and the conic."},
+    {"role": "extra", "statement": "Select two distinct terms i,j carrying distinct odd prime whole labels p,q. The third slot k, its label, all prime support, all multiplicities and the parity placement are free."}
+  ],
+  "claim": "In K=Q(√(−Aᵢ/Aₖ),√(−Aⱼ/Aₖ)), the two ordered factor ratios t,h on the original point satisfy h=(t−1)/(t+1). For every prime ideal v over ℓ∤2D their absolute valuations are exactly vℓ(Mᵢ)/2 and vℓ(Mⱼ)/2. For a computable S fixed by the coefficient allocation, they equal εξ^p and ηυ^q with ξ,υ in K* and ε,η S-units. Thus the same primitive input yields a K-point on ηυ^q=(εξ^p−1)/(εξ^p+1), geometrically a twist of C_{p,q}.",
+  "connection": "This retains the full depths at the actual moving primes, including primes equal to a label outside 2D. The extra power on the third coordinate remains an arithmetic condition on the same projective point.",
+  "method": "Scale to U²+V²=W² and use the projective coordinates [2mn:m²−n²:m²+n²]. The factors of the two norm identities with products U² and V² are disjoint at every place over a good prime dividing the corresponding coordinate. Localize once to principalize the fractional ideal roots of the two ratios.",
+  "outcome": "proved",
+  "evidence": [
+    {"kind": "written_proof", "covers": "claim", "source": "FourConicFactorQuotients.md#the-twist-from-the-actual-terms", "scope": "Every indicated ordered pair and signed placement on the same input, all nonzero charts, the harmonic branch pairs, the field of degree at most four and the coefficient-only enlargement of S. Gives the full signed valuation alternatives and the third coordinate requirement, including a fourth power."},
+    {"kind": "lean_proof", "covers": "support", "source": "FourConicFactorQuotients.lean", "declaration": "Beal.FourConicFactorQuotients.conic_factor_identities", "command": "lean FourConicFactorQuotients.lean", "scope": "Both norm products and the cleared linear-fractional relation in a commutative ring with the normalized conic identity."},
+    {"kind": "computation", "covers": "support", "source": "verify_four_conic_factor_quotients.py", "command": "uv run verify_four_conic_factor_quotients.py", "domain": "Two independent formal parameters m,n over Q, using SymPy 1.14.0.", "scope": "Verifies both projective ratios by polynomial identities, with no integer-point sampling."}
+  ],
+  "remaining": "A converse would require the third whole power and the original rational, primitive and positive normalization. The two chosen unit classes can vary with the point and the exponents.",
+  "related": [
+    {"relation": "extends", "id": "bounded-genus-quotients-of-the-four-conic-factors"},
+    {"relation": "extends", "id": "power-ratios-of-lines-on-the-six-factor-conic-cover"}
+  ]
+}
