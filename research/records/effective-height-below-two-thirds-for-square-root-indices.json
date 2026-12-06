@@ -1,0 +1,26 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "effective-height-below-two-thirds-for-square-root-indices",
+  "question": "Does a positive reciprocal gap give an effective height bound from the primes of odd multiplicity?",
+  "source": "OddMultiplicityHeight.md#explicit-subranges",
+  "based_on": "468579265135d9ae68fe6ac12795f466fe0abe1b",
+  "hypotheses": [
+    {"role": "setting", "statement": "Take a positive primitive equality X+Y=H in three nonunit powers, with any reduced labels, supports and multiplicities. Put D equal to the product of the three positive squarefree parts of the terms, and R=rad(XYH)."},
+    {"role": "extra", "statement": "Assume H≤R³. For one genuine presentation use root index 2 for a fourth power and the actual odd prime index otherwise. Assume the sum σ of the three index reciprocals is below 2/3."}
+  ],
+  "claim": "Always H<D^1806. If the median root index is at least 13, then H<D^78. Both are effective bounds in the largest prime P≥5 of odd multiplicity, since D divides the primorial of P.",
+  "connection": "These cutoffs hold with no a priori bound on the labels or any even-multiplicity prime. The only pairs of small original labels allowing an unbounded largest label with no reciprocal gap are (4,3), (4,5) and (3,3).",
+  "method": "The true terms imply H^(2/3−σ)<D. Bound the whole large-median tail symbolically. For each of the fourteen bounded smaller-index pairs, the gap increases with the largest index, so one exact rational endpoint per pair suffices.",
+  "outcome": "proved",
+  "evidence": [
+    {"kind": "written_proof", "covers": "claim", "source": "OddMultiplicityHeight.md#explicit-subranges", "scope": "Combines the squarefree normalization in the preceding section with the minimum positive gap 1/1806, including one possible fourth power and repeated odd labels. Identifies the no-gap range of the inequality without asserting that its candidate indices occur."},
+    {"kind": "lean_proof", "covers": "support", "source": "OddMultiplicityHeight.lean", "declaration": "Beal.OddMultiplicityHeight.height_below_gap", "command": "lean OddMultiplicityHeight.lean", "scope": "For nonnegative integers n,m with 2n=3m+1, clears the inequalities H≤R³ and R^(2n)<D^n H^m to give H<D^(3n). Applies to (26,17) and (602,401)."},
+    {"kind": "computation", "covers": "support", "source": "verify_odd_multiplicity_height.py", "command": "python3 -B verify_odd_multiplicity_height.py", "domain": "All fourteen nondecreasing pairs from {2,3,5,7,11} except (2,2), using the first possible integer above the reciprocal threshold for the unbounded third index; the median-at-least-13 tail is handled analytically.", "scope": "Exact fractions certify the smallest positive gap 1/1806 at (2,7,43), the large-median gap 1/78, and all pairs permitting a nonpositive gap. No integer-solution search is involved."}
+  ],
+  "remaining": "The reciprocal comparison does not give a computable cutoff when all actual presentations have reciprocal sum above 2/3. Finiteness for each bounded P on that complement is proved in the linked record.",
+  "related": [
+    {"relation": "consults", "id": "height-from-the-largest-odd-multiplicity-prime"},
+    {"relation": "consults", "id": "finite-heights-with-bounded-odd-multiplicity-primes"}
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "finite-heights-with-bounded-odd-multiplicity-primes",
+  "question": "Are there finitely many heights in the cubic radical range for each bound on the primes of odd multiplicity?",
+  "source": "OddMultiplicityHeight.md#a-finite-list-for-every-prime-cutoff",
+  "based_on": "468579265135d9ae68fe6ac12795f466fe0abe1b",
+  "hypotheses": [
+    {"role": "setting", "statement": "X+Y=H is a positive primitive equality of three nonunit powers, with reduced labels independently 4 or an odd prime, in any placement. R=rad(XYH)."},
+    {"role": "extra", "statement": "Fix an integer L≥5. Require H≤R³ and every prime above three of odd multiplicity in XYH to be at most L. All even multiplicities and their primes are free."},
+    {"role": "reported", "statement": "At H≤R³ the set of primes above three of odd multiplicity is nonempty, so it has a largest element P.", "source": "SquareBranchCubeRadical.md"}
+  ],
+  "claim": "For every L there are only finitely many distinct heights with P≤L under these hypotheses. Consequently P tends to infinity whenever H tends to infinity in the range, across all signatures. This finiteness assertion is ineffective.",
+  "connection": "Any unbounded sequence of increasing counterexample heights with H≤R³ must introduce unbounded primes of odd multiplicity. An isolated least counterexample is compatible with the result.",
+  "method": "Exclude two actual fourth powers in both placements using the published unweighted equations. Write each term as (d_i u_i²)^{k_i}, so the product of d_i divides the primorial D_L. When the median index is at least 13 the radical gives H<D_L^78. Otherwise retain the two smaller indices, and keep the fixed squarefree coefficient on the remaining square. The resulting proper solutions have fixed signature (2a,2b,2) of reciprocal sum at most 11/12; each fixes the original height.",
+  "outcome": "proved",
+  "evidence": [
+    {"kind": "written_proof", "covers": "claim", "source": "OddMultiplicityHeight.md", "scope": "All positive primitive placements and choices of reduced label, including repeated odd labels, arbitrary primes above L of even multiplicity, possible unit projected roots and all locations of 2 and 3. Gives at most 42·4^π(L) fixed signed equations outside the effective height box."},
+    {"kind": "reference", "covers": "support", "source": "https://www.math.mcgill.ca/darmon/pub/Articles/Research/12.Granville/pub12.pdf#page=3", "scope": "Darmon–Granville Theorem 2 for nonzero fixed integral coefficients, proper roots of gcd one and reciprocal sum strictly below one. The proof uses Faltings."},
+    {"kind": "reference", "covers": "support", "source": "https://personal.math.ubc.ca/~bennett/Bennett-BullAusMS-2021.pdf#page=1", "scope": "The introduction records the unconditional impossibility of a nonzero positive difference x⁴−y⁴=z^n with coprime x,y and n≥2. Here both fourth roots and the third term are nonunit."},
+    {"kind": "reference", "covers": "support", "source": "https://doi.org/10.4064/aa-86-3-193-205", "scope": "Poonen Theorem 2 includes x⁴+y⁴=z³. The paper identifies the classical Lucas case n=4, independent of its general modularity assumption."},
+    {"kind": "reference", "covers": "support", "source": "https://people.math.wisc.edu/~ellenberg/BeElNgdraftFINAL.pdf#page=1", "scope": "Bennett–Ellenberg–Ng Theorem 1, coefficient one at all n≥4, applied to coprime nonzero x,y² in x⁴+(y²)²=z^n. The exceptional solution belongs to coefficient two."},
+    {"kind": "lean_proof", "covers": "support", "source": "OddMultiplicityHeight.lean", "declaration": "Beal.OddMultiplicityHeight.odd_coordinate", "command": "lean OddMultiplicityHeight.lean", "scope": "Checks the exact square coordinate for every odd label. The same file proves the large-median inequality (median_tail) and uniform projected-signature bound (projected_reciprocals). The rational-point finiteness theorem is a cited input."}
+  ],
+  "remaining": "The finitely many eligible heights at fixed L can include isolated points. Computing a bound in L alone still requires an effective height argument on the residual equations. H>R³ and sequences with P growing lie outside this finiteness conclusion.",
+  "related": [
+    {"relation": "depends_on", "id": "square-branch-height-exceeds-the-cube-of-the-radical"},
+    {"relation": "consults", "id": "finite-square-norm-heights-below-radical-quality-six"},
+    {"relation": "consults", "id": "height-from-the-largest-odd-multiplicity-prime"}
+  ]
+}

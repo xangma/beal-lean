@@ -4,7 +4,7 @@
   "id": "height-from-the-largest-odd-multiplicity-prime",
   "question": "Can the largest prime of odd multiplicity give a computable height bound in the cubic radical range?",
   "source": "Results.md#height-from-the-largest-prime-of-odd-multiplicity",
-  "based_on": "b5cbd3ae2e68b1ef2eada6dc6ffd22f21fbf9673",
+  "based_on": "468579265135d9ae68fe6ac12795f466fe0abe1b",
   "hypotheses": [
     {
       "role": "setting",
@@ -22,9 +22,15 @@
   ],
   "claim": "There is an algorithm which, given L alone, returns an upper bound for every height H with H≤R³ and P≤L. In particular one may set L=P for any such equality.",
   "connection": "An effective bound would allow a finite search for every fixed L, across all reduced exponents and without any restriction on the larger even-multiplicity primes. Qualitative finiteness alone would force P to grow along any sequence of unbounded heights in the range. Neither conclusion on its own excludes an isolated least counterexample or treats H>R³.",
-  "method": "Use squarefree parts of the three actual terms to bound their coefficients in terms of L. Test whether the radical inequality bounds two exponents or bounds H outright. Preserve primitivity and all fourth-power placements when projecting to fixed hyperbolic equations. Determine which available height bounds can be made effective from L alone.",
+  "method": "Write the actual terms as (d_i u_i²)^{k_i} with squarefree d_i, taking k_i=2 for a fourth power. The radical estimate gives a height bound if the reciprocal sum is below 2/3. Otherwise two indices are bounded. Project to proper fixed hyperbolic equations and test the denominator support needed to turn finiteness into a height calculation.",
   "outcome": "open",
   "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "OddMultiplicityHeight.md",
+      "scope": "At fixed L all eligible heights form a finite set. On the subrange where a presentation has reciprocal root-index sum below 2/3 the proof gives an explicit height cutoff. In the residual two-cube chart the reduced denominators show where effectiveness is lost."
+    },
     {
       "kind": "written_proof",
       "covers": "support",
@@ -44,8 +50,10 @@
       "scope": "Bounds use the median largest base prime as well as a power remainder. The median can depend on primes of even multiplicity above L."
     }
   ],
-  "remaining": "Prove coverage for every fixed L and all possible exponents, and determine whether all remaining proper solutions admit a computable height ceiling from L. If only finiteness is established, identify the exact ineffective step.",
+  "remaining": "The full effective question stays open. The proper-point finiteness theorem supplies no stopping height for the computable list. An effective bound for the eligible points, or another argument using their original powers, would suffice. Odd-multiplicity support controls the twists but leaves even-multiplicity denominator primes above L free.",
   "related": [
+    {"relation": "consults", "id": "finite-heights-with-bounded-odd-multiplicity-primes"},
+    {"relation": "consults", "id": "effective-height-below-two-thirds-for-square-root-indices"},
     {"relation": "depends_on", "id": "square-branch-height-exceeds-the-cube-of-the-radical"},
     {"relation": "consults", "id": "finite-square-norm-heights-below-radical-quality-six"},
     {"relation": "consults", "id": "median-height-from-either-power-remainder"}
