@@ -1,0 +1,30 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "two-exponents-when-every-large-label-divides-a-companion",
+  "question": "Does the squarefree part bound two exponents when every large exponent divides another term?",
+  "source": "Results.md#when-every-large-exponent-divides-another-term",
+  "based_on": "f7b881cc4387ec0329f2db5b7113c123fb95d7d7",
+  "hypotheses": [
+    {"role": "setting", "statement": "Take every positive primitive equality X+Y=H of three nonunit powers with independently reduced exponents, each 4 or an odd prime. Set D to the positive squarefree part of XYH. There is no restriction on the prime divisors, parity or height. A hypothetical least-height counterexample is one of the inputs."},
+    {"role": "setting", "statement": "Let L(D)=K₀(D,1), the maximum of 30, 2D and the class numbers of the imaginary quadratic fields Q(√−m) for positive m dividing D."},
+    {"role": "extra", "statement": "For every term and every actual prime exponent p>L(D) on that term, p divides a different term. If p is available on two terms the condition applies to each occurrence. This is one side of a dichotomy whose other side is the existence of a large label avoiding both companions."},
+    {"role": "reported", "statement": "Two bounded actual labels on distinct terms give finitely many heights at fixed D, by projection to finitely many signed hyperbolic equations.", "source": "OddMultiplicityHeight.md#a-finite-list-for-every-prime-cutoff"}
+  ],
+  "claim": "There is a computable function M(D), independent of all prime supports, such that every equality on the indicated divisibility branch admits two distinct terms with actual reduced labels both at most M(D). The terms and labels may be chosen after the entire equality is known.",
+  "connection": "Success would reduce unrestricted inputs to finitely many heights per D on this branch or an actual large prime exponent dividing neither companion. At an odd height the latter choice supplies the known quadratic descent without either p² correction. It does not put a bound on the prime support of a summand, force a generator in a real quadratic field, or guarantee another higher power on the smaller height. Excluding individual equalities remains necessary.",
+  "method": "Test the divisibility pattern across all three original terms. Pairwise coprimality fixes the unique term carrying each large prime label on the proposed branch. Its valuation is even and divisible by the carrier's actual exponent. Use the exact signed equation at the coupled prime powers, including repeated labels and the possibility that two large primes divide the same term.",
+  "outcome": "open",
+  "evidence": [
+    {"kind": "written_proof", "covers": "support", "source": "OnePrimeOnASummand.md#the-remaining-correction", "scope": "In the particular odd-height norm, a prime on the opposite summand causes valuation −2 modulo that summand's label. This identifies the multiplier that motivates checking other designations."},
+    {"kind": "written_proof", "covers": "support", "source": "ComplementaryLehmerPowers.md#the-exact-power-test", "scope": "In the principal odd-height norm, the two p² corrections occur exactly on the sides divisible by p. The smaller norm keeps two power labels when p divides neither summand."},
+    {"kind": "written_proof", "covers": "support", "source": "ConicPowerFactors.md#the-radical-range-for-two-bounded-labels", "scope": "Two labels already have an effective bound on H≤R^K for fixed K<4, or K<6 in an all-odd presentation. These estimates do not require the cross-divisibilities."}
+  ],
+  "remaining": "Outside the established radical ranges, the valuation and divisibility conditions alone have supplied no uniform bound for two actual labels. A proof must use all three whole powers and cover unrestricted sizes of the carrier primes. A local compatibility construction or a norm with a missing whole power can demonstrate a limitation of a method only.",
+  "related": [
+    {"relation": "consults", "id": "two-exponents-from-the-squarefree-part-of-the-product"},
+    {"relation": "consults", "id": "height-from-a-sparse-summand-at-odd-prime-power-height"},
+    {"relation": "consults", "id": "complementary-lehmer-power-factors-of-a-primitive-sum"},
+    {"relation": "consults", "id": "three-designated-exponents"}
+  ]
+}

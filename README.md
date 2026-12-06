@@ -6,11 +6,11 @@
 
 ## Current direction
 
-### Can one term have a prime of unrestricted size and still give a height bound?
+### Does the squarefree part bound two exponents when every large exponent divides another term?
 
-Fix the squarefree part $D$ of $XYH$ in a primitive equality $X+Y=H$ of three nonunit powers. If every prime outside $2D$ on one term is at most $B$, the height $H$ has a computable ceiling. Does a ceiling depending only on $D,B$ still exist when one prime on that term may exceed $B$ by any amount? The choice of term, the prime and the three exponents may all vary. [Research record](research/records/height-with-one-unrestricted-prime-on-a-term.json) · [Proved height bound](ConicPowerFactors.md#effective-height-in-a-chart-with-bounded-denominator-primes)
+Start from any primitive equality $X+Y=H$ of three nonunit powers, including a hypothetical counterexample of least height. Let $D$ be the squarefree part of $XYH$. Take the computable threshold $L(D)=K_0(D,1)$ from the quadratic descent. For every term, consider every prime $p>L(D)$ for which it is a $p$-th power. If each such $p$ divides a different term, can a computable function of $D$ bound exponents on two distinct terms? All prime supports, parities and placements are free. [Research record](research/records/two-exponents-when-every-large-label-divides-a-companion.json) · [Threshold and two alternatives](Results.md#when-every-large-exponent-divides-another-term)
 
-For a difference of two coprime squares, an exceptional odd prime can divide only one of the sum and difference of their roots. The existing bound then applies to the other factor. In the quadratic-field factorization the same rational prime occurs in both choices of denominator. A uniform bound there would extend finiteness at fixed $D$. Ruling out even one isolated equality remains open. The previous attempt to produce a larger equality by a quadratic identity stops after at most four moves. [Scope of the new test](Results.md#one-prime-of-unrestricted-size-on-a-term) · [Four-move proof](DyadicQuadraticMoves.md)
+Two bounded exponents would leave finitely many heights at fixed $D$ on this branch. In the other branch some large $p$ divides neither companion term. When it is an exponent on an odd height, the two summands of the smaller quadratic norm are powers with the original labels, possibly units. Its height is the original base, which may have no exponent greater than two. Excluding isolated equalities remains open. [Smaller norm](ComplementaryLehmerPowers.md#prime-support-and-a-smaller-equality) · [Verified height bound with one unrestricted prime](#one-large-prime-on-a-summand-at-odd-height)
 
 
 ## Pathways to resolving the conjecture
@@ -28,7 +28,7 @@ config:
 ---
 flowchart TD
     accTitle: Which arguments reach a primitive Beal equality
-    accDescr: At fixed squarefree part, bounding the primes of one term bounds the height. The active question allows one prime on that term to vary freely. The quadratic identity for producing larger equalities stops after at most four moves.
+    accDescr: At certain odd prime-power heights one prime on a summand may vary without changing the height ceiling. The active question starts at arbitrary prime supports and asks whether two exponents are bounded when every large exponent divides another term.
     B["A hypothetical primitive equality"]
     B -->|Squarefree parts of all three terms| SC["A smaller positive primitive sum exists<br/>in the same three square classes"]
     SC --> SM["Retired · Use a minimum-height conic point<br/>to descend with all three powers"]
@@ -272,7 +272,10 @@ flowchart TD
     SFR -.-> SFB["Parked · Bound two exponents at fixed<br/>squarefree part and unrestricted height"]
     B --> SFH["At fixed squarefree part, bounded primes<br/>on one term give a height ceiling"]
     B --> SFL["Retired · At most four quadratic moves<br/>can retain all three higher powers"]
-    SFH -.-> SFP["Can one prime on that term vary freely<br/>while its height bound stays uniform?"]
+    B --> SFS["One prime on a summand may vary at odd<br/>prime-power heights in the proved range"]
+    B --> LPD["Qualifying divisors of an odd height index<br/>force distinct large primes on each summand"]
+    SFS -.-> SFP["Parked · Allow one large prime on any<br/>term at every height and exponent"]
+    B -.-> XDV["If every large exponent divides a companion,<br/>are two exponents bounded at fixed D?"]
     ODC -->|Reciprocal sum below two thirds| OPE["The cutoff gives an explicit<br/>upper bound for the height"]
     OPF -.-> OPH["Parked · Compute a height ceiling<br/>on the remaining equations"]
     B -->|Within the proved height ranges| OPW["One companion prime has odd multiplicity<br/>indivisible by the designated exponent"]
@@ -299,7 +302,7 @@ flowchart TD
     BCP -->|Three distinct primes in every remaining failure| WDP["Each term prime to six has two<br/>distinct whole prime exponents"]
     WDP -->|Each label is its only odd witness| WQG["Both primes satisfy mutual congruences<br/>modulo their squares"]
     WDP -.-> WRP["Parked · Force a different odd witness<br/>at one of the two whole prime exponents"]
-    class SFP active
+    class XDV active
     click B href "Beal.lean"
     click SC href "#a-smaller-sum-in-the-same-square-classes"
     click SM href "#minimum-height-conic-descent"
@@ -416,7 +419,10 @@ flowchart TD
     click SFB href "#two-exponents-at-unrestricted-height"
     click SFH href "#height-from-the-primes-on-one-term"
     click SFL href "#iteration-by-dyadic-quadratic-moves"
-    click SFP href "#current-direction"
+    click SFS href "#one-large-prime-on-a-summand-at-odd-height"
+    click LPD href "#height-index-divisors-force-distinct-primes"
+    click SFP href "#one-unrestricted-prime-in-all-placements"
+    click XDV href "#current-direction"
     click OPE href "#bounding-the-primes-of-odd-multiplicity"
     click OPH href "#computing-height-from-odd-multiplicity-primes"
     click OPW href "#one-prime-for-both-multiplicity-tests"
@@ -543,6 +549,8 @@ Each route links to its hypotheses and evidence. The [full results catalogue](Re
 
 | Route | Result and evidence |
 | --- | --- |
+| <a name="one-large-prime-on-a-summand-at-odd-height"></a>One large prime on a summand at odd height | Write $X+Y=C^p$ with $C$ odd and $p\ge5$ prime. Let $X$ have at most one prime greater than $B$ outside $2D$. For $p>K_0(D,B)$ a computable height bound independent of that prime holds when $p\nmid Y$ or $C$ itself has a power exponent at least three. For $p\le K_0$ the bound holds when the quadratic ideal class is principal. Both summand exponents are free. [Proof](OnePrimeOnASummand.md#an-effective-bound-at-odd-height) · [Research record](research/records/height-from-a-sparse-summand-at-odd-prime-power-height.json) |
+| <a name="height-index-divisors-force-distinct-primes"></a>Divisors of the height index force distinct primes | For an odd height $C^n$ with $n$ coprime to six times the quadratic class number, each divisor $m\mid n$ with $m>30$ and $2m-1>B$ forces a distinct prime greater than $B$ outside $2D$ on each summand. An actual $p^2$-th power height with $p>K_0(D,B)$ forces two on each. [Proof](OnePrimeOnASummand.md#several-divisors-of-the-height-index) · [Research record](research/records/large-primes-on-each-summand-from-divisors-of-an-odd-height-index.json) |
 | <a name="two-exponents-below-a-fixed-radical-quality"></a>Two exponents below a fixed radical quality | Let $D$ be the squarefree part of $XYH$ and $R$ its radical. For fixed $0<K<4$ and $H\le R^K$, two actual exponents on distinct terms are bounded effectively in terms of $D,K$. An all-odd presentation allows $K<6$. At fixed $D,K$ there are finitely many such heights. [Proof](ConicPowerFactors.md#the-radical-range-for-two-bounded-labels) · [Research record](research/records/two-bounded-labels-below-the-square-class-radical-threshold.json) |
 | <a name="height-from-the-primes-on-one-term"></a>Height from the primes on one term | For fixed $D,B$, a computable height ceiling applies if all primes outside $2D$ on any one term are at most $B$. Thus at fixed $D$, in any sequence with height tending to infinity, the largest prime outside $2D$ on **each** term must tend to infinity. Its multiplicity is even. [Proof and stronger chart statement](ConicPowerFactors.md#effective-height-in-a-chart-with-bounded-denominator-primes) · [Research record](research/records/height-from-one-conic-denominator-at-fixed-squarefree-product.json) |
 | <a name="a-fourth-power-and-a-square-as-summands"></a>A fourth power and a square as summands | If the square is also a whole power of exponent greater than two, it is $b^{2m}$ for some $m\ge2$. Bennett–Chen–Dahmen–Yazdani exclude $a^4+b^{2m}=c^3$, and Bennett–Ellenberg–Ng exclude $a^4+(b^m)^2=c^n$ for $n\ge4$. This covers every height and either order of the summands. [Signed scope and references](Results.md#a-fourth-power-and-a-square-on-distinct-terms) · [Research record](research/records/a-fourth-power-and-a-square-as-summands.json) |
@@ -713,6 +721,7 @@ Each route links to its hypotheses and evidence. The [full results catalogue](Re
 
 | Route | Reopening condition and evidence |
 | --- | --- |
+| <a name="one-unrestricted-prime-in-all-placements"></a>One unrestricted prime in all placements | At large odd height exponent $p$, a designated summand can leave $p$ dividing the opposite summand. The quadratic estimate then introduces $p$ into its bound unless the height base has another power exponent. A prime on the height itself is absent from both Lehmer factors. Controlling these configurations, even heights and the remaining small exponents would extend the bound. [Exact correction and height placement](OnePrimeOnASummand.md#the-remaining-correction) · [Open question](research/records/height-with-one-unrestricted-prime-on-a-term.json) |
 | <a name="two-exponents-at-unrestricted-height"></a>Two exponents from the squarefree part at unrestricted height | The six conic factors do not transfer a prime exponent occurring on just two lines to a third line as an identity. A new argument must use the three powers of the actual integer point when large primes enter every chart denominator. A bound would give finitely many heights for each $D$. [Geometric obstruction](research/records/power-ratios-of-lines-on-the-six-factor-conic-cover.json) · [Open question](research/records/two-exponents-from-the-squarefree-part-of-the-product.json) |
 | <a name="the-exponent-of-the-complementary-cubic-power"></a>The exponent of the complementary cubic power | For odd $u$ the remaining value is an irreducible form of degree twelve. For $4\mid u$ the exponent can still divide a parameter or have trace zero on a fixed elliptic curve. Reopen with a restriction on those actual global powers that bounds the exponent independently of the parameter primes. [Exact obstructions](ComplementaryCubicPowers.md#what-still-needs-an-upper-bound) · [Standing question](research/records/uniform-exponent-bound-for-the-complementary-cubic-power.json) |
 | <a name="a-prime-divisor-on-the-actual-witnessed-base"></a>A divisor on the actual witnessed base | The selected prime ideal above each tame base prime can have degree one even if that prime misses $1\bmod p$. Reopen with a restriction using the two powered integer coordinates of the actual generator that forces such a divisor on the same base. [Norm ideal](WitnessedNormIdeals.md#selected-primes-of-the-actual-element) · [Open record](research/records/order-prime-on-a-base-with-a-shared-multiplicity-witness.json) |
