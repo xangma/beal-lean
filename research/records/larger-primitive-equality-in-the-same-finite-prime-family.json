@@ -4,7 +4,7 @@
   "id": "larger-primitive-equality-in-the-same-finite-prime-family",
   "question": "Can a quadratic identity always produce a larger primitive equality in the same finite family?",
   "source": "Results.md#a-larger-equality-in-the-same-finite-prime-family",
-  "based_on": "434554a955292d49e99d6bd841350ce45cc437d2",
+  "based_on": "113035a9e379e92fcaa6353077a8f469a9a8ac04",
   "hypotheses": [
     {"role": "setting", "statement": "Let S be any finite set of rational primes containing 2. Take a primitive positive X+Y=H in three nonunit whole powers of exponent greater than two. Each whole term supplies its own exponent."},
     {"role": "extra", "statement": "Every prime of odd multiplicity in XYH belongs to S, and one or more whole terms have all prime factors in S. The set stays fixed during a move. Every hypothetical counterexample qualifies for at least one such S."},
@@ -12,17 +12,19 @@
   ],
   "claim": "For every such S and equality, choose two signed terms U,V whose sum is the signed third, and weights (a,b)=(1,2^k) or (2^k,1) for an integer k≥0. Some choice makes the normalized identity (aU−bV)²+4abUV=(aU+bV)² a primitive positive equality of strictly greater height in the same family. Move negative terms across and remove the common gcd. All output terms must be nonunit whole powers of independently chosen exponents greater than two, all odd-multiplicity primes must belong to S, and at least one output term must have all its prime factors in S.",
   "connection": "Given a counterexample, take S to include 2 and every prime factor of its three terms. The resulting family has a computable height ceiling by the one-term height theorem and the finitely many squarefree D supported on S. A largest member could have no larger member, so the claimed implication would prove Beal for every exponent and every height.",
-  "method": "Test the difference-of-squares identity with weights that may depend on the actual integer point. Track primitive normalization, exact higher powers on all terms, support of at least one term in the same S and strict height increase. Compare with the known obstruction to identities based only on the three marked multiplicities.",
+  "method": "Normalize the two actual signed terms at their relative dyadic depth and retain the square height and square summand for the next step. Use the three actual powers, the odd squarefree part and signed generalized Fermat classifications to bound the length of every path, allowing each weight and pair to depend on its integer point.",
   "outcome": "open",
   "evidence": [
     {"kind": "written_proof", "covers": "support", "source": "Results.md#a-larger-equality-in-the-same-finite-prime-family", "scope": "Derives the finite height ceiling for each S and the implication for Beal. The quadratic identity automatically preserves the restriction on primes of odd multiplicity outside 2 after primitive normalization."},
-    {"kind": "written_proof", "covers": "support", "source": "LeastHeightDescent.md#rational-changes-of-parameter", "scope": "Classifies rational changes transferring all three powers from the marked multiplicities on the parameter line. Arithmetic at the particular integer point is an additional input in the proposed test."}
+    {"kind": "written_proof", "covers": "support", "source": "LeastHeightDescent.md#rational-changes-of-parameter", "scope": "Classifies rational changes transferring all three powers from the marked multiplicities on the parameter line. Arithmetic at the particular integer point is an additional input in the proposed test."},
+    {"kind": "written_proof", "covers": "support", "source": "DyadicQuadraticMoves.md", "scope": "Necessary and sufficient single-step conditions, allowing any original S-supported term to change. At most four successive moves can preserve the three whole powers even without growth or fixed support. Any nonempty fixed family therefore contains a terminal member for the proposed growing moves."}
   ],
-  "remaining": "No argument supplies a choice of dyadic weights and two signed terms preserving the three higher powers and a term supported on the same S at strictly greater normalized height. An obstruction to a fixed formula or a control with a missing power would leave the universal implication open.",
+  "remaining": "The universal successor claim requires the absence of every terminal counterexample, which here is equivalent to the absence of all counterexamples. The chain bound closes this iteration as an amplification mechanism. It leaves single moves possible and supplies no proof that the finite families are empty.",
   "related": [
     {"relation": "depends_on", "id": "height-from-one-conic-denominator-at-fixed-squarefree-product"},
     {"relation": "consults", "id": "two-exponents-from-the-squarefree-part-of-the-product"},
     {"relation": "consults", "id": "primitive-counterexample-amplification"},
-    {"relation": "consults", "id": "what-one-rational-parameter-forces"}
+    {"relation": "consults", "id": "what-one-rational-parameter-forces"},
+    {"relation": "consults", "id": "at-most-four-dyadic-moves-between-three-power-equalities"}
   ]
 }

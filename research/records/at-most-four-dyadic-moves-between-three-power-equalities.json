@@ -1,0 +1,32 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "at-most-four-dyadic-moves-between-three-power-equalities",
+  "question": "How many consecutive dyadic quadratic moves can preserve three nonunit whole powers?",
+  "source": "DyadicQuadraticMoves.md",
+  "based_on": "113035a9e379e92fcaa6353077a8f469a9a8ac04",
+  "hypotheses": [
+    {"role": "setting", "statement": "Every vertex is a positive primitive X+Y=H with all three terms nonunit integer powers of independently chosen exponents at least three. Support, heights, exponents and multiplicities can vary."},
+    {"role": "extra", "statement": "Each edge selects two signed terms, weights one by 2^k for any k≥0 and the other by one, forms the difference-of-squares identity and normalizes to a positive primitive equality. This restricts the operation. No fixed prime set or increase in height is required."},
+    {"role": "reported", "statement": "At every height a three-power equality with all three terms square cannot contain a fourth power.", "source": "SquareProductDescent.md#the-split-descent"}
+  ],
+  "claim": "Every such path has at most four edges. After the first move no subsequent product term is a cube, two successive product terms cannot both be fifth powers, and at most one subsequent product can admit an exponent with prime divisor at least seven. That step removes all odd primes of odd multiplicity.",
+  "connection": "Every hypothetical counterexample belongs to some fixed finite prime family in the parent question. Within any nonempty such family there is a member with no larger successor from this identity. The obstruction also holds for paths that ignore height and support.",
+  "method": "Calculate the full square content at two. Mark the square summand, product and square height. Use the actual power on the product to exclude a sixth power on a marked square, and the two selected odd parts to test the next product. Two signed fifth factors and three rank-zero Mordell groups handle five and three. The signed (p,p,2) theorems locate the only possible loss of odd squarefree support for p≥7.",
+  "outcome": "proved",
+  "evidence": [
+    {"kind": "written_proof", "covers": "claim", "source": "DyadicQuadraticMoves.md", "scope": "All signed choices, both weight placements and arbitrary adaptive iterates. Proves the pointwise criterion and the four-edge bound with no dependence on prime support, growth or exponents."},
+    {"kind": "reference", "covers": "support", "source": "https://personal.math.ubc.ca/~bennett/BeChDaYa-IJNT-2015.pdf#page=10", "scope": "Bennett–Chen–Dahmen–Yazdani, Proposition 13, excludes an opposite sixth power and square with the product a nonunit whole power. Its sole primitive nonzero pattern has sixth-power base one."},
+    {"kind": "reference", "covers": "support", "source": "https://perso.imj-prg.fr/loic-merel/wp-content/uploads/merel-pub/winding.pdf#page=2", "scope": "Darmon–Merel, part 2 of the Main Theorem, for the signed primitive fifth powers summing to a square."},
+    {"kind": "reference", "covers": "support", "source": "https://math.berkeley.edu/~ribet/Articles/acta.pdf#page=3", "scope": "Ribet, Theorem 3, for the signed equation at five with dyadic coefficient exponent 2, 3 or 4, and with coefficient 2 when the normalized middle base is even. Exponent residue zero uses Fermat."},
+    {"kind": "reference", "covers": "support", "source": "https://doi.org/10.4153/CJM-2004-002-2", "scope": "Bennett–Skinner, Theorems 1.1 and 1.2, at primes at least seven, with square coefficient 1 or 2 and dyadic input coefficient 2^α at full depth α≥3 where applicable. The seven-line correction is checked in the written proof."},
+    {"kind": "lean_proof", "covers": "support", "source": "DyadicQuadraticMoves.lean", "declaration": "Beal.DyadicQuadraticMoves.no_four_further_steps", "command": "lean DyadicQuadraticMoves.lean", "scope": "The six declarations check the raw identity, equal-depth halves, signed fifth factors, residues of the even depth, the coefficient-one remainder and the final disjoint-pair count. The arithmetic exclusions are in the written proof."},
+    {"kind": "computation", "covers": "support", "source": "verify_dyadic_quadratic_moves.py", "command": "uv run --python 3.13 --with cypari==2.5.7 python -B verify_dyadic_quadratic_moves.py", "domain": "The three Mordell curves y²=x³+D with D=1,4,16. For normalization, every 1≤X<Y≤16 with gcd(X,Y)=1, all three signed pairs and their negatives, both weight placements and 0≤k≤6. Additional zero, unit, pure-dyadic and (2,3,7) controls.", "scope": "PARI 2.15.4 certifies the descent fields, rank zero and the full rational point sets of sizes 6,3,3. The 6636 ordinary-sum checks replay the normalization, product multiplicity gcd and odd squarefree support. The primitive norm control lacks its third required power and checks only the product test."}
+  ],
+  "remaining": "The bound need not be attained. It neither produces a first move from a given equality nor excludes an equality by itself. The existence or absence of primitive three-power equalities and the effect of other arithmetic operations remain open.",
+  "related": [
+    {"relation": "extends", "id": "larger-primitive-equality-in-the-same-finite-prime-family"},
+    {"relation": "depends_on", "id": "descent-from-a-primitive-equality-in-three-squares"},
+    {"relation": "consults", "id": "even-cubic-reduction-for-a-fourth-power-and-a-square"}
+  ]
+}
