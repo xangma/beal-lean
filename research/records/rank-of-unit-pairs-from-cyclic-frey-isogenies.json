@@ -18,9 +18,11 @@
   "evidence": [
     {"kind": "written_proof", "covers": "support", "source": "FreyDivisionFields.md#the-equality-supplies-a-transvection", "scope": "Full residual image, rational two-torsion and multiplicative reduction at every odd prime of XYH. This provides the conjugate lines and an actual place of multiplicative reduction."},
     {"kind": "reference", "covers": "support", "source": "https://arxiv.org/abs/1708.08637", "scope": "Describes finite subgroups and quotients of the Tate curve via isogenies. The rank for the actual Legendre pairs is a separate calculation."},
-    {"kind": "written_proof", "covers": "support", "source": "Results.md#unit-pairs-from-cyclic-isogenies-of-the-frey-curve", "scope": "The rank bound in Theorem 1.1 would bound p if its p+1 pairs are distinct and the rank of the group they generate can be bounded at fixed D."}
+    {"kind": "written_proof", "covers": "support", "source": "Results.md#unit-pairs-from-cyclic-isogenies-of-the-frey-curve", "scope": "The rank bound in Theorem 1.1 would bound p if its p+1 pairs are distinct and the rank of the group they generate can be bounded at fixed D."},
+    {"kind": "written_proof", "covers": "support", "source": "FreyIsogenyUnitPairs.md#independence-at-one-bad-prime", "scope": "The p+1 pairs are distinct and independent modulo torsion on every equality in the question. Each selection of k lines generates rank k. A uniform effective bound on this rank requires exactly a uniform effective bound on the actual least label up to the shift by one."},
+    {"kind": "written_proof", "covers": "support", "source": "FreyIsogenyUnitPairs.md#both-products-with-their-signs", "scope": "The full orbit gives norms t^(p+1) and (1−t)^(p+1). On the actual positive sum their sum is strictly below one."}
   ],
-  "remaining": "The full image supplies the lines. The rank of their quotient pairs at the actual integer point, its dependence on p, and the behaviour of addition under the two orbit products remain to be determined here. The finite bound for the original rational group cannot be transferred without controlling this new rank.",
+  "remaining": "The count now reads p+1≤2^(8(p+2)). The open component is an independent effective upper bound on p at fixed D for genuine equalities. Allowing auxiliary p to vary on a fixed ordinary sum proves rank growth for those auxiliary levels, but does not refute such a bound on actual exponent labels.",
   "related": [
     {"relation": "depends_on", "id": "full-galois-image-for-the-classical-frey-curve"},
     {"relation": "consults", "id": "seventh-unit-solution-from-the-three-integer-roots"},
