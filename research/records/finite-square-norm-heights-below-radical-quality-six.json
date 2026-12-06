@@ -1,0 +1,60 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "finite-square-norm-heights-below-radical-quality-six",
+  "question": "Are there finitely many square-branch heights at each fixed radical quality below six?",
+  "source": "Results.md#finite-heights-on-the-square-branch-below-radical-quality-six",
+  "based_on": "97f0b8a68bf4e2f1fc45a50e73e993855f6d9c90",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Every positive primitive equality X+Y=H with three nonunit integer powers labelled independently by 4 or odd primes. Put R=rad(XYH)."
+    },
+    {
+      "role": "extra",
+      "statement": "Require G=2, the gcd of all valuations of XYH at its prime factors above three. Either fix a rational 1≤K<6 and impose H≤R^K, or require a whole fourth power and allow any height."
+    },
+    {
+      "role": "reported",
+      "statement": "The odd terms are squares of genuine powers, the even term is their difference, and its squarefree part divides six. A whole fourth power cannot occur when all three terms are squares. Otherwise a fourth power requires the even exponent to be 3 or 5.",
+      "source": "SquareProductDescent.md"
+    }
+  ],
+  "claim": "For each rational 1≤K<6, every primitive G=2 equality with H≤R^K belongs to a computable finite list of fixed hyperbolic generalized Fermat equations. In particular there are only finitely many heights. With a fourth-power term, a finite list works at every height without a radical condition.",
+  "connection": "This constrains actual equalities with independently varying labels and support. Computing the eligible points would decide the indicated subsets of the square branch. Finiteness permits an isolated counterexample.",
+  "method": "Bound the median of the three root indices by 9K/(6−K) in the absence of fourth powers. If a fourth power occurs, retain its exponent and twice the even term’s prime label. Keep those two fixed powers, represent the third term as a square with its fixed coefficient, and apply Darmon–Granville to proper solutions.",
+  "outcome": "proved",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "Results.md#finite-heights-on-the-square-branch-below-radical-quality-six",
+      "scope": "Gives the strict radical inequality, median bound, fourth-power argument, the two possible coefficient formulas, properness and both hyperbolic bounds. At K=5 the median is less than 45 when there is no fourth power."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://www.math.mcgill.ca/darmon/pub/Articles/Research/12.Granville/pub12.pdf#page=3",
+      "scope": "Darmon–Granville, Theorem 2 gives finiteness of the proper integer solutions for fixed nonzero coefficients and 1/p+1/q+1/r<1."
+    }
+  ],
+  "remaining": "Determine the eligible rational points or bound their heights effectively. Without a fourth power the argument supplies no conclusion at K≥6 or with no height-to-radical restriction. The G=1 case is outside this proof.",
+  "related": [
+    {
+      "relation": "depends_on",
+      "id": "descent-from-a-primitive-equality-in-three-squares"
+    },
+    {
+      "relation": "depends_on",
+      "id": "label-restrictions-with-even-multiplicities-above-three"
+    },
+    {
+      "relation": "consults",
+      "id": "finiteness-at-bounded-radical-quality"
+    },
+    {
+      "relation": "consults",
+      "id": "companion-root-subgroup-in-the-two-square-norms"
+    }
+  ]
+}
