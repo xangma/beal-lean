@@ -1,0 +1,28 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "singleton-lehmer-depths-at-the-height-exponent",
+  "question": "How do the two obstructing prime depths constrain each other at the characteristic p of the same norm?",
+  "source": "Results.md#quadratic-descent-with-one-obstructing-prime-per-summand",
+  "based_on": "1ce0c908d5cba6ead8c6b019311ecc46157a2a0e",
+  "hypotheses": [
+    {"role": "setting", "statement": "Let X+Y=C^p be a primitive positive norm with odd C>1, p>30 prime, p∤D=sf(XYC) and a principal oriented quadratic class. On X=LV² and Y=MU² take the signed adjusted cofactors Z*=V/p^[p|L], U/p^[p|M]. Their prime depths are unrestricted in the general identity."},
+    {"role": "extra", "statement": "For the prime-size conclusion each summand has one prime outside 2D of p-indivisible depth, p divides XYC and exactly one of those two primes is on its adjusted cofactor. Both genuine companion labels can vary. The residue identities allow arbitrary supports."},
+    {"role": "reported", "statement": "Every prime ℓ of either adjusted cofactor is outside 2pD and satisfies ℓ≡(−FG/ℓ) mod 2p, F=sf(X), G=sf(Y).", "source": "ComplementaryLehmerPowers.md#prime-support-and-a-smaller-equality"}
+  ],
+  "claim": "For each side let B_T be the sum of v_ℓ(|Z*|)(ℓ²−1)/p mod p over its cofactor primes and Q_p the Fermat quotient. If p∤C, C Q_p(C)=L B_X+M B_Y mod p. If p|XY, both B's equal Q_p(C); if p|C, both equal Q_p(4L). In the stated singleton case the lone cofactor obstruction q satisfies q≡(−FG/q) mod 2p² and q≥2p²−1. With two cofactor obstructions at p|XYC the two lifts of their signs modulo 2p² either both hold or both fail, and the weighted residues agree.",
+  "connection": "A singleton equal to p on one term strengthens the necessary order congruence on an ordinary obstruction on the other cofactor. This holds at every height and allows unbounded additional prime support of p-divisible depth.",
+  "method": "Linearize the squares of the prime factors modulo p². At a corrected prefactor the entire depth at p is even and at least two. Evaluate both signed adjusted binomials modulo p² on those same parameters. At p|C use their common residue modulo C. The independent root on each summand requires its cofactor depths to be multiples of e/gcd(e,2).",
+  "outcome": "proved",
+  "evidence": [
+    {"kind": "written_proof", "covers": "claim", "source": "DescendedLehmerObstructions.md#the-two-obstructing-depths-at-the-characteristic", "scope": "Both corrected orientations, p on the height base, p away from the equality, and the multiplicity-weighted formula for any number of primes. Each divergent prime size is conditional on its actual factor allocation."},
+    {"kind": "lean_proof", "covers": "support", "source": "DescendedLehmerObstructions.lean", "declaration": "Beal.DescendedLehmerObstructions.first_order_identities", "command": "lean DescendedLehmerObstructions.lean", "scope": "Ring identities for multiplication of the squared units and the linear combination from the norm. Coefficient valuations and the finite-field conclusions use the written argument."},
+    {"kind": "computation", "covers": "support", "source": "verify_descended_lehmer_obstructions.py", "command": "python3 -B verify_descended_lehmer_obstructions.py", "domain": "All 116 coprime opposite-parity L,M≤12 at p=5,7,11 with p∤sf(LM(L+M)); p=7 on either prefactor to depths 14,12,2 with other prefactor 8, and (L,M)=(8,41) with 49|C.", "scope": "Checks both signed expansions, correction transitions, local orders, full weighted residues and representatives modulo p². These norm controls carry no presumption that both original summands are higher powers."}
+  ],
+  "remaining": "The congruence gives no upper bound for the moving cofactor primes or for p. The identities still allow a common nonzero residue and supply no upper bound when both cofactor obstructions vary.",
+  "related": [
+    {"relation": "extends", "id": "exponent-bound-after-quadratic-descent-with-one-obstruction-per-summand"},
+    {"relation": "depends_on", "id": "complementary-lehmer-power-factors-of-a-primitive-sum"},
+    {"relation": "consults", "id": "both-companion-prime-products-at-a-removed-prime"}
+  ]
+}
