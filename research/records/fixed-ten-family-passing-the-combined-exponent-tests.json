@@ -1,0 +1,33 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "fixed-ten-family-passing-the-combined-exponent-tests",
+  "question": "Can three genuine powers at squarefree part ten pass all the joint tests with unbounded least-label product relative to log height?",
+  "source": "Results.md#the-two-smallest-exponents-at-fixed-squarefree-part",
+  "based_on": "4a5955c5c06ee933c9de119cacc3dc1bb8130080",
+  "hypotheses": [
+    {"role": "setting", "statement": "The relaxed data are positive nonunit powers on pairwise coprime bases, with the least actual reduced labels. A primitive equality supplies all the tests of the predecessor record with defect zero."},
+    {"role": "extra", "statement": "For this family the even term is a summand X=(10Q^4)^k, the other terms are Y=b^(2s), H=a^(2r), and the allowed defect is positive. The fixed allocation (10,1,1) admits 40+81=121 on the conic. The construction does not require a Beal equality."},
+    {"role": "reported", "statement": "For each fixed modulus every reduced residue class has primes in intervals between fixed positive multiples of a growing endpoint, by Theorem 1.3.", "source": "https://personal.math.ubc.ca/~bennett/BeMaObRe-IJM-2018.pdf#page=5"},
+    {"role": "reported", "statement": "For all sufficiently large x the interval [x−x^0.525,x] contains a prime, by Baker–Harman–Pintz, Theorem 1.", "source": "https://www.cs.umd.edu/~gasarch/BLOGPAPERS/BakerHarmanPintz.pdf#page=1"}
+  ],
+  "claim": "For every sufficiently large prime k there are such triples with distinct unique reduced labels k<s<r and D=10, with Y<H/2<X<H, Y/(8k)<X+Y−H<Y/(4k), and 10^(k+1)|X+Y−H. Along the construction ks/(sqrt(k) log H) tends to 1/(4 log 2). Both inequalities (1), the full divisor comparisons (5) and (7)–(8) for all three terms at every cutoff in their domains hold on the same family with their original constants. All three companion-label products divided by log H tend to infinity.",
+  "connection": "This refutes the linear product bound inferred from these necessary conditions alone, even at the fixed squarefree part ten. A linear bound for exact equalities would still allow both labels to grow with height.",
+  "method": "Prime squares a²,b² generate the same prescribed subgroups at 2 and 5. Synchronize both exponent residues modulo the product of their coprime orders. At fixed k choose r and s in the required real ranges before increasing k. The factor Q^4 removes the residue dependence on Q, allowing the short-interval prime theorem to choose the even root. Compare the loss below and above the actual moving prime at each term, and use the complete prime factorizations for the divisor count.",
+  "outcome": "proved",
+  "evidence": [
+    {"kind": "written_proof", "covers": "claim", "source": "FixedSquarefreeExponentProduct.md", "scope": "Unbounded prime stages at fixed D, synchronization of the full plus-one precision at both coefficient primes, positive real sizes, least labels and the asymptotic ratio. Checks the two dyadic/real comparisons, both divisor bounds and the weighted lower comparison, and every moving concentration cutoff uniformly."},
+    {"kind": "lean_proof", "covers": "support", "source": "FixedSquarefreeExponentProduct.lean", "declaration": "Beal.FixedSquarefreeExponentProduct.unit_fourth_mod_ten", "command": "lean FixedSquarefreeExponentProduct.lean", "scope": "Every integer base in the positive construction coprime to 2 and 5 has fourth power one modulo ten."},
+    {"kind": "lean_proof", "covers": "support", "source": "FixedSquarefreeExponentProduct.lean", "declaration": "Beal.FixedSquarefreeExponentProduct.fifth_power_lift", "command": "lean FixedSquarefreeExponentProduct.lean", "scope": "Exact binomial factorization giving one additional 5-adic digit of depth on taking the fifth power of a nontrivial positive principal unit."},
+    {"kind": "lean_proof", "covers": "support", "source": "FixedSquarefreeExponentProduct.lean", "declaration": "Beal.FixedSquarefreeExponentProduct.missing_prime_power", "command": "lean FixedSquarefreeExponentProduct.lean", "scope": "A positive defect divisible by the fixed part d and smaller than d*q misses the coprime factor q. Apply with d=10^(k+1) and q=Q^(4k)."},
+    {"kind": "computation", "covers": "support", "source": "verify_fixed_squarefree_exponent_product.py", "command": "uv run verify_fixed_squarefree_exponent_product.py", "domain": "One D=10 triple with the given factor shapes, a=11, b=2040138366011, k=7, s=101, r=1201, and the exact 90-digit Q in the checker. FLINT primality and 192-bit Arb enclosures through python-flint 0.9.0.", "scope": "On this one triple checks all least labels, exact factorization, defect, failed moving-prime divisibility and the complete numerical inequalities. T≥16 at the even term. The checker also tests (7) and every jump of (8) at both other terms. The simultaneous large-T limit and prime choices have written proofs."}
+  ],
+  "remaining": "The third prime-power divisibility at the even base fails. No conclusion bounds exponents on exact primitive equalities of fixed squarefree part. The family has a small odd summand relative to H, although its logarithm is asymptotic to log H.",
+  "related": [
+    {"relation": "refutes", "id": "two-smallest-exponents-from-combined-tests-at-fixed-squarefree-part"},
+    {"relation": "extends", "id": "least-exponent-product-at-full-dyadic-precision"},
+    {"relation": "consults", "id": "least-exponent-product-against-height"},
+    {"relation": "consults", "id": "large-prime-factors-with-varying-companion-exponents"},
+    {"relation": "consults", "id": "height-from-three-prime-supports"}
+  ]
+}
