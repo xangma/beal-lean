@@ -6,11 +6,11 @@
 
 ## Current direction
 
-### Do the three integer roots force a seventh solution of the same unit equation?
+### Can the unit pairs from the Frey isogenies bound the smallest exponent?
 
-Divide a primitive equality $A^r+B^s=C^u$ by $C^u$. It gives two fractions that sum to 1, each a product of integer powers of the three bases. Rearranging the equality gives six distinct ordered pairs of such fractions when signs are allowed. The first test is whether the three integer roots force a seventh pair in the same multiplicative group whenever all three least exponents exceed five. No prime divisor, common exponent or squarefree part is prescribed. [Research record](research/records/seventh-unit-solution-from-the-three-integer-roots.json)
+Start with a primitive equality $A^r+B^s=C^u$ and take its smallest reduced exponent $p$. The open range for a bound on one exponent has $p>5$. The equality defines an elliptic curve, its Frey curve. For each of the $p+1$ cyclic subgroups of order $p$, the quotient curve inherits the ordered points of order two. They give a parameter $\lambda$ and a pair $(\lambda,1-\lambda)$ of algebraic numbers. Every candidate supplies these quotients, including when its three exponents are distinct. [Research record](research/records/rank-of-unit-pairs-from-cyclic-frey-isogenies.json)
 
-Beukers and Schlickewei give an absolute upper bound of $2^{56}$ ordered pairs in this group. To bound an exponent by this method, the number of pairs forced by an equality would have to grow effectively with its smallest exponent. Start with identities in the three roots and check the factors of a power difference at the actual integer point. The preceding logarithm estimate bounds an exponent when a usable base divisor has small residue order. Even with squarefree part 2, the local conditions can all fail on an exact sum whose two odd terms are only squares. [Counting argument and first test](Results.md#unit-solutions-in-the-group-generated-by-the-three-bases) · [Whole-base bound and controls](WholeBaseLogarithms.md)
+The test compares how many distinct pairs occur with how many independent generators their multiplicative group needs. If all $p+1$ are distinct and the rank is bounded in terms of $D$, the squarefree part of the three-term product, a theorem of Beukers and Schlickewei bounds $p$ in terms of $D$. Compute the rank at a prime dividing the actual equality. If it grows with $p$, also check whether multiplying the conjugates gives another pair summing to one. The earlier constructions from rational powers of the original ratios give at most fifteen pairs at every height. [Isogeny test](Results.md#unit-pairs-from-cyclic-isogenies-of-the-frey-curve) · [Rational-pair classification](RootUnitPairs.md#all-signed-rational-powers-of-a-seed-ratio)
 
 
 ## Pathways to resolving the conjecture
@@ -293,7 +293,9 @@ flowchart TD
     BHOR -.-> BHTF
     B -->|At an admissible base divisor| BWLG["An exponent is bounded in terms of<br/>the residue order and divisor size"]
     BWLG -.-> BWAD["Parked · Bound the order and divisor cost<br/>from the squarefree part alone"]
-    B -.-> BUNIT["Do the three integer roots force<br/>a seventh unit-equation solution?"]
+    B --> BURAT["Powers and roots of the six ratios give<br/>at most fifteen pairs after rearrangement"]
+    BURAT -.-> BUNIT["Parked · Force another unit pair<br/>on the original three bases"]
+    B -.-> BISOR["Can the unit pairs from the Frey isogenies<br/>bound the smallest exponent?"]
     ODC -->|Reciprocal sum below two thirds| OPE["The cutoff gives an explicit<br/>upper bound for the height"]
     OPF -.-> OPH["Parked · Compute a height ceiling<br/>on the remaining equations"]
     B -->|Within the proved height ranges| OPW["One companion prime has odd multiplicity<br/>indivisible by the designated exponent"]
@@ -320,7 +322,7 @@ flowchart TD
     BCP -->|Three distinct primes in every remaining failure| WDP["Each term prime to six has two<br/>distinct whole prime exponents"]
     WDP -->|Each label is its only odd witness| WQG["Both primes satisfy mutual congruences<br/>modulo their squares"]
     WDP -.-> WRP["Parked · Force a different odd witness<br/>at one of the two whole prime exponents"]
-    class BUNIT active
+    class BISOR active
     click B href "Beal.lean"
     click SC href "#a-smaller-sum-in-the-same-square-classes"
     click SM href "#minimum-height-conic-descent"
@@ -457,7 +459,9 @@ flowchart TD
     click BHTF href "#a-conflict-at-a-height-base-divisor"
     click BWLG href "#the-exponent-at-an-admissible-base-divisor"
     click BWAD href "#controlling-the-whole-base-order"
-    click BUNIT href "#current-direction"
+    click BURAT href "#the-six-ratios-and-their-roots"
+    click BUNIT href "#another-unit-pair-on-the-original-bases"
+    click BISOR href "#current-direction"
     click OPE href "#bounding-the-primes-of-odd-multiplicity"
     click OPH href "#computing-height-from-odd-multiplicity-primes"
     click OPW href "#one-prime-for-both-multiplicity-tests"
@@ -584,6 +588,7 @@ Each route links to its hypotheses and evidence. The [full results catalogue](Re
 
 | Route | Result and evidence |
 | --- | --- |
+| <a name="the-six-ratios-and-their-roots"></a>The six ratios and their roots | The only signed monomial identities in the three roots are the six rearrangements. At an integer point, signed rational powers of those ratios inside the group generated by the bases add pairs only through consecutive equally labelled bases or an actual base equal to 2, including torsion. After rearrangement the count is at most fifteen. [Classification and exceptions](RootUnitPairs.md) · [Integer-point record](research/records/unit-pairs-on-rational-powers-of-the-seed-ratios.json) |
 | <a name="the-exponent-at-an-admissible-base-divisor"></a>The exponent at an admissible base divisor | If the largest base $N\ge64$ satisfies the simultaneous order and coefficient hypotheses, its exponent is at most $3430.4g$ for squared companion roots, where $g$ is their least admissible common residue exponent. The estimate holds at any height. A divisor version keeps the loss from its size and the gain from its multiplicity. [Theorem and hypotheses](WholeBaseLogarithms.md#the-exact-test-on-a-divisor) · [Research record](research/records/exponent-bound-at-an-admissible-base-divisor.json) |
 | <a name="the-frey-action-at-a-height-base-divisor"></a>The Frey action at a height-base divisor | Above a computable cutoff in $D$, at each $q\mid C$ with $q\equiv1\bmod p$ the projective residue degree is 1 or $p$. For odd $C$ it is 1 exactly when 2 is a $p$th power modulo $q$. For even $C$ the test uses the generator of a power of the prime above 2 selected by the norm. [Formulas and hypotheses](HeightBaseFrobenius.md#the-two-residue-formulas) |
 | <a name="reciprocity-on-the-height-base"></a>Reciprocity on the height base | On the odd principal branch with $p>30$, $p\nmid XY$ and both signed cofactors integer $p$th powers, the weighted residue digits on the forced order primes of $C$ sum to the negative of those on a complementary factor. Every prime contributing to that second sum lies outside $XYH$. [Product relation and exact controls](HeightBaseFrobenius.md#reciprocity-on-the-whole-oriented-product) |
@@ -766,6 +771,7 @@ Each route links to its hypotheses and evidence. The [full results catalogue](Re
 
 | Route | Reopening condition and evidence |
 | --- | --- |
+| <a name="another-unit-pair-on-the-original-bases"></a>Another unit pair on the original bases | With three distinct exponents and no base equal to 2, all tested powers and roots of the ratios give only the original six pairs. Reopen with an arithmetic reason for consecutive products on disjoint sets of bases, or a second sum using all three bases with different exponent ratios on every pair. A counting contradiction would require more than $2^{56}$ distinct pairs above a label cutoff. [Remaining condition](RootUnitPairs.md#the-remaining-arithmetic-condition) · [Open record](research/records/seventh-unit-solution-from-the-three-integer-roots.json) |
 | <a name="controlling-the-whole-base-order"></a>Controlling the whole-base order | On primitive sums with squarefree part 2, exact addition and higher powers at all seven tested primes allow the order test to fail on every base. Two terms lack global higher powers. A separate family shows the cost can grow even after optimizing over all divisors. Reopen if the three genuine global powers bound the order and divisor cost at one placement. [Constructions](WholeBaseLogarithms.md#an-exact-fixed-squarefree-part-control) · [Open record](research/records/one-exponent-from-divisibility-by-the-three-bases.json) |
 | <a name="a-conflict-at-a-height-base-divisor"></a>A conflict at a height-base divisor | The norm determines the local Frey matrix wherever an eligible divisor exists. The abelian reciprocity relation also involves primes outside the equality. To reopen this route, use the three integer powers to force a conflicting action on every possible comparison target at one actual divisor. [Comparison and remaining gap](HeightBaseFrobenius.md#what-the-witness-comparison-would-require) · [Open record](research/records/height-base-frobenius-from-the-squarefree-parts.json) |
 | <a name="a-bounded-level-on-the-smaller-sum"></a>A bounded level on the smaller sum | Descent moves the small divisor of $C$ to the square side. At the smaller level it can have good or additive reduction. A fixed curve passes the good trace at 3 for unbounded $p$, even with powered prefactors. Both original summand powers fail in that control. A forced multiplicative comparison prime, a new global restriction on the cofactors or a third higher power at the smaller height would reopen this route. [Control](DescendedLehmerObstructions.md#a-fixed-smaller-curve-and-the-remaining-powers) · [Open exponent bound](research/records/exponent-bound-after-quadratic-descent-with-one-obstruction-per-summand.json) |
