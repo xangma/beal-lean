@@ -1,0 +1,34 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "even-cubic-reduction-for-a-fourth-power-and-a-square",
+  "question": "Which signed cubic equations remain when a fourth power and a second square occur in a primitive three-power equality?",
+  "source": "FourthPowerAndSquare.md",
+  "based_on": "0110d4c5d6f02356c8036ab612dbde38b07bd951",
+  "hypotheses": [
+    {"role": "setting", "statement": "Take any positive primitive sum of three nonunit integer powers of exponents at least three. Allow all supports, height placements, multiplicities and independent reduced labels."},
+    {"role": "extra", "statement": "Two distinct whole terms admit a fourth power and a square. The actual whole power on the squared term requires its integer square root to be a proper power."},
+    {"role": "reported", "statement": "Two fourth powers are impossible in any placement. A fourth power and a second square cannot both be summands.", "source": "Results.md#a-fourth-power-and-a-square-on-distinct-terms"}
+  ],
+  "claim": "At every height the two odd terms must be a⁴,b^(2m), and the even summand must be an actual cube |2uv|³ with no other reduced label. Occurrence is equivalent to a²=v³+2u³ and b^m=|v³−2u³| for integers a,b>1, coprime v,2u and |u|,|v|>1. One may take any prime exponent m on the second root, and each is ≥11. Necessarily 3|uv, and either u is odd or 4|u and m≡2 mod 3. The fourth power has neither an eighth- nor a twelfth-power presentation. The sign of uv determines the height.",
+  "connection": "Excludes an even fourth power or an even second square, every third term admitting a reduced label at least five, every odd cubed third term, and all second square roots of exponent divisible by 2,3,5 or 7. These exclusions apply to an isolated counterexample as well as to one of least height.",
+  "method": "Keep the signed coprime factors for an odd target and the signed coprime halves for an even target. Apply Bennett–Skinner at square coefficients two, one and three, including the seven-line correction, and Bruin's fifth-power exceptions. In the odd cube use both complementary products to force a primitive (2,3,m) target divisible by six. In the even cube use the converse identity, modulo nine, Freitas–Naskręcki–Stoll's tables and CM exclusion, a rank-zero group and factorization in the norm-Euclidean ring of discriminant −8.",
+  "outcome": "proved",
+  "evidence": [
+    {"kind": "written_proof", "covers": "claim", "source": "FourthPowerAndSquare.md", "scope": "All-height reduction, reconstruction for both signs, exceptional points, primitive hypotheses, full dyadic correction, and restrictions on the remaining square and higher-power equations."},
+    {"kind": "reference", "covers": "support", "source": "https://personal.math.ubc.ca/~bennett/BS.pdf#page=2", "scope": "Theorem 1.1 with C=2 or 3 and Theorem 1.2 with C=1, α=n−2. Corollary 2.2 gives nonintegral j in every nonunit use at characteristic seven."},
+    {"kind": "reference", "covers": "support", "source": "https://doi.org/10.1112/S0010437X04000983", "scope": "Bennett–Vatsal–Yazdani's correction after Lemma 3.1 concerning rational points on X₀(14). The two noncuspidal points have CM."},
+    {"kind": "reference", "covers": "support", "source": "https://www.cecm.sfu.ca/~nbruin/bruin_crelle.pdf#page=2", "scope": "Bruin's complete signed lists in Theorems 1.2 and 1.3 control the fifth-power target and the possible eighth power."},
+    {"kind": "reference", "covers": "support", "source": "https://www.mathe2.uni-bayreuth.de/stoll/papers/genfermat-final.pdf#page=9", "scope": "Freitas–Naskręcki–Stoll, Corollary 3.2 and Tables 1–3, on the actual primitive tuple (a²,−C,b²). Lemmas 6.1 and 8.2 exclude the forced CM reference for m≡1 mod 3 when 8|C. These uses are unconditional."},
+    {"kind": "lean_proof", "covers": "support", "source": "FourthPowerAndSquare.lean", "declaration": "Beal.FourthPowerAndSquare.odd_cubic_factors", "command": "lean FourthPowerAndSquare.lean", "scope": "The full file checks the signed half product, both cubic coordinate identities, and the exact even-cube converse over the integers. The global exclusions use the written proof."},
+    {"kind": "computation", "covers": "support", "source": "verify_fourth_power_and_square.py", "command": "python3 -B verify_fourth_power_and_square.py", "domain": "All primitive residue pairs at three modulo 9 and odd-square placements modulo 8, the cited exceptional absolute coordinates, and the exact controls (u,v)=(-1,3),(-100,129).", "scope": "Replays the residue restrictions, exponent tests on the published points, the control with two nonunit halves, its exact depth at 761 and the missing power on the even half."},
+    {"kind": "computation", "covers": "support", "source": "verify_fourth_power_square_branch.py", "command": "uv run --python 3.13 --with cypari==2.5.7 python -B -c 'from verify_fourth_power_square_branch import check_curves; check_curves()'", "domain": "The existing PARI 2.15.4 curve check, applied here to y²=x³+4.", "scope": "Certifies the actual cubic descent field, rank bounds [0,0], torsion order three and the order of (0,2), excluding |v|=1."}
+  ],
+  "remaining": "No impossibility of simultaneous nonunit powers in the two complementary cubic forms has been shown. At minimum height a power of exponent at least three on 2|u|³ would give a strict primitive descent. The control 383⁴+25800³=4146689² realizes both nonunit halves, while 761 divides the second root just once. It satisfies only two of the three required whole powers.",
+  "related": [
+    {"relation": "extends", "id": "a-fourth-power-and-a-square-on-different-terms"},
+    {"relation": "depends_on", "id": "a-fourth-power-and-a-square-as-summands"},
+    {"relation": "depends_on", "id": "at-most-one-whole-fourth-power"},
+    {"relation": "consults", "id": "fourth-power-on-the-square-branch-at-any-height"}
+  ]
+}

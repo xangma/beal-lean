@@ -4,7 +4,7 @@
   "id": "a-fourth-power-and-a-square-on-different-terms",
   "question": "Can a fourth power and a square occur on different terms of a primitive Beal equality?",
   "source": "Results.md#a-fourth-power-and-a-square-on-distinct-terms",
-  "based_on": "dbf1e08dfd3840bc53d4926cd1a7343ad0c0881f",
+  "based_on": "0110d4c5d6f02356c8036ab612dbde38b07bd951",
   "hypotheses": [
     {"role": "setting", "statement": "Take any primitive positive X+Y=H of three nonunit powers, with exponents independently at least three. Any actual fourth power or square of a whole term may be used, regardless of its originally displayed exponent. There is no height, radical, support or parity-placement restriction."},
     {"role": "extra", "statement": "Consider the case in which one term is a fourth power and a second, distinct term is a square. The equality itself requires that second term to be a whole power with exponent above two as well."},
@@ -14,17 +14,19 @@
   ],
   "claim": "In every primitive Beal equality with a whole fourth-power term, both remaining terms are nonsquares. Equivalently, no pair as in the extra hypothesis occurs in any placement.",
   "connection": "This would remove the overlap between a genuine fourth power and any second whole square at every height, including on the nonsquare-product branch of a least counterexample. Cases with no fourth power, or with just the fourth-power term square, would remain.",
-  "method": "Use the published positive-summand exclusion. On opposite sides retain the signed factorization (a²−b^m)(a²+b^m)=±c^n with m≥2, n≥3, and coprime nonunit a,b,c. Distinguish the two parities, track the exact factor at two, and test the resulting equations using the fact that the actual root b^m is a nonunit perfect power. Treat unit factors and exceptions in published theorems explicitly.",
+  "method": "Factor the signed difference (a²−b^m)(a²+b^m) with its exact power of two. Apply the primitive square-target theorems and their exceptions. For an odd cube use both cubic identities and the actual power b^m in the same (2,3,m) equation. For an even cube reconstruct both heights and use the published local conditions on this same equation.",
   "outcome": "open",
   "evidence": [
     {"kind": "written_proof", "covers": "support", "source": "Results.md#a-fourth-power-and-a-square-on-distinct-terms", "scope": "The square root of a square term is itself a proper power. The two-summand placement is completely excluded. The signed factorization covers the two remaining choices of the largest term."},
     {"kind": "written_proof", "covers": "support", "source": "OddMultiplicityHeight.md#the-three-squarefree-parts", "scope": "The earlier result excludes two actual fourth powers in any position."},
     {"kind": "written_proof", "covers": "support", "source": "SquareProductDescent.md#the-split-descent", "scope": "Eliminates three squares in a least counterexample and, at any height, three squares when one is a fourth power."},
-    {"kind": "written_proof", "covers": "support", "source": "SquareBranchRationalPoints.md#companion-and-scope", "scope": "Excludes a fourth power when all prime factors above three in the product of the three terms have even multiplicity. The new question permits arbitrary such multiplicities."}
+    {"kind": "written_proof", "covers": "support", "source": "SquareBranchRationalPoints.md#companion-and-scope", "scope": "Excludes a fourth power when all prime factors above three in the product of the three terms have even multiplicity. The new question permits arbitrary such multiplicities."},
+    {"kind": "written_proof", "covers": "support", "source": "FourthPowerAndSquare.md", "scope": "Every reduced third exponent at least five and the odd-cube placement are excluded at all heights. The even cube gives a necessary and sufficient signed pair of equations, with restrictions on both integer roots, the depths at two and three, all unit factors, and a conditional least-height descent."}
   ],
-  "remaining": "Exclude both signs of the opposite-side equation, or identify a precise surviving signed family. A bound or descent that uses an extra root, parity or divisor must account for all placements to yield the all-height claim.",
+  "remaining": "Exclude coprime signed v,2u with |u|,|v|>1 and 3|uv for which v³+2u³=a² and |v³−2u³|=b^m with a,b>1 and prime m≥11. If u is even it must be divisible by four and m must be 2 modulo three. Both choices of the height remain. The explicit control has only a square on the second odd term. At least height a descent would in particular suffice if 2|u|³ were forced to be a third or higher power.",
   "related": [
     {"relation": "depends_on", "id": "a-fourth-power-and-a-square-as-summands"},
+    {"relation": "consults", "id": "even-cubic-reduction-for-a-fourth-power-and-a-square"},
     {"relation": "consults", "id": "at-most-one-whole-fourth-power"},
     {"relation": "consults", "id": "descent-from-a-primitive-equality-in-three-squares"},
     {"relation": "consults", "id": "fourth-power-on-the-square-branch-at-any-height"}
