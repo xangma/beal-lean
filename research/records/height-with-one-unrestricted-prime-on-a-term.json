@@ -1,0 +1,28 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "height-with-one-unrestricted-prime-on-a-term",
+  "question": "Can one term have a prime of unrestricted size and still give a height bound?",
+  "source": "Results.md#one-prime-of-unrestricted-size-on-a-term",
+  "based_on": "ad84c7cf5e339f31284bd94cdb9609b89ece3db0",
+  "hypotheses": [
+    {"role": "setting", "statement": "Take any primitive positive X+Y=H in three nonunit whole powers with independently chosen exponents greater than two. Let D be the positive squarefree part of XYH. The term carrying a given prime is unique by primitivity."},
+    {"role": "extra", "statement": "Fix a positive squarefree D and an integer B≥1. At least one term T among X,Y,H has at most one distinct prime divisor q outside 2D exceeding B. Its position, the size of q and its multiplicity may vary. The other two terms have unrestricted support."},
+    {"role": "reported", "statement": "At fixed D and B, one conic chart with denominator primes outside 2D lying over rational primes at most B gives an effective height bound. This covers all placements if every prime outside 2D of the designated term is at most B.", "source": "ConicPowerFactors.md#effective-height-in-a-chart-with-bounded-denominator-primes"}
+  ],
+  "claim": "There is a computable function G(D,B) such that H≤G(D,B) in every equality in this setting, uniformly in the exceptional rational prime, its placement and all original exponents.",
+  "connection": "Every unbounded sequence of primitive Beal equalities at fixed D would then need at least two distinct primes tending to infinity on each of the three terms, all of even multiplicity. The existing theorem forces one on each. The proposed conclusion would give finite height in a larger family, and still allows isolated equalities.",
+  "method": "Use the two actual companion powers to test when one varying prime can be eliminated from a quadratic norm or another height argument. In the split difference-of-squares placement, assigning the exceptional prime to one factor already gives a uniform bound via the other. In the nonsplit placement, both conjugate denominator ideals see it. Compare hypotheses with earlier results that fix the two outside exponents.",
+  "outcome": "open",
+  "evidence": [
+    {"kind": "written_proof", "covers": "support", "source": "Results.md#one-prime-of-unrestricted-size-on-a-term", "scope": "For the designated difference of a square height and a square summand, partition of the odd primes of the two signed factors proves the claimed bound at any B, uniformly in the one exceptional prime. No radical-quality restriction is used."},
+    {"kind": "written_proof", "covers": "support", "source": "ConicPowerFactors.md#the-exact-reduced-denominators", "scope": "In a nonsplit quadratic chart, the absolute norm of either denominator ideal away from 2D is the entire part of the square coordinate prime to 2D. Both signs retain a prime over the same varying rational q."}
+  ],
+  "remaining": "At unrestricted heights and with unrestricted companion labels, obtain a bound independent of q for a designated term in the unresolved placements, or identify a new obstruction to the attempted argument there. A cutoff depending on q or a bound only on the number of solutions for each q does not imply the claim.",
+  "related": [
+    {"relation": "extends", "id": "height-from-one-conic-denominator-at-fixed-squarefree-product"},
+    {"relation": "consults", "id": "two-exponents-from-the-squarefree-part-of-the-product"},
+    {"relation": "consults", "id": "joint-covers-for-an-even-base-with-one-odd-prime-divisor"},
+    {"relation": "consults", "id": "at-most-four-dyadic-moves-between-three-power-equalities"}
+  ]
+}

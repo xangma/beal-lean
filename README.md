@@ -6,11 +6,11 @@
 
 ## Current direction
 
-### Can a quadratic identity always produce a larger primitive equality in the same finite family?
+### Can one term have a prime of unrestricted size and still give a height bound?
 
-Fix a finite set of primes $S$ containing 2. Consider primitive equalities $X+Y=H$ of three nonunit powers of exponent greater than two in which every prime of odd multiplicity in $XYH$ belongs to $S$, and all prime factors of at least one term belong to $S$. The new height theorem gives a computable ceiling for this family. Every hypothetical counterexample belongs to such a family by taking the primes of its three terms together with 2. [Height theorem](ConicPowerFactors.md#effective-height-in-a-chart-with-bounded-denominator-primes) · [Research record](research/records/larger-primitive-equality-in-the-same-finite-prime-family.json)
+Fix the squarefree part $D$ of $XYH$ in a primitive equality $X+Y=H$ of three nonunit powers. If every prime outside $2D$ on one term is at most $B$, the height $H$ has a computable ceiling. Does a ceiling depending only on $D,B$ still exist when one prime on that term may exceed $B$ by any amount? The choice of term, the prime and the three exponents may all vary. [Research record](research/records/height-with-one-unrestricted-prime-on-a-term.json) · [Proved height bound](ConicPowerFactors.md#effective-height-in-a-chart-with-bounded-denominator-primes)
 
-Can the difference-of-squares identity, applied to two signed terms weighted by powers of two, always produce a strictly larger member of that same family? Such a rule would contradict the existence of a largest member and would prove Beal. The open step is to retain three whole powers and one term supported on $S$ after primitive normalization. [Transformation and exact target](Results.md#a-larger-equality-in-the-same-finite-prime-family) · [Parked bound on two exponents](#two-exponents-at-unrestricted-height)
+For a difference of two coprime squares, an exceptional odd prime can divide only one of the sum and difference of their roots. The existing bound then applies to the other factor. In the quadratic-field factorization the same rational prime occurs in both choices of denominator. A uniform bound there would extend finiteness at fixed $D$. Ruling out even one isolated equality remains open. The previous attempt to produce a larger equality by a quadratic identity stops after at most four moves. [Scope of the new test](Results.md#one-prime-of-unrestricted-size-on-a-term) · [Four-move proof](DyadicQuadraticMoves.md)
 
 
 ## Pathways to resolving the conjecture
@@ -28,7 +28,7 @@ config:
 ---
 flowchart TD
     accTitle: Which arguments reach a primitive Beal equality
-    accDescr: At fixed squarefree product, bounding the primes of one term bounds the height. Every hypothetical counterexample lies in such a finite family. The active question asks whether a weighted quadratic identity always gives a larger member of the same family.
+    accDescr: At fixed squarefree part, bounding the primes of one term bounds the height. The active question allows one prime on that term to vary freely. The quadratic identity for producing larger equalities stops after at most four moves.
     B["A hypothetical primitive equality"]
     B -->|Squarefree parts of all three terms| SC["A smaller positive primitive sum exists<br/>in the same three square classes"]
     SC --> SM["Retired · Use a minimum-height conic point<br/>to descend with all three powers"]
@@ -271,7 +271,8 @@ flowchart TD
     SFR -->|Take radical quality at most three| OPF
     SFR -.-> SFB["Parked · Bound two exponents at fixed<br/>squarefree part and unrestricted height"]
     B --> SFH["At fixed squarefree part, bounded primes<br/>on one term give a height ceiling"]
-    SFH -.-> SFL["Can a quadratic identity give a larger<br/>primitive equality in the same finite family?"]
+    B --> SFL["Retired · At most four quadratic moves<br/>can retain all three higher powers"]
+    SFH -.-> SFP["Can one prime on that term vary freely<br/>while its height bound stays uniform?"]
     ODC -->|Reciprocal sum below two thirds| OPE["The cutoff gives an explicit<br/>upper bound for the height"]
     OPF -.-> OPH["Parked · Compute a height ceiling<br/>on the remaining equations"]
     B -->|Within the proved height ranges| OPW["One companion prime has odd multiplicity<br/>indivisible by the designated exponent"]
@@ -298,7 +299,7 @@ flowchart TD
     BCP -->|Three distinct primes in every remaining failure| WDP["Each term prime to six has two<br/>distinct whole prime exponents"]
     WDP -->|Each label is its only odd witness| WQG["Both primes satisfy mutual congruences<br/>modulo their squares"]
     WDP -.-> WRP["Parked · Force a different odd witness<br/>at one of the two whole prime exponents"]
-    class SFL active
+    class SFP active
     click B href "Beal.lean"
     click SC href "#a-smaller-sum-in-the-same-square-classes"
     click SM href "#minimum-height-conic-descent"
@@ -414,7 +415,8 @@ flowchart TD
     click SFR href "#two-exponents-below-a-fixed-radical-quality"
     click SFB href "#two-exponents-at-unrestricted-height"
     click SFH href "#height-from-the-primes-on-one-term"
-    click SFL href "#current-direction"
+    click SFL href "#iteration-by-dyadic-quadratic-moves"
+    click SFP href "#current-direction"
     click OPE href "#bounding-the-primes-of-odd-multiplicity"
     click OPH href "#computing-height-from-odd-multiplicity-primes"
     click OPW href "#one-prime-for-both-multiplicity-tests"
@@ -773,6 +775,7 @@ Each route links to its hypotheses and evidence. The [full results catalogue](Re
 
 | Route | Demonstrated obstacle and evidence |
 | --- | --- |
+| <a name="iteration-by-dyadic-quadratic-moves"></a>Producing larger equalities by dyadic quadratic moves | At most four consecutive moves can preserve the three nonunit powers, even when the signed pair, weight, exponents and prime supports change at every step. Thus if a fixed family contains any counterexample, it contains one with no larger successor by this identity. The existence of the first counterexample remains open. [Written proof](DyadicQuadraticMoves.md#the-chain-bound) · [Proved record](research/records/at-most-four-dyadic-moves-between-three-power-equalities.json) |
 | <a name="replacing-the-primes-of-the-norm-ideal"></a>Forcing the base divisor from norm and ray classes alone | Two fresh primes outside $1\bmod p$ can replace all the base primes away from $p$ while preserving the prescribed ray class, the generator modulo $p$-th powers and finite local precision away from the replaced support. Only finitely many disjoint replacements can retain its two-term form. [Replacement theorem](WitnessedNormIdeals.md#replacing-the-primes-while-keeping-the-global-power-class) · [Research record](research/records/ray-replacement-for-the-witnessed-norm-generator.json) |
 | <a name="identifying-the-two-quadratic-roots"></a>Identifying the two quadratic roots | In the $d=2$ square branch the real-then-imaginary extraction and its reverse give distinct slopes even over $\mathbb Q_2$, for any odd prime root labels. Their exact separation rules out a common predecessor. [Local proof](OrderedSquareRoots.md#the-exact-difference-at-two) · [Research record](research/records/ordered-quadratic-roots-on-the-square-branch.json) |
 | <a name="congruences-on-both-complete-summands"></a>Congruences on both complete summands | For any $M,k\ge1$, primitive triples of three nonunit powers can have $H\equiv X+Y\bmod M(XY)^k$, with all whole-pair exponent gcds one and $H>X+Y$. When the largest term is prime to six the same root passes both signed tests. [Construction](SharedWholeTerms.md#what-simultaneous-congruences-allow) · [Research record](research/records/full-summand-congruences-with-no-shared-exponent.json) |
