@@ -1,0 +1,27 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "large-primes-on-each-summand-from-divisors-of-an-odd-height-index",
+  "question": "How many distinct large summand primes follow from the divisors of an actual odd height index?",
+  "source": "OnePrimeOnASummand.md#several-divisors-of-the-height-index",
+  "based_on": "9b73d41fb9f2b23e0e48a1cd3ff934a7de899fa5",
+  "hypotheses": [
+    {"role": "setting", "statement": "Take a primitive positive Fx²+Gy²=C^n, with F,G the squarefree parts of the nonzero summands, C>1 odd and D the squarefree part of the three-term product. The base and its exponent are from this same height. The count requires only the two square coordinates, so it applies to any genuine whole powers there."},
+    {"role": "extra", "statement": "Assume gcd(n,6h(Q(√(−FG))))=1, and let B≥1 be arbitrary. All prime divisors and multiplicities may vary."},
+    {"role": "reported", "statement": "For every index m>30 both nondegenerate Lehmer pairs with coprime squared sum and product have primitive divisors.", "source": "https://doi.org/10.1515/crll.2001.080"}
+  ],
+  "claim": "Each summand has at least #{m|n : m>30 and 2m−1>B} distinct primes ℓ>B outside 2D. In particular, any upper limit on their number at one summand restricts how many such divisors the height index can have.",
+  "connection": "This extends the forced-prime step to more than one exceptional prime on a summand when the actual height index has several eligible divisors. An arbitrarily large single prime index contributes just one by this count.",
+  "method": "Extract one integral generator at the whole index n using the class-number, unit and dyadic conditions. Apply the primitive divisor theorem there at the odd divisors m of n. The norm-one residue orders are m and 2m on the two sides, and the sign persists on passing to the odd multiple n. Distinct indices on one summand have distinct orders.",
+  "outcome": "proved",
+  "evidence": [
+    {"kind": "written_proof", "covers": "claim", "source": "OnePrimeOnASummand.md#several-divisors-of-the-height-index", "scope": "Establishes principality and the integral generator simultaneously over all these indices. Excludes 2, all discriminant primes and all primes of C from the primitive divisors and proves the lower bounds, distinctness and persistence on the actual summand."},
+    {"kind": "lean_proof", "covers": "support", "source": "OnePrimeOnASummand.lean", "declaration": "Beal.OnePrimeOnASummand.odd_multiple_preserves_sign", "command": "lean OnePrimeOnASummand.lean", "scope": "In a commutative ring, if (t^m)²=1 then t^(m(2k+1))=t^m for every k. The existence of first primes and their exact multiplicative orders use the written proof."}
+  ],
+  "remaining": "For a single large prime height label this count leaves the one-prime case possible. It neither bounds first valuations nor supplies an extra divisor of the actual height index.",
+  "related": [
+    {"relation": "extends", "id": "complementary-lehmer-power-factors-of-a-primitive-sum"},
+    {"relation": "consults", "id": "height-with-one-unrestricted-prime-on-a-term"},
+    {"relation": "consults", "id": "height-from-a-sparse-summand-at-odd-prime-power-height"}
+  ]
+}

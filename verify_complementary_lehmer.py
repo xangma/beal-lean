@@ -86,6 +86,19 @@ def check_gaussian_seed():
     print("(2+i)^31: primitive norm 5^31; all three first primes certified at depth one")
 
 
+def check_sparse_prefactor_correction():
+    # (2+i)(4+i)^2 = 22+31i has norm 5*17^2 and a smooth real coordinate.
+    f, g, p = 22, 31, 31
+    C = f*f + g*g
+    x, y, _, U = norm_coordinates(1, 1, f, g, p)
+    assert C == 5*17**2 and gcd(f, 17) == 1
+    assert p*p*(5*17**2 - f*f) == p**4
+    assert valuation(5*17**2 - f*f, p) - valuation(f*f, p) == 2
+    assert valuation(x*x, 11) == 2 and valuation(y*y, p) == 4
+    assert abs(U)//p % 16 == 3  # The adjusted factor is not a square.
+    print("(22+31i)^31: 31² M is a fourth power, the normalized value has depth 2, both summands have maximal exponent 2")
+
+
 def crt(residues):
     x, m = 0, 1
     for y, n in residues:
@@ -139,4 +152,5 @@ if __name__ == "__main__":
         norm_coordinates(*data, 31)
     print("Exact homogeneous norm polynomial at p=31 and seven prefactor controls")
     check_gaussian_seed()
+    check_sparse_prefactor_correction()
     check_simultaneous_depths()
