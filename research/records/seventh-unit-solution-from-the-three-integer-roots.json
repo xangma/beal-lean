@@ -1,0 +1,27 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "seventh-unit-solution-from-the-three-integer-roots",
+  "question": "Do the three integer roots force a seventh solution of the same unit equation?",
+  "source": "Results.md#unit-solutions-in-the-group-generated-by-the-three-bases",
+  "based_on": "2e1ff3cba1728f558c5c59a5d4e5fef374fb757b",
+  "hypotheses": [
+    {"role": "setting", "statement": "Take a primitive positive equality X=A^r, Y=B^s, X+Y=H=C^u of nonunit whole powers, with the least reduced label (4 or an odd prime) on each term. All bases and prime supports are free. This includes a counterexample of least height. Write Γ=⟨−1,A,B,C⟩ inside the nonzero rationals and t=X/H."},
+    {"role": "extra", "statement": "Ask for the additional pair when min(r,s,u)>5. A smaller label already gives one bounded exponent. The question includes repeated and disjoint odd labels."},
+    {"role": "reported", "statement": "Beukers–Schlickewei, Theorem 1.1, bounds the number of ordered solutions to x+y=1 in the divisible hull of a subgroup of (C*)² of rank d by 2^(8d+8). The rational group Γ² is contained in its divisible hull and has rank six.", "source": "https://webspace.science.uu.nl/~beuke106/s-units.pdf#page=1"}
+  ],
+  "claim": "Every equality in the stated range forces a rational v with v,1−v in Γ such that v differs from each of t,1−t,1/t,1/(1−t),(t−1)/t,t/(t−1).",
+  "connection": "This would yield a unit equation solution beyond the six rearrangements of the original equality. By itself it gives no exponent bound. An explicit lower bound on the number of distinct pairs in this same group tending effectively to infinity with the least label would give an absolute bound on one actual exponent. Bounding a second label and excluding any surviving equalities would remain.",
+  "method": "With fixed signs and arbitrary integer monomial exponents, test which two signed monomials sum identically to 1 on the locus a^r+b^s=c^u. At the actual integer point test powers of the six normalized ratios and any rational roots in Γ that the labels supply, keeping the factors of power differences. Verify membership in the unchanged group and distinguish distinct pairs from the six rearrangements. A generic identity obstruction or a finite calculation only covers its stated class.",
+  "outcome": "open",
+  "evidence": [
+    {"kind": "written_proof", "covers": "support", "source": "Results.md#unit-solutions-in-the-group-generated-by-the-three-bases", "scope": "The six rearrangements give distinct ordered pairs, and disjoint prime support gives rank three for the individual group, six for pairs. Applying the cited theorem gives a uniform upper bound of 2^56."},
+    {"kind": "reference", "covers": "support", "source": "https://webspace.science.uu.nl/~beuke106/s-units.pdf#page=1", "scope": "Theorem 1.1 provides the rank-dependent upper bound for solutions in a subgroup of a two-dimensional multiplicative torus. It supplies no lower bound from an individual point."}
+  ],
+  "remaining": "Only the six ordered rearrangements have been deduced in this group for an arbitrary candidate. A seventh needs an additional identity or an arithmetic property of the integer point. Even a seventh solution would leave quantitative growth with the smallest exponent open.",
+  "related": [
+    {"relation": "consults", "id": "primitive-counterexample-amplification"},
+    {"relation": "consults", "id": "counting-primitive-equalities-by-height"},
+    {"relation": "consults", "id": "one-exponent-from-divisibility-by-the-three-bases"}
+  ]
+}

@@ -6,11 +6,11 @@
 
 ## Current direction
 
-### Can divisibility by the three whole bases bound one exponent at fixed squarefree part?
+### Do the three integer roots force a seventh solution of the same unit equation?
 
-Take a primitive equality $A^r+B^s=C^u$ of least height and let $D$ be the squarefree part of the product of the three terms. The exponent $r$ is exactly the largest $k$ for which $A^k$ divides $C^u-B^s$. The other summand gives the corresponding test at $B$, and $C^u$ divides $A^{2r}-B^{2s}$. These three divisibilities hold for every placement of the prime factors and for three distinct exponents. Can an estimate using all prime powers in a base at once bound the smallest of the three exponents in terms of $D$? [Research record](research/records/one-exponent-from-divisibility-by-the-three-bases.json)
+Divide a primitive equality $A^r+B^s=C^u$ by $C^u$. It gives two fractions that sum to 1, each a product of integer powers of the three bases. Rearranging the equality gives six distinct ordered pairs of such fractions when signs are allowed. The first test is whether the three integer roots force a seventh pair in the same multiplicative group whenever all three least exponents exceed five. No prime divisor, common exponent or squarefree part is prescribed. [Research record](research/records/seventh-unit-solution-from-the-three-integer-roots.json)
 
-The first test uses the largest of $A,B,C$, so the two companion bases have logarithms at most its logarithm. The remaining cost in the simultaneous logarithm estimate includes the residue orders of those companions at the primes of the modulus. The question is whether the three powers control that cost in at least one placement. The previous modular calculation now determines Frobenius at eligible divisors of either an even or an odd height base. A contradiction there still needs an independent restriction on every modular target at the same prime. [Whole-base test](Results.md#divisibility-by-the-three-whole-bases) · [Modular checkpoint](HeightBaseFrobenius.md#what-the-witness-comparison-would-require)
+Beukers and Schlickewei give an absolute upper bound of $2^{56}$ ordered pairs in this group. To bound an exponent by this method, the number of pairs forced by an equality would have to grow effectively with its smallest exponent. Start with identities in the three roots and check the factors of a power difference at the actual integer point. The preceding logarithm estimate bounds an exponent when a usable base divisor has small residue order. Even with squarefree part 2, the local conditions can all fail on an exact sum whose two odd terms are only squares. [Counting argument and first test](Results.md#unit-solutions-in-the-group-generated-by-the-three-bases) · [Whole-base bound and controls](WholeBaseLogarithms.md)
 
 
 ## Pathways to resolving the conjecture
@@ -291,7 +291,9 @@ flowchart TD
     BQORD --> BHOR["The sum of residue digits on the height base<br/>cancels a sum outside all three terms"]
     BHFR -.-> BHTF["Parked · Force incompatible actions<br/>at the same height-base divisor"]
     BHOR -.-> BHTF
-    B -.-> BWAD["Can divisibility by the three whole bases<br/>bound one exponent at fixed squarefree part?"]
+    B -->|At an admissible base divisor| BWLG["An exponent is bounded in terms of<br/>the residue order and divisor size"]
+    BWLG -.-> BWAD["Parked · Bound the order and divisor cost<br/>from the squarefree part alone"]
+    B -.-> BUNIT["Do the three integer roots force<br/>a seventh unit-equation solution?"]
     ODC -->|Reciprocal sum below two thirds| OPE["The cutoff gives an explicit<br/>upper bound for the height"]
     OPF -.-> OPH["Parked · Compute a height ceiling<br/>on the remaining equations"]
     B -->|Within the proved height ranges| OPW["One companion prime has odd multiplicity<br/>indivisible by the designated exponent"]
@@ -318,7 +320,7 @@ flowchart TD
     BCP -->|Three distinct primes in every remaining failure| WDP["Each term prime to six has two<br/>distinct whole prime exponents"]
     WDP -->|Each label is its only odd witness| WQG["Both primes satisfy mutual congruences<br/>modulo their squares"]
     WDP -.-> WRP["Parked · Force a different odd witness<br/>at one of the two whole prime exponents"]
-    class BWAD active
+    class BUNIT active
     click B href "Beal.lean"
     click SC href "#a-smaller-sum-in-the-same-square-classes"
     click SM href "#minimum-height-conic-descent"
@@ -453,7 +455,9 @@ flowchart TD
     click BHFR href "#the-frey-action-at-a-height-base-divisor"
     click BHOR href "#reciprocity-on-the-height-base"
     click BHTF href "#a-conflict-at-a-height-base-divisor"
-    click BWAD href "#current-direction"
+    click BWLG href "#the-exponent-at-an-admissible-base-divisor"
+    click BWAD href "#controlling-the-whole-base-order"
+    click BUNIT href "#current-direction"
     click OPE href "#bounding-the-primes-of-odd-multiplicity"
     click OPH href "#computing-height-from-odd-multiplicity-primes"
     click OPW href "#one-prime-for-both-multiplicity-tests"
@@ -580,6 +584,7 @@ Each route links to its hypotheses and evidence. The [full results catalogue](Re
 
 | Route | Result and evidence |
 | --- | --- |
+| <a name="the-exponent-at-an-admissible-base-divisor"></a>The exponent at an admissible base divisor | If the largest base $N\ge64$ satisfies the simultaneous order and coefficient hypotheses, its exponent is at most $3430.4g$ for squared companion roots, where $g$ is their least admissible common residue exponent. The estimate holds at any height. A divisor version keeps the loss from its size and the gain from its multiplicity. [Theorem and hypotheses](WholeBaseLogarithms.md#the-exact-test-on-a-divisor) · [Research record](research/records/exponent-bound-at-an-admissible-base-divisor.json) |
 | <a name="the-frey-action-at-a-height-base-divisor"></a>The Frey action at a height-base divisor | Above a computable cutoff in $D$, at each $q\mid C$ with $q\equiv1\bmod p$ the projective residue degree is 1 or $p$. For odd $C$ it is 1 exactly when 2 is a $p$th power modulo $q$. For even $C$ the test uses the generator of a power of the prime above 2 selected by the norm. [Formulas and hypotheses](HeightBaseFrobenius.md#the-two-residue-formulas) |
 | <a name="reciprocity-on-the-height-base"></a>Reciprocity on the height base | On the odd principal branch with $p>30$, $p\nmid XY$ and both signed cofactors integer $p$th powers, the weighted residue digits on the forced order primes of $C$ sum to the negative of those on a complementary factor. Every prime contributing to that second sum lies outside $XYH$. [Product relation and exact controls](HeightBaseFrobenius.md#reciprocity-on-the-whole-oriented-product) |
 | <a name="order-primes-on-the-height-base"></a>Order primes on the height base | Suppose the odd height $C^p$ has principal quadratic descent, $p>30$, $p\nmid XY$, and both Lehmer factors have signed integer $p$th roots $h,j$. The part of $C$ on which $h/j$ has order $p$ at each prime, counted with full multiplicity, exceeds $\sqrt C/(2p^{[p\mid C]})>1$. Every such prime is $1\bmod 2p$. [Proof](DescendedLehmerObstructions.md#an-order-prime-divisor-of-the-height-base) · [Research record](research/records/height-base-divisors-from-complementary-lehmer-powers.json) |
@@ -761,6 +766,7 @@ Each route links to its hypotheses and evidence. The [full results catalogue](Re
 
 | Route | Reopening condition and evidence |
 | --- | --- |
+| <a name="controlling-the-whole-base-order"></a>Controlling the whole-base order | On primitive sums with squarefree part 2, exact addition and higher powers at all seven tested primes allow the order test to fail on every base. Two terms lack global higher powers. A separate family shows the cost can grow even after optimizing over all divisors. Reopen if the three genuine global powers bound the order and divisor cost at one placement. [Constructions](WholeBaseLogarithms.md#an-exact-fixed-squarefree-part-control) · [Open record](research/records/one-exponent-from-divisibility-by-the-three-bases.json) |
 | <a name="a-conflict-at-a-height-base-divisor"></a>A conflict at a height-base divisor | The norm determines the local Frey matrix wherever an eligible divisor exists. The abelian reciprocity relation also involves primes outside the equality. To reopen this route, use the three integer powers to force a conflicting action on every possible comparison target at one actual divisor. [Comparison and remaining gap](HeightBaseFrobenius.md#what-the-witness-comparison-would-require) · [Open record](research/records/height-base-frobenius-from-the-squarefree-parts.json) |
 | <a name="a-bounded-level-on-the-smaller-sum"></a>A bounded level on the smaller sum | Descent moves the small divisor of $C$ to the square side. At the smaller level it can have good or additive reduction. A fixed curve passes the good trace at 3 for unbounded $p$, even with powered prefactors. Both original summand powers fail in that control. A forced multiplicative comparison prime, a new global restriction on the cofactors or a third higher power at the smaller height would reopen this route. [Control](DescendedLehmerObstructions.md#a-fixed-smaller-curve-and-the-remaining-powers) · [Open exponent bound](research/records/exponent-bound-after-quadratic-descent-with-one-obstruction-per-summand.json) |
 | <a name="two-traces-at-growing-levels"></a>Two traces at growing levels | The two signed trace tests can both pass at arbitrarily large exponents. On exact primitive sums at $D=2$ the two comparison fields can have growing trace degrees, with only the marked term a higher power. An upper bound must use an additional restriction on the same three global powers. [Controls and scope](PairedSquareTargetCurves.md#controls-for-the-two-trace-tests) · [Open exponent bound](research/records/one-bounded-exponent-when-both-square-target-levels-grow.json) |
