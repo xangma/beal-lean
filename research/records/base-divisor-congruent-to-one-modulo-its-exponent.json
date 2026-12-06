@@ -56,9 +56,16 @@
       "covers": "support",
       "source": "BaseDivisorOrders.md#a-simultaneous-integer-control",
       "scope": "With G=1 the genuine odd powers 5^s,37^r have difference locally a pth power at every prime of 5·92·37 and equal to 92^p modulo the whole even term times any prescribed power of the radical. Its valuation one at 11 prevents the third global power. The three proposed terms all miss the required divisor."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "DescendedLehmerObstructions.md#an-order-prime-divisor-of-the-height-base",
+      "revision": "fe7df5714412de89df2fd0bce5b312735cfb6d89",
+      "scope": "For odd C in the principal descent at p>30 with p∤XY, two signed pth-power Lehmer factors force a divisor q≡1 mod 2p on C. This implication permits arbitrary support sizes."
     }
   ],
-  "remaining": "For G=1 and G=2 it remains to force p-torsion at an actual base prime by a global condition on a genuine equality. The control supplies arbitrarily deep base congruences and two global powers. The retained prime distinct from p and the forbidden Frobenius at the same base divisor remain separate requirements.",
+  "remaining": "Outside the cases already covered, a global condition must still force p-torsion at an actual base prime on both multiplicity branches. The control supplies arbitrarily deep base congruences and two global powers. A retained companion prime distinct from p and forbidden Frobenius at the same base divisor remain separate requirements.",
   "related": [
     {"relation": "consults", "id": "force-forbidden-base-divisor"},
     {"relation": "depends_on", "id": "frey-forbidden-base-divisors"},

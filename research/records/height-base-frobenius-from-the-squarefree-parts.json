@@ -1,0 +1,31 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "height-base-frobenius-from-the-squarefree-parts",
+  "question": "Can the three powers force a forbidden Frobenius at a prime of the height base?",
+  "source": "Results.md#frobenius-at-the-actual-primes-of-the-height-base",
+  "based_on": "fe7df5714412de89df2fd0bce5b312735cfb6d89",
+  "hypotheses": [
+    {"role": "setting", "statement": "Assume a primitive positive least-height equality X+Y=H in three nonunit whole powers, with independent reduced exponents, each 4 or an odd prime. Put D=sf(XYH). Take the least reduced exponent e(H) on the height. For e(H)=p prime write H=C^p. Include either parity of C, all support sizes, every ordering of the summands and p dividing any term or none."},
+    {"role": "reported", "statement": "At an actual odd q|C with q≡1 modulo p, the classical Frey Frobenius has its split sign and a unipotent parameter determined by the pth-power residue of 16X. Given a tame retained companion prime ℓ≠p, certain Frobenius classes at q are incompatible with the global representation and its Weil pairing. The same local and full-image argument applies at any eligible prime label.", "source": "FreyWitnessFrobenius.md#can-the-two-companion-powers-force-a-forbidden-divisor"},
+    {"role": "extra", "statement": "For the known order-prime product only, assume C odd, principal quadratic descent, p>30, p∤XY and both signed Lehmer factors are pth powers. The resulting ratio of their integer roots specifies a primitive pth root of unity at each prime in the product. A retained witness on a companion is a separate condition."}
+  ],
+  "claim": "There is a computable cutoff F(D) such that above it the actual three powers in any least-height equality supply a tame retained odd companion prime ℓ≠p and an actual odd q|C, q≡1 mod p, whose Frobenius is incompatible with the allowed global targets for that same height designation. This would rule out e(H)>F(D).",
+  "connection": "This would give one bounded actual exponent for arbitrary counterexamples at fixed D, covering disjoint exponents and both height parities. Bounding a second term and excluding isolated equalities as D varies would remain.",
+  "method": "First compute the local pth-power class of 16X modulo each candidate q from the height norm for both parities of C. Track the chosen split place and any dyadic factor or class-number power. On the branch with a forced order-prime product, test whether the coherently oriented residues over that actual product force a forbidden class. Account for every complementary cyclotomic factor in any reciprocity identity, the original companion-root hypotheses, the existence of the retained prime and compatibility with each allowed target.",
+  "outcome": "open",
+  "evidence": [
+    {"kind": "written_proof", "covers": "support", "source": "DescendedLehmerObstructions.md#an-order-prime-divisor-of-the-height-base", "scope": "On the uncorrected odd principal branch with two signed pth-power factors, the actual order-prime product exceeds √C/(2p^[p|C]). This supplies residue one modulo p at its primes. No forbidden Frobenius is established there."},
+    {"kind": "written_proof", "covers": "support", "source": "LehmerBaseResidues.md#signed-criterion", "scope": "At odd principal height the norm gives a single explicit residue for both signed Lehmer factors modulo the whole C, including characteristic corrections to the adjusted factors."},
+    {"kind": "written_proof", "covers": "support", "source": "QuadraticPowerDescent.md#even-right-base", "scope": "For even C the two primes over 2 split and the factor ideal has a specified dyadic correction. One of the two places above each odd q|C divides the norm element."},
+    {"kind": "written_proof", "covers": "support", "source": "FreyWitnessFrobenius.md#forcing-the-incompatibility-for-every-target", "scope": "The excluded primes at a given designation come from incompatible local actions for every possible target. Their positive density does not locate one on C."}
+  ],
+  "remaining": "Neither an actual prime q≡1 mod p nor a retained witness on a companion follows at every height from the steps recorded here. Even where both exist, a nonzero power-residue digit or a large product of such primes need not force incompatibility. Any proposed product obstruction must control the omitted primes, the local choices, and the target representations.",
+  "related": [
+    {"relation": "extends", "id": "force-forbidden-base-divisor"},
+    {"relation": "depends_on", "id": "height-base-divisors-from-complementary-lehmer-powers"},
+    {"relation": "depends_on", "id": "frey-forbidden-base-divisors"},
+    {"relation": "consults", "id": "exponent-bound-after-quadratic-descent-with-one-obstruction-per-summand"},
+    {"relation": "consults", "id": "base-divisor-congruent-to-one-modulo-its-exponent"}
+  ]
+}

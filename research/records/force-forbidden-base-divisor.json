@@ -70,9 +70,16 @@
       "source": "Results.md#a-witness-away-from-the-prime-label-on-a-detecting-pair",
       "witness": "1414³+2213459²=65⁷ with 1414=2·7·101, 2213459=479·4621 and 65=5·13.",
       "scope": "With a square allowed on the third term, H≤R³ and the same pair has reciprocal witnesses ℓ=101 and q=5. Neither prime of the seventh-power base is one modulo seven. The example tests the inference from the pair alone and fails the third-power hypothesis."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "DescendedLehmerObstructions.md#an-order-prime-divisor-of-the-height-base",
+      "revision": "fe7df5714412de89df2fd0bce5b312735cfb6d89",
+      "scope": "On the uncorrected odd-height branch with one obstruction on each prefactor, the height designation supplies both tame companion witnesses and an actual q|C with q≡1 mod 2p. Its membership in a forbidden set remains open."
     }
   ],
-  "remaining": "Even throughout H≤rad(XYH)^5, where a retained witness is guaranteed, a prime dividing the same designated base must still be forced into its forbidden set. In the two ranges giving a reciprocal witness, the congruence q≡1 mod p is already open. At greater radical quality the earlier exponent-product tests cover additional cases. The companion orbit product cancels in its coprime range.",
+  "remaining": "The Frobenius condition is open even where the odd height base has a proved divisor one modulo its exponent and the companions supply retained witnesses. Throughout H≤rad(XYH)^5 a retained witness is guaranteed, but a suitable residue on that same base is open in general, including the reciprocal-witness ranges. At greater radical quality the earlier exponent-product tests cover additional cases. The companion orbit product cancels in its coprime range.",
   "related": [
     {
       "relation": "depends_on",
