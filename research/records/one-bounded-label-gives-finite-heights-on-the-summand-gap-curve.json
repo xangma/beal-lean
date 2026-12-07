@@ -1,0 +1,62 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "one-bounded-label-gives-finite-heights-on-the-summand-gap-curve",
+  "question": "Does one bounded label give finitely many primitive heights at a fixed gap square class?",
+  "source": "Results.md#rational-doubling-and-the-even-exponent-on-the-gap-curve",
+  "based_on": "dcf12d9f21c1b92568087a0820e004e557c608a7",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Take any primitive positive three-power equality X>Y, H=X+Y, N=sf(XYH(X−Y)), with independently chosen reduced labels and unrestricted base supports. Fix N."
+    },
+    {
+      "role": "extra",
+      "statement": "Some term has an actual label in a fixed finite set. This is automatic for the even term at rank one and on the first-digit-one branch at any positive rank, using a set depending only on N."
+    },
+    {
+      "role": "reported",
+      "statement": "Everest–Reynolds–Stevens Theorem 0.1 gives finiteness on each fixed integral Weierstrass model when the reduced abscissa denominator root is a fixed fth power, f>1, allowing arbitrary integer roots.",
+      "source": "https://arxiv.org/pdf/math/0606003#page=2"
+    }
+  ],
+  "claim": "For each fixed N and finite set of labels, only finitely many primitive heights have a term carrying a label in that set. In particular there are finitely many heights at each rank-one N with every label free, and in first-digit-one classes at any rank.",
+  "connection": "A sequence with H tending to infinity at fixed N needs all three least labels tending to infinity and rank at least two. This gives no absolute exclusion of a single equality, and the squarefree contribution from the gap can vary.",
+  "method": "In the chart for term T, the reduced denominator is B_T²=T/(2^{1_{T=H, 2|H}} gcd(T,N)). For a fixed label s the index f=s/gcd(2,s)>1 divides v_l(B_T) for l outside 2N. Write B_T=b u^f with b supported on 2N and each exponent below f. Scaling by (b²,b³) gives an integral model with denominator root u^f even if gcd(b,u)>1. Recover X/Y in lowest terms to retrieve the primitive sum.",
+  "outcome": "proved",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "SummandGapDoubling.md#finiteness-from-one-bounded-label",
+      "scope": "All three charts, all coefficient primes and dyadic cancellation, fixed models and exponents, integral normalized denominator, reconstruction and the ineffective finiteness deduction."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "SummandGapDoubling.lean",
+      "declaration": "Beal.SummandGapDoubling.denominator_multiplicities, Beal.SummandGapDoubling.scaled_abscissa",
+      "command": "lake env lean SummandGapDoubling.lean",
+      "scope": "Lean 4.36.0, pinned Mathlib. Proves the valuation transfer for an odd label and for four, and the scaling identity for every exponent with no coprimality condition on b and u."
+    },
+    {
+      "kind": "computation",
+      "covers": "support",
+      "source": "verify_summand_gap_doubling.gp",
+      "domain": "At 49+32=81 and N=34, take the even chart with (b,u,f)=(4,1,5) and the height chart with (b,u,f)=(1,3,2).",
+      "command": "uv run --python 3.13 --with cypari==2.5.7 python -B -c 'from cypari import pari; pari.read(\"verify_summand_gap_doubling.gp\")'",
+      "scope": "PARI 2.15.4 checks the scaled point is on the integral model and that the reduced abscissa has denominator u^(2f) for both genuine powers of this control."
+    }
+  ],
+  "remaining": "The fixed-power theorem invokes Faltings and supplies no computable height cutoff here. In higher-rank nonzero first-digit-zero classes the three actual labels can still be unbounded as far as this argument shows.",
+  "related": [
+    {
+      "relation": "depends_on",
+      "id": "first-dyadic-digit-on-the-summand-gap-curve"
+    },
+    {
+      "relation": "extends",
+      "id": "rational-doubling-and-the-even-exponent-on-the-gap-curve"
+    }
+  ]
+}

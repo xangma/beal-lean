@@ -1,0 +1,55 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "no-rational-half-on-the-summand-gap-curve",
+  "question": "Can a two-torsion translate of the detecting point be a rational double?",
+  "source": "Results.md#rational-doubling-and-the-even-exponent-on-the-gap-curve",
+  "based_on": "dcf12d9f21c1b92568087a0820e004e557c608a7",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Take coprime positive X>Y with H=X+Y and even term E=w^s, s=4 or an odd prime. Set g=X−Y and NV²=XYHg with N squarefree and V>0. Use the actual point P and detecting translate Q from SummandGapValuation.md. All placements and heights are allowed. The two odd terms may carry arbitrary independent whole-power labels."
+    },
+    {
+      "role": "reported",
+      "statement": "On a split nonsingular Weierstrass cubic, rational halving is equivalent to the three root differences of the abscissa being squares.",
+      "source": "https://arxiv.org/pdf/1702.02255#page=2"
+    },
+    {
+      "role": "reported",
+      "statement": "Darmon–Merel exclude primitive nontrivial signed x^n+y^n=2z^n for n≥3. Fermat excludes positive square area for a rational right triangle.",
+      "source": "SummandGapDoubling.md#rational-halves"
+    }
+  ],
+  "claim": "The detecting point Q lies outside 2G+G[2] for G=E_N(ℚ), using only primitivity, exact addition and the whole even power.",
+  "connection": "Every primitive counterexample supplies this indivisibility at its own N. At rank one it forces an odd multiple in the rational local subgroup and makes its dyadic depth independent of height.",
+  "method": "Compute every Kummer class using NA/B=CD(A/V)² for the four factors A,B,C,D of the product. Resolve the two negative charts by sign, the extra positive chart by dyadic parity, and a half at even Y by a primitive Pythagorean triangle. Its two signs give a nontrivial like-power progression for odd s, and its area is square for s=4.",
+  "outcome": "proved",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "SummandGapDoubling.md#rational-halves",
+      "scope": "All three even placements and all four torsion translates, including unit parameters, signed roots, gcds and label four."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "SummandGapDoubling.lean",
+      "declaration": "Beal.SummandGapDoubling.ratio_square_class, Beal.SummandGapDoubling.progression_gap, Beal.SummandGapDoubling.signed_progressions",
+      "command": "lake env lean SummandGapDoubling.lean",
+      "scope": "Lean 4.36.0 and pinned Mathlib. Proves the common square-class identity, both Pythagorean gap identities, and both signed odd-power progressions. The primitive parametrization and application of Darmon–Merel and Fermat are in the written proof."
+    }
+  ],
+  "remaining": "In higher rank nondivisibility also holds for whole nonzero classes of arbitrarily deep ordinary points. Bounding depth there requires further information from the three integer powers.",
+  "related": [
+    {
+      "relation": "extends",
+      "id": "rational-doubling-and-the-even-exponent-on-the-gap-curve"
+    },
+    {
+      "relation": "depends_on",
+      "id": "even-term-valuation-on-the-summand-gap-curve"
+    }
+  ]
+}

@@ -4,27 +4,81 @@
   "id": "rational-doubling-and-the-even-exponent-on-the-gap-curve",
   "question": "Can rational doubling bound the even exponent independently of height?",
   "source": "Results.md#rational-doubling-and-the-even-exponent-on-the-gap-curve",
-  "based_on": "a98af7b6a4ae4f098c5db3a65769d6c7c9823459",
+  "based_on": "dcf12d9f21c1b92568087a0820e004e557c608a7",
   "hypotheses": [
-    {"role": "setting", "statement": "Take any primitive positive equality X+Y=H of three nonunit whole powers with X>Y, even term E=w^s and N=sf(XYH(X−Y)). Each selected exponent is 4 or an odd prime. All placements, prime supports and heights are allowed, including the least counterexample if one exists."},
-    {"role": "reported", "statement": "The detecting point Q on the curve y²=x³−N²x has dyadic pole depth v₂(E)−v₂(N)−1_{E=H} and lies in the local exponential subgroup. Its depth grows by two on doubling. For each N the existing bound for v₂(E) depends doubly logarithmically on H.", "source": "SummandGapValuation.md"},
-    {"role": "extra", "statement": "Rank one is an additional hypothesis for the first case. The primitive equality supplies positive rank and leaves higher ranks possible."}
+    {
+      "role": "setting",
+      "statement": "Take any primitive positive equality X+Y=H of three nonunit whole powers with X>Y, even term E=w^s and N=sf(XYH(X−Y)). Each selected exponent is 4 or an odd prime. All placements, prime supports and heights are allowed, including the least counterexample if one exists."
+    },
+    {
+      "role": "reported",
+      "statement": "The detecting point Q on the curve y²=x³−N²x has dyadic pole depth v₂(E)−v₂(N)−1_{E=H} and lies in the local exponential subgroup. Its depth grows by two on doubling. For each N the existing bound for v₂(E) depends doubly logarithmically on H.",
+      "source": "SummandGapValuation.md"
+    },
+    {
+      "role": "extra",
+      "statement": "The rank-one conclusion assumes rank one. The unrestricted question includes every positive rank. The actual point has infinite order."
+    }
   ],
-  "claim": "Determine whether every actual detecting point Q lies outside twice the rational group, and whether the square classes and whole powers force a uniform bound on v₂(E) at fixed N independent of H. Establish the scope at rank one and identify exactly which higher-rank classes remain if the argument stops there.",
-  "connection": "A height-independent bound on v₂(E) would bound the actual even exponent at that N across all signatures. With that exponent fixed, the denominator away from 2N has prescribed multiplicities. Determine whether finiteness of points with a fixed power denominator then gives finitely many heights at such N. Isolated equalities and varying N would remain.",
-  "method": "Apply the rational halving criterion for a split cubic to each detecting translate. Use the whole even power in the positive real component. In the rational subgroup Γ consisting of the origin and points with |x|₂>2, compare the classes in Γ/2Γ with the leading binary digit of the 2-adic elliptic logarithm. Distinguish doubling in Γ from doubling in the full rational group and ordinary rational points from whole-power equalities.",
+  "claim": "For each squarefree N, is v₂(E) bounded independently of height for every such three-power equality, and can nondivisibility of its detecting point establish the bound?",
+  "connection": "The even power unconditionally rules out a rational half, including for all rational two-torsion translates. At rank one the resulting exact depth bounds the even exponent and gives finitely many heights at fixed N. Ranks above one and varying N remain possible at least height.",
+  "method": "Use the three rational square classes and the primitive progression forced by a positive rational double. Compute the first binary digit of the elliptic logarithm in the rational local subgroup. Separate full-group doubles from doubles within that subgroup. Recover a fixed power denominator on finitely many scaled integral models whenever a label is bounded.",
   "outcome": "open",
   "evidence": [
-    {"kind": "written_proof", "covers": "support", "source": "SummandGapValuation.md#which-translate-records-the-even-term", "scope": "For each placement supplies the exact rational coordinates and the pole depth of Q at 2, proves infinite order, and gives the change of depth upon doubling."},
-    {"kind": "reference", "covers": "support", "source": "https://perso.imj-prg.fr/loic-merel/wp-content/uploads/merel-pub/winding.pdf#page=1", "scope": "Darmon–Merel treat primitive progressions of three like powers. Applying their theorem requires producing such a progression from a proposed half."},
-    {"kind": "reference", "covers": "support", "source": "https://arxiv.org/pdf/math/0606003#page=2", "scope": "Everest–Reynolds–Stevens give finiteness for a fixed power denominator on a fixed integral model. The possible exponents and the factors above 2N would have to be controlled first."}
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "SummandGapValuation.md#which-translate-records-the-even-term",
+      "scope": "For each placement supplies the exact rational coordinates and the pole depth of Q at 2, proves infinite order, and gives the change of depth upon doubling."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://perso.imj-prg.fr/loic-merel/wp-content/uploads/merel-pub/winding.pdf#page=1",
+      "scope": "Darmon–Merel treat primitive progressions of three like powers. Applying their theorem requires producing such a progression from a proposed half."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://arxiv.org/pdf/math/0606003#page=2",
+      "scope": "Everest–Reynolds–Stevens give finiteness for a fixed power denominator on a fixed integral model. The possible exponents and the factors above 2N would have to be controlled first."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "SummandGapDoubling.md",
+      "scope": "Proves nondivisibility in all placements, exact rank-one and first-digit-one depths, the complete ordinary depth classification, and fixed-label finiteness at any rank. Identifies the remaining high-rank root conditions."
+    },
+    {
+      "kind": "computation",
+      "covers": "support",
+      "source": "verify_summand_gap_doubling.gp",
+      "domain": "The precise 49+32=81 control on N=34, points Q+2jP for 0≤j<2^(h−1) through h=2,3,4,5, and the single shallow full-group double at N=6.",
+      "command": "uv run --python 3.13 --with cypari==2.5.7 python -B -c 'from cypari import pari; pari.read(\"verify_summand_gap_doubling.gp\")'",
+      "scope": "PARI 2.15.4 checks the two genuine powers and the missing exponent at 7, four realized coset depths and their square classes, and the abscissa 25/4 of the N=6 double. Arbitrarily deep representatives are proved in the written argument."
+    }
   ],
-  "remaining": "Test rational nondivisibility for all three placements. At higher rank determine which classes can cancel in the local logarithm and whether the three whole powers exclude them. The known bound still depends on height and on the squarefree part of the summand difference.",
+  "remaining": "For rank ρ≥2, an unbounded even depth would have to occur in one of the 2^(ρ−1)−1 nonzero classes with first digit zero. All these classes pass the rational nondivisibility tests and have ordinary representatives at every deeper logarithm valuation, preserving the chart and squarefree allocation. A uniform height-independent bound or exclusion still needs the three global roots on those representatives. The two-power control makes no claim of a Beal counterexample. Fixed-label denominator finiteness is ineffective, and N includes the squarefree contribution of X−Y.",
   "related": [
-    {"relation": "extends", "id": "even-term-valuation-on-the-summand-gap-curve"},
-    {"relation": "consults", "id": "nonsquare-odd-term-exponents-on-the-summand-gap-curve"},
-    {"relation": "consults", "id": "what-rational-halving-forces-at-least-height"},
-    {"relation": "consults", "id": "perfect-power-denominator-on-the-fermat-cubic"},
-    {"relation": "consults", "id": "two-exponents-from-the-squarefree-part-of-the-product"}
+    {
+      "relation": "extends",
+      "id": "even-term-valuation-on-the-summand-gap-curve"
+    },
+    {
+      "relation": "consults",
+      "id": "nonsquare-odd-term-exponents-on-the-summand-gap-curve"
+    },
+    {
+      "relation": "consults",
+      "id": "what-rational-halving-forces-at-least-height"
+    },
+    {
+      "relation": "consults",
+      "id": "perfect-power-denominator-on-the-fermat-cubic"
+    },
+    {
+      "relation": "consults",
+      "id": "two-exponents-from-the-squarefree-part-of-the-product"
+    }
   ]
 }
