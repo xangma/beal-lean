@@ -1,0 +1,32 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "descent-from-the-two-odd-powers-at-squarefree-part-two",
+  "question": "Do the two odd powers force a smaller equality when the squarefree part of the product is two?",
+  "source": "Results.md#descent-from-the-two-odd-powers-at-squarefree-part-two",
+  "based_on": "b5812eca4f4616d9e88e04d45c353ffe700399c4",
+  "hypotheses": [
+    {"role": "setting", "statement": "Start with a hypothetical least-height positive primitive three-power equality. Each original exponent is independently 4 or an odd prime, and each base is a nonunit. Write D=sf(XYH). Minimality is needed only to rule out a smaller three-power equality."},
+    {"role": "extra", "statement": "This checkpoint selects the entire branch D=2. The integer N=sf(XYH|X−Y|), the sizes and supports of all bases, and the ordering of the two halves are unrestricted."},
+    {"role": "reported", "statement": "At D=2 the two odd terms are squares and the even term is a summand. The remaining presentations have distinct odd prime exponents r,e,s and have the form A^(2r)+(2b²)^e=C^(2s), with odd A,C>1 and pairwise coprime original bases.", "source": "SquareBranchCubeRadical.md"},
+    {"role": "reported", "statement": "The coprime half-sum and half-difference of C^s and A^r have odd member O=v^(2e) and even member K=2^(e−2)u^(2e), with uv=b and gcd(2u,v)=1. Both O+K and |O−K| are actual odd prime powers. A real quadratic unit class survives extraction; the two orders of extraction give different predecessors.", "source": "OrderedSquareRoots.md"}
+  ],
+  "claim": "Can the simultaneous equations O+K=C^s and |O−K|=A^r on these same integers force K or 2K to have a whole exponent at least three, or directly contradict a least-height equality when both powers are missing? Account for O=1 and both orderings. An unconditional implication on the stated branch would give descent or an exclusion.",
+  "connection": "A smaller primitive equality with all three terms genuine nonunit higher powers would exclude D=2 at least height, even when its new squarefree part changes. At least-height D=1 is already excluded. Other values of D, including 3 and 6 in the even-multiplicity branch, remain separate obligations.",
+  "method": "Use the same two coordinates P=v^e and Q=2^((e−3)/2)u^e in P²+2Q²=C^s and |P²−2Q²|=A^r. Trace constraints on the full prime multiplicities of K and 2K from the two actual global powers, accounting for the unit in Q(√2), the exponent primes and the exact factor at two. Compare with the earlier criteria for powers on the even half. A control dropping a global power can test a stated intermediate implication only.",
+  "outcome": "open",
+  "evidence": [
+    {"kind": "written_proof", "covers": "support", "source": "SquareProductDescent.md", "scope": "Removes square product at least height. The split descent establishes the comparison point for D=2."},
+    {"kind": "written_proof", "covers": "support", "source": "SquareBranchCubeRadical.md", "scope": "Gives the all-height restrictions on square-branch labels and the equation for the remaining even summand."},
+    {"kind": "written_proof", "covers": "support", "source": "OddSquareNeighbors.md#descent-and-the-exceptional-even-halves", "scope": "A genuine higher power on the even half with nonunit odd half, or on twice the even half with both odd roots higher powers, gives a smaller primitive equality. Includes the unit alternatives."},
+    {"kind": "written_proof", "covers": "support", "source": "OrderedSquareRoots.md#the-common-coordinates-and-their-two-roots", "scope": "Identifies the paired real and imaginary norms on D=2. The extraction results do not force the higher power required on an integer in the smaller equality."}
+  ],
+  "remaining": "The even term and coprimality give the two weighted e-th powers O and K. They do not by themselves give a Beal exponent on K or 2K. Determine whether the two independent global powers on their sum and difference force the required integer multiplicities, or exclude the surviving case by another implication on the same integers.",
+  "related": [
+    {"relation": "extends", "id": "descent-from-twice-the-even-half"},
+    {"relation": "extends", "id": "ordered-quadratic-roots-on-the-square-branch"},
+    {"relation": "consults", "id": "descent-from-the-even-half-of-a-square-norm-root"},
+    {"relation": "depends_on", "id": "possible-prime-labels-on-the-square-branch"},
+    {"relation": "consults", "id": "real-isogeny-descent-for-the-direct-companion-curve"}
+  ]
+}

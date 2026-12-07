@@ -6,11 +6,11 @@
 
 ## Current direction
 
-### Can the direct companion curve be isogenous to a curve over a totally real field?
+### Do the two odd powers force a smaller equality when the squarefree part of the product is two?
 
-Write $X+Y=H=C^p$, with $X>Y>1$, $g=X-Y$, and $N$ the squarefree part of $XYHg$. For odd $C$ and large prime $p$ at fixed $N$, the smaller sum $L+M=C$ keeps the original invariant only when its smaller summand comes from $Y$. Moving a prime of $X$ to the smaller side requires $p\mid g$ and $p\equiv7\bmod8$. The new invariant is then $Np$, and the field in the exponent bound ramifies at $p$. A separate result gives a computable bound on the original height when a descended coordinate has prescribed prime support under the stated conditions. [Ordering and height theorems](ExtractedHeightGap.md)
+Let $D$ be the squarefree part of the product of the three terms. A smallest counterexample cannot have $D=1$. For $D=2$, the odd terms are squares and the even term is twice a square. In every surviving presentation the exponents are three distinct odd primes. Factoring the difference of the odd squares produces two coprime positive integers whose sum and absolute difference are both genuine odd prime powers. The question is whether those two powers together force a third power in a smaller equality. The gap and its prime divisors can vary freely. [All-square descent](SquareProductDescent.md) · [Remaining labels](SquareBranchCubeRadical.md) · [Research record](research/records/descent-from-the-two-odd-powers-at-squarefree-part-two.json) · [Exact test](Results.md#descent-from-the-two-odd-powers-at-squarefree-part-two)
 
-The direct auxiliary elliptic curve records the exponent on $T=X$ or $H$ using just the denominator $T$. The two known real models introduce a second denominator whose prime factors can spoil the bound. The direct curve has nonreal $j$. Could an isogeny give it a model over a totally real field while preserving the comparison at an odd prime of $T$? The first test compares reduction of the curve and its complex conjugate at primes of the given equality. The three exponents may all differ. [Research record](research/records/real-isogeny-descent-for-the-direct-companion-curve.json) · [Exact test](Results.md#real-isogeny-descent-for-the-direct-companion-curve) · [Known comparison bounds](CompanionGapDenominators.md)
+The previous direct-curve question is settled. For every sign on either chart, one conjugate has potentially good reduction and the other has a pole at the same place. This excludes geometric isogenies to a totally real model on every primitive three-power input. A comparison modulo an exponent would require a further arithmetic relation. [Proof](DirectCompanionIsogeny.md) · [Conditional residual bound](research/records/conjugate-residual-comparisons-on-the-direct-companion-chart.json)
 
 
 ## Pathways to resolving the conjecture
@@ -28,7 +28,7 @@ config:
 ---
 flowchart TD
     accTitle: Which arguments reach a primitive Beal equality
-    accDescr: Solid arrows record proved implications and dotted arrows mark open questions. Reversing the summands after height extraction changes the gap invariant. The active question asks whether the direct companion curve can have an isogenous model over a totally real field.
+    accDescr: Solid arrows record proved implications and dotted arrows mark open questions. Neither direct companion curve has a real isogenous model. The active question tests descent when the product of the original terms is twice a square.
     B["A hypothetical primitive equality"]
     B -->|Squarefree parts of all three terms| SC["A smaller positive primitive sum exists<br/>in the same three square classes"]
     SC --> SM["Retired · Use a minimum-height conic point<br/>to descend with all three powers"]
@@ -211,6 +211,7 @@ flowchart TD
     M -->|Two global powers and fixed witnesses| PQD["Both trace degrees can grow<br/>on every matching form"]
     B -->|Two odd squares at least height| OSB["The even base has at least<br/>two distinct odd prime divisors"]
     OSB -.-> OSQ["Parked · Exclude two odd squares<br/>for the remaining even bases"]
+    OSB -.-> BGD2["Product twice a square · Do both odd powers<br/>force a smaller three-power equality?"]
     C34R -.-> C34["Parked · Force one prime to survive<br/>both power removals at every height"]
     LPH --> LDC["Retired · Full precision at 2 and the real sizes<br/>allow near sums with unbounded exponent ratio"]
     LPM -->|The same examples pass the size estimates| LDC
@@ -330,7 +331,8 @@ flowchart TD
     B -->|Odd height and large prime exponent p| BGGEXT["Reversing the summands after extraction<br/>changes the gap invariant from N to Np"]
     BGGEXT --> BGXFER["Retired · Transfer the larger summand's prime<br/>to the smaller side at the original invariant"]
     B -->|Odd principal height and prescribed support| BGSINT["A smooth descended coordinate can give<br/>a computable bound on the original height"]
-    BG2PO -.-> BGISOD["Can the direct companion curve be isogenous<br/>to a curve over a totally real field?"]
+    B --> BGNOREAL["At a divisor of the designated term, only one<br/>conjugate curve has potentially good reduction"]
+    BGNOREAL --> BGISOD["Retired · Give the direct companion curve<br/>an isogenous model over a totally real field"]
     ODC -->|Reciprocal sum below two thirds| OPE["The cutoff gives an explicit<br/>upper bound for the height"]
     OPF -.-> OPH["Parked · Compute a height ceiling<br/>on the remaining equations"]
     B -->|Within the proved height ranges| OPW["One companion prime has odd multiplicity<br/>indivisible by the designated exponent"]
@@ -357,7 +359,7 @@ flowchart TD
     BCP -->|Three distinct primes in every remaining failure| WDP["Each term prime to six has two<br/>distinct whole prime exponents"]
     WDP -->|Each label is its only odd witness| WQG["Both primes satisfy mutual congruences<br/>modulo their squares"]
     WDP -.-> WRP["Parked · Force a different odd witness<br/>at one of the two whole prime exponents"]
-    class BGISOD active
+    class BGD2 active
 click B "Beal.lean"
 click SC "#a-smaller-sum-in-the-same-square-classes"
 click SM "#minimum-height-conic-descent"
@@ -528,7 +530,9 @@ click BG2PO "#two-uncontrolled-companion-denominators"
 click BGGEXT "#ordering-after-height-extraction"
 click BGXFER "#transferring-the-larger-summands-prime"
 click BGSINT "#height-from-a-descended-coordinate"
-click BGISOD "#current-direction"
+click BGNOREAL "#conjugate-reductions-on-the-direct-companion-curves"
+click BGISOD "#a-real-isogenous-companion-curve"
+click BGD2 "#current-direction"
 click OPE "#bounding-the-primes-of-odd-multiplicity"
 click OPH "#computing-height-from-odd-multiplicity-primes"
 click OPW "#one-prime-for-both-multiplicity-tests"
@@ -655,6 +659,7 @@ Each route links to its hypotheses and evidence. The [full results catalogue](Re
 
 | Route | Result and evidence |
 | --- | --- |
+| <a name="conjugate-reductions-on-the-direct-companion-curves"></a>Conjugate reductions on the direct companion curves | On each chart and for every sign, a prime dividing $T=X$ or $H$ distinguishes the two conjugates. One has potentially good reduction and the other has a pole in $j$. This holds for every primitive three-power equality. A residual congruence between the conjugates at a distinguishing odd prime $\ell$ would bound the exponent by $(1+\sqrt{\ell})^2$. [Proof](DirectCompanionIsogeny.md) · [Geometric theorem](research/records/real-isogeny-descent-for-the-direct-companion-curve.json) · [Residual comparison](research/records/conjugate-residual-comparisons-on-the-direct-companion-chart.json) |
 | <a name="ordering-after-height-extraction"></a>Ordering after height extraction | For odd $C$ and prime $p>P_0(N)$, the new invariant is $N$ if $p\nmid g$ and $Np$ otherwise. Reversal occurs only in the latter branch with $p\equiv7\bmod8$. In every row some prime $\ell\ge4p-1$ satisfies $\ell^2\mid g$. [Proof](ExtractedHeightGap.md) · [Classification record](research/records/signed-gap-quotient-and-ordering-after-height-extraction.json) |
 | <a name="height-from-a-descended-coordinate"></a>Height from a descended coordinate | In the odd principal case, $p\ge5$ and $p\nmid g$, fixing the prime support allowed on any one of $L,M,C,|L-M|$ gives a computable ceiling on $H$ at fixed $N$. Fixing the support of $|L-M|$ also covers $p\mid g$. [Proof](ExtractedHeightGap.md#effective-subrange-with-a-smooth-descended-coordinate) · [Record](research/records/effective-height-from-a-smooth-descended-gap-coordinate.json) |
 | <a name="common-primes-on-the-even-term"></a>Common primes on the even term | With both intrinsic roots and distinct odd-term labels $p,q>\max(5,3D)$, a divisor $G\ge E^{1/10}$ of the even term consists entirely of primes satisfying both signed congruences. Their full multiplicities in $E=w^s$ are divisible by $\operatorname{lcm}(2,s)$. The logarithmic share tends to one as both odd labels grow. [Precise bound and proof](CommonEvenOrderPrimes.md) · [Proved record](research/records/common-cofactor-mass-on-the-even-term.json) · [Unrestricted question](research/records/a-common-order-prime-on-the-even-term.json) |
@@ -932,6 +937,7 @@ Each route links to its hypotheses and evidence. The [full results catalogue](Re
 
 | Route | Demonstrated obstacle and evidence |
 | --- | --- |
+| <a name="a-real-isogenous-companion-curve"></a>A real isogenous companion curve | A curve isogenous to one over a totally real field would be isogenous to its complex conjugate. The different reduction types exclude this for both direct companion charts, every sign and every isogeny degree. The two real models obtained from the source gap curve still have their second denominator. [Direct obstruction](DirectCompanionIsogeny.md) · [Second denominators](CompanionGapDenominators.md#the-maps-and-their-second-poles) |
 | <a name="transferring-the-larger-summands-prime"></a>Transferring the larger summand’s prime at the original invariant | Above $P_0(N)$ an odd-height transfer from $X$ to the smaller side makes the comparison field ramify at $p$. The resulting exponent bound depends on $Np$. At even height and prime $p\ge5$ the valuations over 2 obstruct the same extraction. [Proof and exceptions](ExtractedHeightGap.md#which-original-power-and-prime-survive-together) · [Investigation record](research/records/the-gap-invariant-after-extracting-the-height-power.json) |
 | <a name="taking-the-norm-after-adjoining-a-root"></a>Taking the norm after adjoining a root | On a primitive sum with one global 29th power and two squares of maximal exponent two, the primes 46691 and 166867 have positive norm contributions and zero signed contributions. At 46691 every relative residue degree is one. The missing-root case for a genuine three-power equality remains open. [Example and scope](CommonTraceNorm.md#a-fixed-conic-with-the-wrong-rational-sign) · [Refuted local inference](research/records/common-trace-norm-after-adjoining-the-unit-roots.json) |
 | <a name="rational-nondivisibility-at-higher-rank"></a>Rational nondivisibility at higher rank | At rank $\rho\ge2$, exactly $2^{\rho-1}-1$ nonzero classes in the rational local subgroup have first binary digit zero. Each passes all four halving tests and has ordinary rational points of arbitrarily large depth. The example $49+32=81$ retains two whole powers and fails the third at 7. [Proof and example](SummandGapDoubling.md#what-survives-at-higher-rank) · [Standing three-power question](research/records/rational-doubling-and-the-even-exponent-on-the-gap-curve.json) |

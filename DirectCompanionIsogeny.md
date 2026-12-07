@@ -42,7 +42,7 @@ The middle column follows from the chart and coprimality. The last column impose
 | \(T=H\) odd | \(c=1,\ g=n^2,\ X=m^2/2,\ H=m^2-n^2\) | \(m\) is even and \(n\) odd. Since \(\operatorname{sf}(X)=2\), its label \(r\) is odd and \(m=2^{(r+1)/2}w^r\) for an integer \(w>0\). Also \(Y=m^2/2-n^2\) is its own nonunit power. |
 | \(T=H\) even | \(c=2,\ g=2n^2,\ X=m^2,\ H=2(m^2-n^2)\) | \(m,n\) are odd, \(m\) is a nonunit proper power, and \(Y=m^2-2n^2\equiv7\bmod8\) must have an odd label. Here \(8\mid H\) gives \(v_2(g)=1\). |
 
-The square root of a squared nonunit Beal term retains its odd label, or is itself a square for label four. The gap carries no prescribed power. These constraints allow both signs of \(u\).
+For an ordinary coprime sum with even \(H\), \(m\) is odd and \(n\) can be even. Then \(m-n\) and \(m+n\) are both odd, so the size bound below gives a distinguishing odd prime for each sign. In the three-power case \(8\mid H=2(m^2-n^2)\) forces \(n\) odd. The square root of a squared nonunit Beal term retains its odd label, or is itself a square for label four. The gap carries no prescribed power. These constraints allow both signs of \(u\).
 
 In either chart \(m^2>H/2\) and \(m^2>2n^2\), by \(X>Y\) and \(T>S\). Hence \(4n<3m\), and when \(H\ge2^{15}\) both \(m-n,m+n\) exceed \(m/4>32\). For odd \(T\), both factors are odd, so each sign has an odd distinguishing prime. If the given sign has none, \(|\sigma m-n|=2^j\) with \(j\ge6\). Now \(m,n\) are odd and the other factor has dyadic depth exactly one. As it also exceeds 32, it has an odd divisor. At 2 the *same signed* \(u\) satisfies
 \[
