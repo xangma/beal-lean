@@ -1,0 +1,37 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "joint-image-of-the-two-signed-half-curves",
+  "question": "What joint Galois image and comparison levels do the signed half curves have at the three true labels?",
+  "source": "Results.md#the-even-exponent-from-the-two-signed-half-curves",
+  "based_on": "516496c18b3aa867c14e284e86f32a6e4d70fd37",
+  "hypotheses": [
+    {"role": "setting", "statement": "Take any primitive positive equality in three nonunit whole powers, in any reduced presentation and at any height. D is the squarefree part of the term product."},
+    {"role": "extra", "statement": "Select G=2 and a prime label e≥7 on the even term. All prime supports and both half orderings are free."},
+    {"role": "reported", "statement": "The odd square roots are a=Aʳ and c=Cˢ, with distinct independent odd prime labels r,s≥5 different from e. For E=(Db²)ᵉ the two positive coprime halves satisfy 4OK=E, O+K=c, |O−K|=a. The square class of the odd half O is 1 or 3.", "source": "ReciprocalWitnesses.md#all-heights-on-the-square-branch"},
+    {"role": "reported", "statement": "Each odd root has a prime above three at which e does not divide the depth, and E has such a prime for each of r,s at its respective depth. Only deletion of D=1 uses least height.", "source": "ReciprocalWitnesses.md#all-heights-on-the-square-branch"}
+  ],
+  "claim": "For F±:y²=x(x−O)(x±K) and also for their common semistable twist, the joint image on F+[e], F−[e], F+[s], F−[r] is (GL₂(F_e) ×_det GL₂(F_e)) × GL₂(F_s) × GL₂(F_r). The two e-division fields meet precisely in Q(μ_e). Writing R_t(M) for the odd primes of t-indivisible depth multiplied without multiplicity and n=v₂(E), the normalized minimal weight-two levels at e are 2R_e(C), 2R_e(A) and those at the respective root labels t=s,r are 2^[t∤2n−12] R_t(E). At every odd prime dividing one signed root the opposite curve has the reduction of J_sf(O):y²=x³−sf(O)²x. If 3|E, each e-comparison form f satisfies e≤(4+2√3)^[Q(a₃(f)):Q].",
+  "connection": "On this entire square branch the actual inertias exclude one residual target shared by the two e-curves and exclude promoting their good CM fibres to a global CM comparison. The extra comparisons on the same curves at their own powered roots impose no further relation on the joint image. A rational trace at a common removed 3 gives e≤7.",
+  "method": "Normalize both cubics by the same sign twist. Compute the tangent, smooth fibre and j−1728 depth at each root, the dyadic minimal models and the finite flat test at the characteristic. Apply Wiles 2.14 at the exact levels. A one-sided transvection and full projections give the equal-determinant product. Reverse witnesses give transvections also at the two root labels, even if a witness equals the characteristic. Over the combined cyclotomic field, generation by transvections and the orders of the smaller prime groups separate all three blocks.",
+  "outcome": "proved",
+  "evidence": [
+    {"kind": "written_proof", "covers": "claim", "source": "SignedHalfCurves.md", "scope": "All signed models, dyadic and odd local types, levels including the characteristic, joint image of all four modules and the trace-degree inequality at the removed prime 3. The local and field arguments work at all heights."},
+    {"kind": "written_proof", "covers": "support", "source": "SignedHalfCurves.md#exact-comparison-levels", "scope": "After untwisting, the full local Tate classes agree at the common half primes; at e they are [2⁻⁴] on an odd prime of O and [2⁻¹²] on K. At a prime of its own signed root, the formula uses that root's whole exponent. The proof includes primes equal to the characteristic."},
+    {"kind": "written_proof", "covers": "support", "source": "SignedHalfCurves.md#a-fixed-square-class-with-unbounded-trace-degrees", "scope": "For each prime e≥7 an exact primitive sum at fixed D=6, G=2 has the e-th power on E and unbounded trace degrees on both e-curves as e grows. Both odd terms have maximal exponent two. This isolates the dependence on the two absent whole powers."},
+    {"kind": "lean_proof", "covers": "support", "source": "SignedHalfCurves.lean", "declaration": "Beal.SignedHalfCurves.opposite_cubics", "scope": "Both cubic polynomials as a node or a j=1728 cubic plus a multiple of the whole signed root.", "command": "lake env lean SignedHalfCurves.lean"},
+    {"kind": "lean_proof", "covers": "support", "source": "SignedHalfCurves.lean", "declaration": "Beal.SignedHalfCurves.opposite_c6", "scope": "Factorization of the opposite c₆ used for the full depth, including at 3.", "command": "lake env lean SignedHalfCurves.lean"},
+    {"kind": "lean_proof", "covers": "support", "source": "SignedHalfCurves.lean", "declaration": "Beal.SignedHalfCurves.discriminant_identity", "scope": "The polynomial relation c₄³−c₆²=1728Δ for the specified invariants.", "command": "lake env lean SignedHalfCurves.lean"},
+    {"kind": "lean_proof", "covers": "support", "source": "SignedHalfCurves.lean", "declaration": "Beal.SignedHalfCurves.dyadic_model", "scope": "Cleared model identity under x=4x′ and y=8y′+4x′. The minimality and conductor arguments are written proofs.", "command": "lake env lean SignedHalfCurves.lean"},
+    {"kind": "lean_proof", "covers": "support", "source": "SignedHalfCurves.lean", "declaration": "Beal.SignedHalfCurves.control_cube_depth", "scope": "For each e prime to three, a choice j=1 or 5 makes je−2 divisible by three in the fixed-D control.", "command": "lake env lean SignedHalfCurves.lean"},
+    {"kind": "computation", "covers": "support", "source": "verify_signed_half_curves.gp", "scope": "PARI/GP 2.15.4 verifies the raw and normalized dyadic conductors and minimal depths, split signs, good CM traces, j−1728 depths and the precisions of the three leading Tate units. All 16 dyadic, 84 signed-root and 32 common-half models passed. These are local polynomial controls; their odd sums and differences are not assumed to be whole powers.", "domain": "At 2 use d=1,3, root=1,5, v₂(K)=5,9 and both signs. At ℓ=3,5,7,13 use d=1,3 prime to ℓ, depths 2,5, both twists, and the sum, positive difference and negative difference as constructed in atroot. At the same odd primes put depth 2 or 4 on either half and use both signs in athalf.", "command": "uv run --python 3.13 --with cypari==2.5.7 python -B -c 'from cypari import pari; pari.read(\"verify_signed_half_curves.gp\")'"},
+    {"kind": "reference", "covers": "support", "source": "https://mat.puc-rio.br/~nicolau/olimp/Wiles.pdf#page=61", "scope": "Theorem 2.14 gives an exact weight-two level for an irreducible modular ordinary or flat representation, with the characteristic retained in the nonflat ordinary case and character of prime-to-characteristic order."}
+  ],
+  "remaining": "The separate minimal levels and trace degrees can depend on the actual primes and their depths. The theorem supplies no absolute upper bound on e in terms of D and leaves the joint integer power conditions to be used beyond this comparison. Neither this obstruction nor a bound on a single label would eliminate all counterexamples.",
+  "related": [
+    {"relation": "extends", "id": "even-exponent-from-the-two-signed-half-curves"},
+    {"relation": "depends_on", "id": "reciprocal-witnesses-on-the-square-branch-at-every-height"},
+    {"relation": "depends_on", "id": "possible-prime-labels-on-the-square-branch"},
+    {"relation": "consults", "id": "joint-image-of-two-square-target-curves"}
+  ]
+}
