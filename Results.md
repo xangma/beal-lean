@@ -469,14 +469,13 @@ At worker revision `3a502b4` the supervisor replayed the three supporting Lean d
 
 ## The even exponent on the curve from the summand difference
 
-Order the two summands of a primitive equality as $X>Y$ and set $H=X+Y$, $N=\operatorname{sf}(XYH(X-Y))$ and $N V^2=XYH(X-Y)$ with $V>0$. All three whole exponents are free. Every such equality gives the rational point
+**For every positive squarefree $N=\operatorname{sf}(XYH(X-Y))$ there is $C(N)$ such that the unique even term satisfies**
 $$
- P=\left(\frac{NX}{Y},\,\frac{N^2V}{Y^2}\right)
- \quad\text{on}\quad \mathcal E_N:\ y^2=x^3-N^2x.
+ s\,v_2(w)=v_2(E)\le C(N)(1+\log\log(3H)),\qquad E=w^s .
 $$
-For the unique even term $E=w^s$ we have $s\le v_2(E)$. Does there exist a constant $C(N)$, valid at every placement, with $v_2(E)\le C(N)(1+\log\log(3H))$? The test uses the coordinates of $P$ and its translates by the rational points of order two. It must include cancellations in the denominators at 2 and account for torsion. Bosser and Surroca bound the local size of a nontorsion point in terms of its integer coefficients in a Mordell–Weil basis. Application here requires a comparison with $H$ and an account of what data are needed to compute the constant. [Research record](research/records/even-term-valuation-on-the-summand-gap-curve.json) · [Bosser–Surroca, Proposition 4.3 and Lemmas 4.8–4.9](https://arxiv.org/pdf/1208.2693#page=7)
+This holds at every height and in all three placements. For $X>Y$ the rational point on $y^2=x^3-N^2x$ has abscissa $NX/Y$. When $Y$, $X$ or $H$ is even, the detecting abscissa is respectively $NX/Y$, $-NY/X$ or $-N(X-Y)/H$. Its dyadic pole depth is $v_2(E)-v_2(N)-\mathbf1_{E=H}$. Each depth is at least two, giving a nontorsion point. Bosser–Surroca's fixed-curve estimate at 2 and the height pairing bound the depth. [Proof](SummandGapValuation.md) · [Dyadic research record](research/records/even-term-valuation-on-the-summand-gap-curve.json) · [Bosser–Surroca, Proposition 4.3 and Lemmas 4.8–4.9](https://arxiv.org/pdf/1208.2693#page=7)
 
-The prime 2 and the integer $N$ are supplied by the equality. A bound of this shape would require the height to grow at least double exponentially with $s$ for fixed $N$. It leaves $H$ in the estimate and includes the squarefree contribution from $X-Y$. A height-free bound for even one exponent in terms of $\operatorname{sf}(XYH)$ alone remains open. [Earlier height estimates](ThreePowers.md#the-two-smallest-exponents-and-the-height) · [Fixed-squarefree-product question](research/records/two-exponents-from-the-squarefree-part-of-the-product.json)
+A certified Mordell–Weil basis suffices to compute $C(N)$. A uniform algorithm from $N$ alone would require further control of the generators or a different estimate. At fixed $N$ the height must grow at least double exponentially with the even exponent. Each nonsquare odd term also supplies an odd divisor of $N$ on that term, so its exponent satisfies the same type of estimate. The gap contributes to $N$ and $H$ remains in both bounds. [Odd-term corollary](research/records/nonsquare-odd-term-exponents-on-the-summand-gap-curve.json) · [Height-free fixed-squarefree-product question](research/records/two-exponents-from-the-squarefree-part-of-the-product.json)
 
 ## A larger equality in the same finite prime family
 

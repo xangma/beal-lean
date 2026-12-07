@@ -1,0 +1,42 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "nonsquare-odd-term-exponents-on-the-summand-gap-curve",
+  "question": "Which odd terms supply their own fixed-N prime for the gap-curve valuation bound?",
+  "source": "Results.md#the-even-exponent-on-the-curve-from-the-summand-difference",
+  "based_on": "763768a9d7ec2b42e9f6eb604958d7329fcf65a4",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Take any primitive positive equality of three nonunit powers with X>Y, H=X+Y and N=sf(XYH(X−Y)). For an odd term T=u^a use any actual reduced label a. Heights, supports and other power choices are free."
+    },
+    {
+      "role": "extra",
+      "statement": "For the odd term in the conclusion assume that T is nonsquare. Then some odd prime t|T has odd valuation and t|N by the same primitivity and addition."
+    },
+    {
+      "role": "reported",
+      "statement": "Bosser–Surroca Proposition 4.3 holds at every finite place for nontorsion points of the fixed curve. Lemmas 4.8 and 4.9 control the basis index and height.",
+      "source": "https://arxiv.org/pdf/1208.2693#page=7"
+    }
+  ],
+  "claim": "For each positive squarefree N one constant C*(N) bounds the even label and the label of every nonsquare odd term in the same equality by C*(N)(1+log log(3H)). It is computable given a certified basis. More generally every odd prime t actually dividing a term gives a valuation bound with constant depending on N and t.",
+  "connection": "If both odd terms are nonsquare, all three labels obey this rate, at each height and with independently varying labels. This uses a divisor supplied on each term being bounded.",
+  "method": "For t dividing T use P, P+(0,0) or P+(−N,0) for T=Y,X,H. Its exact pole depth at t is v_t(T)−v_t(N), since the gap is a t-unit in the height row. The nontorsion argument at 2 also applies to P and all translates. Take a maximum over 2 and odd divisors of N.",
+  "outcome": "proved",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "SummandGapValuation.md#what-follows-for-the-actual-labels",
+      "scope": "At every actual odd prime detects the full term depth up to v_t(N), then shows that any nonsquare odd term supplies its own odd prime divisor of N. Applies the same fixed-curve height comparison at the finitely many such places."
+    }
+  ],
+  "remaining": "Every square odd term is coprime to N by primitivity. Bounding its label this way would need a separately supplied prime on that same term. A divisor confined to X−Y gives no term label. Height-free bounds and control of the squarefree part of the gap remain open.",
+  "related": [
+    {
+      "relation": "extends",
+      "id": "even-term-valuation-on-the-summand-gap-curve"
+    }
+  ]
+}

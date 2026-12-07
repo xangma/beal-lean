@@ -4,7 +4,7 @@
   "id": "even-term-valuation-on-the-summand-gap-curve",
   "question": "Can the summand difference give a double-logarithmic bound for the even exponent?",
   "source": "Results.md#the-even-exponent-on-the-curve-from-the-summand-difference",
-  "based_on": "3a502b44eff212354e809ee25d0ae1ca686deac8",
+  "based_on": "763768a9d7ec2b42e9f6eb604958d7329fcf65a4",
   "hypotheses": [
     {
       "role": "setting",
@@ -20,10 +20,10 @@
       "source": "https://arxiv.org/pdf/1208.2693#page=7"
     }
   ],
-  "claim": "For each positive squarefree N there is C(N)>0 such that every equality above with this value of N satisfies v₂(E)≤C(N)(1+log log(3H)). In particular the same bound holds for the actual exponent s. Determine separately whether the constant is computable from N alone or from a supplied Mordell–Weil basis.",
-  "connection": "Every hypothetical counterexample supplies both the prime 2 and N. At fixed N the proposed estimate would force H to grow at least double exponentially with any unbounded even-term exponent. To reach a height-free bound or the full conjecture one would still need to control H and the varying squarefree contribution from the gap. A bound for two independent exponents from sf(XYH) remains open.",
-  "method": "Use P=(NX/Y,N²V/Y²) on y²=x³−N²x. At the prime 2 determine which of P and its rational two-torsion translates detects the full valuation of the even term, with exact bad-prime cancellation and both height placements. Compare its global canonical height with log H, then apply the fixed-curve 2-adic estimate. Check rank zero and torsion directly and distinguish basis-dependent effectivity from uniform effectivity.",
-  "outcome": "open",
+  "claim": "For every positive squarefree N there exists C(N)>0 such that v₂(E)=s v₂(w)≤C(N)(1+log log(3H)) at all heights for each primitive equality in the setting. A certified rational Mordell–Weil basis of y²=x³−N²x suffices to compute the constant.",
+  "connection": "At fixed N the height is at least exp(exp(s v₂(w)/C(N)−1))/3. A rank-zero gap curve excludes a primitive three-power equality with that N. Minimality and both companion power conditions are unnecessary. The dependence on height and on the squarefree part of X−Y persists.",
+  "method": "Translate the marked point by the identity, (0,0) or (−N,0) as the even term is Y, X or H. The pole depth equals v₂(E)−v₂(N)−1_{E=H}. Repeated doubling increases that depth by two. Apply the local estimate on the integral short model at 2, bound the largest basis coefficient using the positive height pairing and use h_x(P)≤log(NH).",
+  "outcome": "proved",
   "evidence": [
     {
       "kind": "written_proof",
@@ -36,9 +36,31 @@
       "covers": "support",
       "source": "https://arxiv.org/pdf/1208.2693#page=7",
       "scope": "Bosser–Surroca Proposition 4.3 gives the local estimate on a fixed elliptic curve for a nontorsion point. Lemmas 4.8 and 4.9 compare the basis coefficients, the canonical height and the height of the abscissa."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "SummandGapValuation.md",
+      "scope": "All positive squarefree N, all primitive sums X>Y>0, and all dyadic depths. Proves the exact cancellations for depths at least three, infinite order and the rank-zero case, verifies the bad dyadic place including the exponential disk and local quotient, gives a basis-effective constant and the fixed-N height consequence."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "SummandGapValuation.lean",
+      "declaration": "Beal.SummandGap.marked_point, Beal.SummandGap.translated_abscissae, Beal.SummandGap.even_height_gap, Beal.SummandGap.signed_depth, Beal.SummandGap.dyadic_poles, Beal.SummandGap.doubling_at_pole",
+      "command": "lake env lean SummandGapValuation.lean",
+      "scope": "Lean 4.36.0 with the pinned Mathlib. Verifies the rational point identity, three translation expressions from the chord formula, X−Y≡2 mod 4 at even height, both dyadic depth parities and lower bounds, the signed valuation of a quotient and the two-unit gain of the duplication function at every dyadic pole. The elliptic logarithm and global height comparison are written arguments."
+    },
+    {
+      "kind": "computation",
+      "covers": "support",
+      "source": "verify_summand_gap_valuation.gp",
+      "domain": "For k=3,4, the three ordered pairs (2^k+1,2^k), (2^k,2^k−1), (2^(k−1)+1,2^(k−1)−1). These are primitive ordinary sums testing chart arithmetic.",
+      "command": "uv run --python 3.13 --with cypari==2.5.7 python -B -c 'from cypari import pari; pari.read(\"verify_summand_gap_valuation.gp\")'",
+      "scope": "PARI 2.15.4 independently checks all six point constructions, all three group translations, the selected dyadic pole and the extra two units of depth after doubling. These controls make no assertion of three global powers."
     }
   ],
-  "remaining": "Check the dyadic valuations of the translated abscissae and all hypotheses of the elliptic logarithm estimate. Give the dependence of C on curve data, and determine exactly which growth regimes are ruled out. Neither a constant independent of N nor an exponent bound independent of H is supplied by the setup.",
+  "remaining": "No unconditional algorithm producing this constant from N alone is obtained. Proposition 4.3 uses basis heights and the conversion to H uses a positive lower bound for the least height-pairing eigenvalue. The equation gives a nontorsion point, without certifying a basis. Neither H nor sf(X−Y) is bounded here in terms of sf(XYH).",
   "related": [
     {
       "relation": "consults",
