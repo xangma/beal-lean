@@ -1,0 +1,26 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "effective-height-from-a-smooth-descended-gap-coordinate",
+  "question": "Does one smooth coordinate of the extracted sum bound the original height effectively?",
+  "source": "Results.md#the-gap-invariant-after-extracting-the-height-power",
+  "based_on": "474466fa8f20eeaa4c699bc3c00db7bb0469329e",
+  "hypotheses": [
+    {"role": "setting", "statement": "Take a primitive positive X+Y=C^p, X>Y>1, N=sf(XY C^p (X−Y)), at odd C with the integral principal descent at prime p≥5. Write C=L+M, X=LV², Y=MU². The two summand labels and their supports are free; the proof even permits the norm identity without their higher powers."},
+    {"role": "extra", "statement": "Fix a finite set S of rational primes. Require either p∤(X−Y) and at least one of L,M,C,|L−M| supported in S, or |L−M| supported in S with no restriction on p dividing the gap. A unit satisfies the support condition."}
+  ],
+  "claim": "There is an effectively computable bound for the original height C^p depending only on N and S on this domain, with p and both original cofactors unrestricted.",
+  "connection": "Along any unbounded fixed-N sequence on the unindexed principal branch, every one of the four descended coordinates must acquire arbitrarily large prime divisors (eventually exceeding each bound). On the indexed branch this consequence holds for the descended gap.",
+  "method": "The square-class identity leaves a computable finite set of new invariants here. Apply the explicit S-integral height bound for y²=x³−n²x on the gap chart with smooth denominator, then invert the fractional linear chart to recover the primitive pair and bound C. Repeat on the original chart with denominator C^p at invariant N using the primes of the possible C.",
+  "outcome": "proved",
+  "evidence": [
+    {"kind": "written_proof", "covers": "claim", "source": "ExtractedHeightGap.md#effective-subrange-with-a-smooth-descended-coordinate", "scope": "Terminating construction at fixed N and S using the four rational abscissae in both orderings, the square class of the quotient and two height bounds. Includes unit coordinates and p on a smooth gap."},
+    {"kind": "reference", "covers": "support", "source": "https://arxiv.org/pdf/2310.09704#page=4", "scope": "Bérczes et al., Theorem 2.1(i), bounds the abscissa effectively over the rational S-integers, with the archimedean place adjoined, coefficient one and three reduced multiplicities equal to two."},
+    {"kind": "computation", "covers": "support", "source": "verify_extracted_height_gap.gp", "command": "uv run --python 3.13 --with cypari==2.5.7 python -B -c 'from cypari import pari; pari.read(\"verify_extracted_height_gap.gp\")'", "domain": "All four charts on each of the original and extracted sums for the seven fixed norm controls.", "scope": "Checks the elliptic ordinate square, the denominator divisibility and the exact inverse to the primitive ratio."}
+  ],
+  "remaining": "A fixed support on any of the four descended coordinates has yet to follow from the three powers. The unindexed case with all four supports growing, the general indexed case, the separate even-height correction, varying N and isolated equalities remain.",
+  "related": [
+    {"relation": "extends", "id": "the-gap-invariant-after-extracting-the-height-power"},
+    {"relation": "depends_on", "id": "signed-gap-quotient-and-ordering-after-height-extraction"}
+  ]
+}
