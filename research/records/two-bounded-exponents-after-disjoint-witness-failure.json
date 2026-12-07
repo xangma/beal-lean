@@ -4,7 +4,7 @@
   "id": "two-bounded-exponents-after-disjoint-witness-failure",
   "question": "Does failure of every retained-prime test bound two exponents when no large exponent is shared?",
   "source": "Results.md#two-bounded-exponents-after-failure-at-every-disjoint-label",
-  "based_on": "dd1aa0a4df79e53fa4d908f648fe4af6ab432a7b",
+  "based_on": "79b3f8c2126bc595f281f26219cfd3a40c241ef7",
   "hypotheses": [
     {
       "role": "setting",
@@ -25,11 +25,47 @@
       "source": "ConicPowerFactors.md#the-radical-range-for-two-bounded-labels"
     }
   ],
-  "claim": "Give a single computable function M(D) such that in every equality satisfying these assumptions, two distinct whole terms each admit a reduced label at most M(D). Equivalently in the case without a shared large label, every equality supplies an odd retained prime for the classical comparison or has two labels bounded in terms of D.",
-  "connection": "This would give finitely many heights at each D throughout the part of the disjoint-label case where the classical comparison cannot be started. A retained prime on the complementary branch still requires a forbidden divisor of the chosen base. Individual exceptional heights, varying D and the shared-label branch are separate questions.",
-  "method": "Use failure at every designation on both odd terms. The odd term prime to a given large p becomes a whole pth power. Thus the even term carries only a small label. Test the two genuine odd powers with their characteristic primes on opposite odd terms of even depth, and all other odd depths divisible by the respective label, for a bound on at least one odd-term label. Keep the original even cube or fourth power in the same equation.",
-  "outcome": "open",
+  "claim": "Two distinct whole terms admit reduced labels at most M(D)=max(163,(4P)^g), where P is the largest prime divisor of D, P(1)=1, d is its odd part, and g=1+4(d−1) times the product of (t+1) over primes t dividing d. Indeed the even term has only labels 3 or 4, and every label of each nonsquare odd term is bounded by M(D).",
+  "connection": "Proves the disjoint-label disjunction at all heights, including a globally least equality. At fixed D there are only finitely many heights where all retained-prime tests fail, by the proper hyperbolic projection after two exponents are bounded.",
+  "method": "Failure at p forces the opposite odd term S to contain p, since otherwise S would share the label. The entire odd part of E is a pth power. For p>max(163,P), put S=Cv² on the square side and weight E, obtaining good reduction at p and level 2^ν C² dividing 32d². The two-odd-square theorem supplies a nonsquare odd input U in total failure. Its odd prime of odd depth t divides D and is removed at p because the designated input is a genuine pth power. The nonzero trace norm at that same t bounds p by (4t)^g. Keep that label and the small even label for the fixed-D height projection.",
+  "outcome": "proved",
   "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "DisjointWitnessFailure.md",
+      "scope": "Gives the explicit D-only function, covers all actual labels, parities, sign placements, exceptional characteristic depths and dyadic levels, and proves fixed-D finiteness. A characteristic of odd depth already divides D. For the large characteristics of even depth the actual bounded prime comes from the nonsquare marked input."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "DisjointWitnessFailure.lean",
+      "declaration": "Beal.DisjointWitnessFailure.characteristic_on_odd_companion",
+      "command": "lake env lean DisjointWitnessFailure.lean",
+      "scope": "The file proves inheritance of full prime depths by a coprime factor, the location and indivisible depth of p on an unshared odd companion, the recovered dyadic coefficient, and the odd-depth, p-divisible prime on a nonsquare actual input. The level, trace norm and height finiteness are written proofs."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "SquareTargetLevels.md#a-bounded-label-from-a-removed-prime",
+      "scope": "At an odd removed input prime the norm of ±(t+1)−a_t is nonzero and divisible by the residual characteristic. The sum supplies the removal here even if t divides the common level bound. The odd square target sharpens the dyadic upper exponent to five."
+    },
+    {
+      "kind": "computation",
+      "covers": "support",
+      "source": "verify_square_target_levels.py",
+      "command": "python3 -I -B verify_square_target_levels.py",
+      "domain": "The existing exact checks of both input roles at 167, a square-side root there, and dyadic input depths 3, 4, 5, 6, 7, 167, 173.",
+      "scope": "Replays model and conductor arithmetic for the local input theorem. Its D=2 controls lack two whole powers and do not test the present disjunction."
+    },
+    {
+      "kind": "computation",
+      "covers": "support",
+      "source": "verify_common_multiplicity.py",
+      "command": "python3 -B -c \"from verify_common_multiplicity import modular_curve_data as f; print([f(n) for n in (32,9,25)])\"",
+      "domain": "The projective-line actions at 32, 9 and 25, the coprime components of 32 times 15 squared.",
+      "scope": "Checks local indices 48,12,30, cusp counts 8,4,6 and the absence of elliptic fixed points at 32. These give genus 1345 at d=15. The written genus formula covers arbitrary odd squarefree d."
+    },
     {
       "kind": "written_proof",
       "covers": "support",
@@ -61,15 +97,23 @@
       "scope": "Proves two-label bounds in specified radical ranges and gives fixed-D finiteness once two labels on distinct terms are bounded."
     }
   ],
-  "remaining": "If the even term has a large label, failure forces a shared label. In the remaining case the even term carries a label 3 or 4. A small label on either odd term, or an odd depth of any large characteristic on its opposite odd term, supplies a second bounded label. With all those depths even, no computable bound in D for an odd-term label is known. A condition on a fixed Wieferich prime or on an imposed finite support would leave this case open.",
+  "remaining": "The fixed-D finiteness argument supplies no effective height ceiling or exclusion of isolated heights. D may vary. The shared-prime-exponent branch retains its prior scope, and the complementary retained-prime branch still needs a forbidden prime divisor on the same designated base.",
   "related": [
     {
-      "relation": "consults",
+      "relation": "depends_on",
       "id": "reciprocal-witnesses-with-two-odd-square-terms"
     },
     {
-      "relation": "depends_on",
+      "relation": "consults",
       "id": "simultaneous-singleton-witnesses"
+    },
+    {
+      "relation": "depends_on",
+      "id": "exact-square-target-level-at-the-squarefree-part"
+    },
+    {
+      "relation": "depends_on",
+      "id": "bounded-label-from-an-omitted-square-target-input-prime"
     },
     {
       "relation": "consults",

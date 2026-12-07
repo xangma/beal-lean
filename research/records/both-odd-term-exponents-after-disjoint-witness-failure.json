@@ -1,0 +1,27 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "both-odd-term-exponents-after-disjoint-witness-failure",
+  "question": "When both odd terms carry a prime label at least five, does disjoint witness failure bound every label on them?",
+  "source": "Results.md#two-bounded-exponents-after-failure-at-every-disjoint-label",
+  "based_on": "79b3f8c2126bc595f281f26219cfd3a40c241ef7",
+  "hypotheses": [
+    {"role": "setting", "statement": "Any primitive positive equality in three nonunit powers at any height. D=sf(XYH), d is its odd part, P is its largest prime factor with P(1)=1, g is the genus of X₀(32d²), and M=max(163,(4P)^g). Allow all actual reduced labels and all supports."},
+    {"role": "extra", "statement": "No prime exponent at least five is shared by distinct whole terms. For every such actual label p, p divides every multiplicity at an odd prime other than p in XYH."},
+    {"role": "extra", "statement": "Each odd term admits at least one prime label at least five. Other labels on those terms may also occur."},
+    {"role": "reported", "statement": "Total failure supplies a nonsquare odd term, every label on which is at most M. Every label p at least five there divides the opposite odd term.", "source": "DisjointWitnessFailure.md#a-removed-prime-on-the-designated-odd-term"}
+  ],
+  "claim": "Every actual reduced label on either odd term is at most (4M)^g. Each prime label q>max(163,P) on the other odd term is bounded pointwise by (4p)^g for every eligible p on the nonsquare odd term.",
+  "connection": "In the residual configuration where the exceptional characteristics have even depths and both odd labels are large, both odd-term exponents are effectively bounded at fixed D. The two comparisons may use different newforms.",
+  "method": "Choose a bounded actual label p≥5 on the nonsquare odd term. The opposite odd q-power has p on its base, now at depth divisible by q. Weight the even term at q, so the level divides 32d² and omits this input prime p. Apply the removed-prime norm bound a second time on the same equality.",
+  "outcome": "proved",
+  "evidence": [
+    {"kind": "written_proof", "covers": "claim", "source": "DisjointWitnessFailure.md#bounding-both-odd-labels-on-the-residual-system", "scope": "Bounds every eligible q on the second odd term using the first bounded p as an actual removed prime. Treats p≤max(163,P), any size of v_p and arbitrary signs. Small labels are already bounded."},
+    {"kind": "lean_proof", "covers": "support", "source": "DisjointWitnessFailure.lean", "command": "lake env lean DisjointWitnessFailure.lean", "declaration": "Beal.DisjointWitnessFailure.characteristic_on_opposite_root", "scope": "At a failing p the unshared odd q-power has p on its actual base, with multiplicity indivisible by p and divisible by q. The modular trace deduction at q is written."}
+  ],
+  "remaining": "This strengthens the exponent bound in the stated residual system. The fixed-D height projection is qualitative. Neither comparison forces a classical forbidden divisor or excludes a primitive equality.",
+  "related": [
+    {"relation": "extends", "id": "two-bounded-exponents-after-disjoint-witness-failure"},
+    {"relation": "depends_on", "id": "bounded-label-from-an-omitted-square-target-input-prime"}
+  ]
+}
