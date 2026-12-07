@@ -1,0 +1,84 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "a-common-order-prime-on-the-even-term",
+  "question": "Do both odd-term exponents constrain the same prime of the even term?",
+  "source": "Results.md#the-two-odd-exponents-at-one-prime-of-the-even-term",
+  "based_on": "e2b242ec19bcb9fd15273295ef6a785124ef0b60",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Take a positive primitive equality M₁+M₂=M₃ in nonunit integer powers with any reduced labels, including one of least height. Write Mₐ=dₐzₐ², with positive squarefree parts, A=(d₁,d₂,−d₃), and D=d₁d₂d₃. Exactly one term E=Mₖ is even. Its base, exponent and prime support are unrestricted."
+    },
+    {
+      "role": "extra",
+      "statement": "Consider the large and distinct case on the two odd terms Mᵢ,Mⱼ. Their selected labels p,q are distinct odd primes above a proposed computable cutoff B(D). The terms can be the two summands or one summand and the height. No prime of E is prescribed."
+    },
+    {
+      "role": "setting",
+      "statement": "For an odd prime ℓ outside D, χᵢ(ℓ) and χⱼ(ℓ) are the Legendre symbols of −AⱼAₖ and −AᵢAₖ respectively. A rational square radicand has symbol +1."
+    },
+    {
+      "role": "reported",
+      "statement": "Each odd-term ratio has trivial dyadic correction. After the fixed class-number power, any remaining real nonsplit multiplier is a power of its ordinary fundamental unit, with residue determined modulo the term’s label. The imaginary height has only a root of unity left.",
+      "source": "IntrinsicFactorMultipliers.md#ordinary-units-and-the-exact-finite-list-criterion"
+    }
+  ],
+  "claim": "There is a computable function B of D such that, for every equality and each presentation satisfying p,q>B(D) as above, there is an odd prime ℓ dividing the even term, outside 2Dpq, for which both p divides ℓ−χᵢ(ℓ) and q divides ℓ−χⱼ(ℓ). The same rational prime must satisfy both conditions, with its actual splitting signs.",
+  "connection": "A proof would eliminate every even base with no such common divisor when the two odd terms have large distinct prime exponents, including all powers of two in that range. A common prime satisfies pq | ℓ²−1. Its existence alone leaves its size and the exponents unbounded and leaves Beal open.",
+  "method": "Compare both quadratic descents on the same even term. First check when the odd-term normalized ratio powers give the exact generators used in the real and imaginary trace factorizations. Where both generators exist, bound the contribution of each prefactor and remove the exceptional depths at 2,p,q and primes of D. Test whether an actual common prime remains among the cofactor divisors and verify its two signs. Then track the real unit classes on the original three-power equality to decide which cases the argument covers. The common divisor remains to be forced when an extraction is obstructed.",
+  "outcome": "open",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "IntrinsicFactorMultipliers.md#what-the-two-companion-powers-impose",
+      "scope": "The signed factors on an odd term give local power conditions at every companion prime for labels at least five. If the ordinary unit is detected there, its residue vanishes. The proof allows nondetection on an entire companion support."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "LeastHeightDescent.md#the-two-real-orderings-of-the-same-pair",
+      "scope": "A zero real class for the isolated odd summand gives exact prefactors and positive trace cofactors on both companions. Individual cofactor primes away from its label carry a specified order in the split or nonsplit quadratic group."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "ComplementaryLehmerPowers.md#prime-support-and-a-smaller-equality",
+      "scope": "For an odd height with principal descent, the prefactors sum to the height base. The ordinary cofactor divisors on each summand obey the signed order condition for the height label."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "IntrinsicFactorMultipliers.md#a-primitive-integer-control-with-arbitrary-real-unit-residue",
+      "scope": "The fixed-allocation integer example has one genuine high exponent and realizes every real unit residue on that term. Its two companion higher powers fail, and it does not decide the common-prime claim."
+    }
+  ],
+  "remaining": "A single cofactor calculation can put its order condition on a prime of the even term. Two individually supplied primes can differ. Establish an overlap with the required signs, or identify the surviving ranges and the effect of nontrivial real unit classes. Small or repeated odd-term labels are outside this question.",
+  "related": [
+    {
+      "relation": "extends",
+      "id": "ordinary-unit-criterion-for-the-intrinsic-factor-ratios"
+    },
+    {
+      "relation": "consults",
+      "id": "fixed-multipliers-for-two-quadratic-factor-ratios"
+    },
+    {
+      "relation": "consults",
+      "id": "complementary-lehmer-power-factors-of-a-primitive-sum"
+    },
+    {
+      "relation": "consults",
+      "id": "when-changing-the-isolated-term-can-lower-height"
+    },
+    {
+      "relation": "consults",
+      "id": "two-exponents-from-the-squarefree-part-of-the-product"
+    },
+    {
+      "relation": "consults",
+      "id": "free-real-unit-residue-on-a-primitive-pell-sum"
+    }
+  ]
+}

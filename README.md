@@ -6,11 +6,11 @@
 
 ## Current direction
 
-### Can the square classes fix the possible multipliers for the height and one summand?
+### Do both odd-term exponents constrain the same prime of the even term?
 
-Write each term of a primitive equality $X+Y=H$ as a square times its squarefree part. Factoring the three coordinates of the resulting conic gives one ratio for each term. At primes outside twice the product of the squarefree parts, the zeros and poles of each ratio have orders divisible by that term’s exponent. A multiplier accounts for what remains when extracting a power in the ratio’s quadratic field. Can the three integer powers together force the multipliers for $H$ and at least one of $X,Y$ onto a finite list computable from the squarefree parts alone? The list must work as the exponents and the prime factors of all three bases vary. [Research record](research/records/fixed-multipliers-for-two-quadratic-factor-ratios.json) · [Exact ratios and normalization](Results.md#fixed-multipliers-for-the-height-and-one-summand)
+Every primitive equality has exactly two odd terms. Suppose their exponents are distinct primes $p,q$ above a cutoff computable from the three squarefree parts. Must the even term have an odd prime divisor $\ell$, outside those parts and $pq$, for which each exponent divides one of $\ell-1,\ell+1$ with the sign prescribed by its quadratic field? This asks for one actual divisor satisfying both conditions, with the even term on either side of the equation. Its own exponent can also vary. [Research record](research/records/a-common-order-prime-on-the-even-term.json) · [Precise prime conditions](Results.md#the-two-odd-exponents-at-one-prime-of-the-even-term)
 
-The previous test proved a divisibility condition on target genera for the two-exponent curve. For distinct odd prime exponents $p<q$, outside a finite set for $p$ at fixed square classes, the genus of every positive-genus target over the point’s field is divisible by $(q-1)/2$. This rules out an elliptic target there. The point still has to satisfy the third power condition. The new test keeps that condition and allows every reduced exponent, including four. If a real quadratic unit remains undetermined, its exponent and the restrictions imposed by the other two powers are the next quantities to identify. [Proof for arbitrary maps](ConicClusterInertia.md#dimensions-over-the-field-of-definition) · [Earlier factor equations](ConicPowerFactors.md#the-six-linear-factors-at-one-primitive-parameter)
+The correction factors for the right-hand power always lie on a finite list at fixed squarefree parts. For a summand with a real quadratic field, one unit exponent remains. When the two odd-term ratios are powers in their fields, their factorizations constrain divisors of the same even integer. The next test compares how much of that integer each factorization accounts for. If a real unit obstructs one extraction, its exact local conditions still apply. A common prime would restrict the even base. Bounding either exponent would also require control of that prime’s size. [Multiplier theorem](IntrinsicFactorMultipliers.md#ordinary-units-and-the-exact-finite-list-criterion) · [Real factorization](LeastHeightDescent.md#the-two-real-orderings-of-the-same-pair) · [Imaginary factorization](ComplementaryLehmerPowers.md#prime-support-and-a-smaller-equality)
 
 
 ## Pathways to resolving the conjecture
@@ -301,7 +301,9 @@ flowchart TD
     B -->|Two distinct odd prime exponents| BHQC["The four factors give a point on a twist<br/>over a field of degree at most four"]
     BHQC --> BHCQG["Retired · The least positive genus of<br/>a symmetry quotient grows with both labels"]
     BHQC -->|Smaller prime p outside the fixed set| BHAIQ["Over the point's field every positive target genus<br/>is divisible by (q − 1)/2 for the larger prime q"]
-    B -.-> BQFM["Do the three powers force finitely many multipliers<br/>for the height and at least one summand?"]
+    B --> BIFM["The height has a finite multiplier list<br/>and each nonsplit summand leaves one real unit exponent"]
+    BIFM -.-> BQFM["Parked · Bound the smaller of the two<br/>remaining summand unit residues"]
+    BIFM -.-> BEOC["Must the two odd exponents constrain<br/>the same prime on the even term?"]
     ODC -->|Reciprocal sum below two thirds| OPE["The cutoff gives an explicit<br/>upper bound for the height"]
     OPF -.-> OPH["Parked · Compute a height ceiling<br/>on the remaining equations"]
     B -->|Within the proved height ranges| OPW["One companion prime has odd multiplicity<br/>indivisible by the designated exponent"]
@@ -328,7 +330,7 @@ flowchart TD
     BCP -->|Three distinct primes in every remaining failure| WDP["Each term prime to six has two<br/>distinct whole prime exponents"]
     WDP -->|Each label is its only odd witness| WQG["Both primes satisfy mutual congruences<br/>modulo their squares"]
     WDP -.-> WRP["Parked · Force a different odd witness<br/>at one of the two whole prime exponents"]
-    class BQFM active
+    class BEOC active
     click B href "Beal.lean"
     click SC href "#a-smaller-sum-in-the-same-square-classes"
     click SM href "#minimum-height-conic-descent"
@@ -473,7 +475,9 @@ flowchart TD
     click BHQC href "#the-point-on-the-four-factor-curve"
     click BHCQG href "#bounded-genus-from-four-factor-symmetries"
     click BHAIQ href "#target-genera-at-the-smaller-exponent"
-    click BQFM href "#current-direction"
+    click BIFM href "#multipliers-of-the-three-factor-ratios"
+    click BQFM href "#a-fixed-multiplier-on-one-summand"
+    click BEOC href "#current-direction"
     click OPE href "#bounding-the-primes-of-odd-multiplicity"
     click OPH href "#computing-height-from-odd-multiplicity-primes"
     click OPW href "#one-prime-for-both-multiplicity-tests"
@@ -600,6 +604,7 @@ Each route links to its hypotheses and evidence. The [full results catalogue](Re
 
 | Route | Result and evidence |
 | --- | --- |
+| <a name="multipliers-of-the-three-factor-ratios"></a>Multipliers of the three factor ratios | For every primitive equality the right-hand ratio has a finite multiplier list computable from its square classes. For each nonsplit summand the remaining multiplier is determined by one ordinary real unit exponent modulo its label. At an odd summand of prime exponent $p\ge5$, a fundamental unit that fails to be a local $p$th power at a prime of either companion forces that residue to vanish. [Ideal and unit calculation](IntrinsicFactorMultipliers.md) · [Research record](research/records/ordinary-unit-criterion-for-the-intrinsic-factor-ratios.json) |
 | <a name="target-genera-at-the-smaller-exponent"></a>Target genera at the smaller exponent | For distinct odd primes $p<q$, take $p$ outside the finite set for the square classes. Over the field of the marked point, and over every extension of degree prime to $q$, every nonconstant map to a positive-genus curve has target genus divisible by $(q-1)/2$. One eligible place with ramification index prime to $q$ suffices. The point supplies no target of bounded positive genus. [Proof](ConicClusterInertia.md#dimensions-over-the-field-of-definition) · [Research record](research/records/cyclotomic-inertia-on-the-two-conic-clusters.json) |
 | <a name="the-point-on-the-four-factor-curve"></a>The point on the four-factor curve | Two distinct odd labels $p,q$ give a point on a twist of $y^q=(x^p-1)/(x^p+1)$ over a field of degree at most four. At every prime outside $2D$, the two factor ratios recover half the full multiplicities on the two selected terms. The third exponent constrains the remaining coordinate. [Proof](FourConicFactorQuotients.md#the-twist-from-the-actual-terms) · [Research record](research/records/twist-from-four-marked-conic-factors.json) |
 | <a name="the-rank-of-the-marked-frey-quotients"></a>The rank of the marked Frey quotients | For every prime $p\ge5$, each choice of $k$ marked quotient pairs has multiplicative rank $k$. At $t=X/H$, the products over all $p+1$ quotients are $t^{p+1}$ and $(1-t)^{p+1}$. Their sum is below one. [Rank and norm proofs](FreyIsogenyUnitPairs.md) · [Research record](research/records/independence-of-the-marked-frey-isogeny-pairs.json) |
@@ -786,6 +791,7 @@ Each route links to its hypotheses and evidence. The [full results catalogue](Re
 
 | Route | Reopening condition and evidence |
 | --- | --- |
+| <a name="a-fixed-multiplier-on-one-summand"></a>A fixed multiplier on one summand | A finite list for the height and one summand is equivalent to an effective bound on the smaller centered unit residue. At fixed square classes $(89,1,17)$ every residue on one genuine summand occurs in primitive sums passing both companion-support tests. Both companion higher powers fail. A bound for either residue on sums with all three global powers would reopen the route. [Integer family](IntrinsicFactorMultipliers.md#a-primitive-integer-control-with-arbitrary-real-unit-residue) · [Open record](research/records/fixed-multipliers-for-two-quadratic-factor-ratios.json) |
 | <a name="another-unit-pair-on-the-original-bases"></a>Another unit pair on the original bases | With three distinct exponents and no base equal to 2, all tested powers and roots of the ratios give only the original six pairs. Reopen with an arithmetic reason for consecutive products on disjoint sets of bases, or a second sum using all three bases with different exponent ratios on every pair. A counting contradiction would require more than $2^{56}$ distinct pairs above a label cutoff. [Remaining condition](RootUnitPairs.md#the-remaining-arithmetic-condition) · [Open record](research/records/seventh-unit-solution-from-the-three-integer-roots.json) |
 | <a name="controlling-the-whole-base-order"></a>Controlling the whole-base order | On primitive sums with squarefree part 2, exact addition and higher powers at all seven tested primes allow the order test to fail on every base. Two terms lack global higher powers. A separate family shows the cost can grow even after optimizing over all divisors. Reopen if the three genuine global powers bound the order and divisor cost at one placement. [Constructions](WholeBaseLogarithms.md#an-exact-fixed-squarefree-part-control) · [Open record](research/records/one-exponent-from-divisibility-by-the-three-bases.json) |
 | <a name="a-conflict-at-a-height-base-divisor"></a>A conflict at a height-base divisor | The norm determines the local Frey matrix wherever an eligible divisor exists. The abelian reciprocity relation also involves primes outside the equality. To reopen this route, use the three integer powers to force a conflicting action on every possible comparison target at one actual divisor. [Comparison and remaining gap](HeightBaseFrobenius.md#what-the-witness-comparison-would-require) · [Open record](research/records/height-base-frobenius-from-the-squarefree-parts.json) |

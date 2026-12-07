@@ -169,16 +169,21 @@ def check_pell_control():
                  (p, period//2), (target*pow(4*m, -1, p), p)])
     assert k % period == p % period and 4*m*k % p == target
     # The indices and full coordinates may be huge. These residues certify exact depths.
+    coordinate_depths = {}
     for prime, index, depth in ((2, 0, j), (17, 1, t), (3, 0, 1), (163, 1, 1)):
         modulus = prime**(depth+1)
         y, z = coordinates(k, p, modulus)
-        assert valuation((y, z)[index], prime) == depth
+        coordinate_depths[prime] = valuation((y, z)[index], prime)
+        assert coordinate_depths[prime] == depth
         assert (y*y-17*z*z+pow(89, p, modulus)) % modulus == 0
+    assert 2 * coordinate_depths[3] == 2
+    assert gcd(1 + 2 * coordinate_depths[17], 2 * coordinate_depths[163]) == 1
     assert coordinates(k, p, p) == (672 % p, 163 % p)
     assert gcd(*coordinates(k, p, 89), 89) == 1
     print(f"PARI {pari('version()')}: certified class numbers {class_numbers}, m={m}.")
     print(f"p={p}, unit residue {target}: v2(y)={j}, v17(z)={t}, v3(y)=v163(z)=1.")
-    print(f"Proposed labels {r},{s} pass at 2,17,89,{p}; both fail globally at depth two.")
+    print(f"Proposed labels {r},{s} pass at 2,17,89,{p}.")
+    print("The maximal exponents of y² and 17z² are 2 and 1, respectively.")
 
 
 if __name__ == "__main__":
