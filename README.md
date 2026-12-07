@@ -6,11 +6,11 @@
 
 ## Current direction
 
-### Can an odd prime in the squarefree part of the larger summand or the height bound its exponent?
+### Does extracting the height power give a smaller sum where the exponent bound applies?
 
-Write $X+Y=H$ with $X>Y>1$ and fix the squarefree part $N$ of $XYH(X-Y)$. If an odd prime occurs to odd multiplicity in $Y$, the equation puts that prime in $N$ and the smaller-summand theorem bounds its exponent. At fixed $N$ this leaves only finitely many such heights. The next question asks for the same conclusion when the odd multiplicity occurs in $X$ or $H$, allowing all three exponents to differ. Their denominator formulas on the same elliptic curve give two specific cases to test. [Smaller-summand theorem](SmallerSummandRoots.md) · [The three denominator formulas](SummandGapDoubling.md#finiteness-from-one-bounded-label) · [Research record](research/records/a-companion-exponent-from-the-gap-curve-denominators.json)
+Write $X+Y=H$, with $X>Y>1$, $g=X-Y$, and $N$ the squarefree part of $XYHg$. Suppose the larger summand or the height is an $e$th power with an odd prime in its squarefree part. If all prime multiplicities outside $2N$ on either $Y$ or $g$ are divisible by $e$, there is a computable bound on $e$ in terms of $N$. To escape the bound, a large $e$ requires three distinct large primes of multiplicity indivisible by $e$, one each on $g$, $Y$ and the other original term. The restriction on $g$ is new. [Companion exponent bound](CompanionGapDenominators.md) · [Earlier restrictions on the original terms](PairedSquareTargetCurves.md#what-the-common-removed-prime-bounds)
 
-The previous test always finds a prime $\ell\ge5$ on the gap or a companion when $Y$ is a square or twice a square and $3\nmid Y$. Suppose a least-height counterexample in this branch has $X$ divisible by 3 and 256. If a prime $7\bmod16$ occurs to odd multiplicity on the gap or the height, every twist of a rational base change is excluded for a sufficiently large smaller-summand exponent. The equation guarantees a gap prime $3\bmod4$. Its finer residue and the comparison with forms defined over the root field remain open. [Odd-prime results](GapPrimeTraces.md) · [New denominator test and its scope](Results.md#a-companion-exponent-from-the-gap-curve-denominators)
+The next test uses $H=C^p$ itself. For odd $C$ and sufficiently large $p$ at fixed $N$, the known quadratic factorization gives a smaller sum $L+M=C$ and identifies which original powers survive on $L,M$. Can the squarefree part of $g$ control the new gap $|L-M|$ and put a genuine power with a bounded odd prime divisor on the smaller side? That would let the smaller-summand theorem bound an original exponent even if $C$ is only a base. The case of even $C$ has a separate factor at 2. [Research record](research/records/the-gap-invariant-after-extracting-the-height-power.json) · [Exact test](Results.md#the-gap-invariant-after-extracting-the-height-power) · [Smaller-summand theorem](SmallerSummandRoots.md)
 
 
 ## Pathways to resolving the conjecture
@@ -28,7 +28,7 @@ config:
 ---
 flowchart TD
     accTitle: Which arguments reach a primitive Beal equality
-    accDescr: Solid arrows record proved implications and dotted arrows mark open questions. The gap or a companion supplies an odd prime, and a finer residue class restricts the modular comparison. The active question asks whether an odd prime in the squarefree part of a companion bounds its exponent as it does for the smaller summand.
+    accDescr: Solid arrows record proved implications and dotted arrows mark open questions. A controlled second denominator bounds the companion exponent. Large exponents require three distinct large primes, including one on the gap. The active question asks whether extracting the height power preserves a useful gap and a genuine power on the smaller side.
     B["A hypothetical primitive equality"]
     B -->|Squarefree parts of all three terms| SC["A smaller positive primitive sum exists<br/>in the same three square classes"]
     SC --> SM["Retired · Use a minimum-height conic point<br/>to descend with all three powers"]
@@ -324,8 +324,11 @@ flowchart TD
     BG23T --> BGEND
     BGODP -->|Endpoint prime 7 modulo 16 and irrational root ratio| BGCONJ["Different trace magnitudes at conjugate places<br/>exclude every invariant twist class"]
     BGCONJ -.-> BGNATIVE["Parked · Exclude every comparison over the root field<br/>at a prime the equality actually forces"]
-    BGSRT -.-> BGCOMP["Can an odd prime in the squarefree part of X or H<br/>bound that term's own exponent?"]
-    BGLAB -.-> BGCOMP
+    B -->|Odd prime in the squarefree part of X or H| BGCOMP["Controlling multiplicities on Y or the gap<br/>effectively bounds the companion exponent"]
+    BGCOMP --> BG3PR["Large exponents force three distinct large primes<br/>on the gap and the two other original terms"]
+    BG3PR -.-> BG2PO["Parked · Bound the exponent when<br/>both extra denominators retain primes"]
+    BG3PR -.-> BGGEXT["Can extracting the height power preserve the gap class<br/>and put a usable power on the smaller side?"]
+    BGSRT -.-> BGGEXT
     ODC -->|Reciprocal sum below two thirds| OPE["The cutoff gives an explicit<br/>upper bound for the height"]
     OPF -.-> OPH["Parked · Compute a height ceiling<br/>on the remaining equations"]
     B -->|Within the proved height ranges| OPW["One companion prime has odd multiplicity<br/>indivisible by the designated exponent"]
@@ -352,7 +355,7 @@ flowchart TD
     BCP -->|Three distinct primes in every remaining failure| WDP["Each term prime to six has two<br/>distinct whole prime exponents"]
     WDP -->|Each label is its only odd witness| WQG["Both primes satisfy mutual congruences<br/>modulo their squares"]
     WDP -.-> WRP["Parked · Force a different odd witness<br/>at one of the two whole prime exponents"]
-    class BGCOMP active
+    class BGGEXT active
 click B "Beal.lean"
 click SC "#a-smaller-sum-in-the-same-square-classes"
 click SM "#minimum-height-conic-descent"
@@ -517,7 +520,10 @@ click BGODP "#an-odd-prime-on-the-gap-or-a-companion"
 click BGEND "#the-signed-traces-at-an-endpoint"
 click BGCONJ "#the-signed-traces-at-an-endpoint"
 click BGNATIVE "#a-comparison-over-the-root-field"
-click BGCOMP "#current-direction"
+click BGCOMP "#a-companion-bound-from-either-second-denominator"
+click BG3PR "#three-large-primes-including-one-on-the-gap"
+click BG2PO "#two-uncontrolled-companion-denominators"
+click BGGEXT "#current-direction"
 click OPE "#bounding-the-primes-of-odd-multiplicity"
 click OPH "#computing-height-from-odd-multiplicity-primes"
 click OPW "#one-prime-for-both-multiplicity-tests"
@@ -656,6 +662,8 @@ Each route links to its hypotheses and evidence. The [full results catalogue](Re
 | <a name="the-local-twist-on-the-even-larger-summand"></a>The local twist on the even larger summand | In the same branch, if $6\mid X$ and $v_2(X)\ge8$, each sign supplies a twist of $y^2=x^3+2x^2+2x$ having the full local $s$-torsion at every place over 2 and 3 for prime $s\ge7$. Its conductor equals the lowered level when level lowering applies. [Proof](SquareSummandThree.md#a-twist-supplied-by-the-integer-point) · [Record](research/records/a-matching-twist-for-the-even-larger-summand.json) |
 | <a name="an-odd-prime-on-the-gap-or-a-companion"></a>An odd prime on the gap or a companion | When $\operatorname{sf}(Y)=1$ or $2$ and $3\nmid Y$, a prime $\ell\ge5$ occurs to odd multiplicity on the gap if $X$ is even, on $X$ if the height is even, or on the unique radicand $2\bmod3$ if $Y$ is even. If $16\mid H$, the gap also supplies one. [Proof](GapPrimeTraces.md) · [Record](research/records/odd-primes-of-the-gap-invariant-in-every-placement.json) |
 | <a name="the-signed-traces-at-an-endpoint"></a>The signed traces at an endpoint | At large $s$ the four explicit twists can pass at a gap or height prime only if $\ell\equiv\pm1\bmod16$ and 2 has a fourth root modulo $\ell$. When $\ell\equiv7\bmod16$ and the surviving root ratio is irrational, each sign has different absolute traces at conjugate places. This excludes Galois-invariant quadratic-twist classes, including twists of rational base changes. [Endpoint test](research/records/the-endpoint-trace-test-for-the-dyadic-twist.json) · [Conjugate-place proof](GapPrimeTraces.md#when-the-comparison-must-vary-over-conjugate-places) |
+| <a name="a-companion-bound-from-either-second-denominator"></a>A companion bound from either second denominator | For $T=X$ or $H$ with an odd $q\mid\operatorname{sf}(T)$, two real models remove $q$ at the actual exponent $e$ of $T$. If either $Y$ or $g$ has $e$-divisible multiplicities outside a fixed finite prime set $\Sigma$ containing the primes of $2N$, then $e\le C(N,\Sigma)$ effectively. The covered heights at fixed $N$ are finite ineffectively. [Proof](CompanionGapDenominators.md) · [Signed criterion](research/records/a-companion-label-bound-with-a-controlled-second-pole.json) |
+| <a name="three-large-primes-including-one-on-the-gap"></a>Three large primes including one on the gap | For every $B$, beyond a computable cutoff in $N,B$, each of $g$, $Y$ and the other original term has a different prime greater than $B$, outside $2N$, of even multiplicity indivisible by $e$. This applies at every height to the same designated companion $T$. [Proof and previous two-prime bound](CompanionGapDenominators.md#effective-cutoff-and-outstanding-case) · [Isogeny calculations](research/records/signed-two-isogeny-levels-on-the-companion-charts.json) |
 | <a name="multipliers-of-the-three-factor-ratios"></a>Multipliers of the three factor ratios | For every primitive equality the right-hand ratio has a finite multiplier list computable from its square classes. For each nonsplit summand the remaining multiplier is determined by one ordinary real unit exponent modulo its label. At an odd summand of prime exponent $p\ge5$, a fundamental unit that fails to be a local $p$th power at a prime of either companion forces that residue to vanish. [Ideal and unit calculation](IntrinsicFactorMultipliers.md) · [Research record](research/records/ordinary-unit-criterion-for-the-intrinsic-factor-ratios.json) |
 | <a name="target-genera-at-the-smaller-exponent"></a>Target genera at the smaller exponent | For distinct odd primes $p<q$, take $p$ outside the finite set for the square classes. Over the field of the marked point, and over every extension of degree prime to $q$, every nonconstant map to a positive-genus curve has target genus divisible by $(q-1)/2$. One eligible place with ramification index prime to $q$ suffices. The point supplies no target of bounded positive genus. [Proof](ConicClusterInertia.md#dimensions-over-the-field-of-definition) · [Research record](research/records/cyclotomic-inertia-on-the-two-conic-clusters.json) |
 | <a name="the-point-on-the-four-factor-curve"></a>The point on the four-factor curve | Two distinct odd labels $p,q$ give a point on a twist of $y^q=(x^p-1)/(x^p+1)$ over a field of degree at most four. At every prime outside $2D$, the two factor ratios recover half the full multiplicities on the two selected terms. The third exponent constrains the remaining coordinate. [Proof](FourConicFactorQuotients.md#the-twist-from-the-actual-terms) · [Research record](research/records/twist-from-four-marked-conic-factors.json) |
@@ -843,6 +851,7 @@ Each route links to its hypotheses and evidence. The [full results catalogue](Re
 
 | Route | Reopening condition and evidence |
 | --- | --- |
+| <a name="two-uncontrolled-companion-denominators"></a>Two uncontrolled companion denominators | For either designated term and each parity placement, primitive sums with two true powers and prescribed local roots on the third term obstruct both real models. The third global power fails at 11. Reopen with a restriction from that global power that controls an extra denominator or its signs. [Controls](CompanionGapDenominators.md#two-powers-and-simultaneous-obstructions) · [Open record](research/records/a-companion-exponent-from-the-gap-curve-denominators.json) |
 | <a name="a-comparison-over-the-root-field"></a>A comparison over the root field | On the matched placement the gap has a prime $3\bmod4$. To bound the smaller exponent, every tuple of admissible forms must fail at an actual place. Forms whose twist classes vary under conjugation survive the present criterion. Reopen with a restriction on those forms from the three global powers. [Exact scope and controls](GapPrimeTraces.md#global-powers-and-the-limit-of-the-comparison) · [Open record](research/records/a-forced-odd-prime-in-the-global-gap-curve-comparison.json) |
 | <a name="a-fixed-multiplier-on-one-summand"></a>A fixed multiplier on one summand | A finite list for the height and one summand is equivalent to an effective bound on the smaller centered unit residue. At fixed square classes $(89,1,17)$ every residue on one genuine summand occurs in primitive sums passing both companion-support tests. Both companion higher powers fail. A bound for either residue on sums with all three global powers would reopen the route. [Integer family](IntrinsicFactorMultipliers.md#a-primitive-integer-control-with-arbitrary-real-unit-residue) · [Open record](research/records/fixed-multipliers-for-two-quadratic-factor-ratios.json) |
 | <a name="another-unit-pair-on-the-original-bases"></a>Another unit pair on the original bases | With three distinct exponents and no base equal to 2, all tested powers and roots of the ratios give only the original six pairs. Reopen with an arithmetic reason for consecutive products on disjoint sets of bases, or a second sum using all three bases with different exponent ratios on every pair. A counting contradiction would require more than $2^{56}$ distinct pairs above a label cutoff. [Remaining condition](RootUnitPairs.md#the-remaining-arithmetic-condition) · [Open record](research/records/seventh-unit-solution-from-the-three-integer-roots.json) |
