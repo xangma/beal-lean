@@ -1,0 +1,33 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "even-exponent-from-the-two-signed-half-curves",
+  "question": "Can the curves from the two halves bound the exponent on the even term?",
+  "source": "Results.md#the-even-exponent-from-the-two-signed-half-curves",
+  "based_on": "1421b9ddef6b9076eba2d142c96d29efdc909525",
+  "hypotheses": [
+    {"role": "setting", "statement": "Start with a hypothetical least-height positive primitive equality X+Y=H in three nonunit powers. Allow every reduced presentation and set D=sf(XYH)."},
+    {"role": "extra", "statement": "Select the branch G=2, where the multiplicities at all primes above three in XYH are even. No restriction is imposed on the height, radical, ordering or prime support."},
+    {"role": "reported", "statement": "The equality takes the form a²+E=c² with a=Aʳ, c=Cˢ and E=(Db²)ᵉ. The labels r,e,s are distinct odd primes with r,s≥5.", "source": "SquareBranchCubeRadical.md"},
+    {"role": "reported", "statement": "Of the four possible squarefree parts 1, 2, 3 and 6, D=1 gives a strictly smaller equality and is ruled out at least height.", "source": "SquareProductDescent.md#the-split-descent"},
+    {"role": "reported", "statement": "The odd and even halves O,K of c±a are coprime and satisfy 4OK=E, O+K=c and |O−K|=a. For e≥7 the dyadic depth of E is at least seven. Each odd term then has a prime at least five of multiplicity indivisible by e. At least one of those primes differs from e, and E detects both odd labels.", "source": "ReciprocalWitnesses.md#all-heights-on-the-square-branch"}
+  ],
+  "claim": "Prove a computable B(D) such that every such least equality in every reduced presentation satisfies e≤B(D), by using the two signed equations on O,K and both global odd powers. The primes in the witnesses, the other two labels and the levels of the comparison forms can vary independently of the proposed bound.",
+  "connection": "This would bound a specific label on the entire least-height square branch, where only three values of D survive. A second bounded label would imply finitely many candidate heights there. One would still have to exclude those heights and treat G=1.",
+  "method": "Use the actual curves F± with cubics x(x−O)(x±K). At primes of the two odd roots compare the colliding model with the opposite smooth cubic after K≡±O. Track the twist by O, minimal discriminant depths, residual characteristic e and its own place, and the powered valuations of Aʳ and Cˢ. Test whether those facts force a common comparison of bounded level or a trace obstruction bounding e solely in terms of D. Any obstruction to this particular method must specify which global inputs it respects.",
+  "outcome": "open",
+  "evidence": [
+    {"kind": "written_proof", "covers": "support", "source": "ReciprocalWitnesses.md#all-heights-on-the-square-branch", "scope": "Provides the half factorizations and the actual witness primes for the two signed odd roots at e≥7. Its conclusion has no height or radical restriction."},
+    {"kind": "written_proof", "covers": "support", "source": "FreyDivisionFields.md#the-common-exponent-outside-two-and-three", "scope": "Gives the semistable normalization and conductor reasoning at dyadic depth at least four used on primitive signed half sums."},
+    {"kind": "written_proof", "covers": "support", "source": "PairedSquareTargetCurves.md#the-two-models-on-the-same-integers", "scope": "For the distinct earlier Bennett–Skinner curves on the original terms, describes the two actual twists and moving conductors. An intersection or trace statement for those curves cannot simply be transferred to F±."},
+    {"kind": "written_proof", "covers": "support", "source": "ConicPowerFactors.md#the-radical-range-for-two-bounded-labels", "scope": "Bounds two labels on stated height-to-radical ranges. The unrestricted question on fixed D requires further control."}
+  ],
+  "remaining": "A good specialization at a prime on the opposite odd root need not give a global congruence to a curve with complex multiplication. The witness primes, residual levels and trace degrees have no supplied upper bound depending only on D. Whether the two powered roots together overcome those obstructions is open.",
+  "related": [
+    {"relation": "depends_on", "id": "reciprocal-witnesses-on-the-square-branch-at-every-height"},
+    {"relation": "depends_on", "id": "possible-prime-labels-on-the-square-branch"},
+    {"relation": "consults", "id": "two-exponents-from-the-squarefree-part-of-the-product"},
+    {"relation": "consults", "id": "joint-image-of-two-square-target-curves"},
+    {"relation": "consults", "id": "force-forbidden-base-divisor"}
+  ]
+}

@@ -33,6 +33,12 @@
     {
       "kind": "written_proof",
       "covers": "support",
+      "source": "ReciprocalWitnesses.md#all-heights-on-the-square-branch",
+      "scope": "Discharges the G=2 branch for every height and every reduced presentation. The G=1 implication retains its earlier scope."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
       "source": "BoundedRadicalQuality.md#the-fifth-power-exclusion",
       "scope": "Ensures the pair hypothesis in a uniform height-to-radical range without specifying labels, base primes or dyadic depths."
     },
@@ -55,7 +61,7 @@
       "scope": "Proves the pair exists for H≤R³, also for G=2 and H≤R⁵. For H≤R⁵ all failures lie on 52 fixed proper equations with further restrictions (4)–(6). At unrestricted height the fixed-pair criterion (1), the three-large-label argument under the pair hypothesis and the repeated-label cofactor consequence still apply."
     }
   ],
-  "remaining": "At R³<H≤R⁵ only G=1 remains, with the prime 5 or 7 the sole witness above 3 for its label, on the other odd term. The signed equations have finitely many proper points but the eligible points are undetermined. Above R⁵ a pair of ordinary witnesses can still lose its off-p member or have only small labels. Even two reciprocal witnesses do not place a forbidden divisor on the designated base.",
+  "remaining": "At R³<H≤R⁵ only G=1 remains, with the prime 5 or 7 the sole witness above 3 for its label, on the other odd term. The signed equations have finitely many proper points but the eligible points are undetermined. The square branch now has the full reciprocal pair at every height. Above R⁵ on G=1 a pair of ordinary witnesses can still lose its off-p member or have only small labels. Even two reciprocal witnesses do not place a forbidden divisor on the designated base.",
   "related": [
     {
       "relation": "depends_on",
