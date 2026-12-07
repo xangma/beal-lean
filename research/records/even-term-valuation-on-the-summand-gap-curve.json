@@ -1,0 +1,56 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "even-term-valuation-on-the-summand-gap-curve",
+  "question": "Can the summand difference give a double-logarithmic bound for the even exponent?",
+  "source": "Results.md#the-even-exponent-on-the-curve-from-the-summand-difference",
+  "based_on": "3a502b44eff212354e809ee25d0ae1ca686deac8",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "For every primitive positive equality X+Y=H in three nonunit whole powers, order the summands X>Y. Each selected exponent is independently 4 or an odd prime. Take any placement of the unique even term E=wˢ, with all prime supports, heights and multiplicities free. This includes a counterexample of least height."
+    },
+    {
+      "role": "setting",
+      "statement": "Put N=sf(XYH(X−Y)) and define V>0 by NV²=XYH(X−Y). The squarefree part includes the gap between the two summands. Its value is determined by the equality and can vary across the problem."
+    },
+    {
+      "role": "reported",
+      "statement": "A local elliptic logarithm estimate bounds log|x(Q)|₂ for a nontorsion rational point in terms of its Mordell–Weil coefficients on the fixed curve. The constants involve the chosen curve, rank and generators. The canonical height pairing controls the coefficient size.",
+      "source": "https://arxiv.org/pdf/1208.2693#page=7"
+    }
+  ],
+  "claim": "For each positive squarefree N there is C(N)>0 such that every equality above with this value of N satisfies v₂(E)≤C(N)(1+log log(3H)). In particular the same bound holds for the actual exponent s. Determine separately whether the constant is computable from N alone or from a supplied Mordell–Weil basis.",
+  "connection": "Every hypothetical counterexample supplies both the prime 2 and N. At fixed N the proposed estimate would force H to grow at least double exponentially with any unbounded even-term exponent. To reach a height-free bound or the full conjecture one would still need to control H and the varying squarefree contribution from the gap. A bound for two independent exponents from sf(XYH) remains open.",
+  "method": "Use P=(NX/Y,N²V/Y²) on y²=x³−N²x. At the prime 2 determine which of P and its rational two-torsion translates detects the full valuation of the even term, with exact bad-prime cancellation and both height placements. Compare its global canonical height with log H, then apply the fixed-curve 2-adic estimate. Check rank zero and torsion directly and distinguish basis-dependent effectivity from uniform effectivity.",
+  "outcome": "open",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "ThreePowers.md#the-two-smallest-exponents-and-the-height",
+      "scope": "Earlier height estimates use the original dyadic valuation with unrestricted exponents. They bound a product of labels using log H and the actual depths. They do not establish the proposed fixed-N estimate."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://arxiv.org/pdf/1208.2693#page=7",
+      "scope": "Bosser–Surroca Proposition 4.3 gives the local estimate on a fixed elliptic curve for a nontorsion point. Lemmas 4.8 and 4.9 compare the basis coefficients, the canonical height and the height of the abscissa."
+    }
+  ],
+  "remaining": "Check the dyadic valuations of the translated abscissae and all hypotheses of the elliptic logarithm estimate. Give the dependence of C on curve data, and determine exactly which growth regimes are ruled out. Neither a constant independent of N nor an exponent bound independent of H is supplied by the setup.",
+  "related": [
+    {
+      "relation": "consults",
+      "id": "two-exponents-from-the-squarefree-part-of-the-product"
+    },
+    {
+      "relation": "consults",
+      "id": "two-smallest-exponents-from-combined-tests-at-fixed-squarefree-part"
+    },
+    {
+      "relation": "consults",
+      "id": "residue-degree-weights-in-the-common-trace-norm"
+    }
+  ]
+}

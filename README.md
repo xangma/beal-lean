@@ -6,11 +6,11 @@
 
 ## Current direction
 
-### Does adjoining the missing roots preserve both rational prime congruences?
+### Can the summand difference give a double-logarithmic bound for the even exponent?
 
-Let $E$ be the even term in a primitive equality, and let $D$ be the squarefree part of the product of the three terms. Suppose the odd terms have distinct prime exponents $p,q>\max(5,3D)$. If both associated quadratic ratios have their respective roots in their original fields, the even base has a prime $\ell$ satisfying both signed order conditions. In fact the product of the common cofactor primes, counted to their full multiplicities in $E$, is at least $E^{1/10}$. At odd height only the odd summand can lack its root. At even height a real unit on either odd summand can obstruct the argument. [Proof and size bound](CommonEvenOrderPrimes.md#size-in-both-placements) · [Remaining cases](CommonEvenOrderPrimes.md#splitting-signs-depths-and-the-surviving-unit)
+Order the summands of any primitive equality as $X>Y$ and put $H=X+Y$. The four integers $X,Y,H,X-Y$ determine $N$, the squarefree part of their product, and a rational point on the elliptic curve $y^2=x^3-N^2x$. Exactly one of $X,Y,H$ is even. If it is $E=w^s$, then $s\le v_2(E)$, the number of factors of two in $E$. Can a 2-adic estimate on that rational point give $v_2(E)\le C(N)(1+\log\log(3H))$ at every height? All three exponents and all prime factors are free. [Research record](research/records/even-term-valuation-on-the-summand-gap-curve.json) · [Point and proposed estimate](Results.md#the-even-exponent-on-the-curve-from-the-summand-difference)
 
-The next test starts from the same equality and adjoins any missing root. A prime factor common to the two traces in that larger field lies over a rational prime of $E$. Do its two orders already occur in the original quadratic groups, of sizes $\ell-1$ or $\ell+1$, or can an order appear only after enlarging the residue field? The calculation must keep the multiplicity supplied by the third power and the splitting sign for each odd term. If taking the norm loses the signs, the remaining proof needs a restriction at an actual rational divisor. [Research record](research/records/common-trace-norm-after-adjoining-the-unit-roots.json) · [Prime-by-prime test](Results.md#the-common-trace-norm-after-adjoining-unit-roots)
+Such an estimate would give a double-exponential lower bound on height as the even exponent grows at fixed $N$. Both the height and the squarefree part of the summand difference could still grow. The previous trace argument forces a common prime on the even base when the two required roots lie in their original quadratic fields. If a root is missing, taking the norm after adjoining it counts primes that fail the required congruence. [Conditional common-prime bound](CommonEvenOrderPrimes.md#size-in-both-placements) · [Exact norm and its limitation](CommonTraceNorm.md#the-exact-norm-and-its-rational-part)
 
 
 ## Pathways to resolving the conjecture
@@ -28,7 +28,7 @@ config:
 ---
 flowchart TD
     accTitle: Which arguments reach a primitive Beal equality
-    accDescr: A companion's prime multiplicities determine whether the modular level is bounded. Every equality supplies a small odd divisor on one term. The active question asks whether it still bounds one exponent when both choices of companion leave other primes in the level.
+    accDescr: Solid arrows record proved implications and dotted arrows mark open questions. The active route uses the summand difference and the number of factors of two in the even term to test a height-dependent bound on its exponent.
     B["A hypothetical primitive equality"]
     B -->|Squarefree parts of all three terms| SC["A smaller positive primitive sum exists<br/>in the same three square classes"]
     SC --> SM["Retired · Use a minimum-height conic point<br/>to descend with all three powers"]
@@ -304,7 +304,9 @@ flowchart TD
     B --> BIFM["The height has a finite multiplier list<br/>and each nonsplit summand leaves one real unit exponent"]
     BIFM -.-> BQFM["Parked · Bound the smaller of the two<br/>remaining summand unit residues"]
     BIFM -->|Both intrinsic roots exist for large distinct odd exponents| BEOC["Common primes obey both order conditions<br/>and their full powers multiply to at least E^(1/10)"]
-    BIFM -.-> BUNRM["Does adjoining a missing unit root preserve<br/>the two orders at the rational prime?"]
+    BIFM --> BTNW["Each missing rth root contributes a fraction<br/>(r−1)/r to the unsigned norm"]
+    BTNW --> BUNRM["Retired · Taking the norm after adjoining a root<br/>counts primes with the wrong rational order"]
+    B -.-> BEGAP["Does the point from the summand difference<br/>bound the even exponent by a double logarithm?"]
     ODC -->|Reciprocal sum below two thirds| OPE["The cutoff gives an explicit<br/>upper bound for the height"]
     OPF -.-> OPH["Parked · Compute a height ceiling<br/>on the remaining equations"]
     B -->|Within the proved height ranges| OPW["One companion prime has odd multiplicity<br/>indivisible by the designated exponent"]
@@ -331,7 +333,7 @@ flowchart TD
     BCP -->|Three distinct primes in every remaining failure| WDP["Each term prime to six has two<br/>distinct whole prime exponents"]
     WDP -->|Each label is its only odd witness| WQG["Both primes satisfy mutual congruences<br/>modulo their squares"]
     WDP -.-> WRP["Parked · Force a different odd witness<br/>at one of the two whole prime exponents"]
-    class BUNRM active
+    class BEGAP active
     click B href "Beal.lean"
     click SC href "#a-smaller-sum-in-the-same-square-classes"
     click SM href "#minimum-height-conic-descent"
@@ -479,7 +481,9 @@ flowchart TD
     click BIFM href "#multipliers-of-the-three-factor-ratios"
     click BQFM href "#a-fixed-multiplier-on-one-summand"
     click BEOC href "#common-primes-on-the-even-term"
-    click BUNRM href "#current-direction"
+    click BTNW href "#the-rational-part-of-the-trace-norm"
+    click BUNRM href "#taking-the-norm-after-adjoining-a-root"
+    click BEGAP href "#current-direction"
     click OPE href "#bounding-the-primes-of-odd-multiplicity"
     click OPH href "#computing-height-from-odd-multiplicity-primes"
     click OPW href "#one-prime-for-both-multiplicity-tests"
@@ -607,6 +611,7 @@ Each route links to its hypotheses and evidence. The [full results catalogue](Re
 | Route | Result and evidence |
 | --- | --- |
 | <a name="common-primes-on-the-even-term"></a>Common primes on the even term | With both intrinsic roots and distinct odd-term labels $p,q>\max(5,3D)$, a divisor $G\ge E^{1/10}$ of the even term consists entirely of primes satisfying both signed congruences. Their full multiplicities in $E=w^s$ are divisible by $\operatorname{lcm}(2,s)$. The logarithmic share tends to one as both odd labels grow. [Precise bound and proof](CommonEvenOrderPrimes.md) · [Proved record](research/records/common-cofactor-mass-on-the-even-term.json) · [Unrestricted question](research/records/a-common-order-prime-on-the-even-term.json) |
+| <a name="the-rational-part-of-the-trace-norm"></a>The rational part of the trace norm | At every good prime $\ell$ of the even term, a missing $r$th root contributes a factor $(r-1)/r$ to the normalized valuation. Its contribution with the required rational action is retained exactly when $r$ divides $\ell-\chi(\ell)$. This covers zero, one and two missing roots. [Proof](CommonTraceNorm.md) · [Proved record](research/records/residue-degree-weights-in-the-common-trace-norm.json) |
 | <a name="multipliers-of-the-three-factor-ratios"></a>Multipliers of the three factor ratios | For every primitive equality the right-hand ratio has a finite multiplier list computable from its square classes. For each nonsplit summand the remaining multiplier is determined by one ordinary real unit exponent modulo its label. At an odd summand of prime exponent $p\ge5$, a fundamental unit that fails to be a local $p$th power at a prime of either companion forces that residue to vanish. [Ideal and unit calculation](IntrinsicFactorMultipliers.md) · [Research record](research/records/ordinary-unit-criterion-for-the-intrinsic-factor-ratios.json) |
 | <a name="target-genera-at-the-smaller-exponent"></a>Target genera at the smaller exponent | For distinct odd primes $p<q$, take $p$ outside the finite set for the square classes. Over the field of the marked point, and over every extension of degree prime to $q$, every nonconstant map to a positive-genus curve has target genus divisible by $(q-1)/2$. One eligible place with ramification index prime to $q$ suffices. The point supplies no target of bounded positive genus. [Proof](ConicClusterInertia.md#dimensions-over-the-field-of-definition) · [Research record](research/records/cyclotomic-inertia-on-the-two-conic-clusters.json) |
 | <a name="the-point-on-the-four-factor-curve"></a>The point on the four-factor curve | Two distinct odd labels $p,q$ give a point on a twist of $y^q=(x^p-1)/(x^p+1)$ over a field of degree at most four. At every prime outside $2D$, the two factor ratios recover half the full multiplicities on the two selected terms. The third exponent constrains the remaining coordinate. [Proof](FourConicFactorQuotients.md#the-twist-from-the-actual-terms) · [Research record](research/records/twist-from-four-marked-conic-factors.json) |
@@ -866,6 +871,7 @@ Each route links to its hypotheses and evidence. The [full results catalogue](Re
 
 | Route | Demonstrated obstacle and evidence |
 | --- | --- |
+| <a name="taking-the-norm-after-adjoining-a-root"></a>Taking the norm after adjoining a root | On a primitive sum with one global 29th power and two squares of maximal exponent two, the primes 46691 and 166867 have positive norm contributions and zero signed contributions. At 46691 every relative residue degree is one. The missing-root case for a genuine three-power equality remains open. [Example and scope](CommonTraceNorm.md#a-fixed-conic-with-the-wrong-rational-sign) · [Refuted local inference](research/records/common-trace-norm-after-adjoining-the-unit-roots.json) |
 | <a name="bounded-genus-from-four-factor-symmetries"></a>Bounded genus from four-factor symmetries | Over the algebraic closure the least positive genus of a symmetry quotient is exactly $(p-1)(q-1)/4$ for every pair of distinct odd primes. The Klein four group attains it on every geometric twist. [Full classification](FourConicFactorQuotients.md#minimum-positive-quotient-genus) · [Research record](research/records/minimum-positive-genus-of-the-four-factor-quotients.json) |
 | <a name="the-combined-height-and-prime-factor-tests"></a>The combined height and prime-factor tests | At squarefree part $D=10$, three coprime integer powers pass the real-size, prime-power and divisor-count estimates, including the full multiplicities plus one digit at 2 and 5. Their two smallest exponents have product growing faster than $\log H$. Their sum misses exact addition at a prime outside $2D$. [Construction and failed divisibility](FixedSquarefreeExponentProduct.md) · [Refuted bound for these tests](research/records/two-smallest-exponents-from-combined-tests-at-fixed-squarefree-part.json) |
 | <a name="counting-the-marked-frey-quotients"></a>Counting the marked Frey quotients | The rank and the number of pairs are both $p+1$. The unit-equation count therefore holds for every $p$, and taking the two full norms gives a sum below one. Bounding this rank at fixed $D$ would already require bounding the exponent. [Consequence for Beal](FreyIsogenyUnitPairs.md#consequence-for-an-actual-equality) · [Research record](research/records/rank-of-unit-pairs-from-cyclic-frey-isogenies.json) |
