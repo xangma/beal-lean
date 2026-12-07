@@ -6,11 +6,11 @@
 
 ## Current direction
 
-### Can an odd prime forced by the squarefree parts distinguish the global comparisons?
+### Can an odd prime in the squarefree part of the larger summand or the height bound its exponent?
 
-Write $X+Y=H$ with $X>Y=w^s$ and fix the squarefree part $N$ of $XYH(X-Y)$. Along an unbounded sequence at this $N$, the smaller summand must eventually be a square or twice a square, with its least odd prime divisor tending to infinity. In this branch the four signed elliptic curves all have eight points over the residue field at 3, giving trace $+2$. This rules out untwisted elliptic base changes from the rationals. When $6\mid X$ and $256\mid X$, the integers supply a twist with the required conductor and identical local $s$-torsion at both 2 and 3 for every large prime $s$. [Earlier finiteness theorem](SmallerSummandRoots.md#consequence-for-heights) · [Trace and matching twist](SquareSummandThree.md)
+Write $X+Y=H$ with $X>Y>1$ and fix the squarefree part $N$ of $XYH(X-Y)$. If an odd prime occurs to odd multiplicity in $Y$, the equation puts that prime in $N$ and the smaller-summand theorem bounds its exponent. At fixed $N$ this leaves only finitely many such heights. The next question asks for the same conclusion when the odd multiplicity occurs in $X$ or $H$, allowing all three exponents to differ. Their denominator formulas on the same elliptic curve give two specific cases to test. [Smaller-summand theorem](SmallerSummandRoots.md) · [The three denominator formulas](SummandGapDoubling.md#finiteness-from-one-bounded-label) · [Research record](research/records/a-companion-exponent-from-the-gap-curve-denominators.json)
 
-The next test asks which odd primes of $N$ the equality forces onto the gap $X-Y$, the larger summand $X$, or the height $H$. A discrepancy in the point count would bound $s$ for that candidate. If every candidate for one of the four signs has such a discrepancy, the equality itself has bounded $s$ at that $N$. The three exponents can all differ. [Research record](research/records/a-forced-odd-prime-in-the-global-gap-curve-comparison.json) · [Precise test](Results.md#a-forced-odd-prime-in-the-global-gap-curve-comparison)
+The previous test always finds a prime $\ell\ge5$ on the gap or a companion when $Y$ is a square or twice a square and $3\nmid Y$. Suppose a least-height counterexample in this branch has $X$ divisible by 3 and 256. If a prime $7\bmod16$ occurs to odd multiplicity on the gap or the height, every twist of a rational base change is excluded for a sufficiently large smaller-summand exponent. The equation guarantees a gap prime $3\bmod4$. Its finer residue and the comparison with forms defined over the root field remain open. [Odd-prime results](GapPrimeTraces.md) · [New denominator test and its scope](Results.md#a-companion-exponent-from-the-gap-curve-denominators)
 
 
 ## Pathways to resolving the conjecture
@@ -28,7 +28,7 @@ config:
 ---
 flowchart TD
     accTitle: Which arguments reach a primitive Beal equality
-    accDescr: Solid arrows record proved implications and dotted arrows mark open questions. The trace at 3 excludes untwisted rational elliptic targets. A twist matches locally at 2 and 3 when the larger summand is divisible by 3 and 256. The active question tests primes forced onto the gap, the larger summand or the height.
+    accDescr: Solid arrows record proved implications and dotted arrows mark open questions. The gap or a companion supplies an odd prime, and a finer residue class restricts the modular comparison. The active question asks whether an odd prime in the squarefree part of a companion bounds its exponent as it does for the smaller summand.
     B["A hypothetical primitive equality"]
     B -->|Squarefree parts of all three terms| SC["A smaller positive primitive sum exists<br/>in the same three square classes"]
     SC --> SM["Retired · Use a minimum-height conic point<br/>to descend with all three powers"]
@@ -319,8 +319,13 @@ flowchart TD
     BGSQS -->|Smaller summand prime to 3| BGS3["All four signs have trace +2 at 3<br/>Untwisted rational elliptic targets are excluded"]
     BGS3 -->|Larger summand divisible by 3 and 256| BG23T["The terms supply a twist matching the conductor<br/>and the local s-torsion at 2 and 3"]
     BG23T --> BG23R["Retired · Exclude every target<br/>using only 2 and 3"]
-    BGS3 -.-> BGODP["Can a prime forced onto the gap or a companion<br/>distinguish the global comparisons?"]
-    BG23T -.-> BGODP
+    BGS3 --> BGODP["An odd prime of N at least five divides<br/>the gap, the larger summand or the height"]
+    BGODP --> BGEND["At gap and height primes, the explicit twists<br/>can pass only at ±1 modulo 16 with a fourth root of 2"]
+    BG23T --> BGEND
+    BGODP -->|Endpoint prime 7 modulo 16 and irrational root ratio| BGCONJ["Different trace magnitudes at conjugate places<br/>exclude every invariant twist class"]
+    BGCONJ -.-> BGNATIVE["Parked · Exclude every comparison over the root field<br/>at a prime the equality actually forces"]
+    BGSRT -.-> BGCOMP["Can an odd prime in the squarefree part of X or H<br/>bound that term's own exponent?"]
+    BGLAB -.-> BGCOMP
     ODC -->|Reciprocal sum below two thirds| OPE["The cutoff gives an explicit<br/>upper bound for the height"]
     OPF -.-> OPH["Parked · Compute a height ceiling<br/>on the remaining equations"]
     B -->|Within the proved height ranges| OPW["One companion prime has odd multiplicity<br/>indivisible by the designated exponent"]
@@ -347,7 +352,7 @@ flowchart TD
     BCP -->|Three distinct primes in every remaining failure| WDP["Each term prime to six has two<br/>distinct whole prime exponents"]
     WDP -->|Each label is its only odd witness| WQG["Both primes satisfy mutual congruences<br/>modulo their squares"]
     WDP -.-> WRP["Parked · Force a different odd witness<br/>at one of the two whole prime exponents"]
-    class BGODP active
+    class BGCOMP active
     click B href "Beal.lean"
     click SC href "#a-smaller-sum-in-the-same-square-classes"
     click SM href "#minimum-height-conic-descent"
@@ -508,7 +513,11 @@ flowchart TD
     click BGS3 href "#the-marked-trace-at-three"
     click BG23T href "#the-local-twist-on-the-even-larger-summand"
     click BG23R href "#the-two-place-test-for-a-global-comparison"
-    click BGODP href "#current-direction"
+    click BGODP href "#an-odd-prime-on-the-gap-or-a-companion"
+    click BGEND href "#the-signed-traces-at-an-endpoint"
+    click BGCONJ href "#the-signed-traces-at-an-endpoint"
+    click BGNATIVE href "#a-comparison-over-the-root-field"
+    click BGCOMP href "#current-direction"
     click OPE href "#bounding-the-primes-of-odd-multiplicity"
     click OPH href "#computing-height-from-odd-multiplicity-primes"
     click OPW href "#one-prime-for-both-multiplicity-tests"
@@ -645,6 +654,8 @@ Each route links to its hypotheses and evidence. The [full results catalogue](Re
 | <a name="the-remaining-smaller-summands-at-fixed-n"></a>The remaining smaller summands at fixed N | At fixed $N$, only finitely many three-power heights have an odd factor in $\operatorname{sf}(Y)$, or an odd divisor of $Y$ in a given finite set. An unbounded sequence must eventually have $\operatorname{sf}(Y)=1$ or $2$ and its least odd divisor tending to infinity. [Finiteness deduction](SmallerSummandRoots.md#consequence-for-heights) · [Unrestricted question](research/records/the-smaller-summand-exponent-from-three-square-roots.json) |
 | <a name="the-marked-trace-at-three"></a>The marked trace at three | When $\operatorname{sf}(Y)=1$ or $2$ and $3\nmid Y$, all four signed cubics have trace $+2$ at every place over 3. At sufficiently large $s$, every lowered form has rational eigenvalues and that trace. The trace excludes untwisted rational elliptic base changes. Dyadic inertia also excludes elliptic targets with complex multiplication. [Proof](SquareSummandThree.md) · [Level and trace](research/records/dyadic-level-and-marked-trace-at-three.json) · [Elliptic targets](research/records/elliptic-targets-for-the-marked-trace-at-three.json) |
 | <a name="the-local-twist-on-the-even-larger-summand"></a>The local twist on the even larger summand | In the same branch, if $6\mid X$ and $v_2(X)\ge8$, each sign supplies a twist of $y^2=x^3+2x^2+2x$ having the full local $s$-torsion at every place over 2 and 3 for prime $s\ge7$. Its conductor equals the lowered level when level lowering applies. [Proof](SquareSummandThree.md#a-twist-supplied-by-the-integer-point) · [Record](research/records/a-matching-twist-for-the-even-larger-summand.json) |
+| <a name="an-odd-prime-on-the-gap-or-a-companion"></a>An odd prime on the gap or a companion | When $\operatorname{sf}(Y)=1$ or $2$ and $3\nmid Y$, a prime $\ell\ge5$ occurs to odd multiplicity on the gap if $X$ is even, on $X$ if the height is even, or on the unique radicand $2\bmod3$ if $Y$ is even. If $16\mid H$, the gap also supplies one. [Proof](GapPrimeTraces.md) · [Record](research/records/odd-primes-of-the-gap-invariant-in-every-placement.json) |
+| <a name="the-signed-traces-at-an-endpoint"></a>The signed traces at an endpoint | At large $s$ the four explicit twists can pass at a gap or height prime only if $\ell\equiv\pm1\bmod16$ and 2 has a fourth root modulo $\ell$. When $\ell\equiv7\bmod16$ and the surviving root ratio is irrational, each sign has different absolute traces at conjugate places. This excludes Galois-invariant quadratic-twist classes, including twists of rational base changes. [Endpoint test](research/records/the-endpoint-trace-test-for-the-dyadic-twist.json) · [Conjugate-place proof](GapPrimeTraces.md#when-the-comparison-must-vary-over-conjugate-places) |
 | <a name="multipliers-of-the-three-factor-ratios"></a>Multipliers of the three factor ratios | For every primitive equality the right-hand ratio has a finite multiplier list computable from its square classes. For each nonsplit summand the remaining multiplier is determined by one ordinary real unit exponent modulo its label. At an odd summand of prime exponent $p\ge5$, a fundamental unit that fails to be a local $p$th power at a prime of either companion forces that residue to vanish. [Ideal and unit calculation](IntrinsicFactorMultipliers.md) · [Research record](research/records/ordinary-unit-criterion-for-the-intrinsic-factor-ratios.json) |
 | <a name="target-genera-at-the-smaller-exponent"></a>Target genera at the smaller exponent | For distinct odd primes $p<q$, take $p$ outside the finite set for the square classes. Over the field of the marked point, and over every extension of degree prime to $q$, every nonconstant map to a positive-genus curve has target genus divisible by $(q-1)/2$. One eligible place with ramification index prime to $q$ suffices. The point supplies no target of bounded positive genus. [Proof](ConicClusterInertia.md#dimensions-over-the-field-of-definition) · [Research record](research/records/cyclotomic-inertia-on-the-two-conic-clusters.json) |
 | <a name="the-point-on-the-four-factor-curve"></a>The point on the four-factor curve | Two distinct odd labels $p,q$ give a point on a twist of $y^q=(x^p-1)/(x^p+1)$ over a field of degree at most four. At every prime outside $2D$, the two factor ratios recover half the full multiplicities on the two selected terms. The third exponent constrains the remaining coordinate. [Proof](FourConicFactorQuotients.md#the-twist-from-the-actual-terms) · [Research record](research/records/twist-from-four-marked-conic-factors.json) |
@@ -832,6 +843,7 @@ Each route links to its hypotheses and evidence. The [full results catalogue](Re
 
 | Route | Reopening condition and evidence |
 | --- | --- |
+| <a name="a-comparison-over-the-root-field"></a>A comparison over the root field | On the matched placement the gap has a prime $3\bmod4$. To bound the smaller exponent, every tuple of admissible forms must fail at an actual place. Forms whose twist classes vary under conjugation survive the present criterion. Reopen with a restriction on those forms from the three global powers. [Exact scope and controls](GapPrimeTraces.md#global-powers-and-the-limit-of-the-comparison) · [Open record](research/records/a-forced-odd-prime-in-the-global-gap-curve-comparison.json) |
 | <a name="a-fixed-multiplier-on-one-summand"></a>A fixed multiplier on one summand | A finite list for the height and one summand is equivalent to an effective bound on the smaller centered unit residue. At fixed square classes $(89,1,17)$ every residue on one genuine summand occurs in primitive sums passing both companion-support tests. Both companion higher powers fail. A bound for either residue on sums with all three global powers would reopen the route. [Integer family](IntrinsicFactorMultipliers.md#a-primitive-integer-control-with-arbitrary-real-unit-residue) · [Open record](research/records/fixed-multipliers-for-two-quadratic-factor-ratios.json) |
 | <a name="another-unit-pair-on-the-original-bases"></a>Another unit pair on the original bases | With three distinct exponents and no base equal to 2, all tested powers and roots of the ratios give only the original six pairs. Reopen with an arithmetic reason for consecutive products on disjoint sets of bases, or a second sum using all three bases with different exponent ratios on every pair. A counting contradiction would require more than $2^{56}$ distinct pairs above a label cutoff. [Remaining condition](RootUnitPairs.md#the-remaining-arithmetic-condition) · [Open record](research/records/seventh-unit-solution-from-the-three-integer-roots.json) |
 | <a name="controlling-the-whole-base-order"></a>Controlling the whole-base order | On primitive sums with squarefree part 2, exact addition and higher powers at all seven tested primes allow the order test to fail on every base. Two terms lack global higher powers. A separate family shows the cost can grow even after optimizing over all divisors. Reopen if the three genuine global powers bound the order and divisor cost at one placement. [Constructions](WholeBaseLogarithms.md#an-exact-fixed-squarefree-part-control) · [Open record](research/records/one-exponent-from-divisibility-by-the-three-bases.json) |
