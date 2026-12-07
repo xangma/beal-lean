@@ -6,11 +6,11 @@
 
 ## Current direction
 
-### Does extracting the height power give a smaller sum where the exponent bound applies?
+### Can the direct companion curve be isogenous to a curve over a totally real field?
 
-Write $X+Y=H$, with $X>Y>1$, $g=X-Y$, and $N$ the squarefree part of $XYHg$. Suppose the larger summand or the height is an $e$th power with an odd prime in its squarefree part. If all prime multiplicities outside $2N$ on either $Y$ or $g$ are divisible by $e$, there is a computable bound on $e$ in terms of $N$. To escape the bound, a large $e$ requires three distinct large primes of multiplicity indivisible by $e$, one each on $g$, $Y$ and the other original term. The restriction on $g$ is new. [Companion exponent bound](CompanionGapDenominators.md) · [Earlier restrictions on the original terms](PairedSquareTargetCurves.md#what-the-common-removed-prime-bounds)
+Write $X+Y=H=C^p$, with $X>Y>1$, $g=X-Y$, and $N$ the squarefree part of $XYHg$. For odd $C$ and large prime $p$ at fixed $N$, the smaller sum $L+M=C$ keeps the original invariant only when its smaller summand comes from $Y$. Moving a prime of $X$ to the smaller side requires $p\mid g$ and $p\equiv7\bmod8$. The new invariant is then $Np$, and the field in the exponent bound ramifies at $p$. A separate result gives a computable bound on the original height when a descended coordinate has prescribed prime support under the stated conditions. [Ordering and height theorems](ExtractedHeightGap.md)
 
-The next test uses $H=C^p$ itself. For odd $C$ and sufficiently large $p$ at fixed $N$, the known quadratic factorization gives a smaller sum $L+M=C$ and identifies which original powers survive on $L,M$. Can the squarefree part of $g$ control the new gap $|L-M|$ and put a genuine power with a bounded odd prime divisor on the smaller side? That would let the smaller-summand theorem bound an original exponent even if $C$ is only a base. The case of even $C$ has a separate factor at 2. [Research record](research/records/the-gap-invariant-after-extracting-the-height-power.json) · [Exact test](Results.md#the-gap-invariant-after-extracting-the-height-power) · [Smaller-summand theorem](SmallerSummandRoots.md)
+The direct auxiliary elliptic curve records the exponent on $T=X$ or $H$ using just the denominator $T$. The two known real models introduce a second denominator whose prime factors can spoil the bound. The direct curve has nonreal $j$. Could an isogeny give it a model over a totally real field while preserving the comparison at an odd prime of $T$? The first test compares reduction of the curve and its complex conjugate at primes of the given equality. The three exponents may all differ. [Research record](research/records/real-isogeny-descent-for-the-direct-companion-curve.json) · [Exact test](Results.md#real-isogeny-descent-for-the-direct-companion-curve) · [Known comparison bounds](CompanionGapDenominators.md)
 
 
 ## Pathways to resolving the conjecture
@@ -28,7 +28,7 @@ config:
 ---
 flowchart TD
     accTitle: Which arguments reach a primitive Beal equality
-    accDescr: Solid arrows record proved implications and dotted arrows mark open questions. A controlled second denominator bounds the companion exponent. Large exponents require three distinct large primes, including one on the gap. The active question asks whether extracting the height power preserves a useful gap and a genuine power on the smaller side.
+    accDescr: Solid arrows record proved implications and dotted arrows mark open questions. Reversing the summands after height extraction changes the gap invariant. The active question asks whether the direct companion curve can have an isogenous model over a totally real field.
     B["A hypothetical primitive equality"]
     B -->|Squarefree parts of all three terms| SC["A smaller positive primitive sum exists<br/>in the same three square classes"]
     SC --> SM["Retired · Use a minimum-height conic point<br/>to descend with all three powers"]
@@ -327,8 +327,10 @@ flowchart TD
     B -->|Odd prime in the squarefree part of X or H| BGCOMP["Controlling multiplicities on Y or the gap<br/>effectively bounds the companion exponent"]
     BGCOMP --> BG3PR["Large exponents force three distinct large primes<br/>on the gap and the two other original terms"]
     BG3PR -.-> BG2PO["Parked · Bound the exponent when<br/>both extra denominators retain primes"]
-    BG3PR -.-> BGGEXT["Can extracting the height power preserve the gap class<br/>and put a usable power on the smaller side?"]
-    BGSRT -.-> BGGEXT
+    B -->|Odd height and large prime exponent p| BGGEXT["Reversing the summands after extraction<br/>changes the gap invariant from N to Np"]
+    BGGEXT --> BGXFER["Retired · Transfer the larger summand's prime<br/>to the smaller side at the original invariant"]
+    B -->|Odd principal height and prescribed support| BGSINT["A smooth descended coordinate can give<br/>a computable bound on the original height"]
+    BG2PO -.-> BGISOD["Can the direct companion curve be isogenous<br/>to a curve over a totally real field?"]
     ODC -->|Reciprocal sum below two thirds| OPE["The cutoff gives an explicit<br/>upper bound for the height"]
     OPF -.-> OPH["Parked · Compute a height ceiling<br/>on the remaining equations"]
     B -->|Within the proved height ranges| OPW["One companion prime has odd multiplicity<br/>indivisible by the designated exponent"]
@@ -355,7 +357,7 @@ flowchart TD
     BCP -->|Three distinct primes in every remaining failure| WDP["Each term prime to six has two<br/>distinct whole prime exponents"]
     WDP -->|Each label is its only odd witness| WQG["Both primes satisfy mutual congruences<br/>modulo their squares"]
     WDP -.-> WRP["Parked · Force a different odd witness<br/>at one of the two whole prime exponents"]
-    class BGGEXT active
+    class BGISOD active
 click B "Beal.lean"
 click SC "#a-smaller-sum-in-the-same-square-classes"
 click SM "#minimum-height-conic-descent"
@@ -523,7 +525,10 @@ click BGNATIVE "#a-comparison-over-the-root-field"
 click BGCOMP "#a-companion-bound-from-either-second-denominator"
 click BG3PR "#three-large-primes-including-one-on-the-gap"
 click BG2PO "#two-uncontrolled-companion-denominators"
-click BGGEXT "#current-direction"
+click BGGEXT "#ordering-after-height-extraction"
+click BGXFER "#transferring-the-larger-summands-prime"
+click BGSINT "#height-from-a-descended-coordinate"
+click BGISOD "#current-direction"
 click OPE "#bounding-the-primes-of-odd-multiplicity"
 click OPH "#computing-height-from-odd-multiplicity-primes"
 click OPW "#one-prime-for-both-multiplicity-tests"
@@ -650,6 +655,8 @@ Each route links to its hypotheses and evidence. The [full results catalogue](Re
 
 | Route | Result and evidence |
 | --- | --- |
+| <a name="ordering-after-height-extraction"></a>Ordering after height extraction | For odd $C$ and prime $p>P_0(N)$, the new invariant is $N$ if $p\nmid g$ and $Np$ otherwise. Reversal occurs only in the latter branch with $p\equiv7\bmod8$. In every row some prime $\ell\ge4p-1$ satisfies $\ell^2\mid g$. [Proof](ExtractedHeightGap.md) · [Classification record](research/records/signed-gap-quotient-and-ordering-after-height-extraction.json) |
+| <a name="height-from-a-descended-coordinate"></a>Height from a descended coordinate | In the odd principal case, $p\ge5$ and $p\nmid g$, fixing the prime support allowed on any one of $L,M,C,|L-M|$ gives a computable ceiling on $H$ at fixed $N$. Fixing the support of $|L-M|$ also covers $p\mid g$. [Proof](ExtractedHeightGap.md#effective-subrange-with-a-smooth-descended-coordinate) · [Record](research/records/effective-height-from-a-smooth-descended-gap-coordinate.json) |
 | <a name="common-primes-on-the-even-term"></a>Common primes on the even term | With both intrinsic roots and distinct odd-term labels $p,q>\max(5,3D)$, a divisor $G\ge E^{1/10}$ of the even term consists entirely of primes satisfying both signed congruences. Their full multiplicities in $E=w^s$ are divisible by $\operatorname{lcm}(2,s)$. The logarithmic share tends to one as both odd labels grow. [Precise bound and proof](CommonEvenOrderPrimes.md) · [Proved record](research/records/common-cofactor-mass-on-the-even-term.json) · [Unrestricted question](research/records/a-common-order-prime-on-the-even-term.json) |
 | <a name="the-rational-part-of-the-trace-norm"></a>The rational part of the trace norm | At every good prime $\ell$ of the even term, a missing $r$th root contributes a factor $(r-1)/r$ to the normalized valuation. Its contribution with the required rational action is retained exactly when $r$ divides $\ell-\chi(\ell)$. This covers zero, one and two missing roots. [Proof](CommonTraceNorm.md) · [Proved record](research/records/residue-degree-weights-in-the-common-trace-norm.json) |
 | <a name="the-even-exponent-on-the-summand-gap-curve"></a>The even exponent on the summand-gap curve | With $N=\operatorname{sf}(XYH(X-Y))$ fixed, every primitive equality satisfies $v_2(E)\le C(N)(1+\log\log(3H))$. The even exponent and each nonsquare odd term’s exponent obey this rate. A certified basis suffices to compute the constant. [Proof](SummandGapValuation.md) · [Even term](research/records/even-term-valuation-on-the-summand-gap-curve.json) · [Odd terms](research/records/nonsquare-odd-term-exponents-on-the-summand-gap-curve.json) |
@@ -925,6 +932,7 @@ Each route links to its hypotheses and evidence. The [full results catalogue](Re
 
 | Route | Demonstrated obstacle and evidence |
 | --- | --- |
+| <a name="transferring-the-larger-summands-prime"></a>Transferring the larger summand’s prime at the original invariant | Above $P_0(N)$ an odd-height transfer from $X$ to the smaller side makes the comparison field ramify at $p$. The resulting exponent bound depends on $Np$. At even height and prime $p\ge5$ the valuations over 2 obstruct the same extraction. [Proof and exceptions](ExtractedHeightGap.md#which-original-power-and-prime-survive-together) · [Investigation record](research/records/the-gap-invariant-after-extracting-the-height-power.json) |
 | <a name="taking-the-norm-after-adjoining-a-root"></a>Taking the norm after adjoining a root | On a primitive sum with one global 29th power and two squares of maximal exponent two, the primes 46691 and 166867 have positive norm contributions and zero signed contributions. At 46691 every relative residue degree is one. The missing-root case for a genuine three-power equality remains open. [Example and scope](CommonTraceNorm.md#a-fixed-conic-with-the-wrong-rational-sign) · [Refuted local inference](research/records/common-trace-norm-after-adjoining-the-unit-roots.json) |
 | <a name="rational-nondivisibility-at-higher-rank"></a>Rational nondivisibility at higher rank | At rank $\rho\ge2$, exactly $2^{\rho-1}-1$ nonzero classes in the rational local subgroup have first binary digit zero. Each passes all four halving tests and has ordinary rational points of arbitrarily large depth. The example $49+32=81$ retains two whole powers and fails the third at 7. [Proof and example](SummandGapDoubling.md#what-survives-at-higher-rank) · [Standing three-power question](research/records/rational-doubling-and-the-even-exponent-on-the-gap-curve.json) |
 | <a name="removing-two-with-the-three-root-differences"></a>Removing two with the three root differences | For prime $s\ge7$, a pole of $j$ at 2 retains inertia of order divisible by $s$. Every other sign choice has potentially good reduction. Thus changing signs gives no multiplicative prime at 2 that disappears from the comparison level. [Calculation](SmallerSummandRoots.md#all-signs-at-two) · [Record](research/records/dyadic-conductor-of-the-three-root-differences.json) |

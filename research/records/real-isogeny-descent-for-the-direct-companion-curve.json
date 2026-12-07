@@ -1,0 +1,29 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "real-isogeny-descent-for-the-direct-companion-curve",
+  "question": "Can the direct companion curve be isogenous to a curve over a totally real field?",
+  "source": "Results.md#real-isogeny-descent-for-the-direct-companion-curve",
+  "based_on": "08cc7b458356f0b38d2e742f6c6c0e0668640c85",
+  "hypotheses": [
+    {"role": "setting", "statement": "Let X=A^r>Y=B^s>1 and H=X+Y=C^p be a primitive equality. Each reduced exponent is independently 4 or an odd prime. Put g=X−Y, N=sf(XYHg), and (T,S)=(X,Y) or (H,g). No common exponent, height bound, rank, parity placement or smooth coordinate is assumed."},
+    {"role": "reported", "statement": "After common scaling, the direct auxiliary curve F has three roots given by signed square roots of S, S+T and S−T. Its j is nonreal for every sign on a three-power input. Its odd poles lie over T, while the two known real constructions on degree-two quotients of the source gap curve introduce another denominator on Y or g.", "source": "CompanionGapDenominators.md#which-signed-cubics-have-real-models"},
+    {"role": "extra", "statement": "For the exponent application, take the branch on which an odd prime q divides sf(T). The equation then gives q dividing N and the actual exponent e of T dividing its full q-adic depth. The geometric test can also use any odd divisor of T. A bound on isogeny degree and an isogenous representative over a controlled totally real field would be additional conclusions to prove."}
+  ],
+  "claim": "Determine, for each companion choice and sign, whether the direct auxiliary elliptic curve can be geometrically isogenous to a curve over a totally real field. Seek an unconditional obstruction at a prime of the original equality or an explicit comparison that bounds the companion exponent at fixed N. Describe precisely which cases escape the test.",
+  "connection": "A usable real comparison at the direct denominator could bound the designated label even when both second denominators retain primes. One bounded original label gives finitely many heights at fixed N. An obstruction to this particular isogeny would constrain the proof method. It would not exclude a three-power equality or a residual congruence.",
+  "method": "Compare the direct curve with its complex conjugate after common scaling. For each odd divisor of T compute where j is integral on each side, using the signs in the residue fields and the square classes of (S+T)/S and (S−T)/S. Treat dependent square classes, dyadic-only support and exceptional actual placements. An integrality mismatch rules out every geometric isogeny, regardless of degree. For a surviving class determine what the powers imply, and establish the fields, residual comparison and level before proposing a bound.",
+  "outcome": "open",
+  "evidence": [
+    {"kind": "written_proof", "covers": "support", "source": "CompanionGapDenominators.md#which-signed-cubics-have-real-models", "scope": "Classifies which signed direct and transformed cubics have real j, and gives the direct odd pole depth in a mixed sign pattern. It leaves geometric isogenies to other j-invariants open."},
+    {"kind": "written_proof", "covers": "support", "source": "CompanionGapDenominators.md#effective-cutoff-and-outstanding-case", "scope": "Bounds a companion exponent when a second denominator is controlled. An uncontrollable pole on each real model remains possible in the available comparison."},
+    {"kind": "reference", "covers": "support", "source": "https://annals.math.princeton.edu/1968/88-3/p05", "scope": "Serre–Tate's good-reduction criterion applied after finite extension implies that isogenous elliptic curves have the same potentially good places. It supplies a necessary geometric test."},
+    {"kind": "written_proof", "covers": "support", "source": "SummandGapDoubling.md#finiteness-from-one-bounded-label", "scope": "Gives the consequence for original heights conditional on a bound for one genuine exponent."}
+  ],
+  "remaining": "Determine which actual sign and prime configurations rule out a geometric isogeny, including when (S+T)/S is a rational square. For any unexcluded cases, a uniform totally real comparison, preservation of the necessary residual data and an exponent bound over the whole branch remain open.",
+  "related": [
+    {"relation": "extends", "id": "a-companion-exponent-from-the-gap-curve-denominators"},
+    {"relation": "consults", "id": "signed-two-isogeny-levels-on-the-companion-charts"},
+    {"relation": "consults", "id": "signed-gap-quotient-and-ordering-after-height-extraction"}
+  ]
+}
