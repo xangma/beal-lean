@@ -1,0 +1,30 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "ordinary-unit-criterion-for-the-intrinsic-factor-ratios",
+  "question": "What exactly remains after principalizing the three cyclic factor ratios, and when do the companion powers remove it?",
+  "source": "Results.md#fixed-multipliers-for-the-height-and-one-summand",
+  "based_on": "7c9cdc281dd70fd66b4eb0238cf4c0455c77eaa4",
+  "hypotheses": [
+    {"role": "setting", "statement": "Every primitive positive sum of three nonunit powers, in each chosen presentation with independently reduced labels rᵢ. Use the ordered positive squarefree parts dᵢ, A=(d₁,d₂,−d₃), the two signed factors Aⱼzⱼ±λᵢzₖ with λᵢ²=−AⱼAₖ, their ratio Rᵢ and m twice the lcm of the three ordinary class numbers. Include rational split signs and all dyadic placements."},
+    {"role": "reported", "statement": "The product of the two integral factors is −AⱼAᵢzᵢ² and their sum is 2Aⱼzⱼ.", "source": "ConicPowerFactors.md#the-exact-reduced-denominators"},
+    {"role": "extra", "statement": "The sufficient local criterion for multiplier one selects an odd real nonsplit summand of prime label p≥5 and requires its ordinary fundamental unit to fail to be a local pth power at some place over either companion. The exact finite-list equivalence has no such hypothesis."}
+  ],
+  "claim": "The height list is finite and computable. After a fixed dyadic correction, each real summand leaves just a squared norm-one ordinary unit in Rᵢ^m modulo rᵢth powers, with free exponent κᵢ well-defined modulo rᵢ. A split summand leaves no unit. Arbitrary finite pairs as in the standing question exist effectively exactly when the minimum centered summand residue is effectively bounded in the ordered square classes. For p≥5 the ratio is a local pth power at every prime of both companions, including p when present. The stated odd-summand unit test forces κᵢ=0.",
+  "connection": "This supplies the two required multipliers on split, bounded-chosen-summand-label and locally detected odd-summand subfamilies. It removes all variable prime ideals and all height-unit ambiguity from the unrestricted question. An exponent or height bound would require further arithmetic even with fixed multipliers.",
+  "method": "Determine oriented factor depths; on the even target they are 1 and v₂(Mᵢ)−1. Principalize ordinary ideal roots by h=m/2 and divide by the conjugate before squaring. Test arbitrary candidate multipliers at all finite primes and in the ordinary unit group. Apply both signed trace identities at the actual companion primes, using the p-adic logarithm at p. Also compute the oriented class at every divisor of the designated base.",
+  "outcome": "proved",
+  "evidence": [
+    {"kind": "written_proof", "covers": "claim", "source": "IntrinsicFactorMultipliers.md#ordinary-units-and-the-exact-finite-list-criterion", "scope": "The preceding table treats every finite prime. Gives explicit lists in the height and split fields, a necessary and sufficient criterion even for arbitrary candidate pairs, and the restrictions on fourth-power units."},
+    {"kind": "written_proof", "covers": "claim", "source": "IntrinsicFactorMultipliers.md#what-the-two-companion-powers-impose", "scope": "Both signed whole powers on the same integer point; exact valuation depths at each companion and every oriented base divisor. Includes the local pth-power criterion in residue characteristic p and affine correction on an even summand."},
+    {"kind": "lean_proof", "covers": "support", "source": "IntrinsicFactorMultipliers.lean", "declaration": "Beal.IntrinsicFactorMultipliers.companion_tests", "command": "lean IntrinsicFactorMultipliers.lean", "scope": "Both denominator-cleared signed companion identities from the common norm, sum, difference and quadratic radicand."},
+    {"kind": "lean_proof", "covers": "support", "source": "IntrinsicFactorMultipliers.lean", "declaration": "Beal.IntrinsicFactorMultipliers.wild_companion_depth", "command": "lean IntrinsicFactorMultipliers.lean", "scope": "The full depth 2v=en with n≥3 implies v≥e+1 for e=1,2."},
+    {"kind": "computation", "covers": "support", "source": "verify_intrinsic_factor_multipliers.py", "command": "uv run --python 3.13 --with cypari==2.5.7 python -B verify_intrinsic_factor_multipliers.py", "domain": "All three cyclic orderings on (8,17,25), (17,8,25), (9,7,16), (25,7,32) and (16,9,25), at every prime dividing twice the product. Also 9+23=2⁵ with its nonprincipal dyadic prime in Q(√−23).", "scope": "PARI 2.15.4 verifies the table in the maximal orders, both dyadic places, the companion depths and the rational split signs. On the height 2⁵ it certifies the class group and directly checks the corrected fifth power. These are controls for the ideal calculation."},
+    {"kind": "reference", "covers": "support", "source": "https://warwick.ac.uk/fac/sci/maths/people/staff/cwilliams/lecturenotes/lecturenotes.pdf#page=111", "scope": "Proposition 8.23 gives log and exp on principal units deeper than e/(p−1). Here p≥5 and e≤2, so the whole first principal-unit group qualifies."}
+  ],
+  "remaining": "A bound for the centered residue of at least one real summand still needs the two global trace powers in cases where the local unit tests leave a free or varying exponent. The equality does not supply an independently proved local detection in every presentation.",
+  "related": [
+    {"relation": "extends", "id": "fixed-multipliers-for-two-quadratic-factor-ratios"},
+    {"relation": "consults", "id": "height-base-frobenius-from-the-squarefree-parts"}
+  ]
+}

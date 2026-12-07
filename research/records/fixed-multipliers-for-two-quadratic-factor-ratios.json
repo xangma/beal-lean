@@ -4,7 +4,7 @@
   "id": "fixed-multipliers-for-two-quadratic-factor-ratios",
   "question": "Can the square classes fix the possible multipliers for the height and one summand?",
   "source": "Results.md#fixed-multipliers-for-the-height-and-one-summand",
-  "based_on": "15a84965c9b016bec4186c22feca85133759db5e",
+  "based_on": "7c9cdc281dd70fd66b4eb0238cf4c0455c77eaa4",
   "hypotheses": [
     {
       "role": "setting",
@@ -22,7 +22,7 @@
   ],
   "claim": "There is an algorithm which, from the ordered dᵢ alone, returns finite lists Tᵢ of pairs in the multiplicative groups K₃^× × Kᵢ^× for i=1,2. For every equality and every choice of its reduced labels there exist i∈{1,2} and (a,b)∈Tᵢ with R₃^m/a∈(K₃×)^{r₃} and Rᵢ^m/b∈(Kᵢ×)^{rᵢ} on the same equality. The lists are independent of all labels, bases and heights.",
   "connection": "A proof would give a fixed finite choice of multiplier pairs for the height and a summand in the coupled factor equations at each square-class allocation. It would include disjoint exponents and every position of the even term. A separate arithmetic bound or contradiction for these systems would still be required.",
-  "method": "Compute the exact ideals of the three ratios at the original point, including the signed valuations at every prime over 2 and each odd prime dividing a squarefree part. After the fixed class-number power, separate the corrections at the exceptional primes, roots of unity and ordinary real units. Use both companion powers on the same point to test whether at least one real correction has a representative from a fixed computable list. Compare with the split and imaginary quadratic calculations.",
+  "method": "Principalize the oriented ideal roots after computing both signs at every finite prime. The resulting multipliers are a fixed dyadic factor times a square of a norm-one ordinary unit. Test all possible lists by taking ideal valuations of each candidate. Use Rᵢ+1 and Rᵢ−1 to recover both prescribed companion powers, with their full depths at every companion prime, including the residual characteristic. Compare with an exact fixed-allocation Pell family and an identity test granting all three formal roots and the height-ratio root.",
   "outcome": "open",
   "evidence": [
     {
@@ -48,9 +48,27 @@
       "covers": "support",
       "source": "ConicClusterInertia.md#dimensions-over-the-field-of-definition",
       "scope": "Bounds the dimensions of abelian targets for the two-label curve under its local hypotheses. The third power imposes an additional condition on the original point."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "IntrinsicFactorMultipliers.md#ordinary-units-and-the-exact-finite-list-criterion",
+      "scope": "Every primitive three-power sum and every chosen presentation. Gives the height list, the rational split list, bounded-label subcases and the necessary and sufficient centered-residue bound for arbitrary proposed pairs."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "IntrinsicFactorMultipliers.md#what-the-two-companion-powers-impose",
+      "scope": "Local pth powers on the entire companion support for p≥5, with a sufficient detection criterion for an odd summand. The two trace equations retain both global power tests on their original integers."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "IntrinsicFactorMultipliers.md#a-primitive-integer-control-with-arbitrary-real-unit-residue",
+      "scope": "An exact primitive fixed-allocation family realizes every ordinary residue on one true pth power and fails the other global labels at explicit places. A separate function-field argument explains why even granting a root of the height ratio and all three coordinate roots gives no identity for either summand."
     }
   ],
-  "remaining": "Derive the exact contribution of all finite primes and decide whether the arithmetic of the three integer powers bounds the two required multiplier representatives at fixed square classes. Finite choices at each fixed triple of labels do not imply a common list over all labels.",
+  "remaining": "When both real fields are nonsplit and both chosen summand labels grow, the two genuine companion powers must still bound the smaller centered ordinary-unit residue on their common primitive integer point. The local equations allow the fundamental unit to be a pth power on both companion supports, or a moving residue at an even summand. Neither control is a three-power integer counterexample. No Beal equality has been excluded.",
   "related": [
     {
       "relation": "extends",
