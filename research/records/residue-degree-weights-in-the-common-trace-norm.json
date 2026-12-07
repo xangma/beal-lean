@@ -1,0 +1,88 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "residue-degree-weights-in-the-common-trace-norm",
+  "question": "Which residue degrees and rational signs contribute to the common trace norm?",
+  "source": "CommonTraceNorm.md",
+  "based_on": "f7fd19e629d4e8b902a209bf43720ae5ee45a1a8",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Take a primitive positive equality M₁+M₂=M₃ of three nonunit powers, D=sf(M₁M₂M₃), A=(d₁,d₂,−d₃), and unique even term E=Mₖ=wˢ. The original label s is four or an odd prime, with arbitrary support and multiplicities. Work at any ℓ|E outside 2Dpq."
+    },
+    {
+      "role": "extra",
+      "statement": "The two odd slots i,j have independently selected distinct prime labels rᵢ=p,rⱼ=q>max(5,3D). In each factor ratio Rₐ put the even coordinate last. Choose an intrinsic root xₐ whenever available and any root of Xʳᵃ−Rₐ otherwise, over the compositum K of the two original fields. Write J for the slots with missing roots and L for their joint field."
+    },
+    {
+      "role": "reported",
+      "statement": "The imaginary odd-height root and any rational split root are intrinsic. An odd real nonsplit slot is missing precisely for a nonzero ordinary-unit residue. At a good divisor of E the ratio reduces to one to exact depth vℓ(E)/2.",
+      "source": "CommonEvenOrderPrimes.md#which-roots-the-equality-supplies"
+    }
+  ],
+  "claim": "For every such equality and good ℓ, let Iₐ indicate a nonidentity reduction for each intrinsic root. The normalized norm exponent is vℓ(E) times the product of the intrinsic Iₐ and of (rₐ−1)/rₐ for all missing slots. The contribution satisfying both rational Frobenius signs equals that exponent times the product of the indicators rₐ | ℓ−χₐ(ℓ) over missing slots. The total good part is the full intrinsic-support part of E to the power ∏_{a∈J}(1−1/rₐ); the signed part restricts that same support by all missing signs. The field has degree ∏_{a∈J}rₐ over K. Above a place of K of degree f₀, a residue tuple with nonidentity missing coordinates S has relative degree lcm_{a∈S} ord_{rₐ}(ℓ^f₀). Every contributing valuation before squaring has exact depth vℓ(E)/2 divisible by s/gcd(2,s).",
+  "connection": "This determines exactly what the norm carries from the two odd powers to the even base. Both intrinsic roots preserve the earlier all-height order-prime conclusion. Adjoining a root loses its rational sign in the unsigned norm, across varying large labels. No exponent bound or additional excluded Beal family follows in the missing-root branch.",
+  "method": "Coprime-degree norm descent gives the global degrees and the full product of geometric residue sets. Hensel lifting at the good prime yields finite unramified local algebras. Count arithmetic Frobenius orbits with their residue degrees and filter nonidentity coordinates by the two signed rational actions. Compare an actual missing ratio and a nontrivial ordinary-unit radical in the same completions of a fixed conic.",
+  "outcome": "proved",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "CommonTraceNorm.md#the-exact-norm-and-its-rational-part",
+      "scope": "Proves both norm formulas, signed-order equivalence, coprime global degrees and local orbit lengths for zero, one or two missing slots. Includes split fields, both parity placements permitted, both places at split good primes and the exact valuation supplied by every even label."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "CommonTraceNorm.lean",
+      "declaration": "Beal.CommonTraceNorm.joint_root_degree",
+      "command": "lake env lean CommonTraceNorm.lean",
+      "scope": "The degree of a compositum is the product when two coprime degrees divide its positive degree and their product bounds it above. The field-specific norm argument is written."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "CommonTraceNorm.lean",
+      "declaration": "Beal.CommonTraceNorm.weighted_common_residues",
+      "command": "lake env lean CommonTraceNorm.lean",
+      "scope": "For any disjoint orbit partition covering the two nonidentity sets, its residue-length sum equals the product of their cardinalities."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "CommonTraceNorm.lean",
+      "declaration": "Beal.CommonTraceNorm.signed_frobenius",
+      "command": "lake env lean CommonTraceNorm.lean",
+      "scope": "For any group element x, equality of its integer powers ℓ and χ is equivalent to ord(x) | ℓ−χ."
+    },
+    {
+      "kind": "computation",
+      "covers": "support",
+      "source": "verify_common_trace_norm.py",
+      "command": "uv run --python 3.13 --with cypari==2.5.7 python -B verify_common_trace_norm.py",
+      "domain": "PARI 2.15.4 on one fixed-D CRT point with p=23,q=29, ℓ=46691 and 166867, local depths 2 and 4. Separate permutation check on two labelled residue sets of sizes 23 and 29.",
+      "scope": "Checks exact addition, the three maximal global exponents, the two good-prime depths, local fourth powers, an explicit local 23rd root of the ordinary unit in both quadratic residue fields, both splitting signs, factor degrees 1 and 11 over the quadratic residue fields, both normalized exponents and zero signed contribution. It checks the symbolic individual norm resultant at p and q and counts 308 joint length-two orbits in the separate permutation test."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://math.mit.edu/classes/18.785/2018fa/LectureNotes10.pdf#page=5",
+      "scope": "The unramified extensions of a complete discrete valuation field with finite residue field correspond to its finite residue extensions. Simple-root lifting and finite-field Frobenius give the local orbit lengths used here."
+    }
+  ],
+  "remaining": "To transfer the prior overlap to a missing-root case one still needs a good rational prime of the actual even base in the intrinsic cofactor support (if present) and with the rational sign of every missing slot, or a different way to force a common prime. A large total norm may include only wrong-sign contributions at the primes under consideration.",
+  "related": [
+    {
+      "relation": "extends",
+      "id": "common-trace-norm-after-adjoining-the-unit-roots"
+    },
+    {
+      "relation": "depends_on",
+      "id": "common-cofactor-mass-on-the-even-term"
+    },
+    {
+      "relation": "depends_on",
+      "id": "ordinary-unit-criterion-for-the-intrinsic-factor-ratios"
+    }
+  ]
+}

@@ -4,7 +4,7 @@
   "id": "common-trace-norm-after-adjoining-the-unit-roots",
   "question": "Does adjoining the missing roots preserve both rational prime congruences?",
   "source": "Results.md#the-common-trace-norm-after-adjoining-unit-roots",
-  "based_on": "5c2c3ed2a8a3ac8c5a92f0d1b3803c4db0fc8c6c",
+  "based_on": "f7fd19e629d4e8b902a209bf43720ae5ee45a1a8",
   "hypotheses": [
     {
       "role": "setting",
@@ -18,12 +18,16 @@
       "role": "reported",
       "statement": "Above each ℓ|E outside 2Dpq, Rₐ reduces to 1 and v(Rₐ−1)=vℓ(E)/2. The original even power makes this depth divisible by s/gcd(2,s). At an odd height its imaginary root is automatic. Missing roots can occur on nonsplit real summands with a nonzero ordinary unit residue.",
       "source": "CommonEvenOrderPrimes.md#splitting-signs-depths-and-the-surviving-unit"
+    },
+    {
+      "role": "setting",
+      "statement": "The inference being tested uses the local reductions, full power depths and missing-unit radical algebras at an individual good prime. A compatible completed configuration tests this inference. The claim that every genuine equality has a rational common divisor is recorded separately."
     }
   ],
-  "claim": "Test whether, for every such good rational prime, positivity of the normalized norm exponent nℓ defined in the catalogue forces both p|(ℓ−χᵢ(ℓ)) and q|(ℓ−χⱼ(ℓ)) from the local congruences and depths supplied by the equality. Here χₐ(ℓ) is the splitting sign of −A_b Aₖ. Determine which norm contributions remain when both signed Frobenius conditions are imposed. A failure for compatible local data addresses the norm inference alone.",
+  "claim": "Positivity of the normalized common trace-norm exponent nℓ forces both rational signed order conditions by the local data at ℓ supplied by the equality, including when a nonzero ordinary real unit class requires a root extension. The test concerns this deduction from local data.",
   "connection": "A positive lower bound for the rational common divisor in every missing-root case would extend the established restriction on the even base to all candidates in this large, distinct odd-label range. A prime satisfying both orders can grow with the labels, so such a bound alone would still leave the exponents unbounded.",
-  "method": "At each ℓ|E outside 2Dpq compute the residue-degree-weighted valuations of the two prime cyclotomic factors at places of L. Compare their common part with the contribution on which the two reductions have the signed rational Frobenius action. Account for zero, one and two missing roots, their field degrees and the full valuation of E. State which original global hypotheses any relaxed control retains.",
-  "outcome": "open",
+  "method": "Count the nonidentity residues with their Frobenius orbit lengths after each missing radical extension, then impose rational Frobenius on the same residues. Construct a primitive fixed-D conic control at which all three local power tests pass, a split ratio has its actual global qth root and the missing real slot has the same completed algebra as a nonpower ordinary-unit radical.",
+  "outcome": "refuted",
   "evidence": [
     {
       "kind": "written_proof",
@@ -48,9 +52,22 @@
       "covers": "support",
       "source": "IntrinsicFactorMultipliers.md#what-the-two-companion-powers-impose",
       "scope": "Gives the fixed valuations and the local power conditions on the companion support."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "CommonTraceNorm.md#a-fixed-conic-with-the-wrong-rational-sign",
+      "scope": "At fixed D=7 and arbitrary distinct p,q>21 the same primitive conic sum realizes two good primes, with positive unsigned contribution, wrong rational p sign and exact prescribed local fourth-power depths. The q label is global. The other two maximal global exponents are two. A genuine nonzero ordinary unit class gives identical local radical algebras at the tested primes, with local scalars only."
+    },
+    {
+      "kind": "counterexample",
+      "covers": "claim",
+      "source": "verify_common_trace_norm.py",
+      "witness": "D=7, p=23, q=29, a=1362637736464146204810552803539306213615633999, z=((7a²)^29+1)/2, u=z−1. In u²+(7a²)^29=z², ℓ=46691 has nℓ=88/23, χᵢ=−1, ℓ≡1 mod 23 and signed contribution zero. All relative residue degrees are one. At 166867 the nonidentity degrees are 11 and nℓ=176/23, again signed zero.",
+      "scope": "Counterexample to the inference from completed data. The even term is locally fourth-powered and the first odd term locally 23rd-powered at both primes. Globally v₃(u²)=v₁₁(z²)=2; the ratio’s ideal obstruction there comes from 3. The proof also realizes the local unit-radical condition at both primes. This is not a primitive three-power counterexample."
     }
   ],
-  "remaining": "Determine whether the norm preserves simultaneous signed orders over the rational residue field after either root is adjoined. If it mixes primes with incorrect rational orders, specify the additional arithmetic information a proof would need. The unconditional common-prime statement and fixed-D bounds for two distinct labels are open.",
+  "remaining": "The norm inference at an individual prime is closed. For a genuine three-power equality, the global ordinary unit class and the two companion powers may still constrain which rational primes actually divide E. A positive signed contribution would require at least one good intrinsic cofactor divisor satisfying every missing signed congruence. The control makes no assertion on all other divisors even of its own E. The unconditional existence of a rational common prime remains open.",
   "related": [
     {
       "relation": "depends_on",

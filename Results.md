@@ -456,7 +456,14 @@ $$
 n_\ell=\frac{2}{[L:\mathbb Q]}\sum_{\mathfrak L\mid\ell}
 f_{\mathfrak L}\min\{v_{\mathfrak L}(\Phi_p(x_i)),v_{\mathfrak L}(\Phi_q(x_j))\},
 $$
-where $\Phi_r(X)=(X^r-1)/(X-1)$ for prime $r$. Does $n_\ell>0$ certify both signed order conditions from the forced local data when a root had to be adjoined? The test compares all places contributing to the norm with the places where both reductions satisfy $\bar x_a^\ell=\bar x_a^{\chi_a(\ell)}$, as required in the original quadratic groups. A proof of a common divisor in those groups would still leave its size unrestricted. [Research record](research/records/common-trace-norm-after-adjoining-the-unit-roots.json)
+where $\Phi_r(X)=(X^r-1)/(X-1)$ for prime $r$. **The norm loses the rational sign at each missing root.** Let $J$ be the missing slots, and $I_a$ indicate that an intrinsic root has nonidentity reduction. The exact normalized exponent and the part with both rational Frobenius actions are
+$$
+ n_\ell=v_\ell(E)\prod_{a\notin J} I_a\prod_{a\in J}(1-1/r_a),\qquad
+ n_\ell^{\rm rat}=n_\ell\prod_{a\in J}\mathbf1_{r_a\mid\ell-\chi_a(\ell)}.
+$$
+With two roots adjoined, every good divisor contributes to the unsigned norm. With one adjoined, only the intrinsic root selects its cofactor primes. The third power scales the common valuation at those places. With both roots intrinsic the earlier common-prime bound applies. [Exact proof](CommonTraceNorm.md#the-exact-norm-and-its-rational-part) · [Norm formula record](research/records/residue-degree-weights-in-the-common-trace-norm.json)
+
+On one primitive conic sum with $D=7$, $p=23$, $q=29$, the primes $46691,166867$ contribute $88/23,176/23$ respectively, and both signed contributions are zero. At the first prime every relative residue degree is one. At the second, the nonidentity $23$rd roots have relative degree eleven. The sum has an actual odd $29$th power and passes all three local power tests at both primes. Its two other terms have maximal global exponent two. The same local algebras occur for a nontrivial real unit radical. A proof on genuine three-power equalities still needs an actual rational divisor satisfying the missing signs. [Control and variable-label construction](CommonTraceNorm.md#a-fixed-conic-with-the-wrong-rational-sign) · [Local inference record](research/records/common-trace-norm-after-adjoining-the-unit-roots.json)
 
 ## A larger equality in the same finite prime family
 
