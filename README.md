@@ -6,11 +6,11 @@
 
 ## Current direction
 
-### Can rational doubling bound the even exponent independently of height?
+### Can the three square roots bound the smaller summand’s exponent at fixed N?
 
-Order the summands of a primitive equality as $X>Y$ and write $H=X+Y$. Fix the squarefree part $N$ of $XYH(X-Y)$. If the even term is $E=w^s$, then $s\le v_2(E)\le C(N)(1+\log\log(3H))$, so a growing even exponent forces at least double-exponential growth in height. Each nonsquare odd term satisfies the same bound on its exponent after enlarging $C(N)$. When $H$ is even, at least one odd summand is nonsquare. These bounds allow unequal exponents and arbitrary prime factors of the bases. [Proof](SummandGapValuation.md) · [Odd-term corollary](research/records/nonsquare-odd-term-exponents-on-the-summand-gap-curve.json)
+Write $X+Y=H$ with $X>Y$, and fix the squarefree part $N$ of $XYH(X-Y)$. Every primitive equality gives a point on $y^2=x^3-N^2x$ for which all four rational two-torsion translates have no rational half. At rank one this fixes the number of factors of two in the even term for each placement. Only finitely many heights can then occur, even when all three exponents vary independently. At higher rank some classes allow arbitrarily deep poles on ordinary rational points. The example $49+32=81$ reaches one of these classes with two genuine powers. [Halving and rank-one proof](SummandGapDoubling.md) · [Higher-rank example](SummandGapDoubling.md#what-survives-at-higher-rank)
 
-The number of factors of two in $E$ is recorded by a rational point $Q$ on $y^2=x^3-N^2x$. Can the whole power $E=w^s$ prevent $Q$ from being twice another rational point? On a curve of rank one, the first test is whether this would bound $v_2(E)$ using $N$ alone. At higher rank, several independent rational points can contribute to $Q$. The question is which combinations the three whole powers permit. Even a bound for every fixed $N$ would leave the squarefree part of $X-Y$ free to vary. [Research record](research/records/rational-doubling-and-the-even-exponent-on-the-gap-curve.json) · [Precise question](Results.md#rational-doubling-and-the-even-exponent-on-the-gap-curve)
+At any rank, bounding just one actual exponent at fixed $N$ gives finitely many heights. The three positive integers $X-Y,X,H$ have successive differences equal to the smaller summand $Y$, a whole power. Their square roots lie in a fixed totally real number field once $N$ is fixed. Can the differences between those roots give a modular bound on the exponent of $Y$? The first test uses an odd prime dividing $Y$. Its squarefree part supplies such a prime of $N$ whenever it has an odd factor. The cases with squarefree part one or two need their own source of a prime or a successful test at two. [Research record](research/records/the-smaller-summand-exponent-from-three-square-roots.json) · [Precise question](Results.md#the-smaller-summands-exponent-from-three-square-roots)
 
 
 ## Pathways to resolving the conjecture
@@ -28,7 +28,7 @@ config:
 ---
 flowchart TD
     accTitle: Which arguments reach a primitive Beal equality
-    accDescr: Solid arrows record proved implications and dotted arrows mark open questions. At fixed squarefree part of the product of the terms and the summand difference, the even exponent grows at most doubly logarithmically in height. The active question asks whether rational doubling can remove the height dependence.
+    accDescr: Solid arrows record proved implications and dotted arrows mark open questions. At fixed N, rational halving gives finiteness of possible heights at rank one. A single bounded exponent would give finiteness at every rank. The active question tests the smaller summand using three square roots.
     B["A hypothetical primitive equality"]
     B -->|Squarefree parts of all three terms| SC["A smaller positive primitive sum exists<br/>in the same three square classes"]
     SC --> SM["Retired · Use a minimum-height conic point<br/>to descend with all three powers"]
@@ -307,7 +307,12 @@ flowchart TD
     BIFM --> BTNW["Each missing rth root contributes a fraction<br/>(r−1)/r to the unsigned norm"]
     BTNW --> BUNRM["Retired · Taking the norm after adjoining a root<br/>counts primes with the wrong rational order"]
     B --> BEGAP["At fixed N the even exponent grows at most<br/>as a constant times log log H"]
-    BEGAP -.-> BGDUB["Can rational doubling bound the even exponent<br/>independently of height?"]
+    B --> BGDUB["The even term rules out a rational half<br/>for all four translates of the point"]
+    B --> BGLAB["At fixed N, bounding one actual exponent<br/>leaves finitely many heights at any rank"]
+    BGDUB -->|Rank one| BGRONE["At fixed N of rank one, finitely many heights<br/>remain with all three exponents free"]
+    BGLAB --> BGRONE
+    BGDUB --> BGKER["Retired · Bound depth at higher rank<br/>using rational nondivisibility alone"]
+    BGLAB -.-> BGSRT["Can three square roots bound the exponent<br/>of the smaller summand at fixed N?"]
     ODC -->|Reciprocal sum below two thirds| OPE["The cutoff gives an explicit<br/>upper bound for the height"]
     OPF -.-> OPH["Parked · Compute a height ceiling<br/>on the remaining equations"]
     B -->|Within the proved height ranges| OPW["One companion prime has odd multiplicity<br/>indivisible by the designated exponent"]
@@ -334,7 +339,7 @@ flowchart TD
     BCP -->|Three distinct primes in every remaining failure| WDP["Each term prime to six has two<br/>distinct whole prime exponents"]
     WDP -->|Each label is its only odd witness| WQG["Both primes satisfy mutual congruences<br/>modulo their squares"]
     WDP -.-> WRP["Parked · Force a different odd witness<br/>at one of the two whole prime exponents"]
-    class BGDUB active
+    class BGSRT active
     click B href "Beal.lean"
     click SC href "#a-smaller-sum-in-the-same-square-classes"
     click SM href "#minimum-height-conic-descent"
@@ -485,7 +490,11 @@ flowchart TD
     click BTNW href "#the-rational-part-of-the-trace-norm"
     click BUNRM href "#taking-the-norm-after-adjoining-a-root"
     click BEGAP href "#the-even-exponent-on-the-summand-gap-curve"
-    click BGDUB href "#current-direction"
+    click BGDUB href "#rational-halves-on-the-summand-gap-curve"
+    click BGLAB href "#one-bounded-exponent-on-the-summand-gap-curve"
+    click BGRONE href "#rank-one-on-the-summand-gap-curve"
+    click BGKER href "#rational-nondivisibility-at-higher-rank"
+    click BGSRT href "#current-direction"
     click OPE href "#bounding-the-primes-of-odd-multiplicity"
     click OPH href "#computing-height-from-odd-multiplicity-primes"
     click OPW href "#one-prime-for-both-multiplicity-tests"
@@ -615,6 +624,9 @@ Each route links to its hypotheses and evidence. The [full results catalogue](Re
 | <a name="common-primes-on-the-even-term"></a>Common primes on the even term | With both intrinsic roots and distinct odd-term labels $p,q>\max(5,3D)$, a divisor $G\ge E^{1/10}$ of the even term consists entirely of primes satisfying both signed congruences. Their full multiplicities in $E=w^s$ are divisible by $\operatorname{lcm}(2,s)$. The logarithmic share tends to one as both odd labels grow. [Precise bound and proof](CommonEvenOrderPrimes.md) · [Proved record](research/records/common-cofactor-mass-on-the-even-term.json) · [Unrestricted question](research/records/a-common-order-prime-on-the-even-term.json) |
 | <a name="the-rational-part-of-the-trace-norm"></a>The rational part of the trace norm | At every good prime $\ell$ of the even term, a missing $r$th root contributes a factor $(r-1)/r$ to the normalized valuation. Its contribution with the required rational action is retained exactly when $r$ divides $\ell-\chi(\ell)$. This covers zero, one and two missing roots. [Proof](CommonTraceNorm.md) · [Proved record](research/records/residue-degree-weights-in-the-common-trace-norm.json) |
 | <a name="the-even-exponent-on-the-summand-gap-curve"></a>The even exponent on the summand-gap curve | With $N=\operatorname{sf}(XYH(X-Y))$ fixed, every primitive equality satisfies $v_2(E)\le C(N)(1+\log\log(3H))$. The even exponent and each nonsquare odd term’s exponent obey this rate. A certified basis suffices to compute the constant. [Proof](SummandGapValuation.md) · [Even term](research/records/even-term-valuation-on-the-summand-gap-curve.json) · [Odd terms](research/records/nonsquare-odd-term-exponents-on-the-summand-gap-curve.json) |
+| <a name="rational-halves-on-the-summand-gap-curve"></a>Rational halves on the summand-gap curve | In every placement, the even whole power prevents the associated point or any of its rational two-torsion translates from being twice a rational point. [Proof](SummandGapDoubling.md#rational-halves) · [Record](research/records/no-rational-half-on-the-summand-gap-curve.json) |
+| <a name="rank-one-on-the-summand-gap-curve"></a>Rank one on the summand-gap curve | At rank one, $v_2(E)=2\mu_N+v_2(N)+\mathbf1_{E=H}$, with $\mu_N$ computable under the rank-one hypothesis. Each such $N$ has finitely many possible heights with all three exponents free. The existence of an isolated equality at one of those heights remains open. [Proof](SummandGapDoubling.md) · [Depth record](research/records/first-dyadic-digit-on-the-summand-gap-curve.json) |
+| <a name="one-bounded-exponent-on-the-summand-gap-curve"></a>One bounded exponent on the summand-gap curve | If $N$ is fixed and one of the actual exponents belongs to a fixed finite set, the denominator theorem of Everest–Reynolds–Stevens gives finitely many heights at every rank. A numerical height ceiling remains open. [Proof](SummandGapDoubling.md#finiteness-from-one-bounded-label) · [Record](research/records/one-bounded-label-gives-finite-heights-on-the-summand-gap-curve.json) |
 | <a name="multipliers-of-the-three-factor-ratios"></a>Multipliers of the three factor ratios | For every primitive equality the right-hand ratio has a finite multiplier list computable from its square classes. For each nonsplit summand the remaining multiplier is determined by one ordinary real unit exponent modulo its label. At an odd summand of prime exponent $p\ge5$, a fundamental unit that fails to be a local $p$th power at a prime of either companion forces that residue to vanish. [Ideal and unit calculation](IntrinsicFactorMultipliers.md) · [Research record](research/records/ordinary-unit-criterion-for-the-intrinsic-factor-ratios.json) |
 | <a name="target-genera-at-the-smaller-exponent"></a>Target genera at the smaller exponent | For distinct odd primes $p<q$, take $p$ outside the finite set for the square classes. Over the field of the marked point, and over every extension of degree prime to $q$, every nonconstant map to a positive-genus curve has target genus divisible by $(q-1)/2$. One eligible place with ramification index prime to $q$ suffices. The point supplies no target of bounded positive genus. [Proof](ConicClusterInertia.md#dimensions-over-the-field-of-definition) · [Research record](research/records/cyclotomic-inertia-on-the-two-conic-clusters.json) |
 | <a name="the-point-on-the-four-factor-curve"></a>The point on the four-factor curve | Two distinct odd labels $p,q$ give a point on a twist of $y^q=(x^p-1)/(x^p+1)$ over a field of degree at most four. At every prime outside $2D$, the two factor ratios recover half the full multiplicities on the two selected terms. The third exponent constrains the remaining coordinate. [Proof](FourConicFactorQuotients.md#the-twist-from-the-actual-terms) · [Research record](research/records/twist-from-four-marked-conic-factors.json) |
@@ -875,6 +887,7 @@ Each route links to its hypotheses and evidence. The [full results catalogue](Re
 | Route | Demonstrated obstacle and evidence |
 | --- | --- |
 | <a name="taking-the-norm-after-adjoining-a-root"></a>Taking the norm after adjoining a root | On a primitive sum with one global 29th power and two squares of maximal exponent two, the primes 46691 and 166867 have positive norm contributions and zero signed contributions. At 46691 every relative residue degree is one. The missing-root case for a genuine three-power equality remains open. [Example and scope](CommonTraceNorm.md#a-fixed-conic-with-the-wrong-rational-sign) · [Refuted local inference](research/records/common-trace-norm-after-adjoining-the-unit-roots.json) |
+| <a name="rational-nondivisibility-at-higher-rank"></a>Rational nondivisibility at higher rank | At rank $\rho\ge2$, exactly $2^{\rho-1}-1$ nonzero classes in the rational local subgroup have first binary digit zero. Each passes all four halving tests and has ordinary rational points of arbitrarily large depth. The example $49+32=81$ retains two whole powers and fails the third at 7. [Proof and example](SummandGapDoubling.md#what-survives-at-higher-rank) · [Standing three-power question](research/records/rational-doubling-and-the-even-exponent-on-the-gap-curve.json) |
 | <a name="bounded-genus-from-four-factor-symmetries"></a>Bounded genus from four-factor symmetries | Over the algebraic closure the least positive genus of a symmetry quotient is exactly $(p-1)(q-1)/4$ for every pair of distinct odd primes. The Klein four group attains it on every geometric twist. [Full classification](FourConicFactorQuotients.md#minimum-positive-quotient-genus) · [Research record](research/records/minimum-positive-genus-of-the-four-factor-quotients.json) |
 | <a name="the-combined-height-and-prime-factor-tests"></a>The combined height and prime-factor tests | At squarefree part $D=10$, three coprime integer powers pass the real-size, prime-power and divisor-count estimates, including the full multiplicities plus one digit at 2 and 5. Their two smallest exponents have product growing faster than $\log H$. Their sum misses exact addition at a prime outside $2D$. [Construction and failed divisibility](FixedSquarefreeExponentProduct.md) · [Refuted bound for these tests](research/records/two-smallest-exponents-from-combined-tests-at-fixed-squarefree-part.json) |
 | <a name="counting-the-marked-frey-quotients"></a>Counting the marked Frey quotients | The rank and the number of pairs are both $p+1$. The unit-equation count therefore holds for every $p$, and taking the two full norms gives a sum below one. Bounding this rank at fixed $D$ would already require bounding the exponent. [Consequence for Beal](FreyIsogenyUnitPairs.md#consequence-for-an-actual-equality) · [Research record](research/records/rank-of-unit-pairs-from-cyclic-frey-isogenies.json) |
