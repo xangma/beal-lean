@@ -2,12 +2,12 @@
 
 Let $X+Y=H$ be a primitive positive equality in three nonunit powers, with each reduced label independently 4 or an odd prime. Write $R=\operatorname{rad}(XYH)$, $m_N=\gcd_{q\mid N,\ q\ge5}v_q(N)$ and $G=\gcd(m_X,m_Y,m_H)$. An empty gcd is zero. We allow every reduced label of the **whole integer** $N$.
 
-**Theorem.** If $H\le R^3$, or if $G=2$ and $H\le R^5$, there are distinct terms $U,V$ and actual labels $p,e$ on them with $p\ge5$ prime, and primes
+**Theorem.** If $H\le R^3$ or $G=2$, there are distinct terms $U,V$ and actual labels $p,e$ on them with $p\ge5$ prime, and primes
 $$
  \ell\mid V,\quad q\mid U,\quad \ell,q\ge5,\quad
  \ell\ne p,\quad p\nmid v_\ell(V),\quad e\nmid v_q(U).
 $$
-Within $H\le R^5$ some designation always has a retained prime above 3 distinct from its label. Only finitely many heights in this range can fail the reciprocal test. Each such failure must have $G=1$, $R^3<H$, and the signed equation and whole-label restrictions below. These claims hold at every height without assuming a prescribed divisor or minimality.
+Within $H\le R^5$ some designation always has a retained prime above 3 distinct from its label. Only finitely many heights in this range can fail the reciprocal test. Each such failure must have $G=1$, $R^3<H$, and the signed equation and whole-label restrictions below. On $G=2$ the two square roots give a proof independent of the radical and of minimality. [All heights on the square branch](#all-heights-on-the-square-branch)
 
 ## Which term supplies each witness
 
@@ -89,3 +89,49 @@ Use (5)–(6) first with $H\le R^3$. For $p=7$, even (3) gives $R<42H^{23/105}$,
 Finally let $G=2$, $H\le R^5$, and write $d=\operatorname{lcm}(2,e)\ge4$. For $p=7$ the three outside orders off $6p$ include $2p,pd,2pt$. Their reciprocal sum is at most $17/140$, and $42<R^{11/28}$. For $p=5$, if $e\mid m_W$ the orders off $6p$ include $2p,pd,ptd$. Their sum of reciprocals is at most $11/70$, and $30<R^{3/14}$. Otherwise the orders off $6pt$ include $2p,ptd,2pt$, with reciprocal sum at most $17/140$. Since $dt\mid v_p(V)$, we have $2^{8t}<5^{4t}\le H\le R^5$. Thus $t<3Z/2$ and $30t<45Z<Z^{11/4}=R^{11/28}$. Each contradicts the radical bound in its case. [Exact endpoint and residue checks](ReciprocalWitnesses.lean)
 
 Outside the stated ranges, (1) and the unrestricted tests above still apply. At $H\le R^5$ an isolated least counterexample among the residual points would suffice to defeat the universal implication. Throughout $H\le R^5$ some designation therefore has a retained prime above 3 different from the label, even in (5), where each $t$ on $W$ has one on $U$. One such prime supplies the retained-prime hypothesis of the classical comparison. Even a reciprocal pair leaves open whether a prime of $w$ has the forbidden Frobenius for that designation. [Classical comparison](FreyWitnessFrobenius.md#what-the-equality-supplies-at-two-places)
+
+## All heights on the square branch
+
+**Every primitive three-nonunit-power equality with $G=2$ supplies a reciprocal pair as in (1), at any height and in every reduced presentation.** Write $E$ for its even term. If its label is at least five, the pair can include $E$. [Research record](research/records/reciprocal-witnesses-on-the-square-branch-at-every-height.json)
+
+The square-branch theorem gives the two original odd terms $a^2=A^{2r}$ and $c^2=C^{2s}=a^2+E$, with $E=(Db^2)^e$ and $D=\operatorname{sf}(XYH)\in\{1,2,3,6\}$. Here $r,s\ge5$ and $e\ge3$ are distinct odd primes. The theorem excludes every shared whole prime label and every sixth or fourth power. In particular, an odd term prime to three detects **each** companion label at some prime at least five. Otherwise the label divides every prime multiplicity on this whole term, giving a shared label. This also handles the label three. Only the earlier elimination of $D=1$ uses least height. [Square-branch labels](SquareBranchCubeRadical.md) · [Least-height descent](SquareProductDescent.md#the-split-descent)
+
+Use the following choice in (1). Suppose both companions of a designated term $U$ supply a prime at least five detecting its label $p$, and $U$ detects both companion labels. The two forward primes are distinct by coprimality, so at least one differs from $p$. Choose the *same* companion's label for the reverse witness on $U$. This allows the reverse prime to equal that label. In particular, for $3\mid E$ each odd term already detects the other odd label and $e$. If $E$ also detects the designated odd label $p$, a sole witness $p$ above three on $E$ can be replaced by one on the other odd term, since $p$ cannot divide both. [Selection criterion](#which-term-supplies-each-witness) · [Formal choice with the actual multiplicities](SquareBranchWitnesses.lean)
+
+Let $n=v_2(E)$. The odd and even members $O,K$ of $(c+a)/2,(c-a)/2$ are coprime, $4OK=E$, and
+$$
+ c=O+K,\qquad \sigma a=O-K,\qquad \sigma\in\{1,-1\}.
+$$
+If $b_0$ and $D_0$ are the odd parts of $b$ and $D$, unique factorization gives
+$$
+ O=(d_1v^2)^e,\qquad K=2^{n-2}(d_2u^2)^e,\qquad
+ d_1d_2=D_0,\quad uv=b_0,\quad \gcd(d_1v,2d_2u)=1 .
+$$
+The entire valuation at three belongs to its owning half. In particular $D=3$ has $n=2e\,v_2(b)\ge6$, while $D=6$ has $d_1d_2=3$ and $n=e(1+2v_2(b))$. Either $u$ or $v$ may be one in this factorization.
+
+**Even cube, including $v_2(K)=1$.** Now $O=i^3$ and $K=2j^3$ with $i=d_1v^2$ and $j=2^{n/3-1}d_2u^2$, since $3\mid n$. If $3\nmid E$, the residues of $i^3,j^3$ modulo nine are each $\pm1$. One of $c=i^3+2j^3$ and $\sigma a=i^3-2j^3$ would have valuation one at three, impossible for the original odd powers. Thus $3\mid E$.
+
+Fix either odd label $t$. If $t\mid m_E$, then $O=3^\gamma y^t$, keeping $\gamma=v_3(O)$ in full. Since $O$ is a cube, $\gamma=0$ or $\gamma\ge3$. For $t=s$ use $K=C^s-O$, and for $t=r$ use $K=O-\sigma A^r$. These give
+$$
+ x^t+3^\gamma y_1^t=2j^3
+$$
+with $(x,y_1)=(C,-y)$ or $(-\sigma A,y)$. The coefficient-times-root terms $x,3^\gamma y_1,2j$ are pairwise coprime, and $|x|>1$ even if $y=1$. Bennett–Vatsal–Yazdani's Theorem 1.5 applies for $t\ge5$, coefficient $2$ and target coefficient exponent one. Its possible case $\gamma=1$ is absent, and the exceptional target $125$ is odd. Thus $E$ detects $t$ above three. The choice just proved works for either odd designation, including $t=5$. [Bennett–Vatsal–Yazdani, Theorem 1.5](https://personal.math.ubc.ca/~bennett/paper33.pdf#page=2)
+
+**Even label $e\ge5$ and $n\ge6$.** For either odd term $J$, the half-sum theorem gives
+$$
+ t\nmid\gcd(m_E,m_J)\qquad\text{for every prime }t\ge5 .
+$$
+Indeed a shared $t$ would divide all valuations above three in the primitive additive triple $O,K,\sqrt J$, using $c=O+K$ or $\sigma a=O-K$. Its even term has depth $n-2\ge4$. The normalized semistable Frey argument would lower to weight two at a divisor of six, including when the characteristic divides a term. This argument allows a unit half. Taking $t=e$ shows that both odd terms detect $e$. Taking $t=r,s$ on their respective terms shows $E$ detects each. Designate $E$ and choose between the two companions. [Half-sum theorem](PairedMultiplicities.md#what-the-two-halves-detect) · [Level-dividing-six proof](FreyDivisionFields.md#the-common-exponent-outside-two-and-three)
+
+**The shallow fifth power.** The only case left has $n=e=5$, $b$ odd, $D=2$ or $6$, and $r,s\ge7$. For $D=2$ the two-prime theorem on $O$ and $K$ applies to each odd label, since $v_2(K)=3$. If $3\mid E$, at least one of its two primes for each label is above three. Thus $E$ detects both odd labels, and the two odd terms prime to three each detect five. Designate $E$. This also resolves the possibility that the two primes for an odd label $t$ are exactly $3,t$ on $E$. If $3\nmid E$, choose the odd term prime to three as $U$ (in fact $3\mid c$ by $c^2=a^2+2(4b^5)^2$ modulo three). Both primes on $E$ for the label of $U$ are above three, and one differs from that label. $U$ supplies the reverse witness for five. [Primes on both twice-square halves](TwiceSquareHalfPowers.md#the-two-square-targets)
+
+For $D=6$, three divides $E$, and the odd terms again each detect five. To show $E$ detects either $t\in\{r,s\}$, assume $t\mid m_E$. There are two placements for three.
+
+- If $3\mid K$, then $O=v^{10}=W^t$ and $K=8(3u^2)^5=6(18u^5)^2$. The signed inputs $(C,-W)$ for $t=s$ or $(W,-\sigma A)$ for $t=r$ give $x^t+y^t=6z^2$. They are coprime and nonzero with distinct absolute values. Bennett–Skinner's Theorem 1.1 excludes it.
+- If $3\mid O$, then $O=(3v^2)^5=3(9v^5)^2$ and $K=8u^{10}=8W^t$. Use $O=C^s-K$ or $O=\sigma A^r+K$. We get $x^t+2^3y^t=3z^2$, with $|xy|>1$ because $x=C$ or $\sigma A$. Theorem 1.2 applies at $t\ge7$ and dyadic coefficient depth three.
+
+In both placements the extracted $W$ may equal one. Coprimality of the halves and of each odd root with $E$ gives primitivity including the coefficient primes. At $t=7$ an odd prime divisor of $A$ or $C$ on a power input gives nonintegral $j$ by Corollary 2.2. This excludes the two CM points in the correction at $X_0(14)$. Thus $t\nmid m_E$ in both placements. Designate $E$ and use the two coprime odd companions. [Bennett–Skinner, Theorems 1.1–1.2](https://personal.math.ubc.ca/~bennett/BS.pdf#page=2) · [Index-seven check and sources](SquareProductDescent.md#which-labels-remain)
+
+These cases exhaust $n=e(v_2(D)+2v_2(b))$ for the allowed labels. The construction uses genuine labels of the two selected terms in their original positions. The forward prime supplies tame inertia for the designated label, even if a different term has a larger exponent. The modular contradiction still requires a divisor of its actual base in the corresponding forbidden set. The unrestricted $G=1$ branch remains open. [Changing the designation](FreyWitnessFrobenius.md#can-the-two-companion-powers-force-a-forbidden-divisor)
+
+Run `lake env lean SquareBranchWitnesses.lean` for the choice between coprime companions, the shallow-depth reduction, the cube residues and the two square classes at $D=6$. The universal multiplicity argument and applications of the signed classifications are written proofs. The earlier normalization and genus-zero checks for the deep case replay with `python3 -I -B verify_common_multiplicity.py`. [Lean source](SquareBranchWitnesses.lean) · [Arithmetic check](verify_common_multiplicity.py)
