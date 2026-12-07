@@ -6,12 +6,11 @@
 
 ## Current direction
 
-### Can the curves from the two halves bound the exponent on the even term?
+### Do two odd square terms force reciprocal prime witnesses at every height?
 
-Suppose every prime above three has even multiplicity in the product $XYH$ of a primitive three-power equality. At every height, two original terms now supply primes that detect each other’s exponents. Both primes are at least five, and the forward prime differs from the exponent it detects. For a smallest counterexample the squarefree part $D$ of $XYH$ is 2, 3 or 6. Can those actual primes help bound the exponent $e$ of the even term using only $D$? The two odd exponents, the height and all base primes are free. [All-height witness theorem](ReciprocalWitnesses.md#all-heights-on-the-square-branch) · [Research record](research/records/even-exponent-from-the-two-signed-half-curves.json)
+Suppose the two odd terms of a smallest primitive Beal equality are squares. Then the equality reads $a^2+E=c^2$, with $E$ the even power. Two earlier proofs guarantee a pair on which each term contains a prime at least five whose multiplicity is indivisible by the other term’s exponent. The first proof leaves one possible placement at $2^5\parallel E$ with $3\mid E$. The second rules it out. Can the forward prime also be chosen different from the prime exponent it tests, while keeping the reverse witness on the same pair? The squarefree part of the product is unrestricted. [Pair theorem](PairedMultiplicities.md#proof-for-the-two-values-of-the-total-gcd) · [Last placement](ShallowSquarePairs.md#two-odd-squares-with-both-small-primes-on-the-even-term) · [Research record](research/records/reciprocal-witnesses-with-two-odd-square-terms.json)
 
-The odd square roots are the sum and the absolute difference of the same two coprime integers. They give two elliptic curves. At an odd prime dividing one of these roots, two roots of one cubic coincide while the other cubic has a specified reduction. The test is whether the two global powers link the comparisons strongly enough to bound $e$ independently of those primes. A bound would control one of the three exponents throughout the branch. A contradiction from the reciprocal witnesses would still need an incompatible prime on the designated base. [Exact test](Results.md#the-even-exponent-from-the-two-signed-half-curves) · [Two-exponent finiteness criterion](ConicPowerFactors.md#the-radical-range-for-two-bounded-labels) · [Base-divisor question](research/records/force-forbidden-base-divisor.json)
-
+When every prime above three has even multiplicity in the product, the reciprocal pair already exists at every height. A direct comparison of the two elliptic curves from the odd square roots stops here. For even-term prime exponent $e\ge7$, the equation forces the two division fields to intersect exactly in the cyclotomic field. If $3\mid E$ and either comparison has rational trace at 3, then $e\le7$. Controlling a trace degree from the three genuine powers remains open. A reciprocal pair beyond this branch would extend the classical Frey test to more equalities. A contradiction still needs a divisor of the designated base that excludes every surviving comparison form. [Square-branch theorem](ReciprocalWitnesses.md#all-heights-on-the-square-branch) · [Signed-curve proof](SignedHalfCurves.md) · [Base-divisor question](research/records/force-forbidden-base-divisor.json)
 
 ## Pathways to resolving the conjecture
 
@@ -28,7 +27,7 @@ config:
 ---
 flowchart TD
     accTitle: Which arguments reach a primitive Beal equality
-    accDescr: Solid arrows mark proved implications and dotted arrows mark open questions. The square branch supplies reciprocal witnesses at every height. The active question asks if two curves bound the even exponent.
+    accDescr: Solid arrows are proved and dotted arrows are open. The active question seeks reciprocal primes whenever both odd terms are squares.
     B["A hypothetical primitive equality"]
     B -->|Squarefree parts of all three terms| SC["A smaller positive primitive sum exists<br/>in the same three square classes"]
     SC --> SM["Retired · Use a minimum-height conic point<br/>to descend with all three powers"]
@@ -254,7 +253,10 @@ flowchart TD
     OWR -->|Height at most the cube of the radical| RWP["The same pair supplies a reverse<br/>witness on the designated base"]
     TPW --> MWP["The square branch supplies reciprocal<br/>prime witnesses at every height"]
     BGD2 -->|Used at depth five| MWP
-    MWP -.-> SHCMP["Can the two curves from the halves<br/>bound the even exponent?"]
+    MWP --> SHCMP["At e ≥ 7 the division fields share<br/>only the cyclotomic field"]
+    SHCMP -.-> SHDEG["Parked · Bound one trace degree at 3"]
+    MWP -.-> ORSQ["Do two odd square terms give<br/>reciprocal primes at every height?"]
+    EPG -.-> ORSQ
     OWR -.-> BPF["Parked · Force an incompatible base prime<br/>with unrestricted coefficients and level"]
     RWP -.-> BPF
     MWP --> WOS["One coordinate determines the p-part<br/>of the companion-root orders"]
@@ -362,7 +364,7 @@ flowchart TD
     BCP -->|Three distinct primes in every remaining failure| WDP["Each term prime to six has two<br/>distinct whole prime exponents"]
     WDP -->|Each label is its only odd witness| WQG["Both primes satisfy mutual congruences<br/>modulo their squares"]
     WDP -.-> WRP["Parked · Force a different odd witness<br/>at one of the two whole prime exponents"]
-    class SHCMP active
+    class ORSQ active
 click B "Beal.lean"
 click SC "#a-smaller-sum-in-the-same-square-classes"
 click SM "#minimum-height-conic-descent"
@@ -462,7 +464,9 @@ click PQF "#radical-when-all-three-pairs-fail"
 click OWR "#reciprocal-primes-on-two-terms"
 click RWP "#reciprocal-primes-on-two-terms"
 click MWP "#reciprocal-primes-on-the-square-branch"
-click SHCMP "#current-direction"
+click SHCMP "#separate-division-fields-on-the-signed-halves"
+click SHDEG "#bounded-trace-degree-on-the-signed-halves"
+click ORSQ "#current-direction"
 click BPF "#forcing-a-prime-at-unrestricted-level"
 click WOS "#orders-on-the-witnessed-square-base"
 click SWB "#order-on-a-reciprocally-witnessed-base"
@@ -666,6 +670,7 @@ Each route links to its hypotheses and evidence. The [full results catalogue](Re
 | Route | Result and evidence |
 | --- | --- |
 | <a name="reciprocal-primes-on-the-square-branch"></a>Reciprocal primes on the square branch | At every height and in every reduced presentation with $G=2$, two terms detect each other’s labels at primes at least five. The forward prime differs from its label. An even term of prime exponent at least five can belong to the pair. [Proof](ReciprocalWitnesses.md) · [Record](research/records/reciprocal-witnesses-on-the-square-branch-at-every-height.json) |
+| <a name="separate-division-fields-on-the-signed-halves"></a>Separate division fields on the signed halves | For $G=2$ and $e\ge7$, an actual prime distinguishes the two curves at every height. Their $e$-division fields intersect in exactly $\mathbb Q(\mu_e)$. If $3\mid E$ and one minimal comparison form has rational trace at 3, then $e\le7$. [Proof](SignedHalfCurves.md) · [Joint-image record](research/records/joint-image-of-the-two-signed-half-curves.json) |
 | <a name="odd-primes-on-both-twice-square-halves"></a>Odd primes on both twice-square halves | For $D=2$ an odd prime divides each coprime half at every height. When eight divides the even half, both primes can be chosen with multiplicity on the even term indivisible by the larger odd-root exponent. [Proof](TwiceSquareHalfPowers.md) · [Record](research/records/odd-prime-multiplicities-on-both-twice-square-halves.json) |
 | <a name="exact-descent-from-the-twice-square-halves"></a>Exact descent from the twice-square halves | Write $K=2^k u_0^{2e}$ for the even half with $u_0$ odd, and $m$ for the gcd of the prime multiplicities of $u_0$. The three-term linear identities on the halves and their signed sum and difference yield a smaller three-power equality exactly when $\gcd(m,k(k+1)/2)>1$. [Proof and scope](TwiceSquareHalfPowers.md#exact-criterion-for-descent-on-the-halves) · [Record](research/records/descent-from-the-two-odd-powers-at-squarefree-part-two.json) |
 | <a name="conjugate-reductions-on-the-direct-companion-curves"></a>Conjugate reductions on the direct companion curves | On each chart and for every sign, a prime dividing $T=X$ or $H$ distinguishes the two conjugates. One has potentially good reduction and the other has a pole in $j$. This holds for every primitive three-power equality. A residual congruence between the conjugates at a distinguishing odd prime $\ell$ would bound the exponent by $(1+\sqrt{\ell})^2$. [Proof](DirectCompanionIsogeny.md) · [Geometric theorem](research/records/real-isogeny-descent-for-the-direct-companion-curve.json) · [Residual comparison](research/records/conjugate-residual-comparisons-on-the-direct-companion-chart.json) |
@@ -880,6 +885,7 @@ Each route links to its hypotheses and evidence. The [full results catalogue](Re
 | <a name="controlling-the-whole-base-order"></a>Controlling the whole-base order | On primitive sums with squarefree part 2, exact addition and higher powers at all seven tested primes allow the order test to fail on every base. Two terms lack global higher powers. A separate family shows the cost can grow even after optimizing over all divisors. Reopen if the three genuine global powers bound the order and divisor cost at one placement. [Constructions](WholeBaseLogarithms.md#an-exact-fixed-squarefree-part-control) · [Open record](research/records/one-exponent-from-divisibility-by-the-three-bases.json) |
 | <a name="a-conflict-at-a-height-base-divisor"></a>A conflict at a height-base divisor | The norm determines the local Frey matrix wherever an eligible divisor exists. The abelian reciprocity relation also involves primes outside the equality. To reopen this route, use the three integer powers to force a conflicting action on every possible comparison target at one actual divisor. [Comparison and remaining gap](HeightBaseFrobenius.md#what-the-witness-comparison-would-require) · [Open record](research/records/height-base-frobenius-from-the-squarefree-parts.json) |
 | <a name="a-bounded-level-on-the-smaller-sum"></a>A bounded level on the smaller sum | Descent moves the small divisor of $C$ to the square side. At the smaller level it can have good or additive reduction. A fixed curve passes the good trace at 3 for unbounded $p$, even with powered prefactors. Both original summand powers fail in that control. A forced multiplicative comparison prime, a new global restriction on the cofactors or a third higher power at the smaller height would reopen this route. [Control](DescendedLehmerObstructions.md#a-fixed-smaller-curve-and-the-remaining-powers) · [Open exponent bound](research/records/exponent-bound-after-quadratic-descent-with-one-obstruction-per-summand.json) |
+| <a name="bounded-trace-degree-on-the-signed-halves"></a>Bounding a trace degree on the signed halves | At $3\mid E$ an upper bound for either trace degree in terms of the squarefree part $D$ would bound the even exponent. Reopen with a restriction from the higher powers on both odd roots. At $D=6$ both degrees can grow when the odd terms have maximal exponent two. For $D=2$ with $3\nmid E$, one must also account for possible retention of 3. [Trace bound and control](SignedHalfCurves.md#joint-image-and-the-limit-of-the-trace-comparison) · [Open record](research/records/even-exponent-from-the-two-signed-half-curves.json) |
 | <a name="two-traces-at-growing-levels"></a>Two traces at growing levels | The two signed trace tests can both pass at arbitrarily large exponents. On exact primitive sums at $D=2$ the two comparison fields can have growing trace degrees, with only the marked term a higher power. An upper bound must use an additional restriction on the same three global powers. [Controls and scope](PairedSquareTargetCurves.md#controls-for-the-two-trace-tests) · [Open exponent bound](research/records/one-bounded-exponent-when-both-square-target-levels-grow.json) |
 | <a name="two-bounded-levels-on-disjoint-exponents"></a>Two bounded levels on disjoint exponents | At $D=2$ an exact primitive sum with one genuine large power and two squares can block both choices of companion despite passing the specified local root tests. Forcing two terms to qualify needs a consequence of all three global powers at the same point. [Construction and scope](SquareTargetLevels.md#an-exact-additive-control-at-fixed-squarefree-part) · [Open record](research/records/two-term-level-lowering-at-the-squarefree-part.json) |
 | <a name="the-remaining-shared-exponent-placements"></a>The remaining shared-exponent placements | In the surviving placements a bound must use the same signed bases in the linear and cyclotomic factors. Even a principal ideal root leaves the size of the specified quadratic generator uncontrolled. On disjoint labels, adjoining a missing root gives the same norm on both conjugate products. [Exact factors and missing estimate](SharedPrimeGauss.md#what-remains-with-or-without-the-shared-root) · [Open record](research/records/two-bounded-exponents-when-a-prime-label-is-shared.json) |

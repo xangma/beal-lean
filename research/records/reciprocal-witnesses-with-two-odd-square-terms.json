@@ -1,0 +1,92 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "reciprocal-witnesses-with-two-odd-square-terms",
+  "question": "Do two odd square terms force reciprocal prime witnesses at every height?",
+  "source": "Results.md#reciprocal-witnesses-when-both-odd-terms-are-squares",
+  "based_on": "d1f926d3fd7a827016d45796a8e120ab583a799c",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Start with any least-height primitive positive equality X+Y=H in three nonunit whole powers with independent reduced labels 4 or odd primes. Write m_N for the gcd of the multiplicities at primes at least five on N, with empty gcd zero, and G for the gcd across the three terms."
+    },
+    {
+      "role": "extra",
+      "statement": "Both odd terms are whole squares. Their sum would be 2 modulo eight, so the even power E is a summand and a²+E=c² with c>a odd and coprime. There is no bound on height, squarefree part, prime support or labels."
+    },
+    {
+      "role": "reported",
+      "statement": "On G=2 the required reciprocal witnesses already exist in every reduced presentation at every height.",
+      "source": "ReciprocalWitnesses.md#all-heights-on-the-square-branch"
+    },
+    {
+      "role": "reported",
+      "statement": "On G=1 with two odd squares, failure of all ordinary detecting pairs requires v₂(E)=5 and 3|E.",
+      "source": "PairedMultiplicities.md#proof-for-the-two-values-of-the-total-gcd"
+    },
+    {
+      "role": "reported",
+      "statement": "When both small primes lie on this even fifth power, comparing the two odd squares at level 24 excludes failure of all ordinary pairs, at every height.",
+      "source": "ShallowSquarePairs.md#two-odd-squares-with-both-small-primes-on-the-even-term"
+    }
+  ],
+  "claim": "For every such equality there exist two distinct whole terms U=w^p, V=z^f, with p a prime at least five and f either 4 or an odd prime, and primes ℓ|V and q|U both at least five with ℓ≠p, p∤v_ℓ(V) and f∤v_q(U). The reverse prime may equal f. The labels are actual exponents of the two complete terms.",
+  "connection": "This would extend the retained-prime and reverse-witness hypotheses for the classical Frey comparison to all least counterexamples with two odd squares, including unbounded squarefree parts of the product. Forcing a forbidden divisor of w and handling a nonsquare odd term would remain.",
+  "method": "Start with the ordinary pair guaranteed by the two odd squares. Use the two coprime halves of c±a, the placement of 2 and 3, and the actual whole-term labels to test whether an orientation survives deletion of p on its partner. Track both witnesses on that same pair and allow every valid relabelling.",
+  "outcome": "open",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "PairedMultiplicities.md#what-the-two-halves-detect",
+      "scope": "Controls common prime divisors of the outside multiplicity gcds of the even term and either odd square at dyadic depth at least six, with additional conditions at smaller depth."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "ShallowSquarePairs.md#two-odd-squares-with-both-small-primes-on-the-even-term",
+      "scope": "Excludes simultaneous ordinary-pair failure in the remaining depth-five placement for two whole odd squares. Its comparison at five does not select a witness different from the tested label."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "ReciprocalWitnesses.md#which-term-supplies-each-witness",
+      "scope": "Tests any ordered pair at arbitrary height after deleting its prime label from the partner's gcd. An ordinary pair alone supplies no such deletion."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "ReciprocalWitnesses.md#two-ranges-with-a-reciprocal-pair",
+      "scope": "Establishes reciprocity without the square-branch restriction when H≤rad(XYH)³."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "ReciprocalWitnesses.md#all-heights-on-the-square-branch",
+      "scope": "Establishes the full reciprocal conclusion on G=2 at arbitrary height, in each reduced presentation."
+    }
+  ],
+  "remaining": "On G=1 at arbitrary height an ordinary pair can have only small labels, or its only forward witness may equal the prime being tested. Show that some eligible orientation supplies the other prime while retaining its reverse witness, or identify exactly which genuine power condition a surviving obstruction needs.",
+  "related": [
+    {
+      "relation": "extends",
+      "id": "reciprocal-witnesses-on-the-square-branch-at-every-height"
+    },
+    {
+      "relation": "depends_on",
+      "id": "pair-detection-from-the-two-odd-squares"
+    },
+    {
+      "relation": "depends_on",
+      "id": "detecting-pair-when-two-terms-are-squares-outside-six"
+    },
+    {
+      "relation": "consults",
+      "id": "off-diagonal-witness-on-a-mutually-detecting-pair"
+    },
+    {
+      "relation": "consults",
+      "id": "force-forbidden-base-divisor"
+    }
+  ]
+}
