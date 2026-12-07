@@ -1,0 +1,31 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "the-trace-at-three-for-square-or-twice-square-smaller-summands",
+  "question": "Can the trace at 3 rule out the remaining modular comparisons at fixed N?",
+  "source": "Results.md#the-trace-at-three-on-the-remaining-smaller-summands",
+  "based_on": "90489a7825dfaa7563e0527a89c00c2285972a67",
+  "hypotheses": [
+    {"role": "setting", "statement": "Take an arbitrary primitive equality X+Y=H with X>Y and three nonunit whole powers, including a possible one of least height. Set g=X−Y, N=sf(XYHg) and Y=w^s, with each label independently 4 or an odd prime. Fix N and allow all ranks, placements, supports and heights."},
+    {"role": "reported", "statement": "At fixed N the three-power heights with an odd factor in sf(Y) or with 3 dividing Y form a finite set. Thus the remaining finiteness test may take sf(Y)=1 or 2 and 3∤Y. These are case restrictions for the new test. An isolated equality could also lie in a finite branch.", "source": "SmallerSummandRoots.md#consequence-for-heights"},
+    {"role": "setting", "statement": "In this branch the positive square roots of g,X,H generate a totally real multiquadratic field L from a finite list at fixed N. Every odd valuation of Y is even. The three radicands give all residues modulo 3. Use the four relative sign choices of the roots, with the middle root positive."}
+  ],
+  "claim": "At fixed N, can the local data at 2 and 3 of the four Frey cubics on the signed roots exclude every comparison for sufficiently large s, or which comparisons remain? Determine the exact traces at 3 and their force on rational base changes, twists and Hilbert forms over L.",
+  "connection": "If all comparisons fail, the bound on s would imply finitely many heights at each fixed N, also on the square and twice-square branch. Excluding only certain types of forms restricts a possible equality. Isolated equalities and varying N would still matter for full Beal.",
+  "method": "Use the unscaled roots in L. At odd primes check whether an even common valuation can be removed by local changes of variables. Verify modularity and level lowering for the resulting integral curves and check exceptional j-invariants with no prescribed divisor of Y. Count the reductions at 3 for all signs. Compare with Frobenius traces after base change, including ramification and twists, and with dyadic inertia for each parity. Use the fixed finite list of Hilbert forms if justified and identify which targets actually survive the necessary tests.",
+  "outcome": "open",
+  "evidence": [
+    {"kind": "written_proof", "covers": "support", "source": "SmallerSummandRoots.md#a-split-prime-and-a-normalized-frey-curve", "scope": "Gives the three cyclic difference valuations before and after common normalization and computes the Frey invariants. The fixed-odd-prime proof uses a prime on Y and a normalized twist."},
+    {"kind": "written_proof", "covers": "support", "source": "SmallerSummandRoots.md#all-signs-at-two", "scope": "Gives the valuations of j for all four choices over the ratio field for either parity of Y. Inertia must be checked after any change of field or twist used by the new comparison."},
+    {"kind": "reference", "covers": "support", "source": "https://arxiv.org/pdf/2312.08997#page=5", "scope": "States the weight-two Hilbert level-lowering and irreducibility results for modular elliptic curves over the relevant fields. Their hypotheses must hold for the specific unscaled curves."},
+    {"kind": "reference", "covers": "support", "source": "https://jvoight.github.io/articles/hmf-crm-bcn-053024.pdf#page=1", "scope": "Dembélé–Voight describe computing Hilbert cusp forms over a fixed totally real field and at a fixed level. Matching a form at finitely many primes alone does not prove an equality."}
+  ],
+  "remaining": "Verify the level and the exact traces, then test whether the equation forces every target into an excluded class. Account for elliptic curves defined only over L, twists and forms for which an elliptic realization has not been established. Determine the scope of any remaining obstruction with the third global power retained.",
+  "related": [
+    {"relation": "extends", "id": "the-smaller-summand-exponent-from-three-square-roots"},
+    {"relation": "depends_on", "id": "an-odd-prime-bounds-the-smaller-summand-exponent"},
+    {"relation": "consults", "id": "dyadic-conductor-of-the-three-root-differences"},
+    {"relation": "consults", "id": "one-bounded-label-gives-finite-heights-on-the-summand-gap-curve"},
+    {"relation": "consults", "id": "fixed-rational-curves-for-a-common-prime-exponent"}
+  ]
+}
