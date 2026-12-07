@@ -2,12 +2,12 @@
 
 Let $X+Y=H$ be a primitive positive equality in three nonunit powers, with each reduced label independently 4 or an odd prime. Write $R=\operatorname{rad}(XYH)$, $m_N=\gcd_{q\mid N,\ q\ge5}v_q(N)$ and $G=\gcd(m_X,m_Y,m_H)$. An empty gcd is zero. We allow every reduced label of the **whole integer** $N$.
 
-**Theorem.** If $H\le R^3$ or $G=2$, there are distinct terms $U,V$ and actual labels $p,e$ on them with $p\ge5$ prime, and primes
+**Theorem.** If $H\le R^3$ or both odd terms are whole squares, there are distinct terms $U,V$ and actual labels $p,e$ on them with $p\ge5$ prime, and primes
 $$
  \ell\mid V,\quad q\mid U,\quad \ell,q\ge5,\quad
  \ell\ne p,\quad p\nmid v_\ell(V),\quad e\nmid v_q(U).
 $$
-Within $H\le R^5$ some designation always has a retained prime above 3 distinct from its label. Only finitely many heights in this range can fail the reciprocal test. Each such failure must have $G=1$, $R^3<H$, and the signed equation and whole-label restrictions below. On $G=2$ the two square roots give a proof independent of the radical and of minimality. [All heights on the square branch](#all-heights-on-the-square-branch)
+Within $H\le R^5$ some designation always has a retained prime above 3 distinct from its label. Only finitely many heights in this range can fail the reciprocal test. Each such failure must have $G=1$, a nonsquare odd term, $R^3<H$, and the signed equation and whole-label restrictions below. On $G=2$ every presentation works. The all-height result for two odd squares allows a choice among the actual labels. [All heights on the square branch](#all-heights-on-the-square-branch) · [Two odd squares with arbitrary squarefree part](OddSquareWitnesses.md) · [Research record](research/records/reciprocal-witnesses-with-two-odd-square-terms.json)
 
 ## Which term supplies each witness
 

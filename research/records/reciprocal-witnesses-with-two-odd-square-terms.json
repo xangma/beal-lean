@@ -4,11 +4,11 @@
   "id": "reciprocal-witnesses-with-two-odd-square-terms",
   "question": "Do two odd square terms force reciprocal prime witnesses at every height?",
   "source": "Results.md#reciprocal-witnesses-when-both-odd-terms-are-squares",
-  "based_on": "d1f926d3fd7a827016d45796a8e120ab583a799c",
+  "based_on": "259dd0b4a31a4a156a0f80ca6741d292eb839336",
   "hypotheses": [
     {
       "role": "setting",
-      "statement": "Start with any least-height primitive positive equality X+Y=H in three nonunit whole powers with independent reduced labels 4 or odd primes. Write m_N for the gcd of the multiplicities at primes at least five on N, with empty gcd zero, and G for the gcd across the three terms."
+      "statement": "Take any primitive positive equality X+Y=H in three nonunit whole powers, including a least-height one, with independently chosen reduced labels 4 or odd primes. Write m_N for the gcd of the multiplicities at primes at least five on N, with empty gcd zero, and G for the gcd across the three terms."
     },
     {
       "role": "extra",
@@ -31,10 +31,40 @@
     }
   ],
   "claim": "For every such equality there exist two distinct whole terms U=w^p, V=z^f, with p a prime at least five and f either 4 or an odd prime, and primes ℓ|V and q|U both at least five with ℓ≠p, p∤v_ℓ(V) and f∤v_q(U). The reverse prime may equal f. The labels are actual exponents of the two complete terms.",
-  "connection": "This would extend the retained-prime and reverse-witness hypotheses for the classical Frey comparison to all least counterexamples with two odd squares, including unbounded squarefree parts of the product. Forcing a forbidden divisor of w and handling a nonsquare odd term would remain.",
-  "method": "Start with the ordinary pair guaranteed by the two odd squares. Use the two coprime halves of c±a, the placement of 2 and 3, and the actual whole-term labels to test whether an orientation survives deletion of p on its partner. Track both witnesses on that same pair and allow every valid relabelling.",
-  "outcome": "open",
+  "connection": "Discharges the retained-prime and reverse-witness hypotheses on the same pair for every least counterexample with two odd squares, even when G=1 and the squarefree part and height are unbounded. It rules out simultaneous failure of the witness choices on this branch.",
+  "method": "For G=1 factor the even power into the two coprime signed halves of the odd square roots. Use the actual signed cube or the deep half-sum theorem to choose between two mutually detecting companions. At depth five exclude confinement of the odd squares' fifth-power witnesses to three and five modulo 25. If three misses the even term, Ribet gives the reverse for either partner. If three belongs to the even term, use a shared whole label when available. For disjoint odd labels the two existing shallow comparisons exclude simultaneous divisibility of m_E by both labels, allowing an odd designation with two partners.",
+  "outcome": "proved",
   "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "OddSquareWitnesses.md",
+      "scope": "Proves existence on one actual pair at every height. Covers both half orders, a fourth-power partner, unit half factors, and repeated or disjoint odd labels. Uses no restriction on the squarefree part when G=1. The common-label subcase at depth five allows relabelling."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "OddSquareWitnesses.lean",
+      "declaration": "Beal.OddSquareWitnesses.fifth_power_coefficient",
+      "command": "lake env lean OddSquareWitnesses.lean",
+      "scope": "For all natural k and all unit residues u,v modulo 25, 3^k u^5=v^5 implies 5 divides k. A sign is absorbed in v. Includes the checked twentieth-power identity on every unit. The application uses exact addition, the fifth power on E and the two whole odd squares."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "SquareBranchWitnesses.lean",
+      "declaration": "Beal.SquareBranchWitnesses.choose_coprime_partner",
+      "command": "lake env lean SquareBranchWitnesses.lean",
+      "scope": "Selects an off-characteristic forward prime and the reverse witness for that same partner on the actual integer multiplicities. The file also checks the signed cube residues modulo nine."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "ShallowSquarePairs.lean",
+      "declaration": "Beal.ShallowSquarePairs.two_square_traces",
+      "command": "lake env lean ShallowSquarePairs.lean",
+      "scope": "Replays the established paired good traces for the two distinct nonzero square residues modulo five and the reference trace. Their use for two independently chosen characteristics at least seven is justified in the written proof."
+    },
     {
       "kind": "written_proof",
       "covers": "support",
@@ -66,7 +96,7 @@
       "scope": "Establishes the full reciprocal conclusion on G=2 at arbitrary height, in each reduced presentation."
     }
   ],
-  "remaining": "On G=1 at arbitrary height an ordinary pair can have only small labels, or its only forward witness may equal the prime being tested. Show that some eligible orientation supplies the other prime while retaining its reverse witness, or identify exactly which genuine power condition a surviving obstruction needs.",
+  "remaining": "The reciprocal witnesses supply the modular input. The equation still has to place a divisor of the designated base w in its forbidden set. At unrestricted height the case with a nonsquare odd term remains open outside earlier proved ranges. This theorem alone excludes no primitive three-power equality.",
   "related": [
     {
       "relation": "extends",
@@ -79,6 +109,14 @@
     {
       "relation": "depends_on",
       "id": "detecting-pair-when-two-terms-are-squares-outside-six"
+    },
+    {
+      "relation": "depends_on",
+      "id": "even-cubic-reduction-for-a-fourth-power-and-a-square"
+    },
+    {
+      "relation": "depends_on",
+      "id": "common-exponent-of-multiplicities-outside-two-and-three"
     },
     {
       "relation": "consults",
