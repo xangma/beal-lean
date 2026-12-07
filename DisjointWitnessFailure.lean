@@ -1,3 +1,4 @@
+import Mathlib.NumberTheory.FLT.Basic
 import Mathlib.Tactic
 
 namespace Beal.DisjointWitnessFailure
@@ -90,3 +91,31 @@ theorem characteristic_on_opposite_root {p q w : ℕ} (hp : p.Prime) (hw : w ≠
 #print axioms characteristic_on_opposite_root
 
 end Beal.DisjointWitnessFailure
+
+namespace Beal.TotalWitnessFailure
+
+/-- At an odd third term, signed FLT and failure at the shared label force
+the characteristic into the third base, selecting the order-prime alternative. -/
+theorem odd_third_cofactor_bound {p s w P : ℕ} {a b : ℤ} (hp : p.Prime)
+    (flt : FermatLastTheoremFor p) (ha : a ≠ 0) (hb : b ≠ 0) (hw : w ≠ 0)
+    (odd : ¬ 2 ∣ w ^ s) (sum : a ^ p - b ^ p = (w : ℤ) ^ s)
+    (miss : Beal.DisjointWitnessFailure.Misses p (w ^ s))
+    (cofactor : 2 * p + 1 ≤ P ∨ ¬ p ∣ w) :
+    p ∣ w ∧ ¬ p ∣ (w ^ s).factorization p ∧ 2 * p + 1 ≤ P := by
+  have nonpower : ¬ ∃ z : ℕ, w ^ s = z ^ p := by
+    rintro ⟨z, hz⟩
+    have hn : z ≠ 0 := by
+      rintro rfl
+      rw [zero_pow hp.ne_zero] at hz
+      exact pow_ne_zero s hw hz
+    have hzpow : (w : ℤ) ^ s = (z : ℤ) ^ p := by exact_mod_cast hz
+    apply (fermatLastTheoremFor_iff_int.mp flt) z b a (by exact_mod_cast hn) hb ha
+    rw [← hzpow, ← sum, sub_add_cancel]
+  obtain ⟨hd, hv⟩ := Beal.DisjointWitnessFailure.characteristic_on_odd_companion
+    (pow_ne_zero s hw) odd miss nonpower
+  have hbase := hp.dvd_of_dvd_pow hd
+  exact ⟨hbase, hv, cofactor.resolve_right (fun h => h hbase)⟩
+
+#print axioms odd_third_cofactor_bound
+
+end Beal.TotalWitnessFailure

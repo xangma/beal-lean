@@ -4,7 +4,7 @@
   "id": "two-bounded-exponents-after-total-witness-failure",
   "question": "Does every primitive equality supply a retained prime or two bounded exponents?",
   "source": "Results.md#a-retained-prime-or-two-bounded-exponents-for-every-equality",
-  "based_on": "15718f4bb40db0b8b3703e31abff182d748c49f9",
+  "based_on": "8c21d599fb690917d8a549822f83366cc8e848d3",
   "hypotheses": [
     {
       "role": "setting",
@@ -21,11 +21,33 @@
       "source": "OddSquareWitnesses.md"
     }
   ],
-  "claim": "Produce a single computable function B of the positive squarefree integer D such that, in every equality above, some actual prime label p≥5 has an odd prime ℓ≠p dividing a companion to multiplicity indivisible by p, or there are two distinct whole terms each admitting an actual reduced label at most B(D). The prime 3 is allowed. The alternatives may overlap.",
-  "connection": "This would cover every primitive counterexample with freely varying exponents. At each fixed D only finitely many heights could miss the classical retained-prime test at every eligible label. The comparison on the other branch still needs an actual forbidden divisor of the designated base, and finite exceptional heights need not be computable or empty.",
-  "method": "Apply the published disjoint-exponent bound. In the remaining shared case split on the parity of the third term W^s=a^p−b^p. For odd W compare the characteristic forced by total failure and Fermat's last theorem with the cyclotomic odd-multiplicity restriction. For even W compare the two-odd-square theorem with the bounded removed prime on a shared power input. Verify each parity, the dyadic level bound and the same actual label on two terms before combining constants.",
-  "outcome": "open",
+  "claim": "At every height some actual prime label p≥5 has an odd prime ℓ≠p on a companion to multiplicity indivisible by p, or two distinct whole terms have actual reduced labels at most B(D)=max(163,(4P)^h). Here P is the largest prime of D, P(1)=1, d is its odd part and h=1+(32d−12)·∏_{prime t|d}(t+1). The prime 3 qualifies. The alternatives may overlap. At each fixed D only finitely many heights fail every witness test.",
+  "connection": "Every primitive counterexample, including a least one across all signatures, supplies a retained prime for the classical comparison or belongs to the two-bounded-label branch. Total failure has finitely many heights at each fixed D. A retained prime leaves the forbidden divisor on the same designated base to be forced.",
+  "method": "Assume total failure and apply the disjoint-label theorem or fix any prime p≥5 shared by two terms. For an odd third term W^s, signed FLT and prime factorization force p|W. The cyclotomic alternative now gives 2p+1≤P. For an even third term, the two-odd-square theorem forces a nonsquare shared input. Its odd squarefree divisor t≤P is removed in the coefficient-one Bennett–Skinner comparison when p>max(163,P). The dyadic level exponent is 5 or 8, and the nonzero trace norm gives p≤(4t)^h. The inclusion of the disjoint level 32d² in level 256d² puts both proofs under one bound. Apply Darmon–Granville to the proper triples from the two bounded terms and the remaining square class.",
+  "outcome": "proved",
   "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "TotalWitnessFailure.md",
+      "scope": "Proves the all-height disjunction and qualitative fixed-D finiteness for arbitrary labels and support. Treats signed placements, total versus single-label failure, both dyadic conductor exponents on the even square side, the characteristic, small labels and D=1,2. Computes h as the weight-two dimension at 256d²."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "DisjointWitnessFailure.lean",
+      "declaration": "Beal.TotalWitnessFailure.odd_third_cofactor_bound",
+      "command": "lake env lean DisjointWitnessFailure.lean",
+      "scope": "For signed nonzero integer roots and a nonzero odd third power, takes FermatLastTheoremFor p and the cofactor alternative as hypotheses. From failure off 2,p proves p divides the third base, its depth is indivisible by p, and 2p+1 is at most the supplied cofactor-prime bound. The published FLT and the recurrence and modular inputs are used in the written proof."
+    },
+    {
+      "kind": "computation",
+      "covers": "support",
+      "source": "verify_common_multiplicity.py",
+      "command": "python3 -B -c \"from verify_common_multiplicity import modular_curve_data as f; print([(n,f(n)) for n in (256,32,9,25)])\"",
+      "domain": "Projective-line cosets modulo 256, 32, 9 and 25.",
+      "scope": "Replays indices 384,48,12,30 and cusp counts 24,8,4,6, with no elliptic fixed points at 256 or 32. The general product formula and its use to bound all conjugate trace degrees are in the proof."
+    },
     {
       "kind": "written_proof",
       "covers": "support",
@@ -58,7 +80,7 @@
       "scope": "Two bounded terms at fixed D yield a finite list of proper hyperbolic equations, and hence qualitatively finitely many heights."
     }
   ],
-  "remaining": "Combine the shared-exponent placements under actual failure of every retained-prime test and give one bound also covering the disjoint case. The broader two-label bound without any failure condition, varying D, the individual heights and the forbidden divisor on the retained-prime branch are separate open questions.",
+  "remaining": "The exponent bound is computable. Darmon–Granville supplies no effective height cutoff here, and a fixed-D exceptional set can still be nonempty. D can grow with the height. The broader two-label bound on shared pairs with a witness remains open, as does forcing an actual forbidden prime divisor on the designated base.",
   "related": [
     {
       "relation": "extends",
