@@ -6,11 +6,11 @@
 
 ## Current direction
 
-### Do the two odd powers force a smaller equality when the squarefree part of the product is two?
+### Does every least counterexample on the square branch supply reciprocal prime witnesses?
 
-Let $D$ be the squarefree part of the product of the three terms. A smallest counterexample cannot have $D=1$. For $D=2$, the odd terms are squares and the even term is twice a square. In every surviving presentation the exponents are three distinct odd primes. Factoring the difference of the odd squares produces two coprime positive integers whose sum and absolute difference are both genuine odd prime powers. The question is whether those two powers together force a third power in a smaller equality. The gap and its prime divisors can vary freely. [All-square descent](SquareProductDescent.md) · [Remaining labels](SquareBranchCubeRadical.md) · [Research record](research/records/descent-from-the-two-odd-powers-at-squarefree-part-two.json) · [Exact test](Results.md#descent-from-the-two-odd-powers-at-squarefree-part-two)
+Suppose every prime above three has even multiplicity in the product $XYH$ of a smallest counterexample. The odd terms are squares, and the squarefree part $D$ of $XYH$ is then 2, 3 or 6. Can we choose two terms so that each has a prime of multiplicity indivisible by the other term’s exponent? Both primes must be at least five, and the prime on the companion must differ from the designated exponent. This is known when $H\le\operatorname{rad}(XYH)^5$. The aim is to remove that bound. Such a pair would supply two inputs for a modular comparison. Forcing a base divisor that contradicts the comparison remains a separate step. [Research record](research/records/reciprocal-witnesses-on-the-square-branch-at-every-height.json) · [Exact test](Results.md#reciprocal-witnesses-on-the-square-branch-at-every-height)
 
-The previous direct-curve question is settled. For every sign on either chart, one conjugate has potentially good reduction and the other has a pole at the same place. This excludes geometric isogenies to a totally real model on every primitive three-power input. A comparison modulo an exponent would require a further arithmetic relation. [Proof](DirectCompanionIsogeny.md) · [Conditional residual bound](research/records/conjugate-residual-comparisons-on-the-direct-companion-chart.json)
+Start with $D=2$. At every height an odd prime divides each of the two coprime halves of the sum and difference of the odd square roots. When eight divides the even half, the even term supplies two distinct odd primes of multiplicity indivisible by the larger odd-root exponent. The smaller-equality test on these halves leaves a coprime case open. The new question asks whether the two primes offer a different use of the same factorization. [Two-prime theorem](TwiceSquareHalfPowers.md) · [Exact descent criterion](TwiceSquareHalfPowers.md#exact-criterion-for-descent-on-the-halves) · [Previously proved range](ReciprocalWitnesses.md#two-ranges-with-a-reciprocal-pair)
 
 
 ## Pathways to resolving the conjecture
@@ -28,7 +28,7 @@ config:
 ---
 flowchart TD
     accTitle: Which arguments reach a primitive Beal equality
-    accDescr: Solid arrows record proved implications and dotted arrows mark open questions. Neither direct companion curve has a real isogenous model. The active question tests descent when the product of the original terms is twice a square.
+    accDescr: Solid arrows mark proved implications and dotted arrows mark open questions. The active question asks for reciprocal prime witnesses on the square branch at unrestricted height.
     B["A hypothetical primitive equality"]
     B -->|Squarefree parts of all three terms| SC["A smaller positive primitive sum exists<br/>in the same three square classes"]
     SC --> SM["Retired · Use a minimum-height conic point<br/>to descend with all three powers"]
@@ -211,7 +211,9 @@ flowchart TD
     M -->|Two global powers and fixed witnesses| PQD["Both trace degrees can grow<br/>on every matching form"]
     B -->|Two odd squares at least height| OSB["The even base has at least<br/>two distinct odd prime divisors"]
     OSB -.-> OSQ["Parked · Exclude two odd squares<br/>for the remaining even bases"]
-    OSB -.-> BGD2["Product twice a square · Do both odd powers<br/>force a smaller three-power equality?"]
+    B -->|Product twice a square| BGD2["An odd prime divides each half at every height"]
+    BGD2 --> BGDESC["The half identities descend exactly when<br/>their multiplicities satisfy the gcd test"]
+    BGDESC -.-> BGDLOC["Parked · Force descent in the coprime case"]
     C34R -.-> C34["Parked · Force one prime to survive<br/>both power removals at every height"]
     LPH --> LDC["Retired · Full precision at 2 and the real sizes<br/>allow near sums with unbounded exponent ratio"]
     LPM -->|The same examples pass the size estimates| LDC
@@ -251,7 +253,8 @@ flowchart TD
     PQF -->|Height at most the fifth power of the radical| OWR["A companion prime survives<br/>away from the chosen prime label"]
     OWR -->|Height at most the cube of the radical| RWP["The same pair supplies a reverse<br/>witness on the designated base"]
     TPW -->|Height at most the fifth power of the radical| RWP
-    TPW -.-> MWP["Parked · Obtain reciprocal witnesses<br/>above the fifth-power range"]
+    TPW -.-> MWP["On the square branch, do two terms supply<br/>reciprocal prime witnesses at every height?"]
+    BGD2 -.-> MWP
     OWR -.-> BPF["Parked · Force an incompatible base prime<br/>with unrestricted coefficients and level"]
     RWP -.-> BPF
     RWP -->|On the square branch| WOS["One coordinate determines the p-part<br/>of the companion-root orders"]
@@ -359,7 +362,7 @@ flowchart TD
     BCP -->|Three distinct primes in every remaining failure| WDP["Each term prime to six has two<br/>distinct whole prime exponents"]
     WDP -->|Each label is its only odd witness| WQG["Both primes satisfy mutual congruences<br/>modulo their squares"]
     WDP -.-> WRP["Parked · Force a different odd witness<br/>at one of the two whole prime exponents"]
-    class BGD2 active
+    class MWP active
 click B "Beal.lean"
 click SC "#a-smaller-sum-in-the-same-square-classes"
 click SM "#minimum-height-conic-descent"
@@ -458,7 +461,7 @@ click BFQ "#finite-heights-at-bounded-radical-quality"
 click PQF "#radical-when-all-three-pairs-fail"
 click OWR "#reciprocal-primes-on-two-terms"
 click RWP "#reciprocal-primes-on-two-terms"
-click MWP "#reciprocal-primes-outside-the-proved-ranges"
+click MWP "#current-direction"
 click BPF "#forcing-a-prime-at-unrestricted-level"
 click WOS "#orders-on-the-witnessed-square-base"
 click SWB "#order-on-a-reciprocally-witnessed-base"
@@ -532,7 +535,9 @@ click BGXFER "#transferring-the-larger-summands-prime"
 click BGSINT "#height-from-a-descended-coordinate"
 click BGNOREAL "#conjugate-reductions-on-the-direct-companion-curves"
 click BGISOD "#a-real-isogenous-companion-curve"
-click BGD2 "#current-direction"
+click BGD2 "#odd-primes-on-both-twice-square-halves"
+click BGDESC "#exact-descent-from-the-twice-square-halves"
+click BGDLOC "#descent-in-the-coprime-half-case"
 click OPE "#bounding-the-primes-of-odd-multiplicity"
 click OPH "#computing-height-from-odd-multiplicity-primes"
 click OPW "#one-prime-for-both-multiplicity-tests"
@@ -659,6 +664,8 @@ Each route links to its hypotheses and evidence. The [full results catalogue](Re
 
 | Route | Result and evidence |
 | --- | --- |
+| <a name="odd-primes-on-both-twice-square-halves"></a>Odd primes on both twice-square halves | For $D=2$ an odd prime divides each coprime half at every height. When eight divides the even half, both primes can be chosen with multiplicity on the even term indivisible by the larger odd-root exponent. [Proof](TwiceSquareHalfPowers.md) · [Record](research/records/odd-prime-multiplicities-on-both-twice-square-halves.json) |
+| <a name="exact-descent-from-the-twice-square-halves"></a>Exact descent from the twice-square halves | Write $K=2^k u_0^{2e}$ for the even half with $u_0$ odd, and $m$ for the gcd of the prime multiplicities of $u_0$. The three-term linear identities on the halves and their signed sum and difference yield a smaller three-power equality exactly when $\gcd(m,k(k+1)/2)>1$. [Proof and scope](TwiceSquareHalfPowers.md#exact-criterion-for-descent-on-the-halves) · [Record](research/records/descent-from-the-two-odd-powers-at-squarefree-part-two.json) |
 | <a name="conjugate-reductions-on-the-direct-companion-curves"></a>Conjugate reductions on the direct companion curves | On each chart and for every sign, a prime dividing $T=X$ or $H$ distinguishes the two conjugates. One has potentially good reduction and the other has a pole in $j$. This holds for every primitive three-power equality. A residual congruence between the conjugates at a distinguishing odd prime $\ell$ would bound the exponent by $(1+\sqrt{\ell})^2$. [Proof](DirectCompanionIsogeny.md) · [Geometric theorem](research/records/real-isogeny-descent-for-the-direct-companion-curve.json) · [Residual comparison](research/records/conjugate-residual-comparisons-on-the-direct-companion-chart.json) |
 | <a name="ordering-after-height-extraction"></a>Ordering after height extraction | For odd $C$ and prime $p>P_0(N)$, the new invariant is $N$ if $p\nmid g$ and $Np$ otherwise. Reversal occurs only in the latter branch with $p\equiv7\bmod8$. In every row some prime $\ell\ge4p-1$ satisfies $\ell^2\mid g$. [Proof](ExtractedHeightGap.md) · [Classification record](research/records/signed-gap-quotient-and-ordering-after-height-extraction.json) |
 | <a name="height-from-a-descended-coordinate"></a>Height from a descended coordinate | In the odd principal case, $p\ge5$ and $p\nmid g$, fixing the prime support allowed on any one of $L,M,C,|L-M|$ gives a computable ceiling on $H$ at fixed $N$. Fixing the support of $|L-M|$ also covers $p\mid g$. [Proof](ExtractedHeightGap.md#effective-subrange-with-a-smooth-descended-coordinate) · [Record](research/records/effective-height-from-a-smooth-descended-gap-coordinate.json) |
@@ -863,6 +870,7 @@ Each route links to its hypotheses and evidence. The [full results catalogue](Re
 
 | Route | Reopening condition and evidence |
 | --- | --- |
+| <a name="descent-in-the-coprime-half-case"></a>Descent in the coprime half case | When the gcd in the half criterion is one, the two smaller candidates have maximal exponents one and two. Both quadratic roots can exist locally at every prime of the even base and all the exponent labels on controls missing the two global powers. Reopen with a consequence of the simultaneous global powers that excludes this case or produces a different descent. [Criterion and controls](TwiceSquareHalfPowers.md) · [Local control record](research/records/simultaneous-local-norm-roots-without-a-higher-even-half.json) |
 | <a name="two-uncontrolled-companion-denominators"></a>Two uncontrolled companion denominators | For either designated term and each parity placement, primitive sums with two true powers and prescribed local roots on the third term obstruct both real models. The third global power fails at 11. Reopen with a restriction from that global power that controls an extra denominator or its signs. [Controls](CompanionGapDenominators.md#two-powers-and-simultaneous-obstructions) · [Open record](research/records/a-companion-exponent-from-the-gap-curve-denominators.json) |
 | <a name="a-comparison-over-the-root-field"></a>A comparison over the root field | On the matched placement the gap has a prime $3\bmod4$. To bound the smaller exponent, every tuple of admissible forms must fail at an actual place. Forms whose twist classes vary under conjugation survive the present criterion. Reopen with a restriction on those forms from the three global powers. [Exact scope and controls](GapPrimeTraces.md#global-powers-and-the-limit-of-the-comparison) · [Open record](research/records/a-forced-odd-prime-in-the-global-gap-curve-comparison.json) |
 | <a name="a-fixed-multiplier-on-one-summand"></a>A fixed multiplier on one summand | A finite list for the height and one summand is equivalent to an effective bound on the smaller centered unit residue. At fixed square classes $(89,1,17)$ every residue on one genuine summand occurs in primitive sums passing both companion-support tests. Both companion higher powers fail. A bound for either residue on sums with all three global powers would reopen the route. [Integer family](IntrinsicFactorMultipliers.md#a-primitive-integer-control-with-arbitrary-real-unit-residue) · [Open record](research/records/fixed-multipliers-for-two-quadratic-factor-ratios.json) |
@@ -881,7 +889,7 @@ Each route links to its hypotheses and evidence. The [full results catalogue](Re
 | <a name="a-shared-prime-throughout-the-cubic-range"></a>A shared prime throughout the cubic range | An isolated failure could remain. If one exponent is at least 1024, the two smallest must be $(3,3),(3,4)$ or $(4,5)$ in every presentation containing such a large exponent. Reopen with a global consequence of the signed powers on these families or an exclusion covering the remaining heights. [Residual equations](OddCompanionWitness.md#what-remains-in-the-cubic-range) · [Standing question](research/records/odd-multiplicity-witness-away-from-a-companion-exponent.json) |
 | <a name="computing-height-from-odd-multiplicity-primes"></a>Computing height from the primes of odd multiplicity | The finite list of equations at a fixed prime cutoff supplies no general stopping height. In the two-cube case, each of the two natural rational coordinates would have a denominator prime above the cutoff at sufficiently large height. An effective bound for the eligible points, using the third term's original power or another method, would reopen this route. [Denominator calculation](OddMultiplicityHeight.md#why-a-height-algorithm-is-still-missing) · [Open height question](research/records/height-from-the-largest-odd-multiplicity-prime.json) |
 | <a name="forcing-a-prime-at-unrestricted-level"></a>Forcing a base prime with unrestricted coefficients | The level-30 example fixes the prime factors of the extracted coefficients. A general equality can have other retained primes, other coefficient cosets and other modular targets. Reopen with a global restriction that forces suitable coefficients and excludes every target at the resulting level on the same base. [What the local test can miss](ForcedFreyDivisor.md#what-a-finite-local-test-can-miss-on-the-square-branch) · [Unrestricted question in the fifth-power range](research/records/forced-base-prime-incompatible-with-modular-comparison.json) |
-| <a name="reciprocal-primes-outside-the-proved-ranges"></a>Reciprocal witnesses outside the proved ranges | An ordinary pair exists through $R^{14}$ in every case. It exists at every height when the product outside six is square or when two terms are cubes outside six. Above $R^5$ its only forward witness might be the chosen prime label. Within $H\le R^5$, 52 auxiliary equations describe possible failures of reciprocity. [Classification](ReciprocalWitnesses.md) · [Ordinary pairs](CubicPairDetection.md) · [Unrestricted question](research/records/off-diagonal-witness-on-a-mutually-detecting-pair.json) |
+| <a name="reciprocal-primes-outside-the-proved-ranges"></a>Reciprocal witnesses beyond the square branch | For $G=1$, an ordinary pair exists through $R^{14}$, and at every height when two terms are cubes outside six. Its only forward witness might be the chosen prime label. Within $H\le R^5$, 52 auxiliary equations describe possible failures of reciprocity. The [current question](#current-direction) concerns $G=2$. [Classification](ReciprocalWitnesses.md) · [Ordinary pairs](CubicPairDetection.md) · [Unrestricted question](research/records/off-diagonal-witness-on-a-mutually-detecting-pair.json) |
 | <a name="odd-multiplicity-above-three-at-least-height"></a>Odd multiplicity above three at least height | For squarefree part $d=2,3,6$ on the even term, a smaller sum still needs to retain three nonunit powers. At $d=2$ the two ordered roots need independent real unit tests to be rational and then give a lower bound for the height. Reopen with a forced third power on a smaller sum or a contradictory upper bound. [Square norm](SquareNormHalves.md) · [Ordered roots](OrderedSquareRoots.md) · [Standing question](research/records/odd-multiplicity-above-three-at-least-height.json) |
 | <a name="computing-the-height-at-bounded-radical-quality"></a>Computing the height at bounded radical quality | In the remaining finite list for $K\ge385/23$, rational coordinates on the fixed curves have reduced denominators $z^b,z^a$. A bound in $K$ on the largest prime of $z$ would give a computable height ceiling. Isolated solutions and families of unbounded radical quality still require separate arguments. [Denominator bound](BoundedRadicalQuality.md#the-denominator-in-an-effective-height-bound) · [Research record](research/records/effective-height-for-bounded-radical-quality.json) |
 | <a name="the-remaining-split-fifth-power"></a>The remaining split fifth power | In the last two-square ordering the smaller height from the norm in $\mathbb Z[\sqrt{-2}]$ has 3-adic depth $\beta/s$. The tested local conditions allow $\beta=s$, which gives depth one. Reopen with a global restriction on the two coordinates or a descent retaining three whole powers. [Residual equation and local controls](ShallowSquarePairs.md#the-one-remaining-norm) · [Two-square question](research/records/detecting-pair-when-two-terms-are-squares-outside-six.json) |
