@@ -6,11 +6,11 @@
 
 ## Current direction
 
-### Do both odd-term exponents constrain the same prime of the even term?
+### Does adjoining the missing roots preserve both rational prime congruences?
 
-Every primitive equality has exactly two odd terms. Suppose their exponents are distinct primes $p,q$ above a cutoff computable from the three squarefree parts. Must the even term have an odd prime divisor $\ell$, outside those parts and $pq$, for which each exponent divides one of $\ell-1,\ell+1$ with the sign prescribed by its quadratic field? This asks for one actual divisor satisfying both conditions, with the even term on either side of the equation. Its own exponent can also vary. [Research record](research/records/a-common-order-prime-on-the-even-term.json) · [Precise prime conditions](Results.md#the-two-odd-exponents-at-one-prime-of-the-even-term)
+Let $E$ be the even term in a primitive equality, and let $D$ be the squarefree part of the product of the three terms. Suppose the odd terms have distinct prime exponents $p,q>\max(5,3D)$. If both associated quadratic ratios have their respective roots in their original fields, the even base has a prime $\ell$ satisfying both signed order conditions. In fact the product of the common cofactor primes, counted to their full multiplicities in $E$, is at least $E^{1/10}$. At odd height only the odd summand can lack its root. At even height a real unit on either odd summand can obstruct the argument. [Proof and size bound](CommonEvenOrderPrimes.md#size-in-both-placements) · [Remaining cases](CommonEvenOrderPrimes.md#splitting-signs-depths-and-the-surviving-unit)
 
-The correction factors for the right-hand power always lie on a finite list at fixed squarefree parts. For a summand with a real quadratic field, one unit exponent remains. When the two odd-term ratios are powers in their fields, their factorizations constrain divisors of the same even integer. The next test compares how much of that integer each factorization accounts for. If a real unit obstructs one extraction, its exact local conditions still apply. A common prime would restrict the even base. Bounding either exponent would also require control of that prime’s size. [Multiplier theorem](IntrinsicFactorMultipliers.md#ordinary-units-and-the-exact-finite-list-criterion) · [Real factorization](LeastHeightDescent.md#the-two-real-orderings-of-the-same-pair) · [Imaginary factorization](ComplementaryLehmerPowers.md#prime-support-and-a-smaller-equality)
+The next test starts from the same equality and adjoins any missing root. A prime factor common to the two traces in that larger field lies over a rational prime of $E$. Do its two orders already occur in the original quadratic groups, of sizes $\ell-1$ or $\ell+1$, or can an order appear only after enlarging the residue field? The calculation must keep the multiplicity supplied by the third power and the splitting sign for each odd term. If taking the norm loses the signs, the remaining proof needs a restriction at an actual rational divisor. [Research record](research/records/common-trace-norm-after-adjoining-the-unit-roots.json) · [Prime-by-prime test](Results.md#the-common-trace-norm-after-adjoining-unit-roots)
 
 
 ## Pathways to resolving the conjecture
@@ -303,7 +303,8 @@ flowchart TD
     BHQC -->|Smaller prime p outside the fixed set| BHAIQ["Over the point's field every positive target genus<br/>is divisible by (q − 1)/2 for the larger prime q"]
     B --> BIFM["The height has a finite multiplier list<br/>and each nonsplit summand leaves one real unit exponent"]
     BIFM -.-> BQFM["Parked · Bound the smaller of the two<br/>remaining summand unit residues"]
-    BIFM -.-> BEOC["Must the two odd exponents constrain<br/>the same prime on the even term?"]
+    BIFM -->|Both intrinsic roots exist for large distinct odd exponents| BEOC["Common primes obey both order conditions<br/>and their full powers multiply to at least E^(1/10)"]
+    BIFM -.-> BUNRM["Does adjoining a missing unit root preserve<br/>the two orders at the rational prime?"]
     ODC -->|Reciprocal sum below two thirds| OPE["The cutoff gives an explicit<br/>upper bound for the height"]
     OPF -.-> OPH["Parked · Compute a height ceiling<br/>on the remaining equations"]
     B -->|Within the proved height ranges| OPW["One companion prime has odd multiplicity<br/>indivisible by the designated exponent"]
@@ -330,7 +331,7 @@ flowchart TD
     BCP -->|Three distinct primes in every remaining failure| WDP["Each term prime to six has two<br/>distinct whole prime exponents"]
     WDP -->|Each label is its only odd witness| WQG["Both primes satisfy mutual congruences<br/>modulo their squares"]
     WDP -.-> WRP["Parked · Force a different odd witness<br/>at one of the two whole prime exponents"]
-    class BEOC active
+    class BUNRM active
     click B href "Beal.lean"
     click SC href "#a-smaller-sum-in-the-same-square-classes"
     click SM href "#minimum-height-conic-descent"
@@ -477,7 +478,8 @@ flowchart TD
     click BHAIQ href "#target-genera-at-the-smaller-exponent"
     click BIFM href "#multipliers-of-the-three-factor-ratios"
     click BQFM href "#a-fixed-multiplier-on-one-summand"
-    click BEOC href "#current-direction"
+    click BEOC href "#common-primes-on-the-even-term"
+    click BUNRM href "#current-direction"
     click OPE href "#bounding-the-primes-of-odd-multiplicity"
     click OPH href "#computing-height-from-odd-multiplicity-primes"
     click OPW href "#one-prime-for-both-multiplicity-tests"
@@ -604,6 +606,7 @@ Each route links to its hypotheses and evidence. The [full results catalogue](Re
 
 | Route | Result and evidence |
 | --- | --- |
+| <a name="common-primes-on-the-even-term"></a>Common primes on the even term | With both intrinsic roots and distinct odd-term labels $p,q>\max(5,3D)$, a divisor $G\ge E^{1/10}$ of the even term consists entirely of primes satisfying both signed congruences. Their full multiplicities in $E=w^s$ are divisible by $\operatorname{lcm}(2,s)$. The logarithmic share tends to one as both odd labels grow. [Precise bound and proof](CommonEvenOrderPrimes.md) · [Proved record](research/records/common-cofactor-mass-on-the-even-term.json) · [Unrestricted question](research/records/a-common-order-prime-on-the-even-term.json) |
 | <a name="multipliers-of-the-three-factor-ratios"></a>Multipliers of the three factor ratios | For every primitive equality the right-hand ratio has a finite multiplier list computable from its square classes. For each nonsplit summand the remaining multiplier is determined by one ordinary real unit exponent modulo its label. At an odd summand of prime exponent $p\ge5$, a fundamental unit that fails to be a local $p$th power at a prime of either companion forces that residue to vanish. [Ideal and unit calculation](IntrinsicFactorMultipliers.md) · [Research record](research/records/ordinary-unit-criterion-for-the-intrinsic-factor-ratios.json) |
 | <a name="target-genera-at-the-smaller-exponent"></a>Target genera at the smaller exponent | For distinct odd primes $p<q$, take $p$ outside the finite set for the square classes. Over the field of the marked point, and over every extension of degree prime to $q$, every nonconstant map to a positive-genus curve has target genus divisible by $(q-1)/2$. One eligible place with ramification index prime to $q$ suffices. The point supplies no target of bounded positive genus. [Proof](ConicClusterInertia.md#dimensions-over-the-field-of-definition) · [Research record](research/records/cyclotomic-inertia-on-the-two-conic-clusters.json) |
 | <a name="the-point-on-the-four-factor-curve"></a>The point on the four-factor curve | Two distinct odd labels $p,q$ give a point on a twist of $y^q=(x^p-1)/(x^p+1)$ over a field of degree at most four. At every prime outside $2D$, the two factor ratios recover half the full multiplicities on the two selected terms. The third exponent constrains the remaining coordinate. [Proof](FourConicFactorQuotients.md#the-twist-from-the-actual-terms) · [Research record](research/records/twist-from-four-marked-conic-factors.json) |

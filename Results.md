@@ -440,6 +440,24 @@ Every prime of $G$ meets both signed conditions outside $2Dpq$, and the two trac
 
 The imaginary height and a rational split summand supply their roots automatically. At odd height a failure of the prime conclusion requires a nonzero ordinary unit residue on the odd summand. At even height it requires one on at least one odd summand. Its fundamental unit must be a local power on the entire companion support, and its twisted trace binomial is irreducible over the real field. Whether the other two whole powers exclude this case remains open. [Unit obstruction](CommonEvenOrderPrimes.md#splitting-signs-depths-and-the-surviving-unit) · [Intrinsic multiplier criterion](IntrinsicFactorMultipliers.md#what-the-two-companion-powers-impose)
 
+At worker revision `5c2c3ed` the supervisor replayed `lean CommonEvenOrderPrimes.lean`. Its four declarations check the exact common divisor, the height inequality for the smaller even summand, the $1/10$ margin and the square identity for the two signs. `python3 -B verify_real_quadratic_traces.py` and `python3 -B verify_complementary_lehmer.py` check the individual real and imaginary trace factorizations. `uv run --python 3.13 --with cypari==2.5.7 python -B verify_intrinsic_factor_multipliers.py` reproduced the dyadic corrections and the Pell control. The general simultaneous bound uses the written proof on the same even integer. [Verification commands and scope](CommonEvenOrderPrimes.md#verification) · [Minkowski’s bound for the class-number cutoff](https://www.jmilne.org/math/CourseNotes/ANT.pdf#page=72)
+
+## The common trace norm after adjoining unit roots
+
+Use the same $E=M_k,D,p,q$ and intrinsic quadratic fields. For each odd slot $a=i,j$, let $b$ be the other odd slot. Use the ordering
+$$
+R_a=\frac{A_b z_b+\sqrt{-A_bA_k}\,z_k}{A_b z_b-\sqrt{-A_bA_k}\,z_k},
+\qquad x_a^{r_a}=R_a,\qquad (r_i,r_j)=(p,q).
+$$
+Choose an intrinsic root whenever it exists and adjoin the missing roots to $K_iK_j$ to obtain $L$. For $\ell\mid E$, $\ell\nmid2Dpq$, the two ratios reduce to one and $R_a-1$ has valuation $v_\ell(E)/2$ in the intrinsic field. The third whole power fixes the divisibility of this depth. [Exact local depths](IntrinsicFactorMultipliers.md#what-the-two-companion-powers-impose) · [Unresolved root cases](CommonEvenOrderPrimes.md#splitting-signs-depths-and-the-surviving-unit)
+
+For each prime $\mathfrak L$ of $L$ over $\ell$, let $v_{\mathfrak L}$ be its integer-normalized valuation and $f_{\mathfrak L}$ its residue degree over $\mathbb F_\ell$. Both $x_a$ are units there. The contribution of this rational prime to the norm of the common squared cofactors, divided by the field degree, has exponent
+$$
+n_\ell=\frac{2}{[L:\mathbb Q]}\sum_{\mathfrak L\mid\ell}
+f_{\mathfrak L}\min\{v_{\mathfrak L}(\Phi_p(x_i)),v_{\mathfrak L}(\Phi_q(x_j))\},
+$$
+where $\Phi_r(X)=(X^r-1)/(X-1)$ for prime $r$. Does $n_\ell>0$ certify both signed order conditions from the forced local data when a root had to be adjoined? The test compares all places contributing to the norm with the places where both reductions satisfy $\bar x_a^\ell=\bar x_a^{\chi_a(\ell)}$, as required in the original quadratic groups. A proof of a common divisor in those groups would still leave its size unrestricted. [Research record](research/records/common-trace-norm-after-adjoining-the-unit-roots.json)
+
 ## A larger equality in the same finite prime family
 
 Fix any finite set of primes $S$ containing 2. Let $\mathcal F(S)$ consist of the primitive positive equalities $X+Y=H$ in three nonunit whole powers of exponent greater than two for which $D$, the squarefree part of $XYH$, has all its prime factors in $S$, and at least one of $X,Y,H$ has all its prime factors in $S$. Every counterexample lies in such a family. Each family has a computable height ceiling, since $D$ ranges over the divisors of $\prod_{q\in S}q$ and the one-term bound applies with $B=\max S$. Thus a strictly larger member from every member of the same family would exclude every counterexample by maximality. [One-term height theorem](ConicPowerFactors.md#effective-height-in-a-chart-with-bounded-denominator-primes) · [Research record](research/records/larger-primitive-equality-in-the-same-finite-prime-family.json)

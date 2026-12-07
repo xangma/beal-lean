@@ -1,0 +1,76 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "common-trace-norm-after-adjoining-the-unit-roots",
+  "question": "Does adjoining the missing roots preserve both rational prime congruences?",
+  "source": "Results.md#the-common-trace-norm-after-adjoining-unit-roots",
+  "based_on": "5c2c3ed2a8a3ac8c5a92f0d1b3803c4db0fc8c6c",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Take any primitive positive equality M₁+M₂=M₃ in three nonunit whole powers with reduced labels 4 or odd primes. Write Mₐ=dₐzₐ² with dₐ squarefree, D=d₁d₂d₃, A=(d₁,d₂,−d₃) and E=Mₖ=wˢ the unique even term. Heights, prime supports and the label s are free."
+    },
+    {
+      "role": "extra",
+      "statement": "The two odd slots i,j have distinct prime labels rᵢ=p and rⱼ=q greater than max(5,3D). For either slot a with other odd slot b, put Kₐ=ℚ(√(−A_b Aₖ)) and Rₐ=(A_b z_b+√(−A_b Aₖ)zₖ)/(A_b z_b−√(−A_b Aₖ)zₖ). Use a root xₐ in Kₐ when available. Otherwise adjoin a root xₐ of Xʳᵃ−Rₐ. Let L=KᵢKⱼ(xᵢ,xⱼ)."
+    },
+    {
+      "role": "reported",
+      "statement": "Above each ℓ|E outside 2Dpq, Rₐ reduces to 1 and v(Rₐ−1)=vℓ(E)/2. The original even power makes this depth divisible by s/gcd(2,s). At an odd height its imaginary root is automatic. Missing roots can occur on nonsplit real summands with a nonzero ordinary unit residue.",
+      "source": "CommonEvenOrderPrimes.md#splitting-signs-depths-and-the-surviving-unit"
+    }
+  ],
+  "claim": "Test whether, for every such good rational prime, positivity of the normalized norm exponent nℓ defined in the catalogue forces both p|(ℓ−χᵢ(ℓ)) and q|(ℓ−χⱼ(ℓ)) from the local congruences and depths supplied by the equality. Here χₐ(ℓ) is the splitting sign of −A_b Aₖ. Determine which norm contributions remain when both signed Frobenius conditions are imposed. A failure for compatible local data addresses the norm inference alone.",
+  "connection": "A positive lower bound for the rational common divisor in every missing-root case would extend the established restriction on the even base to all candidates in this large, distinct odd-label range. A prime satisfying both orders can grow with the labels, so such a bound alone would still leave the exponents unbounded.",
+  "method": "At each ℓ|E outside 2Dpq compute the residue-degree-weighted valuations of the two prime cyclotomic factors at places of L. Compare their common part with the contribution on which the two reductions have the signed rational Frobenius action. Account for zero, one and two missing roots, their field degrees and the full valuation of E. State which original global hypotheses any relaxed control retains.",
+  "outcome": "open",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "CommonEvenOrderPrimes.md#the-two-factorizations-on-the-same-integer",
+      "scope": "When both roots are intrinsic, the trace factorizations on the same even integer yield the exact common divisor after corrections at the labels."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "CommonEvenOrderPrimes.md#splitting-signs-depths-and-the-surviving-unit",
+      "scope": "Gives the two signed rational orders at common ordinary cofactor primes under intrinsic extraction and identifies the real-unit obstruction."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "IntrinsicFactorMultipliers.md#ordinary-units-and-the-exact-finite-list-criterion",
+      "scope": "Identifies the ordinary real unit class modulo each label that remains after ideal extraction."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "IntrinsicFactorMultipliers.md#what-the-two-companion-powers-impose",
+      "scope": "Gives the fixed valuations and the local power conditions on the companion support."
+    }
+  ],
+  "remaining": "Determine whether the norm preserves simultaneous signed orders over the rational residue field after either root is adjoined. If it mixes primes with incorrect rational orders, specify the additional arithmetic information a proof would need. The unconditional common-prime statement and fixed-D bounds for two distinct labels are open.",
+  "related": [
+    {
+      "relation": "depends_on",
+      "id": "common-cofactor-mass-on-the-even-term"
+    },
+    {
+      "relation": "extends",
+      "id": "a-common-order-prime-on-the-even-term"
+    },
+    {
+      "relation": "depends_on",
+      "id": "ordinary-unit-criterion-for-the-intrinsic-factor-ratios"
+    },
+    {
+      "relation": "consults",
+      "id": "how-a-prime-dividing-the-right-base-splits"
+    },
+    {
+      "relation": "consults",
+      "id": "free-real-unit-residue-on-a-primitive-pell-sum"
+    }
+  ]
+}
