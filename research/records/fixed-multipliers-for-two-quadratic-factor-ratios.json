@@ -1,0 +1,76 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "fixed-multipliers-for-two-quadratic-factor-ratios",
+  "question": "Can the square classes fix the possible multipliers for the height and one summand?",
+  "source": "Results.md#fixed-multipliers-for-the-height-and-one-summand",
+  "based_on": "15a84965c9b016bec4186c22feca85133759db5e",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Take every positive primitive equality M₁+M₂=M₃ in nonunit integer powers with any reduced labels rᵢ (4 or odd primes) and Mᵢ=dᵢzᵢ². The ordered positive squarefree parts dᵢ are pairwise coprime. The bases, exponent sizes, parity placement and height are unrestricted."
+    },
+    {
+      "role": "setting",
+      "statement": "Put A=(d₁,d₂,−d₃). For cyclic (i,j,k), fix λᵢ²=−AⱼAₖ in Kᵢ=Q(λᵢ). Set Rᵢ=(Aⱼzⱼ+λᵢzₖ)/(Aⱼzⱼ−λᵢzₖ). Keep the two rational factors in the split case. Before choosing any exponents set m=2 lcmᵢ h(Kᵢ), with ordinary class numbers and h(Q)=1."
+    },
+    {
+      "role": "reported",
+      "statement": "At an odd prime away from the squarefree parts dividing zᵢ, primitivity gives factor valuations 0 and 2vℓ(zᵢ) in some order. Localizing at a finite set for the allocation gives power equations with unit multipliers whose residue exponents can depend on the labels.",
+      "source": "ConicPowerFactors.md#the-exact-reduced-denominators"
+    }
+  ],
+  "claim": "There is an algorithm which, from the ordered dᵢ alone, returns finite lists Tᵢ of pairs in the multiplicative groups K₃^× × Kᵢ^× for i=1,2. For every equality and every choice of its reduced labels there exist i∈{1,2} and (a,b)∈Tᵢ with R₃^m/a∈(K₃×)^{r₃} and Rᵢ^m/b∈(Kᵢ×)^{rᵢ} on the same equality. The lists are independent of all labels, bases and heights.",
+  "connection": "A proof would give a fixed finite choice of multiplier pairs for the height and a summand in the coupled factor equations at each square-class allocation. It would include disjoint exponents and every position of the even term. A separate arithmetic bound or contradiction for these systems would still be required.",
+  "method": "Compute the exact ideals of the three ratios at the original point, including the signed valuations at every prime over 2 and each odd prime dividing a squarefree part. After the fixed class-number power, separate the corrections at the exceptional primes, roots of unity and ordinary real units. Use both companion powers on the same point to test whether at least one real correction has a representative from a fixed computable list. Compare with the split and imaginary quadratic calculations.",
+  "outcome": "open",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "ConicPowerFactors.md#the-six-linear-factors-at-one-primitive-parameter",
+      "scope": "Supplies the six factors and the correlated unit multipliers on an integral primitive parameter. Representatives modulo a varying label in the localized unit group can grow with the label."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "LeastHeightDescent.md#can-the-three-exact-powers-force-one-class-to-vanish",
+      "scope": "In a function field the three raw factor classes can stay independent at an odd divisor of the joint exponent after adjoining all three coordinate roots. This concerns formal identities. The proposed finite lists concern integer points in their intrinsic quadratic fields."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "HeightBaseFrobenius.md#the-two-residue-formulas",
+      "scope": "Gives the oriented dyadic correction in the imaginary quadratic height calculation, including the term p v₂(C)−2 for an even height base. The earlier residue formulas use particular height exponents and places."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "ConicClusterInertia.md#dimensions-over-the-field-of-definition",
+      "scope": "Bounds the dimensions of abelian targets for the two-label curve under its local hypotheses. The third power imposes an additional condition on the original point."
+    }
+  ],
+  "remaining": "Derive the exact contribution of all finite primes and decide whether the arithmetic of the three integer powers bounds the two required multiplier representatives at fixed square classes. Finite choices at each fixed triple of labels do not imply a common list over all labels.",
+  "related": [
+    {
+      "relation": "extends",
+      "id": "twist-from-four-marked-conic-factors"
+    },
+    {
+      "relation": "consults",
+      "id": "power-ratios-of-lines-on-the-six-factor-conic-cover"
+    },
+    {
+      "relation": "consults",
+      "id": "complementary-lehmer-power-factors-of-a-primitive-sum"
+    },
+    {
+      "relation": "consults",
+      "id": "dimension-of-abelian-quotients-at-the-smaller-conic-exponent"
+    },
+    {
+      "relation": "consults",
+      "id": "two-exponents-from-the-squarefree-part-of-the-product"
+    }
+  ]
+}

@@ -6,11 +6,11 @@
 
 ## Current direction
 
-### Does reduction at the smaller exponent rule out maps to curves of small genus?
+### Can the square classes fix the possible multipliers for the height and one summand?
 
-Choose two terms of an exact primitive equality with distinct odd prime exponents $p<q$. The equality gives a point on a curve over a number field $K$ of degree at most four. Every quotient by a group of symmetries has genus zero or genus at least $(p-1)(q-1)/4$. The next question concerns all maps defined over $K$ or an extension of degree less than $q$, including maps that have no such symmetry. [Research record](research/records/dimension-of-abelian-quotients-at-the-smaller-conic-exponent.json) · [Point and symmetry quotients](FourConicFactorQuotients.md)
+Write each term of a primitive equality $X+Y=H$ as a square times its squarefree part. Factoring the three coordinates of the resulting conic gives one ratio for each term. At primes outside twice the product of the squarefree parts, the zeros and poles of each ratio have orders divisible by that term’s exponent. A multiplier accounts for what remains when extracting a power in the ratio’s quadratic field. Can the three integer powers together force the multipliers for $H$ and at least one of $X,Y$ onto a finite list computable from the squarefree parts alone? The list must work as the exponents and the prime factors of all three bases vary. [Research record](research/records/fixed-multipliers-for-two-quadratic-factor-ratios.json) · [Exact ratios and normalization](Results.md#fixed-multipliers-for-the-height-and-one-summand)
 
-At the prime $p$, the branch points of the curve collect at two positions. When $p$ lies outside a finite set determined by the square classes, test whether the resulting inertia action forces every nonzero abelian quotient of the curve’s Jacobian to have dimension at least $(q-1)/2$. This would give the same lower bound for the genus of any positive-genus target over those fields. The third whole power constrains the original point and supplies a separate condition to use if the small targets are ruled out. [Exact question](Results.md#abelian-quotients-at-the-smaller-conic-exponent) · [Third-coordinate condition](FourConicFactorQuotients.md#the-twist-from-the-actual-terms)
+The previous test proved a divisibility condition on target genera for the two-exponent curve. For distinct odd prime exponents $p<q$, outside a finite set for $p$ at fixed square classes, the genus of every positive-genus target over the point’s field is divisible by $(q-1)/2$. This rules out an elliptic target there. The point still has to satisfy the third power condition. The new test keeps that condition and allows every reduced exponent, including four. If a real quadratic unit remains undetermined, its exponent and the restrictions imposed by the other two powers are the next quantities to identify. [Proof for arbitrary maps](ConicClusterInertia.md#dimensions-over-the-field-of-definition) · [Earlier factor equations](ConicPowerFactors.md#the-six-linear-factors-at-one-primitive-parameter)
 
 
 ## Pathways to resolving the conjecture
@@ -300,7 +300,8 @@ flowchart TD
     LPH --> BFDT["Retired · Bound the two smallest labels from<br/>size estimates and the primes of 2D alone"]
     B -->|Two distinct odd prime exponents| BHQC["The four factors give a point on a twist<br/>over a field of degree at most four"]
     BHQC --> BHCQG["Retired · The least positive genus of<br/>a symmetry quotient grows with both labels"]
-    BHQC -.-> BHAIQ["Does inertia at the smaller exponent<br/>force every abelian quotient to be large?"]
+    BHQC -->|Smaller prime p outside the fixed set| BHAIQ["Over the point's field every positive target genus<br/>is divisible by (q − 1)/2 for the larger prime q"]
+    B -.-> BQFM["Do the three powers force finitely many multipliers<br/>for the height and at least one summand?"]
     ODC -->|Reciprocal sum below two thirds| OPE["The cutoff gives an explicit<br/>upper bound for the height"]
     OPF -.-> OPH["Parked · Compute a height ceiling<br/>on the remaining equations"]
     B -->|Within the proved height ranges| OPW["One companion prime has odd multiplicity<br/>indivisible by the designated exponent"]
@@ -327,7 +328,7 @@ flowchart TD
     BCP -->|Three distinct primes in every remaining failure| WDP["Each term prime to six has two<br/>distinct whole prime exponents"]
     WDP -->|Each label is its only odd witness| WQG["Both primes satisfy mutual congruences<br/>modulo their squares"]
     WDP -.-> WRP["Parked · Force a different odd witness<br/>at one of the two whole prime exponents"]
-    class BHAIQ active
+    class BQFM active
     click B href "Beal.lean"
     click SC href "#a-smaller-sum-in-the-same-square-classes"
     click SM href "#minimum-height-conic-descent"
@@ -471,7 +472,8 @@ flowchart TD
     click BFDT href "#the-combined-height-and-prime-factor-tests"
     click BHQC href "#the-point-on-the-four-factor-curve"
     click BHCQG href "#bounded-genus-from-four-factor-symmetries"
-    click BHAIQ href "#current-direction"
+    click BHAIQ href "#target-genera-at-the-smaller-exponent"
+    click BQFM href "#current-direction"
     click OPE href "#bounding-the-primes-of-odd-multiplicity"
     click OPH href "#computing-height-from-odd-multiplicity-primes"
     click OPW href "#one-prime-for-both-multiplicity-tests"
@@ -598,6 +600,7 @@ Each route links to its hypotheses and evidence. The [full results catalogue](Re
 
 | Route | Result and evidence |
 | --- | --- |
+| <a name="target-genera-at-the-smaller-exponent"></a>Target genera at the smaller exponent | For distinct odd primes $p<q$, take $p$ outside the finite set for the square classes. Over the field of the marked point, and over every extension of degree prime to $q$, every nonconstant map to a positive-genus curve has target genus divisible by $(q-1)/2$. One eligible place with ramification index prime to $q$ suffices. The point supplies no target of bounded positive genus. [Proof](ConicClusterInertia.md#dimensions-over-the-field-of-definition) · [Research record](research/records/cyclotomic-inertia-on-the-two-conic-clusters.json) |
 | <a name="the-point-on-the-four-factor-curve"></a>The point on the four-factor curve | Two distinct odd labels $p,q$ give a point on a twist of $y^q=(x^p-1)/(x^p+1)$ over a field of degree at most four. At every prime outside $2D$, the two factor ratios recover half the full multiplicities on the two selected terms. The third exponent constrains the remaining coordinate. [Proof](FourConicFactorQuotients.md#the-twist-from-the-actual-terms) · [Research record](research/records/twist-from-four-marked-conic-factors.json) |
 | <a name="the-rank-of-the-marked-frey-quotients"></a>The rank of the marked Frey quotients | For every prime $p\ge5$, each choice of $k$ marked quotient pairs has multiplicative rank $k$. At $t=X/H$, the products over all $p+1$ quotients are $t^{p+1}$ and $(1-t)^{p+1}$. Their sum is below one. [Rank and norm proofs](FreyIsogenyUnitPairs.md) · [Research record](research/records/independence-of-the-marked-frey-isogeny-pairs.json) |
 | <a name="the-six-ratios-and-their-roots"></a>The six ratios and their roots | The only signed monomial identities in the three roots are the six rearrangements. At an integer point, signed rational powers of those ratios inside the group generated by the bases add pairs only through consecutive equally labelled bases or an actual base equal to 2, including torsion. After rearrangement the count is at most fifteen. [Classification and exceptions](RootUnitPairs.md) · [Integer-point record](research/records/unit-pairs-on-rational-powers-of-the-seed-ratios.json) |
