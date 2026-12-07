@@ -6,11 +6,11 @@
 
 ## Current direction
 
-### Do two odd square terms force reciprocal prime witnesses at every height?
+### Does failure of every retained-prime test bound two exponents when no large exponent is shared?
 
-Suppose the two odd terms of a smallest primitive Beal equality are squares. Then the equality reads $a^2+E=c^2$, with $E$ the even power. Two earlier proofs guarantee a pair on which each term contains a prime at least five whose multiplicity is indivisible by the other term’s exponent. The first proof leaves one possible placement at $2^5\parallel E$ with $3\mid E$. The second rules it out. Can the forward prime also be chosen different from the prime exponent it tests, while keeping the reverse witness on the same pair? The squarefree part of the product is unrestricted. [Pair theorem](PairedMultiplicities.md#proof-for-the-two-values-of-the-total-gcd) · [Last placement](ShallowSquarePairs.md#two-odd-squares-with-both-small-primes-on-the-even-term) · [Research record](research/records/reciprocal-witnesses-with-two-odd-square-terms.json)
+If both odd terms of a primitive three-power equality are squares, two terms supply reciprocal prime witnesses at every height and for every squarefree part of the product. To start the classical Frey comparison at a term of prime exponent $p\ge5$, it already suffices to find one odd prime $\ell\ne p$ on a companion whose multiplicity is indivisible by $p$. Three is allowed. A contradiction still needs a divisor of the designated base that rules out every surviving comparison. [Two-square theorem](OddSquareWitnesses.md) · [Classical comparison](FreyWitnessFrobenius.md#can-the-two-companion-powers-force-a-forbidden-divisor)
 
-When every prime above three has even multiplicity in the product, the reciprocal pair already exists at every height. A direct comparison of the two elliptic curves from the odd square roots stops here. For even-term prime exponent $e\ge7$, the equation forces the two division fields to intersect exactly in the cyclotomic field. If $3\mid E$ and either comparison has rational trace at 3, then $e\le7$. Controlling a trace degree from the three genuine powers remains open. A reciprocal pair beyond this branch would extend the classical Frey test to more equalities. A contradiction still needs a divisor of the designated base that excludes every surviving comparison form. [Square-branch theorem](ReciprocalWitnesses.md#all-heights-on-the-square-branch) · [Signed-curve proof](SignedHalfCurves.md) · [Base-divisor question](research/records/force-forbidden-base-divisor.json)
+The active test takes the case where no prime exponent at least five is shared by two whole terms and every choice misses this single witness. Write $D$ for the squarefree part of the product. The even term must then be a cube or a fourth power. Can its known small exponent be paired with an exponent on an odd term bounded by a computable function of $D$ alone? This would leave only finitely many heights for each fixed $D$ in the failure case. The other branch, where two terms share a large prime exponent, has its own partial bound. [Exact test](Results.md#two-bounded-exponents-after-failure-at-every-disjoint-label) · [Shared-exponent branch](research/records/two-bounded-exponents-when-a-prime-label-is-shared.json) · [Research record](research/records/two-bounded-exponents-after-disjoint-witness-failure.json)
 
 ## Pathways to resolving the conjecture
 
@@ -27,7 +27,7 @@ config:
 ---
 flowchart TD
     accTitle: Which arguments reach a primitive Beal equality
-    accDescr: Solid arrows are proved and dotted arrows are open. The active question seeks reciprocal primes whenever both odd terms are squares.
+    accDescr: Two odd squares force reciprocal primes. The active test bounds exponents when no large label is shared.
     B["A hypothetical primitive equality"]
     B -->|Squarefree parts of all three terms| SC["A smaller positive primitive sum exists<br/>in the same three square classes"]
     SC --> SM["Retired · Use a minimum-height conic point<br/>to descend with all three powers"]
@@ -255,8 +255,9 @@ flowchart TD
     BGD2 -->|Used at depth five| MWP
     MWP --> SHCMP["At e ≥ 7 the division fields share<br/>only the cyclotomic field"]
     SHCMP -.-> SHDEG["Parked · Bound one trace degree at 3"]
-    MWP -.-> ORSQ["Do two odd square terms give<br/>reciprocal primes at every height?"]
-    EPG -.-> ORSQ
+    MWP --> ORSQ["Two odd squares give reciprocal<br/>primes at every height"]
+    EPG -->|Signed halves| ORSQ
+    ORSQ -.-> DSB["Does witness failure bound two labels<br/>if no large label is shared?"]
     OWR -.-> BPF["Parked · Force an incompatible base prime<br/>with unrestricted coefficients and level"]
     RWP -.-> BPF
     MWP --> WOS["One coordinate determines the p-part<br/>of the companion-root orders"]
@@ -364,7 +365,7 @@ flowchart TD
     BCP -->|Three distinct primes in every remaining failure| WDP["Each term prime to six has two<br/>distinct whole prime exponents"]
     WDP -->|Each label is its only odd witness| WQG["Both primes satisfy mutual congruences<br/>modulo their squares"]
     WDP -.-> WRP["Parked · Force a different odd witness<br/>at one of the two whole prime exponents"]
-    class ORSQ active
+    class DSB active
 click B "Beal.lean"
 click SC "#a-smaller-sum-in-the-same-square-classes"
 click SM "#minimum-height-conic-descent"
@@ -466,7 +467,8 @@ click RWP "#reciprocal-primes-on-two-terms"
 click MWP "#reciprocal-primes-on-the-square-branch"
 click SHCMP "#separate-division-fields-on-the-signed-halves"
 click SHDEG "#bounded-trace-degree-on-the-signed-halves"
-click ORSQ "#current-direction"
+click ORSQ "#reciprocal-primes-from-two-odd-squares"
+click DSB "#current-direction"
 click BPF "#forcing-a-prime-at-unrestricted-level"
 click WOS "#orders-on-the-witnessed-square-base"
 click SWB "#order-on-a-reciprocally-witnessed-base"
@@ -669,6 +671,7 @@ Each route links to its hypotheses and evidence. The [full results catalogue](Re
 
 | Route | Result and evidence |
 | --- | --- |
+| <a name="reciprocal-primes-from-two-odd-squares"></a>Reciprocal primes from two odd squares | If both odd terms are whole squares, two actual terms witness each other’s exponents at primes at least five and the forward prime differs from the tested label. This holds without a height or squarefree-part bound. The proof chooses among whole-term exponents. [Proof](OddSquareWitnesses.md) · [Record](research/records/reciprocal-witnesses-with-two-odd-square-terms.json) |
 | <a name="reciprocal-primes-on-the-square-branch"></a>Reciprocal primes on the square branch | At every height and in every reduced presentation with $G=2$, two terms detect each other’s labels at primes at least five. The forward prime differs from its label. An even term of prime exponent at least five can belong to the pair. [Proof](ReciprocalWitnesses.md) · [Record](research/records/reciprocal-witnesses-on-the-square-branch-at-every-height.json) |
 | <a name="separate-division-fields-on-the-signed-halves"></a>Separate division fields on the signed halves | For $G=2$ and $e\ge7$, an actual prime distinguishes the two curves at every height. Their $e$-division fields intersect in exactly $\mathbb Q(\mu_e)$. If $3\mid E$ and one minimal comparison form has rational trace at 3, then $e\le7$. [Proof](SignedHalfCurves.md) · [Joint-image record](research/records/joint-image-of-the-two-signed-half-curves.json) |
 | <a name="odd-primes-on-both-twice-square-halves"></a>Odd primes on both twice-square halves | For $D=2$ an odd prime divides each coprime half at every height. When eight divides the even half, both primes can be chosen with multiplicity on the even term indivisible by the larger odd-root exponent. [Proof](TwiceSquareHalfPowers.md) · [Record](research/records/odd-prime-multiplicities-on-both-twice-square-halves.json) |
@@ -897,7 +900,7 @@ Each route links to its hypotheses and evidence. The [full results catalogue](Re
 | <a name="a-shared-prime-throughout-the-cubic-range"></a>A shared prime throughout the cubic range | An isolated failure could remain. If one exponent is at least 1024, the two smallest must be $(3,3),(3,4)$ or $(4,5)$ in every presentation containing such a large exponent. Reopen with a global consequence of the signed powers on these families or an exclusion covering the remaining heights. [Residual equations](OddCompanionWitness.md#what-remains-in-the-cubic-range) · [Standing question](research/records/odd-multiplicity-witness-away-from-a-companion-exponent.json) |
 | <a name="computing-height-from-odd-multiplicity-primes"></a>Computing height from the primes of odd multiplicity | The finite list of equations at a fixed prime cutoff supplies no general stopping height. In the two-cube case, each of the two natural rational coordinates would have a denominator prime above the cutoff at sufficiently large height. An effective bound for the eligible points, using the third term's original power or another method, would reopen this route. [Denominator calculation](OddMultiplicityHeight.md#why-a-height-algorithm-is-still-missing) · [Open height question](research/records/height-from-the-largest-odd-multiplicity-prime.json) |
 | <a name="forcing-a-prime-at-unrestricted-level"></a>Forcing a base prime with unrestricted coefficients | The level-30 example fixes the prime factors of the extracted coefficients. A general equality can have other retained primes, other coefficient cosets and other modular targets. Reopen with a global restriction that forces suitable coefficients and excludes every target at the resulting level on the same base. [What the local test can miss](ForcedFreyDivisor.md#what-a-finite-local-test-can-miss-on-the-square-branch) · [Unrestricted question in the fifth-power range](research/records/forced-base-prime-incompatible-with-modular-comparison.json) |
-| <a name="reciprocal-primes-outside-the-proved-ranges"></a>Reciprocal witnesses beyond the square branch | For $G=1$, an ordinary pair exists through $R^{14}$, and at every height when two terms are cubes outside six. Its only forward witness might be the chosen prime label. Within $H\le R^5$, 52 auxiliary equations describe possible failures of reciprocity. The square branch has a [separate proof at every height](#reciprocal-primes-on-the-square-branch). [Classification](ReciprocalWitnesses.md) · [Ordinary pairs](CubicPairDetection.md) · [Unrestricted question](research/records/off-diagonal-witness-on-a-mutually-detecting-pair.json) |
+| <a name="reciprocal-primes-outside-the-proved-ranges"></a>Reciprocal witnesses with a nonsquare odd term | For $G=1$, an ordinary pair exists through $R^{14}$, and at every height when two terms are cubes outside six. Its only forward witness might be the chosen prime label. Within $H\le R^5$, 52 auxiliary equations describe possible failures of reciprocity. With [two whole odd squares](#reciprocal-primes-from-two-odd-squares) the reciprocal pair exists at every height. [Classification](ReciprocalWitnesses.md) · [Ordinary pairs](CubicPairDetection.md) · [Unrestricted question](research/records/off-diagonal-witness-on-a-mutually-detecting-pair.json) |
 | <a name="odd-multiplicity-above-three-at-least-height"></a>Odd multiplicity above three at least height | For squarefree part $d=2,3,6$ on the even term, a smaller sum still needs to retain three nonunit powers. At $d=2$ the two ordered roots need independent real unit tests to be rational and then give a lower bound for the height. Reopen with a forced third power on a smaller sum or a contradictory upper bound. [Square norm](SquareNormHalves.md) · [Ordered roots](OrderedSquareRoots.md) · [Standing question](research/records/odd-multiplicity-above-three-at-least-height.json) |
 | <a name="computing-the-height-at-bounded-radical-quality"></a>Computing the height at bounded radical quality | In the remaining finite list for $K\ge385/23$, rational coordinates on the fixed curves have reduced denominators $z^b,z^a$. A bound in $K$ on the largest prime of $z$ would give a computable height ceiling. Isolated solutions and families of unbounded radical quality still require separate arguments. [Denominator bound](BoundedRadicalQuality.md#the-denominator-in-an-effective-height-bound) · [Research record](research/records/effective-height-for-bounded-radical-quality.json) |
 | <a name="the-remaining-split-fifth-power"></a>The remaining split fifth power | In the last two-square ordering the smaller height from the norm in $\mathbb Z[\sqrt{-2}]$ has 3-adic depth $\beta/s$. The tested local conditions allow $\beta=s$, which gives depth one. Reopen with a global restriction on the two coordinates or a descent retaining three whole powers. [Residual equation and local controls](ShallowSquarePairs.md#the-one-remaining-norm) · [Two-square question](research/records/detecting-pair-when-two-terms-are-squares-outside-six.json) |

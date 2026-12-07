@@ -127,9 +127,16 @@
       "command": "python3 -B verify_full_support.py",
       "domain": "The two hash-pinned published support tables with 432,408 and 1,663,449 ordered triples.",
       "scope": "Replays the known R>10^7 input at every height. Neither table contains a triple with cube-full product. Completeness uses von Känel–Matschke's Theorem B. The H≥2^80 input uses Sikora's independent published search."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "OddSquareWitnesses.md",
+      "scope": "Subsequent proof gives a reciprocal pair for two whole odd squares at every height, with a choice among whole labels. Any still-uncovered equality has a nonsquare odd term.",
+      "revision": "dd1aa0a4df79e53fa4d908f648fe4af6ab432a7b"
     }
   ],
-  "remaining": "The 52 equations give qualitative finiteness only. It remains to exclude proper points with all original powers and the reciprocal divisibility alternatives, including a single least counterexample. For H>R⁵ the universal reciprocal implication remains open, including when G=2 supplies an ordinary pair. At G=1 even an ordinary pair is not known in general. A forbidden base divisor remains unforced in all positive cases.",
+  "remaining": "The 52 equations give qualitative finiteness only. Within R³<H≤R⁵ the remaining failures would have a nonsquare odd term and all three original powers. At greater height the case with a nonsquare odd term stays open in general. The subsequent all-height proof for two odd squares includes every G=2 equality. A forbidden base divisor remains unforced.",
   "related": [
     {
       "relation": "extends",

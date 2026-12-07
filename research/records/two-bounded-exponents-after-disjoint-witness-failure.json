@@ -1,0 +1,87 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "two-bounded-exponents-after-disjoint-witness-failure",
+  "question": "Does failure of every retained-prime test bound two exponents when no large exponent is shared?",
+  "source": "Results.md#two-bounded-exponents-after-failure-at-every-disjoint-label",
+  "based_on": "dd1aa0a4df79e53fa4d908f648fe4af6ab432a7b",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Let X+Y=H be any primitive positive equality in three nonunit powers. Write V=XYH, D=sf(V), and E for the even term. Use every actual reduced label on each complete term, either 4 or an odd prime. Height, ordering, squarefree part and prime supports are unrestricted."
+    },
+    {
+      "role": "extra",
+      "statement": "No prime p≥5 is an exponent of two distinct complete terms. For every actual prime label p≥5 and every odd prime ℓ≠p, the depth vℓ(V) is divisible by p. The prime 3 participates in this test. A reverse witness is not required."
+    },
+    {
+      "role": "reported",
+      "statement": "Two whole odd squares supply a retained odd prime at every height with all squarefree parts allowed, as well as a reverse witness on the same pair. A total failure therefore has a nonsquare odd term.",
+      "source": "OddSquareWitnesses.md"
+    },
+    {
+      "role": "reported",
+      "statement": "Given two bounded labels on different terms, fixing D yields finitely many primitive heights by the fixed-signature argument with the third square class.",
+      "source": "ConicPowerFactors.md#the-radical-range-for-two-bounded-labels"
+    }
+  ],
+  "claim": "Give a single computable function M(D) such that in every equality satisfying these assumptions, two distinct whole terms each admit a reduced label at most M(D). Equivalently in the case without a shared large label, every equality supplies an odd retained prime for the classical comparison or has two labels bounded in terms of D.",
+  "connection": "This would give finitely many heights at each D throughout the part of the disjoint-label case where the classical comparison cannot be started. A retained prime on the complementary branch still requires a forbidden divisor of the chosen base. Individual exceptional heights, varying D and the shared-label branch are separate questions.",
+  "method": "Use failure at every designation on both odd terms. The odd term prime to a given large p becomes a whole pth power. Thus the even term carries only a small label. Test the two genuine odd powers with their characteristic primes on opposite odd terms of even depth, and all other odd depths divisible by the respective label, for a bound on at least one odd-term label. Keep the original even cube or fourth power in the same equation.",
+  "outcome": "open",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "OddSquareWitnesses.md",
+      "scope": "Finishes the retained-prime alternative whenever both odd terms are squares, at every height, including unrestricted squarefree part and disjoint actual labels."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "FreyWitnessFrobenius.md#can-the-two-companion-powers-force-a-forbidden-divisor",
+      "scope": "The classical forbidden-divisor comparison applies to any actual prime label at least five as soon as a different odd prime of indivisible depth exists. It does not assume a reverse witness."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "DiagonalFreyPrime.md#using-all-labels-on-the-same-equality",
+      "scope": "Tracks the unique prime of indivisible odd depth at a failing label and the dyadic and characteristic-prime restrictions across a presentation. The Wieferich congruence alone yields no bound."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "CompanionExponentDivisors.md#what-remains-at-fixed-squarefree-product",
+      "scope": "Earlier divisibility restrictions permit exceptional unit congruences. These do not impose indivisibility at just one odd prime for each characteristic."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "ConicPowerFactors.md#the-radical-range-for-two-bounded-labels",
+      "scope": "Proves two-label bounds in specified radical ranges and gives fixed-D finiteness once two labels on distinct terms are bounded."
+    }
+  ],
+  "remaining": "If the even term has a large label, failure forces a shared label. In the remaining case the even term carries a label 3 or 4. A small label on either odd term, or an odd depth of any large characteristic on its opposite odd term, supplies a second bounded label. With all those depths even, no computable bound in D for an odd-term label is known. A condition on a fixed Wieferich prime or on an imposed finite support would leave this case open.",
+  "related": [
+    {
+      "relation": "consults",
+      "id": "reciprocal-witnesses-with-two-odd-square-terms"
+    },
+    {
+      "relation": "depends_on",
+      "id": "simultaneous-singleton-witnesses"
+    },
+    {
+      "relation": "consults",
+      "id": "two-exponents-when-every-large-label-divides-a-companion"
+    },
+    {
+      "relation": "consults",
+      "id": "two-exponents-from-the-squarefree-part-of-the-product"
+    },
+    {
+      "relation": "consults",
+      "id": "force-forbidden-base-divisor"
+    }
+  ]
+}

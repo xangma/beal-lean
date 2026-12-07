@@ -59,9 +59,16 @@
       "covers": "support",
       "source": "ReciprocalWitnesses.md",
       "scope": "Proves the pair exists for H≤R³, also for G=2 and H≤R⁵. For H≤R⁵ all failures lie on 52 fixed proper equations with further restrictions (4)–(6). At unrestricted height the fixed-pair criterion (1), the three-large-label argument under the pair hypothesis and the repeated-label cofactor consequence still apply."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "OddSquareWitnesses.md",
+      "scope": "Subsequent proof gives a reciprocal pair for two whole odd squares at every height, with a choice among whole labels. Any still-uncovered equality has a nonsquare odd term.",
+      "revision": "dd1aa0a4df79e53fa4d908f648fe4af6ab432a7b"
     }
   ],
-  "remaining": "At R³<H≤R⁵ only G=1 remains, with the prime 5 or 7 the sole witness above 3 for its label, on the other odd term. The signed equations have finitely many proper points but the eligible points are undetermined. The square branch now has the full reciprocal pair at every height. Above R⁵ on G=1 a pair of ordinary witnesses can still lose its off-p member or have only small labels. Even two reciprocal witnesses do not place a forbidden divisor on the designated base.",
+  "remaining": "Above R³, any unresolved case has a nonsquare odd term and G=1. Through R⁵ the possible failures obey the 52-equation classification with label 5 or 7. At unrestricted height an ordinary pair on this remaining geometry can lose its only forward witness at its own characteristic or carry only small labels. Even a reciprocal pair leaves the forbidden base divisor unforced.",
   "related": [
     {
       "relation": "depends_on",
