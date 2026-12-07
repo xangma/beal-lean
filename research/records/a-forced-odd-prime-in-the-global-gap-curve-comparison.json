@@ -1,0 +1,33 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "a-forced-odd-prime-in-the-global-gap-curve-comparison",
+  "question": "Can an odd prime forced by the squarefree parts distinguish the global comparisons?",
+  "source": "Results.md#a-forced-odd-prime-in-the-global-gap-curve-comparison",
+  "based_on": "85f4b05f4a127761c3ffdb3fc8cbb535453615f4",
+  "hypotheses": [
+    {"role": "setting", "statement": "Fix N=sf(XYH(X−Y)) for a primitive equality X+Y=H, X>Y=w^s>1. Each of X,Y,H is a whole power with its own reduced exponent, either 4 or an odd prime. Set g=X−Y and L=Q(√g,√X,√H). Allow every rank, height and placement of the even term."},
+    {"role": "extra", "statement": "Work on sf(Y) in {1,2}, 3∤Y, with s a sufficiently large prime in terms of N. For the test of the specific twist at the same time as its match at 2 and 3, further restrict to 6|X and v₂(X)≥8."},
+    {"role": "reported", "statement": "Each sign gives a lower-level comparison from a finite list over L, with rational Hecke eigenvalues, level supported above 2 and trace +2 at the places over 3. A given comparison need not descend to a rational curve or admit a known elliptic realization.", "source": "SquareSummandThree.md#dyadic-level-and-rational-eigenvalues"},
+    {"role": "reported", "statement": "On the specified even-larger-summand placement the terms give one eligible twist for each sign with the correct conductor and full local s-torsion match at 2 and 3. The global comparison may involve another form.", "source": "SquareSummandThree.md#a-twist-supplied-by-the-integer-point"}
+  ],
+  "claim": "For every such primitive three-power equality and every tuple of one admissible lowered form per sign, does some sign have a place above an actual prime ℓ≥5 dividing the squarefree part of g, X or H where its signed cubic and its designated form have different Frobenius traces? Determine what the squarefree allocation forces and the scope of any result proved for a specified target or placement.",
+  "connection": "For ℓ≠s a global residual match makes the trace difference divisible by s. The primes in the test divide fixed N, the point-count intervals are finite and the lowered forms have rational eigenvalues. A discrepancy for every tuple would bound s in terms of N alone. The fixed-label theorem would then give qualitative finiteness of the three-power heights for each N. Isolated equalities and variation in N would still require a separate argument.",
+  "method": "Use primitivity, the actual even power and the squarefree classes of g,X,H to force an eligible prime, recording which term it divides. In the normalization Gτ, test the reductions when the middle root or an endpoint vanishes, keeping the residue degree and twist. Compare the explicit twist first and then the finite list of allowed forms at fixed N, using restrictions from the two companion powers where available.",
+  "outcome": "open",
+  "evidence": [
+    {"kind": "written_proof", "covers": "support", "source": "SquareSummandThree.md#the-marked-trace-and-rational-descent", "scope": "Establishes the common trace at 3 and restrictions on rational base changes before the new test."},
+    {"kind": "written_proof", "covers": "support", "source": "SquareSummandThree.md#a-twist-supplied-by-the-integer-point", "scope": "Gives the normalized family Gτ and the exact two-place match with the twist in one placement. The proof does not determine its Frobenius traces at the primes in the new question."},
+    {"kind": "written_proof", "covers": "support", "source": "SummandGapDoubling.md#rational-halves", "scope": "Gives the square-class obstruction from the actual even power, relevant to forcing an odd prime onto a radicand."},
+    {"kind": "written_proof", "covers": "support", "source": "SummandGapDoubling.md#finiteness-from-one-bounded-label", "scope": "Converts one bounded actual exponent into finiteness of heights at fixed N and arbitrary rank."}
+  ],
+  "remaining": "Prove which primes and reductions the equality forces. Determine whether they yield a trace discrepancy for every possible simultaneous comparison. If an allowed prime or tuple of local traces can match, specify its arithmetic hypotheses and whether the example has all three whole powers. The global residual isomorphism and the existence of a primitive equality remain open.",
+  "related": [
+    {"relation": "extends", "id": "the-trace-at-three-for-square-or-twice-square-smaller-summands"},
+    {"relation": "depends_on", "id": "dyadic-level-and-marked-trace-at-three"},
+    {"relation": "depends_on", "id": "a-matching-twist-for-the-even-larger-summand"},
+    {"relation": "consults", "id": "elliptic-targets-for-the-marked-trace-at-three"},
+    {"relation": "consults", "id": "no-rational-half-on-the-summand-gap-curve"},
+    {"relation": "consults", "id": "one-bounded-label-gives-finite-heights-on-the-summand-gap-curve"}
+  ]
+}

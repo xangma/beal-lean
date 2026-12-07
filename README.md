@@ -6,11 +6,11 @@
 
 ## Current direction
 
-### Can the trace at 3 rule out the remaining modular comparisons at fixed N?
+### Can an odd prime forced by the squarefree parts distinguish the global comparisons?
 
-Write $X+Y=H$ with $X>Y=w^s$ and fix the squarefree part $N$ of $XYH(X-Y)$. Every odd prime $q$ dividing $Y$ bounds $s$ in terms of $N$ and $q$, independently of height and rank. If the squarefree part of $Y$ has an odd factor, the equality supplies such a $q$ among the primes of $N$. Only finitely many heights then remain at that $N$. Along any unbounded sequence at fixed $N$, the smaller summand must eventually be a square or twice a square, and its least odd prime divisor must tend to infinity. [Odd-prime theorem and height consequence](SmallerSummandRoots.md) · [Rank-one finiteness](SummandGapDoubling.md#finiteness-from-one-bounded-label)
+Write $X+Y=H$ with $X>Y=w^s$ and fix the squarefree part $N$ of $XYH(X-Y)$. Along an unbounded sequence at this $N$, the smaller summand must eventually be a square or twice a square, with its least odd prime divisor tending to infinity. In this branch the four signed elliptic curves all have eight points over the residue field at 3, giving trace $+2$. This rules out untwisted elliptic base changes from the rationals. When $6\mid X$ and $256\mid X$, the integers supply a twist with the required conductor and identical local $s$-torsion at both 2 and 3 for every large prime $s$. [Earlier finiteness theorem](SmallerSummandRoots.md#consequence-for-heights) · [Trace and matching twist](SquareSummandThree.md)
 
-The next test uses 3 on these remaining summands. If $3\mid Y$, the odd-prime theorem already applies. Otherwise $X-Y,X,H$ give all three residues modulo 3. For the elliptic curves built from their signed square roots, what point count does this force at 3? Can that count and the behavior at 2 exclude every modular form matching a large exponent? The answer must allow forms defined over the field of the roots as well as curves coming from the rationals. [Research record](research/records/the-trace-at-three-for-square-or-twice-square-smaller-summands.json) · [Precise test](Results.md#the-trace-at-three-on-the-remaining-smaller-summands)
+The next test asks which odd primes of $N$ the equality forces onto the gap $X-Y$, the larger summand $X$, or the height $H$. A discrepancy in the point count would bound $s$ for that candidate. If every candidate for one of the four signs has such a discrepancy, the equality itself has bounded $s$ at that $N$. The three exponents can all differ. [Research record](research/records/a-forced-odd-prime-in-the-global-gap-curve-comparison.json) · [Precise test](Results.md#a-forced-odd-prime-in-the-global-gap-curve-comparison)
 
 
 ## Pathways to resolving the conjecture
@@ -28,7 +28,7 @@ config:
 ---
 flowchart TD
     accTitle: Which arguments reach a primitive Beal equality
-    accDescr: Solid arrows record proved implications and dotted arrows mark open questions. At fixed N an odd divisor of the smaller summand bounds its exponent in terms of that prime at every rank. The active question tests the trace at 3 when the smaller summand is a square or twice a square.
+    accDescr: Solid arrows record proved implications and dotted arrows mark open questions. The trace at 3 excludes untwisted rational elliptic targets. A twist matches locally at 2 and 3 when the larger summand is divisible by 3 and 256. The active question tests primes forced onto the gap, the larger summand or the height.
     B["A hypothetical primitive equality"]
     B -->|Squarefree parts of all three terms| SC["A smaller positive primitive sum exists<br/>in the same three square classes"]
     SC --> SM["Retired · Use a minimum-height conic point<br/>to descend with all three powers"]
@@ -316,7 +316,11 @@ flowchart TD
     BGSRT --> BGSQS["At fixed N, unbounded heights require a square<br/>or twice a square with growing least odd prime"]
     BGLAB --> BGSQS
     BGSRT --> BGS2["Retired · Remove the prime 2 by changing<br/>the signs of the three roots"]
-    BGSQS -.-> BGS3["Can the trace at 3 exclude the remaining<br/>modular comparisons?"]
+    BGSQS -->|Smaller summand prime to 3| BGS3["All four signs have trace +2 at 3<br/>Untwisted rational elliptic targets are excluded"]
+    BGS3 -->|Larger summand divisible by 3 and 256| BG23T["The terms supply a twist matching the conductor<br/>and the local s-torsion at 2 and 3"]
+    BG23T --> BG23R["Retired · Exclude every target<br/>using only 2 and 3"]
+    BGS3 -.-> BGODP["Can a prime forced onto the gap or a companion<br/>distinguish the global comparisons?"]
+    BG23T -.-> BGODP
     ODC -->|Reciprocal sum below two thirds| OPE["The cutoff gives an explicit<br/>upper bound for the height"]
     OPF -.-> OPH["Parked · Compute a height ceiling<br/>on the remaining equations"]
     B -->|Within the proved height ranges| OPW["One companion prime has odd multiplicity<br/>indivisible by the designated exponent"]
@@ -343,7 +347,7 @@ flowchart TD
     BCP -->|Three distinct primes in every remaining failure| WDP["Each term prime to six has two<br/>distinct whole prime exponents"]
     WDP -->|Each label is its only odd witness| WQG["Both primes satisfy mutual congruences<br/>modulo their squares"]
     WDP -.-> WRP["Parked · Force a different odd witness<br/>at one of the two whole prime exponents"]
-    class BGS3 active
+    class BGODP active
     click B href "Beal.lean"
     click SC href "#a-smaller-sum-in-the-same-square-classes"
     click SM href "#minimum-height-conic-descent"
@@ -501,7 +505,10 @@ flowchart TD
     click BGSRT href "#an-odd-prime-on-the-smaller-summand"
     click BGSQS href "#the-remaining-smaller-summands-at-fixed-n"
     click BGS2 href "#removing-two-with-the-three-root-differences"
-    click BGS3 href "#current-direction"
+    click BGS3 href "#the-marked-trace-at-three"
+    click BG23T href "#the-local-twist-on-the-even-larger-summand"
+    click BG23R href "#the-two-place-test-for-a-global-comparison"
+    click BGODP href "#current-direction"
     click OPE href "#bounding-the-primes-of-odd-multiplicity"
     click OPH href "#computing-height-from-odd-multiplicity-primes"
     click OPW href "#one-prime-for-both-multiplicity-tests"
@@ -636,6 +643,8 @@ Each route links to its hypotheses and evidence. The [full results catalogue](Re
 | <a name="one-bounded-exponent-on-the-summand-gap-curve"></a>One bounded exponent on the summand-gap curve | If $N$ is fixed and one of the actual exponents belongs to a fixed finite set, the denominator theorem of Everest–Reynolds–Stevens gives finitely many heights at every rank. A numerical height ceiling remains open. [Proof](SummandGapDoubling.md#finiteness-from-one-bounded-label) · [Record](research/records/one-bounded-label-gives-finite-heights-on-the-summand-gap-curve.json) |
 | <a name="an-odd-prime-on-the-smaller-summand"></a>An odd prime on the smaller summand | For every actual odd prime $q\mid Y=w^s$, the exponent satisfies $s\le\max\{M_0(N),(1+\sqrt q)^{2d(N)}\}$ at any rank. The exponent estimate needs only this one whole power. [Proof](SmallerSummandRoots.md) · [Record](research/records/an-odd-prime-bounds-the-smaller-summand-exponent.json) |
 | <a name="the-remaining-smaller-summands-at-fixed-n"></a>The remaining smaller summands at fixed N | At fixed $N$, only finitely many three-power heights have an odd factor in $\operatorname{sf}(Y)$, or an odd divisor of $Y$ in a given finite set. An unbounded sequence must eventually have $\operatorname{sf}(Y)=1$ or $2$ and its least odd divisor tending to infinity. [Finiteness deduction](SmallerSummandRoots.md#consequence-for-heights) · [Unrestricted question](research/records/the-smaller-summand-exponent-from-three-square-roots.json) |
+| <a name="the-marked-trace-at-three"></a>The marked trace at three | When $\operatorname{sf}(Y)=1$ or $2$ and $3\nmid Y$, all four signed cubics have trace $+2$ at every place over 3. At sufficiently large $s$, every lowered form has rational eigenvalues and that trace. The trace excludes untwisted rational elliptic base changes. Dyadic inertia also excludes elliptic targets with complex multiplication. [Proof](SquareSummandThree.md) · [Level and trace](research/records/dyadic-level-and-marked-trace-at-three.json) · [Elliptic targets](research/records/elliptic-targets-for-the-marked-trace-at-three.json) |
+| <a name="the-local-twist-on-the-even-larger-summand"></a>The local twist on the even larger summand | In the same branch, if $6\mid X$ and $v_2(X)\ge8$, each sign supplies a twist of $y^2=x^3+2x^2+2x$ having the full local $s$-torsion at every place over 2 and 3 for prime $s\ge7$. Its conductor equals the lowered level when level lowering applies. [Proof](SquareSummandThree.md#a-twist-supplied-by-the-integer-point) · [Record](research/records/a-matching-twist-for-the-even-larger-summand.json) |
 | <a name="multipliers-of-the-three-factor-ratios"></a>Multipliers of the three factor ratios | For every primitive equality the right-hand ratio has a finite multiplier list computable from its square classes. For each nonsplit summand the remaining multiplier is determined by one ordinary real unit exponent modulo its label. At an odd summand of prime exponent $p\ge5$, a fundamental unit that fails to be a local $p$th power at a prime of either companion forces that residue to vanish. [Ideal and unit calculation](IntrinsicFactorMultipliers.md) · [Research record](research/records/ordinary-unit-criterion-for-the-intrinsic-factor-ratios.json) |
 | <a name="target-genera-at-the-smaller-exponent"></a>Target genera at the smaller exponent | For distinct odd primes $p<q$, take $p$ outside the finite set for the square classes. Over the field of the marked point, and over every extension of degree prime to $q$, every nonconstant map to a positive-genus curve has target genus divisible by $(q-1)/2$. One eligible place with ramification index prime to $q$ suffices. The point supplies no target of bounded positive genus. [Proof](ConicClusterInertia.md#dimensions-over-the-field-of-definition) · [Research record](research/records/cyclotomic-inertia-on-the-two-conic-clusters.json) |
 | <a name="the-point-on-the-four-factor-curve"></a>The point on the four-factor curve | Two distinct odd labels $p,q$ give a point on a twist of $y^q=(x^p-1)/(x^p+1)$ over a field of degree at most four. At every prime outside $2D$, the two factor ratios recover half the full multiplicities on the two selected terms. The third exponent constrains the remaining coordinate. [Proof](FourConicFactorQuotients.md#the-twist-from-the-actual-terms) · [Research record](research/records/twist-from-four-marked-conic-factors.json) |
@@ -898,6 +907,7 @@ Each route links to its hypotheses and evidence. The [full results catalogue](Re
 | <a name="taking-the-norm-after-adjoining-a-root"></a>Taking the norm after adjoining a root | On a primitive sum with one global 29th power and two squares of maximal exponent two, the primes 46691 and 166867 have positive norm contributions and zero signed contributions. At 46691 every relative residue degree is one. The missing-root case for a genuine three-power equality remains open. [Example and scope](CommonTraceNorm.md#a-fixed-conic-with-the-wrong-rational-sign) · [Refuted local inference](research/records/common-trace-norm-after-adjoining-the-unit-roots.json) |
 | <a name="rational-nondivisibility-at-higher-rank"></a>Rational nondivisibility at higher rank | At rank $\rho\ge2$, exactly $2^{\rho-1}-1$ nonzero classes in the rational local subgroup have first binary digit zero. Each passes all four halving tests and has ordinary rational points of arbitrarily large depth. The example $49+32=81$ retains two whole powers and fails the third at 7. [Proof and example](SummandGapDoubling.md#what-survives-at-higher-rank) · [Standing three-power question](research/records/rational-doubling-and-the-even-exponent-on-the-gap-curve.json) |
 | <a name="removing-two-with-the-three-root-differences"></a>Removing two with the three root differences | For prime $s\ge7$, a pole of $j$ at 2 retains inertia of order divisible by $s$. Every other sign choice has potentially good reduction. Thus changing signs gives no multiplicative prime at 2 that disappears from the comparison level. [Calculation](SmallerSummandRoots.md#all-signs-at-two) · [Record](research/records/dyadic-conductor-of-the-three-root-differences.json) |
+| <a name="the-two-place-test-for-a-global-comparison"></a>The two-place test for a global comparison | A local comparison at 2 and 3 can succeed at every sign on the same primitive inputs. Explicit sums realize two independent, arbitrarily large exponents and have a prime of multiplicity one on the height. Whether the height can also be a whole power and admit a global comparison remains open. [Construction and scope](SquareSummandThree.md#what-the-local-match-leaves) · [Matching twist](research/records/a-matching-twist-for-the-even-larger-summand.json) |
 | <a name="bounded-genus-from-four-factor-symmetries"></a>Bounded genus from four-factor symmetries | Over the algebraic closure the least positive genus of a symmetry quotient is exactly $(p-1)(q-1)/4$ for every pair of distinct odd primes. The Klein four group attains it on every geometric twist. [Full classification](FourConicFactorQuotients.md#minimum-positive-quotient-genus) · [Research record](research/records/minimum-positive-genus-of-the-four-factor-quotients.json) |
 | <a name="the-combined-height-and-prime-factor-tests"></a>The combined height and prime-factor tests | At squarefree part $D=10$, three coprime integer powers pass the real-size, prime-power and divisor-count estimates, including the full multiplicities plus one digit at 2 and 5. Their two smallest exponents have product growing faster than $\log H$. Their sum misses exact addition at a prime outside $2D$. [Construction and failed divisibility](FixedSquarefreeExponentProduct.md) · [Refuted bound for these tests](research/records/two-smallest-exponents-from-combined-tests-at-fixed-squarefree-part.json) |
 | <a name="counting-the-marked-frey-quotients"></a>Counting the marked Frey quotients | The rank and the number of pairs are both $p+1$. The unit-equation count therefore holds for every $p$, and taking the two full norms gives a sum below one. Bounding this rank at fixed $D$ would already require bounding the exponent. [Consequence for Beal](FreyIsogenyUnitPairs.md#consequence-for-an-actual-equality) · [Research record](research/records/rank-of-unit-pairs-from-cyclic-frey-isogenies.json) |
