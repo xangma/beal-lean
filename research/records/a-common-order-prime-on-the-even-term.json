@@ -4,7 +4,7 @@
   "id": "a-common-order-prime-on-the-even-term",
   "question": "Do both odd-term exponents constrain the same prime of the even term?",
   "source": "Results.md#the-two-odd-exponents-at-one-prime-of-the-even-term",
-  "based_on": "e2b242ec19bcb9fd15273295ef6a785124ef0b60",
+  "based_on": "17248d1697d8a37c7d63aca4c77f6d2b75bcdfaa",
   "hypotheses": [
     {
       "role": "setting",
@@ -26,7 +26,7 @@
   ],
   "claim": "There is a computable function B of D such that, for every equality and each presentation satisfying p,q>B(D) as above, there is an odd prime ℓ dividing the even term, outside 2Dpq, for which both p divides ℓ−χᵢ(ℓ) and q divides ℓ−χⱼ(ℓ). The same rational prime must satisfy both conditions, with its actual splitting signs.",
   "connection": "A proof would eliminate every even base with no such common divisor when the two odd terms have large distinct prime exponents, including all powers of two in that range. A common prime satisfies pq | ℓ²−1. Its existence alone leaves its size and the exponents unbounded and leaves Beal open.",
-  "method": "Compare both quadratic descents on the same even term. First check when the odd-term normalized ratio powers give the exact generators used in the real and imaginary trace factorizations. Where both generators exist, bound the contribution of each prefactor and remove the exceptional depths at 2,p,q and primes of D. Test whether an actual common prime remains among the cofactor divisors and verify its two signs. Then track the real unit classes on the original three-power equality to decide which cases the argument covers. The common divisor remains to be forced when an extraction is obstructed.",
+  "method": "With B(D)=max(5,3D), remove the fixed class-number exponent by Bézout and compare the normalized ratio with the generator and its conjugate. Intersect the two corrected squared trace cofactors as divisors of the same E. The real difference trace bounds the odd height by E raised to p/(p−1), including a smaller even summand. Test the surviving fundamental unit against the actual companion primes.",
   "outcome": "open",
   "evidence": [
     {
@@ -52,9 +52,15 @@
       "covers": "support",
       "source": "IntrinsicFactorMultipliers.md#a-primitive-integer-control-with-arbitrary-real-unit-residue",
       "scope": "The fixed-allocation integer example has one genuine high exponent and realizes every real unit residue on that term. Its two companion higher powers fail, and it does not decide the common-prime claim."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "CommonEvenOrderPrimes.md",
+      "scope": "Both roots in their intrinsic fields force a common part of full multiplicities exceeding one, with explicit size, both exponents’ splitting signs and equal first depths on each common prime. At odd height only the real summand extraction needs a unit test. At even height every nonsplit real extraction needs one. At a prime satisfying one order and missing the other, the second real unit is automatically a local power away from 2Dpq. A nonzero real residue leaves an irreducible degree-r unit-twisted trace binomial. This does not decide the requested congruences on that branch."
     }
   ],
-  "remaining": "A single cofactor calculation can put its order condition on a prime of the even term. Two individually supplied primes can differ. Establish an overlap with the required signs, or identify the surviving ranges and the effect of nontrivial real unit classes. Small or repeated odd-term labels are outside this question.",
+  "remaining": "Without a common prime there must be a nonsplit odd summand whose ordinary unit residue is nonzero while its fundamental unit is a local power over every companion prime. At odd height this concerns the unique odd summand, at even height at least one of the two. The three whole powers have yet to rule out this alternative or to force the simultaneous congruences there by another argument. Such a unit blocks the trace factorization, and does not imply failure of the congruences.",
   "related": [
     {
       "relation": "extends",

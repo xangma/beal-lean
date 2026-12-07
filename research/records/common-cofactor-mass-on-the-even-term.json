@@ -1,0 +1,102 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "common-cofactor-mass-on-the-even-term",
+  "question": "How much of the even term belongs to both ordinary trace cofactors when the two odd-term ratios have roots?",
+  "source": "CommonEvenOrderPrimes.md",
+  "based_on": "17248d1697d8a37c7d63aca4c77f6d2b75bcdfaa",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Take any positive primitive M₁+M₂=M₃ in three nonunit whole powers, with Mₐ=dₐzₐ², A=(d₁,d₂,−d₃), D=d₁d₂d₃ and unique even E=wˢ, s independently 4 or an odd prime. Prime supports, valuations and summand ordering are free."
+    },
+    {
+      "role": "extra",
+      "statement": "The two odd terms have selected distinct prime labels p,q>max(5,3D). At odd height call the summand label p and the height label q. Each nonsplit real odd summand has zero intrinsic ordinary unit residue at its own label. This last hypothesis is satisfied if the fundamental unit is a local nonpower over any actual companion prime for each such field."
+    },
+    {
+      "role": "reported",
+      "statement": "An odd isolated term has trivial dyadic multiplier. The height ratio then has only torsion left, the rational split ratio is automatically a power, and the companion powers force the ratio to be a local power on their full support at labels ≥5.",
+      "source": "IntrinsicFactorMultipliers.md#what-the-two-companion-powers-impose"
+    }
+  ],
+  "claim": "Let εᵣ=[r|E], μ=lcm(2,s), ρᵣ=1+2εᵣ/(μ−2), E_{2D} the full 2D-supported part of E, and τ=1 at even height or p/(p−1) at odd height. The product G on primes common to both corrected trace cofactors, counted at their original valuations in E, satisfies G≥E_{2D} E^(1−ρ_p/p−τρ_q/q)>1 and is a μth power. Each ℓ|G lies outside 2Dpq, has both signed order conditions, and gives exact depth vℓ(E)/2 on both trace-generator ratios raised to their respective group orders. At every ℓ|E outside 2D the signs multiply to (−1/ℓ). The cofactor estimate itself holds for p,q≥5 prime to D whenever both actual generators have roots.",
+  "connection": "On this branch a counterexample at any height requires a divisor of the even base meeting both signed congruences. The original even exponent forces joint depth a positive multiple of s/gcd(2,s). No bounded support, least-height descent or preassigned prime is used. The order condition concerns a companion of the two isolated odd bases.",
+  "method": "Pass from each ratio class to the integral generator using the signed power norm. Write the same E=Nᵣ* (Tᵣ*)² with coprime factors in both descents, retaining 2,D and the separate corrections at p and q. Their exact common part is E/lcm(Nₚ*,N_q*). Bound Nᵣ before correction by the real power mean, the real difference trace, and the imaginary prefactor sum. Use the original even exponent at a corrected characteristic. Compare the two residue-group orders and their first valuations at each remaining prime.",
+  "outcome": "proved",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "CommonEvenOrderPrimes.md",
+      "scope": "All-height proof for the stated real unit hypotheses or the two actual trace roots. Gives exact common-part identity, correction cost, odd-height size comparison at every summand proportion, the sign product, simultaneous valuations, and the precise nonzero-unit obstruction."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "CommonEvenOrderPrimes.lean",
+      "declaration": "Beal.CommonEvenOrderPrimes.common_cofactor",
+      "command": "lean CommonEvenOrderPrimes.lean",
+      "scope": "For arbitrary divisors a,b of E, proves gcd(E/a,E/b)=E/lcm(a,b)."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "CommonEvenOrderPrimes.lean",
+      "declaration": "Beal.CommonEvenOrderPrimes.height_from_difference_trace",
+      "command": "lean CommonEvenOrderPrimes.lean",
+      "scope": "For natural B≥2 and 2Bᵏ≤E, proves (E+B^(k+1))ᵏ<E^(k+1). The real trace supplies this input for k=p−1."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "CommonEvenOrderPrimes.lean",
+      "declaration": "Beal.CommonEvenOrderPrimes.mixed_mass_margin",
+      "command": "lean CommonEvenOrderPrimes.lean",
+      "scope": "Cleared-denominator 1/10 lower bound for the mixed exponent for all integers p,q≥5 at the maximum correction cost."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "CommonEvenOrderPrimes.lean",
+      "declaration": "Beal.CommonEvenOrderPrimes.sign_product",
+      "command": "lean CommonEvenOrderPrimes.lean",
+      "scope": "Exact conic identity proving the sign-product congruence after reduction. The norm-one group and its valuations are handled in the written proof."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://www.jmilne.org/math/CourseNotes/ANT.pdf#page=72",
+      "scope": "Theorem 4.3 gives the ordinary ideal-class representative norm bound. The proof note counts ideals to obtain h(K)≤3D for all signed quadratic radicands from this allocation."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "RealQuadraticTraces.md#varying-even-right-bases",
+      "scope": "Earlier inequality (5) for the even-height square coordinate under both injective localizations. The mixed-signature estimate and the exact overlap after both characteristic corrections are proved here."
+    }
+  ],
+  "remaining": "At least one real term may have nonzero unit residue. After principalization its twisted binomial is irreducible of degree its label over the intrinsic field. It remains open whether the global powers force the prime congruences in these cases. Supports and label sizes remain free even when a common prime is forced.",
+  "related": [
+    {
+      "relation": "extends",
+      "id": "a-common-order-prime-on-the-even-term"
+    },
+    {
+      "relation": "depends_on",
+      "id": "ordinary-unit-criterion-for-the-intrinsic-factor-ratios"
+    },
+    {
+      "relation": "depends_on",
+      "id": "when-changing-the-isolated-term-can-lower-height"
+    },
+    {
+      "relation": "depends_on",
+      "id": "complementary-lehmer-power-factors-of-a-primitive-sum"
+    },
+    {
+      "relation": "consults",
+      "id": "exponent-bound-after-quadratic-descent-with-one-obstruction-per-summand"
+    }
+  ]
+}

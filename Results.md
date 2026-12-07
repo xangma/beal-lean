@@ -430,9 +430,15 @@ Write $M_1+M_2=M_3$ for a primitive equality of nonunit powers, $M_a=d_a z_a^2$,
 $$
 p\mid\ell-\chi_i(\ell),\qquad q\mid\ell-\chi_j(\ell)?
 $$
-The signs can differ. At such a prime $pq\mid\ell^2-1$, so a bound on $\ell$ would bound both labels. The existence of one common prime is open. A proof would exclude every even base lacking such a divisor in the stated large-exponent range, including a power of two. [Research record](research/records/a-common-order-prime-on-the-even-term.json)
+At any $\ell\mid E$ outside $2D$ the signs multiply to $(-1/\ell)$. A common prime gives $pq\mid\ell^2-1$. Whether every equality supplies one remains open. [Research record](research/records/a-common-order-prime-on-the-even-term.json)
 
-Compare the two factorizations of the *same* $E$ when the odd-term ratios admit the respective roots in their intrinsic fields. The existing descents identify order conditions at primes of each individual cofactor. Their prefactors and the possible corrections at $p,q$ must be accounted for before an overlap can be deduced. An odd right-hand term gives an imaginary quadratic field. Each odd summand gives a real or split field. The multiplier theorem specifies when an ordinary unit can block the real root, even if every companion-prime test passes. [Real trace factors](LeastHeightDescent.md#the-two-real-orderings-of-the-same-pair) · [Imaginary trace factors](ComplementaryLehmerPowers.md#prime-support-and-a-smaller-equality) · [Odd-term unit criterion](IntrinsicFactorMultipliers.md#what-the-two-companion-powers-impose)
+**A common prime is forced when both intrinsic ratios have roots at their respective labels.** Take $p,q>\max(5,3D)$, naming $p$ the odd summand label at odd height. Let $G$ be the product of common ordinary cofactor primes to their full depths in $E=w^s$, and put $E_{2D}=\prod_{\ell\mid2D}\ell^{v_\ell(E)}$. With $\rho_r=1+2\mathbf1_{r\mid E}/(\operatorname{lcm}(2,s)-2)$ and $\tau=1$ at even height or $p/(p-1)$ at odd height,
+$$
+ G\ge E_{2D}\, E^{1-\rho_p/p-\tau\rho_q/q}>1 .
+$$
+Every prime of $G$ meets both signed conditions outside $2Dpq$, and the two trace-generator ratios have the same exact depth $v_\ell(E)/2$ at their respective residue-group orders. The exponent in the bound is at least $1/10$ and tends to one as both labels grow. For an odd height the real difference trace gives $H^{p-1}<E^p$ even when $E$ is the smaller summand. [Proof and exact overlap](CommonEvenOrderPrimes.md#the-two-factorizations-on-the-same-integer) · [Proved record](research/records/common-cofactor-mass-on-the-even-term.json)
+
+The imaginary height and a rational split summand supply their roots automatically. At odd height a failure of the prime conclusion requires a nonzero ordinary unit residue on the odd summand. At even height it requires one on at least one odd summand. Its fundamental unit must be a local power on the entire companion support, and its twisted trace binomial is irreducible over the real field. Whether the other two whole powers exclude this case remains open. [Unit obstruction](CommonEvenOrderPrimes.md#splitting-signs-depths-and-the-surviving-unit) · [Intrinsic multiplier criterion](IntrinsicFactorMultipliers.md#what-the-two-companion-powers-impose)
 
 ## A larger equality in the same finite prime family
 
