@@ -1,0 +1,32 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "different-trace-magnitudes-at-conjugate-gap-primes",
+  "question": "When do the same signed roots require different absolute traces at conjugate places?",
+  "source": "Results.md#a-forced-odd-prime-in-the-global-gap-curve-comparison",
+  "based_on": "3d1235427cd73dc5067bfe98cd3a693952aa8974",
+  "hypotheses": [
+    {"role": "setting", "statement": "Take a positive primitive equality X=x^r>Y=w^s>1, X+Y=H=h^u. The three actual labels range independently over 4 and the odd primes. Set g=X−Y, N=sf(XYHg), d_T=sf(T) and L=Q(√g,√X,√H). All heights, ranks, parity placements and base supports are permitted."},
+    {"role": "extra", "statement": "Assume δ=sf(Y) is 1 or 2 and 3∤Y. An eligible prime is any rational ℓ≥5 dividing N. Each has exactly one owner among g,X,H at odd multiplicity."},
+    {"role": "reported", "statement": "Above the preceding fixed-N threshold each sign of the raw cubic on ±√g,√X,±√H admits a dyadic-level rational-eigenvalue Hilbert comparison. The modularity exception bound can be ineffective.", "source": "SquareSummandThree.md#dyadic-level-and-rational-eigenvalues"},
+    {"role": "extra", "statement": "For the uniform sufficient condition assume an eligible endpoint prime ℓ≡7 mod 16 and s>4P(N) in the rational-comparison range. For the individual-sign conclusion require B/C irrational on g or B/A irrational on H. The latter is automatic at such a height prime, and the gap condition follows at least height if δ=1."}
+  ],
+  "claim": "At that prime the four comparisons require at least two quadratic-twist classes. Under the irrationality condition, each individual sign has different absolute traces at two conjugate places of L over the same ℓ, so its comparison cannot even have Galois-invariant quadratic-twist class. More generally the individual conclusion holds at any eligible endpoint where √2 is in Fℓ and the two endpoint traces over the actual residue field differ in absolute value, with the same irrationality hypothesis.",
+  "connection": "A single qualifying divisor on a least input on the matched placement excludes all rational base changes up to quadratic twist for every sign. It can require targets native to L without assuming that rational Hilbert systems are elliptic.",
+  "method": "The two prime-field endpoint traces are 0 and 4 mod 8 in some order. Their absolute values also differ after quadratic base change. An automorphism negating the nonvanishing root ratio exchanges the residues ±√2 at conjugate places for a fixed mark. Absolute traces of good quadratic twists coincide. Primitivity converts rationality of a root ratio to simultaneous integer squares; the least-height three-square descent handles δ=1.",
+  "outcome": "proved",
+  "evidence": [
+    {"kind": "written_proof", "covers": "claim", "source": "GapPrimeTraces.md#when-the-comparison-must-vary-over-conjugate-places", "scope": "Proves the twist-class and conjugation implications, with the scope of the square descent."},
+    {"kind": "written_proof", "covers": "support", "source": "GapPrimeTraces.md#a-restriction-from-rational-halves-over-the-residue-field", "scope": "Proves the distinct absolute traces for every 7 mod 16 endpoint prime in both residue degrees."},
+    {"kind": "lean_proof", "covers": "support", "source": "GapPrimeTraces.lean", "scope": "Proves the integer inequality of absolute quadratic-base-change traces in the indicated residue classes.", "declaration": "Beal.GapPrimeTraces.conjugate_trace_magnitudes", "command": "lake env lean GapPrimeTraces.lean"},
+    {"kind": "written_proof", "covers": "support", "source": "SquareProductDescent.md#the-split-descent", "scope": "Rules out simultaneous integer squareness of all three whole powers at least height by a strict descent or an all-height fourth-power exclusion."},
+    {"kind": "computation", "covers": "support", "source": "verify_gap_prime_traces.gp", "scope": "Replays the traces −4,8,4 at the actual gap prime 23, and shows that native forms can match all primes on a separate purely dyadic two-power family.", "command": "uv run --python 3.13 --with cypari==2.5.7 python -B -c 'from cypari import pari; pari.read(\"verify_gap_prime_traces.gp\")'", "domain": "The existing matched-placement input X=6^13,Y=5^14 and the r=13,s=17 CRT control with v₁₁(H)=2. The family does not fix N or realize the third global power."}
+  ],
+  "remaining": "An eligible prime 7 mod 16 is an extra hypothesis. On a surviving input the local calculations allow independent noninvariant Hilbert twist classes. They give no contradiction with the existence of a global three-power equality.",
+  "related": [
+    {"relation": "extends", "id": "a-forced-odd-prime-in-the-global-gap-curve-comparison"},
+    {"relation": "depends_on", "id": "the-endpoint-trace-test-for-the-dyadic-twist"},
+    {"relation": "depends_on", "id": "descent-from-a-primitive-equality-in-three-squares"},
+    {"relation": "consults", "id": "elliptic-targets-for-the-marked-trace-at-three"}
+  ]
+}
