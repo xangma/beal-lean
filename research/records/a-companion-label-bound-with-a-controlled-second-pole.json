@@ -1,0 +1,82 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "a-companion-label-bound-with-a-controlled-second-pole",
+  "question": "Does one controlled second denominator give an effective companion exponent bound at fixed gap squarefree part?",
+  "source": "Results.md#a-companion-exponent-from-the-gap-curve-denominators",
+  "based_on": "d14b505d3812f0e7cebbdca52ace7dd70a64e000",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Take an exact positive coprime sum X+Y=H with X>Y>1, g=X−Y and N=sf(XYHg). For T=X choose S=Y. For T=H choose S=g. Both gap points have x=−NS/T. There is no rank, parity or height restriction."
+    },
+    {
+      "role": "setting",
+      "statement": "T=b^e, b>1, with an odd q|sf(T); hence q|N, e divides v_q(T), and a reduced e is an odd prime. The height consequence uses the three original whole powers with independent labels."
+    },
+    {
+      "role": "extra",
+      "statement": "Choose a finite rational prime set Σ containing the primes of 2N. For at least one row (M,a) of the two-isogeny table, all multiplicities v_l(M) at primes l outside Σ are divisible by e, or a is rational and there is one σ=±1 with σa/T=1 mod l at every l outside Σ dividing M to e-indivisible depth."
+    },
+    {
+      "role": "reported",
+      "statement": "Every elliptic curve over a real quadratic field is modular. The signed models require only these fields and Q.",
+      "source": "https://arxiv.org/pdf/1310.7088"
+    }
+  ],
+  "claim": "There are computable C₀(N,Σ) and d(N,Σ) with e≤max(C₀,(1+q)^(2d)). This also gives fixed-N exponent bounds whenever either Y or g is an e-th power outside a predetermined Σ(N). The corresponding three-power heights are finite ineffectively. For each B, beyond an effective cutoff in N,B, both Y and g have primes outside 2N above B of e-indivisible depth. Each rational row requires primes of both signs. The earlier square-target bound supplies a third distinct such prime on the other original companion. These largest primes therefore tend to infinity along fixed-N heights tending to infinity in this branch.",
+  "connection": "Discharges the companion exponent implication when one second pole can be controlled. It adds the gap to the two original companions already known to require growing obstructing primes. At least two of the three distinct primes are off the residual characteristic. It supplies no absolute exclusion.",
+  "method": "Normalize the common fractional ideals using fixed representatives avoiding 2N. Prove semistability and the weight condition at e, level-lower away from the fixed supports and remove q. Bound the nonzero trace norm over every form of the finite real quadratic or rational spaces; apply fixed-label height finiteness.",
+  "outcome": "proved",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "CompanionGapDenominators.md",
+      "scope": "Proves the signed criterion, the effective constants and all-prime hypotheses for the modular comparison. Gives finite heights and the simultaneous growth conclusion, with residue degrees, level costs, e=q and other labels explicit."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://arxiv.org/pdf/2312.08997#page=5",
+      "scope": "Nowroozi–Siksek Theorems 8 and 9, Remark 7(b) and §4 give level lowering, effective irreducibility and the removed-prime trace comparison for the newly constructed curves."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://arxiv.org/pdf/1010.5727",
+      "scope": "Dembélé–Voight give an algorithm for the weight-two Hecke spaces, including unrestricted narrow class number."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "SummandGapDoubling.md#finiteness-from-one-bounded-label",
+      "scope": "Applies fixed-power denominator finiteness to any bounded genuine label. The resulting height finiteness is ineffective."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "PairedSquareTargetCurves.md#what-the-common-removed-prime-bounds",
+      "scope": "Earlier comparison bounds the actual designated label in terms of the other original term’s p-indivisible support via a removed small prime. The present gap-curve proof supplies the independent restriction on g."
+    }
+  ],
+  "remaining": "No sign criterion is yet forced in either row by the remaining global power. The fixed-N conclusion when only q is known, product class sf(XYH)=2, variation of N and isolated Beal candidates remain open.",
+  "related": [
+    {
+      "relation": "extends",
+      "id": "a-companion-exponent-from-the-gap-curve-denominators"
+    },
+    {
+      "relation": "depends_on",
+      "id": "signed-two-isogeny-levels-on-the-companion-charts"
+    },
+    {
+      "relation": "depends_on",
+      "id": "one-bounded-label-gives-finite-heights-on-the-summand-gap-curve"
+    },
+    {
+      "relation": "consults",
+      "id": "two-term-level-lowering-at-the-squarefree-part"
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "signed-two-isogeny-levels-on-the-companion-charts",
+  "question": "Which signed cubics from the two companion charts and their rational degree-two images have a real field and a removable prime?",
+  "source": "Results.md#a-companion-exponent-from-the-gap-curve-denominators",
+  "based_on": "d14b505d3812f0e7cebbdca52ace7dd70a64e000",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Take an exact positive coprime sum X+Y=H with X>Y>1, g=X−Y and N=sf(XYHg). For T=X choose S=Y. For T=H choose S=g. Both gap points have x=−NS/T. There is no rank, parity or height restriction."
+    },
+    {
+      "role": "extra",
+      "statement": "For the loss of one denominator prime take an actual odd q|sf(T). For the direct-chart real-j exclusion assume all three original terms are nonunit powers, or exclude the two explicit primitive exceptional ratios."
+    }
+  ],
+  "claim": "On three-power inputs all direct and +N-kernel signed cubics have nonreal j. The 0 and −N kernels admit signed models over Q(a), of degree at most two, for M=S, a²=T²−S² and M=T−S, a²=S(T+S)/2, respectively. At every odd divisor of T the primitive model is multiplicative of depth 2v(T). At an odd divisor of M its mixed places have depth 2v(M), while the aligned places give good reduction after scaling. The mixed condition is σa/T=−1 in the residue field. In a nontrivial quadratic row both signs occur over every such prime; in a rational row one sign must be used at all primes. An odd factor of the squarefree part of the remaining original term forces both fields to be quadratic. The remaining signs give no additional way to remove the second poles.",
+  "connection": "The real models recover the full designated depth at q even though the reduced abscissa loses one q. They identify why a bounded divisor of X or H alone has not given a bounded comparison level.",
+  "method": "Compute the kernel maps and both pole divisors, translate and scale the signed square roots, test reality by complex conjugation of the three finite branch points, and compare the squared values and common root differences at all odd places.",
+  "outcome": "proved",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "CompanionGapDenominators.md",
+      "scope": "Derives all three kernel maps and both placements, classifies the relevant real signs, gives the precise local fields and depths and checks the other sign choices. Includes the simultaneous two-power obstruction and the limits of the method."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "CompanionGapDenominators.lean",
+      "scope": "Verifies the quotient square/numerator identities and the two signed-root numerator identities over commutative rings. The real geometry, number fields and valuations are in the written proof.",
+      "declaration": "Beal.CompanionGapDenominators.quotient_square, Beal.CompanionGapDenominators.quotient_numerators, Beal.CompanionGapDenominators.imaginary_pair, Beal.CompanionGapDenominators.real_pair",
+      "command": "lake env lean CompanionGapDenominators.lean"
+    },
+    {
+      "kind": "computation",
+      "covers": "support",
+      "source": "verify_companion_gap_denominators.gp",
+      "scope": "Checks six rational isogeny images, reduced pole depths, all places at inert 3 and split/inert 5 on both real models per placement. On the CRT inputs both places at 17 give v(j)=−38; the two places at the second pole give [−92,0] on Y and [−4,0] on g. The third term has local 29th roots at 2,7,13,17 (checked modulo the respective prime to power 47 on its unit part) and depth one at 11. The CRT proof treats unrestricted distinct blocking primes with N variable.",
+      "domain": "For the abscissae (X,Y)=(125,8),(117,8). For the residue-degree tests T=3^5 or 5^3, Y=8, both T placements. For the two-power controls q=17, e=19, s=23, r=29, lY=7, lg=13, both designations, all three parity placements, both kernels and signs.",
+      "command": "uv run --python 3.13 --with cypari==2.5.7 python -B -c 'from cypari import pari; pari.read(\"verify_companion_gap_denominators.gp\")'"
+    }
+  ],
+  "remaining": "The two-power control retains exact addition, both designated and smaller powers, all three parities, independent local roots of the third term at the tested primes and a fixed q, but loses the other original power and does not fix N. It does not decide the uniform exponent question. Fields without a real embedding do not fall under the totally real lowering argument.",
+  "related": [
+    {
+      "relation": "extends",
+      "id": "a-companion-exponent-from-the-gap-curve-denominators"
+    },
+    {
+      "relation": "depends_on",
+      "id": "one-bounded-label-gives-finite-heights-on-the-summand-gap-curve"
+    },
+    {
+      "relation": "consults",
+      "id": "an-odd-prime-bounds-the-smaller-summand-exponent"
+    }
+  ]
+}
