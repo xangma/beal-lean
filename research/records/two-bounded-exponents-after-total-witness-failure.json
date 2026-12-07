@@ -1,0 +1,92 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "two-bounded-exponents-after-total-witness-failure",
+  "question": "Does every primitive equality supply a retained prime or two bounded exponents?",
+  "source": "Results.md#a-retained-prime-or-two-bounded-exponents-for-every-equality",
+  "based_on": "15718f4bb40db0b8b3703e31abff182d748c49f9",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Consider every primitive positive integer equality X+Y=H in three nonunit powers. Allow all reduced labels 4 or odd primes on each complete term, including all shared labels and the choices obtained by relabelling. Put T=XYH and D=sf(T). Impose no height, radical, sign-placement or prime-support restriction."
+    },
+    {
+      "role": "reported",
+      "statement": "If no prime p≥5 is an actual exponent on two distinct terms, then a retained odd companion prime exists for some such p, or two distinct terms admit labels at most the explicit M(D) in the disjoint-exponent theorem.",
+      "source": "DisjointWitnessFailure.md"
+    },
+    {
+      "role": "reported",
+      "statement": "If both odd terms are squares, there exists an eligible label p with a retained odd companion prime and a reverse witness at every height, even when labels may be reselected.",
+      "source": "OddSquareWitnesses.md"
+    }
+  ],
+  "claim": "Produce a single computable function B of the positive squarefree integer D such that, in every equality above, some actual prime label p≥5 has an odd prime ℓ≠p dividing a companion to multiplicity indivisible by p, or there are two distinct whole terms each admitting an actual reduced label at most B(D). The prime 3 is allowed. The alternatives may overlap.",
+  "connection": "This would cover every primitive counterexample with freely varying exponents. At each fixed D only finitely many heights could miss the classical retained-prime test at every eligible label. The comparison on the other branch still needs an actual forbidden divisor of the designated base, and finite exceptional heights need not be computable or empty.",
+  "method": "Apply the published disjoint-exponent bound. In the remaining shared case split on the parity of the third term W^s=a^p−b^p. For odd W compare the characteristic forced by total failure and Fermat's last theorem with the cyclotomic odd-multiplicity restriction. For even W compare the two-odd-square theorem with the bounded removed prime on a shared power input. Verify each parity, the dyadic level bound and the same actual label on two terms before combining constants.",
+  "outcome": "open",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "DisjointWitnessFailure.md",
+      "revision": "15718f4bb40db0b8b3703e31abff182d748c49f9",
+      "scope": "Proves the alternative and fixed-D finiteness at every height if no prime ≥5 labels two whole terms, including the placement of the even small label and a bound on all labels of any nonsquare odd term under total failure."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "SharedPrimeGauss.md#an-odd-multiplicity-prime-on-the-third-term",
+      "scope": "For a shared prime p, an odd-multiplicity prime of order p on the third term is at least 2p+1 and divides D. Without that prime, an odd third base must avoid p."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "SquareTargetLevels.md#a-bounded-label-from-a-removed-prime",
+      "scope": "Bounds a shared large prime label on both terms by a computable K(D) if either shared input contains an odd divisor at most max(163,P(D)). Allows an even square target with dyadic exponent up to eight."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "OddSquareWitnesses.md",
+      "scope": "Rules out total witness failure if both odd terms are squares, without restricting prime supports or exponents."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "ConicPowerFactors.md#the-radical-range-for-two-bounded-labels",
+      "scope": "Two bounded terms at fixed D yield a finite list of proper hyperbolic equations, and hence qualitatively finitely many heights."
+    }
+  ],
+  "remaining": "Combine the shared-exponent placements under actual failure of every retained-prime test and give one bound also covering the disjoint case. The broader two-label bound without any failure condition, varying D, the individual heights and the forbidden divisor on the retained-prime branch are separate open questions.",
+  "related": [
+    {
+      "relation": "extends",
+      "id": "two-bounded-exponents-after-disjoint-witness-failure"
+    },
+    {
+      "relation": "depends_on",
+      "id": "odd-multiplicity-divisor-at-a-shared-prime-exponent"
+    },
+    {
+      "relation": "depends_on",
+      "id": "bounded-label-from-an-omitted-square-target-input-prime"
+    },
+    {
+      "relation": "depends_on",
+      "id": "reciprocal-witnesses-with-two-odd-square-terms"
+    },
+    {
+      "relation": "consults",
+      "id": "two-bounded-exponents-when-a-prime-label-is-shared"
+    },
+    {
+      "relation": "consults",
+      "id": "two-exponents-from-the-squarefree-part-of-the-product"
+    },
+    {
+      "relation": "consults",
+      "id": "force-forbidden-base-divisor"
+    }
+  ]
+}

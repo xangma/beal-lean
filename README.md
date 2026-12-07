@@ -6,15 +6,15 @@
 
 ## Current direction
 
-### Does failure of every retained-prime test bound two exponents when no large exponent is shared?
+### Does every primitive equality supply a retained prime or two bounded exponents?
 
-If both odd terms of a primitive three-power equality are squares, two terms supply reciprocal prime witnesses at every height and for every squarefree part of the product. To start the classical Frey comparison at a term of prime exponent $p\ge5$, it already suffices to find one odd prime $\ell\ne p$ on a companion whose multiplicity is indivisible by $p$. Three is allowed. A contradiction still needs a divisor of the designated base that rules out every surviving comparison. [Two-square theorem](OddSquareWitnesses.md) · [Classical comparison](FreyWitnessFrobenius.md#can-the-two-companion-powers-force-a-forbidden-divisor)
+Write $D$ for the squarefree part of the product of the three terms. When no prime exponent at least five is shared by two whole terms, the equation gives a choice at every height. Some term with prime exponent $p\ge5$ has a companion containing an odd prime $\ell\ne p$ of multiplicity indivisible by $p$, or two distinct terms admit exponents bounded by an explicit function of $D$. If all these prime tests fail, the even term is a cube or a fourth power, and a prime divisor of a nonsquare odd term supplies the second bound. Only finitely many heights can then occur for each fixed $D$. A height cutoff remains unknown. [Disjoint-exponent theorem](DisjointWitnessFailure.md) · [Verified bounds and scope](Results.md#two-bounded-exponents-after-failure-at-every-disjoint-label)
 
-The active test takes the case where no prime exponent at least five is shared by two whole terms and every choice misses this single witness. Write $D$ for the squarefree part of the product. The even term must then be a cube or a fourth power. Can its known small exponent be paired with an exponent on an odd term bounded by a computable function of $D$ alone? This would leave only finitely many heights for each fixed $D$ in the failure case. The other branch, where two terms share a large prime exponent, has its own partial bound. [Exact test](Results.md#two-bounded-exponents-after-failure-at-every-disjoint-label) · [Shared-exponent branch](research/records/two-bounded-exponents-when-a-prime-label-is-shared.json) · [Research record](research/records/two-bounded-exponents-after-disjoint-witness-failure.json)
+The next test removes the restriction on shared exponents. For a shared prime $p\ge5$, write the third term as $W^s=a^p-b^p$ with signed coprime roots. If $W$ is odd, compare the prime that a failed test puts on $W$ with the restriction from the cyclotomic factor. If $W$ is even, the shared terms are odd. Two odd squares already supply a witness, and an odd prime of odd multiplicity on a shared input can bound $p$. A single bound covering both placements would give the alternative for every primitive equality. The branch with a retained prime still needs a forbidden divisor on the designated base. [Shared-exponent restriction](SharedPrimeGauss.md#an-odd-multiplicity-prime-on-the-third-term) · [Bound from a removed prime](SquareTargetLevels.md#a-bounded-label-from-a-removed-prime) · [Research record](research/records/two-bounded-exponents-after-total-witness-failure.json)
 
 ## Pathways to resolving the conjecture
 
-Solid arrows show established consequences under the stated hypotheses. Dotted arrows show what remains to prove.
+Solid arrows show established consequences under the stated hypotheses. Dotted arrows show what remains to prove. Here $H=X+Y$, $R$ is the product of the distinct primes dividing $XYH$, and $D$ is the product of those with odd multiplicity.
 
 ```mermaid
 ---
@@ -27,7 +27,7 @@ config:
 ---
 flowchart TD
     accTitle: Which arguments reach a primitive Beal equality
-    accDescr: Two odd squares force reciprocal primes. The active test bounds exponents when no large label is shared.
+    accDescr: The active test asks if every equality has a retained prime or two bounded exponents.
     B["A hypothetical primitive equality"]
     B -->|Squarefree parts of all three terms| SC["A smaller positive primitive sum exists<br/>in the same three square classes"]
     SC --> SM["Retired · Use a minimum-height conic point<br/>to descend with all three powers"]
@@ -239,25 +239,29 @@ flowchart TD
     B -->|Large common exponent beyond a chosen prime bound| FRC["The Frey curve matches a rational curve<br/>on an explicitly bounded list"]
     FRC --> OPR["The exponent divides none of the terms<br/>and omitted odd primes have a lower bound"]
     FRC -.-> FRG["Parked · Exclude nonisogenous curves<br/>with matching p-torsion"]
-    GCDV -->|The product beyond 2 and 3 is square| TPW["At every height two terms already have<br/>multiplicity gcd exactly two"]
+    GCDV -->|Even depths above 3| TPW["At every height one pair has<br/>multiplicity gcd two"]
     TPW -.-> PNS["Parked · Prove a pair gcd of one or two<br/>in all remaining nonsquare cases"]
     B -->|Specified cube-free or squarefree part of the even term| ODP["The two odd terms give<br/>the two companion primes"]
     GCDV -.->|If every pair has gcd greater than two| HSP["Parked · Prove a shared exponent survives<br/>on two whole terms"]
     B -->|Unequal triples pass both tests| WCT["Retired · Force a shared exponent by congruences<br/>on the two complete summands"]
     classDef active fill:#d9f4e9,stroke:#24624c,color:#123c2f,stroke-width:3px
     GCDV -->|Every pair gcd exceeds two| RPF["The radical is less than six times<br/>the height to the power 23/385"]
-    RPF -->|Also use finiteness on fixed curves| BFQ["At each fixed radical quality bound<br/>only finitely many failure heights remain"]
+    RPF -->|Fixed curves| BFQ["Each radical quality bound leaves<br/>finitely many failure heights"]
     BFQ -.-> RQH["Parked · Compute the height ceiling<br/>for every quality bound"]
-    RPF -->|Use the radical support bound| PQF["If height is at most the fourteenth power<br/>of the radical, some pair detects both labels"]
-    PQF -->|Height at most the fifth power of the radical| OWR["A companion prime survives<br/>away from the chosen prime label"]
-    OWR -->|Height at most the cube of the radical| RWP["The same pair supplies a reverse<br/>witness on the designated base"]
+    RPF -->|Support bound| PQF["For H ≤ R¹⁴ a pair<br/>detects both labels"]
+    PQF -->|H ≤ R⁵| OWR["A companion prime survives<br/>away from the chosen prime label"]
+    OWR -->|H ≤ R³| RWP["The same pair supplies a reverse<br/>witness on the designated base"]
     TPW --> MWP["The square branch supplies reciprocal<br/>prime witnesses at every height"]
     BGD2 -->|Used at depth five| MWP
     MWP --> SHCMP["At e ≥ 7 the division fields share<br/>only the cyclotomic field"]
     SHCMP -.-> SHDEG["Parked · Bound one trace degree at 3"]
     MWP --> ORSQ["Two odd squares give reciprocal<br/>primes at every height"]
     EPG -->|Signed halves| ORSQ
-    ORSQ -.-> DSB["Does witness failure bound two labels<br/>if no large label is shared?"]
+    ORSQ --> DSB
+    B -->|No shared label ≥ 5| DSB["A retained prime or two<br/>bounded exponents at fixed D"]
+    DSB -.-> WBA["Does the alternative cover<br/>every primitive equality?"]
+    GQB -.-> WBA
+    BSO -.-> WBA
     OWR -.-> BPF["Parked · Force an incompatible base prime<br/>with unrestricted coefficients and level"]
     RWP -.-> BPF
     MWP --> WOS["One coordinate determines the p-part<br/>of the companion-root orders"]
@@ -272,10 +276,10 @@ flowchart TD
     S4P --> SQL["Square-branch labels are distinct odd primes<br/>and the largest is at least eleven"]
     SQL --> SQ3["Every square-branch height exceeds<br/>the cube of its radical"]
     SNF -->|Use the radical inequality| SQ3
-    SQ3 --> ODC["At height at most the cube of the radical<br/>some prime above three has odd multiplicity"]
+    SQ3 --> ODC["For H ≤ R³ some prime above three<br/>has odd multiplicity"]
     ODC --> OPF["Each cutoff on the primes of odd multiplicity<br/>leaves only finitely many heights"]
     B --> SFR["At fixed D and K below four,<br/>H ≤ Rᴷ bounds two exponents"]
-    SFR -->|Take radical quality at most three| OPF
+    SFR -->|H ≤ R³| OPF
     SFR -.-> SFB["Parked · Bound two exponents at fixed<br/>squarefree part and unrestricted height"]
     B --> SFH["At fixed squarefree part, bounded primes<br/>on one term give a height ceiling"]
     B --> SFL["Retired · At most four quadratic moves<br/>can retain all three higher powers"]
@@ -365,7 +369,7 @@ flowchart TD
     BCP -->|Three distinct primes in every remaining failure| WDP["Each term prime to six has two<br/>distinct whole prime exponents"]
     WDP -->|Each label is its only odd witness| WQG["Both primes satisfy mutual congruences<br/>modulo their squares"]
     WDP -.-> WRP["Parked · Force a different odd witness<br/>at one of the two whole prime exponents"]
-    class DSB active
+    class WBA active
 click B "Beal.lean"
 click SC "#a-smaller-sum-in-the-same-square-classes"
 click SM "#minimum-height-conic-descent"
@@ -468,7 +472,8 @@ click MWP "#reciprocal-primes-on-the-square-branch"
 click SHCMP "#separate-division-fields-on-the-signed-halves"
 click SHDEG "#bounded-trace-degree-on-the-signed-halves"
 click ORSQ "#reciprocal-primes-from-two-odd-squares"
-click DSB "#current-direction"
+click DSB "#two-bounded-exponents-on-disjoint-witness-failure"
+click WBA "#current-direction"
 click BPF "#forcing-a-prime-at-unrestricted-level"
 click WOS "#orders-on-the-witnessed-square-base"
 click SWB "#order-on-a-reciprocally-witnessed-base"
@@ -671,6 +676,7 @@ Each route links to its hypotheses and evidence. The [full results catalogue](Re
 
 | Route | Result and evidence |
 | --- | --- |
+| <a name="two-bounded-exponents-on-disjoint-witness-failure"></a>Two bounded exponents after failure at all disjoint labels | If no prime exponent at least five is shared and every retained-prime test fails, the even label is 3 or 4 and the labels on each nonsquare odd term are bounded by an explicit $M(D)$. This gives finitely many heights for fixed $D$. If both odd terms admit large prime labels, both sets of labels have explicit bounds. [Proof](DisjointWitnessFailure.md) · [Two-term bound](research/records/two-bounded-exponents-after-disjoint-witness-failure.json) · [Both odd terms](research/records/both-odd-term-exponents-after-disjoint-witness-failure.json) |
 | <a name="reciprocal-primes-from-two-odd-squares"></a>Reciprocal primes from two odd squares | If both odd terms are whole squares, two actual terms witness each other’s exponents at primes at least five and the forward prime differs from the tested label. This holds without a height or squarefree-part bound. The proof chooses among whole-term exponents. [Proof](OddSquareWitnesses.md) · [Record](research/records/reciprocal-witnesses-with-two-odd-square-terms.json) |
 | <a name="reciprocal-primes-on-the-square-branch"></a>Reciprocal primes on the square branch | At every height and in every reduced presentation with $G=2$, two terms detect each other’s labels at primes at least five. The forward prime differs from its label. An even term of prime exponent at least five can belong to the pair. [Proof](ReciprocalWitnesses.md) · [Record](research/records/reciprocal-witnesses-on-the-square-branch-at-every-height.json) |
 | <a name="separate-division-fields-on-the-signed-halves"></a>Separate division fields on the signed halves | For $G=2$ and $e\ge7$, an actual prime distinguishes the two curves at every height. Their $e$-division fields intersect in exactly $\mathbb Q(\mu_e)$. If $3\mid E$ and one minimal comparison form has rational trace at 3, then $e\le7$. [Proof](SignedHalfCurves.md) · [Joint-image record](research/records/joint-image-of-the-two-signed-half-curves.json) |
