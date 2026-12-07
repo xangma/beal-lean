@@ -21,7 +21,7 @@
     }
   ],
   "claim": "For each positive squarefree N one constant C*(N) bounds the even label and the label of every nonsquare odd term in the same equality by C*(N)(1+log log(3H)). It is computable given a certified basis. More generally every odd prime t actually dividing a term gives a valuation bound with constant depending on N and t.",
-  "connection": "If both odd terms are nonsquare, all three labels obey this rate, at each height and with independently varying labels. This uses a divisor supplied on each term being bounded.",
+  "connection": "At every even height at least two actual labels obey this rate, since two odd squares cannot sum to zero modulo four. If both odd terms are nonsquare, all three labels obey the rate, at each height and with independently varying labels.",
   "method": "For t dividing T use P, P+(0,0) or P+(−N,0) for T=Y,X,H. Its exact pole depth at t is v_t(T)−v_t(N), since the gap is a t-unit in the height row. The nontorsion argument at 2 also applies to P and all translates. Take a maximum over 2 and odd divisors of N.",
   "outcome": "proved",
   "evidence": [
@@ -29,7 +29,7 @@
       "kind": "written_proof",
       "covers": "claim",
       "source": "SummandGapValuation.md#what-follows-for-the-actual-labels",
-      "scope": "At every actual odd prime detects the full term depth up to v_t(N), then shows that any nonsquare odd term supplies its own odd prime divisor of N. Applies the same fixed-curve height comparison at the finitely many such places."
+      "scope": "At every actual odd prime detects the full term depth up to v_t(N), then shows that any nonsquare odd term supplies its own odd prime divisor of N. Applies the same fixed-curve height comparison at these places. At even height the parity of the two odd summands guarantees at least one such term."
     }
   ],
   "remaining": "Every square odd term is coprime to N by primitivity. Bounding its label this way would need a separately supplied prime on that same term. A divisor confined to X−Y gives no term label. Height-free bounds and control of the squarefree part of the gap remain open.",
