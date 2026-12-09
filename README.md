@@ -6,11 +6,11 @@
 
 ## Current direction
 
-### For what prime densities is the second case p|ab of a²+b³=c^p excluded?
+### Does the full second case p|abc fail on density 1 for a³+b³=c^p and density 1 (for p|c) for a²+b³=c^p?
 
-**Density $1/2$ for each side ($p\mid a$ or $p\mid b$), $3/4$ when $4\mid a$ and $p\mid b$, and $1/4$ ($p\equiv1\pmod{12}$) for the entire second case $p\mid ab$.** Independently of total witness failure, the good-reduction trace equality $a_p(E_{(a,b,c)}^{(d)})=a_p(E')$ combines with Bilu–Parent–Rebolledo, ordinary-vs-supersingular separation on CM curves `27a1` and `288a1`, and Serre's Open Image Theorem plus Chebotarev's Density Theorem on the five non-CM comparison curves (`54a1`, `96a1`, `864a1`, `864b1`, `864c1`, where $\mathrm{GL}_2(\mathbb F_\ell)$ trace-norm sets have density $\le5/8$ for $\ell\ge5$) to prove natural density $0$ for collisions. Consequently, $4\mid a\land p\mid b$ (including Beal even-fourth-power $(4,3,p)$ with $p\mid B$) is excluded on density $1$ of $p\equiv1,5,7\pmod{12}$, and all of $p\mid ab$ on density $1$ of $p\equiv1\pmod{12}$. [Density proof](SecondCase23pDensity.md) · [Exact trace scan](verify_second_case_23p_density.py)
+**Yes, at every height and every prime support.** Whenever $p\mid c$ ($p\ge17$ prime), the Frey curve has multiplicative reduction at $p$ while its level-lowered comparison curve $E'$ has good reduction, forcing $a_p(E')=\pm1$ by Tate uniformization, Serre's Propositions 11–12, and Hasse's bound. Rational $2$-torsion $(0,0)$ eliminates $\texttt{24a4}$, $\texttt{288a1}$, and $\texttt{96a1}$ at **every** prime $p\ge17$—closing $p\mid c$ unconditionally for $a^3+b^3=c^p$ (making its full second case $p\mid abc$ fail on natural density $1$)—while rational $3$-torsion on $\texttt{54a1}$ plus Serre–Chebotarev on $\mathrm{GL}_2(\mathbb F_\ell)$ ($\le19/48$ for $\ell\ge5$) exclude $p\mid c$ for $a^2+b^3=c^p$ on natural density $1$. [Multiplicative-$p$ proof](SecondCaseCDensity.md) · [Exact trace scan](verify_second_case_c_density.py)
 
-On all primes $17\le p\le5000$, direct trace checks certify exclusion in $279/327$ primes $p\equiv1\pmod4$, $271/328$ primes $p\equiv1\pmod3$, $112/158$ primes $p\equiv1\pmod{12}$, $488/497$ primes $p\not\equiv11\pmod{12}$ for $4\mid a\land p\mid b$ ($98.2\%$), and $155/166$ primes $p\equiv11\pmod{12}$ against all non-CM curves. Under total witness failure at arbitrary $D$, signature $(3,4,p)$ with even label $3$ or $4$ is excluded for density $1$ of $p\equiv1\pmod{12}$. The first case $p\nmid ab$, density-$0$ collision primes, and non-split Cartan CM curves remain open. [Witness theorem through 3510](WitnessThrough3510.md) · [Summary and scope](Results.md#prime-density-exclusions-for-the-second-case-of-2-3-p-and-3-4-p) · [Research record](research/records/second-case-density-for-2-3-p-and-3-4-p.json)
+Consequently, for $a^2+b^3=c^p$ (and Beal's $(3,4,p)$ without assuming total witness failure), $p\mid ac$ fails on density $1/2$ ($p\equiv1\pmod4$), $p\mid bc$ on density $1/2$ ($p\equiv1\pmod3$), $4\mid a\land p\mid bc$ on density $3/4$ ($p\not\equiv11\pmod{12}$), and the full second case $p\mid abc$ on density $1/4$ ($p\equiv1\pmod{12}$). Direct checks to $10\,000$ exclude $p\mid c$ on $1197/1223$ ($97.87\%$) primes (including $1093$ and $3511$). The true first case $p\nmid abc$, density-$0$ collision primes, and non-split Cartan CM curves on $p\mid ab$ of $a^2+b^3=c^p$ remain open. [Two-cube second case](SecondCase33pDensity.md) · [Summary and scope](Results.md#full-second-case-exclusions-for-two-cubes-and-2-3-p) · [Research record](research/records/full-second-case-density-for-two-cubes-and-2-3-p.json)
 
 ## Pathways to resolving the conjecture
 
@@ -269,6 +269,10 @@ flowchart TD
     W35 -.-> SFB
     B --> SC23["Second case p|ab of a²+b³=c^p excluded<br/>on density 1/2 (p|a or p|b), 3/4 (4|a, p|b), 1/4 (both)"]
     W35 --> SC23
+    SC23 --> SC33["Second case p|ab of a³+b³=c^p<br/>excluded on density 1 of all primes"]
+    B --> SC33
+    SC33 --> FSC["p|c excluded for all p≥17 on a³+b³=c^p (full p|abc density 1)<br/>and density 1 on a²+b³=c^p (full p|abc density 1/4)"]
+    SC23 --> FSC
     OWR -.-> BPF["Parked · Force an incompatible base prime<br/>with unrestricted coefficients and level"]
     RWP -.-> BPF
     MWP --> WOS["One coordinate determines the p-part<br/>of the companion-root orders"]
@@ -376,7 +380,7 @@ flowchart TD
     BCP -->|Three distinct primes in every remaining failure| WDP["Each term prime to six has two<br/>distinct whole prime exponents"]
     WDP -->|Each label is its only odd witness| WQG["Both primes satisfy mutual congruences<br/>modulo their squares"]
     WDP -.-> WRP["Parked · Force a different odd witness<br/>at one of the two whole prime exponents"]
-    class SC23 active
+    class FSC active
 click B "Beal.lean"
 click SC "#a-smaller-sum-in-the-same-square-classes"
 click SM "#minimum-height-conic-descent"
@@ -485,6 +489,8 @@ click B3T "#all-three-exponents-on-total-witness-failure"
 click WTF "#wieferich-restrictions-on-total-witness-failure"
 click W35 "#retained-witnesses-through-exponent-3510"
 click SC23 "#second-case-density-for-2-3-p-and-3-4-p"
+click SC33 "#density-one-exclusion-for-the-second-case-of-two-cubes"
+click FSC "#full-second-case-exclusions-for-two-cubes-and-2-3-p"
 click BPF "#forcing-a-prime-at-unrestricted-level"
 click WOS "#orders-on-the-witnessed-square-base"
 click SWB "#order-on-a-reciprocally-witnessed-base"
@@ -687,6 +693,8 @@ Each route links to its hypotheses and evidence. The [full results catalogue](Re
 
 | Route | Result and evidence |
 | --- | --- |
+| <a name="full-second-case-exclusions-for-two-cubes-and-2-3-p"></a>Full second-case exclusions for two cubes and 2-3-p | Multiplicative-at-$p$ reduction ($p\mid c$) forces $a_p(E')=\pm1$, eliminating $p\mid c$ at **every** prime $p\ge17$ for $a^3+b^3=c^p$ (upgrading its full second case $p\mid abc$ to density $1$) and on density $1$ for $a^2+b^3=c^p$ ($1197/1223$ up to $10\,000$, full $p\mid abc$ density $1/4$ and $4\mid a\land p\mid bc$ density $3/4$). [Proof](SecondCaseCDensity.md) · [Python](verify_second_case_c_density.py) · [Lean](SecondCaseCDensity.lean) · [Record](research/records/full-second-case-density-for-two-cubes-and-2-3-p.json) |
+| <a name="density-one-exclusion-for-the-second-case-of-two-cubes"></a>Density-one exclusion for the second case of two cubes | Combining Freitas ($p\equiv2\pmod3$) with good-reduction trace equality $a_p(E)=a_p(\texttt{24a4})$ and Serre–Chebotarev excludes the second case $p\mid ab$ of $a^3+b^3=c^p$ on natural density $1$ of all primes ($1202/1223$ directly up to $10\,000$). [Proof](SecondCase33pDensity.md) · [Python](verify_second_case_33p_density.py) · [Lean](SecondCase33pDensity.lean) · [Record](research/records/second-case-density-one-for-two-cubes.json) |
 | <a name="second-case-density-for-2-3-p-and-3-4-p"></a>Prime-density exclusions for the second case of 2-3-p and 3-4-p | Independently of total witness failure, good-reduction trace equality, Bilu–Parent–Rebolledo, and Serre–Chebotarev exclude $p\mid a$ on density $1/2$, $p\mid b$ on density $1/2$, $4\mid a\land p\mid b$ on density $3/4$, and all of $p\mid ab$ on density $1/4$ ($p\equiv1\pmod{12}$), with exact scan $17\le p\le5000$ ($488/497$ for $4\mid a\land p\mid b$). [Proof](SecondCase23pDensity.md) · [Python](verify_second_case_23p_density.py) · [Lean](SecondCase23pDensity.lean) · [Record](research/records/second-case-density-for-2-3-p-and-3-4-p.json) |
 | <a name="retained-witnesses-through-exponent-3510"></a>Retained witnesses through exponent 3510 | Good-reduction FNS trace checks eliminate $(3,4,1093)$ in both placements and even-fourth-power $(4,3,3511)$ under total witness failure, proving an unconditional retained odd witness for every primitive equality with $\max I\le3510$ and leaving only three exponent-$3511$ cases below $6.7\times10^{15}$. [Proof](WitnessThrough3510.md) · [Python](verify_witness_through_3510.py) · [Lean](WitnessThrough3510.lean) · [Record](research/records/retained-witness-through-exponent-3510.json) |
 | <a name="wieferich-restrictions-on-total-witness-failure"></a>Wieferich restrictions on total witness failure | Verifying $C(1093)$ and $C(3511)$ bars $1093$ and $3511$ from dividing $v_2(E)$ or labelling $E$, forcing $P(D)>1.34\times10^{16}$ for any even or shared prime label $\ge5$, collapsing $P(D)\le1.34\times10^{16}$ and $\max I\le6.7\times10^{15}$ onto the disjoint all-Wieferich branch, and requiring two unknown Wieferich primes $>6.7\times10^{15}$ for any extra label $>(4M(D))^g$. [Proof](WieferichTotalFailure.md) · [Python](verify_wieferich_even_label.py) · [Lean](WieferichTotalFailure.lean) · [Record](research/records/wieferich-restrictions-on-total-witness-failure.json) |

@@ -1,0 +1,92 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "full-second-case-density-for-two-cubes-and-2-3-p",
+  "question": "Does the full second case p|abc fail on density 1 for a³+b³=c^p and density 1 (for p|c) for a²+b³=c^p?",
+  "source": "Results.md#full-second-case-exclusions-for-two-cubes-and-2-3-p",
+  "based_on": "2760436a55cf3df9521cc0749bc56efad6e5b4a7",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Consider nontrivial primitive integer solutions (a,b,c) to a³+b³=c^p (abc≠0) and a²+b³=c^p (|a|,|b|,|c|>1), gcd(a,b,c)=1, for prime p≥17, including Beal signatures (3,3,p) and (3,4,p)."
+    },
+    {
+      "role": "reported",
+      "statement": "When p|c, both E_{a,b}^{(-3)} (for a³+b³=c^p at p≡1 mod 3) and E_{(a,b,c)}^{(d)} (for a²+b³=c^p) have multiplicative reduction at p, while their matched comparison curves (24a4 and the seven FNS curves) have good reduction at p.",
+      "source": "SecondCase33pDensity.md"
+    },
+    {
+      "role": "reported",
+      "statement": "Natural density 1 exclusions for p|ab in a³+b³=c^p and mod-12 densities for p|ab in a²+b³=c^p are established, together with the Serre–Chebotarev machine on non-CM elliptic curves.",
+      "source": "SecondCase23pDensity.md"
+    },
+    {
+      "role": "reported",
+      "statement": "Tate uniformization and Serre's local p-torsion classification (1972, Propositions 11–12; equivalently Kraus–Oesterlé Proposition 3(iii) / Billerey–Chen–Dieulefait–Freitas Proposition 7.1) equate Frobenius traces modulo p at multiplicative-vs-good reduction.",
+      "source": "https://arxiv.org/pdf/1703.06530#page=19"
+    }
+  ],
+  "claim": "Independently of total witness failure (at every height and prime support away from p): (1) for every prime p≥17, a³+b³=c^p has no nontrivial primitive solution with p|c, so combining with SecondCase33pDensity.md excludes the full second case p|abc on natural density 1 of all primes; (2) for a²+b³=c^p, p|c is excluded on natural density 1 of all primes (verified on 1197/1223 = 97.87% of primes 17≤p≤10000, including 1093 and 3511), with all-prime elimination of 27a1, 288a1, 96a1 and p≡2 mod 3 elimination of 54a1 via rational 2- and 3-torsion; and (3) combining with SecondCase23pDensity.md excludes p|ac on density 1/2 (p≡1 mod 4), p|bc on density 1/2 (p≡1 mod 3), 4|a ∧ p|bc on density 3/4 (p≢11 mod 12), and the entire second case p|abc on density 1/4 (p≡1 mod 12).",
+  "connection": "Closes the remaining multiplicative-at-p factor p|c across all primes ≥17 for two cubes and on density 1 for (2,3,p), upgrading p|ab exclusions to full second-case p|abc exclusions and bypassing the non-split Cartan curve 288a1 when p|c via rational 2-torsion.",
+  "method": "Matching Tate uniformization (χ_p η ⊕ η) at multiplicative p against Serre's local ordinary/supersingular classification at good p and Hasse's bound |a_p|≤2√p < p−1 for p≥7 forces a_p(E')=±1. Rational 2-torsion (0,0) makes a_p even for 24a4, 288a1, and 96a1 (ruling them out for every p≥17), rational 3-torsion (1,4) on 54a1 gives 3|(p+1−a_p) (ruling it out for p≡2 mod 3 and ruling out +1 for p≡1 mod 3), Bilu–Parent–Rebolledo + supersingularity exclude 27a1, and Serre's Open Image Theorem + exact GL_2(𝔽_ℓ) trace-±1 counts 2ℓ(ℓ²−ℓ−1)/|GL_2| ≤ 19/48 (ℓ≥5) + Chebotarev give density 0 for the four remaining non-CM curves.",
+  "outcome": "proved",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "SecondCaseCDensity.md",
+      "scope": "Proves the multiplicative-at-p a_p=±1 lemma for p≥7, the all-prime p|c exclusion on 24a4 for a³+b³=c^p, the torsion eliminations on 288a1, 96a1, 54a1, the GL_2(𝔽_ℓ) Serre–Chebotarev density-0 lemma for a_p=±1, the combined p|abc densities, and the scan to 10000."
+    },
+    {
+      "kind": "computation",
+      "covers": "support",
+      "source": "verify_second_case_c_density.py",
+      "command": "python3 -I -B verify_second_case_c_density.py",
+      "domain": "Rational 2- and 3-torsion checks, exhaustive GL_2(𝔽_ℓ) trace-±1 counts for ℓ∈{3,5,7}, and Frobenius traces across all 1223 primes 17≤p≤10000.",
+      "scope": "Verifies (0,0)[2] on 24a4, 288a1, 96a1, (1,4)[3] on 54a1, GL_2(𝔽_ℓ) counts (10/16 at 3, 19/48 at 5, 41/144 at 7), 3|(p+1−a_p(54a1)) across all 1223 primes, and 1197/1223 exclusions for p|c (26 collision primes, excluding 1093 and 3511)."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "SecondCaseCDensity.lean",
+      "declaration": "Beal.SecondCaseCDensity.hasse_forces_pm_one",
+      "command": "lake env lean SecondCaseCDensity.lean",
+      "scope": "Formally proves hasse_forces_pm_one (p≥7), even_trace_ne_pm_one, three_torsion_54a1_check, three_torsion_trace_excludes_2mod3, and gl2_trace_pm_one_count_and_bound (|T_ℓ|/|GL_2|≤19/48 for ℓ≥5) with standard axioms only."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "SecondCase33pDensity.md",
+      "scope": "Supplies the natural-density-1 exclusion of p|ab in a³+b³=c^p and reduction of p≡1 mod 3 to 24a4."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "SecondCase23pDensity.md",
+      "scope": "Supplies the mod-12 density exclusions for p|ab in a²+b³=c^p."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://doi.org/10.1007/BF01405086",
+      "scope": "Serre (Invent. Math. 15, 1972) Theorem 2 and Propositions 11–12."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://arxiv.org/pdf/1703.06530#page=19",
+      "scope": "Billerey–Chen–Dieulefait–Freitas (Trans. Amer. Math. Soc. 371, 2019), Proposition 7.1 (level raising at p modulo p forcing a_p≡±1 mod p)."
+    }
+  ],
+  "remaining": "The true first case p∤abc remains open for both a³+b³=c^p and a²+b³=c^p, as do the density-0 collision primes for p|c on a²+b³=c^p and the non-split Cartan CM curves on p|ab of a²+b³=c^p.",
+  "related": [
+    {
+      "relation": "extends",
+      "id": "second-case-density-one-for-two-cubes"
+    },
+    {
+      "relation": "extends",
+      "id": "second-case-density-for-2-3-p-and-3-4-p"
+    }
+  ]
+}
