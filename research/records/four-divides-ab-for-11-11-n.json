@@ -1,0 +1,81 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "four-divides-ab-for-11-11-n",
+  "question": "For a¹¹+b¹¹=c^n, does twisting the Type-2 Freitas curve E_{(a,b)}^{(1,2,4)} by -11ε₄ over ℚ(ζ₁₁)^+ prove 4|ab unconditionally for all exponents n≥2?",
+  "source": "Results.md#unconditional-4-divides-ab-for-11-11-n",
+  "based_on": "0431997e4ea6c9c8430eae4a0cdede188f71a280",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Consider any integer n≥2 and any nontrivial primitive integer solution (a,b,c) (abc≠0, gcd(a,b,c)=1) to a¹¹+b¹¹=c^n, covering every placement of Beal's signature (11,11,n) at unrestricted height and prime support (both first and second cases)."
+    },
+    {
+      "role": "reported",
+      "statement": "No nontrivial primitive solutions exist for n∈{2,3,11} (Darmon–Merel 1997; Wiles 1995), and for every integer n≥2 every nontrivial primitive solution satisfies 2∤a+b (hence 2|ab and 2∤c) and 11∤a+b (hence 11∤c) by Billerey–Chen–Dieulefait–Freitas (J. Reine Angew. Math. 2025; arXiv:2205.15861v5, Theorem 1.1 / T:main11).",
+      "source": "https://arxiv.org/abs/2205.15861"
+    },
+    {
+      "role": "reported",
+      "statement": "Over a totally real field K with 5∉(K×)², any elliptic curve E/K with no K-rational 5-isogeny is modular (Thorne, Math. Ann. 364, 2016, Theorem 1.1; independently Freitas–Le Hung–Siksek, Invent. Math. 201, 2015, Theorem 3 when ρ̄_{E,5}|_{G_{K(ζ₅)}} is absolutely irreducible). For a modular elliptic curve E/K of conductor 𝒩 and any prime p≥5 with e(q/p)<p-1 for all q|p, ℚ(ζ_p)^+⊈K, ρ̄_{E,p} irreducible, and E semistable with p|v_q(Δ_q) at all q|p, Hilbert level lowering yields a parallel weight-2 trivial-character Hilbert newform g of level dividing 𝒩_p=𝒩/∏_{q‖𝒩, p|v_q(Δ_q)} q with ρ̄_{E,p}≃ρ̄_{g,𝔓} (Freitas–Siksek, Compos. Math. 151, 2015, Theorem 7, assembling Fujiwara 2006, Jarvis 1999 & 2004, and Rajaei 2001; for p≥7 also Breuil–Diamond, Ann. Sci. ÉNS 47, 2014, Theorem 3.2.2).",
+      "source": "https://arxiv.org/abs/1307.3162"
+    }
+  ],
+  "claim": "For every integer n≥2 (without any density caveat or second-case hypothesis, including p=5), every nontrivial primitive integer solution (a,b,c) to a¹¹+b¹¹=c^n satisfies 4|ab (together with 2∤c and 11∤c), unconditionally eliminating the 2‖ab branch of Beal's signature (11,11,n).",
+  "connection": "Upgrades the BCDF Vol. I (2025) parity condition 2|ab for Beal's signature (11,11,n) to 4|ab across all exponents n≥2, extending the repo's exact 2-adic Kodaira Type-IV twisting method from (5,5,n) and (13,13,n) to a degree-5 totally real field ℚ(ζ₁₁)^+ via a Type-2 Freitas curve and an exact 2-dimensional definite-quaternionic Brandt matrix computation.",
+  "method": "Reduce to a prime divisor p≥5, p≠11 of n with 2‖ab and 11∤a+b (via Darmon–Merel, Wiles, and BCDF T:main11). Over K=ℚ(ζ₁₁)^+ (h^+(K)=1, q₂=(2) inert with #𝔽_{q₂}^×=31, q₁₁=(ω₁-2) totally ramified), take the Type-2 Freitas elliptic curve E_{(a,b)}^{(1,2,4)}: Y²=X(X-A)(X+B) twisted by δ=-11ε₄ (ε₄=-ω₁⁴-ω₁³+3ω₁²+3ω₁∈𝒪_K^×, ε₄⁻¹=-ω₄). Away from q₂,q₁₁, E^{(δ)} is semistable with p|v_q(Δ_min). At q₁₁, scaling by π₁₁⁶ yields good reduction isomorphic over 𝔽₁₁ to Y²=X(X-5)(X+2) with constant trace a_{q₁₁}(E^{(δ)})=-4 for all 11∤a+b. Under 2‖ab (a²+b²≡1 mod 4, ab≡2 mod 4), the uniform shift (r,s,t)=(ω₁³+ω₁⁴, 1+ω₁, 1+ω₁+ω₁³+ω₁⁴) puts E^{(δ)} into Tate Step 5 (v_{q₂}(Δ)=4, v_{q₂}(a₁',a₂',a₃')=(1,1,1), 4|a₄',a₆',b₂',b₆', 8∤b₆', 8|b₈'), giving Kodaira type IV (v_{q₂}(N)=2), good reduction over K_{q₂}(2^{1/3}), and tame order-3 supercuspidal inertial type at q₂ (since 3∤31). This gives absolute irreducibility of ρ̄_{E^{(δ)},p} for all p≥5, modularity via Thorne (2016, Theorem 1.1), and level lowering via Freitas–Siksek (2015, Theorem 7) to a newform g∈S_2^{new}(q₂²) with tame order-3 supercuspidal type at q₂ (forced by p∉{2,3,11}). By Jacquet–Langlands to the definite quaternion algebra B=(-1,-1)_K (ramified at ∞₁..∞₅,q₂; exact mass 2⁻⁴|ζ_K(-1)|(32-1)=155/132=1/1+1/11+1/12; class number 3 with unit indices w₁=1, w₂=11, w₃=12), the target space M_2^B(χ₃) has dimension #{i:3∤w_i}=2, and exact Brandt matrix computation gives T_{q₁₁}(χ₃)=[[-5,1],[11,1]] (commuting with T_{q₂₃}(χ₃)=-T_{q₁₁}(χ₃)) with characteristic polynomial P₁₁(X)=X²+4X-16. Trace comparison at q₁₁ yields p|P₁₁(-4)=-16=-2⁴, contradicting p≥5.",
+  "outcome": "proved",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "ElevenElevenPTwist.md",
+      "scope": "Complete self-contained proof of unconditional 4|ab for all nontrivial primitive solutions to a¹¹+b¹¹=c^n (n≥2), including p=5."
+    },
+    {
+      "kind": "computation",
+      "covers": "support",
+      "source": "verify_eleven_eleven_p_twist.py",
+      "command": "python3 -I -B verify_eleven_eleven_p_twist.py",
+      "domain": "Exact arithmetic in 𝒪_K (disc 11⁴), all 16 coprime mod-8 classes with 2‖ab, all 20 Freitas curves × 64 local unit twists, all 110 pairs (a,b) mod 11 with 11∤a+b, exact ζ_K(-1)=-20/33, all 3 maximal orders 𝒪₁,𝒪₂,𝒪₃ of B=(-1,-1)_K, and Brandt matrices T_{q₁₁}(1), T_{q₁₁}(χ₃), T_{q₂₃}(χ₃).",
+      "scope": "Pure-stdlib verification of ε₄ε₄⁻¹=1, A+B+C=0, Kodaira Type IV (v_{q₂}(N)=2) across all 16 mod-8 classes with 2‖ab, exhaustive 20-curve comparison (min f=3 for 4|ab), constant a_{q₁₁}=-4 across all 110 pairs, maximality (|det Tr(trd)|=11¹⁶·2¹⁰) and mass saturation 1+1/11+1/12=155/132 for 𝒪₁,𝒪₂,𝒪₃, T_{q₁₁}(χ₃)=[[-5,1],[11,1]], [T_{q₁₁}(χ₃),T_{q₂₃}(χ₃)]=0, and P₁₁(-4)=-16."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "ElevenElevenPTwist.lean",
+      "declaration": "Beal.ElevenElevenPTwist.tate_2ab_type_IV",
+      "command": "lake env lean ElevenElevenPTwist.lean",
+      "scope": "Formally certifies eps4_is_unit, freitas_ABC_sum_zero, twisted_disc_identity, tate_2ab_type_IV (universal for all k,m∈ℤ), good_reduction_trace_at_11, and brandt_charpoly_eliminates_all_odd_primes with standard axioms only."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://arxiv.org/abs/2205.15861",
+      "scope": "Billerey–Chen–Dieulefait–Freitas (J. Reine Angew. Math. 2025; arXiv:2205.15861v5), Theorem T:main11 (2|ab and 11∤c for x¹¹+y¹¹=z^n), Prop. P:irredSupercuspidal, Lemma L:badDihedral, and §10.1 (h^+(K)=1, ε₄, m(𝒪)=155/132)."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://arxiv.org/abs/1401.1204",
+      "scope": "Thorne (Math. Ann. 364, 2016), Theorem 1.1 (modularity of elliptic curves over totally real fields with 5∉(K×)² and no K-rational 5-isogeny)."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://arxiv.org/abs/1307.3162",
+      "scope": "Freitas–Siksek (Compos. Math. 151, 2015), Theorem 7 (Hilbert level lowering for p≥5 over totally real fields via Fujiwara 2006, Jarvis 1999 & 2004, and Rajaei 2001)."
+    }
+  ],
+  "remaining": "The 4|ab, 11∤c branch of a¹¹+b¹¹=c^p (p≥5, p≠11) remains open: all 20 Freitas elliptic curves over ℚ(ζ₁₁)^+ have minimum conductor q₂³ (Type III) for 4|ab (matching the trivial solution (0,1,1)), while Kraus's genus-5 Jacobian J₁₁(a,b) lands at level q₂²q₁₁² obstructed by the CM form J₁₁(0,1) (CM by ℚ(ζ₁₁)).",
+  "related": [
+    {
+      "relation": "consults",
+      "id": "four-divides-ab-for-five-five-p"
+    },
+    {
+      "relation": "consults",
+      "id": "four-divides-ab-and-second-case-for-13-13-p"
+    }
+  ]
+}

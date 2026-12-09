@@ -1,0 +1,104 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "second-case-exclusions-for-3-5-p",
+  "question": "For X⁵+Y³=Z^p with 30∤Z and p∉P, do p∤Z (all-prime in Class (Z) and density 3/8 overall; density 1 across all primes), density-1 exclusion of p|XYZ for both non-CM ghosts, and all-prime p∤Y on density 7/8 in Class (Z) hold?",
+  "source": "Results.md#second-case-exclusions-for-3-5-p-away-from-30-dividing-z",
+  "based_on": "0431997e4ea6c9c8430eae4a0cdede188f71a280",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Consider nontrivial primitive integer solutions (X,Y,Z) (XYZ≠0, gcd(X,Y,Z)=1) to X⁵+Y³=Z^p (covering all positive orderings of Beal signature (3,5,p) since 3,5,p are odd) with 30∤Z (equivalently 2∤Z, 3∤Z, or 5∤Z) and prime p outside P={2,3,5,7,11,13,19,29,31,41,61,71,79,89,101,109}, at unrestricted height and prime support away from p."
+    },
+    {
+      "role": "reported",
+      "statement": "Golfieri Madriaga–Pacetti (arXiv:2412.08804v2, Theorem 6.3) prove unconditional modularity over K=ℚ(√5) of the rank-2 hypergeometric motive attached to t=-X⁵/Y³. Pacetti–Villagra Torcomian (arXiv:2512.17845v1, Theorems 2.1, 7.4, 7.8, A, and Lemma 7.2) realize it via the genus-2 Frey curve C_{X,Y}: V²=U⁶+10XU³+12YU+5X², establish toric reduction above primes ℓ|Z (ℓ∤15) and level lowering to S₂(Γ₀(3^{ε₃}(√5)^{ε₅})) (ε₃,ε₅∈{2,3}), and eliminate all non-CM, non-ghost Hilbert newforms for p∉P, leaving only CM forms (by ℚ(ζ₅) or K(√-3)) and the two non-CM ghost curves C_{1,2} (s=-1/8) and C_{-3,6} (s=9/8).",
+      "source": "https://arxiv.org/abs/2512.17845"
+    },
+    {
+      "role": "reported",
+      "statement": "Jaswal (doi:10.5281/zenodo.23149237, Propositions 2.2, 6.4, 6.6; Lemmas 2.5, 5.17, 5.19, 6.11, 6.12, 6.19; Theorems 2(b), 3(a), 6.20, 6.23) proves unconditional irreducibility of J_t[p] for every p≥7 whenever 30∤Z, eliminates 3∤XYZ for p∉P, reduces the surviving irreducible classes for p∉P to Class (T) (30|Y, g∈{g_∞,g_∞^σ}), Class (Z) (6|X, J_{0,1} or J_{0,27} where C_{0,c}: V²=U⁶+12cU), and Class (S) (6|Y, 5∤XYZ, J_t[p]≃J_s[p] for s∈{-1/8,9/8}, excluded for p≡19,29,31,41 mod 60), and identifies J_t[√5]≃E_3^+(t)[5]⊗χ₀ over ℚ with E_3^+(-1/8), E_3^+(9/8) in CM isogeny class 27a.",
+      "source": "https://doi.org/10.5281/zenodo.23149237"
+    },
+    {
+      "role": "reported",
+      "statement": "Lombardo (J. Algebra 460, 2016, Theorem 1.4; extending Ribet 1975/1985 and Momose 1981) gives mod-ℓ surjectivity onto Δ_ℓ={(g₁,g₂)∈GL₂(𝔽_ℓ)² : det g₁=det g₂} for all sufficiently large split primes ℓ on an abelian surface A/K with End_{K̄}(A)⊗ℚ=End_K(A)⊗ℚ=K. Raynaud (Bull. SMF 102, 1974, Corollary 3.3.6) extends generic p-torsion isomorphisms to finite flat group schemes over unramified DVRs (e=1<p-1), and Tate (Invent. Math. 2, 1966, Theorem 1(c)) classifies isogeny over 𝔽_p by Weil polynomials.",
+      "source": "https://arxiv.org/abs/1505.05288"
+    }
+  ],
+  "claim": "For X⁵+Y³=Z^p with 30∤Z and p∉P (unconditional on Darmon's Large Image Conjecture, GRH, and abc): (A1) in Class (Z) (6|X) and Class (T) (30|Y), p∤Z for every prime p∉P (zero exceptions); (A2) in Class (S) (non-CM ghosts J_{-1/8}, J_{9/8}), p∤Z for every prime p∉P with p≡11,19,29,31,41,59 mod 60 (natural density 3/8, zero exceptions) and on a set of natural density 1 across all split and inert primes (so p∤Z holds on natural density 1 overall whenever 30∤Z, and unconditionally for all p∉P in those 6 classes mod 60); (B1) both non-CM ghosts J_{-1/8}, J_{9/8} are excluded on natural density 1 of all primes across the entire second case p|XYZ (with all-prime exclusion of p|X on p≡11,19,29,31,41 mod 60); and (B2) in Class (Z), p∤Y for every prime p∉P with p≢-1 mod 15 (natural density 7/8, zero exceptions). Consequently, on natural density 7/8 of primes (and density 1 for p|Z), every second-case solution with 30∤Z satisfies p∤Z, p|X ⇒ 6|X (Class (Z)), and p|Y ⇒ 30|Y (Class (T)).",
+  "connection": "Extends the repo's multiplicative-at-p torsion splitting, good-reduction trace matching, Cartier–Manin / Tate isogeny comparison, and wreath-product Chebotarev methods from equal-exponent signatures and the 15|Y subcase of (3,5,p) to the entire irreducible (30∤Z) second case of the three-distinct-exponent Beal signature (3,5,p), advancing both Pacetti–Villagra Torcomian (2025) and Jaswal (2026) without Darmon's Large Image Conjecture.",
+  "method": "At p|Z, scaling by h=-X²/Y reduces C_{X,Y} mod p to V²=(U²+U-1)²(U²-2U+5) with conjugate branch squareclasses 3(2-u), 3(2-u') of product 45=3²·5. For split p≡1,4 mod 5, 45∈𝔽_p^{×2} gives a common toric eigenvalue ε∈{±1} on both RM factors; conjugating the G_K-isomorphism by τ∈G_ℚ\\G_K matches both factors over G_{ℚ_p}, so Raynaud (e=1<p-1) and the Weil bound force exact equality a_{q₁}(J_*)=ε∈{±1}. For inert p≡2,3 mod 5, N(3(2-u))=45 is a nonsquare in 𝔽_p^×, forcing both nodes nonsplit and a_{(p)}(J_*)∈{-1,p-1,-p-1,2p-1}. In Class (Z), p≢1 mod 5 is supersingular (Raynaud contradiction), while p≡1 mod 5 is excluded universally by the ℚ-rational order-5 point P=[∞_+-∞_-]∈J_{0,c}(ℚ)[1-ζ₅] (div((V-U³)²/U)=5(∞_+-∞_-)) forcing a_{q₁}(J_{0,c})≡1+p≡2≢±1 mod √5. In Class (S), mod-√5 congruence J_s[√5]≃E_3^+(s)[5]⊗χ₀ to CM 27a curves (j=-12288000 and j=0) forces a_{q₁}(J_s)≡0 mod √5 for all split p≡2 mod 3, ruling out p|Z for all p≡11,59 mod 60 and p|X for all p≡11,41 mod 60 (0≢2 mod √5). Two-prime Frobenius norms at p∈{19,31} (J_{-1/8}: N(Δ)=4409, 4²·869) and p∈{19,61} (J_{9/8}: N(Δ)=4²·229, 53069) with α₁₉²∉ℤ certify End_{ℚ̄}(J_s)⊗ℚ=K with no inner twists; Lombardo's Theorem 1.4 and coset-conditioned wreath-product Chebotarev (bounds 2/(ℓ-1)² split and 5/(ℓ-1) inert for p|Z; 10/(ℓ-1)² split and 27/(ℓ-1) inert for p|XY against solvable CM fields) give density-1 exclusion across p|XYZ. Finally, for Class (Z) with p|Y, universal Cartier–Manin (p-rank, a-number) matching over 𝔽_p eliminates p≡2,4,7,8,11,13 mod 15 and split-RM exact trace equality plus Tate's isogeny theorem (ℚ(ζ₅)⊄M₂(ℚ(√-15))) eliminates p≡1 mod 15.",
+  "outcome": "proved",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "ThreeFivePSecondCase.md",
+      "scope": "Complete proof of Theorems A and B for X⁵+Y³=Z^p with 30∤Z and p∉P: split-RM trace pinning and forced inert toric sign, all-prime Class (Z) exclusion of p|Z, all-prime 27a mod-√5 exclusion on p≡11,59 mod 60 (and p|X on 11,41 mod 60), 2-prime endomorphism certification and Lombardo–Chebotarev density-1 exclusion of Class (S) across p|XYZ, and Cartier–Manin + Tate isogeny exclusion of p|Y in Class (Z) for all p≢-1 mod 15."
+    },
+    {
+      "kind": "computation",
+      "covers": "support",
+      "source": "verify_three_five_p_second_case.py",
+      "command": "python3 -I -B verify_three_five_p_second_case.py",
+      "domain": "Exact nodal polynomial and E_3^+(s) invariants; all 10 primes p≡1 mod 5 in [11,200] for J_{0,1}, J_{0,27}; all 78 split primes in [7,1000] for mod-√5 congruence with 27a1; exact traces at p∈{19,31,61}; all 325 split primes in [17,5000] and all 24 inert primes in [17,250] for J_{-1/8}, J_{9/8}; all 22 primes in [7,100] (all 8 classes mod 15) for Cartier–Manin invariants; and GL₂(𝔽_ℓ) fiber counts for ℓ∈{7,11}.",
+      "scope": "Verifies nodal factorization, branch norm 45, j=-12288000 and j=0, 10/10 order-5 divisibility and trace ≡2 mod √5, 0/78 mod-√5 mismatches (42/42 zeros at p≡11,29,41,59 mod 60), 2-prime End=ℚ(√5) norms, 0/325 split collisions (all 7 |s₁|=2 candidates fail Hasse–Witt det≡1), 0/24 inert collisions (a_{(p)}≢-1,0,+1 mod p), exact Cartier–Manin (p-rank, a) table across all 8 classes mod 15, and exact GL₂ fiber max ℓ²+ℓ."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "ThreeFivePSecondCase.lean",
+      "declaration": "Beal.ThreeFivePSecondCase.nodal_factorization_and_branch_norm",
+      "command": "lake env lean ThreeFivePSecondCase.lean",
+      "scope": "Formally proves nodal_factorization_and_branch_norm, order_five_divisor_identity, order_five_trace_ne_pm_one, ghost_mod5_cm_j_invariants, ghost_endomorphism_discriminants, j0_cartier_manin_pattern, and wreath_chebotarev_density_bounds with standard axioms only."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://arxiv.org/abs/2412.08804",
+      "scope": "Golfieri Madriaga–Pacetti (arXiv:2412.08804v2), Theorem 6.3 (unconditional modularity of the (3,5,p) hypergeometric motive over ℚ(√5))."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://arxiv.org/abs/2512.17845",
+      "scope": "Pacetti–Villagra Torcomian (arXiv:2512.17845v1), §7.1 Frey curve, Lemma 7.2, Theorems 2.1, 7.4, 7.8, and A (level lowering and Magma elimination outside P)."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://doi.org/10.5281/zenodo.23149237",
+      "scope": "Jaswal (2026), Propositions 2.2, 6.4, 6.6, Lemmas 2.5, 5.17, 5.19, 6.11, 6.12, 6.19, Theorems 2(b), 3(a), 6.20, 6.23 (irreducibility away from 30|Z, exact CM/ghost survivor classification, and mod-√5 congruence to 27a)."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://arxiv.org/abs/1505.05288",
+      "scope": "Lombardo (J. Algebra 460, 2016), Theorem 1.4 (mod-ℓ open image surjectivity onto Δ_ℓ for Type I RM abelian surfaces with all endomorphisms defined over K)."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://doi.org/10.24033/bsmf.1779",
+      "scope": "Raynaud (Bull. Soc. Math. France 102, 1974), Corollary 3.3.6 (uniqueness of finite flat group scheme extensions over unramified DVRs with e<p-1)."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://doi.org/10.1007/BF01404549",
+      "scope": "Tate (Invent. Math. 2, 1966), Theorem 1(c) (isogeny over finite fields determined by Weil polynomials)."
+    }
+  ],
+  "remaining": "The reducible branch 30|Z (Class (E)), the 16 exceptional primes in P, the first case p∤XYZ, the trivial-axis second cases (p|X in Class (Z) and p|Y in Class (T)), the cross-axis class p≡-1 mod 15 (p|Y in Class (Z) and p|X in Class (T)), and the natural-density-0 set of ghost collision primes remain open.",
+  "related": [
+    {
+      "relation": "extends",
+      "id": "level-135-quintic-base-restrictions"
+    },
+    {
+      "relation": "consults",
+      "id": "four-divides-ab-and-second-case-for-13-13-p"
+    }
+  ]
+}

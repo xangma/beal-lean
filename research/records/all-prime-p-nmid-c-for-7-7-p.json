@@ -1,0 +1,77 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "all-prime-p-nmid-c-for-7-7-p",
+  "question": "Using Kraus's hyperelliptic Jacobian J_7(a,b), does p∤c hold unconditionally for every prime p≥2 in a⁷+b⁷=c^p?",
+  "source": "Results.md#all-prime-exclusion-of-p-dividing-c-for-7-7-p",
+  "based_on": "0431997e4ea6c9c8430eae4a0cdede188f71a280",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Consider any prime p≥2 and any nontrivial primitive integer solution (a,b,c) (abc≠0, gcd(a,b,c)=1) to a⁷+b⁷=c^p at unrestricted height and prime support away from p."
+    },
+    {
+      "role": "reported",
+      "statement": "No nontrivial primitive solutions to x⁷+y⁷=z^p exist for p∈{2,3,7} (Darmon–Merel 1997; Lamé 1839 / Wiles 1995), and for every prime p∉{2,3,7}, every nontrivial primitive solution satisfies 2|ab and 7∤a+b, and under the normalization a≡0 (mod 2), b≡1 (mod 4) yields an absolutely irreducible residual representation bar(ρ)_{J_7(a,b),𝔭} ≃ bar(ρ)_{g,𝔓} where g corresponds to the CM Jacobian J_7(0,1) over K=ℚ(ζ_7)^+ (Billerey–Chen–Dieulefait–Freitas, On Darmon's program for the generalized Fermat equation, II, arXiv:2308.07062v2, Theorem 1.2 and §8.1).",
+      "source": "https://arxiv.org/abs/2308.07062"
+    },
+    {
+      "role": "reported",
+      "statement": "For any prime p∉{2,7} dividing a⁷+b⁷, Kraus's hyperelliptic Jacobian J_7(a,b)/K has purely toric multiplicative reduction at every prime 𝔮|p with bar(ρ)_{J_7(a,b),𝔭}|_{I_𝔮}^{ss} ≃ bar(χ)_p ⊕ 1, det(ρ_{J_7(a,b),𝔭})=χ_p, Galois-equivariant traces a_{σ(𝔮)}(J)=σ(a_𝔮(J)), and conjugate-ideal alignment bar(ρ)_{g,𝔓} ≃ bar(ρ)_{{}^τ g,𝔭} (Billerey–Chen–Dieulefait–Freitas, On Darmon's program for the generalized Fermat equation, I, arXiv:2205.15861v5, Theorems 2.3, 5.9, 7.4, Lemma 3.14, Propositions 5.7, 6.5, 9.2).",
+      "source": "https://arxiv.org/abs/2205.15861"
+    }
+  ],
+  "claim": "Unconditionally at every height and prime support away from p, for every prime p≥2 (zero exceptions), the equation a⁷+b⁷=c^p has no nontrivial primitive integer solution with p|c. Combined with unconditional-four-divides-ab-and-p-nmid-c-for-7-7-p, every nontrivial primitive solution to a⁷+b⁷=c^p satisfies 4|ab, 2∤c, 7∤c, and p∤c, completely eliminating the density-0 set of elliptic trace-collision primes (beginning at p=19). As a corollary, the identical method on J_5(a,b) over ℚ(√5) via BCDF Vol. I Theorem 1.8 gives an independent all-prime proof of p∤c for a⁵+b⁵=c^p.",
+  "connection": "Closes the entire second case p|c of Beal's signature (7,7,p) for 100% of primes p≥2 unconditionally, removing the last density-0 trace-collision gap left by the elliptic Frey-curve comparison 196a1 vs 392c1.",
+  "method": "Reduce to prime p∉{2,3,7} and normalize a≡0 (mod 2), b≡1 (mod 4) so BCDF Vol. II §8.1 gives bar(ρ)_{J_7(a,b),𝔭} ≃ bar(ρ)_{{}^τ g,𝔭} (no twist χ) for g matching J_0=J_7(0,1). At p|a⁷+b⁷, C_7(a,b) mod p factors as (x-2z_1)∏_{j=1}^3(x-ω_j z_1)^2 with z_1=-a^4/b^3, giving purely toric reduction of rank 3 and inertia bar(χ)_p ⊕ 1 at every 𝔮|p. Case I (p≡2,3,4,5,6 mod 7): the 3×3 Hasse–Witt matrix M of y²=x⁷+1 satisfies M³=0, so p-rank(J_{0,𝔽_p})=0 and 𝒥_0[p] is connected over 𝒪_{K_𝔮}, contradicting the unramified toric subquotient via Raynaud's theorem (1974, Théorème 3.3.3, valid since e=1<p-1 for p≥5). Case II (p≡1 mod 7, p≥29): ω_j-2=(ζ_7^{4j}-ζ_7^{-4j})² forces identical tangent Legendre symbol ε=(-b/p) at all 3 nodes and all 3 primes 𝔮|p; Stickelberger's factorization (J(χ_2,χ_𝔔))=𝔔^{Φ*} shows J_0 is good ordinary at all 3 primes 𝔮|p; comparing unramified quotients at all 3 primes gives α-ε∈𝔭_1𝔭_2𝔭_3=p𝒪_K for α=a_{𝔮_1}(J_0)=-(J+bar(J)); Weil's bound (2√p+1)/p<1 (p≥29) forces α=±1, contradicting the Jacobi-sum parity α∈2𝒪_K (and α≡2 mod 𝔮_7).",
+  "outcome": "proved",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "SevenSevenPAllPrimes.md",
+      "scope": "Complete unconditional all-prime proof of p∤c for a⁷+b⁷=c^p (all primes p≥2, both Case I p≢1 mod 7 and Case II p≡1 mod 7), plus corollary sketch for a⁵+b⁵=c^p."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "SevenSevenPAllPrimes.lean",
+      "declaration": "Beal.SevenSevenPAllPrimes.nodal_factorization_C7",
+      "command": "lake env lean SevenSevenPAllPrimes.lean",
+      "scope": "Formally certifies hasse_witt_nilpotent_non_ordinary, hasse_witt_matrix_cube_zero, nodal_factorization_C7, tangent_slope_square_identity, weil_bound_forces_exact_equality, and even_trace_contradicts_pm_one with standard axioms only."
+    },
+    {
+      "kind": "computation",
+      "covers": "support",
+      "source": "verify_seven_seven_p_all_primes.py",
+      "command": "python3 -I -B verify_seven_seven_p_all_primes.py",
+      "domain": "Hasse–Witt support matrices mod 7 and mod 5; exact L-polynomials and Newton slopes of C_7(0,1) at p∈{5,11,13,17,19,29}; nodal factorizations and node Legendre symbols at p∈{29,43,71,127}; Jacobi-sum traces for all 28 primes p≡1 (mod 7) up to 1000 and all 40 primes p≡1 (mod 5) up to 1000; all 28 former trace-collision primes in [17,10000].",
+      "scope": "Confirms M³=0 for p≢1 (mod 7), Newton slopes ({1/2}^6, {1/3}^3∪{2/3}^3, {0}^3∪{1}^3), exact nodal factorizations with uniform Legendre symbol (-b/p), α∈2𝒪_K and α≡2 (mod 𝔮_7) with exact Stickelberger zeros across all tested primes, and explicit elimination of all 28 collision primes (9 via Case I, 19 via Case II)."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://arxiv.org/abs/2308.07062",
+      "scope": "Billerey–Chen–Dieulefait–Freitas (BCDF Vol. II, Math. Comp. 94, 2025), Theorem 1.2 and §8.1 reducing a⁷+b⁷=c^p (p∉{2,3,7}) to bar(ρ)_{J_7(a,b),𝔭} ≃ bar(ρ)_{J_7(0,1),𝔭} ⊗ χ."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://arxiv.org/abs/2205.15861",
+      "scope": "Billerey–Chen–Dieulefait–Freitas (BCDF Vol. I, Crelle 2025), Theorem 1.8, Theorem 2.3, Lemma 3.14, Proposition 5.7, Theorem 5.9, Proposition 6.5, Theorem 7.4, and Proposition 9.2."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://doi.org/10.24033/bsmf.1779",
+      "scope": "Michel Raynaud, Schémas en groupes de type (p,...,p), Bull. Soc. Math. France 102 (1974), Théorème 3.3.3 (uniqueness and exactness of finite flat models for e < p - 1)."
+    }
+  ],
+  "remaining": "Only the single trivial-solution-aligned branch 4|ab, 2∤c, 7∤c, p∤c (matching (1,0,1)→196a1 on E_{a,b} and J_7(0,1) on J_7(a,b)) remains open for general primes p≥11, blocked by the Cartan case of Darmon's big-image conjecture (BCDF Vol. I Conjecture 1.3) and the Frey–Mazur conjecture.",
+  "related": [
+    {
+      "relation": "extends",
+      "id": "unconditional-four-divides-ab-and-p-nmid-c-for-7-7-p"
+    }
+  ]
+}
