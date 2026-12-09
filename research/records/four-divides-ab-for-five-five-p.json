@@ -1,0 +1,71 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "four-divides-ab-for-five-five-p",
+  "question": "Does every nontrivial primitive solution to a⁵+b⁵=c^n (n≥2) satisfy 4|ab and eliminate level 400 (including 400d) for all primes p≥7?",
+  "source": "Results.md#unconditional-4-divides-ab-and-level-400-elimination-for-5-5-p",
+  "based_on": "0c4b2087303a3b19898dab57b16365f86edfd74e",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Consider any integer n≥2 and any nontrivial primitive integer solution (a,b,c) (abc≠0, gcd(a,b,c)=1) to a⁵+b⁵=c^n, covering every placement of Beal's signature (5,5,n) at unrestricted height and prime support (both first and second cases)."
+    },
+    {
+      "role": "reported",
+      "statement": "No nontrivial primitive solutions exist for n∈{2,3,5} (Bennett–Skinner 2004 Theorem 1.1; Bennett–Vatsal–Yazdani 2004 Theorem 1.5; Wiles 1995), and for every prime p≥7 every solution satisfies 5∤c (equivalently 5∤a+b) and 2∤c (equivalently 2|ab) by Billerey (2007, Théorème 1.1), Dahmen–Siksek (2014, Proposition 3.3), and Billerey–Chen–Dieulefait–Freitas (2019, Theorem 1.4).",
+      "source": "https://arxiv.org/pdf/1703.06530#page=4"
+    },
+    {
+      "role": "reported",
+      "statement": "For every prime p≥7, Billerey's rational Frey curve W_{a,b} is modular, has irreducible mod-p Galois representation (Billerey 2007, Proposition 3.1), and has minimal multiplicative reduction with p|v_ℓ(Δ_min) at every prime ℓ∤10 dividing c.",
+      "source": "https://arxiv.org/pdf/1703.06530#page=10"
+    }
+  ],
+  "claim": "For every integer n≥2 (without any density caveat or second-case hypothesis), every nontrivial primitive solution (a,b,c) to a⁵+b⁵=c^n satisfies 4|ab (together with 2∤c, 5∤c, and p∤c for prime p|n). Consequently, for every prime p≥7 dividing n, the mod-p Galois representation of Billerey's rational Frey curve W_{a,b} has exact Artin conductor 200 and never arises at level 400 (including 400d) or level 50, extending Dahmen–Siksek (2014, Lemma 5.2, previously proved for p<100) unconditionally to all primes p≥7.",
+  "connection": "Closes the entire 2‖ab (level-400) branch of Beal's signature (5,5,n) unconditionally across all exponents n≥2 in both first and second cases, leaving only the 4|ab (level-200) branch occupied by the trivial solutions ±(1,0,1), ±(0,1,1).",
+  "method": "Under v_2(ab)=1 and 5∤a+b, take the -1 quadratic twist E=W_{a,b}^{(-1)}: y²=x³+5(a²+b²)x²+5φ_5(a,b)x. Shifting (x,y)=(X+1,Y+1) yields a minimal model at 2 with v_2(Δ)=4, v_2(c_4)≥6 (potentially good at 2), 4|a_2',a_4',a_6', 16|b_2',b_8', and b_6'≡4 (mod 16), giving Kodaira type IV and exact conductor 2²=4 by Tate's algorithm and Ogg–Saito. At 5, v_5(Δ)=3 and v_5(c_4)=1 give Kodaira type III, conductor 5², and inertia order e_5=4. Modularity, Billerey's irreducibility (p≥7), and Ribet level lowering land in S_2^{new}(Γ_0(100)) (dimension 7−2·1−2·2=1), spanned uniquely by 100a1 (j=16384/5, v_5(j)=−1, potentially multiplicative at 5), whose I_5 inertia order divides 2p≠4 for every p≥7.",
+  "outcome": "proved",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "FiveFivePTwist.md",
+      "scope": "Complete proof of 4|ab for all n≥2 and all-prime elimination of levels 400 and 50 for p≥7 via W_{a,b}^{(-1)} at level 100."
+    },
+    {
+      "kind": "computation",
+      "covers": "support",
+      "source": "verify_five_five_p_twist.py",
+      "command": "python3 -I -B verify_five_five_p_twist.py",
+      "domain": "All 64 residue pairs (a,b) mod 16 with v_2(ab)=1, all 500 pairs mod 25 with 5∤a+b, all divisors of 100, and Cremona curves 20a1, 50a1, 50b1, 100a1, 3100g1, 3300r1.",
+      "scope": "Verifies Tate Step 5 Type IV at 2, Type III at 5, dim S_2^{new}(Γ_0(100))=1, 100a1 invariants (j=16384/5, v_5(j)=-1), proper-divisor exclusions, and exact Cremona matches W_{2,-1}^{(-1)}=3100g1 and W_{1,2}^{(-1)}=3300r1."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "FiveFivePTwist.lean",
+      "declaration": "Beal.FiveFivePTwist.tate_type_IV_at_two",
+      "command": "lake env lean FiveFivePTwist.lean",
+      "scope": "Formally certifies twisted_frey_invariants, tate_type_IV_at_two (for all k,m∈ℤ), five_adic_type_III (for all a,b with 5∤a+b), curve_100a1_and_inertia_exclusion (p≥7), and level_100_newform_dimension with standard axioms only."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://arxiv.org/pdf/1703.06530",
+      "scope": "Billerey–Chen–Dieulefait–Freitas (Trans. Amer. Math. Soc. 371, 2019), Lemma 3.1, Theorem 1.3 (p∤c), Theorem 1.4 (5∤c, 2∤c), and Billerey's irreducibility citation."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://arxiv.org/pdf/1309.4030",
+      "scope": "Dahmen–Siksek (Acta Arith. 164, 2014), Proposition 3.3 and Section 5.1.1 (Lemma 5.2, previously leaving 400d open for p≥100)."
+    }
+  ],
+  "remaining": "The 4|ab branch of a⁵+b⁵=c^p (with 2,5,p∤c, matching W_{1,0}=200b1 at level 200) remains open for general primes p≥11 because the trivial solutions ±(1,0,1), ±(0,1,1) satisfy all local conditions of that branch.",
+  "related": [
+    {
+      "relation": "consults",
+      "id": "full-second-case-density-for-two-cubes-and-2-3-p"
+    }
+  ]
+}

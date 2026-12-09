@@ -1,0 +1,75 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "local-dichotomy-and-second-case-for-seven-seven-p",
+  "question": "For a⁷+b⁷=c^p, does 7∤c ⇔ 4|ab hold for all exponents, does p∤H_7(a,b) hold for all primes, and do the cross-branch second cases fail on density 1?",
+  "source": "Results.md#local-dichotomy-and-second-case-exclusions-for-7-7-p",
+  "based_on": "0c4b2087303a3b19898dab57b16365f86edfd74e",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Consider nontrivial primitive integer solutions (a,b,c) (abc≠0, gcd(a,b,c)=1) to a⁷+b⁷=c^n (n≥2) or a⁷+b⁷=c^p (prime p), covering every placement of Beal's signature (7,7,p) at unrestricted height and prime support away from p."
+    },
+    {
+      "role": "reported",
+      "statement": "No nontrivial primitive solutions exist for n∈{2,3,5,7} (Darmon–Merel 1997 Main Theorem; Dahmen–Siksek 2014 Theorem 1.2; Wiles 1995), and for every prime p≥11 Kraus's Frey curve E_{a,b} has v_2(j)=8>0, v_2(N)=2 iff 4|ab (else 3), multiplicative reduction at primes dividing H_7(a,b), and satisfies E_{a,b}[p]≅196a1[p] when 7∤c and E_{a,b}[p]≅392c1[p] when 7|c.",
+      "source": "https://arxiv.org/pdf/1309.4030#page=15"
+    },
+    {
+      "role": "reported",
+      "statement": "Multiplicative-vs-good p-torsion matching forces a_p(E')=±1 for p≥7, good-vs-good matching forces exact trace equality a_p(E)=a_p(E') for p≥17, and Serre's Open Image Theorem (1972, Theorem 2) gives mod-ℓ surjectivity for non-CM elliptic curves over ℚ.",
+      "source": "SecondCaseCDensity.md"
+    }
+  ],
+  "claim": "Unconditionally at every height and every prime support away from p: (1) for every integer n≥2 (first and second cases), every nontrivial primitive solution to a⁷+b⁷=c^n satisfies 7∤c ⇔ 4|ab; (2) for every prime p, a⁷+b⁷=c^p has no nontrivial primitive solution with p|H_7(a,b)=(a⁷+b⁷)/(a+b), so p|c forces p|a+b; and (3) on a set of primes p≥17 of natural density 1 (verified on 1195/1223 = 97.71% of primes in [17,10000]), a⁷+b⁷=c^p has no nontrivial primitive solution with (7∤c ∧ p|c) or with (7|c ∧ p|ab).",
+  "connection": "Extends the repo's exact local/second-case modular-curve elimination machinery from (2,3,p), (3,3,p), and (5,5,p) to Beal's signature (7,7,p), locking its 2-adic and 7-adic parity unconditionally across all exponents and excluding every second-case configuration not occupied by the trivial solutions (1,0,1) and (1,-1,0).",
+  "method": "Part (1): exactness of the 2-adic Artin conductor for potentially good reduction at 2 (p≥11∤24) equates v_2(N(E_{a,b})) with v_2(N(196a1))=2 (7∤c) or v_2(N(392c1))=3 (7|c). Part (2): p|H_7(a,b) forces p≡1 mod 7 and a_p(E')=±1, but r=-(ζ_7+ζ_7^{-1})∈𝔽_p gives full 𝔽_p-rational 2-torsion on both 196a1 and 392c1 (via the explicit splitting y³-y²-16y+29=(y-(3r²-2r-4))(y-(-r²+3r+1))(y-(-2r²-r+4))), making a_p(E') even. Part (3): both cross-branch cases give good reduction at p and force a_p(196a1)=a_p(392c1); since both curves are non-CM (j=1792, 12544) and a_5(196a1)²−a_5(392c1)²=9−1=8 prevents projective PSL_2(𝔽_ℓ) Goursat entanglement for every ℓ≥5, Serre–Goursat–Chebotarev with determinant-fiber-product trace-equality fraction ≤1/(ℓ−1) proves natural density 0.",
+  "outcome": "proved",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "SevenSevenPSecondCase.md",
+      "scope": "Complete proof of the all-exponent dichotomy 7∤c ⇔ 4|ab, the all-prime p∤H_7(a,b) theorem, and the Serre–Goursat–Chebotarev density-1 exclusions for (7∤c ∧ p|c) and (7|c ∧ p|ab)."
+    },
+    {
+      "kind": "computation",
+      "covers": "support",
+      "source": "verify_seven_seven_p.py",
+      "command": "python3 -I -B verify_seven_seven_p.py",
+      "domain": "Invariants of 196a1 and 392c1, a_5 values, exhaustive GL_2(𝔽_ℓ)×_det GL_2(𝔽_ℓ) trace-equality counts for ℓ∈{3,5,7}, and Frobenius traces across all primes 11≤p≤10000.",
+      "scope": "Confirms j=1792 vs 12544, a_5=-3 vs -1, fiber-product bounds ≤1/(ℓ-1), 4|#(E'(𝔽_p)) on all 203/203 primes p≡1 mod 7 in [11,10000], and a_p(196a1)≠a_p(392c1) on 1195/1223 (97.71%) primes in [17,10000] (28 collisions)."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "SevenSevenPSecondCase.lean",
+      "declaration": "Beal.SevenSevenPSecondCase.root_196a1_splits_392c1",
+      "command": "lake env lean SevenSevenPSecondCase.lean",
+      "scope": "Formally proves curves_196a1_392c1_invariants, zeta7_gives_root_196a1, root_196a1_splits_392c1, kraus_77_specializations, no_projective_entanglement_at_5, and fiber_product_trace_bound with standard axioms only."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://arxiv.org/pdf/1309.4030",
+      "scope": "Dahmen–Siksek (Acta Arith. 164, 2014), Theorem 1.2 (p=5), Lemma 4.4 (conductor of E_{a,b}), and Lemma 4.8 (196a1 vs 392c1)."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://doi.org/10.1007/BF01405086",
+      "scope": "Serre (Invent. Math. 15, 1972), Theorem 2 (Open Image) and Propositions 11–12."
+    }
+  ],
+  "remaining": "The trivial-solution-aligned branches (7∤c ∧ 4|ab with p∤c, matching (1,0,1)→196a1; and 7|c ∧ 4∤ab with p∤ab, matching (1,-1,0)→392c1) and the density-0 trace-collision primes remain open for general primes p≥11.",
+  "related": [
+    {
+      "relation": "consults",
+      "id": "four-divides-ab-for-five-five-p"
+    },
+    {
+      "relation": "extends",
+      "id": "full-second-case-density-for-two-cubes-and-2-3-p"
+    }
+  ]
+}

@@ -6,11 +6,11 @@
 
 ## Current direction
 
-### Does the full second case p|abc fail on density 1 for a³+b³=c^p and density 1 (for p|c) for a²+b³=c^p?
+### For a⁷+b⁷=c^p, does 7∤c ⇔ 4|ab hold for all exponents, does p∤H_7(a,b) hold for all primes, and do the cross-branch second cases fail on density 1?
 
-**Yes, at every height and every prime support.** Whenever $p\mid c$ ($p\ge17$ prime), the Frey curve has multiplicative reduction at $p$ while its level-lowered comparison curve $E'$ has good reduction, forcing $a_p(E')=\pm1$ by Tate uniformization, Serre's Propositions 11–12, and Hasse's bound. Rational $2$-torsion $(0,0)$ eliminates $\texttt{24a4}$, $\texttt{288a1}$, and $\texttt{96a1}$ at **every** prime $p\ge17$—closing $p\mid c$ unconditionally for $a^3+b^3=c^p$ (making its full second case $p\mid abc$ fail on natural density $1$)—while rational $3$-torsion on $\texttt{54a1}$ plus Serre–Chebotarev on $\mathrm{GL}_2(\mathbb F_\ell)$ ($\le19/48$ for $\ell\ge5$) exclude $p\mid c$ for $a^2+b^3=c^p$ on natural density $1$. [Multiplicative-$p$ proof](SecondCaseCDensity.md) · [Exact trace scan](verify_second_case_c_density.py)
+**Yes, alongside an unconditional all-exponent $4\mid ab$ theorem for $a^5+b^5=c^n$.** First, for Beal's $(5,5,n)$ equation $a^5+b^5=c^n$ ($n\ge2$), twisting Billerey's rational Frey curve by $-1$ drops the $2\parallel ab$ branch from conductor $400$ (Kodaira type $\mathrm{II}$) to conductor $100$ (Kodaira type $\mathrm{IV}$), where the unique level-$100$ newform `100a1` ($j=16384/5$, $v_5(j)=-1$) is eliminated unconditionally by $I_5$-inertia ($4\notin\{2,2p\}$) for every prime $p\ge7$—proving **$4\mid ab$ for all $n\ge2$** (first and second cases) and eliminating level $400$ (`400d`) unconditionally for all $p\ge7$. [$(5,5,p)$ twist proof](FiveFivePTwist.md) · [$(5,5,p)$ checks](verify_five_five_p_twist.py)
 
-Consequently, for $a^2+b^3=c^p$ (and Beal's $(3,4,p)$ without assuming total witness failure), $p\mid ac$ fails on density $1/2$ ($p\equiv1\pmod4$), $p\mid bc$ on density $1/2$ ($p\equiv1\pmod3$), $4\mid a\land p\mid bc$ on density $3/4$ ($p\not\equiv11\pmod{12}$), and the full second case $p\mid abc$ on density $1/4$ ($p\equiv1\pmod{12}$). Direct checks to $10\,000$ exclude $p\mid c$ on $1197/1223$ ($97.87\%$) primes (including $1093$ and $3511$). The true first case $p\nmid abc$, density-$0$ collision primes, and non-split Cartan CM curves on $p\mid ab$ of $a^2+b^3=c^p$ remain open. [Two-cube second case](SecondCase33pDensity.md) · [Summary and scope](Results.md#full-second-case-exclusions-for-two-cubes-and-2-3-p) · [Research record](research/records/full-second-case-density-for-two-cubes-and-2-3-p.json)
+Second, for Beal's $(7,7,p)$ equation $a^7+b^7=c^p$: (1) exactness of the $2$-adic Artin conductor for potentially good reduction at $2$ combined with Dahmen–Siksek's `196a1`/`392c1` dichotomy proves **$7\nmid c\iff 4\mid ab$ for every integer $n\ge2$**; (2) explicit $\mathbb Q(\zeta_7)^+$ $2$-torsion splitting on both `196a1` and `392c1` forces even $a_p(E')\ne\pm1$ at every $p\equiv1\pmod7$, ruling out **$p\mid H_7(a,b)$ at every prime $p$**; and (3) Serre–Goursat–Chebotarev on the determinant fiber product of non-CM `196a1` and `392c1` ($a_5=-3$ vs $-1$, $a_5^2$ gap $8$, trace-equality fraction $\le1/(\ell-1)$) excludes both cross-branch second cases **$(7\nmid c\land p\mid c)$** and **$(7\mid c\land p\mid ab)$** on **natural density $1$** ($1195/1223=97.71\%$ across $17\le p\le10\,000$). The trivial-solution-aligned branches (`200b1`, `196a1`, `392c1`) and true first-case exponents remain open. [$(7,7,p)$ proof](SevenSevenPSecondCase.md) · [$(7,7,p)$ scan](verify_seven_seven_p.py) · [Summary and scope](Results.md#local-dichotomy-and-second-case-exclusions-for-7-7-p) · [Research record](research/records/local-dichotomy-and-second-case-for-seven-seven-p.json)
 
 ## Pathways to resolving the conjecture
 
@@ -273,6 +273,9 @@ flowchart TD
     B --> SC33
     SC33 --> FSC["p|c excluded for all p≥17 on a³+b³=c^p (full p|abc density 1)<br/>and density 1 on a²+b³=c^p (full p|abc density 1/4)"]
     SC23 --> FSC
+    B --> F55["Unconditional 4|ab and level-400 elimination<br/>for a⁵+b⁵=c^n across all n≥2 via W^(-1) at level 100"]
+    FSC --> S77["For a⁷+b⁷=c^p: 7∤c ⇔ 4|ab (all n≥2), p∤H₇(a,b) (all p),<br/>and cross-branch second cases excluded on density 1"]
+    B --> S77
     OWR -.-> BPF["Parked · Force an incompatible base prime<br/>with unrestricted coefficients and level"]
     RWP -.-> BPF
     MWP --> WOS["One coordinate determines the p-part<br/>of the companion-root orders"]
@@ -380,7 +383,7 @@ flowchart TD
     BCP -->|Three distinct primes in every remaining failure| WDP["Each term prime to six has two<br/>distinct whole prime exponents"]
     WDP -->|Each label is its only odd witness| WQG["Both primes satisfy mutual congruences<br/>modulo their squares"]
     WDP -.-> WRP["Parked · Force a different odd witness<br/>at one of the two whole prime exponents"]
-    class FSC active
+    class S77 active
 click B "Beal.lean"
 click SC "#a-smaller-sum-in-the-same-square-classes"
 click SM "#minimum-height-conic-descent"
@@ -491,6 +494,8 @@ click W35 "#retained-witnesses-through-exponent-3510"
 click SC23 "#second-case-density-for-2-3-p-and-3-4-p"
 click SC33 "#density-one-exclusion-for-the-second-case-of-two-cubes"
 click FSC "#full-second-case-exclusions-for-two-cubes-and-2-3-p"
+click F55 "#unconditional-4-divides-ab-and-level-400-elimination-for-5-5-p"
+click S77 "#local-dichotomy-and-second-case-exclusions-for-7-7-p"
 click BPF "#forcing-a-prime-at-unrestricted-level"
 click WOS "#orders-on-the-witnessed-square-base"
 click SWB "#order-on-a-reciprocally-witnessed-base"
@@ -693,6 +698,8 @@ Each route links to its hypotheses and evidence. The [full results catalogue](Re
 
 | Route | Result and evidence |
 | --- | --- |
+| <a name="local-dichotomy-and-second-case-exclusions-for-7-7-p"></a>Local dichotomy and second-case exclusions for 7-7-p | On $a^7+b^7=c^p$: exact $2$-adic Artin conductor proves $7\nmid c\iff 4\mid ab$ for all $n\ge2$; $\mathbb Q(\zeta_7)^+$ $2$-torsion splitting on `196a1` and `392c1` excludes $p\mid H_7(a,b)$ for **every** prime $p$; and Serre–Goursat–Chebotarev excludes $(7\nmid c\land p\mid c)$ and $(7\mid c\land p\mid ab)$ on natural density $1$ ($1195/1223$ up to $10\,000$). [Proof](SevenSevenPSecondCase.md) · [Python](verify_seven_seven_p.py) · [Lean](SevenSevenPSecondCase.lean) · [Record](research/records/local-dichotomy-and-second-case-for-seven-seven-p.json) |
+| <a name="unconditional-4-divides-ab-and-level-400-elimination-for-5-5-p"></a>Unconditional 4-divides-ab and level-400 elimination for 5-5-p | On $a^5+b^5=c^n$ ($n\ge2$, first and second cases), twisting Billerey's Frey curve by $-1$ drops $2\parallel ab$ from conductor $400$ to $100$ (Kodaira type $\mathrm{IV}$), where `100a1` ($j=16384/5$, $v_5(j)=-1$) fails $I_5$-inertia ($4\notin\{2,2p\}$), proving $4\mid ab$ for all $n\ge2$ and eliminating level $400$ (`400d`) for all $p\ge7$. [Proof](FiveFivePTwist.md) · [Python](verify_five_five_p_twist.py) · [Lean](FiveFivePTwist.lean) · [Record](research/records/four-divides-ab-for-five-five-p.json) |
 | <a name="full-second-case-exclusions-for-two-cubes-and-2-3-p"></a>Full second-case exclusions for two cubes and 2-3-p | Multiplicative-at-$p$ reduction ($p\mid c$) forces $a_p(E')=\pm1$, eliminating $p\mid c$ at **every** prime $p\ge17$ for $a^3+b^3=c^p$ (upgrading its full second case $p\mid abc$ to density $1$) and on density $1$ for $a^2+b^3=c^p$ ($1197/1223$ up to $10\,000$, full $p\mid abc$ density $1/4$ and $4\mid a\land p\mid bc$ density $3/4$). [Proof](SecondCaseCDensity.md) · [Python](verify_second_case_c_density.py) · [Lean](SecondCaseCDensity.lean) · [Record](research/records/full-second-case-density-for-two-cubes-and-2-3-p.json) |
 | <a name="density-one-exclusion-for-the-second-case-of-two-cubes"></a>Density-one exclusion for the second case of two cubes | Combining Freitas ($p\equiv2\pmod3$) with good-reduction trace equality $a_p(E)=a_p(\texttt{24a4})$ and Serre–Chebotarev excludes the second case $p\mid ab$ of $a^3+b^3=c^p$ on natural density $1$ of all primes ($1202/1223$ directly up to $10\,000$). [Proof](SecondCase33pDensity.md) · [Python](verify_second_case_33p_density.py) · [Lean](SecondCase33pDensity.lean) · [Record](research/records/second-case-density-one-for-two-cubes.json) |
 | <a name="second-case-density-for-2-3-p-and-3-4-p"></a>Prime-density exclusions for the second case of 2-3-p and 3-4-p | Independently of total witness failure, good-reduction trace equality, Bilu–Parent–Rebolledo, and Serre–Chebotarev exclude $p\mid a$ on density $1/2$, $p\mid b$ on density $1/2$, $4\mid a\land p\mid b$ on density $3/4$, and all of $p\mid ab$ on density $1/4$ ($p\equiv1\pmod{12}$), with exact scan $17\le p\le5000$ ($488/497$ for $4\mid a\land p\mid b$). [Proof](SecondCase23pDensity.md) · [Python](verify_second_case_23p_density.py) · [Lean](SecondCase23pDensity.lean) · [Record](research/records/second-case-density-for-2-3-p-and-3-4-p.json) |
