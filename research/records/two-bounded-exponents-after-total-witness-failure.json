@@ -21,11 +21,33 @@
       "source": "OddSquareWitnesses.md"
     }
   ],
-  "claim": "Produce a single computable function B of the positive squarefree integer D such that, in every equality above, some actual prime label p≥5 has an odd prime ℓ≠p dividing a companion to multiplicity indivisible by p, or there are two distinct whole terms each admitting an actual reduced label at most B(D). The prime 3 is allowed. The alternatives may overlap.",
-  "connection": "This would cover every primitive counterexample with freely varying exponents. At each fixed D only finitely many heights could miss the classical retained-prime test at every eligible label. The comparison on the other branch still needs an actual forbidden divisor of the designated base, and finite exceptional heights need not be computable or empty.",
-  "method": "Apply the published disjoint-exponent bound. In the remaining shared case split on the parity of the third term W^s=a^p−b^p. For odd W compare the characteristic forced by total failure and Fermat's last theorem with the cyclotomic odd-multiplicity restriction. For even W compare the two-odd-square theorem with the bounded removed prime on a shared power input. Verify each parity, the dyadic level bound and the same actual label on two terms before combining constants.",
-  "outcome": "open",
+  "claim": "Put d=sf(T)_odd, P=P(D) with P(1)=1, h_D=1+4(8d−3)∏_{ℓ|d}(ℓ+1)=dim S_2(Γ_0(256d^2)), and B(D)=max(163,(4P)^{h_D}). In every primitive equality above, either some actual prime label p≥5 has an odd prime ℓ≠p dividing T to multiplicity indivisible by p (necessarily on a companion, with ℓ=3 allowed), or two distinct whole terms admit actual reduced labels at most B(D), never both 4. Under total witness failure, every shared prime label p≥5 satisfies p≤B(D), the even term has only labels 3 or 4 when no prime ≥5 is shared, and only finitely many heights occur at each fixed D.",
+  "connection": "Covers every primitive counterexample with freely varying exponents, signs, prime supports and heights. At each fixed D only finitely many heights can miss the classical retained-prime test at every eligible label, by Darmon–Granville Theorem 2 on the extracted signed equations. The retained-prime branch still needs a forbidden divisor on the designated base, and the finite failure heights at fixed D remain ineffective.",
+  "method": "Handle D∈{1,2} (d=1) via OddSquareWitnesses.md, which rules out total failure whenever both odd terms are squares. When no prime ≥5 is shared, DisjointWitnessFailure.md bounds two distinct terms by M(D)≤B(D). When a prime p≥5 is shared, write W^s=a^p−b^p>0 with coprime |a|,|b|>1. For odd W, total failure at p plus Wiles's Fermat's Last Theorem excludes p∤W (since otherwise W^s is a pth power), so SharedPrimeGauss.md#an-odd-multiplicity-prime-on-the-third-term gives p≤(P−1)/2≤B(D). For even W=E, OddSquareWitnesses.md gives a nonsquare shared odd term U with an odd prime t|sf(U)|d, t≤P, p|v_t(U). Either p≤max(163,P)≤B(D) or SquareTargetLevels.md#a-bounded-label-from-a-removed-prime applies with trivial character (p∤φ(256d^2)) and removed multiplicative prime t to give p≤(4t)^{h_D}≤B(D). Extracting square classes gives reciprocal sum at most 11/12<1 and fixed-D finiteness by Darmon–Granville Theorem 2.",
+  "outcome": "proved",
   "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "TotalWitnessFailure.md",
+      "scope": "Proves the unified disjunction with explicit B(D)=max(163,(4P)^{h_D}) across disjoint and shared labels, both parities of the third term, D∈{1,2}, the genus formula dim S_2(Γ_0(256d^2))=h_D, and qualitative fixed-D height finiteness."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "TotalWitnessFailure.lean",
+      "declaration": "Beal.TotalWitnessFailure.not_dvd_totient_level",
+      "command": "lake env lean TotalWitnessFailure.lean",
+      "scope": "Formally proves odd_companion_char_dvd_of_misses_and_not_pow, odd_square_of_no_odd_sqfree_prime, nonsquare_odd_input_prime, not_dvd_totient_level (p∤φ(256d^2) when p>max(2,P(d))), disjoint_genus_le_shared_genus, trace_factor_le_four_mul, unified_bound_dominates (comparing B(D) with (P−1)/2, M(D), (4t)^{h_D}, and K(D)), and reciprocal_sum_le_eleven_twelfths."
+    },
+    {
+      "kind": "computation",
+      "covers": "support",
+      "source": "verify_common_multiplicity.py",
+      "command": "python3 -B -c \"from verify_common_multiplicity import modular_curve_data as f; print([f(n) for n in (256, 9, 25)])\"",
+      "domain": "The projective-line actions at 256, 9 and 25, the coprime components of 256 times 15 squared.",
+      "scope": "Checks local indices 384, 12, 30, cusp counts 24, 4, 6, and elliptic-point counts 0 at 256, giving genus 21 at level 256 and genus 11233 at level 256*15^2 matching h_{15}."
+    },
     {
       "kind": "written_proof",
       "covers": "support",
@@ -58,7 +80,7 @@
       "scope": "Two bounded terms at fixed D yield a finite list of proper hyperbolic equations, and hence qualitatively finitely many heights."
     }
   ],
-  "remaining": "Combine the shared-exponent placements under actual failure of every retained-prime test and give one bound also covering the disjoint case. The broader two-label bound without any failure condition, varying D, the individual heights and the forbidden divisor on the retained-prime branch are separate open questions.",
+  "remaining": "Fixed-D finiteness on the total-failure branch provides no effective height cutoff or exclusion of isolated equalities, D may vary, and the complementary retained-prime branch still needs an actual forbidden divisor forced onto the designated base.",
   "related": [
     {
       "relation": "extends",

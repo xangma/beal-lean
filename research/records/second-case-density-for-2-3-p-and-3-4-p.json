@@ -1,0 +1,77 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "second-case-density-for-2-3-p-and-3-4-p",
+  "question": "For what prime densities is the second case p|ab of a²+b³=c^p excluded?",
+  "source": "Results.md#prime-density-exclusions-for-the-second-case-of-2-3-p-and-3-4-p",
+  "based_on": "8c21d599fb690917d8a549822f83366cc8e848d3",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Consider nontrivial primitive integer solutions (a,b,c) (|a|,|b|,|c|>1, gcd(a,b,c)=1) to a²+b³=c^p for prime p≥17, and Beal signature (3,4,p) equalities via (a,b,c)=(A²,±B,±C)."
+    },
+    {
+      "role": "reported",
+      "statement": "Whenever p|ab (so p∤c), Freitas–Naskręcki–Stoll's twisted Frey curve E_{(a,b,c)}^{(d)} matches one of seven elliptic curves E' of conductor supported on {2,3} and satisfies exact Frobenius trace equality a_p(E_{(a,b,c)}^{(d)})=a_p(E'); moreover Bilu–Parent–Rebolledo eliminates CM curve 27a1 for p≡1 (mod 3) and 288a1 for p≡1 (mod 4), while 4|a excludes 27a1 at every p (FNS Table 1, row i_2=2).",
+      "source": "WitnessThrough3510.md"
+    },
+    {
+      "role": "reported",
+      "statement": "For any non-CM elliptic curve E'/ℚ, the mod-m Galois representation is surjective onto ∏ GL_2(𝔽_{ℓ_i}) for all m composed of distinct primes ℓ_i exceeding an explicit bound M(E') (Serre 1972 Open Image Theorem).",
+      "source": "https://doi.org/10.1007/BF01405086"
+    }
+  ],
+  "claim": "Independently of total witness failure (at every height and every prime support away from p): (1) p|a is excluded on density 1 of primes p≡1 mod 4 (natural density 1/2), including Beal even-cube (3,4,p) with p|A; (2) p|b is excluded on density 1 of primes p≡1 mod 3 (natural density 1/2); (3) 4|a ∧ p|b is excluded on density 1 of primes p≡1,5,7 mod 12 (natural density 3/4), including Beal even-fourth-power (4,3,p) with p|B; (4) the entire second case p|ab is excluded simultaneously on density 1 of primes p≡1 mod 12 (natural density 1/4), excluding (3,4,p) with even label 3 or 4 on density 1 of p≡1 mod 12 under total witness failure; and (5) on density 1 of primes p≡11 mod 12 with p|ab, all five non-CM comparison curves fail, leaving only CM non-split Cartan curves 27a1 and 288a1. Finite scans across 17≤p≤5000 verify exclusions for 279/327 (1 mod 4), 271/328 (1 mod 3), 112/158 (1 mod 12), 488/497 (p≢11 mod 12, 4|a ∧ p|b), and 155/166 (11 mod 12 non-CM).",
+  "connection": "Extends the trace exclusions proved for 1093 and 3511 to positive-density sets of all primes p≥17 without requiring total witness failure, proving that the second case p|ab (and total-failure (3,4,p)) fails for density 1 of primes p≡1 mod 12 (and 4|a ∧ p|b for density 3/4 of all primes).",
+  "method": "When p|ab, j(E_{(a,b,c)}^{(d)})≡1728 or 0 (mod p) places a_p(E') either at 0 (supersingular residues) or inside 4p−a_p²=d_0 y² with d_0∈{1,3} and a_p≠0 (ordinary residues). Using Bilu–Parent–Rebolledo and ordinary-vs-supersingular mismatches eliminates the two CM curves 27a1 and 288a1 in the stated mod-12 classes. For the five non-CM curves (all j-invariants outside the 13 rational CM values), Serre's Open Image Theorem, exact conjugacy-class counts in GL_2(𝔽_ℓ) (uniformly ≤5/8 for trace-norm sets and ≤5/24 for trace-zero sets at ℓ≥5), and Chebotarev's Density Theorem show that collision primes have natural density 0.",
+  "outcome": "proved",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "SecondCase23pDensity.md",
+      "scope": "Proves the CM trace-norm and supersingular separation, the Serre–Chebotarev density-zero lemma for the five non-CM FNS curves via GL_2(𝔽_ℓ) conjugacy counts, all five density conclusions modulo 12, the Beal (3,4,p) applications, and the 17≤p≤5000 finite scan."
+    },
+    {
+      "kind": "computation",
+      "covers": "support",
+      "source": "verify_second_case_23p_density.py",
+      "command": "python3 -I -B verify_second_case_23p_density.py",
+      "domain": "All 7 FNS j-invariants, exhaustive GL_2(𝔽_ℓ) conjugacy counts for ℓ∈{3,5,7}, and exact Frobenius traces a_p across all primes 17≤p≤5000.",
+      "scope": "Verifies all 5 non-CM j-invariants, exact GL_2(𝔽_ℓ) fractions (5/8, 3/4, 3/8 at 3; 7/12, 5/8, 5/24 at 5; 9/16, 7/12, 7/48 at 7), and exact exclusion counts 279/327, 271/328, 112/158, 488/497 (exceptions [61,157,433,577,601,769,1741,3529,3889]), and 155/166."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "SecondCase23pDensity.lean",
+      "declaration": "Beal.SecondCase23pDensity.j0_trace_disc_three_square",
+      "command": "lake env lean SecondCase23pDensity.lean",
+      "scope": "Formally proves j1728_trace_disc_square, j0_trace_disc_three_square, j0_traces_nonzero, gl2_partition_identity, gl2_density_uniform_bounds, and non_cm_j_invariants_outside_cm with standard axioms only."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "WitnessThrough3510.md",
+      "scope": "Supplies exact good-reduction Frobenius trace equality a_p(E_{(a,b,c)}^{(d)})=a_p(E') for all primes p≥17 with p|ab."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://www.mathe2.uni-bayreuth.de/stoll/papers/genfermat-final.pdf",
+      "scope": "Freitas–Naskręcki–Stoll (Compositio Math. 156, 2020) Lemma 2.1, Proposition 2.2, Tables 1–4, and Lemma 6.1 (via Bilu–Parent–Rebolledo) for x²+y³=z^p."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://doi.org/10.1007/BF01405086",
+      "scope": "Serre (Invent. Math. 15, 1972) Theorem 2 (Open Image Theorem) and Propositions 11–12."
+    }
+  ],
+  "remaining": "The first case p∤ab (p|c), the density-0 collision primes where a non-CM comparison trace hits the CM Frobenius norm or 0, and non-split Cartan CM curves (27a1 at p≡2 mod 3 and 288a1 at p≡3 mod 4) remain open.",
+  "related": [
+    {
+      "relation": "extends",
+      "id": "retained-witness-through-exponent-3510"
+    }
+  ]
+}

@@ -1,0 +1,108 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "all-three-exponents-after-total-witness-failure",
+  "question": "Does failure of every retained-prime test bound an exponent on all three terms?",
+  "source": "Results.md#all-three-exponents-after-failure-at-every-label",
+  "based_on": "8c21d599fb690917d8a549822f83366cc8e848d3",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Consider every primitive positive integer equality X+Y=H in three nonunit powers, with actual reduced labels 4 or odd primes on each complete term. Put T=XYH, D=sf(T), d=D_odd, P=P(D) with P(1)=1, Q=∏_{ℓ|d}(ℓ+1), g=1+4(d−1)Q, h_D=1+4(8d−3)Q, M(D)=max(163,(4P)^g), B(D)=max(163,(4P)^{h_D}), and B_3(D)=max(B(D),(4M(D))^g)=(4M(D))^g."
+    },
+    {
+      "role": "extra",
+      "statement": "Assume total witness failure: for every actual prime label p≥5 on any term, every odd prime ℓ≠p dividing T satisfies p|v_ℓ(T) (the prime 3 participates)."
+    },
+    {
+      "role": "reported",
+      "statement": "Total witness failure excludes D∈{1,2} by OddSquareWitnesses.md, so d≥3, P≥3, and at least one odd term U is nonsquare.",
+      "source": "TotalWitnessFailure.md"
+    },
+    {
+      "role": "reported",
+      "statement": "If a fourth power and a second square occur on distinct terms of a primitive Beal equality, the third term must be an even cube.",
+      "source": "FourthPowerAndSquare.md"
+    }
+  ],
+  "claim": "Under total witness failure: (1) every actual reduced label on the even term E is at most max(4,⌊(P−1)/2⌋); (2) every actual reduced label on every nonsquare odd term is at most B(D); (3) all three whole terms admit actual reduced labels at most (4M(D))^g; and (4) whenever no prime p≥5 labels two distinct whole terms, every actual reduced label on all three terms is at most (4M(D))^g. Even with shared labels, an extra label q>(4M(D))^g can occur only on a square odd term S (with 3∤S) that already admits a bounded shared prime label ≤B(D). Hence each fixed D admits only finitely many bounded reduced Beal signatures (r₁,r₂,r₃)≤(4M(D))^g under total failure.",
+  "connection": "Strengthens the two-term bound on total witness failure to all three terms, closes the both-odd-large-labels gap in the disjoint branch, and produces a finite explicit list of unit-coefficient Darmon–Granville signatures per fixed D without projecting away the third exponent.",
+  "method": "For any prime label r≥5 on E, coprimality and failure force one odd term to share r, so Fermat's Last Theorem plus SharedPrimeGauss.md give r≤⌊(P−1)/2⌋. Every label on any nonsquare odd term U is at most B(D) by TotalWitnessFailure.md and DisjointWitnessFailure.md. For the remaining odd term S when S is a square with all labels unshared primes q≥5: if U has a prime label p≥5, then p≤M(D) and p|S, so designating S at q with weighted companion E removes p from level dividing 32d² and bounds q≤(4p)^g≤(4M(D))^g; if U=A³ is an odd cube, FourthPowerAndSquare.md forces E=B³ to be an even cube, Chen–Siksek Proposition 2.1(iii) forces 3|S for q>163, and removing t=3 bounds q≤12^g≤M(D).",
+  "outcome": "proved",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "AllThreeTotalFailure.md",
+      "scope": "Proves the elementary even-term bound, the all-labels bound on nonsquare odd terms, the third-term bound across both subcases (including Chen–Siksek Proposition 2.1(iii) and FourthPowerAndSquare.md), the all-labels disjoint corollary, the characterization of the sole doubly-shared square-S exception, and the bound comparisons h_D≤g² and B(D)≤(4M(D))^g."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "AllThreeTotalFailure.lean",
+      "declaration": "Beal.AllThreeTotalFailure.even_label_forces_shared_odd",
+      "command": "lake env lean AllThreeTotalFailure.lean",
+      "scope": "Formally proves even_label_forces_shared_odd, not_dvd_totient_32_level, shared_genus_le_disjoint_genus_sq (h_D≤g² and 33≤g for d≥3, Q≥4), two_cube_trace_bound_le_M, and unified_bound_le_three_term_bound with standard axioms only."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "TotalWitnessFailure.md",
+      "scope": "Supplies the unified shared-plus-disjoint two-term theorem, impossibility of D∈{1,2}, and the shared odd-W and even-W bounds."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "DisjointWitnessFailure.md",
+      "revision": "15718f4bb40db0b8b3703e31abff182d748c49f9",
+      "scope": "Supplies the nonsquare odd-term bound M(D) and level-32d² comparison in the unshared case."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "FourthPowerAndSquare.md",
+      "scope": "Excludes a fourth power on E opposite a square S and an odd cube U at every height."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://samirsiksek.github.io/siksek.github.io/papers/qr8.pdf#page=3",
+      "scope": "Chen–Siksek Theorem 2 and Proposition 2.1(iii) force 3|S in A³+(±B)³=(C₀²)^q with B even and prime q≥17."
+    }
+  ],
+  "remaining": "At fixed D, Darmon–Granville Theorem 2 on the bounded signatures (r₁,r₂,r₃)≤(4M(D))^g still yields no effective height cutoff or exclusion of isolated equalities, D may vary, and the complementary retained-prime branch still needs a forbidden divisor forced onto the designated base.",
+  "related": [
+    {
+      "relation": "extends",
+      "id": "two-bounded-exponents-after-total-witness-failure"
+    },
+    {
+      "relation": "extends",
+      "id": "both-odd-term-exponents-after-disjoint-witness-failure"
+    },
+    {
+      "relation": "depends_on",
+      "id": "even-cubic-reduction-for-a-fourth-power-and-a-square"
+    },
+    {
+      "relation": "depends_on",
+      "id": "two-bounded-exponents-after-disjoint-witness-failure"
+    },
+    {
+      "relation": "depends_on",
+      "id": "odd-multiplicity-divisor-at-a-shared-prime-exponent"
+    },
+    {
+      "relation": "depends_on",
+      "id": "bounded-label-from-an-omitted-square-target-input-prime"
+    },
+    {
+      "relation": "depends_on",
+      "id": "reciprocal-witnesses-with-two-odd-square-terms"
+    },
+    {
+      "relation": "consults",
+      "id": "force-forbidden-base-divisor"
+    }
+  ]
+}

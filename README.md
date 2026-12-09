@@ -6,11 +6,11 @@
 
 ## Current direction
 
-### Does every primitive equality supply a retained prime or two bounded exponents?
+### For what prime densities is the second case p|ab of a²+b³=c^p excluded?
 
-Write $D$ for the squarefree part of the product of the three terms. When no prime exponent at least five is shared by two whole terms, the equation gives a choice at every height. Some term with prime exponent $p\ge5$ has a companion containing an odd prime $\ell\ne p$ of multiplicity indivisible by $p$, or two distinct terms admit exponents bounded by an explicit function of $D$. If all these prime tests fail, the even term is a cube or a fourth power, and a prime divisor of a nonsquare odd term supplies the second bound. Only finitely many heights can then occur for each fixed $D$. A height cutoff remains unknown. [Disjoint-exponent theorem](DisjointWitnessFailure.md) · [Verified bounds and scope](Results.md#two-bounded-exponents-after-failure-at-every-disjoint-label)
+**Density $1/2$ for each side ($p\mid a$ or $p\mid b$), $3/4$ when $4\mid a$ and $p\mid b$, and $1/4$ ($p\equiv1\pmod{12}$) for the entire second case $p\mid ab$.** Independently of total witness failure, the good-reduction trace equality $a_p(E_{(a,b,c)}^{(d)})=a_p(E')$ combines with Bilu–Parent–Rebolledo, ordinary-vs-supersingular separation on CM curves `27a1` and `288a1`, and Serre's Open Image Theorem plus Chebotarev's Density Theorem on the five non-CM comparison curves (`54a1`, `96a1`, `864a1`, `864b1`, `864c1`, where $\mathrm{GL}_2(\mathbb F_\ell)$ trace-norm sets have density $\le5/8$ for $\ell\ge5$) to prove natural density $0$ for collisions. Consequently, $4\mid a\land p\mid b$ (including Beal even-fourth-power $(4,3,p)$ with $p\mid B$) is excluded on density $1$ of $p\equiv1,5,7\pmod{12}$, and all of $p\mid ab$ on density $1$ of $p\equiv1\pmod{12}$. [Density proof](SecondCase23pDensity.md) · [Exact trace scan](verify_second_case_23p_density.py)
 
-The next test removes the restriction on shared exponents. For a shared prime $p\ge5$, write the third term as $W^s=a^p-b^p$ with signed coprime roots. If $W$ is odd, compare the prime that a failed test puts on $W$ with the restriction from the cyclotomic factor. If $W$ is even, the shared terms are odd. Two odd squares already supply a witness, and an odd prime of odd multiplicity on a shared input can bound $p$. A single bound covering both placements would give the alternative for every primitive equality. The branch with a retained prime still needs a forbidden divisor on the designated base. [Shared-exponent restriction](SharedPrimeGauss.md#an-odd-multiplicity-prime-on-the-third-term) · [Bound from a removed prime](SquareTargetLevels.md#a-bounded-label-from-a-removed-prime) · [Research record](research/records/two-bounded-exponents-after-total-witness-failure.json)
+On all primes $17\le p\le5000$, direct trace checks certify exclusion in $279/327$ primes $p\equiv1\pmod4$, $271/328$ primes $p\equiv1\pmod3$, $112/158$ primes $p\equiv1\pmod{12}$, $488/497$ primes $p\not\equiv11\pmod{12}$ for $4\mid a\land p\mid b$ ($98.2\%$), and $155/166$ primes $p\equiv11\pmod{12}$ against all non-CM curves. Under total witness failure at arbitrary $D$, signature $(3,4,p)$ with even label $3$ or $4$ is excluded for density $1$ of $p\equiv1\pmod{12}$. The first case $p\nmid ab$, density-$0$ collision primes, and non-split Cartan CM curves remain open. [Witness theorem through 3510](WitnessThrough3510.md) · [Summary and scope](Results.md#prime-density-exclusions-for-the-second-case-of-2-3-p-and-3-4-p) · [Research record](research/records/second-case-density-for-2-3-p-and-3-4-p.json)
 
 ## Pathways to resolving the conjecture
 
@@ -27,7 +27,7 @@ config:
 ---
 flowchart TD
     accTitle: Which arguments reach a primitive Beal equality
-    accDescr: The active test asks if every equality has a retained prime or two bounded exponents.
+    accDescr: Every primitive equality supplies a retained prime or two bounded exponents at fixed squarefree part D.
     B["A hypothetical primitive equality"]
     B -->|Squarefree parts of all three terms| SC["A smaller positive primitive sum exists<br/>in the same three square classes"]
     SC --> SM["Retired · Use a minimum-height conic point<br/>to descend with all three powers"]
@@ -259,9 +259,16 @@ flowchart TD
     EPG -->|Signed halves| ORSQ
     ORSQ --> DSB
     B -->|No shared label ≥ 5| DSB["A retained prime or two<br/>bounded exponents at fixed D"]
-    DSB -.-> WBA["Does the alternative cover<br/>every primitive equality?"]
-    GQB -.-> WBA
-    BSO -.-> WBA
+    DSB --> WBA["A retained prime or two bounded<br/>exponents for every equality"]
+    GQB --> WBA
+    BSO --> WBA
+    WBA --> B3T["All three terms have bounded<br/>labels on total failure"]
+    B3T --> WTF["Even prime labels and shared primes<br/>force P(D) > 1.34 × 10¹⁶ on total failure"]
+    SW --> WTF
+    WTF --> W35["Every equality with prime labels ≤ 3510<br/>has a retained witness; ≤ 6.7 × 10¹⁵ leaves 3 cases"]
+    W35 -.-> SFB
+    B --> SC23["Second case p|ab of a²+b³=c^p excluded<br/>on density 1/2 (p|a or p|b), 3/4 (4|a, p|b), 1/4 (both)"]
+    W35 --> SC23
     OWR -.-> BPF["Parked · Force an incompatible base prime<br/>with unrestricted coefficients and level"]
     RWP -.-> BPF
     MWP --> WOS["One coordinate determines the p-part<br/>of the companion-root orders"]
@@ -369,7 +376,7 @@ flowchart TD
     BCP -->|Three distinct primes in every remaining failure| WDP["Each term prime to six has two<br/>distinct whole prime exponents"]
     WDP -->|Each label is its only odd witness| WQG["Both primes satisfy mutual congruences<br/>modulo their squares"]
     WDP -.-> WRP["Parked · Force a different odd witness<br/>at one of the two whole prime exponents"]
-    class WBA active
+    class SC23 active
 click B "Beal.lean"
 click SC "#a-smaller-sum-in-the-same-square-classes"
 click SM "#minimum-height-conic-descent"
@@ -473,7 +480,11 @@ click SHCMP "#separate-division-fields-on-the-signed-halves"
 click SHDEG "#bounded-trace-degree-on-the-signed-halves"
 click ORSQ "#reciprocal-primes-from-two-odd-squares"
 click DSB "#two-bounded-exponents-on-disjoint-witness-failure"
-click WBA "#current-direction"
+click WBA "#two-bounded-exponents-on-total-witness-failure"
+click B3T "#all-three-exponents-on-total-witness-failure"
+click WTF "#wieferich-restrictions-on-total-witness-failure"
+click W35 "#retained-witnesses-through-exponent-3510"
+click SC23 "#second-case-density-for-2-3-p-and-3-4-p"
 click BPF "#forcing-a-prime-at-unrestricted-level"
 click WOS "#orders-on-the-witnessed-square-base"
 click SWB "#order-on-a-reciprocally-witnessed-base"
@@ -676,6 +687,11 @@ Each route links to its hypotheses and evidence. The [full results catalogue](Re
 
 | Route | Result and evidence |
 | --- | --- |
+| <a name="second-case-density-for-2-3-p-and-3-4-p"></a>Prime-density exclusions for the second case of 2-3-p and 3-4-p | Independently of total witness failure, good-reduction trace equality, Bilu–Parent–Rebolledo, and Serre–Chebotarev exclude $p\mid a$ on density $1/2$, $p\mid b$ on density $1/2$, $4\mid a\land p\mid b$ on density $3/4$, and all of $p\mid ab$ on density $1/4$ ($p\equiv1\pmod{12}$), with exact scan $17\le p\le5000$ ($488/497$ for $4\mid a\land p\mid b$). [Proof](SecondCase23pDensity.md) · [Python](verify_second_case_23p_density.py) · [Lean](SecondCase23pDensity.lean) · [Record](research/records/second-case-density-for-2-3-p-and-3-4-p.json) |
+| <a name="retained-witnesses-through-exponent-3510"></a>Retained witnesses through exponent 3510 | Good-reduction FNS trace checks eliminate $(3,4,1093)$ in both placements and even-fourth-power $(4,3,3511)$ under total witness failure, proving an unconditional retained odd witness for every primitive equality with $\max I\le3510$ and leaving only three exponent-$3511$ cases below $6.7\times10^{15}$. [Proof](WitnessThrough3510.md) · [Python](verify_witness_through_3510.py) · [Lean](WitnessThrough3510.lean) · [Record](research/records/retained-witness-through-exponent-3510.json) |
+| <a name="wieferich-restrictions-on-total-witness-failure"></a>Wieferich restrictions on total witness failure | Verifying $C(1093)$ and $C(3511)$ bars $1093$ and $3511$ from dividing $v_2(E)$ or labelling $E$, forcing $P(D)>1.34\times10^{16}$ for any even or shared prime label $\ge5$, collapsing $P(D)\le1.34\times10^{16}$ and $\max I\le6.7\times10^{15}$ onto the disjoint all-Wieferich branch, and requiring two unknown Wieferich primes $>6.7\times10^{15}$ for any extra label $>(4M(D))^g$. [Proof](WieferichTotalFailure.md) · [Python](verify_wieferich_even_label.py) · [Lean](WieferichTotalFailure.lean) · [Record](research/records/wieferich-restrictions-on-total-witness-failure.json) |
+| <a name="all-three-exponents-on-total-witness-failure"></a>All three exponents after failure at every label | Under total witness failure, every label on $E$ is at most $\max\{4,\lfloor(P-1)/2\rfloor\}$, every label on every nonsquare odd term is at most $B(D)$, and **all three whole terms** admit reduced labels at most $(4M(D))^g$ (all labels on all three terms when no prime $\ge5$ is shared). [Proof](AllThreeTotalFailure.md) · [Lean](AllThreeTotalFailure.lean) · [Record](research/records/all-three-exponents-after-total-witness-failure.json) |
+| <a name="two-bounded-exponents-on-total-witness-failure"></a>Two bounded exponents after failure at every label | Across all reduced presentations (disjoint or shared), if every retained-prime test fails, two distinct whole terms admit reduced labels at most $B(D)=\max\{163,(4P)^{h_D}\}$ (never both 4), every shared prime label $p\ge5$ is at most $B(D)$, and only finitely many heights occur at fixed $D$. [Proof](TotalWitnessFailure.md) · [Lean](TotalWitnessFailure.lean) · [Record](research/records/two-bounded-exponents-after-total-witness-failure.json) |
 | <a name="two-bounded-exponents-on-disjoint-witness-failure"></a>Two bounded exponents after failure at all disjoint labels | If no prime exponent at least five is shared and every retained-prime test fails, the even label is 3 or 4 and the labels on each nonsquare odd term are bounded by an explicit $M(D)$. This gives finitely many heights for fixed $D$. If both odd terms admit large prime labels, both sets of labels have explicit bounds. [Proof](DisjointWitnessFailure.md) · [Two-term bound](research/records/two-bounded-exponents-after-disjoint-witness-failure.json) · [Both odd terms](research/records/both-odd-term-exponents-after-disjoint-witness-failure.json) |
 | <a name="reciprocal-primes-from-two-odd-squares"></a>Reciprocal primes from two odd squares | If both odd terms are whole squares, two actual terms witness each other’s exponents at primes at least five and the forward prime differs from the tested label. This holds without a height or squarefree-part bound. The proof chooses among whole-term exponents. [Proof](OddSquareWitnesses.md) · [Record](research/records/reciprocal-witnesses-with-two-odd-square-terms.json) |
 | <a name="reciprocal-primes-on-the-square-branch"></a>Reciprocal primes on the square branch | At every height and in every reduced presentation with $G=2$, two terms detect each other’s labels at primes at least five. The forward prime differs from its label. An even term of prime exponent at least five can belong to the pair. [Proof](ReciprocalWitnesses.md) · [Record](research/records/reciprocal-witnesses-on-the-square-branch-at-every-height.json) |

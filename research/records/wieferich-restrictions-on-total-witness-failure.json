@@ -1,0 +1,91 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "wieferich-restrictions-on-total-witness-failure",
+  "question": "What does verifying C(1093) and C(3511) force under total witness failure?",
+  "source": "Results.md#wieferich-restrictions-on-total-witness-failure",
+  "based_on": "8c21d599fb690917d8a549822f83366cc8e848d3",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Consider every primitive positive integer equality X+Y=H in three nonunit powers, with actual reduced labels 4 or odd primes on each complete term. Put T=XYH, D=sf(T), d=D_odd, P=P(D), Q=∏_{ℓ|d}(ℓ+1), g=1+4(d−1)Q, and M(D)=max(163,(4P)^g). Write E for the even term, I for the set of distinct actual prime labels ≥5, and W₂={w≥5 prime : 2^(w−1)≡1 mod w²}."
+    },
+    {
+      "role": "extra",
+      "statement": "Assume total witness failure: for every p∈I, every odd prime ℓ≠p dividing T satisfies p|v_ℓ(T) (the prime 3 participates)."
+    },
+    {
+      "role": "reported",
+      "statement": "If a prime label p≥5 has T_p={p} and satisfies C(p), namely p∤h⁺(ℚ(ζ_p)) and p³∤num(B_{2jp}) for 1≤j≤(p−3)/2, then p∤v_2(E). Moreover, every non-Wieferich prime label p≥5 must label E (putting w∈W₂ on E), and if E has label 3 or 4 then every p∈I belongs to W₂.",
+      "source": "DiagonalFreyPrime.md#using-all-labels-on-the-same-equality"
+    },
+    {
+      "role": "reported",
+      "statement": "No base-two Wieferich prime other than 1093 and 3511 exists below 6.7×10^{15} (Dorais–Klyve, J. Integer Seq. 14 (2011), Art. 11.9.2), and Chen–Siksek Theorem 2 excludes primitive signed x³+y³=z^q for 3≤q≤10⁹.",
+      "source": "https://doi.org/10.1016/j.jalgebra.2009.03.010"
+    }
+  ],
+  "claim": "Both 1093 and 3511 satisfy C(p), so under total witness failure neither can divide v_2(E) or label E. Hence every prime label w≥5 on E satisfies w∈W₂\\{1093,3511}, forcing w>6.7×10^{15} and P(D)≥2w+1>1.34×10^{16}; likewise any shared prime label p≥5 forces P(D)>1.34×10^{16}. For every D with P(D)≤1.34×10^{16} (and likewise whenever max I≤6.7×10^{15}): E admits only label 3 or 4, no prime ≥5 is shared, every p∈I belongs to W₂ (with p∤v_2(E) for p∈{1093,3511}), every reduced label on all three terms is at most (4M(D))^g, and the two-cube subcase U=A³, E=B³, S=C₀^{2q} forces 6.7×10^{15}<q≤M(D) with q∈W₂ (impossible when max I≤6.7×10^{15}). Even at P(D)>1.34×10^{16}, an extra label q>(4M(D))^g on the sole square-S exception requires two distinct unknown Wieferich primes r,q∈W₂ with 6.7×10^{15}<r<q.",
+  "connection": "Uses BGMP's cyclotomic criterion and Dorais–Klyve's Wieferich bound to collapse total witness failure below P(D)=1.34×10^{16} completely onto the disjoint all-Wieferich branch, removing the shared-label level-256d² genus h_D and the square-S extra-label exception below that cutoff and requiring two unknown Wieferich primes >6.7×10^{15} for any extra-label survival above it.",
+  "method": "Power-series inversion over 𝔽_p shows 1093 is regular (so C(1093) holds by Kummer's criterion and Kummer's congruence) and finds {1416,1724} as the sole irregular indices of 3511. For those two indices, the Faulhaber congruence Σ_{a=1}^{p−1} a^{2jp} ≡ pB_{2jp} (mod p⁴) yields v_{3511}(B_{2j·3511})=2<3, while Vandiver's real-cyclotomic-unit test at q=21067 (supported by Buhler–Crandall–Sompolski for p<10⁶) shows 3511∤h⁺(ℚ(ζ_{3511})), establishing C(3511). Combining C(1093), C(3511), BGMP Theorem 4.2, Dorais–Klyve, AllThreeTotalFailure.md, Darmon–Merel, and Chen–Siksek Theorem 2 yields the even-term cutoff, the structural collapse for P(D)≤1.34×10^{16} and max I≤6.7×10^{15}, and the double-Wieferich obstruction.",
+  "outcome": "proved",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "WieferichTotalFailure.md",
+      "scope": "Proves C(1093) and C(3511), the even-label and shared-label cutoff P(D)>1.34×10^{16}, the complete disjoint all-Wieferich collapse for P(D)≤1.34×10^{16} and max I≤6.7×10^{15} (including two-cube elimination via Chen–Siksek Theorem 2), and the two-unknown-Wieferich obstruction on the extra-label configuration."
+    },
+    {
+      "kind": "computation",
+      "covers": "support",
+      "source": "verify_wieferich_even_label.py",
+      "command": "python3 -I -B verify_wieferich_even_label.py",
+      "domain": "Base-two Wieferich primes in [5, 10000], all even Bernoulli indices B_{2j} mod p for p∈{37, 59, 67, 1093, 3511}, exact rational Faulhaber checks for p∈{5, 7, 11, 13}, Faulhaber sum mod 3511⁴ at 2j∈{1416, 1724}, and Vandiver cyclotomic-unit residues mod 21067 at 2j∈{1416, 1724}.",
+      "scope": "Verifies 1093 is regular, 3511 has irregular indices {1416, 1724} with v_{3511}(B_{2j·3511})=2<3, and η_{2j}⁶≢1 (mod 21067) at both irregular indices of 3511."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "WieferichTotalFailure.lean",
+      "declaration": "Beal.WieferichTotalFailure.faulhaber_padic_lower_bound",
+      "command": "lake env lean WieferichTotalFailure.lean",
+      "scope": "Formally proves primality of 1093, 3511, 21067, base-two Wieferich congruences for 1093 and 3511, the Dorais–Klyve cutoff implications, faulhaber_padic_lower_bound for all primes p≥5 and t≥5, chen_siksek_excludes_known_wieferich, and extra_label_exceeds_even_label with standard axioms only."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "AllThreeTotalFailure.md",
+      "scope": "Supplies the elementary bound 2r+1≤P(D) on even prime labels, the all-three-terms bound (4M(D))^g in the disjoint case, and the characterization of the sole extra-label square-S configuration."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "DiagonalFreyPrime.md#using-all-labels-on-the-same-equality",
+      "scope": "Supplies the BGMP Theorem 4.2 application excluding p|v_2(E) under C(p) and T_p={p}, the forcing of non-Wieferich singleton labels onto E, and the reciprocity exclusion for odd-term singleton labels."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://doi.org/10.1017/S0010437X06002181",
+      "scope": "Bennett–Győry–Mignotte–Pintér Theorem 4.2 supplies the cyclotomic criterion C(p) excluding x^p+y^p=p^a w^p with a≥4."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://doi.org/10.2307/2153086",
+      "scope": "Buhler–Crandall–Sompolski (1992) independently verifies Vandiver's conjecture p∤h⁺(ℚ(ζ_p)) for all primes p<10⁶."
+    }
+  ],
+  "remaining": "Unshared odd-term labels p∈{1093,3511} with p∤v_2(E) and even label 3 or 4 remain open under total witness failure even at small D (e.g. D∈{3,6}). Making the fixed-D Darmon–Granville height ceiling effective, allowing D to vary, and forcing a forbidden prime divisor on the complementary retained-prime branch also remain open.",
+  "related": [
+    {
+      "relation": "extends",
+      "id": "all-three-exponents-after-total-witness-failure"
+    },
+    {
+      "relation": "extends",
+      "id": "simultaneous-singleton-witnesses"
+    }
+  ]
+}

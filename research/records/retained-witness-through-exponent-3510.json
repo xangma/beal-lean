@@ -1,0 +1,92 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "retained-witness-through-exponent-3510",
+  "question": "Does every primitive Beal equality with all prime exponents at most 3510 have a retained odd witness?",
+  "source": "Results.md#retained-witnesses-through-exponent-3510",
+  "based_on": "8c21d599fb690917d8a549822f83366cc8e848d3",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Consider every primitive positive integer equality X+Y=H in three nonunit powers, with actual reduced labels 4 or odd primes on each complete term. Write I for the set of distinct actual prime labels ≥5, E for the even term, and T_p={ℓ|XYH odd prime : p∤v_ℓ(XYH)} for p∈I."
+    },
+    {
+      "role": "reported",
+      "statement": "Under total witness failure with max I ≤ 6.7×10^{15}, E has label 3 or 4, no prime ≥5 is shared, I⊆{1093, 3511}, and p∤v_2(E) for every p∈I (with no p∈I dividing E by Darmon–Merel).",
+      "source": "WieferichTotalFailure.md"
+    },
+    {
+      "role": "reported",
+      "statement": "For any nontrivial primitive solution to a²+b³=c^p (p≥17 prime), Freitas–Naskręcki–Stoll (Lemma 2.1, Proposition 2.2, Tables 1–4, Lemma 6.1) match a twist E_{(a,b,c)}^{(d)} (d∈{±1,±2,±3,±6}) modulo p with one of the seven elliptic curves 27a1, 54a1, 96a1, 288a1, 864a1, 864b1, 864c1 of conductor supported on {2,3}, eliminating CM curves when p≡1 (mod 3 or 4) via Bilu–Parent–Rebolledo.",
+      "source": "https://www.mathe2.uni-bayreuth.de/stoll/papers/genfermat-final.pdf"
+    },
+    {
+      "role": "reported",
+      "statement": "If two elliptic curves over ℚ_p have good reduction at an odd prime p and isomorphic p-torsion over G_{ℚ_p}, then their Frobenius traces agree modulo p (Serre 1972, Propositions 11–12); Chen–Siksek Theorem 2 excludes primitive x³+y³=z^p for 3≤p≤10⁹, and FourthPowerAndSquare.md excludes two fourth powers at any height.",
+      "source": "https://doi.org/10.1007/BF01405086"
+    }
+  ],
+  "claim": "At every height and every squarefree part D: (1) on any nontrivial primitive solution to a²+b³=c^p with p≥17 and p|ab, both E_{(a,b,c)}^{(d)} and its matched FNS curve E' have good reduction at p and satisfy exact trace equality a_p(E_{(a,b,c)}^{(d)})=a_p(E'); (2) a²+b³=c^{1093} has no nontrivial primitive solution with 1093|a or with 4|a and 1093|b, ruling out (3,4,1093) completely under total witness failure, while a²+b³=c^{3511} has no nontrivial primitive solution with 3511|b (leaving only 288a1 symplectically with b≡−2 mod 8, c≡1 mod 8, and 3∤c when 3511|a); (3) every primitive positive Beal equality with max I ≤ 3510 unconditionally admits a retained odd companion witness (T_p≠{p} for some p∈I); and (4) through max I ≤ 6.7×10^{15}, total witness failure forces 3511∈I and leaves only three rigid configurations: (3,4,3511) on X_{288a1}(3511), (3,1093,3511) with 3511|A, 1093|C, 1093∤v_2(E), 3511∤v_2(E), and (4,1093,3511) with the same divisibilities.",
+  "connection": "Closes every failure mode below exponent 3511 unconditionally at arbitrary height and squarefree part D, shrinking total witness failure across [5, 6.7×10^{15}] from unrestricted D-dependent families down to three explicit exponent-3511 configurations.",
+  "method": "For p≥17 and p|ab in a²+b³=c^p, primitivity ensures p∤c, so both E_{(a,b,c)}^{(d)} and the seven FNS curves (discriminants supported on {2,3}) have good reduction at p. Serre's Propositions 11–12 and Hasse's bound |a_p|≤2√p (giving 4√p<p for p≥17) force exact equality a_p(E_{(a,b,c)}^{(d)})=a_p(E'), restricting a_p(E') to the j=0 trace set when p|b and the j=1728 trace set when p|a. Direct evaluation at p=1093 and p=3511 together with FNS Table 4 rules out 1093|a, (4|a ∧ 1093|b), and 3511|b, and isolates 288a1 (i_2=6, i_3∈{2,6,8}) for 3511|a. Combining with WieferichTotalFailure.md, Chen–Siksek Theorem 2, and FourthPowerAndSquare.md proves the max I ≤ 3510 witness theorem and the three-case classification below 6.7×10^{15}.",
+  "outcome": "proved",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "WitnessThrough3510.md",
+      "scope": "Proves the good-reduction trace equality for p≥17 and p|ab, the exclusions of 1093|a, (4|a ∧ 1093|b), and 3511|b, the 288a1 characterization for 3511|a, unconditional witness existence through max I≤3510, and the exact three-case classification through max I≤6.7×10^{15}."
+    },
+    {
+      "kind": "computation",
+      "covers": "support",
+      "source": "verify_witness_through_3510.py",
+      "command": "python3 -I -B verify_witness_through_3510.py",
+      "domain": "Base-two Wieferich primes in [5, 3510], exact discriminants of all seven FNS curves, Frobenius traces a_{1093} and a_{3511} by both Euler criterion and direct point counting, j=0 and j=1728 trace sets over 𝔽_{1093} and 𝔽_{3511}, and mod-4/8/9 residue checks.",
+      "scope": "Verifies W_2∩[5,3510]={1093}, {2,3}-supported discriminants, all 14 FNS trace values, and disjointness eliminating 1093|a, (4|a ∧ 1093|b), and 3511|b."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "WitnessThrough3510.lean",
+      "declaration": "Beal.WitnessThrough3510.hasse_forces_exact_trace_eq",
+      "command": "lake env lean WitnessThrough3510.lean",
+      "scope": "Formally proves hasse_forces_exact_trace_eq (for p≥17), mod_24_and_cm_identities, square_mod_4_ne_two, survivor_3511_c_mod_8, trace_disjointness_1093, and trace_disjointness_3511 with standard axioms only."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "WieferichTotalFailure.md",
+      "scope": "Supplies the collapse of total witness failure for max I≤6.7×10^{15} to E of label 3 or 4, no shared primes ≥5, I⊆{1093,3511}, and p∤v_2(E)."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "FourthPowerAndSquare.md",
+      "scope": "Excludes two fourth powers at every height."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://www.mathe2.uni-bayreuth.de/stoll/papers/genfermat-final.pdf",
+      "scope": "Freitas–Naskręcki–Stoll (Compositio Math. 156, 2020) Lemma 2.1, Proposition 2.2, Tables 1–4, and Lemma 6.1 (via Bilu–Parent–Rebolledo) for x²+y³=z^p."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://doi.org/10.1007/BF01405086",
+      "scope": "Serre (Invent. Math. 15, 1972) Propositions 11–12 give residual Frobenius trace equality at primes of good reduction ≥3."
+    }
+  ],
+  "remaining": "Eliminating the three surviving configurations involving exponent 3511 below 6.7×10^{15}—specifically Case 1 on X_{288a1}(3511) (non-split Cartan at 3511≡3 mod 4) and Cases 2–3 of signatures (3,1093,3511) and (4,1093,3511) with 1093,3511∤v_2(E)—remains open, as do witness existence beyond 3510, bounding D, and forcing a forbidden divisor on the retained-prime branch.",
+  "related": [
+    {
+      "relation": "extends",
+      "id": "wieferich-restrictions-on-total-witness-failure"
+    },
+    {
+      "relation": "extends",
+      "id": "simultaneous-singleton-witnesses"
+    }
+  ]
+}
