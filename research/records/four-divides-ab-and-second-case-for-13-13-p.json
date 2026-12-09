@@ -1,0 +1,87 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "four-divides-ab-and-second-case-for-13-13-p",
+  "question": "For a¹³+b¹³=c^n, do 4|ab, 2∤c, exclusive matching with E_{1,0}, all-prime p∤φ₁₃(a,b), and density-1 exclusion of p|c across split and inert primes hold unconditionally?",
+  "source": "Results.md#unconditional-4-divides-ab-2-nmid-c-and-second-case-exclusion-for-13-13-n",
+  "based_on": "c926e5175a42a6feb232bdaf9fd83d40263a21ec",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Consider nontrivial primitive integer solutions (a,b,c) (abc≠0, gcd(a,b,c)=1) to a¹³+b¹³=c^n (n≥2) or a¹³+b¹³=c^p (prime p), at unrestricted height and prime support away from the exponent."
+    },
+    {
+      "role": "reported",
+      "statement": "No nontrivial primitive solutions exist for n∈{2,3,5,13} (Bennett–Skinner 2004; Bennett–Vatsal–Yazdani 2004; Best–Dahmen–Freitas 2025 Theorem 1.1; Wiles 1995). For every prime p≥5, p≠13, Best–Dahmen–Freitas (arXiv:2510.12092v2, Theorem 1.2, Propositions 4.1–4.2, eq. (5.13)) prove 13∤c and that the BCDF Frey curve E_{a,b}/ℚ(√13) has potentially good reduction at 2 with v_2(Δ_min)=4, irreducible mod-p representation, and satisfies ρ̄_{E_{a,b},p} ≃ ρ̄_{E_{1,0},p} or ρ̄_{E_{1,1},p}.",
+      "source": "https://arxiv.org/abs/2510.12092"
+    },
+    {
+      "role": "reported",
+      "statement": "BCDF (Trans. Amer. Math. Soc. 371, 2019, §7.1, Lemma 5) establish the exact Weierstrass model of E_{a,b} over ℤ[(1+√13)/2], Δ(E_{a,b})=2⁴·3¹²·13·ψ₁₃(a,b)², and multiplicative bad reduction outside 2,13 precisely at primes dividing ψ₁₃(a,b) (with residual characteristic ≡ 1 mod 13). Serre's Open Image Theorem over number fields (Invent. Math. 15, 1972, Theorem 2) and Raynaud's classification of finite flat group schemes over unramified DVRs (Bull. SMF 102, 1974, Corollary 3.4.4) supply mod-ℓ surjectivity and unramified local p-torsion matching.",
+      "source": "https://arxiv.org/abs/1703.06530"
+    }
+  ],
+  "claim": "Unconditionally at every height and every prime support away from the exponent: (1) for every integer n≥2, every nontrivial primitive solution to a¹³+b¹³=c^n satisfies 4|ab and 2∤c (alongside 13∤c); (2) for every prime p≥5, p≠13, ρ̄_{E_{a,b},p} ≃ ρ̄_{E_{1,0},p} exclusively (eliminating E_{1,1} unconditionally); (3) for every prime p, a¹³+b¹³=c^p has no nontrivial primitive solution with p|φ₁₃(a,b)=(a¹³+b¹³)/(a+b), so p|c forces p|a+b; and (4) on a set of primes p of natural density 1 (including p∈{2,3,5,7,11,13} unconditionally without GRH, all 609/609 split primes in [17,10000], and all 20/20 inert primes in [17,200]), a¹³+b¹³=c^p has no nontrivial primitive solution with p|c.",
+  "connection": "Extends the repo's exact 2-adic twisting, 3-torsion base-change, cyclotomic 2-torsion splitting, and Serre–Goursat–Chebotarev second-case elimination from rational Frey curves over ℚ ((2,3,p), (3,3,p), (5,5,p), (7,7,p)) to Hilbert-modular Frey curves over real quadratic fields, advancing the Oct 2025 Best–Dahmen–Freitas frontier for (13,13,n).",
+  "method": "Parts (1)–(2): exactness of the 2-adic Artin conductor for potentially good reduction (|I_2^img| | 24, coprime to p≥5) rules out 2‖ab by twisting by χ_{-1} (uniform shift (α,1+α,1) puts E_{a,b}^{(-1)} in Kodaira type IV with v_2(N)=2 vs E_{1,1}^{(-1)} type III with v_2(N)=3) and rules out 2|c (32|a+b, in fact any 4|a+b) by base change to the degree-8 3-torsion field M=K(P) of E_{1,-1} (uniformizer π=2/(y-1-α), E_{a,b}/M_{q'} has type IV* with v_{q'}(N)=2 vs E_{1,0}/M_{q'} type I_0* with v_{q'}(N)=4), leaving 4|ab and v_2(N(E_{a,b}))=3≠4=v_2(N(E_{1,1})). Part (3): p|φ₁₃(a,b)=ψ₁₃ψ₁₃^σ forces p≡1 mod 13 (p≥53) and multiplicative-vs-good matching a_p(E_{1,0})=±1 at a split prime p|ψ₁₃, contradicted by full 𝔽_p-rational 2-torsion splitting (x-3(B-A))(x-3(2A+B))(x+3(A+2B)) forcing a_p(E_{1,0}) even. Part (4): p|a+b gives E_{a,b}≡E_{1,-1} mod p; unramified connected–étale + Raynaud matching over K_p forces a_p(E_{1,-1})≡a_p(E_{1,0}) mod p for all split and inert p≥5, p≠13 (eliminating p=5,7,11 immediately), while q∈{17,23,29} certifies non-CM (discriminants -67,-59,-43) and pairwise Goursat non-entanglement (all 6 pairwise gcds = 8) across all 4 conjugates {E_{1,-1},E_{1,-1}^σ,E_{1,0},E_{1,0}^σ}, giving wreath-product Chebotarev upper density ≤ Π_{i=1}^r 9/(ℓ_i-1) → 0.",
+  "outcome": "proved",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "ThirteenThirteenP.md",
+      "scope": "Complete proof of unconditional 4|ab and 2∤c for all n≥2, elimination of E_{1,1} for all p≥5 (p≠13), all-prime p∤φ₁₃(a,b), unconditional exclusion of p|c at p∈{5,7,11}, and wreath-product Serre–Goursat–Chebotarev natural-density-1 exclusion of p|c across all split and inert primes."
+    },
+    {
+      "kind": "computation",
+      "covers": "support",
+      "source": "verify_thirteen_thirteen_p.py",
+      "command": "python3 -I -B verify_thirteen_thirteen_p.py",
+      "domain": "Cyclotomic derivation in ℤ[ζ₁₃], all 48 coprime mod-8 classes for E_{a,b} and E_{a,b}^{(-1)}, exact local Tate algorithm in degree-8 field M_{q'}, GL_2(𝔽_ℓ) fiber bounds for ℓ∈{3,5,7}, all 99 primes p≡1 mod 13 and all 609 split primes in [17,10000], and all 23 inert primes in {5,7,11}∪[17,200].",
+      "scope": "Independently derives a_4, a_6, Δ; verifies all 48 mod-8 classes, E_{1,-1}/M_{q'} type IV* (v(N)=2) vs E_{1,0}/M_{q'} type I_0* (v(N)=4), all 6 pairwise Goursat gcds = 8 at q∈{17,23,29}, 99/99 full 2-torsion splitting at both split primes, 0/3 inert collisions at {5,7,11}, 0/609 split full collisions in [17,10000], and 0/20 inert collisions in [17,200]."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "ThirteenThirteenP.lean",
+      "declaration": "Beal.ThirteenThirteenP.tate_2ab_and_twist_type_IV",
+      "command": "lake env lean ThirteenThirteenP.lean",
+      "scope": "Formally proves specializations_invariants, tate_2ab_and_twist_type_IV, tate_4ab_type_III, tate_4apb_type_III, tate_E11_and_twist, two_torsion_splits_over_ring, non_cm_and_goursat_non_entanglement, and inert_coset_density_bound with standard axioms only."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://arxiv.org/abs/2510.12092",
+      "scope": "Best–Dahmen–Freitas (Oct 2025, arXiv:2510.12092v2), Theorem 1.1 (n=5), Theorem 1.2 (13∤c), Propositions 4.1–4.2 and eq. (5.13)."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://arxiv.org/abs/1703.06530",
+      "scope": "Billerey–Chen–Dieulefait–Freitas (Trans. Amer. Math. Soc. 371, 2019), §7.1 Frey curve E_{a,b}/ℚ(√13), Lemma 5, and Proof of Theorem 7(B)."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://doi.org/10.1007/BF01405086",
+      "scope": "Serre (Invent. Math. 15, 1972), Theorem 2 (Open Image over number fields) and Propositions 11–12."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://doi.org/10.24033/bsmf.1779",
+      "scope": "Raynaud (Bull. Soc. Math. France 102, 1974), Corollary 3.4.4 (tame inertia weights of simple finite flat group schemes of rank p² over unramified DVRs with e < p-1)."
+    }
+  ],
+  "remaining": "The first-case branch matching the trivial solution (1,0,1)→E_{1,0} (4|ab, 2∤c, 13∤c, p∤c, ρ̄_{E_{a,b},p} ≃ ρ̄_{E_{1,0},p}) and the natural-density-0 set of trace-collision primes in the second case remain open for general primes p≥7 (p=7 solved under GRH by Best–Dahmen–Freitas 2025).",
+  "related": [
+    {
+      "relation": "extends",
+      "id": "unconditional-four-divides-ab-and-p-nmid-c-for-7-7-p"
+    },
+    {
+      "relation": "consults",
+      "id": "four-divides-ab-for-five-five-p"
+    }
+  ]
+}

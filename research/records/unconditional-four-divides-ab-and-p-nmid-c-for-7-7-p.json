@@ -1,0 +1,57 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "unconditional-four-divides-ab-and-p-nmid-c-for-7-7-p",
+  "question": "Combining BCDF Vol. II Theorem 1.2 with our (7,7,p) local dichotomy, do 4|ab and density-1 exclusion of p|c hold unconditionally for a⁷+b⁷=c^n?",
+  "source": "Results.md#unconditional-4-divides-ab-and-full-second-case-exclusion-for-7-7-n",
+  "based_on": "c926e5175a42a6feb232bdaf9fd83d40263a21ec",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Consider nontrivial primitive integer solutions (a,b,c) (abc≠0, gcd(a,b,c)=1) to a⁷+b⁷=c^n (n≥2) or a⁷+b⁷=c^p (prime p), at unrestricted height and prime support away from p."
+    },
+    {
+      "role": "reported",
+      "statement": "For all integers n≥2, a⁷+b⁷=c^n has no nontrivial primitive solution with 2∤ab or 7|a+b (equivalently 7|c) (Billerey–Chen–Dieulefait–Freitas, On Darmon's program for the Generalized Fermat equation, II, arXiv:2308.07062v2, Theorem 1.2(1)).",
+      "source": "https://arxiv.org/abs/2308.07062"
+    },
+    {
+      "role": "reported",
+      "statement": "Our proved (7,7,p) local dichotomy and second-case theorems: 7∤c ⇔ 4|ab for all n≥2, p∤H_7(a,b) for every prime p, and good-reduction matching E_{a,b}[p]≅196a1[p] excludes (7∤c ∧ p|c) on natural density 1 for p≥17 (1195/1223 in [17,10000]).",
+      "source": "SevenSevenPSecondCase.md"
+    }
+  ],
+  "claim": "Unconditionally at every height and every prime support away from the exponent: (1) for every integer n≥2, every nontrivial primitive solution to a⁷+b⁷=c^n satisfies 4|ab, 2∤c, and 7∤c (sharpening BCDF Vol. II's 2|ab to 4|ab); and (2) on a set of primes p of natural density 1 — including every prime p∈{2,3,5,7,11,13} and 1195/1223 (97.71%) primes in [17,10000] (1201/1229 in [2,10000], first remaining prime p=19) — a⁷+b⁷=c^p has no nontrivial primitive solution with p|c, with no 7∤c hypothesis.",
+  "connection": "Removes the 7∤c case split from our (7,7,p) theorems and sharpens BCDF Vol. II's 2-adic parity condition unconditionally across all exponents, confining every hypothetical counterexample to the single trivial-solution-aligned branch 4|ab, 2∤c, 7∤c matching (1,0,1)→196a1.",
+  "method": "Part (1) combines BCDF Vol. II Theorem 1.2(1) (7∤c for all n≥2) directly with our proved equivalence 7∤c ⇔ 4|ab for all n≥2. Part (2) drops the 7∤c side condition from our density-1 exclusion of (7∤c ∧ p|c) for p≥17 and additionally eliminates p=11 and p=13 unconditionally via the mod-p good-reduction trace congruence a_p(392c1) ≡ a_p(196a1) (mod p) (a_11=-3 vs 3, diff -6≢0 mod 11; a_13=-2 vs -6, diff 4≢0 mod 13).",
+  "outcome": "proved",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "SevenSevenPUpgrade.md",
+      "scope": "Complete unconditional deduction of 4|ab for all n≥2 and full second-case p|c exclusion for p∈{2,3,5,7,11,13} and natural density 1 of primes p≥17."
+    },
+    {
+      "kind": "computation",
+      "covers": "support",
+      "source": "verify_seven_seven_p.py",
+      "command": "python3 -I -B verify_seven_seven_p.py",
+      "domain": "Frobenius traces of 196a1 and 392c1 at p=11, 13 and all primes 17≤p≤10000.",
+      "scope": "Confirms a_11(196a1)=-3 vs a_11(392c1)=3 (-6≢0 mod 11), a_13(196a1)=-2 vs a_13(392c1)=-6 (4≢0 mod 13), and 1195/1223 exclusions in [17,10000]."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://arxiv.org/abs/2308.07062",
+      "scope": "Billerey–Chen–Dieulefait–Freitas (BCDF Vol. II, arXiv:2308.07062v2), Theorem 1.2(1) proving 2|ab and 7∤a+b for all n≥2 on x⁷+y⁷=z^n."
+    }
+  ],
+  "remaining": "The single trivial-solution-aligned branch (4|ab, 2∤c, 7∤c matching 196a1 and the CM Jacobian J_7(0,1) up to quadratic twist) with p∤c, together with the density-0 set of trace-collision primes (first p=19) in the second case, remains open for general primes p≥11.",
+  "related": [
+    {
+      "relation": "extends",
+      "id": "local-dichotomy-and-second-case-for-seven-seven-p"
+    }
+  ]
+}

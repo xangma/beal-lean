@@ -84,6 +84,12 @@ def main():
     assert a5_196 == -3 and a5_392 == -1
     assert a5_196**2 - a5_392**2 == 8
 
+    # 2b. Verify explicit mod-p trace separation at p = 11 and p = 13 (excluding p | c unconditionally)
+    assert ap_curve(c196, 11) == -3 and ap_curve(c392, 11) == 3
+    assert (ap_curve(c196, 11) - ap_curve(c392, 11)) % 11 != 0
+    assert ap_curve(c196, 13) == -2 and ap_curve(c392, 13) == -6
+    assert (ap_curve(c196, 13) - ap_curve(c392, 13)) % 13 != 0
+
     # 3. Verify exact determinant-fiber-product trace-equality counts in GL_2(F_l) x_det GL_2(F_l)
     for l in (3, 5, 7):
         cnt_by_d = {}
