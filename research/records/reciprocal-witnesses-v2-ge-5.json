@@ -1,0 +1,75 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "reciprocal-witnesses-v2-ge-5",
+  "question": "Are all 52 residual reciprocal-witness equations A^p+p^i B^p=2^j 3^k C^p (p∈{5,7}, 1≤i,j<p, k≡2j mod p, gcd(A, p^i B, 2^j 3^k C)=1) with v₂(2^j 3^k C^p)≥5 impossible unconditionally, yielding all-height off-diagonal reciprocal witnesses whenever H≤R⁵?",
+  "source": "Results.md#elimination-of-all-52-reciprocal-witness-equations-at-dyadic-depth-at-least-5",
+  "based_on": "38407ec12ea51fdae0f06b7b2fde833cb9305633",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Theorem A: p∈{5,7}, i,j∈{1,...,p-1}, k∈{1,...,p-1} with k≡2j mod p (52 triples), and integers A,B,C with ABC≠0, gcd(A,p^i B,2^j 3^k C)=1, and v₂(2^j 3^k C^p)=j+p v₂(C)≥5. Corollary B: positive coprime nonunit powers X+Y=H with each reduced label 4 or an odd prime and H≤rad(XYH)⁵."
+    },
+    {
+      "role": "reported",
+      "statement": "Wiles (1995, Main Thm & Thm. 2.14) and Taylor–Wiles (1995) supply semistable modularity and level lowering including p∥N for ordinary modular odd irreducible representations at p>3; Mazur (1978) & Kenku (1982) exclude rational cyclic isogenies of degrees 20 and 28; Serre (1972, Prop. 15), Shimura (1971, Props. 1.40, 1.43, Thm. 2.24), Diamond–Shurman (2005, Thm. 5.8.3), Silverman (GTM 151, Ch. V Thm. 5.3), and Kraus–Oesterlé (1992, Prop. 2) supply GL₂(𝔽_p) image, S₂(Γ₀(N)) dimension/decompositions, and multiplicative Tate Weil-pairing signs.",
+      "source": "https://annals.math.princeton.edu/1995/141-3/p01"
+    },
+    {
+      "role": "reported",
+      "statement": "Corollary B additionally stacks the reduction from H≤R⁵ failure to one of the 52 equations with v₂≥t≥5 established in ReciprocalWitnesses.md (and its repository prerequisites, including Sikora arXiv:2410.21552).",
+      "source": "ReciprocalWitnesses.md"
+    }
+  ],
+  "claim": "Unconditionally (Theorem A), no integers A,B,C with ABC≠0 and gcd(A,p^i B,2^j 3^k C)=1 satisfy A^p+p^i B^p=2^j 3^k C^p with v₂(2^j 3^k C^p)≥5 across all 52 triples (p∈{5,7}, 1≤i,j<p, k≡2j mod p); the dyadic bound v₂≥5 is sharp because (-1)^7+7²·1^7=2⁴·3·1^7 (v₂=4) and (-1)^5+5²·1^5=2³·3·1^5 (v₂=3) exist. Stacking onto ReciprocalWitnesses.md (Corollary B), whenever X+Y=H is a primitive positive equality of nonunit powers with H≤R⁵, distinct terms U,V carry reduced labels p,e (p≥5 prime) and primes ℓ|V, q|U (ℓ,q≥5, ℓ≠p) with p∤v_ℓ(V) and e∤v_q(U) (removing the G=2 and H≤R³ caveats of reciprocal-witnesses-at-bounded-radical-quality).",
+  "connection": "Eliminates the entire 52-equation residual family left at finiteness in reciprocal-witnesses-at-bounded-radical-quality (without ineffective Thue–Siegel–Roth or Darmon–Granville bounds whenever v₂≥5, which holds automatically via v₂≥t≥5 on the H≤R⁵ residual branch), completing off-diagonal reciprocal witnesses across the full H≤R⁵ range.",
+  "method": "For v₂(2^j 3^k C^p)≥5, the Frey curve E: y²=x(x-a)(x+b) (a=σA^p≡-1 mod 4, b=-σ 2^j 3^k C^p, c=σp^i B^p) is everywhere semistable with multiplicative reduction at 2, 3, p (conductor N(E)=rad(abc)). Rational 4-isogeny on E/<P₁> plus Mazur–Kenku (excluding degrees 4p∈{20,28}) and Serre Prop. 15 prove ρ̄_{E,p}(G_ℚ)=GL₂(𝔽_p). Wiles modularity and Wiles Theorem 2.14 lower level to a unique 1-dimensional rational newform space S₂^{new}(Γ₀(N)) for N∈{15,30,21,42} (Shimura genus 1, no oldforms in levels 15,21 or in prime-to-3/2 quotients matching p∥N / p∤N), giving E[p]≅F_N[p] for N∈{15 (p=5,j=4), 30 (p=5,j∈{1,2,3}), 21 (p=7,j=4), 42 (p=7,j≠4)}. Kraus–Oesterlé tame Weil-pairing determinant comparisons at ℓ=2 and ℓ=3 eliminate j=4 (10 cases) directly via d(φ), j≠4 for p=7 (26 cases: 3j/(2(j-4)) fails legendre=-1 mod 7, plus j=6 multiplier test), and for p=5, j∈{1,2,3} rule out j∈{1,3} via Δ/a_43 mod 43 (12 cases), j=2, i∈{2,4} via mod-11 solubility, j=2, i=3 via Kraus trace at q=11 (a₁₁(F₃₀)=0 vs ±4 mod 5), and j=2, i=1 via Kraus trace at q=61 (a₆₁(F₃₀)=-10≡0 vs ±6,±2 mod 5).",
+  "outcome": "proved",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "ReciprocalWitnessesV2.md",
+      "scope": "Complete unconditional proof of Theorem A (all 52 equations with v₂≥5) and Corollary B (H≤R⁵ off-diagonal reciprocal witnesses)."
+    },
+    {
+      "kind": "computation",
+      "covers": "support",
+      "source": "verify_reciprocal_witnesses_v2.py",
+      "command": "python3 -I -B verify_reciprocal_witnesses_v2.py",
+      "domain": "Pure-stdlib zero-float verification of all 52 triples (10+26+12+4 partition), Frey minimal models, Shimura genera of Γ₀(M) for M|210, curves F₁₅, F₃₀, F₂₁, F₄₂, all tame Weil-pairing Legendre evaluations, exhaustive mod-43 and mod-11/mod-61 point counts, and sharpness/Diophantine controls.",
+      "scope": "All 8 check suites pass with zero anomalies."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "ReciprocalWitnessesV2.lean",
+      "declaration": "Beal.ReciprocalWitnessesV2.all52_partition_exhaustive",
+      "command": "lake env lean ReciprocalWitnessesV2.lean",
+      "scope": "Formally certifies count_all52, nonzero_k_all52, target_curves_minimal_and_semistable, target_curve_traces, case1_eliminated, case2_multiplier_eliminated, case3_mod43_eliminated, case4_mod11_mod61_eliminated, and all52_partition_exhaustive with zero sorry and standard axioms only."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://annals.math.princeton.edu/1995/141-3/p01",
+      "scope": "Wiles (Ann. of Math. 141, 1995), Main Theorem and Theorem 2.14 (semistable modularity and level lowering including p∥N)."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://doi.org/10.1007/BF01444643",
+      "scope": "Kraus–Oesterlé (Math. Ann. 293, 1992), Proposition 2 (multiplicative Tate Weil-pairing determinant condition)."
+    }
+  ],
+  "remaining": "Equations in the 52-parameter family with v₂(2^j 3^k C^p)≤4 (where (-1)^5+5²·1^5=2³·3 and (-1)^7+7²·1^7=2⁴·3 are actual solutions) and the regime H>R⁵ (where forced-divisor / height-bound reductions require sharper radical bounds) remain open; Corollary B also inherits the bounded search and small-exponent prerequisites of ReciprocalWitnesses.md.",
+  "related": [
+    {
+      "relation": "extends",
+      "id": "reciprocal-witnesses-at-bounded-radical-quality"
+    },
+    {
+      "relation": "consults",
+      "id": "forced-divisors-on-the-reciprocal-witness-equations"
+    }
+  ]
+}

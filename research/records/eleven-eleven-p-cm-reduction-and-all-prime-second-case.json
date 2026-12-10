@@ -1,0 +1,66 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "eleven-eleven-p-cm-reduction-and-all-prime-second-case",
+  "question": "For Beal signature (11,11,p), does every nontrivial primitive solution satisfy ρ̄_{J₁₁(a,b),𝔭} ≃ ρ̄_{J₀,𝔓} ⊗ χ unconditionally for p∉{2,3,11}, and is p∤c excluded unconditionally for every prime p≥2?",
+  "source": "Results.md#unconditional-cm-reduction-and-all-prime-second-case-exclusion-for-11-11-p",
+  "based_on": "38407ec12ea51fdae0f06b7b2fde833cb9305633",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Consider any prime p≥2 (p∉{2,3,11} in Theorem 1) and any nontrivial primitive integer solution (a,b,c) (abc≠0, gcd(a,b,c)=1) to a¹¹+b¹¹=c^p (covering all positive placements of Beal signature (11,11,p)), together with Kraus's genus-5 hyperelliptic Frey Jacobian J₁₁(a,b) over K=ℚ(ζ₁₁)^+ and CM base Jacobian J₀=Jac(y²=x¹¹+1)/K."
+    },
+    {
+      "role": "reported",
+      "statement": "Darmon–Merel (1997, Main Theorem) with Breuil–Conrad–Diamond–Taylor (2001) excludes p∈{2,3}, and Wiles (1995) excludes p=11. Billerey–Chen–Dieulefait–Freitas Vol. I (J. Reine Angew. Math. 822, 2025; arXiv:2205.15861v5, Thm 1.5/T:main11, Thm 2.8, Prop 3.3, Thm 3.11, Lem 3.14, Thm 4.8, Props 5.3/5.7/5.14/5.15, Cors 5.4/5.8, Thm 5.16, Props 6.1/6.5, Lem 6.9, Thm 7.6, Thm 8.3, Prop 9.2) proves 2∤a+b, 11∤a+b, modularity and irreducibility of J₁₁(a,b)/K, and level lowering to S₂^new(q₂²q₁₁²) for all p≥5, p≠11. Jacquet–Langlands (1970, Thm 16.1), Bushnell–Henniart (2006, §15.5, §56.1–56.2), Raynaud (1974, Thm 3.3.3 & Cor 3.3.6), Bosch–Lütkebohmert–Raynaud (1990, §9.2 Ex. 8), Stickelberger's theorem, and the Weil bound supply definite-quaternion transfer, finite-flat prolongation (e=1<p-1), toric Frobenius signs, and Jacobi-sum factorizations.",
+      "source": "https://arxiv.org/abs/2205.15861"
+    }
+  ],
+  "claim": "Unconditionally on Darmon's Cartan Conjecture, GRH, and abc: (Theorem 1) for every prime p∉{2,3,11}, any nontrivial primitive integer solution (a,b,c) to a¹¹+b¹¹=c^p satisfies ρ̄_{J₁₁(a,b),𝔭} ≃ ρ̄_{J₀,𝔓} ⊗ χ over 𝔽̄_p for some prime 𝔓|p of K=ℚ(ζ₁₁)^+ and χ∈{1, χ_{-1}|_{G_K}} (with χ=1 when normalized to a≡0 mod 2, b≡1 mod 4); (Theorem 2) for every prime p≥2 (zero exceptions), a¹¹+b¹¹=c^p has no nontrivial primitive integer solution satisfying p|c (hence for composite n≥2, gcd(n,c)=1, and combined with four-divides-ab-for-11-11-n, every remaining primitive solution to a¹¹+b¹¹=c^n satisfies 4|ab and gcd(22n,c)=1).",
+  "connection": "Complements four-divides-ab-for-11-11-n by reducing the entire 4|ab branch of a¹¹+b¹¹=c^p to the CM representation of J₀ for every prime p∉{2,3,11}, and unconditionally eliminates the second case p|c across all primes p≥2 (mirroring the all-prime p∤c upgrade on (7,7,p) and closing p|c while leaving the first case under Cartan/multi-Frey open).",
+  "method": "Theorem 1 normalizes 2|a, b≡1 mod 4, 11∤a+b, level lowers J₁₁(a,b) via BCDF Thm 8.3 to S₂^new(q₂²q₁₁²), pins depth-zero supercuspidal types χ₁₁ at q₂ (11∤31) and σ(χ₄) at q₁₁ (Res(Φ₄, Φ_{3,6,12})=3 excludes d∈{3,6,12} for p≠2,3), and transfers via Jacquet–Langlands to B=(-1,-1)_K (3 ideal classes of unit indices [1,11,12], mass 155/132), obtaining an 11-dimensional Brandt module decomposing into CM V₆=J₀ (dim 1), CM V₈, V₉ (dim 1 each), non-CM V₄, V₇ (dim 1 each), and V₃₀ (dim 6, deg-3 charpoly f₃=X³-6X²-21X+36). Exact Brandt matrices at q∈{3,23,43,67,89,109} eliminate all non-J₀ forms across all p≥5, p≠11 (with p=5 resolved on V₃₀ via exact mod-5 3×3 nilpotent Jordan block / unique rank-10 maximal ideal m_{J₀}, V₈ at p=5 via Φ₂₃ mod 5, and p=23 via q=43 full-splitting roots, q=89, and q=5/3/67/23 all-5-conjugate checks). Theorem 2 combines Darmon–Merel/BCDT (p=2,3) and Wiles (p=11) with purely toric reduction of C₁₁(a,b) at p|c (p≥5, p≠11): for non-ordinary p≢1 mod 11, Cartier–Manin M⁴=0 gives p-rank(J₀)=0 contradicting Raynaud (e=1<p-1) with BCDF Prop 6.5; for ordinary p≡1 mod 11 (p≥23), all 5 nodes give λ(ε)χ̄_p⊕λ(ε) across all 5 primes p_1..p_5|p, Stickelberger forces J₀ ordinary, Raynaud pins a_{q₁}(J₀)≡ε mod p𝒪_K, and the Weil bound |σ(α)|≤2√p<p forces α=ε=±1, contradicting Jacobi-sum parity α∈2𝒪_K.",
+  "outcome": "proved",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "ElevenElevenPCMAndSecondCase.md",
+      "scope": "Complete unconditional proof of Theorem 1 (CM reduction for p∉{2,3,11}) and Theorem 2 (all-prime p∤c exclusion for p≥2, plus gcd(n,c)=1 corollary)."
+    },
+    {
+      "kind": "computation",
+      "covers": "support",
+      "source": "verify_eleven_eleven_p_cm_second_case.py",
+      "command": "python3 -I -B verify_eleven_eleven_p_cm_second_case.py",
+      "domain": "Pure-stdlib zero-float (and zero AST Div) verification of C₁₁ discriminants, twists, 58 nodal slopes, class group of B=(-1,-1)_K (mass 155/132), 11×11 Brandt matrices using non-split D₂₄ model at q∈{3,23,43,67,89,109}, all-conjugate elimination across [5,10000]\\{11}, p=5 nilpotent block & mod-5 m_{J₀} uniqueness, 274 non-ordinary primes (M⁴=0) and 26 ordinary primes (Stickelberger + Weil bound + Jacobi parity) in [5,2000], and control/boundary cases.",
+      "scope": "Zero mathematical anomalies and zero floats across all suites."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "ElevenElevenPCMAndSecondCase.lean",
+      "declaration": "Beal.ElevenElevenPCMAndSecondCase.ordinary_b1_b3_contradiction",
+      "command": "lake env lean ElevenElevenPCMAndSecondCase.lean",
+      "scope": "Formally certifies kraus_coefficients_check, nodal_identity_C11, field_K11_eichler_and_inertias, f3_charpoly_and_eliminations, cartier_manin_acyclic_9_classes, cm_step_mod_11, weil_bound_ordinary_case, and ordinary_b1_b3_contradiction with zero sorry and standard axioms only."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://arxiv.org/abs/2205.15861",
+      "scope": "Billerey–Chen–Dieulefait–Freitas Vol. I (arXiv:2205.15861v5), Thms 1.5, 4.8, 5.16, 7.6, 8.3, Props 6.1, 6.5, 9.2."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://doi.org/10.24033/bsmf.1779",
+      "scope": "Raynaud (1974), Théorème 3.3.3 and Corollaire 3.3.6 (finite flat group schemes over e<p-1 DVRs)."
+    }
+  ],
+  "remaining": "The first case 4|ab, gcd(22n,c)=1 (including large primes p via Darmon's Cartan Conjecture 1.3 in BCDF Vol. I, and small explicit exponents p=5,7,13,...) remains open.",
+  "related": [
+    {
+      "relation": "extends",
+      "id": "four-divides-ab-for-11-11-n"
+    }
+  ]
+}

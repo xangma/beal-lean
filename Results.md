@@ -4,6 +4,41 @@ The proof notes below give the hypotheses, deductions and certificates for each 
 
 Each research section links to a structured account of its claim, assumptions, evidence and remaining gap. [Research record guide](research/README.md)
 
+## Class E, Class S, and Class Z exclusions for 3-5-p
+
+For $X^5+Y^3=Z^p$ ($XYZ\ne0$, $\gcd(X,Y,Z)=1$, arbitrary sign), unconditionally on GRH, $abc$, and Darmon's Large Image Conjecture:
+- **Class `(E)` ($30\mid Z$, every prime $p\ge11$):** $p\nmid XY$ with zero exceptions (including $\mathcal P_{\ge11}$). Multiplicative reduction at $(2)$ forces $a_{(2)}(g)\equiv\pm5\pmod{\mathfrak P}$ for any irreducible level-$\mid(45)$ newform, contradicting $|a_{(2)}(g)|\le4$ across all 22 LMFDB orbits and forcing $\bar\rho_{t,\mathfrak p}^{\mathrm{ss}}\simeq\theta_{15}\oplus\theta_{15}\bar\chi_p$; Raynaud ordinarity, $[\infty_+-\infty_-]\in J_{0,Y}[5]$, $\mathbb Q(\sqrt{-15})$-CM decomposition, Dieudonné invariants, and parity mod 8 of $a_p^2+15b^2=4p,4p^2$ then exclude both $p\mid X$ and $p\mid Y$.
+- **Class `(S)` ($p\notin\mathcal P$):** $p\nmid X$ holds on the 10 classes $p\bmod60\in\{11,17,19,23,29,31,41,47,49,53\}$ (natural density $5/8$, zero exceptions) plus the Chebotarev subset $5\mid a_p(\texttt{27a1})$ in $\{7,13,37,43\}\pmod{60}$ (relative density $1/3$, combined density $17/24$), leaving $p\mid X\implies$ Class `(Z)` on density $31/48$ ($9$ full classes + Chebotarev $4$) and the three-way trichotomy ($p\mid X\Rightarrow 6\mid X$, $p\mid Y\Rightarrow 30\mid Y$, $p\mid Z\Rightarrow 30\mid Z$) on density $7/8$ **without** assuming $30\nmid Z$.
+- **Class `(Z)` ($p\notin\mathcal P$):** No prime $\ell\equiv7,13\pmod{15}$ divides $Y$; when $(15/p)=-1$ every $\ell\mid Y$ splits mod $5$; when $p\equiv2,3\pmod5$ no $\ell\equiv11\pmod{15}$ divides $Y$ (while $p\equiv4\pmod5$ forces $(- \ell/p)=-1$); and for $p\not\equiv1\pmod5$, every $\ell\mid Z$ satisfies $\ell^4\equiv1\pmod{10p}$, sharpening to $Z\equiv\pm1\pmod{10p}$ ($Z^p\equiv\pm1\pmod{10p^2}$) when additionally $p\equiv3\pmod4$.
+
+[Proof and control audit](ThreeFivePExtended.md) · [Exact arithmetic replay](verify_three_five_p_extended.py) · [Lean formal checks](ThreeFivePExtended.lean) · [Research record](research/records/three-five-p-class-e-s-z-exclusions.json) · [Pacetti–Villagra Torcomian (`arXiv:2512.17845`)](https://arxiv.org/abs/2512.17845) · [Jaswal (`doi:10.5281/zenodo.23149237`)](https://doi.org/10.5281/zenodo.23149237)
+
+## Unconditional CM reduction and all-prime second-case exclusion for 11-11-p
+
+For $a^{11}+b^{11}=c^p$ ($abc\ne0$, $\gcd(a,b,c)=1$) over $K=\mathbb Q(\zeta_{11})^+$:
+- **CM reduction (all primes $p\notin\{2,3,11\}$):** $\bar\rho_{J_{11}(a,b),\mathfrak p}\simeq\bar\rho_{J_0,\mathfrak P}\otimes\chi$ ($\chi\in\{1,\chi_{-1}|_{G_K}\}$, $\chi=1$ under $2\mid a, b\equiv1\pmod4$). Level lowering via BCDF Vol. I Theorem 8.3 and supercuspidal pinning ($\chi_{11}$ at $\mathfrak q_2$, $\sigma(\chi_4)$ at $\mathfrak q_{11}$ via $\operatorname{Res}(\Phi_4,\Phi_{3,6,12})=3$) transfer via Jacquet–Langlands to the 11-dimensional Brandt module on $B=(-1,-1)_K$ (3 classes, mass $155/132$), where exact Brandt matrices at $q\in\{3,23,43,67,89,109\}$ eliminate all non-$J_0$ forms (including $p=5$ on $V_{30}$ via the mod-5 $3\times3$ nilpotent block / rank-10 maximal ideal $\mathfrak m_{J_0}$ and $p=23$ across all 5 conjugate primes above $q=5,23,67,89$).
+- **All-prime second-case exclusion (every prime $p\ge2$):** $p\nmid c$ unconditionally ($p=2,3$ via Darmon–Merel/BCDT; $p=11$ via Wiles; non-ordinary $p\not\equiv1\pmod{11}$ via Cartier–Manin $M^4=0$ vs Raynaud $e=1<p-1$; ordinary $p\equiv1\pmod{11}$ via uniform 5-node toric sign $\lambda(\epsilon)$, Stickelberger ordinarity, Weil bound $2\sqrt p<p-1$, and Jacobi parity $\alpha\in2\mathcal O_K$). For composite $n\ge2$, this immediately forces $\gcd(22n,c)=1$ alongside $4\mid ab$.
+
+[Proof and control audit](ElevenElevenPCMAndSecondCase.md) · [Exact arithmetic replay](verify_eleven_eleven_p_cm_second_case.py) · [Lean formal checks](ElevenElevenPCMAndSecondCase.lean) · [Research record](research/records/eleven-eleven-p-cm-reduction-and-all-prime-second-case.json) · [BCDF Vol. I (`arXiv:2205.15861`)](https://arxiv.org/abs/2205.15861)
+
+## Unconditional two-adic exclusion for 19-19-n
+
+For every prime $p\ge5, p\ne19$ and nonzero integer $d$ divisible by no prime $\ell\equiv1\pmod{19}$, $a^{19}+b^{19}=dc^p$ has no integer solution with $\gcd(a,b)=1$ and $v_2(ab)=1$. Consequently, for **every** integer $n\ge2$, every nontrivial primitive solution to $a^{19}+b^{19}=c^n$ satisfies $v_2(ab)\ne1$ (either $4\mid ab$ or $2\mid c$). Twisting Freitas's Type-I $\{1,7,8\}$-orbit curve over the totally real cubic subfield $K_0=\mathbb Q(t)\subset\mathbb Q(\zeta_{19})^+$ ($\operatorname{disc}=19^2$, $h^+(K_0)=1$, $\zeta_{K_0}(-1)=-1$) by the unit $u_1=1+t$ yields Kodaira Type $\mathrm{IV}$ ($f_{\mathfrak q_2}=2$, inertia order $3$) whenever $2\parallel ab$, Derickx–Najman–Siksek modularity + Freitas–Siksek level lowering to $\mathfrak q_2^2\mathfrak q_{19}^2$, and Jacquet–Langlands transfer to the $39$-dimensional Brandt space $M_2^B(\chi_3,\psi)$ ($h=4$, mass $7/4$ on $B=(-1,-1)_{K_0}$), where exact determinant GCDs over $\mathbb Z[\zeta_3]$ at $q=7$ divide $2^{13}\cdot3$ and at $q=11$ divide $2^{15}$.
+
+[Proof and control audit](NineteenNineteenNTwoAdic.md) · [Exact arithmetic replay](verify_nineteen_nineteen_n_two_adic.py) · [Lean formal checks](NineteenNineteenNTwoAdic.lean) · [Research record](research/records/nineteen-nineteen-n-two-adic-exclusion.json) · [Derickx–Najman–Siksek (`arXiv:1901.03436`)](https://arxiv.org/abs/1901.03436)
+
+## Symplectic, Sturm, and second-case exclusions for 3-4-p
+
+Specializing FNS (2020) and FMS (2025) to $A^4+b^3=c^p$ ($p\ge11$ prime, $Abc\ne0$, $\gcd(A,b,c)=1$, $a=A^2$) unconditionally (no GRH, $abc$, or Darmon Large Image): (1) $X_{\texttt{96a1}}^-(p)$ and $X_{\texttt{864c1}}^-(p)$ are eliminated for all $p\ge11$, excluding $3\mid c$ on $p\equiv13,17,19,23\pmod{24}$ and pinning $d=+6, b\equiv2\pmod{24}, A\equiv\pm1\pmod9$ when $3\mid c$; `288a1`-forced classes fail on $p\ge13, p\equiv1\pmod4$ and $2\nmid c, p\nmid c$; $4\mid b\implies24\mid b$ (`27a1` only); and anti-symplectic pairs exclude `864a1, 864b1` on $11,13\pmod{24}$ and 12+12 finite primes mod 24; (2) for $p\mid c$, $a_p(E')=(-3d/p)\in\{\pm1\}$ eliminates $2p\mid c$ (`54a1`) and $3p\mid c$ (`96a1`) for all $p\ge11$, excludes $p\mid c$ across all $p\ge11$ in $p\equiv11,17,23\pmod{24}$ (density $3/8$, using $\operatorname{sf}(\Delta)$ parity and Sturm $B=288$ congruence $a_n(\texttt{864a1})\equiv a_n(\texttt{288a1})\pmod3$), and excludes $1208/1225$ primes in $[11,10000]$; (3) for $p\mid b$ ($p\ge17, p\equiv1\pmod3$), $a_p(E')\equiv-(-2d/p)\pmod3$ plus Sturm $B=288$ eliminate `864a1, 864b1` across $p\equiv7\pmod{12}$ (density $1/4$) and $292/328$ primes in $[17,5000]$; (4) `54a1`'s 3-torsion $(1,4)$ + $j=1728$ eliminate $2\mid c, p\mid A$ on $\{5,7,13,17,19\}\pmod{24}$, $p=13, 1093$ have zero second-case solutions, and among the $72$ consistent cells mod $(36,24)$ ($11\times11=121\to99\to72=25+2+20+25$), Open Image + Chebotarev ($|S_\ell|/|\mathrm{GL}_2(\mathbb F_\ell)|\le5/8$ for $\ell\ge23$) exclude $p\mid Abc$ on natural density $1$ across all $25$ strictly non-CM cells and density $3/4$ away from $24\mid b$ / the 20 `288a1` cells.
+
+[Proof and control audit](ThreeFourPSymplecticSecondCase.md) · [Exact arithmetic replay](verify_three_four_p_symplectic_second_case.py) · [Lean formal checks](ThreeFourPSymplecticSecondCase.lean) · [Research record](research/records/three-four-p-symplectic-and-second-case-exclusions.json) · [FNS (`arXiv:1703.05058`)](https://arxiv.org/abs/1703.05058)
+
+## Elimination of all 52 reciprocal-witness equations at dyadic depth at least 5
+
+Every member of the 52-equation residual family $A^p+p^i B^p=2^j 3^k C^p$ ($p\in\{5,7\}$, $1\le i,j<p$, $k\equiv2j\pmod p$, $ABC\ne0$, $\gcd(A,p^i B,2^j 3^k C)=1$) with $v_2(2^j 3^k C^p)=j+p v_2(C)\ge5$ has **no** integer solutions unconditionally. The dyadic threshold $v_2\ge5$ is sharp because $(-1)^5+5^2\cdot1^5=2^3\cdot3\cdot1^5$ ($v_2=3$) and $(-1)^7+7^2\cdot1^7=2^4\cdot3\cdot1^7$ ($v_2=4$) occur. Semistable modularity (Wiles / Taylor–Wiles), level lowering including $p\parallel N$ (Wiles 1995, Theorem 2.14), Mazur–Kenku exclusions of $4p\in\{20,28\}$, and Serre Prop. 15 match $E[p]\cong F_N[p]$ on the 1-dimensional newform spaces $N\in\{15,30,21,42\}$, where Kraus–Oesterlé tame Weil-pairing determinants at $2,3$ and trace/residue checks at $q\in\{11,43,61\}$ eliminate all 52 triples ($10+26+12+4$). Stacked onto `ReciprocalWitnesses.md`, this removes the $G=2$ and $H\le R^3$ caveats to give off-diagonal reciprocal witnesses across the full $H\le R^5$ regime.
+
+[Proof and control audit](ReciprocalWitnessesV2.md) · [Exact arithmetic replay](verify_reciprocal_witnesses_v2.py) · [Lean formal checks](ReciprocalWitnessesV2.lean) · [Research record](research/records/reciprocal-witnesses-v2-ge-5.json)
+
 ## Height from one base on the radical exceptions
 
 If a primitive positive three-power equality has $H^{103}\le\operatorname{rad}(ABC)^{156}$, its height is bounded by an explicit function of the least of the largest prime divisors of its three bases. For any chosen base $U$, one gets $H<\operatorname{rad}(U)^{13}$ whenever a companion label exceeds three. If both companions are cubes, a signed superelliptic equation gives the remaining bound independently of the exponent on $U$. More generally, a bound on the median label and a bound on the primes of any one base give an effective height cutoff with no radical condition. All three supports can still grow together. [Proof and explicit functions](PerfectPowerGap.md#a-height-cutoff-from-any-one-base) · [Radical-exception record](research/records/height-from-one-base-on-the-radical-exceptions.json) · [Bounded-median record](research/records/height-from-any-base-with-bounded-median.json)
@@ -2489,6 +2524,21 @@ Run `gp -q -f verify_cubic_support.gp` with PARI/GP to check the balanced exampl
 Run `gp -q -f verify_primitive_cubic_point.gp` to reproduce the class groups, prime-ideal classes, ranks and congruences in the two higher-rank examples. Lean checks six algebraic and numerical lemmas used in the written primitivity and splitting proofs. [Lemmas](ThreePowers.lean) · [Proofs](PrimitiveCubicPoint.md)
 
 ### Integer certificates
+
+The pure-stdlib zero-float Python scripts and standalone Lean 4 backbone certificates for the five recent ARL survivors run cleanly from the repository root:
+
+```sh
+python3 -I -B verify_three_five_p_extended.py
+lake env lean ThreeFivePExtended.lean
+python3 -I -B verify_eleven_eleven_p_cm_second_case.py
+lake env lean ElevenElevenPCMAndSecondCase.lean
+python3 -I -B verify_nineteen_nineteen_n_two_adic.py
+lake env lean NineteenNineteenNTwoAdic.lean
+python3 -I -B verify_three_four_p_symplectic_second_case.py
+lake env lean ThreeFourPSymplecticSecondCase.lean
+python3 -I -B verify_reciprocal_witnesses_v2.py
+lake env lean ReciprocalWitnessesV2.lean
+```
 
 Run `python3 -B verify_dyadic_boundary_cm.py 5 3` for the two CM boundary forms at 2. It returns `Q = 16, D_0 = 25, D_infinity = 24`. The same command accepts any two primes $q>r>2$ and enumerates a field of size $2^{\operatorname{ord}_{qr}(2)}$. [Formula and example](HilbertSources.md#the-two-boundary-traces-at-the-forced-prime-2)
 

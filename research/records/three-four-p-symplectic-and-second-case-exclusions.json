@@ -1,0 +1,67 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "three-four-p-symplectic-and-second-case-exclusions",
+  "question": "For Beal signature (3,4,p) (A⁴+b³=c^p, p≥11), do refined symplectic constraints eliminate X⁻_{96a1}(p) and X⁻_{864c1}(p), and do nodal/good-reduction sign-pinning, mod-2/Sturm B=288 congruences, and Open-Image Chebotarev yield all-prime second-case exclusions (density 3/8 for p|c, p=13, 1093, and density 1 on the 25 non-CM cells)?",
+  "source": "Results.md#symplectic-sturm-and-second-case-exclusions-for-3-4-p",
+  "based_on": "38407ec12ea51fdae0f06b7b2fde833cb9305633",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Consider any rational prime p≥11 (p≥13 for CM bounds and 2|c, p|A; p≥17 for good-reduction trace equality at p|ab) and any nontrivial primitive integer solution (A,b,c)∈ℤ³ (Abc≠0, gcd(A,b,c)=1) to A⁴+b³=c^p, setting a:=A² (covering every positive placement of Beal signature (3,4,p))."
+    },
+    {
+      "role": "reported",
+      "statement": "Freitas–Naskręcki–Stoll (Compos. Math. 156, 2020; arXiv:1703.05058, Lemma 2.3, Prop. 2.4, Thm. 3.1, Tables 1–3, Cor. 3.2, Thm. 4.1, Thms. 4.6–4.7, Thm. 5.1, Lems. 5.2–5.3, Table 4, Lem. 6.1, Lems. 8.1–8.2) establish irreducibility and level lowering of E_{(a,b,c)}^{(d)}[p] to E'[p] for E'∈{27a1, 54a1, 96a1, 288a1, 864a1, 864b1, 864c1}, 2-adic and 3-adic classification, and CM bounds away from GRH. Freitas–Kraus (Mem. AMS 1361, 2022; arXiv:1607.01218, Thms. 9 & 11, Tables 3–4), Freitas–Mocanu–Sánchez-Rodríguez (arXiv:2512.10781v1, Thms. 1.1–1.2, for the 12+12 finite primes of Thm A(4) only), Serre (1972, Props. 11–13, §1.12, Open Image Theorem), and Sturm (LNM 1240, 1987, Thm. 1) supply H₈/Dic₁₂ symplectic criteria, local point exclusions, Tate/ordinary reduction matching, GL₂(𝔽_ℓ) surjectivity, and weight-2 Sturm congruence.",
+      "source": "https://arxiv.org/abs/1703.05058"
+    }
+  ],
+  "claim": "Unconditionally on GRH, abc, and Darmon's Large Image Conjecture: (Thm A) for A⁴+b³=c^p (p≥11 prime, Abc≠0, gcd(A,b,c)=1), E_{(A²,b,c)}^{(d)} never gives a rational point on X⁻_{96a1}(p) or X⁻_{864c1}(p) (eliminating 3|c on p≡13,17,19,23 mod 24, forcing d=+6, b≡2 mod 24, A≡±1 mod 9 when 3|c, and forcing gcd(c,6)=1 for p≥13, p≡13 mod 24); explicit 288a1 classes fail on p≥13, p≡1 mod 4 and never satisfy 2|c or p|c; b≡-1 mod 3 fails on p≡13,17 mod 24 (1 mod 4 if 2|A); 2|c implies 54a1 (b≡7 mod 24) and 4|b implies 27a1 (24|b); and forced anti-symplectic pairs exclude explicit 864a1, 864b1 cells on p≡11,13 mod 24 and 12+12 primes mod 24. (Thm B) For p|c, a_p(E')=(-3d/p)∈{±1}, unconditionally excluding 2p|c and 3p|c for all p≥11, excluding p|c across all p≥11 with p≡11,17,23 mod 24 (density 3/8, using parity sf(Δ) and Sturm B=288 a_p(864a1)≡a_p(288a1)=0 mod 3 on 3 mod 4), and excluding 1208/1225 primes in [11,10000]; for p|b (p≥17, p≡1 mod 3), a_p(E')≡-(-2d/p) mod 3 + Sturm B=288 on 864a1, 864b1 exclude p|b with 2|A or b≡-2 mod 8 on all p≡7 mod 12 (density 1/4) and 292/328 primes in [17,5000]; for 2|c, 54a1's 3-torsion (1,4) + j=1728 Z[i] Frobenius exclude p|A on all p≥13 in {5,7,13,17,19} mod 24 (density 5/8) and p|Abc on 7,13 mod 24; p=13 and p=1093 have no second-case solutions; and among the 72 locally consistent cells mod (36,24) (11×11=121→99→72=25+2+20+25), p|Abc fails on density 1 in all 25 strictly non-CM cells (6 explicit regimes) and p|bc (away from 24|b) / p|Ac (away from 20 288a1 cells) fail on density 3/4.",
+  "connection": "Specializes FNS (2020) and FMS (2025) from general (2,3,p) to Beal signature (3,4,p) via a=A² pruning (i₂≠3, i₃∉{3,4}, 72 cells = 25 impossible + 2 CM-27a1 + 20 CM-288a1 + 25 non-CM), upgrades symplectic/sign-pinning to all-prime exclusions (density 3/8 for p|c, 2p|c, 3p|c, 2|c∧p|A, 7 mod 12 for p|b), closes p=13 and p=1093 completely in the second case, and obtains natural density 1 across all 25 non-CM cells via Open Image + Chebotarev.",
+  "method": "Prune a=A² mod 4, 8, 9, 24 (121→99→72 cells) and classify twist-conductor preservation on {54a1, 96a1, 864a1, 864b1, 864c1} via Tate's algorithm and Freitas–Kraus H₈/Dic₁₂ tables (proving i₂=5 belongs to Case (a) for both E^{(d)} and 96a1/864c1, with d=+6 unique at (5,1)). At p|c, nodal slope 3x₀≡(-3d)(b/A)² mod p + Serre §1.12/Prop. 13 pin a_p(E')=(-3d/p)∈{±1}, eliminating 54a1 via (1,4)∈54a1[3], 864b1/864c1 via sf(Δ)=-3 on 5,11,17,23 mod 24, and 864a1 via sf(Δ)=-6 (17,23 mod 24) and Sturm B=288 mod-3 congruence with 288a1 (11 mod 24). At p|b (p≥17, p≡1 mod 3), y²=x³-2A²d³ gives a_p≡-(-2d/p) mod 3 while Sturm B=288 forces a_p(864a1)≡a_p(864b1)≡0 mod 3 on p≡3 mod 4. At 2|c, p|A, j=1728 and p=u²+v²≡2 mod 3⇒3∤uv contradict a_p(54a1)≡0 mod 3. Exact trace comparisons at p=13, 1093 eliminate all three 864* curves across Abc. Finally, Serre's Open Image Theorem at infinitely many primes ℓ_i≡±1 mod 12 (≥23) bounds |S_{ℓ_i}|/|GL₂(𝔽_{ℓ_i})|≤5/8<1, driving exceptional non-CM primes to natural density 0.",
+  "outcome": "proved",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "ThreeFourPSymplecticSecondCase.md",
+      "scope": "Complete unconditional proof of Theorems A(1–4) and B(1–5) for A⁴+b³=c^p (p≥11)."
+    },
+    {
+      "kind": "computation",
+      "covers": "support",
+      "source": "verify_three_four_p_symplectic_second_case.py",
+      "command": "python3 -I -B verify_three_four_p_symplectic_second_case.py",
+      "domain": "Pure-stdlib zero-float (and zero AST Div) verification: all (A mod 36, b mod 24) cells via Tate (121→99→72=25+2+20+25); twist conductors for all 7 FNS curves; 5952 nodal (p,A,b,d) cases + 1208/1225 primes in [11,10000]; all 288 Sturm coefficients for 288a1, 864a1 (y²=x³-3x+6), 864b1 + all 618 primes p≡3 mod 4 in [5,10000]; 8784 p|b cases across 328 primes in [17,5000] (292/328 excluded, p=157 preserved); j=1728 on [5,5000]; p=13, 1093 traces; GL₂(𝔽_ℓ) brute force up to ℓ=13 (41,904 matrices) and (t,δ) fibers up to 97; and all Section 4 controls.",
+      "scope": "All 7 suites pass with zero anomalies and zero floating-point operations."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "ThreeFourPSymplecticSecondCase.lean",
+      "declaration": "Beal.ThreeFourPSymplecticSecondCase.cell_partition_121_to_72",
+      "command": "lake env lean ThreeFourPSymplecticSecondCase.lean",
+      "scope": "Formally certifies mod4_mod8_mod9_pruning, cell_partition_121_to_72, nodal_factorization_and_slope, torsion_54a1_and_j1728_mod3, sturm_288_mod3_congruence, primes_13_and_1093_excluded, and gl2_five_eighths_bound with zero sorry and standard axioms only."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://arxiv.org/abs/1703.05058",
+      "scope": "Freitas–Naskręcki–Stoll (2020), Thm 3.1, Tables 1–3, Thm 4.1, Lems 5.2–5.3, Lem 6.1, Lems 8.1–8.2."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://arxiv.org/abs/1607.01218",
+      "scope": "Freitas–Kraus (Mem. AMS 1361, 2022), Thms 9 & 11, Tables 3–4."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://arxiv.org/abs/2512.10781",
+      "scope": "Freitas–Mocanu–Sánchez-Rodríguez (2025), Thms 1.1–1.2 (24 primes of Thm A(4))."
+    }
+  ],
+  "remaining": "The first case p∤Abc away from the symplectic exclusions of Theorem A (notably the 25 non-CM cells on p≡1,5,7,11,19,23 mod 24 where X⁺_{864*}(p)(ℚ) may have rational points), the 17 surviving primes ≤10000 for p|c (and 36 primes ≤5000 for p|b), the density-0 Open-Image collision set ℰ, and p=11 CM bounds for 27a1/288a1 (without GRH) remain open.",
+  "related": []
+}

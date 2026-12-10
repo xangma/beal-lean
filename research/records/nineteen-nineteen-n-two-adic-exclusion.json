@@ -1,0 +1,66 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "nineteen-nineteen-n-two-adic-exclusion",
+  "question": "For a^{19}+b^{19}=dc^p (p≥5, p≠19, no prime ℓ≡1 mod 19 dividing d) and Beal signature (19,19,n) (n≥2), does v₂(ab)≠1 hold unconditionally?",
+  "source": "Results.md#unconditional-two-adic-exclusion-for-19-19-n",
+  "based_on": "38407ec12ea51fdae0f06b7b2fde833cb9305633",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Part (1): p≥5 is a rational prime with p≠19, d∈ℤ\\{0} is divisible by no prime ℓ≡1 mod 19, and (a,b,c)∈ℤ³ satisfies a^{19}+b^{19}=dc^p with gcd(a,b)=1. Part (2): n≥2 is any integer and (a,b,c)∈ℤ³ satisfies a^{19}+b^{19}=c^n with abc≠0 and gcd(a,b,c)=1 (covering all three positive Beal placements of (19,19,n))."
+    },
+    {
+      "role": "reported",
+      "statement": "Derickx–Najman–Siksek (Algebra & Number Theory 14, 2020; arXiv:1901.03436, Thm. 4) prove modularity of every elliptic curve over a totally real cubic field. Freitas–Siksek (Compos. Math. 151, 2015; arXiv:1307.3162, Thm. 7, assembling Fujiwara 2006, Jarvis 1999/2004, Rajaei 2001) give Hilbert level lowering for modular elliptic curves when p≥5 and e(q/p)<p-1. Carayol (Ann. Sci. ÉNS 19, 1986, Thm. (A)), Jacquet–Langlands (1970, Thm. 16.1), Bushnell–Henniart (2006, §56), Tate/Ogg–Saito/Kraus (1990), Darmon–Merel (1997, Main Theorem), and Wiles (1995) supply local-global compatibility, definite quaternionic transfer, Kodaira/inertia identification, and small-exponent/19-th-power exclusions.",
+      "source": "https://arxiv.org/abs/1901.03436"
+    }
+  ],
+  "claim": "Unconditionally: (1) for every prime p≥5 with p≠19 and every d∈ℤ\\{0} divisible by no prime ℓ≡1 mod 19, a^{19}+b^{19}=dc^p has no integer solution with gcd(a,b)=1 and v₂(ab)=1; (2) for every integer n≥2, every nontrivial primitive integer solution (a,b,c) to a^{19}+b^{19}=c^n satisfies v₂(ab)≠1 (i.e., either 4|ab or 2|c).",
+  "connection": "Extends unconditional 2-adic 2‖ab elimination beyond the 4|ab results for (5,5,n), (7,7,n), (11,11,n), and (13,13,n) to the degree-3 totally real subfield K₀⊂ℚ(ζ₁₉)^+, handling a non-empty 39-dimensional quaternionic Brandt space with level 𝔮₂²𝔮₁₉² via exact determinants at two split primes (q=7 and q=11).",
+  "method": "Reduce Part (2) to Part (1) (d=1, prime p≥5, p≠19) via Darmon–Merel (2|n, 3|n) and Wiles (19|n). Over the unique totally real cubic subfield K₀=ℚ(t)⊂ℚ(ζ₁₉)^+ (t³+t²-6t-7=0, disc=19², h^+(K₀)=1, ζ_{K₀}(-1)=-1, 𝔮₂=(2) inert of norm 8, (19)=𝔮₁₉³), twist Freitas's Type-I {1,7,8}-orbit curve E_{a,b} by the unit u₁=1+t of norm +1. Away from 2·3·19 (and away from ℓ≡1 mod 19 which cannot divide d), E:=E_{a,b}^{(u₁)} is semistable with p|v_𝔮(Δ_min) (good reduction at (3) and primes above 7,11). At 𝔮₂, 2‖ab universally yields Kodaira type IV (f=2, tame inertia order 3); at 𝔮₁₉, reduction is Type II or IV (f=2, tame inertia order 6 or 3). Irreducibility at 𝔮₂ (N(𝔮₂)=8≡-1 mod 3), modularity (Derickx–Najman–Siksek), level lowering (Freitas–Siksek), Carayol, and Jacquet–Langlands to B=(-1,-1)_{K₀} (4 ideal classes of unit indices [12,3,3,1], Eichler mass 7/4) transfer ρ̄_{E,p} to M_2^B(χ₃,ψ) (ψ∈{ψ₃,ψ₆}) of exact dimension 39. Exhaustive Frobenius trace sets T₇ (5 triples) and T₁₁ (7 triples) matched against the 39×39 Brandt matrices over ℤ[ζ₃] yield determinant GCDs dividing 2^{13}·3 at q=7 (ruling out p≥5, p≠7,19) and dividing 2^{15} at q=11 (ruling out p=7).",
+  "outcome": "proved",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "NineteenNineteenNTwoAdic.md",
+      "scope": "Complete unconditional proof of Part (1) (a^{19}+b^{19}=dc^p, v₂(ab)≠1) and Part (2) (a^{19}+b^{19}=c^n, v₂(ab)≠1)."
+    },
+    {
+      "kind": "computation",
+      "covers": "support",
+      "source": "verify_nineteen_nineteen_n_two_adic.py",
+      "command": "python3 -I -B verify_nineteen_nineteen_n_two_adic.py",
+      "domain": "Pure-stdlib zero-float verification: K₀ unit group & h^+(K₀)=1; all 256 (a,b) mod 16 + boundary controls under 2-adic Tate; all 72 nonzero (a,b) mod 9; 259 19-adic Type II/IV tests; 4 maximal orders of B=(-1,-1)_{K₀} (disc 19⁸·2⁶, mass 7/4); 39×39 Brandt matrices for ψ₁, ψ₃, ψ₆ at q=7,11,31 with Cremona controls 38a1/38b1/76a1 and all 36 commutativity pairs; exact determinant GCDs over ℤ[ζ₃] across all 5 triples in T₇ and 7 triples in T₁₁; and Diophantine sweep across 82 full-factored pairs + 2028 pairs + 1000 large pairs.",
+      "scope": "Zero anomalies across all checks; all q=7 determinant GCDs divide 2^{13}·3 and all q=11 determinant GCDs divide 2^{15} (elapsed 31.35s)."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "NineteenNineteenNTwoAdic.lean",
+      "declaration": "Beal.NineteenNineteenNTwoAdic.universal_q2_type_IV",
+      "command": "lake env lean NineteenNineteenNTwoAdic.lean",
+      "scope": "Formally certifies cubic_field_invariants, eichler_mass_and_brandts_dim, universal_q2_type_IV, controls_delta_v2, and trace_sets_q7_and_q11 with zero sorry and standard axioms only."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://arxiv.org/abs/1901.03436",
+      "scope": "Derickx–Najman–Siksek (2020), Theorem 4 (modularity of elliptic curves over totally real cubic fields)."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://arxiv.org/abs/1307.3162",
+      "scope": "Freitas–Siksek (2015), Theorem 7 (Hilbert level lowering for p≥5)."
+    }
+  ],
+  "remaining": "Excluding the remaining 4|ab, 2|c, and 19|c branches of a^{19}+b^{19}=c^n (where every local twist of E_{a,b} over K_{0,𝔮₂} has conductor exponent ≥3 rather than 2, matching the Type II/III trivial solutions (1,0,1) and (1,-1,0)) remains open.",
+  "related": [
+    {
+      "relation": "consults",
+      "id": "four-divides-ab-for-11-11-n"
+    }
+  ]
+}
