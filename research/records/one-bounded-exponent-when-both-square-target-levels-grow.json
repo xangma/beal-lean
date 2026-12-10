@@ -6,29 +6,89 @@
   "source": "Results.md#a-small-prime-on-a-term-with-two-growing-comparison-levels",
   "based_on": "a21249c0d904bb3fe8abee362149077dcb96353a",
   "hypotheses": [
-    {"role": "setting", "statement": "If a primitive positive three-power equality X+Y=H in nonunit bases exists, take any one of least height across all independent reduced exponents. Write D=sf(XYH), P(D) for its largest prime factor and P(1)=1. For each term U let e(U) be its smallest actual reduced exponent, either 4 or an odd prime."},
-    {"role": "reported", "statement": "Some term carries an odd prime divisor t≤max(3,P(D)). If a large actual label on that term succeeds in a square-target comparison supported on 2D, the removed multiplicative prime t bounds the label by the computable K(D).", "source": "SquareTargetLevels.md#how-many-terms-can-succeed-above-the-bound"},
-    {"role": "setting", "statement": "For each companion V of U and prime p=e(U), form R_p(V) as the product of all primes ℓ|V outside 2D with p∤v_ℓ(V), including ℓ=p when it qualifies. These products have disjoint support on the two companions. The claim allows any numbers and sizes of such primes."}
+    {
+      "role": "setting",
+      "statement": "If a primitive positive three-power equality X+Y=H in nonunit bases exists, take any one of least height across all independent reduced exponents. Write D=sf(XYH), P(D) for its largest prime factor and P(1)=1. For each term U let e(U) be its smallest actual reduced exponent, either 4 or an odd prime."
+    },
+    {
+      "role": "reported",
+      "statement": "Some term carries an odd prime divisor t≤max(3,P(D)). If a large actual label on that term succeeds in a square-target comparison supported on 2D, the removed multiplicative prime t bounds the label by the computable K(D).",
+      "source": "proofs/SquareTargetLevels.md#how-many-terms-can-succeed-above-the-bound"
+    },
+    {
+      "role": "setting",
+      "statement": "For each companion V of U and prime p=e(U), form R_p(V) as the product of all primes ℓ|V outside 2D with p∤v_ℓ(V), including ℓ=p when it qualifies. These products have disjoint support on the two companions. The claim allows any numbers and sizes of such primes."
+    }
   ],
   "claim": "There is an unconditionally computable function F(D) such that in every equality under consideration some term U carrying an odd prime t≤max(3,P(D)) has e(U)≤F(D).",
   "connection": "Every hypothetical counterexample supplies such a prime and hence at least one eligible term. The assertion would bound one actual exponent at fixed D even when no pair shares an exponent and both fixed-level attempts on that term fail. A second exponent bound would still be needed for the fixed-D finiteness argument.",
   "method": "If every eligible e(U) exceeds K(D), both residual coefficients for each such term have a prime outside 2D. Compare the two Frey curves from the same marked term and the exact independent powers on the two companions, keeping t omitted in both prime-to-p conductors. First test R_p(V) and R_p(W) both prime, with both primes free to vary. Include characteristic-p weight and dyadic cases. Seek an implication uniform in the moving primes or identify exactly why the combined comparisons retain their dependence.",
   "outcome": "open",
   "evidence": [
-    {"kind": "written_proof", "covers": "support", "source": "SquareTargetLevels.md#the-residual-conductor-and-the-weight", "scope": "The companion coefficient is determined by its full multiplicities. At p itself the obstruction concerns finite flatness at prime-to-p level."},
-    {"kind": "written_proof", "covers": "support", "source": "SquareTargetLevels.md#a-bounded-label-from-a-removed-prime", "scope": "At a successful bounded level the omitted odd prime t on a marked term gives an effective bound by a Hecke norm."},
-    {"kind": "written_proof", "covers": "support", "source": "SquareTargetLevels.md#an-exact-additive-control-at-fixed-squarefree-part", "scope": "With D=2 one genuine large power can fail both companion tests in an exact primitive sum. The other two terms have maximal exponent two, so the construction cannot settle the present claim."},
-    {"kind": "written_proof", "covers": "support", "source": "SingleFreyPrime.md#the-exact-conductor-for-arbitrary-right-support", "scope": "The one-prime classification for the classical Frey curve has a cutoff depending on its exact level. It does not give the proposed uniform bound on the two square-target curves."},
-    {"kind": "written_proof", "covers": "support", "source": "PairedSquareTargetCurves.md#conductors-and-joint-image", "scope": "Nonempty supports force the actual p-division fields to intersect in exactly Q(μ_p), also when a singleton equals p. The two curves on the same signed parameter have opposite reduction types at each obstructing prime."},
-    {"kind": "written_proof", "covers": "support", "source": "PairedSquareTargetCurves.md#what-the-common-removed-prime-bounds", "scope": "At fixed D both obstructing prime products, and both trace degrees, must grow as the marked p grows. Includes an effective lower bound for the lesser of two singleton primes."},
-    {"kind": "written_proof", "covers": "support", "source": "PairedSquareTargetCurves.md#controls-for-the-two-trace-tests", "scope": "Paired signed Hecke tests at singleton levels can pass for arbitrary p>163. Separate exact primitive sums realize the local traces and the full joint Frey image with further obstructing primes allowed. They lack the two global companion powers."}
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "proofs/SquareTargetLevels.md#the-residual-conductor-and-the-weight",
+      "scope": "The companion coefficient is determined by its full multiplicities. At p itself the obstruction concerns finite flatness at prime-to-p level."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "proofs/SquareTargetLevels.md#a-bounded-label-from-a-removed-prime",
+      "scope": "At a successful bounded level the omitted odd prime t on a marked term gives an effective bound by a Hecke norm."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "proofs/SquareTargetLevels.md#an-exact-additive-control-at-fixed-squarefree-part",
+      "scope": "With D=2 one genuine large power can fail both companion tests in an exact primitive sum. The other two terms have maximal exponent two, so the construction cannot settle the present claim."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "proofs/SingleFreyPrime.md#the-exact-conductor-for-arbitrary-right-support",
+      "scope": "The one-prime classification for the classical Frey curve has a cutoff depending on its exact level. It does not give the proposed uniform bound on the two square-target curves."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "proofs/PairedSquareTargetCurves.md#conductors-and-joint-image",
+      "scope": "Nonempty supports force the actual p-division fields to intersect in exactly Q(μ_p), also when a singleton equals p. The two curves on the same signed parameter have opposite reduction types at each obstructing prime."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "proofs/PairedSquareTargetCurves.md#what-the-common-removed-prime-bounds",
+      "scope": "At fixed D both obstructing prime products, and both trace degrees, must grow as the marked p grows. Includes an effective lower bound for the lesser of two singleton primes."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "proofs/PairedSquareTargetCurves.md#controls-for-the-two-trace-tests",
+      "scope": "Paired signed Hecke tests at singleton levels can pass for arbitrary p>163. Separate exact primitive sums realize the local traces and the full joint Frey image with further obstructing primes allowed. They lack the two global companion powers."
+    }
   ],
   "remaining": "Even when each companion has just one obstructing prime, no upper bound on either trace degree or on the lesser prime in terms of D follows from this comparison. The odd and fourth-power companion roots enforce exact depth divisibilities and the two signed square-root residues on the same triple. An additional global implication from those roots is needed to prevent simultaneous growth for every eligible term. The effective exponent and a second bounded term for fixed-D finiteness remain open.",
   "related": [
-    {"relation": "depends_on", "id": "three-square-target-comparisons-force-a-bounded-label"},
-    {"relation": "depends_on", "id": "bounded-label-from-an-omitted-square-target-input-prime"},
-    {"relation": "consults", "id": "two-term-level-lowering-at-the-squarefree-part"},
-    {"relation": "consults", "id": "two-exponents-from-the-squarefree-part-of-the-product"},
-    {"relation": "consults", "id": "omitted-primes-in-a-bounded-conductor-frey-comparison"}
+    {
+      "relation": "depends_on",
+      "id": "three-square-target-comparisons-force-a-bounded-label"
+    },
+    {
+      "relation": "depends_on",
+      "id": "bounded-label-from-an-omitted-square-target-input-prime"
+    },
+    {
+      "relation": "consults",
+      "id": "two-term-level-lowering-at-the-squarefree-part"
+    },
+    {
+      "relation": "consults",
+      "id": "two-exponents-from-the-squarefree-part-of-the-product"
+    },
+    {
+      "relation": "consults",
+      "id": "omitted-primes-in-a-bounded-conductor-frey-comparison"
+    }
   ]
 }

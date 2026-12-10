@@ -19,16 +19,16 @@
     {
       "kind": "written_proof",
       "covers": "claim",
-      "source": "ModularDegree.md#the-four-frey-lines-and-the-four-marked-halves",
+      "source": "proofs/ModularDegree.md#the-four-frey-lines-and-the-four-marked-halves",
       "scope": "The four order-three subgroups and the four halves of the marked point are isomorphic Galois sets, with corresponding fields of definition. For a Beal equality without a rational half the full image is GL₂(F₃)."
     },
     {
       "kind": "lean_proof",
       "covers": "support",
-      "source": "ThreePowers.lean",
+      "source": "lean/ThreePowers.lean",
       "scope": "The equivalence of the two polynomial root sets is formalized.",
       "declaration": "Beal.freyLineHalfRootsEquiv",
-      "command": "lake env lean ThreePowers.lean"
+      "command": "lake env lean lean/ThreePowers.lean"
     }
   ],
   "remaining": "The full-image branch itself remains possible, and a rational half requires the separate height and power tests."

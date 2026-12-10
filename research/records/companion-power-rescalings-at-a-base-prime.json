@@ -3,7 +3,7 @@
   "schema_version": 2,
   "id": "companion-power-rescalings-at-a-base-prime",
   "question": "What can the independent companion roots change in a forced-divisor test modulo a prime?",
-  "source": "ForcedFreyDivisor.md#which-coefficients-force-a-divisor",
+  "source": "proofs/ForcedFreyDivisor.md#which-coefficients-force-a-divisor",
   "based_on": "09c192f0f87aba4f5fccd82944460e435124e256",
   "hypotheses": [
     {
@@ -23,22 +23,22 @@
     {
       "kind": "written_proof",
       "covers": "claim",
-      "source": "ForcedFreyDivisor.md#which-coefficients-force-a-divisor",
+      "source": "proofs/ForcedFreyDivisor.md#which-coefficients-force-a-divisor",
       "scope": "Zero-coordinate criterion including an outside base divisible by q, signs, fourth-power companions, and the repeated-label qualification. The genus and the three coordinate lines give the finite p⁴ cutoff."
     },
     {
       "kind": "written_proof",
       "covers": "support",
-      "source": "ForcedFreyDivisor.md#what-a-finite-local-test-can-miss-on-the-square-branch",
+      "source": "proofs/ForcedFreyDivisor.md#what-a-finite-local-test-can-miss-on-the-square-branch",
       "scope": "For every p>11 and every prescribed finite test set, primitive exact square norms admit both intended power tests and reciprocal valuations on the same terms. An exact perturbation retains two global powers and their two witnesses with no order-class divisor on either genuine base; the third term has maximal exponent one."
     },
     {
       "kind": "computation",
       "covers": "support",
-      "source": "verify_forced_frey_divisor.py",
+      "source": "scripts/verify_forced_frey_divisor.py",
       "scope": "All common cosets in one field, coprime and repeated exponents in a cyclic group, and a certified square-norm and exact two-power control.",
       "domain": "F₄₇, a cyclic group of order 84, and p=13, r=59, s=61 with test primes 2,3,5,7,11,13,53 and the constructed prime V; valuation checks at 17 and 41.",
-      "command": "python3 -B verify_forced_frey_divisor.py"
+      "command": "python3 -B scripts/verify_forced_frey_divisor.py"
     }
   ],
   "remaining": "A common finite-field scaling may change a specified unit w and need not preserve global primitivity. The exact integer norm keeps only the even Beal power globally. The exact sum with a genuine reciprocal pair has the square norm locally at the tested places and multiplicity gcd one globally; no quality bound is asserted on these controls.",

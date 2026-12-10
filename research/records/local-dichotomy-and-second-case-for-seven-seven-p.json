@@ -18,7 +18,7 @@
     {
       "role": "reported",
       "statement": "Multiplicative-vs-good p-torsion matching forces a_p(E')=±1 for p≥7, good-vs-good matching forces exact trace equality a_p(E)=a_p(E') for p≥17, and Serre's Open Image Theorem (1972, Theorem 2) gives mod-ℓ surjectivity for non-CM elliptic curves over ℚ.",
-      "source": "SecondCaseCDensity.md"
+      "source": "proofs/SecondCaseCDensity.md"
     }
   ],
   "claim": "Unconditionally at every height and every prime support away from p: (1) for every integer n≥2 (first and second cases), every nontrivial primitive solution to a⁷+b⁷=c^n satisfies 7∤c ⇔ 4|ab; (2) for every prime p, a⁷+b⁷=c^p has no nontrivial primitive solution with p|H_7(a,b)=(a⁷+b⁷)/(a+b), so p|c forces p|a+b; and (3) on a set of primes p≥17 of natural density 1 (verified on 1195/1223 = 97.71% of primes in [17,10000]), a⁷+b⁷=c^p has no nontrivial primitive solution with (7∤c ∧ p|c) or with (7|c ∧ p|ab).",
@@ -29,23 +29,23 @@
     {
       "kind": "written_proof",
       "covers": "claim",
-      "source": "SevenSevenPSecondCase.md",
+      "source": "proofs/SevenSevenPSecondCase.md",
       "scope": "Complete proof of the all-exponent dichotomy 7∤c ⇔ 4|ab, the all-prime p∤H_7(a,b) theorem, and the Serre–Goursat–Chebotarev density-1 exclusions for (7∤c ∧ p|c) and (7|c ∧ p|ab)."
     },
     {
       "kind": "computation",
       "covers": "support",
-      "source": "verify_seven_seven_p.py",
-      "command": "python3 -I -B verify_seven_seven_p.py",
+      "source": "scripts/verify_seven_seven_p.py",
+      "command": "python3 -I -B scripts/verify_seven_seven_p.py",
       "domain": "Invariants of 196a1 and 392c1, a_5 values, exhaustive GL_2(𝔽_ℓ)×_det GL_2(𝔽_ℓ) trace-equality counts for ℓ∈{3,5,7}, and Frobenius traces across all primes 11≤p≤10000.",
       "scope": "Confirms j=1792 vs 12544, a_5=-3 vs -1, fiber-product bounds ≤1/(ℓ-1), 4|#(E'(𝔽_p)) on all 203/203 primes p≡1 mod 7 in [11,10000], and a_p(196a1)≠a_p(392c1) on 1195/1223 (97.71%) primes in [17,10000] (28 collisions)."
     },
     {
       "kind": "lean_proof",
       "covers": "support",
-      "source": "SevenSevenPSecondCase.lean",
+      "source": "lean/SevenSevenPSecondCase.lean",
       "declaration": "Beal.SevenSevenPSecondCase.root_196a1_splits_392c1",
-      "command": "lake env lean SevenSevenPSecondCase.lean",
+      "command": "lake env lean lean/SevenSevenPSecondCase.lean",
       "scope": "Formally proves curves_196a1_392c1_invariants, zeta7_gives_root_196a1, root_196a1_splits_392c1, kraus_77_specializations, no_projective_entanglement_at_5, and fiber_product_trace_bound with standard axioms only."
     },
     {

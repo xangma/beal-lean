@@ -17,7 +17,7 @@
     {
       "role": "reported",
       "statement": "If a prime label p≥5 has T_p={p} and satisfies C(p), namely p∤h⁺(ℚ(ζ_p)) and p³∤num(B_{2jp}) for 1≤j≤(p−3)/2, then p∤v_2(E). Moreover, every non-Wieferich prime label p≥5 must label E (putting w∈W₂ on E), and if E has label 3 or 4 then every p∈I belongs to W₂.",
-      "source": "DiagonalFreyPrime.md#using-all-labels-on-the-same-equality"
+      "source": "proofs/DiagonalFreyPrime.md#using-all-labels-on-the-same-equality"
     },
     {
       "role": "reported",
@@ -33,35 +33,35 @@
     {
       "kind": "written_proof",
       "covers": "claim",
-      "source": "WieferichTotalFailure.md",
+      "source": "proofs/WieferichTotalFailure.md",
       "scope": "Proves C(1093) and C(3511), the even-label and shared-label cutoff P(D)>1.34×10^{16}, the complete disjoint all-Wieferich collapse for P(D)≤1.34×10^{16} and max I≤6.7×10^{15} (including two-cube elimination via Chen–Siksek Theorem 2), and the two-unknown-Wieferich obstruction on the extra-label configuration."
     },
     {
       "kind": "computation",
       "covers": "support",
-      "source": "verify_wieferich_even_label.py",
-      "command": "python3 -I -B verify_wieferich_even_label.py",
+      "source": "scripts/verify_wieferich_even_label.py",
+      "command": "python3 -I -B scripts/verify_wieferich_even_label.py",
       "domain": "Base-two Wieferich primes in [5, 10000], all even Bernoulli indices B_{2j} mod p for p∈{37, 59, 67, 1093, 3511}, exact rational Faulhaber checks for p∈{5, 7, 11, 13}, Faulhaber sum mod 3511⁴ at 2j∈{1416, 1724}, and Vandiver cyclotomic-unit residues mod 21067 at 2j∈{1416, 1724}.",
       "scope": "Verifies 1093 is regular, 3511 has irregular indices {1416, 1724} with v_{3511}(B_{2j·3511})=2<3, and η_{2j}⁶≢1 (mod 21067) at both irregular indices of 3511."
     },
     {
       "kind": "lean_proof",
       "covers": "support",
-      "source": "WieferichTotalFailure.lean",
+      "source": "lean/WieferichTotalFailure.lean",
       "declaration": "Beal.WieferichTotalFailure.faulhaber_padic_lower_bound",
-      "command": "lake env lean WieferichTotalFailure.lean",
+      "command": "lake env lean lean/WieferichTotalFailure.lean",
       "scope": "Formally proves primality of 1093, 3511, 21067, base-two Wieferich congruences for 1093 and 3511, the Dorais–Klyve cutoff implications, faulhaber_padic_lower_bound for all primes p≥5 and t≥5, chen_siksek_excludes_known_wieferich, and extra_label_exceeds_even_label with standard axioms only."
     },
     {
       "kind": "written_proof",
       "covers": "support",
-      "source": "AllThreeTotalFailure.md",
+      "source": "proofs/AllThreeTotalFailure.md",
       "scope": "Supplies the elementary bound 2r+1≤P(D) on even prime labels, the all-three-terms bound (4M(D))^g in the disjoint case, and the characterization of the sole extra-label square-S configuration."
     },
     {
       "kind": "written_proof",
       "covers": "support",
-      "source": "DiagonalFreyPrime.md#using-all-labels-on-the-same-equality",
+      "source": "proofs/DiagonalFreyPrime.md#using-all-labels-on-the-same-equality",
       "scope": "Supplies the BGMP Theorem 4.2 application excluding p|v_2(E) under C(p) and T_p={p}, the forcing of non-Wieferich singleton labels onto E, and the reciprocity exclusion for odd-term singleton labels."
     },
     {

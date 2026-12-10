@@ -17,7 +17,7 @@
     {
       "role": "reported",
       "statement": "In this range some p≥5 has a retained companion prime ℓ≥5 away from p. When H≤R³, or G=2 and H≤R⁵, the same pair supplies a prime on w of multiplicity indivisible by the companion label. A retained odd prime at 3 is also permitted for the modular comparison.",
-      "source": "ReciprocalWitnesses.md#two-ranges-with-a-reciprocal-pair"
+      "source": "proofs/ReciprocalWitnesses.md#two-ranges-with-a-reciprocal-pair"
     }
   ],
   "claim": "For every such least equality in the stated range, some designation w^p with p≥5 prime and an odd retained ℓ≠p on a companion admits an auxiliary prime q≡1 mod p. For that choice the three whole powers force q|w, and every modular target for that equality is incompatible at q by its trace or by comparison of the pairing multiplier there and at ℓ.",
@@ -41,31 +41,31 @@
     {
       "kind": "reference",
       "covers": "support",
-      "source": "BaseDivisorOrders.md#the-order-supplied-by-the-companion-roots",
+      "source": "proofs/BaseDivisorOrders.md#the-order-supplied-by-the-companion-roots",
       "scope": "The signed cyclotomic companion factors meet w^p only in 1 or p."
     },
     {
       "kind": "written_proof",
       "covers": "support",
-      "source": "ForcedFreyDivisor.md#the-level-and-the-fifth-power-calibration",
+      "source": "proofs/ForcedFreyDivisor.md#the-level-and-the-fifth-power-calibration",
       "scope": "A⁵+125B⁵=18C⁵ with pairwise coprime terms and 2|C is impossible at every height. The original power requires 2|C; nonflat 5 gives exact level 30, with a single rational form."
     },
     {
       "kind": "written_proof",
       "covers": "support",
-      "source": "ForcedFreyDivisor.md#a-family-with-three-varying-prime-labels",
+      "source": "proofs/ForcedFreyDivisor.md#a-family-with-three-varying-prime-labels",
       "scope": "At infinitely many distinct p, a coset forces q|w in specified whole-power families with arbitrary additional factors. At the same q every minimal target has incompatible trace. A version passes the three-place multiplicity test. The conclusion uses the coefficient placement and level."
     },
     {
       "kind": "written_proof",
       "covers": "support",
-      "source": "ForcedFreyDivisor.md#which-coefficients-force-a-divisor",
+      "source": "proofs/ForcedFreyDivisor.md#which-coefficients-force-a-divisor",
       "scope": "For coprime companion labels the extra roots do not change which coordinates can vanish modulo q. The surviving test is an explicit condition on the common coefficient coset. Weil's bound on the compressed curve restricts locally forced primes to p<q<p⁴."
     },
     {
       "kind": "written_proof",
       "covers": "support",
-      "source": "ForcedFreyDivisor.md#what-a-finite-local-test-can-miss-on-the-square-branch",
+      "source": "proofs/ForcedFreyDivisor.md#what-a-finite-local-test-can-miss-on-the-square-branch",
       "scope": "On exact primitive square norms at any p>11, both intended odd power tests and reciprocal valuations can hold at a prescribed finite set, although both odd terms have maximal global exponent two. The perturbed exact primitive sum retains a genuine reciprocal pair and misses only the third global power, at multiplicity gcd one. Neither construction assumes H≤R⁵."
     }
   ],

@@ -1,0 +1,14 @@
+# An explicit-formula bound on the dimension of the strict ideal quotient
+
+Let $Q$ be the strict ideal quotient of the degree-54 bitangent field $E$, and $q=\dim_{\mathbf F_2}Q$. **Assuming GRH for $\zeta_E$ and the Hecke $L$-functions of the nontrivial characters of $Q$, one has $q\le11$. Assuming GRH only for the latter characters gives $q\le17$.** Both bounds use rational primes at most 1,000 and apply before computing principal ideals.
+
+Write $X=Q^\vee$, $M=2^q$, and let $\phi$ be the even step function taking values $100,97,91,81,69,54,37,17$ on the eight successive intervals of width $3/2$ in $[0,12)$. Set it equal to zero on $[12,\infty)$. Then $F=\phi*\phi$ is nonnegative, decreasing on $[0,\infty)$, and has nonnegative Fourier transform. Put
+$$S_\chi=\sum_{\mathfrak p,j\ge1}\chi(\mathfrak p)^j\frac{\log N\mathfrak p}{(N\mathfrak p)^{j/2}}F(j\log N\mathfrak p).$$
+
+Orthogonality makes the mean of $\chi(\mathfrak p)^j$ over $X$ either zero or one. It equals one for every even $j$, at all primes above $2,3,5,19$, and at every unramified Frobenius orbit whose singular vectors sum to zero. Enumerating the permitted Frobenius actions and keeping those contributions through rational prime 1,000 gives the rigorous lower bound $A=58345126666197/20000000$ on the mean of $S_\chi$. All other contributions to the mean are nonnegative. [Local character formula](ClassGenerators19.md)
+
+Let $B$ be the discriminant and archimedean terms on the right of equation (3) of Belabas, Diaz y Diaz and Friedman, for $E$ with signature $(6,24)$. Write $P=4\int_0^\infty F(x)\cosh(x/2)\,dx$. Under the indicated Riemann hypotheses their explicit formula gives $2S_\chi\le B$ for nontrivial $\chi$, and $2S_1\le B+P$. Summing gives $M(2A-B)\le P$. The verifier encloses $2A-B$ between $413495.64870$ and $413495.64871$ and $P/(2A-B)$ between $3371.96803$ and $3371.96804$. Thus $2^{12}>M$. [Explicit formula](https://www.math.u-bordeaux.fr/~kbelabas/research/OnBach.pdf)
+
+One can also bound $S_1$ without assumptions on zeros. The coefficient of a rational prime power in the Chebyshev sum for $E$ is at most $54$ times its rational coefficient. Over $\mathbf Q$, $\psi(x)\le7x/5$ follows by induction from $\psi(2m)-\psi(m)\le 2m\log2$ and $\psi(2m+1)-\psi(m+1)\le(2m+1)\log2$, using the middle binomial coefficients and checking integers through 129. Partial summation with the decreasing weight $F(\log x)/\sqrt x$ gives $S_1\le54(7/5)(F(0)+P/2)$. Replacing the trivial character bound accordingly yields $M\le254955.487<2^{18}$.
+
+The verifier expresses the convolution as a finite linear combination of triangular functions and encloses the hyperbolic integrals and prime weights with ball arithmetic. Run `uv run --python 3.12 verify_class_average19.py` from the repository root. [Verifier](../scripts/verify_class_average19.py)

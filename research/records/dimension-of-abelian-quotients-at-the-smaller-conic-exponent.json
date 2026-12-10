@@ -6,25 +6,68 @@
   "source": "Results.md#abelian-quotients-at-the-smaller-conic-exponent",
   "based_on": "e07a2a75adde2945494e9b16d7b06cce2dfa5998",
   "hypotheses": [
-    {"role": "setting", "statement": "Start with an arbitrary positive primitive equality of three nonunit powers at any height. Choose two distinct terms with distinct odd prime labels p<q, and put D=sf(XYH). Use the field K of degree at most four and the class-group localization S computed from the ordered square classes. No auxiliary divisor of a base is specified."},
-    {"role": "reported", "statement": "The actual point has two factor ratios εξ^p and ηυ^q, where ε and η are S-units, and lies on the smooth projective twist of ηy^q=(εx^p−1)/(εx^p+1). At every place away from 2D the ratios retain the selected terms’ half-multiplicities. The third exponent constrains the remaining primitive coordinate.", "source": "FourConicFactorQuotients.md#the-twist-from-the-actual-terms"},
-    {"role": "extra", "statement": "Require that p is outside the rational primes below finite S, a finite exception set computable at fixed D. Test all ε,η in the S-unit group, which includes the choices supplied by an equality. For each twist allow every finite number-field extension F/K of degree strictly less than q."},
-    {"role": "reported", "statement": "On the geometric curve the least positive genus among quotients by automorphism groups is (p−1)(q−1)/4. This does not classify abelian quotients or arbitrary maps over a specified field.", "source": "FourConicFactorQuotients.md#minimum-positive-quotient-genus"}
+    {
+      "role": "setting",
+      "statement": "Start with an arbitrary positive primitive equality of three nonunit powers at any height. Choose two distinct terms with distinct odd prime labels p<q, and put D=sf(XYH). Use the field K of degree at most four and the class-group localization S computed from the ordered square classes. No auxiliary divisor of a base is specified."
+    },
+    {
+      "role": "reported",
+      "statement": "The actual point has two factor ratios εξ^p and ηυ^q, where ε and η are S-units, and lies on the smooth projective twist of ηy^q=(εx^p−1)/(εx^p+1). At every place away from 2D the ratios retain the selected terms’ half-multiplicities. The third exponent constrains the remaining primitive coordinate.",
+      "source": "proofs/FourConicFactorQuotients.md#the-twist-from-the-actual-terms"
+    },
+    {
+      "role": "extra",
+      "statement": "Require that p is outside the rational primes below finite S, a finite exception set computable at fixed D. Test all ε,η in the S-unit group, which includes the choices supplied by an equality. For each twist allow every finite number-field extension F/K of degree strictly less than q."
+    },
+    {
+      "role": "reported",
+      "statement": "On the geometric curve the least positive genus among quotients by automorphism groups is (p−1)(q−1)/4. This does not classify abelian quotients or arbitrary maps over a specified field.",
+      "source": "proofs/FourConicFactorQuotients.md#minimum-positive-quotient-genus"
+    }
   ],
   "claim": "For every K,S,p,q and twist in the setting, every positive-dimensional abelian variety A over F admitting a surjection from the base-changed Jacobian has 2 dim A≥q−1. In particular every positive-genus curve admitting a nonconstant F-map from the twist has genus at least (q−1)/2.",
   "connection": "At fixed D, after the finite exceptions for p, the dimensions of all such positive-dimensional targets grow with q. A separate construction of a target of dimension at most h over these fields would imply q≤2h+1. The equality supplies a point, and the dimension theorem leaves the existence of the equality open.",
   "method": "At a completion above p, remove both unit twists while keeping the ramification index prime to q. A tame extension of degree q gives two connected components of equal genus meeting over one node. Their cohomology fills the generic first cohomology. A generator of the tame extension rotates both components with rational quotient on each. Apply Eisenstein to Φ_q(1+T) over the auxiliary Tate field Q_q and restrict the inertia action to the cohomology of each target.",
   "outcome": "proved",
   "evidence": [
-    {"kind": "written_proof", "covers": "support", "source": "FourConicFactorQuotients.md#the-twist-from-the-actual-terms", "scope": "Constructs the twist and its K-point from the same primitive equality, with a fixed S at fixed square-class allocation."},
-    {"kind": "written_proof", "covers": "support", "source": "FourConicFactorQuotients.md#the-full-geometric-automorphism-group", "scope": "Gives the degree-q cover of the x-line, its branch points and the total genus (p−1)(q−1) over the algebraic closure."},
-    {"kind": "reference", "covers": "support", "source": "https://arxiv.org/abs/1211.4459", "scope": "Bouw and Wewers give the tame Kummer normalization criterion in Proposition 4.5 and the semistable cohomology comparison in Theorem 2.4 and Lemma 2.7."},
-    {"kind": "written_proof", "covers": "claim", "source": "ConicClusterInertia.md", "scope": "Every choice of the two labels on distinct terms at every height, each allowed S-unit twist and every F/K of degree less than q. The full H¹ contains no vectors fixed by the displayed inertia element. Its irreducible cyclotomic factor forces the claimed bound for all abelian quotients and all nonconstant maps to positive-genus curves."}
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "proofs/FourConicFactorQuotients.md#the-twist-from-the-actual-terms",
+      "scope": "Constructs the twist and its K-point from the same primitive equality, with a fixed S at fixed square-class allocation."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "proofs/FourConicFactorQuotients.md#the-full-geometric-automorphism-group",
+      "scope": "Gives the degree-q cover of the x-line, its branch points and the total genus (p−1)(q−1) over the algebraic closure."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://arxiv.org/abs/1211.4459",
+      "scope": "Bouw and Wewers give the tame Kummer normalization criterion in Proposition 4.5 and the semistable cohomology comparison in Theorem 2.4 and Lemma 2.7."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "proofs/ConicClusterInertia.md",
+      "scope": "Every choice of the two labels on distinct terms at every height, each allowed S-unit twist and every F/K of degree less than q. The full H¹ contains no vectors fixed by the displayed inertia element. Its irreducible cyclotomic factor forces the claimed bound for all abelian quotients and all nonconstant maps to positive-genus curves."
+    }
   ],
   "remaining": "A bound on a label would need an independent construction of a target of bounded positive dimension over an eligible field, or a new restriction on the primitive twist point using the third whole power. Primes below S, other label choices and quotient fields outside the proved ramification condition remain outside the uniform conclusion. There is no exclusion of a Beal equality.",
   "related": [
-    {"relation": "extends", "id": "bounded-genus-quotients-of-the-four-conic-factors"},
-    {"relation": "depends_on", "id": "twist-from-four-marked-conic-factors"},
-    {"relation": "consults", "id": "minimum-positive-genus-of-the-four-factor-quotients"}
+    {
+      "relation": "extends",
+      "id": "bounded-genus-quotients-of-the-four-conic-factors"
+    },
+    {
+      "relation": "depends_on",
+      "id": "twist-from-four-marked-conic-factors"
+    },
+    {
+      "relation": "consults",
+      "id": "minimum-positive-genus-of-the-four-factor-quotients"
+    }
   ]
 }

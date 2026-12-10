@@ -6,35 +6,124 @@
   "source": "Results.md#reciprocal-witnesses-on-the-square-branch-at-every-height",
   "based_on": "478b678d2547abadfd782ef92bff6724733d4a80",
   "hypotheses": [
-    {"role": "setting", "statement": "Start with a hypothetical least-height primitive positive equality X+Y=H in three nonunit powers. Allow independent reduced whole-term exponents, each 4 or an odd prime. Define R=rad(XYH) and D=sf(XYH)."},
-    {"role": "extra", "statement": "Select the branch G=2, where G is the gcd of the multiplicities of the primes at least five in XYH. Impose no bound on H in terms of R and prescribe no prime on a base."},
-    {"role": "reported", "statement": "The odd terms are squares. Every surviving presentation has three distinct odd prime exponents, and the only possible cube is the even summand.", "source": "SquareBranchCubeRadical.md"},
-    {"role": "reported", "statement": "The possible squarefree parts on this branch are 1, 2, 3 and 6. Extracting a smaller primitive three-power equality excludes D=1 at least height.", "source": "SquareProductDescent.md"}
+    {
+      "role": "setting",
+      "statement": "Start with a hypothetical least-height primitive positive equality X+Y=H in three nonunit powers. Allow independent reduced whole-term exponents, each 4 or an odd prime. Define R=rad(XYH) and D=sf(XYH)."
+    },
+    {
+      "role": "extra",
+      "statement": "Select the branch G=2, where G is the gcd of the multiplicities of the primes at least five in XYH. Impose no bound on H in terms of R and prescribe no prime on a base."
+    },
+    {
+      "role": "reported",
+      "statement": "The odd terms are squares. Every surviving presentation has three distinct odd prime exponents, and the only possible cube is the even summand.",
+      "source": "proofs/SquareBranchCubeRadical.md"
+    },
+    {
+      "role": "reported",
+      "statement": "The possible squarefree parts on this branch are 1, 2, 3 and 6. Extracting a smaller primitive three-power equality excludes D=1 at least height.",
+      "source": "proofs/SquareProductDescent.md"
+    }
   ],
   "claim": "For every such least equality, there are distinct terms U=w^p and V=z^f, with actual reduced labels p and f, p prime at least five, and primes ℓ|V, q|U both at least five such that ℓ≠p, p∤v_ℓ(V) and f∤v_q(U). The reverse prime q may equal f.",
   "connection": "The forward and reverse primes exist on the same pair at all heights on G=2, in every actual reduced presentation. This removes H≤rad(XYH)^5 on this branch. If the even label is at least five the pair can include the even term. Its forward witness supplies the retained prime for the chosen designation.",
   "method": "Use the two coprime halves of the odd roots. At depth at least six the smaller signed sums exclude every shared multiplicity prime at least five on an even-odd pair. When the even term is a cube use its twice-cube half as a Bennett–Vatsal–Yazdani target, keeping the full depth at three on the odd half. At depth five apply the two-prime theorem at D=2 and separate the two placements of three at D=6 using the actual square classes. Choose between coprime companions before deleting the designated prime, retaining the reverse witness for the selected companion.",
   "outcome": "proved",
   "evidence": [
-    {"kind": "written_proof", "covers": "claim", "source": "ReciprocalWitnesses.md#all-heights-on-the-square-branch", "scope": "Covers every height, both orders of the halves, every surviving choice of the three original labels and D=1,2,3,6. Selects an actual forward prime at least five distinct from the designated label with a reverse witness on that same pair. Only the earlier removal of D=1 at least height uses minimality."},
-    {"kind": "lean_proof", "covers": "support", "source": "SquareBranchWitnesses.lean", "declaration": "Beal.SquareBranchWitnesses.choose_coprime_partner", "command": "lake env lean SquareBranchWitnesses.lean", "scope": "For actual integer multiplicities on two coprime companions, selects a forward witness away from p together with the correct reverse witness. The other three declarations check the depth-five parameter reduction, the signed unit-cube residues modulo nine and both D=6 coefficient identities. The modular exclusions and their applications are written proofs."},
-    {"kind": "reference", "covers": "support", "source": "https://personal.math.ubc.ca/~bennett/paper33.pdf#page=2", "scope": "Theorem 1.5 rules out the signed xᵗ+3^γ yᵗ=2z³ here for every prime t≥5. The full γ is zero or at least three, |xy|>1, and the right side is even."},
-    {"kind": "reference", "covers": "support", "source": "https://personal.math.ubc.ca/~bennett/BS.pdf#page=2", "scope": "At D=6 and dyadic depth five, Theorem 1.1 applies at square coefficient six when three lies on the even half. Theorem 1.2 applies at square coefficient three and dyadic coefficient eight when three lies on the odd half. Both odd labels are at least seven, and an odd divisor of the nonunit original root gives nonintegral j at index seven by Corollary 2.2."},
-    {"kind": "written_proof", "covers": "support", "source": "PairedMultiplicities.md#what-the-two-halves-detect", "scope": "At v₂(E)≥6 no prime t≥5 divides both outside-six multiplicity gcds of E and either odd square, even when t divides a term. The result uses one primitive signed sum of the halves per odd root."},
-    {"kind": "computation", "covers": "support", "source": "verify_common_multiplicity.py", "command": "python3 -I -B verify_common_multiplicity.py", "domain": "The dyadic Frey model with a=4h−1, b=16t, and the four levels 1,2,3,6.", "scope": "Checks the universal invariant identities by interpolation and genus zero for the four modular curves used at deep dyadic places. The level-lowering and signed Diophantine theorems are separate inputs."},
-    {"kind": "written_proof", "covers": "support", "source": "PairedMultiplicities.md#proof-for-the-two-values-of-the-total-gcd", "scope": "At every height G=2 guarantees two terms with joint multiplicity gcd two outside 2 and 3. The witness for a prime label may equal the label."},
-    {"kind": "written_proof", "covers": "support", "source": "ReciprocalWitnesses.md#two-ranges-with-a-reciprocal-pair", "scope": "Both required witnesses occur on the same pair if G=2 and H≤R⁵. Without the G=2 assumption the established range is H≤R³."},
-    {"kind": "written_proof", "covers": "support", "source": "ReciprocalWitnesses.md#which-term-supplies-each-witness", "scope": "Gives the unrestricted test on an ordered pair and the selection rule involving an eligible label whose witness set outside six is not the singleton containing that label."},
-    {"kind": "written_proof", "covers": "support", "source": "TwiceSquareHalfPowers.md#the-two-square-targets", "scope": "For D=2 each coprime half contains an odd prime at every height. If eight divides the even half, the larger odd-root label has two odd witnesses on the even term. One witness can be 3, and an individual witness can equal the label."}
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "proofs/ReciprocalWitnesses.md#all-heights-on-the-square-branch",
+      "scope": "Covers every height, both orders of the halves, every surviving choice of the three original labels and D=1,2,3,6. Selects an actual forward prime at least five distinct from the designated label with a reverse witness on that same pair. Only the earlier removal of D=1 at least height uses minimality."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/SquareBranchWitnesses.lean",
+      "declaration": "Beal.SquareBranchWitnesses.choose_coprime_partner",
+      "command": "lake env lean lean/SquareBranchWitnesses.lean",
+      "scope": "For actual integer multiplicities on two coprime companions, selects a forward witness away from p together with the correct reverse witness. The other three declarations check the depth-five parameter reduction, the signed unit-cube residues modulo nine and both D=6 coefficient identities. The modular exclusions and their applications are written proofs."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://personal.math.ubc.ca/~bennett/paper33.pdf#page=2",
+      "scope": "Theorem 1.5 rules out the signed xᵗ+3^γ yᵗ=2z³ here for every prime t≥5. The full γ is zero or at least three, |xy|>1, and the right side is even."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://personal.math.ubc.ca/~bennett/BS.pdf#page=2",
+      "scope": "At D=6 and dyadic depth five, Theorem 1.1 applies at square coefficient six when three lies on the even half. Theorem 1.2 applies at square coefficient three and dyadic coefficient eight when three lies on the odd half. Both odd labels are at least seven, and an odd divisor of the nonunit original root gives nonintegral j at index seven by Corollary 2.2."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "proofs/PairedMultiplicities.md#what-the-two-halves-detect",
+      "scope": "At v₂(E)≥6 no prime t≥5 divides both outside-six multiplicity gcds of E and either odd square, even when t divides a term. The result uses one primitive signed sum of the halves per odd root."
+    },
+    {
+      "kind": "computation",
+      "covers": "support",
+      "source": "scripts/verify_common_multiplicity.py",
+      "command": "python3 -I -B scripts/verify_common_multiplicity.py",
+      "domain": "The dyadic Frey model with a=4h−1, b=16t, and the four levels 1,2,3,6.",
+      "scope": "Checks the universal invariant identities by interpolation and genus zero for the four modular curves used at deep dyadic places. The level-lowering and signed Diophantine theorems are separate inputs."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "proofs/PairedMultiplicities.md#proof-for-the-two-values-of-the-total-gcd",
+      "scope": "At every height G=2 guarantees two terms with joint multiplicity gcd two outside 2 and 3. The witness for a prime label may equal the label."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "proofs/ReciprocalWitnesses.md#two-ranges-with-a-reciprocal-pair",
+      "scope": "Both required witnesses occur on the same pair if G=2 and H≤R⁵. Without the G=2 assumption the established range is H≤R³."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "proofs/ReciprocalWitnesses.md#which-term-supplies-each-witness",
+      "scope": "Gives the unrestricted test on an ordered pair and the selection rule involving an eligible label whose witness set outside six is not the singleton containing that label."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "proofs/TwiceSquareHalfPowers.md#the-two-square-targets",
+      "scope": "For D=2 each coprime half contains an odd prime at every height. If eight divides the even half, the larger odd-root label has two odd witnesses on the even term. One witness can be 3, and an individual witness can equal the label."
+    }
   ],
   "remaining": "A reciprocal pair does not yet force an actual prime divisor of the chosen base w into its forbidden set. The reverse prime has no prescribed Frobenius or residue modulo p and may equal f. The all-height reciprocal-pair question for G=1 remains open outside the previously established ranges. The witnesses alone exclude no primitive Beal equality.",
   "related": [
-    {"relation": "extends", "id": "off-diagonal-witness-on-a-mutually-detecting-pair"},
-    {"relation": "depends_on", "id": "reciprocal-witnesses-at-bounded-radical-quality"},
-    {"relation": "depends_on", "id": "pair-detection-from-the-two-odd-squares"},
-    {"relation": "depends_on", "id": "possible-prime-labels-on-the-square-branch"},
-    {"relation": "depends_on", "id": "odd-prime-multiplicities-on-both-twice-square-halves"},
-    {"relation": "consults", "id": "descent-from-the-two-odd-powers-at-squarefree-part-two"},
-    {"relation": "consults", "id": "force-forbidden-base-divisor"}
+    {
+      "relation": "extends",
+      "id": "off-diagonal-witness-on-a-mutually-detecting-pair"
+    },
+    {
+      "relation": "depends_on",
+      "id": "reciprocal-witnesses-at-bounded-radical-quality"
+    },
+    {
+      "relation": "depends_on",
+      "id": "pair-detection-from-the-two-odd-squares"
+    },
+    {
+      "relation": "depends_on",
+      "id": "possible-prime-labels-on-the-square-branch"
+    },
+    {
+      "relation": "depends_on",
+      "id": "odd-prime-multiplicities-on-both-twice-square-halves"
+    },
+    {
+      "relation": "consults",
+      "id": "descent-from-the-two-odd-powers-at-squarefree-part-two"
+    },
+    {
+      "relation": "consults",
+      "id": "force-forbidden-base-divisor"
+    }
   ]
 }

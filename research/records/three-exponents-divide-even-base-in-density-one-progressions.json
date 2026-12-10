@@ -23,7 +23,7 @@
     {
       "kind": "written_proof",
       "covers": "claim",
-      "source": "OutsidePowerPrimes.md#a-fixed-good-fibre-when-the-exponent-is-absent-from-the-even-base",
+      "source": "proofs/OutsidePowerPrimes.md#a-fixed-good-fibre-when-the-exponent-is-absent-from-the-even-base",
       "scope": "Proves the relative density bound in the specified degree-one and degree-two progressions, using the finite-field test and the earlier divisibility of B by both outside exponents."
     }
   ],

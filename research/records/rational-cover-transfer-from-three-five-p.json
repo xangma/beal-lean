@@ -19,7 +19,7 @@
     {
       "kind": "written_proof",
       "covers": "claim",
-      "source": "FullConjecture.md#how-far-the-existing-covers-reach",
+      "source": "proofs/FullConjecture.md#how-far-the-existing-covers-reach",
       "scope": "The transfer only permutes 3,5,p. The reduced signature (3,4,11), for example, is outside its scope."
     }
   ],

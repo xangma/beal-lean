@@ -6,21 +6,49 @@
   "source": "Results.md#a-small-prime-on-a-term-with-two-growing-comparison-levels",
   "based_on": "be6337f171784e751e6b0c82dd6256c863dd5f5a",
   "hypotheses": [
-    {"role": "setting", "statement": "In a positive primitive sum of nonunits U,V,W in any order with 8|UVW, put D=sf(UVW), P(1)=1. Take any whole prime label p>max(163,P(D)) on U and any odd prime t<p dividing U. Define R_A to be the product of primes of A outside 2D having p-indivisible multiplicity."},
-    {"role": "reported", "statement": "In three genuine powers at least one term U supplies t≤max(3,P(D)). The conclusion applies to every such choice of U for which its selected p is above the stated threshold.", "source": "SquareTargetLevels.md#how-many-terms-can-succeed-above-the-bound"}
+    {
+      "role": "setting",
+      "statement": "In a positive primitive sum of nonunits U,V,W in any order with 8|UVW, put D=sf(UVW), P(1)=1. Take any whole prime label p>max(163,P(D)) on U and any odd prime t<p dividing U. Define R_A to be the product of primes of A outside 2D having p-indivisible multiplicity."
+    },
+    {
+      "role": "reported",
+      "statement": "In three genuine powers at least one term U supplies t≤max(3,P(D)). The conclusion applies to every such choice of U for which its selected p is above the stated threshold.",
+      "source": "proofs/SquareTargetLevels.md#how-many-terms-can-succeed-above-the-bound"
+    }
   ],
   "claim": "For EACH companion A the product of (ℓ+1) over ℓ|R_A is at least 12 log(p)/(ψ(M_D) log(t+1+2√t)), where M_D=2⁸D_odd² and ψ(m)=m∏_{ℓ|m}(1+1/ℓ). At fixed D and eligible bounded t each support must acquire an unbounded prime along p→∞. If both supports are singletons the bound applies to one plus the lesser prime. Further primes of p-divisible depth do not affect this inequality.",
   "connection": "A large least label on a term carrying the compulsory small divisor forces prime and trace-degree growth independently on both companions. The two prime supports may grow with the exponent.",
   "method": "At each chosen weight-two level N_A, R_A|N_A|M_D R_A, t is omitted. Take the nonzero trace norm at the appropriate coefficient prime and use the dimension formula for S₂(Γ₀(N_A)) separately on each side. When p obstructs finite flatness on one side its weight-two level includes p.",
   "outcome": "proved",
   "evidence": [
-    {"kind": "written_proof", "covers": "claim", "source": "PairedSquareTargetCurves.md#what-the-common-removed-prime-bounds", "scope": "Effective inequality for the two actual comparison forms, their possibly nonrational trace fields, and both prime products. No bound on support sizes, exponents or multiplicities."},
-    {"kind": "written_proof", "covers": "support", "source": "PairedSquareTargetCurves.md#conductors-and-joint-image", "scope": "Uniform dyadic bound, exact odd supports and the weight-two factor at the residual prime."},
-    {"kind": "reference", "covers": "support", "source": "https://www.numdam.org/item/PMIHES_1974__43__273_0.pdf#page=31", "scope": "Deligne, Théorème 8.2, bounds every conjugate of the trace at t outside the level."}
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "proofs/PairedSquareTargetCurves.md#what-the-common-removed-prime-bounds",
+      "scope": "Effective inequality for the two actual comparison forms, their possibly nonrational trace fields, and both prime products. No bound on support sizes, exponents or multiplicities."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "proofs/PairedSquareTargetCurves.md#conductors-and-joint-image",
+      "scope": "Uniform dyadic bound, exact odd supports and the weight-two factor at the residual prime."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://www.numdam.org/item/PMIHES_1974__43__273_0.pdf#page=31",
+      "scope": "Deligne, Théorème 8.2, bounds every conjugate of the trace at t outside the level."
+    }
   ],
   "remaining": "There is no upper estimate in D here for the smaller product or trace-field degree. When one obstructing prime is p, that factor can itself account for growth on its own companion.",
   "related": [
-    {"relation": "extends", "id": "one-bounded-exponent-when-both-square-target-levels-grow"},
-    {"relation": "extends", "id": "bounded-label-from-an-omitted-square-target-input-prime"}
+    {
+      "relation": "extends",
+      "id": "one-bounded-exponent-when-both-square-target-levels-grow"
+    },
+    {
+      "relation": "extends",
+      "id": "bounded-label-from-an-omitted-square-target-input-prime"
+    }
   ]
 }

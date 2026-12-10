@@ -19,7 +19,7 @@
     {
       "kind": "written_proof",
       "covers": "claim",
-      "source": "RealQuadraticTraces.md",
+      "source": "proofs/RealQuadraticTraces.md",
       "scope": "For each fixed F,p there is a computable square-free M(F,p) coprime to 2Fp which cannot divide B, for both parities of n. One may take 631 for F=5 and p=7."
     }
   ],

@@ -3,26 +3,67 @@
   "schema_version": 2,
   "id": "fourth-power-witness-on-an-odd-term",
   "question": "Which primitive sums can have all fourth-power witnesses away from six on the even term?",
-  "source": "FreyDivisionFields.md#a-fourth-power-witness-on-an-odd-term",
+  "source": "proofs/FreyDivisionFields.md#a-fourth-power-witness-on-an-odd-term",
   "based_on": "7782ae725c89c3e88d58651238781c37f6a78e52",
   "hypotheses": [
-    {"role": "setting", "statement": "Let X+Y=H be a positive primitive integer sum and W its unique even term. The two odd terms are unrestricted and unit terms are allowed."},
-    {"role": "setting", "statement": "Assume W is a perfect power of exponent at least two and is divisible by eight. Both conditions are supplied by any primitive three-power equality with the permitted reduced labels."}
+    {
+      "role": "setting",
+      "statement": "Let X+Y=H be a positive primitive integer sum and W its unique even term. The two odd terms are unrestricted and unit terms are allowed."
+    },
+    {
+      "role": "setting",
+      "statement": "Assume W is a perfect power of exponent at least two and is divisible by eight. Both conditions are supplied by any primitive three-power equality with the permitted reduced labels."
+    }
   ],
   "claim": "If every prime at least five in either odd term occurs to a multiple of four, the sum is 1+8=9 up to exchanging the summands. This exceptional sum satisfies the two hypotheses. Thus in any primitive Beal equality a prime ℓ≥5 with valuation indivisible by four is forced on an odd term, with no restriction on the prime support of W.",
   "connection": "Excludes the entire configuration of fourth-power-free parts supported on three on both odd terms, even when the even term has arbitrary other prime factors and multiplicities. It supplies an odd-term place where the explicit real quadratic character can ramify.",
   "method": "Write the odd terms as x⁴ and 3ʲz⁴ and use the residue of the even power modulo eight. Use the difference-of-fourth-powers theorem at j=0. At j=2, the exact valuation three at two forces W=(2y)³. Divide the absolute difference and the sum of 3z² and x² by two and four respectively. The two positive coprime integers have cubic product; their individual cubes and the known product 3(xz)² give a signed Fermat equation of exponent three in either order.",
   "outcome": "proved",
   "evidence": [
-    {"kind": "written_proof", "covers": "claim", "source": "FreyDivisionFields.md#a-fourth-power-witness-on-an-odd-term", "scope": "Covers every placement, all multiplicities, the sum when W=H, both difference signs, coprimality at two and three and exclusion of 1+8=9 from the Beal setting. The case with coefficient nine uses the even cube and Fermat's theorem for three."},
-    {"kind": "reference", "covers": "support", "source": "https://personal.math.ubc.ca/~bennett/Bennett-BullAusMS-2021.pdf#page=1", "scope": "Bennett's introduction states impossibility of x⁴−y⁴=zⁿ for positive coprime x,y and any n≥2. This handles either order of the pure odd fourth powers."},
-    {"kind": "reference", "covers": "support", "source": "https://www.numdam.org/article/NAM_1877_2_16__409_1.pdf#page=6", "scope": "Lucas gives a nontrivial solution of his simultaneous-square system on p. 413. Uniqueness on p. 414 requires a fourth power in the first equation. The present proof instead uses the factors of the even cube."},
-    {"kind": "lean_proof", "covers": "support", "source": "ThreePowers.lean", "declaration": "Beal.odd_term_witness_cube_descent", "command": "lake env lean ThreePowers.lean", "scope": "For positive integers a,b,t, applies mathlib's Fermat theorem over the signed integers to prove a⁶+3t²=4b⁶ implies a=b and t=a³."},
-    {"kind": "lean_proof", "covers": "support", "source": "ThreePowers.lean", "declaration": "Beal.odd_term_witness_coprime_factors", "command": "lake env lean ThreePowers.lean", "scope": "If the positive coprime factors F,G have FG=y³ and F²+3t²=4G² with t positive, proves F=G=1. Construction of these factors for the two orderings is in the written proof."}
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "proofs/FreyDivisionFields.md#a-fourth-power-witness-on-an-odd-term",
+      "scope": "Covers every placement, all multiplicities, the sum when W=H, both difference signs, coprimality at two and three and exclusion of 1+8=9 from the Beal setting. The case with coefficient nine uses the even cube and Fermat's theorem for three."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://personal.math.ubc.ca/~bennett/Bennett-BullAusMS-2021.pdf#page=1",
+      "scope": "Bennett's introduction states impossibility of x⁴−y⁴=zⁿ for positive coprime x,y and any n≥2. This handles either order of the pure odd fourth powers."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://www.numdam.org/article/NAM_1877_2_16__409_1.pdf#page=6",
+      "scope": "Lucas gives a nontrivial solution of his simultaneous-square system on p. 413. Uniqueness on p. 414 requires a fourth power in the first equation. The present proof instead uses the factors of the even cube."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/ThreePowers.lean",
+      "declaration": "Beal.odd_term_witness_cube_descent",
+      "command": "lake env lean lean/ThreePowers.lean",
+      "scope": "For positive integers a,b,t, applies mathlib's Fermat theorem over the signed integers to prove a⁶+3t²=4b⁶ implies a=b and t=a³."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/ThreePowers.lean",
+      "declaration": "Beal.odd_term_witness_coprime_factors",
+      "command": "lake env lean lean/ThreePowers.lean",
+      "scope": "If the positive coprime factors F,G have FG=y³ and F²+3t²=4G² with t positive, proves F=G=1. Construction of these factors for the two orderings is in the written proof."
+    }
   ],
   "remaining": "The forced prime can vary with the two odd terms. Existence of this divisor places a necessary restriction on a counterexample and does not exclude the configurations that meet it.",
   "related": [
-    {"relation": "extends", "id": "prime-away-from-six-in-the-fourth-power-free-part"},
-    {"relation": "consults", "id": "quadratic-ramification-at-a-forced-fourth-power-prime"}
+    {
+      "relation": "extends",
+      "id": "prime-away-from-six-in-the-fourth-power-free-part"
+    },
+    {
+      "relation": "consults",
+      "id": "quadratic-ramification-at-a-forced-fourth-power-prime"
+    }
   ]
 }

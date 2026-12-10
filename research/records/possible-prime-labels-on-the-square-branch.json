@@ -3,29 +3,82 @@
   "schema_version": 2,
   "id": "possible-prime-labels-on-the-square-branch",
   "question": "Can a sixth power, a repeated reduced label, or the label set {3,5,7} occur on the square branch at any height?",
-  "source": "SquareBranchCubeRadical.md#the-signed-power-classifications",
+  "source": "proofs/SquareBranchCubeRadical.md#the-signed-power-classifications",
   "based_on": "4883a85cfb1a1e6cf380d31f9c751762c7e17a3e",
   "hypotheses": [
-    {"role": "setting", "statement": "X+Y=H is primitive and positive, with all three terms nonunit whole powers. Any independently supplied reduced labels may be chosen."},
-    {"role": "extra", "statement": "Every prime at least five dividing XYH has even valuation. The height and supports are unrestricted."},
-    {"role": "reported", "statement": "The odd terms are squares on opposite sides. At any height no fourth-power term occurs and no prime exponent at least five can be shared by two terms.", "source": "SquareBranchCubeRadical.md"}
+    {
+      "role": "setting",
+      "statement": "X+Y=H is primitive and positive, with all three terms nonunit whole powers. Any independently supplied reduced labels may be chosen."
+    },
+    {
+      "role": "extra",
+      "statement": "Every prime at least five dividing XYH has even valuation. The height and supports are unrestricted."
+    },
+    {
+      "role": "reported",
+      "statement": "The odd terms are squares on opposite sides. At any height no fourth-power term occurs and no prime exponent at least five can be shared by two terms.",
+      "source": "proofs/SquareBranchCubeRadical.md"
+    }
   ],
   "claim": "No term can be a whole sixth power. Every reduced presentation has three distinct odd prime labels with maximum at least eleven. A whole cube, if present, is the nonsquare even summand.",
   "connection": "This excludes all six label placements for {3,5,7} on the square branch at every height, including when the even base has squarefree part 1,2,3 or 6. It supplies the uniform strict reciprocal margin in the height theorem.",
   "method": "Pair a sixth power with an opposite-signed square and isolate the sixth power in the published primitive (2,n,6) classification. For a square fifth power apply the entire signed (2,3,7) list and test its square roots. For a nonsquare fifth power keep its full signed even base in both (2,5,6) orderings. Check repeated cubes directly by the signed even-target theorem and the rational group of y²=x³+1.",
   "outcome": "proved",
   "evidence": [
-    {"kind": "written_proof", "covers": "claim", "source": "SquareBranchCubeRadical.md#the-signed-power-classifications", "scope": "Checks signs, nonunits and primitivity, all placements and the arbitrary-height all-square case. The proof is independent of the signed (3,5,7) preprint."},
-    {"kind": "reference", "covers": "support", "source": "https://personal.math.ubc.ca/~bennett/BeChDaYa-IJNT-2015.pdf#page=10", "scope": "Bennett–Chen–Dahmen–Yazdani, Proposition 13 and §3.2. The only nonzero primitive signed j²±c^n=b⁶ for n≥3 has |b|=1. The proof treats n=5 unconditionally by its level-54 comparison."},
-    {"kind": "reference", "covers": "support", "source": "https://math.mit.edu/~poonen/papers/pss.pdf#page=1", "scope": "Poonen–Schaefer–Stoll, Theorem 1.1, gives the complete signed primitive (2,3,7) list."},
-    {"kind": "reference", "covers": "support", "source": "https://samirsiksek.github.io/siksek.github.io/papers/qr8.pdf#page=3", "scope": "Chen–Siksek, Theorem 2 and Proposition 2.1(i), exclude an even target base for two primitive signed nonzero cubes, covering all reduced odd prime target labels."},
-    {"kind": "lean_proof", "covers": "support", "source": "SquareBranchCubeRadical.lean", "declaration": "Beal.SquareBranchCubeRadical.signed_fifth", "command": "lean SquareBranchCubeRadical.lean", "scope": "Both signed integer rewritings with the coefficient d inside the even fifth-power base. The Diophantine classifications are cited inputs to the written proof."},
-    {"kind": "computation", "covers": "support", "source": "verify_square_branch_cube_radical.py", "command": "uv run --python 3.13 --with cypari==2.5.7 python -B verify_square_branch_cube_radical.py", "domain": "The global Mordell curve y²=x³+1, the five nonzero signed list rows up to x sign, all F31 unit fifth powers satisfying equation (5) in §3.2, and the whole weight-two level-54 newspace with trivial character.", "scope": "PARI 2.15.4 checks the descent fields, rank zero and six rational points. The five listed square roots all miss fifth powers. The two newforms have trace 5 while the good local traces are −7,−4,2,8 and the multiplicative alternatives are ±32. The replay corroborates the finite data, and the cited proofs establish completeness."}
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "proofs/SquareBranchCubeRadical.md#the-signed-power-classifications",
+      "scope": "Checks signs, nonunits and primitivity, all placements and the arbitrary-height all-square case. The proof is independent of the signed (3,5,7) preprint."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://personal.math.ubc.ca/~bennett/BeChDaYa-IJNT-2015.pdf#page=10",
+      "scope": "Bennett–Chen–Dahmen–Yazdani, Proposition 13 and §3.2. The only nonzero primitive signed j²±c^n=b⁶ for n≥3 has |b|=1. The proof treats n=5 unconditionally by its level-54 comparison."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://math.mit.edu/~poonen/papers/pss.pdf#page=1",
+      "scope": "Poonen–Schaefer–Stoll, Theorem 1.1, gives the complete signed primitive (2,3,7) list."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://samirsiksek.github.io/siksek.github.io/papers/qr8.pdf#page=3",
+      "scope": "Chen–Siksek, Theorem 2 and Proposition 2.1(i), exclude an even target base for two primitive signed nonzero cubes, covering all reduced odd prime target labels."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/SquareBranchCubeRadical.lean",
+      "declaration": "Beal.SquareBranchCubeRadical.signed_fifth",
+      "command": "lean lean/SquareBranchCubeRadical.lean",
+      "scope": "Both signed integer rewritings with the coefficient d inside the even fifth-power base. The Diophantine classifications are cited inputs to the written proof."
+    },
+    {
+      "kind": "computation",
+      "covers": "support",
+      "source": "scripts/verify_square_branch_cube_radical.py",
+      "command": "uv run --python 3.13 --with cypari==2.5.7 python -B scripts/verify_square_branch_cube_radical.py",
+      "domain": "The global Mordell curve y²=x³+1, the five nonzero signed list rows up to x sign, all F31 unit fifth powers satisfying equation (5) in §3.2, and the whole weight-two level-54 newspace with trivial character.",
+      "scope": "PARI 2.15.4 checks the descent fields, rank zero and six rational points. The five listed square roots all miss fifth powers. The two newforms have trace 5 while the good local traces are −7,−4,2,8 and the multiplicative alternatives are ±32. The replay corroborates the finite data, and the cited proofs establish completeness."
+    }
   ],
   "remaining": "Distinct odd prime labels with maximum at least eleven can pass this test. If a cube occurs it must be on the even nonsquare term. For a term of odd multiplicity above three the square-branch restrictions need not apply.",
   "related": [
-    {"relation": "extends", "id": "label-restrictions-with-even-multiplicities-above-three"},
-    {"relation": "depends_on", "id": "fourth-power-on-the-square-branch-at-any-height"},
-    {"relation": "consults", "id": "radical-below-two-thirds"}
+    {
+      "relation": "extends",
+      "id": "label-restrictions-with-even-multiplicities-above-three"
+    },
+    {
+      "relation": "depends_on",
+      "id": "fourth-power-on-the-square-branch-at-any-height"
+    },
+    {
+      "relation": "consults",
+      "id": "radical-below-two-thirds"
+    }
   ]
 }

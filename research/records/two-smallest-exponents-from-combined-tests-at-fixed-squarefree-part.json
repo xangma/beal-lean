@@ -6,28 +6,80 @@
   "source": "Results.md#the-two-smallest-exponents-at-fixed-squarefree-part",
   "based_on": "2846ea6bafea005a4b0fabe0aecf0abb3482ceeb",
   "hypotheses": [
-    {"role": "setting", "statement": "Take positive powers X,Y,H on pairwise coprime nonunit integer bases, exactly one even. Choose on each term its least exponent from 4 and the odd primes for which it is an integer power. Use the corresponding positive roots in the estimates. Put D=sf(XYH), L=log H and order the labels as e₁≤e₂≤e₃. Allow all placements, heights and prime multiplicities."},
-    {"role": "setting", "statement": "For Δ=X+Y−H require X,Y<H, min(X,Y)≤H/2≤max(X,Y), 2|Δ|≤min(X,Y), and divisibility of Δ by ℓ^(v_ℓ(XYH)+1) for every prime ℓ dividing 2D. These conditions hold at Δ=0. Allow nonzero Δ in testing their strength."},
-    {"role": "setting", "statement": "Impose both numerical inequalities (1) of ThreePowers.md, the concentration inequalities (7) and (8) of BalancedOutsidePrimes.md on each term at every cutoff in their stated domains, and both divisor-count upper bounds and the lower comparison in (5) there, taking ε=1/3 for its second upper bound. Use the constants of those estimates independent of the input triple."},
-    {"role": "reported", "statement": "The real and dyadic inequalities (1) hold on every primitive three-power equality at every height. Cases of unequal odd-base depth already have a linear estimate for e₁e₂ in L.", "source": "ThreePowers.md#the-two-smallest-exponents-and-the-height"},
-    {"role": "reported", "statement": "The two companion exponents on an actual equality determine the large-prime-power estimate on each term. The divisor count uses all three prime supports on the same equality.", "source": "BalancedOutsidePrimes.md#height-from-all-three-prime-supports"}
+    {
+      "role": "setting",
+      "statement": "Take positive powers X,Y,H on pairwise coprime nonunit integer bases, exactly one even. Choose on each term its least exponent from 4 and the odd primes for which it is an integer power. Use the corresponding positive roots in the estimates. Put D=sf(XYH), L=log H and order the labels as e₁≤e₂≤e₃. Allow all placements, heights and prime multiplicities."
+    },
+    {
+      "role": "setting",
+      "statement": "For Δ=X+Y−H require X,Y<H, min(X,Y)≤H/2≤max(X,Y), 2|Δ|≤min(X,Y), and divisibility of Δ by ℓ^(v_ℓ(XYH)+1) for every prime ℓ dividing 2D. These conditions hold at Δ=0. Allow nonzero Δ in testing their strength."
+    },
+    {
+      "role": "setting",
+      "statement": "Impose both numerical inequalities (1) of ThreePowers.md, the concentration inequalities (7) and (8) of BalancedOutsidePrimes.md on each term at every cutoff in their stated domains, and both divisor-count upper bounds and the lower comparison in (5) there, taking ε=1/3 for its second upper bound. Use the constants of those estimates independent of the input triple."
+    },
+    {
+      "role": "reported",
+      "statement": "The real and dyadic inequalities (1) hold on every primitive three-power equality at every height. Cases of unequal odd-base depth already have a linear estimate for e₁e₂ in L.",
+      "source": "proofs/ThreePowers.md#the-two-smallest-exponents-and-the-height"
+    },
+    {
+      "role": "reported",
+      "statement": "The two companion exponents on an actual equality determine the large-prime-power estimate on each term. The divisor count uses all three prime supports on the same equality.",
+      "source": "proofs/BalancedOutsidePrimes.md#height-from-all-three-prime-supports"
+    }
   ],
   "claim": "There is a computable function K on positive squarefree integers such that e₁e₂≤K(D)log H for every triple satisfying the combined conditions, including those with nonzero defect.",
   "connection": "A proof would rule out growth of the least exponent product faster than log H along genuine equalities at each fixed D. It would improve the known general upper growth estimate there. The bound would still depend on height, and an isolated equality or varying D would still need to be addressed.",
   "method": "Use the actual forms (dᵢvᵢ²) raised to the odd labels with the same squarefree dᵢ throughout, or the actual fourth-power representation when applicable. Combine the size and prime estimates on the same data. Test whether an effective cutoff follows, or exhibit one family at one fixed D with the prescribed joint precision, all three genuine powers, e₁e₂/L tending to infinity and a certified nonzero defect. Identify an arithmetic condition of exact addition missing on that family.",
   "outcome": "refuted",
   "evidence": [
-    {"kind": "written_proof", "covers": "support", "source": "ConicPowerFactors.md#the-radical-range-for-two-bounded-labels", "scope": "The square classes restrict the radical on the same three terms. At fixed D a separate threshold on radical quality bounds two labels. The present test assumes no upper bound on that quality."},
-    {"kind": "written_proof", "covers": "support", "source": "ThreePowers.md#the-full-congruence-at-two-and-the-real-sizes", "scope": "The earlier near equalities with three growing prime labels meet the full dyadic precision, the real sizes and the numerical concentration and divisor estimates. Their D varies."},
-    {"kind": "written_proof", "covers": "support", "source": "BalancedOutsidePrimes.md#large-prime-powers-when-the-companion-exponents-vary", "scope": "The local and real logarithm estimates give (7) and (8) for genuine equalities with any distribution of the primes."},
-    {"kind": "written_proof", "covers": "claim", "source": "FixedSquarefreeExponentProduct.md", "scope": "One family at D=10 has three coprime nonunit powers with distinct least prime labels, the full plus-one digits at 2 and 5, all real conditions, (1), each cutoff of (7) and (8) on every term, and the complete comparison (5) including ε=1/3. Its least-label product divided by log H tends to infinity. Its positive defect is strictly smaller than the smaller summand divided by 4k, and Q^(4k) does not divide H−Y at the moving prime of the even summand."}
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "proofs/ConicPowerFactors.md#the-radical-range-for-two-bounded-labels",
+      "scope": "The square classes restrict the radical on the same three terms. At fixed D a separate threshold on radical quality bounds two labels. The present test assumes no upper bound on that quality."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "proofs/ThreePowers.md#the-full-congruence-at-two-and-the-real-sizes",
+      "scope": "The earlier near equalities with three growing prime labels meet the full dyadic precision, the real sizes and the numerical concentration and divisor estimates. Their D varies."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "proofs/BalancedOutsidePrimes.md#large-prime-powers-when-the-companion-exponents-vary",
+      "scope": "The local and real logarithm estimates give (7) and (8) for genuine equalities with any distribution of the primes."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "proofs/FixedSquarefreeExponentProduct.md",
+      "scope": "One family at D=10 has three coprime nonunit powers with distinct least prime labels, the full plus-one digits at 2 and 5, all real conditions, (1), each cutoff of (7) and (8) on every term, and the complete comparison (5) including ε=1/3. Its least-label product divided by log H tends to infinity. Its positive defect is strictly smaller than the smaller summand divided by 4k, and Q^(4k) does not divide H−Y at the moving prime of the even summand."
+    }
   ],
   "remaining": "The relaxation fails even at one fixed D. For an exact equality a linear bound at fixed D remains open. In the control the full moving prime power Q^(4k) would have to divide H−Y, and combining that with the fixed digits contradicts the positive defect window. No exact equality is excluded by this construction.",
   "related": [
-    {"relation": "extends", "id": "least-exponent-product-at-full-dyadic-precision"},
-    {"relation": "consults", "id": "least-exponent-product-against-height"},
-    {"relation": "depends_on", "id": "large-prime-factors-with-varying-companion-exponents"},
-    {"relation": "depends_on", "id": "height-from-three-prime-supports"},
-    {"relation": "consults", "id": "two-exponents-from-the-squarefree-part-of-the-product"}
+    {
+      "relation": "extends",
+      "id": "least-exponent-product-at-full-dyadic-precision"
+    },
+    {
+      "relation": "consults",
+      "id": "least-exponent-product-against-height"
+    },
+    {
+      "relation": "depends_on",
+      "id": "large-prime-factors-with-varying-companion-exponents"
+    },
+    {
+      "relation": "depends_on",
+      "id": "height-from-three-prime-supports"
+    },
+    {
+      "relation": "consults",
+      "id": "two-exponents-from-the-squarefree-part-of-the-product"
+    }
   ]
 }

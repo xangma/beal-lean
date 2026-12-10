@@ -17,7 +17,7 @@
     {
       "role": "reported",
       "statement": "The term carrying 2 then has valuation five at 2 and is a fifth power. The remaining companion is 49|v|³.",
-      "source": "FourthPowerCovers.md#the-two-twists-at-588"
+      "source": "proofs/FourthPowerCovers.md#the-two-twists-at-588"
     }
   ],
   "claim": "Under these hypotheses every reduced label on 49|v|³ is a prime at least seven, in every sign placement.",
@@ -28,7 +28,7 @@
     {
       "kind": "written_proof",
       "covers": "claim",
-      "source": "FourthPowerCovers.md#the-remaining-exponent",
+      "source": "proofs/FourthPowerCovers.md#the-remaining-exponent",
       "scope": "Applies the forced fifth power and the two signed-power exclusions with their precise sign and primitivity conditions."
     },
     {

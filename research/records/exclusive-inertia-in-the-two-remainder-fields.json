@@ -3,7 +3,7 @@
   "schema_version": 2,
   "id": "exclusive-inertia-in-the-two-remainder-fields",
   "question": "Can a subfield of the auxiliary radicals remove ramification at both exclusive types?",
-  "source": "MedianPowerRemainders.md#what-the-three-actual-roots-change",
+  "source": "proofs/MedianPowerRemainders.md#what-the-three-actual-roots-change",
   "based_on": "3e8567235310b946d2f569dbfd82d7b1b39197db",
   "hypotheses": [
     {
@@ -23,16 +23,16 @@
     {
       "kind": "written_proof",
       "covers": "claim",
-      "source": "MedianPowerRemainders.md#what-the-three-actual-roots-change",
+      "source": "proofs/MedianPowerRemainders.md#what-the-three-actual-roots-change",
       "scope": "Tame inertia, base change, non-Galois rational subfields, actual multiplicities, and the effect of replacing N by its true global root."
     },
     {
       "kind": "computation",
       "covers": "support",
-      "source": "verify_median_power_remainders.py",
+      "source": "scripts/verify_median_power_remainders.py",
       "scope": "Checks all six valuation residues in all cyclic quotients, and generation by each pair of exclusive residues.",
       "domain": "Residues 0–5, cyclic quotients of orders 1, 2, 3, 6 and both pairs (3,2), (3,4).",
-      "command": "python3 -B verify_median_power_remainders.py"
+      "command": "python3 -B scripts/verify_median_power_remainders.py"
     }
   ],
   "remaining": "The field obstruction neither lower-bounds the actual regulator nor precludes a different use of simultaneous global powers. The quantitative gcd height inequality is open.",

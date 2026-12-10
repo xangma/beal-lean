@@ -3,7 +3,7 @@
   "schema_version": 2,
   "id": "height-from-a-power-s-unit-equation",
   "question": "Can a power S-unit equation bound the height as the base primes vary?",
-  "source": "PowerSUnitHeight.md#comparison-with-the-height-estimates",
+  "source": "proofs/PowerSUnitHeight.md#comparison-with-the-height-estimates",
   "based_on": "5b5c2b35b3207c4b317642137ec0e7194de59dcb",
   "hypotheses": [
     {
@@ -24,19 +24,19 @@
     {
       "kind": "reference",
       "covers": "support",
-      "source": "ReciprocalRadical.md#the-independent-height-estimate",
+      "source": "proofs/ReciprocalRadical.md#the-independent-height-estimate",
       "scope": "The radical margin on the complement gives the target slope and the conditional finite cutoff."
     },
     {
       "kind": "reference",
       "covers": "support",
-      "source": "ExponentGap.md#using-the-primes-of-the-other-summands",
+      "source": "proofs/ExponentGap.md#using-the-primes-of-the-other-summands",
       "scope": "A previously established superelliptic argument gives an effective search when the primes of two bases belong to specified finite sets."
     },
     {
       "kind": "written_proof",
       "covers": "support",
-      "source": "PowerSUnitHeight.md",
+      "source": "proofs/PowerSUnitHeight.md",
       "scope": "Every minimal root field misses the strict place-count condition. On the same balanced squarefree equality the normalized logarithmic height is at most log R+(log 3)/n, while the regulator is at least a positive absolute constant times (log Q)log R for the second-largest rational support prime Q."
     },
     {

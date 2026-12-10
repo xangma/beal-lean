@@ -23,7 +23,7 @@
     {
       "kind": "written_proof",
       "covers": "claim",
-      "source": "RadicalInertia.md#a-weighted-product-when-the-largest-exponent-occurs-twice",
+      "source": "proofs/RadicalInertia.md#a-weighted-product-when-the-largest-exponent-occurs-twice",
       "scope": "The weighted product gives a nontrivial class precisely when its normalized cyclotomic cofactor Q is not a pth power. Splitting above p is decided by p dividing AbC or, on units, by a vanishing finite dilogarithm."
     }
   ],

@@ -13,12 +13,12 @@
     {
       "role": "reported",
       "statement": "The gcd G of v_ℓ(T) over prime divisors ℓ≥5 is one or two. At least two different bases have a prime above three.",
-      "source": "FreyDivisionFields.md#the-common-exponent-outside-two-and-three"
+      "source": "proofs/FreyDivisionFields.md#the-common-exponent-outside-two-and-three"
     },
     {
       "role": "reported",
       "statement": "If every prime above three has even multiplicity, the odd terms are squares and the even term is their difference. Only two and three can divide the squarefree part of that even term.",
-      "source": "FreyDivisionFields.md#the-quadratic-field-from-the-two-odd-terms"
+      "source": "proofs/FreyDivisionFields.md#the-quadratic-field-from-the-two-odd-terms"
     }
   ],
   "claim": "Every such minimum-height equality has a prime ℓ≥5 on at least one of its terms with odd v_ℓ(T), equivalently G=1.",
@@ -29,69 +29,84 @@
     {
       "kind": "written_proof",
       "covers": "support",
-      "source": "FreyDivisionFields.md#the-common-exponent-outside-two-and-three",
+      "source": "proofs/FreyDivisionFields.md#the-common-exponent-outside-two-and-three",
       "scope": "Reduces the gcd to one or two at every height, independently of all three exponent labels."
     },
     {
       "kind": "written_proof",
       "covers": "support",
-      "source": "OddSquareNeighbors.md#descent-and-the-exceptional-even-halves",
+      "source": "proofs/OddSquareNeighbors.md#descent-and-the-exceptional-even-halves",
       "scope": "Supplies the odd-root and even-term factorization and excludes two odd squares in a least counterexample when the even base has at most one odd prime divisor."
     },
     {
       "kind": "written_proof",
       "covers": "support",
-      "source": "MedianPowerRemainders.md",
+      "source": "proofs/MedianPowerRemainders.md",
       "scope": "With G=2 the square remainder product E₂ above the median largest base prime Q is one. The separate height bound then gives log log H≤402Q."
     },
     {
       "kind": "written_proof",
       "covers": "support",
-      "source": "SquareProductDescent.md",
+      "source": "proofs/SquareProductDescent.md",
       "scope": "For d=1 the two coprime odd rational factors yield a smaller primitive three-power equality, after ruling out fourth powers. For d=2,3,6 the imaginary factor is an actual s-th power for every odd prime root label s on c. The conjugate real square roots still have irrational ratio and their squared sums and differences give the same absolute values as the imaginary roots. Includes ideals at two and three and the real unit and fourth-power cases."
     },
     {
       "kind": "computation",
       "covers": "support",
-      "source": "verify_square_product_descent.py",
-      "command": "python3 -B verify_square_product_descent.py",
+      "source": "scripts/verify_square_product_descent.py",
+      "command": "python3 -B scripts/verify_square_product_descent.py",
       "domain": "All nine ordered squarefree allocations of 1,2,3,6, a 5 by 5 polynomial interpolation grid, the four odd-residue pairs modulo four, the six Eisenstein units modulo two, and 49+32=81.",
       "scope": "Checks the algebraic identities and two-power control. The control has a square only at 49 and supplies no Beal counterexample."
     },
     {
       "kind": "written_proof",
       "covers": "support",
-      "source": "SquareNormHalves.md",
+      "source": "proofs/SquareNormHalves.md",
       "scope": "For d=2,3,6 and odd prime s on c, the square norm splits each original half over its smaller half. A high even smaller half gives a genuine strict descent when the odd root a has an exponent at least three and s∤aO. At s>30 three first primes with specified orders refine the support and locate two distinct primes on the original even half under the descent and dyadic-depth conditions. At all heights a two-odd-prime B then requires d=2, c₀=2^k+1 and s|a with the specified valuation."
     },
     {
       "kind": "computation",
       "covers": "support",
-      "source": "verify_square_norm_halves.py",
-      "command": "python3 -B verify_square_norm_halves.py",
+      "source": "scripts/verify_square_norm_halves.py",
+      "command": "python3 -B scripts/verify_square_norm_halves.py",
       "domain": "Polynomial induction for the two halves by an interpolation grid; one exact global norm at s=31 and its reindexing at the three distinct first primes.",
       "scope": "Verifies the identities, orders and first depths, including simultaneous depths 5,5,7. Dyadic depth five holds in the control, but both whole legs have another prime of term valuation two."
     },
     {
       "kind": "written_proof",
       "covers": "support",
-      "source": "OrderedSquareRoots.md",
+      "source": "proofs/OrderedSquareRoots.md",
       "scope": "At d=2 with independently odd prime root labels r,s on a,c, the two orders of quadratic root extraction have distinct 2-adic predecessors at every height. Their separate prime and real unit conditions characterize rationality. When both are rational, log₂ H>(3e v₂(B)+5)rs. The sharp local separation also holds when the global roots fail."
     },
     {
       "kind": "written_proof",
       "covers": "support",
-      "source": "SquareBranchCubeRadical.md",
+      "source": "proofs/SquareBranchCubeRadical.md",
       "revision": "b5cbd3ae2e68b1ef2eada6dc6ffd22f21fbf9673",
       "scope": "Gives the requested odd-multiplicity prime for every primitive equality with H≤rad(XYH)³. At every height the square branch admits neither a fourth nor a sixth power and has distinct odd prime labels with maximum at least eleven."
     }
   ],
   "remaining": "For a least counterexample this question is open only when G=2, d=2,3,6 and H>rad(XYH)³, with distinct odd prime labels and no whole sixth power. The smaller even half can lack any exponent greater than two, and a correction can occur at s|aO. At d=2 the conditional lower bound for the two root orders permits large c. A descent retaining three powers or a contradictory upper bound is still needed. The G=1 branch supplies the requested prime and can still contain a counterexample.",
   "related": [
-    {"relation": "depends_on", "id": "common-exponent-of-multiplicities-outside-two-and-three"},
-    {"relation": "consults", "id": "odd-multiplicity-prime-on-an-odd-term"},
-    {"relation": "consults", "id": "two-odd-primes-in-the-even-base-of-an-odd-square-equality"},
-    {"relation": "consults", "id": "complementary-lehmer-power-factors-of-a-primitive-sum"},
-    {"relation": "consults", "id": "median-height-from-either-power-remainder"}
+    {
+      "relation": "depends_on",
+      "id": "common-exponent-of-multiplicities-outside-two-and-three"
+    },
+    {
+      "relation": "consults",
+      "id": "odd-multiplicity-prime-on-an-odd-term"
+    },
+    {
+      "relation": "consults",
+      "id": "two-odd-primes-in-the-even-base-of-an-odd-square-equality"
+    },
+    {
+      "relation": "consults",
+      "id": "complementary-lehmer-power-factors-of-a-primitive-sum"
+    },
+    {
+      "relation": "consults",
+      "id": "median-height-from-either-power-remainder"
+    }
   ]
 }

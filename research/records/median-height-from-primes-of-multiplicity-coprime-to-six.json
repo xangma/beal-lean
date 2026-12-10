@@ -13,7 +13,7 @@
     {
       "role": "reported",
       "statement": "Writing N=V^m, the effective inequality log(log H)≪m²Q holds at every height. A sequence with log(log H)/Q tending to infinity would have m,Q tending to infinity, log(rad(ABC))/log H tending to zero, and log(rad(V))/Q tending to infinity.",
-      "source": "MedianBasePrime.md#a-linear-bound-at-positive-radical-exponent"
+      "source": "proofs/MedianBasePrime.md#a-linear-bound-at-positive-radical-exponent"
     }
   ],
   "claim": "There is an effectively computable absolute K>0 such that log(log H)≤K(Q+log J) for every equality in the setting. Logarithms are natural and the multiplicities are taken on the full term N.",
@@ -24,7 +24,7 @@
     {
       "kind": "written_proof",
       "covers": "support",
-      "source": "MedianBasePrime.md#recovering-the-height-in-every-placement",
+      "source": "proofs/MedianBasePrime.md#recovering-the-height-in-every-placement",
       "scope": "Supplies a signed binomial height inequality with the coefficient and prime-support costs displayed. Its proved application uses the exponent on N."
     },
     {
@@ -36,25 +36,25 @@
     {
       "kind": "written_proof",
       "covers": "support",
-      "source": "PowerSUnitHeight.md#comparison-with-the-height-estimates",
+      "source": "proofs/PowerSUnitHeight.md#comparison-with-the-height-estimates",
       "scope": "Identifies the effective bounds and field invariants for equations in two S-units. Its application is to a different equation and field."
     },
     {
       "kind": "written_proof",
       "covers": "support",
-      "source": "MedianPowerRemainders.md",
+      "source": "proofs/MedianPowerRemainders.md",
       "scope": "At every height log log H≤402Q+5log J+5min(log(E₂/J),log(E₃/J)); no power hypothesis is needed for this estimate. Gives the requested rate if either exclusive product has log size O(Q+log J)."
     },
     {
       "kind": "written_proof",
       "covers": "support",
-      "source": "MedianPowerRemainders.md#what-the-three-actual-roots-change",
+      "source": "proofs/MedianPowerRemainders.md#what-the-three-actual-roots-change",
       "scope": "On the coprime-label branch, concurrent order-two and order-three inertia preclude any new subfield of the tested radicals that removes both exclusive products, even with the genuine smooth roots available."
     },
     {
       "kind": "written_proof",
       "covers": "support",
-      "source": "MedianPowerRemainders.md#an-additive-control-for-the-exclusive-primes",
+      "source": "proofs/MedianPowerRemainders.md#an-additive-control-for-the-exclusive-primes",
       "scope": "Actual primitive addition and two global powers permit arbitrarily assigned finite sets of both exclusive types at local m-th-power depths. The third global power fails and the common product outside the test is uncontrolled."
     }
   ],

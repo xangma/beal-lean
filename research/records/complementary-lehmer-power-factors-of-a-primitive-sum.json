@@ -27,14 +27,14 @@
     {
       "kind": "written_proof",
       "covers": "claim",
-      "source": "ComplementaryLehmerPowers.md",
+      "source": "proofs/ComplementaryLehmerPowers.md",
       "scope": "Proves the principal alternative with either parity of the summands, exact valuations at p, 2 and ramified primes, and the necessary and sufficient simultaneous power test. It gives both scoped bounds and treats the units in the smaller equality. General multiplicity remains uncontrolled."
     },
     {
       "kind": "computation",
       "covers": "support",
-      "source": "verify_complementary_lehmer.py",
-      "command": "python3 -I -B verify_complementary_lehmer.py",
+      "source": "scripts/verify_complementary_lehmer.py",
+      "command": "python3 -I -B scripts/verify_complementary_lehmer.py",
       "domain": "p=31. All homogeneous coefficients of LV²+MU²; seven local-correction inputs; the full primitive Gaussian seed; a global CRT control with the first four primes 1 mod 124 and labels 3 and 5.",
       "scope": "Certifies the primes 7974687379, 151279, 438589 and their sign, order and first valuation. The powered-prefactor control has orders and depths (62,3),(31,5),(62,1),(31,1) in one exact primitive norm. Neither control has both original summand powers."
     },
@@ -53,6 +53,9 @@
   ],
   "remaining": "For an unrestricted odd base the prefactors can give a smaller sum whose right side has only exponent one, or a p² correction can remain. The first valuations of both varying whole factors are not bounded by the class number or by existence of primitive divisors. Even right bases require the separate dyadic factorization.",
   "related": [
-    {"relation": "consults", "id": "right-exponent-from-two-squarefree-summand-parts"}
+    {
+      "relation": "consults",
+      "id": "right-exponent-from-two-squarefree-summand-parts"
+    }
   ]
 }

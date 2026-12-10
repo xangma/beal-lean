@@ -3,7 +3,7 @@
   "schema_version": 2,
   "id": "radical-bound-from-the-four-conjugate-halves",
   "question": "Can the four conjugate halves give a radical bound over the rationals?",
-  "source": "ConjugateHalfNorms.md#the-radical-loss",
+  "source": "proofs/ConjugateHalfNorms.md#the-radical-loss",
   "based_on": "ea8d6204682c0bd1815f9216734d3de9abbec977",
   "hypotheses": [
     {
@@ -13,7 +13,7 @@
     {
       "role": "extra",
       "statement": "Consider the branch on which the marked point P has no rational half. Then the classical Frey mod-3 image is full. The equation supplies the four conjugate halves, and the coordinates of any one generate a degree-four field K.",
-      "source": "ModularDegree.md#the-four-frey-lines-and-the-four-marked-halves"
+      "source": "proofs/ModularDegree.md#the-four-frey-lines-and-the-four-marked-halves"
     },
     {
       "role": "reported",
@@ -27,40 +27,63 @@
   "outcome": "inconclusive",
   "evidence": [
     {
-      "kind": "written_proof", "covers": "support", "source": "ConjugateHalfNorms.md",
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "proofs/ConjugateHalfNorms.md",
       "scope": "The norm ratios are exactly X²:Y²:H². The absolute projective height is half log H up to a bounded archimedean contribution. For every rational prime ℓ>3 with 3 not dividing v_ℓ(XYH), the residue-degree sum is two. The proof computes the corrections at 2 and 3."
     },
     {
-      "kind": "computation", "covers": "support", "source": "verify_conjugate_half_norms.gp", "command": "gp -q -f verify_conjugate_half_norms.gp",
+      "kind": "computation",
+      "covers": "support",
+      "source": "scripts/verify_conjugate_half_norms.gp",
+      "command": "gp -q -f scripts/verify_conjugate_half_norms.gp",
       "domain": "Symbolic resultants for the degree-four family and 15 specified primitive additive fibres with irreducible quartic and cubic resolvent.",
       "scope": "Checks the generic norms and polynomial discriminant, then the ideal norms, valuation distribution and maximal-order field discriminant on the controls."
     },
     {
       "kind": "written_proof",
       "covers": "support",
-      "source": "HalfRadical.md#the-sizes-and-prime-factors-of-the-three-products",
+      "source": "proofs/HalfRadical.md#the-sizes-and-prime-factors-of-the-three-products",
       "scope": "Gives the reduced products, size bound and valuation transfer when the half is rational."
     },
     {
       "kind": "written_proof",
       "covers": "support",
-      "source": "ModularDegree.md#the-four-frey-lines-and-the-four-marked-halves",
+      "source": "proofs/ModularDegree.md#the-four-frey-lines-and-the-four-marked-halves",
       "scope": "Identifies the four halves and four Frey lines together with their fields of definition and the full mod-3 criterion."
     },
     {
       "kind": "written_proof",
       "covers": "support",
-      "source": "PrimitiveCubicPoint.md#exact-conductor-and-the-frey-quartic",
+      "source": "proofs/PrimitiveCubicPoint.md#exact-conductor-and-the-frey-quartic",
       "scope": "Gives the discriminant of the quartic field of a Frey line in terms of the rational input, including its factors at 2 and 3."
     }
   ],
   "remaining": "At a good prime of multiplicity equal to its label p coprime to three, the p-th power of the ideal radical exhausts the squared norm. At a cube label the three conjugates of smaller valuation can lose the factor three. An independent constraint on the actual multiplicities or prime support is needed. The target remains open on (3,5,7), (3,4,11) and the surviving two-cube family with unbounded third exponent. The independent upper height estimate is also open.",
   "related": [
-    {"relation": "consults", "id": "quartic-half-norms-and-ramification"},
-    {"relation": "extends", "id": "radical-bound-on-the-rational-half-branch"},
-    {"relation": "depends_on", "id": "the-four-halves-determine-the-frey-mod-3-image"},
-    {"relation": "depends_on", "id": "the-marked-conductor-and-an-infinite-family-of-excluded-cube-classes"},
-    {"relation": "depends_on", "id": "reciprocal-radical-partition"},
-    {"relation": "consults", "id": "two-cube-terms-exclude-a-rational-half"}
+    {
+      "relation": "consults",
+      "id": "quartic-half-norms-and-ramification"
+    },
+    {
+      "relation": "extends",
+      "id": "radical-bound-on-the-rational-half-branch"
+    },
+    {
+      "relation": "depends_on",
+      "id": "the-four-halves-determine-the-frey-mod-3-image"
+    },
+    {
+      "relation": "depends_on",
+      "id": "the-marked-conductor-and-an-infinite-family-of-excluded-cube-classes"
+    },
+    {
+      "relation": "depends_on",
+      "id": "reciprocal-radical-partition"
+    },
+    {
+      "relation": "consults",
+      "id": "two-cube-terms-exclude-a-rational-half"
+    }
   ]
 }

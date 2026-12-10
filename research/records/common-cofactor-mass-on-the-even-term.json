@@ -3,7 +3,7 @@
   "schema_version": 2,
   "id": "common-cofactor-mass-on-the-even-term",
   "question": "How much of the even term belongs to both ordinary trace cofactors when the two odd-term ratios have roots?",
-  "source": "CommonEvenOrderPrimes.md",
+  "source": "proofs/CommonEvenOrderPrimes.md",
   "based_on": "17248d1697d8a37c7d63aca4c77f6d2b75bcdfaa",
   "hypotheses": [
     {
@@ -17,7 +17,7 @@
     {
       "role": "reported",
       "statement": "An odd isolated term has trivial dyadic multiplier. The height ratio then has only torsion left, the rational split ratio is automatically a power, and the companion powers force the ratio to be a local power on their full support at labels ≥5.",
-      "source": "IntrinsicFactorMultipliers.md#what-the-two-companion-powers-impose"
+      "source": "proofs/IntrinsicFactorMultipliers.md#what-the-two-companion-powers-impose"
     }
   ],
   "claim": "Let εᵣ=[r|E], μ=lcm(2,s), ρᵣ=1+2εᵣ/(μ−2), E_{2D} the full 2D-supported part of E, and τ=1 at even height or p/(p−1) at odd height. The product G on primes common to both corrected trace cofactors, counted at their original valuations in E, satisfies G≥E_{2D} E^(1−ρ_p/p−τρ_q/q)>1 and is a μth power. Each ℓ|G lies outside 2Dpq, has both signed order conditions, and gives exact depth vℓ(E)/2 on both trace-generator ratios raised to their respective group orders. At every ℓ|E outside 2D the signs multiply to (−1/ℓ). The cofactor estimate itself holds for p,q≥5 prime to D whenever both actual generators have roots.",
@@ -28,39 +28,39 @@
     {
       "kind": "written_proof",
       "covers": "claim",
-      "source": "CommonEvenOrderPrimes.md",
+      "source": "proofs/CommonEvenOrderPrimes.md",
       "scope": "All-height proof for the stated real unit hypotheses or the two actual trace roots. Gives exact common-part identity, correction cost, odd-height size comparison at every summand proportion, the sign product, simultaneous valuations, and the precise nonzero-unit obstruction."
     },
     {
       "kind": "lean_proof",
       "covers": "support",
-      "source": "CommonEvenOrderPrimes.lean",
+      "source": "lean/CommonEvenOrderPrimes.lean",
       "declaration": "Beal.CommonEvenOrderPrimes.common_cofactor",
-      "command": "lean CommonEvenOrderPrimes.lean",
+      "command": "lean lean/CommonEvenOrderPrimes.lean",
       "scope": "For arbitrary divisors a,b of E, proves gcd(E/a,E/b)=E/lcm(a,b)."
     },
     {
       "kind": "lean_proof",
       "covers": "support",
-      "source": "CommonEvenOrderPrimes.lean",
+      "source": "lean/CommonEvenOrderPrimes.lean",
       "declaration": "Beal.CommonEvenOrderPrimes.height_from_difference_trace",
-      "command": "lean CommonEvenOrderPrimes.lean",
+      "command": "lean lean/CommonEvenOrderPrimes.lean",
       "scope": "For natural B≥2 and 2Bᵏ≤E, proves (E+B^(k+1))ᵏ<E^(k+1). The real trace supplies this input for k=p−1."
     },
     {
       "kind": "lean_proof",
       "covers": "support",
-      "source": "CommonEvenOrderPrimes.lean",
+      "source": "lean/CommonEvenOrderPrimes.lean",
       "declaration": "Beal.CommonEvenOrderPrimes.mixed_mass_margin",
-      "command": "lean CommonEvenOrderPrimes.lean",
+      "command": "lean lean/CommonEvenOrderPrimes.lean",
       "scope": "Cleared-denominator 1/10 lower bound for the mixed exponent for all integers p,q≥5 at the maximum correction cost."
     },
     {
       "kind": "lean_proof",
       "covers": "support",
-      "source": "CommonEvenOrderPrimes.lean",
+      "source": "lean/CommonEvenOrderPrimes.lean",
       "declaration": "Beal.CommonEvenOrderPrimes.sign_product",
-      "command": "lean CommonEvenOrderPrimes.lean",
+      "command": "lean lean/CommonEvenOrderPrimes.lean",
       "scope": "Exact conic identity proving the sign-product congruence after reduction. The norm-one group and its valuations are handled in the written proof."
     },
     {
@@ -72,7 +72,7 @@
     {
       "kind": "written_proof",
       "covers": "support",
-      "source": "RealQuadraticTraces.md#varying-even-right-bases",
+      "source": "proofs/RealQuadraticTraces.md#varying-even-right-bases",
       "scope": "Earlier inequality (5) for the even-height square coordinate under both injective localizations. The mixed-signature estimate and the exact overlap after both characteristic corrections are proved here."
     }
   ],

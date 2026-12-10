@@ -3,7 +3,7 @@
   "schema_version": 2,
   "id": "height-bound-for-three-exact-powers",
   "question": "Can the three exact powers bound the height uniformly as the exponents and primes vary?",
-  "source": "FullConjecture.md#a-height-estimate-that-would-suffice",
+  "source": "proofs/FullConjecture.md#a-height-estimate-that-would-suffice",
   "based_on": "e9cf8d641349a1d8d8da7d3ce095bd8545994c08",
   "hypotheses": [
     {
@@ -13,7 +13,7 @@
     {
       "role": "reported",
       "statement": "A counterexample would have H≥2^80 and R^105<H^71. The published search covers every candidate below that height.",
-      "source": "FullConjecture.md#a-height-estimate-that-would-suffice"
+      "source": "proofs/FullConjecture.md#a-height-estimate-that-would-suffice"
     }
   ],
   "claim": "Every such equality with H≥2^80 satisfies H^6≤2^96 R^7. All exponent labels, base prime divisors and their multiplicities are allowed to vary.",
@@ -24,19 +24,19 @@
     {
       "kind": "reference",
       "covers": "support",
-      "source": "FullConjecture.md#a-height-estimate-that-would-suffice",
+      "source": "proofs/FullConjecture.md#a-height-estimate-that-would-suffice",
       "scope": "The conditional height calculation gives the sufficient numerical threshold."
     },
     {
       "kind": "reference",
       "covers": "support",
-      "source": "PerfectPowerGap.md",
+      "source": "proofs/PerfectPowerGap.md",
       "scope": "For fixed right radical the available bounds cover a fixed left exponent or a power-saving gap."
     },
     {
       "kind": "reference",
       "covers": "support",
-      "source": "BalancedOutsidePrimes.md",
+      "source": "proofs/BalancedOutsidePrimes.md",
       "scope": "The small-prime share estimate depends on the chosen support of the right base."
     },
     {
@@ -48,7 +48,7 @@
     {
       "kind": "written_proof",
       "covers": "support",
-      "source": "BalancedOutsidePrimes.md#the-complementary-height-range",
+      "source": "proofs/BalancedOutsidePrimes.md#the-complementary-height-range",
       "scope": "For genuine squarefree-base equalities the exact divisor count cancels out of the balanced height inequality (6). Balanced triples of coprime powers satisfy the numerical upper estimates while log H/log R grows without bound. Their left sum is strictly below H, so they leave the claim for equalities open."
     },
     {
@@ -60,13 +60,13 @@
     {
       "kind": "reference",
       "covers": "support",
-      "source": "ReciprocalRadical.md#the-independent-height-estimate",
+      "source": "proofs/ReciprocalRadical.md#the-independent-height-estimate",
       "scope": "The radical partition gives R^156<H^103 outside two individual signatures and a specified family with two cubes. On that complement an independent effective H≤K R^(3/2) would bound H by K^104."
     },
     {
       "kind": "reference",
       "covers": "support",
-      "source": "PowerSUnitHeight.md",
+      "source": "proofs/PowerSUnitHeight.md",
       "scope": "Every signed power S-unit normalization misses the strict place-count test. In the balanced squarefree range the full S-regulator alone exceeds the normalized height when the second-largest prime is sufficiently large."
     }
   ],

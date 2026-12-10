@@ -3,27 +3,69 @@
   "schema_version": 2,
   "id": "least-exponent-product-against-height",
   "question": "Can the height bound the product of the two smallest exponents?",
-  "source": "ThreePowers.md#what-the-estimates-allow-at-equal-depths",
+  "source": "proofs/ThreePowers.md#what-the-estimates-allow-at-equal-depths",
   "based_on": "6da84c0a3504d0bdfc3139dfffa6fd3eef29a5bd",
   "hypotheses": [
-    {"role": "setting", "statement": "Let A^r+B^s=C^u=H be a primitive positive integer equality. Each reduced exponent is 4 or an odd prime. Let e₁≤e₂≤e₃ be r,s,u in increasing order, including repetitions, and put T*=e₁e₂/log H. Allow all three labels, all base primes and all their multiplicities to vary."},
-    {"role": "reported", "statement": "For sufficiently large T* depending only on ε, the prime powers above (T*)^(1/4) in each term have product at least H^(1−ε).", "source": "BalancedOutsidePrimes.md#large-prime-powers-when-the-companion-exponents-vary"}
+    {
+      "role": "setting",
+      "statement": "Let A^r+B^s=C^u=H be a primitive positive integer equality. Each reduced exponent is 4 or an odd prime. Let e₁≤e₂≤e₃ be r,s,u in increasing order, including repetitions, and put T*=e₁e₂/log H. Allow all three labels, all base primes and all their multiplicities to vary."
+    },
+    {
+      "role": "reported",
+      "statement": "For sufficiently large T* depending only on ε, the prime powers above (T*)^(1/4) in each term have product at least H^(1−ε).",
+      "source": "proofs/BalancedOutsidePrimes.md#large-prime-powers-when-the-companion-exponents-vary"
+    }
   ],
   "claim": "There is an effectively computable absolute constant K such that every equality in the stated domain satisfies e₁e₂≤K log H.",
   "connection": "A proof excludes the entire range T*>K across varying signatures and heights. The range T*≤K and arbitrarily large heights at any fixed signature remain open.",
   "method": "Apply the real and dyadic logarithm estimates to the same signed pair. Compare their normalized bounds with Hu–Le's exponent estimate and the three simultaneous prime-power comparisons. At equal shallow depths use a short-interval prime theorem to construct balanced coprime controls with all labels growing. Distinguish fixed-base counts and determinant bounds that require two solutions.",
   "outcome": "inconclusive",
   "evidence": [
-    {"kind": "written_proof", "covers": "support", "source": "BalancedOutsidePrimes.md#large-prime-powers-when-the-companion-exponents-vary", "scope": "At a growing cutoff the large prime powers in the three terms contribute on disjoint supports. The size estimates allow the contribution to concentrate in one prime power per term."},
-    {"kind": "written_proof", "covers": "support", "source": "BalancedOutsidePrimes.md#the-complementary-height-range", "scope": "The earlier divisor-count comparison allows balanced coprime powers on squarefree bases at the level of its numerical inequalities. The control triples do not solve the addition equation."},
-    {"kind": "written_proof", "covers": "support", "source": "ThreePowers.md#the-two-smallest-exponents-and-the-height", "scope": "An explicit bound involving log(w)/(v₂(w)E) for the even base w and common odd-base depth E yields an absolute linear bound on a restricted family. The unrestricted bound still grows as a power of log H."},
-    {"kind": "written_proof", "covers": "support", "source": "ThreePowers.md#what-the-estimates-allow-at-equal-depths", "scope": "At equal depths three, positive powers on pairwise coprime squarefree bases meet the numerical single-solution, prime-mass and divisor-count estimates with e₁e₂ of order (log H)^(4/3). Both summands are below H/2. The construction tests these inequalities and gives no equality."},
-    {"kind": "written_proof", "covers": "support", "source": "ThreePowers.md#the-full-congruence-at-two-and-the-real-sizes", "revision": "b7d8bfb095943f45670e027f6dc468f4bf8952c7", "scope": "Near sums at equal shallow depth satisfy the full congruence at 2, the real size conditions and the earlier numerical estimates with unbounded ratio. Their nonzero error fails divisibility by the odd prime power in the even term. The construction leaves exact addition open."}
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "proofs/BalancedOutsidePrimes.md#large-prime-powers-when-the-companion-exponents-vary",
+      "scope": "At a growing cutoff the large prime powers in the three terms contribute on disjoint supports. The size estimates allow the contribution to concentrate in one prime power per term."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "proofs/BalancedOutsidePrimes.md#the-complementary-height-range",
+      "scope": "The earlier divisor-count comparison allows balanced coprime powers on squarefree bases at the level of its numerical inequalities. The control triples do not solve the addition equation."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "proofs/ThreePowers.md#the-two-smallest-exponents-and-the-height",
+      "scope": "An explicit bound involving log(w)/(v₂(w)E) for the even base w and common odd-base depth E yields an absolute linear bound on a restricted family. The unrestricted bound still grows as a power of log H."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "proofs/ThreePowers.md#what-the-estimates-allow-at-equal-depths",
+      "scope": "At equal depths three, positive powers on pairwise coprime squarefree bases meet the numerical single-solution, prime-mass and divisor-count estimates with e₁e₂ of order (log H)^(4/3). Both summands are below H/2. The construction tests these inequalities and gives no equality."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "proofs/ThreePowers.md#the-full-congruence-at-two-and-the-real-sizes",
+      "revision": "b7d8bfb095943f45670e027f6dc468f4bf8952c7",
+      "scope": "Near sums at equal shallow depth satisfy the full congruence at 2, the real size conditions and the earlier numerical estimates with unbounded ratio. Their nonzero error fails divisibility by the odd prime power in the even term. The construction leaves exact addition open."
+    }
   ],
   "remaining": "A large T* can still have both odd bases at the same shallow dyadic depth, log(w)/v₂(w) large, and large prime factors carrying nearly all three terms. No single-solution estimate tested here excludes that configuration uniformly. A second exponent vector on the same bases is not supplied. The unrestricted claim is neither proved nor refuted.",
   "related": [
-    {"relation": "consults", "id": "large-prime-factors-with-varying-companion-exponents"},
-    {"relation": "consults", "id": "height-from-three-prime-supports"},
-    {"relation": "consults", "id": "retained-primes-from-large-exponent-products"}
+    {
+      "relation": "consults",
+      "id": "large-prime-factors-with-varying-companion-exponents"
+    },
+    {
+      "relation": "consults",
+      "id": "height-from-three-prime-supports"
+    },
+    {
+      "relation": "consults",
+      "id": "retained-primes-from-large-exponent-products"
+    }
   ]
 }

@@ -23,7 +23,7 @@
     {
       "kind": "written_proof",
       "covers": "claim",
-      "source": "ModularDegree.md#what-one-lowered-eigenform-detects",
+      "source": "proofs/ModularDegree.md#what-one-lowered-eigenform-detects",
       "scope": "With v_λ(λ)=1 one has m/v_λ(p)≤1+v_p(v_q(B)) at every such q."
     }
   ],

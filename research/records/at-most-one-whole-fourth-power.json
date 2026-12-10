@@ -3,23 +3,49 @@
   "schema_version": 2,
   "id": "at-most-one-whole-fourth-power",
   "question": "Can two whole terms of a primitive three-power equality be fourth powers at any height?",
-  "source": "OddMultiplicityHeight.md#the-three-squarefree-parts",
+  "source": "proofs/OddMultiplicityHeight.md#the-three-squarefree-parts",
   "based_on": "504f817156682e1b0212f194828a9bbbfa683f80",
   "hypotheses": [
-    {"role": "setting", "statement": "Let X+Y=H be a positive primitive equality in three nonunit integer powers with exponents at least three. All heights, original exponents and placements are allowed. A whole fourth power is any one of the three term magnitudes that is a fourth power as an integer."}
+    {
+      "role": "setting",
+      "statement": "Let X+Y=H be a positive primitive equality in three nonunit integer powers with exponents at least three. All heights, original exponents and placements are allowed. A whole fourth power is any one of the three term magnitudes that is a fourth power as an integer."
+    }
   ],
   "claim": "At most one of X,Y,H can be a fourth power.",
   "connection": "Known equations exclude every hypothetical Beal counterexample containing two actual fourth powers, including those with different chosen labels. In the finiteness proof this ensures that the second-smallest square-root index is at least three.",
   "method": "On opposite sides use the fourth-power difference theorem. For two summands use the classical fourth-power sum equal to a cube, then place the second fourth power in the square slot of the published fourth-power-plus-square theorem for every remaining exponent.",
   "outcome": "proved",
   "evidence": [
-    {"kind": "written_proof", "covers": "claim", "source": "OddMultiplicityHeight.md#the-three-squarefree-parts", "scope": "Deduces the exclusion directly from the published theorems below. Primitivity makes the relevant roots coprime, and positivity and nonunit roots exclude the trivial solutions."},
-    {"kind": "reference", "covers": "support", "source": "https://personal.math.ubc.ca/~bennett/Bennett-BullAusMS-2021.pdf#page=1", "scope": "Bennett's introduction records the unconditional fourth-power difference theorem for positive coprime roots and a nonzero proper power."},
-    {"kind": "reference", "covers": "support", "source": "https://doi.org/10.4064/aa-86-3-193-205", "scope": "Lucas's fourth-power sum equal to a cube is a historical unconditional case of Poonen's Theorem 2."},
-    {"kind": "reference", "covers": "support", "source": "https://people.math.wisc.edu/~ellenberg/BeElNgdraftFINAL.pdf#page=1", "scope": "Bennett–Ellenberg–Ng Theorem 1, equation (1), coefficient one and exponent at least four. Use the square of the second fourth root in the square slot."}
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "proofs/OddMultiplicityHeight.md#the-three-squarefree-parts",
+      "scope": "Deduces the exclusion directly from the published theorems below. Primitivity makes the relevant roots coprime, and positivity and nonunit roots exclude the trivial solutions."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://personal.math.ubc.ca/~bennett/Bennett-BullAusMS-2021.pdf#page=1",
+      "scope": "Bennett's introduction records the unconditional fourth-power difference theorem for positive coprime roots and a nonzero proper power."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://doi.org/10.4064/aa-86-3-193-205",
+      "scope": "Lucas's fourth-power sum equal to a cube is a historical unconditional case of Poonen's Theorem 2."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://people.math.wisc.edu/~ellenberg/BeElNgdraftFINAL.pdf#page=1",
+      "scope": "Bennett–Ellenberg–Ng Theorem 1, equation (1), coefficient one and exponent at least four. Use the square of the second fourth root in the square slot."
+    }
   ],
   "remaining": "Equalities with exactly one fourth power and equalities with no fourth power remain outside this exclusion.",
   "related": [
-    {"relation": "consults", "id": "finite-heights-with-bounded-odd-multiplicity-primes"}
+    {
+      "relation": "consults",
+      "id": "finite-heights-with-bounded-odd-multiplicity-primes"
+    }
   ]
 }

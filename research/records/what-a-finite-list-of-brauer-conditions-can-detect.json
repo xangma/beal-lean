@@ -23,7 +23,7 @@
     {
       "kind": "written_proof",
       "covers": "claim",
-      "source": "FiniteBrauerTests.md",
+      "source": "proofs/FiniteBrauerTests.md",
       "scope": "There are compatible nonzero integral local points at every finite prime, at least two units at each, passing all the chosen classes and realizing any prescribed positive real point."
     }
   ],

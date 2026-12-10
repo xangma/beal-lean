@@ -6,26 +6,79 @@
   "source": "Results.md#odd-multiplicity-on-an-odd-term",
   "based_on": "f372015c2e1c717cf1a0fe931d4a45330ac42717",
   "hypotheses": [
-    {"role": "setting", "statement": "Start from a primitive positive sum of three nonunit powers, with independent reduced labels 4 or odd primes. Designate the unique even term B^e."},
-    {"role": "extra", "statement": "Assume both odd terms are squares. Assume least height only for the unrestricted conclusion on the number of odd primes."},
-    {"role": "reported", "statement": "The odd terms are c²=H and a² with c>a odd coprime. The halves of c±a are O=v^e and D=2^(e−2)u^e, with B=2uv and gcd(2u,v)=1.", "source": "ModularDegree.md#all-full-rational-2-torsion-endpoints"}
+    {
+      "role": "setting",
+      "statement": "Start from a primitive positive sum of three nonunit powers, with independent reduced labels 4 or odd primes. Designate the unique even term B^e."
+    },
+    {
+      "role": "extra",
+      "statement": "Assume both odd terms are squares. Assume least height only for the unrestricted conclusion on the number of odd primes."
+    },
+    {
+      "role": "reported",
+      "statement": "The odd terms are c²=H and a² with c>a odd coprime. The halves of c±a are O=v^e and D=2^(e−2)u^e, with B=2uv and gcd(2u,v)=1.",
+      "source": "proofs/ModularDegree.md#all-full-rational-2-torsion-endpoints"
+    }
   ],
   "claim": "At least height B has two distinct odd prime divisors. This holds at every height if B^e is square or cube. For a square each coprime half has an odd prime divisor. For a cube one of the base primes is 3. At every height B has a prime outside {2,3}.",
   "connection": "With at most one odd prime in the even base, a least counterexample must have nonsquare product of its odd terms, hence an odd-term prime at least five of odd multiplicity. This includes every moving odd prime, arbitrary depths and different root exponents.",
   "method": "Classify the two powers when O=1. For O>1 descend with O,D and one nonsquare root if D is a high power. Handle D=4 by coprime factors, cubes by both roots modulo nine and the positive {2,3}-unit theorem. For a square even term and a pure dyadic D use the coprime factors of |O−D| and the actual power √O.",
   "outcome": "proved",
   "evidence": [
-    {"kind": "written_proof", "covers": "claim", "source": "OddSquareNeighbors.md", "scope": "Proves the all-height and least-height statements and the nonsquare corollary, including D=2, D=4 and both relative sizes of the halves."},
-    {"kind": "written_proof", "covers": "support", "source": "OddSquareNeighbors.md#when-the-even-term-is-a-square", "scope": "Excludes a pure dyadic half for square even terms of any reduced label using the two signs and the proper power of the odd square root."},
-    {"kind": "reference", "covers": "support", "source": "https://arxiv.org/pdf/1603.07922#page=16", "scope": "Bennett–Billerey, Theorem 7.1, classifies primitive sums of two integral {2,3}-units that are powers. With both inputs positive coprime nontrivial pure powers of 2 and 3, and output root prime to 6, the pair is {16,9}."},
-    {"kind": "reference", "covers": "support", "source": "https://personal.math.ubc.ca/~bennett/Bennett-BullAusMS-2021.pdf#page=1", "scope": "The fourth-power difference theorem excludes both odd square roots being squares, for every e≥3."},
-    {"kind": "lean_proof", "covers": "support", "source": "ThreePowers.lean", "scope": "Checks all pairs of unit residues modulo nine at e=3; at least one signed root has residue 3 or 6.", "declaration": "Beal.odd_neighbors_cube_units", "command": "lake env lean -j1 ThreePowers.lean"},
-    {"kind": "lean_proof", "covers": "support", "source": "ThreePowers.lean", "scope": "Checks both residues v⁴±4 against every square mod 16 for odd v.", "declaration": "Beal.odd_neighbors_four", "command": "lake env lean -j1 ThreePowers.lean"}
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "proofs/OddSquareNeighbors.md",
+      "scope": "Proves the all-height and least-height statements and the nonsquare corollary, including D=2, D=4 and both relative sizes of the halves."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "proofs/OddSquareNeighbors.md#when-the-even-term-is-a-square",
+      "scope": "Excludes a pure dyadic half for square even terms of any reduced label using the two signs and the proper power of the odd square root."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://arxiv.org/pdf/1603.07922#page=16",
+      "scope": "Bennett–Billerey, Theorem 7.1, classifies primitive sums of two integral {2,3}-units that are powers. With both inputs positive coprime nontrivial pure powers of 2 and 3, and output root prime to 6, the pair is {16,9}."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://personal.math.ubc.ca/~bennett/Bennett-BullAusMS-2021.pdf#page=1",
+      "scope": "The fourth-power difference theorem excludes both odd square roots being squares, for every e≥3."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/ThreePowers.lean",
+      "scope": "Checks all pairs of unit residues modulo nine at e=3; at least one signed root has residue 3 or 6.",
+      "declaration": "Beal.odd_neighbors_cube_units",
+      "command": "lake env lean -j1 lean/ThreePowers.lean"
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/ThreePowers.lean",
+      "scope": "Checks both residues v⁴±4 against every square mod 16 for odd v.",
+      "declaration": "Beal.odd_neighbors_four",
+      "command": "lake env lean -j1 lean/ThreePowers.lean"
+    }
   ],
   "remaining": "With one odd prime L≥5 and an even term neither square nor cube, a putative equality yields a smaller primitive equality, whose odd terms need not both be squares. With two or more odd primes the descent may fail even at least height.",
   "related": [
-    {"relation": "depends_on", "id": "perfect-powers-neighboring-an-even-integer-with-one-odd-prime"},
-    {"relation": "depends_on", "id": "primitive-triples-reached-by-rational-2-isogenies"},
-    {"relation": "depends_on", "id": "quadratic-ramification-at-a-forced-fourth-power-prime"}
+    {
+      "relation": "depends_on",
+      "id": "perfect-powers-neighboring-an-even-integer-with-one-odd-prime"
+    },
+    {
+      "relation": "depends_on",
+      "id": "primitive-triples-reached-by-rational-2-isogenies"
+    },
+    {
+      "relation": "depends_on",
+      "id": "quadratic-ramification-at-a-forced-fourth-power-prime"
+    }
   ]
 }

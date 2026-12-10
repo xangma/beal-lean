@@ -3,28 +3,75 @@
   "schema_version": 2,
   "id": "isogeny-lift-after-adjoining-the-three-power-roots",
   "question": "Can the three power roots lift the generic point of the cubic through an isogeny?",
-  "source": "CubicSupport.md#isogeny-lifts-from-the-three-power-roots",
+  "source": "proofs/CubicSupport.md#isogeny-lifts-from-the-three-power-roots",
   "based_on": "c08540c3069779dc5377c70fba479fec5fc0af9f",
   "hypotheses": [
-    {"role": "setting", "statement": "An arbitrary primitive positive equality X+Y=H gives X=ax³, Y=by³, H=cz³ with canonical positive cube-free pairwise coprime coefficients. The three terms also have integer roots of degrees r,s,t, each independently 4 or an odd prime. No height, base-prime or inverse-denominator bound is assumed."},
-    {"role": "setting", "statement": "To test a formula, work over k=Q̄ and fix any nonzero a,b,c in k. Choose any k-origin on the smooth plane cubic E: ax³+by³=cz³. Write ξ=x/z and υ=y/z on the z≠0 chart. Let F=k(E)(z) with z transcendental, x=ξz and y=υz. The original geometric point is P=[ξ:υ:1] in E(F)."},
-    {"role": "setting", "statement": "Let L be the extension of F obtained by adjoining an r-th root of ax³, an s-th root of by³ and a t-th root of cz³. A proposed isogeny φ:E′→E is defined over k and has degree greater than one."}
+    {
+      "role": "setting",
+      "statement": "An arbitrary primitive positive equality X+Y=H gives X=ax³, Y=by³, H=cz³ with canonical positive cube-free pairwise coprime coefficients. The three terms also have integer roots of degrees r,s,t, each independently 4 or an odd prime. No height, base-prime or inverse-denominator bound is assumed."
+    },
+    {
+      "role": "setting",
+      "statement": "To test a formula, work over k=Q̄ and fix any nonzero a,b,c in k. Choose any k-origin on the smooth plane cubic E: ax³+by³=cz³. Write ξ=x/z and υ=y/z on the z≠0 chart. Let F=k(E)(z) with z transcendental, x=ξz and y=υz. The original geometric point is P=[ξ:υ:1] in E(F)."
+    },
+    {
+      "role": "setting",
+      "statement": "Let L be the extension of F obtained by adjoining an r-th root of ax³, an s-th root of by³ and a t-th root of cz³. A proposed isogeny φ:E′→E is defined over k and has degree greater than one."
+    }
   ],
   "claim": "For every choice of coefficients, origin and reduced exponents as specified, and every such isogeny φ, there is no R in E′(L) with φ(R)=P.",
   "connection": "This rules out a rational formula for isogeny descent of the original generic cubic point using the three supplied power roots alone, in every reduced signature. It leaves divisibility of a particular rational point open.",
   "method": "Retain the cone scale. Cancel the cube in each root degree by Bézout. At each of the nine coordinate lines the other two radicals are roots of units, and the remaining radical is a root of a uniformizer. The three inertia groups generate the full product. The pullback of an isogeny is finite étale and its field still has the original degree.",
   "outcome": "proved",
   "evidence": [
-    {"kind": "written_proof", "covers": "claim", "source": "CubicSupport.md#isogeny-lifts-from-the-three-power-roots", "scope": "Determines the coordinate inertia and Galois group for arbitrary positive root degrees. The only intermediate field unramified at a chosen line in each row is F. A lift of the original point would embed the degree-greater-than-one field of the connected étale pullback in L."},
-    {"kind": "lean_proof", "covers": "support", "source": "ThreePowers.lean", "declaration": "Beal.cubic_radical_bezout", "command": "lake env lean ThreePowers.lean", "scope": "Recovers an element of a group from its two powers given a Bézout identity between their exponents."},
-    {"kind": "lean_proof", "covers": "support", "source": "ThreePowers.lean", "declaration": "Beal.cubic_coordinate_inertia_generates", "command": "lake env lean ThreePowers.lean", "scope": "A subgroup of a product of three groups containing each pure coordinate subgroup is the entire product. The identification of those subgroups with geometric inertia is in the written proof."},
-    {"kind": "reference", "covers": "support", "source": "https://stacks.math.columbia.edu/tag/03PK", "scope": "The proof of Lemma 59.28.1 shows that taking an invertible-degree root of a unit gives a finite étale algebra."},
-    {"kind": "written_proof", "covers": "support", "source": "FermatCubicDenominator.md#the-rational-lift-and-its-index", "scope": "The earlier rational lift concerns the marked point produced on a different Fermat cubic. It gives context for distinguishing the input point of an isogeny from its image."}
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "proofs/CubicSupport.md#isogeny-lifts-from-the-three-power-roots",
+      "scope": "Determines the coordinate inertia and Galois group for arbitrary positive root degrees. The only intermediate field unramified at a chosen line in each row is F. A lift of the original point would embed the degree-greater-than-one field of the connected étale pullback in L."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/ThreePowers.lean",
+      "declaration": "Beal.cubic_radical_bezout",
+      "command": "lake env lean lean/ThreePowers.lean",
+      "scope": "Recovers an element of a group from its two powers given a Bézout identity between their exponents."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/ThreePowers.lean",
+      "declaration": "Beal.cubic_coordinate_inertia_generates",
+      "command": "lake env lean lean/ThreePowers.lean",
+      "scope": "A subgroup of a product of three groups containing each pure coordinate subgroup is the entire product. The identification of those subgroups with geometric inertia is in the written proof."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://stacks.math.columbia.edu/tag/03PK",
+      "scope": "The proof of Lemma 59.28.1 shows that taking an invertible-degree root of a unit gives a finite étale algebra."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "proofs/FermatCubicDenominator.md#the-rational-lift-and-its-index",
+      "scope": "The earlier rational lift concerns the marked point produced on a different Fermat cubic. It gives context for distinguishing the input point of an isogeny from its image."
+    }
   ],
   "remaining": "At a special integer point and an isogeny over the arithmetic field, a rational lift requires vanishing of the specialized kernel torsor. A Beal descent further requires a smaller positive primitive equality with all three power conditions. The generic obstruction decides neither step at a least counterexample.",
   "related": [
-    {"relation": "consults", "id": "height-from-the-least-inverse-denominator"},
-    {"relation": "consults", "id": "fermat-cubic-denominator-and-lift"},
-    {"relation": "consults", "id": "what-rational-halving-forces-at-least-height"}
+    {
+      "relation": "consults",
+      "id": "height-from-the-least-inverse-denominator"
+    },
+    {
+      "relation": "consults",
+      "id": "fermat-cubic-denominator-and-lift"
+    },
+    {
+      "relation": "consults",
+      "id": "what-rational-halving-forces-at-least-height"
+    }
   ]
 }

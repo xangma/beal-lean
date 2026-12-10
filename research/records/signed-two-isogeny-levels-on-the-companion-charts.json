@@ -23,24 +23,24 @@
     {
       "kind": "written_proof",
       "covers": "claim",
-      "source": "CompanionGapDenominators.md",
+      "source": "proofs/CompanionGapDenominators.md",
       "scope": "Derives all three kernel maps and both placements, classifies the relevant real signs, gives the precise local fields and depths and checks the other sign choices. Includes the simultaneous two-power obstruction and the limits of the method."
     },
     {
       "kind": "lean_proof",
       "covers": "support",
-      "source": "CompanionGapDenominators.lean",
+      "source": "lean/CompanionGapDenominators.lean",
       "scope": "Verifies the quotient square/numerator identities and the two signed-root numerator identities over commutative rings. The real geometry, number fields and valuations are in the written proof.",
       "declaration": "Beal.CompanionGapDenominators.quotient_square, Beal.CompanionGapDenominators.quotient_numerators, Beal.CompanionGapDenominators.imaginary_pair, Beal.CompanionGapDenominators.real_pair",
-      "command": "lake env lean CompanionGapDenominators.lean"
+      "command": "lake env lean lean/CompanionGapDenominators.lean"
     },
     {
       "kind": "computation",
       "covers": "support",
-      "source": "verify_companion_gap_denominators.gp",
+      "source": "scripts/verify_companion_gap_denominators.gp",
       "scope": "Checks six rational isogeny images, reduced pole depths, all places at inert 3 and split/inert 5 on both real models per placement. On the CRT inputs both places at 17 give v(j)=−38; the two places at the second pole give [−92,0] on Y and [−4,0] on g. The third term has local 29th roots at 2,7,13,17 (checked modulo the respective prime to power 47 on its unit part) and depth one at 11. The CRT proof treats unrestricted distinct blocking primes with N variable.",
       "domain": "For the abscissae (X,Y)=(125,8),(117,8). For the residue-degree tests T=3^5 or 5^3, Y=8, both T placements. For the two-power controls q=17, e=19, s=23, r=29, lY=7, lg=13, both designations, all three parity placements, both kernels and signs.",
-      "command": "uv run --python 3.13 --with cypari==2.5.7 python -B -c 'from cypari import pari; pari.read(\"verify_companion_gap_denominators.gp\")'"
+      "command": "uv run --python 3.13 --with cypari==2.5.7 python -B -c 'from cypari import pari; pari.read(\"scripts/verify_companion_gap_denominators.gp\")'"
     }
   ],
   "remaining": "The two-power control retains exact addition, both designated and smaller powers, all three parities, independent local roots of the third term at the tested primes and a fixed q, but loses the other original power and does not fix N. It does not decide the uniform exponent question. Fields without a real embedding do not fall under the totally real lowering argument.",

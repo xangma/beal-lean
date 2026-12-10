@@ -3,7 +3,7 @@
   "schema_version": 2,
   "id": "forced-divisors-for-three-varying-prime-labels",
   "question": "Can one prime force and contradict divisibility on the same base with three unbounded prime labels?",
-  "source": "ForcedFreyDivisor.md#a-family-with-three-varying-prime-labels",
+  "source": "proofs/ForcedFreyDivisor.md#a-family-with-three-varying-prime-labels",
   "based_on": "09c192f0f87aba4f5fccd82944460e435124e256",
   "hypotheses": [
     {
@@ -33,22 +33,22 @@
     {
       "kind": "written_proof",
       "covers": "claim",
-      "source": "ForcedFreyDivisor.md#a-family-with-three-varying-prime-labels",
+      "source": "proofs/ForcedFreyDivisor.md#a-family-with-three-varying-prime-labels",
       "scope": "Positive-proportion supply of auxiliary primes q, unbounded characteristic p, nonempty label progressions and the complete trace contradiction on (3) and the fixed-coefficient variant. The retained split signs admit local matches with the common multiplier, and matching coefficient residues also permits p to be largest."
     },
     {
       "kind": "reference",
       "covers": "support",
-      "source": "JointMultiplicities.md#why-one-isomorphism-constrains-three-primes",
+      "source": "proofs/JointMultiplicities.md#why-one-isomorphism-constrains-three-primes",
       "scope": "Exact three-place multiplier condition at level 30."
     },
     {
       "kind": "computation",
       "covers": "support",
-      "source": "verify_forced_frey_divisor.py",
+      "source": "scripts/verify_forced_frey_divisor.py",
       "scope": "One finite-field replay of the variable construction, including all common coefficient cosets, the three multiplier classes, and the trace.",
       "domain": "q=47, p=23, t=17, (r₀,s₀)=(6,1) modulo 23; all 23 common cosets.",
-      "command": "python3 -B verify_forced_frey_divisor.py"
+      "command": "python3 -B scripts/verify_forced_frey_divisor.py"
     }
   ],
   "remaining": "General inputs may have different coefficient cosets or additional retained level primes. The method gives neither such a q at every prescribed p nor a contradiction for arbitrary H≤R⁵. At large p the radical size alone already prevents (3) in that quality range. Pairing-defined forbidden-set membership is not needed for the ordinary trace contradiction.",

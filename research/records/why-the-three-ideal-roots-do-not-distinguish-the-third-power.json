@@ -23,7 +23,7 @@
     {
       "kind": "written_proof",
       "covers": "claim",
-      "source": "PrimitiveCubicPoint.md#tripling-and-the-ordinary-class-group",
+      "source": "proofs/PrimitiveCubicPoint.md#tripling-and-the-ordinary-class-group",
       "scope": "The rational ideal roots from exact powers are principal, and the three marked ideals from the signed differences yield the same class under the existing relations."
     }
   ],

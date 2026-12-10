@@ -13,7 +13,7 @@
     {
       "role": "reported",
       "statement": "The published bounded search places H at least at 2^80. Completeness of the two S-unit tables in the support ranges is an external input.",
-      "source": "FullConjecture.md"
+      "source": "proofs/FullConjecture.md"
     }
   ],
   "claim": "Every such equality has H≥2^80, R^105<H^71, R>10^7, and a prime divisor of R at least 59.",
@@ -24,13 +24,13 @@
     {
       "kind": "written_proof",
       "covers": "claim",
-      "source": "FullConjecture.md",
+      "source": "proofs/FullConjecture.md",
       "scope": "Every such equality has H≥2^80, R^105<H^71, R>10^7, and a prime divisor of R at least 59."
     },
     {
       "kind": "reference",
       "covers": "support",
-      "source": "FullConjecture.md#what-the-complete-support-tables-decide",
+      "source": "proofs/FullConjecture.md#what-the-complete-support-tables-decide",
       "scope": "The published complete tables exclude the two entire ranges of prime support."
     }
   ],

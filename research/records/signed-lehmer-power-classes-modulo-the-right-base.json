@@ -17,7 +17,7 @@
     {
       "role": "reported",
       "statement": "C=L+M with coprime L=Ff², M=Gg²; the norm terms are LV² and MU². With c_L=p if p|L and 1 otherwise, and c_M defined analogously, the corrected prefactors c_L²L and c_M²M are r-th and s-th powers in an equality. Both corrections are units modulo C.",
-      "source": "ComplementaryLehmerPowers.md#the-exact-power-test"
+      "source": "proofs/ComplementaryLehmerPowers.md#the-exact-power-test"
     }
   ],
   "claim": "Let Γ=(Z/CZ)×, d_e=e/gcd(e,2), k=(p−1)/2. The two absolute adjusted factors are powers of the prescribed degrees in Γ exactly when sgn(V)·2^(p−1)c_L^(−p) lies in Γ^d_r and sgn(U)·(−1)^k·2^(p−1)c_M^(−p) lies in Γ^d_s. On an uncorrected odd-labelled side e this is equivalent to e|p−1 or 2∈Γ^e. The criterion holds at the full prime powers of C, including primes equal to p,r or s. For each choice of r,s it admits primitive norms with nonunit powered prefactors for unbounded p.",
@@ -28,14 +28,14 @@
     {
       "kind": "written_proof",
       "covers": "claim",
-      "source": "LehmerBaseResidues.md",
+      "source": "proofs/LehmerBaseResidues.md",
       "scope": "Proves the full unit-class equivalence and its consequences, including the q² test at q equal to the power degree. Separates ordinary congruences from the specific signed norm data and proves simultaneous passage across varying labels."
     },
     {
       "kind": "computation",
       "covers": "support",
-      "source": "verify_lehmer_base_residues.py",
-      "command": "python3 -B verify_lehmer_base_residues.py",
+      "source": "scripts/verify_lehmer_base_residues.py",
+      "command": "python3 -B scripts/verify_lehmer_base_residues.py",
       "domain": "All units modulo 3,5,7 to depths 1,2,3, degrees 2,3,5,7, and the complete moduli 33, 375, 341 and 3133 in the controls.",
       "scope": "Checks prime-to-degree and equal-prime tests against enumeration, both corrections, actual fourth-power signs, full-base roots at p=67, the matrix period and the raw-congruence lift at p=47. No unbounded class is inferred by enumeration."
     },
@@ -54,7 +54,13 @@
   ],
   "remaining": "A fixed obstructing prime need not divide a given C. Whole-base passage leaves both global integer power requirements to be tested. The cutoff in terms of F,G and the restrictions for even C retain their earlier scope.",
   "related": [
-    {"relation": "refutes", "id": "complementary-lehmer-power-residues-at-the-right-base"},
-    {"relation": "depends_on", "id": "complementary-lehmer-power-factors-of-a-primitive-sum"}
+    {
+      "relation": "refutes",
+      "id": "complementary-lehmer-power-residues-at-the-right-base"
+    },
+    {
+      "relation": "depends_on",
+      "id": "complementary-lehmer-power-factors-of-a-primitive-sum"
+    }
   ]
 }

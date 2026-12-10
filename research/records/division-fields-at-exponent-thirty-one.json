@@ -19,7 +19,7 @@
     {
       "kind": "written_proof",
       "covers": "claim",
-      "source": "VaryingPrime.md#a-condition-on-the-actual-cubic-base-at-31-and-683",
+      "source": "proofs/VaryingPrime.md#a-condition-on-the-actual-cubic-base-at-31-and-683",
       "scope": "Fifteen full 31-division fields survive the preceding tests. For a specified permissible cubic base modulo 683 the joint test selects one or seven. Each of the fifteen passes for some base."
     }
   ],

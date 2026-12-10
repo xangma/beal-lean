@@ -23,7 +23,7 @@
     {
       "kind": "written_proof",
       "covers": "claim",
-      "source": "HilbertSources.md#the-two-cm-boundary-forms-at-the-middle-exponent",
+      "source": "proofs/HilbertSources.md#the-two-cm-boundary-forms-at-the-middle-exponent",
       "scope": "At each coefficient prime over p, the residual plus representation differs from both boundary CM representations."
     }
   ],

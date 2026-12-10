@@ -3,25 +3,62 @@
   "schema_version": 2,
   "id": "unbounded-trace-degrees-at-two-fixed-witnesses",
   "question": "Can every classical comparison form require unbounded trace degrees at two fixed least witnesses?",
-  "source": "TwoWitnessExponents.md#fixed-least-witnesses-and-unbounded-trace-degrees",
+  "source": "proofs/TwoWitnessExponents.md#fixed-least-witnesses-and-unbounded-trace-degrees",
   "based_on": "1b5869219342f24476a84d9c4bf0d873b582c4d7",
   "hypotheses": [
-    {"role": "setting", "statement": "Prescribe any ordered primes q,ℓ≥5, allowing coincidence. Set Q=max(q,ℓ) and prescribe any additional prime m>Q, and choose a prime s>m."},
-    {"role": "extra", "statement": "Use primitive additive controls with two actual nonunit prime powers and a third term W. Demand an h-th power for W in each local unit group through Q. The third global power condition on a genuine equality is relaxed."},
-    {"role": "reported", "statement": "The normalized classical Frey curve for a primitive additive triple of dyadic depth at least three has an irreducible representation and a weight-two comparison at the exact level specified by the valuations, at each prime P≥5.", "source": "JointFreyComparisons.md#the-two-lowered-levels"}
+    {
+      "role": "setting",
+      "statement": "Prescribe any ordered primes q,ℓ≥5, allowing coincidence. Set Q=max(q,ℓ) and prescribe any additional prime m>Q, and choose a prime s>m."
+    },
+    {
+      "role": "extra",
+      "statement": "Use primitive additive controls with two actual nonunit prime powers and a third term W. Demand an h-th power for W in each local unit group through Q. The third global power condition on a genuine equality is relaxed."
+    },
+    {
+      "role": "reported",
+      "statement": "The normalized classical Frey curve for a primitive additive triple of dyadic depth at least three has an irreducible representation and a weight-two comparison at the exact level specified by the valuations, at each prime P≥5.",
+      "source": "proofs/JointFreyComparisons.md#the-two-lowered-levels"
+    }
   ],
   "claim": "There are such positive primitive sums with q and ℓ exactly the least witnesses of the stated types, both on the P-labelled term, P tending to infinity, and m retained. Every matching minimal-level form for the same curve and coefficient prime has trace degree at each t in {q,ℓ} at least log(P)/log((1+√t)²). The P-th power can be the height with both summands in its middle third. The third term is an h-th power at m with valuation h, but has valuation one at s.",
   "connection": "Even simultaneous removal of the two prescribed least witnesses cannot bound a trace degree using only exact addition, two global powers and the third local power through Q. An equation-specific implication from its third global power would be needed.",
   "method": "Construct the two integer powers by the Chinese remainder theorem. Fix the exact witness depths and v_m(W)=h and v_s(W)=1, keeping W a unit at every prime through Q. Apply the exact-level theorem to the resulting actual Frey curve, then take the nonzero norm at the same coefficient prime for both removed traces.",
   "outcome": "proved",
   "evidence": [
-    {"kind": "written_proof", "covers": "claim", "source": "TwoWitnessExponents.md#fixed-least-witnesses-and-unbounded-trace-degrees", "scope": "Uniform CRT construction, least-witness verification, Hensel lifting, balanced positive ordering, and divergence of both trace degrees on every matching minimal-level form."},
-    {"kind": "written_proof", "covers": "support", "source": "TwoWitnessExponents.md#what-the-classical-comparison-gives-at-both-primes", "scope": "Exact level, signed trace, nonzero algebraic integer norm and a support-dependent cutoff applying also to genuine equalities."},
-    {"kind": "computation", "covers": "support", "source": "verify_two_witness_exponents.py", "command": "python3 -B verify_two_witness_exponents.py", "domain": "Ordered pairs (5,5),(7,7),(5,7),(7,5),(7,11),(11,7), m=13, s=17, h=19. Together or separate as defined, exponent pairs (29,23),(23,29),(29,29) with either sign, and (1009,23) in the middle third.", "scope": "60 signed and 10 middle-third controls check addition, primitivity, exact least witnesses, retained multiplicities and h-th roots of the local units modulo t⁴ at all t≤Q and at m. No modular forms or Beal solutions were enumerated."},
-    {"kind": "lean_proof", "covers": "support", "source": "ThreePowers.lean", "declaration": "Beal.removed_trace_norm_bound", "command": "lake env lean ThreePowers.lean", "scope": "The Weil bounds and nonzero norm divisibility imply the uniform conductor-independent lower constraint on trace degree. Full ThreePowers.lean checked on len with Lean 4.36.0, SHA-256 4f5409a965ec0ca5d335d486f1afaa1db6acb4836d9cce16787b4e0e0fceebd4. The application to the Frey curves is written."}
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "proofs/TwoWitnessExponents.md#fixed-least-witnesses-and-unbounded-trace-degrees",
+      "scope": "Uniform CRT construction, least-witness verification, Hensel lifting, balanced positive ordering, and divergence of both trace degrees on every matching minimal-level form."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "proofs/TwoWitnessExponents.md#what-the-classical-comparison-gives-at-both-primes",
+      "scope": "Exact level, signed trace, nonzero algebraic integer norm and a support-dependent cutoff applying also to genuine equalities."
+    },
+    {
+      "kind": "computation",
+      "covers": "support",
+      "source": "scripts/verify_two_witness_exponents.py",
+      "command": "python3 -B scripts/verify_two_witness_exponents.py",
+      "domain": "Ordered pairs (5,5),(7,7),(5,7),(7,5),(7,11),(11,7), m=13, s=17, h=19. Together or separate as defined, exponent pairs (29,23),(23,29),(29,29) with either sign, and (1009,23) in the middle third.",
+      "scope": "60 signed and 10 middle-third controls check addition, primitivity, exact least witnesses, retained multiplicities and h-th roots of the local units modulo t⁴ at all t≤Q and at m. No modular forms or Beal solutions were enumerated."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/ThreePowers.lean",
+      "declaration": "Beal.removed_trace_norm_bound",
+      "command": "lake env lean lean/ThreePowers.lean",
+      "scope": "The Weil bounds and nonzero norm divisibility imply the uniform conductor-independent lower constraint on trace degree. Full ThreePowers.lean checked on len with Lean 4.36.0, SHA-256 4f5409a965ec0ca5d335d486f1afaa1db6acb4836d9cce16787b4e0e0fceebd4. The application to the Frey curves is written."
+    }
   ],
   "remaining": "Every constructed triple fails the third global power at s. No example here refutes a bound for actual primitive Beal equalities or decides whether their own trace degrees can grow this way.",
   "related": [
-    {"relation": "extends", "id": "finiteness-when-one-lowered-form-has-bounded-trace-degree"}
+    {
+      "relation": "extends",
+      "id": "finiteness-when-one-lowered-form-has-bounded-trace-degree"
+    }
   ]
 }

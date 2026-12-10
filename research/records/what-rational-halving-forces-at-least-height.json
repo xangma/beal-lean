@@ -23,7 +23,7 @@
     {
       "kind": "written_proof",
       "covers": "claim",
-      "source": "PrimitiveCubicPoint.md#rational-halving-at-least-height",
+      "source": "proofs/PrimitiveCubicPoint.md#rational-halving-at-least-height",
       "scope": "A rational half forces 480 to divide the product of the terms at any height. In the stated least-height cases it is impossible."
     }
   ],

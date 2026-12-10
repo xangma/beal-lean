@@ -13,12 +13,12 @@
     {
       "role": "reported",
       "statement": "Small-signature exclusions supply a prime exponent p≥5 on some term. For a chosen w^p and an odd companion prime ℓ≠p of multiplicity indivisible by p, the modular comparison forbids a set of primes congruent to one modulo p from dividing w.",
-      "source": "FreyWitnessFrobenius.md"
+      "source": "proofs/FreyWitnessFrobenius.md"
     },
     {
       "role": "reported",
       "statement": "At every height the gcd of the multiplicities at all primes ≥5 dividing XYH is one or two. This question allows both cases.",
-      "source": "FreyDivisionFields.md#the-common-exponent-outside-two-and-three"
+      "source": "proofs/FreyDivisionFields.md#the-common-exponent-outside-two-and-three"
     }
   ],
   "claim": "For every minimum-height equality there exist a term N, an actual prime exponent p≥5 with N=w^p, and a prime q dividing w satisfying q≡1 mod p. Equivalently gcd(m(N),φ(rad(N))) has a prime divisor at least five for some term N.",
@@ -35,7 +35,7 @@
     {
       "kind": "written_proof",
       "covers": "support",
-      "source": "FermatCubicDenominator.md#simultaneous-roots-at-the-cubic-denominator",
+      "source": "proofs/FermatCubicDenominator.md#simultaneous-roots-at-the-cubic-denominator",
       "scope": "A repeated prime exponent supplies an element of that order at a prime dividing the cubic denominator, which is coprime to all three terms."
     },
     {
@@ -48,31 +48,52 @@
     {
       "kind": "written_proof",
       "covers": "support",
-      "source": "BaseDivisorOrders.md#the-order-supplied-by-the-companion-roots",
+      "source": "proofs/BaseDivisorOrders.md#the-order-supplied-by-the-companion-roots",
       "scope": "For each designation the two natural signed Φ_p values meet the actual designated term only in 1 or a single factor p. The generated p-part depends on the order of an explicit Bézout unit. The signed binomial gives no generically distinct rational pth roots on any component, including with the extra square classes on G=2."
     },
     {
       "kind": "written_proof",
       "covers": "support",
-      "source": "BaseDivisorOrders.md#a-simultaneous-integer-control",
+      "source": "proofs/BaseDivisorOrders.md#a-simultaneous-integer-control",
       "scope": "With G=1 the genuine odd powers 5^s,37^r have difference locally a pth power at every prime of 5·92·37 and equal to 92^p modulo the whole even term times any prescribed power of the radical. Its valuation one at 11 prevents the third global power. The three proposed terms all miss the required divisor."
     },
     {
       "kind": "written_proof",
       "covers": "support",
-      "source": "DescendedLehmerObstructions.md#an-order-prime-divisor-of-the-height-base",
+      "source": "proofs/DescendedLehmerObstructions.md#an-order-prime-divisor-of-the-height-base",
       "revision": "fe7df5714412de89df2fd0bce5b312735cfb6d89",
       "scope": "For odd C in the principal descent at p>30 with p∤XY, two signed pth-power Lehmer factors force a divisor q≡1 mod 2p on C. This implication permits arbitrary support sizes."
     }
   ],
   "remaining": "Outside the cases already covered, a global condition must still force p-torsion at an actual base prime on both multiplicity branches. The control supplies arbitrarily deep base congruences and two global powers. A retained companion prime distinct from p and forbidden Frobenius at the same base divisor remain separate requirements.",
   "related": [
-    {"relation": "consults", "id": "force-forbidden-base-divisor"},
-    {"relation": "depends_on", "id": "frey-forbidden-base-divisors"},
-    {"relation": "consults", "id": "repeated-power-torsion-at-the-cubic-denominator"},
-    {"relation": "consults", "id": "common-exponent-of-multiplicities-outside-two-and-three"},
-    {"relation": "consults", "id": "three-orders-in-a-square-norm-lehmer-pair"},
-    {"relation": "consults", "id": "companion-root-orders-at-a-designated-base"},
-    {"relation": "consults", "id": "simultaneous-power-congruences-at-the-primes-of-three-bases"}
+    {
+      "relation": "consults",
+      "id": "force-forbidden-base-divisor"
+    },
+    {
+      "relation": "depends_on",
+      "id": "frey-forbidden-base-divisors"
+    },
+    {
+      "relation": "consults",
+      "id": "repeated-power-torsion-at-the-cubic-denominator"
+    },
+    {
+      "relation": "consults",
+      "id": "common-exponent-of-multiplicities-outside-two-and-three"
+    },
+    {
+      "relation": "consults",
+      "id": "three-orders-in-a-square-norm-lehmer-pair"
+    },
+    {
+      "relation": "consults",
+      "id": "companion-root-orders-at-a-designated-base"
+    },
+    {
+      "relation": "consults",
+      "id": "simultaneous-power-congruences-at-the-primes-of-three-bases"
+    }
   ]
 }

@@ -3,30 +3,85 @@
   "schema_version": 2,
   "id": "prime-beyond-three-in-the-cube-free-product",
   "question": "Does every counterexample have a prime at least five left after removing cubes?",
-  "source": "CubicSupport.md#a-prime-beyond-three-in-the-cube-free-product",
+  "source": "proofs/CubicSupport.md#a-prime-beyond-three-in-the-cube-free-product",
   "based_on": "2a240bd6f76975a10bab3a545a77a6b2886fe240",
   "hypotheses": [
-    {"role": "setting", "statement": "Take any primitive positive three-power equality X=Aʳ, Y=Bˢ, H=Cᵘ=X+Y in nonunit bases, with each reduced exponent independently 4 or an odd prime. Write XYH=nt³ with n positive and cube-free. No upper bound on height, multiplicities or prime divisors is imposed."},
-    {"role": "reported", "statement": "If all primes of n are at most three, then n is 6 or 12 and 2 and 3 divide distinct terms. The cube-free coefficients are therefore (1,2,3) or (1,4,3) in arbitrary order.", "source": "CubicSupport.md#the-nine-cube-classes-supported-on-two-and-three"},
-    {"role": "setting", "statement": "In the remaining assignments each of the two terms with nontrivial cube-free coefficient has an actual exponent greater than three. A term c v³=Zᵉ forces 3vₛ(v)=e vₛ(Z)−vₛ(c) at every s dividing c."}
+    {
+      "role": "setting",
+      "statement": "Take any primitive positive three-power equality X=Aʳ, Y=Bˢ, H=Cᵘ=X+Y in nonunit bases, with each reduced exponent independently 4 or an odd prime. Write XYH=nt³ with n positive and cube-free. No upper bound on height, multiplicities or prime divisors is imposed."
+    },
+    {
+      "role": "reported",
+      "statement": "If all primes of n are at most three, then n is 6 or 12 and 2 and 3 divide distinct terms. The cube-free coefficients are therefore (1,2,3) or (1,4,3) in arbitrary order.",
+      "source": "proofs/CubicSupport.md#the-nine-cube-classes-supported-on-two-and-three"
+    },
+    {
+      "role": "setting",
+      "statement": "In the remaining assignments each of the two terms with nontrivial cube-free coefficient has an actual exponent greater than three. A term c v³=Zᵉ forces 3vₛ(v)=e vₛ(Z)−vₛ(c) at every s dividing c."
+    }
   ],
   "claim": "For every equality in the setting there exists a prime q≥5 such that 3 does not divide v_q(XYH), equivalently q divides n.",
   "connection": "Excludes every primitive Beal equality for which removing cubes leaves only factors of 2 and 3. Every counterexample, including a single isolated one, supplies a prime in the designated coefficient for the removed-prime trace bound in its large-prime range.",
   "method": "In the last two assignments the signed equation is d u³+3v³+w³=0 with d=2 or 4. Since u,w are prime to 3, their cubes modulo 9 are ±1. Thus 3 cannot divide v, whereas the original power on 3|v|³ requires it. Independently identify the two marked points as P and P+T on the certified rank-one groups. Their positive denominator depths would require incompatible torsion components, including at depth one.",
   "outcome": "proved",
   "evidence": [
-    {"kind": "written_proof", "covers": "claim", "source": "CubicSupport.md#a-prime-beyond-three-in-the-cube-free-product", "scope": "Combines the earlier exhaustive classification with a signed modulo-nine exclusion of both remaining split assignments at every height and every multiplicity. Identifies the exact scope of the resulting trace comparison."},
-    {"kind": "lean_proof", "covers": "support", "source": "ThreePowers.lean", "declaration": "Beal.split_cube_product_three_unit", "command": "lake env lean ThreePowers.lean", "scope": "For all integers d,u,v,w with d=2 or 4, 3 not dividing u, and d u³+3v³+w³=0, proves that 3 does not divide v. The original-power valuation and the previous classification enter the written theorem."},
-    {"kind": "written_proof", "covers": "support", "source": "CubicSupport.md#the-two-denominators-on-the-same-marked-curve", "scope": "Second exclusion on both exact Mordell groups. The cyclic charts differ by a nonzero rational three-torsion point and the required denominator subgroups have disjoint torsion translates for every free index."},
-    {"kind": "written_proof", "covers": "support", "source": "CubicSupport.md#finiteness-at-fixed-cube-free-product", "revision": "b0d8acd76f24d8296d7f09f004ef0792d4310b06", "scope": "The earlier finiteness proof excludes seven of the nine n supported on 2 and 3 and the unsplit assignments for 6 and 12. It reduces this checkpoint to the two split assignments."},
-    {"kind": "written_proof", "covers": "support", "source": "CubicSupport.md#the-nine-cube-classes-supported-on-two-and-three", "scope": "In each remaining cube class, the marked denominator for a designated term is the square of its cube coordinate. The certified groups and the separate local subgroup inclusions are given on the integral model."},
-    {"kind": "written_proof", "covers": "support", "source": "PrimitiveCubicPoint.md#denominators-and-height", "scope": "The three signed charts on the marked curve correspond to one rational point and its translates, up to negation. Their original terms and denominators are determined by the same equality."}
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "proofs/CubicSupport.md#a-prime-beyond-three-in-the-cube-free-product",
+      "scope": "Combines the earlier exhaustive classification with a signed modulo-nine exclusion of both remaining split assignments at every height and every multiplicity. Identifies the exact scope of the resulting trace comparison."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/ThreePowers.lean",
+      "declaration": "Beal.split_cube_product_three_unit",
+      "command": "lake env lean lean/ThreePowers.lean",
+      "scope": "For all integers d,u,v,w with d=2 or 4, 3 not dividing u, and d u³+3v³+w³=0, proves that 3 does not divide v. The original-power valuation and the previous classification enter the written theorem."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "proofs/CubicSupport.md#the-two-denominators-on-the-same-marked-curve",
+      "scope": "Second exclusion on both exact Mordell groups. The cyclic charts differ by a nonzero rational three-torsion point and the required denominator subgroups have disjoint torsion translates for every free index."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "proofs/CubicSupport.md#finiteness-at-fixed-cube-free-product",
+      "revision": "b0d8acd76f24d8296d7f09f004ef0792d4310b06",
+      "scope": "The earlier finiteness proof excludes seven of the nine n supported on 2 and 3 and the unsplit assignments for 6 and 12. It reduces this checkpoint to the two split assignments."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "proofs/CubicSupport.md#the-nine-cube-classes-supported-on-two-and-three",
+      "scope": "In each remaining cube class, the marked denominator for a designated term is the square of its cube coordinate. The certified groups and the separate local subgroup inclusions are given on the integral model."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "proofs/PrimitiveCubicPoint.md#denominators-and-height",
+      "scope": "The three signed charts on the marked curve correspond to one rational point and its translates, up to negation. Their original terms and denominators are determined by the same equality."
+    }
   ],
   "remaining": "All cube-free n supported on 2 and 3 are excluded. With q≥5 dividing n, both q and the companion coefficients can vary. The label bound then depends on them; no contradiction or absolute height cutoff follows for this remaining domain.",
   "related": [
-    {"relation": "consults", "id": "joint-denominator-depths-at-six-and-twelve"},
-    {"relation": "depends_on", "id": "finiteness-at-fixed-cube-free-product"},
-    {"relation": "depends_on", "id": "forced-denominator-primes-at-small-cube-classes"},
-    {"relation": "consults", "id": "indivisible-cubic-point-from-two-squarefree-bases"}
+    {
+      "relation": "consults",
+      "id": "joint-denominator-depths-at-six-and-twelve"
+    },
+    {
+      "relation": "depends_on",
+      "id": "finiteness-at-fixed-cube-free-product"
+    },
+    {
+      "relation": "depends_on",
+      "id": "forced-denominator-primes-at-small-cube-classes"
+    },
+    {
+      "relation": "consults",
+      "id": "indivisible-cubic-point-from-two-squarefree-bases"
+    }
   ]
 }

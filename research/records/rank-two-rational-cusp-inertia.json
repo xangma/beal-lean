@@ -3,7 +3,7 @@
   "schema_version": 2,
   "id": "rank-two-rational-cusp-inertia",
   "question": "Can a nonconstant rank-two abelian family with coefficient endomorphisms over Q use the three power contacts to give signature-only good reduction?",
-  "source": "CyclicCoverReduction.md#rank-two-with-coefficient-endomorphisms-over-the-rational-base",
+  "source": "proofs/CyclicCoverReduction.md#rank-two-with-coefficient-endomorphisms-over-the-rational-base",
   "based_on": "1b7a4e52355913397d10176f87d3f6fcdc4f305f",
   "hypotheses": [
     {
@@ -28,15 +28,15 @@
     {
       "kind": "written_proof",
       "covers": "claim",
-      "source": "CyclicCoverReduction.md#rank-two-with-coefficient-endomorphisms-over-the-rational-base",
+      "source": "proofs/CyclicCoverReduction.md#rank-two-with-coefficient-endomorphisms-over-the-rational-base",
       "scope": "Proves the local order classification and sharpness, passage to full Betti homology, ramification of the three maps and constancy of polarized periods. Separates arithmetic twists, accidental fibre endomorphisms and coefficient actions defined only after extension."
     },
     {
       "kind": "lean_proof",
       "covers": "support",
-      "source": "ThreePowers.lean",
+      "source": "lean/ThreePowers.lean",
       "declaration": "Beal.rational_cusp_scalar_square, Beal.rational_cusp_quadratic_ratio, Beal.rational_cusp_cover_indices",
-      "command": "ssh len 'cd /opt/lean/mathlib && PATH=/opt/lean/bin:$PATH lake env lean -j1 --stdin' < ThreePowers.lean",
+      "command": "ssh len 'cd /opt/lean/mathlib && PATH=/opt/lean/bin:$PATH lake env lean -j1 --stdin' < lean/ThreePowers.lean",
       "scope": "Checks the scalar-square identity under inversion, the quadratic eigenvalue identities for all integral traces strictly between -2 and 2, and index divisibility for every sorted triple of finite projective orders. The geometric arguments are written."
     },
     {

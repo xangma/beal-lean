@@ -19,16 +19,16 @@
     {
       "kind": "written_proof",
       "covers": "claim",
-      "source": "LeastHeightDescent.md#descent-on-the-conic-of-the-three-square-classes",
+      "source": "proofs/LeastHeightDescent.md#descent-on-the-conic-of-the-three-square-classes",
       "scope": "A positive primitive sum in those classes has height below H^(71/105). Every minimum-height sum in the classes has a prime of multiplicity one or two in some term."
     },
     {
       "kind": "lean_proof",
       "covers": "support",
-      "source": "ThreePowers.lean",
+      "source": "lean/ThreePowers.lean",
       "scope": "The lower bound for an individual power with the given squarefree part is formalized.",
       "declaration": "Beal.conic_no_power_below_cube",
-      "command": "lake env lean ThreePowers.lean"
+      "command": "lake env lean lean/ThreePowers.lean"
     }
   ],
   "remaining": "A smaller three-power point strictly above the conic minimum is still possible and has not been forced."

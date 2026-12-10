@@ -17,12 +17,12 @@
     {
       "role": "reported",
       "statement": "G=gcd(m_X,m_Y,m_H) is one or two. At G=2 a pair gcd equals two at every height. In any failure all pair gcds exceed two, G=1, and those pair gcds are pairwise coprime. All supports above three are nonempty.",
-      "source": "PairedMultiplicities.md#proof-for-the-two-values-of-the-total-gcd"
+      "source": "proofs/PairedMultiplicities.md#proof-for-the-two-values-of-the-total-gcd"
     },
     {
       "role": "reported",
       "statement": "If all three pairs fail, H>R^5 and R<6H^(1/6).",
-      "source": "BoundedRadicalQuality.md#the-fifth-power-exclusion"
+      "source": "proofs/BoundedRadicalQuality.md#the-fifth-power-exclusion"
     }
   ],
   "claim": "Whenever at least two stripped terms in such a least equality are squares, some pair has multiplicity gcd at most two. Equivalently, if all three pair gcds exceed two, then all three pair gcds are odd.",
@@ -39,31 +39,31 @@
     {
       "kind": "reference",
       "covers": "support",
-      "source": "SharedWholeTerms.md#an-exclusion-at-every-height",
+      "source": "proofs/SharedWholeTerms.md#an-exclusion-at-every-height",
       "scope": "When 2 and 3 are on different terms, the odd-term pair gcd is odd, and if the odd multiple of three has even m_N, another pair gcd must be a power of five. This covers specified placements."
     },
     {
       "kind": "reference",
       "covers": "support",
-      "source": "PairedMultiplicities.md#what-the-two-halves-detect",
+      "source": "proofs/PairedMultiplicities.md#what-the-two-halves-detect",
       "scope": "The earlier pair proof treats both odd terms square and identifies the exception at dyadic depth five with three on the even term."
     },
     {
       "kind": "written_proof",
       "covers": "support",
-      "source": "SquarePairDetection.md",
+      "source": "proofs/SquarePairDetection.md",
       "scope": "The direct radical theorem and the remaining even-edge equations. In the deep split case the small level forces reducibility at five; the shallow odd-square comparison can require the unique level-24 form. Whole-label and sign conditions are retained."
     },
     {
       "kind": "written_proof",
       "covers": "support",
-      "source": "MarkedTenSquare.md",
+      "source": "proofs/MarkedTenSquare.md",
       "scope": "The subsequently proved marked-isogeny exclusion covers every height at dyadic depth at least six."
     },
     {
       "kind": "written_proof",
       "covers": "support",
-      "source": "ShallowSquarePairs.md",
+      "source": "proofs/ShallowSquarePairs.md",
       "scope": "Both depth-four orientations and the depth-five co-owned case are excluded at every height. The remaining signed equation is positive, with the depth-five even summand twice a square, an odd square prime to six, and an odd power height divisible by three of prime label at least seven. The conductor, two norm coordinates, exceptional primes and limitation of descent are checked on those terms."
     }
   ],

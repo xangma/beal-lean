@@ -23,7 +23,7 @@
     {
       "kind": "written_proof",
       "covers": "claim",
-      "source": "CubicSupport.md",
+      "source": "proofs/CubicSupport.md",
       "scope": "The number n is a sum of two rational cubes and the elliptic curve y²=x³−432n² has positive rational rank. The proof gives rank-zero obstructions for specified exponent residues."
     }
   ],

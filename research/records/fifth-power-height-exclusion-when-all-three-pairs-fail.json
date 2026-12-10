@@ -3,32 +3,102 @@
   "schema_version": 2,
   "id": "fifth-power-height-exclusion-when-all-three-pairs-fail",
   "question": "Must a counterexample on which every pair fails have height strictly above the fifth power of its radical?",
-  "source": "BoundedRadicalQuality.md#the-fifth-power-exclusion",
+  "source": "proofs/BoundedRadicalQuality.md#the-fifth-power-exclusion",
   "based_on": "9e5a37ff00e94187c121e474b530219e1b01f2ab",
   "hypotheses": [
-    {"role": "setting", "statement": "Let X+Y=H be primitive in three nonunit positive powers of reduced labels 4 or odd primes, freely and independently chosen. Put R=rad(XYH), and on each term take the gcd of its prime multiplicities above 3, with empty gcd zero."},
-    {"role": "extra", "statement": "All three pair gcds exceed two."},
-    {"role": "reported", "statement": "The ordered pair gcds a<b<c are pairwise coprime, and stripping 2 and 3 leaves powers of the three incident products ab,ac,bc.", "source": "PairedMultiplicities.md#the-remaining-global-equation"},
-    {"role": "reported", "statement": "Every counterexample has H≥2^80 and reciprocal sum of its original labels at most 71/105.", "source": "FullConjecture.md#a-height-estimate-that-would-suffice"},
-    {"role": "reported", "statement": "The complete support-table power test gives R>10^7.", "source": "FullConjecture.md#what-the-complete-support-tables-decide"}
+    {
+      "role": "setting",
+      "statement": "Let X+Y=H be primitive in three nonunit positive powers of reduced labels 4 or odd primes, freely and independently chosen. Put R=rad(XYH), and on each term take the gcd of its prime multiplicities above 3, with empty gcd zero."
+    },
+    {
+      "role": "extra",
+      "statement": "All three pair gcds exceed two."
+    },
+    {
+      "role": "reported",
+      "statement": "The ordered pair gcds a<b<c are pairwise coprime, and stripping 2 and 3 leaves powers of the three incident products ab,ac,bc.",
+      "source": "proofs/PairedMultiplicities.md#the-remaining-global-equation"
+    },
+    {
+      "role": "reported",
+      "statement": "Every counterexample has H≥2^80 and reciprocal sum of its original labels at most 71/105.",
+      "source": "proofs/FullConjecture.md#a-height-estimate-that-would-suffice"
+    },
+    {
+      "role": "reported",
+      "statement": "The complete support-table power test gives R>10^7.",
+      "source": "proofs/FullConjecture.md#what-the-complete-support-tables-decide"
+    }
   ],
   "claim": "At every height on this branch R<6H^(1/6) and H>R^5. More precisely log H/log R>6(1−log(6)/log(10^7)). For every rational 5≤K<6, the additional condition H≤R^K yields H<6^(6K/(6−K)).",
   "connection": "This excludes the whole H≤R^5 range of a hypothetical least counterexample failing all three pairs, previously excluded up to R^4. Every prime support, multiplicity and placement of two and three is allowed.",
   "method": "Use the lcm of each original label and its incident pair-gcd product. The raw reciprocal sum is at most 1/6 except at the edge triple (3,4,5). There, at least one actual prime label is at least seven and is coprime to all three incident products. Its saving gives an exponent at most 11/70.",
   "outcome": "proved",
   "evidence": [
-    {"kind": "written_proof", "covers": "claim", "source": "BoundedRadicalQuality.md#the-fifth-power-exclusion", "scope": "All edge sizes, actual label placements and signs, including exclusion of small labels using the signed fifth-power equation. The effective range and height-search comparison follow."},
-    {"kind": "lean_proof", "covers": "support", "source": "BoundedRadicalQuality.lean", "declaration": "Beal.BoundedRadicalQuality.six_times_edge_sum", "command": "lean BoundedRadicalQuality.lean", "scope": "Cleared reciprocal inequality off the exceptional edge triple for arbitrary ordered integers under the stated coprimality."},
-    {"kind": "lean_proof", "covers": "support", "source": "BoundedRadicalQuality.lean", "declaration": "Beal.BoundedRadicalQuality.extra_label_gain", "command": "lean BoundedRadicalQuality.lean", "scope": "Cleared inequality (3p+1)/(20p)≤11/70 for every p≥7."},
-    {"kind": "lean_proof", "covers": "support", "source": "BoundedRadicalQuality.lean", "declaration": "Beal.BoundedRadicalQuality.fifth_power_search_range", "command": "lean BoundedRadicalQuality.lean", "scope": "Exact comparison 6^30<2^80."},
-    {"kind": "reference", "covers": "support", "source": "https://perso.imj-prg.fr/loic-merel/wp-content/uploads/merel-pub/winding.pdf#page=2", "scope": "Darmon–Merel, Main Theorem (2), signed nontrivial primitive n-th powers summing to a square, n≥4. Applied with n=5 when the third term is a fourth power."},
-    {"kind": "reference", "covers": "support", "source": "https://arxiv.org/pdf/2410.21552#page=2", "scope": "Sikora, §2, published height range. Every nonunit base below height 2^80 has label below 80 and falls within the reported exponent and height limits."},
-    {"kind": "computation", "covers": "support", "source": "verify_full_support.py", "command": "python3 -B verify_full_support.py", "domain": "Existing reduced-label arithmetic below 105, ten published square-term witnesses, and the two pinned support tables with 432,408 and 1,663,449 rows.", "scope": "Replays the height-input arithmetic and filters all 2,045,231 distinct table triples. Zero products were cube-full. The first table gives R>10^7 using von Känel–Matschke's completeness theorem. Sikora's published search is a separate input."}
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "proofs/BoundedRadicalQuality.md#the-fifth-power-exclusion",
+      "scope": "All edge sizes, actual label placements and signs, including exclusion of small labels using the signed fifth-power equation. The effective range and height-search comparison follow."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/BoundedRadicalQuality.lean",
+      "declaration": "Beal.BoundedRadicalQuality.six_times_edge_sum",
+      "command": "lean lean/BoundedRadicalQuality.lean",
+      "scope": "Cleared reciprocal inequality off the exceptional edge triple for arbitrary ordered integers under the stated coprimality."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/BoundedRadicalQuality.lean",
+      "declaration": "Beal.BoundedRadicalQuality.extra_label_gain",
+      "command": "lean lean/BoundedRadicalQuality.lean",
+      "scope": "Cleared inequality (3p+1)/(20p)≤11/70 for every p≥7."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/BoundedRadicalQuality.lean",
+      "declaration": "Beal.BoundedRadicalQuality.fifth_power_search_range",
+      "command": "lean lean/BoundedRadicalQuality.lean",
+      "scope": "Exact comparison 6^30<2^80."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://perso.imj-prg.fr/loic-merel/wp-content/uploads/merel-pub/winding.pdf#page=2",
+      "scope": "Darmon–Merel, Main Theorem (2), signed nontrivial primitive n-th powers summing to a square, n≥4. Applied with n=5 when the third term is a fourth power."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://arxiv.org/pdf/2410.21552#page=2",
+      "scope": "Sikora, §2, published height range. Every nonunit base below height 2^80 has label below 80 and falls within the reported exponent and height limits."
+    },
+    {
+      "kind": "computation",
+      "covers": "support",
+      "source": "scripts/verify_full_support.py",
+      "command": "python3 -B scripts/verify_full_support.py",
+      "domain": "Existing reduced-label arithmetic below 105, ten published square-term witnesses, and the two pinned support tables with 432,408 and 1,663,449 rows.",
+      "scope": "Replays the height-input arithmetic and filters all 2,045,231 distinct table triples. Zero products were cube-full. The first table gives R>10^7 using von Känel–Matschke's completeness theorem. Sikora's published search is a separate input."
+    }
   ],
   "remaining": "Above the excluded quality threshold and below K=6 the effective interval can still contain unchecked heights. A computable cutoff for arbitrary fixed K≥6 remains open. Equalities passing a pair test are outside the claim.",
   "related": [
-    {"relation": "extends", "id": "radical-when-all-three-pairs-fail"},
-    {"relation": "consults", "id": "effective-height-for-bounded-radical-quality"},
-    {"relation": "depends_on", "id": "height-and-radical"}
+    {
+      "relation": "extends",
+      "id": "radical-when-all-three-pairs-fail"
+    },
+    {
+      "relation": "consults",
+      "id": "effective-height-for-bounded-radical-quality"
+    },
+    {
+      "relation": "depends_on",
+      "id": "height-and-radical"
+    }
   ]
 }

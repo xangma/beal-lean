@@ -3,28 +3,82 @@
   "schema_version": 2,
   "id": "fermat-cubic-denominator-and-lift",
   "question": "What denominator and multiple do the two isogenies actually supply on the Fermat cubic?",
-  "source": "FermatCubicDenominator.md",
+  "source": "proofs/FermatCubicDenominator.md",
   "based_on": "10d4191fb379333dc9dede82d9c4e9ab08190ded",
   "hypotheses": [
-    {"role": "setting", "statement": "Take a primitive positive Beal equality X+Y=H in independently reduced powers, allowing all placements, repeated labels and arbitrary base multiplicities. Set M=XYH=nt³ with n cube-free. No base prime, half, or Mordell–Weil generator is prescribed."},
-    {"role": "reported", "statement": "The marked translates on y²=x³+16n² have descent classes starting at [XY²], translated by [1/n]. Its isogeny to the Fermat cubic and the dual compose to multiplication by three.", "source": "CubicSupport.md"},
-    {"role": "extra", "statement": "On the two-cube branch write a³+b³=Z^h=nc³ using signed coprime cube roots. On the separate half branch assume the marked point actually has a rational half and let M₀ be the product of its normalized primitive terms. Least height is needed only in applying earlier least-height indivisibility results."}
+    {
+      "role": "setting",
+      "statement": "Take a primitive positive Beal equality X+Y=H in independently reduced powers, allowing all placements, repeated labels and arbitrary base multiplicities. Set M=XYH=nt³ with n cube-free. No base prime, half, or Mordell–Weil generator is prescribed."
+    },
+    {
+      "role": "reported",
+      "statement": "The marked translates on y²=x³+16n² have descent classes starting at [XY²], translated by [1/n]. Its isogeny to the Fermat cubic and the dual compose to multiplication by three.",
+      "source": "proofs/CubicSupport.md"
+    },
+    {
+      "role": "extra",
+      "statement": "On the two-cube branch write a³+b³=Z^h=nc³ using signed coprime cube roots. On the separate half branch assume the marked point actually has a rational half and let M₀ be the product of its normalized primitive terms. Least height is needed only in applying earlier least-height indivisibility results."
+    }
   ],
   "claim": "All translates have the same forward denominator, 3tG if 3|M and tG/3 otherwise, with G=X²+XY+Y². A translate lifts rationally exactly when its two terms are cubes. The lift (a/c,b/c) gives index three, where Reynolds's dyadic divisibility is automatic. Its nonsingularity at every prime j>3 is characterized by a²−ab+b²=3^[3|Z] L^(3h), L>1. In particular a squarefree Z cannot furnish an eligible lift. For a supplied half, 24|M₀ excludes every proper power in the forward denominator; otherwise no generator at an even index has first denominator divisible by six.",
   "connection": "This determines which powers can survive on these actual points and which reductions or indices prevent applying Reynolds. It gives a restriction on the whole forward denominator when a rational half exists. The two-squarefree-base primitivity theorem also implies the common forward image has no nontrivial integer index on that family.",
   "method": "Compute the plane coordinates of the isogeny and their common content; evaluate the actual three descent classes. Use primitive factorization of a³+b³ and the minimal Weierstrass reduction to identify eligible generators. Compare Reynolds's Theorem 1.3 with the exact 2-adic growth in his Lemma 2.1 at the supplied index.",
   "outcome": "proved",
   "evidence": [
-    {"kind": "written_proof", "covers": "claim", "source": "FermatCubicDenominator.md", "scope": "Proves exact cancellation at 2 and 3, the new coprime factor and power-label test, rational lift criterion, nontrivial factor required of the third base, odd-index obstruction and even-index dichotomy. The control is a primitive sum of two cubes."},
-    {"kind": "lean_proof", "covers": "support", "source": "ThreePowers.lean", "declaration": "Beal.fermat_dual_plane_coordinates", "command": "lake env lean ThreePowers.lean", "scope": "The dual map in plane coordinates after clearing the Weierstrass denominators."},
-    {"kind": "lean_proof", "covers": "support", "source": "ThreePowers.lean", "declaration": "Beal.fermat_denominator_at_three", "command": "lake env lean ThreePowers.lean", "scope": "The two polynomial factorizations giving exact cancellation when 3 does not divide the product."},
-    {"kind": "lean_proof", "covers": "support", "source": "ThreePowers.lean", "declaration": "Beal.marked_tripling_factors", "command": "lake env lean ThreePowers.lean", "scope": "The existing identities for the integral numerators and the cubic norm used on the forward map."},
-    {"kind": "computation", "covers": "support", "source": "verify_fermat_cubic_denominator.py", "command": "python3 -B verify_fermat_cubic_denominator.py", "domain": "All 793 coprime 0<X<Y with H=X+Y≤72, and signed two-cube controls on twists 19, 35 and 133.", "scope": "Checks all three translates by chord arithmetic and the common denominator in lowest terms. Tests the rational lifts, singular-prime criterion, the n=35 triple with 6|W₁, and a denominator W₂ with valuation one at 19."},
-    {"kind": "reference", "covers": "support", "source": "https://doi.org/10.7169/facm/2012.46.1.10", "scope": "Reynolds's Theorem 1.3, its reduction step, Lemma 2.1 and Proposition 2.2 concern the actual plane denominators of multiples of one nontorsion point."}
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "proofs/FermatCubicDenominator.md",
+      "scope": "Proves exact cancellation at 2 and 3, the new coprime factor and power-label test, rational lift criterion, nontrivial factor required of the third base, odd-index obstruction and even-index dichotomy. The control is a primitive sum of two cubes."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/ThreePowers.lean",
+      "declaration": "Beal.fermat_dual_plane_coordinates",
+      "command": "lake env lean lean/ThreePowers.lean",
+      "scope": "The dual map in plane coordinates after clearing the Weierstrass denominators."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/ThreePowers.lean",
+      "declaration": "Beal.fermat_denominator_at_three",
+      "command": "lake env lean lean/ThreePowers.lean",
+      "scope": "The two polynomial factorizations giving exact cancellation when 3 does not divide the product."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/ThreePowers.lean",
+      "declaration": "Beal.marked_tripling_factors",
+      "command": "lake env lean lean/ThreePowers.lean",
+      "scope": "The existing identities for the integral numerators and the cubic norm used on the forward map."
+    },
+    {
+      "kind": "computation",
+      "covers": "support",
+      "source": "scripts/verify_fermat_cubic_denominator.py",
+      "command": "python3 -B scripts/verify_fermat_cubic_denominator.py",
+      "domain": "All 793 coprime 0<X<Y with H=X+Y≤72, and signed two-cube controls on twists 19, 35 and 133.",
+      "scope": "Checks all three translates by chord arithmetic and the common denominator in lowest terms. Tests the rational lifts, singular-prime criterion, the n=35 triple with 6|W₁, and a denominator W₂ with valuation one at 19."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://doi.org/10.7169/facm/2012.46.1.10",
+      "scope": "Reynolds's Theorem 1.3, its reduction step, Lemma 2.1 and Proposition 2.2 concern the actual plane denominators of multiples of one nontorsion point."
+    }
   ],
   "remaining": "For an unrestricted equality the maps supply neither a suitable even index nor an inherited perfect power of the whole forward denominator. Extra powers at the lift can occur at index one. No new primitive Beal equality is excluded.",
   "related": [
-    {"relation": "extends", "id": "perfect-power-denominator-on-the-fermat-cubic"},
-    {"relation": "depends_on", "id": "indivisible-cubic-point-from-two-squarefree-bases"}
+    {
+      "relation": "extends",
+      "id": "perfect-power-denominator-on-the-fermat-cubic"
+    },
+    {
+      "relation": "depends_on",
+      "id": "indivisible-cubic-point-from-two-squarefree-bases"
+    }
   ]
 }

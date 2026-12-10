@@ -19,7 +19,7 @@
     {
       "kind": "written_proof",
       "covers": "claim",
-      "source": "ModularDegree.md",
+      "source": "proofs/ModularDegree.md",
       "scope": "The p-adic valuation of the optimal modular degree is at least the sum over odd q dividing B of 1+v_p(v_q(B)), including q=p."
     }
   ],

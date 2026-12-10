@@ -3,26 +3,60 @@
   "schema_version": 2,
   "id": "largest-exponent-pair-near-equal-summands",
   "question": "Do nearly equal summands bound the product of the two largest exponents?",
-  "source": "ThreePowers.md#the-two-largest-exponents-near-equal-summands",
+  "source": "proofs/ThreePowers.md#the-two-largest-exponents-near-equal-summands",
   "based_on": "7cdd1577282c0c1e48de0569b1afd84f755e9bdb",
   "hypotheses": [
-    {"role": "setting", "statement": "Take any primitive positive equality X=Aʳ, Y=Bˢ, X+Y=H=Cᵘ, with pairwise coprime bases greater than one and each reduced exponent independently 4 or an odd prime. Write e₁≤e₂≤e₃ for the labels with multiplicity, L=log H, and D=|X−Y|. The equation gives D=|H−2X|=|H−2Y|>0. There are no assumptions on placement, prime factors or least height."},
-    {"role": "extra", "statement": "Fix a rational 0<ε<1. Test the range D≤H^(1−ε). Exact addition supplies the three expressions for D. Only summands sufficiently close in real size satisfy this extra inequality."},
-    {"role": "reported", "statement": "The unrestricted exponent–height theorem bounds the two smallest exponents using the even term. The two-logarithm estimate in its proof compares two exact powers with their own base heights.", "source": "ThreePowers.md#the-two-smallest-exponents-and-the-height"}
+    {
+      "role": "setting",
+      "statement": "Take any primitive positive equality X=Aʳ, Y=Bˢ, X+Y=H=Cᵘ, with pairwise coprime bases greater than one and each reduced exponent independently 4 or an odd prime. Write e₁≤e₂≤e₃ for the labels with multiplicity, L=log H, and D=|X−Y|. The equation gives D=|H−2X|=|H−2Y|>0. There are no assumptions on placement, prime factors or least height."
+    },
+    {
+      "role": "extra",
+      "statement": "Fix a rational 0<ε<1. Test the range D≤H^(1−ε). Exact addition supplies the three expressions for D. Only summands sufficiently close in real size satisfy this extra inequality."
+    },
+    {
+      "role": "reported",
+      "statement": "The unrestricted exponent–height theorem bounds the two smallest exponents using the even term. The two-logarithm estimate in its proof compares two exact powers with their own base heights.",
+      "source": "proofs/ThreePowers.md#the-two-smallest-exponents-and-the-height"
+    }
   ],
   "claim": "For each rational 0<ε<1 there is an effectively computable C(ε) such that every equality in the stated range satisfies e₂e₃≤C(ε) log H, uniformly over all three varying bases and labels.",
   "connection": "This would exclude any equality with both D≤H^(1−ε) and e₂e₃>C(ε) log H, including when the largest label is on the right or when the third label is small. Heights at fixed labels and equalities with larger summand difference would remain open.",
   "method": "Compare X/Y, 2X/H and 2Y/H using the same nonzero D. Track the dependence on both moving bases and on the coefficient 2 in the latter two comparisons. First test an effective bound with an extra factor 1+log L for each pair. Determine whether that factor can be removed for the pairs involving H and specify the exact loss if it persists. Include either placement of the even term and multiplicative dependence involving the base 2.",
   "outcome": "inconclusive",
   "evidence": [
-    {"kind": "written_proof", "covers": "support", "source": "ThreePowers.md#a-height-restriction-from-the-even-term", "scope": "Gives the effective archimedean two-logarithm inequality used when a ratio of two independent powers is close to one. The comparisons with 2X/H or 2Y/H also contain the fixed factor two."},
-    {"kind": "reference", "covers": "support", "source": "https://www.mathnet.ru/eng/im314", "scope": "Matveev gives an effective bound for a nonzero linear form in logarithms. The sharper placement of the coefficient height yields the logarithm of the smaller label for a pair involving H."},
-    {"kind": "written_proof", "covers": "support", "source": "ThreePowers.md#the-two-largest-exponents-near-equal-summands", "scope": "A change of the rational generators reduces the residual logarithm to that of an exponent remainder. Cancelling log 2 between the two shifted forms cancels u log C as well. A family of prime labels and real scales verifies that all three resulting exponent inequalities together permit unbounded e₂e₃/L. This is a control on those inequalities only."}
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "proofs/ThreePowers.md#a-height-restriction-from-the-even-term",
+      "scope": "Gives the effective archimedean two-logarithm inequality used when a ratio of two independent powers is close to one. The comparisons with 2X/H or 2Y/H also contain the fixed factor two."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://www.mathnet.ru/eng/im314",
+      "scope": "Matveev gives an effective bound for a nonzero linear form in logarithms. The sharper placement of the coefficient height yields the logarithm of the smaller label for a pair involving H."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "proofs/ThreePowers.md#the-two-largest-exponents-near-equal-summands",
+      "scope": "A change of the rational generators reduces the residual logarithm to that of an exponent remainder. Cancelling log 2 between the two shifted forms cancels u log C as well. A family of prime labels and real scales verifies that all three resulting exponent inequalities together permit unbounded e₂e₃/L. This is a control on those inequalities only."
+    }
   ],
   "remaining": "For distinct labels, no pure dyadic base and a largest pair involving H, its exponent remainder and u/min(r,s) can both grow in these inequalities. The bound for integer equalities with no residual logarithm still needs an independent restriction or a stronger estimate. Equalities with D>H^(1−ε) are outside the question.",
   "related": [
-    {"relation": "consults", "id": "least-exponent-product-at-common-dyadic-depth"},
-    {"relation": "consults", "id": "four-balanced-exponent-triples-for-fixed-bases"},
-    {"relation": "consults", "id": "least-exponent-product-at-full-dyadic-precision"}
+    {
+      "relation": "consults",
+      "id": "least-exponent-product-at-common-dyadic-depth"
+    },
+    {
+      "relation": "consults",
+      "id": "four-balanced-exponent-triples-for-fixed-bases"
+    },
+    {
+      "relation": "consults",
+      "id": "least-exponent-product-at-full-dyadic-precision"
+    }
   ]
 }

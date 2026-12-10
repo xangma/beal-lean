@@ -19,7 +19,7 @@
     {
       "kind": "written_proof",
       "covers": "claim",
-      "source": "FreyDivisionFields.md#the-equality-supplies-a-transvection",
+      "source": "proofs/FreyDivisionFields.md#the-equality-supplies-a-transvection",
       "scope": "The image on E[p] is GL₂(F_p) for every such p. Each p has an odd prime in XYH whose multiplicity is indivisible by p."
     }
   ],

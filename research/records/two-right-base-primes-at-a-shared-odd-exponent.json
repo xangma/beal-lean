@@ -23,9 +23,9 @@
     {
       "kind": "lean_proof",
       "covers": "claim",
-      "source": "Beal.lean",
+      "source": "lean/Beal.lean",
       "declaration": "Beal.two_prime_divisors_of_common_exponent",
-      "command": "lake env lean Beal.lean",
+      "command": "lake env lean lean/Beal.lean",
       "scope": "Returns distinct primes of C and proves divisibility of one prime minus one by 2q."
     }
   ],

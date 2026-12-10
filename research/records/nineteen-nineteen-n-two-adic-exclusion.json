@@ -24,23 +24,23 @@
     {
       "kind": "written_proof",
       "covers": "claim",
-      "source": "NineteenNineteenNTwoAdic.md",
+      "source": "proofs/NineteenNineteenNTwoAdic.md",
       "scope": "Complete unconditional proof of Part (1) (a^{19}+b^{19}=dc^p, v₂(ab)≠1) and Part (2) (a^{19}+b^{19}=c^n, v₂(ab)≠1)."
     },
     {
       "kind": "computation",
       "covers": "support",
-      "source": "verify_nineteen_nineteen_n_two_adic.py",
-      "command": "python3 -I -B verify_nineteen_nineteen_n_two_adic.py",
+      "source": "scripts/verify_nineteen_nineteen_n_two_adic.py",
+      "command": "python3 -I -B scripts/verify_nineteen_nineteen_n_two_adic.py",
       "domain": "Pure-stdlib zero-float verification: K₀ unit group & h^+(K₀)=1; all 256 (a,b) mod 16 + boundary controls under 2-adic Tate; all 72 nonzero (a,b) mod 9; 259 19-adic Type II/IV tests; 4 maximal orders of B=(-1,-1)_{K₀} (disc 19⁸·2⁶, mass 7/4); 39×39 Brandt matrices for ψ₁, ψ₃, ψ₆ at q=7,11,31 with Cremona controls 38a1/38b1/76a1 and all 36 commutativity pairs; exact determinant GCDs over ℤ[ζ₃] across all 5 triples in T₇ and 7 triples in T₁₁; and Diophantine sweep across 82 full-factored pairs + 2028 pairs + 1000 large pairs.",
       "scope": "Zero anomalies across all checks; all q=7 determinant GCDs divide 2^{13}·3 and all q=11 determinant GCDs divide 2^{15} (elapsed 31.35s)."
     },
     {
       "kind": "lean_proof",
       "covers": "support",
-      "source": "NineteenNineteenNTwoAdic.lean",
+      "source": "lean/NineteenNineteenNTwoAdic.lean",
       "declaration": "Beal.NineteenNineteenNTwoAdic.universal_q2_type_IV",
-      "command": "lake env lean NineteenNineteenNTwoAdic.lean",
+      "command": "lake env lean lean/NineteenNineteenNTwoAdic.lean",
       "scope": "Formally certifies cubic_field_invariants, eichler_mass_and_brandts_dim, universal_q2_type_IV, controls_delta_v2, and trace_sets_q7_and_q11 with zero sorry and standard axioms only."
     },
     {

@@ -17,12 +17,12 @@
     {
       "role": "reported",
       "statement": "G is one or two and H≤R⁵ supplies a pair with multiplicity gcd at most two.",
-      "source": "BoundedRadicalQuality.md#the-fifth-power-exclusion"
+      "source": "proofs/BoundedRadicalQuality.md#the-fifth-power-exclusion"
     },
     {
       "role": "reported",
       "statement": "Every such equality has H≥2^80 and R>10^7.",
-      "source": "FullConjecture.md#what-the-complete-support-tables-decide"
+      "source": "proofs/FullConjecture.md#what-the-complete-support-tables-decide"
     }
   ],
   "claim": "If H≤R³ or both G=2 and H≤R⁵, distinct terms U,V have actual labels p≥5 prime and e, with primes ℓ|V, q|U both ≥5, ℓ≠p, p∤v_ℓ(V), e∤v_q(U). At H≤R⁵ any failure has G=1. Its three terms and all available labels obey (4)–(6) in the proof, with p=5 or 7, its prime on the small-labelled odd term, and both 2 and 3 on the remaining even term. Such failures have only finitely many possible heights.",
@@ -33,67 +33,67 @@
     {
       "kind": "written_proof",
       "covers": "claim",
-      "source": "ReciprocalWitnesses.md",
+      "source": "proofs/ReciprocalWitnesses.md",
       "scope": "Written proof of both all-height witness ranges, the whole-label classification of failure at H≤R⁵ in (4)–(6), and finiteness by reduction to at most 52 fixed coefficient equations."
     },
     {
       "kind": "lean_proof",
       "covers": "support",
-      "source": "ReciprocalWitnesses.lean",
+      "source": "lean/ReciprocalWitnesses.lean",
       "declaration": "Beal.ReciprocalWitnesses.dvd_gcdAway",
-      "command": "lean ReciprocalWitnesses.lean",
+      "command": "lean lean/ReciprocalWitnesses.lean",
       "scope": "For every finite support list, divisibility of the gcd after deleting p is exactly divisibility of all remaining valuations, including the empty list."
     },
     {
       "kind": "lean_proof",
       "covers": "support",
-      "source": "ReciprocalWitnesses.lean",
+      "source": "lean/ReciprocalWitnesses.lean",
       "declaration": "Beal.ReciprocalWitnesses.detects_both_on_a_pair",
-      "command": "lean ReciprocalWitnesses.lean",
+      "command": "lean lean/ReciprocalWitnesses.lean",
       "scope": "At any height a pair of positive gcd at most two has a member whose multiplicity gcd is divisible by neither of the other two designated labels. An actual retained prime above 3 for that member can therefore be used on whichever companion contains it."
     },
     {
       "kind": "lean_proof",
       "covers": "support",
-      "source": "ReciprocalWitnesses.lean",
+      "source": "lean/ReciprocalWitnesses.lean",
       "declaration": "Beal.ReciprocalWitnesses.residual_depths_five",
-      "command": "lean ReciprocalWitnesses.lean",
+      "command": "lean lean/ReciprocalWitnesses.lean",
       "scope": "Full Fermat-quotient equivalence for both depth residues at p=5."
     },
     {
       "kind": "lean_proof",
       "covers": "support",
-      "source": "ReciprocalWitnesses.lean",
+      "source": "lean/ReciprocalWitnesses.lean",
       "declaration": "Beal.ReciprocalWitnesses.residual_depths_seven",
-      "command": "lean ReciprocalWitnesses.lean",
+      "command": "lean lean/ReciprocalWitnesses.lean",
       "scope": "Full Fermat-quotient equivalence for both depth residues at p=7."
     },
     {
       "kind": "lean_proof",
       "covers": "support",
-      "source": "ReciprocalWitnesses.lean",
+      "source": "lean/ReciprocalWitnesses.lean",
       "declaration": "Beal.ReciprocalWitnesses.radical_endpoints",
-      "command": "lean ReciprocalWitnesses.lean",
+      "command": "lean lean/ReciprocalWitnesses.lean",
       "scope": "Exact cleared integer comparisons used at the corners, large-label cutoff, height floor, and growing-index estimate. The convexity and valuation argument are written."
     },
     {
       "kind": "lean_proof",
       "covers": "support",
-      "source": "ReciprocalWitnesses.lean",
+      "source": "lean/ReciprocalWitnesses.lean",
       "declaration": "Beal.ReciprocalWitnesses.coefficient_count",
-      "command": "lean ReciprocalWitnesses.lean",
+      "command": "lean lean/ReciprocalWitnesses.lean",
       "scope": "The 16 and 36 choices of coefficient residues give 52 equations."
     },
     {
       "kind": "written_proof",
       "covers": "support",
-      "source": "MixedPowerAssignments.md#a-cube-and-a-fourth-power",
+      "source": "proofs/MixedPowerAssignments.md#a-cube-and-a-fourth-power",
       "scope": "For one cube and one fourth power the signed p-th power target is prime to six, in all placements."
     },
     {
       "kind": "written_proof",
       "covers": "support",
-      "source": "ReciprocalRadical.md#the-partition",
+      "source": "proofs/ReciprocalRadical.md#the-partition",
       "scope": "Published signed small-label exclusions for the two cubes, the cube with a fourth power, and the two fourth powers used at 5 or 7."
     },
     {
@@ -123,15 +123,15 @@
     {
       "kind": "computation",
       "covers": "support",
-      "source": "verify_full_support.py",
-      "command": "python3 -B verify_full_support.py",
+      "source": "scripts/verify_full_support.py",
+      "command": "python3 -B scripts/verify_full_support.py",
       "domain": "The two hash-pinned published support tables with 432,408 and 1,663,449 ordered triples.",
       "scope": "Replays the known R>10^7 input at every height. Neither table contains a triple with cube-full product. Completeness uses von Känel–Matschke's Theorem B. The H≥2^80 input uses Sikora's independent published search."
     },
     {
       "kind": "written_proof",
       "covers": "support",
-      "source": "OddSquareWitnesses.md",
+      "source": "proofs/OddSquareWitnesses.md",
       "scope": "Subsequent proof gives a reciprocal pair for two whole odd squares at every height, with a choice among whole labels. Any still-uncovered equality has a nonsquare odd term.",
       "revision": "dd1aa0a4df79e53fa4d908f648fe4af6ab432a7b"
     }

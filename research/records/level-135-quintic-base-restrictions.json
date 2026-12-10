@@ -23,7 +23,7 @@
     {
       "kind": "written_proof",
       "covers": "claim",
-      "source": "Level135.md#prime-divisors-of-the-quintic-base",
+      "source": "proofs/Level135.md#prime-divisors-of-the-quintic-base",
       "scope": "Then 30 divides A, p does not divide C, B has no prime factor 7 or 13 modulo 15, and p dividing B requires p≡−1 modulo 15."
     }
   ],

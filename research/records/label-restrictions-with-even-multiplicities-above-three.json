@@ -3,24 +3,51 @@
   "schema_version": 2,
   "id": "label-restrictions-with-even-multiplicities-above-three",
   "question": "Which repeated prime and fourth-power placements can occur when all multiplicities above three are even?",
-  "source": "SquareProductDescent.md#which-labels-remain",
+  "source": "proofs/SquareProductDescent.md#which-labels-remain",
   "based_on": "11d5d9f09a47d8ba9256adcd3f3a08b95eeaa8fd",
   "hypotheses": [
-    {"role": "setting", "statement": "A primitive positive equality in three nonunit powers with independent reduced labels and arbitrary base multiplicities, at any height."},
-    {"role": "extra", "statement": "For the repeated-prime conclusion assume all valuations of XYH at prime divisors above three are even. For the fourth-power conclusion it suffices that both odd terms are squares and the even term carries a prime label e≥7."}
+    {
+      "role": "setting",
+      "statement": "A primitive positive equality in three nonunit powers with independent reduced labels and arbitrary base multiplicities, at any height."
+    },
+    {
+      "role": "extra",
+      "statement": "For the repeated-prime conclusion assume all valuations of XYH at prime divisors above three are even. For the fourth-power conclusion it suffices that both odd terms are squares and the even term carries a prime label e≥7."
+    }
   ],
   "claim": "Under the first hypothesis no two terms can both admit the same prime exponent p≥5. Under the second, neither odd term can be a fourth power.",
   "connection": "For either indicated disallowed placement the even-multiplicity branch is excluded without a height or support bound. With two square odd terms the fourth-power restriction also covers even terms of arbitrary squarefree part.",
   "method": "Isolate the term outside a shared pair as Cz² with C=1,2,3,6 and absorb signs into the p-th powers. For an odd fourth power the odd-square halves give a primitive signed x^e+2^(e−2)y^e=z². Apply Bennett–Skinner Theorems 1.1 and 1.2, respectively, including all exceptions and the unit product at even base two.",
   "outcome": "proved",
   "evidence": [
-    {"kind": "written_proof", "covers": "claim", "source": "SquareProductDescent.md#which-labels-remain", "scope": "Checks coefficients, both signs, primitivity, exponent seven, nonunits and the power-of-two boundary."},
-    {"kind": "reference", "covers": "support", "source": "https://doi.org/10.4153/CJM-2004-002-2", "scope": "Bennett–Skinner Theorem 1.1 for C∈{1,2,3,6} and Theorem 1.2 for C=1, α=e−2≥2."},
-    {"kind": "reference", "covers": "support", "source": "https://people.math.harvard.edu/~elkies/nature.html", "scope": "Both rational noncusps of X₀(14) have complex multiplication. Bennett–Skinner Corollary 2.2 excludes them on the nonunit inputs at seven."}
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "proofs/SquareProductDescent.md#which-labels-remain",
+      "scope": "Checks coefficients, both signs, primitivity, exponent seven, nonunits and the power-of-two boundary."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://doi.org/10.4153/CJM-2004-002-2",
+      "scope": "Bennett–Skinner Theorem 1.1 for C∈{1,2,3,6} and Theorem 1.2 for C=1, α=e−2≥2."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://people.math.harvard.edu/~elkies/nature.html",
+      "scope": "Both rational noncusps of X₀(14) have complex multiplication. Bennett–Skinner Corollary 2.2 excludes them on the nonunit inputs at seven."
+    }
   ],
   "remaining": "Different odd labels, a repeated label three, or one odd fourth power when the even term has small exponent can escape these two comparisons. No coprime-base equality is constructed.",
   "related": [
-    {"relation": "extends", "id": "odd-multiplicity-above-three-at-least-height"},
-    {"relation": "consults", "id": "two-odd-primes-in-the-even-base-of-an-odd-square-equality"}
+    {
+      "relation": "extends",
+      "id": "odd-multiplicity-above-three-at-least-height"
+    },
+    {
+      "relation": "consults",
+      "id": "two-odd-primes-in-the-even-base-of-an-odd-square-equality"
+    }
   ]
 }

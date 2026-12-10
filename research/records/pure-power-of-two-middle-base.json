@@ -19,7 +19,7 @@
     {
       "kind": "written_proof",
       "covers": "claim",
-      "source": "ModularityBridge.md#a-pure-power-of-two",
+      "source": "proofs/ModularityBridge.md#a-pure-power-of-two",
       "scope": "For each fixed d,e one can effectively bound p and both outside bases, including repeated exponents, cubes and fourth powers."
     }
   ],

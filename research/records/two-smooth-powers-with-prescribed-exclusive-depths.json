@@ -3,7 +3,7 @@
   "schema_version": 2,
   "id": "two-smooth-powers-with-prescribed-exclusive-depths",
   "question": "Can both exclusive types occur at arbitrary prescribed primes after exact addition with two genuine smooth powers?",
-  "source": "MedianPowerRemainders.md#an-additive-control-for-the-exclusive-primes",
+  "source": "proofs/MedianPowerRemainders.md#an-additive-control-for-the-exclusive-primes",
   "based_on": "3e8567235310b946d2f569dbfd82d7b1b39197db",
   "hypotheses": [
     {
@@ -19,16 +19,16 @@
     {
       "kind": "written_proof",
       "covers": "claim",
-      "source": "MedianPowerRemainders.md#an-additive-control-for-the-exclusive-primes",
+      "source": "proofs/MedianPowerRemainders.md#an-additive-control-for-the-exclusive-primes",
       "scope": "Gives the construction and infinite indices, both independent smooth labels, primes equal to labels, a global failure certificate, and the optional non-m-th-power condition on the two smooth terms."
     },
     {
       "kind": "computation",
       "covers": "support",
-      "source": "verify_median_power_remainders.py",
+      "source": "scripts/verify_median_power_remainders.py",
       "scope": "Direct modular exponentiation at the final common index gives unit part 1 modulo q² at all three primes. At 5 its depth six excludes the eleventh power.",
       "domain": "r=5, s=7, m=11, S₂={11}, S₃={7}, q₀=5. The CRT index and the exact depths 33,22,6 are printed by the replay.",
-      "command": "python3 -B verify_median_power_remainders.py"
+      "command": "python3 -B scripts/verify_median_power_remainders.py"
     }
   ],
   "remaining": "The other prime divisors of the actual difference are unrestricted. The control provides neither a bound on J nor a counterexample with all three genuine global powers.",

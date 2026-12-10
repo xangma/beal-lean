@@ -23,7 +23,7 @@
     {
       "kind": "written_proof",
       "covers": "claim",
-      "source": "JointCuspRunge.md",
+      "source": "proofs/JointCuspRunge.md",
       "scope": "The prime exponent p is bounded by a computable P(d,e) independent of ℓ,k,m and both outside bases."
     }
   ],

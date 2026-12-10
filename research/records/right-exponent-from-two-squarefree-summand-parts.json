@@ -17,7 +17,7 @@
     {
       "role": "reported",
       "statement": "The oriented ideal class in K=Q(√(−FG)) has order dividing p. If it is nontrivial, p divides the computable class number. If it is trivial, there is a conjugate pair giving complementary Lehmer factors at index p and a distinct prime ℓ outside 2FG on each square root such that p divides ℓ−(−FG/ℓ), with the Legendre symbol in parentheses.",
-      "source": "QuadraticPowerDescent.md#odd-right-base-with-other-squarefree-parts"
+      "source": "proofs/QuadraticPowerDescent.md#odd-right-base-with-other-squarefree-parts"
     }
   ],
   "claim": "There is a computable function P(F,G) that bounds p on this entire odd-right-base branch of primitive three-power equalities, independently of the right base, both summand bases and their labels.",
@@ -28,13 +28,13 @@
     {
       "kind": "written_proof",
       "covers": "support",
-      "source": "QuadraticPowerDescent.md#odd-right-base-and-two-squarefree-left-bases",
+      "source": "proofs/QuadraticPowerDescent.md#odd-right-base-and-two-squarefree-left-bases",
       "scope": "For squarefree larger-than-one left bases and odd left exponents the oriented class has exact order twice the right exponent. The proof tracks the complementary coordinates. General base multiplicities fall outside the exact-order theorem."
     },
     {
       "kind": "written_proof",
       "covers": "support",
-      "source": "QuadraticPowerDescent.md#odd-right-base-with-other-squarefree-parts",
+      "source": "proofs/QuadraticPowerDescent.md#odd-right-base-with-other-squarefree-parts",
       "scope": "For general squarefree parts at an odd right base this gives the ideal-class alternative and a different prime on each coordinate in the principal case. It proves existence and an order congruence for the primes, without bounding the index from F and G alone."
     },
     {
@@ -52,22 +52,31 @@
     {
       "kind": "written_proof",
       "covers": "support",
-      "source": "ComplementaryLehmerPowers.md",
+      "source": "proofs/ComplementaryLehmerPowers.md",
       "scope": "Gives the exact four power conditions and all exceptional primes, an effective bound on a specified support range at any height, and a strict descent at least height if p∤AB and C is itself an admissible power. Constructs primitive global norms with powered prefactors and simultaneous prescribed first valuations. The controls omit the two final summand powers."
     },
     {
       "kind": "computation",
       "covers": "support",
-      "source": "verify_complementary_lehmer.py",
-      "command": "python3 -I -B verify_complementary_lehmer.py",
+      "source": "scripts/verify_complementary_lehmer.py",
+      "command": "python3 -I -B scripts/verify_complementary_lehmer.py",
       "domain": "The homogeneous norm identity at p=31, seven choices of generator, the primitive norm of (2+i)^31 and one primitive global CRT norm at p=31 with reduced summand tests 3 and 5.",
       "scope": "Checks every binomial coefficient of the norm identity, both correction positions, exact factorization and orders at the Gaussian seed, and two allowed and two failing first valuations in one primitive norm. The all-index identities and class-group descent are written proofs."
     }
   ],
   "remaining": "Above the class number the remaining obligation is to rule out both entire p-adjusted Lehmer factors being powers of the required exponents on the same generator with both corrected prefactors powers. Selected first valuations can meet the tests, and no positive share outside the allowed primes is forced here. An unrestricted odd C need not furnish a third power in the smaller sum. Even C has a different dyadic ideal, and F,G may grow in a counterexample.",
   "related": [
-    {"relation": "consults", "id": "squarefree-parts-of-the-two-summands-at-a-dyadic-target"},
-    {"relation": "consults", "id": "primitive-denominator-primes-at-the-largest-index-prime-power"},
-    {"relation": "consults", "id": "rank-ten-from-a-primitive-point-on-the-diagonal-sextic"}
+    {
+      "relation": "consults",
+      "id": "squarefree-parts-of-the-two-summands-at-a-dyadic-target"
+    },
+    {
+      "relation": "consults",
+      "id": "primitive-denominator-primes-at-the-largest-index-prime-power"
+    },
+    {
+      "relation": "consults",
+      "id": "rank-ten-from-a-primitive-point-on-the-diagonal-sextic"
+    }
   ]
 }

@@ -19,7 +19,7 @@
     {
       "kind": "written_proof",
       "covers": "claim",
-      "source": "MarkedVectorQuotients.md#a-divisor-with-only-constant-sections",
+      "source": "proofs/MarkedVectorQuotients.md#a-divisor-with-only-constant-sections",
       "scope": "All q−1 scalar translates of [P−C] are linearly independent over the integers. The rational character factor of order m dividing q−1 therefore has rank at least φ(m)."
     }
   ],

@@ -19,10 +19,10 @@
     {
       "kind": "lean_proof",
       "covers": "claim",
-      "source": "Beal.lean",
+      "source": "lean/Beal.lean",
       "scope": "The stated common-prime conclusion holds for all the quantified exponents.",
       "declaration": "Beal.commonPrime_of_bases_le_six",
-      "command": "lake env lean Beal.lean"
+      "command": "lake env lean lean/Beal.lean"
     }
   ],
   "remaining": "The base bound is essential to this proof."

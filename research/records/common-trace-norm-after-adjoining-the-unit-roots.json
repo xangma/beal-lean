@@ -17,7 +17,7 @@
     {
       "role": "reported",
       "statement": "Above each ℓ|E outside 2Dpq, Rₐ reduces to 1 and v(Rₐ−1)=vℓ(E)/2. The original even power makes this depth divisible by s/gcd(2,s). At an odd height its imaginary root is automatic. Missing roots can occur on nonsplit real summands with a nonzero ordinary unit residue.",
-      "source": "CommonEvenOrderPrimes.md#splitting-signs-depths-and-the-surviving-unit"
+      "source": "proofs/CommonEvenOrderPrimes.md#splitting-signs-depths-and-the-surviving-unit"
     },
     {
       "role": "setting",
@@ -32,37 +32,37 @@
     {
       "kind": "written_proof",
       "covers": "support",
-      "source": "CommonEvenOrderPrimes.md#the-two-factorizations-on-the-same-integer",
+      "source": "proofs/CommonEvenOrderPrimes.md#the-two-factorizations-on-the-same-integer",
       "scope": "When both roots are intrinsic, the trace factorizations on the same even integer yield the exact common divisor after corrections at the labels."
     },
     {
       "kind": "written_proof",
       "covers": "support",
-      "source": "CommonEvenOrderPrimes.md#splitting-signs-depths-and-the-surviving-unit",
+      "source": "proofs/CommonEvenOrderPrimes.md#splitting-signs-depths-and-the-surviving-unit",
       "scope": "Gives the two signed rational orders at common ordinary cofactor primes under intrinsic extraction and identifies the real-unit obstruction."
     },
     {
       "kind": "written_proof",
       "covers": "support",
-      "source": "IntrinsicFactorMultipliers.md#ordinary-units-and-the-exact-finite-list-criterion",
+      "source": "proofs/IntrinsicFactorMultipliers.md#ordinary-units-and-the-exact-finite-list-criterion",
       "scope": "Identifies the ordinary real unit class modulo each label that remains after ideal extraction."
     },
     {
       "kind": "written_proof",
       "covers": "support",
-      "source": "IntrinsicFactorMultipliers.md#what-the-two-companion-powers-impose",
+      "source": "proofs/IntrinsicFactorMultipliers.md#what-the-two-companion-powers-impose",
       "scope": "Gives the fixed valuations and the local power conditions on the companion support."
     },
     {
       "kind": "written_proof",
       "covers": "claim",
-      "source": "CommonTraceNorm.md#a-fixed-conic-with-the-wrong-rational-sign",
+      "source": "proofs/CommonTraceNorm.md#a-fixed-conic-with-the-wrong-rational-sign",
       "scope": "At fixed D=7 and arbitrary distinct p,q>21 the same primitive conic sum realizes two good primes, with positive unsigned contribution, wrong rational p sign and exact prescribed local fourth-power depths. The q label is global. The other two maximal global exponents are two. A genuine nonzero ordinary unit class gives identical local radical algebras at the tested primes, with local scalars only."
     },
     {
       "kind": "counterexample",
       "covers": "claim",
-      "source": "verify_common_trace_norm.py",
+      "source": "scripts/verify_common_trace_norm.py",
       "witness": "D=7, p=23, q=29, a=1362637736464146204810552803539306213615633999, z=((7a²)^29+1)/2, u=z−1. In u²+(7a²)^29=z², ℓ=46691 has nℓ=88/23, χᵢ=−1, ℓ≡1 mod 23 and signed contribution zero. All relative residue degrees are one. At 166867 the nonidentity degrees are 11 and nℓ=176/23, again signed zero.",
       "scope": "Counterexample to the inference from completed data. The even term is locally fourth-powered and the first odd term locally 23rd-powered at both primes. Globally v₃(u²)=v₁₁(z²)=2; the ratio’s ideal obstruction there comes from 3. The proof also realizes the local unit-radical condition at both primes. This is not a primitive three-power counterexample."
     }

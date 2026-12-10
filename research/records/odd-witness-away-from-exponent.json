@@ -13,7 +13,7 @@
     {
       "role": "extra",
       "statement": "Assume p ≡ 3 or 5 (mod 8), or p divides n.",
-      "source": "DiagonalFreyPrime.md"
+      "source": "proofs/DiagonalFreyPrime.md"
     }
   ],
   "claim": "There is an odd prime ℓ ≠ p for which p does not divide vℓ(XYH).",
@@ -24,16 +24,16 @@
     {
       "kind": "written_proof",
       "covers": "claim",
-      "source": "DiagonalFreyPrime.md",
+      "source": "proofs/DiagonalFreyPrime.md",
       "scope": "The two conditional tests and the published arithmetic inputs establish the claim on the specified range."
     },
     {
       "kind": "lean_proof",
       "covers": "support",
-      "source": "ThreePowers.lean",
+      "source": "lean/ThreePowers.lean",
       "scope": "This declaration checks the finite base-two non-Wieferich calculation for 5 ≤ p < 350.",
       "declaration": "Beal.diagonal_prime_nonwieferich_below_350",
-      "command": "lake env lean ThreePowers.lean",
+      "command": "lake env lean lean/ThreePowers.lean",
       "revision": "8b5e69471f6dc8c01a377d11d3b7a5fae0d4f52d"
     }
   ],

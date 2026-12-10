@@ -3,29 +3,83 @@
   "schema_version": 2,
   "id": "fourteenth-power-height-exclusion-when-all-three-pairs-fail",
   "question": "Must failure of all three pair tests put the height above the fourteenth power of the radical?",
-  "source": "CubicPairDetection.md#the-radical-in-every-remaining-failure",
+  "source": "proofs/CubicPairDetection.md#the-radical-in-every-remaining-failure",
   "based_on": "92d04d2703a4ae097aff1e6568e4021322851df7",
   "hypotheses": [
-    {"role": "setting", "statement": "A primitive positive equality X+Y=H with three nonunit powers, all reduced labels independently 4 or odd primes, at any height. Put R=rad(XYH)."},
-    {"role": "extra", "statement": "Every pair of terms has gcd greater than two of its combined prime multiplicities above three."},
-    {"role": "reported", "statement": "In a failure the edges are pairwise coprime and any even edge is twice an odd integer greater than one and prime to three.", "source": "Results.md#two-cubic-targets-in-the-same-equality"},
-    {"role": "reported", "statement": "R>10^7 for a primitive equality of three nonunit powers.", "source": "FullConjecture.md#what-the-complete-support-tables-decide"}
+    {
+      "role": "setting",
+      "statement": "A primitive positive equality X+Y=H with three nonunit powers, all reduced labels independently 4 or odd primes, at any height. Put R=rad(XYH)."
+    },
+    {
+      "role": "extra",
+      "statement": "Every pair of terms has gcd greater than two of its combined prime multiplicities above three."
+    },
+    {
+      "role": "reported",
+      "statement": "In a failure the edges are pairwise coprime and any even edge is twice an odd integer greater than one and prime to three.",
+      "source": "Results.md#two-cubic-targets-in-the-same-equality"
+    },
+    {
+      "role": "reported",
+      "statement": "R>10^7 for a primitive equality of three nonunit powers.",
+      "source": "proofs/FullConjecture.md#what-the-complete-support-tables-decide"
+    }
   ],
   "claim": "Every such failure satisfies R<6H^(23/385) and H>R^14. Consequently the height range H≤R^14 always supplies a detecting pair. The exclusion of two stripped cubes discharges the no-shared-three condition in every signature.",
   "connection": "Extends the range H≤R^6 for the reciprocal multiplicity witnesses. The change applies to least counterexamples and to all other heights.",
   "method": "The cubic exclusion removes every edge divisible by three. Choose distinct primes at least five on the three edges. The ordered edge sizes are at least 5,7,11 even if one is even. Each term's outside radical is bounded by its root at the product of its two incident edge gcds. Use the reciprocal sum and the support floor.",
   "outcome": "proved",
   "evidence": [
-    {"kind": "written_proof", "covers": "claim", "source": "CubicPairDetection.md#the-radical-in-every-remaining-failure", "scope": "The sorted-edge bound and the strict radical and height inequalities with all terms, signatures and small-prime placements free."},
-    {"kind": "lean_proof", "covers": "support", "source": "CubicPairDetection.lean", "declaration": "Beal.CubicPairDetection.ordered_edges", "command": "lean CubicPairDetection.lean", "scope": "The three lower bounds for all sorted edges satisfying the arithmetic exclusions, including the candidate edge ten."},
-    {"kind": "lean_proof", "covers": "support", "source": "CubicPairDetection.lean", "declaration": "Beal.CubicPairDetection.reciprocal_bound", "command": "lean CubicPairDetection.lean", "scope": "The cleared reciprocal inequality 385(a+b+c)≤23abc on the entire unbounded region."},
-    {"kind": "lean_proof", "covers": "support", "source": "CubicPairDetection.lean", "declaration": "Beal.CubicPairDetection.support_floor", "command": "lean CubicPairDetection.lean", "scope": "The exact integer comparison 6^385<(10^7)^(385−14·23)."},
-    {"kind": "reference", "covers": "support", "source": "FullConjecture.md#what-the-complete-support-tables-decide", "scope": "The prior power check on von Känel–Matschke's complete table for R≤10^7."}
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "proofs/CubicPairDetection.md#the-radical-in-every-remaining-failure",
+      "scope": "The sorted-edge bound and the strict radical and height inequalities with all terms, signatures and small-prime placements free."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/CubicPairDetection.lean",
+      "declaration": "Beal.CubicPairDetection.ordered_edges",
+      "command": "lean lean/CubicPairDetection.lean",
+      "scope": "The three lower bounds for all sorted edges satisfying the arithmetic exclusions, including the candidate edge ten."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/CubicPairDetection.lean",
+      "declaration": "Beal.CubicPairDetection.reciprocal_bound",
+      "command": "lean lean/CubicPairDetection.lean",
+      "scope": "The cleared reciprocal inequality 385(a+b+c)≤23abc on the entire unbounded region."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/CubicPairDetection.lean",
+      "declaration": "Beal.CubicPairDetection.support_floor",
+      "command": "lean lean/CubicPairDetection.lean",
+      "scope": "The exact integer comparison 6^385<(10^7)^(385−14·23)."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "proofs/FullConjecture.md#what-the-complete-support-tables-decide",
+      "scope": "The prior power check on von Känel–Matschke's complete table for R≤10^7."
+    }
   ],
   "remaining": "All-pair failure remains open for H>R^14 with at most one cube outside six. An equality can also satisfy the detecting-pair conclusion.",
   "related": [
-    {"relation": "depends_on", "id": "detecting-pair-when-two-terms-are-cubes-outside-six"},
-    {"relation": "depends_on", "id": "single-split-fifth-power-for-a-failed-square-pair"},
-    {"relation": "extends", "id": "sixth-power-height-exclusion-when-all-three-pairs-fail"}
+    {
+      "relation": "depends_on",
+      "id": "detecting-pair-when-two-terms-are-cubes-outside-six"
+    },
+    {
+      "relation": "depends_on",
+      "id": "single-split-fifth-power-for-a-failed-square-pair"
+    },
+    {
+      "relation": "extends",
+      "id": "sixth-power-height-exclusion-when-all-three-pairs-fail"
+    }
   ]
 }

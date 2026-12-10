@@ -29,23 +29,23 @@
     {
       "kind": "written_proof",
       "covers": "claim",
-      "source": "ElevenElevenPTwist.md",
+      "source": "proofs/ElevenElevenPTwist.md",
       "scope": "Complete self-contained proof of unconditional 4|ab for all nontrivial primitive solutions to a¹¹+b¹¹=c^n (n≥2), including p=5."
     },
     {
       "kind": "computation",
       "covers": "support",
-      "source": "verify_eleven_eleven_p_twist.py",
-      "command": "python3 -I -B verify_eleven_eleven_p_twist.py",
+      "source": "scripts/verify_eleven_eleven_p_twist.py",
+      "command": "python3 -I -B scripts/verify_eleven_eleven_p_twist.py",
       "domain": "Exact arithmetic in 𝒪_K (disc 11⁴), all 16 coprime mod-8 classes with 2‖ab, all 20 Freitas curves × 64 local unit twists, all 110 pairs (a,b) mod 11 with 11∤a+b, exact ζ_K(-1)=-20/33, all 3 maximal orders 𝒪₁,𝒪₂,𝒪₃ of B=(-1,-1)_K, and Brandt matrices T_{q₁₁}(1), T_{q₁₁}(χ₃), T_{q₂₃}(χ₃).",
       "scope": "Pure-stdlib verification of ε₄ε₄⁻¹=1, A+B+C=0, Kodaira Type IV (v_{q₂}(N)=2) across all 16 mod-8 classes with 2‖ab, exhaustive 20-curve comparison (min f=3 for 4|ab), constant a_{q₁₁}=-4 across all 110 pairs, maximality (|det Tr(trd)|=11¹⁶·2¹⁰) and mass saturation 1+1/11+1/12=155/132 for 𝒪₁,𝒪₂,𝒪₃, T_{q₁₁}(χ₃)=[[-5,1],[11,1]], [T_{q₁₁}(χ₃),T_{q₂₃}(χ₃)]=0, and P₁₁(-4)=-16."
     },
     {
       "kind": "lean_proof",
       "covers": "support",
-      "source": "ElevenElevenPTwist.lean",
+      "source": "lean/ElevenElevenPTwist.lean",
       "declaration": "Beal.ElevenElevenPTwist.tate_2ab_type_IV",
-      "command": "lake env lean ElevenElevenPTwist.lean",
+      "command": "lake env lean lean/ElevenElevenPTwist.lean",
       "scope": "Formally certifies eps4_is_unit, freitas_ABC_sum_zero, twisted_disc_identity, tate_2ab_type_IV (universal for all k,m∈ℤ), good_reduction_trace_at_11, and brandt_charpoly_eliminates_all_odd_primes with standard axioms only."
     },
     {

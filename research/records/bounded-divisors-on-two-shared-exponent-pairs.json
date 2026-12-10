@@ -3,23 +3,46 @@
   "schema_version": 2,
   "id": "bounded-divisors-on-two-shared-exponent-pairs",
   "question": "Can two pair gcds have bounded reduced divisors along a sequence whose heights tend to infinity?",
-  "source": "SharedWholeTerms.md#two-fixed-divisors",
+  "source": "proofs/SharedWholeTerms.md#two-fixed-divisors",
   "based_on": "a9512030e9e5296dd456ac17e26a40ab97a3336e",
   "hypotheses": [
-    {"role": "setting", "statement": "In a primitive positive three-nonunit-power equality with freely varying reduced labels, let a,b,c be its three pair gcds of multiplicities outside two and three."},
-    {"role": "extra", "statement": "In the split placement with all three pair gcds greater than two, fix a bound D and require two distinct pair gcds to have reduced divisors (4 or odd primes) at most D."},
-    {"role": "reported", "statement": "The total gcd is one in this branch, so the three pair gcds are pairwise coprime.", "source": "PairedMultiplicities.md#the-remaining-global-equation"}
+    {
+      "role": "setting",
+      "statement": "In a primitive positive three-nonunit-power equality with freely varying reduced labels, let a,b,c be its three pair gcds of multiplicities outside two and three."
+    },
+    {
+      "role": "extra",
+      "statement": "In the split placement with all three pair gcds greater than two, fix a bound D and require two distinct pair gcds to have reduced divisors (4 or odd primes) at most D."
+    },
+    {
+      "role": "reported",
+      "statement": "The total gcd is one in this branch, so the three pair gcds are pairwise coprime.",
+      "source": "proofs/PairedMultiplicities.md#the-remaining-global-equation"
+    }
   ],
   "claim": "For every fixed D there are only finitely many possible heights under these assumptions, without bounding any original label, base support or depth at two or three.",
   "connection": "On any sequence in this branch with heights tending to infinity, the median of the least reduced divisors of the three pair gcds must tend to infinity.",
   "method": "Two coprime divisors d,f give exponent df on their common term outside six. Reduce coefficient depths modulo d,f,df and apply the proper-solution theorem to finitely many signed equations of signature (d,f,df).",
   "outcome": "proved",
   "evidence": [
-    {"kind": "written_proof", "covers": "claim", "source": "SharedWholeTerms.md#two-fixed-divisors", "scope": "All three choices of common vertex and output. The two bounded divisors apply to the stripped terms, so the original whole-term labels and any extra powers may vary."},
-    {"kind": "reference", "covers": "support", "source": "https://www.math.mcgill.ca/darmon/pub/Articles/Research/12.Granville/pub12.pdf#page=3", "scope": "Darmon–Granville, Theorem 2 on finitely many proper solutions for fixed nonzero coefficients and a fixed reciprocal sum below one."}
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "proofs/SharedWholeTerms.md#two-fixed-divisors",
+      "scope": "All three choices of common vertex and output. The two bounded divisors apply to the stripped terms, so the original whole-term labels and any extra powers may vary."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://www.math.mcgill.ca/darmon/pub/Articles/Research/12.Granville/pub12.pdf#page=3",
+      "scope": "Darmon–Granville, Theorem 2 on finitely many proper solutions for fixed nonzero coefficients and a fixed reciprocal sum below one."
+    }
   ],
   "remaining": "The argument supplies no computable maximum, excludes no isolated height by itself, and does not prevent the auxiliary divisors from growing together.",
   "related": [
-    {"relation": "extends", "id": "shared-exponent-on-two-whole-terms"}
+    {
+      "relation": "extends",
+      "id": "shared-exponent-on-two-whole-terms"
+    }
   ]
 }

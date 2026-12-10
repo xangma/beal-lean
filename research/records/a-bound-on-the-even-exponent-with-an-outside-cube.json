@@ -19,7 +19,7 @@
     {
       "kind": "written_proof",
       "covers": "claim",
-      "source": "HilbertSources.md#an-effective-even-exponent-bound-with-an-outside-cube",
+      "source": "proofs/HilbertSources.md#an-effective-even-exponent-bound-with-an-outside-cube",
       "scope": "Above a computable P(q), 3q divides b, a²≡1 modulo 9 and c^(q−1)≡1 modulo q². If p has a power congruent to −1 modulo 3q then p does not divide ac."
     }
   ],

@@ -13,12 +13,12 @@
     {
       "role": "reported",
       "statement": "For every fourth power in a primitive Beal equality with even multiplicities at all primes above three, the equality supplies a rational point of D. Conversely every point gives primitive terms, and gives a three-power equality precisely when 27n⁶+2m⁶ is a proper integer power. Any such power admits an exponent prime s≥11.",
-      "source": "FourthPowerSquareBranch.md#converse-and-the-remaining-rational-points"
+      "source": "proofs/FourthPowerSquareBranch.md#converse-and-the-remaining-rational-points"
     },
     {
       "role": "reported",
       "statement": "The Jacobian has two rank-one elliptic quotients Y²=X³+108 and Y²=X³−2. The images of (1,5) on both have infinite order.",
-      "source": "FourthPowerSquareBranch.md#converse-and-the-remaining-rational-points"
+      "source": "proofs/FourthPowerSquareBranch.md#converse-and-the-remaining-rational-points"
     }
   ],
   "claim": "D(Q) consists exactly of (1,5), (1,−5), (−1,5), and (−1,−5).",
@@ -29,15 +29,15 @@
     {
       "kind": "written_proof",
       "covers": "support",
-      "source": "FourthPowerSquareBranch.md",
+      "source": "proofs/FourthPowerSquareBranch.md",
       "scope": "Establishes the bijective correspondence up to the two signs, all normalization conditions, the lack of rational points at infinity and at zero, and the rank of the Jacobian. Each point still needs the companion power."
     },
     {
       "kind": "computation",
       "covers": "support",
-      "source": "verify_fourth_power_square_branch.py",
+      "source": "scripts/verify_fourth_power_square_branch.py",
       "revision": "f3ab42ce7ef2c1942c80f9326928b70baa9825b4",
-      "command": "uv run --python 3.13 --with cypari==2.5.7 python -B verify_fourth_power_square_branch.py",
+      "command": "uv run --python 3.13 --with cypari==2.5.7 python -B scripts/verify_fourth_power_square_branch.py",
       "domain": "All coprime positive m,n≤200 and four elliptic curves over Q with respective constants 4,16,108,−2.",
       "scope": "Only (1,1) occurs in the finite box, giving z=5 and c=29. Equal algebraic rank bounds for the two quotient curves give rank two on the Jacobian."
     },
@@ -56,14 +56,14 @@
     {
       "kind": "written_proof",
       "covers": "claim",
-      "source": "SquareBranchRationalPoints.md",
+      "source": "proofs/SquareBranchRationalPoints.md",
       "scope": "Computes the local heights for all rational points, including arbitrary denominators at three. Proves completeness of the list from the analytic precision, simple roots, rank-one indices and finite reductions. Tests the actual integer companion at every point."
     },
     {
       "kind": "computation",
       "covers": "support",
-      "source": "verify_square_branch_rational_points.py",
-      "command": "sage -python verify_square_branch_rational_points.py",
+      "source": "scripts/verify_square_branch_rational_points.py",
+      "command": "sage -python scripts/verify_square_branch_rational_points.py",
       "domain": "SageMath 10.9, pinned Bianchi–Padurariu source 209117b1647f1114e10abb99c720bf911eb10e6f. All twelve points over F7 and all 24 over F31. The 7-adic working precision is 22 and all 22 retained coefficients have absolute precision at least 16.",
       "scope": "Certifies the three reduced height polynomials and their sign translates. All 24 zeros are simple. Computes both formal-group depths, the six pairs of quotient indices modulo 49 and the simultaneous image at 31. Only the known sign orbit passes."
     },

@@ -6,27 +6,83 @@
   "source": "Results.md#primitive-reductions-of-the-mixed-coefficient-equations",
   "based_on": "8f256bf22a38802e38d07ae53d98dca308e725a1",
   "hypotheses": [
-    {"role": "setting", "statement": "Start with any positive primitive equality in nonunit powers with independently chosen reduced exponents, each four or an odd prime. The heights and the prime support of the bases are unrestricted."},
-    {"role": "extra", "statement": "Consider the possible failure of the same-term prime tests: after removing all factors of 2 and 3 from each term, every remainder is a cube or a fourth power."},
-    {"role": "reported", "statement": "Such a failure has E=2ⁱxᵃ, M=3ʲyᵇ, O=zᵍ, with E even, M an odd multiple of 3, O coprime to 6 and z>1. E and M carry distinct prime exponents P,p≥5 with unbounded permitted depths. The 54 signed equations have the three degree patterns in the existing table.", "source": "MixedPowerAssignments.md#the-remaining-coefficient-equations"},
-    {"role": "extra", "statement": "For this test, a transfer permutes coordinates, changes permitted signs, multiplies the equation by a common rational factor and rescales each coordinate by a nonzero rational number supported at 2 and 3. A transfer used for a whole row must give integral primitive target coordinates for all allowed source depths covered by that row."}
+    {
+      "role": "setting",
+      "statement": "Start with any positive primitive equality in nonunit powers with independently chosen reduced exponents, each four or an odd prime. The heights and the prime support of the bases are unrestricted."
+    },
+    {
+      "role": "extra",
+      "statement": "Consider the possible failure of the same-term prime tests: after removing all factors of 2 and 3 from each term, every remainder is a cube or a fourth power."
+    },
+    {
+      "role": "reported",
+      "statement": "Such a failure has E=2ⁱxᵃ, M=3ʲyᵇ, O=zᵍ, with E even, M an odd multiple of 3, O coprime to 6 and z>1. E and M carry distinct prime exponents P,p≥5 with unbounded permitted depths. The 54 signed equations have the three degree patterns in the existing table.",
+      "source": "proofs/MixedPowerAssignments.md#the-remaining-coefficient-equations"
+    },
+    {
+      "role": "extra",
+      "statement": "For this test, a transfer permutes coordinates, changes permitted signs, multiplies the equation by a common rational factor and rescales each coordinate by a nonzero rational number supported at 2 and 3. A transfer used for a whole row must give integral primitive target coordinates for all allowed source depths covered by that row."
+    }
   ],
   "claim": "Exactly the three height placements of E=2x³, M=3y³, O=z⁴ admit a primitive transfer to the four models, and part (e) excludes all three. In 21 rows rational transfers exist but every integral image has a common factor at 2 or 3. In 30 rows there is no rational transfer. The conclusions hold for every allowable depth and presentation.",
   "connection": "This removes three possible failures of the same-term prime tests at every height, across all permitted original labels. The surviving signed coefficient equations number 51. Establishing the same-term tests even on all of these would still permit a Beal counterexample satisfying the tests.",
   "method": "Compare the two repeated-degree coefficients modulo cubes or fourth powers at 2 and 3, allowing one common signed permutation. Use ordinary primitivity and the full depth of the unique term at each prime to test every scalar, even one depending on the point. In the direct match, parity selects the second unit class in Jaswal's cubic descent. Check the rational-coordinate result for that class and substitute both parameters.",
   "outcome": "proved",
   "evidence": [
-    {"kind": "written_proof", "covers": "support", "source": "MixedPowerAssignments.md#the-remaining-coefficient-equations", "scope": "The complete necessary inventory and the exact allowed depths of its two original high powers. Thirty signed equations have two cube coordinates and twenty-four have two fourth-power coordinates."},
-    {"kind": "reference", "covers": "support", "source": "https://manvirjaswal.github.io/papers/seven-equations/jaswal-seven-generalized-fermat-equations.pdf#page=2", "scope": "Theorem 1.1(d)–(g) in the author's preprint states four complete lists for primitive integer coordinates. Part (e) lists only (±1,−1,1) for w⁴+3v³+2u³=0. The theorem is stated for gcd of coordinates one."},
-    {"kind": "computation", "covers": "support", "source": "verify_mixed_power_assignments.py", "command": "python3 -B verify_mixed_power_assignments.py --list", "domain": "All 435 original ordered assignments before the established filters and all 54 signed rows after exchanging summands.", "scope": "Enumerates the 12, 18 and 24 signed rows of the three respective degree patterns. The enumeration supplies the inputs to the transfer test."},
-    {"kind": "written_proof", "covers": "claim", "source": "MixedPrimitiveLists.md", "scope": "Classifies all rational and primitive rescalings in the specified class. All three height signs lead to (e) with an even cube root u. Equation (7.2) then has unit exponent 2 modulo 4. Both rational parameters of the resulting C3 force a zero coordinate. Includes the full remaining coefficient and label patterns."},
-    {"kind": "reference", "covers": "support", "source": "https://doi.org/10.5281/zenodo.23055562", "scope": "Versioned programs for the September 2026 preprint, including the cubic field data, 2-isogeny descent, saturation, Mordell–Weil sieve and elliptic Chabauty for Proposition 8.1. The proof assumes no GRH. MixedPrimitiveLists.md gives the input hashes, commands and scope of the replay."},
-    {"kind": "computation", "covers": "support", "source": "verify_mixed_list_transfers.py", "command": "python3 -B verify_mixed_list_transfers.py", "domain": "54 signed rows against four coefficient vectors under all degree-preserving permutations, all scalar valuations modulo 12 at 2 and 3, all four dyadic unit residues and both C3 parameters.", "scope": "Finds exactly 3 primitive, 21 rational-only and 30 unmatched rows. Checks the local unit exponent and the two homogeneous substitutions. The extension from scalar residues to arbitrary integral scales and the rational-point completeness use the written proofs."}
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "proofs/MixedPowerAssignments.md#the-remaining-coefficient-equations",
+      "scope": "The complete necessary inventory and the exact allowed depths of its two original high powers. Thirty signed equations have two cube coordinates and twenty-four have two fourth-power coordinates."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://manvirjaswal.github.io/papers/seven-equations/jaswal-seven-generalized-fermat-equations.pdf#page=2",
+      "scope": "Theorem 1.1(d)–(g) in the author's preprint states four complete lists for primitive integer coordinates. Part (e) lists only (±1,−1,1) for w⁴+3v³+2u³=0. The theorem is stated for gcd of coordinates one."
+    },
+    {
+      "kind": "computation",
+      "covers": "support",
+      "source": "scripts/verify_mixed_power_assignments.py",
+      "command": "python3 -B scripts/verify_mixed_power_assignments.py --list",
+      "domain": "All 435 original ordered assignments before the established filters and all 54 signed rows after exchanging summands.",
+      "scope": "Enumerates the 12, 18 and 24 signed rows of the three respective degree patterns. The enumeration supplies the inputs to the transfer test."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "proofs/MixedPrimitiveLists.md",
+      "scope": "Classifies all rational and primitive rescalings in the specified class. All three height signs lead to (e) with an even cube root u. Equation (7.2) then has unit exponent 2 modulo 4. Both rational parameters of the resulting C3 force a zero coordinate. Includes the full remaining coefficient and label patterns."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://doi.org/10.5281/zenodo.23055562",
+      "scope": "Versioned programs for the September 2026 preprint, including the cubic field data, 2-isogeny descent, saturation, Mordell–Weil sieve and elliptic Chabauty for Proposition 8.1. The proof assumes no GRH. MixedPrimitiveLists.md gives the input hashes, commands and scope of the replay."
+    },
+    {
+      "kind": "computation",
+      "covers": "support",
+      "source": "scripts/verify_mixed_list_transfers.py",
+      "command": "python3 -B scripts/verify_mixed_list_transfers.py",
+      "domain": "54 signed rows against four coefficient vectors under all degree-preserving permutations, all scalar valuations modulo 12 at 2 and 3, all four dyadic unit residues and both C3 parameters.",
+      "scope": "Finds exactly 3 primitive, 21 rational-only and 30 unmatched rows. Checks the local unit exponent and the two homogeneous substitutions. The extension from scalar residues to arbitrary integral scales and the rational-point completeness use the written proofs."
+    }
   ],
   "remaining": "For the same-term question, exclude the prescribed nonunit powers on 9, 18 and 24 signed equations of the three respective types. For the 21 rational-only rows this would require control of points with forced common factors or another global argument. The remaining 30 need a different transfer or point theorem. No surviving coefficient pattern asserts that an integer point exists.",
   "related": [
-    {"relation": "depends_on", "id": "mixed-power-assignments-on-three-primitive-terms"},
-    {"relation": "depends_on", "id": "primitive-rescaling-at-a-prime-of-one-term"},
-    {"relation": "extends", "id": "both-power-tests-on-one-term-at-every-height"}
+    {
+      "relation": "depends_on",
+      "id": "mixed-power-assignments-on-three-primitive-terms"
+    },
+    {
+      "relation": "depends_on",
+      "id": "primitive-rescaling-at-a-prime-of-one-term"
+    },
+    {
+      "relation": "extends",
+      "id": "both-power-tests-on-one-term-at-every-height"
+    }
   ]
 }

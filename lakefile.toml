@@ -1,22 +1,99 @@
 name = "beal"
-defaultTargets = ["Beal", "ThreePowers", "Signature3511", "SplitPrimeSieve", "IsogenyCover", "LatticeSwitch", "MiddleIncidence19", "ScalarTransfer19", "NormConic19"]
+srcDir = "lean"
+defaultTargets = ["AllThreeTotalFailure", "Beal", "BoundedRadicalQuality", "CommonEvenOrderPrimes", "CommonTraceNorm", "CompanionExponentDivisors", "CompanionGapDenominators", "ComplementaryCubicPowers", "ConicClusterInertia", "ConicPowerFactors", "CubicPairDetection", "DescendedLehmerObstructions", "DirectCompanionIsogeny", "DisjointWitnessFailure", "DyadicQuadraticMoves", "ElevenElevenPCMAndSecondCase", "ElevenElevenPTwist", "ExtractedHeightGap", "FiveFivePTwist", "FixedSquarefreeExponentProduct", "ForcedFreyDivisor", "FourConicFactorQuotients", "FourthPowerAndSquare", "FourthPowerSquareBranch", "FreyIsogenyUnitPairs", "GapPrimeTraces", "HeightBaseFrobenius", "IntrinsicFactorMultipliers", "IsogenyCover", "LatticeSwitch", "MarkedTenSquare", "MiddleIncidence19", "MiddleReciprocity19", "NineteenNineteenNTwoAdic", "NormConic19", "OddCompanionWitness", "OddMultiplicityHeight", "OddSquareWitnesses", "OnePrimeOnASummand", "PairedMultiplicities", "PairedSquareTargets", "ReciprocalWitnesses", "ReciprocalWitnessesV2", "RootUnitPairs", "ScalarTransfer19", "SecondCase23pDensity", "SecondCase33pDensity", "SecondCaseCDensity", "SevenSevenPAllPrimes", "SevenSevenPSecondCase", "ShallowSquarePairs", "SharedPrimeGauss", "Signature3511", "SignedHalfCurves", "SmallerSummandRoots", "SplitPrimeSieve", "SquareBranchCubeRadical", "SquareBranchWitnesses", "SquarePairDetection", "SquareSummandThree", "SquareTargetLevels", "SummandGapDoubling", "SummandGapValuation", "ThirteenThirteenP", "ThreeFivePExtended", "ThreeFivePSecondCase", "ThreeFourPSymplecticSecondCase", "ThreePowers", "TorusZero19", "TotalWitnessFailure", "TwiceSquareHalfPowers", "WholeBaseLogarithms", "WieferichTotalFailure", "WitnessThrough3510", "WitnessedBaseOrders"]
 
 [[require]]
 name = "mathlib"
 git = "https://github.com/leanprover-community/mathlib4.git"
 rev = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
 
+[[lean_exe]]
+name = "beal-search"
+root = "Search"
+
+[[lean_lib]]
+name = "AllThreeTotalFailure"
+
 [[lean_lib]]
 name = "Beal"
 
 [[lean_lib]]
-name = "ThreePowers"
+name = "BoundedRadicalQuality"
 
 [[lean_lib]]
-name = "Signature3511"
+name = "CommonEvenOrderPrimes"
 
 [[lean_lib]]
-name = "SplitPrimeSieve"
+name = "CommonTraceNorm"
+
+[[lean_lib]]
+name = "CompanionExponentDivisors"
+
+[[lean_lib]]
+name = "CompanionGapDenominators"
+
+[[lean_lib]]
+name = "ComplementaryCubicPowers"
+
+[[lean_lib]]
+name = "ConicClusterInertia"
+
+[[lean_lib]]
+name = "ConicPowerFactors"
+
+[[lean_lib]]
+name = "CubicPairDetection"
+
+[[lean_lib]]
+name = "DescendedLehmerObstructions"
+
+[[lean_lib]]
+name = "DirectCompanionIsogeny"
+
+[[lean_lib]]
+name = "DisjointWitnessFailure"
+
+[[lean_lib]]
+name = "DyadicQuadraticMoves"
+
+[[lean_lib]]
+name = "ElevenElevenPCMAndSecondCase"
+
+[[lean_lib]]
+name = "ElevenElevenPTwist"
+
+[[lean_lib]]
+name = "ExtractedHeightGap"
+
+[[lean_lib]]
+name = "FiveFivePTwist"
+
+[[lean_lib]]
+name = "FixedSquarefreeExponentProduct"
+
+[[lean_lib]]
+name = "ForcedFreyDivisor"
+
+[[lean_lib]]
+name = "FourConicFactorQuotients"
+
+[[lean_lib]]
+name = "FourthPowerAndSquare"
+
+[[lean_lib]]
+name = "FourthPowerSquareBranch"
+
+[[lean_lib]]
+name = "FreyIsogenyUnitPairs"
+
+[[lean_lib]]
+name = "GapPrimeTraces"
+
+[[lean_lib]]
+name = "HeightBaseFrobenius"
+
+[[lean_lib]]
+name = "IntrinsicFactorMultipliers"
 
 [[lean_lib]]
 name = "IsogenyCover"
@@ -25,10 +102,136 @@ name = "IsogenyCover"
 name = "LatticeSwitch"
 
 [[lean_lib]]
+name = "MarkedTenSquare"
+
+[[lean_lib]]
 name = "MiddleIncidence19"
+
+[[lean_lib]]
+name = "MiddleReciprocity19"
+
+[[lean_lib]]
+name = "NineteenNineteenNTwoAdic"
+
+[[lean_lib]]
+name = "NormConic19"
+
+[[lean_lib]]
+name = "OddCompanionWitness"
+
+[[lean_lib]]
+name = "OddMultiplicityHeight"
+
+[[lean_lib]]
+name = "OddSquareWitnesses"
+
+[[lean_lib]]
+name = "OnePrimeOnASummand"
+
+[[lean_lib]]
+name = "PairedMultiplicities"
+
+[[lean_lib]]
+name = "PairedSquareTargets"
+
+[[lean_lib]]
+name = "ReciprocalWitnesses"
+
+[[lean_lib]]
+name = "ReciprocalWitnessesV2"
+
+[[lean_lib]]
+name = "RootUnitPairs"
 
 [[lean_lib]]
 name = "ScalarTransfer19"
 
 [[lean_lib]]
-name = "NormConic19"
+name = "SecondCase23pDensity"
+
+[[lean_lib]]
+name = "SecondCase33pDensity"
+
+[[lean_lib]]
+name = "SecondCaseCDensity"
+
+[[lean_lib]]
+name = "SevenSevenPAllPrimes"
+
+[[lean_lib]]
+name = "SevenSevenPSecondCase"
+
+[[lean_lib]]
+name = "ShallowSquarePairs"
+
+[[lean_lib]]
+name = "SharedPrimeGauss"
+
+[[lean_lib]]
+name = "Signature3511"
+
+[[lean_lib]]
+name = "SignedHalfCurves"
+
+[[lean_lib]]
+name = "SmallerSummandRoots"
+
+[[lean_lib]]
+name = "SplitPrimeSieve"
+
+[[lean_lib]]
+name = "SquareBranchCubeRadical"
+
+[[lean_lib]]
+name = "SquareBranchWitnesses"
+
+[[lean_lib]]
+name = "SquarePairDetection"
+
+[[lean_lib]]
+name = "SquareSummandThree"
+
+[[lean_lib]]
+name = "SquareTargetLevels"
+
+[[lean_lib]]
+name = "SummandGapDoubling"
+
+[[lean_lib]]
+name = "SummandGapValuation"
+
+[[lean_lib]]
+name = "ThirteenThirteenP"
+
+[[lean_lib]]
+name = "ThreeFivePExtended"
+
+[[lean_lib]]
+name = "ThreeFivePSecondCase"
+
+[[lean_lib]]
+name = "ThreeFourPSymplecticSecondCase"
+
+[[lean_lib]]
+name = "ThreePowers"
+
+[[lean_lib]]
+name = "TorusZero19"
+
+[[lean_lib]]
+name = "TotalWitnessFailure"
+
+[[lean_lib]]
+name = "TwiceSquareHalfPowers"
+
+[[lean_lib]]
+name = "WholeBaseLogarithms"
+
+[[lean_lib]]
+name = "WieferichTotalFailure"
+
+[[lean_lib]]
+name = "WitnessThrough3510"
+
+[[lean_lib]]
+name = "WitnessedBaseOrders"

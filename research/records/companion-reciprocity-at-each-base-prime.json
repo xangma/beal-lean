@@ -23,25 +23,25 @@
     {
       "kind": "written_proof",
       "covers": "claim",
-      "source": "FreyWitnessFrobenius.md#can-the-two-companion-powers-force-a-forbidden-divisor",
+      "source": "proofs/FreyWitnessFrobenius.md#can-the-two-companion-powers-force-a-forbidden-divisor",
       "scope": "The companion field omits μ_p. Equivariance of the full orbit of local Hilbert symbols gives separate cancellation above every finite place of that field."
     },
     {
       "kind": "lean_proof",
       "covers": "support",
-      "source": "ThreePowers.lean",
+      "source": "lean/ThreePowers.lean",
       "scope": "Uniqueness of the common root in a commutative group with coprime labels.",
       "declaration": "Beal.companion_common_root_iff",
-      "command": "lake env lean ThreePowers.lean",
+      "command": "lake env lean lean/ThreePowers.lean",
       "revision": "1b7a4e52355913397d10176f87d3f6fcdc4f305f"
     },
     {
       "kind": "lean_proof",
       "covers": "support",
-      "source": "ThreePowers.lean",
+      "source": "lean/ThreePowers.lean",
       "scope": "The algebraic cancellation identity for the orbit of symbol exponents.",
       "declaration": "Beal.companion_symbol_orbit",
-      "command": "lake env lean ThreePowers.lean",
+      "command": "lake env lean lean/ThreePowers.lean",
       "revision": "1b7a4e52355913397d10176f87d3f6fcdc4f305f"
     }
   ],

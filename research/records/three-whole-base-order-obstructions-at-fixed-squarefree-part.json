@@ -6,23 +6,62 @@
   "source": "Results.md#divisibility-by-the-three-whole-bases",
   "based_on": "4333e45f8f3e291370f625993750f95e1ab97785",
   "hypotheses": [
-    {"role": "setting", "statement": "For the controls take any three distinct primes r,p,s>113. Start with D=2. The same cross-prime construction covers D=2f for positive squarefree f≡1 modulo 2·3·5·7·17·41·73·89·113. The primitive exact family has one global reduced label p on the even term. The odd terms are squares. The second family requires three globally exact least reduced labels and imposes the signed addition only locally at seven stated places."},
-    {"role": "extra", "statement": "Use the explicit quadratic identity of the proof and choose coprime odd parameters by CRT. These restrictions define comparison families and are not requirements on Beal equalities."}
+    {
+      "role": "setting",
+      "statement": "For the controls take any three distinct primes r,p,s>113. Start with D=2. The same cross-prime construction covers D=2f for positive squarefree f≡1 modulo 2·3·5·7·17·41·73·89·113. The primitive exact family has one global reduced label p on the even term. The odd terms are squares. The second family requires three globally exact least reduced labels and imposes the signed addition only locally at seven stated places."
+    },
+    {
+      "role": "extra",
+      "statement": "Use the explicit quadratic identity of the proof and choose coprime odd parameters by CRT. These restrictions define comparison families and are not requirements on Beal equalities."
+    }
   ],
   "claim": "There are arbitrarily large primitive exact sums of the form A²+B^p=C² with D=2, v₂(B)=1, maximal exponent two on each odd term, and respective local r-th and s-th powers on the odd terms at 2,3,5,7,41,73,113. Every base radical contains a prime dividing the order of a companion unit at another prime of that radical. This precludes H1 even after a unimodular change. On a separate D=2 family of positive primitive candidates with the three genuine least labels r,p,s the same order obstructions and signed congruences persist to any prescribed finite depths at those places, with nonzero global defect. Both cross-prime controls extend to the stated D=2f. For f>1 the exact sum has collective multiplicity gcd one above 3. At D=2 a specialization of the exact square sums also has unbounded minimum direct estimate cost even when all base divisors are considered.",
   "connection": "It exhibits where the composite-modulus approach requires global information from all three powers in one exact sum. Neither control is a counterexample to the fixed-D exponent claim or to Beal.",
   "method": "In a primitive square identity prescribe simple binomial roots and scale both local parameters to place a cross-prime order at each of the three base radicals. Two depth-one valuations distinguish the missing global roots. Approximate the actual local roots by CRT for the complementary control. In the specialization with 2^h±1 use their entire divisor ranges, logarithmic heights and LTE.",
   "outcome": "proved",
   "evidence": [
-    {"kind": "written_proof", "covers": "claim", "source": "WholeBaseLogarithms.md#an-exact-fixed-squarefree-part-control", "scope": "Uniform CRT proof for all distinct r,p,s>113, both families, all seven local places, primitivity, true global power depths and the three cross-prime obstructions. Proves the extension to infinitely many eligible squarefree parts 2f. The arithmetic replay uses f=1."},
-    {"kind": "written_proof", "covers": "claim", "source": "WholeBaseLogarithms.md#the-cost-of-restricting-the-modulus", "scope": "On (2^(p−2)−1)²+2^p=(2^(p−2)+1)² the actual direct estimate, even divided by the full real multiplicity gain, has unbounded cost over all placements and all divisor choices as p tends to infinity. This only concerns the indicated generators and squared or signed forms."},
-    {"kind": "lean_proof", "covers": "support", "source": "DyadicQuadraticMoves.lean", "declaration": "Beal.DyadicQuadraticMoves.raw_identity", "command": "lean DyadicQuadraticMoves.lean", "scope": "Earlier formal identity with difference square, product and sum square. The order, lifting, depth and global power statements have written proofs."},
-    {"kind": "computation", "covers": "support", "source": "verify_whole_base_logarithms.py", "command": "python3 -B verify_whole_base_logarithms.py", "domain": "One exact CRT construction and its complementary three-power lift at (r,p,s)=(127,131,137), plus the specialization h=17, p=19.", "scope": "Uses exact modular lifting and integer arithmetic to check signed addition, primitive depths, local roots, all three cross-prime orders including the 3-primary part at 73, and the complementary nonzero defect by size. Checks both odd-base orders and the whole dyadic depth in the specialization. No search over exponent triples."}
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "proofs/WholeBaseLogarithms.md#an-exact-fixed-squarefree-part-control",
+      "scope": "Uniform CRT proof for all distinct r,p,s>113, both families, all seven local places, primitivity, true global power depths and the three cross-prime obstructions. Proves the extension to infinitely many eligible squarefree parts 2f. The arithmetic replay uses f=1."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "proofs/WholeBaseLogarithms.md#the-cost-of-restricting-the-modulus",
+      "scope": "On (2^(p−2)−1)²+2^p=(2^(p−2)+1)² the actual direct estimate, even divided by the full real multiplicity gain, has unbounded cost over all placements and all divisor choices as p tends to infinity. This only concerns the indicated generators and squared or signed forms."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/DyadicQuadraticMoves.lean",
+      "declaration": "Beal.DyadicQuadraticMoves.raw_identity",
+      "command": "lean lean/DyadicQuadraticMoves.lean",
+      "scope": "Earlier formal identity with difference square, product and sum square. The order, lifting, depth and global power statements have written proofs."
+    },
+    {
+      "kind": "computation",
+      "covers": "support",
+      "source": "scripts/verify_whole_base_logarithms.py",
+      "command": "python3 -B scripts/verify_whole_base_logarithms.py",
+      "domain": "One exact CRT construction and its complementary three-power lift at (r,p,s)=(127,131,137), plus the specialization h=17, p=19.",
+      "scope": "Uses exact modular lifting and integer arithmetic to check signed addition, primitive depths, local roots, all three cross-prime orders including the 3-primary part at 73, and the complementary nonzero defect by size. Checks both odd-base orders and the whole dyadic depth in the specialization. No search over exponent triples."
+    }
   ],
   "remaining": "The control with exact addition lacks two global Beal powers. The globally three-power control lacks exact addition. A true sum could satisfy a further order or generator-height relation absent from these tests.",
   "related": [
-    {"relation": "extends", "id": "one-exponent-from-divisibility-by-the-three-bases"},
-    {"relation": "depends_on", "id": "exponent-bound-at-an-admissible-base-divisor"},
-    {"relation": "consults", "id": "simultaneous-power-congruences-at-the-primes-of-three-bases"}
+    {
+      "relation": "extends",
+      "id": "one-exponent-from-divisibility-by-the-three-bases"
+    },
+    {
+      "relation": "depends_on",
+      "id": "exponent-bound-at-an-admissible-base-divisor"
+    },
+    {
+      "relation": "consults",
+      "id": "simultaneous-power-congruences-at-the-primes-of-three-bases"
+    }
   ]
 }

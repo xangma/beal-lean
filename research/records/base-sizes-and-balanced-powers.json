@@ -19,7 +19,7 @@
     {
       "kind": "written_proof",
       "covers": "claim",
-      "source": "ExponentGap.md#a-range-excluded-for-every-reduced-triple",
+      "source": "proofs/ExponentGap.md#a-range-excluded-for-every-reduced-triple",
       "scope": "Every such equality satisfies 6500(log N)^3 log(N/L)≥log(L/2), with natural logarithms."
     }
   ],

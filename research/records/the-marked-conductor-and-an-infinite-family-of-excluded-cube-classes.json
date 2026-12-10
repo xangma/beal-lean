@@ -23,7 +23,7 @@
     {
       "kind": "written_proof",
       "covers": "claim",
-      "source": "PrimitiveCubicPoint.md#exact-conductor-and-the-frey-quartic",
+      "source": "proofs/PrimitiveCubicPoint.md#exact-conductor-and-the-frey-quartic",
       "scope": "No primitive sum has these data, and infinitely many distinct n arise. The marked quadratic extension also has an explicit conductor at 2 and 3 in the full-image case."
     }
   ],

@@ -13,7 +13,7 @@
     {
       "role": "reported",
       "statement": "For every such equality at every height G=gcd(m₁,m₂,m₃) is one or two. Each prime belongs to at most one term by primitivity.",
-      "source": "FreyDivisionFields.md#the-common-exponent-outside-two-and-three"
+      "source": "proofs/FreyDivisionFields.md#the-common-exponent-outside-two-and-three"
     }
   ],
   "claim": "Every least-height equality in the setting has a pair i≠j with gcd(mᵢ,mⱼ) equal to one or two. The choice of pair may depend on the equality.",
@@ -30,33 +30,33 @@
     {
       "kind": "written_proof",
       "covers": "support",
-      "source": "SquareProductDescent.md#which-labels-remain",
+      "source": "proofs/SquareProductDescent.md#which-labels-remain",
       "scope": "On the branch G=2, genuine prime exponents at least five cannot be shared by two whole terms. Exponents shared after removing 2 and 3 need not apply to whole terms."
     },
     {
       "kind": "written_proof",
       "covers": "support",
-      "source": "PairedMultiplicities.md#proof-for-the-two-values-of-the-total-gcd",
+      "source": "proofs/PairedMultiplicities.md#proof-for-the-two-values-of-the-total-gcd",
       "scope": "Proves the desired pair at all heights on the entire G=2 branch, and on G=1 with two odd squares except possibly when the even term has valuation five at two and is divisible by three. Neither proof fixes a signature, support, or prime in advance."
     },
     {
       "kind": "written_proof",
       "covers": "support",
-      "source": "PairedMultiplicities.md#when-the-two-odd-terms-suffice",
+      "source": "proofs/PairedMultiplicities.md#when-the-two-odd-terms-suffice",
       "scope": "At every height the odd pair works if the even term has cube-free part 1,2,3,4 or 9, or satisfies the stated squarefree criterion with neither odd term divisible by three. The full triadic valuation from the original power avoids the possible exception (α,C)=(1,2) in Bennett–Vatsal–Yazdani."
     },
     {
       "kind": "written_proof",
       "covers": "support",
-      "source": "PairedMultiplicities.md#the-remaining-global-equation",
+      "source": "proofs/PairedMultiplicities.md#the-remaining-global-equation",
       "scope": "Gives the signed G=1 equation with exact small-prime owners, original power conditions and the obstruction to absorbing its coefficients by a common scale. The family 14^(rs)+51^(rt) has two global powers and a local st-th root at two and three. Its sum has valuation one at five, so it supplies no genuine counterexample."
     },
     {
       "kind": "lean_proof",
       "covers": "support",
-      "source": "PairedMultiplicities.lean",
+      "source": "lean/PairedMultiplicities.lean",
       "declaration": "Beal.PairedMultiplicities.control_mod_twenty_five",
-      "command": "lean PairedMultiplicities.lean",
+      "command": "lean lean/PairedMultiplicities.lean",
       "scope": "For every pair of exponents congruent to one modulo twenty, the control sum is fifteen modulo twenty-five. Lean also checks the residue lemmas cited in the square-branch record. The written proof covers the global deductions."
     }
   ],

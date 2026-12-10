@@ -6,30 +6,98 @@
   "source": "Results.md#genus-two-curves-for-a-forced-fourth-power",
   "based_on": "12a6205b4c2047f01b97ab1f9af9e5f6faf8063c",
   "hypotheses": [
-    {"role": "setting", "statement": "Start from any positive primitive equality in three nonunit powers with independent reduced exponents, each 4 or an odd prime. Every term has an integer cube root after removing its positive cube-free coefficient. The coefficients of two distinct terms are coprime. Signs may be absorbed into the cube roots."},
-    {"role": "extra", "statement": "Work on the branch where one absolute term is a fourth power w⁴, w>1. This can come from its original label, from its base, or from a proved constraint on its partition. Fix only the two companion cube-free parts a,b for each construction. The argument must preserve all placements, ordinary primitivity, the independent companion labels and arbitrary prime factors in their bases. No rank or nontrivial index is assumed."},
-    {"role": "reported", "statement": "On the rational partition with coefficients (4,49,3) at cube-free product 588, the term carrying 3 has valuation four there at every height. Its only possible reduced label in a Beal equality is 4. The seed 32+49=81 already has a fourth power and one genuine companion power.", "source": "CubePartitionDepths.md#a-partition-with-positive-depth-at-3"},
-    {"role": "reported", "statement": "Fixed coefficients and fixed hyperbolic signature (3,3,4) already give finiteness of proper solutions. That statement leaves their heights and individual points undetermined.", "source": "CubicSupport.md#from-the-exponent-bound-to-finiteness"}
+    {
+      "role": "setting",
+      "statement": "Start from any positive primitive equality in three nonunit powers with independent reduced exponents, each 4 or an odd prime. Every term has an integer cube root after removing its positive cube-free coefficient. The coefficients of two distinct terms are coprime. Signs may be absorbed into the cube roots."
+    },
+    {
+      "role": "extra",
+      "statement": "Work on the branch where one absolute term is a fourth power w⁴, w>1. This can come from its original label, from its base, or from a proved constraint on its partition. Fix only the two companion cube-free parts a,b for each construction. The argument must preserve all placements, ordinary primitivity, the independent companion labels and arbitrary prime factors in their bases. No rank or nontrivial index is assumed."
+    },
+    {
+      "role": "reported",
+      "statement": "On the rational partition with coefficients (4,49,3) at cube-free product 588, the term carrying 3 has valuation four there at every height. Its only possible reduced label in a Beal equality is 4. The seed 32+49=81 already has a fourth power and one genuine companion power.",
+      "source": "proofs/CubePartitionDepths.md#a-partition-with-positive-depth-at-3"
+    },
+    {
+      "role": "reported",
+      "statement": "Fixed coefficients and fixed hyperbolic signature (3,3,4) already give finiteness of proper solutions. That statement leaves their heights and individual points undetermined.",
+      "source": "proofs/CubicSupport.md#from-the-exponent-bound-to-finiteness"
+    }
   ],
   "claim": "For every fixed coprime positive cube-free pair a,b, can one construct a finite, explicit list of genus-two curves over the rationals with reconstruction and integral primitivity tests that cover all signed primitive solutions to a u³+b v³=w⁴? Can the tests retain the original conditions on the two companion powers and give an all-height decision on a forced fourth-power partition? The first test is the assignment (4,49,3) at n=588.",
   "connection": "A complete list of eligible rational points for one pair decides that fourth-power branch after testing the companion terms. The construction would also reach index one and directions of any Mordell–Weil rank. A complete exclusion at 588 would exclude that partition at every height across all original exponents. The conjecture supplies no fixed pair a,b and need not supply a fourth-power term.",
   "method": "Use the spherical equation a u³+b v³=s². For fixed coefficients, identify a complete set of parameter families and twists, the degree-six form giving s, the two degree-four forms giving u,v, and all scale and coprimality conditions. Impose s=w² with the allowable sign to get the double covers. Verify nonsingularity, coverage and reconstruction before testing rational points. At 588 retain w=3h³, 3∤h, w>1, and the original companion powers. Recover (u,v,w)=(2,1,3) as a positive control. Seek a certified exclusion or identify the first precise outstanding curve and rational-point problem.",
   "outcome": "inconclusive",
   "evidence": [
-    {"kind": "written_proof", "covers": "support", "source": "CubePartitionDepths.md#a-partition-with-positive-depth-at-3", "scope": "Forces the fourth-power label on this whole partition without assuming any exponent in advance. It does not determine its fourth-power points."},
-    {"kind": "reference", "covers": "support", "source": "https://webspace.science.uu.nl/~beuke106/Fermatlectures.pdf#page=2", "scope": "Beukers describes finite polynomial parametrizations of the primitive solutions in the spherical case for fixed coefficients. Explicit coefficient twists, reconstruction and primitive filters for this test remain to be worked out."},
-    {"kind": "reference", "covers": "support", "source": "https://www.mathe2.uni-bayreuth.de/stoll/papers/2_3_15-2014-04-17.pdf#page=2", "scope": "Siksek and Stoll, Theorem 2.1, display all primitive parametrizations of x²=y³+z³, with a sextic for x, quartics for y,z, and the required congruences. Their displayed forms concern unit coefficients."},
-    {"kind": "written_proof", "covers": "support", "source": "MixedPrimitiveLists.md#rational-and-primitive-matches", "scope": "A rational coefficient rescaling can force a common factor on every integral image. This makes integral reconstruction a substantive requirement when transferring a known parametrization."},
-    {"kind": "written_proof", "covers": "support", "source": "FourthPowerCovers.md#the-finite-list-and-its-inverse", "scope": "For every fixed pair, produces a finite explicit list with exact reconstruction and unit, primitivity, sign and power filters. The integral scale is the square root of the quartics' gcd and its square divides their homogeneous resultant."},
-    {"kind": "written_proof", "covers": "support", "source": "FourthPowerCovers.md#the-two-twists-at-588", "scope": "The two square classes above the split prime 3 are exhaustive. One is incompatible with primitivity at 2. On the other the even companion has reduced label 5 for any fourth-power target divisible by 3 with these coefficients."},
-    {"kind": "written_proof", "covers": "support", "source": "FourthPowerCovers.md#the-surviving-rational-point-problem", "scope": "Gives one necessary and sufficient rational-point problem at 588 with the sixth power of h, the fifth power of z, and the independent third term all enforced. The known rational point has term 49."},
-    {"kind": "computation", "covers": "support", "source": "verify_fourth_power_covers.py", "domain": "The single coefficient pair (4,49), its two relevant cubic square classes, every primitive binary parameter modulo 32, and polynomial identities over all 3- and 7-adic residue classes used in the proof.", "command": "uv run --python 3.13 --with cypari==2.5.7 --with sympy==1.14.0 python -B verify_fourth_power_covers.py", "scope": "Unconditionally certifies the cubic class group and unit. It checks the general generator against both classes, recovers the seed, and verifies both conics, all resultants, normalization, sign, final sextic and a separate local control at 7. It makes no rational-point count."}
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "proofs/CubePartitionDepths.md#a-partition-with-positive-depth-at-3",
+      "scope": "Forces the fourth-power label on this whole partition without assuming any exponent in advance. It does not determine its fourth-power points."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://webspace.science.uu.nl/~beuke106/Fermatlectures.pdf#page=2",
+      "scope": "Beukers describes finite polynomial parametrizations of the primitive solutions in the spherical case for fixed coefficients. Explicit coefficient twists, reconstruction and primitive filters for this test remain to be worked out."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://www.mathe2.uni-bayreuth.de/stoll/papers/2_3_15-2014-04-17.pdf#page=2",
+      "scope": "Siksek and Stoll, Theorem 2.1, display all primitive parametrizations of x²=y³+z³, with a sextic for x, quartics for y,z, and the required congruences. Their displayed forms concern unit coefficients."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "proofs/MixedPrimitiveLists.md#rational-and-primitive-matches",
+      "scope": "A rational coefficient rescaling can force a common factor on every integral image. This makes integral reconstruction a substantive requirement when transferring a known parametrization."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "proofs/FourthPowerCovers.md#the-finite-list-and-its-inverse",
+      "scope": "For every fixed pair, produces a finite explicit list with exact reconstruction and unit, primitivity, sign and power filters. The integral scale is the square root of the quartics' gcd and its square divides their homogeneous resultant."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "proofs/FourthPowerCovers.md#the-two-twists-at-588",
+      "scope": "The two square classes above the split prime 3 are exhaustive. One is incompatible with primitivity at 2. On the other the even companion has reduced label 5 for any fourth-power target divisible by 3 with these coefficients."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "proofs/FourthPowerCovers.md#the-surviving-rational-point-problem",
+      "scope": "Gives one necessary and sufficient rational-point problem at 588 with the sixth power of h, the fifth power of z, and the independent third term all enforced. The known rational point has term 49."
+    },
+    {
+      "kind": "computation",
+      "covers": "support",
+      "source": "scripts/verify_fourth_power_covers.py",
+      "domain": "The single coefficient pair (4,49), its two relevant cubic square classes, every primitive binary parameter modulo 32, and polynomial identities over all 3- and 7-adic residue classes used in the proof.",
+      "command": "uv run --python 3.13 --with cypari==2.5.7 --with sympy==1.14.0 python -B scripts/verify_fourth_power_covers.py",
+      "scope": "Unconditionally certifies the cubic class group and unit. It checks the general generator against both classes, recovers the seed, and verifies both conics, all resultants, normalization, sign, final sextic and a separate local control at 7. It makes no rational-point count."
+    }
   ],
   "remaining": "The finite-list question is proved. The open all-height decision at 588 is whether the displayed genus-two curve Y²=N(A,B) has a primitive point with |Y|=h³, 3∤h, L(A,B) a signed fifth power, and 49|M(A,B)|³ a nonunit reduced power under the stated gcd conditions. No complete list of such points is certified. Other coefficient pairs and equalities with no fourth power remain for full Beal.",
   "related": [
-    {"relation": "depends_on", "id": "three-adic-depths-in-a-rational-cube-partition"},
-    {"relation": "consults", "id": "primitive-denominator-primes-at-the-largest-index-prime-power"},
-    {"relation": "consults", "id": "finiteness-at-two-fixed-cube-free-parts"},
-    {"relation": "consults", "id": "primitive-reductions-of-the-mixed-coefficient-equations"}
+    {
+      "relation": "depends_on",
+      "id": "three-adic-depths-in-a-rational-cube-partition"
+    },
+    {
+      "relation": "consults",
+      "id": "primitive-denominator-primes-at-the-largest-index-prime-power"
+    },
+    {
+      "relation": "consults",
+      "id": "finiteness-at-two-fixed-cube-free-parts"
+    },
+    {
+      "relation": "consults",
+      "id": "primitive-reductions-of-the-mixed-coefficient-equations"
+    }
   ]
 }

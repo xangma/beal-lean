@@ -3,25 +3,56 @@
   "schema_version": 2,
   "id": "dyadic-multiplier-of-a-cubic-comparison",
   "question": "Which multiplier does a cubic comparison require at the even target?",
-  "source": "EvenCubicPairing.md#normalization-and-the-exact-dyadic-test",
+  "source": "proofs/EvenCubicPairing.md#normalization-and-the-exact-dyadic-test",
   "based_on": "f74dba3be0777fc2923a08cb64da7be0db6a399f",
   "hypotheses": [
-    {"role": "setting", "statement": "Let A=ax³ and B=by³ be signed coprime odd terms, with a,b fixed coprime positive odd cube-free integers other than the pair (1,1). At 2 assume v₂(A+B)=pβ, p≥5 prime and β≥1, as provided by a genuine even target Zᵖ. The companion labels can be 4 or any odd primes."},
-    {"role": "extra", "statement": "Test a rational reference of the cubic covariant at g(u,v) with gcd(u,v)=1, g>0, and nonzero F(u,v)=au³+bv³ and g supported on S, the primes dividing 6ab. Use the same fixed family twist. For a global match the reference must also have the exact truncated conductor."},
-    {"role": "reported", "statement": "Bennett–Dahmen's Theorem 8.4 supplies some such reference above the effective cutoff, with the conductor at S of the actual curve.", "source": "https://annals.math.princeton.edu/wp-content/uploads/annals-v177-n1-p04-p.pdf#page=27"}
+    {
+      "role": "setting",
+      "statement": "Let A=ax³ and B=by³ be signed coprime odd terms, with a,b fixed coprime positive odd cube-free integers other than the pair (1,1). At 2 assume v₂(A+B)=pβ, p≥5 prime and β≥1, as provided by a genuine even target Zᵖ. The companion labels can be 4 or any odd primes."
+    },
+    {
+      "role": "extra",
+      "statement": "Test a rational reference of the cubic covariant at g(u,v) with gcd(u,v)=1, g>0, and nonzero F(u,v)=au³+bv³ and g supported on S, the primes dividing 6ab. Use the same fixed family twist. For a global match the reference must also have the exact truncated conductor."
+    },
+    {
+      "role": "reported",
+      "statement": "Bennett–Dahmen's Theorem 8.4 supplies some such reference above the effective cutoff, with the conductor at S of the actual curve.",
+      "source": "https://annals.math.princeton.edu/wp-content/uploads/annals-v177-n1-p04-p.pdf#page=27"
+    }
   ],
   "claim": "For a reference with a pole, u,v are odd and h=v₂(F(u,v))≥5. Its local p-torsion is isomorphic to the actual module at 2 precisely when p∤h−4 and x/(gu) is a square in Q₂. Then every isomorphism has determinant square class [4−h] in Fₚ×/Fₚ×². An integral-j reference cannot match at large p. The primitive S-unit parameters and their relevant common scaling square classes form an effective finite list for each pair.",
   "connection": "A least counterexample must admit this single multiplier class at all places on the same cubic isomorphism. The calculation tests the prime furnished by the parity of the equation and allows arbitrary even bases and depths.",
   "method": "Normalize the primitive Thue–Mahler parameters and their common scaling. Compute both torus characters from −c₆. In Tate bases all dyadic units are p-th powers, leaving the valuations 2pβ−8 and 2h−8. Inertia identifies the line, and the full twisted local representations give the multiplier and its converse.",
   "outcome": "proved",
   "evidence": [
-    {"kind": "written_proof", "covers": "claim", "source": "EvenCubicPairing.md#normalization-and-the-exact-dyadic-test", "scope": "Includes axes, common scaling, sign, conductor, ramified and unramified splitting characters, nonzero tame entry and sufficiency on the full decomposition group at 2."},
-    {"kind": "reference", "covers": "support", "source": "https://doi.org/10.2140/ant.2025.19.667", "scope": "Gherga–Siksek's primitive Thue–Mahler algorithm applies to the irreducible degree-three form and fixed finite S."},
-    {"kind": "reference", "covers": "support", "source": "https://people.math.harvard.edu/~ctm/home/text/others/tate/tate-unif/tate-unif.pdf#page=19", "scope": "Tate's description of the torsion extension and its pairing supplies the local bases after a splitting twist."}
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "proofs/EvenCubicPairing.md#normalization-and-the-exact-dyadic-test",
+      "scope": "Includes axes, common scaling, sign, conductor, ramified and unramified splitting characters, nonzero tame entry and sufficiency on the full decomposition group at 2."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://doi.org/10.2140/ant.2025.19.667",
+      "scope": "Gherga–Siksek's primitive Thue–Mahler algorithm applies to the irreducible degree-three form and fixed finite S."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://people.math.harvard.edu/~ctm/home/text/others/tate/tate-unif/tate-unif.pdf#page=19",
+      "scope": "Tate's description of the torsion extension and its pairing supplies the local bases after a splitting twist."
+    }
   ],
   "remaining": "The required class can occur at all coefficient places, at 3 and at p. The criterion does not force a finite range of p for every pair or transfer its multiplier to the classical Frey curve.",
   "related": [
-    {"relation": "extends", "id": "pairing-at-two-for-the-even-target"},
-    {"relation": "consults", "id": "two-frey-curves-at-primes-of-the-cubic-target"}
+    {
+      "relation": "extends",
+      "id": "pairing-at-two-for-the-even-target"
+    },
+    {
+      "relation": "consults",
+      "id": "two-frey-curves-at-primes-of-the-cubic-target"
+    }
   ]
 }

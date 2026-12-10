@@ -3,25 +3,62 @@
   "schema_version": 2,
   "id": "primitive-binary-forms-for-the-complementary-cubic-power",
   "question": "Which primitive binary forms give the complementary value after imposing the square?",
-  "source": "ComplementaryCubicPowers.md#the-integral-square-parametrization",
+  "source": "proofs/ComplementaryCubicPowers.md#the-integral-square-parametrization",
   "based_on": "3308ceb81af4efaee6190e196178aa5022f82c9e",
   "hypotheses": [
-    {"role": "setting", "statement": "At any height take v³+2u³=a², |v³−2u³|=b^m with gcd(2u,v)=1, a,b,|u|,|v|>1, and any prime m≥11. The signs of u,v, all multiplicities and all supports are free."},
-    {"role": "reported", "statement": "These equations and their converse cover exactly the remaining fourth-power and second-square branch. Exactly one of u,v is divisible by three.", "source": "FourthPowerAndSquare.md#the-even-cube-and-the-two-remaining-heights"}
+    {
+      "role": "setting",
+      "statement": "At any height take v³+2u³=a², |v³−2u³|=b^m with gcd(2u,v)=1, a,b,|u|,|v|>1, and any prime m≥11. The signs of u,v, all multiplicities and all supports are free."
+    },
+    {
+      "role": "reported",
+      "statement": "These equations and their converse cover exactly the remaining fourth-power and second-square branch. Exactly one of u,v is divisible by three.",
+      "source": "proofs/FourthPowerAndSquare.md#the-even-cube-and-the-two-remaining-heights"
+    }
   ],
   "claim": "All primitive square solutions come from the two explicit integral parametrizations in the proof, with exact content 1 or 2 and the stated restrictions at two and three. For simultaneous solutions, 3|rs. When 4|u, F=r⁶+32s⁶ and G=r⁶−176r³s³−32s⁶ are coprime signed mth powers, both of absolute value greater than one, so b has at least two distinct prime divisors. When u is odd, the exact condition is J(r,s)=±g⁶b^m for an irreducible binary form of degree twelve and g=1 or 2. In both families the equations with the primitive parameter and nonunit conditions reconstruct the original integers.",
   "connection": "Rules out an entire family of fourth-power and second-square equalities at every height when 4|u and the second root base b is a prime power. It specifies the missing global equation in each of the two primitive families.",
   "method": "Square the generator in the fixed class-number-one pure cubic field, allowing both positive unit square classes. Parametrize the two exact coefficient conics, divide out the primitive content, factor the opposite norm and solve the residual unit Thue equations unconditionally.",
   "outcome": "proved",
   "evidence": [
-    {"kind": "written_proof", "covers": "claim", "source": "ComplementaryCubicPowers.md", "scope": "Integral basis, square ideal, units, both conics, content, dyadic and triadic restrictions, signs, axes and converse. Coprimality of the sextics, their unit equations and degree-twelve irreducibility give the two alternatives."},
-    {"kind": "lean_proof", "covers": "support", "source": "ComplementaryCubicPowers.lean", "declaration": "Beal.ComplementaryCubicPowers.split_sextics", "command": "lean ComplementaryCubicPowers.lean", "scope": "Checks the sextic factorization over the integers. The same file checks the two cubic norm identities. Completeness of the parametrizations and the Thue calculation use the other evidence."},
-    {"kind": "computation", "covers": "support", "source": "verify_complementary_cubic_powers.py", "command": "uv run --python 3.13 --with cypari==2.5.7 python -B verify_complementary_cubic_powers.py", "domain": "The fixed cubic field, both binary forms symbolically, the residue certificates at 7,11,19, all parameter pairs primitive at 2 and 3 modulo 48, both axes, both displayed controls, and the complete sextic Thue equations G=±1.", "scope": "PARI 2.15.4 certifies the field and fundamental unit, all integer solutions of the two unit equations (flag 1), factor degrees, signed controls and the failed Klein identities. The finite residue replay supports the normalization."},
-    {"kind": "reference", "covers": "support", "source": "https://pari.math.u-bordeaux.fr/dochtml/html/Polynomials_and_power_series.html#thue", "scope": "PARI's integral Thue solver with an unconditionally initialized number field."}
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "proofs/ComplementaryCubicPowers.md",
+      "scope": "Integral basis, square ideal, units, both conics, content, dyadic and triadic restrictions, signs, axes and converse. Coprimality of the sextics, their unit equations and degree-twelve irreducibility give the two alternatives."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/ComplementaryCubicPowers.lean",
+      "declaration": "Beal.ComplementaryCubicPowers.split_sextics",
+      "command": "lean lean/ComplementaryCubicPowers.lean",
+      "scope": "Checks the sextic factorization over the integers. The same file checks the two cubic norm identities. Completeness of the parametrizations and the Thue calculation use the other evidence."
+    },
+    {
+      "kind": "computation",
+      "covers": "support",
+      "source": "scripts/verify_complementary_cubic_powers.py",
+      "command": "uv run --python 3.13 --with cypari==2.5.7 python -B scripts/verify_complementary_cubic_powers.py",
+      "domain": "The fixed cubic field, both binary forms symbolically, the residue certificates at 7,11,19, all parameter pairs primitive at 2 and 3 modulo 48, both axes, both displayed controls, and the complete sextic Thue equations G=±1.",
+      "scope": "PARI 2.15.4 certifies the field and fundamental unit, all integer solutions of the two unit equations (flag 1), factor degrees, signed controls and the failed Klein identities. The finite residue replay supports the normalization."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://pari.math.u-bordeaux.fr/dochtml/html/Polynomials_and_power_series.html#thue",
+      "scope": "PARI's integral Thue solver with an unconditionally initialized number field."
+    }
   ],
   "remaining": "The irreducible value for odd u, or both nonunit sextic values for 4|u, must still be powers on the same parameters. The field descent by itself imposes no uniform upper bound on m.",
   "related": [
-    {"relation": "extends", "id": "uniform-exponent-bound-for-the-complementary-cubic-power"},
-    {"relation": "depends_on", "id": "even-cubic-reduction-for-a-fourth-power-and-a-square"}
+    {
+      "relation": "extends",
+      "id": "uniform-exponent-bound-for-the-complementary-cubic-power"
+    },
+    {
+      "relation": "depends_on",
+      "id": "even-cubic-reduction-for-a-fourth-power-and-a-square"
+    }
   ]
 }

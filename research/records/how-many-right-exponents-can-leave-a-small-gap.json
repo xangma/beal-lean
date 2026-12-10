@@ -19,7 +19,7 @@
     {
       "kind": "written_proof",
       "covers": "claim",
-      "source": "ExponentGap.md#a-uniform-count-for-every-right-base",
+      "source": "proofs/ExponentGap.md#a-uniform-count-for-every-right-base",
       "scope": "At most 2^40 r² exponents u meet this condition. In one residue class modulo r successive such exponents satisfy u₂>(r/2)u₁."
     }
   ],

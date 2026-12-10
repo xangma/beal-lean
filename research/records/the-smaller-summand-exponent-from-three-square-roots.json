@@ -6,31 +6,93 @@
   "source": "Results.md#the-smaller-summands-exponent-from-three-square-roots",
   "based_on": "99859253a3b09acebef057e1d8b2dfa4d31d4dd3",
   "hypotheses": [
-    {"role": "setting", "statement": "Start with any primitive positive equality X+Y=H in three nonunit whole powers. Order X>Y, put g=X−Y and fix N=sf(XYHg). The smaller summand has an actual reduced exponent s, either 4 or an odd prime. All three exponents, supports, heights, dyadic classes and positive ranks are allowed."},
-    {"role": "setting", "statement": "The equality gives three positive integers g,X,H in arithmetic progression with step Y. An odd prime cannot divide two of g,X,Y,H. The squarefree parts of g,X,H are supported on 2N, so their positive square roots lie in a totally real field fixed by N."},
-    {"role": "extra", "statement": "For the first test fix an odd rational prime q and assume q divides the smaller summand Y. If sf(Y) has an odd factor, the equality itself supplies such a q among the divisors of N. A bounded odd q is an additional assumption on the other square classes."},
-    {"role": "reported", "statement": "At fixed N a finite set containing any one actual label gives finitely many heights, at every rank, by applying a fixed-power denominator theorem on finitely many integral models.", "source": "SummandGapDoubling.md#finiteness-from-one-bounded-label"}
+    {
+      "role": "setting",
+      "statement": "Start with any primitive positive equality X+Y=H in three nonunit whole powers. Order X>Y, put g=X−Y and fix N=sf(XYHg). The smaller summand has an actual reduced exponent s, either 4 or an odd prime. All three exponents, supports, heights, dyadic classes and positive ranks are allowed."
+    },
+    {
+      "role": "setting",
+      "statement": "The equality gives three positive integers g,X,H in arithmetic progression with step Y. An odd prime cannot divide two of g,X,Y,H. The squarefree parts of g,X,H are supported on 2N, so their positive square roots lie in a totally real field fixed by N."
+    },
+    {
+      "role": "extra",
+      "statement": "For the first test fix an odd rational prime q and assume q divides the smaller summand Y. If sf(Y) has an odd factor, the equality itself supplies such a q among the divisors of N. A bounded odd q is an additional assumption on the other square classes."
+    },
+    {
+      "role": "reported",
+      "statement": "At fixed N a finite set containing any one actual label gives finitely many heights, at every rank, by applying a fixed-power denominator theorem on finitely many integral models.",
+      "source": "proofs/SummandGapDoubling.md#finiteness-from-one-bounded-label"
+    }
   ],
   "claim": "For every fixed N, can the square roots of g,X,H and their differences give a height-independent bound for the exponent of the smaller summand Y? Test first whether one actual odd prime divisor q gives a bound in terms of N and q, then determine which inputs supply the required prime or admit a dyadic replacement.",
   "connection": "At fixed N every odd prime on Y gives a height-independent exponent bound in terms of N and that prime. Fixed-N height finiteness follows when one such prime belongs to a fixed finite set, at every rank. The full question would also cover smaller summands with squarefree part one or two and all odd divisors growing.",
   "method": "Normalize the signed roots by √X and pass to the degree-at-most-four ratio field. Keep a chosen odd divisor of Y outside the conductor after global ideal normalization. Compare the weight-two trace there. Compute the dyadic j-invariant for every sign and apply the inertia criteria.",
   "outcome": "open",
   "evidence": [
-    {"kind": "written_proof", "covers": "support", "source": "SummandGapDoubling.md#what-survives-at-higher-rank", "scope": "Identifies the squarefree allocations and the higher-rank classes where rational nondivisibility permits unbounded ordinary dyadic depths. The concrete N=34 point has two global powers and a failed third."},
-    {"kind": "written_proof", "covers": "support", "source": "SummandGapDoubling.md#finiteness-from-one-bounded-label", "scope": "Gives the height-finiteness implication once an exponent bound is established, for any one actual term."},
-    {"kind": "reference", "covers": "support", "source": "https://arxiv.org/pdf/2312.08997#page=6", "scope": "Nowroozi–Siksek construct a Frey curve from three square-root differences over a totally real field and compare traces at an auxiliary prime. Their elliptic divisibility sequence supplies a fixed prime using a generator. The present question asks whether the actual smaller summand supplies a place with the required reduction and conductor behavior."},
-    {"kind": "written_proof", "covers": "support", "source": "SmallerSummandRoots.md", "scope": "Proves the exponent inequality over the normalized ratio fields for every odd divisor of Y. Covers ideal normalization avoiding the chosen prime, level lowering at all residue characteristics, nonzero trace norm, effectivity cases and the fixed-label height implication."},
-    {"kind": "written_proof", "covers": "support", "source": "SmallerSummandRoots.md#all-signs-at-two", "scope": "Classifies all sign choices for either parity, computes the exact j-valuations and uses the potentially multiplicative and potentially good inertia criteria at large s."}
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "proofs/SummandGapDoubling.md#what-survives-at-higher-rank",
+      "scope": "Identifies the squarefree allocations and the higher-rank classes where rational nondivisibility permits unbounded ordinary dyadic depths. The concrete N=34 point has two global powers and a failed third."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "proofs/SummandGapDoubling.md#finiteness-from-one-bounded-label",
+      "scope": "Gives the height-finiteness implication once an exponent bound is established, for any one actual term."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://arxiv.org/pdf/2312.08997#page=6",
+      "scope": "Nowroozi–Siksek construct a Frey curve from three square-root differences over a totally real field and compare traces at an auxiliary prime. Their elliptic divisibility sequence supplies a fixed prime using a generator. The present question asks whether the actual smaller summand supplies a place with the required reduction and conductor behavior."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "proofs/SmallerSummandRoots.md",
+      "scope": "Proves the exponent inequality over the normalized ratio fields for every odd divisor of Y. Covers ideal normalization avoiding the chosen prime, level lowering at all residue characteristics, nonzero trace norm, effectivity cases and the fixed-label height implication."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "proofs/SmallerSummandRoots.md#all-signs-at-two",
+      "scope": "Classifies all sign choices for either parity, computes the exact j-valuations and uses the potentially multiplicative and potentially good inertia criteria at large s."
+    }
   ],
   "remaining": "For sf(Y)=1 or 2, all odd divisors of Y have even multiplicity and are prime to N. The pure dyadic and other smooth-term cases already have height bounds. In the remaining higher-rank cases the three powers have yet to bound an odd divisor of Y or independently bound a label. Every mixed dyadic pole at large s retains residual inertia. A computable exponent cutoff on all fields also needs effective control of exceptional nonmodular j-invariants or independent modularity. Fixed-N finiteness does not eliminate isolated counterexamples or varying N.",
   "related": [
-    {"relation": "extends", "id": "rational-doubling-and-the-even-exponent-on-the-gap-curve"},
-    {"relation": "depends_on", "id": "one-bounded-label-gives-finite-heights-on-the-summand-gap-curve"},
-    {"relation": "consults", "id": "first-dyadic-digit-on-the-summand-gap-curve"},
-    {"relation": "consults", "id": "nonsquare-odd-term-exponents-on-the-summand-gap-curve"},
-    {"relation": "consults", "id": "twist-from-four-marked-conic-factors"},
-    {"relation": "consults", "id": "height-from-one-conic-denominator-at-fixed-squarefree-product"},
-    {"relation": "consults", "id": "an-odd-prime-bounds-the-smaller-summand-exponent"},
-    {"relation": "consults", "id": "dyadic-conductor-of-the-three-root-differences"}
+    {
+      "relation": "extends",
+      "id": "rational-doubling-and-the-even-exponent-on-the-gap-curve"
+    },
+    {
+      "relation": "depends_on",
+      "id": "one-bounded-label-gives-finite-heights-on-the-summand-gap-curve"
+    },
+    {
+      "relation": "consults",
+      "id": "first-dyadic-digit-on-the-summand-gap-curve"
+    },
+    {
+      "relation": "consults",
+      "id": "nonsquare-odd-term-exponents-on-the-summand-gap-curve"
+    },
+    {
+      "relation": "consults",
+      "id": "twist-from-four-marked-conic-factors"
+    },
+    {
+      "relation": "consults",
+      "id": "height-from-one-conic-denominator-at-fixed-squarefree-product"
+    },
+    {
+      "relation": "consults",
+      "id": "an-odd-prime-bounds-the-smaller-summand-exponent"
+    },
+    {
+      "relation": "consults",
+      "id": "dyadic-conductor-of-the-three-root-differences"
+    }
   ]
 }

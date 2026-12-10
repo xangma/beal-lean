@@ -3,26 +3,60 @@
   "schema_version": 2,
   "id": "ordered-quadratic-roots-on-the-square-branch",
   "question": "Can extracting the real and imaginary roots in either order give the same smaller point on the square branch?",
-  "source": "OrderedSquareRoots.md",
+  "source": "proofs/OrderedSquareRoots.md",
   "based_on": "458f30acfe6b1ed3f4344f86020cd5dcbb8fc452",
   "hypotheses": [
-    {"role": "setting", "statement": "Take any primitive positive three-power equality, at any height, with all base supports and multiplicities free."},
-    {"role": "extra", "statement": "For the arithmetic claim take c²−a²=Bᵉ with B=2v², c=Cˢ>a=Aʳ>1 odd, and e,r,s independently odd primes. Either half of c±a may be larger."},
-    {"role": "reported", "statement": "At minimum height the unsolved case with even multiplicities above three has squarefree part d=2,3,6 on the even term. The older descent requires a third power on the smaller half.", "source": "SquareNormHalves.md#the-strict-descent"},
-    {"role": "extra", "statement": "Only for the height inequality require s∤a, r∤c and trivial r-th-power unit classes in Z[√2] for M+N√2 and h+l√2. Here the odd and even halves are M² and 2N² respectively, and (h+l√(−2))ˢ=M+N√(−2) is uniquely specified."}
+    {
+      "role": "setting",
+      "statement": "Take any primitive positive three-power equality, at any height, with all base supports and multiplicities free."
+    },
+    {
+      "role": "extra",
+      "statement": "For the arithmetic claim take c²−a²=Bᵉ with B=2v², c=Cˢ>a=Aʳ>1 odd, and e,r,s independently odd primes. Either half of c±a may be larger."
+    },
+    {
+      "role": "reported",
+      "statement": "At minimum height the unsolved case with even multiplicities above three has squarefree part d=2,3,6 on the even term. The older descent requires a third power on the smaller half.",
+      "source": "proofs/SquareNormHalves.md#the-strict-descent"
+    },
+    {
+      "role": "extra",
+      "statement": "Only for the height inequality require s∤a, r∤c and trivial r-th-power unit classes in Z[√2] for M+N√2 and h+l√2. Here the odd and even halves are M² and 2N² respectively, and (h+l√(−2))ˢ=M+N√(−2) is uniquely specified."
+    }
   ],
   "claim": "Set k=v₂(N/M)=(e v₂(B)−3)/2. The odd power maps of indices r in the real algebra and s in the imaginary algebra, composed in the two orders, have unique 2-adic predecessors x₁,x₂ of N/M with v₂(x₁−x₂)=2+v₂(r²−1)+v₂(s²−1)+3k. The two distinct predecessors are both rational exactly under the four extra prime and unit conditions, with the two conditions for each order given in the proof. In that case log₂ c>rs(1+v₂(r²−1)+v₂(s²−1)+3k), hence log₂ H>(3e v₂(B)+5)rs.",
   "connection": "At d=2 the two orders cannot furnish a common projective predecessor, even at 2. If both are rational, the equality is excluded whenever 2^(e v₂(B))≥H^(1/27), for varying e,r,s with unrestricted additional odd support. More generally a share at least H^τ forces 3τrs<1. Minimum height is unnecessary.",
   "method": "Extract both norms of the same pair M,N. The two formal logarithms give the exact valuation of the difference of the composed slope maps. Primitive integral pairs stay primitive under odd powers. The opposite-coordinate binomial prefactor loses exactly one copy only at its index, and the real unit gives the remaining global test in each order. Compare the dyadic determinant of the two rational predecessors with the sizes of both real and complex embeddings.",
   "outcome": "proved",
   "evidence": [
-    {"kind": "written_proof", "covers": "claim", "source": "OrderedSquareRoots.md", "scope": "Proves the distinct local predecessors, their individual rationality criteria and the height inequality on d=2 in all stated cases, including the signs, correction primes, units and arbitrary extra multiplicities. The same local identity applies to d=6 and the even-slope chart for d=3."},
-    {"kind": "computation", "covers": "support", "source": "verify_ordered_square_roots.py", "command": "python3 -I -B verify_ordered_square_roots.py", "domain": "A 4 by 4 exact interpolation certificate for the universal cubic coefficient. For d=2,3,6, r in {3,5,7,9,17,65537}, s in {3,5,11,17,257}, x in {1,−3,2,−2,8,32,28672}, test all 570 combinations with d x² even. Three integral binomial corrections. At e=5,r=7,s=11 use (m,n)=(19,20),(37,20),(19,1280).", "scope": "Compares the forward maps at their first unequal bit, then inverts each map independently in both orders on the signed fifth-power controls. These give inverse depths 42,42,132 and all have v₃(c)=1. They verify full dyadic power compatibility and lack the required global power on c."}
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "proofs/OrderedSquareRoots.md",
+      "scope": "Proves the distinct local predecessors, their individual rationality criteria and the height inequality on d=2 in all stated cases, including the signs, correction primes, units and arbitrary extra multiplicities. The same local identity applies to d=6 and the even-slope chart for d=3."
+    },
+    {
+      "kind": "computation",
+      "covers": "support",
+      "source": "scripts/verify_ordered_square_roots.py",
+      "command": "python3 -I -B scripts/verify_ordered_square_roots.py",
+      "domain": "A 4 by 4 exact interpolation certificate for the universal cubic coefficient. For d=2,3,6, r in {3,5,7,9,17,65537}, s in {3,5,11,17,257}, x in {1,−3,2,−2,8,32,28672}, test all 570 combinations with d x² even. Three integral binomial corrections. At e=5,r=7,s=11 use (m,n)=(19,20),(37,20),(19,1280).",
+      "scope": "Compares the forward maps at their first unequal bit, then inverts each map independently in both orders on the signed fifth-power controls. These give inverse depths 42,42,132 and all have v₃(c)=1. They verify full dyadic power compatibility and lack the required global power on c."
+    }
   ],
   "remaining": "The mixed roots cannot be identified. The two real unit classes, the exceptional primes dividing the opposite coordinates, and an independent upper bound on c remain uncontrolled. Even when both orders are rational, a third nonunit power in one smaller additive triple is still needed for descent. The other square classes and a fourth-power-only odd root retain their earlier status. The G=1 branch of Beal remains open.",
   "related": [
-    {"relation": "extends", "id": "odd-multiplicity-above-three-at-least-height"},
-    {"relation": "consults", "id": "descent-from-the-even-half-of-a-square-norm-root"},
-    {"relation": "consults", "id": "complementary-lehmer-power-factors-of-a-primitive-sum"}
+    {
+      "relation": "extends",
+      "id": "odd-multiplicity-above-three-at-least-height"
+    },
+    {
+      "relation": "consults",
+      "id": "descent-from-the-even-half-of-a-square-norm-root"
+    },
+    {
+      "relation": "consults",
+      "id": "complementary-lehmer-power-factors-of-a-primitive-sum"
+    }
   ]
 }

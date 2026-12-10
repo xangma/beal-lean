@@ -6,9 +6,19 @@
   "source": "Results.md#rational-elliptic-curves-for-a-common-exponent-outside-bounded-primes",
   "based_on": "d9f89098d6c15240ed4251cb67d6a4526e29f081",
   "hypotheses": [
-    {"role": "setting", "statement": "Let X+Y=H be a primitive positive sum, T=XYH and k=v₂(T)≥3. Every primitive equality in three nonunit powers of independent reduced labels has this dyadic depth."},
-    {"role": "extra", "statement": "For an integer B≥3 some prime above B divides T, and a prime p>P₀(B) as defined in FixedFreyTargets.md divides every multiplicity at such primes, including its own if present."},
-    {"role": "reported", "statement": "Under the common multiplicity hypothesis the weight-two argument produces a rational comparison of exact lowered conductor with full rational 2-torsion. The modular argument up to this point only needs the primitive sum and 8|T.", "source": "FixedFreyTargets.md#exact-level-and-effective-removal-of-nonrational-forms"}
+    {
+      "role": "setting",
+      "statement": "Let X+Y=H be a primitive positive sum, T=XYH and k=v₂(T)≥3. Every primitive equality in three nonunit powers of independent reduced labels has this dyadic depth."
+    },
+    {
+      "role": "extra",
+      "statement": "For an integer B≥3 some prime above B divides T, and a prime p>P₀(B) as defined in FixedFreyTargets.md divides every multiplicity at such primes, including its own if present."
+    },
+    {
+      "role": "reported",
+      "statement": "Under the common multiplicity hypothesis the weight-two argument produces a rational comparison of exact lowered conductor with full rational 2-torsion. The modular argument up to this point only needs the primitive sum and 8|T.",
+      "source": "proofs/FixedFreyTargets.md#exact-level-and-effective-removal-of-nonrational-forms"
+    }
   ],
   "claim": "One has p∤T. Every odd prime ℓ≤B dividing T occurs with exponent one in the lowered conductor. Every ℓ>B dividing T satisfies 4p≤(1+√ℓ)² and hence ℓ>p. If k>4 then p∤k−4. The surviving conductor exponent at two is 3, 0, 1 at depths k=3, k=4, k>4 respectively.",
   "connection": "This excludes equality with the comparison prime itself on a base or with an omitted prime too small relative to p. For a genuine three-power equality the known multiplicity gcd also requires a retained prime between 5 and B. The comparison prime can be independent of all labels.",
@@ -18,7 +28,7 @@
     {
       "kind": "written_proof",
       "covers": "claim",
-      "source": "FixedFreyTargets.md#what-the-comparison-forces-on-the-same-equality",
+      "source": "proofs/FixedFreyTargets.md#what-the-comparison-forces-on-the-same-equality",
       "scope": "The characteristic-p comparison gives trace ±1, contradicting even trace. At each other omitted odd prime, one of the two positive point counts is divisible by 4p and obeys Hasse. At two the removed multiplicative congruence contradicts Hasse. This covers every place in the assertion."
     },
     {
@@ -30,7 +40,13 @@
   ],
   "remaining": "The removed prime divisors of the actual terms can all exceed the lower bound. At genuine three-power inputs the signed local traces and the single multiplier still need an independent obstruction to every remaining rational match.",
   "related": [
-    {"relation": "depends_on", "id": "fixed-rational-curves-for-a-common-prime-exponent"},
-    {"relation": "consults", "id": "common-exponent-of-multiplicities-outside-two-and-three"}
+    {
+      "relation": "depends_on",
+      "id": "fixed-rational-curves-for-a-common-prime-exponent"
+    },
+    {
+      "relation": "consults",
+      "id": "common-exponent-of-multiplicities-outside-two-and-three"
+    }
   ]
 }

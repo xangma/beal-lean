@@ -23,7 +23,7 @@
     {
       "kind": "written_proof",
       "covers": "claim",
-      "source": "FreyConductorCoverage.md#a-global-exclusion-of-forms-coming-from-the-rationals",
+      "source": "proofs/FreyConductorCoverage.md#a-global-exclusion-of-forms-coming-from-the-rationals",
       "scope": "The residual plus representation is absolutely irreducible at each coefficient prime and its projective action does not descend from a rational two-dimensional representation."
     }
   ],

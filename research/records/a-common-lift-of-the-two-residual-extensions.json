@@ -23,7 +23,7 @@
     {
       "kind": "written_proof",
       "covers": "claim",
-      "source": "EulerPeriodTest.md#the-common-lift-modulo-the-square-of-the-residual-prime",
+      "source": "proofs/EulerPeriodTest.md#the-common-lift-modulo-the-square-of-the-residual-prime",
       "scope": "There are infinitely many such supports on which every permitted forward unit class pairs with every permitted reverse class in a common global representation modulo p² at the chosen coefficient prime."
     }
   ],

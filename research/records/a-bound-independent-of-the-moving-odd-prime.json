@@ -23,7 +23,7 @@
     {
       "kind": "written_proof",
       "covers": "claim",
-      "source": "MovingPrimePlus.md",
+      "source": "proofs/MovingPrimePlus.md",
       "scope": "In each of these three cases the prime p is bounded by a computable P(d,e) independent of ℓ,k,a,c."
     }
   ],

@@ -3,7 +3,7 @@
   "schema_version": 2,
   "id": "counting-diagonal-sums-on-prime-support",
   "question": "How many primitive representations by two fixed powers can have their signed sum supported on the primes of R?",
-  "source": "PrimitiveEqualityCount.md#counting-the-other-two-powers-on-a-prescribed-support",
+  "source": "proofs/PrimitiveEqualityCount.md#counting-the-other-two-powers-on-a-prescribed-support",
   "based_on": "12c22607d2c7503ca056d4a97882aff43c977d73",
   "hypotheses": [
     {
@@ -19,23 +19,23 @@
     {
       "kind": "written_proof",
       "covers": "claim",
-      "source": "PrimitiveEqualityCount.md#counting-the-other-two-powers-on-a-prescribed-support",
+      "source": "proofs/PrimitiveEqualityCount.md#counting-the-other-two-powers-on-a-prescribed-support",
       "scope": "Explicit constants for all r,s≥3, all signs and every squarefree R. The proof includes R=1, reducible binomials and the genus-one case of two cubes."
     },
     {
       "kind": "lean_proof",
       "covers": "support",
-      "source": "ThreePowers.lean",
+      "source": "lean/ThreePowers.lean",
       "declaration": "Beal.primitive_count_scaled_equation",
-      "command": "lake env lean ThreePowers.lean",
+      "command": "lake env lean lean/ThreePowers.lean",
       "scope": "Signed rational scaling by compatible powers of w gives the diagonal equation of right side D."
     },
     {
       "kind": "lean_proof",
       "covers": "support",
-      "source": "ThreePowers.lean",
+      "source": "lean/ThreePowers.lean",
       "declaration": "Beal.primitive_count_coordinate_injective",
-      "command": "lake env lean ThreePowers.lean",
+      "command": "lake env lean lean/ThreePowers.lean",
       "scope": "When numerators are coprime to their denominator roots, equality of the scaled rational coordinates recovers both the denominator root and numerator."
     },
     {

@@ -6,30 +6,94 @@
   "source": "Results.md#the-largest-exponent-from-two-forced-primes",
   "based_on": "1b5869219342f24476a84d9c4bf0d873b582c4d7",
   "hypotheses": [
-    {"role": "setting", "statement": "Consider any positive primitive equality X+Y=H of three nonunit powers, in any presentation with labels 4 or odd primes. Let P be the largest of its three labels and V=XYH."},
-    {"role": "reported", "statement": "Some prime q≥5 satisfies 3∤v_q(V). Take the least such q.", "source": "CubicSupport.md#a-prime-beyond-three-in-the-cube-free-product"},
-    {"role": "reported", "statement": "Some prime ℓ≥5 on an odd term satisfies 4∤v_ℓ(V). Take the least such ℓ and put Q=max(q,ℓ). The primes can coincide or lie on different terms.", "source": "FreyDivisionFields.md#a-fourth-power-witness-on-an-odd-term"}
+    {
+      "role": "setting",
+      "statement": "Consider any positive primitive equality X+Y=H of three nonunit powers, in any presentation with labels 4 or odd primes. Let P be the largest of its three labels and V=XYH."
+    },
+    {
+      "role": "reported",
+      "statement": "Some prime q≥5 satisfies 3∤v_q(V). Take the least such q.",
+      "source": "proofs/CubicSupport.md#a-prime-beyond-three-in-the-cube-free-product"
+    },
+    {
+      "role": "reported",
+      "statement": "Some prime ℓ≥5 on an odd term satisfies 4∤v_ℓ(V). Take the least such ℓ and put Q=max(q,ℓ). The primes can coincide or lie on different terms.",
+      "source": "proofs/FreyDivisionFields.md#a-fourth-power-witness-on-an-odd-term"
+    }
   ],
   "claim": "There is a computable nondecreasing function F on the positive integers such that every such equality and presentation satisfies P≤F(Q), uniformly over all heights, other prime divisors, multiplicities and labels.",
   "connection": "A bound would leave finitely many exponent triples whenever the two least witnesses are bounded. The fixed-signature theorem would then give finitely many heights in that range. A proof of Beal would still need to exclude isolated heights and the case of unbounded witnesses.",
   "method": "Compare at both least witnesses on a single classical Frey curve and a single coefficient prime. Compare the fixed cubic and square-plus-cube levels. Construct actual primitive two-power sums at fixed least witnesses with either removal status and a third local power through Q.",
   "outcome": "inconclusive",
   "evidence": [
-    {"kind": "written_proof", "covers": "support", "source": "CommonPowerFreePrimes.md#both-multiplicity-conditions-on-the-target-of-two-cubes", "scope": "For a signed sum of two cubes equal to c^p with p≥5, the cube witness divides c and gives p≤(1+√q)². The rational comparison curve is specific to this family."},
-    {"kind": "written_proof", "covers": "support", "source": "CubicSupport.md#the-comparison-at-a-divisor-of-the-designated-power", "scope": "The trace norm bounds a target label at a removed prime different from that label when the companion coefficients are fixed. Its degree can depend on those coefficients."},
-    {"kind": "written_proof", "covers": "support", "source": "JointFreyComparisons.md#the-two-lowered-levels", "scope": "Gives the levels attached to the original equality and distinguishes primes retained at each label from those removed."},
-    {"kind": "reference", "covers": "support", "source": "https://www.math.mcgill.ca/darmon/pub/Articles/Research/12.Granville/pub12.pdf#page=3", "scope": "Darmon–Granville, Theorem 2, gives finite proper integral solutions at each fixed hyperbolic signature. The only remaining nonhyperbolic possibility with all labels at least three is the all-cube signature, excluded by Fermat."},
-    {"kind": "written_proof", "covers": "support", "source": "TwoWitnessExponents.md#when-the-companions-put-a-bound-on-the-target", "scope": "Uniform bound for companions cubical outside six, and the square-and-cube bound when a witness divides the designated target. Specifies the only placement left above the bound in the 3,4,P family."},
-    {"kind": "written_proof", "covers": "support", "source": "TwoWitnessExponents.md#what-the-classical-comparison-gives-at-both-primes", "scope": "Above an explicit function of Q, either both witnesses are retained or the lowered level has a retained prime larger than Q. Each omitted witness t has a norm bound with its own trace degree."},
-    {"kind": "written_proof", "covers": "support", "source": "TwoWitnessExponents.md#fixed-least-witnesses-and-unbounded-trace-degrees", "scope": "Both trace degrees can be unbounded simultaneously even with the two least primes fixed, for additive controls keeping two global powers and a third local power. A prime of valuation one rules out the third global power in these controls."}
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "proofs/CommonPowerFreePrimes.md#both-multiplicity-conditions-on-the-target-of-two-cubes",
+      "scope": "For a signed sum of two cubes equal to c^p with p≥5, the cube witness divides c and gives p≤(1+√q)². The rational comparison curve is specific to this family."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "proofs/CubicSupport.md#the-comparison-at-a-divisor-of-the-designated-power",
+      "scope": "The trace norm bounds a target label at a removed prime different from that label when the companion coefficients are fixed. Its degree can depend on those coefficients."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "proofs/JointFreyComparisons.md#the-two-lowered-levels",
+      "scope": "Gives the levels attached to the original equality and distinguishes primes retained at each label from those removed."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://www.math.mcgill.ca/darmon/pub/Articles/Research/12.Granville/pub12.pdf#page=3",
+      "scope": "Darmon–Granville, Theorem 2, gives finite proper integral solutions at each fixed hyperbolic signature. The only remaining nonhyperbolic possibility with all labels at least three is the all-cube signature, excluded by Fermat."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "proofs/TwoWitnessExponents.md#when-the-companions-put-a-bound-on-the-target",
+      "scope": "Uniform bound for companions cubical outside six, and the square-and-cube bound when a witness divides the designated target. Specifies the only placement left above the bound in the 3,4,P family."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "proofs/TwoWitnessExponents.md#what-the-classical-comparison-gives-at-both-primes",
+      "scope": "Above an explicit function of Q, either both witnesses are retained or the lowered level has a retained prime larger than Q. Each omitted witness t has a norm bound with its own trace degree."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "proofs/TwoWitnessExponents.md#fixed-least-witnesses-and-unbounded-trace-degrees",
+      "scope": "Both trace degrees can be unbounded simultaneously even with the two least primes fixed, for additive controls keeping two global powers and a third local power. A prime of valuation one rules out the third global power in these controls."
+    }
   ],
   "remaining": "Use the third global power to control a usable comparison at a witness, including the cases of two retained witnesses or arbitrarily large trace degrees when both are removed. The control proves a limitation of classical lowering with two global powers. No unrestricted F(Q) or counterexample to that assertion follows.",
   "related": [
-    {"relation": "depends_on", "id": "prime-beyond-three-in-the-cube-free-product"},
-    {"relation": "depends_on", "id": "fourth-power-witness-on-an-odd-term"},
-    {"relation": "consults", "id": "both-power-tests-on-one-term-at-every-height"},
-    {"relation": "consults", "id": "finiteness-when-one-lowered-form-has-bounded-trace-degree"},
-    {"relation": "depends_on", "id": "largest-exponent-with-cubic-or-quartic-companions"},
-    {"relation": "consults", "id": "unbounded-trace-degrees-at-two-fixed-witnesses"}
+    {
+      "relation": "depends_on",
+      "id": "prime-beyond-three-in-the-cube-free-product"
+    },
+    {
+      "relation": "depends_on",
+      "id": "fourth-power-witness-on-an-odd-term"
+    },
+    {
+      "relation": "consults",
+      "id": "both-power-tests-on-one-term-at-every-height"
+    },
+    {
+      "relation": "consults",
+      "id": "finiteness-when-one-lowered-form-has-bounded-trace-degree"
+    },
+    {
+      "relation": "depends_on",
+      "id": "largest-exponent-with-cubic-or-quartic-companions"
+    },
+    {
+      "relation": "consults",
+      "id": "unbounded-trace-degrees-at-two-fixed-witnesses"
+    }
   ]
 }

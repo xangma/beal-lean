@@ -23,7 +23,7 @@
     {
       "kind": "written_proof",
       "covers": "claim",
-      "source": "OutsidePowerPrimes.md",
+      "source": "proofs/OutsidePowerPrimes.md",
       "scope": "Both d and e divide B. The conclusion is independent of the number and size of its odd prime divisors."
     }
   ],

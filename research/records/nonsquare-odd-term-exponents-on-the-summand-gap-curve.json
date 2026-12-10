@@ -28,7 +28,7 @@
     {
       "kind": "written_proof",
       "covers": "claim",
-      "source": "SummandGapValuation.md#what-follows-for-the-actual-labels",
+      "source": "proofs/SummandGapValuation.md#what-follows-for-the-actual-labels",
       "scope": "At every actual odd prime detects the full term depth up to v_t(N), then shows that any nonsquare odd term supplies its own odd prime divisor of N. Applies the same fixed-curve height comparison at these places. At even height the parity of the two odd summands guarantees at least one such term."
     }
   ],

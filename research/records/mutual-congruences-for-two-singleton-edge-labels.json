@@ -3,26 +3,62 @@
   "schema_version": 2,
   "id": "mutual-congruences-for-two-singleton-edge-labels",
   "question": "Which mutual Fermat quotients vanish when both edge labels on one whole term have singleton witnesses?",
-  "source": "DiagonalFreyPrime.md#reciprocity-between-two-singleton-labels-on-one-term",
+  "source": "proofs/DiagonalFreyPrime.md#reciprocity-between-two-singleton-labels-on-one-term",
   "based_on": "df52ae8ee2fa47a93a3036ffc0e945bfd29698fd",
   "hypotheses": [
-    {"role": "setting", "statement": "Take a primitive positive equality in three nonunit powers at any height and any reduced signature. Write W for a term prime to six, U for the even term, V for the other odd term."},
-    {"role": "extra", "statement": "All outside-six pair gcds exceed two. Choose primes p,q,r≥5 on WU,WV,UV respectively. Assume the sets of all odd primes of multiplicity indivisible by p and q are {p} and {q}."},
-    {"role": "reported", "statement": "These distinct edge labels make W a (pq)-th power, put p on V and q on U and force the pqr multiplicities off 6pq. Both p and q divide v₃(XYH).", "source": "Results.md#two-whole-prime-exponents-on-a-term-prime-to-six"}
+    {
+      "role": "setting",
+      "statement": "Take a primitive positive equality in three nonunit powers at any height and any reduced signature. Write W for a term prime to six, U for the even term, V for the other odd term."
+    },
+    {
+      "role": "extra",
+      "statement": "All outside-six pair gcds exceed two. Choose primes p,q,r≥5 on WU,WV,UV respectively. Assume the sets of all odd primes of multiplicity indivisible by p and q are {p} and {q}."
+    },
+    {
+      "role": "reported",
+      "statement": "These distinct edge labels make W a (pq)-th power, put p on V and q on U and force the pqr multiplicities off 6pq. Both p and q divide v₃(XYH).",
+      "source": "Results.md#two-whole-prime-exponents-on-a-term-prime-to-six"
+    }
   ],
   "claim": "Under these joint failures, 2^(p−1) and q^(p−1) equal 1 modulo p², and p^(q−1) equals 1 modulo q², with no condition p|v₂(U). If 3 does not divide V and failure holds for every eligible W, exchanging W,V gives the analogous restrictions for r,q.",
   "connection": "If any necessary congruence fails, a different odd witness is available on one of the corresponding genuine designations. This restricts the parked all-pair-failure question without locating a divisor on its designated base.",
   "method": "The odd-located singleton gives the base-two condition. At q the signed q-th roots meet the special cyclotomic ideal hypothesis, and p divides a root. Reduce the actual cofactor qY^(pqr) modulo the p² dividing that root to obtain the reverse congruence.",
   "outcome": "proved",
   "evidence": [
-    {"kind": "written_proof", "covers": "claim", "source": "DiagonalFreyPrime.md#reciprocity-between-two-singleton-labels-on-one-term", "scope": "Includes signs, the prime 3, the special ideal, the full cofactor multiplicities, the reverse unit congruence and the second possible choice of term prime to six."},
-    {"kind": "reference", "covers": "support", "source": "https://www.numdam.org/item/10.5802/pmb.a-146.pdf#page=10", "scope": "Gras–Quême Corollary 2.15(ii) in the special ideal case, at a prime divisor of the product of the two signed roots."},
-    {"kind": "lean_proof", "covers": "support", "source": "WitnessedBaseOrders.lean", "command": "lean WitnessedBaseOrders.lean", "declaration": "Beal.WitnessedBaseOrders.cofactor_identity; Beal.WitnessedBaseOrders.cofactor_residue", "scope": "The integer homogeneous difference factorization and reduction to its leading power modulo the second input at all indices. Use the negative second coordinate for the signed odd sum. The arithmetic of the pqr multiplicities and the reciprocity application are written proofs."}
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "proofs/DiagonalFreyPrime.md#reciprocity-between-two-singleton-labels-on-one-term",
+      "scope": "Includes signs, the prime 3, the special ideal, the full cofactor multiplicities, the reverse unit congruence and the second possible choice of term prime to six."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://www.numdam.org/item/10.5802/pmb.a-146.pdf#page=10",
+      "scope": "Gras–Quême Corollary 2.15(ii) in the special ideal case, at a prime divisor of the product of the two signed roots."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/WitnessedBaseOrders.lean",
+      "command": "lean lean/WitnessedBaseOrders.lean",
+      "declaration": "Beal.WitnessedBaseOrders.cofactor_identity; Beal.WitnessedBaseOrders.cofactor_residue",
+      "scope": "The integer homogeneous difference factorization and reduction to its leading power modulo the second input at all indices. Use the negative second coordinate for the signed odd sum. The arithmetic of the pqr multiplicities and the reciprocity application are written proofs."
+    }
   ],
   "remaining": "No universal exclusion of the simultaneous exceptional congruences and signed equality is established. The retained-witness question is parked.",
   "related": [
-    {"relation": "extends", "id": "retained-companion-prime-when-all-three-pair-tests-fail"},
-    {"relation": "depends_on", "id": "two-whole-prime-labels-in-every-three-pair-failure"},
-    {"relation": "depends_on", "id": "simultaneous-singleton-witnesses"}
+    {
+      "relation": "extends",
+      "id": "retained-companion-prime-when-all-three-pair-tests-fail"
+    },
+    {
+      "relation": "depends_on",
+      "id": "two-whole-prime-labels-in-every-three-pair-failure"
+    },
+    {
+      "relation": "depends_on",
+      "id": "simultaneous-singleton-witnesses"
+    }
   ]
 }

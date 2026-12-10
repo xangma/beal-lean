@@ -6,20 +6,45 @@
   "source": "Results.md#odd-multiplicity-on-an-odd-term",
   "based_on": "f372015c2e1c717cf1a0fe931d4a45330ac42717",
   "hypotheses": [
-    {"role": "setting", "statement": "Consider a primitive positive Beal equality with both odd terms square, c²=H and a², and let B^e be its even term. All labels and multiplicities are free."},
-    {"role": "extra", "statement": "The positive roots a,c both have some exponent at least three, and twice their even half D is a power of exponent at least three. The root condition follows when both original odd terms carry odd prime labels."},
-    {"role": "reported", "statement": "The odd half O and even half D satisfy c=O+D, a=|O−D|, D=2^(e−2)u^e and B=2uv with coprime u,v.", "source": "ModularDegree.md#all-full-rational-2-torsion-endpoints"}
+    {
+      "role": "setting",
+      "statement": "Consider a primitive positive Beal equality with both odd terms square, c²=H and a², and let B^e be its even term. All labels and multiplicities are free."
+    },
+    {
+      "role": "extra",
+      "statement": "The positive roots a,c both have some exponent at least three, and twice their even half D is a power of exponent at least three. The root condition follows when both original odd terms carry odd prime labels."
+    },
+    {
+      "role": "reported",
+      "statement": "The odd half O and even half D satisfy c=O+D, a=|O−D|, D=2^(e−2)u^e and B=2uv with coprime u,v.",
+      "source": "proofs/ModularDegree.md#all-full-rational-2-torsion-endpoints"
+    }
   ],
   "claim": "The terms a,c,2D form a smaller positive primitive three-power equality in either ordering. In particular a least counterexample with square odd terms carrying odd labels cannot have B=2Z^(e−1) for e≥4, with arbitrary prime support of Z.",
   "connection": "Gives a uniform least-height exclusion even with distinct exponents on the odd roots and arbitrarily many odd primes on the even base. The earlier quadratic-isogeny neighbor requires a common power in ac.",
   "method": "Use c−a=2D for O>D and c+a=2D for D>O. Primitivity descends directly and max(c,2D)<c². For B=2Z^(e−1), coprimality makes u an (e−1)-th power.",
   "outcome": "proved",
   "evidence": [
-    {"kind": "written_proof", "covers": "claim", "source": "OddSquareNeighbors.md#descent-and-the-exceptional-even-halves", "scope": "Both signs, positivity, powers, exact height reduction and the stated family. Shows how D itself can have valuation gcd one even when 2D is a high power."},
-    {"kind": "lean_proof", "covers": "support", "source": "ThreePowers.lean", "declaration": "Beal.odd_neighbors_double_descent", "command": "lake env lean -j1 ThreePowers.lean", "scope": "For O>0 and O+D>2 proves the two additive alternatives and max(O+D,2D)<(O+D)². Power transfer and primitivity are proved in the note."}
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "proofs/OddSquareNeighbors.md#descent-and-the-exceptional-even-halves",
+      "scope": "Both signs, positivity, powers, exact height reduction and the stated family. Shows how D itself can have valuation gcd one even when 2D is a high power."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/ThreePowers.lean",
+      "declaration": "Beal.odd_neighbors_double_descent",
+      "command": "lake env lean -j1 lean/ThreePowers.lean",
+      "scope": "For O>0 and O+D>2 proves the two additive alternatives and max(O+D,2D)<(O+D)². Power transfer and primitivity are proved in the note."
+    }
   ],
   "remaining": "A general equality supplies no qualifying exponent on 2D, and a fourth-power-labelled odd term may supply just a square at its root. The smaller equality need not again have two odd squares.",
   "related": [
-    {"relation": "extends", "id": "primitive-triples-reached-by-rational-2-isogenies"}
+    {
+      "relation": "extends",
+      "id": "primitive-triples-reached-by-rational-2-isogenies"
+    }
   ]
 }

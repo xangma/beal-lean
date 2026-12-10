@@ -23,7 +23,7 @@
     {
       "kind": "written_proof",
       "covers": "claim",
-      "source": "RadicalInertia.md#when-both-outside-degrees-are-prime-to-the-largest-exponent",
+      "source": "proofs/RadicalInertia.md#when-both-outside-degrees-are-prime-to-the-largest-exponent",
       "scope": "Under these hypotheses no globally nontrivial product in the combined span is unramified everywhere above p, even allowing a cyclotomic multiplier. The individual splitting tests are recorded separately in the proof."
     }
   ],

@@ -3,26 +3,71 @@
   "schema_version": 2,
   "id": "quartic-height-from-one-outside-fourth-power-factor",
   "question": "How does the height depend effectively on the smallest fourth-power factor outside the given primes?",
-  "source": "FreyDivisionFields.md#height-from-one-fourth-power-factor",
+  "source": "proofs/FreyDivisionFields.md#height-from-one-fourth-power-factor",
   "based_on": "030a43712093171e4e938d320dd9a2e60106782a",
   "hypotheses": [
-    {"role": "setting", "statement": "Take positive coprime integers X,Y with H=X+Y. This includes every primitive three-power equality at any height, with all reduced labels, repetitions, placements and base multiplicities allowed."},
-    {"role": "extra", "statement": "Fix B₀≥5. Assume every prime greater than B₀ has valuation in XYH divisible by four. Pairwise coprimality then makes the full part of each T in {X,Y,H} supported above B₀ an integer fourth power w_T⁴. Let m be the least of these three roots."}
+    {
+      "role": "setting",
+      "statement": "Take positive coprime integers X,Y with H=X+Y. This includes every primitive three-power equality at any height, with all reduced labels, repetitions, placements and base multiplicities allowed."
+    },
+    {
+      "role": "extra",
+      "statement": "Fix B₀≥5. Assume every prime greater than B₀ has valuation in XYH divisible by four. Pairwise coprimality then makes the full part of each T in {X,Y,H} supported above B₀ an integer fourth power w_T⁴. Let m be the least of these three roots."
+    }
   ],
   "claim": "There is an algorithm giving integers K,D≥1 from B₀ alone such that m⁴≤H≤K·m^D for every such sum. In particular H≤K when one entire term is supported on primes at most B₀, and H≤K² whenever w_T^(2D)≤H for one term.",
   "connection": "This gives a computable height cutoff without controlling the other two prime supports or any original label whenever one outside fourth-power factor is bounded. Above K² the prime powers above B₀ must contribute more than H^(2/D) to each term, including the smaller summand. A finite remainder still requires exclusion.",
   "method": "Enumerate the coefficients of the signed binary quartics. Apply Proposition 6.1 to the affine coordinates obtained by dividing only by the supported part of the target fourth root. Their denominators are reduced, so their individual heights control the numerator of the largest original term in either placement. Take the finite maximum of the splitting-field constants and show how the original labels restrict the outside valuations.",
   "outcome": "proved",
   "evidence": [
-    {"kind": "written_proof", "covers": "claim", "source": "FreyDivisionFields.md#height-from-one-fourth-power-factor", "scope": "Checks all sign placements, separability and triangular connectivity even for reducible forms, the splitting fields, the primes in the height estimate and primitive normalization. Gives integer K,D by a finite prescription, the cutoff when any term is smooth, and the size threshold for each outside fourth-power factor."},
-    {"kind": "reference", "covers": "support", "source": "https://irma.math.unistra.fr/~bugeaud/travaux/BuEvGy-AAdef.pdf#page=32", "scope": "Bugeaud–Evertse–Győry, Proposition 6.1 and (6.2), bound each absolute logarithmic affine coordinate height for a decomposable form with fixed nonzero integral value at S-integers. The constants for the form are effective including regulator dependence."},
-    {"kind": "reference", "covers": "support", "source": "https://irma.math.unistra.fr/~bugeaud/travaux/BuEvGy-AAdef.pdf#page=12", "scope": "Conditions (2.12) and (2.13) hold for a binary form with at least three pairwise nonproportional linear factors. The quartic in either placement has four."},
-    {"kind": "lean_proof", "covers": "support", "source": "ThreePowers.lean", "declaration": "Beal.quartic_outside_normalize", "command": "lake env lean ThreePowers.lean", "scope": "The signed homogeneous identity holds over a field after division by any nonzero fourth-root factor."},
-    {"kind": "lean_proof", "covers": "support", "source": "ThreePowers.lean", "declaration": "Beal.quartic_outside_height_recovery", "command": "lake env lean ThreePowers.lean", "scope": "In both placements the upper estimate for H from the companion terms implies the explicit bound by twice the maximum coefficient times the fourth power of the larger numerator."},
-    {"kind": "lean_proof", "covers": "support", "source": "ThreePowers.lean", "declaration": "Beal.quartic_outside_multiplicities", "command": "lake env lean ThreePowers.lean", "scope": "From d a=4 b and coprimality of d and four, obtains a single k with a=4 k and b=d k. This applies at each outside prime of an odd-labelled term."}
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "proofs/FreyDivisionFields.md#height-from-one-fourth-power-factor",
+      "scope": "Checks all sign placements, separability and triangular connectivity even for reducible forms, the splitting fields, the primes in the height estimate and primitive normalization. Gives integer K,D by a finite prescription, the cutoff when any term is smooth, and the size threshold for each outside fourth-power factor."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://irma.math.unistra.fr/~bugeaud/travaux/BuEvGy-AAdef.pdf#page=32",
+      "scope": "Bugeaud–Evertse–Győry, Proposition 6.1 and (6.2), bound each absolute logarithmic affine coordinate height for a decomposable form with fixed nonzero integral value at S-integers. The constants for the form are effective including regulator dependence."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://irma.math.unistra.fr/~bugeaud/travaux/BuEvGy-AAdef.pdf#page=12",
+      "scope": "Conditions (2.12) and (2.13) hold for a binary form with at least three pairwise nonproportional linear factors. The quartic in either placement has four."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/ThreePowers.lean",
+      "declaration": "Beal.quartic_outside_normalize",
+      "command": "lake env lean lean/ThreePowers.lean",
+      "scope": "The signed homogeneous identity holds over a field after division by any nonzero fourth-root factor."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/ThreePowers.lean",
+      "declaration": "Beal.quartic_outside_height_recovery",
+      "command": "lake env lean lean/ThreePowers.lean",
+      "scope": "In both placements the upper estimate for H from the companion terms implies the explicit bound by twice the maximum coefficient times the fourth power of the larger numerator."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/ThreePowers.lean",
+      "declaration": "Beal.quartic_outside_multiplicities",
+      "command": "lake env lean lean/ThreePowers.lean",
+      "scope": "From d a=4 b and coprimality of d and four, obtains a single k with a=4 k and b=d k. This applies at each outside prime of an odd-labelled term."
+    }
   ],
   "remaining": "The integer roots of a genuine equality make w_T a d-th power for an odd label d and give the outside part of the original base for label four. An effective upper bound for m in terms of B₀ alone is still missing. No bounded range has been searched.",
   "related": [
-    {"relation": "extends", "id": "effective-height-from-the-fourth-power-free-part"}
+    {
+      "relation": "extends",
+      "id": "effective-height-from-the-fourth-power-free-part"
+    }
   ]
 }

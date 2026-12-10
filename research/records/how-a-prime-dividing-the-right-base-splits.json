@@ -23,13 +23,13 @@
     {
       "kind": "written_proof",
       "covers": "claim",
-      "source": "DeckOrbitHeights.md#when-the-right-base-is-a-prime-power",
+      "source": "proofs/DeckOrbitHeights.md#when-the-right-base-is-a-prime-power",
       "scope": "Primes over ℓ split among the pole-stabilizer labels with the same total local degree for each label. Full specialized Galois image already imposes these proportions at every applicable depth."
     },
     {
       "kind": "reference",
       "covers": "support",
-      "source": "DeckOrbitHeights.md#reach-for-beal",
+      "source": "proofs/DeckOrbitHeights.md#reach-for-beal",
       "scope": "Full image realizes the local proportions independently of a power equation."
     }
   ],

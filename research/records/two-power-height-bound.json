@@ -3,7 +3,7 @@
   "schema_version": 2,
   "id": "two-power-height-bound",
   "question": "Does the wider height estimate hold for cube-full coprime sums with two exact powers?",
-  "source": "FullConjecture.md#a-height-estimate-that-would-suffice",
+  "source": "proofs/FullConjecture.md#a-height-estimate-that-would-suffice",
   "based_on": "f384c204c9e3273563a22096859dabee7dc415f9",
   "hypotheses": [
     {
@@ -13,7 +13,7 @@
     {
       "role": "reported",
       "statement": "A primitive Beal counterexample has H ≥ 2^80 and R^105 < H^71.",
-      "source": "FullConjecture.md#a-height-estimate-that-would-suffice"
+      "source": "proofs/FullConjecture.md#a-height-estimate-that-would-suffice"
     }
   ],
   "claim": "Every sum in this domain satisfies H^6 ≤ 2^96 R^7.",
@@ -24,15 +24,15 @@
     {
       "kind": "lean_proof",
       "covers": "support",
-      "source": "Beal.lean",
+      "source": "lean/Beal.lean",
       "scope": "The implication from the proposed radical inequality to the height cutoff is formalized.",
       "declaration": "Beal.height_lt_of_radical_bound",
-      "command": "lake env lean Beal.lean"
+      "command": "lake env lean lean/Beal.lean"
     },
     {
       "kind": "reference",
       "covers": "support",
-      "source": "CohnHeight.md#exact-checks-and-scope",
+      "source": "proofs/CohnHeight.md#exact-checks-and-scope",
       "scope": "Two admissible iterates pass the bound. This is finite evidence."
     }
   ],

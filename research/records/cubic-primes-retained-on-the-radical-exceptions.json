@@ -3,7 +3,7 @@
   "schema_version": 2,
   "id": "cubic-primes-retained-on-the-radical-exceptions",
   "question": "Does failure of the radical estimate force a prime that survives level lowering?",
-  "source": "FreyWitnessFrobenius.md#a-cube-base-supplies-a-retained-prime",
+  "source": "proofs/FreyWitnessFrobenius.md#a-cube-base-supplies-a-retained-prime",
   "based_on": "0012b7e1d7df275bfd60ad8e285df0a0b14e0d35",
   "hypotheses": [
     {
@@ -17,12 +17,12 @@
     {
       "role": "reported",
       "statement": "Failure of the radical target forces at least one term labelled three and a largest prime label of at least five.",
-      "source": "ReciprocalRadical.md#the-partition"
+      "source": "proofs/ReciprocalRadical.md#the-partition"
     },
     {
       "role": "reported",
       "statement": "The established signature exclusions give 1/r+1/s+1/u≤71/105, and the published exhaustive range gives H≥2^80.",
-      "source": "FullConjecture.md#a-height-estimate-that-would-suffice"
+      "source": "proofs/FullConjecture.md#a-height-estimate-that-would-suffice"
     }
   ],
   "claim": "On the stated radical branch a cube label exists. For each such U³, the product J(U) over primes ℓ with vℓ(U)=1 and ℓ∤6rsu exceeds H^(1/10) for every H≥2^80. Each has vℓ(M)=3 and survives at every prime label ≥5. For L the largest prime of J(U) and p=max(r,s,u), L/p>(log log H)/(11K) with one effectively computable absolute K. Thus the ratio tends uniformly to infinity.",
@@ -33,47 +33,47 @@
     {
       "kind": "written_proof",
       "covers": "claim",
-      "source": "FreyWitnessFrobenius.md#a-cube-base-supplies-a-retained-prime",
+      "source": "proofs/FreyWitnessFrobenius.md#a-cube-base-supplies-a-retained-prime",
       "scope": "Every cube-labelled term in each radical exception, including a cube on the right or two cube labels. Gives the product bound from the height floor, the uniform ratio, K in terms of the effective constant in (P1), an effective threshold for L/p>T, and the implication for the actual Frey curve."
     },
     {
       "kind": "lean_proof",
       "covers": "support",
-      "source": "Beal.lean",
+      "source": "lean/Beal.lean",
       "declaration": "Beal.cubic_companion_product_bound",
-      "command": "lake env lean Beal.lean",
+      "command": "lake env lean lean/Beal.lean",
       "scope": "For a pair of positive labels with reciprocal sum at most 12/35, their two actual roots V,W satisfy (VW)^35≤H^12 whenever their powers are at most H."
     },
     {
       "kind": "lean_proof",
       "covers": "support",
-      "source": "Beal.lean",
+      "source": "lean/Beal.lean",
       "declaration": "Beal.cubic_simple_prime_mass",
-      "command": "lake env lean Beal.lean",
+      "command": "lake env lean lean/Beal.lean",
       "scope": "Derives H³<Q^10 for the unfiltered multiplicity-one product from the radical exception, U³≤H and the companion product bound. Uses the existing primewise radical-square lemma."
     },
     {
       "kind": "lean_proof",
       "covers": "support",
-      "source": "Beal.lean",
+      "source": "lean/Beal.lean",
       "declaration": "Beal.cubic_removed_label_bound",
-      "command": "lake env lean Beal.lean",
+      "command": "lake env lean lean/Beal.lean",
       "scope": "Proves (6p²)^5<H for all natural p,H with 2^80≤H and 2^p≤H, including the endpoint."
     },
     {
       "kind": "lean_proof",
       "covers": "support",
-      "source": "Beal.lean",
+      "source": "lean/Beal.lean",
       "declaration": "Beal.cubic_retained_prime_product",
-      "command": "lake env lean Beal.lean",
+      "command": "lake env lean lean/Beal.lean",
       "scope": "For any positive N≤6p², discards exactly the primes of N from the multiplicity-one product and proves H<J^10 under the stated bounds. The proof note takes N=6ab, which has exactly the prime support of 6rsu."
     },
     {
       "kind": "lean_proof",
       "covers": "support",
-      "source": "Beal.lean",
+      "source": "lean/Beal.lean",
       "declaration": "Beal.cubic_retained_multiplicity",
-      "command": "lake env lean Beal.lean",
+      "command": "lake env lean lean/Beal.lean",
       "scope": "For positive U,T and a prime occurring once in U but absent from T, its valuation in U³T is exactly three."
     },
     {
@@ -91,23 +91,41 @@
     {
       "kind": "written_proof",
       "covers": "support",
-      "source": "PerfectPowerGap.md#prime-growth-in-each-base-on-the-radical-exceptions",
+      "source": "proofs/PerfectPowerGap.md#prime-growth-in-each-base-on-the-radical-exceptions",
       "scope": "Formula (P1) with its effective absolute D gives log H≤Z^(4+log D/log 2) at the base Z of any term with a largest label. It allows all multiplicities and growing prime support."
     },
     {
       "kind": "written_proof",
       "covers": "support",
-      "source": "FreyWitnessFrobenius.md#what-the-equality-supplies-at-two-places",
+      "source": "proofs/FreyWitnessFrobenius.md#what-the-equality-supplies-at-two-places",
       "scope": "An odd ℓ distinct from the largest prime label p and satisfying p∤vℓ(M) supplies the retained prime for the inertia and Frobenius comparison. The set of excluded divisors depends on the equality and the witness."
     }
   ],
   "remaining": "There is no implication here forcing a prime divisor q of the designated base into its forbidden set. The witness ℓ divides a companion coefficient, so it is distinct from every such q. The complementary small-radical branch still needs an effective height bound or a separate exclusion.",
   "related": [
-    {"relation": "depends_on", "id": "prime-divisor-growth-on-the-radical-exceptions"},
-    {"relation": "depends_on", "id": "reciprocal-radical-partition"},
-    {"relation": "consults", "id": "odd-witness-away-from-exponent"},
-    {"relation": "consults", "id": "simultaneous-singleton-witnesses"},
-    {"relation": "consults", "id": "frey-forbidden-base-divisors"},
-    {"relation": "consults", "id": "force-forbidden-base-divisor"}
+    {
+      "relation": "depends_on",
+      "id": "prime-divisor-growth-on-the-radical-exceptions"
+    },
+    {
+      "relation": "depends_on",
+      "id": "reciprocal-radical-partition"
+    },
+    {
+      "relation": "consults",
+      "id": "odd-witness-away-from-exponent"
+    },
+    {
+      "relation": "consults",
+      "id": "simultaneous-singleton-witnesses"
+    },
+    {
+      "relation": "consults",
+      "id": "frey-forbidden-base-divisors"
+    },
+    {
+      "relation": "consults",
+      "id": "force-forbidden-base-divisor"
+    }
   ]
 }

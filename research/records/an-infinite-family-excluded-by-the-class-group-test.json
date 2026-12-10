@@ -23,7 +23,7 @@
     {
       "kind": "written_proof",
       "covers": "claim",
-      "source": "MiddleBaseLocalization.md",
+      "source": "proofs/MiddleBaseLocalization.md",
       "scope": "For infinitely many such B there are no positive primitive solutions to a^d+c^e=B^p at any positive p prime to de. The same bases exclude signed primitive solutions for sufficiently large prime p."
     }
   ],

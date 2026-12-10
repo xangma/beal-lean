@@ -13,7 +13,7 @@
     {
       "role": "reported",
       "statement": "The ten rational endomorphisms 36e_w have elliptic images D_w whose product is isogenous over Q to J_C. They are available whether some images are isogenous or all ten are distinct.",
-      "source": "DiagonalSextic.md#the-ten-factors-over-the-rationals"
+      "source": "proofs/DiagonalSextic.md#the-ten-factors-over-the-rationals"
     },
     {
       "role": "setting",
@@ -28,13 +28,13 @@
     {
       "kind": "written_proof",
       "covers": "support",
-      "source": "DiagonalSextic.md#the-ten-factors-over-the-rationals",
+      "source": "proofs/DiagonalSextic.md#the-ten-factors-over-the-rationals",
       "scope": "Defines the ten Q-rational elliptic projections and proves that their images account for the full Jacobian. It does not determine the orders of the images of the marked primitive point."
     },
     {
       "kind": "written_proof",
       "covers": "support",
-      "source": "DiagonalSextic.md#distinguishing-the-coefficient-twists",
+      "source": "proofs/DiagonalSextic.md#distinguishing-the-coefficient-twists",
       "scope": "Coordinate rescaling identifies the curve with the Fermat sextic after adjoining the coefficient roots and respects the projectors. The previous arithmetic certificate distinguishes the factors at the seed without computing any Mordell–Weil ranks."
     },
     {
@@ -46,21 +46,27 @@
     {
       "kind": "written_proof",
       "covers": "claim",
-      "source": "SexticPointProjections.md",
+      "source": "proofs/SexticPointProjections.md",
       "scope": "Identifies each normalized point by an integral pullback formula, classifies all ten rational torsion fibers in every placement, and checks all exceptional original terms. No height, rank, support or distinct-label hypothesis is used."
     },
     {
       "kind": "computation",
       "covers": "support",
-      "source": "verify_sextic_projections.py",
-      "command": "uv run --python 3.13 --with sympy==1.14.0 --with cypari==2.5.7 python -B verify_sextic_projections.py",
+      "source": "scripts/verify_sextic_projections.py",
+      "command": "uv run --python 3.13 --with sympy==1.14.0 --with cypari==2.5.7 python -B scripts/verify_sextic_projections.py",
       "domain": "Ten generic maps and all four torsion values at each weight. The exact-order controls use all five ordered exceptions, 2+3=5 and the previous two-odd-power seed.",
       "scope": "Checks the identities and all positive rational roots symbolically, the original powers of the exceptional terms, and 70 exact point orders over Q with PARI 2.15.4. The line pushforward and induced maps on Jacobians have written proofs."
     }
   ],
   "remaining": "Rank at least ten already occurs for 2+3=5. The rank restriction alone places no effective bound on heights or test of the three original powers on positive-rank tuples. Repeated targets still need a separate rank comparison.",
   "related": [
-    {"relation": "depends_on", "id": "rational-elliptic-factors-and-inertia-of-a-diagonal-sextic"},
-    {"relation": "consults", "id": "repeated-elliptic-factor-of-the-diagonal-sextic"}
+    {
+      "relation": "depends_on",
+      "id": "rational-elliptic-factors-and-inertia-of-a-diagonal-sextic"
+    },
+    {
+      "relation": "consults",
+      "id": "repeated-elliptic-factor-of-the-diagonal-sextic"
+    }
   ]
 }

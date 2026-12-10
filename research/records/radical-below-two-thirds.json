@@ -3,7 +3,7 @@
   "schema_version": 2,
   "id": "radical-below-two-thirds",
   "question": "Does one radical bound with exponent below two thirds cover every reduced signature?",
-  "source": "ReciprocalRadical.md#what-the-newer-inputs-would-change",
+  "source": "proofs/ReciprocalRadical.md#what-the-newer-inputs-would-change",
   "based_on": "0562a6546c7a8fe56b7a21961af1a57a2cba91f0",
   "hypotheses": [
     {
@@ -13,7 +13,7 @@
     {
       "role": "reported",
       "statement": "The established reciprocal-exponent bound gives R<H^(71/105) on this domain.",
-      "source": "FullConjecture.md#a-height-estimate-that-would-suffice"
+      "source": "proofs/FullConjecture.md#a-height-estimate-that-would-suffice"
     }
   ],
   "claim": "There is an explicit absolute delta>0 such that R<H^(2/3-delta) for every primitive Beal counterexample.",
@@ -24,19 +24,19 @@
     {
       "kind": "written_proof",
       "covers": "support",
-      "source": "FullConjecture.md#a-height-estimate-that-would-suffice",
+      "source": "proofs/FullConjecture.md#a-height-estimate-that-would-suffice",
       "scope": "The elementary radical comparison and the established exclusions give the starting exponent 71/105."
     },
     {
       "kind": "written_proof",
       "covers": "support",
-      "source": "ReciprocalRadical.md#the-partition",
+      "source": "proofs/ReciprocalRadical.md#the-partition",
       "scope": "The unconditional margin 1/156 holds off (3,5,7), (3,4,11), and the remaining prime labels with two cubes. The narrower theorem has record reciprocal-radical-partition."
     },
     {
       "kind": "written_proof",
       "covers": "support",
-      "source": "ReciprocalRadical.md#what-the-newer-inputs-would-change",
+      "source": "proofs/ReciprocalRadical.md#what-the-newer-inputs-would-change",
       "scope": "Implications of the specific signed preprint conclusions, the published GRH alternative at 11, and the extra class-number assumptions for the stronger margin. Their new external proofs are not certified by the signature check."
     }
   ],

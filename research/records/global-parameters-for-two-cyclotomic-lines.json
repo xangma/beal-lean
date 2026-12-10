@@ -13,7 +13,7 @@
     {
       "role": "reported",
       "statement": "The second line is equivalent to a cyclotomic torsion condition on the companion Jacobian.",
-      "source": "CompanionPrym.md"
+      "source": "proofs/CompanionPrym.md"
     }
   ],
   "claim": "Only finitely many global parameters support both prescribed lines. For a rational point on the first cover the cyclotomic p-torsion test on its companion genus-two Jacobian decides whether it lifts.",
@@ -24,13 +24,13 @@
     {
       "kind": "written_proof",
       "covers": "claim",
-      "source": "EvenRightBase.md#finitely-many-global-parameters-for-each-exponent",
+      "source": "proofs/EvenRightBase.md#finitely-many-global-parameters-for-each-exponent",
       "scope": "Only finitely many global parameters support both prescribed lines. For a rational point on the first cover the cyclotomic p-torsion test on its companion genus-two Jacobian decides whether it lifts."
     },
     {
       "kind": "reference",
       "covers": "support",
-      "source": "CompanionPrym.md",
+      "source": "proofs/CompanionPrym.md",
       "scope": "The Prym calculation supplies the fibrewise lifting test."
     }
   ],

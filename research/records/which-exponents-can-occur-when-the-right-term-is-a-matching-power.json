@@ -19,7 +19,7 @@
     {
       "kind": "written_proof",
       "covers": "claim",
-      "source": "SharedPowerCofactor.md#proof-of-the-exponent-divisor-test",
+      "source": "proofs/SharedPowerCofactor.md#proof-of-the-exponent-divisor-test",
       "scope": "The exponent r is coprime to 6p and divides the relative cyclotomic class number h_p⁻ times the lcm of the m_ℓ. For z a power of two only m₂ enters."
     }
   ],

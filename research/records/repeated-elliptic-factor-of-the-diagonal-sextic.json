@@ -27,7 +27,7 @@
     {
       "kind": "written_proof",
       "covers": "support",
-      "source": "OddTargetDepth.md#a-simultaneous-control-with-three-odd-labels",
+      "source": "proofs/OddTargetDepth.md#a-simultaneous-control-with-three-odd-labels",
       "scope": "The seed 2⁷·378569+13⁵=5¹¹ gives an admissible primitive triple with two genuine odd powers and all coefficient identities over the integers. The even term fails every nontrivial global power condition at 378569. On the sextic the coefficients are (2·378569,13⁵,5⁵) and the point is (2:1:5). This supplies a test input and no Jacobian computation."
     },
     {
@@ -45,22 +45,22 @@
     {
       "kind": "counterexample",
       "covers": "claim",
-      "source": "DiagonalSextic.md#distinguishing-the-coefficient-twists",
+      "source": "proofs/DiagonalSextic.md#distinguishing-the-coefficient-twists",
       "witness": "With q=378569 prime, 2⁷q+13⁵=5¹¹ gives the point (2:1:5) at the global sixth-power-free coefficients (2q,13⁵,5⁵). The ten factors have ten distinct inertia order triples at q,13,5.",
-      "command": "python3 -I -B verify_diagonal_sextic.py",
+      "command": "python3 -I -B scripts/verify_diagonal_sextic.py",
       "scope": "The positive primitive sum has two genuine odd powers and all actual coefficient identities. Every rational elliptic target has Hom rank zero or one. The even term has multiplicity one at q and fails every nontrivial global power condition."
     },
     {
       "kind": "written_proof",
       "covers": "claim",
-      "source": "DiagonalSextic.md#the-ten-factors-over-the-rationals",
+      "source": "proofs/DiagonalSextic.md#the-ten-factors-over-the-rationals",
       "scope": "The Galois-invariant projectors give actual elliptic subvarieties over Q and exhaust the entire Jacobian up to Q-isogeny. The following inertia calculation proves nonisogeny on the witness."
     },
     {
       "kind": "computation",
       "covers": "support",
-      "source": "verify_diagonal_sextic.py",
-      "command": "python3 -I -B verify_diagonal_sextic.py",
+      "source": "scripts/verify_diagonal_sextic.py",
+      "command": "python3 -I -B scripts/verify_diagonal_sextic.py",
       "domain": "All 36 diagonal automorphisms modulo simultaneous scaling, the full 36-character group, 10 positive weights of sum six and their inverses, and the specified primitive seed.",
       "scope": "Checks all ten projector numerators on every character using integer sixth-root traces, the global coefficients and seed, and the ten distinct inertia order triples from the proved twist formula. No Mordell–Weil ranks are computed."
     }

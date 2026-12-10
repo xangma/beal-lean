@@ -6,23 +6,58 @@
   "source": "Results.md#a-small-prime-on-a-term-with-two-growing-comparison-levels",
   "based_on": "be6337f171784e751e6b0c82dd6256c863dd5f5a",
   "hypotheses": [
-    {"role": "setting", "statement": "Fix a prime p>163 and distinct odd companion test labels e₁,e₂ different from p. Choose distinct primes q₁,q₂>5 that are −1 modulo pe₁e₂ and respectively 7 and 3 modulo 8. Dirichlet supplies infinitely many choices."},
-    {"role": "extra", "statement": "The singleton-level control tests Hecke signs and traces. The integer control requires exact primitive addition, D=2 and a whole pth power, imposing the two further odd labels locally at the stated places."}
+    {
+      "role": "setting",
+      "statement": "Fix a prime p>163 and distinct odd companion test labels e₁,e₂ different from p. Choose distinct primes q₁,q₂>5 that are −1 modulo pe₁e₂ and respectively 7 and 3 modulo 8. Dirichlet supplies infinitely many choices."
+    },
+    {
+      "role": "extra",
+      "statement": "The singleton-level control tests Hecke signs and traces. The integer control requires exact primitive addition, D=2 and a whole pth power, imposing the two further odd labels locally at the stated places."
+    }
   ],
   "claim": "At each exact level 2q_i there is a trivial-character weight-two newform and a coefficient prime over p with U₂=+1, U_{q_i}=−1, a₃≡4 and a_{q_j}≡0 for j≠i. At the same p and primes, infinitely many primitive sums at D=2 give Frey pairs of full joint determinant-compatible image exhibiting those local signs and traces, with p the unique reduced label of the even term and local e₁,e₂ powers at 2,3,5,p,e₁,e₂,q₁,q₂. Here the Frey levels can contain further primes, and the two odd terms have maximal exponent two.",
   "connection": "Two whole-newspace trace tests alone can pass with arbitrarily large p, even when the two levels have gcd two. On exact sums the actual absolutely irreducible comparisons can also have both trace degrees tending to infinity. The two controls have different global hypotheses.",
   "method": "Apply Ribet's admissible-pair theorem to (2,q_i). Separately impose q₁^e₁||k−1 and q₂^e₂||k+1 by Hensel lifting and CRT with k a fifth power and 4k a genuine pth power. Use tangent slopes, the good j=1728 reduction on the opposite term, and Mihăilescu's theorem.",
   "outcome": "proved",
   "evidence": [
-    {"kind": "written_proof", "covers": "claim", "source": "PairedSquareTargetCurves.md#controls-for-the-two-trace-tests", "scope": "Uniform two-level construction and an exact primitive family at the same primes. The singleton forms have reducible residual representations; the irreducible curves are at their own levels."},
-    {"kind": "reference", "covers": "support", "source": "https://arxiv.org/pdf/1409.8342#page=5", "scope": "Ribet's result in Yoo, Theorem 2.2(2) and §4, with two distinct primes, one positive U-sign, squarefree level prime to the residual characteristic and second prime −1 modulo it."},
-    {"kind": "computation", "covers": "support", "source": "verify_paired_square_targets.py", "domain": "p=167, test labels 3,5, q₁=160319, q₂=30059, CRT choices as in the script.", "command": "python3 -B verify_paired_square_targets.py", "scope": "Exact primitive addition, D, integer pth power, depths 6 and 10, local unit checks, dyadic signs and complete point counts on the two reductions at 3,q₁,q₂. The modular-form existence is supplied by the cited theorem."}
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "proofs/PairedSquareTargetCurves.md#controls-for-the-two-trace-tests",
+      "scope": "Uniform two-level construction and an exact primitive family at the same primes. The singleton forms have reducible residual representations; the irreducible curves are at their own levels."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://arxiv.org/pdf/1409.8342#page=5",
+      "scope": "Ribet's result in Yoo, Theorem 2.2(2) and §4, with two distinct primes, one positive U-sign, squarefree level prime to the residual characteristic and second prime −1 modulo it."
+    },
+    {
+      "kind": "computation",
+      "covers": "support",
+      "source": "scripts/verify_paired_square_targets.py",
+      "domain": "p=167, test labels 3,5, q₁=160319, q₂=30059, CRT choices as in the script.",
+      "command": "python3 -B scripts/verify_paired_square_targets.py",
+      "scope": "Exact primitive addition, D, integer pth power, depths 6 and 10, local unit checks, dyadic signs and complete point counts on the two reductions at 3,q₁,q₂. The modular-form existence is supplied by the cited theorem."
+    }
   ],
   "remaining": "These controls give neither a three-power equality nor a global irreducible Frey match to the two exact singleton-level forms. They leave open an independent restriction from the two missing whole powers.",
   "related": [
-    {"relation": "extends", "id": "one-bounded-exponent-when-both-square-target-levels-grow"},
-    {"relation": "extends", "id": "blocked-square-target-orderings-on-fixed-square-class-sums"},
-    {"relation": "depends_on", "id": "joint-image-of-two-square-target-curves"},
-    {"relation": "depends_on", "id": "both-companion-prime-products-at-a-removed-prime"}
+    {
+      "relation": "extends",
+      "id": "one-bounded-exponent-when-both-square-target-levels-grow"
+    },
+    {
+      "relation": "extends",
+      "id": "blocked-square-target-orderings-on-fixed-square-class-sums"
+    },
+    {
+      "relation": "depends_on",
+      "id": "joint-image-of-two-square-target-curves"
+    },
+    {
+      "relation": "depends_on",
+      "id": "both-companion-prime-products-at-a-removed-prime"
+    }
   ]
 }

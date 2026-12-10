@@ -17,7 +17,7 @@
     {
       "role": "reported",
       "statement": "In this branch the multiplicity gcd is two and a fourth power precludes all three terms being squares. In a²+B^e=c², B=dv², d∈{2,3,6}, the fourth power must occur on an odd term and e∈{3,5}.",
-      "source": "SquareProductDescent.md#which-labels-remain"
+      "source": "proofs/SquareProductDescent.md#which-labels-remain"
     }
   ],
   "claim": "There is no such primitive equality with a whole fourth power, at any height and with no restriction on the other prime exponents or other base primes.",
@@ -34,7 +34,7 @@
     {
       "kind": "written_proof",
       "covers": "support",
-      "source": "OddSquareNeighbors.md#descent-and-the-exceptional-even-halves",
+      "source": "proofs/OddSquareNeighbors.md#descent-and-the-exceptional-even-halves",
       "scope": "At e=3 the two halves are v³ and 2u³, with B=2uv, gcd(2u,v)=1 and 3 dividing uv."
     },
     {
@@ -58,21 +58,21 @@
     {
       "kind": "written_proof",
       "covers": "support",
-      "source": "FourthPowerSquareBranch.md",
+      "source": "proofs/FourthPowerSquareBranch.md",
       "scope": "At every height the signed reductions and converse give the genus-two curve y²=27−2x⁶ over the rationals. Every rational point supplies the required primitive coordinates, and only the independent power on their companion is left. The proof excludes an eighth or twelfth power throughout this branch."
     },
     {
       "kind": "computation",
       "covers": "support",
-      "source": "verify_fourth_power_square_branch.py",
-      "command": "uv run --python 3.13 --with cypari==2.5.7 python -B verify_fourth_power_square_branch.py",
+      "source": "scripts/verify_fourth_power_square_branch.py",
+      "command": "uv run --python 3.13 --with cypari==2.5.7 python -B scripts/verify_fourth_power_square_branch.py",
       "scope": "PARI 2.15.4 certifies the actual cubic fields in four algebraic 2-descents. Rank/torsion orders for constants 4,16,108,−2 are (0,3),(0,3),(1,1),(1,1). Also checks the signed rows modulo 24, the mod-nine test, Bruin’s exceptional values, and three minimal genus-two discriminants. Only m=n=1 occurs in the bounded point test.",
       "domain": "Exactly the five square-class pairs, the four specified elliptic curves and three specified genus-two models. For the finite point check every coprime pair of positive integers 1≤m,n≤200 is tested, with both signs of the rational coordinates equivalent."
     },
     {
       "kind": "written_proof",
       "covers": "claim",
-      "source": "SquareBranchRationalPoints.md#companion-and-scope",
+      "source": "proofs/SquareBranchRationalPoints.md#companion-and-scope",
       "scope": "Combines the all-height reduction with the complete rational-point list and evaluates the companion at the unique absolute coordinate pair. Primality of 29 excludes every allowable exponent simultaneously."
     }
   ],

@@ -23,7 +23,7 @@
     {
       "kind": "written_proof",
       "covers": "claim",
-      "source": "RetainedPrimeAllocations.md",
+      "source": "proofs/RetainedPrimeAllocations.md",
       "scope": "Infinitely many Q force p² to divide n and 2^{p−1}≡1 modulo p² in every primitive A^r+B^p=2^n of this shape, simultaneously for every allowed multiplicity."
     }
   ],

@@ -17,7 +17,7 @@
     {
       "role": "reported",
       "statement": "For the fixed-pair conclusion, large p forces 3 to divide B.",
-      "source": "OutsidePowerPrimes.md#arbitrary-multiplicities-in-the-even-base"
+      "source": "proofs/OutsidePowerPrimes.md#arbitrary-multiplicities-in-the-even-base"
     }
   ],
   "claim": "Every matching minimal-level form has degree of a₃ at least log(p)/log(4+2√3). For the fixed outside pair only finitely many equalities admit even one such form of trace degree at most D.",
@@ -28,16 +28,16 @@
     {
       "kind": "written_proof",
       "covers": "claim",
-      "source": "ModularDegree.md#what-one-lowered-eigenform-detects",
+      "source": "proofs/ModularDegree.md#what-one-lowered-eigenform-detects",
       "scope": "Every matching minimal-level form has degree of a₃ at least log(p)/log(4+2√3). For the fixed outside pair only finitely many equalities admit even one such form of trace degree at most D."
     },
     {
       "kind": "lean_proof",
       "covers": "support",
-      "source": "ThreePowers.lean",
+      "source": "lean/ThreePowers.lean",
       "scope": "The norm and conjugate estimates imply the trace-degree inequality.",
       "declaration": "Beal.removed_three_trace_degree",
-      "command": "lake env lean ThreePowers.lean"
+      "command": "lake env lean lean/ThreePowers.lean"
     }
   ],
   "remaining": "The dimensions of the moving newspaces can grow. The equality has not supplied that upper bound."

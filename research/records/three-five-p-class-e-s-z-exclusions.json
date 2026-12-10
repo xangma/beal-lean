@@ -24,23 +24,23 @@
     {
       "kind": "written_proof",
       "covers": "claim",
-      "source": "ThreeFivePExtended.md",
+      "source": "proofs/ThreeFivePExtended.md",
       "scope": "Complete proof of Theorems 1–3 and Corollary 1 for Beal signature (3,5,p)."
     },
     {
       "kind": "computation",
       "covers": "support",
-      "source": "verify_three_five_p_extended.py",
-      "command": "python3 -I -B verify_three_five_p_extended.py",
+      "source": "scripts/verify_three_five_p_extended.py",
+      "command": "python3 -I -B scripts/verify_three_five_p_extended.py",
       "domain": "Pure-stdlib zero-float verification across all 13 primes ℓ≡11 mod 15 in [11,500], 92 primes 7≤ℓ≤500 (including (19,379), (23,229), (19,4751)), all 9588 primes in [11,100000] for 31/48 and 17/24 densities, all 73 primes p≡49 mod 60 in [11,10000], J_s point counts on [11,300], and Cartier–Manin / Dieudonné / order-5 checks across residue classes mod 15.",
       "scope": "Zero anomalies or violations across all tested primes and residue classes (elapsed 4615 ms)."
     },
     {
       "kind": "lean_proof",
       "covers": "support",
-      "source": "ThreeFivePExtended.lean",
+      "source": "lean/ThreeFivePExtended.lean",
       "declaration": "Beal.ThreeFivePExtended.lmfdb_45_cutoff_for_class_E",
-      "command": "lake env lean ThreeFivePExtended.lean",
+      "command": "lake env lean lean/ThreeFivePExtended.lean",
       "scope": "Formally certifies count_units60 (16), lmfdb_45_cutoff_for_class_E, class_E_order5_nonzero, class_S_49mod60_contradiction, mod60_density_partitions, sign_lift_mod10_and_p2, and supersingular_sextic_counts_11mod15 with zero sorry and standard axioms only."
     },
     {

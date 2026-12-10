@@ -3,28 +3,80 @@
   "schema_version": 2,
   "id": "joint-trace-class-and-size-barrier",
   "question": "What size and field conditions does the joint Frobenius test actually impose?",
-  "source": "JointTracePrime.md",
+  "source": "proofs/JointTracePrime.md",
   "based_on": "337ae7291340f1e5b38a65aba739246df20ffe21",
   "hypotheses": [
-    {"role": "setting", "statement": "A primitive positive reduced equality has an even term B^p, p≥5 prime. The classical trace restriction allows arbitrary other labels and either placement. For the Euler result write a^d+c^e=B^p with signed a,c, distinct primes d,e≥7 fixed, and p sufficiently large for d,e. All multiplicities are free."},
-    {"role": "reported", "statement": "The classical p-torsion has full image. At every coefficient prime over p, the signed original geometric Euler lattice in the supplied ordering is an extension of the trivial character by the cyclotomic character with class in the span of K's units away from 2de. K is the compositum of the real dth and eth cyclotomic fields.", "source": "ExactTracePrimes.md#a-divisor-criterion-from-the-actual-lattice"},
-    {"role": "extra", "statement": "Test rational q outside 2dep with q≡1 modulo p, degree one in K, unit splitting at one v|q and classical trace outside ±2 on unramified E[p]. The optimal residue has (q−1)/p≡(p−1)/2 modulo p. The control family fixes any finite prime range and relaxes exactly the simultaneous requirement of three global powers and primitivity; it assumes no global Euler reducibility."}
+    {
+      "role": "setting",
+      "statement": "A primitive positive reduced equality has an even term B^p, p≥5 prime. The classical trace restriction allows arbitrary other labels and either placement. For the Euler result write a^d+c^e=B^p with signed a,c, distinct primes d,e≥7 fixed, and p sufficiently large for d,e. All multiplicities are free."
+    },
+    {
+      "role": "reported",
+      "statement": "The classical p-torsion has full image. At every coefficient prime over p, the signed original geometric Euler lattice in the supplied ordering is an extension of the trivial character by the cyclotomic character with class in the span of K's units away from 2de. K is the compositum of the real dth and eth cyclotomic fields.",
+      "source": "proofs/ExactTracePrimes.md#a-divisor-criterion-from-the-actual-lattice"
+    },
+    {
+      "role": "extra",
+      "statement": "Test rational q outside 2dep with q≡1 modulo p, degree one in K, unit splitting at one v|q and classical trace outside ±2 on unramified E[p]. The optimal residue has (q−1)/p≡(p−1)/2 modulo p. The control family fixes any finite prime range and relaxes exactly the simultaneous requirement of three global powers and primitivity; it assumes no global Euler reducibility."
+    }
   ],
   "claim": "Unit splitting gives the signed Euler trace congruence modulo p² if q misses B. A joint prime with dist(q+1,p²Z)>2√q would force and forbid q|B. The best possible ceiling is (p²−p+4)²/16. The congruence, unit splitting and classical trace prescriptions have a simultaneous positive-density Frobenius set for the single actual Frey field. Across primitive two-outside-power controls the least prime in these classes is unbounded even for fixed d,e,p and all finite local pth-power contacts on the even term.",
   "connection": "This reduces the proposed large-p contradiction to a short-prime assertion about one specialized field, without a retained witness or a pairing comparison. It rules out deriving that assertion solely from the classical image and the local contacts modeled by the controls.",
   "method": "Use det(1−S)=p²det A when S=1+pA on every original lattice. Compute the optimal cyclotomic digit. Kummer duality separates μ_(p²) from the unit radicals, and perfectness of SL₂ separates the actual elliptic field. Compare the exact degree and tame ramification with effective Chebotarev. Construct locally primitive controls at every prime in a prescribed interval by CRT and preserve their classical field under a common square rescaling.",
   "outcome": "proved",
   "evidence": [
-    {"kind": "written_proof", "covers": "claim", "source": "JointTracePrime.md", "scope": "Covers classical multiplicative Frobenius in either placement, signed Euler integral trace, all field intersections and the density, the exact size ceiling and the CRT obstruction on actual classical Frey curves. The control tracks the failed global condition in each presentation."},
-    {"kind": "lean_proof", "covers": "support", "source": "ThreePowers.lean", "declaration": "Beal.joint_frobenius_trace_square", "command": "lake env lean ThreePowers.lean", "scope": "Checks the rank-two matrix determinant and trace identity over any commutative ring."},
-    {"kind": "lean_proof", "covers": "support", "source": "ThreePowers.lean", "declaration": "Beal.joint_frobenius_largest_digit", "command": "lake env lean ThreePowers.lean", "scope": "Checks the sharp maximum distance for q≡1 mod p and the optimizing digit when p=2n+1≥5."},
-    {"kind": "lean_proof", "covers": "support", "source": "ThreePowers.lean", "declaration": "Beal.radical_scaled_power_sum", "command": "lake env lean ThreePowers.lean", "scope": "The existing identity verifies the common rescaling giving all three global powers. The written proof chooses an even scaling exponent, proves local primitivity in the tested range and identifies the isomorphic Frey curve."},
-    {"kind": "computation", "covers": "support", "source": "verify_joint_trace_control.py", "command": "python3 -B verify_joint_trace_control.py", "domain": "Both even-term placements, d=11, e=7, p=13, all 251 primes below the sharp ceiling 1600, outside witness 1601 and failed global power at 1607.", "scope": "Constructs the two primitive sums and checks all contacts with exact integers, including the residual characteristic. All 20 primes congruent to one modulo 13 in that range therefore have the multiplicative trace. This tests the construction, without applying a Diophantine cutoff."}
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "proofs/JointTracePrime.md",
+      "scope": "Covers classical multiplicative Frobenius in either placement, signed Euler integral trace, all field intersections and the density, the exact size ceiling and the CRT obstruction on actual classical Frey curves. The control tracks the failed global condition in each presentation."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/ThreePowers.lean",
+      "declaration": "Beal.joint_frobenius_trace_square",
+      "command": "lake env lean lean/ThreePowers.lean",
+      "scope": "Checks the rank-two matrix determinant and trace identity over any commutative ring."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/ThreePowers.lean",
+      "declaration": "Beal.joint_frobenius_largest_digit",
+      "command": "lake env lean lean/ThreePowers.lean",
+      "scope": "Checks the sharp maximum distance for q≡1 mod p and the optimizing digit when p=2n+1≥5."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/ThreePowers.lean",
+      "declaration": "Beal.radical_scaled_power_sum",
+      "command": "lake env lean lean/ThreePowers.lean",
+      "scope": "The existing identity verifies the common rescaling giving all three global powers. The written proof chooses an even scaling exponent, proves local primitivity in the tested range and identifies the isomorphic Frey curve."
+    },
+    {
+      "kind": "computation",
+      "covers": "support",
+      "source": "scripts/verify_joint_trace_control.py",
+      "command": "python3 -B scripts/verify_joint_trace_control.py",
+      "domain": "Both even-term placements, d=11, e=7, p=13, all 251 primes below the sharp ceiling 1600, outside witness 1601 and failed global power at 1607.",
+      "scope": "Constructs the two primitive sums and checks all contacts with exact integers, including the residual characteristic. All 20 primes congruent to one modulo 13 in that range therefore have the multiplicative trace. This tests the construction, without applying a Diophantine cutoff."
+    }
   ],
   "remaining": "Qualitative compatibility supplies no upper bound within the Euler range for a genuine primitive three-power equality. The control proves a limitation for its larger class, not nonexistence of a small prime for a counterexample. The other signatures and all exponents below the ineffective pair cutoff remain open in this comparison.",
   "related": [
-    {"relation": "extends", "id": "one-prime-for-both-frobenius-traces"},
-    {"relation": "depends_on", "id": "exact-trace-excludes-outside-cusps"},
-    {"relation": "depends_on", "id": "full-galois-image-for-the-classical-frey-curve"}
+    {
+      "relation": "extends",
+      "id": "one-prime-for-both-frobenius-traces"
+    },
+    {
+      "relation": "depends_on",
+      "id": "exact-trace-excludes-outside-cusps"
+    },
+    {
+      "relation": "depends_on",
+      "id": "full-galois-image-for-the-classical-frey-curve"
+    }
   ]
 }

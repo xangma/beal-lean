@@ -3,7 +3,7 @@
   "schema_version": 2,
   "id": "mod-three-frobenius-at-the-forced-cube-primes",
   "question": "Does the Frey curve modulo three give a new test at the forced cube-base primes?",
-  "source": "FreyWitnessFrobenius.md#mod-three-frobenius-at-a-prime-of-the-cube-base",
+  "source": "proofs/FreyWitnessFrobenius.md#mod-three-frobenius-at-a-prime-of-the-cube-base",
   "based_on": "cf6854e9564b4c910e2aa5a85fecb53909188290",
   "hypotheses": [
     {
@@ -17,7 +17,7 @@
     {
       "role": "reported",
       "statement": "This branch supplies a cube U³ and primes ℓ∤6rsu occurring once in U with product exceeding H^(1/10). Each has vℓ(XYH)=3. The 3-torsion is unramified at ℓ by the multiplicative Tate description.",
-      "source": "FreyWitnessFrobenius.md#a-cube-base-supplies-a-retained-prime"
+      "source": "proofs/FreyWitnessFrobenius.md#a-cube-base-supplies-a-retained-prime"
     },
     {
       "role": "reported",
@@ -27,7 +27,7 @@
     {
       "role": "reported",
       "statement": "The cubic resolvent of the four projective lines is Q(∛(4XYH)).",
-      "source": "ConjugateHalfNorms.md#residue-degrees-at-the-actual-base-primes"
+      "source": "proofs/ConjugateHalfNorms.md#residue-degrees-at-the-actual-base-primes"
     }
   ],
   "claim": "For every supplied ℓ, the oriented mod-three Frobenius comparison imposes no independent restriction after projective splitting, the multiplicative sign and the elementary cubic residues. In a x³+b y³=U³ the common field of Q(E[3]) and K(∛2,∛a,∛b) is K(∛(4ab)), K=Q(ζ₃). At ℓ≡1 mod 3 the signed transvection digit is −Lℓ(4ab), including zero, with Lℓ the cubic residue character at the same place. At ℓ≡2 mod 3 there is a single symplectic conjugacy class with eigenvalues 1,−1.",
@@ -38,15 +38,15 @@
     {
       "kind": "written_proof",
       "covers": "claim",
-      "source": "FreyWitnessFrobenius.md#mod-three-frobenius-at-a-prime-of-the-cube-base",
+      "source": "proofs/FreyWitnessFrobenius.md#mod-three-frobenius-at-a-prime-of-the-cube-base",
       "scope": "Computes the exact intersection, its globally oriented quotient and the local conjugacy classes for every primitive signed cubic normalization with full GL₂(F₃) image and ℓ>3 dividing U, of any multiplicity. The published hypotheses supply each of these conditions at all the primes in J(U)."
     },
     {
       "kind": "lean_proof",
       "covers": "support",
-      "source": "ThreePowers.lean",
+      "source": "lean/ThreePowers.lean",
       "declaration": "Beal.cube_frobenius_digit, Beal.cube_frobenius_quaternion_coset",
-      "command": "lake env lean ThreePowers.lean",
+      "command": "lake env lean lean/ThreePowers.lean",
       "scope": "Checks the sign for every triple of cubic character values with equal companion digits, and the quaternion-coset criterion for symplectic conjugacy to U(h) for all h and all determinant-one trace-two matrices over F₃. Multiplying by the central sign gives the other trace."
     },
     {
@@ -58,7 +58,7 @@
     {
       "kind": "written_proof",
       "covers": "support",
-      "source": "ConjugateHalfNorms.md#residue-degrees-at-the-actual-base-primes",
+      "source": "proofs/ConjugateHalfNorms.md#residue-degrees-at-the-actual-base-primes",
       "scope": "At a prime ℓ>3 of valuation three the quartic projective field has a rational root locally. The other three local factors are given by the cubic resolvent."
     },
     {
@@ -70,17 +70,35 @@
     {
       "kind": "written_proof",
       "covers": "support",
-      "source": "FreyWitnessFrobenius.md#forcing-the-incompatibility-for-every-target",
+      "source": "proofs/FreyWitnessFrobenius.md#forcing-the-incompatibility-for-every-target",
       "scope": "For p≥5 the proof can prescribe Kummer and residual Frobenius independently using the composition factors of SL₂(Fₚ). The argument at three requires a separate field-intersection check."
     }
   ],
   "remaining": "The product bound selects no class modulo three. Compatibility in the joint field gives no new elimination of an actual cube-base prime. At every prime label p≥5 the same ℓ is still a retained witness. A contradiction there requires a different prime divisor of the p-labelled base in the forbidden set for the actual coefficients. No absolute height bound follows.",
   "related": [
-    {"relation": "depends_on", "id": "cubic-primes-retained-on-the-radical-exceptions"},
-    {"relation": "depends_on", "id": "radical-bound-on-the-rational-half-branch"},
-    {"relation": "consults", "id": "the-four-halves-determine-the-frey-mod-3-image"},
-    {"relation": "consults", "id": "quartic-half-norms-and-ramification"},
-    {"relation": "consults", "id": "frey-forbidden-base-divisors"},
-    {"relation": "consults", "id": "force-forbidden-base-divisor"}
+    {
+      "relation": "depends_on",
+      "id": "cubic-primes-retained-on-the-radical-exceptions"
+    },
+    {
+      "relation": "depends_on",
+      "id": "radical-bound-on-the-rational-half-branch"
+    },
+    {
+      "relation": "consults",
+      "id": "the-four-halves-determine-the-frey-mod-3-image"
+    },
+    {
+      "relation": "consults",
+      "id": "quartic-half-norms-and-ramification"
+    },
+    {
+      "relation": "consults",
+      "id": "frey-forbidden-base-divisors"
+    },
+    {
+      "relation": "consults",
+      "id": "force-forbidden-base-divisor"
+    }
   ]
 }

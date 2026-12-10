@@ -5,9 +5,9 @@ on:
     branches: [main]
     paths:
       - README.md
-      - build-pathway.sh
-      - pathway.template.html
-      - pathway-map.lua
+      - tools/build-pathway.sh
+      - tools/pathway.template.html
+      - tools/pathway-map.lua
       - .github/workflows/pathway.yml
   workflow_dispatch:
 
@@ -42,7 +42,7 @@ jobs:
           echo "$PWD/mermaid/node_modules/.bin" >> "$GITHUB_PATH"
       - name: Build and open the pathway in Chrome
         run: |
-          ./build-pathway.sh
+          ./tools/build-pathway.sh
           google-chrome --headless --dump-dom "file://$PWD/_site/index.html" > "$RUNNER_TEMP/pathway-dom.html"
           grep -Fq 'aria-current="page"' "$RUNNER_TEMP/pathway-dom.html"
       - name: Save the offline guide

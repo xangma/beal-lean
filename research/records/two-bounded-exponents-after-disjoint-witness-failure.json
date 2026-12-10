@@ -17,12 +17,12 @@
     {
       "role": "reported",
       "statement": "Two whole odd squares supply a retained odd prime at every height with all squarefree parts allowed, as well as a reverse witness on the same pair. A total failure therefore has a nonsquare odd term.",
-      "source": "OddSquareWitnesses.md"
+      "source": "proofs/OddSquareWitnesses.md"
     },
     {
       "role": "reported",
       "statement": "Given two bounded labels on different terms, fixing D yields finitely many primitive heights by the fixed-signature argument with the third square class.",
-      "source": "ConicPowerFactors.md#the-radical-range-for-two-bounded-labels"
+      "source": "proofs/ConicPowerFactors.md#the-radical-range-for-two-bounded-labels"
     }
   ],
   "claim": "Two distinct whole terms admit reduced labels at most M(D)=max(163,(4P)^g), where P is the largest prime divisor of D, P(1)=1, d is its odd part, and g=1+4(d−1) times the product of (t+1) over primes t dividing d. Indeed the even term has only labels 3 or 4, and every label of each nonsquare odd term is bounded by M(D).",
@@ -33,67 +33,67 @@
     {
       "kind": "written_proof",
       "covers": "claim",
-      "source": "DisjointWitnessFailure.md",
+      "source": "proofs/DisjointWitnessFailure.md",
       "scope": "Gives the explicit D-only function, covers all actual labels, parities, sign placements, exceptional characteristic depths and dyadic levels, and proves fixed-D finiteness. A characteristic of odd depth already divides D. For the large characteristics of even depth the actual bounded prime comes from the nonsquare marked input."
     },
     {
       "kind": "lean_proof",
       "covers": "support",
-      "source": "DisjointWitnessFailure.lean",
+      "source": "lean/DisjointWitnessFailure.lean",
       "declaration": "Beal.DisjointWitnessFailure.characteristic_on_odd_companion",
-      "command": "lake env lean DisjointWitnessFailure.lean",
+      "command": "lake env lean lean/DisjointWitnessFailure.lean",
       "scope": "The file proves inheritance of full prime depths by a coprime factor, the location and indivisible depth of p on an unshared odd companion, the recovered dyadic coefficient, and the odd-depth, p-divisible prime on a nonsquare actual input. The level, trace norm and height finiteness are written proofs."
     },
     {
       "kind": "written_proof",
       "covers": "support",
-      "source": "SquareTargetLevels.md#a-bounded-label-from-a-removed-prime",
+      "source": "proofs/SquareTargetLevels.md#a-bounded-label-from-a-removed-prime",
       "scope": "At an odd removed input prime the norm of ±(t+1)−a_t is nonzero and divisible by the residual characteristic. The sum supplies the removal here even if t divides the common level bound. The odd square target sharpens the dyadic upper exponent to five."
     },
     {
       "kind": "computation",
       "covers": "support",
-      "source": "verify_square_target_levels.py",
-      "command": "python3 -I -B verify_square_target_levels.py",
+      "source": "scripts/verify_square_target_levels.py",
+      "command": "python3 -I -B scripts/verify_square_target_levels.py",
       "domain": "The existing exact checks of both input roles at 167, a square-side root there, and dyadic input depths 3, 4, 5, 6, 7, 167, 173.",
       "scope": "Replays model and conductor arithmetic for the local input theorem. Its D=2 controls lack two whole powers and do not test the present disjunction."
     },
     {
       "kind": "computation",
       "covers": "support",
-      "source": "verify_common_multiplicity.py",
-      "command": "python3 -B -c \"from verify_common_multiplicity import modular_curve_data as f; print([f(n) for n in (32,9,25)])\"",
+      "source": "scripts/verify_common_multiplicity.py",
+      "command": "PYTHONPATH=scripts python3 -B -c \"from verify_common_multiplicity import modular_curve_data as f; print([f(n) for n in (32,9,25)])\"",
       "domain": "The projective-line actions at 32, 9 and 25, the coprime components of 32 times 15 squared.",
       "scope": "Checks local indices 48,12,30, cusp counts 8,4,6 and the absence of elliptic fixed points at 32. These give genus 1345 at d=15. The written genus formula covers arbitrary odd squarefree d."
     },
     {
       "kind": "written_proof",
       "covers": "support",
-      "source": "OddSquareWitnesses.md",
+      "source": "proofs/OddSquareWitnesses.md",
       "scope": "Finishes the retained-prime alternative whenever both odd terms are squares, at every height, including unrestricted squarefree part and disjoint actual labels."
     },
     {
       "kind": "written_proof",
       "covers": "support",
-      "source": "FreyWitnessFrobenius.md#can-the-two-companion-powers-force-a-forbidden-divisor",
+      "source": "proofs/FreyWitnessFrobenius.md#can-the-two-companion-powers-force-a-forbidden-divisor",
       "scope": "The classical forbidden-divisor comparison applies to any actual prime label at least five as soon as a different odd prime of indivisible depth exists. It does not assume a reverse witness."
     },
     {
       "kind": "written_proof",
       "covers": "support",
-      "source": "DiagonalFreyPrime.md#using-all-labels-on-the-same-equality",
+      "source": "proofs/DiagonalFreyPrime.md#using-all-labels-on-the-same-equality",
       "scope": "Tracks the unique prime of indivisible odd depth at a failing label and the dyadic and characteristic-prime restrictions across a presentation. The Wieferich congruence alone yields no bound."
     },
     {
       "kind": "written_proof",
       "covers": "support",
-      "source": "CompanionExponentDivisors.md#what-remains-at-fixed-squarefree-product",
+      "source": "proofs/CompanionExponentDivisors.md#what-remains-at-fixed-squarefree-product",
       "scope": "Earlier divisibility restrictions permit exceptional unit congruences. These do not impose indivisibility at just one odd prime for each characteristic."
     },
     {
       "kind": "written_proof",
       "covers": "support",
-      "source": "ConicPowerFactors.md#the-radical-range-for-two-bounded-labels",
+      "source": "proofs/ConicPowerFactors.md#the-radical-range-for-two-bounded-labels",
       "scope": "Proves two-label bounds in specified radical ranges and gives fixed-D finiteness once two labels on distinct terms are bounded."
     }
   ],

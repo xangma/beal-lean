@@ -19,7 +19,7 @@
     {
       "kind": "written_proof",
       "covers": "claim",
-      "source": "HilbertSources.md#the-two-boundary-traces-at-the-forced-prime-2",
+      "source": "proofs/HilbertSources.md#the-two-boundary-traces-at-the-forced-prime-2",
       "scope": "A residual match to either specified boundary form forces p to divide its explicit positive integer depending only on q,r."
     }
   ],

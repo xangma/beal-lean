@@ -6,28 +6,81 @@
   "source": "Results.md#one-prime-of-unrestricted-size-on-a-term",
   "based_on": "9b73d41fb9f2b23e0e48a1cd3ff934a7de899fa5",
   "hypotheses": [
-    {"role": "setting", "statement": "Take any primitive positive X+Y=H in three nonunit whole powers with independently chosen exponents greater than two. Let D be the positive squarefree part of XYH. The term carrying a given prime is unique by primitivity."},
-    {"role": "extra", "statement": "Fix a positive squarefree D and an integer B≥1. At least one term T among X,Y,H has at most one distinct prime divisor q outside 2D exceeding B. Its position, the size of q and its multiplicity may vary. The other two terms have unrestricted support."},
-    {"role": "reported", "statement": "At fixed D and B, one conic chart with denominator primes outside 2D lying over rational primes at most B gives an effective height bound. This covers all placements if every prime outside 2D of the designated term is at most B.", "source": "ConicPowerFactors.md#effective-height-in-a-chart-with-bounded-denominator-primes"}
+    {
+      "role": "setting",
+      "statement": "Take any primitive positive X+Y=H in three nonunit whole powers with independently chosen exponents greater than two. Let D be the positive squarefree part of XYH. The term carrying a given prime is unique by primitivity."
+    },
+    {
+      "role": "extra",
+      "statement": "Fix a positive squarefree D and an integer B≥1. At least one term T among X,Y,H has at most one distinct prime divisor q outside 2D exceeding B. Its position, the size of q and its multiplicity may vary. The other two terms have unrestricted support."
+    },
+    {
+      "role": "reported",
+      "statement": "At fixed D and B, one conic chart with denominator primes outside 2D lying over rational primes at most B gives an effective height bound. This covers all placements if every prime outside 2D of the designated term is at most B.",
+      "source": "proofs/ConicPowerFactors.md#effective-height-in-a-chart-with-bounded-denominator-primes"
+    }
   ],
   "claim": "There is a computable function G(D,B) such that H≤G(D,B) in every equality in this setting, uniformly in the exceptional rational prime, its placement and all original exponents.",
   "connection": "Every unbounded sequence of primitive Beal equalities at fixed D would then need at least two distinct primes tending to infinity on each of the three terms, all of even multiplicity. The existing theorem forces one on each. The proposed conclusion would give finite height in a larger family, and still allows isolated equalities.",
   "method": "The split difference-of-squares proof partitions the exceptional prime between two rational factors. For a designated summand and odd height C^p, apply the principal imaginary quadratic descent on the actual integer point. A primitive Lehmer divisor uses the large prime on the summand. Apply a quadratic S-integer height estimate to the smooth prefactor and the companion power, and then again to recover H. Track the p² correction, and evaluate both cofactors at a prime of C when the height is designated.",
   "outcome": "open",
   "evidence": [
-    {"kind": "written_proof", "covers": "support", "source": "Results.md#one-prime-of-unrestricted-size-on-a-term", "scope": "For the designated difference of a square height and a square summand, partition of the odd primes of the two signed factors proves the claimed bound at any B, uniformly in the one exceptional prime. No radical-quality restriction is used."},
-    {"kind": "written_proof", "covers": "support", "source": "ConicPowerFactors.md#the-exact-reduced-denominators", "scope": "In a nonsplit quadratic chart, the absolute norm of either denominator ideal away from 2D is the entire part of the square coordinate prime to 2D. Both signs retain a prime over the same varying rational q."},
-    {"kind": "written_proof", "covers": "support", "source": "OnePrimeOnASummand.md#an-effective-bound-at-odd-height", "scope": "Gives an effective bound uniform in q and every label on the stated principal branch, automatically principal at large p. Includes p dividing C and bounded p with p dividing either summand."},
-    {"kind": "written_proof", "covers": "support", "source": "OnePrimeOnASummand.md#the-remaining-correction", "scope": "When large p divides the opposite summand, the fixed-S quadratic value has valuation −2 modulo its label. When q is on C, the two conjugate valuations have opposite signs and both Lehmer cofactors are units at q."},
-    {"kind": "written_proof", "covers": "support", "source": "OnePrimeOnASummand.md#several-divisors-of-the-height-index", "scope": "On an actual odd height index n coprime to 6h(K), each eligible divisor of n supplies a different large prime on each summand. A prime index alone can supply only one by this count."}
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "Results.md#one-prime-of-unrestricted-size-on-a-term",
+      "scope": "For the designated difference of a square height and a square summand, partition of the odd primes of the two signed factors proves the claimed bound at any B, uniformly in the one exceptional prime. No radical-quality restriction is used."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "proofs/ConicPowerFactors.md#the-exact-reduced-denominators",
+      "scope": "In a nonsplit quadratic chart, the absolute norm of either denominator ideal away from 2D is the entire part of the square coordinate prime to 2D. Both signs retain a prime over the same varying rational q."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "proofs/OnePrimeOnASummand.md#an-effective-bound-at-odd-height",
+      "scope": "Gives an effective bound uniform in q and every label on the stated principal branch, automatically principal at large p. Includes p dividing C and bounded p with p dividing either summand."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "proofs/OnePrimeOnASummand.md#the-remaining-correction",
+      "scope": "When large p divides the opposite summand, the fixed-S quadratic value has valuation −2 modulo its label. When q is on C, the two conjugate valuations have opposite signs and both Lehmer cofactors are units at q."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "proofs/OnePrimeOnASummand.md#several-divisors-of-the-height-index",
+      "scope": "On an actual odd height index n coprime to 6h(K), each eligible divisor of n supplies a different large prime on each summand. A prime index alone can supply only one by this count."
+    }
   ],
   "remaining": "The general bound still needs placements such as a sparse height or an even height beyond the split theorem, small height labels outside the proved range, and the large-p branch with p on the nonsparse summand and C having no further power of exponent at least three. The fixed-S norm argument leaves the two simultaneous powers on the corrected Lehmer factors there.",
   "related": [
-    {"relation": "extends", "id": "height-from-one-conic-denominator-at-fixed-squarefree-product"},
-    {"relation": "consults", "id": "two-exponents-from-the-squarefree-part-of-the-product"},
-    {"relation": "consults", "id": "joint-covers-for-an-even-base-with-one-odd-prime-divisor"},
-    {"relation": "consults", "id": "at-most-four-dyadic-moves-between-three-power-equalities"},
-    {"relation": "consults", "id": "height-from-a-sparse-summand-at-odd-prime-power-height"},
-    {"relation": "consults", "id": "large-primes-on-each-summand-from-divisors-of-an-odd-height-index"}
+    {
+      "relation": "extends",
+      "id": "height-from-one-conic-denominator-at-fixed-squarefree-product"
+    },
+    {
+      "relation": "consults",
+      "id": "two-exponents-from-the-squarefree-part-of-the-product"
+    },
+    {
+      "relation": "consults",
+      "id": "joint-covers-for-an-even-base-with-one-odd-prime-divisor"
+    },
+    {
+      "relation": "consults",
+      "id": "at-most-four-dyadic-moves-between-three-power-equalities"
+    },
+    {
+      "relation": "consults",
+      "id": "height-from-a-sparse-summand-at-odd-prime-power-height"
+    },
+    {
+      "relation": "consults",
+      "id": "large-primes-on-each-summand-from-divisors-of-an-odd-height-index"
+    }
   ]
 }

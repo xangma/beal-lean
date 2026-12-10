@@ -19,7 +19,7 @@
     {
       "kind": "written_proof",
       "covers": "claim",
-      "source": "LiftedPointHeight.md",
+      "source": "proofs/LiftedPointHeight.md",
       "scope": "The lifted point field has degree at most d³ and logarithmic root discriminant O(log²(2 max(r,s,u))). Its integral fibre has excess normalized log index at least (4/3)log H minus the explicit lower-order error in the source."
     }
   ],

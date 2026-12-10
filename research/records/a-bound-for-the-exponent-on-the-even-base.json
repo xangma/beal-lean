@@ -23,7 +23,7 @@
     {
       "kind": "written_proof",
       "covers": "claim",
-      "source": "HilbertSources.md",
+      "source": "proofs/HilbertSources.md",
       "scope": "There is a computable upper bound P(d,e) on p under both own-base divisibilities, with arbitrary base multiplicities."
     }
   ],

@@ -6,30 +6,98 @@
   "source": "Results.md#effective-height-at-a-fixed-cube-free-product",
   "based_on": "60598e85f47fdfb3e8208406f5004da22820df44",
   "hypotheses": [
-    {"role": "setting", "statement": "Consider all positive primitive equalities X+Y=H with nonunit power terms and independent reduced exponents, each 4 or an odd prime. There is a unique positive cube-free n with XYH=nt³. Fix n as the algorithm input. Prime supports of the bases, multiplicities, labels and the rank of the associated curve are unrestricted."},
-    {"role": "reported", "statement": "Every n arising from an equality has a prime q≥5. The term occupied by q has a noncubic exponent, effectively bounded at fixed n.", "source": "CubicSupport.md#a-prime-beyond-three-in-the-cube-free-product"},
-    {"role": "reported", "statement": "For any assignment of cube-free coefficients with product n, designating the term c w³ gives a rational point on J_n whose reduced abscissa has denominator w². Primitivity gives the exact denominator.", "source": "CubicSupport.md#the-nine-cube-classes-supported-on-two-and-three"}
+    {
+      "role": "setting",
+      "statement": "Consider all positive primitive equalities X+Y=H with nonunit power terms and independent reduced exponents, each 4 or an odd prime. There is a unique positive cube-free n with XYH=nt³. Fix n as the algorithm input. Prime supports of the bases, multiplicities, labels and the rank of the associated curve are unrestricted."
+    },
+    {
+      "role": "reported",
+      "statement": "Every n arising from an equality has a prime q≥5. The term occupied by q has a noncubic exponent, effectively bounded at fixed n.",
+      "source": "proofs/CubicSupport.md#a-prime-beyond-three-in-the-cube-free-product"
+    },
+    {
+      "role": "reported",
+      "statement": "For any assignment of cube-free coefficients with product n, designating the term c w³ gives a rational point on J_n whose reduced abscissa has denominator w². Primitivity gives the exact denominator.",
+      "source": "proofs/CubicSupport.md#the-nine-cube-classes-supported-on-two-and-three"
+    }
   ],
   "claim": "There is a single algorithm that terminates on every positive cube-free input n and returns an integer K(n) such that H≤K(n) for every equality in the setting with that cube-free product.",
   "connection": "A proof would decide by a finite search whether a particular cube class contains a counterexample, even as the three exponents vary. To settle Beal one must also treat all possible n and eliminate any individual equalities.",
   "method": "Compare the three torsion translates on the same J_n. Remove the precise coefficient contributions in each noncubic chart by an integral dilation, and test the effectivity hypotheses for the resulting denominator. Independently impose the signed cubic residue relations on the assignment of every prime of n to its term.",
   "outcome": "inconclusive",
   "evidence": [
-    {"kind": "written_proof", "covers": "support", "source": "CubicSupport.md#from-the-exponent-bound-to-finiteness", "scope": "The effective bound on one designated label followed by fixed-coefficient, fixed-exponent finiteness yields a finite set for every n. The final Faltings step does not compute its maximum."},
-    {"kind": "written_proof", "covers": "support", "source": "CubicSupport.md#the-two-denominators-on-the-same-marked-curve", "scope": "The worked n=6,12 charts give simultaneous denominators on torsion translates and certified exclusions. Their rank-one computations do not establish a height bound for arbitrary n."},
-    {"kind": "reference", "covers": "support", "source": "https://doi.org/10.1112/blms/bdm061", "scope": "Theorem 1.1 gives ineffective finiteness for a denominator that is a fixed f-th power. The effective Theorem 1.6 requires a given set in a rational isogeny image and a denominator supported on a single prime."},
-    {"kind": "reference", "covers": "support", "source": "https://doi.org/10.1016/0022-314X(89)90014-0", "scope": "Tzanakis and de Weger give an effective method for all solutions of an irreducible binary Thue equation with fixed nonzero right side. An effective bound for one cube coordinate gives finitely many such right sides. Reducible diagonal cubics here factor as a sum or difference of ordinary cubes after sign choices."},
-    {"kind": "written_proof", "covers": "support", "source": "FixedCubeHeight.md#exact-denominators-and-the-effective-step-still-needed", "scope": "A bound on the smallest absolute cube coordinate is equivalent to an effective height cutoff at fixed n. The converse reduction solves finitely many irreducible Thue equations and factors the reducible sums of cubes. Scaling produces an exact e-th power denominator root on an integral model even at coefficient primes."},
-    {"kind": "lean_proof", "covers": "support", "source": "ThreePowers.lean", "declaration": "Beal.cube_partition_dilation", "command": "lake env lean ThreePowers.lean", "scope": "Rational cancellation in the abscissa after scaling. Valuations, reducedness and the applicability of the denominator theorems have written proofs."},
-    {"kind": "written_proof", "covers": "support", "source": "FixedCubeHeight.md#the-coefficient-assignment-as-a-linear-equation", "scope": "K(n)=0 for even n whose cubic residue matrix has nullity one. The linked theorem includes a constructible family with arbitrarily many primes."},
-    {"kind": "written_proof", "covers": "support", "source": "FixedCubeHeight.md#what-finite-denominator-data-can-preserve", "scope": "At fixed n>2, starting from any nonboundary two-cube point, simultaneous finite lists of marked denominator depths and the real signs allow arbitrary growth of all three denominator supports. The third term of these controls is n times a cube, without a prescribed extra exponent."}
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "proofs/CubicSupport.md#from-the-exponent-bound-to-finiteness",
+      "scope": "The effective bound on one designated label followed by fixed-coefficient, fixed-exponent finiteness yields a finite set for every n. The final Faltings step does not compute its maximum."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "proofs/CubicSupport.md#the-two-denominators-on-the-same-marked-curve",
+      "scope": "The worked n=6,12 charts give simultaneous denominators on torsion translates and certified exclusions. Their rank-one computations do not establish a height bound for arbitrary n."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://doi.org/10.1112/blms/bdm061",
+      "scope": "Theorem 1.1 gives ineffective finiteness for a denominator that is a fixed f-th power. The effective Theorem 1.6 requires a given set in a rational isogeny image and a denominator supported on a single prime."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://doi.org/10.1016/0022-314X(89)90014-0",
+      "scope": "Tzanakis and de Weger give an effective method for all solutions of an irreducible binary Thue equation with fixed nonzero right side. An effective bound for one cube coordinate gives finitely many such right sides. Reducible diagonal cubics here factor as a sum or difference of ordinary cubes after sign choices."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "proofs/FixedCubeHeight.md#exact-denominators-and-the-effective-step-still-needed",
+      "scope": "A bound on the smallest absolute cube coordinate is equivalent to an effective height cutoff at fixed n. The converse reduction solves finitely many irreducible Thue equations and factors the reducible sums of cubes. Scaling produces an exact e-th power denominator root on an integral model even at coefficient primes."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/ThreePowers.lean",
+      "declaration": "Beal.cube_partition_dilation",
+      "command": "lake env lean lean/ThreePowers.lean",
+      "scope": "Rational cancellation in the abscissa after scaling. Valuations, reducedness and the applicability of the denominator theorems have written proofs."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "proofs/FixedCubeHeight.md#the-coefficient-assignment-as-a-linear-equation",
+      "scope": "K(n)=0 for even n whose cubic residue matrix has nullity one. The linked theorem includes a constructible family with arbitrarily many primes."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "proofs/FixedCubeHeight.md#what-finite-denominator-data-can-preserve",
+      "scope": "At fixed n>2, starting from any nonboundary two-cube point, simultaneous finite lists of marked denominator depths and the real signs allow arbitrary growth of all three denominator supports. The third term of these controls is n times a cube, without a prescribed extra exponent."
+    }
   ],
   "remaining": "For the remaining cube-free inputs no effective bound for the smallest absolute cube coordinate follows. A cube label imposes no power on its cube root. Fixed higher-power denominators give ineffective finiteness, and the primitive power hypotheses do not supply a proved single-prime support bound. The two-power controls leave the third global power open. Even an effective K for each n would leave infinitely many n.",
   "related": [
-    {"relation": "depends_on", "id": "finiteness-at-fixed-cube-free-product"},
-    {"relation": "depends_on", "id": "prime-beyond-three-in-the-cube-free-product"},
-    {"relation": "consults", "id": "joint-denominator-depths-at-six-and-twelve"},
-    {"relation": "consults", "id": "perfect-power-denominator-on-the-fermat-cubic"},
-    {"relation": "consults", "id": "effective-height-from-the-fourth-power-free-part"}
+    {
+      "relation": "depends_on",
+      "id": "finiteness-at-fixed-cube-free-product"
+    },
+    {
+      "relation": "depends_on",
+      "id": "prime-beyond-three-in-the-cube-free-product"
+    },
+    {
+      "relation": "consults",
+      "id": "joint-denominator-depths-at-six-and-twelve"
+    },
+    {
+      "relation": "consults",
+      "id": "perfect-power-denominator-on-the-fermat-cubic"
+    },
+    {
+      "relation": "consults",
+      "id": "effective-height-from-the-fourth-power-free-part"
+    }
   ]
 }

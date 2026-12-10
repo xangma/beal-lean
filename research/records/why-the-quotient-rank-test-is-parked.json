@@ -23,7 +23,7 @@
     {
       "kind": "written_proof",
       "covers": "claim",
-      "source": "TwistedPicardPeriod.md#a-selmer-upper-bound-on-the-projective-line-quotient",
+      "source": "proofs/TwistedPicardPeriod.md#a-selmer-upper-bound-on-the-projective-line-quotient",
       "scope": "The Selmer upper bound on the quotient depends on a ray-class contribution and the actual localization map. The dimension count alone allows both vanishing and a nonzero intersection."
     }
   ],

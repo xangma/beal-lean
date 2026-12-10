@@ -3,7 +3,7 @@
   "schema_version": 2,
   "id": "counting-primitive-equalities-by-height",
   "question": "How many primitive three-power equalities can occur up to a given height?",
-  "source": "PrimitiveEqualityCount.md",
+  "source": "proofs/PrimitiveEqualityCount.md",
   "based_on": "444da5e49a2a5d32410a1875e3a90b2b65c67575",
   "hypotheses": [
     {
@@ -19,15 +19,15 @@
     {
       "kind": "written_proof",
       "covers": "claim",
-      "source": "PrimitiveEqualityCount.md",
+      "source": "proofs/PrimitiveEqualityCount.md",
       "scope": "Counts distinct term triples for every reduced signature and height, all multiplicities and signed placements. The two thresholds are fixed in order before T. The fixed-cover and fixed-field construction also gives a computable C_k for exponent 1/k without finding all points on any of the fixed curves."
     },
     {
       "kind": "lean_proof",
       "covers": "support",
-      "source": "ThreePowers.lean",
+      "source": "lean/ThreePowers.lean",
       "declaration": "Beal.primitive_count_exponent_cutoff",
-      "command": "lake env lean ThreePowers.lean",
+      "command": "lake env lean lean/ThreePowers.lean",
       "scope": "For z>0 and k(E+1)≤p, z^p≤H implies (z^(E+1))^k≤H. This is the integer exponent inequality for summing the support bound."
     },
     {

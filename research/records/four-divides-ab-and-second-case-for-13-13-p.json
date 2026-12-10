@@ -29,23 +29,23 @@
     {
       "kind": "written_proof",
       "covers": "claim",
-      "source": "ThirteenThirteenP.md",
+      "source": "proofs/ThirteenThirteenP.md",
       "scope": "Complete proof of unconditional 4|ab and 2∤c for all n≥2, elimination of E_{1,1} for all p≥5 (p≠13), all-prime p∤φ₁₃(a,b), unconditional exclusion of p|c at p∈{5,7,11}, and wreath-product Serre–Goursat–Chebotarev natural-density-1 exclusion of p|c across all split and inert primes."
     },
     {
       "kind": "computation",
       "covers": "support",
-      "source": "verify_thirteen_thirteen_p.py",
-      "command": "python3 -I -B verify_thirteen_thirteen_p.py",
+      "source": "scripts/verify_thirteen_thirteen_p.py",
+      "command": "python3 -I -B scripts/verify_thirteen_thirteen_p.py",
       "domain": "Cyclotomic derivation in ℤ[ζ₁₃], all 48 coprime mod-8 classes for E_{a,b} and E_{a,b}^{(-1)}, exact local Tate algorithm in degree-8 field M_{q'}, GL_2(𝔽_ℓ) fiber bounds for ℓ∈{3,5,7}, all 99 primes p≡1 mod 13 and all 609 split primes in [17,10000], and all 23 inert primes in {5,7,11}∪[17,200].",
       "scope": "Independently derives a_4, a_6, Δ; verifies all 48 mod-8 classes, E_{1,-1}/M_{q'} type IV* (v(N)=2) vs E_{1,0}/M_{q'} type I_0* (v(N)=4), all 6 pairwise Goursat gcds = 8 at q∈{17,23,29}, 99/99 full 2-torsion splitting at both split primes, 0/3 inert collisions at {5,7,11}, 0/609 split full collisions in [17,10000], and 0/20 inert collisions in [17,200]."
     },
     {
       "kind": "lean_proof",
       "covers": "support",
-      "source": "ThirteenThirteenP.lean",
+      "source": "lean/ThirteenThirteenP.lean",
       "declaration": "Beal.ThirteenThirteenP.tate_2ab_and_twist_type_IV",
-      "command": "lake env lean ThirteenThirteenP.lean",
+      "command": "lake env lean lean/ThirteenThirteenP.lean",
       "scope": "Formally proves specializations_invariants, tate_2ab_and_twist_type_IV, tate_4ab_type_III, tate_4apb_type_III, tate_E11_and_twist, two_torsion_splits_over_ring, non_cm_and_goursat_non_entanglement, and inert_coset_density_bound with standard axioms only."
     },
     {

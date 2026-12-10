@@ -3,28 +3,75 @@
   "schema_version": 2,
   "id": "least-exponent-product-at-full-dyadic-precision",
   "question": "Does the full congruence at 2 bound the two smallest exponents?",
-  "source": "ThreePowers.md#the-full-congruence-at-two-and-the-real-sizes",
+  "source": "proofs/ThreePowers.md#the-full-congruence-at-two-and-the-real-sizes",
   "based_on": "e9a6dd5181787daab6506e891d45a47b0f651073",
   "hypotheses": [
-    {"role": "setting", "statement": "Consider triples X=A^r, Y=B^s, H=C^u on pairwise coprime integer bases greater than one, with exactly one even term w^k. The exponents are each 4 or an odd prime. Order them as e₁≤e₂≤e₃ and put β=v₂(w). Allow every placement, every prime support and arbitrary multiplicities."},
-    {"role": "setting", "statement": "Require X,Y<H, min(X,Y)≤H/2≤max(X,Y), and twice the absolute difference between X+Y and H to be at most min(X,Y). Require 2^(kβ+1) to divide X+Y−H. All these conditions follow from exact addition. In the test, X+Y may differ from H."},
-    {"role": "extra", "statement": "Restrict to equal values of v₂(a²−1) and v₂(b²−1) for the two odd bases a,b. The common value can vary. An actual equality with unequal values already satisfies an absolute linear bound."}
+    {
+      "role": "setting",
+      "statement": "Consider triples X=A^r, Y=B^s, H=C^u on pairwise coprime integer bases greater than one, with exactly one even term w^k. The exponents are each 4 or an odd prime. Order them as e₁≤e₂≤e₃ and put β=v₂(w). Allow every placement, every prime support and arbitrary multiplicities."
+    },
+    {
+      "role": "setting",
+      "statement": "Require X,Y<H, min(X,Y)≤H/2≤max(X,Y), and twice the absolute difference between X+Y and H to be at most min(X,Y). Require 2^(kβ+1) to divide X+Y−H. All these conditions follow from exact addition. In the test, X+Y may differ from H."
+    },
+    {
+      "role": "extra",
+      "statement": "Restrict to equal values of v₂(a²−1) and v₂(b²−1) for the two odd bases a,b. The common value can vary. An actual equality with unequal values already satisfies an absolute linear bound."
+    }
   ],
   "claim": "An effective absolute K bounds e₁e₂/log H for every triple satisfying the stated size, depth and congruence conditions.",
   "connection": "A positive result would transfer to actual equalities. The refutation proves that the forced dyadic valuation, the stated real sizes and the published numerical concentration bounds together permit unbounded ratios. The exponent-product conjecture for exact addition remains open.",
   "method": "For each sufficiently large prime k and each sign, choose prime odd bases a,b with logarithms asymptotic to √k log 2 and 2√k log 2 at depth three. In the group of units congruent to one modulo four choose prime exponent classes modulo 2^(k−1) giving v₂(a^r±b^s)=k. With k fixed the prime number theorem in progressions places the smaller power in a prescribed logarithmic interval. The Baker–Harman–Pintz theorem places the even base 2Q so the nonzero defect is less than 1/(4k) of the smaller summand. Check both placements, the prime-power bounds (7)–(8) and the divisor count.",
   "outcome": "refuted",
   "evidence": [
-    {"kind": "written_proof", "covers": "claim", "source": "ThreePowers.md#the-full-congruence-at-two-and-the-real-sizes", "scope": "For each placement an infinite sequence has k<s<r all prime, pairwise coprime squarefree bases, β=1, equal depths three, all the required real and congruence conditions, and e₁e₂/(√k log H)→1/(2 log 2). The proof also checks the previous numerical bounds and proves that Q^k does not divide the defect."},
-    {"kind": "lean_proof", "covers": "support", "source": "ThreePowers.lean", "declaration": "Beal.full_dyadic_generator_squares, Beal.full_dyadic_signed_residue, Beal.full_dyadic_exact_part, Beal.full_dyadic_small_defect", "command": "lake env lean ThreePowers.lean", "scope": "Checks the exact depth of successive squares of a 5 mod 8 residue, the signed residue, equivalence with the exact 2-part, and the size-to-zero threshold. Prime distribution, the size intervals and the infinite construction are in the written proof."},
-    {"kind": "reference", "covers": "support", "source": "https://personal.math.ubc.ca/~bennett/BeMaObRe-IJM-2018.pdf#page=5", "scope": "Theorem 1.3 supplies primes in the required reduced progressions in intervals of positive relative width, for each fixed modulus and width."},
-    {"kind": "reference", "covers": "support", "source": "https://www.cs.umd.edu/~gasarch/BLOGPAPERS/BakerHarmanPintz.pdf#page=1", "scope": "Theorem 1 supplies a prime in [x−x^0.525,x] for every sufficiently large x. The root interval has length ≫_k x^(3/4)."},
-    {"kind": "written_proof", "covers": "support", "source": "ThreePowers.md#the-two-smallest-exponents-and-the-height", "scope": "Exact addition makes the signed odd-power sum or difference have valuation kβ. Unequal odd-base depths or a label at most four bound the ratio on genuine equalities."},
-    {"kind": "written_proof", "covers": "support", "source": "ThreePowers.md#what-the-estimates-allow-at-equal-depths", "scope": "The earlier squarefree examples have equal depth three, unbounded exponent product divided by log H, and both summands strictly below H/2. Their construction establishes a residue modulo eight and leaves the full dyadic valuation unchecked."}
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "proofs/ThreePowers.md#the-full-congruence-at-two-and-the-real-sizes",
+      "scope": "For each placement an infinite sequence has k<s<r all prime, pairwise coprime squarefree bases, β=1, equal depths three, all the required real and congruence conditions, and e₁e₂/(√k log H)→1/(2 log 2). The proof also checks the previous numerical bounds and proves that Q^k does not divide the defect."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/ThreePowers.lean",
+      "declaration": "Beal.full_dyadic_generator_squares, Beal.full_dyadic_signed_residue, Beal.full_dyadic_exact_part, Beal.full_dyadic_small_defect",
+      "command": "lake env lean lean/ThreePowers.lean",
+      "scope": "Checks the exact depth of successive squares of a 5 mod 8 residue, the signed residue, equivalence with the exact 2-part, and the size-to-zero threshold. Prime distribution, the size intervals and the infinite construction are in the written proof."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://personal.math.ubc.ca/~bennett/BeMaObRe-IJM-2018.pdf#page=5",
+      "scope": "Theorem 1.3 supplies primes in the required reduced progressions in intervals of positive relative width, for each fixed modulus and width."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://www.cs.umd.edu/~gasarch/BLOGPAPERS/BakerHarmanPintz.pdf#page=1",
+      "scope": "Theorem 1 supplies a prime in [x−x^0.525,x] for every sufficiently large x. The root interval has length ≫_k x^(3/4)."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "proofs/ThreePowers.md#the-two-smallest-exponents-and-the-height",
+      "scope": "Exact addition makes the signed odd-power sum or difference have valuation kβ. Unequal odd-base depths or a label at most four bound the ratio on genuine equalities."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "proofs/ThreePowers.md#what-the-estimates-allow-at-equal-depths",
+      "scope": "The earlier squarefree examples have equal depth three, unbounded exponent product divided by log H, and both summands strictly below H/2. Their construction establishes a residue modulo eight and leaves the full dyadic valuation unchecked."
+    }
   ],
   "remaining": "The examples have nonzero defect, Z/H→0 for the smaller summand, and r/k→∞. A linear bound for genuine equalities, or for the stricter relaxation with comparable labels and both summands in the middle third, remains open here. When min(X,Y)<2^(kβ+2), size and divisibility force exact equality and give no independent contradiction.",
   "related": [
-    {"relation": "consults", "id": "least-exponent-product-against-height"},
-    {"relation": "depends_on", "id": "least-exponent-product-at-common-dyadic-depth"}
+    {
+      "relation": "consults",
+      "id": "least-exponent-product-against-height"
+    },
+    {
+      "relation": "depends_on",
+      "id": "least-exponent-product-at-common-dyadic-depth"
+    }
   ]
 }

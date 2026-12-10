@@ -13,12 +13,12 @@
     {
       "role": "reported",
       "statement": "If no prime p≥5 is an actual exponent on two distinct terms, then a retained odd companion prime exists for some such p, or two distinct terms admit labels at most the explicit M(D) in the disjoint-exponent theorem.",
-      "source": "DisjointWitnessFailure.md"
+      "source": "proofs/DisjointWitnessFailure.md"
     },
     {
       "role": "reported",
       "statement": "If both odd terms are squares, there exists an eligible label p with a retained odd companion prime and a reverse witness at every height, even when labels may be reselected.",
-      "source": "OddSquareWitnesses.md"
+      "source": "proofs/OddSquareWitnesses.md"
     }
   ],
   "claim": "Put d=sf(T)_odd, P=P(D) with P(1)=1, h_D=1+4(8d−3)∏_{ℓ|d}(ℓ+1)=dim S_2(Γ_0(256d^2)), and B(D)=max(163,(4P)^{h_D}). In every primitive equality above, either some actual prime label p≥5 has an odd prime ℓ≠p dividing T to multiplicity indivisible by p (necessarily on a companion, with ℓ=3 allowed), or two distinct whole terms admit actual reduced labels at most B(D), never both 4. Under total witness failure, every shared prime label p≥5 satisfies p≤B(D), the even term has only labels 3 or 4 when no prime ≥5 is shared, and only finitely many heights occur at each fixed D.",
@@ -29,54 +29,54 @@
     {
       "kind": "written_proof",
       "covers": "claim",
-      "source": "TotalWitnessFailure.md",
+      "source": "proofs/TotalWitnessFailure.md",
       "scope": "Proves the unified disjunction with explicit B(D)=max(163,(4P)^{h_D}) across disjoint and shared labels, both parities of the third term, D∈{1,2}, the genus formula dim S_2(Γ_0(256d^2))=h_D, and qualitative fixed-D height finiteness."
     },
     {
       "kind": "lean_proof",
       "covers": "support",
-      "source": "TotalWitnessFailure.lean",
+      "source": "lean/TotalWitnessFailure.lean",
       "declaration": "Beal.TotalWitnessFailure.not_dvd_totient_level",
-      "command": "lake env lean TotalWitnessFailure.lean",
+      "command": "lake env lean lean/TotalWitnessFailure.lean",
       "scope": "Formally proves odd_companion_char_dvd_of_misses_and_not_pow, odd_square_of_no_odd_sqfree_prime, nonsquare_odd_input_prime, not_dvd_totient_level (p∤φ(256d^2) when p>max(2,P(d))), disjoint_genus_le_shared_genus, trace_factor_le_four_mul, unified_bound_dominates (comparing B(D) with (P−1)/2, M(D), (4t)^{h_D}, and K(D)), and reciprocal_sum_le_eleven_twelfths."
     },
     {
       "kind": "computation",
       "covers": "support",
-      "source": "verify_common_multiplicity.py",
-      "command": "python3 -B -c \"from verify_common_multiplicity import modular_curve_data as f; print([f(n) for n in (256, 9, 25)])\"",
+      "source": "scripts/verify_common_multiplicity.py",
+      "command": "PYTHONPATH=scripts python3 -B -c \"from verify_common_multiplicity import modular_curve_data as f; print([f(n) for n in (256, 9, 25)])\"",
       "domain": "The projective-line actions at 256, 9 and 25, the coprime components of 256 times 15 squared.",
       "scope": "Checks local indices 384, 12, 30, cusp counts 24, 4, 6, and elliptic-point counts 0 at 256, giving genus 21 at level 256 and genus 11233 at level 256*15^2 matching h_{15}."
     },
     {
       "kind": "written_proof",
       "covers": "support",
-      "source": "DisjointWitnessFailure.md",
+      "source": "proofs/DisjointWitnessFailure.md",
       "revision": "15718f4bb40db0b8b3703e31abff182d748c49f9",
       "scope": "Proves the alternative and fixed-D finiteness at every height if no prime ≥5 labels two whole terms, including the placement of the even small label and a bound on all labels of any nonsquare odd term under total failure."
     },
     {
       "kind": "written_proof",
       "covers": "support",
-      "source": "SharedPrimeGauss.md#an-odd-multiplicity-prime-on-the-third-term",
+      "source": "proofs/SharedPrimeGauss.md#an-odd-multiplicity-prime-on-the-third-term",
       "scope": "For a shared prime p, an odd-multiplicity prime of order p on the third term is at least 2p+1 and divides D. Without that prime, an odd third base must avoid p."
     },
     {
       "kind": "written_proof",
       "covers": "support",
-      "source": "SquareTargetLevels.md#a-bounded-label-from-a-removed-prime",
+      "source": "proofs/SquareTargetLevels.md#a-bounded-label-from-a-removed-prime",
       "scope": "Bounds a shared large prime label on both terms by a computable K(D) if either shared input contains an odd divisor at most max(163,P(D)). Allows an even square target with dyadic exponent up to eight."
     },
     {
       "kind": "written_proof",
       "covers": "support",
-      "source": "OddSquareWitnesses.md",
+      "source": "proofs/OddSquareWitnesses.md",
       "scope": "Rules out total witness failure if both odd terms are squares, without restricting prime supports or exponents."
     },
     {
       "kind": "written_proof",
       "covers": "support",
-      "source": "ConicPowerFactors.md#the-radical-range-for-two-bounded-labels",
+      "source": "proofs/ConicPowerFactors.md#the-radical-range-for-two-bounded-labels",
       "scope": "Two bounded terms at fixed D yield a finite list of proper hyperbolic equations, and hence qualitatively finitely many heights."
     }
   ],

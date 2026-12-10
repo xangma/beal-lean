@@ -6,29 +6,91 @@
   "source": "Results.md#modular-levels-at-the-squarefree-part-on-two-terms",
   "based_on": "8aab5a8f3a3794ab6af75485b8d8b8e378b3fa0c",
   "hypotheses": [
-    {"role": "setting", "statement": "If a primitive positive equality X+Y=H exists in three nonunit powers of exponents greater than two, choose any one of least height across all signatures. All actual reduced labels (4 or an odd prime), signs after rearrangement, supports and square classes are allowed. D is the positive squarefree part of XYH and P(D) is its largest prime divisor, with P(1)=1."},
-    {"role": "setting", "statement": "Count a term immediately if any of its actual reduced labels is at most b(D)=max(163,P(D)). For a larger actual prime p on U, choose either companion for the square side Cz², C positive and squarefree. The remaining signed companion has a unique pth-power-free coefficient in absolute value, yielding x^p+B y^p=Cz². Both choices are available without requiring a common pth root."},
-    {"role": "reported", "statement": "Bennett and Skinner give local conductor and weight computations for primitive weighted equations of this shape. The primes of the coefficients and the behaviour at the residual prime enter the comparison.", "source": "https://doi.org/10.4153/CJM-2004-002-2"}
+    {
+      "role": "setting",
+      "statement": "If a primitive positive equality X+Y=H exists in three nonunit powers of exponents greater than two, choose any one of least height across all signatures. All actual reduced labels (4 or an odd prime), signs after rearrangement, supports and square classes are allowed. D is the positive squarefree part of XYH and P(D) is its largest prime divisor, with P(1)=1."
+    },
+    {
+      "role": "setting",
+      "statement": "Count a term immediately if any of its actual reduced labels is at most b(D)=max(163,P(D)). For a larger actual prime p on U, choose either companion for the square side Cz², C positive and squarefree. The remaining signed companion has a unique pth-power-free coefficient in absolute value, yielding x^p+B y^p=Cz². Both choices are available without requiring a common pth root."
+    },
+    {
+      "role": "reported",
+      "statement": "Bennett and Skinner give local conductor and weight computations for primitive weighted equations of this shape. The primes of the coefficients and the behaviour at the residual prime enter the comparison.",
+      "source": "https://doi.org/10.4153/CJM-2004-002-2"
+    }
   ],
   "claim": "At least two distinct whole terms can be counted. In addition to the bounded-label rule, a term counts if there is an actual prime label p>b(D) and a choice of square companion for which the residual Bennett–Skinner representation of the associated Frey curve occurs in weight two, with trivial character and level supported on primes dividing 2D and prime to p. The finite set of allowed levels is to be bounded effectively in D, including the conductor at 2.",
   "connection": "This would reduce the large labels on the covered terms to comparisons with finitely many modular forms per fixed D. It would apply to least counterexamples with disjoint labels as well as those with a shared exponent. A finite list of forms can still admit comparisons at unbounded residual primes.",
   "method": "Compute the signed coefficient after extracting the maximal pth power from the unmarked companion. For each choice of square side determine the residual conductor, finite flatness or Serre weight at p, and dyadic conductor. Check simultaneous coverage on two actual terms using the three true powers at the same D. Track exactly which retained primes would prevent every orientation of a given label.",
   "outcome": "open",
   "evidence": [
-    {"kind": "written_proof", "covers": "support", "source": "Results.md#modular-levels-at-the-squarefree-part-on-two-terms", "scope": "Canonical signed weighted presentation on any actual large prime label, with the complete residual coefficient and either possible square companion. The two-term coverage is proposed."},
-    {"kind": "reference", "covers": "support", "source": "https://doi.org/10.4153/CJM-2004-002-2", "scope": "Bennett–Skinner, sections 2 and 3, including Lemmas 2.1, 3.2 and 3.3, give the Frey models, tame levels, and hypotheses for a weight-two comparison. They do not assert the two-term coverage for independently labelled powers."},
-    {"kind": "written_proof", "covers": "support", "source": "SquarePairDetection.md#the-modular-comparison-and-its-stopping-point", "scope": "A previous signed comparison fixes the coefficient primes at 2 and 3 using extra pair-multiplicity conditions."},
-    {"kind": "written_proof", "covers": "support", "source": "SharedPrimeGauss.md#what-remains-with-or-without-the-shared-root", "scope": "On a disjoint pair the two cyclotomic norms after adjoining the missing root duplicate the original third power. The signed weighted equation keeps the unabsorbed integer coefficient."},
-    {"kind": "written_proof", "covers": "support", "source": "SquareTargetLevels.md#the-residual-conductor-and-the-weight", "scope": "For each ordered choice, a comparison exists if and only if p divides all multiplicities of the weighted companion outside 2D, including the multiplicity at p. The minimal level divides 2^8 times the square of the odd part of D. A shared label counts its two terms."},
-    {"kind": "written_proof", "covers": "support", "source": "SquareTargetLevels.md#coverage-when-the-whole-labels-differ", "scope": "Gives the exact failure criterion across all available labels. If an odd weighted companion lacks p in a successful ordering, every successful large label on that companion is effectively bounded in D. This does not ensure two successes."},
-    {"kind": "written_proof", "covers": "support", "source": "SquareTargetLevels.md#an-exact-additive-control-at-fixed-squarefree-part", "scope": "Primitive sums at D=2 preserve the addition, one exact power and assigned local powers at every identified blocking prime and exponent prime, with both orderings blocked. The two odd terms have maximal exponent two and cannot represent genuine Beal inputs."},
-    {"kind": "written_proof", "covers": "support", "source": "SquareTargetLevels.md#how-many-terms-can-succeed-above-the-bound", "scope": "Three successful designations above K(D) are impossible, including when labels repeat. Two odd successes above K(D) on disjoint labels force 3 to odd depth on the even term, which is weighted in both orderings and whose depth at 3 is divisible by neither odd-term label."}
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "Results.md#modular-levels-at-the-squarefree-part-on-two-terms",
+      "scope": "Canonical signed weighted presentation on any actual large prime label, with the complete residual coefficient and either possible square companion. The two-term coverage is proposed."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://doi.org/10.4153/CJM-2004-002-2",
+      "scope": "Bennett–Skinner, sections 2 and 3, including Lemmas 2.1, 3.2 and 3.3, give the Frey models, tame levels, and hypotheses for a weight-two comparison. They do not assert the two-term coverage for independently labelled powers."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "proofs/SquarePairDetection.md#the-modular-comparison-and-its-stopping-point",
+      "scope": "A previous signed comparison fixes the coefficient primes at 2 and 3 using extra pair-multiplicity conditions."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "proofs/SharedPrimeGauss.md#what-remains-with-or-without-the-shared-root",
+      "scope": "On a disjoint pair the two cyclotomic norms after adjoining the missing root duplicate the original third power. The signed weighted equation keeps the unabsorbed integer coefficient."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "proofs/SquareTargetLevels.md#the-residual-conductor-and-the-weight",
+      "scope": "For each ordered choice, a comparison exists if and only if p divides all multiplicities of the weighted companion outside 2D, including the multiplicity at p. The minimal level divides 2^8 times the square of the odd part of D. A shared label counts its two terms."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "proofs/SquareTargetLevels.md#coverage-when-the-whole-labels-differ",
+      "scope": "Gives the exact failure criterion across all available labels. If an odd weighted companion lacks p in a successful ordering, every successful large label on that companion is effectively bounded in D. This does not ensure two successes."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "proofs/SquareTargetLevels.md#an-exact-additive-control-at-fixed-squarefree-part",
+      "scope": "Primitive sums at D=2 preserve the addition, one exact power and assigned local powers at every identified blocking prime and exponent prime, with both orderings blocked. The two odd terms have maximal exponent two and cannot represent genuine Beal inputs."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "proofs/SquareTargetLevels.md#how-many-terms-can-succeed-above-the-bound",
+      "scope": "Three successful designations above K(D) are impossible, including when labels repeat. Two odd successes above K(D) on disjoint labels force 3 to odd depth on the even term, which is weighted in both orderings and whose depth at 3 is divisible by neither odd-term label."
+    }
   ],
   "remaining": "On disjoint whole labels it is open whether at least two terms count. For two non-small terms to fail, every prime label on each must encounter a nondivisible valuation outside 2D on each of its two companions. Local powers at these primes, fixed D and exact addition allow this pattern. The construction lacks the two global powers on the odd terms. A finite target list alone gives no general exponent or height bound.",
   "related": [
-    {"relation": "consults", "id": "two-exponents-from-the-squarefree-part-of-the-product"},
-    {"relation": "consults", "id": "two-bounded-exponents-when-a-prime-label-is-shared"},
-    {"relation": "consults", "id": "omitted-primes-in-a-bounded-conductor-frey-comparison"},
-    {"relation": "consults", "id": "two-terms-detect-common-exponents-outside-two-and-three"}
+    {
+      "relation": "consults",
+      "id": "two-exponents-from-the-squarefree-part-of-the-product"
+    },
+    {
+      "relation": "consults",
+      "id": "two-bounded-exponents-when-a-prime-label-is-shared"
+    },
+    {
+      "relation": "consults",
+      "id": "omitted-primes-in-a-bounded-conductor-frey-comparison"
+    },
+    {
+      "relation": "consults",
+      "id": "two-terms-detect-common-exponents-outside-two-and-three"
+    }
   ]
 }

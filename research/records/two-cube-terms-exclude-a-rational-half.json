@@ -3,25 +3,54 @@
   "schema_version": 2,
   "id": "two-cube-terms-exclude-a-rational-half",
   "question": "Can the marked point of a primitive three-power equality have a rational half when two actual terms are cubes?",
-  "source": "HalfRadical.md#two-cube-terms-at-any-height",
+  "source": "proofs/HalfRadical.md#two-cube-terms-at-any-height",
   "based_on": "cf7a8f0f02a201f8aa65dcec001d372372e1cffe",
   "hypotheses": [
-    {"role": "setting", "statement": "Take any primitive positive three-power equality, at any height, with labels independently 4 or odd primes and with arbitrary multiplicities."},
-    {"role": "extra", "statement": "Two distinct terms are actual integer cubes. The equality then supplies a signed primitive x³+y³=z^q by isolating the third positive term, with q one of its reduced exponents."},
-    {"role": "reported", "statement": "At a rational half the even original term equals 16uv³ with u,v coprime and of opposite parity.", "source": "PrimitiveCubicPoint.md#rational-halving-at-least-height"}
+    {
+      "role": "setting",
+      "statement": "Take any primitive positive three-power equality, at any height, with labels independently 4 or odd primes and with arbitrary multiplicities."
+    },
+    {
+      "role": "extra",
+      "statement": "Two distinct terms are actual integer cubes. The equality then supplies a signed primitive x³+y³=z^q by isolating the third positive term, with q one of its reduced exponents."
+    },
+    {
+      "role": "reported",
+      "statement": "At a rational half the even original term equals 16uv³ with u,v coprime and of opposite parity.",
+      "source": "proofs/PrimitiveCubicPoint.md#rational-halving-at-least-height"
+    }
   ],
   "claim": "Whenever two terms are cubes the marked point has no rational half. This holds in every placement and throughout the unbounded two-cube exponent family.",
   "connection": "Removes all repeated cube labels from the half branch. The four-point correspondence then forces full Frey mod-three image at any such equality.",
   "method": "For the third label below 17 use the signed two-cube theorem. Otherwise use Kraus's valuation at two for every remaining prime label, after putting the even factor in xz. It gives v₂(XYH)=3, while a rational half gives v₂(XYH)≥5.",
   "outcome": "proved",
   "evidence": [
-    {"kind": "written_proof", "covers": "claim", "source": "HalfRadical.md#two-cube-terms-at-any-height", "scope": "Verifies primitivity, signs, the exchange of the cubes and the valuation incompatibility for every reduced exponent of the third term."},
-    {"kind": "reference", "covers": "support", "source": "https://samirsiksek.github.io/siksek.github.io/papers/qr8.pdf#page=3", "scope": "Chen–Siksek, Theorem 2, excludes 3≤q≤10^9. Their Proposition 2.1 gives Kraus's prime-q≥17 conclusion that z is odd and v₂(x)=1 when xz is even."}
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "proofs/HalfRadical.md#two-cube-terms-at-any-height",
+      "scope": "Verifies primitivity, signs, the exchange of the cubes and the valuation incompatibility for every reduced exponent of the third term."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://samirsiksek.github.io/siksek.github.io/papers/qr8.pdf#page=3",
+      "scope": "Chen–Siksek, Theorem 2, excludes 3≤q≤10^9. Their Proposition 2.1 gives Kraus's prime-q≥17 conclusion that z is odd and v₂(x)=1 when xz is even."
+    }
   ],
   "remaining": "Primitive solutions with one even cube of valuation three, an odd cube and an odd third power in the surviving exponent set are still open. They must be on the branch without a rational half.",
   "related": [
-    {"relation": "depends_on", "id": "what-rational-halving-forces-at-least-height"},
-    {"relation": "extends", "id": "reciprocal-radical-partition"},
-    {"relation": "consults", "id": "the-four-halves-determine-the-frey-mod-3-image"}
+    {
+      "relation": "depends_on",
+      "id": "what-rational-halving-forces-at-least-height"
+    },
+    {
+      "relation": "extends",
+      "id": "reciprocal-radical-partition"
+    },
+    {
+      "relation": "consults",
+      "id": "the-four-halves-determine-the-frey-mod-3-image"
+    }
   ]
 }

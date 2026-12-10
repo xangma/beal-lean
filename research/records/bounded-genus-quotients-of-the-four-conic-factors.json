@@ -6,25 +6,69 @@
   "source": "Results.md#quotients-of-the-curve-from-four-conic-factors",
   "based_on": "a9fad4e7d9967cc573af524c2917bf31076ca4e3",
   "hypotheses": [
-    {"role": "setting", "statement": "Start from an exact primitive positive equality X+Y=H of three nonunit powers, including a possible least-height counterexample. Each term M has square class d_M and can be written d_M v_M². For two distinct terms choose distinct odd prime whole exponents p,q. No prime divisor of a base or special size of a summand is prescribed."},
-    {"role": "reported", "statement": "For each fixed D=sf(XYH) and its allocation among the three terms, the rational conic of the three square classes has six distinct marked linear factors over a fixed splitting field. Outside finitely many fixed places each factor of a term with odd prime label p has ideal valuation divisible by p. After a fixed enlargement of those places, each factor is a pth power times an S-unit.", "source": "ConicPowerFactors.md#the-six-linear-factors-at-one-primitive-parameter"},
-    {"role": "setting", "statement": "For the geometric test take any distinct odd primes p,q large enough that the smooth projective curve C over Q̄ with affine model y^q=(x^p−1)/(x^p+1) has genus at least two. Allow any subgroup J of the full group Aut(C) over Q̄; the quotient is the smooth projective quotient curve."}
+    {
+      "role": "setting",
+      "statement": "Start from an exact primitive positive equality X+Y=H of three nonunit powers, including a possible least-height counterexample. Each term M has square class d_M and can be written d_M v_M². For two distinct terms choose distinct odd prime whole exponents p,q. No prime divisor of a base or special size of a summand is prescribed."
+    },
+    {
+      "role": "reported",
+      "statement": "For each fixed D=sf(XYH) and its allocation among the three terms, the rational conic of the three square classes has six distinct marked linear factors over a fixed splitting field. Outside finitely many fixed places each factor of a term with odd prime label p has ideal valuation divisible by p. After a fixed enlargement of those places, each factor is a pth power times an S-unit.",
+      "source": "proofs/ConicPowerFactors.md#the-six-linear-factors-at-one-primitive-parameter"
+    },
+    {
+      "role": "setting",
+      "statement": "For the geometric test take any distinct odd primes p,q large enough that the smooth projective curve C over Q̄ with affine model y^q=(x^p−1)/(x^p+1) has genus at least two. Allow any subgroup J of the full group Aut(C) over Q̄; the quotient is the smooth projective quotient curve."
+    }
   ],
   "claim": "There are absolute positive integers G and P such that for every pair of distinct primes p,q>P there exists a subgroup J of the full geometric automorphism group of C_{p,q} with 1≤genus(C_{p,q}/J)≤G.",
   "connection": "If the four factors give a point on a twist of this curve, bounded positive genus would provide a candidate quotient for studying it even when the two exponents differ. One would still need descent to controlled fields, control of the quotient twists and a rational-point argument. A uniform lower bound growing with the selected exponents would rule out using these symmetry quotients to get bounded genus. It would leave other maps and the possible equalities open.",
   "method": "Check the four marked positions on the split conic and the two S-unit multipliers in the ratios supplied by an actual point. On the geometric curve determine its root-of-unity symmetries and the lifts of the symmetries of the two branch pairs. Account for every further automorphism when both primes grow. Use the branch data and fixed points in Riemann–Hurwitz to determine or bound the minimum positive quotient genus. Separate geometric quotients from those that descend with the point.",
   "outcome": "refuted",
   "evidence": [
-    {"kind": "written_proof", "covers": "support", "source": "ConicPowerFactors.md#the-six-linear-factors-at-one-primitive-parameter", "scope": "The two factors of each selected term are powers up to fixed-support units on the original primitive conic point. Their zeros give the four marked positions for the proposed model."},
-    {"kind": "written_proof", "covers": "support", "source": "ConicPowerFactors.md#which-exponents-the-linear-relations-transfer", "scope": "A ratio of the two factors in one pair retains its own prime index on the six-factor cover. This does not determine positive-genus quotients for two distinct indices."},
-    {"kind": "reference", "covers": "support", "source": "https://stacks.math.columbia.edu/tag/0C1B", "scope": "Riemann–Hurwitz gives the genus once the degree and all ramification contributions of a quotient map are known."},
-    {"kind": "written_proof", "covers": "support", "source": "FourConicFactorQuotients.md#the-twist-from-the-actual-terms", "scope": "Every allowed selection on the original primitive point gives the stated two ratios and a point on a twist over a coefficient field of degree at most four, with exact valuations at every place away from 2D."},
-    {"kind": "written_proof", "covers": "claim", "source": "FourConicFactorQuotients.md", "scope": "For all distinct odd primes, the full automorphism group has order 4pq. The exact least positive quotient genus is (p−1)(q−1)/4, which exceeds every fixed bound as both primes grow. The proof includes every subgroup and passes to all geometric twists."}
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "proofs/ConicPowerFactors.md#the-six-linear-factors-at-one-primitive-parameter",
+      "scope": "The two factors of each selected term are powers up to fixed-support units on the original primitive conic point. Their zeros give the four marked positions for the proposed model."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "proofs/ConicPowerFactors.md#which-exponents-the-linear-relations-transfer",
+      "scope": "A ratio of the two factors in one pair retains its own prime index on the six-factor cover. This does not determine positive-genus quotients for two distinct indices."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://stacks.math.columbia.edu/tag/0C1B",
+      "scope": "Riemann–Hurwitz gives the genus once the degree and all ramification contributions of a quotient map are known."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "proofs/FourConicFactorQuotients.md#the-twist-from-the-actual-terms",
+      "scope": "Every allowed selection on the original primitive point gives the stated two ratios and a point on a twist over a coefficient field of degree at most four, with exact valuations at every place away from 2D."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "proofs/FourConicFactorQuotients.md",
+      "scope": "For all distinct odd primes, the full automorphism group has order 4pq. The exact least positive quotient genus is (p−1)(q−1)/4, which exceeds every fixed bound as both primes grow. The proof includes every subgroup and passes to all geometric twists."
+    }
   ],
   "remaining": "The symmetry-quotient question is settled. The third whole-power condition, the arithmetic of these twist points, maps beyond automorphism quotients, and Jacobian factors remain available for separate arguments. No exponent or primitive equality is excluded here.",
   "related": [
-    {"relation": "depends_on", "id": "power-ratios-of-lines-on-the-six-factor-conic-cover"},
-    {"relation": "consults", "id": "two-exponents-from-the-squarefree-part-of-the-product"},
-    {"relation": "consults", "id": "two-smallest-exponents-from-combined-tests-at-fixed-squarefree-part"}
+    {
+      "relation": "depends_on",
+      "id": "power-ratios-of-lines-on-the-six-factor-conic-cover"
+    },
+    {
+      "relation": "consults",
+      "id": "two-exponents-from-the-squarefree-part-of-the-product"
+    },
+    {
+      "relation": "consults",
+      "id": "two-smallest-exponents-from-combined-tests-at-fixed-squarefree-part"
+    }
   ]
 }

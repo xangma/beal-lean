@@ -6,29 +6,94 @@
   "source": "Results.md#two-frey-curves-at-the-primes-of-the-cubic-target",
   "based_on": "8fe2e7b194884b048613d01333667b08fe05deaa",
   "hypotheses": [
-    {"role": "setting", "statement": "Start with a positive primitive equality of three nonunit powers with independently reduced labels (4 or an odd prime). Choose a term Zᵖ of prime exponent when present. Write the signed companions A=ax³ and B=by³ so that A+B=Zᵖ with Z>1, gcd(ax,by)=1, and retain their actual independent power labels. At least one prime divides Z; its size, residue class and multiplicity need no restriction."},
-    {"role": "extra", "statement": "Fix the positive coprime cube-free parts a,b with (a,b)≠(1,1). At sufficiently large p consider a rational Bennett–Dahmen comparison J_* for the cubic covariant, without complex multiplication, with integral j at 2 and 3. The particular reference E_(8,−1) requires additional coefficient hypotheses. Ordinary and symplectic or antisymplectic residual matches must be distinguished where relevant."},
-    {"role": "reported", "statement": "Beyond an effective pair-dependent cutoff, a genuine target gives a global p-torsion comparison with some rational specialization of the allowed conductor. The possible comparison is not uniquely specified. For p>163, 2 or 3 dividing Z is incompatible with a reference of integral j at that place.", "source": "FixedCompanionCubes.md#unit-coefficients-and-the-finiteness-gap"},
-    {"role": "reported", "statement": "For a fixed family of pairs with b=512a−1 the non-CM reference E_(8,−1) survives the earlier retained-prime local tests with two genuine companion powers. The constructed sums have a prime of multiplicity one. A genuine pth power has no such prime.", "source": "FixedCompanionCubes.md#a-nonaxis-rational-comparison"}
+    {
+      "role": "setting",
+      "statement": "Start with a positive primitive equality of three nonunit powers with independently reduced labels (4 or an odd prime). Choose a term Zᵖ of prime exponent when present. Write the signed companions A=ax³ and B=by³ so that A+B=Zᵖ with Z>1, gcd(ax,by)=1, and retain their actual independent power labels. At least one prime divides Z; its size, residue class and multiplicity need no restriction."
+    },
+    {
+      "role": "extra",
+      "statement": "Fix the positive coprime cube-free parts a,b with (a,b)≠(1,1). At sufficiently large p consider a rational Bennett–Dahmen comparison J_* for the cubic covariant, without complex multiplication, with integral j at 2 and 3. The particular reference E_(8,−1) requires additional coefficient hypotheses. Ordinary and symplectic or antisymplectic residual matches must be distinguished where relevant."
+    },
+    {
+      "role": "reported",
+      "statement": "Beyond an effective pair-dependent cutoff, a genuine target gives a global p-torsion comparison with some rational specialization of the allowed conductor. The possible comparison is not uniquely specified. For p>163, 2 or 3 dividing Z is incompatible with a reference of integral j at that place.",
+      "source": "proofs/FixedCompanionCubes.md#unit-coefficients-and-the-finiteness-gap"
+    },
+    {
+      "role": "reported",
+      "statement": "For a fixed family of pairs with b=512a−1 the non-CM reference E_(8,−1) survives the earlier retained-prime local tests with two genuine companion powers. The constructed sums have a prime of multiplicity one. A genuine pth power has no such prime.",
+      "source": "proofs/FixedCompanionCubes.md#a-nonaxis-rational-comparison"
+    }
   ],
   "claim": "For every fixed pair and every fixed rational reference in the stated class, there is a computable P(a,b,J_*) such that no equality in the setting with prime p>P(a,b,J_*) has J[p] isomorphic to J_*[p] as global Galois representations.",
   "connection": "A bound removes that reference at all larger target exponents while the third cube-free part, both original companion labels and every base prime may vary. A bound for one curve leaves the other rational alternatives; handling all alternatives at fixed coefficients would still leave their possible finite heights and the freely varying coefficient pairs.",
   "method": "Use both Frey curves of the same equality in characteristic p. At every actual prime q dividing Z compare their multiplicative splitting characters, their Tate parameter classes and what each allowed global comparison requires. Distinguish q=p, ordinary trace constraints and extension information. Test E_(8,−1) as a concrete reference and track which additional consequences use the two true companion powers. If the relations are compatible, identify the surviving global condition.",
   "outcome": "inconclusive",
   "evidence": [
-    {"kind": "reference", "covers": "support", "source": "https://annals.math.princeton.edu/wp-content/uploads/annals-v177-n1-p04-p.pdf#page=27", "scope": "Theorem 8.4 gives the large-exponent alternatives for an irreducible binary cubic with its permitted twists. It does not assert that one prescribed reference occurs."},
-    {"kind": "written_proof", "covers": "support", "source": "FixedCompanionCubes.md#the-actual-comparison", "scope": "Gives the cubic covariant, its discriminant, its reduction at divisors of a genuine target power and the modular comparison at the lowered level."},
-    {"kind": "written_proof", "covers": "support", "source": "JointFreyComparisons.md#the-two-lowered-levels", "scope": "Gives the classical Frey model, its signed normalization and local multiplicative data. Its two-newform result has separate hypotheses."},
-    {"kind": "written_proof", "covers": "support", "source": "FixedCompanionCubes.md#a-nonaxis-rational-comparison", "scope": "For infinitely many coefficient pairs, E_(8,−1) passes all retained-prime tests for two genuine powers, and also a residual-prime test under extra hypotheses. These examples leave the third global power unsatisfied."},
-    {"kind": "written_proof", "covers": "support", "source": "TwoFreyTargetPrimes.md#two-torsion-on-every-permitted-reference", "scope": "At every q≥5 dividing Z the same binary cubic supplies a rational root of the reference 2-division polynomial over Q_q. At q=p≥7 a generic constant p-quotient on the good twist forces its finite-field order to be both even and divisible by p, contradicting Hasse. At fixed coefficients this excludes every permitted comparison when p divides Z above (41)."},
-    {"kind": "written_proof", "covers": "support", "source": "TwoFreyTargetPrimes.md#the-two-tate-parameters", "scope": "Computes the exact splitting square classes A and 3abA and full Tate classes [(16A)⁻²] and [(16A)⁻²3⁻³] at every q dividing Z. Gives the signed unipotent entries, pairing condition, and reference point-order divisibility at q≠p, including scalar Frobenius."},
-    {"kind": "written_proof", "covers": "support", "source": "TwoFreyTargetPrimes.md#what-both-original-companion-powers-supply", "scope": "For each permissible pair of companion labels and every fixed reference, any finite set from an infinite set of split primes admits the two exact global companion powers, local target powers of valuation p and simultaneous trivial residual actions there. A separate prime of valuation one in the sum rules out a third global power in the controls. The classical comparison can have a moving level and nonrational coefficients."},
-    {"kind": "computation", "covers": "support", "source": "verify_two_frey_target_primes.py", "domain": "Symbolic signed models in characteristic zero, generic cubic root resultant, arbitrary upper triangular intertwiner, and p=k+7 with k≥0.", "command": "uv run --with sympy python -B verify_two_frey_target_primes.py", "scope": "Exact replay of the invariant, splitting, inverse-j, root, pairing and Hasse identities. Finite-flat, level-lowering and local compatibility arguments are written."}
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://annals.math.princeton.edu/wp-content/uploads/annals-v177-n1-p04-p.pdf#page=27",
+      "scope": "Theorem 8.4 gives the large-exponent alternatives for an irreducible binary cubic with its permitted twists. It does not assert that one prescribed reference occurs."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "proofs/FixedCompanionCubes.md#the-actual-comparison",
+      "scope": "Gives the cubic covariant, its discriminant, its reduction at divisors of a genuine target power and the modular comparison at the lowered level."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "proofs/JointFreyComparisons.md#the-two-lowered-levels",
+      "scope": "Gives the classical Frey model, its signed normalization and local multiplicative data. Its two-newform result has separate hypotheses."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "proofs/FixedCompanionCubes.md#a-nonaxis-rational-comparison",
+      "scope": "For infinitely many coefficient pairs, E_(8,−1) passes all retained-prime tests for two genuine powers, and also a residual-prime test under extra hypotheses. These examples leave the third global power unsatisfied."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "proofs/TwoFreyTargetPrimes.md#two-torsion-on-every-permitted-reference",
+      "scope": "At every q≥5 dividing Z the same binary cubic supplies a rational root of the reference 2-division polynomial over Q_q. At q=p≥7 a generic constant p-quotient on the good twist forces its finite-field order to be both even and divisible by p, contradicting Hasse. At fixed coefficients this excludes every permitted comparison when p divides Z above (41)."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "proofs/TwoFreyTargetPrimes.md#the-two-tate-parameters",
+      "scope": "Computes the exact splitting square classes A and 3abA and full Tate classes [(16A)⁻²] and [(16A)⁻²3⁻³] at every q dividing Z. Gives the signed unipotent entries, pairing condition, and reference point-order divisibility at q≠p, including scalar Frobenius."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "proofs/TwoFreyTargetPrimes.md#what-both-original-companion-powers-supply",
+      "scope": "For each permissible pair of companion labels and every fixed reference, any finite set from an infinite set of split primes admits the two exact global companion powers, local target powers of valuation p and simultaneous trivial residual actions there. A separate prime of valuation one in the sum rules out a third global power in the controls. The classical comparison can have a moving level and nonrational coefficients."
+    },
+    {
+      "kind": "computation",
+      "covers": "support",
+      "source": "scripts/verify_two_frey_target_primes.py",
+      "domain": "Symbolic signed models in characteristic zero, generic cubic root resultant, arbitrary upper triangular intertwiner, and p=k+7 with k≥0.",
+      "command": "uv run --with sympy python -B scripts/verify_two_frey_target_primes.py",
+      "scope": "Exact replay of the invariant, splitting, inverse-j, root, pairing and Hasse identities. Finite-flat, level-lowering and local compatibility arguments are written."
+    }
   ],
   "remaining": "Above the effective pair cutoff, a match with the proposed integral-j reference requires gcd(Z,6abp)=1. Every prime of that same Z must satisfy the point-order, signed Frobenius and pairing conditions for that reference. No actual divisor failing those conditions, or incompatibility across all divisors for a genuine target power, has been forced. Local controls do not decide whether the full global match occurs. Other reference types and varying coefficients remain.",
   "related": [
-    {"relation": "extends", "id": "nonaxis-comparison-at-two-fixed-cube-free-parts"},
-    {"relation": "consults", "id": "finiteness-at-two-fixed-cube-free-parts"},
-    {"relation": "consults", "id": "target-exponent-with-a-cubic-unit-factor"}
+    {
+      "relation": "extends",
+      "id": "nonaxis-comparison-at-two-fixed-cube-free-parts"
+    },
+    {
+      "relation": "consults",
+      "id": "finiteness-at-two-fixed-cube-free-parts"
+    },
+    {
+      "relation": "consults",
+      "id": "target-exponent-with-a-cubic-unit-factor"
+    }
   ]
 }

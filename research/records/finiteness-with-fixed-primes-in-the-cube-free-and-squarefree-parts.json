@@ -17,7 +17,7 @@
     {
       "role": "reported",
       "statement": "For sufficiently large p every prescribed prime eventually divides the even base.",
-      "source": "OutsidePowerPrimes.md#arbitrary-multiplicities-in-the-even-base"
+      "source": "proofs/OutsidePowerPrimes.md#arbitrary-multiplicities-in-the-even-base"
     }
   ],
   "claim": "Only finitely many primitive signed equalities satisfy this condition across all p, with arbitrary multiplicities in the bases.",
@@ -28,7 +28,7 @@
     {
       "kind": "written_proof",
       "covers": "claim",
-      "source": "AdaptedFrey.md#fixed-support-for-the-cube-free-and-squarefree-parts",
+      "source": "proofs/AdaptedFrey.md#fixed-support-for-the-cube-free-and-squarefree-parts",
       "scope": "Only finitely many primitive signed equalities satisfy this condition across all p, with arbitrary multiplicities in the bases."
     }
   ],

@@ -3,29 +3,79 @@
   "schema_version": 2,
   "id": "ray-replacement-for-the-witnessed-norm-generator",
   "question": "Can the prime support be moved away from one modulo the witnessed exponent while preserving the global norm-generator class?",
-  "source": "WitnessedNormIdeals.md#replacing-the-primes-while-keeping-the-global-power-class",
+  "source": "proofs/WitnessedNormIdeals.md#replacing-the-primes-while-keeping-the-global-power-class",
   "based_on": "791478bf7f6456ba7db317d993f5a83308cddf50",
   "hypotheses": [
-    {"role": "setting", "statement": "Let au^p+bv^p=w^p with p≥5 prime, w>1, signed nonzero u,v, coprime positive p-th-power-free a,b and gcd(a|u|,b|v|)=1. For an actual three-power equality the two companion magnitudes carry independently chosen reduced labels. The replacement uses only the displayed signed binomial equality."},
-    {"role": "extra", "statement": "There is a companion prime ℓ≥5, ℓ≠p, of odd depth indivisible by p, ordered on the a-side. Then ℓ divides a. Take θ the positive root of θ^p=ab^(p−1), K=Q(θ), α=bv+uθ, k=v_p(w) and j the gcd of the depths in w."},
-    {"role": "setting", "statement": "Choose any finite set S of primes ≥5 containing p and any finite local precision over rational primes away from w/p^k. The real place, p and all coefficient primes may be specified. No hypothesis on the class group or on the heights is made."}
+    {
+      "role": "setting",
+      "statement": "Let au^p+bv^p=w^p with p≥5 prime, w>1, signed nonzero u,v, coprime positive p-th-power-free a,b and gcd(a|u|,b|v|)=1. For an actual three-power equality the two companion magnitudes carry independently chosen reduced labels. The replacement uses only the displayed signed binomial equality."
+    },
+    {
+      "role": "extra",
+      "statement": "There is a companion prime ℓ≥5, ℓ≠p, of odd depth indivisible by p, ordered on the a-side. Then ℓ divides a. Take θ the positive root of θ^p=ab^(p−1), K=Q(θ), α=bv+uθ, k=v_p(w) and j the gcd of the depths in w."
+    },
+    {
+      "role": "setting",
+      "statement": "Choose any finite set S of primes ≥5 containing p and any finite local precision over rational primes away from w/p^k. The real place, p and all coefficient primes may be specified. No hypothesis on the class group or on the heights is made."
+    }
   ],
   "claim": "There are infinitely many disjoint fresh prime pairs Q₁,Q₂ both missing 1 modulo each h in S, and integral γ=απ^(pj) in K of norm b^(p−1)(w′)^p, w′=p^k(Q₁Q₂)^j. Write the selected ideal of norm w/p^k as 𝔚₁^j. The product of the new degree-one primes represents the ray class of 𝔚₁. The sign, prescribed precision, wild ideal correction and maximal exponent pj of the target are preserved. Only finitely many such pairs admit a replacement γ in Q+Qθ.",
   "connection": "This proves a limitation of the norm test on the field of each actual seed. The global p-th-power class, ray class and finite local tests of both companions permit every divisor of the new base to miss 1 modulo p. Recovering the two integer coefficients in a genuine primitive counterexample would supply additional information.",
   "method": "Compute the ideal of α in the maximal order at every divisor of abw. Split the required ray Artin class into two Frobenius elements with nonidentity projections in each cyclotomic component, in the actual compositum over K. Degree-one prime ideals realize both elements by Chebotarev. Their product supplies a totally positive ray generator π. Apply fixed-signature Darmon–Granville finiteness to the diagonal plane curve to test whether γ can retain only two coefficients.",
   "outcome": "proved",
   "evidence": [
-    {"kind": "written_proof", "covers": "claim", "source": "WitnessedNormIdeals.md#replacing-the-primes-while-keeping-the-global-power-class", "scope": "Arbitrary seed, finite congruences, cyclotomic label set, coefficient primes and base depths, including w a pure p-power. Checks intersections and absolute residue degrees, the norm and target exponent. Disjoint supports force infinitely many projective points if infinitely many replacements have two terms."},
-    {"kind": "written_proof", "covers": "support", "source": "WitnessedNormIdeals.md#selected-primes-of-the-actual-element", "scope": "Gives the corrected ideal in both orderings, the original depth at ℓ, total ramification at all coefficient primes, the selected tame primes and the two valuations pk−1,1 when p divides w."},
-    {"kind": "written_proof", "covers": "support", "source": "WitnessedNormIdeals.md#what-both-integer-roots-add", "scope": "For a genuine triple with b>1, both companion roots generate the same nonzero global Kummer line. Its extension over K(μ_p) is unramified away from p and splits at all coefficient primes away from p and all tame base primes outside 1 mod p. For b=1 the witnessed root class vanishes and a repeated p on the other companion is allowed."},
-    {"kind": "reference", "covers": "support", "source": "https://math.mit.edu/classes/18.785/2021fa/LectureNotes28.pdf#page=6", "scope": "Ray Artin map and positive density of prime ideals in each abelian Frobenius class."},
-    {"kind": "reference", "covers": "support", "source": "https://www.math.mcgill.ca/darmon/pub/Articles/Research/12.Granville/pub12.pdf#page=3", "scope": "Darmon–Granville Theorem 2 gives finiteness of proper integral solutions for fixed nonzero a,b,1 at (p,p,p), since 3/p<1. It is used only after clearing common projective denominators and content."},
-    {"kind": "computation", "covers": "support", "source": "verify_witnessed_norm_ideals.py", "command": "uv run --python 3.13 --with cypari==2.5.7 python -B verify_witnessed_norm_ideals.py", "domain": "The two maximal orders for 1414³+2213459²=65⁷ and 7³+2782=5⁵. Both orderings, all coefficient/base primes and the signed control (p,r)=(17,19).", "scope": "PARI 2.15.4 checks the two full corrected ideal identities on both seeds, degree and depth over 5 and 13 in degree seven, depth three at 101, and depths 4,1 over 5 in degree five. The signed control distinguishes odd original depth from the even coefficient residue. These computations check the formulas on two-global-power data."}
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "proofs/WitnessedNormIdeals.md#replacing-the-primes-while-keeping-the-global-power-class",
+      "scope": "Arbitrary seed, finite congruences, cyclotomic label set, coefficient primes and base depths, including w a pure p-power. Checks intersections and absolute residue degrees, the norm and target exponent. Disjoint supports force infinitely many projective points if infinitely many replacements have two terms."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "proofs/WitnessedNormIdeals.md#selected-primes-of-the-actual-element",
+      "scope": "Gives the corrected ideal in both orderings, the original depth at ℓ, total ramification at all coefficient primes, the selected tame primes and the two valuations pk−1,1 when p divides w."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "proofs/WitnessedNormIdeals.md#what-both-integer-roots-add",
+      "scope": "For a genuine triple with b>1, both companion roots generate the same nonzero global Kummer line. Its extension over K(μ_p) is unramified away from p and splits at all coefficient primes away from p and all tame base primes outside 1 mod p. For b=1 the witnessed root class vanishes and a repeated p on the other companion is allowed."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://math.mit.edu/classes/18.785/2021fa/LectureNotes28.pdf#page=6",
+      "scope": "Ray Artin map and positive density of prime ideals in each abelian Frobenius class."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://www.math.mcgill.ca/darmon/pub/Articles/Research/12.Granville/pub12.pdf#page=3",
+      "scope": "Darmon–Granville Theorem 2 gives finiteness of proper integral solutions for fixed nonzero a,b,1 at (p,p,p), since 3/p<1. It is used only after clearing common projective denominators and content."
+    },
+    {
+      "kind": "computation",
+      "covers": "support",
+      "source": "scripts/verify_witnessed_norm_ideals.py",
+      "command": "uv run --python 3.13 --with cypari==2.5.7 python -B scripts/verify_witnessed_norm_ideals.py",
+      "domain": "The two maximal orders for 1414³+2213459²=65⁷ and 7³+2782=5⁵. Both orderings, all coefficient/base primes and the signed control (p,r)=(17,19).",
+      "scope": "PARI 2.15.4 checks the two full corrected ideal identities on both seeds, degree and depth over 5 and 13 in degree seven, depth three at 101, and depths 4,1 over 5 in degree five. The signed control distinguishes odd original depth from the even coefficient residue. These computations check the formulas on two-global-power data."
+    }
   ],
   "remaining": "The replacement element generally has higher θ-coefficients. A proof on the actual equality must use the vanishing of all of them together with the two global companion powers on the same sparse element. This theorem does not construct a new three-power equality, yield a height cutoff or place an incompatible Frobenius on an actual divisor.",
   "related": [
-    {"relation": "consults", "id": "order-prime-on-a-base-with-a-shared-multiplicity-witness"},
-    {"relation": "consults", "id": "companion-reciprocity-at-each-base-prime"},
-    {"relation": "consults", "id": "base-divisor-congruent-to-one-modulo-its-exponent"}
+    {
+      "relation": "consults",
+      "id": "order-prime-on-a-base-with-a-shared-multiplicity-witness"
+    },
+    {
+      "relation": "consults",
+      "id": "companion-reciprocity-at-each-base-prime"
+    },
+    {
+      "relation": "consults",
+      "id": "base-divisor-congruent-to-one-modulo-its-exponent"
+    }
   ]
 }

@@ -3,29 +3,78 @@
   "schema_version": 2,
   "id": "two-bounded-labels-below-the-square-class-radical-threshold",
   "question": "How far does the radical inequality bound two whole labels at fixed squarefree product?",
-  "source": "ConicPowerFactors.md#the-radical-range-for-two-bounded-labels",
+  "source": "proofs/ConicPowerFactors.md#the-radical-range-for-two-bounded-labels",
   "based_on": "b95bc9b217879cbb80ef775c4ef1dae9c1cc52ce",
   "hypotheses": [
-    {"role": "setting", "statement": "Take any primitive positive X+Y=H of three nonunit powers, with a presentation by fourth powers or odd prime labels. Let D be the product of the three squarefree parts and R=rad(XYH). Include every allocation, D=1, repeated labels, unrestricted prime multiplicities and all heights."},
-    {"role": "setting", "statement": "Replace a fourth-power label by index 2 and leave odd labels unchanged. Sort the indices as a≤b≤c. Fix an integer 2≤a₀≤a. One may take a₀=2 universally and a₀=3 for any all-odd presentation."},
-    {"role": "extra", "statement": "Fix a rational 0<K<2a₀ and assume H≤R^K. Both the bound and the finiteness conclusion use this additional height restriction."},
-    {"role": "reported", "statement": "At most one term can be a fourth power. Fixed squarefree coefficients and two bounded root indices therefore give fixed signed hyperbolic equations with proper solutions.", "source": "OddMultiplicityHeight.md#a-finite-list-for-every-prime-cutoff"}
+    {
+      "role": "setting",
+      "statement": "Take any primitive positive X+Y=H of three nonunit powers, with a presentation by fourth powers or odd prime labels. Let D be the product of the three squarefree parts and R=rad(XYH). Include every allocation, D=1, repeated labels, unrestricted prime multiplicities and all heights."
+    },
+    {
+      "role": "setting",
+      "statement": "Replace a fourth-power label by index 2 and leave odd labels unchanged. Sort the indices as a≤b≤c. Fix an integer 2≤a₀≤a. One may take a₀=2 universally and a₀=3 for any all-odd presentation."
+    },
+    {
+      "role": "extra",
+      "statement": "Fix a rational 0<K<2a₀ and assume H≤R^K. Both the bound and the finiteness conclusion use this additional height restriction."
+    },
+    {
+      "role": "reported",
+      "statement": "At most one term can be a fourth power. Fixed squarefree coefficients and two bounded root indices therefore give fixed signed hyperbolic equations with proper solutions.",
+      "source": "proofs/OddMultiplicityHeight.md#a-finite-list-for-every-prime-cutoff"
+    }
   ],
   "claim": "Write δ=2/K−1/a₀. Either b<4/δ or H<D^(2/δ). Two actual labels on different terms are bounded by max(4,⌈4/δ⌉−1,⌈2/δ⌉⌈log₂D⌉). For each fixed D and K in this range there are finitely many heights. With a₀=2 and K=7/2 the strict alternative is b<56 or H<D^28.",
   "connection": "This bounds two labels with no support restriction for every K<4, and every K<6 on all-odd presentations. Along any unbounded-height sequence at fixed D the lower limit of log H/log R is at least four, or six on the all-odd branch.",
   "method": "Express each term as (d_i u_i²)^n_i. Bound R² strictly by D H^(1/a₀+2/b), using both summands below H. Compare with H^(2/K) and separate the tail b≥4/δ. Convert index two back to whole label four. After bounding two labels, project to the fixed signed exponents (2n_i,2n_j,2) and apply Darmon–Granville.",
   "outcome": "proved",
   "evidence": [
-    {"kind": "written_proof", "covers": "claim", "source": "ConicPowerFactors.md#the-radical-range-for-two-bounded-labels", "scope": "All allocations, rational K strictly below threshold and both strict endpoints. Includes the explicit effective label bound and the qualitative height finiteness at fixed D."},
-    {"kind": "lean_proof", "covers": "support", "source": "ConicPowerFactors.lean", "declaration": "Beal.ConicPowerFactors.reciprocal_majorant", "command": "lean ConicPowerFactors.lean", "scope": "Cleared reciprocal inequality for arbitrary nonnegative ordered indices. The same file proves seven_halves_height, cancelling the height factor in the specific integral strict comparison."},
-    {"kind": "computation", "covers": "support", "source": "verify_conic_power_factors.py", "domain": "K=7/2, a₀=2, b=56 at the boundary of the large-index alternative.", "command": "uv run --python 3.13 --with cypari==2.5.7 python -B verify_conic_power_factors.py", "scope": "Checks δ=1/14, the reciprocal majorant 15/28, and the positive gap 1/28 using exact fractions."},
-    {"kind": "reference", "covers": "support", "source": "https://www.math.mcgill.ca/darmon/pub/Articles/Research/12.Granville/pub12.pdf#page=3", "scope": "Theorem 2 supplies finiteness for each fixed proper signed equation of reciprocal sum below one. It supplies no height cutoff for this projection."}
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "proofs/ConicPowerFactors.md#the-radical-range-for-two-bounded-labels",
+      "scope": "All allocations, rational K strictly below threshold and both strict endpoints. Includes the explicit effective label bound and the qualitative height finiteness at fixed D."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/ConicPowerFactors.lean",
+      "declaration": "Beal.ConicPowerFactors.reciprocal_majorant",
+      "command": "lean lean/ConicPowerFactors.lean",
+      "scope": "Cleared reciprocal inequality for arbitrary nonnegative ordered indices. The same file proves seven_halves_height, cancelling the height factor in the specific integral strict comparison."
+    },
+    {
+      "kind": "computation",
+      "covers": "support",
+      "source": "scripts/verify_conic_power_factors.py",
+      "domain": "K=7/2, a₀=2, b=56 at the boundary of the large-index alternative.",
+      "command": "uv run --python 3.13 --with cypari==2.5.7 python -B scripts/verify_conic_power_factors.py",
+      "scope": "Checks δ=1/14, the reciprocal majorant 15/28, and the positive gap 1/28 using exact fractions."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://www.math.mcgill.ca/darmon/pub/Articles/Research/12.Granville/pub12.pdf#page=3",
+      "scope": "Theorem 2 supplies finiteness for each fixed proper signed equation of reciprocal sum below one. It supplies no height cutoff for this projection."
+    }
   ],
   "remaining": "The bounded-median alternative gives qualitative height finiteness. At K≥2a₀ the reciprocal comparison has no uniformly positive gap from this lower bound on a. The unrestricted two-label bound at fixed D remains open.",
   "related": [
-    {"relation": "extends", "id": "two-exponents-from-the-squarefree-part-of-the-product"},
-    {"relation": "extends", "id": "finite-heights-with-bounded-odd-multiplicity-primes"},
-    {"relation": "depends_on", "id": "at-most-one-whole-fourth-power"},
-    {"relation": "consults", "id": "even-cubic-reduction-for-a-fourth-power-and-a-square"}
+    {
+      "relation": "extends",
+      "id": "two-exponents-from-the-squarefree-part-of-the-product"
+    },
+    {
+      "relation": "extends",
+      "id": "finite-heights-with-bounded-odd-multiplicity-primes"
+    },
+    {
+      "relation": "depends_on",
+      "id": "at-most-one-whole-fourth-power"
+    },
+    {
+      "relation": "consults",
+      "id": "even-cubic-reduction-for-a-fourth-power-and-a-square"
+    }
   ]
 }

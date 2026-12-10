@@ -23,7 +23,7 @@
     {
       "kind": "written_proof",
       "covers": "claim",
-      "source": "FreyDivisionFields.md#the-intersection",
+      "source": "proofs/FreyDivisionFields.md#the-intersection",
       "scope": "The fields at any finite set of distinct odd primes are jointly linearly disjoint. When m=4t, the intersection with the p-division field is quadratic exactly when an odd-labelled base is p times a square or pt times a square."
     }
   ],

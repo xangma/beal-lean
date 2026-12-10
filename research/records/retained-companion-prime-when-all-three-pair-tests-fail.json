@@ -6,26 +6,71 @@
   "source": "Results.md#two-whole-prime-exponents-on-a-term-prime-to-six",
   "based_on": "df52ae8ee2fa47a93a3036ffc0e945bfd29698fd",
   "hypotheses": [
-    {"role": "setting", "statement": "A primitive positive equality X+Y=H in three nonunit powers with all reduced exponents independently 4 or odd primes. Write m_N for the gcd of the valuations of a term N at primes dividing N above three, with empty gcd zero."},
-    {"role": "extra", "statement": "Each of the three pair gcds of the m-values exceeds two. Impose no bound on height, labels, prime divisors or their multiplicities."},
-    {"role": "reported", "statement": "For any term W prime to six, choose distinct p,q≥5 from its two pair gcds and r≥5 from the third. W is a genuine (pq)-th power and each of the other terms supplies a witness above three for the opposite exponent.", "source": "Results.md#two-whole-prime-exponents-on-a-term-prime-to-six"}
+    {
+      "role": "setting",
+      "statement": "A primitive positive equality X+Y=H in three nonunit powers with all reduced exponents independently 4 or odd primes. Write m_N for the gcd of the valuations of a term N at primes dividing N above three, with empty gcd zero."
+    },
+    {
+      "role": "extra",
+      "statement": "Each of the three pair gcds of the m-values exceeds two. Impose no bound on height, labels, prime divisors or their multiplicities."
+    },
+    {
+      "role": "reported",
+      "statement": "For any term W prime to six, choose distinct p,q≥5 from its two pair gcds and r≥5 from the third. W is a genuine (pq)-th power and each of the other terms supplies a witness above three for the opposite exponent.",
+      "source": "Results.md#two-whole-prime-exponents-on-a-term-prime-to-six"
+    }
   ],
   "claim": "In every such equality there exist a term W prime to six, another term U, a prime p≥5 dividing gcd(m_W,m_U), and an odd prime ℓ≠p dividing one of the two companions of W with p∤v_ℓ(XYH). The prime 3 is eligible. If ℓ≥5, it necessarily belongs to the term other than W and U.",
   "connection": "A positive answer supplies the retained odd prime needed to apply the forbidden-divisor theorem at an actual whole exponent of W on every all-pair failure. A further implication must force a divisor of the designated base into that forbidden set. Equalities which already have a detecting pair constitute a separate branch.",
   "method": "Keep the same exact signed equality at the two genuine exponents. A joint failure puts the two characteristic primes on opposite companions, makes the remaining outside multiplicities there multiples of pqr, and requires both p and q to divide v_3(XYH). Use these conditions to test the existing singleton and reciprocity theorems under changes of label and small-prime ownership.",
   "outcome": "inconclusive",
   "evidence": [
-    {"kind": "written_proof", "covers": "support", "source": "Results.md#two-whole-prime-exponents-on-a-term-prime-to-six", "scope": "Uniform whole exponents, two multiplicity witnesses and the normalized terms when both witnesses above three can only equal their own labels."},
-    {"kind": "written_proof", "covers": "support", "source": "DiagonalFreyPrime.md#using-all-labels-on-the-same-equality", "scope": "The older single-label implications and reciprocity at other primes apply to an odd witness set that counts 3. Simultaneous conclusions there have hypotheses on the complete presentation."},
-    {"kind": "written_proof", "covers": "support", "source": "FreyWitnessFrobenius.md#can-the-two-companion-powers-force-a-forbidden-divisor", "scope": "The modular comparison can be used at any genuine prime label with an odd retained prime distinct from that label."},
-    {"kind": "written_proof", "covers": "support", "source": "DiagonalFreyPrime.md#reciprocity-between-two-singleton-labels-on-one-term", "scope": "On a joint failure the odd-located p is base-two Wieferich and each of p,q is Wieferich to the other. The reverse congruence uses the full cofactor and permits p not dividing the even valuation."}
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "Results.md#two-whole-prime-exponents-on-a-term-prime-to-six",
+      "scope": "Uniform whole exponents, two multiplicity witnesses and the normalized terms when both witnesses above three can only equal their own labels."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "proofs/DiagonalFreyPrime.md#using-all-labels-on-the-same-equality",
+      "scope": "The older single-label implications and reciprocity at other primes apply to an odd witness set that counts 3. Simultaneous conclusions there have hypotheses on the complete presentation."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "proofs/FreyWitnessFrobenius.md#can-the-two-companion-powers-force-a-forbidden-divisor",
+      "scope": "The modular comparison can be used at any genuine prime label with an odd retained prime distinct from that label."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "proofs/DiagonalFreyPrime.md#reciprocity-between-two-singleton-labels-on-one-term",
+      "scope": "On a joint failure the odd-located p is base-two Wieferich and each of p,q is Wieferich to the other. The reverse congruence uses the full cofactor and permits p not dividing the even valuation."
+    }
   ],
   "remaining": "Parked at the signed equation with the mutual congruences, base-two Wieferich condition on the odd-located characteristic and pq dividing the valuation at 3. No contradiction for all such labels is proved. A set of forbidden primes alone gives no actual divisor of the base.",
   "related": [
-    {"relation": "depends_on", "id": "two-whole-prime-labels-in-every-three-pair-failure"},
-    {"relation": "consults", "id": "odd-witness-away-from-exponent"},
-    {"relation": "consults", "id": "off-diagonal-witness-on-a-mutually-detecting-pair"},
-    {"relation": "consults", "id": "force-forbidden-base-divisor"},
-    {"relation": "consults", "id": "mutual-congruences-for-two-singleton-edge-labels"}
+    {
+      "relation": "depends_on",
+      "id": "two-whole-prime-labels-in-every-three-pair-failure"
+    },
+    {
+      "relation": "consults",
+      "id": "odd-witness-away-from-exponent"
+    },
+    {
+      "relation": "consults",
+      "id": "off-diagonal-witness-on-a-mutually-detecting-pair"
+    },
+    {
+      "relation": "consults",
+      "id": "force-forbidden-base-divisor"
+    },
+    {
+      "relation": "consults",
+      "id": "mutual-congruences-for-two-singleton-edge-labels"
+    }
   ]
 }

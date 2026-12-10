@@ -23,7 +23,7 @@
     {
       "kind": "written_proof",
       "covers": "claim",
-      "source": "PerfectPowerGap.md",
+      "source": "proofs/PerfectPowerGap.md",
       "scope": "In the first case log H is explicitly bounded by L_r(R) after exchanging summands if needed. In the second it is bounded by U(R,δ) while all three exponents vary."
     }
   ],

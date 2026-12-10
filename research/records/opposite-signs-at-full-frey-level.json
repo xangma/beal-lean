@@ -3,7 +3,7 @@
   "schema_version": 2,
   "id": "opposite-signs-at-full-frey-level",
   "question": "What must a full-level congruence prime divide where the two multiplicative signs differ?",
-  "source": "FullLevelFreyCongruences.md#the-condition-at-a-retained-prime",
+  "source": "proofs/FullLevelFreyCongruences.md#the-condition-at-a-retained-prime",
   "based_on": "fe57bc8e217f339d20b2918ff73b20ca80ba6e81",
   "hypotheses": [
     {
@@ -23,7 +23,7 @@
     {
       "kind": "written_proof",
       "covers": "claim",
-      "source": "FullLevelFreyCongruences.md#the-condition-at-a-retained-prime",
+      "source": "proofs/FullLevelFreyCongruences.md#the-condition-at-a-retained-prime",
       "scope": "Derives both necessary divisibilities for all reduced signatures, any multiplicative prime, and any exact-level orbit as stated."
     },
     {

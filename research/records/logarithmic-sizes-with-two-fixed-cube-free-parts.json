@@ -3,31 +3,98 @@
   "schema_version": 2,
   "id": "logarithmic-sizes-with-two-fixed-cube-free-parts",
   "question": "How small can one term be at large target exponent with two fixed cube-free parts?",
-  "source": "CubicUnitHeights.md#three-archimedean-distances",
+  "source": "proofs/CubicUnitHeights.md#three-archimedean-distances",
   "based_on": "33ee709f385455941261b52242d2ccc76bca11e4",
   "hypotheses": [
-    {"role": "setting", "statement": "Fix coprime positive cube-free a,b with (a,b)≠(1,1). Let ax³+by³=Zᵖ>1 for signed nonzero integers x,y with gcd(ax,by)=1, Z>1 and p≥5 prime. All prime supports and multiplicities are unrestricted. Set H and m to the maximum and minimum of a|x|³, b|y|³ and Zᵖ."},
-    {"role": "extra", "statement": "Require 3∤Z. For the exponent-cutoff corollary only, fix 0<δ<1 and assume m≤H^(1−δ). The actual companion labels may be independent 4 or odd primes. Their extra powers are unnecessary for the inequality."},
-    {"role": "reported", "statement": "For p above the class number of K=Q(∛(a²b)), the primitive equality supplies α³/(a²Zᵖ)=εᵏγᵖ with α=ax+θy, ε an ordinary fundamental norm-one unit, and γ of norm one.", "source": "CubicNormFactor.md#the-complete-obstruction"}
+    {
+      "role": "setting",
+      "statement": "Fix coprime positive cube-free a,b with (a,b)≠(1,1). Let ax³+by³=Zᵖ>1 for signed nonzero integers x,y with gcd(ax,by)=1, Z>1 and p≥5 prime. All prime supports and multiplicities are unrestricted. Set H and m to the maximum and minimum of a|x|³, b|y|³ and Zᵖ."
+    },
+    {
+      "role": "extra",
+      "statement": "Require 3∤Z. For the exponent-cutoff corollary only, fix 0<δ<1 and assume m≤H^(1−δ). The actual companion labels may be independent 4 or odd primes. Their extra powers are unnecessary for the inequality."
+    },
+    {
+      "role": "reported",
+      "statement": "For p above the class number of K=Q(∛(a²b)), the primitive equality supplies α³/(a²Zᵖ)=εᵏγᵖ with α=ax+θy, ε an ordinary fundamental norm-one unit, and γ of norm one.",
+      "source": "proofs/CubicNormFactor.md#the-complete-obstruction"
+    }
   ],
   "claim": "There is an effective C(a,b)≥1 with log(H/m)≤C(a,b)(log H)log(2p)/p for every such equality and every unit residue k. Consequently m≤H^(1−δ) implies p≤8(C(a,b)/δ)². There are finitely many heights on that subrange for each fixed pair and δ.",
   "connection": "This bounds p for all placements whenever one term loses a fixed positive fraction of the logarithmic height. Any sequence for a fixed pair with p unbounded on this branch has all three logarithmic heights asymptotic to log H.",
   "method": "Use the three blocks of primes over each divisor of Z to compute the finite height. On the unit circle the sixth power of the conjugate quotient is the product of the unit ratio to exponent 2k and the moving ratio to exponent 2p. Center k to control both the logarithm coefficients and the changing height. Three distances on that circle recover the original three sizes.",
   "outcome": "proved",
   "evidence": [
-    {"kind": "written_proof", "covers": "claim", "source": "CubicUnitHeights.md", "scope": "Computes the height on the same conjugate factor, centers the unit exponent, bounds the three distances in every placement and gives constants for the cutoff. Also covers p at most the class number by a direct inequality."},
-    {"kind": "reference", "covers": "support", "source": "https://arxiv.org/pdf/2209.00275#page=2", "scope": "Bugeaud, Theorem 1.1, inequality (1.2) for a nonzero form in three logarithms of algebraic numbers of degree at most six, with bounded fixed unit height and coefficient magnitudes at most 4p."},
-    {"kind": "reference", "covers": "support", "source": "https://www.mathnet.ru/eng/im314", "scope": "Matveev's effective linear forms estimate for logarithms of algebraic numbers is an input to (1.2)."},
-    {"kind": "reference", "covers": "support", "source": "https://www.math.mcgill.ca/darmon/pub/Articles/Research/12.Granville/pub12.pdf#page=3", "scope": "Darmon–Granville Theorem 2 gives finite heights for each of the bounded exponents of the fixed-coefficient hyperbolic signature (3,3,p). It does not compute the heights."},
-    {"kind": "computation", "covers": "support", "source": "verify_cubic_unit_heights.py", "command": "uv run --with sympy==1.14.0 python -B verify_cubic_unit_heights.py", "domain": "The single diagnostic 3⁴−7²=2⁵, for which the other companion has only exponent two.", "scope": "Exact elimination gives a primitive irreducible sextic for R with leading coefficient 1024. The unit identity and the residue at 5 verify a nonzero unit class in this genuine target example."},
-    {"kind": "lean_proof", "covers": "support", "source": "ThreePowers.lean", "declaration": "Beal.cubic_unit_three_forms", "command": "lake env lean ThreePowers.lean", "scope": "Verifies the polynomial identities for the two companion differences and the missing coefficient in the conjugate triple."},
-    {"kind": "lean_proof", "covers": "support", "source": "ThreePowers.lean", "declaration": "Beal.cubic_unit_centered_height", "command": "lake env lean ThreePowers.lean", "scope": "Bounds the moving height in a scalar inequality given the unit bound and the height inputs. Number-field ideal and height facts are written."},
-    {"kind": "lean_proof", "covers": "support", "source": "ThreePowers.lean", "declaration": "Beal.cubic_unit_deficit_cutoff", "command": "lake env lean ThreePowers.lean", "scope": "Deduces p≤8(C/δ)² from δp≤C log(2p) under positivity."}
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "proofs/CubicUnitHeights.md",
+      "scope": "Computes the height on the same conjugate factor, centers the unit exponent, bounds the three distances in every placement and gives constants for the cutoff. Also covers p at most the class number by a direct inequality."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://arxiv.org/pdf/2209.00275#page=2",
+      "scope": "Bugeaud, Theorem 1.1, inequality (1.2) for a nonzero form in three logarithms of algebraic numbers of degree at most six, with bounded fixed unit height and coefficient magnitudes at most 4p."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://www.mathnet.ru/eng/im314",
+      "scope": "Matveev's effective linear forms estimate for logarithms of algebraic numbers is an input to (1.2)."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://www.math.mcgill.ca/darmon/pub/Articles/Research/12.Granville/pub12.pdf#page=3",
+      "scope": "Darmon–Granville Theorem 2 gives finite heights for each of the bounded exponents of the fixed-coefficient hyperbolic signature (3,3,p). It does not compute the heights."
+    },
+    {
+      "kind": "computation",
+      "covers": "support",
+      "source": "scripts/verify_cubic_unit_heights.py",
+      "command": "uv run --with sympy==1.14.0 python -B scripts/verify_cubic_unit_heights.py",
+      "domain": "The single diagnostic 3⁴−7²=2⁵, for which the other companion has only exponent two.",
+      "scope": "Exact elimination gives a primitive irreducible sextic for R with leading coefficient 1024. The unit identity and the residue at 5 verify a nonzero unit class in this genuine target example."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/ThreePowers.lean",
+      "declaration": "Beal.cubic_unit_three_forms",
+      "command": "lake env lean lean/ThreePowers.lean",
+      "scope": "Verifies the polynomial identities for the two companion differences and the missing coefficient in the conjugate triple."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/ThreePowers.lean",
+      "declaration": "Beal.cubic_unit_centered_height",
+      "command": "lake env lean lean/ThreePowers.lean",
+      "scope": "Bounds the moving height in a scalar inequality given the unit bound and the height inputs. Number-field ideal and height facts are written."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/ThreePowers.lean",
+      "declaration": "Beal.cubic_unit_deficit_cutoff",
+      "command": "lake env lean lean/ThreePowers.lean",
+      "scope": "Deduces p≤8(C/δ)² from δp≤C log(2p) under positivity."
+    }
   ],
   "remaining": "Comparable terms, including the middle third, can have vanishing logarithmic deficit. There is no all-size P(a,b) here and the finite heights supplied by Darmon–Granville are ineffective. The pair (1,1), the branch with 3 dividing Z and freely varying coefficients require other input.",
   "related": [
-    {"relation": "extends", "id": "target-exponent-with-a-cubic-unit-factor"},
-    {"relation": "depends_on", "id": "ideal-and-unit-criterion-for-the-cubic-factor"},
-    {"relation": "consults", "id": "finiteness-at-two-fixed-cube-free-parts"}
+    {
+      "relation": "extends",
+      "id": "target-exponent-with-a-cubic-unit-factor"
+    },
+    {
+      "relation": "depends_on",
+      "id": "ideal-and-unit-criterion-for-the-cubic-factor"
+    },
+    {
+      "relation": "consults",
+      "id": "finiteness-at-two-fixed-cube-free-parts"
+    }
   ]
 }

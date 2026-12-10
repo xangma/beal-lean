@@ -3,24 +3,51 @@
   "schema_version": 2,
   "id": "symplectic-cubic-reference-at-full-even-depth",
   "question": "Can one cubic reference pass all coefficient-place pairing tests at full even depth?",
-  "source": "EvenCubicPairing.md#a-reference-passing-at-every-tested-place",
+  "source": "proofs/EvenCubicPairing.md#a-reference-passing-at-every-tested-place",
   "based_on": "f74dba3be0777fc2923a08cb64da7be0db6a399f",
   "hypotheses": [
-    {"role": "setting", "statement": "Use the signed cubic F=ax³+by³ and its normalized cubic covariant. The controls impose both actual companion powers globally and impose a target p-th power locally. They are primitive integer sums."},
-    {"role": "extra", "statement": "Take every squarefree a≡5 mod 72 with b=a+32 squarefree. Fix S the primes dividing 6ab, any odd prime labels r,s≥5, any β≥1, and any prime p>max(163,r,s,max S) with p≡1 mod 4 and gcd(rs,p−1)=1. The pairs and, for each pair of labels, the eligible p are infinite."}
+    {
+      "role": "setting",
+      "statement": "Use the signed cubic F=ax³+by³ and its normalized cubic covariant. The controls impose both actual companion powers globally and impose a target p-th power locally. They are primitive integer sums."
+    },
+    {
+      "role": "extra",
+      "statement": "Take every squarefree a≡5 mod 72 with b=a+32 squarefree. Fix S the primes dividing 6ab, any odd prime labels r,s≥5, any β≥1, and any prime p>max(163,r,s,max S) with p≡1 mod 4 and gcd(rs,p−1)=1. The pairs and, for each pair of labels, the eligible p are infinite."
+    }
   ],
   "claim": "The fixed non-CM reference J_(−1,1) has conductor 2·3³(ab)². There are signed coprime odd terms with maximal power labels r,s in each positive placement whose sum W>1 has v₂(W)=pβ and is a local p-th power at every place in S∪{p}, a unit away from 2 in this set. The actual cubic covariant has that exact truncated conductor and admits a pairing-preserving local p-torsion isomorphism to this reference at every one of these places. A further prime w has v_w(W)=1.",
   "connection": "Even a fixed allowed reference can realize one global multiplier value in every tested local representation while p grows. The third global power is the outstanding assumption for an exclusion on this branch.",
   "method": "Use the primitive S-unit value b−a=32. Match the full Tate extensions at 2, the descended good reductions at 3 and the coefficient primes, and the reference's square-scaled fibre at p. Impose their neighbourhoods and one simple defect prime by CRT. Two prime multipliers in progressions certify the maximal companion labels and allow either height placement.",
   "outcome": "proved",
   "evidence": [
-    {"kind": "written_proof", "covers": "claim", "source": "EvenCubicPairing.md#a-reference-passing-at-every-tested-place", "scope": "Proves the entire varying-parameter assertion, including unbounded primes p, all β, odd companion labels, the squarefree family, common multiplier 1 on actual p-torsion, conductors, p-local power and global defect. The p-torsion neighbourhood at p follows from étale openness."},
-    {"kind": "computation", "covers": "support", "source": "verify_even_cubic_pairing.py", "domain": "(a,b,r,s,p,w)=(5,37,5,7,173,17), (β,sign A,sign B)=(1,+,+),(2,−,+),(1,+,−). Each prime multiplier is the first PARI-certified prime found in the stated CRT window.", "command": "uv run --python 3.13 --with cypari==2.5.7 python -B verify_even_cubic_pairing.py", "scope": "PARI 2.15.4 confirms the conductors and reduction at 2,3,5,37, the defect at 17, maximal powers and full dyadic depths. The explicit p³ check certifies the p-adic unit power and proximity only. The theorem supplies a sufficiently close choice for p-torsion as well."}
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "proofs/EvenCubicPairing.md#a-reference-passing-at-every-tested-place",
+      "scope": "Proves the entire varying-parameter assertion, including unbounded primes p, all β, odd companion labels, the squarefree family, common multiplier 1 on actual p-torsion, conductors, p-local power and global defect. The p-torsion neighbourhood at p follows from étale openness."
+    },
+    {
+      "kind": "computation",
+      "covers": "support",
+      "source": "scripts/verify_even_cubic_pairing.py",
+      "domain": "(a,b,r,s,p,w)=(5,37,5,7,173,17), (β,sign A,sign B)=(1,+,+),(2,−,+),(1,+,−). Each prime multiplier is the first PARI-certified prime found in the stated CRT window.",
+      "command": "uv run --python 3.13 --with cypari==2.5.7 python -B scripts/verify_even_cubic_pairing.py",
+      "scope": "PARI 2.15.4 confirms the conductors and reduction at 2,3,5,37, the defect at 17, maximal powers and full dyadic depths. The explicit p³ check certifies the p-adic unit power and proximity only. The theorem supplies a sufficiently close choice for p-torsion as well."
+    }
   ],
   "remaining": "These controls fail the third global integer power. They do not produce a global p-torsion match or settle any genuine equality on this coefficient family. The uniform exponent bound for genuine even powers prime to their exponent needs an additional global implication.",
   "related": [
-    {"relation": "depends_on", "id": "dyadic-multiplier-of-a-cubic-comparison"},
-    {"relation": "extends", "id": "pairing-at-two-for-the-even-target"},
-    {"relation": "consults", "id": "nonaxis-comparison-at-two-fixed-cube-free-parts"}
+    {
+      "relation": "depends_on",
+      "id": "dyadic-multiplier-of-a-cubic-comparison"
+    },
+    {
+      "relation": "extends",
+      "id": "pairing-at-two-for-the-even-target"
+    },
+    {
+      "relation": "consults",
+      "id": "nonaxis-comparison-at-two-fixed-cube-free-parts"
+    }
   ]
 }

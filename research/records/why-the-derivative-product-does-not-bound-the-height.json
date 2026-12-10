@@ -19,16 +19,16 @@
     {
       "kind": "written_proof",
       "covers": "claim",
-      "source": "PowerWronskian.md",
+      "source": "proofs/PowerWronskian.md",
       "scope": "Even using the actual successive minima of the zero-Wronskian sublattice, the Minkowski product allowance accommodates the elementary lower bound for a derivative of nonzero Wronskian."
     },
     {
       "kind": "lean_proof",
       "covers": "support",
-      "source": "ThreePowers.lean",
+      "source": "lean/ThreePowers.lean",
       "scope": "The height-to-lattice ratio identity is formalized.",
       "declaration": "Beal.wronskian_section_ratio",
-      "command": "lake env lean ThreePowers.lean"
+      "command": "lake env lean lean/ThreePowers.lean"
     }
   ],
   "remaining": "An independent effective upper bound on the least nonzero derivative, stronger than the product estimate, would be needed."

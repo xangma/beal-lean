@@ -6,24 +6,67 @@
   "source": "Results.md#quadratic-descent-with-one-obstructing-prime-per-summand",
   "based_on": "1ce0c908d5cba6ead8c6b019311ecc46157a2a0e",
   "hypotheses": [
-    {"role": "setting", "statement": "Take a primitive positive equality X+Y=C^p with odd C>1, p>30 prime, a principal oriented quadratic class, and p∤XY. Put D=sf(XYC). Use its signed integer factors X=LV², Y=MU² and C=L+M."},
-    {"role": "extra", "statement": "V=h^p and U=j^p over the integers. This follows if all outside-2D primes of p-indivisible depth on either summand lie on its prefactor. No height, small divisor, singleton support or condition p∤C is required."},
-    {"role": "reported", "statement": "Both Lehmer factors have an ordinary prime divisor for p>30. All their ordinary prime divisors are at least 2p−1 and the two supports are disjoint.", "source": "ComplementaryLehmerPowers.md#prime-support-and-a-smaller-equality"}
+    {
+      "role": "setting",
+      "statement": "Take a primitive positive equality X+Y=C^p with odd C>1, p>30 prime, a principal oriented quadratic class, and p∤XY. Put D=sf(XYC). Use its signed integer factors X=LV², Y=MU² and C=L+M."
+    },
+    {
+      "role": "extra",
+      "statement": "V=h^p and U=j^p over the integers. This follows if all outside-2D primes of p-indivisible depth on either summand lie on its prefactor. No height, small divisor, singleton support or condition p∤C is required."
+    },
+    {
+      "role": "reported",
+      "statement": "Both Lehmer factors have an ordinary prime divisor for p>30. All their ordinary prime divisors are at least 2p−1 and the two supports are disjoint.",
+      "source": "proofs/ComplementaryLehmerPowers.md#prime-support-and-a-smaller-equality"
+    }
   ],
   "claim": "The full part of C supported on primes q at which h/j has order p modulo q equals C/(p^[p|C] gcd(C,|h−j|)) and exceeds √C/(2p^[p|C])>1. Every such q is 1 mod 2p. This part is a square if p>P(D). With genuine companion labels r,s and a singleton on each uncorrected prefactor, both companions have off-characteristic witnesses and √C>(2p−1)^max(r/gcd(2,r),s/gcd(2,s)).",
   "connection": "This puts a divisor of the necessary residue class on the same height base as the two companion witnesses in that allocation. If the base lacks this residue and p misses both summands, at least one obstructing prime is on a Lehmer factor, in its required split or inert class.",
   "method": "Compute v_q(V−U)=v_q(C) for all q|C by a two-term recurrence. For q|h−j apply odd-prime lifting of the exponent, debiting exactly one p if p|C. The positive norm makes the two signed roots too short for their difference to account for the entire base. The ordinary Lehmer divisors and the two whole roots give the strict size bounds.",
   "outcome": "proved",
   "evidence": [
-    {"kind": "written_proof", "covers": "claim", "source": "DescendedLehmerObstructions.md#an-order-prime-divisor-of-the-height-base", "scope": "Exact divisor with multiplicities for either sign of each cofactor, also at p|C. Gives a necessary residue on an actual divisor and the scope with arbitrary supports."},
-    {"kind": "written_proof", "covers": "support", "source": "DescendedLehmerObstructions.md#allocation-on-the-actual-roots", "scope": "Both genuine labels, including fourth powers, determine the extra powers on the short roots. A characteristic correction changes the residue being lifted."},
-    {"kind": "lean_proof", "covers": "support", "source": "DescendedLehmerObstructions.lean", "declaration": "Beal.DescendedLehmerObstructions.cofactor_difference_numerator, Beal.DescendedLehmerObstructions.short_signed_roots", "command": "lean DescendedLehmerObstructions.lean", "scope": "Cleared cofactor subtraction and the strict inequality (h−j)²<4C for signed integers with h²,j²<C. The order and valuation arguments have written proofs."},
-    {"kind": "computation", "covers": "support", "source": "verify_descended_lehmer_obstructions.py", "command": "python3 -B verify_descended_lehmer_obstructions.py", "domain": "Coprime opposite-parity 1≤L,M≤12, p=5,7,11 with p∤sf(LM(L+M)); separate LTE examples (p,h,j)=(5,3,2),(5,7,2),(5,−7,3).", "scope": "Checks the signed recurrence in 116 cases and the integer divisor formula at the exact products 211, 671 and 341. The LTE examples test the formula alone."}
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "proofs/DescendedLehmerObstructions.md#an-order-prime-divisor-of-the-height-base",
+      "scope": "Exact divisor with multiplicities for either sign of each cofactor, also at p|C. Gives a necessary residue on an actual divisor and the scope with arbitrary supports."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "proofs/DescendedLehmerObstructions.md#allocation-on-the-actual-roots",
+      "scope": "Both genuine labels, including fourth powers, determine the extra powers on the short roots. A characteristic correction changes the residue being lifted."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/DescendedLehmerObstructions.lean",
+      "declaration": "Beal.DescendedLehmerObstructions.cofactor_difference_numerator, Beal.DescendedLehmerObstructions.short_signed_roots",
+      "command": "lean lean/DescendedLehmerObstructions.lean",
+      "scope": "Cleared cofactor subtraction and the strict inequality (h−j)²<4C for signed integers with h²,j²<C. The order and valuation arguments have written proofs."
+    },
+    {
+      "kind": "computation",
+      "covers": "support",
+      "source": "scripts/verify_descended_lehmer_obstructions.py",
+      "command": "python3 -B scripts/verify_descended_lehmer_obstructions.py",
+      "domain": "Coprime opposite-parity 1≤L,M≤12, p=5,7,11 with p∤sf(LM(L+M)); separate LTE examples (p,h,j)=(5,3,2),(5,7,2),(5,−7,3).",
+      "scope": "Checks the signed recurrence in 116 cases and the integer divisor formula at the exact products 211, 671 and 341. The LTE examples test the formula alone."
+    }
   ],
   "remaining": "An order prime may grow with the base. Its Frobenius in the specified Frey comparison and a bound on p in terms of D remain open. A correction replaces the common unit by a ratio involving p, and an ordinary cofactor obstruction introduces its own scalar.",
   "related": [
-    {"relation": "extends", "id": "exponent-bound-after-quadratic-descent-with-one-obstruction-per-summand"},
-    {"relation": "depends_on", "id": "complementary-lehmer-power-factors-of-a-primitive-sum"},
-    {"relation": "consults", "id": "base-divisor-congruent-to-one-modulo-its-exponent"}
+    {
+      "relation": "extends",
+      "id": "exponent-bound-after-quadratic-descent-with-one-obstruction-per-summand"
+    },
+    {
+      "relation": "depends_on",
+      "id": "complementary-lehmer-power-factors-of-a-primitive-sum"
+    },
+    {
+      "relation": "consults",
+      "id": "base-divisor-congruent-to-one-modulo-its-exponent"
+    }
   ]
 }

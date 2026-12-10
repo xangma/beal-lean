@@ -21,7 +21,7 @@
     {
       "role": "reported",
       "statement": "Each odd-term ratio has trivial dyadic correction. After the fixed class-number power, any remaining real nonsplit multiplier is a power of its ordinary fundamental unit, with residue determined modulo the term’s label. The imaginary height has only a root of unity left.",
-      "source": "IntrinsicFactorMultipliers.md#ordinary-units-and-the-exact-finite-list-criterion"
+      "source": "proofs/IntrinsicFactorMultipliers.md#ordinary-units-and-the-exact-finite-list-criterion"
     }
   ],
   "claim": "There is a computable function B of D such that, for every equality and each presentation satisfying p,q>B(D) as above, there is an odd prime ℓ dividing the even term, outside 2Dpq, for which both p divides ℓ−χᵢ(ℓ) and q divides ℓ−χⱼ(ℓ). The same rational prime must satisfy both conditions, with its actual splitting signs.",
@@ -32,31 +32,31 @@
     {
       "kind": "written_proof",
       "covers": "support",
-      "source": "IntrinsicFactorMultipliers.md#what-the-two-companion-powers-impose",
+      "source": "proofs/IntrinsicFactorMultipliers.md#what-the-two-companion-powers-impose",
       "scope": "The signed factors on an odd term give local power conditions at every companion prime for labels at least five. If the ordinary unit is detected there, its residue vanishes. The proof allows nondetection on an entire companion support."
     },
     {
       "kind": "written_proof",
       "covers": "support",
-      "source": "LeastHeightDescent.md#the-two-real-orderings-of-the-same-pair",
+      "source": "proofs/LeastHeightDescent.md#the-two-real-orderings-of-the-same-pair",
       "scope": "A zero real class for the isolated odd summand gives exact prefactors and positive trace cofactors on both companions. Individual cofactor primes away from its label carry a specified order in the split or nonsplit quadratic group."
     },
     {
       "kind": "written_proof",
       "covers": "support",
-      "source": "ComplementaryLehmerPowers.md#prime-support-and-a-smaller-equality",
+      "source": "proofs/ComplementaryLehmerPowers.md#prime-support-and-a-smaller-equality",
       "scope": "For an odd height with principal descent, the prefactors sum to the height base. The ordinary cofactor divisors on each summand obey the signed order condition for the height label."
     },
     {
       "kind": "written_proof",
       "covers": "support",
-      "source": "IntrinsicFactorMultipliers.md#a-primitive-integer-control-with-arbitrary-real-unit-residue",
+      "source": "proofs/IntrinsicFactorMultipliers.md#a-primitive-integer-control-with-arbitrary-real-unit-residue",
       "scope": "The fixed-allocation integer example has one genuine high exponent and realizes every real unit residue on that term. Its two companion higher powers fail, and it does not decide the common-prime claim."
     },
     {
       "kind": "written_proof",
       "covers": "support",
-      "source": "CommonEvenOrderPrimes.md",
+      "source": "proofs/CommonEvenOrderPrimes.md",
       "scope": "Both roots in their intrinsic fields force a common part of full multiplicities exceeding one, with explicit size, both exponents’ splitting signs and equal first depths on each common prime. At odd height only the real summand extraction needs a unit test. At even height every nonsplit real extraction needs one. At a prime satisfying one order and missing the other, the second real unit is automatically a local power away from 2Dpq. A nonzero real residue leaves an irreducible degree-r unit-twisted trace binomial. This does not decide the requested congruences on that branch."
     }
   ],

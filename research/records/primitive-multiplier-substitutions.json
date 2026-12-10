@@ -3,7 +3,7 @@
   "schema_version": 2,
   "id": "primitive-multiplier-substitutions",
   "question": "Can a polynomial identity on the surface of the input root give a second primitive multiplier pair?",
-  "source": "PrimitivePowerAmplification.md#polynomial-substitutions-using-the-third-root",
+  "source": "proofs/PrimitivePowerAmplification.md#polynomial-substitutions-using-the-third-root",
   "based_on": "69864f67702f3b92eab152e8ac190959a30039a6",
   "hypotheses": [
     {
@@ -27,31 +27,31 @@
     {
       "kind": "written_proof",
       "covers": "claim",
-      "source": "PrimitivePowerAmplification.md#polynomial-substitutions-using-the-third-root",
+      "source": "proofs/PrimitivePowerAmplification.md#polynomial-substitutions-using-the-third-root",
       "scope": "The geometric classification holds for arbitrary nonzero coefficients under the stated labels and regularity assumptions. The positive conclusion uses a primitive Beal seed and the two exceptional cases explained in the hypotheses."
     },
     {
       "kind": "lean_proof",
       "covers": "support",
-      "source": "ThreePowers.lean",
+      "source": "lean/ThreePowers.lean",
       "declaration": "Beal.amplification_scaling_orbit",
-      "command": "lake env lean ThreePowers.lean",
+      "command": "lake env lean lean/ThreePowers.lean",
       "scope": "The two-exception ramification inequality is impossible for positive degree and d(1-1/v)≥2."
     },
     {
       "kind": "lean_proof",
       "covers": "support",
-      "source": "ThreePowers.lean",
+      "source": "lean/ThreePowers.lean",
       "declaration": "Beal.amplification_tied_weight",
-      "command": "lake env lean ThreePowers.lean",
+      "command": "lake env lean lean/ThreePowers.lean",
       "scope": "The tied-curve inequality forces weight less than two for d>6 and v≥3."
     },
     {
       "kind": "lean_proof",
       "covers": "support",
-      "source": "ThreePowers.lean",
+      "source": "lean/ThreePowers.lean",
       "declaration": "Beal.amplification_binary_degree",
-      "command": "lake env lean ThreePowers.lean",
+      "command": "lake env lean lean/ThreePowers.lean",
       "scope": "When d(1-1/v)>2, the d-exception ramification inequality forces degree one."
     },
     {

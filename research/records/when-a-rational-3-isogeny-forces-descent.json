@@ -23,7 +23,7 @@
     {
       "kind": "written_proof",
       "covers": "claim",
-      "source": "ModularDegree.md#descent-from-a-rational-3-isogeny",
+      "source": "proofs/ModularDegree.md#descent-from-a-rational-3-isogeny",
       "scope": "The classical Frey curve has irreducible 3-torsion under either condition, for arbitrary odd-term exponents and odd base support."
     }
   ],

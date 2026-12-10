@@ -19,7 +19,7 @@
     {
       "kind": "written_proof",
       "covers": "claim",
-      "source": "VaryingPrime.md",
+      "source": "proofs/VaryingPrime.md",
       "scope": "A computable trace test forces p dividing C for a set of primes of natural density 5/8."
     }
   ],

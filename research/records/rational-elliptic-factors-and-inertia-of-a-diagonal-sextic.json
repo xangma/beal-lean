@@ -23,20 +23,20 @@
     {
       "kind": "written_proof",
       "covers": "claim",
-      "source": "DiagonalSextic.md#the-ten-factors-over-the-rationals",
+      "source": "proofs/DiagonalSextic.md#the-ten-factors-over-the-rationals",
       "scope": "Constructs the ten Q-defined elliptic subvarieties by explicit endomorphisms and proves their product accounts for all of J_C."
     },
     {
       "kind": "written_proof",
       "covers": "claim",
-      "source": "DiagonalSextic.md#distinguishing-the-coefficient-twists",
+      "source": "proofs/DiagonalSextic.md#distinguishing-the-coefficient-twists",
       "scope": "Proves the exact inertia order, the sufficient criterion for pairwise nonisogeny and the ranks of Hom to every rational elliptic target under that criterion."
     },
     {
       "kind": "computation",
       "covers": "support",
-      "source": "verify_diagonal_sextic.py",
-      "command": "python3 -I -B verify_diagonal_sextic.py",
+      "source": "scripts/verify_diagonal_sextic.py",
+      "command": "python3 -I -B scripts/verify_diagonal_sextic.py",
       "domain": "All 36 diagonal automorphisms modulo simultaneous scaling, the full 36-character group, 10 positive weights of sum six and their inverses, and the specified primitive seed.",
       "scope": "Checks all ten projector numerators on every character using integer sixth-root traces, the global coefficients and seed, and the ten distinct inertia order triples from the proved twist formula. No Mordell–Weil ranks are computed."
     },

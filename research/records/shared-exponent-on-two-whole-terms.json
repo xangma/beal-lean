@@ -17,7 +17,7 @@
     {
       "role": "reported",
       "statement": "Failure of the two-term test requires total gcd one, three nonempty supports above 3, and pairwise coprime pair gcds greater than two. When both odd terms are squares, failure also requires that the even term have dyadic valuation five and be divisible by three.",
-      "source": "PairedMultiplicities.md#the-remaining-global-equation"
+      "source": "proofs/PairedMultiplicities.md#the-remaining-global-equation"
     }
   ],
   "claim": "Every least-height equality satisfying the extra hypothesis has gcd(Mᵢ,Mⱼ)>2 for some pair. Equivalently two whole terms admit a common reduced exponent, either 4 or an odd prime.",
@@ -34,31 +34,31 @@
     {
       "kind": "written_proof",
       "covers": "support",
-      "source": "PairedMultiplicities.md#the-remaining-global-equation",
+      "source": "proofs/PairedMultiplicities.md#the-remaining-global-equation",
       "scope": "A single rational scale cannot absorb a missing prime valuation in the three weighted powers. A primitive sum with two whole powers tests the local conditions at two and three while lacking the third global power."
     },
     {
       "kind": "written_proof",
       "covers": "support",
-      "source": "SharedWholeTerms.md#an-exclusion-at-every-height",
+      "source": "proofs/SharedWholeTerms.md#an-exclusion-at-every-height",
       "scope": "In the split placement c is odd, 3 does not divide m_U, and even m_V forces b to be a power of five. The previous illustrative multiplicity pattern has 3 dividing m_U and is impossible for a genuine equality."
     },
     {
       "kind": "written_proof",
       "covers": "support",
-      "source": "SharedWholeTerms.md#the-two-roots-of-the-same-term",
+      "source": "proofs/SharedWholeTerms.md#the-two-roots-of-the-same-term",
       "scope": "A single reduced denominator root gives both roots of W. The rational a-th power of S^b/T^c encodes both numerator powers. The stated valuation checks restore every original label and extra multiplicity."
     },
     {
       "kind": "written_proof",
       "covers": "support",
-      "source": "SharedWholeTerms.md#two-fixed-divisors",
+      "source": "proofs/SharedWholeTerms.md#two-fixed-divisors",
       "scope": "Two bounded reduced divisors on distinct pair gcds give only finitely many heights while all original labels vary. Darmon–Granville finiteness leaves isolated points and gives no effective maximum."
     },
     {
       "kind": "written_proof",
       "covers": "support",
-      "source": "SharedWholeTerms.md#what-simultaneous-congruences-allow",
+      "source": "proofs/SharedWholeTerms.md#what-simultaneous-congruences-allow",
       "scope": "For six independently chosen distinct primes above eleven, the same coefficients admit locally primitive solutions everywhere and globally primitive powers passing any prescribed modulus times an arbitrary power of both entire summands. The global powers have positive additive defect and all whole-pair gcds one."
     }
   ],

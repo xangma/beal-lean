@@ -3,30 +3,89 @@
   "schema_version": 2,
   "id": "sixth-power-height-exclusion-when-all-three-pairs-fail",
   "question": "Must a failure of all three pair tests have height above the sixth power of its radical?",
-  "source": "SquarePairDetection.md#the-sixth-power-height-exclusion",
+  "source": "proofs/SquarePairDetection.md#the-sixth-power-height-exclusion",
   "based_on": "2867225b6f778b16864bdbf3fd0ca945bdae4dfe",
   "hypotheses": [
-    {"role": "setting", "statement": "At any height, X+Y=H is positive and primitive, each term a nonunit power with an independently chosen reduced label (4 or an odd prime). Put R=rad(XYH)."},
-    {"role": "extra", "statement": "All three pair gcds of term multiplicities above three exceed two. No square assumption, bound on H, or restriction on prime supports is required."},
-    {"role": "reported", "statement": "The three edge gcds are pairwise coprime, the outside orders are multiples of the incident products, and R>10^7.", "source": "BoundedRadicalQuality.md#the-fifth-power-exclusion"},
-    {"role": "reported", "statement": "If each stripped term is a cube or fourth power, two and three have separate owners with genuine distinct prime labels at least five. The stripped parts of the even term and the term prime to six each have a unique degree among three and four.", "source": "MixedPowerAssignments.md#the-remaining-coefficient-equations"}
+    {
+      "role": "setting",
+      "statement": "At any height, X+Y=H is positive and primitive, each term a nonunit power with an independently chosen reduced label (4 or an odd prime). Put R=rad(XYH)."
+    },
+    {
+      "role": "extra",
+      "statement": "All three pair gcds of term multiplicities above three exceed two. No square assumption, bound on H, or restriction on prime supports is required."
+    },
+    {
+      "role": "reported",
+      "statement": "The three edge gcds are pairwise coprime, the outside orders are multiples of the incident products, and R>10^7.",
+      "source": "proofs/BoundedRadicalQuality.md#the-fifth-power-exclusion"
+    },
+    {
+      "role": "reported",
+      "statement": "If each stripped term is a cube or fourth power, two and three have separate owners with genuine distinct prime labels at least five. The stripped parts of the even term and the term prime to six each have a unique degree among three and four.",
+      "source": "proofs/MixedPowerAssignments.md#the-remaining-coefficient-equations"
+    }
   ],
   "claim": "One has R<6H^(1/7) and H>R^6. Consequently every primitive three-power equality through H≤R^6 has a detecting pair. At sorted edges (3,4,5) the corrected reciprocal exponent is at most 9/70, and (3,4,7) cannot occur.",
   "connection": "Extends the all-height guarantee of two reciprocal multiplicity witnesses to H≤R^6 even when the unrestricted parity question is unresolved. An equality with a detecting pair can still exist.",
   "method": "Only edges (3,4,5) and (3,4,7) exceed 1/7 in the raw reciprocal sum. Degrees 3 and 4 cover every vertex, so the mixed theorem puts the outside order 12 on the odd multiple of three. The even-square edge forces the opposite edge to be a power of five. Its endpoints prevent an actual label five at the order-12 vertex by the collective gcd, leaving a genuine label at least seven there.",
   "outcome": "proved",
   "evidence": [
-    {"kind": "written_proof", "covers": "claim", "source": "SquarePairDetection.md#the-sixth-power-height-exclusion", "scope": "All ordered edge sizes, both exceptional triples, the correction from the actual label at the identified vertex, the support floor, and every placement of all terms."},
-    {"kind": "lean_proof", "covers": "support", "source": "SquarePairDetection.lean", "declaration": "Beal.SquarePairDetection.seven_times_edge_sum", "command": "lean SquarePairDetection.lean", "scope": "Universal cleared reciprocal inequality outside the two exceptional triples, including the unbounded tail."},
-    {"kind": "lean_proof", "covers": "support", "source": "SquarePairDetection.lean", "declaration": "Beal.SquarePairDetection.twelfth_power_gain", "command": "lean SquarePairDetection.lean", "scope": "Exact 9/70 bound on 1/20+1/15+1/(12s) for all s≥7 and comparison with 1/7."},
-    {"kind": "computation", "covers": "support", "source": "verify_full_support.py", "command": "python3 -B verify_full_support.py", "domain": "The two hash-pinned complete S-unit tables, including all 432,408 primitive sums of radical at most 10^7.", "scope": "Power-multiplicity filter establishing the radical floor used after the analytic inequality."},
-    {"kind": "lean_proof", "covers": "support", "source": "SquarePairDetection.lean", "declaration": "Beal.SquarePairDetection.sixth_power_floor", "command": "lean SquarePairDetection.lean", "scope": "Exact integer comparison 6^7<10^7."}
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "proofs/SquarePairDetection.md#the-sixth-power-height-exclusion",
+      "scope": "All ordered edge sizes, both exceptional triples, the correction from the actual label at the identified vertex, the support floor, and every placement of all terms."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/SquarePairDetection.lean",
+      "declaration": "Beal.SquarePairDetection.seven_times_edge_sum",
+      "command": "lean lean/SquarePairDetection.lean",
+      "scope": "Universal cleared reciprocal inequality outside the two exceptional triples, including the unbounded tail."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/SquarePairDetection.lean",
+      "declaration": "Beal.SquarePairDetection.twelfth_power_gain",
+      "command": "lean lean/SquarePairDetection.lean",
+      "scope": "Exact 9/70 bound on 1/20+1/15+1/(12s) for all s≥7 and comparison with 1/7."
+    },
+    {
+      "kind": "computation",
+      "covers": "support",
+      "source": "scripts/verify_full_support.py",
+      "command": "python3 -B scripts/verify_full_support.py",
+      "domain": "The two hash-pinned complete S-unit tables, including all 432,408 primitive sums of radical at most 10^7.",
+      "scope": "Power-multiplicity filter establishing the radical floor used after the analytic inequality."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/SquarePairDetection.lean",
+      "declaration": "Beal.SquarePairDetection.sixth_power_floor",
+      "command": "lean lean/SquarePairDetection.lean",
+      "scope": "Exact integer comparison 6^7<10^7."
+    }
   ],
   "remaining": "Heights above R^6 can still fail the pair test subject to R<6H^(1/7). Even where guaranteed, the pair's witnesses alone do not exclude an equality or force a forbidden prime divisor of a designated base.",
   "related": [
-    {"relation": "extends", "id": "fifth-power-height-exclusion-when-all-three-pairs-fail"},
-    {"relation": "extends", "id": "detecting-pair-when-two-terms-are-squares-outside-six"},
-    {"relation": "depends_on", "id": "whole-pair-restrictions-in-the-split-placement"},
-    {"relation": "depends_on", "id": "both-power-tests-on-one-term-at-every-height"}
+    {
+      "relation": "extends",
+      "id": "fifth-power-height-exclusion-when-all-three-pairs-fail"
+    },
+    {
+      "relation": "extends",
+      "id": "detecting-pair-when-two-terms-are-squares-outside-six"
+    },
+    {
+      "relation": "depends_on",
+      "id": "whole-pair-restrictions-in-the-split-placement"
+    },
+    {
+      "relation": "depends_on",
+      "id": "both-power-tests-on-one-term-at-every-height"
+    }
   ]
 }

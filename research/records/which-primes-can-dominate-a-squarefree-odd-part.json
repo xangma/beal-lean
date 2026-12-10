@@ -23,7 +23,7 @@
     {
       "kind": "written_proof",
       "covers": "claim",
-      "source": "MarkedComponentHeight.md",
+      "source": "proofs/MarkedComponentHeight.md",
       "scope": "The Euler period polynomial at ℓ must take one value on all primitive de-th roots. At least 1−1/p of primes in that progression fail in relative natural density for fixed d,e,p."
     }
   ],

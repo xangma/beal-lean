@@ -3,7 +3,7 @@
   "schema_version": 2,
   "id": "height-from-three-prime-supports",
   "question": "When can the exponents at all the base primes give a uniform height cutoff while the primes themselves vary?",
-  "source": "BalancedOutsidePrimes.md#height-from-all-three-prime-supports",
+  "source": "proofs/BalancedOutsidePrimes.md#height-from-all-three-prime-supports",
   "based_on": "f5110854e41cfb071fcf326bcbbfeee76d0356c7",
   "hypotheses": [
     {
@@ -28,15 +28,15 @@
     {
       "kind": "written_proof",
       "covers": "claim",
-      "source": "BalancedOutsidePrimes.md#height-from-all-three-prime-supports",
+      "source": "proofs/BalancedOutsidePrimes.md#height-from-all-three-prime-supports",
       "scope": "Proves (5) and both uniform finiteness implications. Proves (6) whenever both summands are at least the square root of H and gives a subrange with an improved exponent for log H."
     },
     {
       "kind": "lean_proof",
       "covers": "support",
-      "source": "ThreePowers.lean",
+      "source": "lean/ThreePowers.lean",
       "declaration": "Beal.support_squared_differences, Beal.support_weighted_divisor_product, Beal.support_local_divisor_product, Beal.support_weight_height_cutoff",
-      "command": "ssh len 'cd /opt/lean/mathlib && PATH=/opt/lean/bin:$PATH lake env lean -j1 --stdin' < ThreePowers.lean",
+      "command": "ssh len 'cd /opt/lean/mathlib && PATH=/opt/lean/bin:$PATH lake env lean -j1 --stdin' < lean/ThreePowers.lean",
       "scope": "Checks the difference-of-squares divisibilities in all three positions, the lower bound on one support, multiplication of local bounds with their generator counts, and the uniform cutoff deduction. The analytic estimates are published inputs."
     },
     {

@@ -29,13 +29,13 @@ Each evidence item names an artifact and describes what it establishes. Use path
 From the repository root, run the following command with Python 3.10+ in an environment containing [the dependency](requirements.txt).
 
 ```sh
-python3 -B verify_research_records.py
+python3 -B tools/verify_research_records.py
 ```
 
 With uv, a fresh checkout can validate in one command.
 
 ```sh
-uv run --with-requirements research/requirements.txt python -B verify_research_records.py
+uv run --with-requirements research/requirements.txt python -B tools/verify_research_records.py
 ```
 
 Append `--list` to list every results section alongside its record IDs or legacy status. The check verifies the schema, local source paths and Markdown anchors, record relationships, the active question and catalogue coverage. It reads the evidence metadata. Run the recorded mathematical commands separately when checking a result.

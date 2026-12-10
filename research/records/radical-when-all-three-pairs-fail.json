@@ -17,7 +17,7 @@
     {
       "role": "reported",
       "statement": "Under the pairwise failure hypothesis the three pair gcds are pairwise coprime and each stripped term is a power of the product of its two incident pair gcds.",
-      "source": "PairedMultiplicities.md#the-remaining-global-equation"
+      "source": "proofs/PairedMultiplicities.md#the-remaining-global-equation"
     }
   ],
   "claim": "At every height under these hypotheses, R<6H^(1/5). Together with the published exclusion below 2^80 this forces H>R^4 on this branch.",

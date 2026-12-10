@@ -3,27 +3,68 @@
   "schema_version": 2,
   "id": "largest-exponent-with-cubic-or-quartic-companions",
   "question": "When do cubical or fourth-power companions give an exponent cutoff from the least witnesses?",
-  "source": "TwoWitnessExponents.md#when-the-companions-put-a-bound-on-the-target",
+  "source": "proofs/TwoWitnessExponents.md#when-the-companions-put-a-bound-on-the-target",
   "based_on": "1b5869219342f24476a84d9c4bf0d873b582c4d7",
   "hypotheses": [
-    {"role": "setting", "statement": "Choose a term of largest label P in any primitive positive nonunit three-power equality. Use q for the least cube-free witness beyond three, ℓ for the least odd-term fourth-power-free witness beyond three and Q=max(q,ℓ). All placements and actual multiplicities are permitted."},
-    {"role": "extra", "statement": "For the first bound both companions are cubes outside 2 and 3, without restricting their original exponents. For the second bound one companion is a square and the other a cube. Specialize the square to the term labelled 4 for the placement conclusion."},
-    {"role": "reported", "statement": "Both least witnesses exist, and with labels 3,4,P, P≥5 prime, the P-labelled target is prime to six.", "source": "MixedPowerAssignments.md#a-cube-and-a-fourth-power"}
+    {
+      "role": "setting",
+      "statement": "Choose a term of largest label P in any primitive positive nonunit three-power equality. Use q for the least cube-free witness beyond three, ℓ for the least odd-term fourth-power-free witness beyond three and Q=max(q,ℓ). All placements and actual multiplicities are permitted."
+    },
+    {
+      "role": "extra",
+      "statement": "For the first bound both companions are cubes outside 2 and 3, without restricting their original exponents. For the second bound one companion is a square and the other a cube. Specialize the square to the term labelled 4 for the placement conclusion."
+    },
+    {
+      "role": "reported",
+      "statement": "Both least witnesses exist, and with labels 3,4,P, P≥5 prime, the P-labelled target is prime to six.",
+      "source": "proofs/MixedPowerAssignments.md#a-cube-and-a-fourth-power"
+    }
   ],
   "claim": "If both companions are cubes outside six, P≤(1+√q)^248832. If the companions are a square and a cube, every prime t≥5 on the target gives P≤(1+√t)². Consequently a 3,4,P equality with P>(1+√Q)² must have an even fourth power containing q and an odd cube containing ℓ distinct from q.",
   "connection": "Bounded q bounds all three labels when the two companions are cubes outside six. With square and cube companions the bound uses a prime on the target. In the 3,4,P signature it excludes an even cube or coincident witnesses above the explicit threshold in Q. The least witnesses may both miss the target in the surviving placement.",
   "method": "The cubic covariant has level dividing 2^8 3^5 in the first family and q divides the target. In the second, the twist for the signed 2,3,P equation has a rational elliptic comparison good at t. Bound the nonzero trace norm and then locate both least witnesses using the actual multiplicities.",
   "outcome": "proved",
   "evidence": [
-    {"kind": "written_proof", "covers": "claim", "source": "TwoWitnessExponents.md#when-the-companions-put-a-bound-on-the-target", "scope": "Proves the two inequalities and all signed placements, with small labels and characteristic equal to a witness included."},
-    {"kind": "reference", "covers": "support", "source": "https://www.mathe2.uni-bayreuth.de/stoll/papers/genfermat-final.pdf#page=5", "scope": "Freitas–Naskręcki–Stoll, Lemma 2.3 and Proposition 2.4, compare the signed 2,3,P equation for P≥11 to one of seven rational curves after the specified twist."},
-    {"kind": "reference", "covers": "support", "source": "https://annals.math.princeton.edu/wp-content/uploads/annals-v177-n1-p04-p.pdf#page=25", "scope": "Bennett–Dahmen's cubic covariant level lowering as specialized in CubicSupport.md gives the bounded level including nonrational forms."},
-    {"kind": "lean_proof", "covers": "support", "source": "ThreePowers.lean", "declaration": "Beal.removed_trace_norm_bound", "command": "lake env lean ThreePowers.lean", "scope": "Integer norm divisibility and Weil bounds on all signed conjugates imply the numerical bound for any real prime parameter t>1. The modularity, local comparisons and embedding hypotheses are written inputs."}
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "proofs/TwoWitnessExponents.md#when-the-companions-put-a-bound-on-the-target",
+      "scope": "Proves the two inequalities and all signed placements, with small labels and characteristic equal to a witness included."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://www.mathe2.uni-bayreuth.de/stoll/papers/genfermat-final.pdf#page=5",
+      "scope": "Freitas–Naskręcki–Stoll, Lemma 2.3 and Proposition 2.4, compare the signed 2,3,P equation for P≥11 to one of seven rational curves after the specified twist."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://annals.math.princeton.edu/wp-content/uploads/annals-v177-n1-p04-p.pdf#page=25",
+      "scope": "Bennett–Dahmen's cubic covariant level lowering as specialized in CubicSupport.md gives the bounded level including nonrational forms."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/ThreePowers.lean",
+      "declaration": "Beal.removed_trace_norm_bound",
+      "command": "lake env lean lean/ThreePowers.lean",
+      "scope": "Integer norm divisibility and Weil bounds on all signed conjugates imply the numerical bound for any real prime parameter t>1. The modularity, local comparisons and embedding hypotheses are written inputs."
+    }
   ],
   "remaining": "The two least primes can both miss the target when the cube and fourth power are in the surviving placement. With arbitrary companions the level or the trace degree can grow. A bounded exponent gives fixed-signature finiteness and leaves isolated points open.",
   "related": [
-    {"relation": "depends_on", "id": "target-coprime-to-six-for-a-cube-and-a-fourth"},
-    {"relation": "depends_on", "id": "prime-beyond-three-in-the-cube-free-product"},
-    {"relation": "depends_on", "id": "fourth-power-witness-on-an-odd-term"}
+    {
+      "relation": "depends_on",
+      "id": "target-coprime-to-six-for-a-cube-and-a-fourth"
+    },
+    {
+      "relation": "depends_on",
+      "id": "prime-beyond-three-in-the-cube-free-product"
+    },
+    {
+      "relation": "depends_on",
+      "id": "fourth-power-witness-on-an-odd-term"
+    }
   ]
 }

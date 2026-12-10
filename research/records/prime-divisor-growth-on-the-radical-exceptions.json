@@ -3,7 +3,7 @@
   "schema_version": 2,
   "id": "prime-divisor-growth-on-the-radical-exceptions",
   "question": "How large a prime divisor must each base have when the radical estimate fails?",
-  "source": "PerfectPowerGap.md#prime-growth-in-each-base-on-the-radical-exceptions",
+  "source": "proofs/PerfectPowerGap.md#prime-growth-in-each-base-on-the-radical-exceptions",
   "based_on": "a06431d11097e031c07503683f0f9ad21b194fbe",
   "hypotheses": [
     {
@@ -17,7 +17,7 @@
     {
       "role": "reported",
       "statement": "The primes in any one base bound the height effectively on this branch. In particular H<rad(U)^13 whenever either of the two companion labels is at least four.",
-      "source": "PerfectPowerGap.md#a-height-cutoff-from-any-one-base"
+      "source": "proofs/PerfectPowerGap.md#a-height-cutoff-from-any-one-base"
     }
   ],
   "claim": "An effective absolute D≥2 gives log H≤D^w(P∏_{ℓ|U}log ℓ)² for every base U. Hence the proposed log log H inequality holds with K=2+log D/log 2. For every 0<c<1/2 all three P exceed c log₂H log₃H/log₄H above an effective height depending only on c. Here logⱼ denotes j-fold natural logarithm. With w≤W the bound strengthens to P≫_W √(log H)/(log₂H)^W. If a companion label exceeds three then P>max{H^(1/(13w)),log H/14} at every height.",
@@ -28,13 +28,13 @@
     {
       "kind": "written_proof",
       "covers": "claim",
-      "source": "PerfectPowerGap.md#prime-growth-in-each-base-on-the-radical-exceptions",
+      "source": "proofs/PerfectPowerGap.md#prime-growth-in-each-base-on-the-radical-exceptions",
       "scope": "Proves the product inequality, the proposed all-height bound, the effective large-height threshold for each c<1/2 and the stronger estimates for sparse prime factors. Checks the signed primitive representations, splitting field, threshold transfer and constants independently of all supports and labels."
     },
     {
       "kind": "written_proof",
       "covers": "support",
-      "source": "PerfectPowerGap.md#a-height-cutoff-from-any-one-base",
+      "source": "proofs/PerfectPowerGap.md#a-height-cutoff-from-any-one-base",
       "scope": "An explicit cutoff depending on P and a separate elementary bound involving rad(U) when a companion label exceeds three."
     },
     {
@@ -52,31 +52,37 @@
     {
       "kind": "lean_proof",
       "covers": "support",
-      "source": "ThreePowers.lean",
+      "source": "lean/ThreePowers.lean",
       "declaration": "Beal.prime_growth_cube_form_split",
-      "command": "lake env lean ThreePowers.lean",
+      "command": "lake env lean lean/ThreePowers.lean",
       "scope": "The three linear factors multiply to the binary cubic over any commutative ring at a root of Φ₃."
     },
     {
       "kind": "lean_proof",
       "covers": "support",
-      "source": "ThreePowers.lean",
+      "source": "lean/ThreePowers.lean",
       "declaration": "Beal.prime_growth_cube_value_height",
-      "command": "lake env lean ThreePowers.lean",
+      "command": "lake env lean lean/ThreePowers.lean",
       "scope": "For natural inputs, H²≤N³ both when N=H≥1 and when N is the positive difference of two cubes with larger cube H."
     },
     {
       "kind": "lean_proof",
       "covers": "support",
-      "source": "ThreePowers.lean",
+      "source": "lean/ThreePowers.lean",
       "declaration": "Beal.prime_growth_few_factors",
-      "command": "lake env lean ThreePowers.lean",
+      "command": "lake env lean lean/ThreePowers.lean",
       "scope": "The real inequality replacing log P by log log H in the square-root bound, retaining the actual number w of prime factors. The published arithmetic estimates and unrestricted inversion are in the written proof."
     }
   ],
   "remaining": "The inequalities permit all three largest primes to grow together. Existence of any such equality remains open. No absolute height cutoff or exclusion of an entire Beal signature follows. The effective constants have not been evaluated numerically. The statement about every base requires the radical hypothesis. The binary form estimate on a chosen base opposite two cubes holds independently of it.",
   "related": [
-    {"relation": "extends", "id": "height-from-one-base-on-the-radical-exceptions"},
-    {"relation": "consults", "id": "height-from-any-base-with-bounded-median"}
+    {
+      "relation": "extends",
+      "id": "height-from-one-base-on-the-radical-exceptions"
+    },
+    {
+      "relation": "consults",
+      "id": "height-from-any-base-with-bounded-median"
+    }
   ]
 }

@@ -17,7 +17,7 @@
     {
       "role": "reported",
       "statement": "At H≤R³ a prime at least five of odd multiplicity in XYH necessarily exists. Denote the largest by P.",
-      "source": "SquareBranchCubeRadical.md#the-radical-inequality"
+      "source": "proofs/SquareBranchCubeRadical.md#the-radical-inequality"
     }
   ],
   "claim": "There is an algorithm which, given L alone, returns an upper bound for every height H with H≤R³ and P≤L. In particular one may set L=P for any such equality.",
@@ -28,13 +28,13 @@
     {
       "kind": "written_proof",
       "covers": "support",
-      "source": "OddMultiplicityHeight.md",
+      "source": "proofs/OddMultiplicityHeight.md",
       "scope": "At fixed L all eligible heights form a finite set. On the subrange where a presentation has reciprocal root-index sum below 2/3 the proof gives an explicit height cutoff. In the residual two-cube chart the reduced denominators show where effectiveness is lost."
     },
     {
       "kind": "written_proof",
       "covers": "support",
-      "source": "SquareBranchCubeRadical.md",
+      "source": "proofs/SquareBranchCubeRadical.md",
       "scope": "Excludes the case of an empty odd-multiplicity support above three under H≤R³, at arbitrary height and across all original labels."
     },
     {
@@ -46,16 +46,31 @@
     {
       "kind": "written_proof",
       "covers": "support",
-      "source": "MedianPowerRemainders.md",
+      "source": "proofs/MedianPowerRemainders.md",
       "scope": "Bounds use the median largest base prime as well as a power remainder. The median can depend on primes of even multiplicity above L."
     }
   ],
   "remaining": "The full effective question stays open. The proper-point finiteness theorem supplies no stopping height for the computable list. An effective bound for the eligible points, or another argument using their original powers, would suffice. Odd-multiplicity support controls the twists but leaves even-multiplicity denominator primes above L free.",
   "related": [
-    {"relation": "consults", "id": "finite-heights-with-bounded-odd-multiplicity-primes"},
-    {"relation": "consults", "id": "effective-height-below-two-thirds-for-square-root-indices"},
-    {"relation": "depends_on", "id": "square-branch-height-exceeds-the-cube-of-the-radical"},
-    {"relation": "consults", "id": "finite-square-norm-heights-below-radical-quality-six"},
-    {"relation": "consults", "id": "median-height-from-either-power-remainder"}
+    {
+      "relation": "consults",
+      "id": "finite-heights-with-bounded-odd-multiplicity-primes"
+    },
+    {
+      "relation": "consults",
+      "id": "effective-height-below-two-thirds-for-square-root-indices"
+    },
+    {
+      "relation": "depends_on",
+      "id": "square-branch-height-exceeds-the-cube-of-the-radical"
+    },
+    {
+      "relation": "consults",
+      "id": "finite-square-norm-heights-below-radical-quality-six"
+    },
+    {
+      "relation": "consults",
+      "id": "median-height-from-either-power-remainder"
+    }
   ]
 }

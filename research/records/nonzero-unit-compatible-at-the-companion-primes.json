@@ -3,23 +3,47 @@
   "schema_version": 2,
   "id": "nonzero-unit-compatible-at-the-companion-primes",
   "question": "Can a nonzero global norm-one unit pass the tests at every companion prime?",
-  "source": "CubicNormFactor.md#a-nonzero-unit-compatible-at-all-companion-primes",
+  "source": "proofs/CubicNormFactor.md#a-nonzero-unit-compatible-at-all-companion-primes",
   "based_on": "b8f4699113a33347a9c6c0386b9784372518afa5",
   "hypotheses": [
-    {"role": "setting", "statement": "Take coprime positive cube-free a,b other than (1,1) and the pure cubic field K=Q(∛(a²b)). For a signed primitive pair with nonzero F=ax³+by³ set η_F=(ax+θy)³/(a²F)."},
-    {"role": "extra", "statement": "For the controls take ab prime to 6 and assume F(u,v)=1 for some nonzero signed integers u,v. Infinitely many fixed pairs with a,b>1 have this property. Choose independent odd primes r,s≥5 (allowed equal) and sufficiently large primes p not dividing rsuv with gcd(rs,p−1)=1."}
+    {
+      "role": "setting",
+      "statement": "Take coprime positive cube-free a,b other than (1,1) and the pure cubic field K=Q(∛(a²b)). For a signed primitive pair with nonzero F=ax³+by³ set η_F=(ax+θy)³/(a²F)."
+    },
+    {
+      "role": "extra",
+      "statement": "For the controls take ab prime to 6 and assume F(u,v)=1 for some nonzero signed integers u,v. Infinitely many fixed pairs with a,b>1 have this property. Choose independent odd primes r,s≥5 (allowed equal) and sufficiently large primes p not dividing rsuv with gcd(rs,p−1)=1."
+    }
   ],
   "claim": "The fixed unit ξ=(au+θv)³/a² has nonzero global class modulo p for sufficiently large p. There exist primitive positive x,y with both companion powers exact of labels r,s, such that η_F/ξ is a local p-th power at every place of K over 6abxyp and F is a local p-th power at each underlying rational prime. F can simultaneously have a prime of valuation one elsewhere. For each fixed r,s there are arbitrarily large eligible p.",
   "connection": "The required test at the moving prime divisors of both actual companion powers, as well as at p, need not disqualify a nonzero global unit class. A proof must still use the third power globally or a further consequence of it.",
   "method": "Use a nonaxis norm-one solution to produce the fixed infinite-order unit. At p approximate a scaled reference by two exact power coordinates. Choose the extra coordinate primes by congruences of order greater than three modulo p, so every local unit there is a p-th power in every completion. A separate simple root guarantees a global defect.",
   "outcome": "proved",
   "evidence": [
-    {"kind": "written_proof", "covers": "claim", "source": "CubicNormFactor.md#a-nonzero-unit-compatible-at-all-companion-primes", "scope": "Fixed-pair construction with exact companion powers, all companion prime divisors and a single specified global unit class, for independently chosen r,s and a progression of target primes p."},
-    {"kind": "computation", "covers": "support", "source": "verify_norm_one_cubic_factor.gp", "command": "gp -fq < verify_norm_one_cubic_factor.gp", "domain": "a=1, b=7, (r,s,p)=(5,7,457), L=8128938828911, M=4789118516551.", "scope": "PARI/GP 2.15.4 verifies both powers, prime orders, primitive supports, the multiplicity-one divisor 47 and matching coordinates modulo 457³. The polynomial congruence modulo 457² proves that the reference unit actually has a nonzero local image at some place above 457."}
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "proofs/CubicNormFactor.md#a-nonzero-unit-compatible-at-all-companion-primes",
+      "scope": "Fixed-pair construction with exact companion powers, all companion prime divisors and a single specified global unit class, for independently chosen r,s and a progression of target primes p."
+    },
+    {
+      "kind": "computation",
+      "covers": "support",
+      "source": "scripts/verify_norm_one_cubic_factor.gp",
+      "command": "gp -fq < scripts/verify_norm_one_cubic_factor.gp",
+      "domain": "a=1, b=7, (r,s,p)=(5,7,457), L=8128938828911, M=4789118516551.",
+      "scope": "PARI/GP 2.15.4 verifies both powers, prime orders, primitive supports, the multiplicity-one divisor 47 and matching coordinates modulo 457³. The polynomial congruence modulo 457² proves that the reference unit actually has a nonzero local image at some place above 457."
+    }
   ],
   "remaining": "The designated value in these controls is not a global p-th power. They establish the limit of the companion-place tests and do not refute the effective vanishing question for actual primitive Beal equalities.",
   "related": [
-    {"relation": "depends_on", "id": "ideal-and-unit-criterion-for-the-cubic-factor"},
-    {"relation": "consults", "id": "nonaxis-comparison-at-two-fixed-cube-free-parts"}
+    {
+      "relation": "depends_on",
+      "id": "ideal-and-unit-criterion-for-the-cubic-factor"
+    },
+    {
+      "relation": "consults",
+      "id": "nonaxis-comparison-at-two-fixed-cube-free-parts"
+    }
   ]
 }

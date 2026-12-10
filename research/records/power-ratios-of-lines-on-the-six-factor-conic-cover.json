@@ -3,25 +3,57 @@
   "schema_version": 2,
   "id": "power-ratios-of-lines-on-the-six-factor-conic-cover",
   "question": "Which ratios of linear forms become prime powers after extracting all six labelled conic factors?",
-  "source": "ConicPowerFactors.md#which-exponents-the-linear-relations-transfer",
+  "source": "proofs/ConicPowerFactors.md#which-exponents-the-linear-relations-transfer",
   "based_on": "b95bc9b217879cbb80ef775c4ef1dae9c1cc52ce",
   "hypotheses": [
-    {"role": "setting", "statement": "A soluble allocated conic d_1 x_1²+d_2 x_2²=d_3 x_3² has six distinct marked linear factors on its parameter line over algebraically closed constants k of characteristic zero. Start with two independent homogeneous variables in k(r,s). Each pair has index n_i equal to the selected odd label or to two for a fourth power."},
-    {"role": "extra", "statement": "For this algebraic transfer test adjoin the n_i-th roots of both individual linear factors in every pair. All three coordinate product powers then hold. No rational integer specialization is assumed."}
+    {
+      "role": "setting",
+      "statement": "A soluble allocated conic d_1 x_1²+d_2 x_2²=d_3 x_3² has six distinct marked linear factors on its parameter line over algebraically closed constants k of characteristic zero. Start with two independent homogeneous variables in k(r,s). Each pair has index n_i equal to the selected odd label or to two for a fourth power."
+    },
+    {
+      "role": "extra",
+      "statement": "For this algebraic transfer test adjoin the n_i-th roots of both individual linear factors in every pair. All three coordinate product powers then hold. No rational integer specialization is assumed."
+    }
   ],
   "claim": "For any prime p and any nonproportional homogeneous linear forms M,N over k, M/N is a pth power in the resulting function field exactly when both are proportional to marked lines with p dividing their respective indices. If only one index is divisible by p, no common projective rescaling makes three distinct lines all pth powers. Mixed linear relations with exponents (n_i,n_i,n_j) still occur.",
   "connection": "Identifies the obstruction to a common-exponent transfer by an identity among the proposed linear factors, even after imposing all three original whole-power identities and giving the individual factors roots. It permits additional arithmetic at special integer points.",
   "method": "Parametrize the fixed conic from a coefficient-only rational base point. Bound the integral content by its determinant. Separate the six simple zeros and compute ramification indices along the corresponding lines in the extension containing the six radicals. Apply those valuations to the zero and pole of each ratio.",
   "outcome": "proved",
   "evidence": [
-    {"kind": "written_proof", "covers": "claim", "source": "ConicPowerFactors.md#which-exponents-the-linear-relations-transfer", "scope": "The line valuations have ramification index exactly n_i at marks and one elsewhere. This proves both directions for every prime, including repeated labels and square root indices of two."},
-    {"kind": "written_proof", "covers": "support", "source": "ConicPowerFactors.md#the-six-linear-factors-at-one-primitive-parameter", "scope": "Coefficient-only normalization including axis points, fixed splitting fields, exact exceptional-prime valuation equations, localized ideal classes and correlated unit multipliers on the integer input."},
-    {"kind": "lean_proof", "covers": "support", "source": "ConicPowerFactors.lean", "declaration": "Beal.ConicPowerFactors.coordinate_discriminants", "command": "lean ConicPowerFactors.lean", "scope": "Identifies the three quadratic splitting fields. The generic-cover valuation argument and its stated limits use the written proof."}
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "proofs/ConicPowerFactors.md#which-exponents-the-linear-relations-transfer",
+      "scope": "The line valuations have ramification index exactly n_i at marks and one elsewhere. This proves both directions for every prime, including repeated labels and square root indices of two."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "proofs/ConicPowerFactors.md#the-six-linear-factors-at-one-primitive-parameter",
+      "scope": "Coefficient-only normalization including axis points, fixed splitting fields, exact exceptional-prime valuation equations, localized ideal classes and correlated unit multipliers on the integer input."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/ConicPowerFactors.lean",
+      "declaration": "Beal.ConicPowerFactors.coordinate_discriminants",
+      "command": "lean lean/ConicPowerFactors.lean",
+      "scope": "Identifies the three quadratic splitting fields. The generic-cover valuation argument and its stated limits use the written proof."
+    }
   ],
   "remaining": "An integer solution would carry additional global arithmetic. The argument does not rule out such solutions or bound their labels. A transfer using higher-degree functions or an arithmetic bound on the coupled mixed equations is outside the proved claim.",
   "related": [
-    {"relation": "extends", "id": "two-exponents-from-the-squarefree-part-of-the-product"},
-    {"relation": "consults", "id": "the-smallest-sum-in-the-three-square-classes"},
-    {"relation": "consults", "id": "right-exponent-from-two-squarefree-summand-parts"}
+    {
+      "relation": "extends",
+      "id": "two-exponents-from-the-squarefree-part-of-the-product"
+    },
+    {
+      "relation": "consults",
+      "id": "the-smallest-sum-in-the-three-square-classes"
+    },
+    {
+      "relation": "consults",
+      "id": "right-exponent-from-two-squarefree-summand-parts"
+    }
   ]
 }

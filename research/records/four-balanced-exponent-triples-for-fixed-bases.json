@@ -23,7 +23,7 @@
     {
       "kind": "written_proof",
       "covers": "claim",
-      "source": "BalancedCharacters.md#at-most-four-candidates-with-unrestricted-prime-factors",
+      "source": "proofs/BalancedCharacters.md#at-most-four-candidates-with-unrestricted-prime-factors",
       "scope": "At most four triples pass A^r+B^s≡H modulo N^ceil(e/2)."
     }
   ],

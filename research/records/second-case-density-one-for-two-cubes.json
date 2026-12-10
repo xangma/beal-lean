@@ -18,7 +18,7 @@
     {
       "role": "reported",
       "statement": "Good reduction at p≥17 with p∤c forces exact integer trace equality a_p(E)=a_p(24a4) by Serre (1972, Propositions 11–12) and Hasse's bound, and the Serre–Chebotarev lemma on non-CM curves makes 4p−a_p(24a4)²=3y² have natural density 0.",
-      "source": "SecondCase23pDensity.md"
+      "source": "proofs/SecondCase23pDensity.md"
     }
   ],
   "claim": "Independently of total witness failure (at every height and prime support away from p): (1) whenever p≥17, p≡1 mod 3, and p|ab, exact equality a_p(E_{a,b}^{(-3)})=a_p(24a4) holds, a_p(24a4) is even, and p=(a_p(24a4)/2)²+3y² for some nonzero integer y; (2) the second case p|ab of a³+b³=c^p has no nontrivial primitive solutions on a set of primes of natural density 1; (3) in the surviving two-cube subcase A³+(±B)³=(C₀²)^q of WieferichTotalFailure.md, any surviving q>6.7×10^{15} must satisfy both 2^{q−1}≡1 mod q² and q=(a_q(24a4)/2)²+3y²; and (4) across all 1223 primes 17≤p≤10000, 1202 (98.28%, including 588/609 in p≡1 mod 3) are excluded directly via Freitas and 24a4 without Chen–Siksek Theorem 2.",
@@ -29,35 +29,35 @@
     {
       "kind": "written_proof",
       "covers": "claim",
-      "source": "SecondCase33pDensity.md",
+      "source": "proofs/SecondCase33pDensity.md",
       "scope": "Proves the 24a4 good-reduction trace equation, evenness of a_p(24a4) for p≡1 mod 3, natural density 1 via Serre–Chebotarev and Freitas (2016), the Beal two-cube total-failure corollary, and the finite scan to 10000."
     },
     {
       "kind": "computation",
       "covers": "support",
-      "source": "verify_second_case_33p_density.py",
-      "command": "python3 -I -B verify_second_case_33p_density.py",
+      "source": "scripts/verify_second_case_33p_density.py",
+      "command": "python3 -I -B scripts/verify_second_case_33p_density.py",
       "domain": "Weierstrass invariants of 24a4 and Frobenius traces across all 1223 primes 17≤p≤10000.",
       "scope": "Verifies c4=-32, Δ=-48, j=2048/3, cross-checks ap_24a4_fast vs ap_24a4_euler on 17..79, verifies 4|(p+1−a_p) for all 609 primes p≡1 mod 3, confirms 588/609 exclusions (1202/1223 total) and the 21 collision primes."
     },
     {
       "kind": "lean_proof",
       "covers": "support",
-      "source": "SecondCase33pDensity.lean",
+      "source": "lean/SecondCase33pDensity.lean",
       "declaration": "Beal.SecondCase33pDensity.curve_24a4_invariants",
-      "command": "lake env lean SecondCase33pDensity.lean",
+      "command": "lake env lean lean/SecondCase33pDensity.lean",
       "scope": "Formally proves curve_24a4_invariants (j=2048/3 non-integral), frey_33p_discriminant, even_trace_reduces_four_p_to_p, two_torsion_discriminant_24a4, and two_cube_second_case_even_rhs with standard axioms only."
     },
     {
       "kind": "written_proof",
       "covers": "support",
-      "source": "SecondCase23pDensity.md",
+      "source": "proofs/SecondCase23pDensity.md",
       "scope": "Supplies the Serre–Chebotarev density-0 lemma for 4p−a_p(E')²=3y² on any non-CM elliptic curve E'/ℚ."
     },
     {
       "kind": "written_proof",
       "covers": "support",
-      "source": "WitnessThrough3510.md",
+      "source": "proofs/WitnessThrough3510.md",
       "scope": "Supplies good-reduction exact Frobenius trace equality a_p(E)=a_p(W) for primes p≥17."
     },
     {

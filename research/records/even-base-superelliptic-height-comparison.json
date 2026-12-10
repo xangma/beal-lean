@@ -3,7 +3,7 @@
   "schema_version": 2,
   "id": "even-base-superelliptic-height-comparison",
   "question": "Can the explicit superelliptic height bound contradict the cubic growth of the even base?",
-  "source": "ToricIsogenyHeight.md#testing-a-superelliptic-upper-bound-on-the-even-base",
+  "source": "proofs/ToricIsogenyHeight.md#testing-a-superelliptic-upper-bound-on-the-even-base",
   "based_on": "d8d515c416a52dfb109a1faa809a2bfe0c3418b4",
   "hypotheses": [
     {
@@ -13,7 +13,7 @@
     {
       "role": "reported",
       "statement": "The equality forces log B≫p³, log max(|a|^d,|c|^e)≤(p+C)log B, and distinct primes in B up to X=10^(−6)p² of total log weight at least X/(4φ(de)). The threshold for unrestricted multiplicities can be ineffective and depends on the fixed pair.",
-      "source": "ToricIsogenyHeight.md#forced-primes-up-to-the-square-of-the-exponent"
+      "source": "proofs/ToricIsogenyHeight.md#forced-primes-up-to-the-square-of-the-exponent"
     },
     {
       "role": "extra",
@@ -28,15 +28,15 @@
     {
       "kind": "written_proof",
       "covers": "claim",
-      "source": "ToricIsogenyHeight.md#testing-a-superelliptic-upper-bound-on-the-even-base",
+      "source": "proofs/ToricIsogenyHeight.md#testing-a-superelliptic-upper-bound-on-the-even-base",
       "scope": "Checks all constants in (2.9), the conversion to log B using the reduced denominator, the uniform squarefree-B control for arbitrary scalings, and the two divisor-product limits for each fixed outside pair."
     },
     {
       "kind": "lean_proof",
       "covers": "support",
-      "source": "ThreePowers.lean",
+      "source": "lean/ThreePowers.lean",
       "declaration": "Beal.even_base_binomial_rescale, Beal.even_base_binomial_valuation",
-      "command": "ssh len 'cd /opt/lean/mathlib && PATH=/opt/lean/bin:$PATH lake env lean -j1 --stdin' < ThreePowers.lean",
+      "command": "ssh len 'cd /opt/lean/mathlib && PATH=/opt/lean/bin:$PATH lake env lean -j1 --stdin' < lean/ThreePowers.lean",
       "scope": "Checks the rescaled signed equation and the rational-prime valuation bound for the constant coefficient."
     },
     {

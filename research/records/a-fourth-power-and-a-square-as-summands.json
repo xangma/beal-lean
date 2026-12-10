@@ -6,21 +6,48 @@
   "source": "Results.md#a-fourth-power-and-a-square-on-distinct-terms",
   "based_on": "dbf1e08dfd3840bc53d4926cd1a7343ad0c0881f",
   "hypotheses": [
-    {"role": "setting", "statement": "Let X+Y=H be a positive primitive equality in three nonunit integer powers of exponent at least three. Heights, labels and supports are unrestricted."},
-    {"role": "extra", "statement": "One of X,Y is an actual fourth power and the other an actual square. Both are the positive summands."}
+    {
+      "role": "setting",
+      "statement": "Let X+Y=H be a positive primitive equality in three nonunit integer powers of exponent at least three. Heights, labels and supports are unrestricted."
+    },
+    {
+      "role": "extra",
+      "statement": "One of X,Y is an actual fourth power and the other an actual square. Both are the positive summands."
+    }
   ],
   "claim": "There is no such equality, in either order of the summands.",
   "connection": "This published-theorem corollary excludes this placement for an individual counterexample at every height. A fourth power and a square on opposite sides require a separate argument.",
   "method": "The squared summand is b^(2m) for m≥2 since it also has a whole power label greater than two. Use a^(2m)+b^4=c³ at height exponent three, and the coefficient-one fourth-power-plus-square theorem at all height exponents at least four.",
   "outcome": "proved",
   "evidence": [
-    {"kind": "written_proof", "covers": "claim", "source": "Results.md#a-fourth-power-and-a-square-on-distinct-terms", "scope": "Derives the even exponent at least four from the two original power conditions on the squared term, checks coprimality and nonzero bases, and exhausts the possibilities for the height exponent using the two published results."},
-    {"kind": "reference", "covers": "support", "source": "https://personal.math.ubc.ca/~bennett/BeChDaYa-IJNT-2015.pdf#page=17", "scope": "Bennett–Chen–Dahmen–Yazdani, Proposition 23 in §4.4.1, excludes a^(2n)+b⁴=c³ in nonzero coprime integers for every integer n≥2."},
-    {"kind": "reference", "covers": "support", "source": "https://people.math.wisc.edu/~ellenberg/BeElNgdraftFINAL.pdf#page=1", "scope": "Bennett–Ellenberg–Ng Theorem 1 excludes A⁴+B²=C^n for coprime nonzero A,B and n≥4. The exceptional solution for the coefficient-two equation falls outside this application."}
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "Results.md#a-fourth-power-and-a-square-on-distinct-terms",
+      "scope": "Derives the even exponent at least four from the two original power conditions on the squared term, checks coprimality and nonzero bases, and exhausts the possibilities for the height exponent using the two published results."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://personal.math.ubc.ca/~bennett/BeChDaYa-IJNT-2015.pdf#page=17",
+      "scope": "Bennett–Chen–Dahmen–Yazdani, Proposition 23 in §4.4.1, excludes a^(2n)+b⁴=c³ in nonzero coprime integers for every integer n≥2."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://people.math.wisc.edu/~ellenberg/BeElNgdraftFINAL.pdf#page=1",
+      "scope": "Bennett–Ellenberg–Ng Theorem 1 excludes A⁴+B²=C^n for coprime nonzero A,B and n≥4. The exceptional solution for the coefficient-two equation falls outside this application."
+    }
   ],
   "remaining": "The signed difference of a fourth power and another squared term, where one of the two is the height, is outside this sum-of-powers corollary.",
   "related": [
-    {"relation": "consults", "id": "at-most-one-whole-fourth-power"},
-    {"relation": "consults", "id": "fourth-power-on-the-square-branch-at-any-height"}
+    {
+      "relation": "consults",
+      "id": "at-most-one-whole-fourth-power"
+    },
+    {
+      "relation": "consults",
+      "id": "fourth-power-on-the-square-branch-at-any-height"
+    }
   ]
 }

@@ -13,7 +13,7 @@
     {
       "role": "reported",
       "statement": "Under total witness failure with max I ≤ 6.7×10^{15}, E has label 3 or 4, no prime ≥5 is shared, I⊆{1093, 3511}, and p∤v_2(E) for every p∈I (with no p∈I dividing E by Darmon–Merel).",
-      "source": "WieferichTotalFailure.md"
+      "source": "proofs/WieferichTotalFailure.md"
     },
     {
       "role": "reported",
@@ -34,35 +34,35 @@
     {
       "kind": "written_proof",
       "covers": "claim",
-      "source": "WitnessThrough3510.md",
+      "source": "proofs/WitnessThrough3510.md",
       "scope": "Proves the good-reduction trace equality for p≥17 and p|ab, the exclusions of 1093|a, (4|a ∧ 1093|b), and 3511|b, the 288a1 characterization for 3511|a, unconditional witness existence through max I≤3510, and the exact three-case classification through max I≤6.7×10^{15}."
     },
     {
       "kind": "computation",
       "covers": "support",
-      "source": "verify_witness_through_3510.py",
-      "command": "python3 -I -B verify_witness_through_3510.py",
+      "source": "scripts/verify_witness_through_3510.py",
+      "command": "python3 -I -B scripts/verify_witness_through_3510.py",
       "domain": "Base-two Wieferich primes in [5, 3510], exact discriminants of all seven FNS curves, Frobenius traces a_{1093} and a_{3511} by both Euler criterion and direct point counting, j=0 and j=1728 trace sets over 𝔽_{1093} and 𝔽_{3511}, and mod-4/8/9 residue checks.",
       "scope": "Verifies W_2∩[5,3510]={1093}, {2,3}-supported discriminants, all 14 FNS trace values, and disjointness eliminating 1093|a, (4|a ∧ 1093|b), and 3511|b."
     },
     {
       "kind": "lean_proof",
       "covers": "support",
-      "source": "WitnessThrough3510.lean",
+      "source": "lean/WitnessThrough3510.lean",
       "declaration": "Beal.WitnessThrough3510.hasse_forces_exact_trace_eq",
-      "command": "lake env lean WitnessThrough3510.lean",
+      "command": "lake env lean lean/WitnessThrough3510.lean",
       "scope": "Formally proves hasse_forces_exact_trace_eq (for p≥17), mod_24_and_cm_identities, square_mod_4_ne_two, survivor_3511_c_mod_8, trace_disjointness_1093, and trace_disjointness_3511 with standard axioms only."
     },
     {
       "kind": "written_proof",
       "covers": "support",
-      "source": "WieferichTotalFailure.md",
+      "source": "proofs/WieferichTotalFailure.md",
       "scope": "Supplies the collapse of total witness failure for max I≤6.7×10^{15} to E of label 3 or 4, no shared primes ≥5, I⊆{1093,3511}, and p∤v_2(E)."
     },
     {
       "kind": "written_proof",
       "covers": "support",
-      "source": "FourthPowerAndSquare.md",
+      "source": "proofs/FourthPowerAndSquare.md",
       "scope": "Excludes two fourth powers at every height."
     },
     {

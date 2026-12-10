@@ -34,23 +34,23 @@
     {
       "kind": "written_proof",
       "covers": "claim",
-      "source": "ThreeFivePSecondCase.md",
+      "source": "proofs/ThreeFivePSecondCase.md",
       "scope": "Complete proof of Theorems A and B for X⁵+Y³=Z^p with 30∤Z and p∉P: split-RM trace pinning and forced inert toric sign, all-prime Class (Z) exclusion of p|Z, all-prime 27a mod-√5 exclusion on p≡11,59 mod 60 (and p|X on 11,41 mod 60), 2-prime endomorphism certification and Lombardo–Chebotarev density-1 exclusion of Class (S) across p|XYZ, and Cartier–Manin + Tate isogeny exclusion of p|Y in Class (Z) for all p≢-1 mod 15."
     },
     {
       "kind": "computation",
       "covers": "support",
-      "source": "verify_three_five_p_second_case.py",
-      "command": "python3 -I -B verify_three_five_p_second_case.py",
+      "source": "scripts/verify_three_five_p_second_case.py",
+      "command": "python3 -I -B scripts/verify_three_five_p_second_case.py",
       "domain": "Exact nodal polynomial and E_3^+(s) invariants; all 10 primes p≡1 mod 5 in [11,200] for J_{0,1}, J_{0,27}; all 78 split primes in [7,1000] for mod-√5 congruence with 27a1; exact traces at p∈{19,31,61}; all 325 split primes in [17,5000] and all 24 inert primes in [17,250] for J_{-1/8}, J_{9/8}; all 22 primes in [7,100] (all 8 classes mod 15) for Cartier–Manin invariants; and GL₂(𝔽_ℓ) fiber counts for ℓ∈{7,11}.",
       "scope": "Verifies nodal factorization, branch norm 45, j=-12288000 and j=0, 10/10 order-5 divisibility and trace ≡2 mod √5, 0/78 mod-√5 mismatches (42/42 zeros at p≡11,29,41,59 mod 60), 2-prime End=ℚ(√5) norms, 0/325 split collisions (all 7 |s₁|=2 candidates fail Hasse–Witt det≡1), 0/24 inert collisions (a_{(p)}≢-1,0,+1 mod p), exact Cartier–Manin (p-rank, a) table across all 8 classes mod 15, and exact GL₂ fiber max ℓ²+ℓ."
     },
     {
       "kind": "lean_proof",
       "covers": "support",
-      "source": "ThreeFivePSecondCase.lean",
+      "source": "lean/ThreeFivePSecondCase.lean",
       "declaration": "Beal.ThreeFivePSecondCase.nodal_factorization_and_branch_norm",
-      "command": "lake env lean ThreeFivePSecondCase.lean",
+      "command": "lake env lean lean/ThreeFivePSecondCase.lean",
       "scope": "Formally proves nodal_factorization_and_branch_norm, order_five_divisor_identity, order_five_trace_ne_pm_one, ghost_mod5_cm_j_invariants, ghost_endomorphism_discriminants, j0_cartier_manin_pattern, and wreath_chebotarev_density_bounds with standard axioms only."
     },
     {

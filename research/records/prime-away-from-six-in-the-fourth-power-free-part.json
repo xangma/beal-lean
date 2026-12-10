@@ -3,31 +3,97 @@
   "schema_version": 2,
   "id": "prime-away-from-six-in-the-fourth-power-free-part",
   "question": "Must a prime at least five survive after removing fourth powers?",
-  "source": "FreyDivisionFields.md#a-prime-away-from-six-after-removing-fourth-powers",
+  "source": "proofs/FreyDivisionFields.md#a-prime-away-from-six-after-removing-fourth-powers",
   "based_on": "aa859a2cfcd55f0b7e01032dff595aa19a501b15",
   "hypotheses": [
-    {"role": "setting", "statement": "Let X=Aʳ, Y=Bˢ and H=Cᵘ=X+Y be positive and primitive. The three reduced exponents independently range over 4 and all odd primes. The bases exceed one, the terms are pairwise coprime and the even term is divisible by eight. These facts hold at every height."},
-    {"role": "setting", "statement": "For each positive integer N, let K₄(N) be the product of the prime powers with exponent vℓ(N) reduced modulo four to 0,1,2,3. The primes and valuations in the three original bases are unrestricted."}
+    {
+      "role": "setting",
+      "statement": "Let X=Aʳ, Y=Bˢ and H=Cᵘ=X+Y be positive and primitive. The three reduced exponents independently range over 4 and all odd primes. The bases exceed one, the terms are pairwise coprime and the even term is divisible by eight. These facts hold at every height."
+    },
+    {
+      "role": "setting",
+      "statement": "For each positive integer N, let K₄(N) be the product of the prime powers with exponent vℓ(N) reduced modulo four to 0,1,2,3. The primes and valuations in the three original bases are unrestricted."
+    }
   ],
   "claim": "For every equality in this setting there is a prime ℓ≥5 dividing K₄(XYH), equivalently a prime ℓ≥5 for which 4 does not divide vℓ(XYH).",
   "connection": "This excludes every primitive counterexample whose fourth-power-free factors use only 2 and 3, even with arbitrary other prime factors in the fourth powers. At the supplied prime the classical Frey curve has inertia of order two or four on its full 8-torsion.",
   "method": "Extract fourth powers. Of the 100 ordered coefficient assignments at 2 and 3, every pattern can be treated by writing the odd terms as x⁴ and 3ʲz⁴. Modulo eight the even term must be their difference, with j=0 or 2. The pure difference theorem treats j=0. For j=2, reduction modulo sixteen and three leaves Lucas's single quartic. Check its only primitive positive point against the original exponent on H. Apply Tate uniformization at the forced prime.",
   "outcome": "proved",
   "evidence": [
-    {"kind": "written_proof", "covers": "claim", "source": "FreyDivisionFields.md#a-prime-away-from-six-after-removing-fourth-powers", "scope": "Reconciles every coefficient assignment at 2 and 3 in both positive placements. The difference theorem and Lucas's equal-coordinate classification leave only 1+8=9, which fails the right-hand power condition. For m=vℓ(XYH) the full 8-torsion inertia has order 4/gcd(4,m) at the supplied prime."},
-    {"kind": "written_proof", "covers": "support", "source": "Results.md#a-prime-away-from-six-after-removing-fourth-powers", "scope": "Unique factorization and pairwise coprimality reduce failure to 100 ordered coefficient assignments independently of the exponents and base supports."},
-    {"kind": "reference", "covers": "support", "source": "https://personal.math.ubc.ca/~bennett/Bennett-BullAusMS-2021.pdf#page=1", "scope": "The opening of §1 states the established impossibility of x⁴−y⁴=wⁿ for coprime positive x,y, positive w and n≥2. This is the pure difference result, independent of the later asymptotic bounds with extra coefficients."},
-    {"kind": "reference", "covers": "support", "source": "https://www.numdam.org/article/NAM_1877_2_16__409_1.pdf#page=8", "scope": "Lucas, Remarque I, printed page 415, gives equality of the positive variables for 9z⁴−w⁴=8v⁴ taken separately. Hence (x,y,z)=(1,1,1) is the only primitive positive point on x⁴+8y⁴=9z⁴."},
-    {"kind": "lean_proof", "covers": "support", "source": "ThreePowers.lean", "declaration": "Beal.fourth_remainder_odd_terms", "command": "lake env lean ThreePowers.lean", "scope": "Checks odd fourth powers modulo sixteen and the sum and difference restrictions modulo eight for all four exponents of the coefficient three."},
-    {"kind": "lean_proof", "covers": "support", "source": "ThreePowers.lean", "declaration": "Beal.fourth_remainder_nine_signs", "command": "lake env lean ThreePowers.lean", "scope": "Checks both signs modulo sixteen for all possible exponents of two, and excludes x⁴=9z⁴+8y⁴ modulo three whenever y is a unit."},
-    {"kind": "lean_proof", "covers": "support", "source": "ThreePowers.lean", "declaration": "Beal.nine_not_higher_power", "command": "lake env lean ThreePowers.lean", "scope": "The valuation at three proves aᵈ≠9 for every natural base and every exponent d≥3. The cited global quartic theorems enter in the written proof."},
-    {"kind": "reference", "covers": "support", "source": "https://people.math.harvard.edu/~ctm/home/text/others/tate/tate-unif/tate-unif.pdf#page=18", "scope": "Tate's description of the finite-order points gives the 8-torsion field by adjoining μ₈ and an eighth root of the parameter after splitting multiplicative reduction."},
-    {"kind": "written_proof", "covers": "support", "source": "ModularDegree.md", "scope": "At each odd prime dividing XYH a primitive sum gives multiplicative reduction and minimal Frey discriminant valuation twice the valuation of XYH."}
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "proofs/FreyDivisionFields.md#a-prime-away-from-six-after-removing-fourth-powers",
+      "scope": "Reconciles every coefficient assignment at 2 and 3 in both positive placements. The difference theorem and Lucas's equal-coordinate classification leave only 1+8=9, which fails the right-hand power condition. For m=vℓ(XYH) the full 8-torsion inertia has order 4/gcd(4,m) at the supplied prime."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "Results.md#a-prime-away-from-six-after-removing-fourth-powers",
+      "scope": "Unique factorization and pairwise coprimality reduce failure to 100 ordered coefficient assignments independently of the exponents and base supports."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://personal.math.ubc.ca/~bennett/Bennett-BullAusMS-2021.pdf#page=1",
+      "scope": "The opening of §1 states the established impossibility of x⁴−y⁴=wⁿ for coprime positive x,y, positive w and n≥2. This is the pure difference result, independent of the later asymptotic bounds with extra coefficients."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://www.numdam.org/article/NAM_1877_2_16__409_1.pdf#page=8",
+      "scope": "Lucas, Remarque I, printed page 415, gives equality of the positive variables for 9z⁴−w⁴=8v⁴ taken separately. Hence (x,y,z)=(1,1,1) is the only primitive positive point on x⁴+8y⁴=9z⁴."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/ThreePowers.lean",
+      "declaration": "Beal.fourth_remainder_odd_terms",
+      "command": "lake env lean lean/ThreePowers.lean",
+      "scope": "Checks odd fourth powers modulo sixteen and the sum and difference restrictions modulo eight for all four exponents of the coefficient three."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/ThreePowers.lean",
+      "declaration": "Beal.fourth_remainder_nine_signs",
+      "command": "lake env lean lean/ThreePowers.lean",
+      "scope": "Checks both signs modulo sixteen for all possible exponents of two, and excludes x⁴=9z⁴+8y⁴ modulo three whenever y is a unit."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/ThreePowers.lean",
+      "declaration": "Beal.nine_not_higher_power",
+      "command": "lake env lean lean/ThreePowers.lean",
+      "scope": "The valuation at three proves aᵈ≠9 for every natural base and every exponent d≥3. The cited global quartic theorems enter in the written proof."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://people.math.harvard.edu/~ctm/home/text/others/tate/tate-unif/tate-unif.pdf#page=18",
+      "scope": "Tate's description of the finite-order points gives the 8-torsion field by adjoining μ₈ and an eighth root of the parameter after splitting multiplicative reduction."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "proofs/ModularDegree.md",
+      "scope": "At each odd prime dividing XYH a primitive sum gives multiplicative reduction and minimal Frey discriminant valuation twice the valuation of XYH."
+    }
   ],
   "remaining": "A prime ℓ≥5 must divide a single odd-labelled term with multiplicity indivisible by four, but its size, its placement and any contradiction from the resulting ramification remain open. The witness may itself be an exponent prime.",
   "related": [
-    {"relation": "consults", "id": "isogeny-lift-after-adjoining-the-three-power-roots"},
-    {"relation": "consults", "id": "odd-witness-away-from-exponent"},
-    {"relation": "consults", "id": "fourth-powers-and-repeated-exponents-rule-out-rational-halves"}
+    {
+      "relation": "consults",
+      "id": "isogeny-lift-after-adjoining-the-three-power-roots"
+    },
+    {
+      "relation": "consults",
+      "id": "odd-witness-away-from-exponent"
+    },
+    {
+      "relation": "consults",
+      "id": "fourth-powers-and-repeated-exponents-rule-out-rational-halves"
+    }
   ]
 }

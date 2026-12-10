@@ -6,31 +6,98 @@
   "source": "Results.md#the-gap-invariant-after-extracting-the-height-power",
   "based_on": "474466fa8f20eeaa4c699bc3c00db7bb0469329e",
   "hypotheses": [
-    {"role": "setting", "statement": "Take a primitive X+Y=H=C^p in three nonunit whole powers, X>Y>1. Set g=X−Y and N=sf(XYHg). Fix N with all ranks, supports and placements allowed and with independent reduced exponents (4 or odd primes). The question includes a least-height counterexample, without requiring minimality for an exponent bound."},
-    {"role": "reported", "statement": "For odd C and large prime p, the oriented class is principal if p does not divide the class number of Q(√(−sf(X)sf(Y))). Its conjugate pair gives α^p=√X+i√Y, β=conjugate(α), C=L+M, X=LV², Y=MU². The known tests identify when p² corrects an original exponent on a prefactor. The possible quadratic fields are finite at fixed N.", "source": "ComplementaryLehmerPowers.md#a-common-integral-generator"},
-    {"role": "extra", "statement": "The simple principal factorization is used first on the odd-height branch above the class-number cutoff. Oddness is a case restriction. For even C the ideal factor at 2 must be included before drawing any corresponding conclusion."},
-    {"role": "reported", "statement": "In any coprime positive sum, an actual odd divisor of a nonunit smaller summand that is a whole power bounds its exponent in terms of that divisor and the gap invariant of that sum. The height consequence applies to the original three-power input if one of its own labels is thereby bounded.", "source": "SmallerSummandRoots.md#lowering-at-the-actual-prime"}
+    {
+      "role": "setting",
+      "statement": "Take a primitive X+Y=H=C^p in three nonunit whole powers, X>Y>1. Set g=X−Y and N=sf(XYHg). Fix N with all ranks, supports and placements allowed and with independent reduced exponents (4 or odd primes). The question includes a least-height counterexample, without requiring minimality for an exponent bound."
+    },
+    {
+      "role": "reported",
+      "statement": "For odd C and large prime p, the oriented class is principal if p does not divide the class number of Q(√(−sf(X)sf(Y))). Its conjugate pair gives α^p=√X+i√Y, β=conjugate(α), C=L+M, X=LV², Y=MU². The known tests identify when p² corrects an original exponent on a prefactor. The possible quadratic fields are finite at fixed N.",
+      "source": "proofs/ComplementaryLehmerPowers.md#a-common-integral-generator"
+    },
+    {
+      "role": "extra",
+      "statement": "The simple principal factorization is used first on the odd-height branch above the class-number cutoff. Oddness is a case restriction. For even C the ideal factor at 2 must be included before drawing any corresponding conclusion."
+    },
+    {
+      "role": "reported",
+      "statement": "In any coprime positive sum, an actual odd divisor of a nonunit smaller summand that is a whole power bounds its exponent in terms of that divisor and the gap invariant of that sum. The height consequence applies to the original three-power input if one of its own labels is thereby bounded.",
+      "source": "proofs/SmallerSummandRoots.md#lowering-at-the-actual-prime"
+    }
   ],
   "claim": "Determine whether the height-root factorization produces a smaller coprime sum with gap invariant bounded in terms of the original N, a nonunit smaller summand retaining an original exponent and an actual odd divisor bounded in terms of N. Identify which of these conditions can hold together, including when the prime is supplied by the squarefree part of the original larger summand. Account for the separate even-height correction.",
   "connection": "A transfer at bounded invariant and bounded divisor would bound the surviving original exponent, hence give finitely many original heights for each fixed N on the covered placements. The smaller-summand exponent theorem uses only that one power. A descent by minimality requires three actual nonunit powers in the smaller sum. Finiteness at one N still allows isolated equalities and varying N.",
   "method": "Use the existing two complementary Lehmer power factors on the same integer point. On the odd principal branch factor g through L−M and the signed quotient (α^(2p)+β^(2p))/(α²+β²). Determine its primes, their full multiplicities using the squarefree g, its sign, and corrections at the index p and at 2. Recover sf(LMC|L−M|) and the ordering of L,M together, then test the actual whole exponent and its actual prime. At even height examine the known dyadic ideal correction.",
   "outcome": "open",
   "evidence": [
-    {"kind": "written_proof", "covers": "support", "source": "ExtractedHeightGap.md", "scope": "The ordering and invariant are classified at every height above an effective p threshold. The only reversed ordering has p|g, p=7 mod 8 and N'=Np. The comparison field then ramifies at p. The odd-height extraction is obstructed at a split dyadic prime for even C."},
-    {"kind": "written_proof", "covers": "support", "source": "ExtractedHeightGap.md#effective-subrange-with-a-smooth-descended-coordinate", "scope": "A fixed support on one descended coordinate gives an effective original height bound at bounded new invariant. Smoothness of the descended gap also controls the exceptional index."},
-    {"kind": "written_proof", "covers": "support", "source": "ComplementaryLehmerPowers.md#the-exact-power-test", "scope": "Determines the powers on both original prefactors and their complementary Lehmer factors for the odd principal height. It does not determine the gap class or the smaller prefactor for this transfer."},
-    {"kind": "written_proof", "covers": "support", "source": "QuadraticPowerDescent.md#even-right-base", "scope": "Gives the dyadic correction to the oriented height ideal and the distinct class-number alternative at even height."},
-    {"kind": "written_proof", "covers": "support", "source": "CompanionGapDenominators.md#effective-cutoff-and-outstanding-case", "scope": "The controlled-second-denominator result identifies the new obstruction on g at large exponents and leaves the case of uncontrolled primes on both denominators."},
-    {"kind": "written_proof", "covers": "support", "source": "SmallerSummandRoots.md", "scope": "Bounds the exponent of the smaller whole power using an actual odd divisor and the gap invariant. Only this one whole power is needed for the exponent estimate."},
-    {"kind": "reference", "covers": "support", "source": "https://oskar-bordeaux.fr/handle/20.500.12278/166397?show=full", "scope": "Bilu–Hanrot–Voutier give primitive divisors beyond index 30 for eligible Lehmer pairs. The order, index-prime exceptions and parity of every multiplicity used in the proposed transfer need separate checks."}
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "proofs/ExtractedHeightGap.md",
+      "scope": "The ordering and invariant are classified at every height above an effective p threshold. The only reversed ordering has p|g, p=7 mod 8 and N'=Np. The comparison field then ramifies at p. The odd-height extraction is obstructed at a split dyadic prime for even C."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "proofs/ExtractedHeightGap.md#effective-subrange-with-a-smooth-descended-coordinate",
+      "scope": "A fixed support on one descended coordinate gives an effective original height bound at bounded new invariant. Smoothness of the descended gap also controls the exceptional index."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "proofs/ComplementaryLehmerPowers.md#the-exact-power-test",
+      "scope": "Determines the powers on both original prefactors and their complementary Lehmer factors for the odd principal height. It does not determine the gap class or the smaller prefactor for this transfer."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "proofs/QuadraticPowerDescent.md#even-right-base",
+      "scope": "Gives the dyadic correction to the oriented height ideal and the distinct class-number alternative at even height."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "proofs/CompanionGapDenominators.md#effective-cutoff-and-outstanding-case",
+      "scope": "The controlled-second-denominator result identifies the new obstruction on g at large exponents and leaves the case of uncontrolled primes on both denominators."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "proofs/SmallerSummandRoots.md",
+      "scope": "Bounds the exponent of the smaller whole power using an actual odd divisor and the gap invariant. Only this one whole power is needed for the exponent estimate."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://oskar-bordeaux.fr/handle/20.500.12278/166397?show=full",
+      "scope": "Bilu–Hanrot–Voutier give primitive divisors beyond index 30 for eligible Lehmer pairs. The order, index-prime exceptions and parity of every multiplicity used in the proposed transfer need separate checks."
+    }
   ],
   "remaining": "For unbounded p, extracting the odd height cannot transfer a given bounded divisor on X to the smaller prefactor at bounded N'. At N'=N an independent bounded divisor of the smaller M already divides Y, and p|M can lose its original exponent. When L is smaller the available estimate uses Np. The true powers have yet to exclude these regimes, supply smoothness, or control a different corrected sum for even C. Uniform fixed-N finiteness and Beal remain open.",
   "related": [
-    {"relation": "extends", "id": "a-companion-exponent-from-the-gap-curve-denominators"},
-    {"relation": "depends_on", "id": "complementary-lehmer-power-factors-of-a-primitive-sum"},
-    {"relation": "depends_on", "id": "an-odd-prime-bounds-the-smaller-summand-exponent"},
-    {"relation": "consults", "id": "a-companion-label-bound-with-a-controlled-second-pole"},
-    {"relation": "consults", "id": "one-bounded-label-gives-finite-heights-on-the-summand-gap-curve"},
-    {"relation": "consults", "id": "right-exponent-from-two-squarefree-summand-parts"}
+    {
+      "relation": "extends",
+      "id": "a-companion-exponent-from-the-gap-curve-denominators"
+    },
+    {
+      "relation": "depends_on",
+      "id": "complementary-lehmer-power-factors-of-a-primitive-sum"
+    },
+    {
+      "relation": "depends_on",
+      "id": "an-odd-prime-bounds-the-smaller-summand-exponent"
+    },
+    {
+      "relation": "consults",
+      "id": "a-companion-label-bound-with-a-controlled-second-pole"
+    },
+    {
+      "relation": "consults",
+      "id": "one-bounded-label-gives-finite-heights-on-the-summand-gap-curve"
+    },
+    {
+      "relation": "consults",
+      "id": "right-exponent-from-two-squarefree-summand-parts"
+    }
   ]
 }

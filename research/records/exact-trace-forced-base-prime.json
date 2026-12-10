@@ -3,7 +3,7 @@
   "schema_version": 2,
   "id": "exact-trace-forced-base-prime",
   "question": "Can an exact trace force a prime congruent to one into the even base?",
-  "source": "ExactTracePrimes.md",
+  "source": "proofs/ExactTracePrimes.md",
   "based_on": "f9f59b9da58c83a423beef341c93fafa8fb17622",
   "hypotheses": [
     {
@@ -13,7 +13,7 @@
     {
       "role": "reported",
       "statement": "Above a pair-dependent ineffective cutoff for p, the full plus system in an ordering supplied by the equality is residually reducible at every coefficient prime above p. At a good place of norm Q its signed trace is Q+1 modulo p in the ring of integers of the real multiplication field, with all conjugates of absolute value at most 2√Q.",
-      "source": "ToricIsogenyHeight.md#forced-primes-up-to-the-square-of-the-exponent"
+      "source": "proofs/ToricIsogenyHeight.md#forced-primes-up-to-the-square-of-the-exponent"
     },
     {
       "role": "extra",
@@ -28,35 +28,47 @@
     {
       "kind": "written_proof",
       "covers": "support",
-      "source": "ToricIsogenyHeight.md#forced-primes-up-to-the-square-of-the-exponent",
+      "source": "proofs/ToricIsogenyHeight.md#forced-primes-up-to-the-square-of-the-exponent",
       "scope": "The existing distance inequality cannot force q≡1 modulo p, for which Q+1 is 2 modulo p. Its good-reduction statement and bound at all coefficient primes supply the exact-trace test."
     },
     {
       "kind": "written_proof",
       "covers": "support",
-      "source": "FreyWitnessFrobenius.md#what-the-equality-supplies-at-two-places",
+      "source": "proofs/FreyWitnessFrobenius.md#what-the-equality-supplies-at-two-places",
       "scope": "Every prime in the forbidden set is 1 modulo p. The local comparison also depends on the extracted coefficients and the retained witness."
     },
     {
       "kind": "written_proof",
       "covers": "support",
-      "source": "ExactTracePrimes.md#which-smooth-parameters-the-powers-permit",
+      "source": "proofs/ExactTracePrimes.md#which-smooth-parameters-the-powers-permit",
       "scope": "The two orderings have isomorphic full Euler quotients. Every finite list of smooth parameters lifts to one exact positive integer three-power sum with dyadic primitivity and unit coordinates at the prescribed primes. It has common factors elsewhere. Only a smooth fibre in the specific ordinary elliptic-power isogeny class can survive."
     },
     {
       "kind": "computation",
       "covers": "support",
-      "source": "verify_exact_trace_prime.py",
-      "command": "python3 -B verify_exact_trace_prime.py",
+      "source": "scripts/verify_exact_trace_prime.py",
+      "command": "python3 -B scripts/verify_exact_trace_prime.py",
       "domain": "d=7, e=23, p=107, q=643, all 641 smooth residues and the first two primitive deck characters over F_(643²) as needed.",
       "scope": "Only 267 passes character 1. Character 2 gives 240 there, contradicting the required 4. Both values at 267 are checked independently by direct sums. This is a local obstruction under the residual comparison. The unconditional cutoff at p=107 has not been verified."
     }
   ],
   "remaining": "There are unbounded eligible pairs for every fixed d,e. It remains to prove that in an unbounded family the actual smooth curve misses the required isogeny class for every parameter, or that qualifying short primes kill the forward unit space. The distinct witness at the even exponent is now guaranteed for large p, including Wieferich p. The same forced q would still have to belong to the coefficient- and witness-dependent classical forbidden set. The unrestricted-multiplicity cutoff is ineffective.",
   "related": [
-    {"relation": "depends_on", "id": "both-outside-primes-divide-the-even-base-at-large-exponents"},
-    {"relation": "consults", "id": "even-base-superelliptic-height-comparison"},
-    {"relation": "consults", "id": "simultaneous-singleton-witnesses"},
-    {"relation": "consults", "id": "force-forbidden-base-divisor"}
+    {
+      "relation": "depends_on",
+      "id": "both-outside-primes-divide-the-even-base-at-large-exponents"
+    },
+    {
+      "relation": "consults",
+      "id": "even-base-superelliptic-height-comparison"
+    },
+    {
+      "relation": "consults",
+      "id": "simultaneous-singleton-witnesses"
+    },
+    {
+      "relation": "consults",
+      "id": "force-forbidden-base-divisor"
+    }
   ]
 }

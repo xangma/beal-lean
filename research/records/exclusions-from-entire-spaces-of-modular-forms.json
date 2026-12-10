@@ -23,7 +23,7 @@
     {
       "kind": "written_proof",
       "covers": "claim",
-      "source": "WholeFreySpaces.md#the-six-exact-newspaces",
+      "source": "proofs/WholeFreySpaces.md#the-six-exact-newspaces",
       "scope": "No equality of that shape exists at any height. The second base and all of its prime multiplicities are unrestricted."
     }
   ],

@@ -13,7 +13,7 @@
     {
       "role": "setting",
       "statement": "Let Q_n be the product of the new odd primes that occur exactly once in the next step’s three linear factors. The note identifies them by two reduction conditions.",
-      "source": "CohnHeight.md"
+      "source": "proofs/CohnHeight.md"
     }
   ],
   "claim": "For every n ≥ 0, H_(n+1)^6 ≤ 2^96 R_(n+1)^7 implies H_n^13 ≤ 2^192 Q_n^7.",
@@ -24,16 +24,16 @@
     {
       "kind": "written_proof",
       "covers": "claim",
-      "source": "CohnHeight.md",
+      "source": "proofs/CohnHeight.md",
       "scope": "The orbit and reduction arguments identify Q_n and give the necessary prime-product implication."
     },
     {
       "kind": "lean_proof",
       "covers": "support",
-      "source": "Beal.lean",
+      "source": "lean/Beal.lean",
       "scope": "The conditional integer inequality supplies the numerical step of the orbit argument.",
       "declaration": "Beal.cohn_simple_prime_product",
-      "command": "lake env lean Beal.lean",
+      "command": "lake env lean lean/Beal.lean",
       "revision": "6542ea6d2a5de9b9a5e0b8152069d0fcea0261e9"
     }
   ],

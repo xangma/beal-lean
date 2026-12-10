@@ -23,7 +23,7 @@
     {
       "kind": "written_proof",
       "covers": "claim",
-      "source": "MovingSupportRunge.md",
+      "source": "proofs/MovingSupportRunge.md",
       "scope": "There is a computable bound p≤P(d,e,H) independent of the other primes and their sizes. This includes any fixed maximum number of odd prime divisors."
     }
   ],

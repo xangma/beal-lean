@@ -33,15 +33,15 @@
     {
       "kind": "written_proof",
       "covers": "claim",
-      "source": "SquareBranchCubeRadical.md",
+      "source": "proofs/SquareBranchCubeRadical.md",
       "scope": "Derives R³<H for d=1,2,3,6, at arbitrary height and with all placements, allowed exponents and prime multiplicities. Gives the precise unconditional label exclusions used in the calculation."
     },
     {
       "kind": "lean_proof",
       "covers": "support",
-      "source": "SquareBranchCubeRadical.lean",
+      "source": "lean/SquareBranchCubeRadical.lean",
       "declaration": "Beal.SquareBranchCubeRadical.reciprocal_tail",
-      "command": "lean SquareBranchCubeRadical.lean",
+      "command": "lean lean/SquareBranchCubeRadical.lean",
       "scope": "Clears the reciprocal sum symbolically for all ordered labels with lower bounds 3,5,11. In the same file Beal.SquareBranchCubeRadical.radical_cube_lt derives R³<H from the cleared strict bound, d≤6 and H≥2^80."
     },
     {
@@ -53,7 +53,7 @@
     {
       "kind": "written_proof",
       "covers": "support",
-      "source": "SquareBranchRationalPoints.md",
+      "source": "proofs/SquareBranchRationalPoints.md",
       "scope": "The complete rational-point list excludes a fourth power at every height on the square branch. It leaves all-odd prime labels open."
     },
     {
@@ -65,16 +65,31 @@
     {
       "kind": "written_proof",
       "covers": "support",
-      "source": "SquareProductDescent.md#which-labels-remain",
+      "source": "proofs/SquareProductDescent.md#which-labels-remain",
       "scope": "At arbitrary height no prime label at least five can be shared by two square-branch terms."
     }
   ],
   "remaining": "The square branch above R³ and the branch with odd multiplicity at some prime above three remain open. The result provides no absolute height cutoff.",
   "related": [
-    {"relation": "depends_on", "id": "possible-prime-labels-on-the-square-branch"},
-    {"relation": "depends_on", "id": "fourth-power-on-the-square-branch-at-any-height"},
-    {"relation": "depends_on", "id": "finite-square-norm-heights-below-radical-quality-six"},
-    {"relation": "depends_on", "id": "label-restrictions-with-even-multiplicities-above-three"},
-    {"relation": "consults", "id": "radical-below-two-thirds"}
+    {
+      "relation": "depends_on",
+      "id": "possible-prime-labels-on-the-square-branch"
+    },
+    {
+      "relation": "depends_on",
+      "id": "fourth-power-on-the-square-branch-at-any-height"
+    },
+    {
+      "relation": "depends_on",
+      "id": "finite-square-norm-heights-below-radical-quality-six"
+    },
+    {
+      "relation": "depends_on",
+      "id": "label-restrictions-with-even-multiplicities-above-three"
+    },
+    {
+      "relation": "consults",
+      "id": "radical-below-two-thirds"
+    }
   ]
 }

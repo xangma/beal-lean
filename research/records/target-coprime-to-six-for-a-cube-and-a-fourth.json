@@ -3,24 +3,57 @@
   "schema_version": 2,
   "id": "target-coprime-to-six-for-a-cube-and-a-fourth",
   "question": "Can the prime-power target of a signed cube plus a fourth power be divisible by 2 or 3?",
-  "source": "MixedPowerAssignments.md#a-cube-and-a-fourth-power",
+  "source": "proofs/MixedPowerAssignments.md#a-cube-and-a-fourth-power",
   "based_on": "90a83ec35ab1e738c9fab5f04afc18778ef71b33",
   "hypotheses": [
-    {"role": "setting", "statement": "Consider a primitive positive equality in three nonunit powers. Allow arbitrary height and prime multiplicities."},
-    {"role": "extra", "statement": "Two different terms are genuine powers of degrees three and four, and the third has a prime label p≥5. Orient the fourth power positively and assign signs to the odd-exponent roots, obtaining u⁴+v³=cᵖ."}
+    {
+      "role": "setting",
+      "statement": "Consider a primitive positive equality in three nonunit powers. Allow arbitrary height and prime multiplicities."
+    },
+    {
+      "role": "extra",
+      "statement": "Two different terms are genuine powers of degrees three and four, and the third has a prime label p≥5. Orient the fourth power positively and assign signs to the odd-exponent roots, obtaining u⁴+v³=cᵖ."
+    }
   ],
   "claim": "Every such signed primitive equation has gcd(c,6)=1. Both kinds of prime from the term test then occur on the target, since the whole target can be neither a cube nor a fourth power.",
   "connection": "This excludes actual primitive equalities in every (3,4,p) placement for which the p-labelled base is divisible by 2 or 3, with p and all other prime divisors free.",
   "method": "Use the published global twist and irreducibility of the (2,3,p) Frey curve. An even target forces 54a1, and Frobenius at 7 contradicts the signed square parameter. For a target divisible by three, the viable square parameter forces the 6-twist and 96a1 in dyadic row 5. At 17 the good and removed-prime traces leave only p=13 or 17. The forced Weil-pairing types at 2 and 3 conflict for both. Published signed results handle p=5,7.",
   "outcome": "proved",
   "evidence": [
-    {"kind": "written_proof", "covers": "claim", "source": "MixedPowerAssignments.md#a-cube-and-a-fourth-power", "scope": "Both choices of divisor of c, all signed placements and the small prime labels. The impossible two-cube and two-fourth completions give both required prime divisors on c."},
-    {"kind": "reference", "covers": "support", "source": "https://www.mathe2.uni-bayreuth.de/stoll/papers/genfermat-final.pdf#page=5", "scope": "Unconditional Lemma 2.3 and Proposition 2.4, Tables 1–3, the multiplicative comparison in §5 and Lemma 5.2 for dyadic row 5."},
-    {"kind": "computation", "covers": "support", "source": "verify_mixed_power_assignments.py", "command": "python3 -B verify_mixed_power_assignments.py", "domain": "All square parameters and all cubic parameters over F7 and F17 at good reduction, and both signs at multiplicative reduction where the comparison prime differs from p.", "scope": "Exact affine point counts give the two reference traces and all absolute differences. Euler's criterion checks the two residual primes at the symplectic step."},
-    {"kind": "lean_proof", "covers": "support", "source": "ThreePowers.lean", "declaration": "Beal.mixed_fourth_trace_seven", "command": "lake env lean ThreePowers.lean", "scope": "Over F7 a good square-parameter fibre cannot have eight affine points, the count needed for trace minus one."}
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "proofs/MixedPowerAssignments.md#a-cube-and-a-fourth-power",
+      "scope": "Both choices of divisor of c, all signed placements and the small prime labels. The impossible two-cube and two-fourth completions give both required prime divisors on c."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://www.mathe2.uni-bayreuth.de/stoll/papers/genfermat-final.pdf#page=5",
+      "scope": "Unconditional Lemma 2.3 and Proposition 2.4, Tables 1–3, the multiplicative comparison in §5 and Lemma 5.2 for dyadic row 5."
+    },
+    {
+      "kind": "computation",
+      "covers": "support",
+      "source": "scripts/verify_mixed_power_assignments.py",
+      "command": "python3 -B scripts/verify_mixed_power_assignments.py",
+      "domain": "All square parameters and all cubic parameters over F7 and F17 at good reduction, and both signs at multiplicative reduction where the comparison prime differs from p.",
+      "scope": "Exact affine point counts give the two reference traces and all absolute differences. Euler's criterion checks the two residual primes at the symplectic step."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/ThreePowers.lean",
+      "declaration": "Beal.mixed_fourth_trace_seven",
+      "command": "lake env lean lean/ThreePowers.lean",
+      "scope": "Over F7 a good square-parameter fibre cannot have eight affine points, the count needed for trace minus one."
+    }
   ],
   "remaining": "When gcd(c,6)=1 and p≥11 this comparison leaves possible equalities. The two witnessing primes on c need not coincide.",
   "related": [
-    {"relation": "consults", "id": "both-power-tests-on-one-term-at-every-height"}
+    {
+      "relation": "consults",
+      "id": "both-power-tests-on-one-term-at-every-height"
+    }
   ]
 }

@@ -3,7 +3,7 @@
   "schema_version": 2,
   "id": "pair-detection-from-the-two-odd-squares",
   "question": "Do the two coprime halves of the odd square roots force a pair of terms with multiplicity gcd at most two?",
-  "source": "PairedMultiplicities.md#proof-for-the-two-values-of-the-total-gcd",
+  "source": "proofs/PairedMultiplicities.md#proof-for-the-two-values-of-the-total-gcd",
   "based_on": "fc276cc9d057a88c2c3b7677717f1300b491ca84",
   "hypotheses": [
     {
@@ -13,7 +13,7 @@
     {
       "role": "reported",
       "statement": "G is one or two. At G=2 the actual signed equality forces both odd terms to be squares.",
-      "source": "SquareProductDescent.md"
+      "source": "proofs/SquareProductDescent.md"
     },
     {
       "role": "extra",
@@ -28,21 +28,21 @@
     {
       "kind": "written_proof",
       "covers": "claim",
-      "source": "PairedMultiplicities.md#proof-for-the-two-values-of-the-total-gcd",
+      "source": "proofs/PairedMultiplicities.md#proof-for-the-two-values-of-the-total-gcd",
       "scope": "All heights for G=2, the stated G=1 placements, and the proof that at G=2 and dyadic depth five with three on an odd term, three divides the larger odd square. Neither smaller sum is assumed to be a Beal equality."
     },
     {
       "kind": "written_proof",
       "covers": "support",
-      "source": "PairedMultiplicities.md#what-the-two-halves-detect",
+      "source": "proofs/PairedMultiplicities.md#what-the-two-halves-detect",
       "scope": "The signed smaller sums at depths at least four and at depth three, and the complete fourth-power contradiction for the smaller odd square at original depth five."
     },
     {
       "kind": "lean_proof",
       "covers": "support",
-      "source": "PairedMultiplicities.lean",
+      "source": "lean/PairedMultiplicities.lean",
       "declaration": "Beal.PairedMultiplicities.depth_five_halves",
-      "command": "lean PairedMultiplicities.lean",
+      "command": "lean lean/PairedMultiplicities.lean",
       "scope": "The second factorization's final square obstruction for all residues modulo sixteen. The companion declarations depth_five_order and triadic_owner check the opposite ordering modulo eight and the triadic placement, respectively."
     },
     {
@@ -54,9 +54,21 @@
   ],
   "remaining": "For G=1 with two odd squares the possible failure requires 2⁵∥E and 3|E. The even term must be a fifth power and the two odd terms must be whole (2t)th powers for some prime t at least seven. The question also remains when an odd term is nonsquare and both odd-pair criteria fail.",
   "related": [
-    {"relation": "extends", "id": "two-terms-detect-common-exponents-outside-two-and-three"},
-    {"relation": "depends_on", "id": "odd-pair-detection-from-the-even-term"},
-    {"relation": "depends_on", "id": "common-exponent-of-multiplicities-outside-two-and-three"},
-    {"relation": "depends_on", "id": "descent-from-a-primitive-equality-in-three-squares"}
+    {
+      "relation": "extends",
+      "id": "two-terms-detect-common-exponents-outside-two-and-three"
+    },
+    {
+      "relation": "depends_on",
+      "id": "odd-pair-detection-from-the-even-term"
+    },
+    {
+      "relation": "depends_on",
+      "id": "common-exponent-of-multiplicities-outside-two-and-three"
+    },
+    {
+      "relation": "depends_on",
+      "id": "descent-from-a-primitive-equality-in-three-squares"
+    }
   ]
 }

@@ -3,25 +3,59 @@
   "schema_version": 2,
   "id": "common-powers-at-a-bounded-inverse-denominator",
   "question": "Does the inverse denominator alone bound the height when two terms share a power exponent?",
-  "source": "ThreePowers.md#when-two-terms-share-a-power-exponent",
+  "source": "proofs/ThreePowers.md#when-two-terms-share-a-power-exponent",
   "based_on": "0404d12d11932828dc0cbb969185f001edfbd22a",
   "hypotheses": [
-    {"role": "setting", "statement": "A primitive positive three-power equality with nonunit bases supplies three signed unit differences, one at each pair, with coefficients at most its least signed inverse denominator q. All reduced labels and prime supports are free."},
-    {"role": "extra", "statement": "Two different terms admit presentations V^k,W^k with the same integer k≥2, V,W>1. This can hold with all three displayed labels distinct and unbounded. For the uniform height bound assume q≤Q with Q≥2."}
+    {
+      "role": "setting",
+      "statement": "A primitive positive three-power equality with nonunit bases supplies three signed unit differences, one at each pair, with coefficients at most its least signed inverse denominator q. All reduced labels and prime supports are free."
+    },
+    {
+      "role": "extra",
+      "statement": "Two different terms admit presentations V^k,W^k with the same integer k≥2, V,W>1. This can hold with all three displayed labels distinct and unbounded. For the uniform height bound assume q≤Q with Q≥2."
+    }
   ],
   "claim": "Every such k satisfies k≤(5040 max(1,log q))². If q≤Q then H≤F(Q,(5040Q)²), where F is explicit in the bounded-exponent theorem. In particular, every sequence with H→∞ and bounded q eventually has pairwise coprime maximal power exponents.",
   "connection": "The equal-exponent binomial Thue theorem, applied to a pair actually supplied by the equality, gives a q-only height bound even for hidden shared powers. The result also covers every repeated reduced label. The third term retains unrestricted prime factors and exponent.",
   "method": "Compare the consecutive weighted k-th powers. Multiplicative dependence of the two rational logarithms would give a nonzero integer multiple of log(N/D)≥1/max(V,W), exceeding the unit-difference upper bound. The two-logarithm estimate then cancels log max(V,W) from the comparison. Its explicit common-exponent cutoff feeds the bounded-exponent theorem.",
   "outcome": "proved",
   "evidence": [
-    {"kind": "written_proof", "covers": "claim", "source": "ThreePowers.md#when-two-terms-share-a-power-exponent", "scope": "Checks arbitrary positive coefficients from either ordering, both signs of the difference, dependent as well as independent logarithms, the explicit constant, and height recovery."},
-    {"kind": "lean_proof", "covers": "support", "source": "ThreePowers.lean", "declaration": "Beal.inverse_shared_exponent_cutoff", "command": "lake env lean ThreePowers.lean", "scope": "Deduces k≤(5040U)² from k−1≤2520U√k at k≥2. The preceding two-logarithm estimate and the rational dependence argument are written."},
-    {"kind": "reference", "covers": "support", "source": "https://hrj.episciences.org/6458/pdf#page=5", "scope": "Tijdeman gives the effective common-exponent argument for fixed coefficients. The proof note derives a numerical bound for their present range from the two-logarithm theorem."},
-    {"kind": "reference", "covers": "support", "source": "https://irma.math.unistra.fr/~bugeaud/travaux/BBM-Cambridge.pdf#page=3", "scope": "Theorem 4 applies to the two multiplicatively independent positive rationals with coefficients k and 1."}
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "proofs/ThreePowers.md#when-two-terms-share-a-power-exponent",
+      "scope": "Checks arbitrary positive coefficients from either ordering, both signs of the difference, dependent as well as independent logarithms, the explicit constant, and height recovery."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/ThreePowers.lean",
+      "declaration": "Beal.inverse_shared_exponent_cutoff",
+      "command": "lake env lean lean/ThreePowers.lean",
+      "scope": "Deduces k≤(5040U)² from k−1≤2520U√k at k≥2. The preceding two-logarithm estimate and the rational dependence argument are written."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://hrj.episciences.org/6458/pdf#page=5",
+      "scope": "Tijdeman gives the effective common-exponent argument for fixed coefficients. The proof note derives a numerical bound for their present range from the two-logarithm theorem."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://irma.math.unistra.fr/~bugeaud/travaux/BBM-Cambridge.pdf#page=3",
+      "scope": "Theorem 4 applies to the two multiplicatively independent positive rationals with coefficients k and 1."
+    }
   ],
   "remaining": "At fixed q this leaves a finite unsearched range for pairs with a common power. If the three maximal power exponents are pairwise coprime and their least prime factors are unbounded, the common-exponent hypothesis is unavailable.",
   "related": [
-    {"relation": "depends_on", "id": "bounded-power-at-a-bounded-inverse-denominator"},
-    {"relation": "consults", "id": "height-from-the-least-inverse-denominator"}
+    {
+      "relation": "depends_on",
+      "id": "bounded-power-at-a-bounded-inverse-denominator"
+    },
+    {
+      "relation": "consults",
+      "id": "height-from-the-least-inverse-denominator"
+    }
   ]
 }

@@ -3,7 +3,7 @@
   "schema_version": 2,
   "id": "triple-logarithmic-height-from-two-smooth-terms",
   "question": "How quickly must the median largest base prime grow using the signed power and both smooth supports?",
-  "source": "MedianBasePrime.md",
+  "source": "proofs/MedianBasePrime.md",
   "based_on": "fa8f6be10f066871fc0de4bd39332d3e698f3abd",
   "hypotheses": [
     {
@@ -29,15 +29,15 @@
     {
       "kind": "written_proof",
       "covers": "claim",
-      "source": "MedianBasePrime.md",
+      "source": "proofs/MedianBasePrime.md",
       "scope": "Proves the signed exponent and height estimates, their inversion, the effective initial range, and the conditional estimates retaining each smooth base as a generator. The analytic inequalities are written, with primary sources."
     },
     {
       "kind": "computation",
       "covers": "support",
-      "source": "verify_median_base_prime.py",
+      "source": "scripts/verify_median_base_prime.py",
       "scope": "Exact replay of primitive normalization, positive output for all three sign pairs, height and valuation checks, both analytic branches and the label-remainder diagnostic. These are arithmetic controls.",
-      "command": "python3 -B verify_median_base_prime.py",
+      "command": "python3 -B scripts/verify_median_base_prime.py",
       "domain": "Both orientations and both regroupings in 243+100=343, 125+3=128, 2187+10=2197 and 49+28512=28561. All seven label remainders for labels 5 and 11 modulo 7."
     }
   ],

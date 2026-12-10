@@ -3,31 +3,92 @@
   "schema_version": 2,
   "id": "height-from-a-sparse-summand-at-odd-prime-power-height",
   "question": "When does one unbounded prime on a summand give an effective cutoff at odd prime-power height?",
-  "source": "OnePrimeOnASummand.md#an-effective-bound-at-odd-height",
+  "source": "proofs/OnePrimeOnASummand.md#an-effective-bound-at-odd-height",
   "based_on": "9b73d41fb9f2b23e0e48a1cd3ff934a7de899fa5",
   "hypotheses": [
-    {"role": "setting", "statement": "Take a primitive positive X+Y=H in three nonunit powers. Write X=A^r=Fx² and Y=Z^s=Gy² with signed-coordinate squares and positive squarefree F,G, and J=sf(H), D=FGJ. The labels r,s can independently be 4 or any odd prime, including the same label. Primitivity makes the squarefree parts pairwise coprime."},
-    {"role": "extra", "statement": "The designated term X is a summand, of either parity. Fix squarefree D≥1 and B≥1 and allow at most one distinct prime q>B outside 2D on X. All prime multiplicities and the supports of Y and H are unrestricted. The height has an actual presentation H=C^p with C odd, p≥5 prime."},
-    {"role": "reported", "statement": "In K=Q(√(−FG)), the oriented ideal class [𝔞𝔧] of Fx+y√(−FG) is killed by p. If principal, there is an integral common generator with C=L+M, L=Ff², M=Gg², X=L V_p², Y=M U_p² and the exact power conditions including the p² corrections.", "source": "ComplementaryLehmerPowers.md#a-common-integral-generator"},
-    {"role": "extra", "statement": "Assume this class is principal. With K₀=max(30,B,2D,max_{m|D} h(Q(√(−m)))), require at least one of p≤K₀, p∤Y, or C being a whole nonunit power of exponent at least three. For p>K₀ the principal-class assumption follows automatically."}
+    {
+      "role": "setting",
+      "statement": "Take a primitive positive X+Y=H in three nonunit powers. Write X=A^r=Fx² and Y=Z^s=Gy² with signed-coordinate squares and positive squarefree F,G, and J=sf(H), D=FGJ. The labels r,s can independently be 4 or any odd prime, including the same label. Primitivity makes the squarefree parts pairwise coprime."
+    },
+    {
+      "role": "extra",
+      "statement": "The designated term X is a summand, of either parity. Fix squarefree D≥1 and B≥1 and allow at most one distinct prime q>B outside 2D on X. All prime multiplicities and the supports of Y and H are unrestricted. The height has an actual presentation H=C^p with C odd, p≥5 prime."
+    },
+    {
+      "role": "reported",
+      "statement": "In K=Q(√(−FG)), the oriented ideal class [𝔞𝔧] of Fx+y√(−FG) is killed by p. If principal, there is an integral common generator with C=L+M, L=Ff², M=Gg², X=L V_p², Y=M U_p² and the exact power conditions including the p² corrections.",
+      "source": "proofs/ComplementaryLehmerPowers.md#a-common-integral-generator"
+    },
+    {
+      "role": "extra",
+      "statement": "Assume this class is principal. With K₀=max(30,B,2D,max_{m|D} h(Q(√(−m)))), require at least one of p≤K₀, p∤Y, or C being a whole nonunit power of exponent at least three. For p>K₀ the principal-class assumption follows automatically."
+    }
   ],
   "claim": "Under these hypotheses a computable G_sum(D,B) bounds H, uniformly in q,C and all three labels. For p>K₀, X has a unique prime q>K₀, p∤X, L is supported below the cutoff, and |V_p|=q^(h r/gcd(r,2)) for h≥1. These latter conclusions from sparsity hold even if p|Y.",
   "connection": "For large prime labels at odd height, each summand whose opposite summand is prime to the height label must acquire two distinct large primes outside 2D along any fixed-D sequence with height tending to infinity. The result bounds a family at every height while allowing isolated equalities below the bound.",
   "method": "At unbounded p a primitive divisor of the complementary Lehmer number has order 2p for the norm-one ratio, spending the sole moving prime on that factor and leaving its rational prefactor smooth. At bounded p the alternative is a primitive S-unit value of a binary form with p−1 distinct zeros, giving an effective three-root unit equation. Use the smooth coordinate in a quadratic with an S-unit multiplier and true power value. Bound C, then bound H by a second such quadratic on the original equality. The s=4, unit-root and ramified cases are included.",
   "outcome": "proved",
   "evidence": [
-    {"kind": "written_proof", "covers": "claim", "source": "OnePrimeOnASummand.md#an-effective-bound-at-odd-height", "scope": "Gives the terminating height construction both above and below the class-number and primitive-divisor cutoff, under the stated class hypothesis. Bounds the original height for unbounded p. Enumerating allocations and the bounded forms uses only D,B."},
-    {"kind": "written_proof", "covers": "support", "source": "OnePrimeOnASummand.md#the-remaining-correction", "scope": "The p² correction at p|Y leaves a valuation −2 modulo s in the fixed-S chart. For sparse H the two conjugates separate q but both Lehmer factors are q-units."},
-    {"kind": "lean_proof", "covers": "support", "source": "OnePrimeOnASummand.lean", "declaration": "Beal.OnePrimeOnASummand.corrected_quadratic", "command": "lean OnePrimeOnASummand.lean", "scope": "Checks the normalized quadratic after clearing its denominator. The same file proves three_root_relation for the unit equation and correction_survives for every integer label at least three. Effectivity, primitivity and order selection are in the written proof."},
-    {"kind": "computation", "covers": "support", "source": "verify_complementary_lehmer.py", "command": "python3 -I -B verify_complementary_lehmer.py", "domain": "The primitive norms of (2+i)^31 and (22+31i)^31. In the latter case F=G=1, C=5·17² and B=11.", "scope": "Checks the first norm’s single large real-coordinate prime 7974687379 and its order. At the second norm the corrected prefactor is 31⁴ and the normalized quadratic has depth two at 31. A residue of 3 modulo 16 excludes the required cofactor square. Both summands have maximal exponent two in both controls. The second control assumes only a smooth prefactor."},
-    {"kind": "reference", "covers": "support", "source": "https://doi.org/10.1515/crll.2001.080", "scope": "Bilu–Hanrot–Voutier guarantees a primitive divisor of the actual nondegenerate Lehmer sequence at index p>30."},
-    {"kind": "reference", "covers": "support", "source": "https://arxiv.org/pdf/2310.09704#page=4", "scope": "Bérczes et al., Theorems 2.1(ii) and 2.2. The multiplier has S-norm one and the latter theorem is invoked only on a nonunit base. For a unit base (2.9) applies at exponent three."},
-    {"kind": "reference", "covers": "support", "source": "https://doi.org/10.5486/PMD.2019.8557", "scope": "Győry, Theorem 1 bounds the heights of the two units adding to one in each bounded-index splitting field with a fixed finite set of places."}
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "proofs/OnePrimeOnASummand.md#an-effective-bound-at-odd-height",
+      "scope": "Gives the terminating height construction both above and below the class-number and primitive-divisor cutoff, under the stated class hypothesis. Bounds the original height for unbounded p. Enumerating allocations and the bounded forms uses only D,B."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "proofs/OnePrimeOnASummand.md#the-remaining-correction",
+      "scope": "The p² correction at p|Y leaves a valuation −2 modulo s in the fixed-S chart. For sparse H the two conjugates separate q but both Lehmer factors are q-units."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/OnePrimeOnASummand.lean",
+      "declaration": "Beal.OnePrimeOnASummand.corrected_quadratic",
+      "command": "lean lean/OnePrimeOnASummand.lean",
+      "scope": "Checks the normalized quadratic after clearing its denominator. The same file proves three_root_relation for the unit equation and correction_survives for every integer label at least three. Effectivity, primitivity and order selection are in the written proof."
+    },
+    {
+      "kind": "computation",
+      "covers": "support",
+      "source": "scripts/verify_complementary_lehmer.py",
+      "command": "python3 -I -B scripts/verify_complementary_lehmer.py",
+      "domain": "The primitive norms of (2+i)^31 and (22+31i)^31. In the latter case F=G=1, C=5·17² and B=11.",
+      "scope": "Checks the first norm’s single large real-coordinate prime 7974687379 and its order. At the second norm the corrected prefactor is 31⁴ and the normalized quadratic has depth two at 31. A residue of 3 modulo 16 excludes the required cofactor square. Both summands have maximal exponent two in both controls. The second control assumes only a smooth prefactor."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://doi.org/10.1515/crll.2001.080",
+      "scope": "Bilu–Hanrot–Voutier guarantees a primitive divisor of the actual nondegenerate Lehmer sequence at index p>30."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://arxiv.org/pdf/2310.09704#page=4",
+      "scope": "Bérczes et al., Theorems 2.1(ii) and 2.2. The multiplier has S-norm one and the latter theorem is invoked only on a nonunit base. For a unit base (2.9) applies at exponent three."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://doi.org/10.5486/PMD.2019.8557",
+      "scope": "Győry, Theorem 1 bounds the heights of the two units adding to one in each bounded-index splitting field with a fixed finite set of places."
+    }
   ],
   "remaining": "For a large corrected p on Y with C having no further power of exponent at least three, a global use of both exact cofactor powers or a different estimate is needed. Sparse heights, even heights and cases outside the principal prime-height range remain under the broader question, beyond earlier split or smooth-term results.",
   "related": [
-    {"relation": "extends", "id": "height-with-one-unrestricted-prime-on-a-term"},
-    {"relation": "depends_on", "id": "complementary-lehmer-power-factors-of-a-primitive-sum"},
-    {"relation": "depends_on", "id": "height-from-one-conic-denominator-at-fixed-squarefree-product"}
+    {
+      "relation": "extends",
+      "id": "height-with-one-unrestricted-prime-on-a-term"
+    },
+    {
+      "relation": "depends_on",
+      "id": "complementary-lehmer-power-factors-of-a-primitive-sum"
+    },
+    {
+      "relation": "depends_on",
+      "id": "height-from-one-conic-denominator-at-fixed-squarefree-product"
+    }
   ]
 }

@@ -3,7 +3,7 @@
   "schema_version": 2,
   "id": "fifth-power-row-at-the-forced-prime-eleven",
   "question": "Does the forced prime 11 eliminate the signed fifth-power row at its original depths?",
-  "source": "ForcedFreyDivisor.md#the-level-and-the-fifth-power-calibration",
+  "source": "proofs/ForcedFreyDivisor.md#the-level-and-the-fifth-power-calibration",
   "based_on": "09c192f0f87aba4f5fccd82944460e435124e256",
   "hypotheses": [
     {
@@ -24,40 +24,40 @@
     {
       "kind": "written_proof",
       "covers": "claim",
-      "source": "ForcedFreyDivisor.md#the-level-and-the-fifth-power-calibration",
+      "source": "proofs/ForcedFreyDivisor.md#the-level-and-the-fifth-power-calibration",
       "scope": "All signs, all extra multiples of five in the depths, irreducibility, finite flatness criterion, character and exact level, and ordinary trace contradiction."
     },
     {
       "kind": "lean_proof",
       "covers": "support",
-      "source": "ForcedFreyDivisor.lean",
+      "source": "lean/ForcedFreyDivisor.lean",
       "scope": "All 11³ signed residue triples for the displayed row.",
       "declaration": "Beal.ForcedFreyDivisor.calibration",
-      "command": "lean ForcedFreyDivisor.lean"
+      "command": "lean lean/ForcedFreyDivisor.lean"
     },
     {
       "kind": "lean_proof",
       "covers": "support",
-      "source": "ForcedFreyDivisor.lean",
+      "source": "lean/ForcedFreyDivisor.lean",
       "scope": "The reference has eleven affine points at 11.",
       "declaration": "Beal.ForcedFreyDivisor.calibration_affine_count",
-      "command": "lean ForcedFreyDivisor.lean"
+      "command": "lean lean/ForcedFreyDivisor.lean"
     },
     {
       "kind": "lean_proof",
       "covers": "support",
-      "source": "ForcedFreyDivisor.lean",
+      "source": "lean/ForcedFreyDivisor.lean",
       "scope": "Both traces ±12 differ from zero modulo five.",
       "declaration": "Beal.ForcedFreyDivisor.calibration_trace",
-      "command": "lean ForcedFreyDivisor.lean"
+      "command": "lean lean/ForcedFreyDivisor.lean"
     },
     {
       "kind": "computation",
       "covers": "support",
-      "source": "verify_forced_frey_divisor.py",
+      "source": "scripts/verify_forced_frey_divisor.py",
       "scope": "Genus at all divisors of 30, the old contribution, residues and the reference point count.",
       "domain": "All positive divisors of 30 and all residues and affine pairs modulo 11.",
-      "command": "python3 -B verify_forced_frey_divisor.py"
+      "command": "python3 -B scripts/verify_forced_frey_divisor.py"
     }
   ],
   "remaining": "The bare equation with C odd has dyadic depth one. Other rows and unrestricted Beal equalities are outside this calibration.",

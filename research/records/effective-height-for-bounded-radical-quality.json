@@ -34,7 +34,7 @@
     {
       "kind": "written_proof",
       "covers": "support",
-      "source": "SharedWholeTerms.md#two-fixed-divisors",
+      "source": "proofs/SharedWholeTerms.md#two-fixed-divisors",
       "scope": "For two bounded reduced pair divisors in the split placement, coefficient reduction gives finitely many fixed-signature proper equations. The cited finiteness theorem gives no effective maximum."
     },
     {
@@ -46,7 +46,7 @@
     {
       "kind": "written_proof",
       "covers": "support",
-      "source": "BoundedRadicalQuality.md",
+      "source": "proofs/BoundedRadicalQuality.md",
       "scope": "H>R^5, an effective cutoff for 5≤K<6 and for σ<1/K at any K, and finiteness for every rational K≥5. All original label and small-prime placements are allowed. The two outside numerator parts are c-th powers and the common denominator still has an unbounded input to the proposed height estimate."
     },
     {

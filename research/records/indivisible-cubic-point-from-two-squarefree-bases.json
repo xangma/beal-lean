@@ -23,7 +23,7 @@
     {
       "kind": "written_proof",
       "covers": "claim",
-      "source": "PrimitiveCubicPoint.md",
+      "source": "proofs/PrimitiveCubicPoint.md",
       "scope": "The marked point on y²=x³+16n² is indivisible modulo torsion. At rank one there is at most one unordered triple of power values in this family for each n."
     }
   ],

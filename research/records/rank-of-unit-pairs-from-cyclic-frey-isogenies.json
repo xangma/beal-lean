@@ -6,28 +6,82 @@
   "source": "Results.md#unit-pairs-from-cyclic-isogenies-of-the-frey-curve",
   "based_on": "9771367e5029e705fcaeab1a090fffc229f468f9",
   "hypotheses": [
-    {"role": "setting", "statement": "Take every positive primitive equality X=A^r, Y=B^s, X+Y=H=C^u with nonunit bases and the least reduced exponent (4 or an odd prime) on each term. Write D=sf(XYH) and p=min(r,s,u). This includes a possible least-height counterexample. No common label, prime support or auxiliary divisor is prescribed."},
-    {"role": "extra", "statement": "Consider p>5, since smaller p already bounds one label. Label the three rational nonidentity two-torsion points of the Frey curve so its Legendre parameter is X/H. An odd-degree quotient transports this same ordering."},
-    {"role": "reported", "statement": "Every primitive sum with 8 dividing XYH, in particular every equality in the setting, has full GL₂(F_p) image on its classical Frey curve for every prime p≥5. This action permutes all p+1 cyclic subgroups of order p transitively.", "source": "FreyDivisionFields.md#the-equality-supplies-a-transvection"},
-    {"role": "reported", "statement": "For a subgroup of (C*)² of finite rank d, the number of ordered pairs in it summing to one is at most 2^(8d+8), by Beukers–Schlickewei, Theorem 1.1.", "source": "https://webspace.science.uu.nl/~beuke106/s-units.pdf#page=1"}
+    {
+      "role": "setting",
+      "statement": "Take every positive primitive equality X=A^r, Y=B^s, X+Y=H=C^u with nonunit bases and the least reduced exponent (4 or an odd prime) on each term. Write D=sf(XYH) and p=min(r,s,u). This includes a possible least-height counterexample. No common label, prime support or auxiliary divisor is prescribed."
+    },
+    {
+      "role": "extra",
+      "statement": "Consider p>5, since smaller p already bounds one label. Label the three rational nonidentity two-torsion points of the Frey curve so its Legendre parameter is X/H. An odd-degree quotient transports this same ordering."
+    },
+    {
+      "role": "reported",
+      "statement": "Every primitive sum with 8 dividing XYH, in particular every equality in the setting, has full GL₂(F_p) image on its classical Frey curve for every prime p≥5. This action permutes all p+1 cyclic subgroups of order p transitively.",
+      "source": "proofs/FreyDivisionFields.md#the-equality-supplies-a-transvection"
+    },
+    {
+      "role": "reported",
+      "statement": "For a subgroup of (C*)² of finite rank d, the number of ordered pairs in it summing to one is at most 2^(8d+8), by Beukers–Schlickewei, Theorem 1.1.",
+      "source": "https://webspace.science.uu.nl/~beuke106/s-units.pdf#page=1"
+    }
   ],
   "claim": "For every equality in the setting, the p+1 Legendre pairs (λ_L,1−λ_L) on the marked quotients E/L are distinct and their generated subgroup of (Q̄*)² has rank at most F(D) for some computable function F independent of the height, the labels and the other prime factors.",
   "connection": "This would bound the smallest actual exponent by 2^(8F(D)+8)−1. A second bounded exponent would still be needed for the existing fixed-D finiteness argument, and isolated equalities for varying D would still need exclusion. A rank growing at least linearly with p on every such equality would make the count alone ineffective for this purpose.",
   "method": "Specify the ordering of the two-torsion and count distinct quotient parameters at the actual Frey curve. At an actual odd prime ℓ≠p of XYH, use the multiplicative Tate quotients and transport the resulting valuation vectors through the Galois orbit to determine the rank modulo torsion. Keep ordinary local ramification separate from valuations of the quotient parameters. If rank growth prevents a cutoff, test whether the two full orbit products (norms for a transitive orbit of distinct values) still give a pair summing to one.",
   "outcome": "open",
   "evidence": [
-    {"kind": "written_proof", "covers": "support", "source": "FreyDivisionFields.md#the-equality-supplies-a-transvection", "scope": "Full residual image, rational two-torsion and multiplicative reduction at every odd prime of XYH. This provides the conjugate lines and an actual place of multiplicative reduction."},
-    {"kind": "reference", "covers": "support", "source": "https://arxiv.org/abs/1708.08637", "scope": "Describes finite subgroups and quotients of the Tate curve via isogenies. The rank for the actual Legendre pairs is a separate calculation."},
-    {"kind": "written_proof", "covers": "support", "source": "Results.md#unit-pairs-from-cyclic-isogenies-of-the-frey-curve", "scope": "The rank bound in Theorem 1.1 would bound p if its p+1 pairs are distinct and the rank of the group they generate can be bounded at fixed D."},
-    {"kind": "written_proof", "covers": "support", "source": "FreyIsogenyUnitPairs.md#independence-at-one-bad-prime", "scope": "The p+1 pairs are distinct and independent modulo torsion on every equality in the question. Each selection of k lines generates rank k. A uniform effective bound on this rank requires exactly a uniform effective bound on the actual least label up to the shift by one."},
-    {"kind": "written_proof", "covers": "support", "source": "FreyIsogenyUnitPairs.md#both-products-with-their-signs", "scope": "The full orbit gives norms t^(p+1) and (1−t)^(p+1). On the actual positive sum their sum is strictly below one."}
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "proofs/FreyDivisionFields.md#the-equality-supplies-a-transvection",
+      "scope": "Full residual image, rational two-torsion and multiplicative reduction at every odd prime of XYH. This provides the conjugate lines and an actual place of multiplicative reduction."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://arxiv.org/abs/1708.08637",
+      "scope": "Describes finite subgroups and quotients of the Tate curve via isogenies. The rank for the actual Legendre pairs is a separate calculation."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "Results.md#unit-pairs-from-cyclic-isogenies-of-the-frey-curve",
+      "scope": "The rank bound in Theorem 1.1 would bound p if its p+1 pairs are distinct and the rank of the group they generate can be bounded at fixed D."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "proofs/FreyIsogenyUnitPairs.md#independence-at-one-bad-prime",
+      "scope": "The p+1 pairs are distinct and independent modulo torsion on every equality in the question. Each selection of k lines generates rank k. A uniform effective bound on this rank requires exactly a uniform effective bound on the actual least label up to the shift by one."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "proofs/FreyIsogenyUnitPairs.md#both-products-with-their-signs",
+      "scope": "The full orbit gives norms t^(p+1) and (1−t)^(p+1). On the actual positive sum their sum is strictly below one."
+    }
   ],
   "remaining": "The count now reads p+1≤2^(8(p+2)). The open component is an independent effective upper bound on p at fixed D for genuine equalities. Allowing auxiliary p to vary on a fixed ordinary sum proves rank growth for those auxiliary levels, but does not refute such a bound on actual exponent labels.",
   "related": [
-    {"relation": "depends_on", "id": "full-galois-image-for-the-classical-frey-curve"},
-    {"relation": "consults", "id": "seventh-unit-solution-from-the-three-integer-roots"},
-    {"relation": "consults", "id": "unit-pairs-on-rational-powers-of-the-seed-ratios"},
-    {"relation": "consults", "id": "quartic-half-norms-and-ramification"},
-    {"relation": "consults", "id": "two-exponents-from-the-squarefree-part-of-the-product"}
+    {
+      "relation": "depends_on",
+      "id": "full-galois-image-for-the-classical-frey-curve"
+    },
+    {
+      "relation": "consults",
+      "id": "seventh-unit-solution-from-the-three-integer-roots"
+    },
+    {
+      "relation": "consults",
+      "id": "unit-pairs-on-rational-powers-of-the-seed-ratios"
+    },
+    {
+      "relation": "consults",
+      "id": "quartic-half-norms-and-ramification"
+    },
+    {
+      "relation": "consults",
+      "id": "two-exponents-from-the-squarefree-part-of-the-product"
+    }
   ]
 }

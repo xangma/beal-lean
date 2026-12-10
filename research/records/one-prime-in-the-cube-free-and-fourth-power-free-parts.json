@@ -6,27 +6,80 @@
   "source": "Results.md#one-prime-in-both-power-free-parts",
   "based_on": "8c79340c5f5244c595bb1638f9bfc5de1a87fee6",
   "hypotheses": [
-    {"role": "setting", "statement": "Suppose a positive primitive three-power equality exists. Take any such equality X+Y=H of least height H, with nonunit bases and each reduced exponent independently 4 or an odd prime. Put V=XYH. Primitivity puts each divisor prime of V on exactly one term."},
-    {"role": "reported", "statement": "At least one prime q≥5 has multiplicity in V indivisible by three.", "source": "CubicSupport.md#a-prime-beyond-three-in-the-cube-free-product"},
-    {"role": "reported", "statement": "At least one prime ℓ≥5 on an odd term has multiplicity indivisible by four.", "source": "FreyDivisionFields.md#a-fourth-power-witness-on-an-odd-term"}
+    {
+      "role": "setting",
+      "statement": "Suppose a positive primitive three-power equality exists. Take any such equality X+Y=H of least height H, with nonunit bases and each reduced exponent independently 4 or an odd prime. Put V=XYH. Primitivity puts each divisor prime of V on exactly one term."
+    },
+    {
+      "role": "reported",
+      "statement": "At least one prime q≥5 has multiplicity in V indivisible by three.",
+      "source": "proofs/CubicSupport.md#a-prime-beyond-three-in-the-cube-free-product"
+    },
+    {
+      "role": "reported",
+      "statement": "At least one prime ℓ≥5 on an odd term has multiplicity indivisible by four.",
+      "source": "proofs/FreyDivisionFields.md#a-fourth-power-witness-on-an-odd-term"
+    }
   ],
   "claim": "For every least-height primitive counterexample there exists a prime q≥5 such that neither 3 nor 4 divides v_q(V).",
   "connection": "This would rule out least counterexamples whose cube-free and fourth-power-free parts have disjoint prime supports outside 2 and 3. The unique term containing q would have a genuine prime label p≥5, giving a designated base and an actual prime divisor for the modular comparison. Bounds can still depend on q and the other primes in the level. A common prime by itself would not exclude the equality.",
   "method": "Analyze the complementary multiplicity pattern on the three actual powers. On a term of prime label p≥5, each prime divisor ℓ≥5 would have multiplicity divisible by 3p or 4p, with different choices possible across primes. Use the additive relation, with attention to signs, to test whether that pattern can persist. Distinguish a common prime from separate witnesses on the same term. Distinguish q=p from an ordinary removed prime in any modular consequence.",
   "outcome": "inconclusive",
   "evidence": [
-    {"kind": "written_proof", "covers": "support", "source": "CubicSupport.md#a-prime-beyond-three-in-the-cube-free-product", "scope": "The signed congruence at 9 completes the proof that the cube-free part always has a divisor at least five. Its term may carry the label 4."},
-    {"kind": "written_proof", "covers": "support", "source": "FreyDivisionFields.md#a-fourth-power-witness-on-an-odd-term", "scope": "The unique even power and the two odd terms force a fourth-power-free prime at least five on an odd term. Its label can be 3."},
-    {"kind": "written_proof", "covers": "support", "source": "CubicSupport.md#the-comparison-at-a-divisor-of-the-designated-power", "scope": "For a large prime label and an actual divisor q≥5 of its target base, the cubic covariant gives a bound in terms of q and the two companion coefficients. At q=p the displayed numerical bound already includes p directly."},
-    {"kind": "written_proof", "covers": "support", "source": "CommonPowerFreePrimes.md#a-size-test-on-the-actual-bases", "scope": "Disjointness with at most one cube forces R^11<H^7. On the old radical exceptions, specified bases have a common prime away from all labels, with a size condition only on the two-cube tail."},
-    {"kind": "written_proof", "covers": "support", "source": "CommonPowerFreePrimes.md#both-multiplicity-conditions-on-the-target-of-two-cubes", "scope": "With two actual cubes the target base must itself have both kinds of primes. A signed cofactor and the even-exponent case of Chen–Siksek exclude a target fourth power away from six. Distinct primes on that target can still satisfy the conclusion."},
-    {"kind": "written_proof", "covers": "support", "source": "CommonPowerFreePrimes.md#what-must-grow-on-one-term", "scope": "At fixed S, a different cube or fourth-power choice on each term outside S permits only finitely many heights. An all-height special case uses the exclusions for genuine cubes and fourths. The finite set is ineffective."}
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "proofs/CubicSupport.md#a-prime-beyond-three-in-the-cube-free-product",
+      "scope": "The signed congruence at 9 completes the proof that the cube-free part always has a divisor at least five. Its term may carry the label 4."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "proofs/FreyDivisionFields.md#a-fourth-power-witness-on-an-odd-term",
+      "scope": "The unique even power and the two odd terms force a fourth-power-free prime at least five on an odd term. Its label can be 3."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "proofs/CubicSupport.md#the-comparison-at-a-divisor-of-the-designated-power",
+      "scope": "For a large prime label and an actual divisor q≥5 of its target base, the cubic covariant gives a bound in terms of q and the two companion coefficients. At q=p the displayed numerical bound already includes p directly."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "proofs/CommonPowerFreePrimes.md#a-size-test-on-the-actual-bases",
+      "scope": "Disjointness with at most one cube forces R^11<H^7. On the old radical exceptions, specified bases have a common prime away from all labels, with a size condition only on the two-cube tail."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "proofs/CommonPowerFreePrimes.md#both-multiplicity-conditions-on-the-target-of-two-cubes",
+      "scope": "With two actual cubes the target base must itself have both kinds of primes. A signed cofactor and the even-exponent case of Chen–Siksek exclude a target fourth power away from six. Distinct primes on that target can still satisfy the conclusion."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "proofs/CommonPowerFreePrimes.md#what-must-grow-on-one-term",
+      "scope": "At fixed S, a different cube or fourth-power choice on each term outside S permits only finitely many heights. An all-height special case uses the exclusions for genuine cubes and fourths. The finite set is ineffective."
+    }
   ],
   "remaining": "It remains to force overlap when one high-labelled base carries distinct primes of the two kinds, or to exclude every isolated disjoint equality in the finite sets. With at most one cube, disjointness needs R^11<H^7. On the old radical exceptions only the two-cube tail with both cubes exceeding H^(49/50) can still be disjoint. The common-prime conclusion would supply a target divisor, possibly its own residual prime, and would still leave the comparison level and Beal open.",
   "related": [
-    {"relation": "depends_on", "id": "prime-beyond-three-in-the-cube-free-product"},
-    {"relation": "depends_on", "id": "fourth-power-witness-on-an-odd-term"},
-    {"relation": "consults", "id": "classical-level-bound-at-a-target-divisible-by-three"},
-    {"relation": "consults", "id": "ramified-quadratic-prime-retained-at-an-exponent"}
+    {
+      "relation": "depends_on",
+      "id": "prime-beyond-three-in-the-cube-free-product"
+    },
+    {
+      "relation": "depends_on",
+      "id": "fourth-power-witness-on-an-odd-term"
+    },
+    {
+      "relation": "consults",
+      "id": "classical-level-bound-at-a-target-divisible-by-three"
+    },
+    {
+      "relation": "consults",
+      "id": "ramified-quadratic-prime-retained-at-an-exponent"
+    }
   ]
 }

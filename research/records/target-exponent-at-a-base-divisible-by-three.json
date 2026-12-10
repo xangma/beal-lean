@@ -6,26 +6,71 @@
   "source": "Results.md#the-target-exponent-when-three-divides-the-base",
   "based_on": "c70c4a2510b6192501179918cd37fa7492e57b78",
   "hypotheses": [
-    {"role": "setting", "statement": "Take a primitive positive equality of three nonunit powers. Designate any term Zᵖ with prime label p>3. In signed coordinates write ax³+by³=Zᵖ with gcd(ax,by)=1. The absolute values of the two companion terms are powers with independently reduced labels, each 4 or an odd prime."},
-    {"role": "extra", "statement": "Fix only the coprime positive cube-free coefficients a,b, with (a,b) different from (1,1), and restrict to 3 dividing Z. Allow the cube-free part of the designated term, all prime supports, parities and multiplicities consistent with these conditions to vary."},
-    {"role": "reported", "statement": "On this branch the equality forces 3 prime to abxy and a²b congruent to 1 or −1 modulo 9. The normalized cubic factor has valuations 2p v₃(Z)−3 and its negative.", "source": "CubicNormFactor.md#the-complete-obstruction"}
+    {
+      "role": "setting",
+      "statement": "Take a primitive positive equality of three nonunit powers. Designate any term Zᵖ with prime label p>3. In signed coordinates write ax³+by³=Zᵖ with gcd(ax,by)=1. The absolute values of the two companion terms are powers with independently reduced labels, each 4 or an odd prime."
+    },
+    {
+      "role": "extra",
+      "statement": "Fix only the coprime positive cube-free coefficients a,b, with (a,b) different from (1,1), and restrict to 3 dividing Z. Allow the cube-free part of the designated term, all prime supports, parities and multiplicities consistent with these conditions to vary."
+    },
+    {
+      "role": "reported",
+      "statement": "On this branch the equality forces 3 prime to abxy and a²b congruent to 1 or −1 modulo 9. The normalized cubic factor has valuations 2p v₃(Z)−3 and its negative.",
+      "source": "proofs/CubicNormFactor.md#the-complete-obstruction"
+    }
   ],
   "claim": "For each fixed pair a,b there is a computable P₃(a,b) such that every equality in the stated branch has p at most P₃(a,b).",
   "connection": "Each fixed p gives finitely many primitive solutions to the signed equation of signature (3,3,p) at fixed coefficients. A positive result gives finite heights where the normalized cubic factor provably has no root. It leaves the candidates at these finite heights, the case 3 prime to Z, the two-unit pair and the problem of varying a,b.",
   "method": "Compare the behavior at 3 of the classical full-rational-two-torsion Frey curve and the Frey curve of the diagonal cubic. Track weight, residual characteristic, parity at 2 and the actual levels on which the trace bound applies. Test whether the equality bounds the degree of one classical trace. If the companion primes prevent a fixed-pair bound, seek a bound depending explicitly on the primes retained there and identify its arithmetic consequence.",
   "outcome": "inconclusive",
   "evidence": [
-    {"kind": "written_proof", "covers": "support", "source": "FixedCompanionCubes.md#the-actual-comparison", "scope": "The cubic Frey model gives j=6912ab(xy)³/Z²ᵖ. Its large-p comparison levels are supported at the fixed primes dividing 6ab. On 3 dividing Z, the small-prime calculation retains order-p inertia and excludes integral-j comparisons."},
-    {"kind": "written_proof", "covers": "support", "source": "ModularDegree.md#what-one-lowered-eigenform-detects", "scope": "For a classical weight-two comparison omitting a multiplicative prime 3, the norm of 4 plus or minus its trace bounds p in terms of the degree of that trace. The exact minimal level and application there are given for an even p-th power."},
-    {"kind": "written_proof", "covers": "support", "source": "CubicSupport.md#from-the-exponent-bound-to-finiteness", "scope": "With fixed a,b and fixed p>3 the hyperbolic generalized Fermat equation has only finitely many primitive triples, including signed placements."},
-    {"kind": "written_proof", "covers": "support", "source": "CubicTargetAtThree.md#what-must-grow", "scope": "The exact classical level bounds p with the square-free product of retained companion primes. If only p can grow there, good reduction at p of the cubic comparison restricts it to a computable density-zero set. The discrepancy in projective inertia at 3 precludes identifying the two residual systems even after scalar twists."}
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "proofs/FixedCompanionCubes.md#the-actual-comparison",
+      "scope": "The cubic Frey model gives j=6912ab(xy)³/Z²ᵖ. Its large-p comparison levels are supported at the fixed primes dividing 6ab. On 3 dividing Z, the small-prime calculation retains order-p inertia and excludes integral-j comparisons."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "proofs/ModularDegree.md#what-one-lowered-eigenform-detects",
+      "scope": "For a classical weight-two comparison omitting a multiplicative prime 3, the norm of 4 plus or minus its trace bounds p in terms of the degree of that trace. The exact minimal level and application there are given for an even p-th power."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "proofs/CubicSupport.md#from-the-exponent-bound-to-finiteness",
+      "scope": "With fixed a,b and fixed p>3 the hyperbolic generalized Fermat equation has only finitely many primitive triples, including signed placements."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "proofs/CubicTargetAtThree.md#what-must-grow",
+      "scope": "The exact classical level bounds p with the square-free product of retained companion primes. If only p can grow there, good reduction at p of the cubic comparison restricts it to a computable density-zero set. The discrepancy in projective inertia at 3 precludes identifying the two residual systems even after scalar twists."
+    }
   ],
   "remaining": "A uniform P₃(a,b) still requires controlling the classical trace degree as companion primes away from p with multiplicities indivisible by p grow, or another exponent bound. If these other retained primes stay bounded and p grows, it must itself divide a companion to multiplicity indivisible by p and pass a fixed-curve trace test at p. Density zero gives no upper cutoff on the primes passing that test.",
   "related": [
-    {"relation": "depends_on", "id": "ideal-and-unit-criterion-for-the-cubic-factor"},
-    {"relation": "consults", "id": "norm-one-class-of-the-designated-power"},
-    {"relation": "consults", "id": "finiteness-at-two-fixed-cube-free-parts"},
-    {"relation": "consults", "id": "finiteness-when-one-lowered-form-has-bounded-trace-degree"},
-    {"relation": "consults", "id": "nonaxis-comparison-at-two-fixed-cube-free-parts"}
+    {
+      "relation": "depends_on",
+      "id": "ideal-and-unit-criterion-for-the-cubic-factor"
+    },
+    {
+      "relation": "consults",
+      "id": "norm-one-class-of-the-designated-power"
+    },
+    {
+      "relation": "consults",
+      "id": "finiteness-at-two-fixed-cube-free-parts"
+    },
+    {
+      "relation": "consults",
+      "id": "finiteness-when-one-lowered-form-has-bounded-trace-degree"
+    },
+    {
+      "relation": "consults",
+      "id": "nonaxis-comparison-at-two-fixed-cube-free-parts"
+    }
   ]
 }

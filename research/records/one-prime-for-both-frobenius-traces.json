@@ -3,7 +3,7 @@
   "schema_version": 2,
   "id": "one-prime-for-both-frobenius-traces",
   "question": "Can the two Frobenius traces force and forbid the same prime divisor?",
-  "source": "JointTracePrime.md",
+  "source": "proofs/JointTracePrime.md",
   "based_on": "80a29cdcab95663bb640b2bad7319a15cfe50cb4",
   "hypotheses": [
     {
@@ -13,12 +13,12 @@
     {
       "role": "reported",
       "statement": "The full-image theorem applies to E[p]. At every odd q≠p dividing B, E[p] is unramified with trace ±(q+1) modulo p because the discriminant valuation is divisible by p.",
-      "source": "FreyWitnessFrobenius.md#what-the-equality-supplies-at-two-places"
+      "source": "proofs/FreyWitnessFrobenius.md#what-the-equality-supplies-at-two-places"
     },
     {
       "role": "reported",
       "statement": "For distinct primes d,e≥7 and a sufficiently large even-term exponent p depending on d,e, a primitive signed a^d+c^e=B^p supplies a residually reducible Euler ordering at all coefficient primes above p. Its twisted geometric extension comes from the units U of K=Q(ζ_d)^+Q(ζ_e)^+ away from the places over 2de.",
-      "source": "ExactTracePrimes.md#a-divisor-criterion-from-the-actual-lattice"
+      "source": "proofs/ExactTracePrimes.md#a-divisor-criterion-from-the-actual-lattice"
     },
     {
       "role": "extra",
@@ -33,33 +33,45 @@
     {
       "kind": "written_proof",
       "covers": "support",
-      "source": "ExactTracePrimes.md#a-divisor-criterion-from-the-actual-lattice",
+      "source": "proofs/ExactTracePrimes.md#a-divisor-criterion-from-the-actual-lattice",
       "scope": "At the earlier short primes, a split geometric unit class contradicts exact trace two when q misses the even base. The argument keeps the original integral lattice."
     },
     {
       "kind": "written_proof",
       "covers": "support",
-      "source": "EulerPeriodTest.md#where-the-unit-comparison-stops",
+      "source": "proofs/EulerPeriodTest.md#where-the-unit-comparison-stops",
       "scope": "The cyclotomic digit modulo p² and the splitting of units can be compared in the earlier Kummer construction. That construction does not bound the prime or prescribe its classical trace."
     },
     {
       "kind": "written_proof",
       "covers": "support",
-      "source": "JointTracePrime.md#the-joint-frobenius-class-and-its-size",
+      "source": "proofs/JointTracePrime.md#the-joint-frobenius-class-and-its-size",
       "scope": "The single actual Frey field is disjoint over Q(μ_p) from the solvable unit and second cyclotomic field. The joint class has positive density. Even the cyclotomic discriminant contribution in this compositum makes the cited ERH upper expression exceed the optimal Euler ceiling. Ramification at the actual retained outside primes adds an explicit term."
     },
     {
       "kind": "written_proof",
       "covers": "support",
-      "source": "JointTracePrime.md#how-far-the-least-prime-can-move-on-controls",
+      "source": "proofs/JointTracePrime.md#how-far-the-least-prime-can-move-on-controls",
       "scope": "For any finite prime range the two outside powers can be exact on a primitive sum whose actual full classical image has no required trace in that range. The even term is locally a pth power at all those primes. In the globally three-power presentation on the same curve, a common factor remains outside the range."
     }
   ],
   "remaining": "For a genuine equality, obtain a unit-splitting prime with the required trace on its actual E[p] and dist(q+1,p²Z)>2√q. Even in the optimal residue this needs q<(p²−p+4)²/16. No estimate here forces one that small. The control lacks the simultaneous global power and primitivity that distinguish the Beal case. The arbitrary-multiplicity threshold remains ineffective and depends on d,e.",
   "related": [
-    {"relation": "extends", "id": "exact-trace-forced-base-prime"},
-    {"relation": "depends_on", "id": "exact-trace-excludes-outside-cusps"},
-    {"relation": "consults", "id": "full-galois-image-for-the-classical-frey-curve"},
-    {"relation": "consults", "id": "force-forbidden-base-divisor"}
+    {
+      "relation": "extends",
+      "id": "exact-trace-forced-base-prime"
+    },
+    {
+      "relation": "depends_on",
+      "id": "exact-trace-excludes-outside-cusps"
+    },
+    {
+      "relation": "consults",
+      "id": "full-galois-image-for-the-classical-frey-curve"
+    },
+    {
+      "relation": "consults",
+      "id": "force-forbidden-base-divisor"
+    }
   ]
 }

@@ -23,7 +23,7 @@
     {
       "kind": "written_proof",
       "covers": "claim",
-      "source": "BalancedOutsidePrimes.md#the-estimate-at-an-outside-prime",
+      "source": "proofs/BalancedOutsidePrimes.md#the-estimate-at-an-outside-prime",
       "scope": "The logarithmic share of A at primes q≤√s prime to s is at most 8K_S/log(s), for effective K_S. A fixed positive lower share bounds s, after which the fixed-exponent estimates bound H."
     }
   ],

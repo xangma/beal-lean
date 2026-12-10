@@ -3,23 +3,49 @@
   "schema_version": 2,
   "id": "bounded-power-at-a-bounded-inverse-denominator",
   "question": "Do a bounded inverse denominator and any bounded power exponent give a height cutoff?",
-  "source": "ThreePowers.md#height-from-the-least-inverse-denominator",
+  "source": "proofs/ThreePowers.md#height-from-the-least-inverse-denominator",
   "based_on": "0404d12d11932828dc0cbb969185f001edfbd22a",
   "hypotheses": [
-    {"role": "setting", "statement": "Take any primitive positive equality X=A^r, Y=B^s, X+Y=H=C^u. The bases exceed one and are pairwise coprime. Each reduced label is 4 or an odd prime. The equation supplies a least positive q with qX≡±1 mod H and a signed difference of one on each pair of terms with both coefficients between 1 and q."},
-    {"role": "extra", "statement": "Assume integers Q,E≥2, q≤Q and that some term equals V^k with integer V≥2 and 2≤k≤E. The exponent k can come from the base's actual multiplicities or from its displayed label. No prime support or placement is prescribed."}
+    {
+      "role": "setting",
+      "statement": "Take any primitive positive equality X=A^r, Y=B^s, X+Y=H=C^u. The bases exceed one and are pairwise coprime. Each reduced label is 4 or an odd prime. The equation supplies a least positive q with qX≡±1 mod H and a signed difference of one on each pair of terms with both coefficients between 1 and q."
+    },
+    {
+      "role": "extra",
+      "statement": "Assume integers Q,E≥2, q≤Q and that some term equals V^k with integer V≥2 and 2≤k≤E. The exponent k can come from the base's actual multiplicities or from its displayed label. No prime support or placement is prescribed."
+    }
   ],
   "claim": "Write M=(10E²)^(40E) Q^(11E) and J=(6E)^(14M³E³) Q^(8M²E³). Then H≤F(Q,E)=1+Q·3^(EJ). In particular a bounded least label suffices. For each actual power exponent k≥2 on any term, log log log H≤280k log(2kq) when H>exp(exp(1)).",
   "connection": "At bounded q this gives a finite effective range for every fixed exponent on any term, including a square with all displayed labels free. All three base supports and multiplicities may grow. The result applies at any height, including to a least counterexample.",
   "method": "Orient a unit difference with V^k first. The integral polynomial αZ^k−η has simple roots for η=±1. Apply the exponent bound to f(V)=βW^m, with the other term in its original presentation m≥3, followed by the fixed-exponent height bound over Q with only its real place. Recover H≤1+qV^k and take logarithms for the growth estimate.",
   "outcome": "proved",
   "evidence": [
-    {"kind": "written_proof", "covers": "claim", "source": "ThreePowers.md#height-from-the-least-inverse-denominator", "scope": "Derives all three coefficient pairs and signs, checks the simple roots and heights over Z, gives explicit M,J,F, the triple logarithm inequality and the finite range of all original variables."},
-    {"kind": "lean_proof", "covers": "support", "source": "ThreePowers.lean", "declaration": "Beal.inverse_unit_differences, Beal.inverse_unit_height, Beal.inverse_binomial_root_simple", "command": "lake env lean ThreePowers.lean", "scope": "Checks the signed identities, height recovery from a summand, and nonzero derivative at a binomial root in characteristic zero. The two published superelliptic inequalities and their specialization have written proofs or citations."},
-    {"kind": "reference", "covers": "support", "source": "https://publi.math.unideb.hu/paper/1797/download/10_5486_PMD_2013_5748.pdf#page=4", "scope": "Theorems 2.3 and 2.1, equations (2.7) and (2.4), respectively. They apply to f with distinct roots, degree at least two and W neither zero nor torsion for the exponent bound. The fixed output exponent is at least three."}
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "proofs/ThreePowers.md#height-from-the-least-inverse-denominator",
+      "scope": "Derives all three coefficient pairs and signs, checks the simple roots and heights over Z, gives explicit M,J,F, the triple logarithm inequality and the finite range of all original variables."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/ThreePowers.lean",
+      "declaration": "Beal.inverse_unit_differences, Beal.inverse_unit_height, Beal.inverse_binomial_root_simple",
+      "command": "lake env lean lean/ThreePowers.lean",
+      "scope": "Checks the signed identities, height recovery from a summand, and nonzero derivative at a binomial root in characteristic zero. The two published superelliptic inequalities and their specialization have written proofs or citations."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://publi.math.unideb.hu/paper/1797/download/10_5486_PMD_2013_5748.pdf#page=4",
+      "scope": "Theorems 2.3 and 2.1, equations (2.7) and (2.4), respectively. They apply to f with distinct roots, degree at least two and W neither zero nor torsion for the exponent bound. The fixed output exponent is at least three."
+    }
   ],
   "remaining": "F depends on the available exponent k as well as q. No finite remainder was enumerated. For unbounded q and k the theorem gives a growth constraint and no absolute height bound.",
   "related": [
-    {"relation": "consults", "id": "height-from-the-least-inverse-denominator"}
+    {
+      "relation": "consults",
+      "id": "height-from-the-least-inverse-denominator"
+    }
   ]
 }

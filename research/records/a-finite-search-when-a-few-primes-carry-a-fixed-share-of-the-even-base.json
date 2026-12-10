@@ -23,7 +23,7 @@
     {
       "kind": "written_proof",
       "covers": "claim",
-      "source": "ConcentratedMiddlePrime.md",
+      "source": "proofs/ConcentratedMiddlePrime.md",
       "scope": "For each prime p above P(d,e,J,δ), the maximum height is computably bounded in terms of d,e,p,J,δ. The concentrated primes may themselves vary."
     }
   ],

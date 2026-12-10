@@ -17,17 +17,17 @@
     {
       "role": "reported",
       "statement": "On G=2 the required reciprocal witnesses already exist in every reduced presentation at every height.",
-      "source": "ReciprocalWitnesses.md#all-heights-on-the-square-branch"
+      "source": "proofs/ReciprocalWitnesses.md#all-heights-on-the-square-branch"
     },
     {
       "role": "reported",
       "statement": "On G=1 with two odd squares, failure of all ordinary detecting pairs requires v₂(E)=5 and 3|E.",
-      "source": "PairedMultiplicities.md#proof-for-the-two-values-of-the-total-gcd"
+      "source": "proofs/PairedMultiplicities.md#proof-for-the-two-values-of-the-total-gcd"
     },
     {
       "role": "reported",
       "statement": "When both small primes lie on this even fifth power, comparing the two odd squares at level 24 excludes failure of all ordinary pairs, at every height.",
-      "source": "ShallowSquarePairs.md#two-odd-squares-with-both-small-primes-on-the-even-term"
+      "source": "proofs/ShallowSquarePairs.md#two-odd-squares-with-both-small-primes-on-the-even-term"
     }
   ],
   "claim": "For every such equality there exist two distinct whole terms U=w^p, V=z^f, with p a prime at least five and f either 4 or an odd prime, and primes ℓ|V and q|U both at least five with ℓ≠p, p∤v_ℓ(V) and f∤v_q(U). The reverse prime may equal f. The labels are actual exponents of the two complete terms.",
@@ -38,61 +38,61 @@
     {
       "kind": "written_proof",
       "covers": "claim",
-      "source": "OddSquareWitnesses.md",
+      "source": "proofs/OddSquareWitnesses.md",
       "scope": "Proves existence on one actual pair at every height. Covers both half orders, a fourth-power partner, unit half factors, and repeated or disjoint odd labels. Uses no restriction on the squarefree part when G=1. The common-label subcase at depth five allows relabelling."
     },
     {
       "kind": "lean_proof",
       "covers": "support",
-      "source": "OddSquareWitnesses.lean",
+      "source": "lean/OddSquareWitnesses.lean",
       "declaration": "Beal.OddSquareWitnesses.fifth_power_coefficient",
-      "command": "lake env lean OddSquareWitnesses.lean",
+      "command": "lake env lean lean/OddSquareWitnesses.lean",
       "scope": "For all natural k and all unit residues u,v modulo 25, 3^k u^5=v^5 implies 5 divides k. A sign is absorbed in v. Includes the checked twentieth-power identity on every unit. The application uses exact addition, the fifth power on E and the two whole odd squares."
     },
     {
       "kind": "lean_proof",
       "covers": "support",
-      "source": "SquareBranchWitnesses.lean",
+      "source": "lean/SquareBranchWitnesses.lean",
       "declaration": "Beal.SquareBranchWitnesses.choose_coprime_partner",
-      "command": "lake env lean SquareBranchWitnesses.lean",
+      "command": "lake env lean lean/SquareBranchWitnesses.lean",
       "scope": "Selects an off-characteristic forward prime and the reverse witness for that same partner on the actual integer multiplicities. The file also checks the signed cube residues modulo nine."
     },
     {
       "kind": "lean_proof",
       "covers": "support",
-      "source": "ShallowSquarePairs.lean",
+      "source": "lean/ShallowSquarePairs.lean",
       "declaration": "Beal.ShallowSquarePairs.two_square_traces",
-      "command": "lake env lean ShallowSquarePairs.lean",
+      "command": "lake env lean lean/ShallowSquarePairs.lean",
       "scope": "Replays the established paired good traces for the two distinct nonzero square residues modulo five and the reference trace. Their use for two independently chosen characteristics at least seven is justified in the written proof."
     },
     {
       "kind": "written_proof",
       "covers": "support",
-      "source": "PairedMultiplicities.md#what-the-two-halves-detect",
+      "source": "proofs/PairedMultiplicities.md#what-the-two-halves-detect",
       "scope": "Controls common prime divisors of the outside multiplicity gcds of the even term and either odd square at dyadic depth at least six, with additional conditions at smaller depth."
     },
     {
       "kind": "written_proof",
       "covers": "support",
-      "source": "ShallowSquarePairs.md#two-odd-squares-with-both-small-primes-on-the-even-term",
+      "source": "proofs/ShallowSquarePairs.md#two-odd-squares-with-both-small-primes-on-the-even-term",
       "scope": "Excludes simultaneous ordinary-pair failure in the remaining depth-five placement for two whole odd squares. Its comparison at five does not select a witness different from the tested label."
     },
     {
       "kind": "written_proof",
       "covers": "support",
-      "source": "ReciprocalWitnesses.md#which-term-supplies-each-witness",
+      "source": "proofs/ReciprocalWitnesses.md#which-term-supplies-each-witness",
       "scope": "Tests any ordered pair at arbitrary height after deleting its prime label from the partner's gcd. An ordinary pair alone supplies no such deletion."
     },
     {
       "kind": "written_proof",
       "covers": "support",
-      "source": "ReciprocalWitnesses.md#two-ranges-with-a-reciprocal-pair",
+      "source": "proofs/ReciprocalWitnesses.md#two-ranges-with-a-reciprocal-pair",
       "scope": "Establishes reciprocity without the square-branch restriction when H≤rad(XYH)³."
     },
     {
       "kind": "written_proof",
       "covers": "support",
-      "source": "ReciprocalWitnesses.md#all-heights-on-the-square-branch",
+      "source": "proofs/ReciprocalWitnesses.md#all-heights-on-the-square-branch",
       "scope": "Establishes the full reciprocal conclusion on G=2 at arbitrary height, in each reduced presentation."
     }
   ],

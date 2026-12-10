@@ -6,26 +6,73 @@
   "source": "Results.md#height-from-the-largest-prime-left-after-removing-fourth-powers",
   "based_on": "030a43712093171e4e938d320dd9a2e60106782a",
   "hypotheses": [
-    {"role": "setting", "statement": "Take any primitive positive equality X=Aʳ, Y=Bˢ, H=Cᵘ=X+Y with three independently reduced exponents, each 4 or an odd prime, and nonunit pairwise coprime bases. The size and multiplicities of all base primes are free."},
-    {"role": "reported", "statement": "Let K₄(N) be the product of primes raised to their valuation in N reduced modulo four. The equality supplies P₄, the largest prime dividing K₄(XYH), and P₄≥5.", "source": "FreyDivisionFields.md#a-prime-away-from-six-after-removing-fourth-powers"},
-    {"role": "extra", "statement": "Take an arbitrary integer B₀≥5 and impose P₄≤B₀. Primes greater than B₀ may occur in the terms with multiplicities divisible by four. No single term is assumed to have all its prime divisors at most B₀."}
+    {
+      "role": "setting",
+      "statement": "Take any primitive positive equality X=Aʳ, Y=Bˢ, H=Cᵘ=X+Y with three independently reduced exponents, each 4 or an odd prime, and nonunit pairwise coprime bases. The size and multiplicities of all base primes are free."
+    },
+    {
+      "role": "reported",
+      "statement": "Let K₄(N) be the product of primes raised to their valuation in N reduced modulo four. The equality supplies P₄, the largest prime dividing K₄(XYH), and P₄≥5.",
+      "source": "proofs/FreyDivisionFields.md#a-prime-away-from-six-after-removing-fourth-powers"
+    },
+    {
+      "role": "extra",
+      "statement": "Take an arbitrary integer B₀≥5 and impose P₄≤B₀. Primes greater than B₀ may occur in the terms with multiplicities divisible by four. No single term is assumed to have all its prime divisors at most B₀."
+    }
   ],
   "claim": "There is a single algorithm that terminates for every integer B₀≥5 and outputs an integer F(B₀) such that every equality under the given hypotheses has H≤F(B₀). All original exponents, placements and fourth-power factors are included.",
   "connection": "An effective bound would give a finite, computably searchable range for all equalities with P₄≤B₀ and an effective lower growth condition for the largest ramified prime detected on the Frey 8-torsion at high heights. A complete proof would still need to handle unbounded P₄ and exclude any finite remainder.",
   "method": "Apply fixed-coefficient finiteness to the ordered diagonal quartics. In each affine chart, divide the two companions by only the part of the target fourth root supported at primes up to B₀. Apply the effective decomposable-form bound to the signed binary quartic and recover H from the reduced numerators. Check the remaining denominator at every outside prime using the actual integer roots.",
   "outcome": "inconclusive",
   "evidence": [
-    {"kind": "written_proof", "covers": "support", "source": "Results.md#height-from-the-largest-prime-left-after-removing-fourth-powers", "scope": "The coefficient reduction uses only prime multiplicities modulo four and coprimality. For P₄≤B₀ it leaves at most 10^π(B₀) ordered diagonal quartics. Coprimality makes each positive integer coordinate triple primitive."},
-    {"kind": "reference", "covers": "support", "source": "https://www.math.mcgill.ca/darmon/pub/Articles/Research/12.Granville/pub12.pdf#page=1", "scope": "The introduction states finiteness of proper integer solutions of Axᵖ+Byᵖ=Czᵖ for fixed nonzero coefficients and p≥4 via Faltings. Here p=4 is the auxiliary quartic degree, independently of the three Beal labels."},
-    {"kind": "written_proof", "covers": "support", "source": "FreyDivisionFields.md#a-prime-away-from-six-after-removing-fourth-powers", "scope": "For any primitive Beal equality at least one prime ℓ≥5 has valuation indivisible by four, and inertia on the Frey 8-torsion is then nontrivial at ℓ."},
-    {"kind": "written_proof", "covers": "support", "source": "FreyDivisionFields.md#height-from-one-fourth-power-factor", "scope": "Fixed B₀ gives finitely many heights and forces P₄→∞ along every sequence with H→∞. With w_T⁴ the full part of T at primes greater than B₀, effective integers K,D depending only on B₀ satisfy m⁴≤H≤K mᴰ for m=min_T w_T. A full effective cutoff is equivalent to an effective upper bound for this minimum on the actual three-power points."},
-    {"kind": "reference", "covers": "support", "source": "https://irma.math.unistra.fr/~bugeaud/travaux/BuEvGy-AAdef.pdf#page=32", "scope": "Bugeaud–Evertse–Győry, Proposition 6.1, bounds the affine coordinate heights with a term linear in the logarithmic height of the nonzero integral right side. Here the right side is c w_T⁴ after division by the supported denominator."}
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "Results.md#height-from-the-largest-prime-left-after-removing-fourth-powers",
+      "scope": "The coefficient reduction uses only prime multiplicities modulo four and coprimality. For P₄≤B₀ it leaves at most 10^π(B₀) ordered diagonal quartics. Coprimality makes each positive integer coordinate triple primitive."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://www.math.mcgill.ca/darmon/pub/Articles/Research/12.Granville/pub12.pdf#page=1",
+      "scope": "The introduction states finiteness of proper integer solutions of Axᵖ+Byᵖ=Czᵖ for fixed nonzero coefficients and p≥4 via Faltings. Here p=4 is the auxiliary quartic degree, independently of the three Beal labels."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "proofs/FreyDivisionFields.md#a-prime-away-from-six-after-removing-fourth-powers",
+      "scope": "For any primitive Beal equality at least one prime ℓ≥5 has valuation indivisible by four, and inertia on the Frey 8-torsion is then nontrivial at ℓ."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "proofs/FreyDivisionFields.md#height-from-one-fourth-power-factor",
+      "scope": "Fixed B₀ gives finitely many heights and forces P₄→∞ along every sequence with H→∞. With w_T⁴ the full part of T at primes greater than B₀, effective integers K,D depending only on B₀ satisfy m⁴≤H≤K mᴰ for m=min_T w_T. A full effective cutoff is equivalent to an effective upper bound for this minimum on the actual three-power points."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://irma.math.unistra.fr/~bugeaud/travaux/BuEvGy-AAdef.pdf#page=32",
+      "scope": "Bugeaud–Evertse–Győry, Proposition 6.1, bounds the affine coordinate heights with a term linear in the logarithmic height of the nonzero integral right side. Here the right side is c w_T⁴ after division by the supported denominator."
+    }
   ],
   "remaining": "When all three w_T exceed one, every fully normalized chart has genuine denominator primes above B₀. For an odd original label d, w_T is a d-th power, but its size is uncontrolled in this estimate. No bound for min_T w_T in terms of B₀ alone, or algorithm computing the last primitive height in this unrestricted case, follows here. Unbounded P₄ and elimination within any finite cutoff are further gaps for Beal.",
   "related": [
-    {"relation": "depends_on", "id": "prime-away-from-six-in-the-fourth-power-free-part"},
-    {"relation": "consults", "id": "finiteness-with-fixed-primes-in-the-cube-free-and-squarefree-parts"},
-    {"relation": "consults", "id": "counting-diagonal-sums-on-prime-support"},
-    {"relation": "consults", "id": "height-from-one-base-with-varying-companion-exponents"}
+    {
+      "relation": "depends_on",
+      "id": "prime-away-from-six-in-the-fourth-power-free-part"
+    },
+    {
+      "relation": "consults",
+      "id": "finiteness-with-fixed-primes-in-the-cube-free-and-squarefree-parts"
+    },
+    {
+      "relation": "consults",
+      "id": "counting-diagonal-sums-on-prime-support"
+    },
+    {
+      "relation": "consults",
+      "id": "height-from-one-base-with-varying-companion-exponents"
+    }
   ]
 }

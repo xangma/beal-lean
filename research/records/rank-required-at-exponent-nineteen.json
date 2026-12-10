@@ -19,13 +19,13 @@
     {
       "kind": "written_proof",
       "covers": "claim",
-      "source": "CuspLog19.md",
+      "source": "proofs/CuspLog19.md",
       "scope": "A solution would force Mordell–Weil rank at least three on the genus-four Jacobian."
     },
     {
       "kind": "reference",
       "covers": "support",
-      "source": "MiddleReciprocity19.md#the-remaining-pairing-can-be-evaluated-at-2",
+      "source": "proofs/MiddleReciprocity19.md#the-remaining-pairing-can-be-evaluated-at-2",
       "scope": "The descent identifies a residual pairing condition for a Selmer upper bound."
     }
   ],

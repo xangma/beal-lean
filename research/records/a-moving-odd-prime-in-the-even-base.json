@@ -23,13 +23,13 @@
     {
       "kind": "written_proof",
       "covers": "claim",
-      "source": "JointFactorSelmer.md",
+      "source": "proofs/JointFactorSelmer.md",
       "scope": "Put n=rs and let J be the Jacobian of x^r+y^s=1. The class group of Q(ζ_n,2^(1/n),ℓ^(1/n),J[ℓ]), with 2rsℓ inverted, has an equivariant quotient of dimension (r−1)(s−1) over F_ℓ. After adjoining J[ℓ^u] for fixed u(r,s), such a quotient persists with ac also inverted."
     },
     {
       "kind": "reference",
       "covers": "support",
-      "source": "JointFactorSelmer.md#an-exclusion-using-the-primes-of-either-outside-base",
+      "source": "proofs/JointFactorSelmer.md#an-exclusion-using-the-primes-of-either-outside-base",
       "scope": "Localization at the actual outside prime divisors preserves the required quotient after the fixed-depth extension."
     }
   ],

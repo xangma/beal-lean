@@ -3,7 +3,7 @@
   "schema_version": 2,
   "id": "primitive-counterexample-amplification",
   "question": "Would one primitive counterexample force polynomially many others?",
-  "source": "PrimitivePowerAmplification.md",
+  "source": "proofs/PrimitivePowerAmplification.md",
   "based_on": "db3d625f346e1f43ec2d9d416ac8fbc40407a51e",
   "hypotheses": [
     {
@@ -13,7 +13,7 @@
     {
       "role": "reported",
       "statement": "For every epsilon>0 the number N(T) of distinct primitive three-power sums of height at most T is at most C_epsilon T^epsilon, with one constant over all signatures.",
-      "source": "PrimitiveEqualityCount.md"
+      "source": "proofs/PrimitiveEqualityCount.md"
     }
   ],
   "claim": "From every such starting equality one can deduce constants c,delta>0 and arbitrarily large T with N(T)≥c T^delta. The constants may depend on that equality.",
@@ -24,19 +24,19 @@
     {
       "kind": "written_proof",
       "covers": "support",
-      "source": "PrimitivePowerAmplification.md",
+      "source": "proofs/PrimitivePowerAmplification.md",
       "scope": "The target lower bound would contradict the count even if its positive exponent depended on the seed. The classified polynomial identities give only the original positive primitive pair. The seed also gives whole arithmetic progressions with prescribed local roots but only finitely many global powers on the tested line."
     },
     {
       "kind": "written_proof",
       "covers": "support",
-      "source": "PrimitiveEqualityCount.md",
+      "source": "proofs/PrimitiveEqualityCount.md",
       "scope": "Gives the upper bound against which a lower bound from one starting equality could be compared."
     },
     {
       "kind": "written_proof",
       "covers": "support",
-      "source": "MovingPrimeRunge.md#an-independent-restriction-from-the-two-outside-bases",
+      "source": "proofs/MovingPrimeRunge.md#an-independent-restriction-from-the-two-outside-bases",
       "scope": "For one integer parameter and two fixed coprime polynomial bases with fixed exponents the existing argument gives an effective finite list. It does not treat both free coprime multipliers in this test."
     },
     {

@@ -17,7 +17,7 @@
     {
       "role": "reported",
       "statement": "At B=3, the nonempty set of multiplicities has gcd one or two. For a larger B the omitted primes can carry the previous witness.",
-      "source": "FreyDivisionFields.md#the-common-exponent-outside-two-and-three"
+      "source": "proofs/FreyDivisionFields.md#the-common-exponent-outside-two-and-three"
     }
   ],
   "claim": "A single algorithm on input B computes an integer P₀(B)≥max(5,B) and finitely many elliptic curves E₀ over ℚ with good reduction at every prime above B. For each equality in the setting and each p>P₀(B) satisfying the extra hypothesis, there is an E₀ on the list such that E[p] and E₀[p] are isomorphic as Galois modules. Their conductors differ at a prime above B dividing T.",
@@ -28,7 +28,7 @@
     {
       "kind": "written_proof",
       "covers": "support",
-      "source": "FreyDivisionFields.md#the-common-exponent-outside-two-and-three",
+      "source": "proofs/FreyDivisionFields.md#the-common-exponent-outside-two-and-three",
       "scope": "The case B=3 uses weight-two level lowering at dyadic depth at least four and a separate theorem at depth three. This does not establish a finite list at arbitrary B."
     },
     {
@@ -40,7 +40,7 @@
     {
       "kind": "written_proof",
       "covers": "claim",
-      "source": "FixedFreyTargets.md",
+      "source": "proofs/FixedFreyTargets.md",
       "scope": "For every B the proof gives an integer P₀(B), exact lowered level and an enumeration of models with full rational 2-torsion and good reduction above B. It treats all dyadic depths, p dividing T before the local exclusion, arbitrary coefficient fields and the missing prime distinguishing conductors. The cutoff and smooth-height limit are effective and deliberately coarse."
     },
     {
@@ -58,16 +58,16 @@
     {
       "kind": "computation",
       "covers": "support",
-      "source": "verify_fixed_frey_targets.py",
-      "command": "python3 -B verify_fixed_frey_targets.py",
+      "source": "scripts/verify_fixed_frey_targets.py",
+      "command": "python3 -B scripts/verify_fixed_frey_targets.py",
       "domain": "All candidate level indices for B=5,7 and all normalized model triples with u+v≤128 at those two bounds. Full empty output is checked for B=3,4.",
       "scope": "Independent gcd and factorization enumeration reproduces 52 and 188 model triples respectively, before optional Tate conductor filtering. The cutoffs are 8^96 and 21^768. The finite replay checks the construction in fixed_frey_targets.py on this prefix. The written proof covers the entire list."
     },
     {
       "kind": "computation",
       "covers": "support",
-      "source": "verify_common_multiplicity.py",
-      "command": "python3 -B verify_common_multiplicity.py",
+      "source": "scripts/verify_common_multiplicity.py",
+      "command": "python3 -B scripts/verify_common_multiplicity.py",
       "domain": "Polynomial interpolation on the normalized integral model, the four divisors of level six, and both signs of the BVY exception in the earlier gcd theorem.",
       "scope": "Replays the model and B=3 input. The dyadic additive conductor and the universal modular comparison use the cited theorems."
     }

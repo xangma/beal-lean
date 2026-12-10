@@ -6,31 +6,97 @@
   "source": "Results.md#the-trace-at-three-on-the-remaining-smaller-summands",
   "based_on": "3e3e33f0b75ae6a16972d4e748cf7ade36fbe2f5",
   "hypotheses": [
-    {"role": "setting", "statement": "Take an arbitrary primitive equality X+Y=H with X>Y and three nonunit whole powers, including a possible one of least height. Set g=X−Y, N=sf(XYHg) and Y=w^s, with each label independently 4 or an odd prime. Fix N and allow all ranks, placements, supports and heights."},
-    {"role": "reported", "statement": "At fixed N the three-power heights with an odd factor in sf(Y) or with 3 dividing Y form a finite set. Thus the remaining finiteness test may take sf(Y)=1 or 2 and 3∤Y. These are case restrictions for the new test. An isolated equality could also lie in a finite branch.", "source": "SmallerSummandRoots.md#consequence-for-heights"},
-    {"role": "setting", "statement": "In this branch the positive square roots of g,X,H generate a totally real multiquadratic field L from a finite list at fixed N. Every odd valuation of Y is even. The three radicands give all residues modulo 3. Use the four relative sign choices of the roots, with the middle root positive."}
+    {
+      "role": "setting",
+      "statement": "Take an arbitrary primitive equality X+Y=H with X>Y and three nonunit whole powers, including a possible one of least height. Set g=X−Y, N=sf(XYHg) and Y=w^s, with each label independently 4 or an odd prime. Fix N and allow all ranks, placements, supports and heights."
+    },
+    {
+      "role": "reported",
+      "statement": "At fixed N the three-power heights with an odd factor in sf(Y) or with 3 dividing Y form a finite set. Thus the remaining finiteness test may take sf(Y)=1 or 2 and 3∤Y. These are case restrictions for the new test. An isolated equality could also lie in a finite branch.",
+      "source": "proofs/SmallerSummandRoots.md#consequence-for-heights"
+    },
+    {
+      "role": "setting",
+      "statement": "In this branch the positive square roots of g,X,H generate a totally real multiquadratic field L from a finite list at fixed N. Every odd valuation of Y is even. The three radicands give all residues modulo 3. Use the four relative sign choices of the roots, with the middle root positive."
+    }
   ],
   "claim": "At fixed N, can the local data at 2 and 3 of the four Frey cubics on the signed roots exclude every comparison for sufficiently large s, or which comparisons remain? Determine the exact traces at 3 and their force on rational base changes, twists and Hilbert forms over L.",
   "connection": "A uniform exclusion of the comparisons would bound s and yield finitely many heights at each N by fixed-power denominator finiteness. The local calculation excludes classes of targets. The actual point supplies a non-CM modular candidate surviving both local tests on a full placement.",
   "method": "Keep the unscaled signed cubic, remove its common odd valuation and recover the primitive ratio from j to apply Hilbert modularity and level lowering. Use the signed F9 reduction, inertia at all dyadic places and a common potential good model of the curve and its explicit comparison twist.",
   "outcome": "open",
   "evidence": [
-    {"kind": "written_proof", "covers": "support", "source": "SmallerSummandRoots.md#a-split-prime-and-a-normalized-frey-curve", "scope": "Gives the three cyclic difference valuations before and after common normalization and computes the Frey invariants. The fixed-odd-prime proof uses a prime on Y and a normalized twist."},
-    {"kind": "written_proof", "covers": "support", "source": "SmallerSummandRoots.md#all-signs-at-two", "scope": "Gives the valuations of j for all four choices over the ratio field for either parity of Y. Inertia must be checked after any change of field or twist used by the new comparison."},
-    {"kind": "reference", "covers": "support", "source": "https://arxiv.org/pdf/2312.08997#page=5", "scope": "States the weight-two Hilbert level-lowering and irreducibility results for modular elliptic curves over the relevant fields. Their hypotheses must hold for the specific unscaled curves."},
-    {"kind": "reference", "covers": "support", "source": "https://jvoight.github.io/articles/hmf-crm-bcn-053024.pdf#page=1", "scope": "Dembélé–Voight describe computing Hilbert cusp forms over a fixed totally real field and at a fixed level. Matching a form at finitely many primes alone does not prove an equality."},
-    {"kind": "written_proof", "covers": "support", "source": "SquareSummandThree.md", "scope": "Establishes dyadic lowering, rational eigenvalues and trace +2, gives the elliptic exclusions and constructs a pointwise match of the entire local torsion on the stated placement. The written theorems are in separate linked records."},
-    {"kind": "computation", "covers": "support", "source": "verify_square_summand_three.gp", "scope": "Exact arithmetic verifies the displayed reductions and control inputs. The height in each integer control lacks a third whole power.", "command": "uv run --python 3.13 --with cypari==2.5.7 python -B -c 'from cypari import pari; pari.read(\"verify_square_summand_three.gp\")'", "domain": "All 24 marked reductions in F9, flex depths, two odd-Y integer controls, a moving-label CRT instance and an even-Y dyadic control."}
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "proofs/SmallerSummandRoots.md#a-split-prime-and-a-normalized-frey-curve",
+      "scope": "Gives the three cyclic difference valuations before and after common normalization and computes the Frey invariants. The fixed-odd-prime proof uses a prime on Y and a normalized twist."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "proofs/SmallerSummandRoots.md#all-signs-at-two",
+      "scope": "Gives the valuations of j for all four choices over the ratio field for either parity of Y. Inertia must be checked after any change of field or twist used by the new comparison."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://arxiv.org/pdf/2312.08997#page=5",
+      "scope": "States the weight-two Hilbert level-lowering and irreducibility results for modular elliptic curves over the relevant fields. Their hypotheses must hold for the specific unscaled curves."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://jvoight.github.io/articles/hmf-crm-bcn-053024.pdf#page=1",
+      "scope": "Dembélé–Voight describe computing Hilbert cusp forms over a fixed totally real field and at a fixed level. Matching a form at finitely many primes alone does not prove an equality."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "proofs/SquareSummandThree.md",
+      "scope": "Establishes dyadic lowering, rational eigenvalues and trace +2, gives the elliptic exclusions and constructs a pointwise match of the entire local torsion on the stated placement. The written theorems are in separate linked records."
+    },
+    {
+      "kind": "computation",
+      "covers": "support",
+      "source": "scripts/verify_square_summand_three.gp",
+      "scope": "Exact arithmetic verifies the displayed reductions and control inputs. The height in each integer control lacks a third whole power.",
+      "command": "uv run --python 3.13 --with cypari==2.5.7 python -B -c 'from cypari import pari; pari.read(\"scripts/verify_square_summand_three.gp\")'",
+      "domain": "All 24 marked reductions in F9, flex depths, two odd-Y integer controls, a moving-label CRT instance and an even-Y dyadic control."
+    }
   ],
   "remaining": "For any genuine input with 6|X and v₂(X)≥8 each sign admits a dyadic-level modular twist with the same local torsion at 2 and 3. Its global residual congruence is undecided. In general rational eigensystems native to L remain; even Y supplies elliptic realizations at mixed dyadic places. The independent companion powers have not eliminated all such targets or given fixed-N height finiteness throughout. Fixed-N finiteness would still allow isolated points and varying N.",
   "related": [
-    {"relation": "extends", "id": "the-smaller-summand-exponent-from-three-square-roots"},
-    {"relation": "depends_on", "id": "an-odd-prime-bounds-the-smaller-summand-exponent"},
-    {"relation": "consults", "id": "dyadic-conductor-of-the-three-root-differences"},
-    {"relation": "consults", "id": "one-bounded-label-gives-finite-heights-on-the-summand-gap-curve"},
-    {"relation": "consults", "id": "fixed-rational-curves-for-a-common-prime-exponent"},
-    {"relation": "consults", "id": "dyadic-level-and-marked-trace-at-three"},
-    {"relation": "consults", "id": "elliptic-targets-for-the-marked-trace-at-three"},
-    {"relation": "consults", "id": "a-matching-twist-for-the-even-larger-summand"}
+    {
+      "relation": "extends",
+      "id": "the-smaller-summand-exponent-from-three-square-roots"
+    },
+    {
+      "relation": "depends_on",
+      "id": "an-odd-prime-bounds-the-smaller-summand-exponent"
+    },
+    {
+      "relation": "consults",
+      "id": "dyadic-conductor-of-the-three-root-differences"
+    },
+    {
+      "relation": "consults",
+      "id": "one-bounded-label-gives-finite-heights-on-the-summand-gap-curve"
+    },
+    {
+      "relation": "consults",
+      "id": "fixed-rational-curves-for-a-common-prime-exponent"
+    },
+    {
+      "relation": "consults",
+      "id": "dyadic-level-and-marked-trace-at-three"
+    },
+    {
+      "relation": "consults",
+      "id": "elliptic-targets-for-the-marked-trace-at-three"
+    },
+    {
+      "relation": "consults",
+      "id": "a-matching-twist-for-the-even-larger-summand"
+    }
   ]
 }

@@ -6,21 +6,52 @@
   "source": "Results.md#fixed-multipliers-for-the-height-and-one-summand",
   "based_on": "7c9cdc281dd70fd66b4eb0238cf4c0455c77eaa4",
   "hypotheses": [
-    {"role": "setting", "statement": "This is a relaxed integer control. Fix square classes (89,1,17) and take 89^p+y²=17z² with both other global higher-power requirements relaxed. Let p>163 be any prime congruent to 19 modulo 68. Prescribe any residue κ modulo p and exact depths J≥4 and T≥1."},
-    {"role": "extra", "statement": "For the additional simultaneous local realization of independently varying proposed companion labels take odd primes r,s>p and J=r, T=(s−1)/2. They may be chosen distinct."}
+    {
+      "role": "setting",
+      "statement": "This is a relaxed integer control. Fix square classes (89,1,17) and take 89^p+y²=17z² with both other global higher-power requirements relaxed. Let p>163 be any prime congruent to 19 modulo 68. Prescribe any residue κ modulo p and exact depths J≥4 and T≥1."
+    },
+    {
+      "role": "extra",
+      "statement": "For the additional simultaneous local realization of independently varying proposed companion labels take odd primes r,s>p and J=r, T=(s−1)/2. They may be chosen distinct."
+    }
   ],
   "claim": "There is a primitive positive triple of the indicated form with first real residue κ, v₂(y)=J, v₁₇(z)=T, p∤yz and v₃(y)=v₁₆₃(z)=1. Its first ratio is a local pth power at every place over both companion supports. The proposed r,s are realized locally at 2,17,89,p. The maximal global exponent of y² is two by its multiplicity at 3. The maximal exponent of 17z² is one by its coprime multiplicities 2 and 1+2T at 163 and 17. No fixed list for this specific first summand works on the relaxed family.",
   "connection": "The control realizes exact addition, one genuine unbounded exponent, fixed distinct nonsplit real fields, the full local test on both companion supports and arbitrary compatible depths at 2 and 17. It identifies the joint global-power input missing from this method. It supplies no Beal counterexample.",
   "method": "In Q(√17) generate y+z√17=(33+8√17)^k(8+3√17)^p. The designated ratio has ordinary unit exponent 4mk modulo p, with m=24. Lift k at 2 and 17 one digit at a time. Simultaneously fix its congruences modulo p and lcm(p−1,3,82·163), the latter ensuring p-unit coordinates and both depth-two failures. Apply CRT and take positive k.",
   "outcome": "proved",
   "evidence": [
-    {"kind": "written_proof", "covers": "claim", "source": "IntrinsicFactorMultipliers.md#a-primitive-integer-control-with-arbitrary-real-unit-residue", "scope": "All primes in the stated progression, every residue class and every pair of prescribed depths. Proves primitivity, ordinary residue, precise scope of the missing powers and the separate formal-identity obstruction."},
-    {"kind": "lean_proof", "covers": "support", "source": "IntrinsicFactorMultipliers.lean", "declaration": "Beal.IntrinsicFactorMultipliers.pell_product", "command": "lean IntrinsicFactorMultipliers.lean", "scope": "Multiplicativity of the integral norm on the two coordinates used in this construction."},
-    {"kind": "computation", "covers": "support", "source": "verify_intrinsic_factor_multipliers.py", "command": "uv run --python 3.13 --with cypari==2.5.7 python -B verify_intrinsic_factor_multipliers.py", "domain": "Certify the ordinary class numbers of Q(√17), Q(√1513), Q(√−89). At (p,r,s)=(223,227,229), verify the field identity at k=1 and construct a CRT index for residue 111, v₂(y)=227, v₁₇(z)=114, v₃(y)=v₁₆₃(z)=1 and p∤yz.", "scope": "PARI 2.15.4 bnfcertify returns 1 in each field, the class numbers are (1,2,12), and the ordinary fundamental unit and the oriented generator over 89 are checked. Exact modular powering verifies all depths of the CRT index on the same coordinates. The norm identity proves addition without expanding them."}
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "proofs/IntrinsicFactorMultipliers.md#a-primitive-integer-control-with-arbitrary-real-unit-residue",
+      "scope": "All primes in the stated progression, every residue class and every pair of prescribed depths. Proves primitivity, ordinary residue, precise scope of the missing powers and the separate formal-identity obstruction."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/IntrinsicFactorMultipliers.lean",
+      "declaration": "Beal.IntrinsicFactorMultipliers.pell_product",
+      "command": "lean lean/IntrinsicFactorMultipliers.lean",
+      "scope": "Multiplicativity of the integral norm on the two coordinates used in this construction."
+    },
+    {
+      "kind": "computation",
+      "covers": "support",
+      "source": "scripts/verify_intrinsic_factor_multipliers.py",
+      "command": "uv run --python 3.13 --with cypari==2.5.7 python -B scripts/verify_intrinsic_factor_multipliers.py",
+      "domain": "Certify the ordinary class numbers of Q(√17), Q(√1513), Q(√−89). At (p,r,s)=(223,227,229), verify the field identity at k=1 and construct a CRT index for residue 111, v₂(y)=227, v₁₇(z)=114, v₃(y)=v₁₆₃(z)=1 and p∤yz.",
+      "scope": "PARI 2.15.4 bnfcertify returns 1 in each field, the class numbers are (1,2,12), and the ordinary fundamental unit and the oriented generator over 89 are checked. Exact modular powering verifies all depths of the CRT index on the same coordinates. The norm identity proves addition without expanding them."
+    }
   ],
   "remaining": "Both companions fail their prescribed global powers at explicit primes. The unrestricted disjunction allows either summand and assumes all three terms are powers, so the control cannot refute it.",
   "related": [
-    {"relation": "depends_on", "id": "ordinary-unit-criterion-for-the-intrinsic-factor-ratios"},
-    {"relation": "consults", "id": "fixed-multipliers-for-two-quadratic-factor-ratios"}
+    {
+      "relation": "depends_on",
+      "id": "ordinary-unit-criterion-for-the-intrinsic-factor-ratios"
+    },
+    {
+      "relation": "consults",
+      "id": "fixed-multipliers-for-two-quadratic-factor-ratios"
+    }
   ]
 }

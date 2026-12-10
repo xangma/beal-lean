@@ -23,7 +23,7 @@
     {
       "kind": "written_proof",
       "covers": "claim",
-      "source": "JointPureKernels.md#simultaneous-survivors-for-varying-exponents",
+      "source": "proofs/JointPureKernels.md#simultaneous-survivors-for-varying-exponents",
       "scope": "Infinitely many even B have simultaneous nonzero kernel classes with each prescribed odd prime occurring exactly once and all other odd multiplicities at most S−2."
     }
   ],

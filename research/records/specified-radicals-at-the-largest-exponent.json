@@ -23,7 +23,7 @@
     {
       "kind": "written_proof",
       "covers": "claim",
-      "source": "PowerRadicals.md",
+      "source": "proofs/PowerRadicals.md",
       "scope": "Under the two-ordering criterion some specified factor has nonzero class modulo roots of unity and pth powers. When r=p, s<p and s v_p(C)≤p, every factor in that ordering has nonzero class."
     }
   ],

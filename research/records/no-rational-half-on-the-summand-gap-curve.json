@@ -18,7 +18,7 @@
     {
       "role": "reported",
       "statement": "Darmon–Merel exclude primitive nontrivial signed x^n+y^n=2z^n for n≥3. Fermat excludes positive square area for a rational right triangle.",
-      "source": "SummandGapDoubling.md#rational-halves"
+      "source": "proofs/SummandGapDoubling.md#rational-halves"
     }
   ],
   "claim": "The detecting point Q lies outside 2G+G[2] for G=E_N(ℚ), using only primitivity, exact addition and the whole even power.",
@@ -29,15 +29,15 @@
     {
       "kind": "written_proof",
       "covers": "claim",
-      "source": "SummandGapDoubling.md#rational-halves",
+      "source": "proofs/SummandGapDoubling.md#rational-halves",
       "scope": "All three even placements and all four torsion translates, including unit parameters, signed roots, gcds and label four."
     },
     {
       "kind": "lean_proof",
       "covers": "support",
-      "source": "SummandGapDoubling.lean",
+      "source": "lean/SummandGapDoubling.lean",
       "declaration": "Beal.SummandGapDoubling.ratio_square_class, Beal.SummandGapDoubling.progression_gap, Beal.SummandGapDoubling.signed_progressions",
-      "command": "lake env lean SummandGapDoubling.lean",
+      "command": "lake env lean lean/SummandGapDoubling.lean",
       "scope": "Lean 4.36.0 and pinned Mathlib. Proves the common square-class identity, both Pythagorean gap identities, and both signed odd-power progressions. The primitive parametrization and application of Darmon–Merel and Fermat are in the written proof."
     }
   ],

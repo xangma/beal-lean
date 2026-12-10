@@ -22,4 +22,5 @@ jobs:
         run: |
           python3 -m venv "$RUNNER_TEMP/record-check"
           "$RUNNER_TEMP/record-check/bin/pip" install -r research/requirements.txt
-          "$RUNNER_TEMP/record-check/bin/python" -B verify_research_records.py --base "$RECORD_BASE"
+          "$RUNNER_TEMP/record-check/bin/python" -B tools/verify_research_records.py --base "$RECORD_BASE"
+          "$RUNNER_TEMP/record-check/bin/python" -B tools/generate_manifest.py --check

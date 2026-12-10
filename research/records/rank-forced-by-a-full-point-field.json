@@ -23,13 +23,13 @@
     {
       "kind": "written_proof",
       "covers": "claim",
-      "source": "TwistedPicardPeriod.md#the-stronger-test-supplied-by-an-actual-point",
+      "source": "proofs/TwistedPicardPeriod.md#the-stronger-test-supplied-by-an-actual-point",
       "scope": "The rank gain of the marked Jacobian over L relative to K is at least d−1. Relative to the fixed field of any subgroup of order q it is at least d−d/q."
     },
     {
       "kind": "reference",
       "covers": "support",
-      "source": "LiftedPointHeight.md#a-cover-and-a-field-chosen-from-the-exponents",
+      "source": "proofs/LiftedPointHeight.md#a-cover-and-a-field-chosen-from-the-exponents",
       "scope": "The marked cover and its field are fixed by the exponents."
     }
   ],

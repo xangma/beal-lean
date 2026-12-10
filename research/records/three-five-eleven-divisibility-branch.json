@@ -23,7 +23,7 @@
     {
       "kind": "written_proof",
       "covers": "claim",
-      "source": "CuspExclusion.md",
+      "source": "proofs/CuspExclusion.md",
       "scope": "There are no solutions in this branch."
     }
   ],

@@ -3,25 +3,58 @@
   "schema_version": 2,
   "id": "simultaneous-denominator-growth-with-two-genuine-cubes",
   "question": "Can all three marked denominators acquire arbitrarily many new primes with two global cubes and unchanged finite valuation data?",
-  "source": "FixedCubeHeight.md#what-finite-denominator-data-can-preserve",
+  "source": "proofs/FixedCubeHeight.md#what-finite-denominator-data-can-preserve",
   "based_on": "60598e85f47fdfb3e8208406f5004da22820df44",
   "hypotheses": [
-    {"role": "setting", "statement": "Fix cube-free n>2 and a nonboundary rational point Q₀ of x³+y³=nw³. Take any finite set S of rational primes and an integer m≥1. Orient the primitive coordinates with w positive."},
-    {"role": "reported", "statement": "The Fermat cubic for n>2 cube-free has trivial rational torsion. In the two-cube placement, the marked chart is the dual isogeny image with abscissa −xy/w². Its two rational 3-torsion translates give the other charts.", "source": "FermatCubicDenominator.md#the-rational-lift-and-its-index"}
+    {
+      "role": "setting",
+      "statement": "Fix cube-free n>2 and a nonboundary rational point Q₀ of x³+y³=nw³. Take any finite set S of rational primes and an integer m≥1. Orient the primitive coordinates with w positive."
+    },
+    {
+      "role": "reported",
+      "statement": "The Fermat cubic for n>2 cube-free has trivial rational torsion. In the two-cube placement, the marked chart is the dual isogeny image with abscissa −xy/w². Its two rational 3-torsion translates give the other charts.",
+      "source": "proofs/FermatCubicDenominator.md#the-rational-lift-and-its-index"
+    }
   ],
   "claim": "There is a primitive signed point [x:y:w] in the same real sign placement as Q₀ for which all three marked denominator valuations agree with those of Q₀ at every prime in S, and each denominator root |x|, |y|, |w| has at least m distinct prime divisors outside S. The odd and even parts and the ambient Mordell–Weil rank are unrestricted.",
   "connection": "Even where the actual dual isogeny lift exists, the two global cubes and any prescribed finite denominator tests that the seed passes cannot supply a bound on a coordinate or the single-prime denominator hypothesis in the effective theorem.",
   "method": "Use multiples of the same Fermat-cubic seed and the three points kP₀+iT on J_n. Finite-index open local subgroups preserve the valuations along a common arithmetic progression. Real recurrence preserves the signs. Siegel's S-integral theorem makes only finitely many indices exceptional in each chart. Refine the common progression successively to retain one new prime in each chart.",
   "outcome": "proved",
   "evidence": [
-    {"kind": "written_proof", "covers": "claim", "source": "FixedCubeHeight.md#what-finite-denominator-data-can-preserve", "scope": "Proves simultaneous preservation and growth in all three charts, for any finite set of places and every nonboundary rational two-cube seed. No third global power is stipulated."},
-    {"kind": "reference", "covers": "support", "source": "https://www.math.ens.psl.eu/~obenoist/refs/Silverman.pdf#page=291", "scope": "Silverman IX, Corollary 3.2.1 gives finiteness of points with S-integral abscissa on the fixed Weierstrass model."},
-    {"kind": "reference", "covers": "support", "source": "https://sites.math.duke.edu/~dasgupta/papers/clay.pdf#page=1", "scope": "Dasgupta–Voight §1.1 gives the torsion exceptions 1 and 2 for the Fermat cubic."},
-    {"kind": "written_proof", "covers": "support", "source": "FermatCubicDenominator.md#the-rational-lift-and-its-index", "scope": "Identifies the dual isogeny image on a signed two-cube triple, up to sign, and its rational lift."}
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "proofs/FixedCubeHeight.md#what-finite-denominator-data-can-preserve",
+      "scope": "Proves simultaneous preservation and growth in all three charts, for any finite set of places and every nonboundary rational two-cube seed. No third global power is stipulated."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://www.math.ens.psl.eu/~obenoist/refs/Silverman.pdf#page=291",
+      "scope": "Silverman IX, Corollary 3.2.1 gives finiteness of points with S-integral abscissa on the fixed Weierstrass model."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://sites.math.duke.edu/~dasgupta/papers/clay.pdf#page=1",
+      "scope": "Dasgupta–Voight §1.1 gives the torsion exceptions 1 and 2 for the Fermat cubic."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "proofs/FermatCubicDenominator.md#the-rational-lift-and-its-index",
+      "scope": "Identifies the dual isogeny image on a signed two-cube triple, up to sign, and its rational lift."
+    }
   ],
   "remaining": "The controls are two-power equalities. Prescribing the extra global power on nw³ imposes conditions at all its prime factors and is the missing step in the unresolved two-cube branch.",
   "related": [
-    {"relation": "consults", "id": "effective-height-at-fixed-cube-free-product"},
-    {"relation": "depends_on", "id": "perfect-power-denominator-on-the-fermat-cubic"}
+    {
+      "relation": "consults",
+      "id": "effective-height-at-fixed-cube-free-product"
+    },
+    {
+      "relation": "depends_on",
+      "id": "perfect-power-denominator-on-the-fermat-cubic"
+    }
   ]
 }

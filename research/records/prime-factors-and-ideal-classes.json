@@ -23,7 +23,7 @@
     {
       "kind": "written_proof",
       "covers": "claim",
-      "source": "OddOrderDescent.md",
+      "source": "proofs/OddOrderDescent.md",
       "scope": "The right base has at least as many distinct prime divisors as D has positive divisors. For D=h^k this is at least k+1, including when h divides C."
     }
   ],

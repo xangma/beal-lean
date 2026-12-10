@@ -6,21 +6,48 @@
   "source": "Results.md#modular-levels-at-the-squarefree-part-on-two-terms",
   "based_on": "c7583d62da2922fb89df11fb3ab29864cf59fdf3",
   "hypotheses": [
-    {"role": "setting", "statement": "Any positive primitive X+Y=H of three nonunit powers at any height, including repeated labels. D=sf(XYH), b=max(163,P(D)), P(1)=1, h_D=dim S₂(Γ₀(2⁸D_odd²)) and K(D)=max(b,(1+b)^(2h_D)). The unique even term E has depth at least three from its true power."},
-    {"role": "setting", "statement": "A successful large designation uses an actual whole-term prime label p>b and a signed Bennett–Skinner comparison in weight two and trivial character at level prime to p supported on 2D. All choices of square side are allowed."}
+    {
+      "role": "setting",
+      "statement": "Any positive primitive X+Y=H of three nonunit powers at any height, including repeated labels. D=sf(XYH), b=max(163,P(D)), P(1)=1, h_D=dim S₂(Γ₀(2⁸D_odd²)) and K(D)=max(b,(1+b)^(2h_D)). The unique even term E has depth at least three from its true power."
+    },
+    {
+      "role": "setting",
+      "statement": "A successful large designation uses an actual whole-term prime label p>b and a signed Bennett–Skinner comparison in weight two and trivial character at level prime to p supported on 2D. All choices of square side are allowed."
+    }
   ],
   "claim": "Some term has an odd divisor t≤max(3,P(D)), so every successful label on that term is ≤K(D). At most two distinct terms can succeed above K(D), including with shared labels. If both odd terms succeed above K(D), they are squares prime to 3, E is their difference and 3|E. Whenever one of those orderings weights E, 3|D and its label does not divide v₃(E). On disjoint labels both must weight E, the depth v₃(E) is odd and neither label divides it. Their minimal levels coincide, with odd part D_odd and dyadic exponent one at full depth at least seven. If 3∤D, both selected labels must instead be shared on the two odd terms.",
   "connection": "This rules out three simultaneously large successful comparisons in every signature. It excludes the odd pair as the two above-bound successful terms on disjoint presentations when 3 is absent from the squarefree part. It gives a bounded actual label if all three terms count, without assuming that they do.",
   "method": "Use the removed-prime bound on the designated input to exclude every small odd divisor there. Astra 6.2 Max suggested tracking the two odd squares jointly. Addition modulo 8 fixes the height placement, and subtraction of the two unit squares modulo 3 forces three on the even term. Test its actual depth in each of the two comparisons at the same 3.",
   "outcome": "proved",
   "evidence": [
-    {"kind": "written_proof", "covers": "claim", "source": "SquareTargetLevels.md#how-many-terms-can-succeed-above-the-bound", "scope": "Proof at every height of the bounded successful label on a term, the exclusion of three successes above K(D), and both possible choices of weighted companion for each odd term. A shared label can be used by either or both actual owners."},
-    {"kind": "lean_proof", "covers": "support", "source": "SquareTargetLevels.lean", "command": "lean SquareTargetLevels.lean", "declaration": "Beal.SquareTargetLevels.signed_odd_squares_force_three", "scope": "Two odd integer squares prime to 3 and an 8-divisible third term, in any of the three positive height placements, force the even term to be a summand divisible by 3. The trace and characteristic-zero level argument is in the written proof."}
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "proofs/SquareTargetLevels.md#how-many-terms-can-succeed-above-the-bound",
+      "scope": "Proof at every height of the bounded successful label on a term, the exclusion of three successes above K(D), and both possible choices of weighted companion for each odd term. A shared label can be used by either or both actual owners."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/SquareTargetLevels.lean",
+      "command": "lean lean/SquareTargetLevels.lean",
+      "declaration": "Beal.SquareTargetLevels.signed_odd_squares_force_three",
+      "scope": "Two odd integer squares prime to 3 and an 8-divisible third term, in any of the three positive height placements, force the even term to be a summand divisible by 3. The trace and characteristic-zero level argument is in the written proof."
+    }
   ],
   "remaining": "Existence of two successfully counted terms on disjoint labels remains open. Two odd successes above K(D) with 3|D are not excluded in general. This does not eliminate a three-power equality, force a height bound, or show which term has a successful large label.",
   "related": [
-    {"relation": "depends_on", "id": "bounded-label-from-an-omitted-square-target-input-prime"},
-    {"relation": "depends_on", "id": "exact-square-target-level-at-the-squarefree-part"},
-    {"relation": "extends", "id": "two-term-level-lowering-at-the-squarefree-part"}
+    {
+      "relation": "depends_on",
+      "id": "bounded-label-from-an-omitted-square-target-input-prime"
+    },
+    {
+      "relation": "depends_on",
+      "id": "exact-square-target-level-at-the-squarefree-part"
+    },
+    {
+      "relation": "extends",
+      "id": "two-term-level-lowering-at-the-squarefree-part"
+    }
   ]
 }

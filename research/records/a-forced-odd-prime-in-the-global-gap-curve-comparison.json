@@ -6,33 +6,106 @@
   "source": "Results.md#a-forced-odd-prime-in-the-global-gap-curve-comparison",
   "based_on": "3d1235427cd73dc5067bfe98cd3a693952aa8974",
   "hypotheses": [
-    {"role": "setting", "statement": "Fix N=sf(XYH(X−Y)) for a primitive equality X+Y=H, X>Y=w^s>1. Each of X,Y,H is a whole power with its own reduced exponent, either 4 or an odd prime. Set g=X−Y and L=Q(√g,√X,√H). Allow every rank, height and placement of the even term."},
-    {"role": "extra", "statement": "Work on sf(Y) in {1,2}, 3∤Y, with s a sufficiently large prime in terms of N. For the test of the specific twist at the same time as its match at 2 and 3, further restrict to 6|X and v₂(X)≥8."},
-    {"role": "reported", "statement": "Each sign gives a lower-level comparison from a finite list over L, with rational Hecke eigenvalues, level supported above 2 and trace +2 at the places over 3. A given comparison need not descend to a rational curve or admit a known elliptic realization.", "source": "SquareSummandThree.md#dyadic-level-and-rational-eigenvalues"},
-    {"role": "reported", "statement": "On the specified even-larger-summand placement the terms give one eligible twist for each sign with the correct conductor and full local s-torsion match at 2 and 3. The global comparison may involve another form.", "source": "SquareSummandThree.md#a-twist-supplied-by-the-integer-point"}
+    {
+      "role": "setting",
+      "statement": "Fix N=sf(XYH(X−Y)) for a primitive equality X+Y=H, X>Y=w^s>1. Each of X,Y,H is a whole power with its own reduced exponent, either 4 or an odd prime. Set g=X−Y and L=Q(√g,√X,√H). Allow every rank, height and placement of the even term."
+    },
+    {
+      "role": "extra",
+      "statement": "Work on sf(Y) in {1,2}, 3∤Y, with s a sufficiently large prime in terms of N. For the test of the specific twist at the same time as its match at 2 and 3, further restrict to 6|X and v₂(X)≥8."
+    },
+    {
+      "role": "reported",
+      "statement": "Each sign gives a lower-level comparison from a finite list over L, with rational Hecke eigenvalues, level supported above 2 and trace +2 at the places over 3. A given comparison need not descend to a rational curve or admit a known elliptic realization.",
+      "source": "proofs/SquareSummandThree.md#dyadic-level-and-rational-eigenvalues"
+    },
+    {
+      "role": "reported",
+      "statement": "On the specified even-larger-summand placement the terms give one eligible twist for each sign with the correct conductor and full local s-torsion match at 2 and 3. The global comparison may involve another form.",
+      "source": "proofs/SquareSummandThree.md#a-twist-supplied-by-the-integer-point"
+    }
   ],
   "claim": "For every such primitive three-power equality and every tuple of one admissible lowered form per sign, does some sign have a place above an actual prime ℓ≥5 dividing the squarefree part of g, X or H where its signed cubic and its designated form have different Frobenius traces? Determine what the squarefree allocation forces and the scope of any result proved for a specified target or placement.",
   "connection": "Every input on the stated branch supplies an odd place to test. On explicit allocations this rules out the published twist tuple, or even every Galois-invariant quadratic-twist class for each marking. A bound for s needs a discrepancy for every possible tuple of fixed global forms.",
   "method": "Locate an odd-multiplicity prime using the residues of the three radicands modulo 3 and 8. Compute the marked point counts at each actual prime of N using the ramified root field and the same quadratic character on both sides of the twist comparison. Compare rational halves of 2-points over the residue field and transport the actual root ratio through conjugate places.",
   "outcome": "open",
   "evidence": [
-    {"kind": "written_proof", "covers": "support", "source": "SquareSummandThree.md#the-marked-trace-and-rational-descent", "scope": "Establishes the common trace at 3 and restrictions on rational base changes before the new test."},
-    {"kind": "written_proof", "covers": "support", "source": "SquareSummandThree.md#a-twist-supplied-by-the-integer-point", "scope": "Gives the normalized family Gτ and the exact two-place match with the twist in one placement. The proof does not determine its Frobenius traces at the primes in the new question."},
-    {"kind": "written_proof", "covers": "support", "source": "SummandGapDoubling.md#rational-halves", "scope": "Gives the square-class obstruction from the actual even power, relevant to forcing an odd prime onto a radicand."},
-    {"kind": "written_proof", "covers": "support", "source": "SummandGapDoubling.md#finiteness-from-one-bounded-label", "scope": "Converts one bounded actual exponent into finiteness of heights at fixed N and arbitrary rank."},
-    {"kind": "written_proof", "covers": "support", "source": "GapPrimeTraces.md", "scope": "Proves the prime placements, finite exact test for the four twists and class restrictions on other targets. It identifies the additional global discrepancy required."},
-    {"kind": "computation", "covers": "support", "source": "verify_gap_prime_traces.gp", "scope": "Verifies all signed specializations on one complete eligible support and a two-power control for the full comparison space. Both controls have a certified failure of the third power.", "command": "uv run --python 3.13 --with cypari==2.5.7 python -B -c 'from cypari import pari; pari.read(\"verify_gap_prime_traces.gp\")'", "domain": "Six primes of sf(XYH(X−Y)) for X=6^13 and Y=5^14, eight signed choices each; one CRT instance with Y=2^17, X an actual thirteenth power and v₁₁(H)=2."}
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "proofs/SquareSummandThree.md#the-marked-trace-and-rational-descent",
+      "scope": "Establishes the common trace at 3 and restrictions on rational base changes before the new test."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "proofs/SquareSummandThree.md#a-twist-supplied-by-the-integer-point",
+      "scope": "Gives the normalized family Gτ and the exact two-place match with the twist in one placement. The proof does not determine its Frobenius traces at the primes in the new question."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "proofs/SummandGapDoubling.md#rational-halves",
+      "scope": "Gives the square-class obstruction from the actual even power, relevant to forcing an odd prime onto a radicand."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "proofs/SummandGapDoubling.md#finiteness-from-one-bounded-label",
+      "scope": "Converts one bounded actual exponent into finiteness of heights at fixed N and arbitrary rank."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "proofs/GapPrimeTraces.md",
+      "scope": "Proves the prime placements, finite exact test for the four twists and class restrictions on other targets. It identifies the additional global discrepancy required."
+    },
+    {
+      "kind": "computation",
+      "covers": "support",
+      "source": "scripts/verify_gap_prime_traces.gp",
+      "scope": "Verifies all signed specializations on one complete eligible support and a two-power control for the full comparison space. Both controls have a certified failure of the third power.",
+      "command": "uv run --python 3.13 --with cypari==2.5.7 python -B -c 'from cypari import pari; pari.read(\"scripts/verify_gap_prime_traces.gp\")'",
+      "domain": "Six primes of sf(XYH(X−Y)) for X=6^13 and Y=5^14, eight signed choices each; one CRT instance with Y=2^17, X an actual thirteenth power and v₁₁(H)=2."
+    }
   ],
   "remaining": "The forced gap prime 3 mod 4 need not be 7 mod 16 by this argument. Primes passing the congruence filter still require exact traces. A discrepancy for one explicit tuple leaves other rational-eigenvalue Hilbert forms, including classes permuted nontrivially by Galois. The original whole powers supply no proved uniform exclusion of every such tuple. Fixed-N height finiteness in the remaining range and isolated counterexamples remain open.",
   "related": [
-    {"relation": "extends", "id": "the-trace-at-three-for-square-or-twice-square-smaller-summands"},
-    {"relation": "depends_on", "id": "dyadic-level-and-marked-trace-at-three"},
-    {"relation": "depends_on", "id": "a-matching-twist-for-the-even-larger-summand"},
-    {"relation": "consults", "id": "elliptic-targets-for-the-marked-trace-at-three"},
-    {"relation": "consults", "id": "no-rational-half-on-the-summand-gap-curve"},
-    {"relation": "consults", "id": "one-bounded-label-gives-finite-heights-on-the-summand-gap-curve"},
-    {"relation": "consults", "id": "odd-primes-of-the-gap-invariant-in-every-placement"},
-    {"relation": "consults", "id": "the-endpoint-trace-test-for-the-dyadic-twist"},
-    {"relation": "consults", "id": "different-trace-magnitudes-at-conjugate-gap-primes"}
+    {
+      "relation": "extends",
+      "id": "the-trace-at-three-for-square-or-twice-square-smaller-summands"
+    },
+    {
+      "relation": "depends_on",
+      "id": "dyadic-level-and-marked-trace-at-three"
+    },
+    {
+      "relation": "depends_on",
+      "id": "a-matching-twist-for-the-even-larger-summand"
+    },
+    {
+      "relation": "consults",
+      "id": "elliptic-targets-for-the-marked-trace-at-three"
+    },
+    {
+      "relation": "consults",
+      "id": "no-rational-half-on-the-summand-gap-curve"
+    },
+    {
+      "relation": "consults",
+      "id": "one-bounded-label-gives-finite-heights-on-the-summand-gap-curve"
+    },
+    {
+      "relation": "consults",
+      "id": "odd-primes-of-the-gap-invariant-in-every-placement"
+    },
+    {
+      "relation": "consults",
+      "id": "the-endpoint-trace-test-for-the-dyadic-twist"
+    },
+    {
+      "relation": "consults",
+      "id": "different-trace-magnitudes-at-conjugate-gap-primes"
+    }
   ]
 }

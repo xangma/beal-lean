@@ -19,7 +19,7 @@
     {
       "kind": "written_proof",
       "covers": "claim",
-      "source": "JointFreyComparisons.md",
+      "source": "proofs/JointFreyComparisons.md",
       "scope": "At retained odd primes outside C the signs in both characteristics must come from one square class D=H or −H, via the specified Legendre symbols from A and B."
     }
   ],

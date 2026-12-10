@@ -6,23 +6,63 @@
   "source": "Results.md#one-prime-in-both-power-free-parts",
   "based_on": "8c79340c5f5244c595bb1638f9bfc5de1a87fee6",
   "hypotheses": [
-    {"role": "setting", "statement": "Take a signed primitive equality x³+y³=cᵖ with |x|,|y|,c>1 and prime p≥5. A permutation and sign change on the cube roots gives this form from every placement of two cubes and an odd-prime power."},
-    {"role": "reported", "statement": "For prime p≥17, Chen–Siksek give c odd and divisible by 3, the specified coprime factors c₁,c₂ and the bound p≤(√q+1)² for q≥5 dividing c. Their Theorem 2 covers p≤10^9, and Theorem 1(I) applies to every even exponent n≥3 by taking the divisor 2.", "source": "https://samirsiksek.github.io/siksek.github.io/papers/qr8.pdf"}
+    {
+      "role": "setting",
+      "statement": "Take a signed primitive equality x³+y³=cᵖ with |x|,|y|,c>1 and prime p≥5. A permutation and sign change on the cube roots gives this form from every placement of two cubes and an odd-prime power."
+    },
+    {
+      "role": "reported",
+      "statement": "For prime p≥17, Chen–Siksek give c odd and divisible by 3, the specified coprime factors c₁,c₂ and the bound p≤(√q+1)² for q≥5 dividing c. Their Theorem 2 covers p≤10^9, and Theorem 1(I) applies to every even exponent n≥3 by taking the divisor 2.",
+      "source": "https://samirsiksek.github.io/siksek.github.io/papers/qr8.pdf"
+    }
   ],
   "claim": "The base c has a prime q≥5 with 3∤v_q(c) and a prime ℓ≥5 with 4∤v_ℓ(c). If no prime has both properties, the two primes are distinct and q⁴ℓ³ divides c. Both are at least (√p−1)². Thus at most one prime of c outside six with multiplicity indivisible by twelve suffices to force a common prime, at every height.",
   "connection": "The earlier fourth-power witness could occur on an odd cube. This puts both types of prime on the actual high-labelled target and excludes, for unrestricted p, the entire target family c=3^αv⁴. It furnishes an overlap on the stated sparse part of the base.",
   "method": "Use Chen–Siksek's coprime factors from the signed sum. If c has fourth-power valuations outside six, split the product of two positive odd coprime factors of 3^(2pα−3)u^(8p). Their sum modulo 16 forces α even. Then c is square and the same signed sum would have exponent 2p.",
   "evidence": [
-    {"kind": "written_proof", "covers": "claim", "source": "CommonPowerFreePrimes.md#both-multiplicity-conditions-on-the-target-of-two-cubes", "scope": "The signed factorization, odd coprime factors, contradiction at even exponent 2p, location and sizes of both witnesses."},
-    {"kind": "lean_proof", "covers": "support", "source": "ThreePowers.lean", "declaration": "Beal.common_power_free_cube_pair", "command": "lake env lean ThreePowers.lean", "scope": "Polynomial identity for the two cofactors with arbitrary signed integer cube roots."},
-    {"kind": "computation", "covers": "support", "source": "verify_common_power_free_primes.py", "domain": "All odd residues modulo sixteen and the four possible exponents of 3 modulo its order.", "command": "python3 -B verify_common_power_free_primes.py", "scope": "Checks the parity constraint obtained from the coprime factorization."},
-    {"kind": "written_proof", "covers": "support", "source": "CubicSupport.md#a-prime-beyond-three-in-the-cube-free-product", "scope": "The existing cube-free witness lies on c because the other two terms are cubes."}
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "proofs/CommonPowerFreePrimes.md#both-multiplicity-conditions-on-the-target-of-two-cubes",
+      "scope": "The signed factorization, odd coprime factors, contradiction at even exponent 2p, location and sizes of both witnesses."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/ThreePowers.lean",
+      "declaration": "Beal.common_power_free_cube_pair",
+      "command": "lake env lean lean/ThreePowers.lean",
+      "scope": "Polynomial identity for the two cofactors with arbitrary signed integer cube roots."
+    },
+    {
+      "kind": "computation",
+      "covers": "support",
+      "source": "scripts/verify_common_power_free_primes.py",
+      "domain": "All odd residues modulo sixteen and the four possible exponents of 3 modulo its order.",
+      "command": "python3 -B scripts/verify_common_power_free_primes.py",
+      "scope": "Checks the parity constraint obtained from the coprime factorization."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "proofs/CubicSupport.md#a-prime-beyond-three-in-the-cube-free-product",
+      "scope": "The existing cube-free witness lies on c because the other two terms are cubes."
+    }
   ],
   "remaining": "If different primes supply the two multiplicities, their simultaneous presence on c still gives no overlap. This does not exclude the whole two-cube prime-exponent tail.",
   "related": [
-    {"relation": "consults", "id": "one-prime-in-the-cube-free-and-fourth-power-free-parts"},
-    {"relation": "depends_on", "id": "prime-beyond-three-in-the-cube-free-product"},
-    {"relation": "consults", "id": "fourth-power-witness-on-an-odd-term"}
+    {
+      "relation": "consults",
+      "id": "one-prime-in-the-cube-free-and-fourth-power-free-parts"
+    },
+    {
+      "relation": "depends_on",
+      "id": "prime-beyond-three-in-the-cube-free-product"
+    },
+    {
+      "relation": "consults",
+      "id": "fourth-power-witness-on-an-odd-term"
+    }
   ],
   "outcome": "proved"
 }

@@ -23,7 +23,7 @@
     {
       "kind": "written_proof",
       "covers": "claim",
-      "source": "UnmatchedDyadicPowers.md#kernels-whose-sum-is-a-power-of-two",
+      "source": "proofs/UnmatchedDyadicPowers.md#kernels-whose-sum-is-a-power-of-two",
       "scope": "The unordered pair F,G equals u,v. The index (n−2)/(h−2) is odd, greater than one, and divisible by uv. At each prime ℓ≥5 of u or v the indicated valuation in the corresponding term is 1+2v_ℓ of the index."
     }
   ],

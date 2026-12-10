@@ -6,34 +6,115 @@
   "source": "Results.md#a-divisor-on-the-base-with-a-shared-witness",
   "based_on": "0f4bf16b0aed978cfdf052d6d8c5f867564c6069",
   "hypotheses": [
-    {"role": "setting", "statement": "Suppose X+Y=H is a least-height primitive positive equality of three nonunit integer powers of exponents at least three, minimizing over all signatures. All actual reduced labels of the whole terms are available. Prime factors, multiplicities and placements are unrestricted. Put T=XYH and R=rad(T)."},
-    {"role": "extra", "statement": "Assume the equality admits some term w^p with p≥5 prime and a prime ℓ≥5 on a companion with ℓ≠p and vℓ(T) odd and indivisible by p. Allow every pair satisfying this definition. No bound on H relative to R is assumed."},
-    {"role": "reported", "statement": "Existence of such a pair follows for every signature through H≤R^(11/6), for three labels at least five through H≤R^(25/8), and for three distinct such labels through H≤R⁴. The field of 4-torsion and the field of p-torsion both ramify at the same ℓ.", "source": "OddCompanionWitness.md"},
-    {"role": "reported", "statement": "The classical forbidden-divisor comparison at a retained prime for w^p excludes a set of primes q≡1 mod p from the prime divisors of w.", "source": "FreyWitnessFrobenius.md#forcing-the-incompatibility-for-every-target"}
+    {
+      "role": "setting",
+      "statement": "Suppose X+Y=H is a least-height primitive positive equality of three nonunit integer powers of exponents at least three, minimizing over all signatures. All actual reduced labels of the whole terms are available. Prime factors, multiplicities and placements are unrestricted. Put T=XYH and R=rad(T)."
+    },
+    {
+      "role": "extra",
+      "statement": "Assume the equality admits some term w^p with p≥5 prime and a prime ℓ≥5 on a companion with ℓ≠p and vℓ(T) odd and indivisible by p. Allow every pair satisfying this definition. No bound on H relative to R is assumed."
+    },
+    {
+      "role": "reported",
+      "statement": "Existence of such a pair follows for every signature through H≤R^(11/6), for three labels at least five through H≤R^(25/8), and for three distinct such labels through H≤R⁴. The field of 4-torsion and the field of p-torsion both ramify at the same ℓ.",
+      "source": "proofs/OddCompanionWitness.md"
+    },
+    {
+      "role": "reported",
+      "statement": "The classical forbidden-divisor comparison at a retained prime for w^p excludes a set of primes q≡1 mod p from the prime divisors of w.",
+      "source": "proofs/FreyWitnessFrobenius.md#forcing-the-incompatibility-for-every-target"
+    }
   ],
   "claim": "At least one admissible pair (p,ℓ) on this least equality has a prime q dividing its own designated base w with q≡1 mod p. The choice may use any actual prime exponent p of a whole term and any companion carrying a shared witness.",
   "connection": "This would put an actual divisor of the witnessed base in the residue class needed for the modular obstruction. Excluding the counterexample would still require incompatibility for every allowed target at an actual divisor. Least equalities without any shared witness require separate treatment.",
   "method": "Factor the ideal of the actual generator α=bv+uθ at the primes of abw in Q(θ), where θ^p=ab^(p−1) and ℓ divides a. Translate each integral companion root into a condition on the coefficient of that same element and into the corresponding ideal relation. In the compositum of the narrow ray field and the cyclotomic field, replace the prime-to-p support while preserving the full class of α modulo p-th powers. Test whether the resulting integral generators can still have the required two-term shape.",
   "outcome": "open",
   "evidence": [
-    {"kind": "written_proof", "covers": "support", "source": "OddCompanionWitness.md#bounds-from-the-three-terms", "scope": "Supplies shared pairs in the stated ranges, including repeated labels on large-prime presentations. The companion prime is disjoint from the designated base."},
-    {"kind": "written_proof", "covers": "support", "source": "FreyWitnessFrobenius.md#what-the-equality-supplies-at-two-places", "scope": "Explains the distinct roles of the retained ℓ and the base divisor q and the additional local comparison used for a contradiction."},
-    {"kind": "counterexample", "covers": "support", "source": "Results.md#a-witness-away-from-the-prime-label-on-a-detecting-pair", "witness": "1414³+2213459²=65⁷, with v101(T)=3 and 65=5·13.", "scope": "This primitive sum has a shared witness for p=7 and H≤R³, yet neither divisor of 65 is one modulo seven. The middle square has maximal exponent two, so this example tests only the implication after weakening the third whole-power hypothesis."},
-    {"kind": "written_proof", "covers": "support", "source": "BaseDivisorOrders.md#the-order-supplied-by-the-companion-roots", "scope": "The full unit group of the part of w prime to p detects the desired divisor. Specializing the companion-root subgroup leaves its p-part undetermined."},
-    {"kind": "written_proof", "covers": "support", "source": "FreyWitnessFrobenius.md#can-the-two-companion-powers-force-a-forbidden-divisor", "scope": "In the earlier companion radical field, cyclotomic conjugation cancels full orbits of p-Hilbert symbols place by place when p is prime to the coprime companion labels. A new ideal argument must specify any partial ideal and the global relation on it."},
-    {"kind": "written_proof", "covers": "support", "source": "WitnessedNormIdeals.md#selected-primes-of-the-actual-element", "scope": "Both companion orderings select the same primes over w. The actual witness measures the original odd depth m of a local principal unit even if m modulo p is even. A nonprincipal coefficient ideal gives a class of order p², without prescribing the selected rational primes modulo p."},
-    {"kind": "written_proof", "covers": "support", "source": "WitnessedNormIdeals.md#what-both-integer-roots-add", "scope": "For gcd(r,p)=1 the first integral coefficient has exactly |u|=u₀xʳ with u₀ determined by a,p,r. The second obeys the same restriction for s different from p, including s=4 or s=r. Choosing s=p forces b=1. Both ideal roots depend on the same p-torsion class. When b>1 the actual roots generate the same nonzero Kummer line. Its extension splits above ℓ. A place over q|w, q≠p, is nonsplit exactly when q≡1 mod p and b^((q−1)/p) is not one modulo q. The equation has yet to locate such a place."},
-    {"kind": "written_proof", "covers": "support", "source": "WitnessedNormIdeals.md#replacing-the-primes-while-keeping-the-global-power-class", "scope": "Prime-to-p base support can be moved to two primes missing 1 mod p with the same ray and global power classes and any prescribed local precision away from that support. Only finitely many of these replacements can lie in Q+Qθ for the fixed seed."},
-    {"kind": "written_proof", "covers": "support", "source": "WitnessedNormIdeals.md#controls-and-the-outstanding-implication", "scope": "The signed difference of (91t₀⁶)^p and (22s₀⁶)^r gives primitive controls with unbounded distinct labels and variable additional support. Each powered term has a shared companion witness and every divisor of its base misses 1 modulo its label. The difference has depth exactly one at 3 and hence lacks the third whole power."}
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "proofs/OddCompanionWitness.md#bounds-from-the-three-terms",
+      "scope": "Supplies shared pairs in the stated ranges, including repeated labels on large-prime presentations. The companion prime is disjoint from the designated base."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "proofs/FreyWitnessFrobenius.md#what-the-equality-supplies-at-two-places",
+      "scope": "Explains the distinct roles of the retained ℓ and the base divisor q and the additional local comparison used for a contradiction."
+    },
+    {
+      "kind": "counterexample",
+      "covers": "support",
+      "source": "Results.md#a-witness-away-from-the-prime-label-on-a-detecting-pair",
+      "witness": "1414³+2213459²=65⁷, with v101(T)=3 and 65=5·13.",
+      "scope": "This primitive sum has a shared witness for p=7 and H≤R³, yet neither divisor of 65 is one modulo seven. The middle square has maximal exponent two, so this example tests only the implication after weakening the third whole-power hypothesis."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "proofs/BaseDivisorOrders.md#the-order-supplied-by-the-companion-roots",
+      "scope": "The full unit group of the part of w prime to p detects the desired divisor. Specializing the companion-root subgroup leaves its p-part undetermined."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "proofs/FreyWitnessFrobenius.md#can-the-two-companion-powers-force-a-forbidden-divisor",
+      "scope": "In the earlier companion radical field, cyclotomic conjugation cancels full orbits of p-Hilbert symbols place by place when p is prime to the coprime companion labels. A new ideal argument must specify any partial ideal and the global relation on it."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "proofs/WitnessedNormIdeals.md#selected-primes-of-the-actual-element",
+      "scope": "Both companion orderings select the same primes over w. The actual witness measures the original odd depth m of a local principal unit even if m modulo p is even. A nonprincipal coefficient ideal gives a class of order p², without prescribing the selected rational primes modulo p."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "proofs/WitnessedNormIdeals.md#what-both-integer-roots-add",
+      "scope": "For gcd(r,p)=1 the first integral coefficient has exactly |u|=u₀xʳ with u₀ determined by a,p,r. The second obeys the same restriction for s different from p, including s=4 or s=r. Choosing s=p forces b=1. Both ideal roots depend on the same p-torsion class. When b>1 the actual roots generate the same nonzero Kummer line. Its extension splits above ℓ. A place over q|w, q≠p, is nonsplit exactly when q≡1 mod p and b^((q−1)/p) is not one modulo q. The equation has yet to locate such a place."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "proofs/WitnessedNormIdeals.md#replacing-the-primes-while-keeping-the-global-power-class",
+      "scope": "Prime-to-p base support can be moved to two primes missing 1 mod p with the same ray and global power classes and any prescribed local precision away from that support. Only finitely many of these replacements can lie in Q+Qθ for the fixed seed."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "proofs/WitnessedNormIdeals.md#controls-and-the-outstanding-implication",
+      "scope": "The signed difference of (91t₀⁶)^p and (22s₀⁶)^r gives primitive controls with unbounded distinct labels and variable additional support. Each powered term has a shared companion witness and every divisor of its base misses 1 modulo its label. The difference has depth exactly one at 3 and hence lacks the third whole power."
+    }
   ],
   "remaining": "The missing implication is from the sparse generator bv+uθ with both of its integer coordinates in their prescribed global power classes. The ray class, the class of the full element modulo p-th powers and the coefficient-prime tests survive support replacement. Almost all replacements leave the required rational two-dimensional space. No example here has three genuine powers. Neither least height nor a change of designation is shown to force the wanted divisor. Its forbidden Frobenius condition and equalities without a shared witness remain separate.",
   "related": [
-    {"relation": "depends_on", "id": "joint-odd-witness-in-radical-and-large-label-ranges"},
-    {"relation": "consults", "id": "odd-multiplicity-witness-away-from-a-companion-exponent"},
-    {"relation": "consults", "id": "base-divisor-congruent-to-one-modulo-its-exponent"},
-    {"relation": "consults", "id": "order-prime-on-a-reciprocally-witnessed-square-branch-base"},
-    {"relation": "consults", "id": "companion-reciprocity-at-each-base-prime"},
-    {"relation": "consults", "id": "force-forbidden-base-divisor"},
-    {"relation": "consults", "id": "ray-replacement-for-the-witnessed-norm-generator"}
+    {
+      "relation": "depends_on",
+      "id": "joint-odd-witness-in-radical-and-large-label-ranges"
+    },
+    {
+      "relation": "consults",
+      "id": "odd-multiplicity-witness-away-from-a-companion-exponent"
+    },
+    {
+      "relation": "consults",
+      "id": "base-divisor-congruent-to-one-modulo-its-exponent"
+    },
+    {
+      "relation": "consults",
+      "id": "order-prime-on-a-reciprocally-witnessed-square-branch-base"
+    },
+    {
+      "relation": "consults",
+      "id": "companion-reciprocity-at-each-base-prime"
+    },
+    {
+      "relation": "consults",
+      "id": "force-forbidden-base-divisor"
+    },
+    {
+      "relation": "consults",
+      "id": "ray-replacement-for-the-witnessed-norm-generator"
+    }
   ]
 }

@@ -6,22 +6,58 @@
   "source": "Results.md#unit-pairs-from-cyclic-isogenies-of-the-frey-curve",
   "based_on": "e57aae8e8f77ecdb6bdd3e0ca356ad56b1753edf",
   "hypotheses": [
-    {"role": "setting", "statement": "Any coprime positive X,Y>1 with H=X+Y and 8|XYH, at any height. Fix any prime p≥5 and order the nonidentity two-torsion points of the classical Frey curve to give t=X/H. Transport this ordering through every quotient by a line in E[p]. A primitive equality in three nonunit powers supplies the dyadic condition. Its least reduced label is an eligible prime if it exceeds five."},
-    {"role": "reported", "statement": "The image on E[p] is GL₂(F_p) under precisely these sum and dyadic hypotheses.", "source": "FreyDivisionFields.md#the-equality-supplies-a-transvection"},
-    {"role": "reported", "statement": "A split multiplicative elliptic curve is a Tate curve. Its uniformization gives the abscissa series and represents the torsion classes by multiplicative parameters modulo the period.", "source": "https://people.math.harvard.edu/~ctm/home/text/others/tate/tate-unif/tate-unif.pdf"}
+    {
+      "role": "setting",
+      "statement": "Any coprime positive X,Y>1 with H=X+Y and 8|XYH, at any height. Fix any prime p≥5 and order the nonidentity two-torsion points of the classical Frey curve to give t=X/H. Transport this ordering through every quotient by a line in E[p]. A primitive equality in three nonunit powers supplies the dyadic condition. Its least reduced label is an eligible prime if it exceeds five."
+    },
+    {
+      "role": "reported",
+      "statement": "The image on E[p] is GL₂(F_p) under precisely these sum and dyadic hypotheses.",
+      "source": "proofs/FreyDivisionFields.md#the-equality-supplies-a-transvection"
+    },
+    {
+      "role": "reported",
+      "statement": "A split multiplicative elliptic curve is a Tate curve. Its uniformization gives the abscissa series and represents the torsion classes by multiplicative parameters modulo the period.",
+      "source": "https://people.math.harvard.edu/~ctm/home/text/others/tate/tate-unif/tate-unif.pdf"
+    }
   ],
   "claim": "Every subset of k of the p+1 ordered quotient pairs generates rank k modulo torsion under coordinatewise multiplication. The pairs are distinct and each parameter has degree p+1 over Q.",
   "connection": "When the smallest actual reduced label is p>5, the Beukers–Schlickewei count on this orbit gives p+1≤2^(8(p+2)). Effective boundedness of its rank at fixed D=sf(XYH) is equivalent to effective boundedness of p there.",
   "method": "Disjoint nonempty supports supply an odd ℓ≠p dividing XYH. Determine the isolated two-torsion point at all three cusps and follow it through the canonical quotient and the other p Tate quotients. Transport this valuation through the orbit of the exceptional line. A nonzero coordinate gives the matrix (p²−1)I+J after scaling.",
   "outcome": "proved",
   "evidence": [
-    {"kind": "written_proof", "covers": "claim", "source": "FreyIsogenyUnitPairs.md#independence-at-one-bad-prime", "scope": "All primitive sums in the setting, all p≥5, all placements of ℓ and all multiplicities, including those divisible by p. Field of definition, transported marking, local valuations and transitivity prove independence modulo torsion and exact orbit degree."},
-    {"kind": "lean_proof", "covers": "support", "source": "FreyIsogenyUnitPairs.lean", "declaration": "Beal.FreyIsogenyUnitPairs.valuation_rows_independent", "command": "lean FreyIsogenyUnitPairs.lean", "scope": "If every row of a·I+J kills an integer relation and a>0, all coefficients vanish, in every finite dimension."},
-    {"kind": "computation", "covers": "support", "source": "verify_frey_isogeny_unit_pairs.py", "command": "uv run verify_frey_isogeny_unit_pairs.py", "domain": "The complete rational order-seven abscissa algebra for X=6^7, Y=5^7, H=358061, with python-flint 0.9.0. The height has valuation one at 11.", "scope": "Vélu's formula gives a squarefree parameter octic repeated three times for the 24 generator pairs. The two exact Newton polygons at each of 3,5,11 verify the cusp valuation multisets, including two depths divisible by seven. This control has two genuine seventh powers."}
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "proofs/FreyIsogenyUnitPairs.md#independence-at-one-bad-prime",
+      "scope": "All primitive sums in the setting, all p≥5, all placements of ℓ and all multiplicities, including those divisible by p. Field of definition, transported marking, local valuations and transitivity prove independence modulo torsion and exact orbit degree."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/FreyIsogenyUnitPairs.lean",
+      "declaration": "Beal.FreyIsogenyUnitPairs.valuation_rows_independent",
+      "command": "lean lean/FreyIsogenyUnitPairs.lean",
+      "scope": "If every row of a·I+J kills an integer relation and a>0, all coefficients vanish, in every finite dimension."
+    },
+    {
+      "kind": "computation",
+      "covers": "support",
+      "source": "scripts/verify_frey_isogeny_unit_pairs.py",
+      "command": "uv run scripts/verify_frey_isogeny_unit_pairs.py",
+      "domain": "The complete rational order-seven abscissa algebra for X=6^7, Y=5^7, H=358061, with python-flint 0.9.0. The height has valuation one at 11.",
+      "scope": "Vélu's formula gives a squarefree parameter octic repeated three times for the 24 generator pairs. The two exact Newton polygons at each of 3,5,11 verify the cusp valuation multisets, including two depths divisible by seven. This control has two genuine seventh powers."
+    }
   ],
   "remaining": "Only the full image, nonunits and dyadic depth enter this rank computation. Independent arithmetic on the three powers is needed to bound the least label from D alone.",
   "related": [
-    {"relation": "extends", "id": "rank-of-unit-pairs-from-cyclic-frey-isogenies"},
-    {"relation": "depends_on", "id": "full-galois-image-for-the-classical-frey-curve"}
+    {
+      "relation": "extends",
+      "id": "rank-of-unit-pairs-from-cyclic-frey-isogenies"
+    },
+    {
+      "relation": "depends_on",
+      "id": "full-galois-image-for-the-classical-frey-curve"
+    }
   ]
 }

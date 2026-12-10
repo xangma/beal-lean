@@ -6,24 +6,67 @@
   "source": "Results.md#the-gap-invariant-after-extracting-the-height-power",
   "based_on": "474466fa8f20eeaa4c699bc3c00db7bb0469329e",
   "hypotheses": [
-    {"role": "setting", "statement": "X=A^r>Y=B^s>1, gcd(X,Y)=1, X+Y=C^p; g=X−Y and N=sf(XY C^p g). The equality supplies the primes and multiplicities. All three labels are independently 4 or odd primes. No minimality, rank, shared exponent or prime-support bound."},
-    {"role": "extra", "statement": "For the three-row classification take odd C and p>P₀(N)=max(7,P(N),max_{d|rad(2N)} h(Q(√−d))), P(1)=1. The general cofactor formula needs just a principal odd-height descent at prime p≥5. The separate dyadic obstruction applies to even C and every prime p≥5."},
-    {"role": "reported", "statement": "In the odd principal case the oriented integral pair gives C=L+M, X=LV², Y=MU² and the exact p²-prefactor corrections. Its ratio is a unit of order p or 2p at ordinary primes of the respective complementary factors.", "source": "ComplementaryLehmerPowers.md"}
+    {
+      "role": "setting",
+      "statement": "X=A^r>Y=B^s>1, gcd(X,Y)=1, X+Y=C^p; g=X−Y and N=sf(XY C^p g). The equality supplies the primes and multiplicities. All three labels are independently 4 or odd primes. No minimality, rank, shared exponent or prime-support bound."
+    },
+    {
+      "role": "extra",
+      "statement": "For the three-row classification take odd C and p>P₀(N)=max(7,P(N),max_{d|rad(2N)} h(Q(√−d))), P(1)=1. The general cofactor formula needs just a principal odd-height descent at prime p≥5. The separate dyadic obstruction applies to even C and every prime p≥5."
+    },
+    {
+      "role": "reported",
+      "statement": "In the odd principal case the oriented integral pair gives C=L+M, X=LV², Y=MU² and the exact p²-prefactor corrections. Its ratio is a unit of order p or 2p at ordinary primes of the respective complementary factors.",
+      "source": "proofs/ComplementaryLehmerPowers.md"
+    }
   ],
   "claim": "Put h=L−M, g=hW, δ=[p|h]=[p|g]. The exact squarefree part of |W| is p^δ J with J the product of odd-multiplicity primes of g outside ph, and N'=sf(N p^δ J). Above P₀(N), W≡1 mod 8 and J=1. If δ=0 then W=w², L>M and N'=N. If δ=1 then N'=Np and only (p=1 mod 8,W=pw²,L>M) or (p=7 mod 8,W=−pw²,L<M) can occur. Each ordinary prime of W has exact order 4p for α/β, even depth at least two in the large-index range, and at least one such prime exists there. Primes of h in the unindexed row, and all primes of LMC in the indexed rows, are squares modulo p. A bounded odd divisor on X transfers with full depth to L once p>q+1. Above the cutoff the sign reversal and an unchanged invariant cannot coincide. At even C the oriented ratio has opposite dyadic depths indivisible by p, precluding the same extraction.",
   "connection": "Excludes indexed odd-height configurations with p=3 or 5 mod 8 above the cutoff, enforces a large square divisor on the gap in the remaining odd-height cases, and determines exactly where the larger input's prime can enter the smaller-summand theorem.",
   "method": "Compute the signed trace quotient and its valuations at 2,p, primes of both prefactors, the original cofactors and C. Use the norm-one reduction order, the fixed gap square class, and the binomial mod-eight residue. Apply Bilu–Hanrot–Voutier at index 4p to the actual pair; combine the signed square with quadratic reciprocity. Restore both original prefactor powers and compare the root fields. Separately take the ratio of the oriented ideals at even height.",
   "outcome": "proved",
   "evidence": [
-    {"kind": "written_proof", "covers": "claim", "source": "ExtractedHeightGap.md", "scope": "Proof of the formulas, all prime exceptions, reduction orders and full depths, signed ordering, ownership of powers and primes, ramification in the reversed ordering and dyadic obstruction."},
-    {"kind": "lean_proof", "covers": "support", "source": "ExtractedHeightGap.lean", "declaration": "Beal.ExtractedHeightGap.trace_factor", "command": "lake env lean ExtractedHeightGap.lean", "scope": "Odd trace factorization over a commutative ring at every index. The same file checks odd_trace_mod_eight, sign_classes, product_square_class and dyadic_obstruction. Orders and the arithmetic descent are proved in the written argument."},
-    {"kind": "computation", "covers": "support", "source": "verify_extracted_height_gap.gp", "command": "uv run --python 3.13 --with cypari==2.5.7 python -B -c 'from cypari import pari; pari.read(\"verify_extracted_height_gap.gp\")'", "domain": "Seven specified primitive norms (p,L,M), the norm of (4618+i)^7, and the even height 125+3=2^7. PARI/GP 2.15.4.", "scope": "Verifies exact orders and first depths at all ordinary primes of the seven cofactors. The order-28 control has v_29(g)=v_29(W)=2, a seventh-power height, and maximal exponent two on both summands. The independent dyadic control gives valuations ±5 in Q(√−15) with a cubed summand and height label seven; the summand 3 lacks a Beal label."},
-    {"kind": "reference", "covers": "support", "source": "https://doi.org/10.1515/crll.2001.080", "scope": "Bilu–Hanrot–Voutier, Theorem 1.4, supplies a primitive divisor of the 4p-th term once 4p>30. It supplies no valuation-one conclusion."}
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "proofs/ExtractedHeightGap.md",
+      "scope": "Proof of the formulas, all prime exceptions, reduction orders and full depths, signed ordering, ownership of powers and primes, ramification in the reversed ordering and dyadic obstruction."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/ExtractedHeightGap.lean",
+      "declaration": "Beal.ExtractedHeightGap.trace_factor",
+      "command": "lake env lean lean/ExtractedHeightGap.lean",
+      "scope": "Odd trace factorization over a commutative ring at every index. The same file checks odd_trace_mod_eight, sign_classes, product_square_class and dyadic_obstruction. Orders and the arithmetic descent are proved in the written argument."
+    },
+    {
+      "kind": "computation",
+      "covers": "support",
+      "source": "scripts/verify_extracted_height_gap.gp",
+      "command": "uv run --python 3.13 --with cypari==2.5.7 python -B -c 'from cypari import pari; pari.read(\"scripts/verify_extracted_height_gap.gp\")'",
+      "domain": "Seven specified primitive norms (p,L,M), the norm of (4618+i)^7, and the even height 125+3=2^7. PARI/GP 2.15.4.",
+      "scope": "Verifies exact orders and first depths at all ordinary primes of the seven cofactors. The order-28 control has v_29(g)=v_29(W)=2, a seventh-power height, and maximal exponent two on both summands. The independent dyadic control gives valuations ±5 in Q(√−15) with a cubed summand and height label seven; the summand 3 lacks a Beal label."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://doi.org/10.1515/crll.2001.080",
+      "scope": "Bilu–Hanrot–Voutier, Theorem 1.4, supplies a primitive divisor of the 4p-th term once 4p>30. It supplies no valuation-one conclusion."
+    }
   ],
   "remaining": "The candidate rows are necessary. When N'=N the smaller side inherits primes from the already smaller Y. When the old larger term supplies the new smaller prime and exponent, the field ramifies at p and its bound uses Np. A further original power on C, smoothness of a descended coordinate, or another uniform height argument remains unforced.",
   "related": [
-    {"relation": "extends", "id": "the-gap-invariant-after-extracting-the-height-power"},
-    {"relation": "depends_on", "id": "complementary-lehmer-power-factors-of-a-primitive-sum"},
-    {"relation": "consults", "id": "an-odd-prime-bounds-the-smaller-summand-exponent"}
+    {
+      "relation": "extends",
+      "id": "the-gap-invariant-after-extracting-the-height-power"
+    },
+    {
+      "relation": "depends_on",
+      "id": "complementary-lehmer-power-factors-of-a-primitive-sum"
+    },
+    {
+      "relation": "consults",
+      "id": "an-odd-prime-bounds-the-smaller-summand-exponent"
+    }
   ]
 }

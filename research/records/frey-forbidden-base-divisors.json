@@ -13,7 +13,7 @@
     {
       "role": "extra",
       "statement": "Assume an odd ℓ ≠ p with p ∤ vℓ(XYH), and order the companions so that ℓ divides a.",
-      "source": "FreyWitnessFrobenius.md"
+      "source": "proofs/FreyWitnessFrobenius.md"
     }
   ],
   "claim": "For each such p,a,b,ℓ there is a positive-density set of primes q ≡ 1 (mod p), outside 2pab, such that no q in the set divides w. The primes pass the elementary pth-power residue test on a/b.",
@@ -24,25 +24,25 @@
     {
       "kind": "written_proof",
       "covers": "claim",
-      "source": "FreyWitnessFrobenius.md#forcing-the-incompatibility-for-every-target",
+      "source": "proofs/FreyWitnessFrobenius.md#forcing-the-incompatibility-for-every-target",
       "scope": "The local comparison and density argument give the full conditional exclusion, including the exceptional coefficient case."
     },
     {
       "kind": "lean_proof",
       "covers": "support",
-      "source": "ThreePowers.lean",
+      "source": "lean/ThreePowers.lean",
       "scope": "The reciprocal-j unit identity is one algebraic step of the local calculation.",
       "declaration": "Beal.frey_removed_prime_unit",
-      "command": "lake env lean ThreePowers.lean",
+      "command": "lake env lean lean/ThreePowers.lean",
       "revision": "416ae181bcf2758f1e7a27c57d57f09baf6cf661"
     },
     {
       "kind": "computation",
       "covers": "support",
-      "source": "verify_witness_frobenius.gp",
+      "source": "scripts/verify_witness_frobenius.gp",
       "scope": "At level 30 the trace passes at 9157, but the local pairing classes are incompatible. The catalogue reports this check at the cited worker revision.",
       "domain": "p = 7, ℓ = 3, q = 9157 and a = 3, b = 125, with w even.",
-      "command": "gp -q -f verify_witness_frobenius.gp",
+      "command": "gp -q -f scripts/verify_witness_frobenius.gp",
       "revision": "416ae181bcf2758f1e7a27c57d57f09baf6cf661"
     }
   ],

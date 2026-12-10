@@ -23,7 +23,7 @@
     {
       "kind": "written_proof",
       "covers": "claim",
-      "source": "OutsideHeisenberg.md",
+      "source": "proofs/OutsideHeisenberg.md",
       "scope": "The equality supplies an everywhere-unramified degree-p extension of Q(ζ_p, a^(1/p), c^(1/p)) in which every prime over pacB splits."
     }
   ],

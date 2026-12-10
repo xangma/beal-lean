@@ -13,7 +13,7 @@
     {
       "role": "reported",
       "statement": "The complete restricted-support list used in the proof is the Bennett–Siksek classification.",
-      "source": "ExponentGap.md#using-the-primes-of-the-other-summands"
+      "source": "proofs/ExponentGap.md#using-the-primes-of-the-other-summands"
     }
   ],
   "claim": "The base of the other summand has a prime factor greater than 11.",
@@ -24,7 +24,7 @@
     {
       "kind": "written_proof",
       "covers": "claim",
-      "source": "ExponentGap.md#using-the-primes-of-the-other-summands",
+      "source": "proofs/ExponentGap.md#using-the-primes-of-the-other-summands",
       "scope": "The base of the other summand has a prime factor greater than 11."
     }
   ],

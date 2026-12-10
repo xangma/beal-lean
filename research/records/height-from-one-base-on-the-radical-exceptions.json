@@ -3,7 +3,7 @@
   "schema_version": 2,
   "id": "height-from-one-base-on-the-radical-exceptions",
   "question": "Can the prime factors of any one base bound the height when the radical estimate fails?",
-  "source": "PerfectPowerGap.md#a-height-cutoff-from-any-one-base",
+  "source": "proofs/PerfectPowerGap.md#a-height-cutoff-from-any-one-base",
   "based_on": "03f1d9183493660110a5303692260ab3489cec9c",
   "hypotheses": [
     {
@@ -28,27 +28,27 @@
     {
       "kind": "written_proof",
       "covers": "claim",
-      "source": "PerfectPowerGap.md#a-height-cutoff-from-any-one-base",
+      "source": "proofs/PerfectPowerGap.md#a-height-cutoff-from-any-one-base",
       "scope": "Gives the polynomial cutoff and a separate explicit integer F for arbitrary placements of the two cube companions. Includes the unbounded label on the smooth term, every choice attaining P*, and the finite-search implication."
     },
     {
       "kind": "lean_proof",
       "covers": "support",
-      "source": "ThreePowers.lean",
+      "source": "lean/ThreePowers.lean",
       "declaration": "Beal.power_gap_radical_exception_cutoff",
-      "command": "lake env lean ThreePowers.lean",
+      "command": "lake env lean lean/ThreePowers.lean",
       "scope": "Derives H<ρ^13 over the naturals from H^103≤R^156, R≤ρVY and the strict/nonstrict cube and fourth-power companion bounds in either order."
     },
     {
       "kind": "written_proof",
       "covers": "support",
-      "source": "ReciprocalRadical.md#the-partition",
+      "source": "proofs/ReciprocalRadical.md#the-partition",
       "scope": "The three exceptional sets yield the two bounded labels without choosing a numerical signature or capping the third exponent."
     },
     {
       "kind": "written_proof",
       "covers": "support",
-      "source": "PerfectPowerGap.md#bounding-the-height-from-the-right-base",
+      "source": "proofs/PerfectPowerGap.md#bounding-the-height-from-the-right-base",
       "scope": "For fixed degree of a summand, the radical of the right base bounds the height effectively via a polynomial with simple roots and an S-unit multiplier."
     },
     {
@@ -60,9 +60,21 @@
   ],
   "remaining": "No absolute bound on P* is known. Growing primes in all three bases, the unsearched finite ranges for a fixed P*, and the complementary radical regime remain unresolved.",
   "related": [
-    {"relation": "consults", "id": "reciprocal-radical-partition"},
-    {"relation": "extends", "id": "when-the-right-hand-primes-give-a-finite-search"},
-    {"relation": "consults", "id": "radical-bound-on-the-rational-half-branch"},
-    {"relation": "consults", "id": "quartic-half-norms-and-ramification"}
+    {
+      "relation": "consults",
+      "id": "reciprocal-radical-partition"
+    },
+    {
+      "relation": "extends",
+      "id": "when-the-right-hand-primes-give-a-finite-search"
+    },
+    {
+      "relation": "consults",
+      "id": "radical-bound-on-the-rational-half-branch"
+    },
+    {
+      "relation": "consults",
+      "id": "quartic-half-norms-and-ramification"
+    }
   ]
 }

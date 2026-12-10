@@ -23,7 +23,7 @@
     {
       "kind": "written_proof",
       "covers": "claim",
-      "source": "ToricIsogenyHeight.md",
+      "source": "proofs/ToricIsogenyHeight.md",
       "scope": "The prime p has a computable bound depending only on d,e in this range, including dep dividing B. More generally the proved height inequality bounds p when the contributing part of the base has a fixed positive logarithmic share."
     }
   ],

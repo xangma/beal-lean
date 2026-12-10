@@ -3,7 +3,7 @@
   "schema_version": 2,
   "id": "odd-pair-detection-from-the-even-term",
   "question": "Which small cube-free or squarefree parts of the even power force the two odd terms to detect the partner's exponent?",
-  "source": "PairedMultiplicities.md#when-the-two-odd-terms-suffice",
+  "source": "proofs/PairedMultiplicities.md#when-the-two-odd-terms-suffice",
   "based_on": "fc276cc9d057a88c2c3b7677717f1300b491ca84",
   "hypotheses": [
     {
@@ -23,7 +23,7 @@
     {
       "kind": "written_proof",
       "covers": "claim",
-      "source": "PairedMultiplicities.md#when-the-two-odd-terms-suffice",
+      "source": "proofs/PairedMultiplicities.md#when-the-two-odd-terms-suffice",
       "scope": "Both coefficient criteria, both placements, signs, nonunit and coprimality conditions, and exclusions of each applicable theorem's exceptions."
     },
     {
@@ -47,8 +47,17 @@
   ],
   "remaining": "The cube-free and squarefree conditions need not hold for an arbitrary even term. Detecting the partner's exponent at a prime does not itself contradict an equality.",
   "related": [
-    {"relation": "extends", "id": "two-terms-detect-common-exponents-outside-two-and-three"},
-    {"relation": "depends_on", "id": "common-exponent-of-multiplicities-outside-two-and-three"},
-    {"relation": "depends_on", "id": "fourth-power-witness-on-an-odd-term"}
+    {
+      "relation": "extends",
+      "id": "two-terms-detect-common-exponents-outside-two-and-three"
+    },
+    {
+      "relation": "depends_on",
+      "id": "common-exponent-of-multiplicities-outside-two-and-three"
+    },
+    {
+      "relation": "depends_on",
+      "id": "fourth-power-witness-on-an-odd-term"
+    }
   ]
 }

@@ -23,7 +23,7 @@
     {
       "kind": "written_proof",
       "covers": "claim",
-      "source": "LeastHeightDescent.md#rational-changes-of-parameter",
+      "source": "proofs/LeastHeightDescent.md#rational-changes-of-parameter",
       "scope": "Every such nonconstant rational change is one of the six permutations of the marked points. Each preserves the primitive height, even when the target signature may depend on the source."
     }
   ],

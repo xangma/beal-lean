@@ -19,7 +19,7 @@
     {
       "kind": "written_proof",
       "covers": "claim",
-      "source": "OutsidePowerPrimes.md#arbitrary-multiplicities-in-the-even-base",
+      "source": "proofs/OutsidePowerPrimes.md#arbitrary-multiplicities-in-the-even-base",
       "scope": "For p above an ineffective bound depending on d,e, de divides B without any restriction on its prime multiplicities. Only finitely many equalities for the pair miss either divisor."
     }
   ],

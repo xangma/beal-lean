@@ -19,7 +19,7 @@
     {
       "kind": "written_proof",
       "covers": "claim",
-      "source": "ModularDegree.md#all-full-rational-2-torsion-endpoints",
+      "source": "proofs/ModularDegree.md#all-full-rational-2-torsion-endpoints",
       "scope": "When H is a square there is one neighbor for each square summand, and otherwise there is none. A smaller neighbor requires odd square roots a,c of the summand and H. Its triple is ((c−a)²/4, ac, (c+a)²/4); it supplies descent precisely when these terms all retain exponents greater than two."
     }
   ],

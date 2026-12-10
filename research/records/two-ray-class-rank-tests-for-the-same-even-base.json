@@ -23,7 +23,7 @@
     {
       "kind": "written_proof",
       "covers": "claim",
-      "source": "MiddleRayRanks.md",
+      "source": "proofs/MiddleRayRanks.md",
       "scope": "For each ordering (R,S) the dimension over F_S of the ray class group modulo S at modulus (S²) of Q(B^{1/R}) is at least (R+3)/2."
     }
   ],

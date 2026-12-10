@@ -3,7 +3,7 @@
   "schema_version": 2,
   "id": "simultaneous-singleton-witnesses",
   "question": "Can all eligible exponents fail the prime-divisor test at once?",
-  "source": "DiagonalFreyPrime.md#using-all-labels-on-the-same-equality",
+  "source": "proofs/DiagonalFreyPrime.md#using-all-labels-on-the-same-equality",
   "based_on": "fe57bc8e217f339d20b2918ff73b20ca80ba6e81",
   "hypotheses": [
     {
@@ -13,7 +13,7 @@
     {
       "role": "reported",
       "statement": "Every T_p is nonempty for the same equality, since 8 divides V.",
-      "source": "FreyDivisionFields.md#the-equality-supplies-a-transvection"
+      "source": "proofs/FreyDivisionFields.md#the-equality-supplies-a-transvection"
     }
   ],
   "claim": "If T_p={p} for every p in I, at least one w in I satisfies 2^(w−1)≡1 modulo w². If I also contains a p with 2^(p−1)≠1 modulo p², the label w of the unique even term is such a prime, and for every such p both w^(p−1)≡1 modulo p² and p^(w−1)≡1 modulo w².",
@@ -24,7 +24,7 @@
     {
       "kind": "written_proof",
       "covers": "support",
-      "source": "DiagonalFreyPrime.md#signed-normalization-and-reciprocity",
+      "source": "proofs/DiagonalFreyPrime.md#signed-normalization-and-reciprocity",
       "scope": "For a largest non-Wieferich label p the singleton case puts 2 and p in the same term and restricts every prime divisor of the other terms. In the simultaneous proof only the resulting size comparison between labels uses maximality."
     },
     {
@@ -36,29 +36,29 @@
     {
       "kind": "written_proof",
       "covers": "support",
-      "source": "FreyWitnessFrobenius.md#can-the-two-companion-powers-force-a-forbidden-divisor",
+      "source": "proofs/FreyWitnessFrobenius.md#can-the-two-companion-powers-force-a-forbidden-divisor",
       "scope": "The forbidden-divisor argument applies at any designated label p≥5 once a distinct retained odd prime exists. It leaves open whether a forbidden prime divides the designated base."
     },
     {
       "kind": "written_proof",
       "covers": "claim",
-      "source": "DiagonalFreyPrime.md#using-all-labels-on-the-same-equality",
+      "source": "proofs/DiagonalFreyPrime.md#using-all-labels-on-the-same-equality",
       "scope": "Proves the claim at every height for a fixed presentation, including repeated labels and all sign placements. Both applications verify the special ideal and use primes on the respective outside roots. The proof also identifies the remaining possibilities for a sole Wieferich label."
     },
     {
       "kind": "lean_proof",
       "covers": "support",
-      "source": "ThreePowers.lean",
+      "source": "lean/ThreePowers.lean",
       "declaration": "Beal.singleton_even_prime_switch",
-      "command": "lake env lean ThreePowers.lean",
+      "command": "lake env lean lean/ThreePowers.lean",
       "scope": "For V=b^w O, the exceptional w-adic valuation forces w | O. Given the two reciprocity statements on primes dividing O and b and 2,p | b^w, the lemma derives the three prime-square congruences. The hypotheses from cyclotomic reciprocity have written proofs."
     },
     {
       "kind": "lean_proof",
       "covers": "support",
-      "source": "ThreePowers.lean",
+      "source": "lean/ThreePowers.lean",
       "declaration": "Beal.singleton_wieferich_through_1093",
-      "command": "lake env lean ThreePowers.lean",
+      "command": "lake env lean lean/ThreePowers.lean",
       "scope": "Kernel computation proves 1093 is prime and Wieferich to base two. Every prime 5≤p<1093 fails both the base-two test at p and the base-p test at 1093. For nonempty I with max I≤1093, only I={1093} escapes this label calculation."
     }
   ],

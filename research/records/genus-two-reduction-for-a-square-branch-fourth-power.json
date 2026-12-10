@@ -3,7 +3,7 @@
   "schema_version": 2,
   "id": "genus-two-reduction-for-a-square-branch-fourth-power",
   "question": "Which primitive equality can carry a whole fourth power when the multiplicities above three are even?",
-  "source": "FourthPowerSquareBranch.md",
+  "source": "proofs/FourthPowerSquareBranch.md",
   "based_on": "b15ee6cb2e94073f42129e4b1c772e87a5e97498",
   "hypotheses": [
     {
@@ -17,7 +17,7 @@
     {
       "role": "reported",
       "statement": "In this branch the multiplicity gcd is two and a fourth power precludes all three terms being squares. In a²+B^e=c², B=dv², d∈{2,3,6}, the fourth power must occur on an odd term and e∈{3,5}.",
-      "source": "SquareProductDescent.md#which-labels-remain"
+      "source": "proofs/SquareProductDescent.md#which-labels-remain"
     }
   ],
   "claim": "At every height these triples are exactly z⁴+[6(mn)²]³=C^(2s), up to summand exchange, where z²=27n⁶−2m⁶ and Cˢ=27n⁶+2m⁶, C,z>1, s prime ≥11, m,n positive odd and gcd(m,3n)=1. Every rational point on y²=27−2x⁶ already gives all these coordinate and primitivity conditions except the power Cˢ. Its z is neither square nor cube. No eighth or twelfth power can occur in this branch.",
@@ -28,22 +28,22 @@
     {
       "kind": "written_proof",
       "covers": "claim",
-      "source": "FourthPowerSquareBranch.md",
+      "source": "proofs/FourthPowerSquareBranch.md",
       "scope": "Complete proof of the signed exclusions, the equivalence for all rational points, primitivity, and the eighth- and twelfth-power consequence. The rank-two obstruction and the comparison with the scope of the published point list are separate from the equivalence."
     },
     {
       "kind": "lean_proof",
       "covers": "support",
-      "source": "FourthPowerSquareBranch.lean",
-      "command": "lean FourthPowerSquareBranch.lean",
+      "source": "lean/FourthPowerSquareBranch.lean",
+      "command": "lean lean/FourthPowerSquareBranch.lean",
       "scope": "All integer inputs in Beal.FourthPowerSquareBranch.mordell_four, mordell_sixteen and reconstruction. These verify the two cleared map identities and the identity rebuilding the positive terms. Rank, modular exclusions and completeness of the reduction are in the written proof.",
       "declaration": "Beal.FourthPowerSquareBranch.mordell_four, Beal.FourthPowerSquareBranch.mordell_sixteen, Beal.FourthPowerSquareBranch.reconstruction"
     },
     {
       "kind": "computation",
       "covers": "support",
-      "source": "verify_fourth_power_square_branch.py",
-      "command": "uv run --python 3.13 --with cypari==2.5.7 python -B verify_fourth_power_square_branch.py",
+      "source": "scripts/verify_fourth_power_square_branch.py",
+      "command": "uv run --python 3.13 --with cypari==2.5.7 python -B scripts/verify_fourth_power_square_branch.py",
       "scope": "PARI 2.15.4 certifies the actual cubic fields in four algebraic 2-descents. Rank/torsion orders for constants 4,16,108,−2 are (0,3),(0,3),(1,1),(1,1). Also checks the signed rows modulo 24, the mod-nine test, Bruin’s exceptional values, and three minimal genus-two discriminants. Only m=n=1 occurs in the bounded point test.",
       "domain": "Exactly the five square-class pairs, the four specified elliptic curves and three specified genus-two models. For the finite point check every coprime pair of positive integers 1≤m,n≤200 is tested, with both signs of the rational coordinates equivalent."
     },
@@ -56,7 +56,7 @@
     {
       "kind": "written_proof",
       "covers": "support",
-      "source": "ReciprocalRadical.md#the-partition",
+      "source": "proofs/ReciprocalRadical.md#the-partition",
       "scope": "Published signed (3,4,5) and (3,4,7) exclusions applied to (B,z,−C²) or (z²,B,C²) respectively."
     },
     {

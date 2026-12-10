@@ -3,24 +3,51 @@
   "schema_version": 2,
   "id": "height-from-one-base-opposite-equal-exponents",
   "question": "Do the primes of one base give a height cutoff when the other two exponents coincide?",
-  "source": "PerfectPowerGap.md#a-catalan-cutoff-when-both-companion-exponents-vary",
+  "source": "proofs/PerfectPowerGap.md#a-catalan-cutoff-when-both-companion-exponents-vary",
   "based_on": "b16042fc925db338e4c17045ccfbca2ab2a29f91",
   "hypotheses": [
-    {"role": "setting", "statement": "Take any primitive positive reduced equality A^r+B^s=C^u=H. Choose a term N=U^a whose companions have equal reduced labels t, so they are V^t and Y^t. All placements, base prime multiplicities and labels a are allowed."},
-    {"role": "extra", "statement": "Fix B₀≥2 and suppose every prime divisor of U is at most B₀. No restriction is placed on the other two prime supports or the radical of ABC."}
+    {
+      "role": "setting",
+      "statement": "Take any primitive positive reduced equality A^r+B^s=C^u=H. Choose a term N=U^a whose companions have equal reduced labels t, so they are V^t and Y^t. All placements, base prime multiplicities and labels a are allowed."
+    },
+    {
+      "role": "extra",
+      "statement": "Fix B₀≥2 and suppose every prime divisor of U is at most B₀. No restriction is placed on the other two prime supports or the radical of ABC."
+    }
   ],
   "claim": "If t is odd, an actual prime divisor of U exceeds t. There is an effective F(B₀) with H≤F(B₀) for every common reduced label t, including 4.",
   "connection": "On this family the equation supplies the bound on the common exponent needed for the one-base height theorem. The cutoff requires no bound on the degree of the two Catalan roots.",
   "method": "For an odd t use a primitive divisor of V^(2t)−Y^(2t) in the sum case and of V^t−Y^t in the difference case, interchanging the distinct bases if necessary. Its order is 2t or t and it divides U. The bases are coprime and both exceed one. The median of the three labels is t, so use the bounded-median theorem with K=max(4,B₀).",
   "outcome": "proved",
   "evidence": [
-    {"kind": "written_proof", "covers": "claim", "source": "PerfectPowerGap.md#a-catalan-cutoff-when-both-companion-exponents-vary", "scope": "The coverage and obstruction paragraph proves the prime-divisor conclusion in both signed placements and applies the preceding height cutoff. The fourth-power case is included directly at median four."},
-    {"kind": "written_proof", "covers": "support", "source": "PerfectPowerGap.md#a-height-cutoff-from-any-one-base", "scope": "Supplies an explicit height cutoff for bounded median and bounded primes of any chosen base, independently of its placement."},
-    {"kind": "reference", "covers": "support", "source": "https://zenodo.org/records/2131326", "scope": "Zsigmondy's primitive-divisor theorem for the difference of coprime powers. The index is at least three and both bases exceed one, excluding its exceptional cases."}
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "proofs/PerfectPowerGap.md#a-catalan-cutoff-when-both-companion-exponents-vary",
+      "scope": "The coverage and obstruction paragraph proves the prime-divisor conclusion in both signed placements and applies the preceding height cutoff. The fourth-power case is included directly at median four."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "proofs/PerfectPowerGap.md#a-height-cutoff-from-any-one-base",
+      "scope": "Supplies an explicit height cutoff for bounded median and bounded primes of any chosen base, independently of its placement."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://zenodo.org/records/2131326",
+      "scope": "Zsigmondy's primitive-divisor theorem for the difference of coprime powers. The index is at least three and both bases exceed one, excluding its exceptional cases."
+    }
   ],
   "remaining": "The finite search has not been carried out. The other two labels may be distinct, and the largest prime of U has no absolute upper bound.",
   "related": [
-    {"relation": "depends_on", "id": "height-from-any-base-with-bounded-median"},
-    {"relation": "consults", "id": "height-from-one-base-with-varying-companion-exponents"}
+    {
+      "relation": "depends_on",
+      "id": "height-from-any-base-with-bounded-median"
+    },
+    {
+      "relation": "consults",
+      "id": "height-from-one-base-with-varying-companion-exponents"
+    }
   ]
 }

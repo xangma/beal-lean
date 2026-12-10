@@ -3,27 +3,66 @@
   "schema_version": 2,
   "id": "descent-from-the-even-half-of-a-square-norm-root",
   "question": "When do the two coordinate powers descend through the even half of the square-norm root?",
-  "source": "SquareNormHalves.md#the-strict-descent",
+  "source": "proofs/SquareNormHalves.md#the-strict-descent",
   "based_on": "5b36a7ef1727adbbd1b8dcf574a19304310215b7",
   "hypotheses": [
-    {"role": "setting", "statement": "Take a primitive positive three-power equality, all bases nonunit, with the three reduced labels and prime supports independent."},
-    {"role": "extra", "statement": "Consider B^e=d b²=c²−a², d=2,3,6, odd prime e, with c=c₀^s for an odd prime s and a=A^ρ for any actual ρ≥3. For the descent assume s∤aO, where O is the odd one of (c±a)/2. The condition allows s to divide the even half D. Assume minimum height only when excluding an original equality."},
-    {"role": "reported", "statement": "In this branch e≥7 already excludes an odd fourth power. The imaginary s-th root γ can be chosen for all three d.", "source": "SquareProductDescent.md"}
+    {
+      "role": "setting",
+      "statement": "Take a primitive positive three-power equality, all bases nonunit, with the three reduced labels and prime supports independent."
+    },
+    {
+      "role": "extra",
+      "statement": "Consider B^e=d b²=c²−a², d=2,3,6, odd prime e, with c=c₀^s for an odd prime s and a=A^ρ for any actual ρ≥3. For the descent assume s∤aO, where O is the odd one of (c±a)/2. The condition allows s to divide the even half D. Assume minimum height only when excluding an original equality."
+    },
+    {
+      "role": "reported",
+      "statement": "In this branch e≥7 already excludes an odd fourth power. The imaginary s-th root γ can be chosen for all three d.",
+      "source": "proofs/SquareProductDescent.md"
+    }
   ],
   "claim": "Write γ=f+g√(−d), let O₀,D₀ be the odd and even members of {(c₀±f)/2}. If D₀ is a power of exponent at least three, there is a primitive equality in three nonunit powers of height strictly below c₀=H^(1/(2s)). Thus at minimum height if s>30 and e v₂(B)−2≥3, the original even half D has at least two distinct odd prime divisors, one already in D₀ and one new there. The other half O has a third distinct odd prime. No restriction is placed on additional primes on any base.",
   "connection": "Excludes the specified configurations even when c₀ has no proper power, the original D has multiplicity gcd one, and arbitrarily many odd primes divide B. The descent uses both genuine companion powers on the same smaller conic point.",
   "method": "Factor each original half into the corresponding smaller half times a square. At primes dividing a prefactor the binomial factor is a unit except possibly at s. Therefore O₀ is an e-th power and |f| a ρ-th power under s∤aO. With D₀ a high power, |O₀−D₀|=|f| gives the smaller equality. Treat units by Mihăilescu. When dyadic depth is at least three, D₀ requires an odd prime at minimum height. Its primes divide dg and are disjoint from the two first primes in the original halves.",
   "outcome": "proved",
   "evidence": [
-    {"kind": "written_proof", "covers": "claim", "source": "SquareNormHalves.md", "scope": "Handles both parities of the ordered halves, either sign of the smaller difference, all units, coprimality, the height reduction and the separate prime counts at s>30."},
-    {"kind": "reference", "covers": "support", "source": "https://doi.org/10.1515/crll.2004.048", "scope": "Mihăilescu's theorem rules out consecutive nonunit powers when both exponents are at least three."},
-    {"kind": "computation", "covers": "support", "source": "verify_square_norm_halves.py", "command": "python3 -B verify_square_norm_halves.py", "domain": "All four values 0,…,3 of each of L,M and all three values 0,…,2 of each of the two coordinate variables.", "scope": "Certifies the polynomial induction step at every odd index by interpolation, including both signed half identities. The implication from actual power hypotheses and least height is a written proof."}
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "proofs/SquareNormHalves.md",
+      "scope": "Handles both parities of the ordered halves, either sign of the smaller difference, all units, coprimality, the height reduction and the separate prime counts at s>30."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://doi.org/10.1515/crll.2004.048",
+      "scope": "Mihăilescu's theorem rules out consecutive nonunit powers when both exponents are at least three."
+    },
+    {
+      "kind": "computation",
+      "covers": "support",
+      "source": "scripts/verify_square_norm_halves.py",
+      "command": "python3 -B scripts/verify_square_norm_halves.py",
+      "domain": "All four values 0,…,3 of each of L,M and all three values 0,…,2 of each of the two coordinate variables.",
+      "scope": "Certifies the polynomial induction step at every odd index by interpolation, including both signed half identities. The implication from actual power hypotheses and least height is a written proof."
+    }
   ],
   "remaining": "The equality need not give a high power on D₀. A correction at s|aO can remove a prefactor exponent. When a has no exponent above two, |f| may remain only a square. When c has no odd prime exponent, the odd-index argument does not start. Thus d=2,3,6 still have surviving cases at minimum height.",
   "related": [
-    {"relation": "extends", "id": "odd-multiplicity-above-three-at-least-height"},
-    {"relation": "depends_on", "id": "three-orders-in-a-square-norm-lehmer-pair"},
-    {"relation": "consults", "id": "label-restrictions-with-even-multiplicities-above-three"},
-    {"relation": "consults", "id": "descent-from-a-primitive-equality-in-three-squares"}
+    {
+      "relation": "extends",
+      "id": "odd-multiplicity-above-three-at-least-height"
+    },
+    {
+      "relation": "depends_on",
+      "id": "three-orders-in-a-square-norm-lehmer-pair"
+    },
+    {
+      "relation": "consults",
+      "id": "label-restrictions-with-even-multiplicities-above-three"
+    },
+    {
+      "relation": "consults",
+      "id": "descent-from-a-primitive-equality-in-three-squares"
+    }
   ]
 }

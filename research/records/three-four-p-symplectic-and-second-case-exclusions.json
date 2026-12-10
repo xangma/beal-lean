@@ -24,23 +24,23 @@
     {
       "kind": "written_proof",
       "covers": "claim",
-      "source": "ThreeFourPSymplecticSecondCase.md",
+      "source": "proofs/ThreeFourPSymplecticSecondCase.md",
       "scope": "Complete unconditional proof of Theorems A(1–4) and B(1–5) for A⁴+b³=c^p (p≥11)."
     },
     {
       "kind": "computation",
       "covers": "support",
-      "source": "verify_three_four_p_symplectic_second_case.py",
-      "command": "python3 -I -B verify_three_four_p_symplectic_second_case.py",
+      "source": "scripts/verify_three_four_p_symplectic_second_case.py",
+      "command": "python3 -I -B scripts/verify_three_four_p_symplectic_second_case.py",
       "domain": "Pure-stdlib zero-float (and zero AST Div) verification: all (A mod 36, b mod 24) cells via Tate (121→99→72=25+2+20+25); twist conductors for all 7 FNS curves; 5952 nodal (p,A,b,d) cases + 1208/1225 primes in [11,10000]; all 288 Sturm coefficients for 288a1, 864a1 (y²=x³-3x+6), 864b1 + all 618 primes p≡3 mod 4 in [5,10000]; 8784 p|b cases across 328 primes in [17,5000] (292/328 excluded, p=157 preserved); j=1728 on [5,5000]; p=13, 1093 traces; GL₂(𝔽_ℓ) brute force up to ℓ=13 (41,904 matrices) and (t,δ) fibers up to 97; and all Section 4 controls.",
       "scope": "All 7 suites pass with zero anomalies and zero floating-point operations."
     },
     {
       "kind": "lean_proof",
       "covers": "support",
-      "source": "ThreeFourPSymplecticSecondCase.lean",
+      "source": "lean/ThreeFourPSymplecticSecondCase.lean",
       "declaration": "Beal.ThreeFourPSymplecticSecondCase.cell_partition_121_to_72",
-      "command": "lake env lean ThreeFourPSymplecticSecondCase.lean",
+      "command": "lake env lean lean/ThreeFourPSymplecticSecondCase.lean",
       "scope": "Formally certifies mod4_mod8_mod9_pruning, cell_partition_121_to_72, nodal_factorization_and_slope, torsion_54a1_and_j1728_mod3, sturm_288_mod3_congruence, primes_13_and_1093_excluded, and gl2_five_eighths_bound with zero sorry and standard axioms only."
     },
     {

@@ -19,10 +19,10 @@
     {
       "kind": "lean_proof",
       "covers": "claim",
-      "source": "Beal.lean",
+      "source": "lean/Beal.lean",
       "scope": "The theorem constructs the three nonzero field elements for each admissible t.",
       "declaration": "Beal.exists_solution_with_parameter",
-      "command": "lake env lean Beal.lean"
+      "command": "lake env lean lean/Beal.lean"
     }
   ],
   "remaining": "Primitivity and the original positive integer bases require additional arithmetic information."

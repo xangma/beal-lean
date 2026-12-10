@@ -28,7 +28,7 @@
     {
       "kind": "written_proof",
       "covers": "claim",
-      "source": "CubicPairDetection.md",
+      "source": "proofs/CubicPairDetection.md",
       "scope": "All ownership and sign placements. The required level has no cusp forms, so the explicit conditional bound B=5 holds for an empty branch."
     },
     {
@@ -46,7 +46,7 @@
     {
       "kind": "reference",
       "covers": "support",
-      "source": "BoundedRadicalQuality.md#proper-solutions-on-fixed-curves",
+      "source": "proofs/BoundedRadicalQuality.md#proper-solutions-on-fixed-curves",
       "scope": "Restoring the small-prime coefficients at two fixed divisors gives a finite list covering every sign and ownership placement. Darmon–Granville yields finiteness of the proper solutions."
     }
   ],

@@ -23,7 +23,7 @@
     {
       "kind": "written_proof",
       "covers": "claim",
-      "source": "CyclicCoverReduction.md",
+      "source": "proofs/CyclicCoverReduction.md",
       "scope": "The four-point cyclic construction has good reduction away from primes dividing 2rsu. Its polarized moduli map varies in the stated range. Geometric CM then gives an effective finite search for each fixed signature."
     }
   ],

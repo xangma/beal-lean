@@ -23,7 +23,7 @@
     {
       "kind": "written_proof",
       "covers": "claim",
-      "source": "MovingPrimeRunge.md#a-height-bound-independent-of-the-moving-prime",
+      "source": "proofs/MovingPrimeRunge.md#a-height-bound-independent-of-the-moving-prime",
       "scope": "There is an explicit bound C(r,s) for max(|a|,B₀^p) independent of ℓ,k,m, so the exponents and bases give a finite search for each fixed r,s."
     }
   ],

@@ -17,7 +17,7 @@
     {
       "role": "reported",
       "statement": "The parity argument identifies the even right base in this branch.",
-      "source": "UniformParity.md"
+      "source": "proofs/UniformParity.md"
     }
   ],
   "claim": "The product 65708269123530 divides C and A modulo 220 lies in {1,89,131,219}. A divisor ℓ≥2p−1 of C is prime and is ±1 modulo p.",
@@ -28,13 +28,13 @@
     {
       "kind": "written_proof",
       "covers": "claim",
-      "source": "EvenRightBase.md",
+      "source": "proofs/EvenRightBase.md",
       "scope": "The product 65708269123530 divides C and A modulo 220 lies in {1,89,131,219}. A divisor ℓ≥2p−1 of C is prime and is ±1 modulo p."
     },
     {
       "kind": "reference",
       "covers": "support",
-      "source": "EvenRightBase.md#the-unramified-alternative",
+      "source": "proofs/EvenRightBase.md#the-unramified-alternative",
       "scope": "This gives the prime divisor at least 2p−1."
     }
   ],

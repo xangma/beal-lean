@@ -13,7 +13,7 @@
     {
       "role": "reported",
       "statement": "Whenever p|ab (so p∤c), Freitas–Naskręcki–Stoll's twisted Frey curve E_{(a,b,c)}^{(d)} matches one of seven elliptic curves E' of conductor supported on {2,3} and satisfies exact Frobenius trace equality a_p(E_{(a,b,c)}^{(d)})=a_p(E'); moreover Bilu–Parent–Rebolledo eliminates CM curve 27a1 for p≡1 (mod 3) and 288a1 for p≡1 (mod 4), while 4|a excludes 27a1 at every p (FNS Table 1, row i_2=2).",
-      "source": "WitnessThrough3510.md"
+      "source": "proofs/WitnessThrough3510.md"
     },
     {
       "role": "reported",
@@ -29,29 +29,29 @@
     {
       "kind": "written_proof",
       "covers": "claim",
-      "source": "SecondCase23pDensity.md",
+      "source": "proofs/SecondCase23pDensity.md",
       "scope": "Proves the CM trace-norm and supersingular separation, the Serre–Chebotarev density-zero lemma for the five non-CM FNS curves via GL_2(𝔽_ℓ) conjugacy counts, all five density conclusions modulo 12, the Beal (3,4,p) applications, and the 17≤p≤5000 finite scan."
     },
     {
       "kind": "computation",
       "covers": "support",
-      "source": "verify_second_case_23p_density.py",
-      "command": "python3 -I -B verify_second_case_23p_density.py",
+      "source": "scripts/verify_second_case_23p_density.py",
+      "command": "python3 -I -B scripts/verify_second_case_23p_density.py",
       "domain": "All 7 FNS j-invariants, exhaustive GL_2(𝔽_ℓ) conjugacy counts for ℓ∈{3,5,7}, and exact Frobenius traces a_p across all primes 17≤p≤5000.",
       "scope": "Verifies all 5 non-CM j-invariants, exact GL_2(𝔽_ℓ) fractions (5/8, 3/4, 3/8 at 3; 7/12, 5/8, 5/24 at 5; 9/16, 7/12, 7/48 at 7), and exact exclusion counts 279/327, 271/328, 112/158, 488/497 (exceptions [61,157,433,577,601,769,1741,3529,3889]), and 155/166."
     },
     {
       "kind": "lean_proof",
       "covers": "support",
-      "source": "SecondCase23pDensity.lean",
+      "source": "lean/SecondCase23pDensity.lean",
       "declaration": "Beal.SecondCase23pDensity.j0_trace_disc_three_square",
-      "command": "lake env lean SecondCase23pDensity.lean",
+      "command": "lake env lean lean/SecondCase23pDensity.lean",
       "scope": "Formally proves j1728_trace_disc_square, j0_trace_disc_three_square, j0_traces_nonzero, gl2_partition_identity, gl2_density_uniform_bounds, and non_cm_j_invariants_outside_cm with standard axioms only."
     },
     {
       "kind": "written_proof",
       "covers": "support",
-      "source": "WitnessThrough3510.md",
+      "source": "proofs/WitnessThrough3510.md",
       "scope": "Supplies exact good-reduction Frobenius trace equality a_p(E_{(a,b,c)}^{(d)})=a_p(E') for all primes p≥17 with p|ab."
     },
     {

@@ -6,26 +6,84 @@
   "source": "Results.md#unit-solutions-in-the-group-generated-by-the-three-bases",
   "based_on": "5c5caa5354dd67b015db9574c8eb83da28ddb011",
   "hypotheses": [
-    {"role": "setting", "statement": "At any height, take a primitive positive equality in three nonunit powers A^r+B^s=C^u, with each reduced label four or an odd prime. Fix Γ=⟨−1,A,B,C⟩ in the rationals using exactly these generators. In particular take the least label on each term when testing the standing question."},
-    {"role": "extra", "statement": "For this classification the first unit v is a signed rational power of a seed ratio inside Γ, meaning v^j=±w^i for a seed first coordinate w, j>0, and integer i≠0. Torsion and rearrangements are counted separately. Ordinary point-specific solutions in Γ have no such restriction."},
-    {"role": "reported", "statement": "Zsigmondy's primitive divisor theorem realizes the indicated residue order except at index 2 with sum a power of two or (2,1,6).", "source": "https://doi.org/10.1007/BF01692444"},
-    {"role": "reported", "statement": "The two consecutive nontrivial positive perfect powers are 8 and 9.", "source": "https://doi.org/10.1515/crll.2004.048"}
+    {
+      "role": "setting",
+      "statement": "At any height, take a primitive positive equality in three nonunit powers A^r+B^s=C^u, with each reduced label four or an odd prime. Fix Γ=⟨−1,A,B,C⟩ in the rationals using exactly these generators. In particular take the least label on each term when testing the standing question."
+    },
+    {
+      "role": "extra",
+      "statement": "For this classification the first unit v is a signed rational power of a seed ratio inside Γ, meaning v^j=±w^i for a seed first coordinate w, j>0, and integer i≠0. Torsion and rearrangements are counted separately. Ordinary point-specific solutions in Γ have no such restriction."
+    },
+    {
+      "role": "reported",
+      "statement": "Zsigmondy's primitive divisor theorem realizes the indicated residue order except at index 2 with sum a power of two or (2,1,6).",
+      "source": "https://doi.org/10.1007/BF01692444"
+    },
+    {
+      "role": "reported",
+      "statement": "The two consecutive nontrivial positive perfect powers are 8 and 9.",
+      "source": "https://doi.org/10.1515/crll.2004.048"
+    }
   ],
   "claim": "The six seed first coordinates are the entire positive-degree test except for M/N,N/M if equally labelled bases M=N+1 occur. Allowing torsion adds v=−1 exactly for an actual base 2. After taking all rearrangements the construction gives exactly 6+6[equally labelled consecutive bases]+3[a base equals 2] distinct ordered pairs. For any further all-nonunit primitive triple in the group, its exponent ratios differ from those of the seed on every pair of bases.",
   "connection": "This supplies an actual extra orbit under the stated consecutive-root or base-2 condition. For three distinct labels and no base 2 the construction gives only the six seed pairs. Its uniform maximum of fifteen cannot grow with the least label. Universal existence of a seventh unrestricted pair remains open.",
   "method": "The primitive exponent vector on a pair of bases determines all permitted rational roots in Γ. The numerator of 1−v must be a whole nonnegative power of the remaining base. Compare the maximal residue orders on its full support symmetrically. The doubling ambiguity gives a primitive sum and difference which cannot both be powers of that base when the difference exceeds two. Resolve the small dyadic and unit factors and count the distinct orbits via primitive positive triples.",
   "outcome": "proved",
   "evidence": [
-    {"kind": "written_proof", "covers": "claim", "source": "RootUnitPairs.md#all-signed-rational-powers-of-a-seed-ratio", "scope": "All signs, ratios and rational roots permitted by the actual group. Includes the exceptional indices, both placements for a consecutive-root pair, the torsion orbit, and the exact direct and rearranged counts."},
-    {"kind": "written_proof", "covers": "claim", "source": "RootUnitPairs.md#the-remaining-arithmetic-condition", "scope": "Clearing denominators classifies the integer supports of any Γ-unit pair. Applies the ratio theorem to each pair of bases in a possible second all-nonunit triple. The 5^r+7^s controls have exact addition, two independently varying odd prime labels and dyadic height valuation two."},
-    {"kind": "lean_proof", "covers": "support", "source": "RootUnitPairs.lean", "declaration": "Beal.RootUnitPairs.primitive_ratio_line", "command": "lean RootUnitPairs.lean", "scope": "Integral saturation of a primitive ratio vector with a Bézout certificate."},
-    {"kind": "lean_proof", "covers": "support", "source": "RootUnitPairs.lean", "declaration": "Beal.RootUnitPairs.signed_gcd_dvd_two", "command": "lean RootUnitPairs.lean", "scope": "The gcd of the sum and difference of coprime positive numbers divides 2."},
-    {"kind": "lean_proof", "covers": "support", "source": "RootUnitPairs.lean", "declaration": "Beal.RootUnitPairs.common_base_difference_dvd_two", "command": "lean RootUnitPairs.lean", "scope": "When both signed factors are nonnegative powers of the same positive integer, the smaller factor divides two. Primitive-divisor inputs and the universal classification have written proofs."},
-    {"kind": "computation", "covers": "support", "source": "verify_root_unit_pairs.py", "command": "python3 -B verify_root_unit_pairs.py", "domain": "The candidate indices of the written proof for exact sums 5^7+7^7, 5^7+7^11 and 2^7+3^7, taking each height as a single generator with label one.", "scope": "Exact fractions and division by whole generators give six, six and fifteen ordered pairs after rearrangement. In the shared 5,7 example the lower factor 12 and its complement both fail membership. All three controls lack a Beal exponent on the height."}
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "proofs/RootUnitPairs.md#all-signed-rational-powers-of-a-seed-ratio",
+      "scope": "All signs, ratios and rational roots permitted by the actual group. Includes the exceptional indices, both placements for a consecutive-root pair, the torsion orbit, and the exact direct and rearranged counts."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "proofs/RootUnitPairs.md#the-remaining-arithmetic-condition",
+      "scope": "Clearing denominators classifies the integer supports of any Γ-unit pair. Applies the ratio theorem to each pair of bases in a possible second all-nonunit triple. The 5^r+7^s controls have exact addition, two independently varying odd prime labels and dyadic height valuation two."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/RootUnitPairs.lean",
+      "declaration": "Beal.RootUnitPairs.primitive_ratio_line",
+      "command": "lean lean/RootUnitPairs.lean",
+      "scope": "Integral saturation of a primitive ratio vector with a Bézout certificate."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/RootUnitPairs.lean",
+      "declaration": "Beal.RootUnitPairs.signed_gcd_dvd_two",
+      "command": "lean lean/RootUnitPairs.lean",
+      "scope": "The gcd of the sum and difference of coprime positive numbers divides 2."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/RootUnitPairs.lean",
+      "declaration": "Beal.RootUnitPairs.common_base_difference_dvd_two",
+      "command": "lean lean/RootUnitPairs.lean",
+      "scope": "When both signed factors are nonnegative powers of the same positive integer, the smaller factor divides two. Primitive-divisor inputs and the universal classification have written proofs."
+    },
+    {
+      "kind": "computation",
+      "covers": "support",
+      "source": "scripts/verify_root_unit_pairs.py",
+      "command": "python3 -B scripts/verify_root_unit_pairs.py",
+      "domain": "The candidate indices of the written proof for exact sums 5^7+7^7, 5^7+7^11 and 2^7+3^7, taking each height as a single generator with label one.",
+      "scope": "Exact fractions and division by whole generators give six, six and fifteen ordered pairs after rearrangement. In the shared 5,7 example the lower factor 12 and its complement both fail membership. All three controls lack a Beal exponent on the height."
+    }
   ],
   "remaining": "For a general counterexample, no second all-nonunit power triple on these bases and no unit-plus-product equality in these generators has been forced. Individual primes dividing a binomial cannot substitute for the required whole-base multiplicities.",
   "related": [
-    {"relation": "extends", "id": "seventh-unit-solution-from-the-three-integer-roots"},
-    {"relation": "consults", "id": "six-laurent-identities-on-the-three-power-surface"}
+    {
+      "relation": "extends",
+      "id": "seventh-unit-solution-from-the-three-integer-roots"
+    },
+    {
+      "relation": "consults",
+      "id": "six-laurent-identities-on-the-three-power-surface"
+    }
   ]
 }

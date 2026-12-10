@@ -23,7 +23,7 @@
     {
       "kind": "written_proof",
       "covers": "claim",
-      "source": "OutsideRayCompatibility.md#keeping-all-candidate-quotients",
+      "source": "proofs/OutsideRayCompatibility.md#keeping-all-candidate-quotients",
       "scope": "Infinitely many outside primes r with that prescription preserve every first-level equivariant map after r is inverted, simultaneously for all q dividing B with q>de."
     }
   ],

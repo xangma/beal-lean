@@ -3,7 +3,7 @@
   "schema_version": 2,
   "id": "median-height-from-either-power-remainder",
   "question": "How much of the height can the square or cube remainder of the rough term bound separately?",
-  "source": "MedianPowerRemainders.md",
+  "source": "proofs/MedianPowerRemainders.md",
   "based_on": "3e8567235310b946d2f569dbfd82d7b1b39197db",
   "hypotheses": [
     {
@@ -29,7 +29,7 @@
     {
       "kind": "written_proof",
       "covers": "claim",
-      "source": "MedianPowerRemainders.md",
+      "source": "proofs/MedianPowerRemainders.md",
       "scope": "Proves both explicit and simplified uniform estimates, the positive gcd subrange, and the disjoint multiplicity growth on any violating sequence."
     },
     {
@@ -47,10 +47,10 @@
     {
       "kind": "computation",
       "covers": "support",
-      "source": "verify_median_power_remainders.py",
+      "source": "scripts/verify_median_power_remainders.py",
       "scope": "Checks the two polynomial unit identities, coefficient signs, unit norms and support, quadratic discriminant support above the median, and height recovery on the signed charts. The analytic estimates have written proofs.",
       "domain": "Both smooth denominators for 9+16=25, 3+125=128, 243+100=343, 49+28512=28561, 22+3=25. Polynomial factorizations for d=2,3 over the Eisenstein integers.",
-      "command": "python3 -B verify_median_power_remainders.py"
+      "command": "python3 -B scripts/verify_median_power_remainders.py"
     }
   ],
   "remaining": "A bound by Q+log J with no restriction on the two exclusive products would need further global information. The individual estimates hold even for ordinary primitive sums.",

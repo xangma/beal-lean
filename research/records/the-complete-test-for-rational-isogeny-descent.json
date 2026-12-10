@@ -19,7 +19,7 @@
     {
       "kind": "written_proof",
       "covers": "claim",
-      "source": "ModularDegree.md#the-degree-three-quotient-and-the-complete-rational-isogeny-test",
+      "source": "proofs/ModularDegree.md#the-degree-three-quotient-and-the-complete-rational-isogeny-test",
       "scope": "There is at most one strictly smaller triple in the rational isogeny class. The explicit degree-two and degree-three tests in the source decide whether that triple retains all three powers."
     }
   ],

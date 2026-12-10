@@ -23,7 +23,7 @@
     {
       "kind": "written_proof",
       "covers": "claim",
-      "source": "PrimitiveCubicPoint.md#the-shared-gap-for-an-even-power-of-prime-exponent",
+      "source": "proofs/PrimitiveCubicPoint.md#the-shared-gap-for-an-even-power-of-prime-exponent",
       "scope": "A least-height counterexample containing any fourth power has no rational half. A repeated prime exponent at least five excludes a half at every height."
     }
   ],

@@ -19,23 +19,23 @@
     {
       "kind": "computation",
       "covers": "claim",
-      "source": "search.log",
+      "source": "data/search.log",
       "scope": "The archived run with Lean 4.36.0 reports 249,006 power values, 8,266,536 candidate pairs, 2,535 equalities and no primitive witness.",
       "domain": "All bases in [1,256] with all integer exponents in [3,1024] inclusive, counting distinct power values.",
-      "command": "lake env lean -j1 --run Search.lean 256 3 1024"
+      "command": "lake env lean -j1 --run lean/Search.lean 256 3 1024"
     },
     {
       "kind": "computation",
       "covers": "claim",
-      "source": "Search.lean",
+      "source": "lean/Search.lean",
       "scope": "The 2 December 2026 supervisor replay with Lean 4.36.0 reproduced all four archived counts and returned no primitive witness.",
       "domain": "All integer bases 1–256 and exponents 3–1024 inclusive, counting each equality of power values once.",
-      "command": "lean -j1 --run Search.lean 256 3 1024"
+      "command": "lean -j1 --run lean/Search.lean 256 3 1024"
     },
     {
       "kind": "reference",
       "covers": "support",
-      "source": "Search.lean",
+      "source": "lean/Search.lean",
       "scope": "Exact integer enumeration, ordering and deduplication of the power values."
     }
   ],

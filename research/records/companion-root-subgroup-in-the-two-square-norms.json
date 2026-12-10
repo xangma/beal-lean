@@ -3,28 +3,74 @@
   "schema_version": 2,
   "id": "companion-root-subgroup-in-the-two-square-norms",
   "question": "Which orders do the companion roots and the two quadratic norm ratios supply on the designated base?",
-  "source": "WitnessedBaseOrders.md",
+  "source": "proofs/WitnessedBaseOrders.md",
   "based_on": "df52ae8ee2fa47a93a3036ffc0e945bfd29698fd",
   "hypotheses": [
-    {"role": "setting", "statement": "Take a primitive positive equality of three nonunit whole powers, with reduced labels independently 4 or odd primes."},
-    {"role": "extra", "statement": "Use the shape a²+E=c², E=Bᵉ=db², d=2,3,6, with a,c odd, and choose any genuine prime designation wᵖ, p≥5. The height, other labels, prime supports and multiplicities are unrestricted within this shape."},
-    {"role": "reported", "statement": "At least height this shape follows from G=2. No prime p≥5 labels two terms in this shape at any height. The reciprocal pair exists in the stated G=2, H≤R⁵ range.", "source": "WitnessedBaseOrders.md"}
+    {
+      "role": "setting",
+      "statement": "Take a primitive positive equality of three nonunit whole powers, with reduced labels independently 4 or odd primes."
+    },
+    {
+      "role": "extra",
+      "statement": "Use the shape a²+E=c², E=Bᵉ=db², d=2,3,6, with a,c odd, and choose any genuine prime designation wᵖ, p≥5. The height, other labels, prime supports and multiplicities are unrestricted within this shape."
+    },
+    {
+      "role": "reported",
+      "statement": "At least height this shape follows from G=2. No prime p≥5 labels two terms in this shape at any height. The reciprocal pair exists in the stated G=2, H≤R⁵ range.",
+      "source": "proofs/WitnessedBaseOrders.md"
+    }
   ],
   "claim": "At every modulus dividing the p-free part of w raised to p, the companion roots generate the same Sylow p-subgroup as c for even designation, or B for odd designation. At t≥5 on b the two conjugate ratios are 1. On a or c the ratio from the corresponding norm has opposite nonzero split valuations and the other is −1. The first p-layer test on each placement has the scalar, half or real-unit correction given in the proof. The exact odd-target norm family passes the local power and witness-depth tests with trivial full base p-torsion. One control satisfies G=2 and H<R⁵. The controls relax global companion powers.",
   "connection": "Gives an explicit all-placement order test on each genuine reciprocal designation, including its reverse witness. At a prime on the even half with p exactly dividing t−1 the companion subgroup necessarily misses an existing p in the full unit group. The norm calculations alone supply no forbidden divisor.",
   "method": "Use Bennett–Skinner to remove p from both maximal companion exponents, compare their p-primary projections by exact addition, and reduce both norm ratios in the same residue algebras. Construct controls by powering one primitive norm with exact depth calculations; at the height-range point certify a lower divisor of the radical and exhibit roots over the whole target modulus.",
   "outcome": "proved",
   "evidence": [
-    {"kind": "written_proof", "covers": "claim", "source": "WitnessedBaseOrders.md", "scope": "Proves the scalar equality, the split and unit reductions and the residual first-layer criteria. The norm family has independent distinct primes p,e,r>31260, exact dyadic depth e, tests at 2,3,5,31259 and failure at 7. Its radical quality is unrestricted. The single height-range control checks the two witness places and fails the global powers elsewhere."},
-    {"kind": "reference", "covers": "support", "source": "https://doi.org/10.4153/CJM-2004-002-2", "scope": "Bennett–Skinner, Theorem 1.1 on signed coprime xⁿ+yⁿ=Cz², with C=1,2,3,6 here. The odd-prime exception at C=2 has a unit input. The exponent-seven correction is addressed in SquareProductDescent.md."},
-    {"kind": "lean_proof", "covers": "support", "source": "WitnessedBaseOrders.lean", "command": "lean WitnessedBaseOrders.lean", "declaration": "Beal.WitnessedBaseOrders.order_divisor_iff", "scope": "Proves divisibility of the two element orders is equivalent given the order divisibilities for taking a power of index coprime to p. The group and norm interpretations have written proofs."},
-    {"kind": "computation", "covers": "support", "source": "verify_witnessed_base_orders.py", "command": "python3 -B verify_witnessed_base_orders.py", "domain": "The seed (3+125√−2)². Height-range member p=7,J=1,e=3,r=11; all factors in a certified lower divisor of the radical, exact integer valuations, and local roots modulo 5¹² and 31259¹⁴.", "scope": "Checks the global norm and real square, multiplicities, local scalar and quadratic powers, all four complementary power tests including the correction at seven, global cofactor failures at 13 and 281, and H<R⁵. The depth formula at variable indices is proved in the note."}
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "proofs/WitnessedBaseOrders.md",
+      "scope": "Proves the scalar equality, the split and unit reductions and the residual first-layer criteria. The norm family has independent distinct primes p,e,r>31260, exact dyadic depth e, tests at 2,3,5,31259 and failure at 7. Its radical quality is unrestricted. The single height-range control checks the two witness places and fails the global powers elsewhere."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://doi.org/10.4153/CJM-2004-002-2",
+      "scope": "Bennett–Skinner, Theorem 1.1 on signed coprime xⁿ+yⁿ=Cz², with C=1,2,3,6 here. The odd-prime exception at C=2 has a unit input. The exponent-seven correction is addressed in SquareProductDescent.md."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/WitnessedBaseOrders.lean",
+      "command": "lean lean/WitnessedBaseOrders.lean",
+      "declaration": "Beal.WitnessedBaseOrders.order_divisor_iff",
+      "scope": "Proves divisibility of the two element orders is equivalent given the order divisibilities for taking a power of index coprime to p. The group and norm interpretations have written proofs."
+    },
+    {
+      "kind": "computation",
+      "covers": "support",
+      "source": "scripts/verify_witnessed_base_orders.py",
+      "command": "python3 -B scripts/verify_witnessed_base_orders.py",
+      "domain": "The seed (3+125√−2)². Height-range member p=7,J=1,e=3,r=11; all factors in a certified lower divisor of the radical, exact integer valuations, and local roots modulo 5¹² and 31259¹⁴.",
+      "scope": "Checks the global norm and real square, multiplicities, local scalar and quadratic powers, all four complementary power tests including the correction at seven, global cofactor failures at 13 and 281, and H<R⁵. The depth formula at variable indices is proved in the note."
+    }
   ],
   "remaining": "The order of the scalar, and even the occurrence of p-torsion elsewhere in the full unit group of the base, remains unforced in a genuine least equality. The controls do not refute the existential same-base claim.",
   "related": [
-    {"relation": "extends", "id": "order-prime-on-a-reciprocally-witnessed-square-branch-base"},
-    {"relation": "depends_on", "id": "companion-root-orders-at-a-designated-base"},
-    {"relation": "depends_on", "id": "label-restrictions-with-even-multiplicities-above-three"},
-    {"relation": "consults", "id": "three-orders-in-a-square-norm-lehmer-pair"}
+    {
+      "relation": "extends",
+      "id": "order-prime-on-a-reciprocally-witnessed-square-branch-base"
+    },
+    {
+      "relation": "depends_on",
+      "id": "companion-root-orders-at-a-designated-base"
+    },
+    {
+      "relation": "depends_on",
+      "id": "label-restrictions-with-even-multiplicities-above-three"
+    },
+    {
+      "relation": "consults",
+      "id": "three-orders-in-a-square-norm-lehmer-pair"
+    }
   ]
 }

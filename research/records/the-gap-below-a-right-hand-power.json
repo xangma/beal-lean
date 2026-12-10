@@ -19,7 +19,7 @@
     {
       "kind": "written_proof",
       "covers": "claim",
-      "source": "BinomialPowerGap.md",
+      "source": "proofs/BinomialPowerGap.md",
       "scope": "The gap H−A^r exceeds 10^−15 H^(1/12). For prime r≥11 it exceeds √H for every u≥3."
     }
   ],

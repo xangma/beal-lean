@@ -23,7 +23,7 @@
     {
       "kind": "written_proof",
       "covers": "claim",
-      "source": "JointOrientations.md#an-exclusion-for-every-exponent-while-both-ideal-tests-pass",
+      "source": "proofs/JointOrientations.md#an-exclusion-for-every-exponent-while-both-ideal-tests-pass",
       "scope": "There is no such primitive equality for any exponents. The family belongs to a construction permitting both separate ideal-class tests and the indicated finite congruences."
     }
   ],

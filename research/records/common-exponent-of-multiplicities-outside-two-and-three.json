@@ -3,7 +3,7 @@
   "schema_version": 2,
   "id": "common-exponent-of-multiplicities-outside-two-and-three",
   "question": "Can the prime multiplicities outside 2 and 3 have a common divisor greater than two?",
-  "source": "FreyDivisionFields.md#the-common-exponent-outside-two-and-three",
+  "source": "proofs/FreyDivisionFields.md#the-common-exponent-outside-two-and-three",
   "based_on": "9bfe52125784e679f627fc011aaa5031075832b9",
   "hypotheses": [
     {
@@ -13,12 +13,12 @@
     {
       "role": "reported",
       "statement": "A prime divisor ℓ≥5 of T has multiplicity indivisible by three. This ensures the gcd exists and excludes 3 as a divisor of G.",
-      "source": "CubicSupport.md#a-prime-beyond-three-in-the-cube-free-product"
+      "source": "proofs/CubicSupport.md#a-prime-beyond-three-in-the-cube-free-product"
     },
     {
       "role": "reported",
       "statement": "A prime divisor ℓ≥5 of T has multiplicity indivisible by four. It may differ from the prime for the cube test.",
-      "source": "FreyDivisionFields.md#a-prime-away-from-six-after-removing-fourth-powers"
+      "source": "proofs/FreyDivisionFields.md#a-prime-away-from-six-after-removing-fourth-powers"
     }
   ],
   "claim": "At every height G belongs to {1,2}. Equivalently the part of T supported on primes ≥5 is never a k-th power for any k≥3. This excludes every auxiliary prime p≥5 as a divisor of G, whether or not p is an original label.",
@@ -29,19 +29,19 @@
     {
       "kind": "written_proof",
       "covers": "claim",
-      "source": "FreyDivisionFields.md#the-common-exponent-outside-two-and-three",
+      "source": "proofs/FreyDivisionFields.md#the-common-exponent-outside-two-and-three",
       "scope": "Proves G∈{1,2} for all primitive positive three-nonunit-power equalities. Computes the exact lowered level at depth at least four, including finite flatness when p divides T. At depth three it treats either signed placement, 3 dividing any term or none, and unit compressed roots. The final divisibility argument applies independently to every actual label."
     },
     {
       "kind": "written_proof",
       "covers": "support",
-      "source": "FreyDivisionFields.md#the-equality-supplies-a-transvection",
+      "source": "proofs/FreyDivisionFields.md#the-equality-supplies-a-transvection",
       "scope": "Gives absolute irreducibility and an odd prime of multiplicity indivisible by any p≥5 on a primitive three-power equality. The existing statement permits the prime 3."
     },
     {
       "kind": "written_proof",
       "covers": "support",
-      "source": "FullLevelFreyCongruences.md#the-condition-at-a-retained-prime",
+      "source": "proofs/FullLevelFreyCongruences.md#the-condition-at-a-retained-prime",
       "scope": "Lists the odd multiplicative valuations and the three dyadic reduction cases of the normalized Frey curve."
     },
     {
@@ -59,18 +59,33 @@
     {
       "kind": "computation",
       "covers": "support",
-      "source": "verify_common_multiplicity.py",
-      "command": "python3 -B verify_common_multiplicity.py",
+      "source": "scripts/verify_common_multiplicity.py",
+      "command": "python3 -B scripts/verify_common_multiplicity.py",
       "domain": "A 5-by-5 interpolation grid for two polynomials of degree at most four in each variable, all projective lines at levels 1,2,3,6, and all eight sign choices for the published exceptional absolute roots.",
       "scope": "Checks the normalized invariants, the coset genus calculation at every possible level, and both signs of the unique BVY exception. The universal modular and Diophantine inputs are the cited theorems."
     }
   ],
   "remaining": "A prime witness may equal the designated prime label and may change with the label. Its valuation is divisible by the label on its own term. Equalities with G=1 or 2 and arbitrary height remain open for Beal.",
   "related": [
-    {"relation": "depends_on", "id": "prime-beyond-three-in-the-cube-free-product"},
-    {"relation": "depends_on", "id": "prime-away-from-six-in-the-fourth-power-free-part"},
-    {"relation": "consults", "id": "full-galois-image-for-the-classical-frey-curve"},
-    {"relation": "consults", "id": "odd-witness-away-from-exponent"},
-    {"relation": "consults", "id": "median-height-from-primes-of-multiplicity-coprime-to-six"}
+    {
+      "relation": "depends_on",
+      "id": "prime-beyond-three-in-the-cube-free-product"
+    },
+    {
+      "relation": "depends_on",
+      "id": "prime-away-from-six-in-the-fourth-power-free-part"
+    },
+    {
+      "relation": "consults",
+      "id": "full-galois-image-for-the-classical-frey-curve"
+    },
+    {
+      "relation": "consults",
+      "id": "odd-witness-away-from-exponent"
+    },
+    {
+      "relation": "consults",
+      "id": "median-height-from-primes-of-multiplicity-coprime-to-six"
+    }
   ]
 }

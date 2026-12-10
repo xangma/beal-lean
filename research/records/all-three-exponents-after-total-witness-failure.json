@@ -17,12 +17,12 @@
     {
       "role": "reported",
       "statement": "Total witness failure excludes D∈{1,2} by OddSquareWitnesses.md, so d≥3, P≥3, and at least one odd term U is nonsquare.",
-      "source": "TotalWitnessFailure.md"
+      "source": "proofs/TotalWitnessFailure.md"
     },
     {
       "role": "reported",
       "statement": "If a fourth power and a second square occur on distinct terms of a primitive Beal equality, the third term must be an even cube.",
-      "source": "FourthPowerAndSquare.md"
+      "source": "proofs/FourthPowerAndSquare.md"
     }
   ],
   "claim": "Under total witness failure: (1) every actual reduced label on the even term E is at most max(4,⌊(P−1)/2⌋); (2) every actual reduced label on every nonsquare odd term is at most B(D); (3) all three whole terms admit actual reduced labels at most (4M(D))^g; and (4) whenever no prime p≥5 labels two distinct whole terms, every actual reduced label on all three terms is at most (4M(D))^g. Even with shared labels, an extra label q>(4M(D))^g can occur only on a square odd term S (with 3∤S) that already admits a bounded shared prime label ≤B(D). Hence each fixed D admits only finitely many bounded reduced Beal signatures (r₁,r₂,r₃)≤(4M(D))^g under total failure.",
@@ -33,34 +33,34 @@
     {
       "kind": "written_proof",
       "covers": "claim",
-      "source": "AllThreeTotalFailure.md",
+      "source": "proofs/AllThreeTotalFailure.md",
       "scope": "Proves the elementary even-term bound, the all-labels bound on nonsquare odd terms, the third-term bound across both subcases (including Chen–Siksek Proposition 2.1(iii) and FourthPowerAndSquare.md), the all-labels disjoint corollary, the characterization of the sole doubly-shared square-S exception, and the bound comparisons h_D≤g² and B(D)≤(4M(D))^g."
     },
     {
       "kind": "lean_proof",
       "covers": "support",
-      "source": "AllThreeTotalFailure.lean",
+      "source": "lean/AllThreeTotalFailure.lean",
       "declaration": "Beal.AllThreeTotalFailure.even_label_forces_shared_odd",
-      "command": "lake env lean AllThreeTotalFailure.lean",
+      "command": "lake env lean lean/AllThreeTotalFailure.lean",
       "scope": "Formally proves even_label_forces_shared_odd, not_dvd_totient_32_level, shared_genus_le_disjoint_genus_sq (h_D≤g² and 33≤g for d≥3, Q≥4), two_cube_trace_bound_le_M, and unified_bound_le_three_term_bound with standard axioms only."
     },
     {
       "kind": "written_proof",
       "covers": "support",
-      "source": "TotalWitnessFailure.md",
+      "source": "proofs/TotalWitnessFailure.md",
       "scope": "Supplies the unified shared-plus-disjoint two-term theorem, impossibility of D∈{1,2}, and the shared odd-W and even-W bounds."
     },
     {
       "kind": "written_proof",
       "covers": "support",
-      "source": "DisjointWitnessFailure.md",
+      "source": "proofs/DisjointWitnessFailure.md",
       "revision": "15718f4bb40db0b8b3703e31abff182d748c49f9",
       "scope": "Supplies the nonsquare odd-term bound M(D) and level-32d² comparison in the unshared case."
     },
     {
       "kind": "written_proof",
       "covers": "support",
-      "source": "FourthPowerAndSquare.md",
+      "source": "proofs/FourthPowerAndSquare.md",
       "scope": "Excludes a fourth power on E opposite a square S and an odd cube U at every height."
     },
     {

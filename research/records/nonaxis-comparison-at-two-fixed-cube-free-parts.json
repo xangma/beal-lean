@@ -3,26 +3,71 @@
   "schema_version": 2,
   "id": "nonaxis-comparison-at-two-fixed-cube-free-parts",
   "question": "Can a nonaxis rational comparison pass both exact companion powers at every retained prime?",
-  "source": "FixedCompanionCubes.md#a-nonaxis-rational-comparison",
+  "source": "proofs/FixedCompanionCubes.md#a-nonaxis-rational-comparison",
   "based_on": "eb86f6553eae16c6e1bf5099261e4191c48476df",
   "hypotheses": [
-    {"role": "setting", "statement": "For coprime positive cube-free a,b let F(x,y)=ax³+by³ and use the Bennett–Dahmen covariant at twist t=3. Genuine equalities have both companion terms powers in absolute value and their multiplicities divisible by their own labels."},
-    {"role": "extra", "statement": "For the controls fix any squarefree a>1 congruent to 1 modulo 72 with b=512a−1 squarefree. Choose arbitrary odd prime companion labels r,s≥5, possibly equal, and a prime p>163 not dividing 6ab. Only the companion powers are required globally."},
-    {"role": "extra", "statement": "To include a symplectic match at the residual place p, assume also p does not divide rs and gcd(rs,p−1)=1. Infinitely many primes satisfy this for each chosen r,s."}
+    {
+      "role": "setting",
+      "statement": "For coprime positive cube-free a,b let F(x,y)=ax³+by³ and use the Bennett–Dahmen covariant at twist t=3. Genuine equalities have both companion terms powers in absolute value and their multiplicities divisible by their own labels."
+    },
+    {
+      "role": "extra",
+      "statement": "For the controls fix any squarefree a>1 congruent to 1 modulo 72 with b=512a−1 squarefree. Choose arbitrary odd prime companion labels r,s≥5, possibly equal, and a prime p>163 not dividing 6ab. Only the companion powers are required globally."
+    },
+    {
+      "role": "extra",
+      "statement": "To include a symplectic match at the residual place p, assume also p does not divide rs and gcd(rs,p−1)=1. Infinitely many primes satisfy this for each chosen r,s."
+    }
   ],
   "claim": "Infinitely many such pairs exist. On each, the non-CM comparison E_(8,−1) has S-unit value 1 and conductor 108(ab)². There are primitive signed coordinates in each positive additive placement with both prescribed companion powers, any independently admissible valuation at each occupied coefficient prime, and with F>1 locally a p-th power and the two curves' p-torsion symplectically isomorphic at every prime of 6ab. Their retained conductor is the exact reference conductor. Under the extra residual-place hypothesis the same two conditions hold at p as well. The first companion is even and F is prime to 6. One can require F to have a prime divisor of multiplicity one.",
   "connection": "Even after excluding the unscaled axes, the forced coefficient depths, primitivity and two global powers cannot uniformly contradict every local restriction of the rational comparison in Theorem 8.4. This is an obstruction to proving finiteness by those places.",
   "method": "Use a common potential-good-reduction model with descent at each prime of 6ab. At two translate by a dyadic square root, and at three by a common Eisenstein root. Impose residues and exact power coordinates by CRT. Étale openness at p and a simple prime divisor outside all prescribed places separate local compatibility from a global congruence.",
   "outcome": "proved",
   "evidence": [
-    {"kind": "written_proof", "covers": "claim", "source": "FixedCompanionCubes.md#a-nonaxis-rational-comparison", "scope": "Elementary squarefree sieve, non-CM invariant, exact local conductors, symplectic descent in common coordinates, variable-exponent construction and a simple divisor of the designated value."},
-    {"kind": "computation", "covers": "support", "source": "verify_fixed_companion_comparison.gp", "command": "gp -fq < verify_fixed_companion_comparison.gp", "domain": "a=145, b=74239, r=5, s=7, p=317, one positive primitive control and the single reference (8,−1).", "scope": "PARI/GP 2.15.4 checks the two powers and local conductor exponents at 2,3,5,11,17,29,397, the global reference conductor 12514802105054700, F=1 modulo 317³ and v₄₇(F)=1. The 317-adic torsion neighbourhood in the theorem is qualitative."},
-    {"kind": "lean_proof", "covers": "support", "source": "ThreePowers.lean", "declaration": "Beal.fixed_companion_power_parameter", "command": "lake env lean ThreePowers.lean", "scope": "The exact companion-power identity for arbitrary admissible indices in a commutative monoid."},
-    {"kind": "lean_proof", "covers": "support", "source": "ThreePowers.lean", "declaration": "Beal.fixed_companion_dyadic_model", "command": "lake env lean ThreePowers.lean", "scope": "The algebraic change of coordinates over a cube root of two."},
-    {"kind": "lean_proof", "covers": "support", "source": "ThreePowers.lean", "declaration": "Beal.fixed_companion_triadic_model", "command": "lake env lean ThreePowers.lean", "scope": "The polynomial identity for the scaled translation at three. The residue action, conductor and infinite construction are written."}
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "proofs/FixedCompanionCubes.md#a-nonaxis-rational-comparison",
+      "scope": "Elementary squarefree sieve, non-CM invariant, exact local conductors, symplectic descent in common coordinates, variable-exponent construction and a simple divisor of the designated value."
+    },
+    {
+      "kind": "computation",
+      "covers": "support",
+      "source": "scripts/verify_fixed_companion_comparison.gp",
+      "command": "gp -fq < scripts/verify_fixed_companion_comparison.gp",
+      "domain": "a=145, b=74239, r=5, s=7, p=317, one positive primitive control and the single reference (8,−1).",
+      "scope": "PARI/GP 2.15.4 checks the two powers and local conductor exponents at 2,3,5,11,17,29,397, the global reference conductor 12514802105054700, F=1 modulo 317³ and v₄₇(F)=1. The 317-adic torsion neighbourhood in the theorem is qualitative."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/ThreePowers.lean",
+      "declaration": "Beal.fixed_companion_power_parameter",
+      "command": "lake env lean lean/ThreePowers.lean",
+      "scope": "The exact companion-power identity for arbitrary admissible indices in a commutative monoid."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/ThreePowers.lean",
+      "declaration": "Beal.fixed_companion_dyadic_model",
+      "command": "lake env lean lean/ThreePowers.lean",
+      "scope": "The algebraic change of coordinates over a cube root of two."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/ThreePowers.lean",
+      "declaration": "Beal.fixed_companion_triadic_model",
+      "command": "lake env lean lean/ThreePowers.lean",
+      "scope": "The polynomial identity for the scaled translation at three. The residue action, conductor and infinite construction are written."
+    }
   ],
   "remaining": "The third global p-th power would remove the simple divisor used in the controls. A bound for the target exponent, a contradiction to the global isomorphism, or a distinct arithmetic argument is still needed to prove finiteness for each a,b.",
   "related": [
-    {"relation": "consults", "id": "finiteness-at-two-fixed-cube-free-parts"}
+    {
+      "relation": "consults",
+      "id": "finiteness-at-two-fixed-cube-free-parts"
+    }
   ]
 }

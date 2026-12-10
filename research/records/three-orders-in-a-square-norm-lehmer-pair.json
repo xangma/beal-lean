@@ -3,26 +3,62 @@
   "schema_version": 2,
   "id": "three-orders-in-a-square-norm-lehmer-pair",
   "question": "Which primitive divisors does the square norm place on the two halves and the odd leg?",
-  "source": "SquareNormHalves.md#three-orders-on-the-actual-coordinates",
+  "source": "proofs/SquareNormHalves.md#three-orders-on-the-actual-coordinates",
   "based_on": "5b36a7ef1727adbbd1b8dcf574a19304310215b7",
   "hypotheses": [
-    {"role": "setting", "statement": "Take a primitive positive three-nonunit-power equality at any height, with reduced labels independently 4 or an odd prime and all multiplicities free."},
-    {"role": "extra", "statement": "Take the nonsquare even term B^e=c²−a²=d b² on the even-multiplicity branch, with d=2,3,6, e an odd prime, B=d v², and c=c₀^s for an available odd prime s. Write a=A^ρ, where ρ may be two."},
-    {"role": "reported", "statement": "The oriented imaginary factor has an s-th root in the maximal order, including d=s=3.", "source": "SquareProductDescent.md#the-two-norm-factors-outside-the-split-case"}
+    {
+      "role": "setting",
+      "statement": "Take a primitive positive three-nonunit-power equality at any height, with reduced labels independently 4 or an odd prime and all multiplicities free."
+    },
+    {
+      "role": "extra",
+      "statement": "Take the nonsquare even term B^e=c²−a²=d b² on the even-multiplicity branch, with d=2,3,6, e an odd prime, B=d v², and c=c₀^s for an available odd prime s. Write a=A^ρ, where ρ may be two."
+    },
+    {
+      "role": "reported",
+      "statement": "The oriented imaginary factor has an s-th root in the maximal order, including d=s=3.",
+      "source": "proofs/SquareProductDescent.md#the-two-norm-factors-outside-the-split-case"
+    }
   ],
   "claim": "For each j=s,2s,4s with j>30 one Lehmer pair supplies a distinct prime where τ=γ/c₀ has exact order j. The first two primes divide b on (c−a)/2 and (c+a)/2, respectively, are at least 2s−1 and have vℓ(b)=e vℓ(v). The third divides a, is at least 4s−1 and has vℓ(a)=ρ vℓ(A). If s>30 and B has at most two distinct odd primes, then d=2, e≥5, k=e v₂(B)−2≥3 is odd, c₀=2^k+1, s divides both a and 2^k−1, and ρ divides 1+v_s(2^k−1).",
   "connection": "Excludes any actual half or odd leg lacking its required first divisor, even with additional primes on the other terms. On a two-odd-prime even base the classes 3 and 6 are excluded at all heights for s>30 and the class 2 requires the stated correction.",
   "method": "Choose integral γ=f+g√(−d) with square norm, normalize the Eisenstein root at two, and take α²=γ, β its conjugate, αβ=c₀. The powers α^s±β^s give integral factors on the two different halves. Apply Bilu–Hanrot–Voutier to this pair at the three indices, identify reduction orders in the quadratic norm-one group and compute valuations. With only two odd primes on B, g is dyadic and factoring c₀²−f² forces the two-prime boundary.",
   "outcome": "proved",
   "evidence": [
-    {"kind": "written_proof", "covers": "claim", "source": "SquareNormHalves.md", "scope": "Constructs the one nondegenerate pair, locates each distinct prime and its valuation, and handles signs, dyadic factors, the ramified cubic index and the two-prime exception."},
-    {"kind": "reference", "covers": "support", "source": "https://doi.org/10.1515/crll.2001.080", "scope": "Bilu–Hanrot–Voutier, §1 and Theorem 1.4. Every Lehmer index above 30 has a primitive prime divisor under the pair hypotheses verified here."},
-    {"kind": "computation", "covers": "support", "source": "verify_square_norm_halves.py", "command": "python3 -B verify_square_norm_halves.py", "domain": "γ=−7+4√(−2), c₀=9, s=31, the primes 61,69191,32768829230393, and J=61⁴·69191⁴·32768829230393⁶. Independently check the other leg primes 7 and 280487.", "scope": "Certifies the three orders and first valuations one, then exactly 5,5,7 after reindexing. Dyadic depth five passes. A distinct prime on each leg has term valuation two, so only the target is a global Beal power."}
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "proofs/SquareNormHalves.md",
+      "scope": "Constructs the one nondegenerate pair, locates each distinct prime and its valuation, and handles signs, dyadic factors, the ramified cubic index and the two-prime exception."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://doi.org/10.1515/crll.2001.080",
+      "scope": "Bilu–Hanrot–Voutier, §1 and Theorem 1.4. Every Lehmer index above 30 has a primitive prime divisor under the pair hypotheses verified here."
+    },
+    {
+      "kind": "computation",
+      "covers": "support",
+      "source": "scripts/verify_square_norm_halves.py",
+      "command": "python3 -B scripts/verify_square_norm_halves.py",
+      "domain": "γ=−7+4√(−2), c₀=9, s=31, the primes 61,69191,32768829230393, and J=61⁴·69191⁴·32768829230393⁶. Independently check the other leg primes 7 and 280487.",
+      "scope": "Certifies the three orders and first valuations one, then exactly 5,5,7 after reindexing. Dyadic depth five passes. A distinct prime on each leg has term valuation two, so only the target is a global Beal power."
+    }
   ],
   "remaining": "The theorem supplies first primes with the required multiplicities if a genuine equality exists. Reindexing shows that depths at specified primes can grow even with square norm. It does not make the whole coordinates powers. Indices at most 30 receive no general existence assertion here, and c with no odd prime root label is outside this orientation.",
   "related": [
-    {"relation": "extends", "id": "odd-multiplicity-above-three-at-least-height"},
-    {"relation": "extends", "id": "complementary-lehmer-power-factors-of-a-primitive-sum"},
-    {"relation": "depends_on", "id": "two-odd-primes-in-the-even-base-of-an-odd-square-equality"}
+    {
+      "relation": "extends",
+      "id": "odd-multiplicity-above-three-at-least-height"
+    },
+    {
+      "relation": "extends",
+      "id": "complementary-lehmer-power-factors-of-a-primitive-sum"
+    },
+    {
+      "relation": "depends_on",
+      "id": "two-odd-primes-in-the-even-base-of-an-odd-square-equality"
+    }
   ]
 }

@@ -13,12 +13,12 @@
     {
       "role": "reported",
       "statement": "When p|c, both E_{a,b}^{(-3)} (for a³+b³=c^p at p≡1 mod 3) and E_{(a,b,c)}^{(d)} (for a²+b³=c^p) have multiplicative reduction at p, while their matched comparison curves (24a4 and the seven FNS curves) have good reduction at p.",
-      "source": "SecondCase33pDensity.md"
+      "source": "proofs/SecondCase33pDensity.md"
     },
     {
       "role": "reported",
       "statement": "Natural density 1 exclusions for p|ab in a³+b³=c^p and mod-12 densities for p|ab in a²+b³=c^p are established, together with the Serre–Chebotarev machine on non-CM elliptic curves.",
-      "source": "SecondCase23pDensity.md"
+      "source": "proofs/SecondCase23pDensity.md"
     },
     {
       "role": "reported",
@@ -34,35 +34,35 @@
     {
       "kind": "written_proof",
       "covers": "claim",
-      "source": "SecondCaseCDensity.md",
+      "source": "proofs/SecondCaseCDensity.md",
       "scope": "Proves the multiplicative-at-p a_p=±1 lemma for p≥7, the all-prime p|c exclusion on 24a4 for a³+b³=c^p, the torsion eliminations on 288a1, 96a1, 54a1, the GL_2(𝔽_ℓ) Serre–Chebotarev density-0 lemma for a_p=±1, the combined p|abc densities, and the scan to 10000."
     },
     {
       "kind": "computation",
       "covers": "support",
-      "source": "verify_second_case_c_density.py",
-      "command": "python3 -I -B verify_second_case_c_density.py",
+      "source": "scripts/verify_second_case_c_density.py",
+      "command": "python3 -I -B scripts/verify_second_case_c_density.py",
       "domain": "Rational 2- and 3-torsion checks, exhaustive GL_2(𝔽_ℓ) trace-±1 counts for ℓ∈{3,5,7}, and Frobenius traces across all 1223 primes 17≤p≤10000.",
       "scope": "Verifies (0,0)[2] on 24a4, 288a1, 96a1, (1,4)[3] on 54a1, GL_2(𝔽_ℓ) counts (10/16 at 3, 19/48 at 5, 41/144 at 7), 3|(p+1−a_p(54a1)) across all 1223 primes, and 1197/1223 exclusions for p|c (26 collision primes, excluding 1093 and 3511)."
     },
     {
       "kind": "lean_proof",
       "covers": "support",
-      "source": "SecondCaseCDensity.lean",
+      "source": "lean/SecondCaseCDensity.lean",
       "declaration": "Beal.SecondCaseCDensity.hasse_forces_pm_one",
-      "command": "lake env lean SecondCaseCDensity.lean",
+      "command": "lake env lean lean/SecondCaseCDensity.lean",
       "scope": "Formally proves hasse_forces_pm_one (p≥7), even_trace_ne_pm_one, three_torsion_54a1_check, three_torsion_trace_excludes_2mod3, and gl2_trace_pm_one_count_and_bound (|T_ℓ|/|GL_2|≤19/48 for ℓ≥5) with standard axioms only."
     },
     {
       "kind": "written_proof",
       "covers": "support",
-      "source": "SecondCase33pDensity.md",
+      "source": "proofs/SecondCase33pDensity.md",
       "scope": "Supplies the natural-density-1 exclusion of p|ab in a³+b³=c^p and reduction of p≡1 mod 3 to 24a4."
     },
     {
       "kind": "written_proof",
       "covers": "support",
-      "source": "SecondCase23pDensity.md",
+      "source": "proofs/SecondCase23pDensity.md",
       "scope": "Supplies the mod-12 density exclusions for p|ab in a²+b³=c^p."
     },
     {

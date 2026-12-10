@@ -28,7 +28,7 @@
     {
       "kind": "written_proof",
       "covers": "support",
-      "source": "ThreePowers.md#the-two-smallest-exponents-and-the-height",
+      "source": "proofs/ThreePowers.md#the-two-smallest-exponents-and-the-height",
       "scope": "Earlier height estimates use the original dyadic valuation with unrestricted exponents. They bound a product of labels using log H and the actual depths. They do not establish the proposed fixed-N estimate."
     },
     {
@@ -40,23 +40,23 @@
     {
       "kind": "written_proof",
       "covers": "claim",
-      "source": "SummandGapValuation.md",
+      "source": "proofs/SummandGapValuation.md",
       "scope": "All positive squarefree N, all primitive sums X>Y>0, and all dyadic depths. Proves the exact cancellations for depths at least three, infinite order and the rank-zero case, verifies the bad dyadic place including the exponential disk and local quotient, gives a basis-effective constant and the fixed-N height consequence."
     },
     {
       "kind": "lean_proof",
       "covers": "support",
-      "source": "SummandGapValuation.lean",
+      "source": "lean/SummandGapValuation.lean",
       "declaration": "Beal.SummandGap.marked_point, Beal.SummandGap.translated_abscissae, Beal.SummandGap.even_height_gap, Beal.SummandGap.signed_depth, Beal.SummandGap.dyadic_poles, Beal.SummandGap.doubling_at_pole",
-      "command": "lake env lean SummandGapValuation.lean",
+      "command": "lake env lean lean/SummandGapValuation.lean",
       "scope": "Lean 4.36.0 with the pinned Mathlib. Verifies the rational point identity, three translation expressions from the chord formula, X−Y≡2 mod 4 at even height, both dyadic depth parities and lower bounds, the signed valuation of a quotient and the two-unit gain of the duplication function at every dyadic pole. The elliptic logarithm and global height comparison are written arguments."
     },
     {
       "kind": "computation",
       "covers": "support",
-      "source": "verify_summand_gap_valuation.gp",
+      "source": "scripts/verify_summand_gap_valuation.gp",
       "domain": "For k=3,4, the three ordered pairs (2^k+1,2^k), (2^k,2^k−1), (2^(k−1)+1,2^(k−1)−1). These are primitive ordinary sums testing chart arithmetic.",
-      "command": "uv run --python 3.13 --with cypari==2.5.7 python -B -c 'from cypari import pari; pari.read(\"verify_summand_gap_valuation.gp\")'",
+      "command": "uv run --python 3.13 --with cypari==2.5.7 python -B -c 'from cypari import pari; pari.read(\"scripts/verify_summand_gap_valuation.gp\")'",
       "scope": "PARI 2.15.4 independently checks all six point constructions, all three group translations, the selected dyadic pole and the extra two units of depth after doubling. These controls make no assertion of three global powers."
     }
   ],

@@ -13,17 +13,17 @@
     {
       "role": "reported",
       "statement": "A distinct odd witness ℓ with p ∤ vℓ(XYH) exists for some eligible prime label p≥5 if no eligible label is Wieferich to base two. The theorem gives additional cases and guarantees a witness specifically at the even label whenever that label is a non-Wieferich prime p≥5.",
-      "source": "DiagonalFreyPrime.md#using-all-labels-on-the-same-equality"
+      "source": "proofs/DiagonalFreyPrime.md#using-all-labels-on-the-same-equality"
     },
     {
       "role": "reported",
       "statement": "When the odd terms have distinct prime labels d,e≥7, every sufficiently large even exponent p for that pair has a distinct witness on an outside base, including Wieferich p. All prime factors and multiplicities are free.",
-      "source": "ExactTracePrimes.md#a-distinct-witness-at-the-even-exponent"
+      "source": "proofs/ExactTracePrimes.md#a-distinct-witness-at-the-even-exponent"
     },
     {
       "role": "reported",
       "statement": "Given such a witness and a choice of w^p, the forbidden set depends on p, ℓ and the extracted coefficients of the companion terms.",
-      "source": "FreyWitnessFrobenius.md"
+      "source": "proofs/FreyWitnessFrobenius.md"
     }
   ],
   "claim": "Every least-height counterexample admits a choice of designated term and witness for which a prime in the associated forbidden set divides the actual base w.",
@@ -34,33 +34,33 @@
     {
       "kind": "reference",
       "covers": "support",
-      "source": "FreyWitnessFrobenius.md#scope-at-moving-levels-and-an-exact-check",
+      "source": "proofs/FreyWitnessFrobenius.md#scope-at-moving-levels-and-an-exact-check",
       "scope": "In 3 + 125 = 2^7 the designated base is 2 and avoids every forbidden odd prime. Only two terms are perfect powers of exponent greater than two."
     },
     {
       "kind": "reference",
       "covers": "support",
-      "source": "FreyWitnessFrobenius.md#can-the-two-companion-powers-force-a-forbidden-divisor",
+      "source": "proofs/FreyWitnessFrobenius.md#can-the-two-companion-powers-force-a-forbidden-divisor",
       "scope": "The companion-power orbit and the disjointness of the solvable fields explain why these specifications do not force a divisor of the designated base."
     },
     {
       "kind": "written_proof",
       "covers": "support",
-      "source": "FreyWitnessFrobenius.md#a-cube-base-supplies-a-retained-prime",
+      "source": "proofs/FreyWitnessFrobenius.md#a-cube-base-supplies-a-retained-prime",
       "revision": "e28def5fb9c00c08241b98fc73edcfb7ded363ec",
       "scope": "On every least counterexample with H^103≤rad(ABC)^156, each cube-labelled term supplies retained primes for the largest prime exponent p, including Wieferich p. These primes divide a companion to the term labelled p."
     },
     {
       "kind": "written_proof",
       "covers": "support",
-      "source": "FreyWitnessFrobenius.md#retained-primes-from-large-exponent-products",
+      "source": "proofs/FreyWitnessFrobenius.md#retained-primes-from-large-exponent-products",
       "revision": "faabb8132c693f298ab3d256098102dec943a449",
       "scope": "For any designated prime label p≥5, let h be the least different label. The retained witness exists if ph≥10000 log H, or if p occurs twice and ph log p≥log H. The prime divides a companion term and supplies the input to the forbidden-divisor theorem."
     },
     {
       "kind": "written_proof",
       "covers": "support",
-      "source": "ReciprocalWitnesses.md#two-ranges-with-a-reciprocal-pair",
+      "source": "proofs/ReciprocalWitnesses.md#two-ranges-with-a-reciprocal-pair",
       "revision": "658bb200df5a10ff0268ff49de54d4665eac1310",
       "scope": "For every H≤rad(XYH)^5 there is a choice of prime label p≥5 and retained companion prime ℓ≥5 different from p. If H≤rad(XYH)^3, or if the stripped product is square and H≤rad(XYH)^5, the same pair also supplies an actual prime q≥5 on the designated base whose multiplicity is indivisible by the companion label. Its congruence and Frobenius at p are undetermined."
     },
@@ -74,14 +74,14 @@
     {
       "kind": "written_proof",
       "covers": "support",
-      "source": "DescendedLehmerObstructions.md#an-order-prime-divisor-of-the-height-base",
+      "source": "proofs/DescendedLehmerObstructions.md#an-order-prime-divisor-of-the-height-base",
       "revision": "fe7df5714412de89df2fd0bce5b312735cfb6d89",
       "scope": "On the uncorrected odd-height branch with one obstruction on each prefactor, the height designation supplies both tame companion witnesses and an actual q|C with q≡1 mod 2p. Its membership in a forbidden set remains open."
     },
     {
       "kind": "written_proof",
       "covers": "support",
-      "source": "HeightBaseFrobenius.md#what-the-witness-comparison-would-require",
+      "source": "proofs/HeightBaseFrobenius.md#what-the-witness-comparison-would-require",
       "revision": "0a1222f8da7c0a1fb47906b3cc14fe8c2382d3c8",
       "scope": "Above the square-class cutoff the norm determines the symplectic Frey class at each eligible actual height-base prime for either parity. On the odd branch with two signed cofactor powers the oriented sum has an additional term at primes outside the equality. The action of every comparison target at an actual divisor remains to be constrained."
     }

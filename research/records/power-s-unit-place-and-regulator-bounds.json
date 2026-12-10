@@ -3,7 +3,7 @@
   "schema_version": 2,
   "id": "power-s-unit-place-and-regulator-bounds",
   "question": "How many places and how large a regulator does each signed power S-unit normalization force?",
-  "source": "PowerSUnitHeight.md",
+  "source": "proofs/PowerSUnitHeight.md",
   "based_on": "c8a61bf14872b5731c336d85b6cb9a7974968da1",
   "hypotheses": [
     {
@@ -23,22 +23,22 @@
     {
       "kind": "written_proof",
       "covers": "claim",
-      "source": "PowerSUnitHeight.md",
+      "source": "proofs/PowerSUnitHeight.md",
       "scope": "All signed permutations, every actual root field, all reduced signatures and all multiplicities. Only the final same-height comparison uses squarefreeness of the numerator and its H/3 size."
     },
     {
       "kind": "lean_proof",
       "covers": "support",
-      "source": "ThreePowers.lean",
+      "source": "lean/ThreePowers.lean",
       "declaration": "Beal.power_sunit_product_card",
-      "command": "lake env lean ThreePowers.lean",
+      "command": "lake env lean lean/ThreePowers.lean",
       "scope": "The product of m real numbers at least 5/4 is at least 1+m/4. This is the support-cardinality estimate in the regulator proof."
     },
     {
       "kind": "computation",
       "covers": "support",
-      "source": "verify_power_s_unit.gp",
-      "command": "gp -q -f verify_power_s_unit.gp",
+      "source": "scripts/verify_power_s_unit.gp",
+      "command": "gp -q -f scripts/verify_power_s_unit.gp",
       "domain": "The twelve explicit (n,a,D,sign) controls in check_all, over all eighteen irreducible factors of their signed root polynomials, including the dyadic split at 81/49 and the Gaussian factorization at -81/64.",
       "scope": "PARI/GP 2.15.4 verifies all place, orbit and norm-two inequalities on the fixtures and three exact splitting counts. These primitive additive controls test only the number-field computations."
     },

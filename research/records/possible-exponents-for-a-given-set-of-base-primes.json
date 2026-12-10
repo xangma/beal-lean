@@ -19,7 +19,7 @@
     {
       "kind": "written_proof",
       "covers": "claim",
-      "source": "ExponentDepths.md",
+      "source": "proofs/ExponentDepths.md",
       "scope": "The possible p lie in an effectively computable set of size O_{r,s}(log ℓ), uniform over k, the bases and all four signs. The source extends the count to larger supports."
     }
   ],

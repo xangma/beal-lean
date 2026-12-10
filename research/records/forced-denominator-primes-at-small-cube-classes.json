@@ -3,26 +3,64 @@
   "schema_version": 2,
   "id": "forced-denominator-primes-at-small-cube-classes",
   "question": "Can divisibility at 2 or 3 force a fixed good prime into the very same cube coordinate?",
-  "source": "CubicSupport.md#the-nine-cube-classes-supported-on-two-and-three",
+  "source": "proofs/CubicSupport.md#the-nine-cube-classes-supported-on-two-and-three",
   "based_on": "f56a5d6a9c59c5443f5e56e8ebc48650907e589b",
   "hypotheses": [
-    {"role": "setting", "statement": "Let a x³+b y³=c w³ be a signed equation with positive pairwise coprime cube-free coefficients, nonzero integer x,y and positive w. Suppose the three terms are pairwise coprime and n=abc is 6, 9 or 12."},
-    {"role": "extra", "statement": "Take any row (n,s,h,q) from the claim and suppose s^h divides w. In a designated power c w³=Z^p with s dividing c and p>163 this depth follows from 3v_s(w)=p v_s(Z)−v_s(c)."},
-    {"role": "reported", "statement": "Cremona's generator tables give the full groups of the integral Mordell models at these n. The certainty of the ranks and the free bases is also checked by two-descent and saturation.", "source": "https://johncremona.github.io/ecdata/"}
+    {
+      "role": "setting",
+      "statement": "Let a x³+b y³=c w³ be a signed equation with positive pairwise coprime cube-free coefficients, nonzero integer x,y and positive w. Suppose the three terms are pairwise coprime and n=abc is 6, 9 or 12."
+    },
+    {
+      "role": "extra",
+      "statement": "Take any row (n,s,h,q) from the claim and suppose s^h divides w. In a designated power c w³=Z^p with s dividing c and p>163 this depth follows from 3v_s(w)=p v_s(Z)−v_s(c)."
+    },
+    {
+      "role": "reported",
+      "statement": "Cremona's generator tables give the full groups of the integral Mordell models at these n. The certainty of the ranks and the free bases is also checked by two-descent and saturation.",
+      "source": "https://johncremona.github.io/ecdata/"
+    }
   ],
   "claim": "For (n,s,h,q) equal to (6,2,3,61), (6,3,1,7), (9,3,1,73), (12,2,2,359) or (12,3,1,13), s^h dividing w implies q divides w. There is no condition on which other primes divide the three terms and no assumption that the target is a further power.",
   "connection": "These five implications supply a prime removed by level lowering in every positive-rank cube class supported on 2 and 3, in every possible designation of an occupied coefficient.",
   "method": "Put ξ=−abxy/w² on the integral Mordell model. Its reduced denominator is exactly w². Compute the subgroup of rational points with local depth at least h, including all torsion translates. A generator reduces to the origin at the stated good q, so the same holds for every point in that subgroup.",
   "outcome": "proved",
   "evidence": [
-    {"kind": "written_proof", "covers": "claim", "source": "CubicSupport.md#the-nine-cube-classes-supported-on-two-and-three", "scope": "The exact signed point, the formal group filtration and the finite coset proof give each divisibility for arbitrary coordinates and all Mordell–Weil multiples."},
-    {"kind": "computation", "covers": "support", "source": "verify_fixed_cube_product.py", "command": "python3 -B verify_fixed_cube_product.py --mwrank", "domain": "All nine 2,3-supported cube-free n, all free coefficients from 0 to the listed index 3 or 4 on the five rows, and every torsion translate.", "scope": "Certifies the ranks and free bases using mwrank 20231211. Reduction counts at 5,7,13 verify the entire rational torsion. The only hits in each coset test are the identity and the indicated generator, whose denominator is recorded exactly."},
-    {"kind": "reference", "covers": "support", "source": "https://raw.githubusercontent.com/JohnCremona/ecdata/6fedd3ab463a70e52061ebc0b04832ad19fd2e01/allgens/allgens.00000-09999", "scope": "Complete published generator data at the exact integral models. The file SHA-256 is d4200efe89ce8cb7874040711878fa11f04468e3181e9b8e43fd0f84ae0f1175."},
-    {"kind": "reference", "covers": "support", "source": "https://www.sas.rochester.edu/mth/sites/doug-ravenel/otherpapers/Husemoller.pdf#page=299", "scope": "Chapter 14 §1 identifies the abscissa valuation filtration with subgroups at any reduction type."}
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "proofs/CubicSupport.md#the-nine-cube-classes-supported-on-two-and-three",
+      "scope": "The exact signed point, the formal group filtration and the finite coset proof give each divisibility for arbitrary coordinates and all Mordell–Weil multiples."
+    },
+    {
+      "kind": "computation",
+      "covers": "support",
+      "source": "scripts/verify_fixed_cube_product.py",
+      "command": "python3 -B scripts/verify_fixed_cube_product.py --mwrank",
+      "domain": "All nine 2,3-supported cube-free n, all free coefficients from 0 to the listed index 3 or 4 on the five rows, and every torsion translate.",
+      "scope": "Certifies the ranks and free bases using mwrank 20231211. Reduction counts at 5,7,13 verify the entire rational torsion. The only hits in each coset test are the identity and the indicated generator, whose denominator is recorded exactly."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://raw.githubusercontent.com/JohnCremona/ecdata/6fedd3ab463a70e52061ebc0b04832ad19fd2e01/allgens/allgens.00000-09999",
+      "scope": "Complete published generator data at the exact integral models. The file SHA-256 is d4200efe89ce8cb7874040711878fa11f04468e3181e9b8e43fd0f84ae0f1175."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://www.sas.rochester.edu/mth/sites/doug-ravenel/otherpapers/Husemoller.pdf#page=299",
+      "scope": "Chapter 14 §1 identifies the abscissa valuation filtration with subgroups at any reduction type."
+    }
   ],
   "remaining": "The table concerns divisibility in the named cube classes. The good primes impose upper bounds on exponents through a separate modular comparison. A remaining fixed exponent still calls for its own integral-point analysis to exclude individual equalities.",
   "related": [
-    {"relation": "depends_on", "id": "cubic-descent"},
-    {"relation": "consults", "id": "fermat-cubic-denominator-and-lift"}
+    {
+      "relation": "depends_on",
+      "id": "cubic-descent"
+    },
+    {
+      "relation": "consults",
+      "id": "fermat-cubic-denominator-and-lift"
+    }
   ]
 }

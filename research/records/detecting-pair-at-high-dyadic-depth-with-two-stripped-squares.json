@@ -3,7 +3,7 @@
   "schema_version": 2,
   "id": "detecting-pair-at-high-dyadic-depth-with-two-stripped-squares",
   "question": "If two terms are squares outside 2 and 3 and the even term is divisible by 64, must some pair detect both labels?",
-  "source": "MarkedTenSquare.md",
+  "source": "proofs/MarkedTenSquare.md",
   "based_on": "cbef44b0b05d57e52c531ddb3d4ebcf6074291ec",
   "hypotheses": [
     {
@@ -17,12 +17,12 @@
     {
       "role": "reported",
       "statement": "If all three pairs fail, the collective gcd is one, the three pair gcds are pairwise coprime, and exactly one of them is even in the stated branch.",
-      "source": "PairedMultiplicities.md#proof-for-the-two-values-of-the-total-gcd"
+      "source": "proofs/PairedMultiplicities.md#proof-for-the-two-values-of-the-total-gcd"
     },
     {
       "role": "reported",
       "statement": "In such a failure the even term and the odd multiple of 3 are distinct. Both surviving placements give a signed equation of signature (5,5,2) with square coefficient one. Its Frey curve has a rational point of order two and a rational subgroup of order five.",
-      "source": "SquarePairDetection.md#the-modular-comparison-and-its-stopping-point"
+      "source": "proofs/SquarePairDetection.md#the-modular-comparison-and-its-stopping-point"
     }
   ],
   "claim": "Whenever two stripped terms are squares and 64 divides the even term, some pair has gcd(m_I,m_J)≤2. The same pair has on each term a prime above three with multiplicity indivisible by the other term’s reduced label.",
@@ -33,7 +33,7 @@
     {
       "kind": "written_proof",
       "covers": "support",
-      "source": "SquarePairDetection.md",
+      "source": "proofs/SquarePairDetection.md",
       "scope": "Placement and reducibility in both cases at depth at least six. Rational subgroups of coprime orders two and five on the same curve generate a rational cyclic subgroup of order ten."
     },
     {
@@ -45,7 +45,7 @@
     {
       "kind": "written_proof",
       "covers": "claim",
-      "source": "MarkedTenSquare.md",
+      "source": "proofs/MarkedTenSquare.md",
       "scope": "Both signed placements and their forced whole-power and valuation data, the actual source and its 2-subgroup, primitive normalization, and the contradiction in every content. No minimality or search is used."
     }
   ],

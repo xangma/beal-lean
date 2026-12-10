@@ -6,26 +6,75 @@
   "source": "Results.md#descent-from-the-two-odd-powers-at-squarefree-part-two",
   "based_on": "e7dc550d82d651fbaf0dc6268539016fd35366b0",
   "hypotheses": [
-    {"role": "setting", "statement": "Take any primitive equality in three positive nonunit powers of independent reduced exponents. Write D=sf(XYH)."},
-    {"role": "extra", "statement": "Require D=2. The height, support, gap and ordering of the halves are unrestricted."},
-    {"role": "reported", "statement": "The actual odd roots are a=A^r and c=C^s, with a²+(2b²)^e=c² and distinct odd primes e,r,s, with r,s≥5. The odd and even halves of c±a are O=v^(2e) and K=2^(e−2)u^(2e), where gcd(2u,v)=1 and uv=b.", "source": "SquareBranchCubeRadical.md"},
-    {"role": "setting", "statement": "Write u=2^h u₀ with u₀ odd, k=e(2h+1)−2, j=(k+1)/2. Write ν(n) for the gcd of all prime multiplicities of n, with ν(1)=0."}
+    {
+      "role": "setting",
+      "statement": "Take any primitive equality in three positive nonunit powers of independent reduced exponents. Write D=sf(XYH)."
+    },
+    {
+      "role": "extra",
+      "statement": "Require D=2. The height, support, gap and ordering of the halves are unrestricted."
+    },
+    {
+      "role": "reported",
+      "statement": "The actual odd roots are a=A^r and c=C^s, with a²+(2b²)^e=c² and distinct odd primes e,r,s, with r,s≥5. The odd and even halves of c±a are O=v^(2e) and K=2^(e−2)u^(2e), where gcd(2u,v)=1 and uv=b.",
+      "source": "proofs/SquareBranchCubeRadical.md"
+    },
+    {
+      "role": "setting",
+      "statement": "Write u=2^h u₀ with u₀ odd, k=e(2h+1)−2, j=(k+1)/2. Write ν(n) for the gcd of all prime multiplicities of n, with ν(1)=0."
+    }
   ],
   "claim": "At every height v,u₀>1 and gcd(ν(v),rs)=1. For each t in {r,s} with either (t≥7 and k≥2) or t|k, also t∤ν(u₀). Each such t has two distinct odd primes on the even term of multiplicity indivisible by t, one from each half. Among the primitive scalar linear relations on triples drawn from O,K,c,O−K, a smaller equality of three nonunit powers occurs exactly when gcd(ν(u₀),kj)>1.",
   "connection": "This excludes a unit odd half and a purely dyadic even half at all heights. When k≥3, at least the larger odd-root label has two witnesses on the actual even base, including one distinct from the label. The exact gcd criterion rules out the stated descent range for a least counterexample.",
   "method": "For each true label use both identities K=C^s−O=O−sign(O−K)A^r and O=C^s−K=sign(O−K)A^r+K. Apply the signed square-target theorems and check the exceptional unit and index seven. Compute the full gcds on K and 2K, then enumerate the four primitive scalar linear relations symbolically.",
   "outcome": "proved",
   "evidence": [
-    {"kind": "written_proof", "covers": "claim", "source": "TwiceSquareHalfPowers.md", "scope": "Proves both all-height multiplicity restrictions on the same integers, removes the pure dyadic case at depth one, and classifies the strict half descents with both signs and unrestricted multiplicities."},
-    {"kind": "reference", "covers": "support", "source": "https://personal.math.ubc.ca/~bennett/BS.pdf#page=2", "scope": "Bennett–Skinner Theorem 1.1 for coefficients one and two and Theorem 1.2 for coefficient one, prime index at least seven and dyadic coefficient of depth at least two. Theorem 1.1 has the signed odd-index exception at five and coefficient two."},
-    {"kind": "reference", "covers": "support", "source": "https://personal.math.ubc.ca/~bennett/paper33.pdf#page=6", "scope": "Bennett–Vatsal–Yazdani identify the two CM points of X₀(14) in the correction at seven. An odd divisor of the nonunit A or C gives nonintegral j here by Bennett–Skinner Corollary 2.2."},
-    {"kind": "reference", "covers": "support", "source": "https://azjm.org/volumes/1002/pdf/1002-5.pdf#page=1", "scope": "Andruszkiewicz–Andruszkiewicz, Theorem 1, excludes x²+2=yⁿ for n>3. The unit case at k=1 has exponent s≥5."},
-    {"kind": "lean_proof", "covers": "support", "source": "TwiceSquareHalfPowers.lean", "declaration": "Beal.TwiceSquareHalfPowers.half_multiplicities", "command": "lake env lean TwiceSquareHalfPowers.lean", "scope": "The complete file checks the gcd simplifications in (3), their coprimality inputs and the coefficient test for rational linear identities. The signed classifications and their applications are written proofs."}
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "proofs/TwiceSquareHalfPowers.md",
+      "scope": "Proves both all-height multiplicity restrictions on the same integers, removes the pure dyadic case at depth one, and classifies the strict half descents with both signs and unrestricted multiplicities."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://personal.math.ubc.ca/~bennett/BS.pdf#page=2",
+      "scope": "Bennett–Skinner Theorem 1.1 for coefficients one and two and Theorem 1.2 for coefficient one, prime index at least seven and dyadic coefficient of depth at least two. Theorem 1.1 has the signed odd-index exception at five and coefficient two."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://personal.math.ubc.ca/~bennett/paper33.pdf#page=6",
+      "scope": "Bennett–Vatsal–Yazdani identify the two CM points of X₀(14) in the correction at seven. An odd divisor of the nonunit A or C gives nonintegral j here by Bennett–Skinner Corollary 2.2."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://azjm.org/volumes/1002/pdf/1002-5.pdf#page=1",
+      "scope": "Andruszkiewicz–Andruszkiewicz, Theorem 1, excludes x²+2=yⁿ for n>3. The unit case at k=1 has exponent s≥5."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/TwiceSquareHalfPowers.lean",
+      "declaration": "Beal.TwiceSquareHalfPowers.half_multiplicities",
+      "command": "lake env lean lean/TwiceSquareHalfPowers.lean",
+      "scope": "The complete file checks the gcd simplifications in (3), their coprimality inputs and the coefficient test for rational linear identities. The signed classifications and their applications are written proofs."
+    }
   ],
   "remaining": "The inequalities for the odd labels are compatible with ν(u₀)=1. When k=1 the primitive linear relations cannot descend for any ν(u₀). A different argument would have to exclude the two global odd powers simultaneously or produce another smaller primitive three-power equality. The theorem makes no claim on D other than two.",
   "related": [
-    {"relation": "extends", "id": "descent-from-the-two-odd-powers-at-squarefree-part-two"},
-    {"relation": "extends", "id": "descent-from-twice-the-even-half"},
-    {"relation": "depends_on", "id": "possible-prime-labels-on-the-square-branch"}
+    {
+      "relation": "extends",
+      "id": "descent-from-the-two-odd-powers-at-squarefree-part-two"
+    },
+    {
+      "relation": "extends",
+      "id": "descent-from-twice-the-even-half"
+    },
+    {
+      "relation": "depends_on",
+      "id": "possible-prime-labels-on-the-square-branch"
+    }
   ]
 }

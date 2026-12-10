@@ -6,30 +6,98 @@
   "source": "Results.md#power-multiplicities-in-a-rational-cube-partition",
   "based_on": "524ba76def176ad445eae3677ca1cd9e5f75d6e6",
   "hypotheses": [
-    {"role": "setting", "statement": "Every primitive positive equality X+Y=H in three nonunit powers gives XYH=nt³ with n cube-free, and signed terms Mᵢ=cᵢuᵢ³ with pairwise coprime positive cube-free coefficients and c₁c₂c₃=n. The three original reduced labels are independently 4 or odd primes. If q divides cᵢ then eᵢ divides v_q(cᵢ)+3v_q(uᵢ), hence eᵢ≠3."},
-    {"role": "extra", "statement": "Consider any n>1 of either parity and any nonconstant assignment with a rational nonboundary seed P. At least two coefficients are nonunits. Take independent labels compatible with the occupied coefficients, and any lower bounds at the finitely many primes q dividing n other than 3. No rank or squarefree-base hypothesis is added."},
-    {"role": "reported", "statement": "On Jₙ: v(v+n)=u³ the class modulo rational cubes records the assignment. Adding rational 3-torsion rotates the labels. Every represented nonconstant class reconstructs a primitive signed additive triple.", "source": "RationalCubePartitions.md#the-image-criterion"},
-    {"role": "reported", "statement": "The three translates have reduced abscissa denominator uᵢ² on the integral marked model. At n=6,12 the full Mordell–Weil group and its two translated denominator subgroups give concrete obstructions involving 3.", "source": "CubicSupport.md#the-two-denominators-on-the-same-marked-curve"}
+    {
+      "role": "setting",
+      "statement": "Every primitive positive equality X+Y=H in three nonunit powers gives XYH=nt³ with n cube-free, and signed terms Mᵢ=cᵢuᵢ³ with pairwise coprime positive cube-free coefficients and c₁c₂c₃=n. The three original reduced labels are independently 4 or odd primes. If q divides cᵢ then eᵢ divides v_q(cᵢ)+3v_q(uᵢ), hence eᵢ≠3."
+    },
+    {
+      "role": "extra",
+      "statement": "Consider any n>1 of either parity and any nonconstant assignment with a rational nonboundary seed P. At least two coefficients are nonunits. Take independent labels compatible with the occupied coefficients, and any lower bounds at the finitely many primes q dividing n other than 3. No rank or squarefree-base hypothesis is added."
+    },
+    {
+      "role": "reported",
+      "statement": "On Jₙ: v(v+n)=u³ the class modulo rational cubes records the assignment. Adding rational 3-torsion rotates the labels. Every represented nonconstant class reconstructs a primitive signed additive triple.",
+      "source": "proofs/RationalCubePartitions.md#the-image-criterion"
+    },
+    {
+      "role": "reported",
+      "statement": "The three translates have reduced abscissa denominator uᵢ² on the integral marked model. At n=6,12 the full Mordell–Weil group and its two translated denominator subgroups give concrete obstructions involving 3.",
+      "source": "proofs/CubicSupport.md#the-two-denominators-on-the-same-marked-curve"
+    }
   ],
   "claim": "For every such n, assignment, seed, label tuple and depth thresholds, one can choose a common integer k≡1 mod 3 so that the primitive additive triple from kP in the same assignment has v_q(|Mᵢ|) divisible by eᵢ and above the prescribed threshold for every q|cᵢ with q≠3. When 3|n the occupied term retains the seed's exact 3-adic valuation. The nonzero terms may be labelled in their original real sign placement.",
   "connection": "Once a nonconstant assignment has a rational representative, every multiplicity requirement at q|n other than 3 can pass simultaneously on that orbit. If 3|n, its required multiplicity can join them on the orbit exactly when the seed already passes it. The construction allows all exponents and all base supports to vary.",
   "method": "At q|cᵢ the occupied chart Pᵢ has nonsingular reduction on v(v+n)=ξ³. The nonsingular residue group has order q, so q²Pᵢ is in the second formal group layer even at 2. The exact depth when v_q(k)≥2 is h_q(q²Pᵢ)+v_q(k)−2. Prescribe v_q(k) separately by the Chinese remainder theorem together with k≡1 mod 3. This fixes the 3-depth and commutes with each torsion translation. Real recurrence on the connected real curve preserves the seed placement for infinitely many positive indices.",
   "outcome": "proved",
   "evidence": [
-    {"kind": "written_proof", "covers": "claim", "source": "CubePartitionDepths.md#choosing-the-same-index-at-every-prime", "scope": "For arbitrary rank, either parity and any nonconstant rational seed, proves the exact sufficiently deep valuation formula and simultaneous realization, including q=2, eᵢ=q, any fourth-power placement, exact preservation at 3 and real signs."},
-    {"kind": "written_proof", "covers": "support", "source": "CubePartitionDepths.md#what-3-detects-on-the-whole-partition", "scope": "A finite image of the rational kernel distinguishes a depth fixed only on the chosen orbit from a depth fixed on the whole labelled assignment. In rank one it is fixed on the whole assignment."},
-    {"kind": "computation", "covers": "support", "source": "verify_cube_partition_depths.py", "domain": "One seed at n=588 and its three translates, exact multiples at index 28 and finite-precision multiples at index 9604 at six specified primes.", "command": "uv run --python 3.13 --with cypari==2.5.7 python -B verify_cube_partition_depths.py", "scope": "Checks the primitive signed sum and multiplicities (11,5,4) at (2,7,3) for index 28, changing to (11,14,4) at 9604. The respective outside primes (5,41,11) have multiplicity three in both checks. The higher index tests a label equal to its coefficient prime. Real recurrence and the infinite progression are written."},
-    {"kind": "reference", "covers": "support", "source": "https://www.math.ens.psl.eu/~obenoist/refs/Silverman.pdf#page=150", "scope": "Silverman IV.6.4 gives the filtration-preserving formal logarithm on depth j>1/(q−1) over Q_q. Starting on the second layer covers q=2."},
-    {"kind": "written_proof", "covers": "support", "source": "RationalCubePartitions.md#the-image-criterion", "scope": "Identifies the exact rational assignment and reconstructs primitive triples. A nonconstant rational class suffices for an additive triple."},
-    {"kind": "written_proof", "covers": "support", "source": "FixedCubeHeight.md#exact-denominators-and-the-effective-step-still-needed", "scope": "Gives the denominator and valuation formulas for an occupied term under each original label, including repeated prime factors in the cube coordinate."},
-    {"kind": "written_proof", "covers": "support", "source": "CubicSupport.md#the-two-denominators-on-the-same-marked-curve", "scope": "At 6 and 12 the represented split assignment has depth zero at 3 on every rational representative. Increasing the occupied depth at 2 preserves that obstruction."},
-    {"kind": "reference", "covers": "support", "source": "https://www.math.ens.psl.eu/~obenoist/refs/Silverman.pdf#page=204", "scope": "Silverman's reduction sequence identifies the kernel inside the subgroup of points with nonsingular reduction. The corresponding marked translates and their depths must be determined on this family."}
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "proofs/CubePartitionDepths.md#choosing-the-same-index-at-every-prime",
+      "scope": "For arbitrary rank, either parity and any nonconstant rational seed, proves the exact sufficiently deep valuation formula and simultaneous realization, including q=2, eᵢ=q, any fourth-power placement, exact preservation at 3 and real signs."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "proofs/CubePartitionDepths.md#what-3-detects-on-the-whole-partition",
+      "scope": "A finite image of the rational kernel distinguishes a depth fixed only on the chosen orbit from a depth fixed on the whole labelled assignment. In rank one it is fixed on the whole assignment."
+    },
+    {
+      "kind": "computation",
+      "covers": "support",
+      "source": "scripts/verify_cube_partition_depths.py",
+      "domain": "One seed at n=588 and its three translates, exact multiples at index 28 and finite-precision multiples at index 9604 at six specified primes.",
+      "command": "uv run --python 3.13 --with cypari==2.5.7 python -B scripts/verify_cube_partition_depths.py",
+      "scope": "Checks the primitive signed sum and multiplicities (11,5,4) at (2,7,3) for index 28, changing to (11,14,4) at 9604. The respective outside primes (5,41,11) have multiplicity three in both checks. The higher index tests a label equal to its coefficient prime. Real recurrence and the infinite progression are written."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://www.math.ens.psl.eu/~obenoist/refs/Silverman.pdf#page=150",
+      "scope": "Silverman IV.6.4 gives the filtration-preserving formal logarithm on depth j>1/(q−1) over Q_q. Starting on the second layer covers q=2."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "proofs/RationalCubePartitions.md#the-image-criterion",
+      "scope": "Identifies the exact rational assignment and reconstructs primitive triples. A nonconstant rational class suffices for an additive triple."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "proofs/FixedCubeHeight.md#exact-denominators-and-the-effective-step-still-needed",
+      "scope": "Gives the denominator and valuation formulas for an occupied term under each original label, including repeated prime factors in the cube coordinate."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "proofs/CubicSupport.md#the-two-denominators-on-the-same-marked-curve",
+      "scope": "At 6 and 12 the represented split assignment has depth zero at 3 on every rational representative. Increasing the occupied depth at 2 preserves that obstruction."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://www.math.ens.psl.eu/~obenoist/refs/Silverman.pdf#page=204",
+      "scope": "Silverman's reduction sequence identifies the kernel inside the subgroup of points with nonsingular reduction. The corresponding marked translates and their depths must be determined on this family."
+    }
   ],
   "remaining": "Where 3|n and the seed fails at 3, ruling out the whole partition requires the rational class calculation described in the linked proof. A passing representative still needs the original integer exponents at primes outside n. Local unit power conditions, including those at a prime equal to the label, are separate from the attained valuations.",
   "related": [
-    {"relation": "extends", "id": "rational-descent-for-locally-soluble-cube-partitions"},
-    {"relation": "consults", "id": "joint-denominator-depths-at-six-and-twelve"},
-    {"relation": "consults", "id": "effective-height-at-fixed-cube-free-product"},
-    {"relation": "consults", "id": "simultaneous-denominator-growth-with-two-genuine-cubes"}
+    {
+      "relation": "extends",
+      "id": "rational-descent-for-locally-soluble-cube-partitions"
+    },
+    {
+      "relation": "consults",
+      "id": "joint-denominator-depths-at-six-and-twelve"
+    },
+    {
+      "relation": "consults",
+      "id": "effective-height-at-fixed-cube-free-product"
+    },
+    {
+      "relation": "consults",
+      "id": "simultaneous-denominator-growth-with-two-genuine-cubes"
+    }
   ]
 }

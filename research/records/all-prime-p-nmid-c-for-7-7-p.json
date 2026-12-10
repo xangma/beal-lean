@@ -29,22 +29,22 @@
     {
       "kind": "written_proof",
       "covers": "claim",
-      "source": "SevenSevenPAllPrimes.md",
+      "source": "proofs/SevenSevenPAllPrimes.md",
       "scope": "Complete unconditional all-prime proof of p∤c for a⁷+b⁷=c^p (all primes p≥2, both Case I p≢1 mod 7 and Case II p≡1 mod 7), plus corollary sketch for a⁵+b⁵=c^p."
     },
     {
       "kind": "lean_proof",
       "covers": "support",
-      "source": "SevenSevenPAllPrimes.lean",
+      "source": "lean/SevenSevenPAllPrimes.lean",
       "declaration": "Beal.SevenSevenPAllPrimes.nodal_factorization_C7",
-      "command": "lake env lean SevenSevenPAllPrimes.lean",
+      "command": "lake env lean lean/SevenSevenPAllPrimes.lean",
       "scope": "Formally certifies hasse_witt_nilpotent_non_ordinary, hasse_witt_matrix_cube_zero, nodal_factorization_C7, tangent_slope_square_identity, weil_bound_forces_exact_equality, and even_trace_contradicts_pm_one with standard axioms only."
     },
     {
       "kind": "computation",
       "covers": "support",
-      "source": "verify_seven_seven_p_all_primes.py",
-      "command": "python3 -I -B verify_seven_seven_p_all_primes.py",
+      "source": "scripts/verify_seven_seven_p_all_primes.py",
+      "command": "python3 -I -B scripts/verify_seven_seven_p_all_primes.py",
       "domain": "Hasse–Witt support matrices mod 7 and mod 5; exact L-polynomials and Newton slopes of C_7(0,1) at p∈{5,11,13,17,19,29}; nodal factorizations and node Legendre symbols at p∈{29,43,71,127}; Jacobi-sum traces for all 28 primes p≡1 (mod 7) up to 1000 and all 40 primes p≡1 (mod 5) up to 1000; all 28 former trace-collision primes in [17,10000].",
       "scope": "Confirms M³=0 for p≢1 (mod 7), Newton slopes ({1/2}^6, {1/3}^3∪{2/3}^3, {0}^3∪{1}^3), exact nodal factorizations with uniform Legendre symbol (-b/p), α∈2𝒪_K and α≡2 (mod 𝔮_7) with exact Stickelberger zeros across all tested primes, and explicit elimination of all 28 collision primes (9 via Case I, 19 via Case II)."
     },

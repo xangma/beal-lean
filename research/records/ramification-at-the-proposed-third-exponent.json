@@ -23,7 +23,7 @@
     {
       "kind": "written_proof",
       "covers": "claim",
-      "source": "PrimitiveCubicPoint.md#tripling-and-the-ordinary-class-group",
+      "source": "proofs/PrimitiveCubicPoint.md#tripling-and-the-ordinary-class-group",
       "scope": "After adjoining the pth roots of all conjugate factors, inertia above ℓ has order p/gcd(p,v_ℓ(W)). It is trivial when W is an actual pth power."
     }
   ],

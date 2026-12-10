@@ -3,13 +3,13 @@
   "schema_version": 2,
   "id": "full-level-frey-congruence-primes",
   "question": "Do the three powers restrict congruences at the Frey curve’s own level?",
-  "source": "FullLevelFreyCongruences.md",
+  "source": "proofs/FullLevelFreyCongruences.md",
   "based_on": "542eaf36413c963b581b9f3ae17dcb16e8a179bf",
   "hypotheses": [
     {
       "role": "setting",
       "statement": "Take a least-height primitive positive Beal equality A^r+B^s=C^u, with r,s,u independently 4 or an odd prime. Use the dyadically normalized classical Frey curve E, its minimal discriminant Δ, conductor N and weight-two newform f. Permit every prime factor and multiplicity in the bases.",
-      "source": "JointFreyComparisons.md#the-two-lowered-levels"
+      "source": "proofs/JointFreyComparisons.md#the-two-lowered-levels"
     },
     {
       "role": "setting",
@@ -31,33 +31,33 @@
     {
       "kind": "written_proof",
       "covers": "support",
-      "source": "FreyDivisionFields.md#the-equality-supplies-a-transvection",
+      "source": "proofs/FreyDivisionFields.md#the-equality-supplies-a-transvection",
       "scope": "At each odd prime l dividing the term product the Frey curve has multiplicative reduction with minimal discriminant valuation twice the valuation of that product. For q distinct from l and not dividing that valuation, inertia on q-torsion is nontrivial."
     },
     {
       "kind": "written_proof",
       "covers": "support",
-      "source": "ModularDegree.md#what-one-lowered-eigenform-detects",
+      "source": "proofs/ModularDegree.md#what-one-lowered-eigenform-detects",
       "scope": "A removed multiplicative prime can bound the depth of a congruence with one lowered form. A form of exact level N supplies no removed prime by its level."
     },
     {
       "kind": "written_proof",
       "covers": "support",
-      "source": "FullLevelFreyCongruences.md#the-condition-at-a-retained-prime",
+      "source": "proofs/FullLevelFreyCongruences.md#the-condition-at-a-retained-prime",
       "scope": "For q≥5 away from N dividing the index, every multiplicative ℓ with differing signs satisfies q | gcd(ℓ+1,vℓ(Δ)). Two forms new at the same level can carry the same ramified local representation. The conclusion allows all three labels, all prime supports and every placement of the even term."
     },
     {
       "kind": "lean_proof",
       "covers": "support",
-      "source": "ThreePowers.lean",
+      "source": "lean/ThreePowers.lean",
       "declaration": "Beal.full_level_kernel_factors",
-      "command": "lake env lean ThreePowers.lean",
+      "command": "lake env lean lean/ThreePowers.lean",
       "scope": "Checks the equivalence between divisibility of all integer values on an ideal and factorization of the character modulo q through that ideal's quotient. Lying over to a single coefficient prime is the written step."
     },
     {
       "kind": "written_proof",
       "covers": "support",
-      "source": "FullLevelFreyCongruences.md#an-exact-index-at-level-129",
+      "source": "proofs/FullLevelFreyCongruences.md#an-exact-index-at-level-129",
       "scope": "The index is exactly 5 for 16+27=43 and a cubic target of exact level 129. This exhibits a same-sign full-level congruence with both odd bad primes ramified. The right term 43 has no reduced-power presentation."
     }
   ],

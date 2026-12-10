@@ -24,23 +24,23 @@
     {
       "kind": "written_proof",
       "covers": "claim",
-      "source": "ElevenElevenPCMAndSecondCase.md",
+      "source": "proofs/ElevenElevenPCMAndSecondCase.md",
       "scope": "Complete unconditional proof of Theorem 1 (CM reduction for p∉{2,3,11}) and Theorem 2 (all-prime p∤c exclusion for p≥2, plus gcd(n,c)=1 corollary)."
     },
     {
       "kind": "computation",
       "covers": "support",
-      "source": "verify_eleven_eleven_p_cm_second_case.py",
-      "command": "python3 -I -B verify_eleven_eleven_p_cm_second_case.py",
+      "source": "scripts/verify_eleven_eleven_p_cm_second_case.py",
+      "command": "python3 -I -B scripts/verify_eleven_eleven_p_cm_second_case.py",
       "domain": "Pure-stdlib zero-float (and zero AST Div) verification of C₁₁ discriminants, twists, 58 nodal slopes, class group of B=(-1,-1)_K (mass 155/132), 11×11 Brandt matrices using non-split D₂₄ model at q∈{3,23,43,67,89,109}, all-conjugate elimination across [5,10000]\\{11}, p=5 nilpotent block & mod-5 m_{J₀} uniqueness, 274 non-ordinary primes (M⁴=0) and 26 ordinary primes (Stickelberger + Weil bound + Jacobi parity) in [5,2000], and control/boundary cases.",
       "scope": "Zero mathematical anomalies and zero floats across all suites."
     },
     {
       "kind": "lean_proof",
       "covers": "support",
-      "source": "ElevenElevenPCMAndSecondCase.lean",
+      "source": "lean/ElevenElevenPCMAndSecondCase.lean",
       "declaration": "Beal.ElevenElevenPCMAndSecondCase.ordinary_b1_b3_contradiction",
-      "command": "lake env lean ElevenElevenPCMAndSecondCase.lean",
+      "command": "lake env lean lean/ElevenElevenPCMAndSecondCase.lean",
       "scope": "Formally certifies kraus_coefficients_check, nodal_identity_C11, field_K11_eichler_and_inertias, f3_charpoly_and_eliminations, cartier_manin_acyclic_9_classes, cm_step_mod_11, weil_bound_ordinary_case, and ordinary_b1_b3_contradiction with zero sorry and standard axioms only."
     },
     {

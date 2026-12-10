@@ -32,7 +32,7 @@
     {
       "kind": "written_proof",
       "covers": "claim",
-      "source": "CompanionGapDenominators.md",
+      "source": "proofs/CompanionGapDenominators.md",
       "scope": "Proves the signed criterion, the effective constants and all-prime hypotheses for the modular comparison. Gives finite heights and the simultaneous growth conclusion, with residue degrees, level costs, e=q and other labels explicit."
     },
     {
@@ -50,13 +50,13 @@
     {
       "kind": "written_proof",
       "covers": "support",
-      "source": "SummandGapDoubling.md#finiteness-from-one-bounded-label",
+      "source": "proofs/SummandGapDoubling.md#finiteness-from-one-bounded-label",
       "scope": "Applies fixed-power denominator finiteness to any bounded genuine label. The resulting height finiteness is ineffective."
     },
     {
       "kind": "written_proof",
       "covers": "support",
-      "source": "PairedSquareTargetCurves.md#what-the-common-removed-prime-bounds",
+      "source": "proofs/PairedSquareTargetCurves.md#what-the-common-removed-prime-bounds",
       "scope": "Earlier comparison bounds the actual designated label in terms of the other original term’s p-indivisible support via a removed small prime. The present gap-curve proof supplies the independent restriction on g."
     }
   ],

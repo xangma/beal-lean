@@ -23,7 +23,7 @@
     {
       "kind": "written_proof",
       "covers": "claim",
-      "source": "EisensteinSupport.md",
+      "source": "proofs/EisensteinSupport.md",
       "scope": "Some prime ℓ dividing L outside dep satisfies p dividing ℓ^{f_ℓ}−1, where f_ℓ is its residue degree in the real coefficient field."
     }
   ],

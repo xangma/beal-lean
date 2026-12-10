@@ -19,7 +19,7 @@
     {
       "kind": "written_proof",
       "covers": "claim",
-      "source": "DyadicCoordinateIndex.md",
+      "source": "proofs/DyadicCoordinateIndex.md",
       "scope": "The index w equals one or a prime t≥11 greater than r, p and √(n−2). In the latter case, if t misses both minimal summands, they give a smaller equality with the same left exponent labels."
     }
   ],

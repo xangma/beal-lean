@@ -23,7 +23,7 @@
     {
       "kind": "written_proof",
       "covers": "claim",
-      "source": "HilbertSources.md#a-bound-when-each-outside-prime-divides-the-opposite-base",
+      "source": "proofs/HilbertSources.md#a-bound-when-each-outside-prime-divides-the-opposite-base",
       "scope": "There is a computable bound p≤P(q,r) under those hypotheses, with no further restriction on base support."
     }
   ],

@@ -3,26 +3,68 @@
   "schema_version": 2,
   "id": "exact-gauss-factors-at-a-shared-prime-exponent",
   "question": "Which ideal and element powers occur in the two signed Gauss factors of the corrected cofactor?",
-  "source": "SharedPrimeGauss.md#the-two-quadratic-factors",
+  "source": "proofs/SharedPrimeGauss.md#the-two-quadratic-factors",
   "based_on": "3d48ec5843c7a1a81d486f27748946ade1e9ec81",
   "hypotheses": [
-    {"role": "setting", "statement": "Take coprime signed integers a>b of magnitude greater than one, prime p≥5, Q=Φ_p(a,b), ε=1 if p|a−b and zero otherwise. In K of discriminant (−1)^((p−1)/2)p let G be the product over nonzero quadratic residue exponents and ρ the same product at (1,1)."},
-    {"role": "extra", "statement": "For the power conclusions suppose Q/p^ε=v^t, with t=lcm(2,s), s=4 or an odd prime. In an actual equality W^s=a^p−b^p this follows whenever the cofactor has no odd-multiplicity prime away from p, in particular if p>2 sf(XYH). The element-square conclusion only uses t even."},
-    {"role": "reported", "statement": "The cyclotomic coset products give the conjugate quadratic factors of the homogeneous cyclotomic polynomial.", "source": "https://arxiv.org/pdf/1004.5466#page=2"}
+    {
+      "role": "setting",
+      "statement": "Take coprime signed integers a>b of magnitude greater than one, prime p≥5, Q=Φ_p(a,b), ε=1 if p|a−b and zero otherwise. In K of discriminant (−1)^((p−1)/2)p let G be the product over nonzero quadratic residue exponents and ρ the same product at (1,1)."
+    },
+    {
+      "role": "extra",
+      "statement": "For the power conclusions suppose Q/p^ε=v^t, with t=lcm(2,s), s=4 or an odd prime. In an actual equality W^s=a^p−b^p this follows whenever the cofactor has no odd-multiplicity prime away from p, in particular if p>2 sf(XYH). The element-square conclusion only uses t even."
+    },
+    {
+      "role": "reported",
+      "statement": "The cyclotomic coset products give the conjugate quadratic factors of the homogeneous cyclotomic polynomial.",
+      "source": "https://arxiv.org/pdf/1004.5466#page=2"
+    }
   ],
   "claim": "The greatest common ideal divisor of G and its conjugate is (ρ)^ε. For g=G/ρ^ε the condition Q/p^ε=v^t is equivalent to (g)=I^t with NI=v, supported on exactly one prime above each divisor of v. One has g=ηγ² with (γ)=I^(t/2); η=1 in the real field, and η=(c/p) in the imaginary field for c=a−b if ε=0 and c=b otherwise. The order of [I] divides t/2. The ideal I is principal for odd s≥p by the quadratic Minkowski bound. A principal I leaves an even power of a real fundamental unit modulo tth powers, or the explicit sign in the imaginary field. On a disjoint pair, adjoining a missing pth root makes both coset products norm to the same power (W^s)^((p−1)/2).",
   "connection": "Comparing the actual element square at p and 2 bounds two labels in additional signed residue configurations. Taking the two conjugate ideal roots alone gives back the rational cofactor condition. When a root is adjoined the two rational norms already follow from the given sum.",
   "method": "Assign the unique vanishing cyclotomic factor at each split cofactor prime and normalize the ramified prime by ρ. Use Ng=k² to write g=(g+k)²/(Tr g+2k), then determine the rational square class and the sign. Track the unit for a principal ideal root and compute the orbit product for the missing root over Q(μ_p).",
   "outcome": "proved",
   "evidence": [
-    {"kind": "written_proof", "covers": "claim", "source": "SharedPrimeGauss.md", "scope": "The common ideals, signed squares, ideal orders and units in both types of quadratic field, and the distinct-label norm computation over the cyclic degree-p extension."},
-    {"kind": "lean_proof", "covers": "support", "source": "SharedPrimeGauss.lean", "declaration": "Beal.SharedPrimeGauss.norm_square", "command": "lean SharedPrimeGauss.lean", "scope": "The norm-square identity over an arbitrary commutative ring after clearing the rational denominator."},
-    {"kind": "lean_proof", "covers": "support", "source": "SharedPrimeGauss.lean", "declaration": "Beal.SharedPrimeGauss.gauss_seven", "command": "lean SharedPrimeGauss.lean", "scope": "The homogeneous polynomial norm identity at 7 used to verify the correction in the dyadic control."},
-    {"kind": "computation", "covers": "support", "source": "verify_shared_prime_gauss.py", "command": "python3 -B verify_shared_prime_gauss.py", "domain": "Discriminant −47, both split primes over 283, the primitive generator 1267315+89382(1+√−47)/2 and all possible principal norm representations of 283.", "scope": "Both prime ideals over 283 have exact order five. The given generator has primitive coefficients and norm 283⁵. Squaring that generator gives coprime signed-square factors with tenth-power norm and a nonprincipal tenth ideal root. This control imposes only the stated field, norm and ideals."}
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "proofs/SharedPrimeGauss.md",
+      "scope": "The common ideals, signed squares, ideal orders and units in both types of quadratic field, and the distinct-label norm computation over the cyclic degree-p extension."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/SharedPrimeGauss.lean",
+      "declaration": "Beal.SharedPrimeGauss.norm_square",
+      "command": "lean lean/SharedPrimeGauss.lean",
+      "scope": "The norm-square identity over an arbitrary commutative ring after clearing the rational denominator."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/SharedPrimeGauss.lean",
+      "declaration": "Beal.SharedPrimeGauss.gauss_seven",
+      "command": "lean lean/SharedPrimeGauss.lean",
+      "scope": "The homogeneous polynomial norm identity at 7 used to verify the correction in the dyadic control."
+    },
+    {
+      "kind": "computation",
+      "covers": "support",
+      "source": "scripts/verify_shared_prime_gauss.py",
+      "command": "python3 -B scripts/verify_shared_prime_gauss.py",
+      "domain": "Discriminant −47, both split primes over 283, the primitive generator 1267315+89382(1+√−47)/2 and all possible principal norm representations of 283.",
+      "scope": "Both prime ideals over 283 have exact order five. The given generator has primitive coefficients and norm 283⁵. Squaring that generator gives coprime signed-square factors with tenth-power norm and a nonprincipal tenth ideal root. This control imposes only the stated field, norm and ideals."
+    }
   ],
   "remaining": "The higher ideal root can have s-torsion class. A principal root in a real field still leaves a unit from a field depending on p. Even if both parameters are resolved, controlling the same integral Gauss value and its linear power uniformly in p,s remains open. The norm identity for disjoint labels supplies no rational separation of the cofactors.",
   "related": [
-    {"relation": "extends", "id": "two-bounded-exponents-when-a-prime-label-is-shared"},
-    {"relation": "consults", "id": "two-right-base-primes-at-a-shared-odd-exponent"}
+    {
+      "relation": "extends",
+      "id": "two-bounded-exponents-when-a-prime-label-is-shared"
+    },
+    {
+      "relation": "consults",
+      "id": "two-right-base-primes-at-a-shared-odd-exponent"
+    }
   ]
 }

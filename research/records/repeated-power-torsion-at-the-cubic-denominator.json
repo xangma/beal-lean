@@ -3,23 +3,47 @@
   "schema_version": 2,
   "id": "repeated-power-torsion-at-the-cubic-denominator",
   "question": "Where is the difference between two actual roots with the same prime label detected?",
-  "source": "FermatCubicDenominator.md#simultaneous-roots-at-the-cubic-denominator",
+  "source": "proofs/FermatCubicDenominator.md#simultaneous-roots-at-the-cubic-denominator",
   "based_on": "9d1ceadff36400f99db660e893423aaf92f886f9",
   "hypotheses": [
-    {"role": "setting", "statement": "X+Y=H is positive and primitive, G=X²+XY+Y², and p≥5 is any prime."},
-    {"role": "extra", "statement": "Two distinct term values are Uᵖ and Vᵖ with positive integer roots. This is supplied whenever two distinct terms carry label p. No hypothesis on the other term's exponent or on any prime divisor is needed."}
+    {
+      "role": "setting",
+      "statement": "X+Y=H is positive and primitive, G=X²+XY+Y², and p≥5 is any prime."
+    },
+    {
+      "role": "extra",
+      "statement": "Two distinct term values are Uᵖ and Vᵖ with positive integer roots. This is supplied whenever two distinct terms carry label p. No hypothesis on the other term's exponent or on any prime divisor is needed."
+    }
   ],
   "claim": "Let η be the unique element of ⟨−1,X/Y⟩ modulo G with ηᵖ=Vᵖ/Uᵖ. Some prime q dividing G, with q≡1 mod 3p, detects exact order p of V/(ηU) already modulo q and hence modulo the full q-power in G.",
   "connection": "The equality supplies actual nontrivial p-torsion when two terms are p-th powers. The detecting prime divides the cubic denominator away from all three terms. No third p-th power follows.",
   "method": "If all primes other than p miss this ratio, the prime-to-p reduction kernels make it trivial on each such prime power. At pʰ it is 1 modulo p^(h−1). Then G divides p(V⁶−U⁶), whose absolute value is positive and strictly less than G. Order p and the original order-three ratio at a detecting prime give its congruence class.",
   "outcome": "proved",
   "evidence": [
-    {"kind": "written_proof", "covers": "claim", "source": "FermatCubicDenominator.md#simultaneous-roots-at-the-cubic-denominator", "scope": "Proves detection away from p for both summand and right-side placements. The prime 3 cannot detect order p. Different transferred labels need not have a common detecting prime by this argument."},
-    {"kind": "lean_proof", "covers": "support", "source": "ThreePowers.lean", "declaration": "Beal.cubic_denominator_scaled_sixth", "command": "ssh len 'cd /opt/lean/physlib && /opt/lean/bin/lake env /opt/lean/bin/lean -j1 --stdin' < ThreePowers.lean", "scope": "Checks p b⁶<G for b≥2, p≥5 and bᵖ≤X+Y. Apply at the larger of U,V to exclude a discrepancy confined to the place p. The unit-group and prime-power arguments are written."}
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "proofs/FermatCubicDenominator.md#simultaneous-roots-at-the-cubic-denominator",
+      "scope": "Proves detection away from p for both summand and right-side placements. The prime 3 cannot detect order p. Different transferred labels need not have a common detecting prime by this argument."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/ThreePowers.lean",
+      "declaration": "Beal.cubic_denominator_scaled_sixth",
+      "command": "ssh len 'cd /opt/lean/physlib && /opt/lean/bin/lake env /opt/lean/bin/lean -j1 --stdin' < lean/ThreePowers.lean",
+      "scope": "Checks p b⁶<G for b≥2, p≥5 and bᵖ≤X+Y. Apply at the larger of U,V to exclude a discrepancy confined to the place p. The unit-group and prime-power arguments are written."
+    }
   ],
   "remaining": "With three distinct labels an additional p-th root on a different term has yet to be forced. Detecting order p modulo this prime of G also gives no p-th root of the third term.",
   "related": [
-    {"relation": "extends", "id": "short-common-root-at-the-cubic-denominator"},
-    {"relation": "depends_on", "id": "fermat-cubic-denominator-and-lift"}
+    {
+      "relation": "extends",
+      "id": "short-common-root-at-the-cubic-denominator"
+    },
+    {
+      "relation": "depends_on",
+      "id": "fermat-cubic-denominator-and-lift"
+    }
   ]
 }

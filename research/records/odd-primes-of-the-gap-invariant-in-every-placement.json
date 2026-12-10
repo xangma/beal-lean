@@ -6,20 +6,44 @@
   "source": "Results.md#a-forced-odd-prime-in-the-global-gap-curve-comparison",
   "based_on": "3d1235427cd73dc5067bfe98cd3a693952aa8974",
   "hypotheses": [
-    {"role": "setting", "statement": "Take a positive primitive equality X=x^r>Y=w^s>1, X+Y=H=h^u. The three actual labels range independently over 4 and the odd primes. Set g=X−Y, N=sf(XYHg), d_T=sf(T) and L=Q(√g,√X,√H). All heights, ranks, parity placements and base supports are permitted."},
-    {"role": "extra", "statement": "Assume δ=sf(Y) is 1 or 2 and 3∤Y. An eligible prime is any rational ℓ≥5 dividing N. Each has exactly one owner among g,X,H at odd multiplicity."}
+    {
+      "role": "setting",
+      "statement": "Take a positive primitive equality X=x^r>Y=w^s>1, X+Y=H=h^u. The three actual labels range independently over 4 and the odd primes. Set g=X−Y, N=sf(XYHg), d_T=sf(T) and L=Q(√g,√X,√H). All heights, ranks, parity placements and base supports are permitted."
+    },
+    {
+      "role": "extra",
+      "statement": "Assume δ=sf(Y) is 1 or 2 and 3∤Y. An eligible prime is any rational ℓ≥5 dividing N. Each has exactly one owner among g,X,H at odd multiplicity."
+    }
   ],
   "claim": "At every height there is an eligible prime. Even X supplies one on g, and if 6|X one there is 3 mod 4. Even H supplies one on X and also one on g for v₂(H)≥4. No eligible endpoint in the even-height case requires v₂(H)=3, d_g=6, d_H=2. For even Y the unique odd radicand 2 mod 3 supplies a prime 2 mod 3. If the common residue of the radicands modulo 8 is 5 or 7 all three supply primes; for residue 3 at least two do. Absence of an eligible prime on both endpoints for even Y is equivalent to g,H both being squares.",
   "connection": "The equality gives an actual good prime among the divisors of fixed N for the signed modular comparison, in every placement. This need not be a gap or height prime when Y is even.",
   "method": "Use the dyadic depth of the unique even whole power, residues of an odd integer and its squarefree part modulo 8, the complete progression modulo 3 and primitivity at every odd prime.",
   "outcome": "proved",
   "evidence": [
-    {"kind": "written_proof", "covers": "claim", "source": "GapPrimeTraces.md#which-radicand-supplies-a-prime", "scope": "Gives the full placement argument, the exceptional depth-three square classes and the independent modulo-three proof for even Y."},
-    {"kind": "lean_proof", "covers": "support", "source": "GapPrimeTraces.lean", "scope": "Checks the two residues ±1 of an odd square unit and its negative modulo 24 in the placement 6|X.", "declaration": "Beal.GapPrimeTraces.odd_square_at_twenty_four", "command": "lake env lean GapPrimeTraces.lean"}
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "proofs/GapPrimeTraces.md#which-radicand-supplies-a-prime",
+      "scope": "Gives the full placement argument, the exceptional depth-three square classes and the independent modulo-three proof for even Y."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/GapPrimeTraces.lean",
+      "scope": "Checks the two residues ±1 of an odd square unit and its negative modulo 24 in the placement 6|X.",
+      "declaration": "Beal.GapPrimeTraces.odd_square_at_twenty_four",
+      "command": "lake env lean lean/GapPrimeTraces.lean"
+    }
   ],
   "remaining": "The least prime of a particular finer residue class is not supplied. Whether the trace at an actual forced prime distinguishes a particular target requires its marked point count.",
   "related": [
-    {"relation": "extends", "id": "a-forced-odd-prime-in-the-global-gap-curve-comparison"},
-    {"relation": "consults", "id": "no-rational-half-on-the-summand-gap-curve"}
+    {
+      "relation": "extends",
+      "id": "a-forced-odd-prime-in-the-global-gap-curve-comparison"
+    },
+    {
+      "relation": "consults",
+      "id": "no-rational-half-on-the-summand-gap-curve"
+    }
   ]
 }

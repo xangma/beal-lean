@@ -6,30 +6,98 @@
   "source": "Results.md#descent-from-the-two-odd-powers-at-squarefree-part-two",
   "based_on": "e7dc550d82d651fbaf0dc6268539016fd35366b0",
   "hypotheses": [
-    {"role": "setting", "statement": "Start with a hypothetical least-height positive primitive three-power equality. Each original exponent is independently 4 or an odd prime, and each base is a nonunit. Write D=sf(XYH). Minimality is needed only to rule out a smaller three-power equality."},
-    {"role": "extra", "statement": "This checkpoint selects the entire branch D=2. The integer N=sf(XYH|X−Y|), the sizes and supports of all bases, and the ordering of the two halves are unrestricted."},
-    {"role": "reported", "statement": "At D=2 the two odd terms are squares and the even term is a summand. The remaining presentations have distinct odd prime exponents r,e,s and have the form A^(2r)+(2b²)^e=C^(2s), with odd A,C>1 and pairwise coprime original bases.", "source": "SquareBranchCubeRadical.md"},
-    {"role": "reported", "statement": "The coprime half-sum and half-difference of C^s and A^r have odd member O=v^(2e) and even member K=2^(e−2)u^(2e), with uv=b and gcd(2u,v)=1. Both O+K and |O−K| are actual odd prime powers. A real quadratic unit class survives extraction; the two orders of extraction give different predecessors.", "source": "OrderedSquareRoots.md"}
+    {
+      "role": "setting",
+      "statement": "Start with a hypothetical least-height positive primitive three-power equality. Each original exponent is independently 4 or an odd prime, and each base is a nonunit. Write D=sf(XYH). Minimality is needed only to rule out a smaller three-power equality."
+    },
+    {
+      "role": "extra",
+      "statement": "This checkpoint selects the entire branch D=2. The integer N=sf(XYH|X−Y|), the sizes and supports of all bases, and the ordering of the two halves are unrestricted."
+    },
+    {
+      "role": "reported",
+      "statement": "At D=2 the two odd terms are squares and the even term is a summand. The remaining presentations have distinct odd prime exponents r,e,s and have the form A^(2r)+(2b²)^e=C^(2s), with odd A,C>1 and pairwise coprime original bases.",
+      "source": "proofs/SquareBranchCubeRadical.md"
+    },
+    {
+      "role": "reported",
+      "statement": "The coprime half-sum and half-difference of C^s and A^r have odd member O=v^(2e) and even member K=2^(e−2)u^(2e), with uv=b and gcd(2u,v)=1. Both O+K and |O−K| are actual odd prime powers. A real quadratic unit class survives extraction; the two orders of extraction give different predecessors.",
+      "source": "proofs/OrderedSquareRoots.md"
+    }
   ],
   "claim": "Can the simultaneous equations O+K=C^s and |O−K|=A^r on these same integers force K or 2K to have a whole exponent at least three, or directly contradict a least-height equality when both powers are missing? Account for O=1 and both orderings. An unconditional implication on the stated branch would give descent or an exclusion.",
   "connection": "A smaller primitive equality with all three terms genuine nonunit higher powers would exclude D=2 at least height, even when its new squarefree part changes. At least-height D=1 is already excluded. Other values of D, including 3 and 6 in the even-multiplicity branch, remain separate obligations.",
   "method": "Use each true odd power against both halves on the same integers. Apply the signed Bennett–Skinner square-target results when a half or its odd part admits the corresponding label. Compute the full multiplicity gcds of K and 2K and classify the primitive scalar linear relations on the four given quantities. Test the gap by forcing both quadratic elements to have the prescribed local roots at every prime of the even base and all labels, while certifying globally missing odd powers.",
   "outcome": "open",
   "evidence": [
-    {"kind": "written_proof", "covers": "support", "source": "TwiceSquareHalfPowers.md", "scope": "At every height each half has an odd divisor, and for the labels in (2) both halves have a prime of indivisible multiplicity. Among the primitive linear relations on the four forms, descent works exactly when gcd(ν(u₀),k(k+1)/2)>1. The proof classifies all constant-coefficient three-term identities of the four signed linear forms and includes the units and both orders."},
-    {"kind": "lean_proof", "covers": "support", "source": "TwiceSquareHalfPowers.lean", "declaration": "Beal.TwiceSquareHalfPowers.half_multiplicities", "command": "lake env lean TwiceSquareHalfPowers.lean", "scope": "Simplifies both full gcds using k+2=e(2h+1) and k+1=2j. The other two declarations verify the coprimalities and the coefficient test for linear identities."},
-    {"kind": "computation", "covers": "support", "source": "verify_twice_square_half_powers.gp", "command": "uv run --python 3.13 --with cypari==2.5.7 python -B -c 'from cypari import pari; pari.read(\"verify_twice_square_half_powers.gp\")'", "domain": "One choice (e,r,s)=(5,7,11), two primitive controls with u=1155 or 1155·3^126 and v=688067955907967249. Exact PARI/GP 2.15.4.", "scope": "Checks gcds 1 and 2, the root tests at 8 real-quadratic and 9 imaginary-quadratic finite places per ordering, and valuations one at 43 and 127 on c and a. Each control has one genuine term of exponent above two."},
-    {"kind": "written_proof", "covers": "support", "source": "SquareProductDescent.md", "scope": "Removes square product at least height. The split descent establishes the comparison point for D=2."},
-    {"kind": "written_proof", "covers": "support", "source": "SquareBranchCubeRadical.md", "scope": "Gives the all-height restrictions on square-branch labels and the equation for the remaining even summand."},
-    {"kind": "written_proof", "covers": "support", "source": "OddSquareNeighbors.md#descent-and-the-exceptional-even-halves", "scope": "A genuine higher power on the even half with nonunit odd half, or on twice the even half with both odd roots higher powers, gives a smaller primitive equality. Includes the unit alternatives."},
-    {"kind": "written_proof", "covers": "support", "source": "OrderedSquareRoots.md#the-common-coordinates-and-their-two-roots", "scope": "Identifies the paired real and imaginary norms on D=2. The extraction results do not force the higher power required on an integer in the smaller equality."}
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "proofs/TwiceSquareHalfPowers.md",
+      "scope": "At every height each half has an odd divisor, and for the labels in (2) both halves have a prime of indivisible multiplicity. Among the primitive linear relations on the four forms, descent works exactly when gcd(ν(u₀),k(k+1)/2)>1. The proof classifies all constant-coefficient three-term identities of the four signed linear forms and includes the units and both orders."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/TwiceSquareHalfPowers.lean",
+      "declaration": "Beal.TwiceSquareHalfPowers.half_multiplicities",
+      "command": "lake env lean lean/TwiceSquareHalfPowers.lean",
+      "scope": "Simplifies both full gcds using k+2=e(2h+1) and k+1=2j. The other two declarations verify the coprimalities and the coefficient test for linear identities."
+    },
+    {
+      "kind": "computation",
+      "covers": "support",
+      "source": "scripts/verify_twice_square_half_powers.gp",
+      "command": "uv run --python 3.13 --with cypari==2.5.7 python -B -c 'from cypari import pari; pari.read(\"scripts/verify_twice_square_half_powers.gp\")'",
+      "domain": "One choice (e,r,s)=(5,7,11), two primitive controls with u=1155 or 1155·3^126 and v=688067955907967249. Exact PARI/GP 2.15.4.",
+      "scope": "Checks gcds 1 and 2, the root tests at 8 real-quadratic and 9 imaginary-quadratic finite places per ordering, and valuations one at 43 and 127 on c and a. Each control has one genuine term of exponent above two."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "proofs/SquareProductDescent.md",
+      "scope": "Removes square product at least height. The split descent establishes the comparison point for D=2."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "proofs/SquareBranchCubeRadical.md",
+      "scope": "Gives the all-height restrictions on square-branch labels and the equation for the remaining even summand."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "proofs/OddSquareNeighbors.md#descent-and-the-exceptional-even-halves",
+      "scope": "A genuine higher power on the even half with nonunit odd half, or on twice the even half with both odd roots higher powers, gives a smaller primitive equality. Includes the unit alternatives."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "proofs/OrderedSquareRoots.md#the-common-coordinates-and-their-two-roots",
+      "scope": "Identifies the paired real and imaginary norms on D=2. The extraction results do not force the higher power required on an integer in the smaller equality."
+    }
   ],
   "remaining": "Write u=2^h u₀, k=e(2h+1)−2 and j=(k+1)/2. A least equality still requires C^s=O+K and ±A^r=O−K with u₀,v>1 and gcd(ν(u₀),kj)=1. This gcd is automatically one for k=1, where the powers are v⁶+2u⁶ and |v⁶−2u⁶| with odd coprime u,v and 3|uv. The real fundamental-unit exponent is fixed modulo r on an actual global norm power. A uniform contradiction or a different smaller primitive equality under these simultaneous global conditions remains open. Other squarefree parts are outside this checkpoint.",
   "related": [
-    {"relation": "extends", "id": "descent-from-twice-the-even-half"},
-    {"relation": "extends", "id": "ordered-quadratic-roots-on-the-square-branch"},
-    {"relation": "consults", "id": "descent-from-the-even-half-of-a-square-norm-root"},
-    {"relation": "depends_on", "id": "possible-prime-labels-on-the-square-branch"},
-    {"relation": "consults", "id": "real-isogeny-descent-for-the-direct-companion-curve"}
+    {
+      "relation": "extends",
+      "id": "descent-from-twice-the-even-half"
+    },
+    {
+      "relation": "extends",
+      "id": "ordered-quadratic-roots-on-the-square-branch"
+    },
+    {
+      "relation": "consults",
+      "id": "descent-from-the-even-half-of-a-square-norm-root"
+    },
+    {
+      "relation": "depends_on",
+      "id": "possible-prime-labels-on-the-square-branch"
+    },
+    {
+      "relation": "consults",
+      "id": "real-isogeny-descent-for-the-direct-companion-curve"
+    }
   ]
 }

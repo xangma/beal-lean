@@ -17,7 +17,7 @@
     {
       "role": "reported",
       "statement": "All outside supports are nonempty in a failure, the collective gcd is one, and the three pair gcds are pairwise coprime. If any pair gcd is even, it has the form 2b₀ with b₀>1 odd and prime to three.",
-      "source": "ShallowSquarePairs.md#the-one-remaining-norm"
+      "source": "proofs/ShallowSquarePairs.md#the-one-remaining-norm"
     }
   ],
   "claim": "The pair gcds on L,N and M,N each have a prime divisor at least five, and every two primes p,q chosen one from each are distinct. The same signed equality has a presentation of signature (p,p,3) targeting M and a presentation of signature (q,q,3) targeting L, with coefficients supported on 2 and 3 and pairwise coprime weighted roots in each.",
@@ -34,7 +34,7 @@
     {
       "kind": "reference",
       "covers": "support",
-      "source": "ShallowSquarePairs.md#the-one-remaining-norm",
+      "source": "proofs/ShallowSquarePairs.md#the-one-remaining-norm",
       "revision": "f0ea8a2192b05d563c8dff943d4b7a418f016e72",
       "scope": "Every even pair gcd in a failure has the indicated form. Without this input an even gcd might be a pure power of two."
     }

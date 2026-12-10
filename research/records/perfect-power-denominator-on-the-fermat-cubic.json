@@ -3,7 +3,7 @@
   "schema_version": 2,
   "id": "perfect-power-denominator-on-the-fermat-cubic",
   "question": "Does a Beal power survive as the denominator of a multiple on the Fermat cubic?",
-  "source": "FermatCubicDenominator.md",
+  "source": "proofs/FermatCubicDenominator.md",
   "based_on": "73a26178b5fa3dd31a497ea77ad522d6e873ed79",
   "hypotheses": [
     {
@@ -13,7 +13,7 @@
     {
       "role": "reported",
       "statement": "The equality supplies a rational point P on E'_n: y²=x³+16n². For its three translates by the marked 3-torsion, the denominators of z³ on the fixed model are X²,Y²,H² in lowest terms. The isogenous Fermat cubic F_n has equation u³+v³=n.",
-      "source": "PrimitiveCubicPoint.md#denominators-and-height"
+      "source": "proofs/PrimitiveCubicPoint.md#denominators-and-height"
     },
     {
       "role": "extra",
@@ -29,7 +29,7 @@
     {
       "kind": "written_proof",
       "covers": "support",
-      "source": "PrimitiveCubicPoint.md#tripling-and-the-ordinary-class-group",
+      "source": "proofs/PrimitiveCubicPoint.md#tripling-and-the-ordinary-class-group",
       "scope": "The two isogeny formulas underlying tripling produce an additional factor X²+XY+Y². The existing result tracks the primitive triple of 3P under its stated hypotheses. It does not identify a denominator W_m satisfying Reynolds's hypotheses."
     },
     {
@@ -41,13 +41,19 @@
     {
       "kind": "written_proof",
       "covers": "support",
-      "source": "FermatCubicDenominator.md",
+      "source": "proofs/FermatCubicDenominator.md",
       "scope": "All three images coincide. Their reduced denominator and all dual lifts are explicit. A forced triple index never violates the dyadic condition. Squarefree third bases obstruct the reduction hypothesis at the lift. An independently supplied half can exclude perfectness of the full forward denominator."
     }
   ],
   "remaining": "The universal transfer is unproved. A restriction on an equality would require the same target to carry every prime multiplicity of a proper power and to have a suitable even index. The natural forward image acquires a new coprime factor, and a rational dual lift supplies only the odd index three. The proved restrictions eliminate uses of the denominator theorem, without excluding a primitive Beal equality.",
   "related": [
-    {"relation": "consults", "id": "indivisible-cubic-point-from-two-squarefree-bases"},
-    {"relation": "consults", "id": "joint-trace-class-and-size-barrier"}
+    {
+      "relation": "consults",
+      "id": "indivisible-cubic-point-from-two-squarefree-bases"
+    },
+    {
+      "relation": "consults",
+      "id": "joint-trace-class-and-size-barrier"
+    }
   ]
 }

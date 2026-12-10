@@ -18,7 +18,7 @@
     {
       "role": "reported",
       "statement": "Our proved (7,7,p) local dichotomy and second-case theorems: 7∤c ⇔ 4|ab for all n≥2, p∤H_7(a,b) for every prime p, and good-reduction matching E_{a,b}[p]≅196a1[p] excludes (7∤c ∧ p|c) on natural density 1 for p≥17 (1195/1223 in [17,10000]).",
-      "source": "SevenSevenPSecondCase.md"
+      "source": "proofs/SevenSevenPSecondCase.md"
     }
   ],
   "claim": "Unconditionally at every height and every prime support away from the exponent: (1) for every integer n≥2, every nontrivial primitive solution to a⁷+b⁷=c^n satisfies 4|ab, 2∤c, and 7∤c (sharpening BCDF Vol. II's 2|ab to 4|ab); and (2) on a set of primes p of natural density 1 — including every prime p∈{2,3,5,7,11,13} and 1195/1223 (97.71%) primes in [17,10000] (1201/1229 in [2,10000], first remaining prime p=19) — a⁷+b⁷=c^p has no nontrivial primitive solution with p|c, with no 7∤c hypothesis.",
@@ -29,14 +29,14 @@
     {
       "kind": "written_proof",
       "covers": "claim",
-      "source": "SevenSevenPUpgrade.md",
+      "source": "proofs/SevenSevenPUpgrade.md",
       "scope": "Complete unconditional deduction of 4|ab for all n≥2 and full second-case p|c exclusion for p∈{2,3,5,7,11,13} and natural density 1 of primes p≥17."
     },
     {
       "kind": "computation",
       "covers": "support",
-      "source": "verify_seven_seven_p.py",
-      "command": "python3 -I -B verify_seven_seven_p.py",
+      "source": "scripts/verify_seven_seven_p.py",
+      "command": "python3 -I -B scripts/verify_seven_seven_p.py",
       "domain": "Frobenius traces of 196a1 and 392c1 at p=11, 13 and all primes 17≤p≤10000.",
       "scope": "Confirms a_11(196a1)=-3 vs a_11(392c1)=3 (-6≢0 mod 11), a_13(196a1)=-2 vs a_13(392c1)=-6 (4≢0 mod 13), and 1195/1223 exclusions in [17,10000]."
     },

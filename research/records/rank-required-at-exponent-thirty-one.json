@@ -19,13 +19,13 @@
     {
       "kind": "written_proof",
       "covers": "claim",
-      "source": "CuspLog31.md",
+      "source": "proofs/CuspLog31.md",
       "scope": "A solution would give a fourth independent divisor class on the Jacobian used in the exponent-31 descent."
     },
     {
       "kind": "reference",
       "covers": "support",
-      "source": "Dyadic31.md#ordinary-classes-and-nine-dyadic-relations",
+      "source": "proofs/Dyadic31.md#ordinary-classes-and-nine-dyadic-relations",
       "scope": "The dyadic relations constrain the remaining rank-three descent."
     }
   ],

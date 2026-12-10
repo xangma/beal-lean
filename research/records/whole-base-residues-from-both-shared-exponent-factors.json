@@ -3,23 +3,47 @@
   "schema_version": 2,
   "id": "whole-base-residues-from-both-shared-exponent-factors",
   "question": "Which unit powers on the actual shared bases follow from the independent third power?",
-  "source": "SharedPrimeGauss.md#residues-from-both-integer-factors",
+  "source": "proofs/SharedPrimeGauss.md#residues-from-both-integer-factors",
   "based_on": "3d48ec5843c7a1a81d486f27748946ade1e9ec81",
   "hypotheses": [
-    {"role": "setting", "statement": "Take any primitive positive equality in three nonunit powers. If two terms admit the odd prime label p≥5, write W^s=a^p−b^p>0 with signed coprime roots and any actual reduced third exponent s. Set ε=1 if p|a−b and zero otherwise."},
-    {"role": "extra", "statement": "Take h=s without any further restriction. One can take h=lcm(2,s) if each prime away from p on Φ_p(a,b) has even valuation, in particular if p>(P(sf(W^s))−1)/2."}
+    {
+      "role": "setting",
+      "statement": "Take any primitive positive equality in three nonunit powers. If two terms admit the odd prime label p≥5, write W^s=a^p−b^p>0 with signed coprime roots and any actual reduced third exponent s. Set ε=1 if p|a−b and zero otherwise."
+    },
+    {
+      "role": "extra",
+      "statement": "Take h=s without any further restriction. One can take h=lcm(2,s) if each prime away from p on Φ_p(a,b) has even valuation, in particular if p>(P(sf(W^s))−1)/2."
+    }
   ],
   "claim": "On the full unit groups, p^(εp) is an hth power modulo |ab|. When ε=0, p is a gcd(h,p−1)th power modulo a−b. In both placements 2^(p−1)p^(εp) is an hth power modulo the odd part of |a+b|. In particular p|W and s≠p force p itself to be an sth power modulo |ab| at every height. Under the extra cofactor parity it must be an lcm(2,s)th power there.",
   "connection": "Failure on an actual prime power of either shared base excludes that designation on an equality. The h=s result uses the actual global target power with unrestricted D and all root multiplicities. With h=lcm(2,s) a failure forces a large prime of odd multiplicity on the third term, hence a bound for two labels at fixed D.",
   "method": "For p^ε(a−b)=u^s and Φ_p=p^ε v_h^h, reduce at both coprime roots. The cofactor is (a−b)^(p−1) modulo |ab|, p b^(p−1) modulo a−b, and a^(p−1) modulo the odd part of |a+b|. Eliminate the units and use h|s(p−1). Bézout removes the outer p in the corrected case with s≠p.",
   "outcome": "proved",
   "evidence": [
-    {"kind": "written_proof", "covers": "claim", "source": "SharedPrimeGauss.md#residues-from-both-integer-factors", "scope": "All signed placements on primitive integer roots, including unit test moduli, the p correction and prime powers whose residue characteristic divides s."},
-    {"kind": "computation", "covers": "support", "source": "verify_shared_prime_gauss.py", "command": "python3 -B verify_shared_prime_gauss.py", "domain": "a=1291315427, b=3, p=7, s=5. Both complete moduli |ab| and odd(|a+b|), and the stronger square test at 17.", "scope": "Direct exponentiation supplies both fifth roots for the necessary residue tests. The corrected linear factor is a global fifth power. The two shared inputs are genuine seventh powers. The last term has dyadic depth five and cannot be a fifth power modulo 25."}
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "proofs/SharedPrimeGauss.md#residues-from-both-integer-factors",
+      "scope": "All signed placements on primitive integer roots, including unit test moduli, the p correction and prime powers whose residue characteristic divides s."
+    },
+    {
+      "kind": "computation",
+      "covers": "support",
+      "source": "scripts/verify_shared_prime_gauss.py",
+      "command": "python3 -B scripts/verify_shared_prime_gauss.py",
+      "domain": "a=1291315427, b=3, p=7, s=5. Both complete moduli |ab| and odd(|a+b|), and the stronger square test at 17.",
+      "scope": "Direct exponentiation supplies both fifth roots for the necessary residue tests. The corrected linear factor is a global fifth power. The two shared inputs are genuine seventh powers. The last term has dyadic depth five and cannot be a fifth power modulo 25."
+    }
   ],
   "remaining": "Passing the two whole-modulus tests still leaves the global power of the corrected cofactor. The equality does not furnish a failing prime of a prescribed unit group by this calculation. A uniform two-label bound on all shared inputs remains open.",
   "related": [
-    {"relation": "extends", "id": "two-bounded-exponents-when-a-prime-label-is-shared"},
-    {"relation": "consults", "id": "complementary-lehmer-power-residues-at-the-right-base"}
+    {
+      "relation": "extends",
+      "id": "two-bounded-exponents-when-a-prime-label-is-shared"
+    },
+    {
+      "relation": "consults",
+      "id": "complementary-lehmer-power-residues-at-the-right-base"
+    }
   ]
 }

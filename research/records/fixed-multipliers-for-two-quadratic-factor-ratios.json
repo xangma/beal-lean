@@ -17,7 +17,7 @@
     {
       "role": "reported",
       "statement": "At an odd prime away from the squarefree parts dividing zᵢ, primitivity gives factor valuations 0 and 2vℓ(zᵢ) in some order. Localizing at a finite set for the allocation gives power equations with unit multipliers whose residue exponents can depend on the labels.",
-      "source": "ConicPowerFactors.md#the-exact-reduced-denominators"
+      "source": "proofs/ConicPowerFactors.md#the-exact-reduced-denominators"
     }
   ],
   "claim": "There is an algorithm which, from the ordered dᵢ alone, returns finite lists Tᵢ of pairs in the multiplicative groups K₃^× × Kᵢ^× for i=1,2. For every equality and every choice of its reduced labels there exist i∈{1,2} and (a,b)∈Tᵢ with R₃^m/a∈(K₃×)^{r₃} and Rᵢ^m/b∈(Kᵢ×)^{rᵢ} on the same equality. The lists are independent of all labels, bases and heights.",
@@ -28,43 +28,43 @@
     {
       "kind": "written_proof",
       "covers": "support",
-      "source": "ConicPowerFactors.md#the-six-linear-factors-at-one-primitive-parameter",
+      "source": "proofs/ConicPowerFactors.md#the-six-linear-factors-at-one-primitive-parameter",
       "scope": "Supplies the six factors and the correlated unit multipliers on an integral primitive parameter. Representatives modulo a varying label in the localized unit group can grow with the label."
     },
     {
       "kind": "written_proof",
       "covers": "support",
-      "source": "LeastHeightDescent.md#can-the-three-exact-powers-force-one-class-to-vanish",
+      "source": "proofs/LeastHeightDescent.md#can-the-three-exact-powers-force-one-class-to-vanish",
       "scope": "In a function field the three raw factor classes can stay independent at an odd divisor of the joint exponent after adjoining all three coordinate roots. This concerns formal identities. The proposed finite lists concern integer points in their intrinsic quadratic fields."
     },
     {
       "kind": "written_proof",
       "covers": "support",
-      "source": "HeightBaseFrobenius.md#the-two-residue-formulas",
+      "source": "proofs/HeightBaseFrobenius.md#the-two-residue-formulas",
       "scope": "Gives the oriented dyadic correction in the imaginary quadratic height calculation, including the term p v₂(C)−2 for an even height base. The earlier residue formulas use particular height exponents and places."
     },
     {
       "kind": "written_proof",
       "covers": "support",
-      "source": "ConicClusterInertia.md#dimensions-over-the-field-of-definition",
+      "source": "proofs/ConicClusterInertia.md#dimensions-over-the-field-of-definition",
       "scope": "Bounds the dimensions of abelian targets for the two-label curve under its local hypotheses. The third power imposes an additional condition on the original point."
     },
     {
       "kind": "written_proof",
       "covers": "support",
-      "source": "IntrinsicFactorMultipliers.md#ordinary-units-and-the-exact-finite-list-criterion",
+      "source": "proofs/IntrinsicFactorMultipliers.md#ordinary-units-and-the-exact-finite-list-criterion",
       "scope": "Every primitive three-power sum and every chosen presentation. Gives the height list, the rational split list, bounded-label subcases and the necessary and sufficient centered-residue bound for arbitrary proposed pairs."
     },
     {
       "kind": "written_proof",
       "covers": "support",
-      "source": "IntrinsicFactorMultipliers.md#what-the-two-companion-powers-impose",
+      "source": "proofs/IntrinsicFactorMultipliers.md#what-the-two-companion-powers-impose",
       "scope": "Local pth powers on the entire companion support for p≥5, with a sufficient detection criterion for an odd summand. The two trace equations retain both global power tests on their original integers."
     },
     {
       "kind": "written_proof",
       "covers": "support",
-      "source": "IntrinsicFactorMultipliers.md#a-primitive-integer-control-with-arbitrary-real-unit-residue",
+      "source": "proofs/IntrinsicFactorMultipliers.md#a-primitive-integer-control-with-arbitrary-real-unit-residue",
       "scope": "An exact primitive fixed-allocation family realizes every ordinary residue on one true pth power and fails the other global labels at explicit places. A separate function-field argument explains why even granting a root of the height ratio and all three coordinate roots gives no identity for either summand."
     }
   ],

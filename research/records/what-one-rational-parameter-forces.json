@@ -23,7 +23,7 @@
     {
       "kind": "written_proof",
       "covers": "claim",
-      "source": "ConjugateFrobenius.md#the-descent-forced-by-rationality",
+      "source": "proofs/ConjugateFrobenius.md#the-descent-forced-by-rationality",
       "scope": "The point field must be Galois over the stated real field of descent with the outer action prescribed by the cover. Failure is detected at a positive density of primes."
     }
   ],

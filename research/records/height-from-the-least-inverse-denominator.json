@@ -3,27 +3,65 @@
   "schema_version": 2,
   "id": "height-from-the-least-inverse-denominator",
   "question": "Can an exact difference of one bound the height?",
-  "source": "ThreePowers.md#what-the-three-unit-differences-leave-open",
+  "source": "proofs/ThreePowers.md#what-the-three-unit-differences-leave-open",
   "based_on": "0404d12d11932828dc0cbb969185f001edfbd22a",
   "hypotheses": [
-    {"role": "setting", "statement": "Take a positive primitive equality X=Aʳ, Y=Bˢ, X+Y=H=Cᵘ on pairwise coprime bases greater than one. Each label is independently 4 or an odd prime, and all prime factors and multiplicities are free."},
-    {"role": "setting", "statement": "Let q be the least positive integer with qX≡±1 modulo H. Since X and H are coprime there are integers 1≤a<q≤H/2 and δ∈{−1,1} with qX−aH=δ. The same q works for Y with the opposite sign. The equation supplies q for every summand size."},
-    {"role": "extra", "statement": "For the uniform cutoff fix Q₀≥2 and take q≤Q₀. The checkpoint should test bounded least exponent as an intermediate case and identify any remaining dependence upon it."}
+    {
+      "role": "setting",
+      "statement": "Take a positive primitive equality X=Aʳ, Y=Bˢ, X+Y=H=Cᵘ on pairwise coprime bases greater than one. Each label is independently 4 or an odd prime, and all prime factors and multiplicities are free."
+    },
+    {
+      "role": "setting",
+      "statement": "Let q be the least positive integer with qX≡±1 modulo H. Since X and H are coprime there are integers 1≤a<q≤H/2 and δ∈{−1,1} with qX−aH=δ. The same q works for Y with the opposite sign. The equation supplies q for every summand size."
+    },
+    {
+      "role": "extra",
+      "statement": "For the uniform cutoff fix Q₀≥2 and take q≤Q₀. The checkpoint should test bounded least exponent as an intermediate case and identify any remaining dependence upon it."
+    }
   ],
   "claim": "There is an effectively computable function F such that H≤F(Q₀) for every equality in the stated family with q≤Q₀, independently of all three labels and base primes.",
   "connection": "A proof would give a finite computable search for every fixed Q₀. In an unbounded-height sequence of counterexamples, the least inverse denominator would then have to tend to infinity effectively. A finite search for the full conjecture would still need a bound on that denominator or a separate argument for large values.",
   "method": "Use the simultaneous unit differences qAʳ−aCᵘ=δ, qBˢ−(q−a)Cᵘ=−δ and (q−a)Aʳ−aBˢ=δ. First test a uniform height cutoff when any one label and Q₀ are bounded, in all three placements, using an integral polynomial with simple roots. Then test whether the two signed differences on the same terms force a bound on the least label depending only on Q₀. Distinguish an exponent estimate involving log H from a height cutoff.",
   "outcome": "inconclusive",
   "evidence": [
-    {"kind": "written_proof", "covers": "support", "source": "ThreePowers.md#height-from-the-least-inverse-denominator", "scope": "Primitivity gives the least signed inverse and three unit differences at every placement. An explicit height follows at bounded denominator and bounded exponent on any term, including 2."},
-    {"kind": "reference", "covers": "support", "source": "https://publi.math.unideb.hu/paper/1797/download/10_5486_PMD_2013_5748.pdf#page=4", "scope": "Bérczes, Evertse and Győry, Theorems 2.1 and 2.3 give effective height and exponent bounds for f(x)=b yᵐ with f separable. Their bounds depend on the polynomial degree and coefficients."},
-    {"kind": "written_proof", "covers": "support", "source": "ThreePowers.md#when-two-terms-share-a-power-exponent", "scope": "A common power exponent admits an explicit upper bound depending only on q. In this branch the bounded-exponent height theorem gives the desired cutoff with all original labels free."},
-    {"kind": "written_proof", "covers": "support", "source": "ThreePowers.md#what-the-three-unit-differences-leave-open", "scope": "For distinct large prime labels the smallest field absorbing the two pair coefficients has degree equal to the product of the labels on its nonunit coefficients. At q≥3 each pair has such a coefficient. The three real comparisons retain log H. For any q,a,sign and prescribed finite set of places, all determinant identities and local powers coexist with an exact global right power and arbitrarily large distinct prime labels. Fresh valuation-one primes certify failure of both global left powers in these controls."}
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "proofs/ThreePowers.md#height-from-the-least-inverse-denominator",
+      "scope": "Primitivity gives the least signed inverse and three unit differences at every placement. An explicit height follows at bounded denominator and bounded exponent on any term, including 2."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://publi.math.unideb.hu/paper/1797/download/10_5486_PMD_2013_5748.pdf#page=4",
+      "scope": "Bérczes, Evertse and Győry, Theorems 2.1 and 2.3 give effective height and exponent bounds for f(x)=b yᵐ with f separable. Their bounds depend on the polynomial degree and coefficients."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "proofs/ThreePowers.md#when-two-terms-share-a-power-exponent",
+      "scope": "A common power exponent admits an explicit upper bound depending only on q. In this branch the bounded-exponent height theorem gives the desired cutoff with all original labels free."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "proofs/ThreePowers.md#what-the-three-unit-differences-leave-open",
+      "scope": "For distinct large prime labels the smallest field absorbing the two pair coefficients has degree equal to the product of the labels on its nonunit coefficients. At q≥3 each pair has such a coefficient. The three real comparisons retain log H. For any q,a,sign and prescribed finite set of places, all determinant identities and local powers coexist with an exact global right power and arbitrarily large distinct prime labels. Fresh valuation-one primes certify failure of both global left powers in these controls."
+    }
   ],
   "remaining": "At fixed q≥3, any sequence with H→∞ would eventually require pairwise coprime maximal power exponents with all their prime divisors tending to infinity. Bounded q leaves unknown whether the two further integer powers can occur at such heights on the original affine progression, before imposing the control’s valuation-one conditions. The exact field-degree calculation obstructs the fixed-field Catalan application. The local examples test fewer conditions than a counterexample. Unbounded q is outside the proposed implication.",
   "related": [
-    {"relation": "consults", "id": "exponent-remainders-for-near-equal-summands"},
-    {"relation": "consults", "id": "height-from-one-base-at-bounded-catalan-degree"},
-    {"relation": "consults", "id": "height-from-any-base-with-bounded-median"}
+    {
+      "relation": "consults",
+      "id": "exponent-remainders-for-near-equal-summands"
+    },
+    {
+      "relation": "consults",
+      "id": "height-from-one-base-at-bounded-catalan-degree"
+    },
+    {
+      "relation": "consults",
+      "id": "height-from-any-base-with-bounded-median"
+    }
   ]
 }

@@ -23,7 +23,7 @@
     {
       "kind": "written_proof",
       "covers": "claim",
-      "source": "PrimitiveCubicPoint.md#finitely-many-halves-and-splitting-at-prescribed-primes",
+      "source": "proofs/PrimitiveCubicPoint.md#finitely-many-halves-and-splitting-at-prescribed-primes",
       "scope": "A finite list of odd rational primes detecting every nonzero cubic two-descent class exists exactly when that outside pair has finitely many primitive equalities across all p."
     }
   ],

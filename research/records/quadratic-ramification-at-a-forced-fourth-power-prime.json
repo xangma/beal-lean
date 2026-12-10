@@ -3,30 +3,89 @@
   "schema_version": 2,
   "id": "quadratic-ramification-at-a-forced-fourth-power-prime",
   "question": "Must a quadratic subfield of the Frey 8-division field ramify at a prime at least five?",
-  "source": "FreyDivisionFields.md#the-quadratic-field-from-the-two-odd-terms",
+  "source": "proofs/FreyDivisionFields.md#the-quadratic-field-from-the-two-odd-terms",
   "based_on": "7782ae725c89c3e88d58651238781c37f6a78e52",
   "hypotheses": [
-    {"role": "setting", "statement": "Take any positive primitive equality X=Aʳ, Y=Bˢ, H=Cᵘ=X+Y in nonunit bases. Each exponent is independently 4 or an odd prime. Put V=XYH, let E be the elliptic curve y²=x(x−X)(x+Y), and write Lₙ=ℚ(E[n]). All heights and prime supports are allowed."},
-    {"role": "reported", "statement": "Some prime ℓ≥5 has 4∤vℓ(V). At each such prime the inertia group on E[8] has order 4/gcd(4,vℓ(V)).", "source": "FreyDivisionFields.md#a-prime-away-from-six-after-removing-fourth-powers"},
-    {"role": "reported", "statement": "L₄=ℚ(i,√X,√Y,√H), and every abelian subfield of L₃ over ℚ is unramified at primes at least five.", "source": "FreyDivisionFields.md#the-intersection"}
+    {
+      "role": "setting",
+      "statement": "Take any positive primitive equality X=Aʳ, Y=Bˢ, H=Cᵘ=X+Y in nonunit bases. Each exponent is independently 4 or an odd prime. Put V=XYH, let E be the elliptic curve y²=x(x−X)(x+Y), and write Lₙ=ℚ(E[n]). All heights and prime supports are allowed."
+    },
+    {
+      "role": "reported",
+      "statement": "Some prime ℓ≥5 has 4∤vℓ(V). At each such prime the inertia group on E[8] has order 4/gcd(4,vℓ(V)).",
+      "source": "proofs/FreyDivisionFields.md#a-prime-away-from-six-after-removing-fourth-powers"
+    },
+    {
+      "role": "reported",
+      "statement": "L₄=ℚ(i,√X,√Y,√H), and every abelian subfield of L₃ over ℚ is unramified at primes at least five.",
+      "source": "proofs/FreyDivisionFields.md#the-intersection"
+    }
   ],
   "claim": "For every equality in the setting there exist a prime ℓ≥5 with 4∤vℓ(V) and a quadratic field D over ℚ contained in L₈ such that ℓ divides the discriminant of D.",
   "connection": "Every counterexample supplies an explicit real quadratic character in the Frey 8-division field, ramified at a divisor of an odd term and linearly disjoint from the 3-division field. In the square-product case this detects inertia of order two which acts trivially at level four.",
   "method": "Put M equal to the product of the two odd terms. For nonsquare M use its residue modulo eight and the 4-division field. For square M write the odd terms as u²,v², put the odd summand at the positive Frey root, and halve a rational order-four point to obtain √(uv) over the 8-division field. Use the odd-term witness theorem to prove ramification.",
   "outcome": "proved",
   "evidence": [
-    {"kind": "written_proof", "covers": "claim", "source": "FreyDivisionFields.md#the-quadratic-field-from-the-two-odd-terms", "scope": "D=ℚ(√M) for nonsquare M and D=ℚ(√[4]M) for square M. In both cases proves existence of an odd-term prime at least five ramifying in D. Checks the twist under exchanging the summands, the order-four point, the field of its halves and disjointness from L₃."},
-    {"kind": "written_proof", "covers": "support", "source": "FreyDivisionFields.md#a-fourth-power-witness-on-an-odd-term", "scope": "The only positive primitive sum with even term a perfect power divisible by eight and both odd terms fourth powers away from three is 1+8=9 up to summand order. Hence a primitive Beal equality has a witness on an odd term."},
-    {"kind": "written_proof", "covers": "support", "source": "FreyDivisionFields.md#a-prime-away-from-six-after-removing-fourth-powers", "scope": "Gives the earlier fourth-power witness and its full inertia order at every height."},
-    {"kind": "written_proof", "covers": "support", "source": "FreyDivisionFields.md#the-intersection", "scope": "L₄=ℚ(i,√X,√Y,√H) and every abelian subfield of L₃ is unramified at primes at least five."},
-    {"kind": "reference", "covers": "support", "source": "https://arxiv.org/pdf/1704.06190#page=1", "scope": "Yelton, Theorem 1(a), describes the 4- and 8-division fields. The rational root differences give the asserted L₄. Explicit doubling of the chosen points proves the inclusion of the particular real quadratic field in L₈."},
-    {"kind": "lean_proof", "covers": "support", "source": "ThreePowers.lean", "declaration": "Beal.frey_quadratic_witness_duplication", "command": "lake env lean ThreePowers.lean", "scope": "The cleared tangent formula factors as a square in a coordinate translated to a two-torsion root. The elliptic group law and its field interpretation enter in the written proof."},
-    {"kind": "lean_proof", "covers": "support", "source": "ThreePowers.lean", "declaration": "Beal.frey_quadratic_witness_four_point", "command": "lake env lean ThreePowers.lean", "scope": "Checks the order-four candidate's point equation and vanishing duplication numerator over an arbitrary commutative ring."}
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "proofs/FreyDivisionFields.md#the-quadratic-field-from-the-two-odd-terms",
+      "scope": "D=ℚ(√M) for nonsquare M and D=ℚ(√[4]M) for square M. In both cases proves existence of an odd-term prime at least five ramifying in D. Checks the twist under exchanging the summands, the order-four point, the field of its halves and disjointness from L₃."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "proofs/FreyDivisionFields.md#a-fourth-power-witness-on-an-odd-term",
+      "scope": "The only positive primitive sum with even term a perfect power divisible by eight and both odd terms fourth powers away from three is 1+8=9 up to summand order. Hence a primitive Beal equality has a witness on an odd term."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "proofs/FreyDivisionFields.md#a-prime-away-from-six-after-removing-fourth-powers",
+      "scope": "Gives the earlier fourth-power witness and its full inertia order at every height."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "proofs/FreyDivisionFields.md#the-intersection",
+      "scope": "L₄=ℚ(i,√X,√Y,√H) and every abelian subfield of L₃ is unramified at primes at least five."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://arxiv.org/pdf/1704.06190#page=1",
+      "scope": "Yelton, Theorem 1(a), describes the 4- and 8-division fields. The rational root differences give the asserted L₄. Explicit doubling of the chosen points proves the inclusion of the particular real quadratic field in L₈."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/ThreePowers.lean",
+      "declaration": "Beal.frey_quadratic_witness_duplication",
+      "command": "lake env lean lean/ThreePowers.lean",
+      "scope": "The cleared tangent formula factors as a square in a coordinate translated to a two-torsion root. The elliptic group law and its field interpretation enter in the written proof."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/ThreePowers.lean",
+      "declaration": "Beal.frey_quadratic_witness_four_point",
+      "command": "lake env lean lean/ThreePowers.lean",
+      "scope": "Checks the order-four candidate's point equation and vanishing duplication numerator over an arbitrary commutative ring."
+    }
   ],
   "remaining": "A counterexample would carry this quadratic field. The field depends on the actual odd terms. An independent contradiction for such an equality, or a bound permitting its elimination, remains open.",
   "related": [
-    {"relation": "depends_on", "id": "prime-away-from-six-in-the-fourth-power-free-part"},
-    {"relation": "consults", "id": "the-intersection-of-the-frey-division-fields"},
-    {"relation": "consults", "id": "effective-height-from-the-fourth-power-free-part"}
+    {
+      "relation": "depends_on",
+      "id": "prime-away-from-six-in-the-fourth-power-free-part"
+    },
+    {
+      "relation": "consults",
+      "id": "the-intersection-of-the-frey-division-fields"
+    },
+    {
+      "relation": "consults",
+      "id": "effective-height-from-the-fourth-power-free-part"
+    }
   ]
 }

@@ -23,7 +23,7 @@
     {
       "kind": "written_proof",
       "covers": "claim",
-      "source": "MovingPrimePlus.md#using-both-powers-at-one-dickson-root",
+      "source": "proofs/MovingPrimePlus.md#using-both-powers-at-one-dickson-root",
       "scope": "Only finitely many equalities for the fixed outside labels have such a root over all p. A signed fourth power can replace x^u when h≥7."
     }
   ],

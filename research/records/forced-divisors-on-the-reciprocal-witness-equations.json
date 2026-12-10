@@ -6,22 +6,53 @@
   "source": "Results.md#forced-divisors-on-the-52-reciprocal-witness-equations",
   "based_on": "4ce61534b7821144fb1a2bc71dcccb7aeec88ad2",
   "hypotheses": [
-    {"role": "setting", "statement": "Consider the reduced equations A^p+p^i B^p=2^j 3^k C^p with p=5 or 7, 1≤i,j<p, and k the least positive residue of 2j modulo p. These are 16 quintic and 36 septic rows."},
-    {"role": "reported", "statement": "These equations include every possible failure of the reciprocal test in the established height range H≤rad(XYH)^5, with additional original whole-power and valuation requirements on eligible integer points.", "source": "ReciprocalWitnesses.md#the-remaining-signed-equation"},
-    {"role": "extra", "statement": "Test each prime s≡1 modulo p, p<s<p^4. Mark it as forcing A only if a nonzero projective solution with A=0 exists modulo s and every projective solution there has A=0."}
+    {
+      "role": "setting",
+      "statement": "Consider the reduced equations A^p+p^i B^p=2^j 3^k C^p with p=5 or 7, 1≤i,j<p, and k the least positive residue of 2j modulo p. These are 16 quintic and 36 septic rows."
+    },
+    {
+      "role": "reported",
+      "statement": "These equations include every possible failure of the reciprocal test in the established height range H≤rad(XYH)^5, with additional original whole-power and valuation requirements on eligible integer points.",
+      "source": "proofs/ReciprocalWitnesses.md#the-remaining-signed-equation"
+    },
+    {
+      "role": "extra",
+      "statement": "Test each prime s≡1 modulo p, p<s<p^4. Mark it as forcing A only if a nonzero projective solution with A=0 exists modulo s and every projective solution there has A=0."
+    }
   ],
   "claim": "A prime in this test forces s|A on exactly four quintic and six septic coefficient rows. For p=5 the pairs (i,j) and primes are (2,4):11, (3,1):11 and 41, (4,1):61, (4,3):11. For p=7 they are (1,3):29, (3,2):29, (3,4):127, (5,1):29, (6,3):71, (6,4):29.",
   "connection": "The equality supplies an actual prime divisor of the designated base on ten candidate rows with the original hypotheses. One row has an established trace contradiction. The computation supplies no modular contradiction on the other nine and no conclusion about an arbitrary exponent or coefficient.",
   "method": "Enumerate nonzero p-th power residues J over each candidate prime field. Verify that the axis has a point using the coefficient ratio in J. Then scale A to one and test disjointness of the two resulting sets of powers, including zero in each.",
   "outcome": "bounded",
   "evidence": [
-    {"kind": "computation", "covers": "claim", "source": "verify_forced_frey_divisor.py", "command": "python3 -B verify_forced_frey_divisor.py", "domain": "All 52 coefficient rows; all primes p<s<p^4 with s≡1 modulo p; every p-th power residue including zero.", "scope": "Exact finite-field test for a forced prime dividing A. It verifies every row-prime entry and the absence of further entries in this range."},
-    {"kind": "written_proof", "covers": "support", "source": "Results.md#forced-divisors-on-the-52-reciprocal-witness-equations", "scope": "The axis and A=1 tests are equivalent to the asserted local condition."}
+    {
+      "kind": "computation",
+      "covers": "claim",
+      "source": "scripts/verify_forced_frey_divisor.py",
+      "command": "python3 -B scripts/verify_forced_frey_divisor.py",
+      "domain": "All 52 coefficient rows; all primes p<s<p^4 with s≡1 modulo p; every p-th power residue including zero.",
+      "scope": "Exact finite-field test for a forced prime dividing A. It verifies every row-prime entry and the absence of further entries in this range."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "Results.md#forced-divisors-on-the-52-reciprocal-witness-equations",
+      "scope": "The axis and A=1 tests are equivalent to the asserted local condition."
+    }
   ],
   "remaining": "To exclude any further row one must show that an actual forced base prime is incompatible with every target allowed by the original equality. The other rows, higher height ranges and unrestricted coefficient problem remain.",
   "related": [
-    {"relation": "depends_on", "id": "reciprocal-witnesses-at-bounded-radical-quality"},
-    {"relation": "depends_on", "id": "companion-power-rescalings-at-a-base-prime"},
-    {"relation": "extends", "id": "fifth-power-row-at-the-forced-prime-eleven"}
+    {
+      "relation": "depends_on",
+      "id": "reciprocal-witnesses-at-bounded-radical-quality"
+    },
+    {
+      "relation": "depends_on",
+      "id": "companion-power-rescalings-at-a-base-prime"
+    },
+    {
+      "relation": "extends",
+      "id": "fifth-power-row-at-the-forced-prime-eleven"
+    }
   ]
 }

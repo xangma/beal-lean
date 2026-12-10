@@ -29,23 +29,23 @@
     {
       "kind": "written_proof",
       "covers": "claim",
-      "source": "FiveFivePTwist.md",
+      "source": "proofs/FiveFivePTwist.md",
       "scope": "Complete proof of 4|ab for all n≥2 and all-prime elimination of levels 400 and 50 for p≥7 via W_{a,b}^{(-1)} at level 100."
     },
     {
       "kind": "computation",
       "covers": "support",
-      "source": "verify_five_five_p_twist.py",
-      "command": "python3 -I -B verify_five_five_p_twist.py",
+      "source": "scripts/verify_five_five_p_twist.py",
+      "command": "python3 -I -B scripts/verify_five_five_p_twist.py",
       "domain": "All 64 residue pairs (a,b) mod 16 with v_2(ab)=1, all 500 pairs mod 25 with 5∤a+b, all divisors of 100, and Cremona curves 20a1, 50a1, 50b1, 100a1, 3100g1, 3300r1.",
       "scope": "Verifies Tate Step 5 Type IV at 2, Type III at 5, dim S_2^{new}(Γ_0(100))=1, 100a1 invariants (j=16384/5, v_5(j)=-1), proper-divisor exclusions, and exact Cremona matches W_{2,-1}^{(-1)}=3100g1 and W_{1,2}^{(-1)}=3300r1."
     },
     {
       "kind": "lean_proof",
       "covers": "support",
-      "source": "FiveFivePTwist.lean",
+      "source": "lean/FiveFivePTwist.lean",
       "declaration": "Beal.FiveFivePTwist.tate_type_IV_at_two",
-      "command": "lake env lean FiveFivePTwist.lean",
+      "command": "lake env lean lean/FiveFivePTwist.lean",
       "scope": "Formally certifies twisted_frey_invariants, tate_type_IV_at_two (for all k,m∈ℤ), five_adic_type_III (for all a,b with 5∤a+b), curve_100a1_and_inertia_exclusion (p≥7), and level_100_newform_dimension with standard axioms only."
     },
     {

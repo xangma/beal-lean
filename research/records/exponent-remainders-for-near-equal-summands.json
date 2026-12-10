@@ -3,26 +3,65 @@
   "schema_version": 2,
   "id": "exponent-remainders-for-near-equal-summands",
   "question": "How do the three exponent pairs and their remainders restrict nearly equal summands?",
-  "source": "ThreePowers.md#the-two-largest-exponents-near-equal-summands",
+  "source": "proofs/ThreePowers.md#the-two-largest-exponents-near-equal-summands",
   "based_on": "7cdd1577282c0c1e48de0569b1afd84f755e9bdb",
   "hypotheses": [
-    {"role": "setting", "statement": "Let A^r+B^s=C^u=H be primitive and positive, with pairwise coprime nonunit bases. Each reduced label is independently 4 or an odd prime. Write e₁≤e₂≤e₃ for the sorted labels and L=log H. The equality gives the same D=|A^r−B^s|=|H−2A^r|=|H−2B^s|>0. The support, multiplicities and even-term placement are arbitrary."},
-    {"role": "extra", "statement": "Fix 0<ε<1 and impose D≤H^(1−ε). A linear estimate for a pair via the remainder requires a fixed upper bound on that remainder."}
+    {
+      "role": "setting",
+      "statement": "Let A^r+B^s=C^u=H be primitive and positive, with pairwise coprime nonunit bases. Each reduced label is independently 4 or an odd prime. Write e₁≤e₂≤e₃ for the sorted labels and L=log H. The equality gives the same D=|A^r−B^s|=|H−2A^r|=|H−2B^s|>0. The support, multiplicities and even-term placement are arbitrary."
+    },
+    {
+      "role": "extra",
+      "statement": "Fix 0<ε<1 and impose D≤H^(1−ε). A linear estimate for a pair via the remainder requires a fixed upper bound on that remainder."
+    }
   ],
   "claim": "In the stated range rs≤10^9 ε^(−2)L and e₂e₃≤10^12 ε^(−2)L(1+log e₂). For a pair (k,u) involving H write n=max(k,u), m=min(k,u), b=dist(n,mℤ). Then ku≤C(ε)L(1+log(3+b)) with an effective base-independent constant. The largest pair admits a linear bound in L if both labels are on the left, if u/min(r,s) is bounded, if a label repeats, if a base is a power of two, or if b is bounded for a largest pair involving H. Constants in the restricted statements can also depend on the indicated fixed bounds.",
   "connection": "A prospective primitive counterexample with a larger exponent product than the corresponding cutoff must have |A^r−B^s|>H^(1−ε). The claim also applies beyond least height. It leaves possible near-equalities below the cutoff and the whole range with a larger summand gap.",
   "method": "Bound all three nonzero logarithms by 4D/H. Apply the two-logarithm theorem to the two left bases and to each comparison with a pure power of two. On an independent pair involving H put the larger root height first in Matveev's bound. Replacing Q by Q/P^j for the nearest integer j to n/m preserves its height within a factor of three and exposes n−jm in Bugeaud's coefficient parameter. Treat zero remainder and repeated left labels separately.",
   "outcome": "proved",
   "evidence": [
-    {"kind": "written_proof", "covers": "claim", "source": "ThreePowers.md#the-two-largest-exponents-near-equal-summands", "scope": "Proves both explicit bounds and the effective remainder bound, at all heights and for both signs of the shift. Includes the linear cases, the numerical control on the three exponent inequalities, and the remaining dependence."},
-    {"kind": "lean_proof", "covers": "support", "source": "ThreePowers.lean", "declaration": "Beal.close_summand_logs, Beal.shifted_exponent_parameter, Beal.exponent_remainder_log_cutoff", "command": "lake env lean ThreePowers.lean", "scope": "Checks the real bounds for log(1±t) and their difference when |t|≤1/2, the upper estimate for B′ from the modified heights, and the scalar cutoff after absorbing log(4x). The analytic inputs and their number theoretic hypotheses are treated in the written proof."},
-    {"kind": "reference", "covers": "support", "source": "https://irma.math.unistra.fr/~bugeaud/travaux/BBM-Cambridge.pdf#page=3", "scope": "Theorem 4, a two-logarithm estimate on multiplicatively independent positive rationals, with h=max(1,log numerator,log denominator)."},
-    {"kind": "reference", "covers": "support", "source": "https://arxiv.org/pdf/2205.08899#page=6", "scope": "Theorem 3.1 of Mignotte–Voutier states Matveev's explicit three-logarithm bound with a coefficient parameter weighted by the heights. The independent positive rational case has D=χ=1."},
-    {"kind": "reference", "covers": "support", "source": "https://arxiv.org/pdf/2209.00275#page=2", "scope": "Bugeaud, Theorem 1.1, (1.3) retains the separate ratios of coefficients and modified heights. Its rational constant depends only on degree one and the number of logarithms."}
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "proofs/ThreePowers.md#the-two-largest-exponents-near-equal-summands",
+      "scope": "Proves both explicit bounds and the effective remainder bound, at all heights and for both signs of the shift. Includes the linear cases, the numerical control on the three exponent inequalities, and the remaining dependence."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/ThreePowers.lean",
+      "declaration": "Beal.close_summand_logs, Beal.shifted_exponent_parameter, Beal.exponent_remainder_log_cutoff",
+      "command": "lake env lean lean/ThreePowers.lean",
+      "scope": "Checks the real bounds for log(1±t) and their difference when |t|≤1/2, the upper estimate for B′ from the modified heights, and the scalar cutoff after absorbing log(4x). The analytic inputs and their number theoretic hypotheses are treated in the written proof."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://irma.math.unistra.fr/~bugeaud/travaux/BBM-Cambridge.pdf#page=3",
+      "scope": "Theorem 4, a two-logarithm estimate on multiplicatively independent positive rationals, with h=max(1,log numerator,log denominator)."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://arxiv.org/pdf/2205.08899#page=6",
+      "scope": "Theorem 3.1 of Mignotte–Voutier states Matveev's explicit three-logarithm bound with a coefficient parameter weighted by the heights. The independent positive rational case has D=χ=1."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://arxiv.org/pdf/2209.00275#page=2",
+      "scope": "Bugeaud, Theorem 1.1, (1.3) retains the separate ratios of coefficients and modified heights. Its rational constant depends only on degree one and the number of logarithms."
+    }
   ],
   "remaining": "When the pair involving H has an unbounded remainder and u/min(r,s) grows, the general estimate still contains a logarithm. The actual equality would need a further restriction to yield the unrestricted linear cutoff. This argument supplies no absolute height bound.",
   "related": [
-    {"relation": "consults", "id": "largest-exponent-pair-near-equal-summands"},
-    {"relation": "consults", "id": "least-exponent-product-at-common-dyadic-depth"}
+    {
+      "relation": "consults",
+      "id": "largest-exponent-pair-near-equal-summands"
+    },
+    {
+      "relation": "consults",
+      "id": "least-exponent-product-at-common-dyadic-depth"
+    }
   ]
 }

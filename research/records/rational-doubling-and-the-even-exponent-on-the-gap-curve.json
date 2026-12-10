@@ -13,7 +13,7 @@
     {
       "role": "reported",
       "statement": "The detecting point Q on the curve y²=x³−N²x has dyadic pole depth v₂(E)−v₂(N)−1_{E=H} and lies in the local exponential subgroup. Its depth grows by two on doubling. For each N the existing bound for v₂(E) depends doubly logarithmically on H.",
-      "source": "SummandGapValuation.md"
+      "source": "proofs/SummandGapValuation.md"
     },
     {
       "role": "extra",
@@ -28,7 +28,7 @@
     {
       "kind": "written_proof",
       "covers": "support",
-      "source": "SummandGapValuation.md#which-translate-records-the-even-term",
+      "source": "proofs/SummandGapValuation.md#which-translate-records-the-even-term",
       "scope": "For each placement supplies the exact rational coordinates and the pole depth of Q at 2, proves infinite order, and gives the change of depth upon doubling."
     },
     {
@@ -46,15 +46,15 @@
     {
       "kind": "written_proof",
       "covers": "support",
-      "source": "SummandGapDoubling.md",
+      "source": "proofs/SummandGapDoubling.md",
       "scope": "Proves nondivisibility in all placements, exact rank-one and first-digit-one depths, the complete ordinary depth classification, and fixed-label finiteness at any rank. Identifies the remaining high-rank root conditions."
     },
     {
       "kind": "computation",
       "covers": "support",
-      "source": "verify_summand_gap_doubling.gp",
+      "source": "scripts/verify_summand_gap_doubling.gp",
       "domain": "The precise 49+32=81 control on N=34, points Q+2jP for 0≤j<2^(h−1) through h=2,3,4,5, and the single shallow full-group double at N=6.",
-      "command": "uv run --python 3.13 --with cypari==2.5.7 python -B -c 'from cypari import pari; pari.read(\"verify_summand_gap_doubling.gp\")'",
+      "command": "uv run --python 3.13 --with cypari==2.5.7 python -B -c 'from cypari import pari; pari.read(\"scripts/verify_summand_gap_doubling.gp\")'",
       "scope": "PARI 2.15.4 checks the two genuine powers and the missing exponent at 7, four realized coset depths and their square classes, and the abscissa 25/4 of the N=6 double. Arbitrarily deep representatives are proved in the written argument."
     }
   ],

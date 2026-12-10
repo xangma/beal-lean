@@ -17,7 +17,7 @@
     {
       "role": "reported",
       "statement": "The odd terms are squares of genuine powers, the even term is their difference, and its squarefree part divides six. A whole fourth power cannot occur when all three terms are squares. Otherwise a fourth power requires the even exponent to be 3 or 5.",
-      "source": "SquareProductDescent.md"
+      "source": "proofs/SquareProductDescent.md"
     }
   ],
   "claim": "For each rational 1≤K<6, every primitive G=2 equality with H≤R^K belongs to a computable finite list of fixed hyperbolic generalized Fermat equations. In particular there are only finitely many heights. With a fourth-power term, a finite list works at every height without a radical condition.",

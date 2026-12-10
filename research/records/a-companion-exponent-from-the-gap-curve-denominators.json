@@ -6,31 +6,96 @@
   "source": "Results.md#a-companion-exponent-from-the-gap-curve-denominators",
   "based_on": "d14b505d3812f0e7cebbdca52ace7dd70a64e000",
   "hypotheses": [
-    {"role": "setting", "statement": "Take an arbitrary primitive equality X+Y=H in three nonunit whole powers, X>Y>1. The three reduced exponents are independently 4 or odd primes. Set g=X−Y and N=sf(XYHg). Fix N with no restriction on rank, height, even placement or the sizes of the bases."},
-    {"role": "extra", "statement": "Select T=X or T=H on the branch that sf(T) has an odd factor, and take any odd q|sf(T). The equality then gives q|N and e_T|v_q(T) for the actual label e_T on T. The branch can be empty for either term. No residue class of q or shared exponent is assumed."},
-    {"role": "reported", "statement": "For T=Y every actual odd q|Y bounds e_Y in terms of N and q. This gives fixed-N finiteness of heights if sf(Y) has an odd prime divisor.", "source": "SmallerSummandRoots.md#consequence-for-heights"},
-    {"role": "reported", "statement": "On the fixed curve y²=x³−N²x the companion-term charts have abscissae −NY/X and −Ng/H. At odd q of odd multiplicity on T the reduced abscissa denominator has valuation v_q(T)−1. One bounded label on any original term implies finiteness of heights at fixed N.", "source": "SummandGapDoubling.md#finiteness-from-one-bounded-label"}
+    {
+      "role": "setting",
+      "statement": "Take an arbitrary primitive equality X+Y=H in three nonunit whole powers, X>Y>1. The three reduced exponents are independently 4 or odd primes. Set g=X−Y and N=sf(XYHg). Fix N with no restriction on rank, height, even placement or the sizes of the bases."
+    },
+    {
+      "role": "extra",
+      "statement": "Select T=X or T=H on the branch that sf(T) has an odd factor, and take any odd q|sf(T). The equality then gives q|N and e_T|v_q(T) for the actual label e_T on T. The branch can be empty for either term. No residue class of q or shared exponent is assumed."
+    },
+    {
+      "role": "reported",
+      "statement": "For T=Y every actual odd q|Y bounds e_Y in terms of N and q. This gives fixed-N finiteness of heights if sf(Y) has an odd prime divisor.",
+      "source": "proofs/SmallerSummandRoots.md#consequence-for-heights"
+    },
+    {
+      "role": "reported",
+      "statement": "On the fixed curve y²=x³−N²x the companion-term charts have abscissae −NY/X and −Ng/H. At odd q of odd multiplicity on T the reduced abscissa denominator has valuation v_q(T)−1. One bounded label on any original term implies finiteness of heights at fixed N.",
+      "source": "proofs/SummandGapDoubling.md#finiteness-from-one-bounded-label"
+    }
   ],
   "claim": "Does there exist a finite bound C(N) for every actual e_T in the two stated companion cases? Determine whether the signed-root and removed-prime argument proves this on the direct charts or after one of the three degree-two isogenies with a rational two-torsion kernel on the gap curve. State which placements and auxiliary hypotheses any proved bound needs.",
   "connection": "Together with the smaller-summand theorem, both bounds would give finitely many heights at each N whenever an odd prime divides sf(XYH). The only squarefree products left along a fixed-N unbounded sequence would be 1 and 2. The all-square descent rules out class 1 for a least counterexample. Class 2, isolated equalities in finite branches and unbounded N are separate obligations.",
   "method": "Test the two original denominator charts and their images under the three rational degree-two isogenies. For the roots and their ratios check all real embeddings. Compute the valuations at the actual q and at the other poles of the transformed denominator. Test whether the three independent integer powers keep the levels bounded by N while retaining a multiplicative place removed at e_T. A new independent squarefree parameter or an absolute bound on another base prime would be an added hypothesis.",
   "outcome": "open",
   "evidence": [
-    {"kind": "written_proof", "covers": "support", "source": "CompanionGapDenominators.md", "scope": "The 0 and −N kernel images give effective bounds under a second-denominator sign criterion. Two-power CRT controls realize both obstructions together in both placements; their third original term has depth one at 11, and N is free."},
-    {"kind": "written_proof", "covers": "support", "source": "SmallerSummandRoots.md#lowering-at-the-actual-prime", "scope": "Gives the comparison and nonzero trace difference for a divisor of Y on the positive chart."},
-    {"kind": "written_proof", "covers": "support", "source": "SummandGapValuation.md#which-translate-records-the-even-term", "scope": "Identifies the rational point, its three two-torsion translates and their abscissae for all X>Y."},
-    {"kind": "written_proof", "covers": "support", "source": "SummandGapDoubling.md#finiteness-from-one-bounded-label", "scope": "Proves the denominator identity and converts any bounded genuine label into fixed-N finiteness of heights."},
-    {"kind": "reference", "covers": "support", "source": "https://arxiv.org/pdf/2312.08997#page=2", "scope": "Nowroozi–Siksek Theorem 3 uses the real identity component and a fixed elliptic divisibility sequence. Its proof motivates testing the real field and multiplicative place separately on these general points."},
-    {"kind": "written_proof", "covers": "support", "source": "GapPrimeTraces.md#global-powers-and-the-limit-of-the-comparison", "scope": "The preceding argument on the smaller summand leaves forms over the root field even after tests at primes forced by the squarefree allocation."}
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "proofs/CompanionGapDenominators.md",
+      "scope": "The 0 and −N kernel images give effective bounds under a second-denominator sign criterion. Two-power CRT controls realize both obstructions together in both placements; their third original term has depth one at 11, and N is free."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "proofs/SmallerSummandRoots.md#lowering-at-the-actual-prime",
+      "scope": "Gives the comparison and nonzero trace difference for a divisor of Y on the positive chart."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "proofs/SummandGapValuation.md#which-translate-records-the-even-term",
+      "scope": "Identifies the rational point, its three two-torsion translates and their abscissae for all X>Y."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "proofs/SummandGapDoubling.md#finiteness-from-one-bounded-label",
+      "scope": "Proves the denominator identity and converts any bounded genuine label into fixed-N finiteness of heights."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://arxiv.org/pdf/2312.08997#page=2",
+      "scope": "Nowroozi–Siksek Theorem 3 uses the real identity component and a fixed elliptic divisibility sequence. Its proof motivates testing the real field and multiplicative place separately on these general points."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "proofs/GapPrimeTraces.md#global-powers-and-the-limit-of-the-comparison",
+      "scope": "The preceding argument on the smaller summand leaves forms over the root field even after tests at primes forced by the squarefree allocation."
+    }
   ],
   "remaining": "The required q is removable on two real models. To bound e for all designated companions, it remains to control e-indivisible depths on Y or g outside a fixed set, or their mixed signs in a rational row, using the third whole power. The controls omit that power and vary N. Without this step an unbounded level or a failed weight condition at e remains possible in the comparison.",
   "related": [
-    {"relation": "consults", "id": "signed-two-isogeny-levels-on-the-companion-charts"},
-    {"relation": "consults", "id": "a-companion-label-bound-with-a-controlled-second-pole"},
-    {"relation": "extends", "id": "an-odd-prime-bounds-the-smaller-summand-exponent"},
-    {"relation": "depends_on", "id": "one-bounded-label-gives-finite-heights-on-the-summand-gap-curve"},
-    {"relation": "consults", "id": "a-forced-odd-prime-in-the-global-gap-curve-comparison"},
-    {"relation": "consults", "id": "odd-primes-of-the-gap-invariant-in-every-placement"},
-    {"relation": "consults", "id": "descent-from-a-primitive-equality-in-three-squares"}
+    {
+      "relation": "consults",
+      "id": "signed-two-isogeny-levels-on-the-companion-charts"
+    },
+    {
+      "relation": "consults",
+      "id": "a-companion-label-bound-with-a-controlled-second-pole"
+    },
+    {
+      "relation": "extends",
+      "id": "an-odd-prime-bounds-the-smaller-summand-exponent"
+    },
+    {
+      "relation": "depends_on",
+      "id": "one-bounded-label-gives-finite-heights-on-the-summand-gap-curve"
+    },
+    {
+      "relation": "consults",
+      "id": "a-forced-odd-prime-in-the-global-gap-curve-comparison"
+    },
+    {
+      "relation": "consults",
+      "id": "odd-primes-of-the-gap-invariant-in-every-placement"
+    },
+    {
+      "relation": "consults",
+      "id": "descent-from-a-primitive-equality-in-three-squares"
+    }
   ]
 }

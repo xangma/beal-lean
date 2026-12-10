@@ -13,12 +13,12 @@
     {
       "role": "reported",
       "statement": "Two of the bases have prime divisors at most Q. Taking their terms as the signed companions in V^m=±Ez²±Fx² gives an effective cutoff for fixed Q via an exponent bound followed by a height bound.",
-      "source": "ExponentGap.md#using-the-primes-of-the-other-summands"
+      "source": "proofs/ExponentGap.md#using-the-primes-of-the-other-summands"
     },
     {
       "role": "reported",
       "statement": "Under the additional radical inequality H^103≤rad(ABC)^156, a separate theorem gives a stronger asymptotic lower bound on each P(n). The present question includes the complementary range.",
-      "source": "PerfectPowerGap.md#prime-growth-in-each-base-on-the-radical-exceptions"
+      "source": "proofs/PerfectPowerGap.md#prime-growth-in-each-base-on-the-radical-exceptions"
     }
   ],
   "claim": "There is an effectively computable absolute K>0 such that log(log H)≤K Q for every such primitive equality. The logarithms are natural. All labels, prime supports, base multiplicities and the placement of the largest base prime vary.",
@@ -29,7 +29,7 @@
     {
       "kind": "written_proof",
       "covers": "support",
-      "source": "ExponentGap.md#using-the-primes-of-the-other-summands",
+      "source": "proofs/ExponentGap.md#using-the-primes-of-the-other-summands",
       "scope": "Explicit upper bounds on the remaining exponent and on the height for both signs, in terms of the squarefree parts and primes of the companion terms. These give effective finiteness for two fixed supports."
     },
     {
@@ -41,13 +41,13 @@
     {
       "kind": "written_proof",
       "covers": "support",
-      "source": "MedianBasePrime.md",
+      "source": "proofs/MedianBasePrime.md",
       "scope": "An effective unconditional triple-logarithmic rate and an all-height double-logarithmic estimate with cost m². Tracks both orientations, signs, clear constants in the exponent estimate and the remaining growth of the coefficient or base heights."
     },
     {
       "kind": "written_proof",
       "covers": "support",
-      "source": "MedianBasePrime.md#a-linear-bound-at-positive-radical-exponent",
+      "source": "proofs/MedianBasePrime.md#a-linear-bound-at-positive-radical-exponent",
       "scope": "Proves the proposed linear rate on every fixed positive radical-exponent range. A violating sequence would have Q and m growing, log R/log H tending to zero and (log R)log₂R/Q² tending to infinity."
     }
   ],

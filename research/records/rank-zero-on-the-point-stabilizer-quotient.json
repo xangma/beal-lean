@@ -23,7 +23,7 @@
     {
       "kind": "reference",
       "covers": "support",
-      "source": "TwistedPicardPeriod.md#a-selmer-upper-bound-on-the-projective-line-quotient",
+      "source": "proofs/TwistedPicardPeriod.md#a-selmer-upper-bound-on-the-projective-line-quotient",
       "scope": "The calculation identifies a ray-class contribution and a localization intersection. Dimension alone permits both a trivial intersection and a nontrivial one."
     }
   ],
