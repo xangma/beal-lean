@@ -41,6 +41,15 @@
       "scope": "Formally proves odd_companion_char_dvd_of_misses_and_not_pow, odd_square_of_no_odd_sqfree_prime, nonsquare_odd_input_prime, not_dvd_totient_level (p∤φ(256d^2) when p>max(2,P(d))), disjoint_genus_le_shared_genus, trace_factor_le_four_mul, unified_bound_dominates (comparing B(D) with (P−1)/2, M(D), (4t)^{h_D}, and K(D)), and reciprocal_sum_le_eleven_twelfths."
     },
     {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/DisjointWitnessFailure.lean",
+      "revision": "3adc6e183da61a69b0429594e88393aa9807c3e2",
+      "declaration": "Beal.TotalWitnessFailure.odd_third_cofactor_bound",
+      "command": "lake env lean lean/DisjointWitnessFailure.lean",
+      "scope": "For a signed difference of two nonzero pth powers equal to an odd third power, takes FermatLastTheoremFor p and the cofactor alternative as hypotheses. Failure at p forces p into the third base with depth indivisible by p and gives 2p+1≤P. The even-third-term bound and the fixed-D finiteness theorem have written proofs."
+    },
+    {
       "kind": "computation",
       "covers": "support",
       "source": "scripts/verify_common_multiplicity.py",

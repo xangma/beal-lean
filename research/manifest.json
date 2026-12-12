@@ -1,10 +1,10 @@
 {
   "summary": {
-    "total_records": 404,
+    "total_records": 405,
     "outcomes": {
       "bounded": 4,
       "inconclusive": 41,
-      "open": 31,
+      "open": 32,
       "proved": 319,
       "refuted": 9
     },
@@ -2674,6 +2674,38 @@
         }
       ],
       "remaining": "When all three w_T exceed one, every fully normalized chart has genuine denominator primes above B₀. For an odd original label d, w_T is a d-th power, but its size is uncontrolled in this estimate. No bound for min_T w_T in terms of B₀ alone, or algorithm computing the last primitive height in this unrestricted case, follows here. Unbounded P₄ and elimination within any finite cutoff are further gaps for Beal."
+    },
+    {
+      "id": "effective-height-with-bounded-retained-primes",
+      "outcome": "open",
+      "claim": "A single terminating algorithm takes p and L and outputs an integer F(p,L) such that every equality in the setting has H≤F(p,L).",
+      "proofs": [],
+      "lean": [],
+      "scripts": [],
+      "data": [],
+      "related": [
+        {
+          "relation": "consults",
+          "id": "two-bounded-exponents-after-total-witness-failure"
+        },
+        {
+          "relation": "consults",
+          "id": "all-three-exponents-after-total-witness-failure"
+        },
+        {
+          "relation": "consults",
+          "id": "odd-witness-away-from-exponent"
+        },
+        {
+          "relation": "consults",
+          "id": "effective-height-at-fixed-cube-free-product"
+        },
+        {
+          "relation": "consults",
+          "id": "force-forbidden-base-divisor"
+        }
+      ],
+      "remaining": "The coordinates can have prime factors outside the coefficient support. A computable bound for the primes of one suitable coordinate, or another effective height argument using the actual powers, remains to be established. The proposed bound would still depend on p and L."
     },
     {
       "id": "eleven-eleven-p-cm-reduction-and-all-prime-second-case",
@@ -9872,6 +9904,7 @@
         "proofs/TotalWitnessFailure.md"
       ],
       "lean": [
+        "lean/DisjointWitnessFailure.lean",
         "lean/TotalWitnessFailure.lean"
       ],
       "scripts": [

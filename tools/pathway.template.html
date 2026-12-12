@@ -132,7 +132,7 @@
     copy.querySelectorAll("br").forEach(lineBreak => lineBreak.replaceWith(" "));
     for (const item of Array.from(copy.querySelectorAll("msup,msub")).reverse()) {
       const [base, index] = item.children;
-      item.replaceWith(base.textContent + (item.localName === "msup" ? "^" : "_") + index.textContent);
+      item.replaceChildren(base.textContent + (item.localName === "msup" ? "^" : "_") + index.textContent);
     }
     return copy.textContent.replace(/\s+/g, " ").trim();
   }

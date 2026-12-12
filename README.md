@@ -6,11 +6,11 @@
 
 ## Current direction
 
-### For X⁵+Y³=Z^p, do p∤XY hold for all p≥11 when 30|Z (Class (E)), does p∤X hold in Class (S) across density 17/24 (10 classes mod 60 + 1/3 of {7,13,37,43} mod 60), and do the stated Class (Z) prime-divisor exclusions give p|X ⇒ Class (Z) on density 31/48 without 30∤Z?
+### Can the exponent and the largest retained prime give a computable height bound?
 
-**Yes — alongside four newly verified unconditional results across $(11,11,p)$, $(19,19,n)$, $(3,4,p)$, and reciprocal witnesses for $H\le R^5$.** First, extending [`ThreeFivePSecondCase.md`](proofs/ThreeFivePSecondCase.md) on **$X^5+Y^3=Z^p$** (unconditional on Darmon's Large Image Conjecture, GRH, and $abc$): (1) in **Class `(E)`** ($30\mid Z$), multiplicative reduction at $(2)$ forces $a_{(2)}(g)\equiv\pm5\pmod{\mathfrak P}$ against the complete LMFDB bound $|a_{(2)}(g)|\le4$ at level $\mid(45)$, proving reducibility and **$p\nmid XY$ for every prime $p\ge11$** (zero exceptions, including $\mathcal P_{\ge11}$); (2) in **Class `(S)`**, **$p\nmid X$ holds on $10$ classes mod $60$** (density $5/8$, adding $\{17,23,47,49,53\}$) plus the Chebotarev subset $5\mid a_p(\texttt{27a1})$ on $\{7,13,37,43\}\pmod{60}$ (combined density $17/24$), forcing **$p\mid X\Rightarrow$ Class `(Z)` on density $31/48$** ($9$ full classes + Chebotarev $4$) and the three-way trichotomy on density $7/8$ **without** assuming $30\nmid Z$; and (3) in **Class `(Z)`**, Frobenius comparisons exclude $\ell\equiv7,13\pmod{15}$ in $Y$ (and $\ell\equiv11\pmod{15}$ when $p\equiv2,3\pmod5$), force $\ell^4\equiv1\pmod{10p}$ on $\ell\mid Z$ when $p\not\equiv1\pmod5$, and pin $Z\equiv\pm1\pmod{10p}$ when additionally $p\equiv3\pmod4$. [$(3,5,p)$ extended proof](proofs/ThreeFivePExtended.md) · [$(3,5,p)$ extended checks](scripts/verify_three_five_p_extended.py) · [$(3,5,p)$ extended Lean](lean/ThreeFivePExtended.lean) · [Summary and scope](Results.md#class-e-class-s-and-class-z-exclusions-for-3-5-p) · [Research record](research/records/three-five-p-class-e-s-z-exclusions.json)
+Every primitive equality $X+Y=H$ in three powers either supplies a prime for the modular comparison or admits two exponents bounded in terms of $D$, the product of the primes occurring to odd multiplicity in $XYH$. If every eligible prime test fails, each of the three terms admits a bounded exponent, and each fixed $D$ permits only finitely many heights. The proof gives no numerical height cutoff. On the other branch the modular argument still needs an incompatible prime divisor on the designated base. [Two bounded exponents](proofs/TotalWitnessFailure.md) · [Three bounded exponents](proofs/AllThreeTotalFailure.md) · [Forbidden divisor](research/records/force-forbidden-base-divisor.json)
 
-In parallel: (a) on **$a^{11}+b^{11}=c^p$**, level lowering and exact $11\times11$ Brandt matrices on $B=(-1,-1)_{\mathbb Q(\zeta_{11})^+}$ prove **unconditional CM reduction $\bar\rho_{J_{11}(a,b),\mathfrak p}\simeq\bar\rho_{J_0,\mathfrak P}\otimes\chi$ for all $p\notin\{2,3,11\}$** and **unconditional all-prime exclusion of $p\mid c$ for every prime $p\ge2$** (hence $4\mid ab$ and $\gcd(22n,c)=1$ for all $n\ge2$); (b) on **$a^{19}+b^{19}=dc^p$** ($p\ge5, p\ne19$, no $\ell\equiv1\pmod{19}$ dividing $d$) and **$a^{19}+b^{19}=c^n$** ($n\ge2$), twisting Freitas's Type-I curve over $K_0\subset\mathbb Q(\zeta_{19})^+$ and computing exact $39\times39$ Brandt determinant GCDs at $q=7,11$ prove **$v_2(ab)\ne1$ unconditionally**; (c) on **$A^4+b^3=c^p$** ($p\ge11$), refined $H_8/\mathrm{Dic}_{12}$ symplectic criteria eliminate $X_{\texttt{96a1}}^-(p)$ and $X_{\texttt{864c1}}^-(p)$, nodal/mod-3 sign-pinning + Sturm $B=288$ give **all-prime $p\nmid c$ on $p\equiv11,17,23\pmod{24}$** (density $3/8$, plus $2p,3p\nmid c$), **all-prime $p\mid b$ exclusion on $7\pmod{12}$** (with $2\mid A$ or $b\equiv-2\pmod8$), complete second-case exclusions at **$p=13, 1093$**, and **density-$1$ second-case exclusion on all 25 non-CM cells** mod $(36,24)$; and (d) across all **52 residual reciprocal-witness equations** $A^p+p^i B^p=2^j 3^k C^p$ with **$v_2(2^j 3^k C^p)\ge5$**, Wiles Theorem 2.14 + Mazur–Kenku + Kraus–Oesterlé + traces at $11,43,61$ eliminate all 52 triples unconditionally, establishing **off-diagonal reciprocal witnesses for all $H\le R^5$** when stacked on [`ReciprocalWitnesses.md`](proofs/ReciprocalWitnesses.md). [$(11,11,p)$ proof](proofs/ElevenElevenPCMAndSecondCase.md) · [$(11,11,p)$ record](research/records/eleven-eleven-p-cm-reduction-and-all-prime-second-case.json) · [$(19,19,n)$ proof](proofs/NineteenNineteenNTwoAdic.md) · [$(19,19,n)$ record](research/records/nineteen-nineteen-n-two-adic-exclusion.json) · [$(3,4,p)$ proof](proofs/ThreeFourPSymplecticSecondCase.md) · [$(3,4,p)$ record](research/records/three-four-p-symplectic-and-second-case-exclusions.json) · [Reciprocal-witnesses V2 proof](proofs/ReciprocalWitnessesV2.md) · [Reciprocal-witnesses V2 record](research/records/reciprocal-witnesses-v2-ge-5.json)
+Choose any actual prime exponent $p\ge5$. A retained prime is an odd prime $\ell\ne p$ on another term whose multiplicity is indivisible by $p$. Suppose all retained primes for this choice are at most $L$, with $L=2$ covering a test that fails completely. Can one compute a bound $H\le F(p,L)$ even as $D$ and the other two exponents vary? The next test is whether the three whole powers put a coordinate of a resulting diagonal equation on a known finite set of primes, so that an effective height estimate applies. [Test and remaining gap](Results.md#effective-height-with-bounded-retained-primes) · [Research record](research/records/effective-height-with-bounded-retained-primes.json)
 
 ## Pathways to resolving the conjecture
 
@@ -262,6 +262,7 @@ flowchart TD
     DSB --> WBA["A retained prime or two bounded<br/>exponents for every equality"]
     GQB --> WBA
     BSO --> WBA
+    WBA -.-> WHL["Active · Bound the height from one exponent<br/>and its retained primes"]
     WBA --> B3T["All three terms have bounded<br/>labels on total failure"]
     B3T --> WTF["Even prime labels and shared primes<br/>force P(D) > 1.34 × 10¹⁶ on total failure"]
     SW --> WTF
@@ -391,7 +392,7 @@ flowchart TD
     BCP -->|Three distinct primes in every remaining failure| WDP["Each term prime to six has two<br/>distinct whole prime exponents"]
     WDP -->|Each label is its only odd witness| WQG["Both primes satisfy mutual congruences<br/>modulo their squares"]
     WDP -.-> WRP["Parked · Force a different odd witness<br/>at one of the two whole prime exponents"]
-    class S35 active
+    class WHL active
 click B "lean/Beal.lean"
 click SC "#a-smaller-sum-in-the-same-square-classes"
 click SM "#minimum-height-conic-descent"
@@ -496,6 +497,7 @@ click SHDEG "#bounded-trace-degree-on-the-signed-halves"
 click ORSQ "#reciprocal-primes-from-two-odd-squares"
 click DSB "#two-bounded-exponents-on-disjoint-witness-failure"
 click WBA "#two-bounded-exponents-on-total-witness-failure"
+click WHL "#current-direction"
 click B3T "#all-three-exponents-on-total-witness-failure"
 click WTF "#wieferich-restrictions-on-total-witness-failure"
 click W35 "#retained-witnesses-through-exponent-3510"
