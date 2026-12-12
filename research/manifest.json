@@ -1,17 +1,17 @@
 {
   "summary": {
-    "total_records": 405,
+    "total_records": 408,
     "outcomes": {
       "bounded": 4,
       "inconclusive": 41,
-      "open": 32,
-      "proved": 319,
+      "open": 33,
+      "proved": 321,
       "refuted": 9
     },
     "active_cone_counts": {
-      "proofs": 176,
-      "lean": 66,
-      "scripts": 95,
+      "proofs": 177,
+      "lean": 67,
+      "scripts": 96,
       "data": 3
     }
   },
@@ -148,6 +148,7 @@
       "proofs/ReciprocalWitnesses.md",
       "proofs/ReciprocalWitnessesV2.md",
       "proofs/RetainedPrimeAllocations.md",
+      "proofs/RetainedPrimeHeight.md",
       "proofs/RootUnitPairs.md",
       "proofs/SecondCase23pDensity.md",
       "proofs/SecondCase33pDensity.md",
@@ -233,6 +234,7 @@
       "lean/PairedSquareTargets.lean",
       "lean/ReciprocalWitnesses.lean",
       "lean/ReciprocalWitnessesV2.lean",
+      "lean/RetainedPrimeHeight.lean",
       "lean/RootUnitPairs.lean",
       "lean/SecondCase23pDensity.lean",
       "lean/SecondCase33pDensity.lean",
@@ -326,6 +328,7 @@
       "scripts/verify_rational_cube_partitions.py",
       "scripts/verify_reciprocal_radical.py",
       "scripts/verify_reciprocal_witnesses_v2.py",
+      "scripts/verify_retained_prime_charts.py",
       "scripts/verify_root_unit_pairs.py",
       "scripts/verify_second_case_23p_density.py",
       "scripts/verify_second_case_33p_density.py",
@@ -1699,6 +1702,40 @@
       "remaining": "The norm inference at an individual prime is closed. For a genuine three-power equality, the global ordinary unit class and the two companion powers may still constrain which rational primes actually divide E. A positive signed contribution would require at least one good intrinsic cofactor divisor satisfying every missing signed congruence. The control makes no assertion on all other divisors even of its own E. The unconditional existence of a rational common prime remains open."
     },
     {
+      "id": "companion-exponent-from-a-retained-prime",
+      "outcome": "open",
+      "claim": "There is a terminating algorithm returning B(p,L) such that every such r on each companion carrying a retained prime satisfies r≤B(p,L).",
+      "proofs": [
+        "proofs/RetainedPrimeHeight.md"
+      ],
+      "lean": [],
+      "scripts": [],
+      "data": [],
+      "related": [
+        {
+          "relation": "consults",
+          "id": "effective-height-with-bounded-retained-primes"
+        },
+        {
+          "relation": "consults",
+          "id": "three-large-denominators-with-bounded-retained-primes"
+        },
+        {
+          "relation": "consults",
+          "id": "two-bounded-exponents-after-total-witness-failure"
+        },
+        {
+          "relation": "consults",
+          "id": "force-forbidden-base-divisor"
+        },
+        {
+          "relation": "consults",
+          "id": "omitted-primes-in-a-bounded-conductor-frey-comparison"
+        }
+      ],
+      "remaining": "Prove an effective bound for these actual exponents with the full allowed coefficient and sign range. A modular proof would need an applicable comparison and a nonzero obstruction at the supplied prime. Finiteness at fixed p,L gives no computable bound by itself."
+    },
+    {
       "id": "companion-power-rescalings-at-a-base-prime",
       "outcome": "proved",
       "claim": "The powered and compressed reductions have the same possible sets of vanishing coordinates. A primitive axis point w=0 exists exactly for equal coefficient cosets D modulo J=(Fq×)ᵖ. In that case all primitive points have w=0 exactly when D avoids [(1+h)⁻¹] for h∈J∪{0}, h≠−1. For arbitrary r,s the extra condition to scale two nonzero compressed roots h,k is h/k∈(Fq×)^gcd(r,s). In the coprime case every good q≥p⁴ admits an all-unit point over ℚ_q, so a local forced q≡1 mod p satisfies p<q<p⁴.",
@@ -2679,7 +2716,9 @@
       "id": "effective-height-with-bounded-retained-primes",
       "outcome": "open",
       "claim": "A single terminating algorithm takes p and L and outputs an integer F(p,L) such that every equality in the setting has H≤F(p,L).",
-      "proofs": [],
+      "proofs": [
+        "proofs/RetainedPrimeHeight.md"
+      ],
       "lean": [],
       "scripts": [],
       "data": [],
@@ -2705,7 +2744,7 @@
           "id": "force-forbidden-base-divisor"
         }
       ],
-      "remaining": "The coordinates can have prime factors outside the coefficient support. A computable bound for the primes of one suitable coordinate, or another effective height argument using the actual powers, remains to be established. The proposed bound would still depend on p and L."
+      "remaining": "For arbitrary primitive exact equalities, no computable upper bound for Q in terms of p,L has been obtained. Large p-divisible depths can occur in every denominator under the tested local conditions. To finish this route one must use exact global addition on those same three whole powers to bound the outside support of at least one term. General failure at the single label (L=2) also remains open."
     },
     {
       "id": "eleven-eleven-p-cm-reduction-and-all-prime-second-case",
@@ -7130,6 +7169,30 @@
       "remaining": "After absorbing powers already in the bases the left exponents can still be coprime. In that case the prime count can be vacuous."
     },
     {
+      "id": "prime-size-in-each-term-with-bounded-retained-primes",
+      "outcome": "proved",
+      "claim": "There is an effective absolute C with log log H < Cp max{Q,p(L+log p)}. If log log H ≥ Cp²(L+log p), each of the three terms has its own prime outside S greater than (log log H)/(Cp), with depth divisible by lcm(p,r) for each actual label r there. An effective height ceiling depending only on p,L follows, in particular, when a companion with label r≠p has a pth-power-free base outside S.",
+      "proofs": [
+        "proofs/RetainedPrimeHeight.md"
+      ],
+      "lean": [
+        "lean/RetainedPrimeHeight.lean"
+      ],
+      "scripts": [],
+      "data": [],
+      "related": [
+        {
+          "relation": "consults",
+          "id": "effective-height-with-bounded-retained-primes"
+        },
+        {
+          "relation": "consults",
+          "id": "median-largest-base-prime-and-height"
+        }
+      ],
+      "remaining": "The primes forced by this estimate have p-divisible multiplicity. The full question needs an upper bound depending on p,L for the largest outside prime on at least one term. It would still leave p,L free and isolated candidates possible."
+    },
+    {
       "id": "prime-to-six-valuation-product-in-the-modular-degree",
       "outcome": "proved",
       "claim": "The largest divisor J prime to six of the product of vℓ(T) over all odd primes ℓ dividing T divides δ. For each η>0, J≤δ^η once N exceeds an effective threshold depending only on η.",
@@ -9679,6 +9742,26 @@
       "data": [],
       "related": [],
       "remaining": "The first case p∤Abc away from the symplectic exclusions of Theorem A (notably the 25 non-CM cells on p≡1,5,7,11,19,23 mod 24 where X⁺_{864*}(p)(ℚ) may have rational points), the 17 surviving primes ≤10000 for p|c (and 36 primes ≤5000 for p|b), the density-0 Open-Image collision set ℰ, and p=11 CM bounds for 27a1/288a1 (without GRH) remain open."
+    },
+    {
+      "id": "three-large-denominators-with-bounded-retained-primes",
+      "outcome": "proved",
+      "claim": "There are positive pairwise coprime nonunit terms with maximal power exponents p,r,s, pth-power-free coefficients 1,8,9, and one distinct prime qᵢ>B in each root denominator. Their defect T₃−T₁−T₂ is positive, divisible by m and divisible by one power beyond the full occupied depth at each of 2,3,q₁,q₂,q₃. The sole odd prime different from p at p-indivisible depth is 3.",
+      "proofs": [
+        "proofs/RetainedPrimeHeight.md"
+      ],
+      "lean": [],
+      "scripts": [
+        "scripts/verify_retained_prime_charts.py"
+      ],
+      "data": [],
+      "related": [
+        {
+          "relation": "consults",
+          "id": "effective-height-with-bounded-retained-primes"
+        }
+      ],
+      "remaining": "No triple produced here has exact global addition. The full height statement for primitive equalities, including the separate L=2 case, remains open."
     },
     {
       "id": "three-orders-in-a-square-norm-lehmer-pair",
