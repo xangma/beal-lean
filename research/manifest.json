@@ -1,17 +1,17 @@
 {
   "summary": {
-    "total_records": 418,
+    "total_records": 420,
     "outcomes": {
       "bounded": 4,
       "inconclusive": 41,
       "open": 36,
-      "proved": 328,
+      "proved": 330,
       "refuted": 9
     },
     "active_cone_counts": {
-      "proofs": 182,
-      "lean": 72,
-      "scripts": 97,
+      "proofs": 183,
+      "lean": 73,
+      "scripts": 98,
       "data": 3
     }
   },
@@ -115,6 +115,7 @@
       "proofs/MiddleBaseLocalization.md",
       "proofs/MiddleRayRanks.md",
       "proofs/MiddleReciprocity19.md",
+      "proofs/MixedOddTarget.md",
       "proofs/MixedPowerAssignments.md",
       "proofs/MixedPrimitiveLists.md",
       "proofs/ModularDegree.md",
@@ -233,6 +234,7 @@
       "lean/HeightBaseFrobenius.lean",
       "lean/IntrinsicFactorMultipliers.lean",
       "lean/MarkedTenSquare.lean",
+      "lean/MixedOddTarget.lean",
       "lean/NineteenNineteenNTwoAdic.lean",
       "lean/OddCompanionWitness.lean",
       "lean/OddMultiplicityHeight.lean",
@@ -326,6 +328,7 @@
       "scripts/verify_median_base_prime.py",
       "scripts/verify_median_power_remainders.py",
       "scripts/verify_mixed_list_transfers.py",
+      "scripts/verify_mixed_odd_target.py",
       "scripts/verify_mixed_power_assignments.py",
       "scripts/verify_nineteen_nineteen_n_two_adic.py",
       "scripts/verify_norm_one_cubic_factor.gp",
@@ -5792,6 +5795,36 @@
       "remaining": "No fixed positive lower bound for log R/log H is supplied by an unrestricted equality. The effective constants for fixed γ do not settle uniformity as γ tends to zero."
     },
     {
+      "id": "median-exponent-from-mixed-and-quartic-comparisons",
+      "outcome": "open",
+      "claim": "Is there a computable G(L) such that if both labels of the pair exceed G(L), either neither term of the pair has a prime in [5,L], or for each member with such a prime both its companions have P₃>L and P₄>L? P_d(W) is the largest prime whose multiplicity in W is not divisible by d, or 1 if absent.",
+      "proofs": [
+        "proofs/MixedOddTarget.md"
+      ],
+      "lean": [],
+      "scripts": [],
+      "data": [],
+      "related": [
+        {
+          "relation": "consults",
+          "id": "simultaneous-large-odd-labels-and-companion-prime-depths"
+        },
+        {
+          "relation": "consults",
+          "id": "odd-target-bound-from-a-cube-and-a-square"
+        },
+        {
+          "relation": "consults",
+          "id": "odd-target-bound-from-one-quartic-coefficient"
+        },
+        {
+          "relation": "consults",
+          "id": "two-exponents-from-the-squarefree-part-of-the-product"
+        }
+      ],
+      "remaining": "Justify the even-target implication and determine precisely which placements the equality itself covers. The proposed disjunction would still allow both large coefficients and missing small target primes."
+    },
+    {
       "id": "median-height-from-either-power-remainder",
       "outcome": "proved",
       "claim": "Let L=log log H. With x_d=log E_d, at every height L≤400Q+min(x₂/2+2log(2+x₂), 2x₃+6log(2+x₃)). Hence L≤402Q+5min(x₂,x₃). If either log(E_d/J)≤b(Q+log J), for fixed b≥0, then L≤(402+5b)(Q+log J) regardless of the other exclusive support.",
@@ -6455,17 +6488,20 @@
     },
     {
       "id": "odd-target-bound-from-a-cube-and-a-square",
-      "outcome": "open",
-      "claim": "Is there one computable G bounding r by G(min(B_T,C_T))? B_T is the one-coefficient quartic bound parameter. C_T is the minimum over both orders of max(5,P(a),P(b),t₅), with P(1)=1 and t₅ the least prime ≥5 dividing T. Set C_T infinite if none exists.",
+      "outcome": "proved",
+      "claim": "For both odd non-fourth targets independently and every actual prime label r≥5, r≤F(min(B_T,C_T)), using the existing quartic function. B_T is the one-coefficient quartic parameter. C_T minimizes max(5,P(a),P(b),t₅) over the two companion orders, with P(1)=1 and t₅ the least prime ≥5 dividing T, or infinity if absent. At finite C_T=L one can additionally bound r by max(163,L,(1+L)^(2g_L)), with g_L the dimension of weight-two cusp forms on Γ₀ of level 2^8·3^5 times the product of q² for primes 5≤q≤L.",
       "proofs": [
+        "proofs/MixedOddTarget.md",
         "proofs/QuarticInertia.md"
       ],
-      "lean": [],
+      "lean": [
+        "lean/MixedOddTarget.lean"
+      ],
       "scripts": [],
       "data": [],
       "related": [
         {
-          "relation": "consults",
+          "relation": "depends_on",
           "id": "odd-target-bound-from-one-quartic-coefficient"
         },
         {
@@ -6481,7 +6517,7 @@
           "id": "two-exponents-from-the-squarefree-part-of-the-product"
         }
       ],
-      "remaining": "The mixed bound and its simultaneous implications for the two odd labels are unproved. No fixed bound on the coefficient primes or on the trace prime is assumed."
+      "remaining": "No simultaneous ceiling in the squarefree part alone follows. The target may lack a bounded trace prime and every companion order may have a growing coefficient prime. Two bounded labels at fixed squarefree part would still leave an ineffective finiteness step and isolated candidates."
     },
     {
       "id": "odd-target-bound-from-one-quartic-coefficient",
@@ -9104,6 +9140,40 @@
         }
       ],
       "remaining": "The controls are two-power equalities. Prescribing the extra global power on nw³ imposes conditions at all its prime factors and is the missing step in the unresolved two-cube branch."
+    },
+    {
+      "id": "simultaneous-large-odd-labels-and-companion-prime-depths",
+      "outcome": "proved",
+      "claim": "At L≥max(5,P(D)), each odd target of label above F(L) carrying a prime at most L forces P₄>L on both companions. A prime in [5,L] on that target forces P₃>L there too. Thus if both odd targets supply such primes and both labels exceed F(L), every term has both P₃>L and P₄>L. Even without prescribed primes, unless both odd terms are squares the two large labels force this joint conclusion on E and at least one odd term. The detecting primes may differ.",
+      "proofs": [
+        "proofs/MixedOddTarget.md"
+      ],
+      "lean": [
+        "lean/MixedOddTarget.lean"
+      ],
+      "scripts": [
+        "scripts/verify_mixed_odd_target.py"
+      ],
+      "data": [],
+      "related": [
+        {
+          "relation": "depends_on",
+          "id": "odd-target-bound-from-a-cube-and-a-square"
+        },
+        {
+          "relation": "consults",
+          "id": "finiteness-with-cubes-or-fourths-outside-fixed-primes"
+        },
+        {
+          "relation": "consults",
+          "id": "two-exponents-from-the-squarefree-part-of-the-product"
+        },
+        {
+          "relation": "consults",
+          "id": "odd-multiplicity-prime-on-an-odd-term"
+        }
+      ],
+      "remaining": "Large trace primes, both odd squares, simultaneous large coefficients and varying D remain possible in the estimates. No single prime has been forced to detect both losses. The weakened controls do not realize three global higher powers."
     },
     {
       "id": "simultaneous-local-norm-roots-without-a-higher-even-half",

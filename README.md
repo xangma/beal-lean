@@ -6,13 +6,13 @@
 
 ## Current direction
 
-### Can a cube and a square lower the cost of bounding an odd exponent?
+### What must happen if any two exponents are large?
 
-For either odd term $T$ in a primitive $X+Y=H$, the [quartic comparison](proofs/QuarticInertia.md) now bounds its exponent using just **one** companion’s primes of multiplicity 2 modulo 4, together with the companions’ squarefree parts and a divisor of $T$. We can choose the cheaper companion. If both contain large primes of this kind, the bound can still grow.
+The [cube and square comparison](proofs/MixedOddTarget.md) gives a second exponent bound for either odd term of $X+Y=H$. We can use whichever bound is smaller. At fixed $D=\operatorname{sf}(XYH)$, if both odd terms have very large least exponents and are not both squares, the even term and at least one odd term must each have large primes whose multiplicities fail divisibility by three and by four. **The two primes can differ.** [Exact thresholds](Results.md#cube-and-square-comparison-for-an-odd-target)
 
-Try writing one companion as a cube times a cube-free coefficient and the other as a square times a squarefree coefficient. A prime of multiplicity six disappears from either coefficient, even though it can obstruct the quartic argument. Can this give a second bound for the same exponent? [Research record](research/records/odd-target-bound-from-a-cube-and-a-square.json)
+The two largest least exponents could instead belong to an odd term and the even term. Can the same argument cover that pair? Check reduction at two for the even target and identify when the equation supplies a small target prime for the trace comparison. [Research record](research/records/median-exponent-from-mixed-and-quartic-comparisons.json)
 
-**Fallback.** Keep the [quartic bound](Results.md#projective-conductor-of-the-quartic-comparison) whenever the mixed comparison costs more or lacks a target prime above three. Neither the coefficients nor a small trace prime are uniformly controlled. The [conditional abc cutoff](Results.md#effective-abc-at-the-beal-search-threshold) remains far beyond direct search.
+**Fallback.** The [quartic estimate](proofs/QuarticInertia.md) still covers odd targets supported only at three. Large coefficient primes and the absence of small target divisors remain open. The [conditional abc cutoff](Results.md#effective-abc-at-the-beal-search-threshold) remains beyond direct search.
 
 ## Pathways to resolving the conjecture
 
@@ -97,7 +97,8 @@ flowchart TD
     H -->|Assuming OpenAI effective abc| F["Fallback · A finite range for all exponents<br/>remains to be checked"]
     F --> ABCUT["Retired · Tune the existing abc probes<br/>to reach the search threshold"]
     K4OT --> QNEW["Odd exponent bound needs only one<br/>companion’s depth-two primes"]
-    QNEW -.-> MIXOT["Active · Can a cube and a square<br/>lower the bound further?"]
+    QNEW --> MIXOT["Use the smaller of two bounds<br/>on either odd exponent"]
+    MIXOT -.-> MPAIR["Active · Test any pair of large labels<br/>including the even term"]
     H -->|Test the wider estimate on Nitaj’s cubic| CP["On the Cohn family the estimate forces<br/>a large product of new primes of multiplicity one"]
     CP -.-> CH["Parked · Prove the wider height estimate<br/>along the Cohn family"]
     M -->|Odd prime of multiplicity indivisible by p| FI5["Full mod-p image for every prime p ≥ 5<br/>excludes classical CM comparison forms"]
@@ -401,7 +402,7 @@ flowchart TD
     BCP -->|Three distinct primes in every remaining failure| WDP["Each term prime to six has two<br/>distinct whole prime exponents"]
     WDP -->|Each label is its only odd witness| WQG["Both primes satisfy mutual congruences<br/>modulo their squares"]
     WDP -.-> WRP["Parked · Force a different odd witness<br/>at one of the two whole prime exponents"]
-    class MIXOT active
+    class MPAIR active
 click B "lean/Beal.lean"
 click SC "#a-smaller-sum-in-the-same-square-classes"
 click SM "#minimum-height-conic-descent"
@@ -513,7 +514,8 @@ click WCPX "#matching-curves-at-the-characteristic-prime"
 click K4OT "#odd-term-exponent-bounds"
 click ABCUT "#abc-probe-budget"
 click QNEW "#quartic-ordering"
-click MIXOT "#current-direction"
+click MIXOT "#mixed-odd-bound"
+click MPAIR "#current-direction"
 click B3T "#all-three-exponents-on-total-witness-failure"
 click WTF "#wieferich-restrictions-on-total-witness-failure"
 click W35 "#retained-witnesses-through-exponent-3510"
@@ -742,6 +744,7 @@ Each route links to its hypotheses and evidence. The [full results catalogue](Re
 | <a name="retained-witnesses-through-exponent-3510"></a>Retained witnesses through exponent 3510 | Good-reduction FNS trace checks eliminate $(3,4,1093)$ in both placements and even-fourth-power $(4,3,3511)$ under total witness failure, proving an unconditional retained odd witness for every primitive equality with $\max I\le3510$ and leaving only three exponent-$3511$ cases below $6.7\times10^{15}$. [Proof](proofs/WitnessThrough3510.md) · [Python](scripts/verify_witness_through_3510.py) · [Lean](lean/WitnessThrough3510.lean) · [Record](research/records/retained-witness-through-exponent-3510.json) |
 | <a name="wieferich-restrictions-on-total-witness-failure"></a>Wieferich restrictions on total witness failure | Verifying $C(1093)$ and $C(3511)$ bars $1093$ and $3511$ from dividing $v_2(E)$ or labelling $E$, forcing $P(D)>1.34\times10^{16}$ for any even or shared prime label $\ge5$, collapsing $P(D)\le1.34\times10^{16}$ and $\max I\le6.7\times10^{15}$ onto the disjoint all-Wieferich branch, and requiring two unknown Wieferich primes $>6.7\times10^{15}$ for any extra label $>(4M(D))^g$. [Proof](proofs/WieferichTotalFailure.md) · [Python](scripts/verify_wieferich_even_label.py) · [Lean](lean/WieferichTotalFailure.lean) · [Record](research/records/wieferich-restrictions-on-total-witness-failure.json) |
 | <a name="companion-exponent-from-a-retained-prime"></a>A second exponent from a retained prime | For any actual prime exponent $p\ge5$, let $L$ bound all odd primes $\ell\ne p$ whose multiplicity in $XYH$ is indivisible by $p$. Every reduced label $r$ on a term containing such a prime satisfies $r\le B(p,L)$. This covers all placements and includes $\ell=3$. No bound on the primes of the designated base is needed. [Written proof](proofs/CompanionExponent.md) · [Lean identities](lean/CompanionExponent.lean) · [Record](research/records/companion-exponent-from-a-retained-prime.json) |
+| <a name="mixed-odd-bound"></a>Cube and square comparison | A prime of multiplicity six can disappear from the cube coefficient while remaining in the quartic coefficient. The better order and model bound either odd label in terms of the remaining primes. [Proof](proofs/MixedOddTarget.md) · [Bound](research/records/odd-target-bound-from-a-cube-and-a-square.json) · [Consequences](research/records/simultaneous-large-odd-labels-and-companion-prime-depths.json) |
 | <a name="quartic-ordering"></a>One ordering for the quartic curve | Away from the label, only the first companion retains odd primes of multiplicity 2 modulo 4. Minimizing over both orders strengthens the bound on either odd non-fourth target. The equation has not been shown to clear both orders’ obstructions. [Proof](proofs/QuarticInertia.md) · [Criterion](research/records/quartic-inertia-and-the-common-ordering.json) · [Bound](research/records/odd-target-bound-from-one-quartic-coefficient.json) |
 | <a name="odd-term-exponent-bounds"></a>Exponents on both odd terms | Each odd term admits a reduced label at most $F(P_4)$, with every label bounded on an odd term that is not a fourth power. The two odd terms need no shared exponent. [Proof](proofs/OddQuarticExponents.md) · [Lean](lean/OddQuarticExponents.lean) · [Record](research/records/two-odd-term-exponents-from-the-fourth-power-free-part.json) |
 | <a name="large-primes-on-each-whole-term"></a>Large primes on each whole term | Let $S$ consist of $p$ and the primes at most $L$, with $L=2$ allowed if none are retained. For an effective absolute $C$, once $\log\log H\ge Cp^2(L+\log p)$ each term has its own prime outside $S$ exceeding $(\log\log H)/(Cp)$. Its multiplicity is divisible by both $p$ and that term's exponent. In particular a prime-power companion that is not a $p$th power cannot occur above this threshold. [Proof](proofs/RetainedPrimeHeight.md#an-effective-bound-in-terms-of-one-denominator) · [Record](research/records/prime-size-in-each-term-with-bounded-retained-primes.json) |

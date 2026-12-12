@@ -738,7 +738,21 @@ At `c4ebc60` replayed `lake env lean lean/QuarticInertia.lean` and `lake env lea
 
 ## Cube and square comparison for an odd target
 
-Write $U=ax^3$, $V=by^2$ with $a$ cube-free and $b$ squarefree. For the least prime $t_5\ge5$ dividing $T$, minimize $\max(5,P(a),P(b),t_5)$ over the two orders to obtain $C_T$. Set $C_T=\infty$ if no such prime exists. Is $r$ bounded by a computable function of $\min(B_T,C_T)$? The equality supplies the decompositions, with no bound on either cost. [Research record](research/records/odd-target-bound-from-a-cube-and-a-square.json)
+For either odd non-fourth term $T=z^r$ with any actual prime label $r\ge5$, write its companions as $U=ax^3$, $V=by^2$ with $a$ cube-free and $b$ squarefree. Minimize $\max(5,P(a),P(b),t_5)$ over both orders to obtain $C_T$, with $t_5$ the least prime of $T$ above three. If absent set $C_T=\infty$. At every height
+$$
+ r\le F(\min(B_T,C_T)).
+$$
+Here $B_T$ is the [quartic parameter](proofs/QuarticInertia.md#a-bound-using-only-one-set-of-depth-two-primes). The [mixed proof](proofs/MixedOddTarget.md) gives a sharper bound via the dimension of a space of weight-two cusp forms when $C_T$ is finite. The curve retains 3 when it divides the target, so 3 cannot replace $t_5$. [Bound record](research/records/odd-target-bound-from-a-cube-and-a-square.json)
+
+**Simultaneous consequence.** Let $L\ge5$ cover all primes in $D=\operatorname{sf}(XYH)$. If an odd term has least label above $F(L)$ and a prime in $[5,L]$, each companion has a prime above $L$ of multiplicity indivisible by three and one above $L$ of multiplicity indivisible by four. They may differ, with respective multiplicities $4$ or $8$ and $6$ modulo twelve. If both odd labels exceed the threshold, parity and coprimality supply at least one such target unless both odd terms are squares. Two such targets force both tests on all three terms. [Proof](proofs/MixedOddTarget.md#simultaneous-growth-on-the-two-odd-terms) · [Growth record](research/records/simultaneous-large-odd-labels-and-companion-prime-depths.json)
+
+The [controls](proofs/MixedOddTarget.md#gain-and-limitation) show arbitrarily different costs and missing small trace primes on weakened inputs. Neither has three global higher powers. Unbounded coefficients and trace primes still prevent a uniform bound.
+
+At `a7db2e4` replayed `lake env lean lean/MixedOddTarget.lean` (six algebraic and arithmetic sublemmas with standard axioms) and `python3 -B scripts/verify_mixed_odd_target.py` (4,096 depth masks, 4,096 two-target tests, residues and lifting inputs). The conductor, level lowering, trace norm and global implications are written proofs.
+
+## Two large exponents in any placement
+
+For the least reduced labels on any two terms above a computable threshold depending on $L$, does each of those terms with a prime in $[5,L]$ force both multiplicity tests on both companions? The odd-target argument leaves the even target to check. Neither member of the pair is assumed to have a prime in this interval. [Research record](research/records/median-exponent-from-mixed-and-quartic-comparisons.json)
 
 ## Full second-case exclusions for two cubes and 2-3-p
 
