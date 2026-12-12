@@ -1,0 +1,53 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "finiteness-from-the-median-of-cube-and-fourth-power-remainders",
+  "question": "Can we prove finiteness without bounding the small target primes?",
+  "source": "Results.md#finiteness-with-two-controlled-power-remainders",
+  "based_on": "c2f5ca563be6d8f7b55d5f28db957e0924047136",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Any primitive X+Y=H in three positive nonunit powers with independent reduced labels at any height. Write D=sf(XYH) and P_d(W) for the largest prime whose multiplicity in W is indivisible by d, or 1 if absent."
+    },
+    {
+      "role": "extra",
+      "statement": "Fix any L≥5. All primes of D are ≤L and on at least two terms W, min(P₃(W),P₄(W))≤L. No bound on any least prime divisor above three is assumed."
+    }
+  ],
+  "claim": "For each fixed L as stated, are there only finitely many possible heights?",
+  "connection": "A positive answer would force two terms each to have both kinds of growing prime support along every unbounded-height sequence at fixed D. The previous median estimate also uses bounded target divisors.",
+  "method": "Separate the possible powers outside L. Test finiteness of the resulting signed equations by the reciprocal sum criterion. For the borderline fourth, fourth and square pattern use the median comparison and the actual labels to test whether one exponent can be increased.",
+  "outcome": "open",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "MedianTarget.md#two-prime-medians",
+      "scope": "Provides two bounded labels under the additional bound on the median least prime divisor above three."
+    }
+  ],
+  "remaining": "Justify the implication for all placements when target primes grow, especially the reciprocal sum one case. Qualitative finiteness would still allow isolated equalities and unbounded coefficient primes.",
+  "related": [
+    {
+      "relation": "consults",
+      "id": "median-label-from-two-prime-medians"
+    },
+    {
+      "relation": "consults",
+      "id": "median-exponent-from-mixed-and-quartic-comparisons"
+    },
+    {
+      "relation": "consults",
+      "id": "finiteness-with-cubes-or-fourths-outside-fixed-primes"
+    },
+    {
+      "relation": "consults",
+      "id": "even-cubic-reduction-for-a-fourth-power-and-a-square"
+    },
+    {
+      "relation": "consults",
+      "id": "two-exponents-from-the-squarefree-part-of-the-product"
+    }
+  ]
+}
