@@ -4,7 +4,7 @@
   "id": "two-odd-term-exponents-from-the-fourth-power-free-part",
   "question": "Can the primes left after removing fourth powers bound exponents on both odd terms?",
   "source": "Results.md#two-odd-term-exponents-from-the-fourth-power-free-part",
-  "based_on": "2652276537f2e6f5743fbbf6dd1c175004d56ece",
+  "based_on": "0e8220c2861f03cbd119299c412806baa73efa5b",
   "hypotheses": [
     {
       "role": "setting",
@@ -17,9 +17,9 @@
     }
   ],
   "claim": "There is a terminating algorithm returning F(P₄) such that each of the two odd terms admits a reduced exponent at most F(P₄). The labels can be reselected independently.",
-  "connection": "A positive answer would give a computable bound on two labels for each input P₄ with all placements allowed. A fixed P₄ already gives ineffective finiteness of heights. This would leave P₄ unbounded and would not give a height algorithm or the stronger two-label bound at fixed squarefree part.",
-  "method": "For each odd target T use label 4 if T is a fourth power. Otherwise an odd ℓ≤P₄ with 4∤v_ℓ(T) divides T=z^r. The remaining terms give a x^4 ± b y^4=z^r, ℓ∤2abxy. Test a degree-two Q-curve comparison for this signed binomial, including both signs and ℓ=3. Determine whether descent, irreducibility, conductor and trace hypotheses are effective in P₄.",
-  "outcome": "open",
+  "connection": "At all heights, including a least counterexample, both odd terms have bounded labels at fixed P₄. No squarefree part, signature, parity placement or height condition is added. An unbounded least label on either odd term would force unbounded P₄.",
+  "method": "Choose label 4 on a fourth power. Every other odd target z^r supplies an odd ℓ≤P₄ dividing z outside 2ab in the signed extraction a x^4 ± b y^4=z^r. Use a degree-two isogeny to the conjugate twist, a bounded-order scalar splitting of the sign cocycle, and rational residual descent. Raynaud's inertia criteria and Oesterlé's torsion bound give effective absolute irreducibility. Strong Serre modularity gives weight two and bounded conductor prime to ℓ. Raising the trace comparison at ℓ to a controlled power kills the scalar. Its nonzero integral norm bounds r by (1) of the proof.",
+  "outcome": "proved",
   "evidence": [
     {
       "kind": "written_proof",
@@ -31,17 +31,136 @@
       "kind": "written_proof",
       "covers": "support",
       "source": "Results.md#two-odd-term-exponents-from-the-fourth-power-free-part",
-      "scope": "The dichotomy on each odd term and its signed binomial follow by prime factorization and primitivity. A modular comparison for these forms remains to be proved."
+      "scope": "The starting dichotomy on each odd term and signed binomial follow by prime factorization and primitivity. The question at this revision had no comparison at r.",
+      "revision": "0e8220c2861f03cbd119299c412806baa73efa5b"
+    },
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "proofs/OddQuarticExponents.md",
+      "scope": "Explicit F(B) for every B≥P₄ and both odd terms independently. For all other labels and supports, both signs, real, imaginary and split cases, ℓ=3 and r dividing a base, the proof checks the actual isogenies, local conditions, oddness, twists, irreducibility, conductor and nonzero trace obstruction. No effective height conclusion."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://arxiv.org/pdf/2007.11486v3#page=5",
+      "scope": "Pacetti–Villagra Torcomian, (4) and Proposition 2.2, supply the curve and conjugate twist model. The scalar descent and conductor bounds here do not assume their real-unit hypothesis."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://arxiv.org/pdf/alg-geom/9208002#page=13",
+      "scope": "Ribet (6.3), Tate vanishing for discrete algebraic scalars with trivial action. The proof normalizes the cochain at every prime outside 2ab and bounds its order."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://arxiv.org/pdf/alg-geom/9602014v2#page=4",
+      "scope": "Silverberg–Zarhin Theorems 4.1 and 4.2 give unipotent inertia after adjoining full 3- or 5-torsion away from that torsion characteristic."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://arxiv.org/pdf/1910.12303v2#page=11",
+      "scope": "Baldi–Grossi Proposition 3.2.3 bounds each conductor exponent from the wild image over the rational completion."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://aghitza.github.io/publications/translation-serre-duke.pdf#page=11",
+      "scope": "Serre §2.8 Proposition 4 and proof give the weight and the Raynaud alternatives at r with finite flatness and cyclotomic determinant on inertia."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://arxiv.org/pdf/1707.00364#page=21",
+      "scope": "Derickx–Kamienny–Stein–Stoll Theorem 6.1 gives the explicit Oesterlé bound for rational prime-order torsion over fields of degree at least three. The proof notes the degree one and two results as well."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://www.math.ucla.edu/~shekhar/papers/results.pdf#page=18",
+      "scope": "Khare–Wintenberger I, Theorems 1.2 and 9.1, give the refined weight and level conclusion including even level with hypothesis (H)."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://doi.org/10.1007/s00222-009-0207-5",
+      "scope": "Kisin proves hypothesis (H), completing the general modularity input."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/OddQuarticExponents.lean",
+      "declaration": "Beal.OddQuarticExponents.signed_norm",
+      "command": "lake env lean lean/OddQuarticExponents.lean",
+      "scope": "The signed norm identity over any commutative ring with the indicated square root."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/OddQuarticExponents.lean",
+      "declaration": "Beal.OddQuarticExponents.model_identities",
+      "command": "lake env lean lean/OddQuarticExponents.lean",
+      "scope": "Coefficients of the quotient model relative to the conjugate twist and discriminant factorization."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/OddQuarticExponents.lean",
+      "declaration": "Beal.OddQuarticExponents.quotient_map",
+      "command": "lake env lean lean/OddQuarticExponents.lean",
+      "scope": "The rational functions for the degree-two map satisfy the quotient equation where the denominator is nonzero."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/OddQuarticExponents.lean",
+      "declaration": "Beal.OddQuarticExponents.multiplicative",
+      "command": "lake env lean lean/OddQuarticExponents.lean",
+      "scope": "Exactly one factor vanishes and c₄ is nonzero in every odd residue characteristic at a good input unit."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/OddQuarticExponents.lean",
+      "declaration": "Beal.OddQuarticExponents.sign_cocycle",
+      "command": "lake env lean lean/OddQuarticExponents.lean",
+      "scope": "The mod-two identity for the scalar cocycle."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/OddQuarticExponents.lean",
+      "declaration": "Beal.OddQuarticExponents.conjugation_sign",
+      "command": "lake env lean lean/OddQuarticExponents.lean",
+      "scope": "The determinant sign correction at complex conjugation."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/OddQuarticExponents.lean",
+      "declaration": "Beal.OddQuarticExponents.scalar_removal",
+      "command": "lake env lean lean/OddQuarticExponents.lean",
+      "scope": "Elimination of an Mth root of unity by raising the trace to the Mth power."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/OddQuarticExponents.lean",
+      "declaration": "Beal.OddQuarticExponents.trace_power_gap",
+      "command": "lake env lean lean/OddQuarticExponents.lean",
+      "scope": "For positive M and real q>1, a complex number satisfying the Hasse bound cannot have Mth power (1+q)^M."
     }
   ],
-  "remaining": "Establish an unconditional effective bound on an admissible label for each odd target, including when the odd target is the height. The earlier odd-prime-exponent transfer does not apply with auxiliary degree four.",
+  "remaining": "This bounds every reduced label on each non-fourth-power odd term and allows label 4 otherwise. It gives no effective maximum height or bound for the even label by this method. Primes of depth 2 modulo 4 need not occur in sf(XYH). The stronger squarefree-part problem, growing P₄ and exclusion of isolated equalities remain open.",
   "related": [
     {
       "relation": "consults",
       "id": "effective-height-from-the-fourth-power-free-part"
     },
     {
-      "relation": "consults",
+      "relation": "depends_on",
       "id": "fourth-power-witness-on-an-odd-term"
     },
     {

@@ -1,16 +1,16 @@
 {
   "summary": {
-    "total_records": 411,
+    "total_records": 412,
     "outcomes": {
       "bounded": 4,
       "inconclusive": 41,
       "open": 34,
-      "proved": 323,
+      "proved": 324,
       "refuted": 9
     },
     "active_cone_counts": {
-      "proofs": 179,
-      "lean": 69,
+      "proofs": 180,
+      "lean": 70,
       "scripts": 96,
       "data": 3
     }
@@ -125,6 +125,7 @@
       "proofs/OddCompanionWitness.md",
       "proofs/OddMultiplicityHeight.md",
       "proofs/OddOrderDescent.md",
+      "proofs/OddQuarticExponents.md",
       "proofs/OddSquareNeighbors.md",
       "proofs/OddSquareWitnesses.md",
       "proofs/OddTargetDepth.md",
@@ -232,6 +233,7 @@
       "lean/NineteenNineteenNTwoAdic.lean",
       "lean/OddCompanionWitness.lean",
       "lean/OddMultiplicityHeight.lean",
+      "lean/OddQuarticExponents.lean",
       "lean/OddSquareWitnesses.lean",
       "lean/OnePrimeOnASummand.lean",
       "lean/PairedMultiplicities.lean",
@@ -2627,6 +2629,32 @@
         }
       ],
       "remaining": "Infinitely many prime b≡7 mod 9 with odd class number and the stated unit-coset avoidance would give an infinite family of forced labels. This infinitude and an exclusion of all remaining power labels are unproved."
+    },
+    {
+      "id": "effective-abc-at-the-beal-search-threshold",
+      "outcome": "open",
+      "claim": "Can the effective abc argument specialized to three powers give log R ≥ (71/105) log H for every such equality with H≥2^80?",
+      "proofs": [
+        "proofs/FullConjecture.md"
+      ],
+      "lean": [],
+      "scripts": [],
+      "data": [],
+      "related": [
+        {
+          "relation": "consults",
+          "id": "height-bound-for-three-exact-powers"
+        },
+        {
+          "relation": "consults",
+          "id": "height-and-radical"
+        },
+        {
+          "relation": "consults",
+          "id": "two-odd-term-exponents-from-the-fourth-power-free-part"
+        }
+      ],
+      "remaining": "Close the interval above the verified search and below the external cutoff. Neither the stated multiplier algorithm nor the logarithmic threshold does this."
     },
     {
       "id": "effective-height-at-fixed-cube-free-product",
@@ -10374,12 +10402,15 @@
     },
     {
       "id": "two-odd-term-exponents-from-the-fourth-power-free-part",
-      "outcome": "open",
+      "outcome": "proved",
       "claim": "There is a terminating algorithm returning F(P₄) such that each of the two odd terms admits a reduced exponent at most F(P₄). The labels can be reselected independently.",
       "proofs": [
-        "proofs/FreyDivisionFields.md"
+        "proofs/FreyDivisionFields.md",
+        "proofs/OddQuarticExponents.md"
       ],
-      "lean": [],
+      "lean": [
+        "lean/OddQuarticExponents.lean"
+      ],
       "scripts": [],
       "data": [],
       "related": [
@@ -10388,7 +10419,7 @@
           "id": "effective-height-from-the-fourth-power-free-part"
         },
         {
-          "relation": "consults",
+          "relation": "depends_on",
           "id": "fourth-power-witness-on-an-odd-term"
         },
         {
@@ -10404,7 +10435,7 @@
           "id": "characteristic-prime-inertia-and-local-match"
         }
       ],
-      "remaining": "Establish an unconditional effective bound on an admissible label for each odd target, including when the odd target is the height. The earlier odd-prime-exponent transfer does not apply with auxiliary degree four."
+      "remaining": "This bounds every reduced label on each non-fourth-power odd term and allows label 4 otherwise. It gives no effective maximum height or bound for the even label by this method. Primes of depth 2 modulo 4 need not occur in sf(XYH). The stronger squarefree-part problem, growing P₄ and exclusion of isolated equalities remain open."
     },
     {
       "id": "two-power-height-bound",
