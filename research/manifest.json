@@ -1,17 +1,17 @@
 {
   "summary": {
-    "total_records": 425,
+    "total_records": 429,
     "outcomes": {
       "bounded": 4,
       "inconclusive": 41,
-      "open": 36,
-      "proved": 335,
+      "open": 37,
+      "proved": 338,
       "refuted": 9
     },
     "active_cone_counts": {
-      "proofs": 185,
-      "lean": 75,
-      "scripts": 99,
+      "proofs": 186,
+      "lean": 76,
+      "scripts": 100,
       "data": 3
     }
   },
@@ -133,6 +133,7 @@
       "proofs/OddSquareWitnesses.md",
       "proofs/OddTargetDepth.md",
       "proofs/OnePrimeOnASummand.md",
+      "proofs/OneRemainder.md",
       "proofs/OrderedSquareRoots.md",
       "proofs/OutsideHeisenberg.md",
       "proofs/OutsidePowerPrimes.md",
@@ -244,6 +245,7 @@
       "lean/OddQuarticExponents.lean",
       "lean/OddSquareWitnesses.lean",
       "lean/OnePrimeOnASummand.lean",
+      "lean/OneRemainder.lean",
       "lean/PairedMultiplicities.lean",
       "lean/PairedSquareTargets.lean",
       "lean/QuarticInertia.lean",
@@ -340,6 +342,7 @@
       "scripts/verify_odd_companion_witness.py",
       "scripts/verify_odd_multiplicity_height.py",
       "scripts/verify_odd_target_depth.gp",
+      "scripts/verify_one_remainder.py",
       "scripts/verify_ordered_square_roots.py",
       "scripts/verify_paired_square_targets.py",
       "scripts/verify_power_s_unit.gp",
@@ -3697,6 +3700,7 @@
       "outcome": "open",
       "claim": "For every such fixed L, are there only finitely many heights?",
       "proofs": [
+        "proofs/OneRemainder.md",
         "proofs/RemainderMedian.md"
       ],
       "lean": [],
@@ -3724,7 +3728,7 @@
           "id": "two-exponents-from-the-squarefree-part-of-the-product"
         }
       ],
-      "remaining": "With only one controlled term, neither other target is known to have an eligible small prime. The case of three growing remainders and unrestricted growth of D lies beyond this claim."
+      "remaining": "When both companion labels, their eligible trace primes and their two remainders grow, finiteness on the paired forms with all the global conditions (3) is open. The local controls do not settle it. There is no bound here when P(D) grows, and qualitative finiteness would leave isolated solutions."
     },
     {
       "id": "finiteness-from-the-median-of-cube-and-fourth-power-remainders",
@@ -6147,6 +6151,30 @@
       "remaining": "A successful proof near 2^80 must change one or more retained conditions or supply a different argument for the interval. The theorem says nothing against another use of the exact powers. It assumes neither abc nor the validity of the external comparison theorem."
     },
     {
+      "id": "missing-trace-primes-with-one-controlled-remainder",
+      "outcome": "proved",
+      "claim": "There are arbitrarily large such triples with I a fourth power outside 2 for d=4 or a cube outside 2 for d=6, failing the other divisibility test above T. Both companions avoid every tested prime, are local rth and sth powers there, and have maximal global exponent exactly two and m>T.",
+      "proofs": [
+        "proofs/OneRemainder.md"
+      ],
+      "lean": [
+        "lean/OneRemainder.lean"
+      ],
+      "scripts": [],
+      "data": [],
+      "related": [
+        {
+          "relation": "consults",
+          "id": "finiteness-from-one-cube-or-fourth-power-remainder"
+        },
+        {
+          "relation": "consults",
+          "id": "paired-binary-forms-for-one-controlled-remainder"
+        }
+      ],
+      "remaining": "No control here retains the two genuine global companion powers. Whether those simultaneous conditions force finiteness is open."
+    },
+    {
       "id": "mixed-power-assignments-on-three-primitive-terms",
       "outcome": "proved",
       "claim": "The even term E and the odd multiple M of three have different prime labels P,p≥5. The remaining odd term O, coprime to six, is the only genuine cube or fourth power. Outside six E and O have opposite and unique choices of auxiliary degree. The stated tests leave 108 of the 435 ordered coefficient assignments, or 54 up to exchanging summands, with the exponent restrictions in the table.",
@@ -6845,6 +6873,43 @@
       "remaining": "The fixed-power theorem invokes Faltings and supplies no computable height cutoff here. In higher-rank nonzero first-digit-zero classes the three actual labels can still be unbounded as far as this argument shows."
     },
     {
+      "id": "one-controlled-remainder-and-a-bounded-companion",
+      "outcome": "proved",
+      "claim": "For each fixed B, only finitely many heights have min(e(U),e(V))≤B. The same conclusion holds if at least one of U,V has an odd prime divisor ≤B for d=4, or a prime divisor in [5,B] for d=6. Thus for H→∞ at fixed L both companion labels and both least eligible divisors tend to infinity, and min(m(U),m(V))→∞.",
+      "proofs": [
+        "proofs/MedianTarget.md",
+        "proofs/OneRemainder.md"
+      ],
+      "lean": [
+        "lean/OneRemainder.lean"
+      ],
+      "scripts": [],
+      "data": [],
+      "related": [
+        {
+          "relation": "consults",
+          "id": "finiteness-from-one-cube-or-fourth-power-remainder"
+        },
+        {
+          "relation": "depends_on",
+          "id": "finiteness-from-the-median-of-cube-and-fourth-power-remainders"
+        },
+        {
+          "relation": "depends_on",
+          "id": "two-bounded-labels-with-a-whole-fourth-power"
+        },
+        {
+          "relation": "depends_on",
+          "id": "median-label-from-two-prime-medians"
+        },
+        {
+          "relation": "depends_on",
+          "id": "even-target-bound-from-mixed-and-quartic-comparisons"
+        }
+      ],
+      "remaining": "No height algorithm or exclusion of single solutions follows. Both companion labels may still escape when they both lack a bounded eligible trace prime. Growth of P(D) or m(I) also escapes."
+    },
+    {
       "id": "one-exceptional-prime-in-the-first-base",
       "outcome": "proved",
       "claim": "Infinitely many q≡5 modulo 24 and 1 modulo p force p dividing a, p² dividing n, and 2^{p−1}≡1 modulo p². This excludes every such equality for a non-Wieferich p.",
@@ -7196,6 +7261,37 @@
         }
       ],
       "remaining": "For G=1 with two odd squares the possible failure requires 2⁵∥E and 3|E. The even term must be a fifth power and the two odd terms must be whole (2t)th powers for some prime t at least seven. The question also remains when an odd term is nonsquare and both odd-pair criteria fail."
+    },
+    {
+      "id": "paired-binary-forms-for-one-controlled-remainder",
+      "outcome": "proved",
+      "claim": "There is an effective list of at most 72(4^(2π(L)+1)+6^(2π(L)+1)) pairs of rational binary forms F₁,F₂ of common degree d and associated integral quadratics R. Subject to the recovery filters of OneRemainder, the remaining equalities are precisely U=A F₁², V=B F₂², I=C R^d on a single primitive pair of parameters satisfying (3). Here AB divides 2 for d=4 or 6 for d=6, C is dth-power-free through L, and A=B=1 with I a difference if I is even. Neither Fᵢ is a Klein form.",
+      "proofs": [
+        "proofs/MedianTarget.md",
+        "proofs/OneRemainder.md"
+      ],
+      "lean": [
+        "lean/OneRemainder.lean"
+      ],
+      "scripts": [
+        "scripts/verify_one_remainder.py"
+      ],
+      "data": [],
+      "related": [
+        {
+          "relation": "consults",
+          "id": "finiteness-from-one-cube-or-fourth-power-remainder"
+        },
+        {
+          "relation": "depends_on",
+          "id": "one-controlled-remainder-and-a-bounded-companion"
+        },
+        {
+          "relation": "depends_on",
+          "id": "even-target-bound-from-mixed-and-quartic-comparisons"
+        }
+      ],
+      "remaining": "Finiteness of the parameter set under both varying global power conditions and the power on C R^d remains open. The transvectant test only excludes a direct Klein-form argument on an individual Fᵢ."
     },
     {
       "id": "paired-trace-tests-at-moving-prime-levels",
@@ -9416,6 +9512,40 @@
         }
       ],
       "remaining": "Mixed presentations satisfying both reciprocal congruences and all-Wieferich presentations still need an obstruction where the stated placement conditions hold. If I is empty, existing small-signature results apply. No distribution theorem for Wieferich primes is assumed. Even on a branch with a guaranteed distinct witness there is no proof that the designated base contains a forbidden prime."
+    },
+    {
+      "id": "simultaneous-traces-for-one-controlled-remainder",
+      "outcome": "open",
+      "claim": "Can every pair of fixed lowered forms for the two companion targets be excluded by a finite set of good primes testing both projective traces on the same local parameters of the paired forms?",
+      "proofs": [
+        "proofs/OneRemainder.md"
+      ],
+      "lean": [],
+      "scripts": [],
+      "data": [],
+      "related": [
+        {
+          "relation": "consults",
+          "id": "paired-binary-forms-for-one-controlled-remainder"
+        },
+        {
+          "relation": "consults",
+          "id": "one-controlled-remainder-and-a-bounded-companion"
+        },
+        {
+          "relation": "consults",
+          "id": "missing-trace-primes-with-one-controlled-remainder"
+        },
+        {
+          "relation": "consults",
+          "id": "finiteness-from-one-cube-or-fourth-power-remainder"
+        },
+        {
+          "relation": "consults",
+          "id": "paired-trace-tests-at-moving-prime-levels"
+        }
+      ],
+      "remaining": "Justify the comparison in both degrees and determine whether the local data distinguish every fixed pair. Local compatibility would not supply the global powers or a counterexample."
     },
     {
       "id": "single-split-fifth-power-for-a-failed-square-pair",

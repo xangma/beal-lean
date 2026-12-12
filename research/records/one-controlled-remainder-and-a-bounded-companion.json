@@ -1,0 +1,82 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "one-controlled-remainder-and-a-bounded-companion",
+  "question": "Does one bounded companion label suffice with one controlled remainder?",
+  "source": "proofs/OneRemainder.md#when-a-companion-supplies-a-bound",
+  "based_on": "9786df9f877c288952e2d810aaa70d4bc52d2436",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "All primitive positive X+Y=H in three nonunit powers with independently reduced labels. Let D=sf(XYH) and P_d(W) be the largest prime whose multiplicity is indivisible by d, or 1 if absent."
+    },
+    {
+      "role": "extra",
+      "statement": "For fixed L≥5 all primes dividing D are ≤L. At least one term I satisfies min(P₃(I),P₄(I))≤L. Neither other term is assumed to supply a bounded prime divisor."
+    },
+    {
+      "role": "setting",
+      "statement": "Let U,V be the other two terms and e the least label actually available on a term among 4 and odd primes. Use d=4 if P₄(I)≤L and d=6 otherwise."
+    },
+    {
+      "role": "reported",
+      "statement": "A companion target with a prime divisor in [5,B] admits a label ≤F(max(L,B)) by using I as the cubic or quartic input and the other companion as the square input. For d=4, 3 also works. This includes even targets.",
+      "source": "proofs/MedianTarget.md#the-even-target"
+    }
+  ],
+  "claim": "For each fixed B, only finitely many heights have min(e(U),e(V))≤B. The same conclusion holds if at least one of U,V has an odd prime divisor ≤B for d=4, or a prime divisor in [5,B] for d=6. Thus for H→∞ at fixed L both companion labels and both least eligible divisors tend to infinity, and min(m(U),m(V))→∞.",
+  "connection": "Either companion suffices, with all sign and parity placements and no bound on the label of I. Along any sequence with H→∞, max(P(D),m(I),min(e(U),e(V)))→∞ for any choice of I. One can replace the last entry by the least prime above three on UV, counting absence as infinity.",
+  "method": "Dispose of a fourth power anywhere by the earlier two-label theorem. For bounded odd r on U, write U=A^r u^(2r) with A squarefree. On U,I,V use indices (2r,d,2), whose reciprocal sum is at most 11/12. For fixed d at most 3π(B)(d+2)^π(L) signed equations suffice for this projection. Coprime roots give properness.",
+  "outcome": "proved",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "proofs/OneRemainder.md",
+      "scope": "The bounded-label projection, the divisor criterion using the preceding comparisons, and the sequence consequences. Finiteness uses Darmon–Granville and the earlier whole-fourth and median results."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/OneRemainder.lean",
+      "declaration": "Beal.OneRemainder.reciprocal",
+      "command": "lake env lean lean/OneRemainder.lean",
+      "scope": "Cleared reciprocal sum inequality for r≥3 and d≥4."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://www.math.mcgill.ca/darmon/pub/Articles/Research/12.Granville/pub12.pdf#page=3",
+      "scope": "Darmon–Granville, Theorem 2, p. 515. For each fixed signed equation with nonzero integer coefficients and reciprocal sum below one there are finitely many proper integer solutions."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://www.math.mcgill.ca/darmon/pub/Articles/Research/12.Granville/pub12.pdf#page=6",
+      "scope": "The properness convention on p. 518 allows a fixed bound on the common ideal of the first two roots. Here it is the unit ideal, and positive reduced coordinates give uniqueness at fixed ratio."
+    }
+  ],
+  "remaining": "No height algorithm or exclusion of single solutions follows. Both companion labels may still escape when they both lack a bounded eligible trace prime. Growth of P(D) or m(I) also escapes.",
+  "related": [
+    {
+      "relation": "consults",
+      "id": "finiteness-from-one-cube-or-fourth-power-remainder"
+    },
+    {
+      "relation": "depends_on",
+      "id": "finiteness-from-the-median-of-cube-and-fourth-power-remainders"
+    },
+    {
+      "relation": "depends_on",
+      "id": "two-bounded-labels-with-a-whole-fourth-power"
+    },
+    {
+      "relation": "depends_on",
+      "id": "median-label-from-two-prime-medians"
+    },
+    {
+      "relation": "depends_on",
+      "id": "even-target-bound-from-mixed-and-quartic-comparisons"
+    }
+  ]
+}

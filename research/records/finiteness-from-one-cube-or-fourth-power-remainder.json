@@ -4,7 +4,7 @@
   "id": "finiteness-from-one-cube-or-fourth-power-remainder",
   "question": "Does one controlled cube or fourth power suffice for finiteness?",
   "source": "Results.md#one-controlled-power-remainder",
-  "based_on": "80e896de7daafdc1cfcfc7b3f14eb8fafc701e95",
+  "based_on": "9786df9f877c288952e2d810aaa70d4bc52d2436",
   "hypotheses": [
     {
       "role": "setting",
@@ -17,7 +17,7 @@
   ],
   "claim": "For every such fixed L, are there only finitely many heights?",
   "connection": "This would force both kinds of large multiplicity witnesses on all three terms along any sequence of heights tending to infinity at fixed D.",
-  "method": "Use the controlled term as the first coefficient for each other target. Check whether one bounded label off that term suffices for a finite list of proper equations. Test the simultaneous absence of bounded target primes against the actual powers and signed equality.",
+  "method": "Use the controlled term I as the first coefficient for each companion target. Project a bounded odd companion label r to (2r,d,2), with d=4 or 6 on I. In the remaining case retain both moving labels at once using a rational or quadratic factorization of the signed difference of the two companion square classes.",
   "outcome": "open",
   "evidence": [
     {
@@ -25,9 +25,15 @@
       "covers": "support",
       "source": "proofs/RemainderMedian.md#two-fourth-powers-outside-the-cutoff",
       "scope": "The previous proof supplies a bounded label with two fourth powers outside the cutoff. It does not assume only one controlled term."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "proofs/OneRemainder.md",
+      "scope": "Finiteness with either companion label bounded, including the trace-divisor implication and the whole-fourth case. Reduction of the complement to simultaneous power tests on paired binary forms of degrees four or six. The missing-prime controls have only one global power of exponent greater than two."
     }
   ],
-  "remaining": "With only one controlled term, neither other target is known to have an eligible small prime. The case of three growing remainders and unrestricted growth of D lies beyond this claim.",
+  "remaining": "When both companion labels, their eligible trace primes and their two remainders grow, finiteness on the paired forms with all the global conditions (3) is open. The local controls do not settle it. There is no bound here when P(D) grows, and qualitative finiteness would leave isolated solutions.",
   "related": [
     {
       "relation": "consults",

@@ -6,13 +6,13 @@
 
 ## Current direction
 
-### Does one controlled cube or fourth power suffice for finiteness?
+### Can the two modular comparisons agree on the same parameters?
 
-Fix a finite set of primes containing those in the squarefree part $D$ of $XYH$. If **two terms** are each cubes or fourth powers after removing the primes in that set, only finitely many heights are possible. The choices can differ. The [proof](proofs/RemainderMedian.md) no longer requires small target divisors. A whole fourth power anywhere also gives finiteness at fixed $D$, even without the two-term condition.
+Fix a finite set of primes containing those of $D=\operatorname{sf}(XYH)$. Suppose one term becomes a cube or fourth power after removing these primes. [Finitely many heights](proofs/OneRemainder.md#when-a-companion-supplies-a-bound) remain if **either other term** admits a bounded exponent. The equation has not been shown to give that bound.
 
-Can we get the same conclusion with **one term** of this kind? Try using it in both modular comparisons to bound an exponent on a different term. The other two terms may both lack a small prime usable in the comparison. [Research record](research/records/finiteness-from-one-cube-or-fourth-power-remainder.json)
+If heights grow, both companion exponents must grow. The [two polynomial values](proofs/OneRemainder.md#a-finite-list-of-pairs-of-binary-forms) must then meet their power conditions at the same coprime integers. Can we rule out the two modular comparisons by requiring both to match at the same residues at each test prime? [Research record](research/records/simultaneous-traces-for-one-controlled-remainder.json)
 
-**Fallback.** The [two-term theorem](Results.md#finiteness-with-two-controlled-power-remainders) restricts the prime factors of any sequence of increasing heights. It gives no stopping height. Growing prime supports, varying $D$ and isolated equalities remain open. The [conditional abc cutoff](Results.md#effective-abc-at-the-beal-search-threshold) remains beyond direct search.
+**Fallback.** If simultaneous traces allow a match, the [global power conditions](proofs/OneRemainder.md#what-must-escape-together) still have to hold at a single integer pair. The [two-term finiteness theorem](proofs/RemainderMedian.md) remains available. Growing prime supports, varying $D$ and isolated equalities remain open.
 
 ## Pathways to resolving the conjecture
 
@@ -101,7 +101,9 @@ flowchart TD
     MIXOT --> MPAIR["Median exponent bound<br/>in every placement"]
     MPAIR --> FINMED["At fixed D, two controlled terms<br/>give finitely many heights"]
     MPAIR --> FINFOUR["At fixed D, any whole fourth power<br/>gives two bounded labels"]
-    FINMED -.-> FINONE["Active · Does one controlled term<br/>suffice for finiteness?"]
+    FINMED --> FINONE["One controlled term and one bounded<br/>companion exponent give finiteness"]
+    FINONE --> FORMSI["If both labels grow, two forms<br/>share one parameter pair"]
+    FORMSI -.-> TRPAIR["Active · Can both trace comparisons<br/>match at the same residues?"]
     H -->|Test the wider estimate on Nitaj’s cubic| CP["On the Cohn family the estimate forces<br/>a large product of new primes of multiplicity one"]
     CP -.-> CH["Parked · Prove the wider height estimate<br/>along the Cohn family"]
     M -->|Odd prime of multiplicity indivisible by p| FI5["Full mod-p image for every prime p ≥ 5<br/>excludes classical CM comparison forms"]
@@ -405,7 +407,7 @@ flowchart TD
     BCP -->|Three distinct primes in every remaining failure| WDP["Each term prime to six has two<br/>distinct whole prime exponents"]
     WDP -->|Each label is its only odd witness| WQG["Both primes satisfy mutual congruences<br/>modulo their squares"]
     WDP -.-> WRP["Parked · Force a different odd witness<br/>at one of the two whole prime exponents"]
-    class FINONE active
+    class TRPAIR active
 click B "lean/Beal.lean"
 click SC "#a-smaller-sum-in-the-same-square-classes"
 click SM "#minimum-height-conic-descent"
@@ -521,7 +523,9 @@ click MIXOT "#mixed-odd-bound"
 click MPAIR "#median-exponent-bound"
 click FINMED "#remainder-finiteness"
 click FINFOUR "#whole-fourth-bound"
-click FINONE "#current-direction"
+click FINONE "#one-remainder-bound"
+click FORMSI "#paired-remainder-forms"
+click TRPAIR "#current-direction"
 click B3T "#all-three-exponents-on-total-witness-failure"
 click WTF "#wieferich-restrictions-on-total-witness-failure"
 click W35 "#retained-witnesses-through-exponent-3510"
@@ -750,6 +754,8 @@ Each route links to its hypotheses and evidence. The [full results catalogue](Re
 | <a name="retained-witnesses-through-exponent-3510"></a>Retained witnesses through exponent 3510 | Good-reduction FNS trace checks eliminate $(3,4,1093)$ in both placements and even-fourth-power $(4,3,3511)$ under total witness failure, proving an unconditional retained odd witness for every primitive equality with $\max I\le3510$ and leaving only three exponent-$3511$ cases below $6.7\times10^{15}$. [Proof](proofs/WitnessThrough3510.md) · [Python](scripts/verify_witness_through_3510.py) · [Lean](lean/WitnessThrough3510.lean) · [Record](research/records/retained-witness-through-exponent-3510.json) |
 | <a name="wieferich-restrictions-on-total-witness-failure"></a>Wieferich restrictions on total witness failure | Verifying $C(1093)$ and $C(3511)$ bars $1093$ and $3511$ from dividing $v_2(E)$ or labelling $E$, forcing $P(D)>1.34\times10^{16}$ for any even or shared prime label $\ge5$, collapsing $P(D)\le1.34\times10^{16}$ and $\max I\le6.7\times10^{15}$ onto the disjoint all-Wieferich branch, and requiring two unknown Wieferich primes $>6.7\times10^{15}$ for any extra label $>(4M(D))^g$. [Proof](proofs/WieferichTotalFailure.md) · [Python](scripts/verify_wieferich_even_label.py) · [Lean](lean/WieferichTotalFailure.lean) · [Record](research/records/wieferich-restrictions-on-total-witness-failure.json) |
 | <a name="companion-exponent-from-a-retained-prime"></a>A second exponent from a retained prime | For any actual prime exponent $p\ge5$, let $L$ bound all odd primes $\ell\ne p$ whose multiplicity in $XYH$ is indivisible by $p$. Every reduced label $r$ on a term containing such a prime satisfies $r\le B(p,L)$. This covers all placements and includes $\ell=3$. No bound on the primes of the designated base is needed. [Written proof](proofs/CompanionExponent.md) · [Lean identities](lean/CompanionExponent.lean) · [Record](research/records/companion-exponent-from-a-retained-prime.json) |
+| <a name="one-remainder-bound"></a>One controlled term | A bounded label or eligible prime on either companion gives finitely many heights at fixed cutoff. Local powers alone cannot force such a prime. [Proof](proofs/OneRemainder.md) · [Result](research/records/one-controlled-remainder-and-a-bounded-companion.json) · [Controls](research/records/missing-trace-primes-with-one-controlled-remainder.json) |
+| <a name="paired-remainder-forms"></a>Paired forms | After the finite branches, both power tests and the power on the controlled term use the same two integers. The list of forms is finite. Their arguments remain unbounded. [Reduction](proofs/OneRemainder.md#a-finite-list-of-pairs-of-binary-forms) · [Record](research/records/paired-binary-forms-for-one-controlled-remainder.json) |
 | <a name="remainder-finiteness"></a>Two controlled terms | At fixed $D$, two terms each a cube or fourth power outside fixed primes give finitely many heights. The signed equations have reciprocal sums at most $11/12$. [Proof](proofs/RemainderMedian.md) · [Record](research/records/finiteness-from-the-median-of-cube-and-fourth-power-remainders.json) |
 | <a name="whole-fourth-bound"></a>A whole fourth power | A different term has a bounded odd prime label in terms of $P(D)$. This gives finiteness at fixed $D$ independently of the other remainders. [Proof](proofs/RemainderMedian.md#a-whole-fourth-power-gives-two-bounded-labels) · [Record](research/records/two-bounded-labels-with-a-whole-fourth-power.json) |
 | <a name="median-exponent-bound"></a>Two large exponents in any placement | The even target obeys the same tests with odd trace primes. Two prime medians and the squarefree part bound the second smallest reduced label. [Proof](proofs/MedianTarget.md) · [Even target](research/records/even-target-bound-from-mixed-and-quartic-comparisons.json) · [Median](research/records/median-label-from-two-prime-medians.json) |
