@@ -1,17 +1,17 @@
 {
   "summary": {
-    "total_records": 415,
+    "total_records": 418,
     "outcomes": {
       "bounded": 4,
       "inconclusive": 41,
-      "open": 35,
-      "proved": 326,
+      "open": 36,
+      "proved": 328,
       "refuted": 9
     },
     "active_cone_counts": {
-      "proofs": 181,
-      "lean": 71,
-      "scripts": 96,
+      "proofs": 182,
+      "lean": 72,
+      "scripts": 97,
       "data": 3
     }
   },
@@ -145,6 +145,7 @@
       "proofs/PrimitiveEqualityCount.md",
       "proofs/PrimitivePowerAmplification.md",
       "proofs/QuadraticPowerDescent.md",
+      "proofs/QuarticInertia.md",
       "proofs/RadicalInertia.md",
       "proofs/RationalCubePartitions.md",
       "proofs/RealQuadraticTraces.md",
@@ -240,6 +241,7 @@
       "lean/OnePrimeOnASummand.lean",
       "lean/PairedMultiplicities.lean",
       "lean/PairedSquareTargets.lean",
+      "lean/QuarticInertia.lean",
       "lean/ReciprocalWitnesses.lean",
       "lean/ReciprocalWitnessesV2.lean",
       "lean/RetainedPrimeHeight.lean",
@@ -333,6 +335,7 @@
       "scripts/verify_ordered_square_roots.py",
       "scripts/verify_paired_square_targets.py",
       "scripts/verify_power_s_unit.gp",
+      "scripts/verify_quartic_inertia.py",
       "scripts/verify_rational_cube_partitions.py",
       "scripts/verify_reciprocal_radical.py",
       "scripts/verify_reciprocal_witnesses_v2.py",
@@ -6451,6 +6454,64 @@
       "remaining": "The least prime of a particular finer residue class is not supplied. Whether the trace at an actual forced prime distinguishes a particular target requires its marked point count."
     },
     {
+      "id": "odd-target-bound-from-a-cube-and-a-square",
+      "outcome": "open",
+      "claim": "Is there one computable G bounding r by G(min(B_T,C_T))? B_T is the one-coefficient quartic bound parameter. C_T is the minimum over both orders of max(5,P(a),P(b),t₅), with P(1)=1 and t₅ the least prime ≥5 dividing T. Set C_T infinite if none exists.",
+      "proofs": [
+        "proofs/QuarticInertia.md"
+      ],
+      "lean": [],
+      "scripts": [],
+      "data": [],
+      "related": [
+        {
+          "relation": "consults",
+          "id": "odd-target-bound-from-one-quartic-coefficient"
+        },
+        {
+          "relation": "consults",
+          "id": "quartic-inertia-and-the-common-ordering"
+        },
+        {
+          "relation": "consults",
+          "id": "finiteness-with-cubes-or-fourths-outside-fixed-primes"
+        },
+        {
+          "relation": "consults",
+          "id": "two-exponents-from-the-squarefree-part-of-the-product"
+        }
+      ],
+      "remaining": "The mixed bound and its simultaneous implications for the two odd labels are unproved. No fixed bound on the coefficient primes or on the trace prime is assumed."
+    },
+    {
+      "id": "odd-target-bound-from-one-quartic-coefficient",
+      "outcome": "proved",
+      "claim": "Every such r is at most F(B_T), using exactly (1) of proofs/OddQuarticExponents.md, and B_T≤P₄. In particular, if both odd terms are nonsquares, both admit labels at most F(b), b=max(5,P(D)), whenever m is at most b on the even term or on both odd terms.",
+      "proofs": [
+        "proofs/OddMultiplicityHeight.md",
+        "proofs/OddQuarticExponents.md",
+        "proofs/QuarticInertia.md"
+      ],
+      "lean": [],
+      "scripts": [],
+      "data": [],
+      "related": [
+        {
+          "relation": "depends_on",
+          "id": "quartic-inertia-and-the-common-ordering"
+        },
+        {
+          "relation": "extends",
+          "id": "two-odd-term-exponents-from-the-fourth-power-free-part"
+        },
+        {
+          "relation": "consults",
+          "id": "two-exponents-from-the-squarefree-part-of-the-product"
+        }
+      ],
+      "remaining": "In general neither the smaller companion maximum nor the least divisor of a square target is bounded here in terms of D. A successful ordering away from r may still leave r in the first coefficient. The unrestricted two-label bound, effective height and Beal remain open."
+    },
+    {
       "id": "odd-witness-away-from-exponent",
       "outcome": "proved",
       "claim": "There is an odd prime ℓ ≠ p for which p does not divide vℓ(XYH).",
@@ -7510,10 +7571,13 @@
       "outcome": "open",
       "claim": "For every such target some admissible ordering and quartic presentation of the other two terms gives trivial projective inertia at every odd prime q≠r of multiplicity 2 modulo 4 in those terms simultaneously.",
       "proofs": [
-        "proofs/OddQuarticExponents.md"
+        "proofs/OddQuarticExponents.md",
+        "proofs/QuarticInertia.md"
       ],
       "lean": [],
-      "scripts": [],
+      "scripts": [
+        "scripts/verify_quartic_inertia.py"
+      ],
       "data": [],
       "related": [
         {
@@ -7529,7 +7593,7 @@
           "id": "exact-square-target-level-at-the-squarefree-part"
         }
       ],
-      "remaining": "Determine the exact local criterion and whether one presentation always satisfies it. A conditional obstruction alone would not show that an actual counterexample realizes it."
+      "remaining": "A single order works exactly when one companion has no odd prime of depth two modulo four other than possibly r. A fourth-power companion suffices. For two non-fourth companions with one such prime away from r on each, all presentations fail. It remains to exclude that simultaneous pattern by the actual integer powers or exhibit it on a genuine equality. The trace cost on a square target and weight at r are separate issues."
     },
     {
       "id": "pure-power-of-two-middle-base",
@@ -7622,6 +7686,37 @@
         }
       ],
       "remaining": "The integer roots of a genuine equality make w_T a d-th power for an odd label d and give the outside part of the original base for label four. An effective upper bound for m in terms of B₀ alone is still missing. No bounded range has been searched."
+    },
+    {
+      "id": "quartic-inertia-and-the-common-ordering",
+      "outcome": "proved",
+      "claim": "With companions U first and V second the projective inertia at q∤2Dr is cyclic of order two exactly for q∈Z_r(U), trivial otherwise. One ordering removes all these primes if and only if Z_r(U) or Z_r(V) is empty. In the scalar normalization unramified outside the support of 2 sf(UV), the linear conductor outside 2Dr is the product of q² over Z_r(U).",
+      "proofs": [
+        "proofs/OddQuarticExponents.md",
+        "proofs/QuarticInertia.md"
+      ],
+      "lean": [
+        "lean/QuarticInertia.lean"
+      ],
+      "scripts": [
+        "scripts/verify_quartic_inertia.py"
+      ],
+      "data": [],
+      "related": [
+        {
+          "relation": "extends",
+          "id": "projective-conductor-of-the-quartic-comparison"
+        },
+        {
+          "relation": "depends_on",
+          "id": "two-odd-term-exponents-from-the-fourth-power-free-part"
+        },
+        {
+          "relation": "consults",
+          "id": "exact-square-target-level-at-the-squarefree-part"
+        }
+      ],
+      "remaining": "No three-power example with both sets nonempty is asserted. It remains open whether every genuine input has an empty set on at least one companion. The weight at r when the first coefficient has depth two there is a separate question."
     },
     {
       "id": "radical-below-two-thirds",

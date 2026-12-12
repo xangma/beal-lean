@@ -1,0 +1,67 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "odd-target-bound-from-one-quartic-coefficient",
+  "question": "Can the quartic label bound ignore large primes of depth two modulo four on the second companion?",
+  "source": "proofs/QuarticInertia.md#a-bound-using-only-one-set-of-depth-two-primes",
+  "based_on": "1edf0850842efc9bfdbd00763dc8df505ba3c6e3",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Any primitive positive equality X+Y=H in three powers with independently reduced labels. Put D=sf(XYH). Take either odd target that is not a fourth power, labelled by an odd prime r≥5."
+    },
+    {
+      "role": "setting",
+      "statement": "Let U,V be the two other whole terms. Let t be the least prime of the odd target T, P(n) the largest prime of n with P(1)=1, and m(W) the largest odd prime of W with depth two modulo four, or one when absent. Put B_T=max(5,t,P(sf(UV)),min(m(U),m(V))). These m values include the characteristic r."
+    },
+    {
+      "role": "reported",
+      "statement": "The explicit quartic comparison uses a bounded order cochain, inertia and torsion bounds for absolute irreducibility, strong Serre modularity and a nonzero trace norm at a target prime.",
+      "source": "proofs/OddQuarticExponents.md"
+    },
+    {
+      "role": "reported",
+      "statement": "Second-position depth-two primes have good reduction, including at r. The scalar cochain can be normalized simultaneously away from 2 sf(UV).",
+      "source": "proofs/QuarticInertia.md#inertia-at-an-odd-coefficient-prime"
+    }
+  ],
+  "claim": "Every such r is at most F(B_T), using exactly (1) of proofs/OddQuarticExponents.md, and B_T≤P₄. In particular, if both odd terms are nonsquares, both admit labels at most F(b), b=max(5,P(D)), whenever m is at most b on the even term or on both odd terms.",
+  "connection": "This replaces a restriction on both fourth-power-free companion supports by one on the smaller of their two exceptional prime maxima, in addition to the square classes and a target divisor. It gives two bounded labels and hence qualitative finiteness at fixed D on the stated subfamily.",
+  "method": "Put the minimizing term first. Keep the level primes in the support of 2 sf(UV) together with the exceptional primes of the first term. Check r above B_T in the first, second and target roles. Splitting and the removed trace at t persist even for t dividing D. Apply the established irreducibility and trace argument with this smaller prime set.",
+  "outcome": "proved",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "proofs/QuarticInertia.md#a-bound-using-only-one-set-of-depth-two-primes",
+      "scope": "Full reduction to the earlier effective function including the character, r, trace and quantitative conductor hypotheses. The second position can contain arbitrarily large primes of depth two modulo four."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "proofs/OddQuarticExponents.md#inertia-conductor-and-weight",
+      "scope": "The comparison over Q, bounded-order character, irreducibility and modular trace estimate with the constants M, J, N_B, F(B)."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "proofs/OddMultiplicityHeight.md#a-finite-list-for-every-prime-cutoff",
+      "scope": "Two bounded labels at fixed squarefree part imply finitely many heights by proper signed equations, with no effective height bound."
+    }
+  ],
+  "remaining": "In general neither the smaller companion maximum nor the least divisor of a square target is bounded here in terms of D. A successful ordering away from r may still leave r in the first coefficient. The unrestricted two-label bound, effective height and Beal remain open.",
+  "related": [
+    {
+      "relation": "depends_on",
+      "id": "quartic-inertia-and-the-common-ordering"
+    },
+    {
+      "relation": "extends",
+      "id": "two-odd-term-exponents-from-the-fourth-power-free-part"
+    },
+    {
+      "relation": "consults",
+      "id": "two-exponents-from-the-squarefree-part-of-the-product"
+    }
+  ]
+}
