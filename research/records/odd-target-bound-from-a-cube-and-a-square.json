@@ -4,29 +4,78 @@
   "id": "odd-target-bound-from-a-cube-and-a-square",
   "question": "Can a cube and a square lower the cost of bounding an odd exponent?",
   "source": "Results.md#cube-and-square-comparison-for-an-odd-target",
-  "based_on": "c4ebc60da25e0ef1a3c16c398d7ded78f409e352",
+  "based_on": "060b0e891c3cd57216947fe172d41ba06a099f5b",
   "hypotheses": [
     {
       "role": "setting",
       "statement": "Any primitive positive equality X+Y=H in three nonunit powers with independently reduced labels. For either odd non-fourth target T=z^r with any actual odd prime r≥5, take both orderings U,V of its companions. Write U=a x³ with a cube-free and V=b y² with b squarefree."
+    },
+    {
+      "role": "reported",
+      "statement": "The signed quartic comparison gives r≤F(B_T) with the displayed function F at any height, including when T is supported only at 3.",
+      "source": "QuarticInertia.md#a-bound-using-only-one-set-of-depth-two-primes"
     }
   ],
-  "claim": "Is there one computable G bounding r by G(min(B_T,C_T))? B_T is the one-coefficient quartic bound parameter. C_T is the minimum over both orders of max(5,P(a),P(b),t₅), with P(1)=1 and t₅ the least prime ≥5 dividing T. Set C_T infinite if none exists.",
-  "connection": "For any large odd label the bound would require both quartic and mixed costs to grow. Large primes of multiplicity six modulo twelve on the cube side could disappear even when both quartic orders retain large primes.",
-  "method": "Test the rational elliptic comparison for the signed cube and square with target T. Check its level, weight at r, irreducibility and a nonzero trace difference. Compare both orders and retain the quartic fallback when the trace prime is absent.",
-  "outcome": "open",
+  "claim": "For both odd non-fourth targets independently and every actual prime label r≥5, r≤F(min(B_T,C_T)), using the existing quartic function. B_T is the one-coefficient quartic parameter. C_T minimizes max(5,P(a),P(b),t₅) over the two companion orders, with P(1)=1 and t₅ the least prime ≥5 dividing T, or infinity if absent. At finite C_T=L one can additionally bound r by max(163,L,(1+L)^(2g_L)), with g_L the dimension of weight-two cusp forms on Γ₀ of level 2^8·3^5 times the product of q² for primes 5≤q≤L.",
+  "connection": "An all-height bound from the better comparison allows large primes of depth six modulo twelve on both companions. It forces each cost to grow when the label grows. The linked record simultaneous-large-odd-labels-and-companion-prime-depths gives joint consequences and the exact trace limitations. Neither cost is assumed bounded in an unrestricted equality.",
+  "method": "Use y₀²=x₀³+3abx x₀+2ab²y over Q for each signed ax³+by²=±T. Check additive coefficient places, conductor at 2 and 3, the characteristic even on a root, and multiplicative target places above three. Apply Mazur and modularity, Freitas–Siksek Theorem 7 and a nonzero integral trace norm at the actual t₅ in the lowered level comparison. When 3 divides the target its j-pole depth remains indivisible by r. Retain the quartic estimate in both orders.",
+  "outcome": "proved",
   "evidence": [
     {
       "kind": "written_proof",
       "covers": "support",
       "source": "QuarticInertia.md#a-bound-using-only-one-set-of-depth-two-primes",
       "scope": "Provides the quartic alternative for all such odd targets, including powers of three."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "MixedOddTarget.md",
+      "scope": "The explicit bound, both signs and orders, absolute irreducibility, weight, level and trace at t₅, the obstruction at 3 and comparison with the quartic constants. The proof uses no fixed signature and no bound on the other roots."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "MixedOddTarget.lean",
+      "command": "lake env lean MixedOddTarget.lean",
+      "declaration": "Beal.MixedOddTarget.invariants; Beal.MixedOddTarget.target_unit; Beal.MixedOddTarget.three_pole",
+      "scope": "Short-model c₄, c₆ and discriminant, c₄ nonvanishing at a target prime above 3, and negativity and indivisibility of the computed 3-adic j valuation. The modular arguments are written."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://ocw.mit.edu/courses/18-783-elliptic-curves-spring-2021/17d693389d2ad0a5e0627da111a08428_MIT18_783S21_Slides24.pdf#page=18",
+      "scope": "The rational elliptic conductor exponent bounds 8 at 2, 5 at 3, and 2 elsewhere."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://www.math.columbia.edu/~goldfeld/Mazur-Goldfeld1978.pdf#page=2",
+      "scope": "Mazur, Theorem 1, excludes a rational isogeny of prime degree above 163."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://www.ams.org/jams/2001-14-04/S0894-0347-01-00370-8/S0894-0347-01-00370-8.pdf#page=1",
+      "scope": "Breuil–Conrad–Diamond–Taylor, Theorem A, modularity over Q."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://arxiv.org/pdf/1307.3162#page=7",
+      "scope": "Freitas–Siksek, Theorem 7 on lowering at the minimal discriminant depths, Corollary 2.2 proof for the splitting twist and Lemma 3.4 for residual inertia at 3."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://www.bprim.org/sites/default/files/kt.pdf#page=25",
+      "scope": "Deligne's estimate as stated in Theorem 19.1 bounds every conjugate at the omitted target prime."
     }
   ],
-  "remaining": "The mixed bound and its simultaneous implications for the two odd labels are unproved. No fixed bound on the coefficient primes or on the trace prime is assumed.",
+  "remaining": "No simultaneous ceiling in the squarefree part alone follows. The target may lack a bounded trace prime and every companion order may have a growing coefficient prime. Two bounded labels at fixed squarefree part would still leave an ineffective finiteness step and isolated candidates.",
   "related": [
     {
-      "relation": "consults",
+      "relation": "depends_on",
       "id": "odd-target-bound-from-one-quartic-coefficient"
     },
     {

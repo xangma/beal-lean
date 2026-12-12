@@ -1,0 +1,76 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "simultaneous-large-odd-labels-and-companion-prime-depths",
+  "question": "Which companion multiplicities must escape when both odd labels grow?",
+  "source": "MixedOddTarget.md#simultaneous-growth-on-the-two-odd-terms",
+  "based_on": "060b0e891c3cd57216947fe172d41ba06a099f5b",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Any primitive positive three-power X+Y=H, including a least one. Write E for the even term, O₁,O₂ for the odd terms, D=sf(XYH), P(1)=1. For any whole W put P_d(W)=max({1}∪{q prime: d does not divide v_q(W)})."
+    },
+    {
+      "role": "extra",
+      "statement": "For the joint growth conclusions take any L≥max(5,P(D)) and both odd non-fourth targets with actual prime labels above F(L). A trace on a given target in [5,L] is used only when it exists. The per-order tests make sense at every L≥5, even if P(D)>L."
+    },
+    {
+      "role": "reported",
+      "statement": "The combined mixed and quartic bound applies to each odd target independently, allowing the least trace prime above three to be absent.",
+      "source": "MixedOddTarget.md"
+    }
+  ],
+  "claim": "At L≥max(5,P(D)), each odd target of label above F(L) carrying a prime at most L forces P₄>L on both companions. A prime in [5,L] on that target forces P₃>L there too. Thus if both odd targets supply such primes and both labels exceed F(L), every term has both P₃>L and P₄>L. Even without prescribed primes, unless both odd terms are squares the two large labels force this joint conclusion on E and at least one odd term. The detecting primes may differ.",
+  "connection": "Compared with the quartic condition alone, sufficiently large odd labels now require simultaneous growth of two kinds of prime on identified terms at fixed D in the stated placements. If both trace primes are bounded, a cube or fourth power outside the cutoff on E, or such a choice on each odd term, bounds both odd least labels and yields qualitative finiteness at fixed D.",
+  "method": "At a cutoff test both companion orders and both trace conditions on the same terms. Outside the fixed squarefree support, all multiplicities are even. If neither odd square class has a prime above 3, disjointness and 8 dividing E force both odd terms to be squares. Read the distinct detecting depths modulo 12. Check the limitations by exact primitive sums with specified missing powers.",
+  "outcome": "proved",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "MixedOddTarget.md#simultaneous-growth-on-the-two-odd-terms",
+      "scope": "Two threshold tests at arbitrary D, the precise consequences at L≥max(5,P(D)), both, one or neither trace supplied, consequences for simultaneous growth and the proper scope of the earlier qualitative finiteness theorem."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "MixedOddTarget.md#gain-and-limitation",
+      "scope": "A family with both true companion powers, full prescribed target depth at 5 and unbounded quartic cost, losing the target at 13. A second family has D=2 and a genuine even cube but only squares on the odd terms, which avoid all primes through an arbitrary cutoff."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "MixedOddTarget.lean",
+      "command": "lake env lean MixedOddTarget.lean",
+      "declaration": "Beal.MixedOddTarget.costs_at_cutoff; Beal.MixedOddTarget.small_odd_classes; Beal.MixedOddTarget.separate_depths",
+      "scope": "Arithmetic of the finite trace costs after the squarefree cutoff, parity for the classes 1 and 3 in every height placement, and the two exclusive residue classes of depth types."
+    },
+    {
+      "kind": "computation",
+      "covers": "support",
+      "source": "verify_mixed_odd_target.py",
+      "command": "python3 -B verify_mixed_odd_target.py",
+      "domain": "All 4096 subsets of depth residues modulo 12, their eight distinct support statuses, all 4096 triples of statuses and admissible pairs of trace flags, the disjoint residues 1 and 3 modulo 8, and both signs on nonzero squares modulo 5 and 13.",
+      "scope": "Exact Boolean test of both orderings on both odd terms and the squarefree-cutoff consequence. Checks the simple-root residues for the first control without selecting exponent signatures or realizations of Beal."
+    }
+  ],
+  "remaining": "Large trace primes, both odd squares, simultaneous large coefficients and varying D remain possible in the estimates. No single prime has been forced to detect both losses. The weakened controls do not realize three global higher powers.",
+  "related": [
+    {
+      "relation": "depends_on",
+      "id": "odd-target-bound-from-a-cube-and-a-square"
+    },
+    {
+      "relation": "consults",
+      "id": "finiteness-with-cubes-or-fourths-outside-fixed-primes"
+    },
+    {
+      "relation": "consults",
+      "id": "two-exponents-from-the-squarefree-part-of-the-product"
+    },
+    {
+      "relation": "consults",
+      "id": "odd-multiplicity-prime-on-an-odd-term"
+    }
+  ]
+}
