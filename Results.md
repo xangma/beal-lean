@@ -752,7 +752,21 @@ At `a7db2e4` replayed `lake env lean lean/MixedOddTarget.lean` (six algebraic an
 
 ## Two large exponents in any placement
 
-For the least reduced labels on any two terms above a computable threshold depending on $L$, does each of those terms with a prime in $[5,L]$ force both multiplicity tests on both companions? The odd-target argument leaves the even target to check. Neither member of the pair is assumed to have a prime in this interval. [Research record](research/records/median-exponent-from-mixed-and-quartic-comparisons.json)
+For each term $W$, take its least reduced exponent $e(W)$, its least prime divisor $\tau(W)$ above three (infinite if absent), and $m(W)=\min(P_3(W),P_4(W))$. Here $P_d$ takes the largest prime whose multiplicity is indivisible by $d$, or one if none. With $D=\operatorname{sf}(XYH)$, the [median estimate](proofs/MedianTarget.md#two-prime-medians) at every height is
+$$
+ \operatorname{med}e\le F(\max\{5,P(D),\operatorname{med}\tau,\operatorname{med}m\}).
+$$
+The [common multiplicity theorem](proofs/FreyDivisionFields.md#the-common-exponent-outside-two-and-three) ensures that at least two terms have prime divisors above three. The equality supplies no known uniform bound on the two medians. [Median record](research/records/median-label-from-two-prime-medians.json)
+
+For $L\ge\max(5,P(D))$, any term with $e>F(L)$ and a prime in $[5,L]$ forces $m>L$ on **each** companion. Thus if two labels exceed the threshold, either both terms miss the interval or at least two terms have both kinds of large primes. A divisor 3 alone forces only $P_4>L$ on each companion. For the [even target](proofs/MedianTarget.md#the-even-target), 2 retains projective inertia of order $r$ for a large prime label $r$, preventing its use as a removed trace prime. [Even-target record](research/records/even-target-bound-from-mixed-and-quartic-comparisons.json) · [Pair record](research/records/median-exponent-from-mixed-and-quartic-comparisons.json)
+
+[Missing primes and descent](proofs/MedianTarget.md#missing-trace-primes) narrow the all-missing case at least height when $\operatorname{med}m\le L$ and two labels are large. Only $D=2$ with large labels on the even and odd summands survives those tests. The [controls](proofs/MedianTarget.md#what-the-absence-of-small-primes-tests) preserve exact addition or all three higher powers separately.
+
+At `c2f5ca5` replayed `lake env lean lean/MedianTarget.lean` (six sublemmas) and `python3 -B scripts/verify_median_target.py` (256 quartic configurations at depths 17–24, both mixed signs and 8,192 abstract placements). The 540 surviving flag combinations do not assert integer realizations. The local field, modular and descent proofs are written.
+
+## Finiteness with two controlled power remainders
+
+Fix $L\ge\max(5,P(D))$. Does $\operatorname{med}m\le L$ alone imply finitely many heights, without controlling $\operatorname{med}\tau$? Each of the two terms can independently use cubes or fourth powers outside $L$. The fourth, fourth and square case needs an argument beyond the strict reciprocal sum criterion. [Research record](research/records/finiteness-from-the-median-of-cube-and-fourth-power-remainders.json)
 
 ## Full second-case exclusions for two cubes and 2-3-p
 

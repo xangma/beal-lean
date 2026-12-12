@@ -1,0 +1,70 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "median-label-from-two-prime-medians",
+  "question": "Which two prime medians suffice to bound two actual labels?",
+  "source": "proofs/MedianTarget.md#two-prime-medians",
+  "based_on": "69ba0f8156cfafb94cb08f378ddd27903e6c241f",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Every primitive positive X+Y=H in three nonunit powers. Write e(T) for the least actual reduced label (4 or an odd prime) on T. Both height placements of the even term E, repeated labels, all supports and every height are included."
+    },
+    {
+      "role": "setting",
+      "statement": "P_d(W) is the largest prime q with d∤v_q(W), default 1. Use t(T) for the least odd prime divisor and τ(T) for the least prime divisor ≥5, default ∞."
+    },
+    {
+      "role": "setting",
+      "statement": "D=sf(XYH), P(D) its largest prime divisor with P(1)=1, m(W)=min(P₃(W),P₄(W)). Take medians over the three terms."
+    },
+    {
+      "role": "reported",
+      "statement": "The gcd of multiplicities above 3 exists and is one or two, so at least two terms have a prime ≥5.",
+      "source": "proofs/FreyDivisionFields.md#the-common-exponent-outside-two-and-three"
+    }
+  ],
+  "claim": "Λ=max(5,P(D),median τ,median m) is finite, and median e≤F(Λ) with F in OddQuarticExponents (1). In particular at fixed D if the median label tends to infinity then max(median τ,median m) tends to infinity. If all three τ are bounded in that situation then min m tends to infinity.",
+  "connection": "This gives an unconditional effective median label bound in parameters supplied by the equality. A bounded Λ implies qualitative finiteness of heights by bounded squarefree parts and two bounded labels.",
+  "method": "Match each of two trace owners to a different term from the pair with small m, using the better of the cubic and quartic coefficient for that term. The other companion takes the square role at cost at most P(D). The two targets need not use different companions.",
+  "outcome": "proved",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "proofs/MedianTarget.md#two-prime-medians",
+      "scope": "Finiteness of the median trace parameter, the ordered cost inequality and both growth deductions for genuine inputs."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/MedianTarget.lean",
+      "command": "lake env lean lean/MedianTarget.lean",
+      "declaration": "Beal.MedianTarget.median_cover",
+      "scope": "From two trace owners, two eligible companions and the distinct-term implication, infer two bounded terms. The modular implication is a separate written proof."
+    },
+    {
+      "kind": "computation",
+      "covers": "support",
+      "source": "scripts/verify_median_target.py",
+      "command": "python3 -B scripts/verify_median_target.py",
+      "domain": "8,192 tuples of large-label flags (at least two large), trace flags in [5,L], four placements or absence of 3 and P₃,P₄ flags. The first term is even.",
+      "scope": "540 pass the imposed per-target rules and the missing odd term's label test. Checks the median implications and location of 3 when both odd labels are large with median m≤L. These are logical tests without a realizability claim."
+    }
+  ],
+  "remaining": "The two medians of primes are not controlled here by D. Finiteness at bounded Λ supplies no effective height and does not exclude isolated equalities. With D varying, growth of P(D) is another possibility.",
+  "related": [
+    {
+      "relation": "depends_on",
+      "id": "median-exponent-from-mixed-and-quartic-comparisons"
+    },
+    {
+      "relation": "depends_on",
+      "id": "common-exponent-of-multiplicities-outside-two-and-three"
+    },
+    {
+      "relation": "consults",
+      "id": "two-exponents-from-the-squarefree-part-of-the-product"
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "even-target-bound-from-mixed-and-quartic-comparisons",
+  "question": "Which trace primes bound the exponent of the even term?",
+  "source": "proofs/MedianTarget.md#the-even-target",
+  "based_on": "69ba0f8156cfafb94cb08f378ddd27903e6c241f",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Every primitive positive X+Y=H in three nonunit powers. Write e(T) for the least actual reduced label (4 or an odd prime) on T. Both height placements of the even term E, repeated labels, all supports and every height are included."
+    },
+    {
+      "role": "setting",
+      "statement": "P_d(W) is the largest prime q with d∤v_q(W), default 1. Use t(T) for the least odd prime divisor and τ(T) for the least prime divisor ≥5, default ∞."
+    },
+    {
+      "role": "reported",
+      "statement": "The rational mixed and degree-two quartic comparisons have the stated odd-place, conductor, irreducibility and trace arguments. The dyadic calculation for odd targets requires replacement.",
+      "source": "proofs/MixedOddTarget.md"
+    }
+  ],
+  "claim": "For E=zʳ and a prime r≥5, let B be the minimum over the two companion orders (I,J) of max(5,t(E),P₄(I),P₂(J)), and C the minimum of max(5,τ(E),P₃(I),P₂(J)). Then r≤F(B) when B is finite and r≤R(C) when C is finite, with F of OddQuarticExponents (1) and R of MixedOddTarget (2). For r above the respective cutoff the mixed and two quartic dyadic j valuations are 6−k, 8−k and 16−2k for k=v₂(E). Each keeps projective inertia of order r at 2.",
+  "connection": "This permits the same two coefficient orderings for the even target as for the odd ones, at an actual eligible odd divisor. The known prime 2 stays in the level.",
+  "method": "Choose the mixed sign of the square root. In the quartic formula the quadratic field splits at 2 or is rational, so compute both factor depths. Adjust the rational scalar on dyadic inertia without new odd ramification. Apply the finite flat test at r, absolute irreducibility and a weight-two comparison at the actual level omitting the chosen trace prime. Bound the nonzero trace norm by the same effective functions.",
+  "outcome": "proved",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "proofs/MedianTarget.md#the-even-target",
+      "scope": "The even target for each signed order, both distinct trace thresholds, dyadic splitting twists and adjustment, and the hypotheses for reusing both modular arguments including r on the target or an input."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "proofs/MedianTarget.md#one-rational-comparison-at-a-time",
+      "scope": "The rational adjustment at 2, level and characteristic checks, torsion and trace bounds, using the linked proofs for the characteristic and conductor outside 2."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/MedianTarget.lean",
+      "command": "lake env lean lean/MedianTarget.lean",
+      "declaration": "Beal.MedianTarget.invariants; Beal.MedianTarget.norm_depths; Beal.MedianTarget.dyadic_poles",
+      "scope": "Quartic c₄,c₆ identities, the two norm depths given their sum and minimum, and negativity and indivisibility of all three j valuations for labels r>16 dividing k≥r. The conductor and modular proofs are written."
+    },
+    {
+      "kind": "computation",
+      "covers": "support",
+      "source": "scripts/verify_median_target.py",
+      "command": "python3 -B scripts/verify_median_target.py",
+      "domain": "Dyadic depths k=17 through 24, all odd residues of u and of the deep factor unit modulo eight in both positions, and two signs for the mixed model at each depth.",
+      "scope": "256 quartic cases check the invariants, discriminant, poles and deep splitting unit. The mixed cases check both sign classes and the pole. No exponents or Beal solutions are enumerated."
+    }
+  ],
+  "remaining": "If E has no odd divisor these comparisons supply no trace bound. A divisor at 3 is usable for the quartic comparison alone. Neither the size of other divisors nor the two costs are bounded uniformly by this argument.",
+  "related": [
+    {
+      "relation": "extends",
+      "id": "odd-target-bound-from-a-cube-and-a-square"
+    },
+    {
+      "relation": "extends",
+      "id": "odd-target-bound-from-one-quartic-coefficient"
+    },
+    {
+      "relation": "depends_on",
+      "id": "two-odd-term-exponents-from-the-fourth-power-free-part"
+    }
+  ]
+}

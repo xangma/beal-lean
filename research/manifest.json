@@ -1,17 +1,17 @@
 {
   "summary": {
-    "total_records": 420,
+    "total_records": 423,
     "outcomes": {
       "bounded": 4,
       "inconclusive": 41,
       "open": 36,
-      "proved": 330,
+      "proved": 333,
       "refuted": 9
     },
     "active_cone_counts": {
-      "proofs": 183,
-      "lean": 73,
-      "scripts": 98,
+      "proofs": 184,
+      "lean": 74,
+      "scripts": 99,
       "data": 3
     }
   },
@@ -112,6 +112,7 @@
       "proofs/MarkedVectorQuotients.md",
       "proofs/MedianBasePrime.md",
       "proofs/MedianPowerRemainders.md",
+      "proofs/MedianTarget.md",
       "proofs/MiddleBaseLocalization.md",
       "proofs/MiddleRayRanks.md",
       "proofs/MiddleReciprocity19.md",
@@ -234,6 +235,7 @@
       "lean/HeightBaseFrobenius.lean",
       "lean/IntrinsicFactorMultipliers.lean",
       "lean/MarkedTenSquare.lean",
+      "lean/MedianTarget.lean",
       "lean/MixedOddTarget.lean",
       "lean/NineteenNineteenNTwoAdic.lean",
       "lean/OddCompanionWitness.lean",
@@ -327,6 +329,7 @@
       "scripts/verify_marked_ten_square.py",
       "scripts/verify_median_base_prime.py",
       "scripts/verify_median_power_remainders.py",
+      "scripts/verify_median_target.py",
       "scripts/verify_mixed_list_transfers.py",
       "scripts/verify_mixed_odd_target.py",
       "scripts/verify_mixed_power_assignments.py",
@@ -3044,6 +3047,37 @@
       "remaining": "The normalized e-levels are twice disjoint nonempty odd products on C and A, each containing a prime above 3 outside D. At s or r the retained odd primes move to E. Formula (3) still needs one bounded trace degree when 3 is removed. When D=2, 3∤E and e∤v₃(C), 3 is retained on the plus curve and the other trace is zero. The global equalities O+K=Cˢ and |O−K|=Aʳ would need to restrict separate targets or their primes beyond these local conditions. No D-only bound or exclusion of a Beal equality follows."
     },
     {
+      "id": "even-target-bound-from-mixed-and-quartic-comparisons",
+      "outcome": "proved",
+      "claim": "For E=zʳ and a prime r≥5, let B be the minimum over the two companion orders (I,J) of max(5,t(E),P₄(I),P₂(J)), and C the minimum of max(5,τ(E),P₃(I),P₂(J)). Then r≤F(B) when B is finite and r≤R(C) when C is finite, with F of OddQuarticExponents (1) and R of MixedOddTarget (2). For r above the respective cutoff the mixed and two quartic dyadic j valuations are 6−k, 8−k and 16−2k for k=v₂(E). Each keeps projective inertia of order r at 2.",
+      "proofs": [
+        "proofs/MedianTarget.md",
+        "proofs/MixedOddTarget.md"
+      ],
+      "lean": [
+        "lean/MedianTarget.lean"
+      ],
+      "scripts": [
+        "scripts/verify_median_target.py"
+      ],
+      "data": [],
+      "related": [
+        {
+          "relation": "extends",
+          "id": "odd-target-bound-from-a-cube-and-a-square"
+        },
+        {
+          "relation": "extends",
+          "id": "odd-target-bound-from-one-quartic-coefficient"
+        },
+        {
+          "relation": "depends_on",
+          "id": "two-odd-term-exponents-from-the-fourth-power-free-part"
+        }
+      ],
+      "remaining": "If E has no odd divisor these comparisons supply no trace bound. A divisor at 3 is usable for the quartic comparison alone. Neither the size of other divisors nor the two costs are bounded uniformly by this argument."
+    },
+    {
       "id": "even-term-valuation-on-the-summand-gap-curve",
       "outcome": "proved",
       "claim": "For every positive squarefree N there exists C(N)>0 such that v₂(E)=s v₂(w)≤C(N)(1+log log(3H)) at all heights for each primitive equality in the setting. A certified rational Mordell–Weil basis of y²=x³−N²x suffices to compute the constant.",
@@ -3655,6 +3689,40 @@
         }
       ],
       "remaining": "A genuine designated power Zᵖ must give a global torsion isomorphism to a rational specialization after (41). Even prescribed depths at all coefficient primes and both exact companion powers can match a non-CM rational target at the exact candidate level. No bound for p follows from these places. With two unit coefficients the published two-cube tail remains, and large heights with growing cube-free primes on multiple terms also remain open."
+    },
+    {
+      "id": "finiteness-from-the-median-of-cube-and-fourth-power-remainders",
+      "outcome": "open",
+      "claim": "For each fixed L as stated, are there only finitely many possible heights?",
+      "proofs": [
+        "proofs/MedianTarget.md"
+      ],
+      "lean": [],
+      "scripts": [],
+      "data": [],
+      "related": [
+        {
+          "relation": "consults",
+          "id": "median-label-from-two-prime-medians"
+        },
+        {
+          "relation": "consults",
+          "id": "median-exponent-from-mixed-and-quartic-comparisons"
+        },
+        {
+          "relation": "consults",
+          "id": "finiteness-with-cubes-or-fourths-outside-fixed-primes"
+        },
+        {
+          "relation": "consults",
+          "id": "even-cubic-reduction-for-a-fourth-power-and-a-square"
+        },
+        {
+          "relation": "consults",
+          "id": "two-exponents-from-the-squarefree-part-of-the-product"
+        }
+      ],
+      "remaining": "Justify the implication for all placements when target primes grow, especially the reciprocal sum one case. Qualitative finiteness would still allow isolated equalities and unbounded coefficient primes."
     },
     {
       "id": "finiteness-when-one-lowered-form-has-bounded-trace-degree",
@@ -5796,13 +5864,18 @@
     },
     {
       "id": "median-exponent-from-mixed-and-quartic-comparisons",
-      "outcome": "open",
-      "claim": "Is there a computable G(L) such that if both labels of the pair exceed G(L), either neither term of the pair has a prime in [5,L], or for each member with such a prime both its companions have P₃>L and P₄>L? P_d(W) is the largest prime whose multiplicity in W is not divisible by d, or 1 if absent.",
+      "outcome": "proved",
+      "claim": "Use G(L)=F(L) of OddQuarticExponents (1). For any pair with both least labels above G(L), each member T with an odd prime divisor ≤L forces P₄(W)>L on each companion W. A prime in [5,L] on T also forces P₃(W)>L there. Thus either neither member has a prime in [5,L] or at least two terms pass both large-prime tests, and if both have such a prime then all three pass both. P_d(W) is the largest prime whose multiplicity in W is not divisible by d, or 1 if absent. The detecting primes can differ.",
       "proofs": [
+        "proofs/MedianTarget.md",
         "proofs/MixedOddTarget.md"
       ],
-      "lean": [],
-      "scripts": [],
+      "lean": [
+        "lean/MedianTarget.lean"
+      ],
+      "scripts": [
+        "scripts/verify_median_target.py"
+      ],
       "data": [],
       "related": [
         {
@@ -5820,9 +5893,21 @@
         {
           "relation": "consults",
           "id": "two-exponents-from-the-squarefree-part-of-the-product"
+        },
+        {
+          "relation": "depends_on",
+          "id": "even-target-bound-from-mixed-and-quartic-comparisons"
+        },
+        {
+          "relation": "consults",
+          "id": "possible-prime-labels-on-the-square-branch"
+        },
+        {
+          "relation": "consults",
+          "id": "two-odd-primes-in-the-even-base-of-an-odd-square-equality"
         }
       ],
-      "remaining": "Justify the even-target implication and determine precisely which placements the equality itself covers. The proposed disjunction would still allow both large coefficients and missing small target primes."
+      "remaining": "Both companions can have large coefficient primes, or the two large terms can lack small trace primes. The proof leaves these possibilities open for genuine three-power additions and gives no median bound from D alone. D itself may vary."
     },
     {
       "id": "median-height-from-either-power-remainder",
@@ -5899,6 +5984,37 @@
         }
       ],
       "remaining": "For a possible violation the label m on N is an unbounded prime ≥5. Both exclusive products on the same base must grow, with liminf log(E₂/J)/(log log H)≥2 and liminf log(E₃/J)/(log log H)≥1/2 along a sequence with (log log H)/(Q+log J) tending to infinity. A uniform bound on the smaller exclusive product in terms of exp(Q)J, or a direct height bound when both grow, is missing. No counterexample to the gcd estimate or to Beal is exhibited."
+    },
+    {
+      "id": "median-label-from-two-prime-medians",
+      "outcome": "proved",
+      "claim": "Λ=max(5,P(D),median τ,median m) is finite, and median e≤F(Λ) with F in OddQuarticExponents (1). In particular at fixed D if the median label tends to infinity then max(median τ,median m) tends to infinity. If all three τ are bounded in that situation then min m tends to infinity.",
+      "proofs": [
+        "proofs/FreyDivisionFields.md",
+        "proofs/MedianTarget.md"
+      ],
+      "lean": [
+        "lean/MedianTarget.lean"
+      ],
+      "scripts": [
+        "scripts/verify_median_target.py"
+      ],
+      "data": [],
+      "related": [
+        {
+          "relation": "depends_on",
+          "id": "median-exponent-from-mixed-and-quartic-comparisons"
+        },
+        {
+          "relation": "depends_on",
+          "id": "common-exponent-of-multiplicities-outside-two-and-three"
+        },
+        {
+          "relation": "consults",
+          "id": "two-exponents-from-the-squarefree-part-of-the-product"
+        }
+      ],
+      "remaining": "The two medians of primes are not controlled here by D. Finiteness at bounded Λ supplies no effective height and does not exclude isolated equalities. With D varying, growth of P(D) is another possibility."
     },
     {
       "id": "median-largest-base-prime-and-height",
