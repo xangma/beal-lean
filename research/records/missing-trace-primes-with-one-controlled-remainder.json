@@ -1,0 +1,49 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "missing-trace-primes-with-one-controlled-remainder",
+  "question": "Can both companions miss all small odd primes in the square relaxation?",
+  "source": "OneRemainder.md#a-control-for-missing-target-primes",
+  "based_on": "9786df9f877c288952e2d810aaa70d4bc52d2436",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Fix L≥5, any cutoff T≥L, d=4 or 6, and any distinct primes f,r,s>F(T). Test local roots at all primes through T and at f,r,s."
+    },
+    {
+      "role": "extra",
+      "statement": "Keep positive nonunits, exact primitive addition I+V=U, sf(IUV)=2, a genuine fth power I, and two odd squares U,V. Relax the global higher powers on U,V to local roots at the tested places."
+    }
+  ],
+  "claim": "There are arbitrarily large such triples with I a fourth power outside 2 for d=4 or a cube outside 2 for d=6, failing the other divisibility test above T. Both companions avoid every tested prime, are local rth and sth powers there, and have maximal global exponent exactly two and m>T.",
+  "connection": "This prevents forcing either bounded trace divisor from just the indicated local powers and the exact primitive addition. Both genuine companion powers are missing, so these triples are outside the Beal question.",
+  "method": "Use the odd and even halves J=v^(df), K=2^(f−2)u^(df), with I=4JK and U,V=(J±K)². Make v close to one and u close to zero at all tested places. Two simple roots at distinct new primes allow exact depth one on J±K simultaneously by CRT.",
+  "outcome": "proved",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "OneRemainder.md#a-control-for-missing-target-primes",
+      "scope": "Arbitrary test cutoff and primes f,r,s, including the characteristics. Primitivity, exact depths, squarefree part, exponent on I and failure of both global higher powers."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "OneRemainder.lean",
+      "declaration": "Beal.OneRemainder.control",
+      "command": "lake env lean OneRemainder.lean",
+      "scope": "The exact fth-power identity for 4JK. The general local and CRT arguments are written."
+    }
+  ],
+  "remaining": "No control here retains the two genuine global companion powers. Whether those simultaneous conditions force finiteness is open.",
+  "related": [
+    {
+      "relation": "consults",
+      "id": "finiteness-from-one-cube-or-fourth-power-remainder"
+    },
+    {
+      "relation": "consults",
+      "id": "paired-binary-forms-for-one-controlled-remainder"
+    }
+  ]
+}

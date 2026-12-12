@@ -1,0 +1,88 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "paired-binary-forms-for-one-controlled-remainder",
+  "question": "Which simultaneous power conditions on a finite list of binary forms remain?",
+  "source": "OneRemainder.md#a-finite-list-of-pairs-of-binary-forms",
+  "based_on": "9786df9f877c288952e2d810aaa70d4bc52d2436",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "All primitive positive X+Y=H in three nonunit powers with independently reduced labels. Let D=sf(XYH) and P_d(W) be the largest prime whose multiplicity is indivisible by d, or 1 if absent."
+    },
+    {
+      "role": "extra",
+      "statement": "For fixed L≥5 all primes dividing D are ≤L. At least one term I satisfies min(P₃(I),P₄(I))≤L. Neither other term is assumed to supply a bounded prime divisor."
+    },
+    {
+      "role": "extra",
+      "statement": "After the finite branches, assume no whole fourth power, and least labels r,s on U,V both above F(L) of OddQuarticExponents (1). Here U,V are the terms off I with U chosen odd. Put d=4 if P₄(I)≤L and d=6 otherwise. Retain an arbitrary actual odd prime label f on I."
+    },
+    {
+      "role": "reported",
+      "statement": "Every such companion misses primes through L above 3, and misses 3 as well for d=4.",
+      "source": "MedianTarget.md#the-even-target"
+    }
+  ],
+  "claim": "There is an effective list of at most 72(4^(2π(L)+1)+6^(2π(L)+1)) pairs of rational binary forms F₁,F₂ of common degree d and associated integral quadratics R. Subject to the recovery filters of OneRemainder, the remaining equalities are precisely U=A F₁², V=B F₂², I=C R^d on a single primitive pair of parameters satisfying (3). Here AB divides 2 for d=4 or 6 for d=6, C is dth-power-free through L, and A=B=1 with I a difference if I is even. Neither Fᵢ is a Klein form.",
+  "connection": "The list covers every remaining height and sign placement, with no chosen auxiliary divisor or bound on the three labels. It reduces the open finiteness question to simultaneous whole powers of two degree-four or degree-six forms with a power condition on a quadratic value.",
+  "method": "Use A x²−δB y²=σC z^d and separate the coprime rational factors when δAB=1. Otherwise I is odd. In Q(√(δAB)) track the ideal of Ax+√(δAB)y, including 2 and 3. Class groups have exponent dividing two. Clear the one possible nonprincipal ideal with a norm-two factor, and use units modulo dth powers. Recover the two traces, the norm, coprimality, and both directions of the integer tests.",
+  "outcome": "proved",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "OneRemainder.md",
+      "scope": "Square classes at the two companions, all rational and quadratic factorizations, finite coefficient and basis choices, reconstruction, actual power tests and obstruction to applying the Klein condition to either individual form."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "OneRemainder.lean",
+      "declaration": "Beal.OneRemainder.odd_pair; Beal.OneRemainder.signed_norm; Beal.OneRemainder.conjugate_forms; Beal.OneRemainder.split_forms; Beal.OneRemainder.primitive_parameter",
+      "command": "lake env lean OneRemainder.lean",
+      "scope": "Residues modulo 8, signed norm, conjugate and split reconstruction identities, and impossibility of the common prime power in the parameter argument. The ideal-theoretic transfer is written."
+    },
+    {
+      "kind": "computation",
+      "covers": "support",
+      "source": "verify_one_remainder.py",
+      "command": "python3 -B verify_one_remainder.py",
+      "domain": "Both d, every coprime pair A,B in (2), every signed height slot, both ideal bases at −6 and the ring basis elsewhere. For each quadratic basis use the two ring basis generators and their sum.",
+      "scope": "Four split and twenty nonsplit signed allocations before filtering. Exact coefficient and denominator checks for the 22 nonsplit basis choices, extending to arbitrary integral generators by polarization. No bound or search on parameters or exponents."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://math.mit.edu/classes/18.785/2021fa/LectureNotes14.pdf#page=7",
+      "scope": "Minkowski's bound for representatives of every ideal class, used in degree two with absolute discriminant at most 24."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://math.mit.edu/classes/18.785/2019fa/LectureNotes15.pdf#page=8",
+      "scope": "Dirichlet's unit theorem, giving rank zero or one in these fields."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://annals.math.princeton.edu/wp-content/uploads/annals-v177-n1-p04-p.pdf#page=8",
+      "scope": "Bennett–Dahmen, equations (5)–(8), fourth transvectant test for the individual quartic and sextic forms after an invertible linear change."
+    }
+  ],
+  "remaining": "Finiteness of the parameter set under both varying global power conditions and the power on C R^d remains open. The transvectant test only excludes a direct Klein-form argument on an individual Fᵢ.",
+  "related": [
+    {
+      "relation": "consults",
+      "id": "finiteness-from-one-cube-or-fourth-power-remainder"
+    },
+    {
+      "relation": "depends_on",
+      "id": "one-controlled-remainder-and-a-bounded-companion"
+    },
+    {
+      "relation": "depends_on",
+      "id": "even-target-bound-from-mixed-and-quartic-comparisons"
+    }
+  ]
+}
