@@ -642,11 +642,21 @@ python3 -B verify_retained_prime_charts.py
 
 ## Companion exponent from a retained prime
 
-**Open.** For any actual prime exponent $p\ge5$, suppose at least one odd prime $\ell\ne p$ has $p\nmid v_\ell(XYH)$. Let $L$ bound all these retained primes, for example their maximum. On the term containing any such $\ell$, can every reduced exponent $r$ be bounded by a computable $B(p,L)$? No bound on the third exponent or the other prime divisors is assumed. [Research record](research/records/companion-exponent-from-a-retained-prime.json)
+For any actual prime exponent $p\ge5$ in a primitive equality $X+Y=H$ of three nonunit powers, let $L\ge3$ bound the odd primes $\ell\ne p$ with $p\nmid v_\ell(XYH)$. **Every reduced exponent $r$ on every term containing one of these primes satisfies a computable $r\le B(p,L)$.** This works at all heights and in all placements, including $\ell=3$. No upper bound on the other exponent, the squarefree part or the primes occurring to multiplicities divisible by $p$ is needed. [Research record](research/records/companion-exponent-from-a-retained-prime.json) · [Bound and constants](CompanionExponent.md#one-level-bound-and-the-trace)
 
-Write the designated term as $x^p$, the term containing $\ell$ as $z^r$, and the remaining one as $a y^p$. The [coefficient extraction](RetainedPrimeHeight.md#the-primitive-coordinates) bounds $a$ by $(\prod_{t\in S}t)^{p-1}$. Moving the chosen term to the right gives $\pm x^p\pm a y^p=z^r$ with $\ell\mid z$, $\ell\nmid 2paxy$ and $r\mid v_\ell(XYH)$. For $r>\max(p,L)$ the exponent $r$ is prime and different from $\ell$. The test is whether the signed form, including its coefficient $a$, admits a modular comparison modulo $r$ at bounded level in which removing $\ell$ gives a nonzero trace obstruction. The requisite comparison is unproved. The [earlier comparison](research/records/frey-forbidden-base-divisors.json) works at $p$ and restricts divisors of $x$. It does not supply this bound at $r$.
+Move the term containing $\ell$ to the right. The [coefficient extraction](RetainedPrimeHeight.md#the-primitive-coordinates) gives $x^p+a y^p=z^r$ with signed inputs, $a$ supported on $p$ and primes at most $L$, $\ell\mid z$ and $\ell\nmid 2paxy$. For $a>1$ a coefficient prime gives potentially good reduction of the Dickson Jacobian by the Newton polygon and the action on two-torsion, providing effective irreducibility for large $r$. For $a=1$ the cyclotomic elliptic curve uses a factor vanishing above $\ell$. In each case lowering modulo $r$ removes the supplied prime. The resulting signed trace differs from every characteristic-zero trace in the bounded Hilbert space, so a nonzero norm bounds $r$. [Jacobian](CompanionExponent.md#nontrivial-coefficient) · [Elliptic case](CompanionExponent.md#unit-coefficient)
 
-A bound would control a second exponent whenever a retained prime exists. With no retained prime at this $p$ the test has no input. Even a positive answer leaves $p,L$ variable and gives no height cutoff on its own.
+At `b33d3a0` the eight supporting Lean lemmas were replayed with only standard axioms. They cover the polynomial and twist identities, Newton inequalities and denominator, the invariant subset argument, the elliptic relation and the trace gap. Reduction, modularity, irreducibility and lowering are written proofs. The theorem does not bound $p,L$ absolutely, force a [forbidden divisor](research/records/force-forbidden-base-divisor.json) on the designated base or compute a height ceiling. [Lean source](CompanionExponent.lean)
+
+```sh
+lake env lean CompanionExponent.lean
+```
+
+## Companion exponent at the characteristic prime
+
+**Open.** Fix any actual prime exponent $p\ge5$. If no odd $\ell\ne p$ has multiplicity indivisible by $p$, then $p$ itself has such multiplicity by the [odd-prime argument](FreyDivisionFields.md#the-equality-supplies-a-transvection). It divides exactly one companion $z^r$. Can every reduced label $r$ there be bounded effectively by $p$ alone? [Research record](research/records/companion-exponent-at-the-characteristic-prime.json)
+
+The remaining term has multiplicities divisible by $p$ away from 2. Thus the equation gives $x^p+2^k y^p=z^r$ with signed inputs, $0\le k<p$, $p\mid z$ and $p\nmid r v_p(z)$. The [local calculation away from the characteristic](CompanionExponent.md#every-moving-prime-of-the-target) uses distinct critical points after reduction. At $p$ the $p$th roots of unity coincide after reduction. A comparison modulo $r$ needs a separate calculation there. We assume neither maximality of $p$ nor [failure at all labels](AllThreeTotalFailure.md). A positive answer would cover the missing choice of $p$ for the second-exponent bound, still with variable parameters.
 
 ## Full second-case exclusions for two cubes and 2-3-p
 
