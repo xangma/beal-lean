@@ -1,0 +1,65 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "companion-exponent-at-the-characteristic-prime",
+  "question": "Can the exponent prime itself bound a second exponent when no other prime survives?",
+  "source": "Results.md#companion-exponent-at-the-characteristic-prime",
+  "based_on": "b33d3a0c816a936bc7c6bbd37de085bf810f630e",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Take any primitive positive equality X+Y=H of three nonunit powers with independently varying reduced labels. Choose any actual prime label p≥5 on one whole term. Put V=XYH."
+    },
+    {
+      "role": "extra",
+      "statement": "At this p alone there is no odd prime ℓ≠p with p∤v_ℓ(V). No assumption of failure at any other label or of maximality of p is made."
+    },
+    {
+      "role": "reported",
+      "statement": "Since 8 divides V, some odd prime has multiplicity indivisible by p. Thus p itself divides just one companion to such a multiplicity. Write this companion as z^r for any of its reduced labels r.",
+      "source": "proofs/FreyDivisionFields.md#the-equality-supplies-a-transvection"
+    }
+  ],
+  "claim": "A terminating algorithm given p alone returns an upper bound for every such r on the term divisible by p.",
+  "connection": "Together with the retained-prime theorem this would bound a second exponent for each choice of p in terms of p and the largest retained prime, using 2 when the set is empty. Neither parameter is absolutely bounded.",
+  "method": "Write the exact signed equation as x^p+2^k y^p=z^r, 0≤k<p. Test whether a comparison modulo large prime r at the place above p gives a nonzero obstruction of computably bounded size. Determine reduction and residual inertia for k=0 and k>0. The calculation away from 2p cannot be assumed at p.",
+  "outcome": "open",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "proofs/FreyDivisionFields.md#the-equality-supplies-a-transvection",
+      "scope": "Nonempty odd support of multiplicities indivisible by p for primitive sums with 8 dividing their product."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "proofs/CompanionExponent.md#every-moving-prime-of-the-target",
+      "revision": "b33d3a0c816a936bc7c6bbd37de085bf810f630e",
+      "scope": "The calculation at odd primes away from p uses distinct critical points in the residue field. It does not supply the required comparison above p."
+    }
+  ],
+  "remaining": "An effective bound at the characteristic prime needs a local argument that actually applies there, or a different implication from the exact powers. Failure at this one choice does not imply failure at all labels.",
+  "related": [
+    {
+      "relation": "consults",
+      "id": "companion-exponent-from-a-retained-prime"
+    },
+    {
+      "relation": "consults",
+      "id": "common-exponent-of-multiplicities-outside-two-and-three"
+    },
+    {
+      "relation": "consults",
+      "id": "simultaneous-singleton-witnesses"
+    },
+    {
+      "relation": "consults",
+      "id": "all-three-exponents-after-total-witness-failure"
+    },
+    {
+      "relation": "consults",
+      "id": "effective-height-with-bounded-retained-primes"
+    }
+  ]
+}

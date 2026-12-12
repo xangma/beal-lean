@@ -6,13 +6,13 @@
 
 ## Current direction
 
-### Can a retained prime bound the exponent of the term it divides?
+### Can the exponent prime itself bound a second exponent when no other prime survives?
 
-Start with a least-height primitive equality $X+Y=H$ in three nonunit powers. For any prime exponent $p\ge5$ on a whole term, **retain** the odd primes $\ell\ne p$ whose multiplicity in $XYH$ is indivisible by $p$. Each lies on one of the other two terms. If every choice fails, all three terms admit exponents bounded in terms of $D$, the product of primes of odd multiplicity in $XYH$. This gives finitely many heights for each fixed $D$, with no computable cutoff yet. [All choices fail](proofs/AllThreeTotalFailure.md)
+Start with any least-height primitive equality $X+Y=H$ in three nonunit powers. Choose any actual prime exponent $p\ge5$ on a whole term. Some odd prime has multiplicity in $XYH$ indivisible by $p$. Such a prime lies on another term. Call it **retained** if it differs from $p$. [Why an odd prime exists](proofs/FreyDivisionFields.md#the-equality-supplies-a-transvection)
 
-Let $L$ be the largest retained prime for this $p$, or 2 if there is none. Let $S$ contain exactly $p$ and the primes at most $L$. Fixing $p,L$ gives finitely many heights. Above a computable threshold **each term must contain a different large prime outside $S$**. Each occurs with multiplicity divisible by $p$, which disqualifies it as a retained prime. A computable height ceiling still requires an upper bound for the largest prime outside $S$ on at least one term. [Height estimate and limits](Results.md#effective-height-with-bounded-retained-primes)
+**A retained prime now gives a computable bound on a second exponent.** Let $L$ be the largest retained prime for this $p$. On each term containing any retained prime, every reduced exponent $r$ satisfies $r\le B(p,L)$. The comparison uses a divisor of that very term. Both $p$ and $L$ can still vary, and the [height ceiling](Results.md#effective-height-with-bounded-retained-primes) remains open. [Proof and bound](proofs/CompanionExponent.md#one-level-bound-and-the-trace)
 
-If a prime $\ell$ is retained, write the term containing it as $z^r$. Can we compute a bound for $r$ from $p,L$? The equation gives $\ell\mid z$ directly. The next test asks whether the signed equation for $z^r$ permits a comparison of traces at $\ell$ modulo $r$. Success would bound a second exponent on this branch. Forcing a [forbidden divisor](research/records/force-forbidden-base-divisor.json) on the original $p$th-power base remains open. [Test and hypotheses](Results.md#companion-exponent-from-a-retained-prime) · [Research record](research/records/companion-exponent-from-a-retained-prime.json)
+If none is retained, the only possible odd prime of multiplicity indivisible by $p$ is $p$ itself. Can it bound the exponent on the term it divides? The proof above excludes this prime from its local calculation. Failure at **every** choice of $p$ already gives [bounds in terms of the squarefree part](proofs/AllThreeTotalFailure.md). Here we assume failure only at the chosen $p$. [Exact question](Results.md#companion-exponent-at-the-characteristic-prime) · [Research record](research/records/companion-exponent-at-the-characteristic-prime.json)
 
 ## Pathways to resolving the conjecture
 
@@ -266,7 +266,8 @@ flowchart TD
     BSO --> WBA
     WBA -->|Fix p and a bound L on retained primes| WHL["Above a computable height each term<br/>has a large prime of depth divisible by p"]
     WHL -.-> WHP["Parked · Bound the largest outside prime<br/>on at least one whole term"]
-    WBA -.->|A retained prime divides a companion| WCE["Active · Bound the exponent of that<br/>companion using the same prime"]
+    WBA -->|A retained prime divides a companion| WCE["Every exponent on that companion<br/>is bounded in terms of p and L"]
+    WBA -.->|No retained prime at this p| WCPX["Active · Can p itself bound the exponent<br/>on the term it divides?"]
     WBA --> B3T["All three terms have bounded<br/>labels on total failure"]
     B3T --> WTF["Even prime labels and shared primes<br/>force P(D) > 1.34 × 10¹⁶ on total failure"]
     SW --> WTF
@@ -396,7 +397,7 @@ flowchart TD
     BCP -->|Three distinct primes in every remaining failure| WDP["Each term prime to six has two<br/>distinct whole prime exponents"]
     WDP -->|Each label is its only odd witness| WQG["Both primes satisfy mutual congruences<br/>modulo their squares"]
     WDP -.-> WRP["Parked · Force a different odd witness<br/>at one of the two whole prime exponents"]
-    class WCE active
+    class WCPX active
 click B "lean/Beal.lean"
 click SC "#a-smaller-sum-in-the-same-square-classes"
 click SM "#minimum-height-conic-descent"
@@ -503,7 +504,8 @@ click DSB "#two-bounded-exponents-on-disjoint-witness-failure"
 click WBA "#two-bounded-exponents-on-total-witness-failure"
 click WHL "#large-primes-on-each-whole-term"
 click WHP "#height-from-bounded-retained-primes"
-click WCE "#current-direction"
+click WCE "#companion-exponent-from-a-retained-prime"
+click WCPX "#current-direction"
 click B3T "#all-three-exponents-on-total-witness-failure"
 click WTF "#wieferich-restrictions-on-total-witness-failure"
 click W35 "#retained-witnesses-through-exponent-3510"
@@ -731,6 +733,7 @@ Each route links to its hypotheses and evidence. The [full results catalogue](Re
 | <a name="second-case-density-for-2-3-p-and-3-4-p"></a>Prime-density exclusions for the second case of 2-3-p and 3-4-p | Independently of total witness failure, good-reduction trace equality, Bilu–Parent–Rebolledo, and Serre–Chebotarev exclude $p\mid a$ on density $1/2$, $p\mid b$ on density $1/2$, $4\mid a\land p\mid b$ on density $3/4$, and all of $p\mid ab$ on density $1/4$ ($p\equiv1\pmod{12}$), with exact scan $17\le p\le5000$ ($488/497$ for $4\mid a\land p\mid b$). [Proof](proofs/SecondCase23pDensity.md) · [Python](scripts/verify_second_case_23p_density.py) · [Lean](lean/SecondCase23pDensity.lean) · [Record](research/records/second-case-density-for-2-3-p-and-3-4-p.json) |
 | <a name="retained-witnesses-through-exponent-3510"></a>Retained witnesses through exponent 3510 | Good-reduction FNS trace checks eliminate $(3,4,1093)$ in both placements and even-fourth-power $(4,3,3511)$ under total witness failure, proving an unconditional retained odd witness for every primitive equality with $\max I\le3510$ and leaving only three exponent-$3511$ cases below $6.7\times10^{15}$. [Proof](proofs/WitnessThrough3510.md) · [Python](scripts/verify_witness_through_3510.py) · [Lean](lean/WitnessThrough3510.lean) · [Record](research/records/retained-witness-through-exponent-3510.json) |
 | <a name="wieferich-restrictions-on-total-witness-failure"></a>Wieferich restrictions on total witness failure | Verifying $C(1093)$ and $C(3511)$ bars $1093$ and $3511$ from dividing $v_2(E)$ or labelling $E$, forcing $P(D)>1.34\times10^{16}$ for any even or shared prime label $\ge5$, collapsing $P(D)\le1.34\times10^{16}$ and $\max I\le6.7\times10^{15}$ onto the disjoint all-Wieferich branch, and requiring two unknown Wieferich primes $>6.7\times10^{15}$ for any extra label $>(4M(D))^g$. [Proof](proofs/WieferichTotalFailure.md) · [Python](scripts/verify_wieferich_even_label.py) · [Lean](lean/WieferichTotalFailure.lean) · [Record](research/records/wieferich-restrictions-on-total-witness-failure.json) |
+| <a name="companion-exponent-from-a-retained-prime"></a>A second exponent from a retained prime | For any actual prime exponent $p\ge5$, let $L$ bound all odd primes $\ell\ne p$ whose multiplicity in $XYH$ is indivisible by $p$. Every reduced label $r$ on a term containing such a prime satisfies $r\le B(p,L)$. This covers all placements and includes $\ell=3$. No bound on the primes of the designated base is needed. [Written proof](proofs/CompanionExponent.md) · [Lean identities](lean/CompanionExponent.lean) · [Record](research/records/companion-exponent-from-a-retained-prime.json) |
 | <a name="large-primes-on-each-whole-term"></a>Large primes on each whole term | Let $S$ consist of $p$ and the primes at most $L$, with $L=2$ allowed if none are retained. For an effective absolute $C$, once $\log\log H\ge Cp^2(L+\log p)$ each term has its own prime outside $S$ exceeding $(\log\log H)/(Cp)$. Its multiplicity is divisible by both $p$ and that term's exponent. In particular a prime-power companion that is not a $p$th power cannot occur above this threshold. [Proof](proofs/RetainedPrimeHeight.md#an-effective-bound-in-terms-of-one-denominator) · [Record](research/records/prime-size-in-each-term-with-bounded-retained-primes.json) |
 | <a name="all-three-exponents-on-total-witness-failure"></a>All three exponents after failure at every label | Under total witness failure, every label on $E$ is at most $\max\{4,\lfloor(P-1)/2\rfloor\}$, every label on every nonsquare odd term is at most $B(D)$, and **all three whole terms** admit reduced labels at most $(4M(D))^g$ (all labels on all three terms when no prime $\ge5$ is shared). [Proof](proofs/AllThreeTotalFailure.md) · [Lean](lean/AllThreeTotalFailure.lean) · [Record](research/records/all-three-exponents-after-total-witness-failure.json) |
 | <a name="two-bounded-exponents-on-total-witness-failure"></a>Two bounded exponents after failure at every label | Across all reduced presentations (disjoint or shared), if every retained-prime test fails, two distinct whole terms admit reduced labels at most $B(D)=\max\{163,(4P)^{h_D}\}$ (never both 4), every shared prime label $p\ge5$ is at most $B(D)$, and only finitely many heights occur at fixed $D$. [Proof](proofs/TotalWitnessFailure.md) · [Lean](lean/TotalWitnessFailure.lean) · [Record](research/records/two-bounded-exponents-after-total-witness-failure.json) |

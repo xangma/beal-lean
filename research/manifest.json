@@ -1,16 +1,16 @@
 {
   "summary": {
-    "total_records": 408,
+    "total_records": 409,
     "outcomes": {
       "bounded": 4,
       "inconclusive": 41,
       "open": 33,
-      "proved": 321,
+      "proved": 322,
       "refuted": 9
     },
     "active_cone_counts": {
-      "proofs": 177,
-      "lean": 67,
+      "proofs": 178,
+      "lean": 68,
       "scripts": 96,
       "data": 3
     }
@@ -30,6 +30,7 @@
       "proofs/CommonPowerFreePrimes.md",
       "proofs/CommonTraceNorm.md",
       "proofs/CompanionCarrierControls.md",
+      "proofs/CompanionExponent.md",
       "proofs/CompanionExponentDivisors.md",
       "proofs/CompanionGapDenominators.md",
       "proofs/CompanionPrym.md",
@@ -201,6 +202,7 @@
       "lean/BoundedRadicalQuality.lean",
       "lean/CommonEvenOrderPrimes.lean",
       "lean/CommonTraceNorm.lean",
+      "lean/CompanionExponent.lean",
       "lean/CompanionExponentDivisors.lean",
       "lean/CompanionGapDenominators.lean",
       "lean/ComplementaryCubicPowers.lean",
@@ -1702,13 +1704,51 @@
       "remaining": "The norm inference at an individual prime is closed. For a genuine three-power equality, the global ordinary unit class and the two companion powers may still constrain which rational primes actually divide E. A positive signed contribution would require at least one good intrinsic cofactor divisor satisfying every missing signed congruence. The control makes no assertion on all other divisors even of its own E. The unconditional existence of a rational common prime remains open."
     },
     {
-      "id": "companion-exponent-from-a-retained-prime",
+      "id": "companion-exponent-at-the-characteristic-prime",
       "outcome": "open",
-      "claim": "There is a terminating algorithm returning B(p,L) such that every such r on each companion carrying a retained prime satisfies r≤B(p,L).",
+      "claim": "A terminating algorithm given p alone returns an upper bound for every such r on the term divisible by p.",
       "proofs": [
-        "proofs/RetainedPrimeHeight.md"
+        "proofs/CompanionExponent.md",
+        "proofs/FreyDivisionFields.md"
       ],
       "lean": [],
+      "scripts": [],
+      "data": [],
+      "related": [
+        {
+          "relation": "consults",
+          "id": "companion-exponent-from-a-retained-prime"
+        },
+        {
+          "relation": "consults",
+          "id": "common-exponent-of-multiplicities-outside-two-and-three"
+        },
+        {
+          "relation": "consults",
+          "id": "simultaneous-singleton-witnesses"
+        },
+        {
+          "relation": "consults",
+          "id": "all-three-exponents-after-total-witness-failure"
+        },
+        {
+          "relation": "consults",
+          "id": "effective-height-with-bounded-retained-primes"
+        }
+      ],
+      "remaining": "An effective bound at the characteristic prime needs a local argument that actually applies there, or a different implication from the exact powers. Failure at this one choice does not imply failure at all labels."
+    },
+    {
+      "id": "companion-exponent-from-a-retained-prime",
+      "outcome": "proved",
+      "claim": "There is a terminating algorithm returning B(p,L) such that every such r on each companion carrying a retained prime satisfies r≤B(p,L).",
+      "proofs": [
+        "proofs/CompanionExponent.md",
+        "proofs/RetainedPrimeHeight.md"
+      ],
+      "lean": [
+        "lean/CompanionExponent.lean"
+      ],
       "scripts": [],
       "data": [],
       "related": [
@@ -1733,7 +1773,7 @@
           "id": "omitted-primes-in-a-bounded-conductor-frey-comparison"
         }
       ],
-      "remaining": "Prove an effective bound for these actual exponents with the full allowed coefficient and sign range. A modular proof would need an applicable comparison and a nonzero obstruction at the supplied prime. Finiteness at fixed p,L gives no computable bound by itself."
+      "remaining": "A designation with no retained prime gives no trace here. Neither p nor the maximum retained prime is bounded absolutely. Even fixing both does not turn the known finiteness of heights into an effective height bound by this argument. A forbidden divisor on the designated base and Beal remain open."
     },
     {
       "id": "companion-power-rescalings-at-a-base-prime",
