@@ -6,13 +6,15 @@
 
 ## Current direction
 
-### Can the two modular comparisons agree on the same parameters?
+### Can a genuine equality match the boundary curves globally?
 
-Fix a finite set of primes containing those of $D=\operatorname{sf}(XYH)$. Suppose one term becomes a cube or fourth power after removing these primes. [Finitely many heights](OneRemainder.md#when-a-companion-supplies-a-bound) remain if **either other term** admits a bounded exponent. The equation has not been shown to give that bound.
+Fix a finite set of primes containing those of $D=\operatorname{sf}(XYH)$. Suppose one term becomes a cube or fourth power after removing these primes. If heights grow, both other exponents must grow and the [two modular comparisons](JointRemainderTraces.md) must agree with their respective traces at each fixed good prime eventually.
 
-If heights grow, both companion exponents must grow. The [two polynomial values](OneRemainder.md#a-finite-list-of-pairs-of-binary-forms) must then meet their power conditions at the same coprime integers. Can we rule out the two modular comparisons by requiring both to match at the same residues at each test prime? [Research record](research/records/simultaneous-traces-for-one-controlled-remainder.json)
+**Finite trace tests cannot eliminate every pair.** At $D=2$ both comparisons can match the same parameter residues in either degree. The [positive examples](JointRemainderTraces.md#integer-specializations-at-arbitrary-finite-sets) fail both global companion powers.
 
-**Fallback.** If simultaneous traces allow a match, the [global power conditions](OneRemainder.md#what-must-escape-together) still have to hold at a single integer pair. The [two-term finiteness theorem](RemainderMedian.md) remains available. Growing prime supports, varying $D$ and isolated equalities remain open.
+Can the global Galois actions for an actual equality match those of these reference curves with complex multiplication? [Research record](research/records/global-images-against-the-boundary-comparisons.json)
+
+**Fallback.** Other reference pairs remain possible. The [global power conditions](OneRemainder.md#what-must-escape-together) on a single integer pair remain available independently of the trace test. Finiteness with one controlled term, varying $D$ and isolated equalities are open.
 
 ## Pathways to resolving the conjecture
 
@@ -103,7 +105,8 @@ flowchart TD
     MPAIR --> FINFOUR["At fixed D, any whole fourth power<br/>gives two bounded labels"]
     FINMED --> FINONE["One controlled term and one bounded<br/>companion exponent give finiteness"]
     FINONE --> FORMSI["If both labels grow, two forms<br/>share one parameter pair"]
-    FORMSI -.-> TRPAIR["Active · Can both trace comparisons<br/>match at the same residues?"]
+    FORMSI --> TRPAIR["Retired · Finite joint trace tests<br/>admit boundary pairs"]
+    TRPAIR -.-> GLOBIMG["Active · Can the boundary pairs<br/>match the global Galois actions?"]
     H -->|Test the wider estimate on Nitaj’s cubic| CP["On the Cohn family the estimate forces<br/>a large product of new primes of multiplicity one"]
     CP -.-> CH["Parked · Prove the wider height estimate<br/>along the Cohn family"]
     M -->|Odd prime of multiplicity indivisible by p| FI5["Full mod-p image for every prime p ≥ 5<br/>excludes classical CM comparison forms"]
@@ -407,7 +410,7 @@ flowchart TD
     BCP -->|Three distinct primes in every remaining failure| WDP["Each term prime to six has two<br/>distinct whole prime exponents"]
     WDP -->|Each label is its only odd witness| WQG["Both primes satisfy mutual congruences<br/>modulo their squares"]
     WDP -.-> WRP["Parked · Force a different odd witness<br/>at one of the two whole prime exponents"]
-    class TRPAIR active
+    class GLOBIMG active
 click B "Beal.lean"
 click SC "#a-smaller-sum-in-the-same-square-classes"
 click SM "#minimum-height-conic-descent"
@@ -525,7 +528,8 @@ click FINMED "#remainder-finiteness"
 click FINFOUR "#whole-fourth-bound"
 click FINONE "#one-remainder-bound"
 click FORMSI "#paired-remainder-forms"
-click TRPAIR "#current-direction"
+click TRPAIR "#joint-trace-boundary"
+click GLOBIMG "#current-direction"
 click B3T "#all-three-exponents-on-total-witness-failure"
 click WTF "#wieferich-restrictions-on-total-witness-failure"
 click W35 "#retained-witnesses-through-exponent-3510"
@@ -1053,6 +1057,7 @@ Each route links to its hypotheses and evidence. The [full results catalogue](Re
 | Route | Demonstrated obstacle and evidence |
 | --- | --- |
 | <a name="abc-probe-budget"></a>Tuning the one-target abc probes | Even the relaxed comparison in the proof requires $H>2^{108}$. This obstruction is specific to the construction. [Proof](AbcProbeBudget.md) · [Record](research/records/minimum-size-for-the-one-target-abc-probes.json) |
+| <a name="joint-trace-boundary"></a>Universal exclusion by simultaneous traces | The boundary $(1,0)$ gives matching pairs for both degrees. Every finite test set allows positive examples at $D=2$ with both companion powers only locally. [Exact traces](research/records/exact-joint-projective-traces-at-one-controlled-remainder.json) · [Controls](JointRemainderTraces.md) · [Refutation](research/records/simultaneous-traces-for-one-controlled-remainder.json) |
 | <a name="matching-curves-at-the-characteristic-prime"></a>Matching curves at the characteristic prime | When only $p$ survives the odd multiplicity test for divisibility by $p$, the comparison at $p$ admits the same local residual action on modular elliptic curves. For prime $r>p$ the multiplicative choices retain projective inertia of order $r$ even after extensions of ramification index prime to $r$. A global match and the exponent bound remain open. [Proof](CharacteristicCompanion.md) · [Local result](research/records/characteristic-prime-inertia-and-local-match.json) · [Exponent question](research/records/companion-exponent-at-the-characteristic-prime.json) |
 | <a name="a-real-isogenous-companion-curve"></a>A real isogenous companion curve | A curve isogenous to one over a totally real field would be isogenous to its complex conjugate. The different reduction types exclude this for both direct companion charts, every sign and every isogeny degree. The two real models obtained from the source gap curve still have their second denominator. [Direct obstruction](DirectCompanionIsogeny.md) · [Second denominators](CompanionGapDenominators.md#the-maps-and-their-second-poles) |
 | <a name="transferring-the-larger-summands-prime"></a>Transferring the larger summand’s prime at the original invariant | Above $P_0(N)$ an odd-height transfer from $X$ to the smaller side makes the comparison field ramify at $p$. The resulting exponent bound depends on $Np$. At even height and prime $p\ge5$ the valuations over 2 obstruct the same extraction. [Proof and exceptions](ExtractedHeightGap.md#which-original-power-and-prime-survive-together) · [Investigation record](research/records/the-gap-invariant-after-extracting-the-height-power.json) |
