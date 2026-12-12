@@ -1,0 +1,71 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "boundary-comparisons-for-the-two-companions",
+  "question": "Can both comparisons at a common boundary be realized locally with nonzero controlled term?",
+  "source": "JointRemainderTraces.md#a-pair-that-survives-in-each-degree",
+  "based_on": "14aaa2fb1be713b7c5c05918202be1bf2c85d72d",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "For each L≥5 use D=2, I+V=U=H, U=x², V=y², I=C(MN)^d and x,y=M^d±(C/4)N^d, with (d,C)=(4,8) or (6,2592). Use I first for both ordered comparisons."
+    },
+    {
+      "role": "extra",
+      "statement": "Test only the two local projective traces at common good primes. Preserve primitive positive addition, a genuine higher power I and local powers of assigned independent large prime degrees on U,V at an arbitrary finite set of places. The two global companion higher powers are relaxed."
+    }
+  ],
+  "claim": "In each degree there are fixed weight-two comparison forms at the allowed levels matching the boundary (1,0) exactly at all common good primes. These are every odd prime in degree four, and all primes ≥5 in degree six. Arbitrarily large distinct labels f,r,s can be chosen such that for any subsequent finite test set there are arbitrarily large primitive specializations with maximal exponent f on I, the prescribed local r,s powers and both good traces, including local residual agreement with the boundary at the bad primes. The maximal global exponents on U,V are exactly two.",
+  "connection": "The common trace test admits a fixed pair even though the scaled traces for U and V can differ. Such local data alone cannot provide the missing global powers or exclude every comparison at fixed L.",
+  "method": "At the boundary use the rational curve Y²=X³+24 twice, or the two quartic curves Y²=X³+16√(±8)X. For the latter use the rational descent on torsion and a repeated pair of modular forms over infinitely many characteristics. Lift (1,0) with nonzero parameters M,N giving the controlled fth power. Approximate torsion locally by Hensel lifting. Use CRT to impose depth two at fresh primes on U,V.",
+  "outcome": "proved",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "JointRemainderTraces.md#a-pair-that-survives-in-each-degree",
+      "scope": "Existence of the two fixed pairs over characteristic zero and simultaneous exact traces at every common good prime, plus the following section on integer specializations at arbitrary finite sets."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "JointRemainderTraces.md#integer-specializations-at-arbitrary-finite-sets",
+      "scope": "Positive primitive sums, I power and both local powers at independent labels, exact maximal exponents on the two halves under test and the two global companions, and comparison of local torsion near the boundary."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "JointRemainderTraces.lean",
+      "declaration": "Beal.JointRemainderTraces.common_point",
+      "command": "lake env lean JointRemainderTraces.lean",
+      "scope": "Both templates satisfy the common signed difference identity. No modular conclusion is formalized."
+    },
+    {
+      "kind": "computation",
+      "covers": "support",
+      "source": "verify_joint_remainder_traces.py",
+      "command": "python3 -B verify_joint_remainder_traces.py",
+      "domain": "For (4), all standard representatives of P¹ over the fields with 3,5,7,17 elements in degree four, and 5,7,17 in degree six, with xy nonzero. Both inputs on each pair, both mixed twists, split conjugates and both signs of √−2 in the inert fixed-point count.",
+      "scope": "32 quartic parameter pairs with 44 split and 20 inert reductions, and 28 mixed pairs. At inert primes a polynomial gcd count for fixed points of the composed isogeny agrees with the independent quadratic-field point count. At 5 the boundary gives scaled traces (2,18) and (0,0) respectively."
+    }
+  ],
+  "remaining": "No positive specialization here has either required global companion power. Additional global information on their roots or on the global residual matches is needed. This test does not refute finiteness or produce an equality for Beal.",
+  "related": [
+    {
+      "relation": "consults",
+      "id": "simultaneous-traces-for-one-controlled-remainder"
+    },
+    {
+      "relation": "depends_on",
+      "id": "exact-joint-projective-traces-at-one-controlled-remainder"
+    },
+    {
+      "relation": "extends",
+      "id": "missing-trace-primes-with-one-controlled-remainder"
+    },
+    {
+      "relation": "consults",
+      "id": "paired-trace-tests-at-moving-prime-levels"
+    }
+  ]
+}

@@ -4,7 +4,7 @@
   "id": "simultaneous-traces-for-one-controlled-remainder",
   "question": "Can the two modular comparisons agree on the same parameters?",
   "source": "Results.md#simultaneous-comparisons-on-the-paired-forms",
-  "based_on": "d065ede934ac47df19d3bcebbd9d0637befc50a7",
+  "based_on": "14aaa2fb1be713b7c5c05918202be1bf2c85d72d",
   "hypotheses": [
     {
       "role": "setting",
@@ -13,21 +13,31 @@
     {
       "role": "extra",
       "statement": "Fix L≥5 covering all primes of D. A term I has min(P₃(I),P₄(I))≤L. Consider a hypothetical sequence with height tending to infinity in this branch."
+    },
+    {
+      "role": "setting",
+      "statement": "The proposed exclusion concerns all candidate pairs at the allowed lowered levels, testing simultaneous local parameters at finitely many common good primes. It does not assume the pairs are already realized by global three-power equalities."
     }
   ],
-  "claim": "Can every pair of fixed lowered forms for the two companion targets be excluded by a finite set of good primes testing both projective traces on the same local parameters of the paired forms?",
+  "claim": "For the necessary conditions from such a sequence, every candidate pair of fixed lowered forms for the two companion targets can be excluded by a finite set of good primes testing both projective traces on the same local parameters of the paired forms.",
   "connection": "An exclusion covering all templates and both comparisons would preclude the remaining unbounded sequence at fixed L. A compatible reference pair would identify a limitation of this test alone.",
-  "method": "Use the two companion labels tending to infinity to test passage from residual congruences to exact trace-squared over determinant at each fixed good prime. Account for signs, twists, residue fields and simultaneous specialization of both forms. Check for a characteristic-zero pair surviving the tests.",
-  "outcome": "open",
+  "method": "Pass to a fixed pair and turn each good-prime congruence into exact equality by a norm bound. Test the two reductions at the common boundary where the controlled coordinate vanishes, keeping the target discriminants nonzero. Construct comparison forms from the boundary curves and approximate this point simultaneously at every prescribed finite set.",
+  "outcome": "refuted",
   "evidence": [
     {
       "kind": "written_proof",
       "covers": "support",
       "source": "OneRemainder.md#a-finite-list-of-pairs-of-binary-forms",
       "scope": "Both targets must arise at the same coprime parameters. This does not prove the simultaneous trace exclusion."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "JointRemainderTraces.md",
+      "scope": "Refutation of the universal good-prime screen only. At D=2 and U=H=I+V, (M,N)=(1,0) gives smooth target curves at every common good prime in both degrees. The paired forms are admissible in weight, level and determinant. Every finite test set also admits exact positive primitive sums with the power on I and the other two powers locally, both companions of maximal global exponent two."
     }
   ],
-  "remaining": "Justify the comparison in both degrees and determine whether the local data distinguish every fixed pair. Local compatibility would not supply the global powers or a counterexample.",
+  "remaining": "The reference pairs are not asserted to come from actual Beal equalities. Global higher powers on both companions, the global residual matches for positive specializations, and finiteness with one controlled remainder remain open. Varying D and isolated equalities remain unrestricted.",
   "related": [
     {
       "relation": "consults",
