@@ -1,0 +1,41 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "projective-conductor-of-the-quartic-comparison",
+  "question": "Can the quartic comparison discard primes missing from the squarefree part?",
+  "source": "Results.md#projective-conductor-of-the-quartic-comparison",
+  "based_on": "7f5907d7609c484f983c860f314cdef936054f0d",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Any primitive positive equality X+Y=H in three powers with independently reduced labels. Put D=sf(XYH). Take either odd target that is not a fourth power, labelled by an odd prime r≥5."
+    }
+  ],
+  "claim": "For every such target some admissible ordering and quartic presentation of the other two terms gives trivial projective inertia at every odd prime q≠r of multiplicity 2 modulo 4 in those terms simultaneously.",
+  "connection": "This tests whether the quartic level can lose its dependence on primes outside 2D away from r. A bound on two labels in terms of D would still require control at r and a trace comparison.",
+  "method": "Compute projective inertia for both coefficient positions under the allowed signs, fourth-power rescalings and scalar twists. Check simultaneous coverage against what the equality forces.",
+  "outcome": "open",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "OddQuarticExponents.md#the-curve-and-its-places-away-from-the-coefficients",
+      "scope": "The quartic model and the analysis away from its coefficients. This does not remove primes in the coefficients."
+    }
+  ],
+  "remaining": "Determine the exact local criterion and whether one presentation always satisfies it. A conditional obstruction alone would not show that an actual counterexample realizes it.",
+  "related": [
+    {
+      "relation": "consults",
+      "id": "two-odd-term-exponents-from-the-fourth-power-free-part"
+    },
+    {
+      "relation": "consults",
+      "id": "two-exponents-from-the-squarefree-part-of-the-product"
+    },
+    {
+      "relation": "consults",
+      "id": "exact-square-target-level-at-the-squarefree-part"
+    }
+  ]
+}

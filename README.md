@@ -6,13 +6,13 @@
 
 ## Current direction
 
-### Can effective abc reach the verified search range for three powers?
+### Can the quartic comparison discard primes missing from the squarefree part?
 
-A primitive counterexample $X+Y=H$ must satisfy $H\ge2^{80}$ and $R^{105}<H^{71}$ for $R=\operatorname{rad}(XYH)$. The December 12 OpenAI release reports an effective $abc$ theorem. **Taking that external theorem as an input bounds the height across all reduced exponents.** The resulting finite interval is far beyond direct search. [Radical and search bounds](FullConjecture.md#a-height-estimate-that-would-suffice) · [OpenAI Theorem A](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/The-abc-conjecture-December-11-2026/build/main.tex#L123-L136)
+Both odd terms in a primitive $X+Y=H$ admit exponents bounded in terms of $P_4$, the largest prime whose multiplicity in $XYH$ is indivisible by four. The squarefree part $D$ keeps only primes of odd multiplicity. **Can we remove the extra primes of multiplicity 2 modulo 4 from the quartic comparison?** [Odd-term theorem](OddQuarticExponents.md) · [Research record](research/records/projective-conductor-of-the-quartic-comparison.json)
 
-Can the three whole powers bring the logarithmic radical bound down to $H=2^{80}$? The needed inequality is $\log R\ge(71/105)\log H$ from that point onward. We checked the external statement and its implication here. The full external Lean development has not been replayed in this project. [Conditional reduction and gap](Results.md#effective-abc-at-the-beal-search-threshold) · [Research record](research/records/effective-abc-at-the-beal-search-threshold.json)
+For each odd target with prime label $r\ge5$, test whether one ordering of the other terms works at all those odd coefficient primes away from $r$. Nontrivial projective inertia would survive every scalar twist. Even success would leave the comparison at $r$, the choice of a trace prime and unbounded $D$.
 
-Independently, both odd terms now have computably bounded exponents in terms of $P_4$, the largest prime whose multiplicity in $XYH$ is indivisible by four. This holds at every height. The parameter can still grow. [Odd-term theorem](OddQuarticExponents.md)
+**Fallback.** The [conditional finite reduction](Results.md#effective-abc-at-the-beal-search-threshold) covers every signature. Closing the gap to $2^{80}$ needs a different estimate. The [existing integer probes](AbcProbeBudget.md) require $H>2^{5376}$ just to operate.
 
 ## Pathways to resolving the conjecture
 
@@ -95,7 +95,8 @@ flowchart TD
     M --> FS["Opposite signs at a multiplicative prime<br/>restrict the congruence prime"]
     FS -.-> FC["Parked · Control full-level congruences<br/>when all multiplicative signs agree"]
     H -->|Assuming OpenAI effective abc| F["Fallback · A finite range for all exponents<br/>remains to be checked"]
-    F -.-> ABCUT["Active · Bring the radical estimate down<br/>to the verified search threshold"]
+    F --> ABCUT["Retired · Tune the existing abc probes<br/>to reach the search threshold"]
+    K4OT -.-> QNEW["Active · Remove primes of multiplicity<br/>2 modulo 4 from the quartic level?"]
     H -->|Test the wider estimate on Nitaj’s cubic| CP["On the Cohn family the estimate forces<br/>a large product of new primes of multiplicity one"]
     CP -.-> CH["Parked · Prove the wider height estimate<br/>along the Cohn family"]
     M -->|Odd prime of multiplicity indivisible by p| FI5["Full mod-p image for every prime p ≥ 5<br/>excludes classical CM comparison forms"]
@@ -399,7 +400,7 @@ flowchart TD
     BCP -->|Three distinct primes in every remaining failure| WDP["Each term prime to six has two<br/>distinct whole prime exponents"]
     WDP -->|Each label is its only odd witness| WQG["Both primes satisfy mutual congruences<br/>modulo their squares"]
     WDP -.-> WRP["Parked · Force a different odd witness<br/>at one of the two whole prime exponents"]
-    class ABCUT active
+    class QNEW active
 click B "Beal.lean"
 click SC "#a-smaller-sum-in-the-same-square-classes"
 click SM "#minimum-height-conic-descent"
@@ -509,7 +510,8 @@ click WHP "#height-from-bounded-retained-primes"
 click WCE "#companion-exponent-from-a-retained-prime"
 click WCPX "#matching-curves-at-the-characteristic-prime"
 click K4OT "#odd-term-exponent-bounds"
-click ABCUT "#current-direction"
+click ABCUT "#abc-probe-budget"
+click QNEW "#current-direction"
 click B3T "#all-three-exponents-on-total-witness-failure"
 click WTF "#wieferich-restrictions-on-total-witness-failure"
 click W35 "#retained-witnesses-through-exponent-3510"
@@ -1029,6 +1031,7 @@ Each route links to its hypotheses and evidence. The [full results catalogue](Re
 
 | Route | Demonstrated obstacle and evidence |
 | --- | --- |
+| <a name="abc-probe-budget"></a>Tuning the one-target abc probes | Even the relaxed comparison in the proof requires $H>2^{108}$. This obstruction is specific to the construction. [Proof](AbcProbeBudget.md) · [Record](research/records/minimum-size-for-the-one-target-abc-probes.json) |
 | <a name="matching-curves-at-the-characteristic-prime"></a>Matching curves at the characteristic prime | When only $p$ survives the odd multiplicity test for divisibility by $p$, the comparison at $p$ admits the same local residual action on modular elliptic curves. For prime $r>p$ the multiplicative choices retain projective inertia of order $r$ even after extensions of ramification index prime to $r$. A global match and the exponent bound remain open. [Proof](CharacteristicCompanion.md) · [Local result](research/records/characteristic-prime-inertia-and-local-match.json) · [Exponent question](research/records/companion-exponent-at-the-characteristic-prime.json) |
 | <a name="a-real-isogenous-companion-curve"></a>A real isogenous companion curve | A curve isogenous to one over a totally real field would be isogenous to its complex conjugate. The different reduction types exclude this for both direct companion charts, every sign and every isogeny degree. The two real models obtained from the source gap curve still have their second denominator. [Direct obstruction](DirectCompanionIsogeny.md) · [Second denominators](CompanionGapDenominators.md#the-maps-and-their-second-poles) |
 | <a name="transferring-the-larger-summands-prime"></a>Transferring the larger summand’s prime at the original invariant | Above $P_0(N)$ an odd-height transfer from $X$ to the smaller side makes the comparison field ramify at $p$. The resulting exponent bound depends on $Np$. At even height and prime $p\ge5$ the valuations over 2 obstruct the same extraction. [Proof and exceptions](ExtractedHeightGap.md#which-original-power-and-prime-survive-together) · [Investigation record](research/records/the-gap-invariant-after-extracting-the-height-power.json) |
