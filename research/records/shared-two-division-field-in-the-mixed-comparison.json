@@ -1,0 +1,53 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "shared-two-division-field-in-the-mixed-comparison",
+  "question": "Must both mixed comparisons share a field of 2-torsion points?",
+  "source": "Results.md#common-division-fields-in-the-mixed-comparison",
+  "based_on": "2241b90f11000ae1027e35a1cf471352d7c82db9",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Any primitive positive sum of three nonunit powers with independent reduced labels. Fix L≥5 covering all primes of the squarefree part D of the product."
+    },
+    {
+      "role": "extra",
+      "statement": "In the degree-six branch of OneRemainder, consider heights tending to infinity with I=Cz⁶, U=Ax² and V=By², AB dividing 6, and both companion labels tending to infinity. Allow all three height slots and no CM assumption."
+    }
+  ],
+  "claim": "Do both actual mixed curves have the same 2-division field from a finite list depending only on L, and what part of this common field must persist on both fixed lowered forms along a subsequence?",
+  "connection": "A common field constraint on both reference curves could restrict non-CM pairs as well as the exceptional CM comparisons. It would not by itself exclude a genuine equality.",
+  "method": "Compare the cubic radicals for both signed models. Test transfer to the linear lowered forms by exact traces at each fixed good prime and reduction modulo two. Separate irreducible actions from the information lost under semisimplification.",
+  "outcome": "open",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "BoundaryImages.md#both-division-fields-from-the-same-parameters",
+      "scope": "Common field for the square pair in the mixed CM analysis. The general signed cases and transfer to lowered forms are not supplied by that calculation."
+    }
+  ],
+  "remaining": "Prove or delimit the common field and its transfer for all mixed placements. No CM choice, rationality of arbitrary forms or equality of division fields after lowering is assumed.",
+  "related": [
+    {
+      "relation": "consults",
+      "id": "nonsplit-image-required-for-mixed-cm-comparisons"
+    },
+    {
+      "relation": "consults",
+      "id": "paired-binary-forms-for-one-controlled-remainder"
+    },
+    {
+      "relation": "consults",
+      "id": "exact-joint-projective-traces-at-one-controlled-remainder"
+    },
+    {
+      "relation": "consults",
+      "id": "fixed-rational-curves-for-a-common-prime-exponent"
+    },
+    {
+      "relation": "consults",
+      "id": "global-images-against-the-boundary-comparisons"
+    }
+  ]
+}

@@ -6,15 +6,13 @@
 
 ## Current direction
 
-### Can a genuine equality match the boundary curves globally?
+### Must both mixed comparisons share a field of 2-torsion points?
 
-Fix a finite set of primes containing those of $D=\operatorname{sf}(XYH)$. Suppose one term becomes a cube or fourth power after removing these primes. If heights grow, both other exponents must grow and the [two modular comparisons](JointRemainderTraces.md) must agree with their respective traces at each fixed good prime eventually.
+Fix a set of primes through $L$ covering the squarefree part of $XYH$. Suppose a term $I$ becomes a cube or fourth power after removing those primes. When the other two exponents are sufficiently large, [the quartic comparison](BoundaryImages.md#the-quartic-comparison) rules out simultaneous matches to two forms with complex multiplication (CM). This removes the quartic pair that survived the local tests. The equation does not force CM.
 
-**Finite trace tests cannot eliminate every pair.** At $D=2$ both comparisons can match the same parameter residues in either degree. The [positive examples](JointRemainderTraces.md#integer-specializations-at-arbitrary-finite-sets) fail both global companion powers.
+In the [mixed comparison](BoundaryImages.md#the-mixed-comparison), a simultaneous CM match forces the two targets to be odd squares. The two curves then have the same field of 2-torsion points. Does that link hold in every mixed placement, and how much of it survives on the two modular forms without assuming CM? [Research record](research/records/shared-two-division-field-in-the-mixed-comparison.json)
 
-Can the global Galois actions for an actual equality match those of these reference curves with complex multiplication? [Research record](research/records/global-images-against-the-boundary-comparisons.json)
-
-**Fallback.** Other reference pairs remain possible. The [global power conditions](OneRemainder.md#what-must-escape-together) on a single integer pair remain available independently of the trace test. Finiteness with one controlled term, varying $D$ and isolated equalities are open.
+**Fallback.** The [shared integer parameters](OneRemainder.md#what-must-escape-together) still have to give three genuine powers. Non-CM comparisons, the remaining mixed CM case, varying prime supports and isolated equalities are open.
 
 ## Pathways to resolving the conjecture
 
@@ -106,7 +104,9 @@ flowchart TD
     FINMED --> FINONE["One controlled term and one bounded<br/>companion exponent give finiteness"]
     FINONE --> FORMSI["If both labels grow, two forms<br/>share one parameter pair"]
     FORMSI --> TRPAIR["Retired · Finite joint trace tests<br/>admit boundary pairs"]
-    TRPAIR -.-> GLOBIMG["Active · Can the boundary pairs<br/>match the global Galois actions?"]
+    TRPAIR --> GLOBIMG["Large quartic labels exclude<br/>two simultaneous CM matches"]
+    FORMSI --> MIXCMPAIR["Two mixed CM matches require<br/>odd squares and a common 2-division field"]
+    MIXCMPAIR -.-> MIXDIV["Active · Does the field link persist<br/>without complex multiplication?"]
     H -->|Test the wider estimate on Nitaj’s cubic| CP["On the Cohn family the estimate forces<br/>a large product of new primes of multiplicity one"]
     CP -.-> CH["Parked · Prove the wider height estimate<br/>along the Cohn family"]
     M -->|Odd prime of multiplicity indivisible by p| FI5["Full mod-p image for every prime p ≥ 5<br/>excludes classical CM comparison forms"]
@@ -410,7 +410,7 @@ flowchart TD
     BCP -->|Three distinct primes in every remaining failure| WDP["Each term prime to six has two<br/>distinct whole prime exponents"]
     WDP -->|Each label is its only odd witness| WQG["Both primes satisfy mutual congruences<br/>modulo their squares"]
     WDP -.-> WRP["Parked · Force a different odd witness<br/>at one of the two whole prime exponents"]
-    class GLOBIMG active
+    class MIXDIV active
 click B "Beal.lean"
 click SC "#a-smaller-sum-in-the-same-square-classes"
 click SM "#minimum-height-conic-descent"
@@ -529,7 +529,9 @@ click FINFOUR "#whole-fourth-bound"
 click FINONE "#one-remainder-bound"
 click FORMSI "#paired-remainder-forms"
 click TRPAIR "#joint-trace-boundary"
-click GLOBIMG "#current-direction"
+click GLOBIMG "#quartic-global-images"
+click MIXCMPAIR "#mixed-global-images"
+click MIXDIV "#current-direction"
 click B3T "#all-three-exponents-on-total-witness-failure"
 click WTF "#wieferich-restrictions-on-total-witness-failure"
 click W35 "#retained-witnesses-through-exponent-3510"
@@ -759,6 +761,8 @@ Each route links to its hypotheses and evidence. The [full results catalogue](Re
 | <a name="wieferich-restrictions-on-total-witness-failure"></a>Wieferich restrictions on total witness failure | Verifying $C(1093)$ and $C(3511)$ bars $1093$ and $3511$ from dividing $v_2(E)$ or labelling $E$, forcing $P(D)>1.34\times10^{16}$ for any even or shared prime label $\ge5$, collapsing $P(D)\le1.34\times10^{16}$ and $\max I\le6.7\times10^{15}$ onto the disjoint all-Wieferich branch, and requiring two unknown Wieferich primes $>6.7\times10^{15}$ for any extra label $>(4M(D))^g$. [Proof](WieferichTotalFailure.md) · [Python](verify_wieferich_even_label.py) · [Lean](WieferichTotalFailure.lean) · [Record](research/records/wieferich-restrictions-on-total-witness-failure.json) |
 | <a name="companion-exponent-from-a-retained-prime"></a>A second exponent from a retained prime | For any actual prime exponent $p\ge5$, let $L$ bound all odd primes $\ell\ne p$ whose multiplicity in $XYH$ is indivisible by $p$. Every reduced label $r$ on a term containing such a prime satisfies $r\le B(p,L)$. This covers all placements and includes $\ell=3$. No bound on the primes of the designated base is needed. [Written proof](CompanionExponent.md) · [Lean identities](CompanionExponent.lean) · [Record](research/records/companion-exponent-from-a-retained-prime.json) |
 | <a name="one-remainder-bound"></a>One controlled term | A bounded label or eligible prime on either companion gives finitely many heights at fixed cutoff. Local powers alone cannot force such a prime. [Proof](OneRemainder.md) · [Result](research/records/one-controlled-remainder-and-a-bounded-companion.json) · [Controls](research/records/missing-trace-primes-with-one-controlled-remainder.json) |
+| <a name="quartic-global-images"></a>Global quartic images | Above the stated threshold, either the height has full projective image or the even target rules out CM at 2. [Proof](BoundaryImages.md#the-quartic-comparison) · [Record](research/records/large-projective-image-at-a-quartic-height-target.json) |
+| <a name="mixed-global-images"></a>Global mixed images | Simultaneous CM matches require two full nonsplit Cartan normalizers. The specific mixed boundary requires cube-free part 12 or 36 on the controlled term. [Proof](BoundaryImages.md#the-mixed-comparison) · [Record](research/records/nonsplit-image-required-for-mixed-cm-comparisons.json) |
 | <a name="paired-remainder-forms"></a>Paired forms | After the finite branches, both power tests and the power on the controlled term use the same two integers. The list of forms is finite. Their arguments remain unbounded. [Reduction](OneRemainder.md#a-finite-list-of-pairs-of-binary-forms) · [Record](research/records/paired-binary-forms-for-one-controlled-remainder.json) |
 | <a name="remainder-finiteness"></a>Two controlled terms | At fixed $D$, two terms each a cube or fourth power outside fixed primes give finitely many heights. The signed equations have reciprocal sums at most $11/12$. [Proof](RemainderMedian.md) · [Record](research/records/finiteness-from-the-median-of-cube-and-fourth-power-remainders.json) |
 | <a name="whole-fourth-bound"></a>A whole fourth power | A different term has a bounded odd prime label in terms of $P(D)$. This gives finiteness at fixed $D$ independently of the other remainders. [Proof](RemainderMedian.md#a-whole-fourth-power-gives-two-bounded-labels) · [Record](research/records/two-bounded-labels-with-a-whole-fourth-power.json) |
