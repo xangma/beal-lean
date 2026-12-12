@@ -656,7 +656,24 @@ lake env lean CompanionExponent.lean
 
 **Open.** Fix any actual prime exponent $p\ge5$. If no odd $\ell\ne p$ has multiplicity indivisible by $p$, then $p$ itself has such multiplicity by the [odd-prime argument](FreyDivisionFields.md#the-equality-supplies-a-transvection). It divides exactly one companion $z^r$. Can every reduced label $r$ there be bounded effectively by $p$ alone? [Research record](research/records/companion-exponent-at-the-characteristic-prime.json)
 
-The remaining term has multiplicities divisible by $p$ away from 2. Thus the equation gives $x^p+2^k y^p=z^r$ with signed inputs, $0\le k<p$, $p\mid z$ and $p\nmid r v_p(z)$. The [local calculation away from the characteristic](CompanionExponent.md#every-moving-prime-of-the-target) uses distinct critical points after reduction. At $p$ the $p$th roots of unity coincide after reduction. A comparison modulo $r$ needs a separate calculation there. We assume neither maximality of $p$ nor [failure at all labels](AllThreeTotalFailure.md). A positive answer would cover the missing choice of $p$ for the second-exponent bound, still with variable parameters.
+The remaining term gives $x^p+2^k y^p=z^r$ with signed inputs, $0\le k<p$, $p\mid z$ and $p\nmid r v_p(z)$. For prime $r>p$, the twisted Dickson model at the place over $p$ has node thickness $m=(p-1)r v_p(z)-p\equiv-p\bmod r$. Projective inertia has order $r$ on every residual factor and survives any extension of ramification index prime to $r$. For $k=0$ the elliptic alternatives through index zero have minimal discriminant valuation $2m$. The other choices have good reduction with a matching specialization. [Inertia calculation](CharacteristicCompanion.md#inertia-on-each-factor) · [Elliptic alternatives](CharacteristicCompanion.md#the-elliptic-choices-when-the-coefficient-is-one)
+
+In each case modular elliptic curves good outside $2p$ realize the same local residual module after scalar extension. This rules out using the earlier removed-prime trace contradiction at $p$. The comparison uses a common conductor bound and proves no global match, equality of exact conductors at 2 or compatibility of chosen pairings. A bound on $r$ from $p$ alone remains open. [Local obstruction record](research/records/characteristic-prime-inertia-and-local-match.json) · [Matching curves and scope](CharacteristicCompanion.md#what-the-test-decides)
+
+At `2652276` the eight prerequisite and eight new Lean declarations were replayed with standard axioms. The new checks cover polynomial identities, distinct positions, thickness and divisibility, sign and unit identities and simultaneous matrix conjugation. The geometric and modular arguments are written proofs. [Lean source](CharacteristicCompanion.lean)
+
+```sh
+lake env lean CompanionExponent.lean
+lake env lean CharacteristicCompanion.lean
+```
+
+## Two odd-term exponents from the fourth-power-free part
+
+**Open.** Let $P_4$ be the largest prime $\ell$ with $4\nmid v_\ell(XYH)$. A [prime at least five on an odd term](FreyDivisionFields.md#a-fourth-power-witness-on-an-odd-term) guarantees that $P_4$ exists. Can each of the two odd terms be assigned a reduced exponent at most a computable $F(P_4)$? [Research record](research/records/two-odd-term-exponents-from-the-fourth-power-free-part.json)
+
+For each odd target $T$, choose label 4 if possible. Otherwise some odd $\ell\le P_4$ has $4\nmid v_\ell(T)$. Write $T=z^r$ for an actual odd prime label. By [extracting fourth powers](FreyDivisionFields.md#height-from-one-fourth-power-factor) from the other terms we have $a x^4\pm b y^4=z^r$ with positive fourth-power-free $a,b$ supported on primes at most $P_4$, $\ell\mid z$ and $\ell\nmid 2abxy$. The plus sign occurs for an odd height and the minus sign for an odd summand. The prime can be 3. The test is whether a degree-two Q-curve comparison can use this divisor with effective bounds for both signs. No such comparison is assumed.
+
+A positive answer would give two computably bounded labels with no prior choice of an original exponent. The parameter $P_4$ can still vary. Primes of multiplicity two modulo four contribute to $P_4$ and disappear from the squarefree part, so the [two-label question at fixed squarefree part](research/records/two-exponents-from-the-squarefree-part-of-the-product.json) would remain.
 
 ## Full second-case exclusions for two cubes and 2-3-p
 
