@@ -1,0 +1,60 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "two-odd-term-exponents-from-the-fourth-power-free-part",
+  "question": "Can the primes left after removing fourth powers bound exponents on both odd terms?",
+  "source": "Results.md#two-odd-term-exponents-from-the-fourth-power-free-part",
+  "based_on": "2652276537f2e6f5743fbbf6dd1c175004d56ece",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Take any primitive positive X+Y=H in three nonunit powers with independently reduced exponents 4 or odd primes. Exactly two terms are odd. Define P₄ as the largest prime whose multiplicity in XYH is not divisible by four. No cutoff is prescribed for P₄, the labels, height or supports."
+    },
+    {
+      "role": "reported",
+      "statement": "A prime at least five of multiplicity indivisible by four occurs on an odd term. On factoring each whole term as a fourth power times a fourth-power-free coefficient, all coefficient primes are at most P₄.",
+      "source": "proofs/FreyDivisionFields.md#a-fourth-power-witness-on-an-odd-term"
+    }
+  ],
+  "claim": "There is a terminating algorithm returning F(P₄) such that each of the two odd terms admits a reduced exponent at most F(P₄). The labels can be reselected independently.",
+  "connection": "A positive answer would give a computable bound on two labels for each input P₄ with all placements allowed. A fixed P₄ already gives ineffective finiteness of heights. This would leave P₄ unbounded and would not give a height algorithm or the stronger two-label bound at fixed squarefree part.",
+  "method": "For each odd target T use label 4 if T is a fourth power. Otherwise an odd ℓ≤P₄ with 4∤v_ℓ(T) divides T=z^r. The remaining terms give a x^4 ± b y^4=z^r, ℓ∤2abxy. Test a degree-two Q-curve comparison for this signed binomial, including both signs and ℓ=3. Determine whether descent, irreducibility, conductor and trace hypotheses are effective in P₄.",
+  "outcome": "open",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "proofs/FreyDivisionFields.md#height-from-one-fourth-power-factor",
+      "scope": "Signed fourth-power extraction and finite coefficient lists at fixed P₄. The fixed-curve finiteness argument provides no effective label bound."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "Results.md#two-odd-term-exponents-from-the-fourth-power-free-part",
+      "scope": "The dichotomy on each odd term and its signed binomial follow by prime factorization and primitivity. A modular comparison for these forms remains to be proved."
+    }
+  ],
+  "remaining": "Establish an unconditional effective bound on an admissible label for each odd target, including when the odd target is the height. The earlier odd-prime-exponent transfer does not apply with auxiliary degree four.",
+  "related": [
+    {
+      "relation": "consults",
+      "id": "effective-height-from-the-fourth-power-free-part"
+    },
+    {
+      "relation": "consults",
+      "id": "fourth-power-witness-on-an-odd-term"
+    },
+    {
+      "relation": "consults",
+      "id": "two-exponents-from-the-squarefree-part-of-the-product"
+    },
+    {
+      "relation": "consults",
+      "id": "companion-exponent-from-a-retained-prime"
+    },
+    {
+      "relation": "consults",
+      "id": "characteristic-prime-inertia-and-local-match"
+    }
+  ]
+}

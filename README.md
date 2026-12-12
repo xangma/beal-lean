@@ -6,13 +6,13 @@
 
 ## Current direction
 
-### Can the exponent prime itself bound a second exponent when no other prime survives?
+### Can the primes left after removing fourth powers bound exponents on both odd terms?
 
-Start with any least-height primitive equality $X+Y=H$ in three nonunit powers. Choose any actual prime exponent $p\ge5$ on a whole term. Some odd prime has multiplicity in $XYH$ indivisible by $p$. Such a prime lies on another term. Call it **retained** if it differs from $p$. [Why an odd prime exists](proofs/FreyDivisionFields.md#the-equality-supplies-a-transvection)
+Every primitive equality $X+Y=H$ in three nonunit powers has exactly two odd terms. For each odd term, either 4 is already a valid exponent or some odd prime occurs in it with multiplicity indivisible by four. Let $P_4$ be the largest prime of such multiplicity in the whole product $XYH$. [An odd term supplies a prime above three](proofs/FreyDivisionFields.md#a-fourth-power-witness-on-an-odd-term)
 
-**A retained prime now gives a computable bound on a second exponent.** Let $L$ be the largest retained prime for this $p$. On each term containing any retained prime, every reduced exponent $r$ satisfies $r\le B(p,L)$. The comparison uses a divisor of that very term. Both $p$ and $L$ can still vary, and the [height ceiling](Results.md#effective-height-with-bounded-retained-primes) remains open. [Proof and bound](proofs/CompanionExponent.md#one-level-bound-and-the-trace)
+Can we compute a bound from $P_4$ for **one exponent on each odd term**? For either odd target that is not a fourth power, extracting fourth powers from the other terms leaves a signed equation with bounded coefficients. The target itself supplies a prime for a possible comparison. This uses no prescribed divisor and allows all original exponents to vary. Fixed $P_4$ already gives [finitely many heights](proofs/FreyDivisionFields.md#height-from-one-fourth-power-factor), with no known stopping height for a search. [Test and limits](Results.md#two-odd-term-exponents-from-the-fourth-power-free-part) · [Research record](research/records/two-odd-term-exponents-from-the-fourth-power-free-part.json)
 
-If none is retained, the only possible odd prime of multiplicity indivisible by $p$ is $p$ itself. Can it bound the exponent on the term it divides? The proof above excludes this prime from its local calculation. Failure at **every** choice of $p$ already gives [bounds in terms of the squarefree part](proofs/AllThreeTotalFailure.md). Here we assume failure only at the chosen $p$. [Exact question](Results.md#companion-exponent-at-the-characteristic-prime) · [Research record](research/records/companion-exponent-at-the-characteristic-prime.json)
+The earlier argument starts with a prime exponent $p\ge5$ and retains odd primes other than $p$ whose multiplicity in $XYH$ is indivisible by $p$. It [bounds the exponent on a term carrying one](proofs/CompanionExponent.md) in terms of $p$ and the largest retained prime. If none is retained, $p$ itself must occur to such a multiplicity. At that prime the [local comparison admits matching curves](proofs/CharacteristicCompanion.md). The exponent bound in this case remains open.
 
 ## Pathways to resolving the conjecture
 
@@ -153,6 +153,7 @@ flowchart TD
     KFW -->|Bound the largest surviving prime| KHC["The least fourth-power factor above the cutoff<br/>gives a computable height bound"]
     KHC -.-> KFH["Parked · Bound the height from<br/>the largest surviving prime alone"]
     KFW -->|Use the power on the even term| KFO["A prime at least five with multiplicity<br/>indivisible by four lies on an odd term"]
+    KFO -.-> K4OT["Active · Bound an exponent on each odd term<br/>from primes left after removing fourth powers"]
     KFO --> KQC["The odd terms give a real quadratic field<br/>ramified at one of these primes"]
     KFI -->|Locate the quadratic field in the 8-division field| KQC
     KQC -->|Apply the radical and height criteria| KRC["A ramified prime survives level lowering<br/>in the proved ranges"]
@@ -267,7 +268,7 @@ flowchart TD
     WBA -->|Fix p and a bound L on retained primes| WHL["Above a computable height each term<br/>has a large prime of depth divisible by p"]
     WHL -.-> WHP["Parked · Bound the largest outside prime<br/>on at least one whole term"]
     WBA -->|A retained prime divides a companion| WCE["Every exponent on that companion<br/>is bounded in terms of p and L"]
-    WBA -.->|No retained prime at this p| WCPX["Active · Can p itself bound the exponent<br/>on the term it divides?"]
+    WBA -->|No retained prime at this p| WCPX["Retired · Matching local curves prevent<br/>the same trace argument at p"]
     WBA --> B3T["All three terms have bounded<br/>labels on total failure"]
     B3T --> WTF["Even prime labels and shared primes<br/>force P(D) > 1.34 × 10¹⁶ on total failure"]
     SW --> WTF
@@ -397,7 +398,7 @@ flowchart TD
     BCP -->|Three distinct primes in every remaining failure| WDP["Each term prime to six has two<br/>distinct whole prime exponents"]
     WDP -->|Each label is its only odd witness| WQG["Both primes satisfy mutual congruences<br/>modulo their squares"]
     WDP -.-> WRP["Parked · Force a different odd witness<br/>at one of the two whole prime exponents"]
-    class WCPX active
+    class K4OT active
 click B "lean/Beal.lean"
 click SC "#a-smaller-sum-in-the-same-square-classes"
 click SM "#minimum-height-conic-descent"
@@ -505,7 +506,8 @@ click WBA "#two-bounded-exponents-on-total-witness-failure"
 click WHL "#large-primes-on-each-whole-term"
 click WHP "#height-from-bounded-retained-primes"
 click WCE "#companion-exponent-from-a-retained-prime"
-click WCPX "#current-direction"
+click WCPX "#matching-curves-at-the-characteristic-prime"
+click K4OT "#current-direction"
 click B3T "#all-three-exponents-on-total-witness-failure"
 click WTF "#wieferich-restrictions-on-total-witness-failure"
 click W35 "#retained-witnesses-through-exponent-3510"
@@ -1024,6 +1026,7 @@ Each route links to its hypotheses and evidence. The [full results catalogue](Re
 
 | Route | Demonstrated obstacle and evidence |
 | --- | --- |
+| <a name="matching-curves-at-the-characteristic-prime"></a>Matching curves at the characteristic prime | When only $p$ survives the odd multiplicity test for divisibility by $p$, the comparison at $p$ admits the same local residual action on modular elliptic curves. For prime $r>p$ the multiplicative choices retain projective inertia of order $r$ even after extensions of ramification index prime to $r$. A global match and the exponent bound remain open. [Proof](proofs/CharacteristicCompanion.md) · [Local result](research/records/characteristic-prime-inertia-and-local-match.json) · [Exponent question](research/records/companion-exponent-at-the-characteristic-prime.json) |
 | <a name="a-real-isogenous-companion-curve"></a>A real isogenous companion curve | A curve isogenous to one over a totally real field would be isogenous to its complex conjugate. The different reduction types exclude this for both direct companion charts, every sign and every isogeny degree. The two real models obtained from the source gap curve still have their second denominator. [Direct obstruction](proofs/DirectCompanionIsogeny.md) · [Second denominators](proofs/CompanionGapDenominators.md#the-maps-and-their-second-poles) |
 | <a name="transferring-the-larger-summands-prime"></a>Transferring the larger summand’s prime at the original invariant | Above $P_0(N)$ an odd-height transfer from $X$ to the smaller side makes the comparison field ramify at $p$. The resulting exponent bound depends on $Np$. At even height and prime $p\ge5$ the valuations over 2 obstruct the same extraction. [Proof and exceptions](proofs/ExtractedHeightGap.md#which-original-power-and-prime-survive-together) · [Investigation record](research/records/the-gap-invariant-after-extracting-the-height-power.json) |
 | <a name="taking-the-norm-after-adjoining-a-root"></a>Taking the norm after adjoining a root | On a primitive sum with one global 29th power and two squares of maximal exponent two, the primes 46691 and 166867 have positive norm contributions and zero signed contributions. At 46691 every relative residue degree is one. The missing-root case for a genuine three-power equality remains open. [Example and scope](proofs/CommonTraceNorm.md#a-fixed-conic-with-the-wrong-rational-sign) · [Refuted local inference](research/records/common-trace-norm-after-adjoining-the-unit-roots.json) |

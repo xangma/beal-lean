@@ -1,0 +1,126 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "characteristic-prime-inertia-and-local-match",
+  "question": "Does the characteristic prime retain residual inertia or have a matching good specialization in the companion comparison?",
+  "source": "proofs/CharacteristicCompanion.md",
+  "based_on": "ef457d280cb7ce067333910fbb35af71731208ae",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Take any primitive positive equality X+Y=H of three nonunit powers with independently varying reduced labels. Choose any actual prime label p≥5 on one whole term. Put V=XYH."
+    },
+    {
+      "role": "extra",
+      "statement": "At this p alone there is no odd prime ℓ≠p with p∤v_ℓ(V). No assumption of failure at any other label or of maximality of p is made."
+    },
+    {
+      "role": "reported",
+      "statement": "Since 8 divides V, some odd prime has multiplicity indivisible by p. Thus p itself divides just one companion to such a multiplicity. Write this companion as z^r for any of its reduced labels r.",
+      "source": "proofs/FreyDivisionFields.md#the-equality-supplies-a-transvection"
+    },
+    {
+      "role": "extra",
+      "statement": "Test the large-label case of prime r>p. Use the signed Dickson model of the retained-prime comparison, and for k=0 the cyclotomic elliptic choices as well. Work over K=Q(ζ_p)⁺. The stated common modular level applies above the explicit p-dependent preliminary cutoffs."
+    }
+  ],
+  "claim": "Write n=r v_p(z). After the indicated twist the Dickson nodes have thickness m=(p−1)n−p, and projective inertia on every natural residual factor has order r. In the unit-coefficient elliptic construction the choices through index zero have minimal discriminant valuation 2m and the others have good reduction. Any extension of ramification index prime to r preserves the projective order at the multiplicative choices. In each case a modular elliptic curve over K good outside 2p matches the full local residual module up to isomorphism over an algebraic closure of the coefficient field.",
+  "connection": "Under failure at a single p, the characteristic prime cannot replace a retained prime in the earlier Hasse comparison, even after a bounded extension or a scalar twist of the multiplicative action. The local match does not exclude an independent global obstruction or give any three-power example.",
+  "method": "At the unique place over p in Q(ζ_p)⁺, separate the Dickson roots by 2−ζ_p−ζ_p⁻¹, compute node thickness after a single quadratic twist and check inertia on each integral real-multiplication factor. For coefficient one also test each cyclotomic elliptic choice. Compare the full residual decomposition-group action with modular targets at the bounded conductor allowance.",
+  "outcome": "proved",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "proofs/CharacteristicCompanion.md",
+      "scope": "Every sign and coefficient 2^k with 0≤k<p in the stated comparison. Computes the twist and length, proves integral real multiplication and rank of inertia, handles the elliptic choices and constructs matching local modules on modular elliptic curves in the bounded level allowance. No global residual isomorphism is claimed."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://arxiv.org/pdf/2205.15861v5#page=16",
+      "scope": "BCDF Proposition 2.25 and Theorems 2.26 and 2.38 give the quotient and real multiplication. Proposition 5.9 and the proof of Theorem 5.16(c) describe the unit-coefficient potential type. The exact residual calculation for both coefficient cases is in the written proof."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://arxiv.org/pdf/1308.3864#page=5",
+      "scope": "Baker–Rabinoff (2.7.1), Theorem 2.9 and §4.1 give the integral period pairing and uniformization used for inertia at the nodes."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/CharacteristicCompanion.lean",
+      "declaration": "Beal.CharacteristicCompanion.dickson_square",
+      "command": "lake env lean lean/CharacteristicCompanion.lean",
+      "scope": "The square numerator after the Dickson substitution in any degree."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/CharacteristicCompanion.lean",
+      "declaration": "Beal.CharacteristicCompanion.paired_roots",
+      "command": "lake env lean lean/CharacteristicCompanion.lean",
+      "scope": "The paired factors from reciprocal roots in that substitution."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/CharacteristicCompanion.lean",
+      "declaration": "Beal.CharacteristicCompanion.distinct_positions",
+      "command": "lake env lean lean/CharacteristicCompanion.lean",
+      "scope": "The distinct reduced positions from the first half of the indices, including the separation from zero."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/CharacteristicCompanion.lean",
+      "declaration": "Beal.CharacteristicCompanion.thickness",
+      "command": "lake env lean lean/CharacteristicCompanion.lean",
+      "scope": "Positivity and agreement of the two formulas for the length when p=2g+1 and n≥3."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/CharacteristicCompanion.lean",
+      "declaration": "Beal.CharacteristicCompanion.thickness_persists",
+      "command": "lake env lean lean/CharacteristicCompanion.lean",
+      "scope": "Nonvanishing of the length modulo r after multiplication by a factor prime to r."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/CharacteristicCompanion.lean",
+      "declaration": "Beal.CharacteristicCompanion.elliptic_sign",
+      "command": "lake env lean lean/CharacteristicCompanion.lean",
+      "scope": "The tangent square class calculation at index zero."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/CharacteristicCompanion.lean",
+      "declaration": "Beal.CharacteristicCompanion.unit_identity",
+      "command": "lake env lean lean/CharacteristicCompanion.lean",
+      "scope": "Polynomial identity used to express the reference Legendre parameter as a cyclotomic unit."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/CharacteristicCompanion.lean",
+      "declaration": "Beal.CharacteristicCompanion.local_match",
+      "command": "lake env lean lean/CharacteristicCompanion.lean",
+      "scope": "One invertible change of basis simultaneously normalizes a nontrivial tame transvection and the indicated Frobenius matrix over any field where q≠1."
+    }
+  ],
+  "remaining": "This decides the single-place comparison. The matching curves need only agree at the place over p and lie in the coarse level allowance. The global residual comparison, exact dyadic constraints and effective upper bound for r remain unresolved.",
+  "related": [
+    {
+      "relation": "consults",
+      "id": "companion-exponent-at-the-characteristic-prime"
+    },
+    {
+      "relation": "depends_on",
+      "id": "companion-exponent-from-a-retained-prime"
+    }
+  ]
+}

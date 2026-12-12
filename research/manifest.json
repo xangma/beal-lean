@@ -1,16 +1,16 @@
 {
   "summary": {
-    "total_records": 409,
+    "total_records": 411,
     "outcomes": {
       "bounded": 4,
       "inconclusive": 41,
-      "open": 33,
-      "proved": 322,
+      "open": 34,
+      "proved": 323,
       "refuted": 9
     },
     "active_cone_counts": {
-      "proofs": 178,
-      "lean": 68,
+      "proofs": 179,
+      "lean": 69,
       "scripts": 96,
       "data": 3
     }
@@ -24,6 +24,7 @@
       "proofs/BaseDivisorOrders.md",
       "proofs/BinomialPowerGap.md",
       "proofs/BoundedRadicalQuality.md",
+      "proofs/CharacteristicCompanion.md",
       "proofs/CofactorReciprocity.md",
       "proofs/CohnHeight.md",
       "proofs/CommonEvenOrderPrimes.md",
@@ -200,6 +201,7 @@
       "lean/AllThreeTotalFailure.lean",
       "lean/Beal.lean",
       "lean/BoundedRadicalQuality.lean",
+      "lean/CharacteristicCompanion.lean",
       "lean/CommonEvenOrderPrimes.lean",
       "lean/CommonTraceNorm.lean",
       "lean/CompanionExponent.lean",
@@ -1404,6 +1406,31 @@
       "remaining": "The argument leaves equality possible with a detecting pair. All-pair failure with fewer than two cubes outside six remains open above the improved radical range."
     },
     {
+      "id": "characteristic-prime-inertia-and-local-match",
+      "outcome": "proved",
+      "claim": "Write n=r v_p(z). After the indicated twist the Dickson nodes have thickness m=(p−1)n−p, and projective inertia on every natural residual factor has order r. In the unit-coefficient elliptic construction the choices through index zero have minimal discriminant valuation 2m and the others have good reduction. Any extension of ramification index prime to r preserves the projective order at the multiplicative choices. In each case a modular elliptic curve over K good outside 2p matches the full local residual module up to isomorphism over an algebraic closure of the coefficient field.",
+      "proofs": [
+        "proofs/CharacteristicCompanion.md",
+        "proofs/FreyDivisionFields.md"
+      ],
+      "lean": [
+        "lean/CharacteristicCompanion.lean"
+      ],
+      "scripts": [],
+      "data": [],
+      "related": [
+        {
+          "relation": "consults",
+          "id": "companion-exponent-at-the-characteristic-prime"
+        },
+        {
+          "relation": "depends_on",
+          "id": "companion-exponent-from-a-retained-prime"
+        }
+      ],
+      "remaining": "This decides the single-place comparison. The matching curves need only agree at the place over p and lie in the coarse level allowance. The global residual comparison, exact dyadic constraints and effective upper bound for r remain unresolved."
+    },
+    {
       "id": "classical-level-bound-at-a-target-divisible-by-three",
       "outcome": "proved",
       "claim": "Every such equality satisfies 12 log p ≤ (8DR+1) log(4+2√3), with 2 in place of 8 when Z is even. The sharpened factor 2^σDₚR is the exact weight-two classical level given in (2). At each fixed a,b, bounding just the primes in R gives an effective cutoff for p and finitely many primitive heights.",
@@ -1708,6 +1735,7 @@
       "outcome": "open",
       "claim": "A terminating algorithm given p alone returns an upper bound for every such r on the term divisible by p.",
       "proofs": [
+        "proofs/CharacteristicCompanion.md",
         "proofs/CompanionExponent.md",
         "proofs/FreyDivisionFields.md"
       ],
@@ -1736,7 +1764,7 @@
           "id": "effective-height-with-bounded-retained-primes"
         }
       ],
-      "remaining": "An effective bound at the characteristic prime needs a local argument that actually applies there, or a different implication from the exact powers. Failure at this one choice does not imply failure at all labels."
+      "remaining": "The p-only bound is open. For large prime r the required local modules already occur for elliptic curves over the comparison field, good outside 2p. No match of all global data or even the exact dyadic conductor is asserted. One would need an additional global exclusion or another method. Failure for this p alone does not imply total witness failure."
     },
     {
       "id": "companion-exponent-from-a-retained-prime",
@@ -10343,6 +10371,40 @@
         }
       ],
       "remaining": "With one odd prime L≥5 and an even term neither square nor cube, a putative equality yields a smaller primitive equality, whose odd terms need not both be squares. With two or more odd primes the descent may fail even at least height."
+    },
+    {
+      "id": "two-odd-term-exponents-from-the-fourth-power-free-part",
+      "outcome": "open",
+      "claim": "There is a terminating algorithm returning F(P₄) such that each of the two odd terms admits a reduced exponent at most F(P₄). The labels can be reselected independently.",
+      "proofs": [
+        "proofs/FreyDivisionFields.md"
+      ],
+      "lean": [],
+      "scripts": [],
+      "data": [],
+      "related": [
+        {
+          "relation": "consults",
+          "id": "effective-height-from-the-fourth-power-free-part"
+        },
+        {
+          "relation": "consults",
+          "id": "fourth-power-witness-on-an-odd-term"
+        },
+        {
+          "relation": "consults",
+          "id": "two-exponents-from-the-squarefree-part-of-the-product"
+        },
+        {
+          "relation": "consults",
+          "id": "companion-exponent-from-a-retained-prime"
+        },
+        {
+          "relation": "consults",
+          "id": "characteristic-prime-inertia-and-local-match"
+        }
+      ],
+      "remaining": "Establish an unconditional effective bound on an admissible label for each odd target, including when the odd target is the height. The earlier odd-prime-exponent transfer does not apply with auxiliary degree four."
     },
     {
       "id": "two-power-height-bound",
