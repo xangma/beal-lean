@@ -4,26 +4,60 @@
   "id": "median-exponent-from-mixed-and-quartic-comparisons",
   "question": "What must happen if any two exponents are large?",
   "source": "Results.md#two-large-exponents-in-any-placement",
-  "based_on": "a7db2e48ffac19d3c2f488ee6b2173a61f4876b2",
+  "based_on": "69ba0f8156cfafb94cb08f378ddd27903e6c241f",
   "hypotheses": [
     {
       "role": "setting",
       "statement": "Any primitive positive X+Y=H in three nonunit powers with independent reduced labels, including a least counterexample. Use each term’s least reduced label. For any L≥5 containing all primes dividing D=sf(XYH), take any pair of terms, possibly including the even one."
     }
   ],
-  "claim": "Is there a computable G(L) such that if both labels of the pair exceed G(L), either neither term of the pair has a prime in [5,L], or for each member with such a prime both its companions have P₃>L and P₄>L? P_d(W) is the largest prime whose multiplicity in W is not divisible by d, or 1 if absent.",
-  "connection": "This would give a necessary condition on every pair that could violate the two-label bound at fixed D. It would force at least two terms with both kinds of large primes unless two terms lack a small trace divisor.",
-  "method": "Test both modular comparisons on the even target with its actual dyadic depth. Check the trace, conductor and characteristic, then combine all three target placements, retaining the cases without a trace prime.",
-  "outcome": "open",
+  "claim": "Use G(L)=F(L) of OddQuarticExponents (1). For any pair with both least labels above G(L), each member T with an odd prime divisor ≤L forces P₄(W)>L on each companion W. A prime in [5,L] on T also forces P₃(W)>L there. Thus either neither member has a prime in [5,L] or at least two terms pass both large-prime tests, and if both have such a prime then all three pass both. P_d(W) is the largest prime whose multiplicity in W is not divisible by d, or 1 if absent. The detecting primes can differ.",
+  "connection": "Every pair, including one containing the even target, must meet the same necessary conditions for failure of a bound for two labels at fixed D. When both odd terms miss [5,L] they are squares and their difference is the even summand. This does not rule out a counterexample.",
+  "method": "Use the actual dyadic poles on the even target, then lower away from the target's odd trace prime in the two ordered comparisons. At the cutoff covering D every remaining square coefficient has support through L. Combine both orders on each term. Check the missing-prime alternative by parity and primitive addition, with a further descent only at least height.",
+  "outcome": "proved",
   "evidence": [
     {
       "kind": "written_proof",
       "covers": "support",
       "source": "MixedOddTarget.md#simultaneous-growth-on-the-two-odd-terms",
       "scope": "The implication for odd targets. This proof assumes an odd target when treating reduction at two."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "MedianTarget.md",
+      "scope": "The per-term estimates in both parities and (1) give the asserted disjunction in all placements. The missing-prime section separates parity at every height from a further restriction using least height."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "MedianTarget.md#a-further-restriction-at-least-height",
+      "scope": "At least height with two large labels and median min(P₃,P₄)≤L, if both odd labels are large then the even term supplies a prime in [5,L] of depth indivisible by three. If all three terms miss [5,L], D=2 and only the even summand and the odd summand can have large labels. Their coprime halves and the height root satisfy the additional displayed power conditions."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "MedianTarget.md#what-the-absence-of-small-primes-tests",
+      "scope": "Fixed D=2, arbitrarily large cutoff, exact addition with one true higher power and two odd squares satisfying prescribed local powers. The converse approximation retains all three higher powers and loses exact addition. Neither supplies a counterexample."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "MedianTarget.lean",
+      "command": "lake env lean MedianTarget.lean",
+      "declaration": "Beal.MedianTarget.mod_five; Beal.MedianTarget.control",
+      "scope": "The nonzero square obstruction modulo five and the primitive additive control identity. The global power and CRT assertions are written."
+    },
+    {
+      "kind": "computation",
+      "covers": "support",
+      "source": "verify_median_target.py",
+      "command": "python3 -B verify_median_target.py",
+      "domain": "8,192 tuples of large-label flags (at least two large), trace flags in [5,L], four placements or absence of 3 and P₃,P₄ flags. The first term is even.",
+      "scope": "540 pass the imposed per-target rules and the missing odd term's label test. Checks the median implications and location of 3 when both odd labels are large with median m≤L. These are logical tests without a realizability claim."
     }
   ],
-  "remaining": "Justify the even-target implication and determine precisely which placements the equality itself covers. The proposed disjunction would still allow both large coefficients and missing small target primes.",
+  "remaining": "Both companions can have large coefficient primes, or the two large terms can lack small trace primes. The proof leaves these possibilities open for genuine three-power additions and gives no median bound from D alone. D itself may vary.",
   "related": [
     {
       "relation": "consults",
@@ -40,6 +74,18 @@
     {
       "relation": "consults",
       "id": "two-exponents-from-the-squarefree-part-of-the-product"
+    },
+    {
+      "relation": "depends_on",
+      "id": "even-target-bound-from-mixed-and-quartic-comparisons"
+    },
+    {
+      "relation": "consults",
+      "id": "possible-prime-labels-on-the-square-branch"
+    },
+    {
+      "relation": "consults",
+      "id": "two-odd-primes-in-the-even-base-of-an-odd-square-equality"
     }
   ]
 }
