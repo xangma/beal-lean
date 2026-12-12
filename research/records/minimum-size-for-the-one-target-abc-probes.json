@@ -1,0 +1,119 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "minimum-size-for-the-one-target-abc-probes",
+  "question": "Can the signed integer replacements and Taylor probes meet the transfer budgets near the search threshold?",
+  "source": "AbcProbeBudget.md#a-necessary-cost-even-without-the-tower-parameters",
+  "based_on": "17682f7a8d96c09da2b9f975324c3d380256f39c",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Pairwise coprime positive X+Y=H with X≤Y, including any three actual powers. Use arbitrary finite positive-power groupings with ordinary integer digits of common base 2≤b≤H."
+    },
+    {
+      "role": "extra",
+      "statement": "Use the quota caps, row limits, nonzero integer labels, column-zero saving T(log H)/s, helper congruences modulo ℓ^s and helper entry bounds exp(3T(log H)/Λ) specified in the proof. These are requirements of a proof construction. Their existence is not asserted for small heights.",
+      "source": "AbcProbeBudget.md#the-target-rows-limit-the-saving"
+    },
+    {
+      "role": "extra",
+      "statement": "Keep positive integers s,T with T≥s⁶+2, separation Λ≥64s and at least 6010 T log H distinct helper primes, or the stated weaker budgets for the second conclusion.",
+      "source": "AbcProbeBudget.md#applying-the-actual-comparison-budgets"
+    }
+  ],
+  "claim": "The specified necessary probe and comparison conditions imply H>2^5376 without any of the outer tower floors. With the separation reduced to at least 3s and only total helper prime log at least T log H, the remaining conditions still imply H>2^108.",
+  "connection": "This excludes applying those conditions throughout the gap from 2^80. It gives no counterexample, no larger verified search range and no lower bound for different proof mechanisms.",
+  "method": "Read the constant Taylor column on the target and replacements. The available saving forces s(K+2)>24 for weighted digit budget K. The signed base coordinates of the helpers are small. Their prime powers jointly divide a single nonzero product over all possible lifts, forcing the height floor even under arbitrary regrouping into actual powers.",
+  "outcome": "proved",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "AbcProbeBudget.md",
+      "scope": "Derives the height constraints directly from constant rows and a product over all signed lifts, including zero, without a bound on the number of digits, any particular prime interval or the preset length floors. Checks the paper's different helper interval separately."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/ABC/Rational/Form.lean#L34-L86",
+      "scope": "The quota caps, degree budgets, constant Taylor column and rows used in the proof."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/ABC/Rational/Saving.lean#L25-L36",
+      "scope": "Target product of common divisors compared with all entries of block zero."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/ABC/Effective/Rational/Estimates.lean#L67-L91",
+      "scope": "Congruence of base coordinates and entry upper bound for each replacement."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/ABC/Effective/Price/Budget.lean#L21-L50",
+      "scope": "Required comparison between label heights and the number of prime replacements."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/ABC/Effective/Price/RepeatedTarget.lean#L132-L170",
+      "scope": "Use of the separation and count inequalities at the prescribed label."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/build/main.tex#L8180-L8186",
+      "scope": "The Appendix A helper-prime interval and count in the paper are separate from the formal replacement family."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "AbcProbeBudget.lean",
+      "declaration": "Beal.AbcProbeBudget.helper_product",
+      "command": "lake env lean AbcProbeBudget.lean",
+      "scope": "For any finite set of primes with signed congruent lifts in [−Z,Z] and b>Z, the product of their sth powers is at most b^(2Z+1)."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "AbcProbeBudget.lean",
+      "declaration": "Beal.AbcProbeBudget.saving_cap",
+      "command": "lake env lean AbcProbeBudget.lean",
+      "scope": "The normalized log-saving inequality from the first column bounds and Y<H."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "AbcProbeBudget.lean",
+      "declaration": "Beal.AbcProbeBudget.digit_trade",
+      "command": "lake env lean AbcProbeBudget.lean",
+      "scope": "The base cost and saving cap imply s≥3 and s(K+2)>24 for positive integral s,K."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "AbcProbeBudget.lean",
+      "declaration": "Beal.AbcProbeBudget.height_floor",
+      "command": "lake env lean AbcProbeBudget.lean",
+      "scope": "Real inequality combining separation and log cost once s(K+2)>24."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "AbcProbeBudget.lean",
+      "declaration": "Beal.AbcProbeBudget.scale_arithmetic",
+      "command": "lake env lean AbcProbeBudget.lean",
+      "scope": "Numerical lower bounds using 3⁶+2, with exponents 5376 and 108."
+    }
+  ],
+  "remaining": "A successful proof near 2^80 must change one or more retained conditions or supply a different argument for the interval. The theorem says nothing against another use of the exact powers. It assumes neither abc nor the validity of the external comparison theorem.",
+  "related": [
+    {
+      "relation": "extends",
+      "id": "effective-abc-at-the-beal-search-threshold"
+    }
+  ]
+}
