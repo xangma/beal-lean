@@ -4,7 +4,7 @@
   "id": "companion-exponent-from-a-retained-prime",
   "question": "Can a retained prime bound the exponent of the term it divides?",
   "source": "Results.md#companion-exponent-from-a-retained-prime",
-  "based_on": "92e152c57c9c497219fd94b15881d39dfb711766",
+  "based_on": "c9d1703ce9f46cb3213542ae2024f9914a441900",
   "hypotheses": [
     {
       "role": "setting",
@@ -21,9 +21,9 @@
     }
   ],
   "claim": "There is a terminating algorithm returning B(p,L) such that every such r on each companion carrying a retained prime satisfies r≤B(p,L).",
-  "connection": "This would bound a second actual exponent on the branch with a retained prime, allowing arbitrary other prime divisors and all placements. It would leave p,L variable, heights uncontrolled and the branch with no retained prime untreated.",
-  "method": "Move z^r to the right in the signed binomial ±x^p ± a y^p = z^r. Test whether a comparison modulo r for this form can remove the actual divisor ℓ and bound r by a nonzero trace difference at a level controlled by p,L. Check the coefficient twist, field, reduction, irreducibility and level hypotheses for r>max(p,L), where r is prime. Do not assume a second divisor on x.",
-  "outcome": "open",
+  "connection": "The equation supplies a second bounded exponent in terms of p and the largest retained prime, on each companion containing such a prime. For fixed p, unbounded reduced labels on those terms would require unbounded largest retained primes. No new prime on the designated base is assumed or deduced.",
+  "method": "Make one weight-two comparison at r over K=Q(ζ_p)⁺. For a>1 use the rationally twisted Dickson model. The retained prime gives Legendre residual irreducibility at p. A coefficient prime, even 2 or p, forces potentially good reduction via the Newton polygon, two-torsion and the period lattice, giving effective irreducibility at r. At the moving target primes the node lengths are multiples of r. For a=1 use the cyclotomic elliptic curve through a factor vanishing over the chosen ℓ. In both cases lower away from ℓ and bound r by the norm of a nonzero trace difference in the bounded Hilbert space.",
+  "outcome": "proved",
   "evidence": [
     {
       "kind": "written_proof",
@@ -38,9 +38,109 @@
       "source": "RetainedPrimeHeight.md#three-large-denominators-in-one-congruence-control",
       "revision": "92e152c57c9c497219fd94b15881d39dfb711766",
       "scope": "With sole retained prime 3, the exponent on its term can grow at fixed p through any prescribed finite addition test. The integer defect is positive, so this does not refute the claim for exact equalities."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "CompanionExponent.md",
+      "scope": "All label choices and signed placements in the claim, including ℓ=3, shared labels, primes common to a,y and r dividing a base. Constructs B(p,L) from the irreducibility bounds, narrow ray class numbers and dimensions of Hilbert cusp form spaces. The third exponent is unused once its signed term is written as a y^p. No condition on the squarefree part, height or other base primes."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "CompanionExponent.md#potentially-good-reduction-at-a-bounded-place",
+      "scope": "For a>1, the Newton denominator at every prime of a forces a single orbit on the finite branch points. The resulting absence of fixed two-torsion contradicts positive potential toric rank. This includes the two exceptional residue characteristics 2 and p."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "CompanionExponent.md#unit-coefficient",
+      "scope": "For a=1, choose the actual vanishing cyclotomic factor at the supplied place above ℓ, including the index-zero factor. Elliptic modularity and effective irreducibility over the real cyclotomic field give the same lowering hypotheses."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://arxiv.org/pdf/2205.15861v5#page=18",
+      "scope": "BCDF Theorem 2.38, equation (4.2) with its generic specialization argument, and Theorem 2.8 supply the real multiplication, Legendre congruence and determinant. No assumption that a has a rational pth root."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://arxiv.org/pdf/1308.3864#page=5",
+      "scope": "Baker–Rabinoff Theorem 2.9 and §4.1 identify the period pairing with the integral cycle length pairing and give the split semistable uniformization. The node lengths and local two-torsion obstruction are proved in the note."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://arxiv.org/pdf/1910.12303v2#page=11",
+      "scope": "Baldi–Grossi Proposition 3.2.3 and Theorem 3.2.4 give the wild conductor bound and the weight and level statement for modular residual representations under the specified local and irreducibility conditions."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "CompanionExponent.lean",
+      "declaration": "Beal.CompanionExponent.dickson_sum",
+      "command": "lake env lean CompanionExponent.lean",
+      "scope": "The Dickson substitution from the recurrence, in all degrees."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "CompanionExponent.lean",
+      "declaration": "Beal.CompanionExponent.twist_coefficients",
+      "command": "lake env lean CompanionExponent.lean",
+      "scope": "Both coefficient identities of the rational twist for signed nonzero roots with nonzero sum, in odd degree 2g+1."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "CompanionExponent.lean",
+      "declaration": "Beal.CompanionExponent.critical_product",
+      "command": "lake env lean CompanionExponent.lean",
+      "scope": "The integral product (4) controlling the two critical values, in all odd degrees."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "CompanionExponent.lean",
+      "declaration": "Beal.CompanionExponent.newton_strict",
+      "command": "lake env lean CompanionExponent.lean",
+      "scope": "The strict inequality putting every intermediate coefficient above the Newton side."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "CompanionExponent.lean",
+      "declaration": "Beal.CompanionExponent.newton_denominator",
+      "command": "lake env lean CompanionExponent.lean",
+      "scope": "The numerator of the slope after ramification is prime to p for positive g,e,m below p."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "CompanionExponent.lean",
+      "declaration": "Beal.CompanionExponent.fixed_even_subset",
+      "command": "lake env lean CompanionExponent.lean",
+      "scope": "An invariant even subset of a single odd orbit is empty, given the orbit implication. The two-torsion description is written."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "CompanionExponent.lean",
+      "declaration": "Beal.CompanionExponent.elliptic_relation",
+      "command": "lake env lean CompanionExponent.lean",
+      "scope": "The three signed elliptic factors sum to zero for every choice of the parameters."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "CompanionExponent.lean",
+      "declaration": "Beal.CompanionExponent.trace_gap",
+      "command": "lake env lean CompanionExponent.lean",
+      "scope": "The real Hasse interval for norm greater than one omits both signed multiplicative traces."
     }
   ],
-  "remaining": "Prove an effective bound for these actual exponents with the full allowed coefficient and sign range. A modular proof would need an applicable comparison and a nonzero obstruction at the supplied prime. Finiteness at fixed p,L gives no computable bound by itself.",
+  "remaining": "A designation with no retained prime gives no trace here. Neither p nor the maximum retained prime is bounded absolutely. Even fixing both does not turn the known finiteness of heights into an effective height bound by this argument. A forbidden divisor on the designated base and Beal remain open.",
   "related": [
     {
       "relation": "consults",
