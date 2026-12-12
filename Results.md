@@ -743,7 +743,19 @@ Replayed `lake env lean RemainderMedian.lean` at `80e896d`. The [six lemmas](Rem
 
 ## One controlled power remainder
 
-Fix $L\ge\max(5,P(D))$. Is $m(I)\le L$ on just one term enough for finiteness? The key test is whether the original powers force a bounded exponent on either other term when both lack small usable divisors. [Research record](research/records/finiteness-from-one-cube-or-fourth-power-remainder.json)
+Fix $L\ge\max(5,P(D))$ and a term $I$ with $m(I)\le L$. Call its companions $U,V$. Use $d=4$ if $P_4(I)\le L$ and $d=6$ otherwise. The [one-term question](research/records/finiteness-from-one-cube-or-fourth-power-remainder.json) remains open.
+
+**Finite branches.** For each fixed bound on the least reduced label of either companion there are only finitely many heights. A bounded odd prime divisor on either companion suffices for $d=4$, and a bounded prime above three suffices for $d=6$. After the whole-fourth case, a bounded odd label $r$ gives indices $(2r,d,2)$ with reciprocal sum at most $11/12$. The resulting finiteness is ineffective. [Proof](OneRemainder.md#when-a-companion-supplies-a-bound) · [Record](research/records/one-controlled-remainder-and-a-bounded-companion.json)
+
+**Remaining equations.** If heights tend to infinity, both companion labels and both least eligible primes tend to infinity. After the finite branches, write $U=Ax^2,V=By^2,I=Cz^d$ with $U$ odd. Then $AB$ divides 2 for $d=4$ or 6 for $d=6$. The [reduction](OneRemainder.md#a-finite-list-of-pairs-of-binary-forms) gives at most $72(4^{2\pi(L)+1}+6^{2\pi(L)+1})$ pairs of binary forms for $x,y$ with $z$ the absolute value of a quadratic form. All three original powers must hold at the same coprime parameters. Neither individual form passes the fourth transvectant test for Klein forms. [Paired forms record](research/records/paired-binary-forms-for-one-controlled-remainder.json)
+
+At $D=2$ the [controls](OneRemainder.md#a-control-for-missing-target-primes) preserve exact addition, a genuine higher power on $I$ and both local companion power tests at any prescribed finite set of primes. Each companion has maximal exponent two globally. [Control record](research/records/missing-trace-primes-with-one-controlled-remainder.json)
+
+At `d065ede` replayed `lake env lean OneRemainder.lean` (seven algebraic and arithmetic lemmas) and `python3 -B verify_one_remainder.py` (24 signed allocations and 22 quadratic bases). The ideal, unit, modular, finiteness and local construction arguments are written proofs. No parameter or height search was performed.
+
+## Simultaneous comparisons on the paired forms
+
+Can the two lowered forms be excluded by testing both projective traces at the same local parameters for each good prime? A pair passing these tests would still need the three global powers. [Research record](research/records/simultaneous-traces-for-one-controlled-remainder.json)
 
 ## Full second-case exclusions for two cubes and 2-3-p
 
