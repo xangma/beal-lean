@@ -689,9 +689,21 @@ Reproduce the six arithmetic and divisibility checks with `lake env lean AbcProb
 
 ## Projective conductor of the quartic comparison
 
-[Open question](research/records/projective-conductor-of-the-quartic-comparison.json) · [Quartic model](OddQuarticExponents.md#the-curve-and-its-places-away-from-the-coefficients)
+Take either odd non-fourth-power target $T=z^r$ with any prime label $r\ge5$ and companions $U,V$. Let $Z(W)$ contain the odd primes of multiplicity 2 modulo 4 in $W$, and $Z_r(W)=Z(W)\setminus\{r\}$. In the [quartic model](QuarticInertia.md#inertia-at-an-odd-coefficient-prime) with $U$ first, projective inertia away from $2Dr$ has order two exactly at $Z_r(U)$ and is trivial elsewhere, where $D=\operatorname{sf}(XYH)$. **One order works globally exactly when at least one of the two sets is empty.** Scalar twists and fourth-power rescaling preserve the obstruction. [Criterion record](research/records/quartic-inertia-and-the-common-ordering.json)
 
-For either odd non-fourth-power target with prime label $r\ge5$, can one presentation make projective inertia trivial simultaneously at every odd coefficient prime $q\ne r$ of multiplicity 2 modulo 4? The equation supplies the two other terms. Choosing their order separately at each prime would not supply a single global curve. A local criterion would still need to be tested against the unrestricted equality.
+With $m(W)=\max(\{1\}\cup Z(W))$, least prime $t$ of $T$ and largest prime factor $P$ with $P(1)=1$, the [stronger bound](QuarticInertia.md#a-bound-using-only-one-set-of-depth-two-primes) is
+$$
+ r\le F(B_T),\qquad B_T=\max\{5,t,P(\operatorname{sf}(UV)),\min(m(U),m(V))\}\le P_4 .
+$$
+Here [the same function](OddQuarticExponents.md) works. The maxima include $r$ because the inertia test excludes the characteristic. If both odd terms are nonsquares and $m$ is at most $b=\max(5,P(D))$ on the even term or on both odd terms, both odd terms admit labels at most $F(b)$. This gives [qualitative finiteness](OddMultiplicityHeight.md#a-finite-list-for-every-prime-cutoff) at fixed $D$ in these families. [Bound record](research/records/odd-target-bound-from-one-quartic-coefficient.json)
+
+The [two controls](QuarticInertia.md#what-can-survive-without-the-three-global-powers) retain both obstructions with one global higher power at $D=17$, or with both odd higher powers and varying $D$. Neither supplies three higher powers. Whether a genuine equality forces a successful order remains [open](research/records/projective-conductor-of-the-quartic-comparison.json). A square target also supplies no prime of $D$ for the trace.
+
+At `c4ebc60` replayed `lake env lean QuarticInertia.lean` and `lake env lean OddQuarticExponents.lean` (13 declarations with standard axioms) and `python3 -B verify_quartic_inertia.py` (both CRT controls). The [five new declarations](QuarticInertia.lean) check algebra and congruences. The inertia and modular deductions are written proofs.
+
+## Cube and square comparison for an odd target
+
+Write $U=ax^3$, $V=by^2$ with $a$ cube-free and $b$ squarefree. For the least prime $t_5\ge5$ dividing $T$, minimize $\max(5,P(a),P(b),t_5)$ over the two orders to obtain $C_T$. Set $C_T=\infty$ if no such prime exists. Is $r$ bounded by a computable function of $\min(B_T,C_T)$? The equality supplies the decompositions, with no bound on either cost. [Research record](research/records/odd-target-bound-from-a-cube-and-a-square.json)
 
 ## Full second-case exclusions for two cubes and 2-3-p
 
