@@ -1,0 +1,77 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "prime-size-in-each-term-with-bounded-retained-primes",
+  "question": "How large a prime of p-divisible multiplicity must occur on each term when retained primes at p are bounded?",
+  "source": "Results.md#effective-height-with-bounded-retained-primes",
+  "based_on": "669b41f398b6d7b229b908b98e5242cdb3a78ccd",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Let X+Y=H be any primitive positive equality of three nonunit integer powers and let p≥5 be any actual prime exponent on a whole term. Each term may carry any actual reduced label r, an odd prime or 4, including p."
+    },
+    {
+      "role": "extra",
+      "statement": "Let L≥2 be an integer bounding every odd companion prime t≠p with p∤v_t(XYH). Set S={p} ∪ {primes ≤L}. Write Q for the least of the three largest outside-S primes on the individual terms, with 1 for empty outside support."
+    }
+  ],
+  "claim": "There is an effective absolute C with log log H < Cp max{Q,p(L+log p)}. If log log H ≥ Cp²(L+log p), each of the three terms has its own prime outside S greater than (log log H)/(Cp), with depth divisible by lcm(p,r) for each actual label r there. An effective height ceiling depending only on p,L follows, in particular, when a companion with label r≠p has a pth-power-free base outside S.",
+  "connection": "At any height above the stated threshold a candidate with these bounded retained primes requires three distinct large primes. A prime-power companion lacking label p, or more generally a nonshared companion with pth-power-free maximal root, already gives a computable finite height range, uniformly in its support and all other exponents.",
+  "method": "Choose the term attaining Q as the positive value of a signed binomial of degree p. Its actual value primes avoid both input coefficients by primitivity. Apply Bugeaud–Győry, bound the coefficient heights using S and the count of value primes using Rosser–Schoenfeld, and compare v_t at both original integer roots.",
+  "outcome": "proved",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "RetainedPrimeHeight.md#an-effective-bound-in-terms-of-one-denominator",
+      "scope": "Gives C=1+10c₇, both choices of sign, each ordering, the strict prime lower bound, an integer double-exponential height bound at bounded Q, and the sufficient hypothesis on one original companion root."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "RetainedPrimeHeight.lean",
+      "declaration": "Beal.RetainedPrimeHeight.outside_root_depth",
+      "command": "lake env lean RetainedPrimeHeight.lean",
+      "scope": "At a prime absent from the coefficient, two integer-power representations give equality of the products of their exponents and respective root depths."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "RetainedPrimeHeight.lean",
+      "declaration": "Beal.RetainedPrimeHeight.common_root_depth",
+      "command": "lake env lean RetainedPrimeHeight.lean",
+      "scope": "For coprime labels p,r, the corresponding depths on the two roots are r times and p times one common integer."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "RetainedPrimeHeight.lean",
+      "declaration": "Beal.RetainedPrimeHeight.chart_depth_invariant",
+      "command": "lake env lean RetainedPrimeHeight.lean",
+      "scope": "A common additive shift of the term valuations after multiplication by the exponent preserves the differences of the root valuations."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://irma.math.unistra.fr/~bugeaud/travaux/BuKa1.pdf#page=4",
+      "scope": "Bugeaud–Győry, Proposition 3. For nonzero signed coefficients, coprime integers x,y and primes of the binomial value avoiding both coefficients, the printed bound has terms s log(ns), n log P, s log log P and log A inside an effective absolute factor c₇n. No restriction to irreducible binomials is imposed."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://doi.org/10.1215/ijm/1255631807",
+      "scope": "Rosser–Schoenfeld, Theorem 1 and Corollary 1 imply π(x) log x < 2x for x≥2."
+    }
+  ],
+  "remaining": "The primes forced by this estimate have p-divisible multiplicity. The full question needs an upper bound depending on p,L for the largest outside prime on at least one term. It would still leave p,L free and isolated candidates possible.",
+  "related": [
+    {
+      "relation": "consults",
+      "id": "effective-height-with-bounded-retained-primes"
+    },
+    {
+      "relation": "consults",
+      "id": "median-largest-base-prime-and-height"
+    }
+  ]
+}

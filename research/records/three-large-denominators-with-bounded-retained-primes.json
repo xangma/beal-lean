@@ -1,0 +1,45 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "three-large-denominators-with-bounded-retained-primes",
+  "question": "Can three genuine powers with bounded retained primes pass simultaneous addition congruences with large primes in every denominator?",
+  "source": "Results.md#effective-height-with-bounded-retained-primes",
+  "based_on": "669b41f398b6d7b229b908b98e5242cdb3a78ccd",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Let p≥5 be prime, B≥p an integer cutoff, and m≥1 any prescribed integer modulus. Set m₀=lcm(p², the largest divisor of m coprime to 6). Let r,s be any distinct odd primes coprime to lcm(p,φ(m₀))."
+    },
+    {
+      "role": "extra",
+      "statement": "The triples in this construction have nonzero integer defect. Addition is imposed modulo m and at the specified prime powers only."
+    }
+  ],
+  "claim": "There are positive pairwise coprime nonunit terms with maximal power exponents p,r,s, pth-power-free coefficients 1,8,9, and one distinct prime qᵢ>B in each root denominator. Their defect T₃−T₁−T₂ is positive, divisible by m and divisible by one power beyond the full occupied depth at each of 2,3,q₁,q₂,q₃. The sole odd prime different from p at p-indivisible depth is 3.",
+  "connection": "At fixed p and L=3 these triples retain all three genuine powers, coefficient bounds and all prescribed finite congruences while every ordering has a large denominator prime. Exact addition is the extra global condition a height argument may still use.",
+  "method": "Use the identity 1+8=9 away from 6, invert the relevant power maps on local units at 2,3 and at three coprime auxiliary primes, then lift by the Chinese remainder theorem while enforcing pairwise coprimality. The exact depths give the three maximal exponents.",
+  "outcome": "proved",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "RetainedPrimeHeight.md#three-large-denominators-in-one-congruence-control",
+      "scope": "For every p,m,B and all indicated r,s, Dirichlet supplies three primes, the simultaneous congruences are soluble, and the last integral lift can make the defect positive. Large denominators survive all reorderings and rational coefficient normalizations supported on S."
+    },
+    {
+      "kind": "computation",
+      "covers": "support",
+      "source": "verify_retained_prime_charts.py",
+      "command": "python3 -B verify_retained_prime_charts.py",
+      "domain": "One triple with p=5, L=3, r=7, s=13, m=10800, qᵢ=103,107,109, and the three charts on the exact sum 32+243=275.",
+      "scope": "The CRT triple has depths 63 and 442 at 2 and 3, and depths 5,35,65 at its three selected odd primes. The checker verifies the positive defect, six simultaneous moduli, coprimality, coefficients and all three maximal exponents. The separate exact sum has only two nonunit powers and checks signs, reduced denominators, a unit coordinate and characteristic 5 in a coefficient."
+    }
+  ],
+  "remaining": "No triple produced here has exact global addition. The full height statement for primitive equalities, including the separate L=2 case, remains open.",
+  "related": [
+    {
+      "relation": "consults",
+      "id": "effective-height-with-bounded-retained-primes"
+    }
+  ]
+}

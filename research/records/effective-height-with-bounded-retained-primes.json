@@ -4,7 +4,7 @@
   "id": "effective-height-with-bounded-retained-primes",
   "question": "Can the exponent and the largest retained prime give a computable height bound?",
   "source": "Results.md#effective-height-with-bounded-retained-primes",
-  "based_on": "38407ec12ea51fdae0f06b7b2fde833cb9305633",
+  "based_on": "669b41f398b6d7b229b908b98e5242cdb3a78ccd",
   "hypotheses": [
     {
       "role": "setting",
@@ -17,7 +17,7 @@
   ],
   "claim": "A single terminating algorithm takes p and L and outputs an integer F(p,L) such that every equality in the setting has H≤F(p,L).",
   "connection": "For each bounded range of actual prime labels and each witness threshold, heights above a computable cutoff would have a larger retained companion prime for every such label, with no bound on D. An effectively bounded failure range could be searched. A large companion prime still leaves the comparison on the designated base open.",
-  "method": "Extract the pth-power-free parts of the three terms and apply proper-triple finiteness to the resulting finite list of diagonal curves. To test effectivity, track the prime support of each of the three possible denominators. Establish where the genuine powers force an effective Thue–Mahler reduction or give the precise missing support bound.",
+  "method": "Strip the three coefficients at p and keep the reduced denominators in all three orderings. Apply the signed binomial Thue–Mahler estimate with exactly the value primes of one term. Track the common prime multiplicities given by its original exponent. Test what survives rational rescaling and simultaneous finite-precision addition on three genuine powers.",
   "outcome": "open",
   "evidence": [
     {
@@ -31,9 +31,27 @@
       "covers": "support",
       "source": "https://www.math.mcgill.ca/darmon/pub/Articles/Research/12.Granville/pub12.pdf#page=3",
       "scope": "Theorem 2 establishes finiteness of proper solutions for fixed nonzero coefficients and hyperbolic signature. It supplies no algorithm for the largest height."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "RetainedPrimeHeight.md#the-primitive-coordinates",
+      "scope": "For S consisting of p and the primes at most L, every affine chart has denominator equal to its omitted pth-root coordinate. A change of S-unit coefficients and common scaling preserves all outside denominator depths. The number of coefficient assignments is at most (2p−1)^|S| for a given designation."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "RetainedPrimeHeight.md#an-effective-bound-in-terms-of-one-denominator",
+      "scope": "Writing Q for the least of the three largest outside primes (one for empty support), the effective upper bound log log H < Cp max{Q,p(L+log p)} forces large primes of high multiplicity on each term. A companion lacking label p whose maximal root is pth-power-free gives Q=1. The unrestricted height cutoff is equivalent in effectivity to bounding Q at genuine points."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "RetainedPrimeHeight.md#three-large-denominators-in-one-congruence-control",
+      "scope": "For fixed p and L=3 all three denominators can have large primes on one primitive triple with distinct true power labels and any prescribed finite addition modulus. The integer defect is nonzero. This tests normalization and finite congruences."
     }
   ],
-  "remaining": "The coordinates can have prime factors outside the coefficient support. A computable bound for the primes of one suitable coordinate, or another effective height argument using the actual powers, remains to be established. The proposed bound would still depend on p and L.",
+  "remaining": "For arbitrary primitive exact equalities, no computable upper bound for Q in terms of p,L has been obtained. Large p-divisible depths can occur in every denominator under the tested local conditions. To finish this route one must use exact global addition on those same three whole powers to bound the outside support of at least one term. General failure at the single label (L=2) also remains open.",
   "related": [
     {
       "relation": "consults",
