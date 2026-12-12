@@ -1,16 +1,16 @@
 {
   "summary": {
-    "total_records": 432,
+    "total_records": 435,
     "outcomes": {
       "bounded": 4,
       "inconclusive": 41,
-      "open": 37,
-      "proved": 340,
+      "open": 38,
+      "proved": 342,
       "refuted": 10
     },
     "active_cone_counts": {
-      "proofs": 187,
-      "lean": 77,
+      "proofs": 188,
+      "lean": 78,
       "scripts": 101,
       "data": 3
     }
@@ -24,6 +24,7 @@
       "proofs/BalancedOutsidePrimes.md",
       "proofs/BaseDivisorOrders.md",
       "proofs/BinomialPowerGap.md",
+      "proofs/BoundaryImages.md",
       "proofs/BoundedRadicalQuality.md",
       "proofs/CharacteristicCompanion.md",
       "proofs/CofactorReciprocity.md",
@@ -209,6 +210,7 @@
       "lean/AbcProbeBudget.lean",
       "lean/AllThreeTotalFailure.lean",
       "lean/Beal.lean",
+      "lean/BoundaryImages.lean",
       "lean/BoundedRadicalQuality.lean",
       "lean/CharacteristicCompanion.lean",
       "lean/CommonEvenOrderPrimes.lean",
@@ -4755,6 +4757,7 @@
       "outcome": "open",
       "claim": "In each degree, can simultaneous global projective residual matches to the boundary pair be excluded once both companion labels are sufficiently large?",
       "proofs": [
+        "proofs/BoundaryImages.md",
         "proofs/JointRemainderTraces.md"
       ],
       "lean": [],
@@ -4782,7 +4785,7 @@
           "id": "finiteness-from-one-cube-or-fourth-power-remainder"
         }
       ],
-      "remaining": "Prove a global incompatibility or specify exactly which image cases cannot be excluded. No classification of all surviving reference pairs is assumed."
+      "remaining": "The specific mixed comparison might still occur on the three global powers with I the even difference of odd squares, cube-free part 12 or 36, and both images full nonsplit normalizers at inert labels. At global least height the factor of three must be on the even half. Neither a uniform exclusion nor an actual equality realizing the matches is proved. Other reference pairs, growing supports and isolated solutions remain."
     },
     {
       "id": "global-parameters-for-two-cyclotomic-lines",
@@ -5678,6 +5681,37 @@
       "remaining": "For a single large prime height label this count leaves the one-prime case possible. It neither bounds first valuations nor supplies an extra divisor of the actual height index."
     },
     {
+      "id": "large-projective-image-at-a-quartic-height-target",
+      "outcome": "proved",
+      "claim": "At every height under these hypotheses at least one quartic target cannot have a global projective residual comparison with any CM form. When I is a summand the height target has full PGL₂(F_p) image at its label p. When I is the height one target is even and its projective inertia contains an element of order p. A rational-field summand model has full linear image. For a real quadratic summand only an odd target with nonsplit normalizer containment could admit a CM match.",
+      "proofs": [
+        "proofs/BoundaryImages.md",
+        "proofs/JointRemainderTraces.md",
+        "proofs/MedianTarget.md",
+        "proofs/OddQuarticExponents.md"
+      ],
+      "lean": [
+        "lean/BoundaryImages.lean"
+      ],
+      "scripts": [],
+      "data": [],
+      "related": [
+        {
+          "relation": "consults",
+          "id": "global-images-against-the-boundary-comparisons"
+        },
+        {
+          "relation": "depends_on",
+          "id": "exact-joint-projective-traces-at-one-controlled-remainder"
+        },
+        {
+          "relation": "consults",
+          "id": "boundary-comparisons-for-the-two-companions"
+        }
+      ],
+      "remaining": "A lone real quadratic odd-summand comparison could still have nonsplit image. Non-CM comparisons and the mixed degree remain. No bound for every height or arbitrary D follows."
+    },
+    {
       "id": "larger-primitive-equality-in-the-same-finite-prime-family",
       "outcome": "open",
       "claim": "For every such S and equality, choose two signed terms U,V whose sum is the signed third, and weights (a,b)=(1,2^k) or (2^k,1) for an integer k≥0. Some choice makes the normalized identity (aU−bV)²+4abUV=(aU+bV)² a primitive positive equality of strictly greater height in the same family. Move negative terms across and remove the common gcd. All output terms must be nonunit whole powers of independently chosen exponents greater than two, all odd-multiplicity primes must belong to S, and at least one output term must have all its prime factors in S.",
@@ -6488,6 +6522,40 @@
         }
       ],
       "remaining": "The third global p-th power would remove the simple divisor used in the controls. A bound for the target exponent, a contradiction to the global isomorphism, or a distinct arithmetic argument is still needed to prove finiteness for each a,b."
+    },
+    {
+      "id": "nonsplit-image-required-for-mixed-cm-comparisons",
+      "outcome": "proved",
+      "claim": "Both non-CM rational mixed curves must have full nonsplit Cartan normalizer images. Both targets are odd squares prime to three, so I=x²−y² is even with 3|I. For a target T labelled p the CM character χ has χ(p)=−1, p∤T, and ℓ≡χ(ℓ) mod p for every prime ℓ|T. The two square roots obey (2) modulo their respective squared labels. At dyadic depth above three both characters are χ₋₃. Depth three forces χ₋₂₄ and cannot persist along an unbounded sequence at fixed L. For the specific boundary match the cube-free part of I is 12 or 36, and at least height three divides the even half K of x±y, with K=2^(f−2)u^f=3^j t³ for j=1 or 2 and the odd half a 3f-th power for each actual label f on I.",
+      "proofs": [
+        "proofs/BoundaryImages.md",
+        "proofs/JointRemainderTraces.md",
+        "proofs/MixedOddTarget.md"
+      ],
+      "lean": [
+        "lean/BoundaryImages.lean"
+      ],
+      "scripts": [],
+      "data": [],
+      "related": [
+        {
+          "relation": "consults",
+          "id": "global-images-against-the-boundary-comparisons"
+        },
+        {
+          "relation": "depends_on",
+          "id": "exact-joint-projective-traces-at-one-controlled-remainder"
+        },
+        {
+          "relation": "consults",
+          "id": "boundary-comparisons-for-the-two-companions"
+        },
+        {
+          "relation": "consults",
+          "id": "cm-restriction-on-the-complementary-sextic-powers"
+        }
+      ],
+      "remaining": "Neither full nonsplit image at the two inert labels nor the shared 2-division field identifies the global representations. The coefficient-12 example retains the local obstruction’s required field. A global exclusion for the remaining mixed pair, other reference pairs, varying D and arbitrary isolated heights is missing."
     },
     {
       "id": "nonsquare-odd-term-exponents-on-the-summand-gap-curve",
@@ -9351,6 +9419,40 @@
         }
       ],
       "remaining": "For a split primitive rational point with the prescribed depths, numerator powers and all three genuine labels, it is still open whether a whole pair must share a reduced exponent. The congruence controls miss exact addition. At least one odd term must be nonsquare. No descent from a least counterexample is supplied here. The repeated-exponent and two-witness alternatives would each require another argument for Beal."
+    },
+    {
+      "id": "shared-two-division-field-in-the-mixed-comparison",
+      "outcome": "open",
+      "claim": "Do both actual mixed curves have the same 2-division field from a finite list depending only on L, and what part of this common field must persist on both fixed lowered forms along a subsequence?",
+      "proofs": [
+        "proofs/BoundaryImages.md"
+      ],
+      "lean": [],
+      "scripts": [],
+      "data": [],
+      "related": [
+        {
+          "relation": "consults",
+          "id": "nonsplit-image-required-for-mixed-cm-comparisons"
+        },
+        {
+          "relation": "consults",
+          "id": "paired-binary-forms-for-one-controlled-remainder"
+        },
+        {
+          "relation": "consults",
+          "id": "exact-joint-projective-traces-at-one-controlled-remainder"
+        },
+        {
+          "relation": "consults",
+          "id": "fixed-rational-curves-for-a-common-prime-exponent"
+        },
+        {
+          "relation": "consults",
+          "id": "global-images-against-the-boundary-comparisons"
+        }
+      ],
+      "remaining": "Prove or delimit the common field and its transfer for all mixed placements. No CM choice, rationality of arbitrary forms or equality of division fields after lowering is assumed."
     },
     {
       "id": "short-common-root-at-the-cubic-denominator",

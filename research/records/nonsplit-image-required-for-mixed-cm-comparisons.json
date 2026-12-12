@@ -1,0 +1,108 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "nonsplit-image-required-for-mixed-cm-comparisons",
+  "question": "What do two mixed CM comparisons force on the original equality?",
+  "source": "proofs/BoundaryImages.md#the-mixed-comparison",
+  "based_on": "d268926382f7875197584d4866a4fddce9125d1b",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Primitive positive X+Y=H of nonunit powers, with independently reduced labels. Fix L≥5 covering the primes of D=sf(XYH). P_j denotes the largest prime of multiplicity indivisible by j, or 1 if absent."
+    },
+    {
+      "role": "extra",
+      "statement": "A term I has P₃(I)≤L<P₄(I). Use the two comparisons with I first. For a single height assume the shape and label threshold below. No particular form, character, or auxiliary prime of the targets is guaranteed."
+    },
+    {
+      "role": "reported",
+      "statement": "Along a sequence H→∞ in this branch take the finite reduction I=Cz^6, U=Ax², V=By² with C 6th-power-free supported through L, U odd, A,B squarefree, AB dividing 6. Both least labels r,s on U,V tend to infinity. Use r,s>B₀(L)=max(F(L),2·10^13,50(4∏_{ℓ≤L}ℓ)²), product over primes and F as in OddQuarticExponents (1). Weight-two comparisons of bounded level are supplied independently of any CM requirement.",
+      "source": "proofs/JointRemainderTraces.md#which-comparisons-an-equality-gives"
+    },
+    {
+      "role": "extra",
+      "statement": "Both residual actions admit global projective matches with CM references at their own labels. For the sharper coefficient test one is the specific boundary Y²=X³+24 up to projective equivalence. Only the descent conclusion assumes global minimal height."
+    }
+  ],
+  "claim": "Both non-CM rational mixed curves must have full nonsplit Cartan normalizer images. Both targets are odd squares prime to three, so I=x²−y² is even with 3|I. For a target T labelled p the CM character χ has χ(p)=−1, p∤T, and ℓ≡χ(ℓ) mod p for every prime ℓ|T. The two square roots obey (2) modulo their respective squared labels. At dyadic depth above three both characters are χ₋₃. Depth three forces χ₋₂₄ and cannot persist along an unbounded sequence at fixed L. For the specific boundary match the cube-free part of I is 12 or 36, and at least height three divides the even half K of x±y, with K=2^(f−2)u^f=3^j t³ for j=1 or 2 and the odd half a 3f-th power for each actual label f on I.",
+  "connection": "Restricts every mixed pair with CM on both targets. At least height one ordering of the two coprime halves is excluded for the j=0 boundary. A genuine pair still needs all three integer powers and global projective isomorphisms at the two labels.",
+  "method": "Use the rational image dichotomy, ordinary and supersingular inertia, the Tate eigenvalues at each actual prime and both integer root equations. Cardano gives the common 2-division field. At three its ramified S₃ quotient for the specific reference is recovered from projective inertia after dividing by the largest normal 2-subgroup. Use Kummer classes and a strict descent. For arbitrary CM pairs compute the dyadic action on the 3-division quartic. At depth three the fixed linear lowered form would have rational coefficients and CM by a field of class number greater than one.",
+  "outcome": "proved",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "proofs/BoundaryImages.md",
+      "scope": "Nonsplit criterion, signed divisor and product constraints, both division fields, the two allowed coefficients for the specific boundary and the least-height descent. The arbitrary-CM depth-three exclusion is along sequences. It is separate from the numerical cutoff for the individual image tests."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/BoundaryImages.lean",
+      "declaration": "Beal.BoundaryImages.cardano; Beal.BoundaryImages.even_class; Beal.BoundaryImages.odd_class; Beal.BoundaryImages.resolvent; Beal.BoundaryImages.scaled_division; Beal.BoundaryImages.lift_root",
+      "command": "lake env lean lean/BoundaryImages.lean",
+      "scope": "Cubic identities for both curves, the depth classes modulo three, the dyadic resolvent and scaling identities, and congruence lifting. The inertia and class group arguments are written."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "proofs/JointRemainderTraces.md#which-comparisons-an-equality-gives",
+      "scope": "Bounded levels and trivial character for the two actual linear mixed comparisons. No fixed unramified target prime is assumed."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "proofs/MixedOddTarget.md#the-signed-comparison-over-the-rationals",
+      "scope": "Discriminant and conductor inputs, including bad primes and the residual characteristic."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://arxiv.org/pdf/2305.17780#page=3",
+      "scope": "Furio–Lombardo, Theorem 1.5. Above 37 the rational non-CM image is full linear or the full nonsplit normalizer."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://arxiv.org/pdf/1808.03110#page=2",
+      "scope": "Lemos, Theorems 1.3 and 1.4 on rational cyclic isogenies or split Cartan normalizer containment at another prime."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://static1.squarespace.com/static/57bf2a6de3df281593b7f57d/t/600db4f1676f6519410f71e9/1611511026377/serre_1972_translation.pdf#page=51",
+      "scope": "Serre `1.11 on inertia at the characteristic, and the common finite inertia quotient via Serre–Tate for potentially good reduction at a different prime, faithful on torsion of order at least three prime to the residue characteristic."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://arxiv.org/pdf/math/0511228#page=2",
+      "scope": "Ribet as stated in Schütt Theorem 1.1 and Schütt Theorem 2.4 for rational coefficients and infinity type one. The class exponent divisibility is unconditional."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "proofs/JointRemainderTraces.md#integer-specializations-at-arbitrary-finite-sets",
+      "scope": "The earlier positive specializations retain exact addition and the power on I, with maximal exponent two on both targets. They supply no global CM match."
+    }
+  ],
+  "remaining": "Neither full nonsplit image at the two inert labels nor the shared 2-division field identifies the global representations. The coefficient-12 example retains the local obstruction’s required field. A global exclusion for the remaining mixed pair, other reference pairs, varying D and arbitrary isolated heights is missing.",
+  "related": [
+    {
+      "relation": "consults",
+      "id": "global-images-against-the-boundary-comparisons"
+    },
+    {
+      "relation": "depends_on",
+      "id": "exact-joint-projective-traces-at-one-controlled-remainder"
+    },
+    {
+      "relation": "consults",
+      "id": "boundary-comparisons-for-the-two-companions"
+    },
+    {
+      "relation": "consults",
+      "id": "cm-restriction-on-the-complementary-sextic-powers"
+    }
+  ]
+}

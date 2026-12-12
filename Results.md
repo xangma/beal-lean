@@ -798,7 +798,17 @@ At `cc7879d` replayed `lake env lean lean/JointRemainderTraces.lean` (six algebr
 
 ## Global images and boundary comparisons
 
-Can simultaneous global projective residual matches to these complex multiplication references occur for arbitrarily large companion labels? The equation supplies global comparisons on the stated branch but does not select this particular pair. [Research record](research/records/global-images-against-the-boundary-comparisons.json)
+Use the [one-term reduction](proofs/OneRemainder.md#what-must-escape-together) with $I=Cz^d$, $U=Ax^2$ odd, $V=By^2$, $AB\mid2$ for $d=4$ or $AB\mid6$ for $d=6$. The [image tests](proofs/BoundaryImages.md#the-hypotheses-and-the-images-being-compared) assume both least target labels exceed $B_0(L)=\max(F(L),2\cdot10^{13},50J_L^2)$, with $J_L$ four times the product of primes through $L$. No CM choice follows from the equation. [Original question](research/records/global-images-against-the-boundary-comparisons.json)
+
+**Quartic exclusion.** When $I$ is a summand the height curve is a strict degree-two non-CM curve over an imaginary quadratic field. [Le Fourn’s theorem](https://arxiv.org/pdf/1212.4713#page=2) gives full projective image. When $I$ is the height one target is even and its inertia at two precludes CM. This excludes every simultaneous quartic CM pair, including the [local boundary example](proofs/JointRemainderTraces.md#a-pair-that-survives-in-each-degree). [Proof](proofs/BoundaryImages.md#the-quartic-comparison) · [Record](research/records/large-projective-image-at-a-quartic-height-target.json)
+
+**Mixed restrictions.** Two CM matches require full nonsplit Cartan normalizers at the respective labels and $I=x^2-y^2$ for odd coprime $x>y$ prime to three. The [common 2-division field](proofs/BoundaryImages.md#both-division-fields-from-the-same-parameters) is determined by $a(x+y)$ for the cube-free part $a$ of $I$. Along an escaping sequence both CM fields must eventually be $\mathbb Q(\sqrt{-3})$. Only for the [specific mixed boundary](proofs/BoundaryImages.md#the-specific-mixed-boundary-at-three) does this argument force $a=12$ or $36$. At globally least height three must then divide the even member of $(x+y)/2,(x-y)/2$. Global compatibility remains open. [Record](research/records/nonsplit-image-required-for-mixed-cm-comparisons.json)
+
+At `2241b90` replayed `lake env lean lean/BoundaryImages.lean` and the five [prerequisite files](proofs/BoundaryImages.md#verification). The eight new declarations check algebra, divisibility and the lift of a congruence. The image, local inertia, modular and descent deductions are written proofs.
+
+## Common division fields in the mixed comparison
+
+Without CM, do all three signed placements still give the same field of 2-torsion points for the two actual mixed curves? Determine what must transfer to the fixed lowered forms, including when the action modulo two is reducible. [Research record](research/records/shared-two-division-field-in-the-mixed-comparison.json)
 
 ## Full second-case exclusions for two cubes and 2-3-p
 
