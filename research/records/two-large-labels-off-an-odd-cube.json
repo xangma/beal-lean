@@ -1,0 +1,70 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "two-large-labels-off-an-odd-cube",
+  "question": "Which shared 2-division field can occur off an odd whole cube at two large labels?",
+  "source": "MixedTwoDivision.md#an-odd-whole-cube",
+  "based_on": "cb07b63badfd851b1022f403b17091c63f90e358",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Any primitive positive equality X+Y=H in three nonunit powers at any height. Choose I, write I=a h³ with a cube-free, and U=A x², V=B y² for the other terms with A,B squarefree and U odd. Allow all placements, all supports and independently chosen actual reduced labels r,s on U,V."
+    },
+    {
+      "role": "extra",
+      "statement": "I is an odd whole cube, L≥5 covers the primes of AB, and r,s exceed B₂(L) of MixedTwoDivision (2). No restriction on the support of the cube or CM."
+    },
+    {
+      "role": "reported",
+      "statement": "The common mod-two action is irreducible, and AB divides six at these labels.",
+      "source": "MixedTwoDivision.md#irreducibility-forced-by-the-two-targets"
+    }
+  ],
+  "claim": "I is a summand, U=x², V=2y², and 3∤IUV. Either U or V can be the height as far as this implication goes. The common field on both actual curves and both rational comparison classes is the splitting field of Z³+3Z−2.",
+  "connection": "Excludes all other signed square classes and fields on this entire odd-cube branch with two large independent companion labels. It does not require a fixed cube base or any particular prime on the targets.",
+  "method": "The Cardano radical has cube ideal. Remove that cube using class-group exponent dividing two. Test the remaining units at two or three, retaining the original label depths at the coefficient primes. For Q(√2) identify the unique nontrivial cubic line and use the eighth power modulo nine to exclude a target divisible by three.",
+  "outcome": "proved",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "MixedTwoDivision.md",
+      "scope": "All allowed split and nonsplit allocations for an odd whole cube, including the ramified-prime correction, two real quadratic unit residues and the exact field for t=2."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "MixedTwoDivision.lean",
+      "declaration": "Beal.MixedTwoDivision.real_unit",
+      "command": "lake env lean MixedTwoDivision.lean",
+      "scope": "Eighth power of 1+√2 as an identity in a commutative ring."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "OneRemainder.md#quadratic-factors",
+      "scope": "Class group exponent bound and treatment of the ramified ideal and cube-factor supports."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://math.mit.edu/classes/18.785/2019fa/LectureNotes15.pdf#page=8",
+      "scope": "Dirichlet unit rank, giving order three for real quadratic units modulo cubes."
+    }
+  ],
+  "remaining": "The two true powers, and the simultaneous large-characteristic matches, must still hold with I=|x²−2y²|. No bound independent of the squarefree supports or on all signatures follows.",
+  "related": [
+    {
+      "relation": "consults",
+      "id": "shared-two-division-field-in-the-mixed-comparison"
+    },
+    {
+      "relation": "depends_on",
+      "id": "effective-transfer-and-irreducibility-of-the-mixed-two-torsion"
+    },
+    {
+      "relation": "depends_on",
+      "id": "paired-binary-forms-for-one-controlled-remainder"
+    }
+  ]
+}
