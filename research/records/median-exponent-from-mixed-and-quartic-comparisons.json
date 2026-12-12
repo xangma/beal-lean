@@ -1,0 +1,45 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "median-exponent-from-mixed-and-quartic-comparisons",
+  "question": "What must happen if any two exponents are large?",
+  "source": "Results.md#two-large-exponents-in-any-placement",
+  "based_on": "a7db2e48ffac19d3c2f488ee6b2173a61f4876b2",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Any primitive positive X+Y=H in three nonunit powers with independent reduced labels, including a least counterexample. Use each term’s least reduced label. For any L≥5 containing all primes dividing D=sf(XYH), take any pair of terms, possibly including the even one."
+    }
+  ],
+  "claim": "Is there a computable G(L) such that if both labels of the pair exceed G(L), either neither term of the pair has a prime in [5,L], or for each member with such a prime both its companions have P₃>L and P₄>L? P_d(W) is the largest prime whose multiplicity in W is not divisible by d, or 1 if absent.",
+  "connection": "This would give a necessary condition on every pair that could violate the two-label bound at fixed D. It would force at least two terms with both kinds of large primes unless two terms lack a small trace divisor.",
+  "method": "Test both modular comparisons on the even target with its actual dyadic depth. Check the trace, conductor and characteristic, then combine all three target placements, retaining the cases without a trace prime.",
+  "outcome": "open",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "MixedOddTarget.md#simultaneous-growth-on-the-two-odd-terms",
+      "scope": "The implication for odd targets. This proof assumes an odd target when treating reduction at two."
+    }
+  ],
+  "remaining": "Justify the even-target implication and determine precisely which placements the equality itself covers. The proposed disjunction would still allow both large coefficients and missing small target primes.",
+  "related": [
+    {
+      "relation": "consults",
+      "id": "simultaneous-large-odd-labels-and-companion-prime-depths"
+    },
+    {
+      "relation": "consults",
+      "id": "odd-target-bound-from-a-cube-and-a-square"
+    },
+    {
+      "relation": "consults",
+      "id": "odd-target-bound-from-one-quartic-coefficient"
+    },
+    {
+      "relation": "consults",
+      "id": "two-exponents-from-the-squarefree-part-of-the-product"
+    }
+  ]
+}
