@@ -4,7 +4,7 @@
   "id": "global-images-against-the-boundary-comparisons",
   "question": "Can a genuine equality match the boundary curves globally?",
   "source": "Results.md#global-images-and-boundary-comparisons",
-  "based_on": "cc7879d98ef673bc1ee89d0ea86d446dc96929e0",
+  "based_on": "d268926382f7875197584d4866a4fddce9125d1b",
   "hypotheses": [
     {
       "role": "setting",
@@ -17,7 +17,7 @@
   ],
   "claim": "In each degree, can simultaneous global projective residual matches to the boundary pair be excluded once both companion labels are sufficiently large?",
   "connection": "Exclusion would remove specific reference pairs that survive every finite local trace test. Other lowered forms, growing supports and isolated heights would remain.",
-  "method": "Compare the global projective images with those of the complex multiplication references. Check which hypotheses of large image results follow from the actual equation, including the field, degree, non-CM condition and bad primes. Distinguish the rational mixed curve from the quadratic quartic comparison.",
+  "method": "Compare the full projective actions on the actual curves. Use a pole at a true target divisor, strict quadratic descent and Le Fourn in degree four. In degree six test the rational image dichotomy, the inertia quotients at two and three, both 2-division fields and the third whole power on the same halves.",
   "outcome": "open",
   "evidence": [
     {
@@ -25,9 +25,15 @@
       "covers": "support",
       "source": "JointRemainderTraces.md#a-pair-that-survives-in-each-degree",
       "scope": "Boundary curves and comparison forms realizing both local trace profiles. The positive controls give no simultaneous global residual isomorphisms."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "BoundaryImages.md",
+      "scope": "The linked quartic theorem excludes both CM labels occurring together in degree four. The mixed theorem forces simultaneous exceptional images, the fields for any escaping CM pair, and cube-free coefficient 12 or 36 for the specific j=0 comparison. These necessary conditions do not give global mixed isomorphisms."
     }
   ],
-  "remaining": "Prove a global incompatibility or specify exactly which image cases cannot be excluded. No classification of all surviving reference pairs is assumed.",
+  "remaining": "The specific mixed comparison might still occur on the three global powers with I the even difference of odd squares, cube-free part 12 or 36, and both images full nonsplit normalizers at inert labels. At global least height the factor of three must be on the even half. Neither a uniform exclusion nor an actual equality realizing the matches is proved. Other reference pairs, growing supports and isolated solutions remain.",
   "related": [
     {
       "relation": "consults",
