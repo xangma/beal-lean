@@ -766,7 +766,19 @@ At `c2f5ca5` replayed `lake env lean lean/MedianTarget.lean` (six sublemmas) and
 
 ## Finiteness with two controlled power remainders
 
-Fix $L\ge\max(5,P(D))$. Does $\operatorname{med}m\le L$ alone imply finitely many heights, without controlling $\operatorname{med}\tau$? Each of the two terms can independently use cubes or fourth powers outside $L$. The fourth, fourth and square case needs an argument beyond the strict reciprocal sum criterion. [Research record](research/records/finiteness-from-the-median-of-cube-and-fourth-power-remainders.json)
+For each fixed $L\ge5$ only finitely many primitive heights have $P(D)\le L$ and $\operatorname{med}m\le L$. Here $D=\operatorname{sf}(XYH)$ and $m(W)=\min(P_3(W),P_4(W))$. No bound on the median least prime above three is required. [Finiteness record](research/records/finiteness-from-the-median-of-cube-and-fourth-power-remainders.json)
+
+**Whole fourth power.** With only $P(D)\le L$, a whole fourth power gives label 4 and a different term supplies an odd prime label $r\le F(L)$. An odd nonsquare companion supplies an odd prime of $D$ for the quartic comparison. With a second square, the [classification](proofs/FourthPowerAndSquare.md) forces an even cube. Thus the whole-fourth branch alone gives finitely many heights at fixed $D$. [Proof](proofs/RemainderMedian.md#a-whole-fourth-power-gives-two-bounded-labels) · [Record](research/records/two-bounded-labels-with-a-whole-fourth-power.json)
+
+**Boundary case.** Outside $L$ every term is a square. Extracting cubes on one or both selected terms gives indices $(6,4,2)$ or $(6,6,2)$. For $(4,4,2)$ without a whole fourth power, an odd member of the selected pair has a prime through $L$ of multiplicity indivisible by four. The other member permits the quartic comparison, bounding an odd prime label $r$ on the first. Use $(2r,4,2)$ instead. The [finite list](proofs/RemainderMedian.md#a-finite-list-of-proper-equations) has coprime roots and reciprocal sums at most $11/12$, so [Darmon–Granville, Theorem 2](https://www.math.mcgill.ca/darmon/pub/Articles/Research/12.Granville/pub12.pdf#page=3) gives finiteness without an effective height cutoff.
+
+At fixed $D$, as heights tend to infinity, eventually no whole fourth power occurs. Beyond each fixed prime cutoff at least two terms must each have a prime of multiplicity indivisible by three and one of multiplicity indivisible by four. These primes may differ and the pair of terms can vary. [Scope](proofs/RemainderMedian.md#consequences-for-unbounded-heights)
+
+Replayed `lake env lean lean/RemainderMedian.lean` at `80e896d`. The [six lemmas](lean/RemainderMedian.lean) check prime selection, divisibility, coefficient depths, the reciprocal inequality, coprimality and ratio uniqueness. The case split and finiteness deduction are written proofs.
+
+## One controlled power remainder
+
+Fix $L\ge\max(5,P(D))$. Is $m(I)\le L$ on just one term enough for finiteness? The key test is whether the original powers force a bounded exponent on either other term when both lack small usable divisors. [Research record](research/records/finiteness-from-one-cube-or-fourth-power-remainder.json)
 
 ## Full second-case exclusions for two cubes and 2-3-p
 

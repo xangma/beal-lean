@@ -1,0 +1,53 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "finiteness-from-one-cube-or-fourth-power-remainder",
+  "question": "Does one controlled cube or fourth power suffice for finiteness?",
+  "source": "Results.md#one-controlled-power-remainder",
+  "based_on": "80e896de7daafdc1cfcfc7b3f14eb8fafc701e95",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "All primitive positive X+Y=H in three nonunit powers with independently reduced labels. Let D=sf(XYH) and P_d(W) be the largest prime whose multiplicity is indivisible by d, or 1 if absent."
+    },
+    {
+      "role": "extra",
+      "statement": "For fixed L≥5 all primes dividing D are ≤L. At least one term I satisfies min(P₃(I),P₄(I))≤L. Neither other term is assumed to supply a bounded prime divisor."
+    }
+  ],
+  "claim": "For every such fixed L, are there only finitely many heights?",
+  "connection": "This would force both kinds of large multiplicity witnesses on all three terms along any sequence of heights tending to infinity at fixed D.",
+  "method": "Use the controlled term as the first coefficient for each other target. Check whether one bounded label off that term suffices for a finite list of proper equations. Test the simultaneous absence of bounded target primes against the actual powers and signed equality.",
+  "outcome": "open",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "proofs/RemainderMedian.md#two-fourth-powers-outside-the-cutoff",
+      "scope": "The previous proof supplies a bounded label with two fourth powers outside the cutoff. It does not assume only one controlled term."
+    }
+  ],
+  "remaining": "With only one controlled term, neither other target is known to have an eligible small prime. The case of three growing remainders and unrestricted growth of D lies beyond this claim.",
+  "related": [
+    {
+      "relation": "consults",
+      "id": "finiteness-from-the-median-of-cube-and-fourth-power-remainders"
+    },
+    {
+      "relation": "consults",
+      "id": "two-bounded-labels-with-a-whole-fourth-power"
+    },
+    {
+      "relation": "consults",
+      "id": "median-exponent-from-mixed-and-quartic-comparisons"
+    },
+    {
+      "relation": "consults",
+      "id": "median-label-from-two-prime-medians"
+    },
+    {
+      "relation": "consults",
+      "id": "two-exponents-from-the-squarefree-part-of-the-product"
+    }
+  ]
+}

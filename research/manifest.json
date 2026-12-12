@@ -1,16 +1,16 @@
 {
   "summary": {
-    "total_records": 423,
+    "total_records": 425,
     "outcomes": {
       "bounded": 4,
       "inconclusive": 41,
       "open": 36,
-      "proved": 333,
+      "proved": 335,
       "refuted": 9
     },
     "active_cone_counts": {
-      "proofs": 184,
-      "lean": 74,
+      "proofs": 185,
+      "lean": 75,
       "scripts": 99,
       "data": 3
     }
@@ -154,6 +154,7 @@
       "proofs/ReciprocalRadical.md",
       "proofs/ReciprocalWitnesses.md",
       "proofs/ReciprocalWitnessesV2.md",
+      "proofs/RemainderMedian.md",
       "proofs/RetainedPrimeAllocations.md",
       "proofs/RetainedPrimeHeight.md",
       "proofs/RootUnitPairs.md",
@@ -248,6 +249,7 @@
       "lean/QuarticInertia.lean",
       "lean/ReciprocalWitnesses.lean",
       "lean/ReciprocalWitnessesV2.lean",
+      "lean/RemainderMedian.lean",
       "lean/RetainedPrimeHeight.lean",
       "lean/RootUnitPairs.lean",
       "lean/SecondCase23pDensity.lean",
@@ -3691,13 +3693,51 @@
       "remaining": "A genuine designated power Zᵖ must give a global torsion isomorphism to a rational specialization after (41). Even prescribed depths at all coefficient primes and both exact companion powers can match a non-CM rational target at the exact candidate level. No bound for p follows from these places. With two unit coefficients the published two-cube tail remains, and large heights with growing cube-free primes on multiple terms also remain open."
     },
     {
-      "id": "finiteness-from-the-median-of-cube-and-fourth-power-remainders",
+      "id": "finiteness-from-one-cube-or-fourth-power-remainder",
       "outcome": "open",
-      "claim": "For each fixed L as stated, are there only finitely many possible heights?",
+      "claim": "For every such fixed L, are there only finitely many heights?",
       "proofs": [
-        "proofs/MedianTarget.md"
+        "proofs/RemainderMedian.md"
       ],
       "lean": [],
+      "scripts": [],
+      "data": [],
+      "related": [
+        {
+          "relation": "consults",
+          "id": "finiteness-from-the-median-of-cube-and-fourth-power-remainders"
+        },
+        {
+          "relation": "consults",
+          "id": "two-bounded-labels-with-a-whole-fourth-power"
+        },
+        {
+          "relation": "consults",
+          "id": "median-exponent-from-mixed-and-quartic-comparisons"
+        },
+        {
+          "relation": "consults",
+          "id": "median-label-from-two-prime-medians"
+        },
+        {
+          "relation": "consults",
+          "id": "two-exponents-from-the-squarefree-part-of-the-product"
+        }
+      ],
+      "remaining": "With only one controlled term, neither other target is known to have an eligible small prime. The case of three growing remainders and unrestricted growth of D lies beyond this claim."
+    },
+    {
+      "id": "finiteness-from-the-median-of-cube-and-fourth-power-remainders",
+      "outcome": "proved",
+      "claim": "At each such L only finitely many primitive heights occur. On every sequence with H→∞, max(P(D),median m)→∞, where P is the largest prime divisor with P(1)=1 and m(W)=min(P₃(W),P₄(W)). In particular at bounded P(D), eventually for each cutoff at least two distinct terms each have primes above it detecting both indivisibilities. The pair may vary, and the two primes on a term may coincide.",
+      "proofs": [
+        "proofs/MedianTarget.md",
+        "proofs/QuarticInertia.md",
+        "proofs/RemainderMedian.md"
+      ],
+      "lean": [
+        "lean/RemainderMedian.lean"
+      ],
       "scripts": [],
       "data": [],
       "related": [
@@ -3720,9 +3760,17 @@
         {
           "relation": "consults",
           "id": "two-exponents-from-the-squarefree-part-of-the-product"
+        },
+        {
+          "relation": "depends_on",
+          "id": "two-bounded-labels-with-a-whole-fourth-power"
+        },
+        {
+          "relation": "depends_on",
+          "id": "odd-target-bound-from-one-quartic-coefficient"
         }
       ],
-      "remaining": "Justify the implication for all placements when target primes grow, especially the reciprocal sum one case. Qualitative finiteness would still allow isolated equalities and unbounded coefficient primes."
+      "remaining": "The finite list gives no effective maximum height. It may contain isolated equalities. When the two remainders grow together on two terms, or P(D) grows, finiteness does not follow from this cutoff. A computable bound on two labels from D alone is still open."
     },
     {
       "id": "finiteness-when-one-lowered-form-has-bounded-trace-degree",
@@ -10548,6 +10596,41 @@
         }
       ],
       "remaining": "The bounded-median alternative gives qualitative height finiteness. At K≥2a₀ the reciprocal comparison has no uniformly positive gap from this lower bound on a. The unrestricted two-label bound at fixed D remains open."
+    },
+    {
+      "id": "two-bounded-labels-with-a-whole-fourth-power",
+      "outcome": "proved",
+      "claim": "A term distinct from the fourth power admits an actual odd prime label r≤F(L), using the explicit quartic function F of OddQuarticExponents (1). Thus the median least label is ≤F(L). With P(D) bounded and any whole fourth power present, only finitely many primitive heights occur.",
+      "proofs": [
+        "proofs/FourthPowerAndSquare.md",
+        "proofs/OddQuarticExponents.md",
+        "proofs/QuarticInertia.md",
+        "proofs/RemainderMedian.md"
+      ],
+      "lean": [
+        "lean/RemainderMedian.lean"
+      ],
+      "scripts": [],
+      "data": [],
+      "related": [
+        {
+          "relation": "depends_on",
+          "id": "odd-target-bound-from-one-quartic-coefficient"
+        },
+        {
+          "relation": "depends_on",
+          "id": "even-cubic-reduction-for-a-fourth-power-and-a-square"
+        },
+        {
+          "relation": "consults",
+          "id": "two-exponents-from-the-squarefree-part-of-the-product"
+        },
+        {
+          "relation": "consults",
+          "id": "at-most-one-whole-fourth-power"
+        }
+      ],
+      "remaining": "Neither the bounded-label theorem nor the finite-equation reduction gives an effective height. The no-fourth case of the unrestricted two-label problem and the exclusion of isolated points remain open."
     },
     {
       "id": "two-cm-forms-at-the-middle-exponent",

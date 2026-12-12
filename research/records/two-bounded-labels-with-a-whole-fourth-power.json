@@ -1,0 +1,85 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "two-bounded-labels-with-a-whole-fourth-power",
+  "question": "If one term is a whole fourth power, does the squarefree part bound a second label?",
+  "source": "proofs/RemainderMedian.md#a-whole-fourth-power-gives-two-bounded-labels",
+  "based_on": "90162043b0fd5463470e9e2c7df7d1b7ef3bbe82",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "A primitive X+Y=H in three positive nonunit powers of independently varying exponents greater than two, at any height. Put D=sf(XYH), P(1)=1 and L=max(5,P(D)), where P takes the largest prime divisor."
+    },
+    {
+      "role": "extra",
+      "statement": "One whole term is a fourth power, irrespective of its chosen presentation. No bound is imposed on the primes of even multiplicity, the companion exponents or the median of the cube and fourth-power remainders."
+    },
+    {
+      "role": "reported",
+      "statement": "An odd nonsquare term with a whole fourth power on a companion has the one-coefficient quartic comparison available with its own odd divisor of odd depth and squarefree support of the remaining companion through L.",
+      "source": "proofs/QuarticInertia.md#a-bound-using-only-one-set-of-depth-two-primes"
+    },
+    {
+      "role": "reported",
+      "statement": "With a fourth power and a second square on different terms, the two are odd and on opposite sides, and the remaining term is an even cube.",
+      "source": "proofs/FourthPowerAndSquare.md"
+    }
+  ],
+  "claim": "A term distinct from the fourth power admits an actual odd prime label r≤F(L), using the explicit quartic function F of OddQuarticExponents (1). Thus the median least label is ≤F(L). With P(D) bounded and any whole fourth power present, only finitely many primitive heights occur.",
+  "connection": "This gives a computable two-label bound from D on an all-height subfamily of the fixed-squarefree-part question. On any sequence at bounded P(D) whose heights tend to infinity, eventually no whole fourth power occurs.",
+  "method": "Choose an odd term different from the fourth power. If nonsquare, it supplies an odd divisor of D and the fourth power goes first in the quartic comparison. If square, use the actual third term’s forced cube. Extract the bounded odd label over its square class and use signed indices (2r,4,2).",
+  "outcome": "proved",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "proofs/RemainderMedian.md",
+      "scope": "The whole fourth power gives label 4, the odd term supplies either its own bounded label or a forced cube on the other term. The fixed-equation proof includes this case without any assumption on the other remainders."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/RemainderMedian.lean",
+      "command": "lake env lean lean/RemainderMedian.lean",
+      "declaration": "Beal.RemainderMedian.odd_trace; Beal.RemainderMedian.coefficient; Beal.RemainderMedian.reciprocal; Beal.RemainderMedian.proper; Beal.RemainderMedian.ratio",
+      "scope": "Apply odd_trace at degree two. The remaining sublemmas check the coefficient depth, reciprocal margin, coprimality of coordinates and uniqueness at a fixed reduced ratio."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "proofs/OddQuarticExponents.md#exponents-on-both-odd-terms-from-the-fourth-power-free-part",
+      "scope": "Explicit computable threshold used by the one-coefficient comparison."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://www.math.mcgill.ca/darmon/pub/Articles/Research/12.Granville/pub12.pdf#page=3",
+      "scope": "Darmon–Granville, Theorem 2, p. 515. For each fixed signed equation with nonzero integer coefficients and reciprocal sum below one there are finitely many proper integer solutions."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://www.math.mcgill.ca/darmon/pub/Articles/Research/12.Granville/pub12.pdf#page=6",
+      "scope": "The properness convention on p. 518 allows a fixed bound on the common ideal of the first two roots. Here it is the unit ideal, and positive reduced coordinates give uniqueness at fixed ratio."
+    }
+  ],
+  "remaining": "Neither the bounded-label theorem nor the finite-equation reduction gives an effective height. The no-fourth case of the unrestricted two-label problem and the exclusion of isolated points remain open.",
+  "related": [
+    {
+      "relation": "depends_on",
+      "id": "odd-target-bound-from-one-quartic-coefficient"
+    },
+    {
+      "relation": "depends_on",
+      "id": "even-cubic-reduction-for-a-fourth-power-and-a-square"
+    },
+    {
+      "relation": "consults",
+      "id": "two-exponents-from-the-squarefree-part-of-the-product"
+    },
+    {
+      "relation": "consults",
+      "id": "at-most-one-whole-fourth-power"
+    }
+  ]
+}
