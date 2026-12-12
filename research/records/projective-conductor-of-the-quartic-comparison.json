@@ -4,7 +4,7 @@
   "id": "projective-conductor-of-the-quartic-comparison",
   "question": "Can the quartic comparison discard primes missing from the squarefree part?",
   "source": "Results.md#projective-conductor-of-the-quartic-comparison",
-  "based_on": "7f5907d7609c484f983c860f314cdef936054f0d",
+  "based_on": "1edf0850842efc9bfdbd00763dc8df505ba3c6e3",
   "hypotheses": [
     {
       "role": "setting",
@@ -13,7 +13,7 @@
   ],
   "claim": "For every such target some admissible ordering and quartic presentation of the other two terms gives trivial projective inertia at every odd prime q≠r of multiplicity 2 modulo 4 in those terms simultaneously.",
   "connection": "This tests whether the quartic level can lose its dependence on primes outside 2D away from r. A bound on two labels in terms of D would still require control at r and a trace comparison.",
-  "method": "Compute projective inertia for both coefficient positions under the allowed signs, fourth-power rescalings and scalar twists. Check simultaneous coverage against what the equality forces.",
+  "method": "Compute residual inertia on the good fourth-root model and in the opposite order. Check the original multiplicities, scalar normalization and prime-to-r conductor. Test the need for the full powers by CRT at fixed D and by a second control with both odd powers genuine.",
   "outcome": "open",
   "evidence": [
     {
@@ -21,9 +21,29 @@
       "covers": "support",
       "source": "OddQuarticExponents.md#the-curve-and-its-places-away-from-the-coefficients",
       "scope": "The quartic model and the analysis away from its coefficients. This does not remove primes in the coefficients."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "QuarticInertia.md",
+      "scope": "The linked result quartic-inertia-and-the-common-ordering gives the necessary and sufficient ordering criterion. The related odd-target-bound-from-one-quartic-coefficient retains the characteristic in the first-prime cost and needs a trace prime on the target."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "QuarticInertia.md#what-can-survive-without-the-three-global-powers",
+      "scope": "Exact primitive sums at D=17 with the true target and all three local powers at the specified places, and a separate variable-D family with both odd powers genuine. Each can obstruct both orderings. Neither supplies the third global power."
+    },
+    {
+      "kind": "computation",
+      "covers": "support",
+      "source": "verify_quartic_inertia.py",
+      "command": "python3 -B verify_quartic_inertia.py",
+      "domain": "At D=17, Q₊=137, Q₋=409, r=419, e=613, f=953, check the prescribed roots and valuation plus one digit by CRT. For the two-odd-power construction check the reduced residue classes and depths at Q=2713, f=127, using symbolic exponent classes.",
+      "scope": "The first control has only the true higher power T. In the second the odd powers hold globally by construction while the even term has depth one at 11. Replay checks arithmetic on the classes, without searching for primes in them or for Beal equalities."
     }
   ],
-  "remaining": "Determine the exact local criterion and whether one presentation always satisfies it. A conditional obstruction alone would not show that an actual counterexample realizes it.",
+  "remaining": "A single order works exactly when one companion has no odd prime of depth two modulo four other than possibly r. A fourth-power companion suffices. For two non-fourth companions with one such prime away from r on each, all presentations fail. It remains to exclude that simultaneous pattern by the actual integer powers or exhibit it on a genuine equality. The trace cost on a square target and weight at r are separate issues.",
   "related": [
     {
       "relation": "consults",
