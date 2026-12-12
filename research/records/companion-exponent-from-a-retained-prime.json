@@ -1,0 +1,66 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "companion-exponent-from-a-retained-prime",
+  "question": "Can a retained prime bound the exponent of the term it divides?",
+  "source": "Results.md#companion-exponent-from-a-retained-prime",
+  "based_on": "92e152c57c9c497219fd94b15881d39dfb711766",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Take any primitive positive equality X+Y=H of three nonunit powers, in any placement, with reduced exponents 4 or odd primes. For any actual prime exponent p≥5 on one whole term, retain the odd primes ℓ≠p with p∤v_ℓ(XYH). Each lies on exactly one companion."
+    },
+    {
+      "role": "extra",
+      "statement": "Consider a choice with a retained prime ℓ. Let L≥3 bound all retained primes for this p. One may take their actual maximum. Write the companion containing ℓ as z^r for any of its reduced labels r. No particular ℓ, third label, squarefree part or denominator support is imposed."
+    },
+    {
+      "role": "reported",
+      "statement": "The third term is a y^p with a positive pth-power-free coefficient a supported on p and the primes at most L. The designated term is x^p. Primitivity gives ℓ∤2paxy, while ℓ divides z and r divides v_ℓ(XYH).",
+      "source": "RetainedPrimeHeight.md#the-primitive-coordinates"
+    }
+  ],
+  "claim": "There is a terminating algorithm returning B(p,L) such that every such r on each companion carrying a retained prime satisfies r≤B(p,L).",
+  "connection": "This would bound a second actual exponent on the branch with a retained prime, allowing arbitrary other prime divisors and all placements. It would leave p,L variable, heights uncontrolled and the branch with no retained prime untreated.",
+  "method": "Move z^r to the right in the signed binomial ±x^p ± a y^p = z^r. Test whether a comparison modulo r for this form can remove the actual divisor ℓ and bound r by a nonzero trace difference at a level controlled by p,L. Check the coefficient twist, field, reduction, irreducibility and level hypotheses for r>max(p,L), where r is prime. Do not assume a second divisor on x.",
+  "outcome": "open",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "RetainedPrimeHeight.md#the-primitive-coordinates",
+      "revision": "92e152c57c9c497219fd94b15881d39dfb711766",
+      "scope": "The coefficient and valuation identities hold for all placements. They supply the signed form and its bounded coefficient. They do not supply a modular comparison at r."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "RetainedPrimeHeight.md#three-large-denominators-in-one-congruence-control",
+      "revision": "92e152c57c9c497219fd94b15881d39dfb711766",
+      "scope": "With sole retained prime 3, the exponent on its term can grow at fixed p through any prescribed finite addition test. The integer defect is positive, so this does not refute the claim for exact equalities."
+    }
+  ],
+  "remaining": "Prove an effective bound for these actual exponents with the full allowed coefficient and sign range. A modular proof would need an applicable comparison and a nonzero obstruction at the supplied prime. Finiteness at fixed p,L gives no computable bound by itself.",
+  "related": [
+    {
+      "relation": "consults",
+      "id": "effective-height-with-bounded-retained-primes"
+    },
+    {
+      "relation": "consults",
+      "id": "three-large-denominators-with-bounded-retained-primes"
+    },
+    {
+      "relation": "consults",
+      "id": "two-bounded-exponents-after-total-witness-failure"
+    },
+    {
+      "relation": "consults",
+      "id": "force-forbidden-base-divisor"
+    },
+    {
+      "relation": "consults",
+      "id": "omitted-primes-in-a-bounded-conductor-frey-comparison"
+    }
+  ]
+}

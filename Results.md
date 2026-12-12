@@ -633,6 +633,21 @@ Let $Q$ be the least of the three largest prime divisors outside $S$, using one 
 
 All three denominators can contain arbitrarily large primes in a single primitive congruence control. Its maximal exponents are distinct primes $p,r,s$, its stripped coefficients are $(1,8,9)$, and 3 is its sole retained prime at $p$. It passes addition at any prescribed finite modulus and to one digit beyond the occupied depths at 2, 3 and one large prime per term. Its integer defect is positive. The missing implication is a bound for one denominator's prime support from exact global addition on the same three powers. [Control theorem](research/records/three-large-denominators-with-bounded-retained-primes.json) · [Exact arithmetic checks](verify_retained_prime_charts.py) · [Forbidden base divisor](research/records/force-forbidden-base-divisor.json)
 
+The following checks were replayed at `92e152c`. Lean checks the two root multiplicity identities and the invariance of differences of valuations under scaling. The Python script checks the three denominator choices on $32+243=275$ and a nonzero-defect example with exponents $5,7,13$ and modulus $10800$. The first example tests the identities on an ordinary sum. The height estimate and general congruence construction have written proofs. [Lean source](RetainedPrimeHeight.lean) · [Control construction](RetainedPrimeHeight.md#three-large-denominators-in-one-congruence-control)
+
+```sh
+lake env lean RetainedPrimeHeight.lean
+python3 -B verify_retained_prime_charts.py
+```
+
+## Companion exponent from a retained prime
+
+**Open.** For any actual prime exponent $p\ge5$, suppose at least one odd prime $\ell\ne p$ has $p\nmid v_\ell(XYH)$. Let $L$ bound all these retained primes, for example their maximum. On the term containing any such $\ell$, can every reduced exponent $r$ be bounded by a computable $B(p,L)$? No bound on the third exponent or the other prime divisors is assumed. [Research record](research/records/companion-exponent-from-a-retained-prime.json)
+
+Write the designated term as $x^p$, the term containing $\ell$ as $z^r$, and the remaining one as $a y^p$. The [coefficient extraction](RetainedPrimeHeight.md#the-primitive-coordinates) bounds $a$ by $(\prod_{t\in S}t)^{p-1}$. Moving the chosen term to the right gives $\pm x^p\pm a y^p=z^r$ with $\ell\mid z$, $\ell\nmid 2paxy$ and $r\mid v_\ell(XYH)$. For $r>\max(p,L)$ the exponent $r$ is prime and different from $\ell$. The test is whether the signed form, including its coefficient $a$, admits a modular comparison modulo $r$ at bounded level in which removing $\ell$ gives a nonzero trace obstruction. The requisite comparison is unproved. The [earlier comparison](research/records/frey-forbidden-base-divisors.json) works at $p$ and restricts divisors of $x$. It does not supply this bound at $r$.
+
+A bound would control a second exponent whenever a retained prime exists. With no retained prime at this $p$ the test has no input. Even a positive answer leaves $p,L$ variable and gives no height cutoff on its own.
+
 ## Full second-case exclusions for two cubes and 2-3-p
 
 **At every height and every prime support**, let $p\ge17$ be prime (without assuming total witness failure): (1) $a^3+b^3=c^p$ has **no** nontrivial primitive solution with $p\mid c$ at **any** prime $p\ge17$, so combining with [SecondCase33pDensity](SecondCase33pDensity.md) excludes the **entire second case $p\mid abc$** on **natural density $1$** of all primes; (2) for $a^2+b^3=c^p$, $p\mid c$ is excluded on **natural density $1$** of all primes ($1197/1223=97.87\%$ across $17\le p\le10\,000$, including $1093$ and $3511$); and (3) combining with [SecondCase23pDensity](SecondCase23pDensity.md) excludes $p\mid ac$ on density $1/2$ ($p\equiv1\pmod4$), $p\mid bc$ on density $1/2$ ($p\equiv1\pmod3$), $4\mid a\land p\mid bc$ on density $3/4$ ($p\not\equiv11\pmod{12}$), and the **entire second case $p\mid abc$** on density $1/4$ ($p\equiv1\pmod{12}$). [Proof](SecondCaseCDensity.md) · [Python checks](verify_second_case_c_density.py) · [Lean certificates](SecondCaseCDensity.lean) · [Research record](research/records/full-second-case-density-for-two-cubes-and-2-3-p.json)
