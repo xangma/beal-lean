@@ -29,7 +29,7 @@ Suppose $W$ is odd. Total witness failure at $p$ forces $p\mid v_\ell(W^s)$ for 
 $$
  p\le\left\lfloor\frac{P-1}{2}\right\rfloor\le\max\{163,(4P)^{h_D}\}=B(D).
 $$
-This bounds **both** shared terms at once. [Odd-companion characteristic](TotalWitnessFailure.lean) · [Wiles](https://doi.org/10.2307/2118559)
+This bounds **both** shared terms at once. [Odd-companion characteristic](TotalWitnessFailure.lean) · [Signed FLT and the cofactor implication in Lean](DisjointWitnessFailure.lean) · [Wiles](https://doi.org/10.2307/2118559)
 
 ## Shared prime exponent with an even third term
 
@@ -47,6 +47,6 @@ In every total-failure case, two distinct whole terms admit reduced labels $(r_1
 - In the disjoint case, the even term has label $r_1\in\{3,4\}$ and a nonsquare odd term has odd prime label $r_2\ge3$ at most $M(D)\le B(D)$.
 - In the shared case, both bounded labels equal the shared odd prime $p\ge5$ at most $B(D)$.
 
-Extracting the fixed square classes $d_i=\operatorname{sf}(T_i)$ from the three terms writes $T_i=(d_i u_i^2)^{k_i}$ with $(k_1,k_2,k_3)$ either $(3\text{ or }2,\,r_2,\,2)$ or $(p,p,2)$. Their signed equations have exponents $(e_1,e_2,2)$ with reciprocal sum $1/e_1+1/e_2+1/2\le 11/12<1$, pairwise coprime coordinates dividing the original terms, and finitely many coefficients and exponent triples for each fixed $D$. Darmon–Granville’s Theorem 2 therefore leaves only finitely many heights for each fixed $D$ on the total-failure branch. [Fixed-signature projection](ConicPowerFactors.md#the-radical-range-for-two-bounded-labels) · [Reciprocal sum check](TotalWitnessFailure.lean) · [Darmon–Granville, Theorem 2](https://www.math.mcgill.ca/darmon/pub/Articles/Research/12.Granville/pub12.pdf#page=3)
+Fix the squarefree parts $d_i=\operatorname{sf}(T_i)$ of the three terms. For each of the two bounded terms take $k_i=r_i$ if its label is odd, and take $k_i=2$ if its label is $4$. Then $T_i=(d_i u_i^2)^{k_i}$ for $i=1,2$, with $d_i=1$ in the fourth-power case. The remaining term has the form $T_3=d_3 z^2$. After the appropriate signs are assigned, the exponents on the coordinates are $(2k_1,2k_2,2)$. Their reciprocal sum is at most $1/4+1/6+1/2=11/12<1$. The coordinates divide their respective original terms and are pairwise coprime. Since $d_1d_2d_3=D$, each fixed $D$ gives finitely many choices of coefficients, signs and bounded indices. Darmon–Granville’s Theorem 2 gives finitely many proper triples for each choice and hence finitely many heights. [Fixed-signature projection](ConicPowerFactors.md#the-radical-range-for-two-bounded-labels) · [Reciprocal sum check](TotalWitnessFailure.lean) · [Darmon–Granville, Theorem 2](https://www.math.mcgill.ca/darmon/pub/Articles/Research/12.Granville/pub12.pdf#page=3)
 
 This closes the disjunction at every height with a single computable bound $B(D)$, without providing an effective height cutoff or excluding isolated equalities at fixed $D$, without bounding $D$, and without forcing an actual forbidden divisor on the complementary retained-prime branch.

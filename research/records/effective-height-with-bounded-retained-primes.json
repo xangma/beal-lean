@@ -1,0 +1,59 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "effective-height-with-bounded-retained-primes",
+  "question": "Can the exponent and the largest retained prime give a computable height bound?",
+  "source": "Results.md#effective-height-with-bounded-retained-primes",
+  "based_on": "38407ec12ea51fdae0f06b7b2fde833cb9305633",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Take any primitive positive equality X+Y=H of three nonunit powers and any actual prime exponent p≥5 on one complete term. All reduced exponents, placements, heights and squarefree parts D=sf(XYH) are allowed."
+    },
+    {
+      "role": "extra",
+      "statement": "Fix an integer L≥2. Every odd prime ℓ≠p for which p does not divide v_ℓ(XYH) is at most L. The designated term is a pth power and the three terms are pairwise coprime, so each such prime lies on a companion. The case L=2 means this test has no retained prime."
+    }
+  ],
+  "claim": "A single terminating algorithm takes p and L and outputs an integer F(p,L) such that every equality in the setting has H≤F(p,L).",
+  "connection": "For each bounded range of actual prime labels and each witness threshold, heights above a computable cutoff would have a larger retained companion prime for every such label, with no bound on D. An effectively bounded failure range could be searched. A large companion prime still leaves the comparison on the designated base open.",
+  "method": "Extract the pth-power-free parts of the three terms and apply proper-triple finiteness to the resulting finite list of diagonal curves. To test effectivity, track the prime support of each of the three possible denominators. Establish where the genuine powers force an effective Thue–Mahler reduction or give the precise missing support bound.",
+  "outcome": "open",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "Results.md#effective-height-with-bounded-retained-primes",
+      "scope": "The pth-power-free coefficients are supported on 2, p and the primes at most L. For fixed p,L their exponents are less than p, and pairwise coprimality of the original terms gives proper triples. This yields qualitative finiteness."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://www.math.mcgill.ca/darmon/pub/Articles/Research/12.Granville/pub12.pdf#page=3",
+      "scope": "Theorem 2 establishes finiteness of proper solutions for fixed nonzero coefficients and hyperbolic signature. It supplies no algorithm for the largest height."
+    }
+  ],
+  "remaining": "The coordinates can have prime factors outside the coefficient support. A computable bound for the primes of one suitable coordinate, or another effective height argument using the actual powers, remains to be established. The proposed bound would still depend on p and L.",
+  "related": [
+    {
+      "relation": "consults",
+      "id": "two-bounded-exponents-after-total-witness-failure"
+    },
+    {
+      "relation": "consults",
+      "id": "all-three-exponents-after-total-witness-failure"
+    },
+    {
+      "relation": "consults",
+      "id": "odd-witness-away-from-exponent"
+    },
+    {
+      "relation": "consults",
+      "id": "effective-height-at-fixed-cube-free-product"
+    },
+    {
+      "relation": "consults",
+      "id": "force-forbidden-base-divisor"
+    }
+  ]
+}

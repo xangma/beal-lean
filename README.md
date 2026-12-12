@@ -6,11 +6,11 @@
 
 ## Current direction
 
-### For X⁵+Y³=Z^p with 30∤Z and p∉P, do p∤Z (all-prime in Class (Z) and density 3/8 overall; density 1 across all primes), density-1 exclusion of p|XYZ for both non-CM ghosts, and all-prime p∤Y on density 7/8 in Class (Z) hold?
+### Can the exponent and the largest retained prime give a computable height bound?
 
-**Yes — alongside two new all-exponent / all-prime breakthroughs on $(7,7,p)$ and $(11,11,n)$.** First, on the three-distinct-exponent Beal signature $(3,5,p)$ ($X^5+Y^3=Z^p$, $30\nmid Z$, $p\notin\mathcal P=\{2,3,5,7,11,13,19,29,31,41,61,71,79,89,101,109\}$, unconditional on Darmon's Large Image Conjecture, GRH, and $abc$): (1) split-RM trace pinning ($a_{\mathfrak q_1}=\pm1$) plus the rational order-$5$ divisor $\operatorname{div}((V-U^3)^2/U)=5(\infty_+-\infty_-)$ eliminates **$p\mid Z$ in Class `(Z)` for every $p\notin\mathcal P$** (alongside Class `(T)`); (2) mod-$\sqrt5$ congruence of the two non-CM ghosts $J_{-1/8},J_{9/8}$ to CM `27a` curves ($j=-12288000,0$) gives **all-prime $p\nmid Z$ on density $3/8$** ($p\equiv11,19,29,31,41,59\pmod{60}$), while 2-prime endomorphism certification ($\operatorname{End}_{\overline{\mathbb Q}}(J_s)\otimes\mathbb Q=\mathbb Q(\sqrt5)$) + Lombardo's Theorem 1.4 + wreath-product Chebotarev proves **natural-density-$1$ exclusion of $p\mid Z$ overall** ($0/325$ split to $5000$, $0/24$ inert to $250$) and of **the entire second case $p\mid XYZ$ for both non-CM ghosts**; and (3) Cartier–Manin + Tate's isogeny theorem proves **all-prime $p\nmid Y$ on density $7/8$** ($p\not\equiv-1\pmod{15}$) in Class `(Z)`. [$(3,5,p)$ proof](ThreeFivePSecondCase.md) · [$(3,5,p)$ checks](verify_three_five_p_second_case.py) · [$(3,5,p)$ Lean](ThreeFivePSecondCase.lean) · [Summary and scope](Results.md#second-case-exclusions-for-3-5-p-away-from-30-dividing-z) · [Research record](research/records/second-case-exclusions-for-3-5-p.json)
+Every primitive equality $X+Y=H$ in three powers either supplies a prime for the modular comparison or admits two exponents bounded in terms of $D$, the product of the primes occurring to odd multiplicity in $XYH$. If every eligible prime test fails, each of the three terms admits a bounded exponent, and each fixed $D$ permits only finitely many heights. The proof gives no numerical height cutoff. On the other branch the modular argument still needs an incompatible prime divisor on the designated base. [Two bounded exponents](TotalWitnessFailure.md) · [Three bounded exponents](AllThreeTotalFailure.md) · [Forbidden divisor](research/records/force-forbidden-base-divisor.json)
 
-In parallel: (a) on **$a^{11}+b^{11}=c^n$**, twisting the Type-2 Freitas curve $E_{(a,b)}^{(1,2,4)}$ by $-11\epsilon_4$ over $\mathbb Q(\zeta_{11})^+$ drops $2\parallel ab$ to Kodaira type $\mathrm{IV}$ (conductor $\mathfrak q_2^2$, tame order-$3$ supercuspidal), where Jacquet–Langlands on $B=(-1,-1)_K$ ($h=3$, mass $155/132$) gives a $2$-dimensional Brandt space with $T_{\mathfrak q_{11}}(\chi_3)=\bigl(\begin{smallmatrix}-5&1\\11&1\end{smallmatrix}\bigr)$ and $P_{11}(-4)=-16=-2^4$, proving **$4\mid ab$ unconditionally for every $n\ge2$** (completing the four-signature $4\mid ab$ sweep across $(5,5,n),(7,7,n),(11,11,n),(13,13,n)$); and (b) on **$a^7+b^7=c^p$**, comparing purely toric $J_7(a,b)$ against CM $J_7(0,1)$ via Hasse–Witt nilpotence $M^3=0$ ($p\not\equiv1\pmod7$) and Stickelberger + Weil + Jacobi parity $\alpha\in2\mathcal O_K$ ($p\equiv1\pmod7$) upgrades $p\nmid c$ from density $1$ to **every prime $p\ge2$ with zero exceptions**. [$(11,11,n)$ proof](ElevenElevenPTwist.md) · [$(11,11,n)$ summary](Results.md#unconditional-4-divides-ab-for-11-11-n) · [$(7,7,p)$ all-prime proof](SevenSevenPAllPrimes.md) · [$(7,7,p)$ summary](Results.md#all-prime-exclusion-of-p-dividing-c-for-7-7-p)
+Choose any actual prime exponent $p\ge5$. A retained prime is an odd prime $\ell\ne p$ on another term whose multiplicity is indivisible by $p$. Suppose all retained primes for this choice are at most $L$, with $L=2$ covering a test that fails completely. Can one compute a bound $H\le F(p,L)$ even as $D$ and the other two exponents vary? The next test is whether the three whole powers put a coordinate of a resulting diagonal equation on a known finite set of primes, so that an effective height estimate applies. [Test and remaining gap](Results.md#effective-height-with-bounded-retained-primes) · [Research record](research/records/effective-height-with-bounded-retained-primes.json)
 
 ## Pathways to resolving the conjecture
 
@@ -262,6 +262,7 @@ flowchart TD
     DSB --> WBA["A retained prime or two bounded<br/>exponents for every equality"]
     GQB --> WBA
     BSO --> WBA
+    WBA -.-> WHL["Active · Bound the height from one exponent<br/>and its retained primes"]
     WBA --> B3T["All three terms have bounded<br/>labels on total failure"]
     B3T --> WTF["Even prime labels and shared primes<br/>force P(D) > 1.34 × 10¹⁶ on total failure"]
     SW --> WTF
@@ -391,7 +392,7 @@ flowchart TD
     BCP -->|Three distinct primes in every remaining failure| WDP["Each term prime to six has two<br/>distinct whole prime exponents"]
     WDP -->|Each label is its only odd witness| WQG["Both primes satisfy mutual congruences<br/>modulo their squares"]
     WDP -.-> WRP["Parked · Force a different odd witness<br/>at one of the two whole prime exponents"]
-    class S35 active
+    class WHL active
 click B "Beal.lean"
 click SC "#a-smaller-sum-in-the-same-square-classes"
 click SM "#minimum-height-conic-descent"
@@ -496,6 +497,7 @@ click SHDEG "#bounded-trace-degree-on-the-signed-halves"
 click ORSQ "#reciprocal-primes-from-two-odd-squares"
 click DSB "#two-bounded-exponents-on-disjoint-witness-failure"
 click WBA "#two-bounded-exponents-on-total-witness-failure"
+click WHL "#current-direction"
 click B3T "#all-three-exponents-on-total-witness-failure"
 click WTF "#wieferich-restrictions-on-total-witness-failure"
 click W35 "#retained-witnesses-through-exponent-3510"
