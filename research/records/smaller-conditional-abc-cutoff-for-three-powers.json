@@ -1,0 +1,93 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "smaller-conditional-abc-cutoff-for-three-powers",
+  "question": "How far can one lower the published logarithmic cutoff by fitting the intermediate one-target parameters?",
+  "source": "proofs/AbcProbeBudget.md#the-conditional-interval",
+  "based_on": "17682f7a8d96c09da2b9f975324c3d380256f39c",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Primitive positive X+Y=H in three nonunit powers, all independent reduced labels and supports. Write R=rad(XYH)."
+    },
+    {
+      "role": "reported",
+      "statement": "A counterexample must satisfy R^105<H^71 and H≥2^80.",
+      "source": "proofs/FullConjecture.md#a-height-estimate-that-would-suffice"
+    },
+    {
+      "role": "extra",
+      "statement": "For the upper bound assume the pinned OpenAI intermediate implications from Rational.Case to an Example by line nonvanishing, and exclusion of every Example by one_target. The lower bounds on the parameter domain use only explicit inequalities.",
+      "source": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/ABC/Effective/Rational/Deduction.lean#L101-L147"
+    }
+  ],
+  "claim": "Conditional on the indicated external implications, log H < T₃(5346615) for every such equality, where T₀(u)=u and Tᵢ₊₁(u)=2^Tᵢ(u). The numerical Case conditions at ε=(34/105)/100 require log H > T₃(5346300), and even with any admissible ε they require log H > T₃(1731000).",
+  "connection": "This lowers the formal sufficient cutoff simultaneously at all signatures. Even granting the entire actual radical deficit to the parameter choice cannot make this a practical search.",
+  "method": "Use η=34/105 in the strict log theorem. Then bypass its sufficient parameter choices and meet the intermediate hypotheses with s=2^17822, k=2^(2s^300), q=s³⌈(log H)³⌉ and T=k⁶⌈(log H)³⌉. For the converse numerical floors use ε log s≥40 and the lower bounds on k and the auxiliary scale.",
+  "outcome": "proved",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "proofs/AbcProbeBudget.md",
+      "scope": "Written derivation of the two published conditional reductions, a smaller all-signature cutoff using the intermediate statements, and necessary numerical entry conditions. The sources were inspected without an external build."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/ABC/Effective/Rational/Case.lean#L22-L30",
+      "scope": "Log-height and deficit conditions for a Case."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/ABC/Effective/Params.lean#L13-L35",
+      "scope": "Numerical constraints on the parameters inherited by Case."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/ABC/Effective/Rational/Deduction.lean#L101-L147",
+      "scope": "Private construction from any Case using line nonvanishing. The sharper cutoff uses this implication before the standard outer parameter conversion."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/ABC/Effective/Line/Nonvanishing.lean#L13-L26",
+      "scope": "The external line result required by the construction."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/ABC/Effective/OneTarget.lean#L10-L12",
+      "scope": "External criterion ruling out the constructed example by simultaneous transport and price obstruction."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/AbcProbeBudget.lean",
+      "declaration": "Beal.AbcProbeBudget.log_scales",
+      "command": "lake env lean lean/AbcProbeBudget.lean",
+      "scope": "Logarithmic comparisons specifying the dyadic length and necessary smaller lengths, and the ceiling 197648."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/AbcProbeBudget.lean",
+      "declaration": "Beal.AbcProbeBudget.scale_arithmetic",
+      "command": "lake env lean lean/AbcProbeBudget.lean",
+      "scope": "Finite integer arithmetic for the nested exponents and constants, without evaluating a tower."
+    }
+  ],
+  "remaining": "The full external proof has not been replayed here. The much smaller tower is still out of search range. No heights in the finite remainder are discharged by parameter fitting.",
+  "related": [
+    {
+      "relation": "extends",
+      "id": "effective-abc-at-the-beal-search-threshold"
+    },
+    {
+      "relation": "depends_on",
+      "id": "height-and-radical"
+    }
+  ]
+}

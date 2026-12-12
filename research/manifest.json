@@ -1,22 +1,23 @@
 {
   "summary": {
-    "total_records": 412,
+    "total_records": 415,
     "outcomes": {
       "bounded": 4,
       "inconclusive": 41,
-      "open": 34,
-      "proved": 324,
+      "open": 35,
+      "proved": 326,
       "refuted": 9
     },
     "active_cone_counts": {
-      "proofs": 180,
-      "lean": 70,
+      "proofs": 181,
+      "lean": 71,
       "scripts": 96,
       "data": 3
     }
   },
   "active_file_cone": {
     "proofs": [
+      "proofs/AbcProbeBudget.md",
       "proofs/AdaptedFrey.md",
       "proofs/AllThreeTotalFailure.md",
       "proofs/BalancedCharacters.md",
@@ -199,6 +200,7 @@
       "proofs/WitnessedNormIdeals.md"
     ],
     "lean": [
+      "lean/AbcProbeBudget.lean",
       "lean/AllThreeTotalFailure.lean",
       "lean/Beal.lean",
       "lean/BoundedRadicalQuality.lean",
@@ -2635,6 +2637,7 @@
       "outcome": "open",
       "claim": "Can the effective abc argument specialized to three powers give log R ≥ (71/105) log H for every such equality with H≥2^80?",
       "proofs": [
+        "proofs/AbcProbeBudget.md",
         "proofs/FullConjecture.md"
       ],
       "lean": [],
@@ -2654,7 +2657,7 @@
           "id": "two-odd-term-exponents-from-the-fourth-power-free-part"
         }
       ],
-      "remaining": "Close the interval above the verified search and below the external cutoff. Neither the stated multiplier algorithm nor the logarithmic threshold does this."
+      "remaining": "The log-radical inequality from H=2^80 stays open. The substantial gap below the conditional cutoff needs a different proof input or changes to the comparison requirements. This investigation covers the stated construction only."
     },
     {
       "id": "effective-height-at-fixed-cube-free-product",
@@ -5924,6 +5927,26 @@
       "remaining": "This classification covers quotients by geometric automorphisms. General maps, Jacobian factors, and the arithmetic conditions on positive primitive twist points require separate input."
     },
     {
+      "id": "minimum-size-for-the-one-target-abc-probes",
+      "outcome": "proved",
+      "claim": "The specified necessary probe and comparison conditions imply H>2^5376 without any of the outer tower floors. With the separation reduced to at least 3s and only total helper prime log at least T log H, the remaining conditions still imply H>2^108.",
+      "proofs": [
+        "proofs/AbcProbeBudget.md"
+      ],
+      "lean": [
+        "lean/AbcProbeBudget.lean"
+      ],
+      "scripts": [],
+      "data": [],
+      "related": [
+        {
+          "relation": "extends",
+          "id": "effective-abc-at-the-beal-search-threshold"
+        }
+      ],
+      "remaining": "A successful proof near 2^80 must change one or more retained conditions or supply a different argument for the interval. The theorem says nothing against another use of the exact powers. It assumes neither abc nor the validity of the external comparison theorem."
+    },
+    {
       "id": "mixed-power-assignments-on-three-primitive-terms",
       "outcome": "proved",
       "claim": "The even term E and the odd multiple M of three have different prime labels P,p≥5. The remaining odd term O, coprime to six, is the only genuine cube or fourth power. Outside six E and O have opposite and unique choices of auxiliary degree. The stated tests leave 108 of the 435 ordered coefficient assignments, or 54 up to exchanging summands, with the exponent restrictions in the table.",
@@ -7481,6 +7504,32 @@
       "data": [],
       "related": [],
       "remaining": "The smaller neighbor can lose a power label. The other rational isogenies require the degree-three calculation."
+    },
+    {
+      "id": "projective-conductor-of-the-quartic-comparison",
+      "outcome": "open",
+      "claim": "For every such target some admissible ordering and quartic presentation of the other two terms gives trivial projective inertia at every odd prime q≠r of multiplicity 2 modulo 4 in those terms simultaneously.",
+      "proofs": [
+        "proofs/OddQuarticExponents.md"
+      ],
+      "lean": [],
+      "scripts": [],
+      "data": [],
+      "related": [
+        {
+          "relation": "consults",
+          "id": "two-odd-term-exponents-from-the-fourth-power-free-part"
+        },
+        {
+          "relation": "consults",
+          "id": "two-exponents-from-the-squarefree-part-of-the-product"
+        },
+        {
+          "relation": "consults",
+          "id": "exact-square-target-level-at-the-squarefree-part"
+        }
+      ],
+      "remaining": "Determine the exact local criterion and whether one presentation always satisfies it. A conditional obstruction alone would not show that an actual counterexample realizes it."
     },
     {
       "id": "pure-power-of-two-middle-base",
@@ -9165,6 +9214,31 @@
         }
       ],
       "remaining": "Heights above R^6 can still fail the pair test subject to R<6H^(1/7). Even where guaranteed, the pair's witnesses alone do not exclude an equality or force a forbidden prime divisor of a designated base."
+    },
+    {
+      "id": "smaller-conditional-abc-cutoff-for-three-powers",
+      "outcome": "proved",
+      "claim": "Conditional on the indicated external implications, log H < T₃(5346615) for every such equality, where T₀(u)=u and Tᵢ₊₁(u)=2^Tᵢ(u). The numerical Case conditions at ε=(34/105)/100 require log H > T₃(5346300), and even with any admissible ε they require log H > T₃(1731000).",
+      "proofs": [
+        "proofs/AbcProbeBudget.md",
+        "proofs/FullConjecture.md"
+      ],
+      "lean": [
+        "lean/AbcProbeBudget.lean"
+      ],
+      "scripts": [],
+      "data": [],
+      "related": [
+        {
+          "relation": "extends",
+          "id": "effective-abc-at-the-beal-search-threshold"
+        },
+        {
+          "relation": "depends_on",
+          "id": "height-and-radical"
+        }
+      ],
+      "remaining": "The full external proof has not been replayed here. The much smaller tower is still out of search range. No heights in the finite remainder are discharged by parameter fitting."
     },
     {
       "id": "specified-radicals-at-the-largest-exponent",
