@@ -790,7 +790,15 @@ At `d065ede` replayed `lake env lean lean/OneRemainder.lean` (seven algebraic an
 
 ## Simultaneous comparisons on the paired forms
 
-Can the two lowered forms be excluded by testing both projective traces at the same local parameters for each good prime? A pair passing these tests would still need the three global powers. [Research record](research/records/simultaneous-traces-for-one-controlled-remainder.json)
+**Necessary test.** In the [one-term branch](proofs/OneRemainder.md), any sequence of unbounded heights has a subsequence with fixed comparison forms and parameters shared by the two targets at each height. For each fixed common good prime $\ell$, both scaled projective traces $a_\ell^2/\psi(\ell)$ eventually equal the curve values in [formula (2)](proofs/JointRemainderTraces.md#from-residual-congruences-to-exact-traces). A discrepancy forces the corresponding prime label $p\le(8\ell)^{1+n^4}$ at level $n$. The threshold depends on the test prime. [Trace record](research/records/exact-joint-projective-traces-at-one-controlled-remainder.json)
+
+**Universal elimination fails.** At $D=2$ the parameter $(1,0)$ gives [reference pairs](proofs/JointRemainderTraces.md#a-pair-that-survives-in-each-degree) with $j=1728$ in degree four and $j=0$ in degree six. The controlled term vanishes at the boundary. For any finite test set, positive primitive specializations with a genuine higher power on that term can realize the same reductions and local companion powers. Both companions have maximal exponent two globally. These examples rule out the proposed test alone. [Boundary record](research/records/boundary-comparisons-for-the-two-companions.json) · [Refuted claim](research/records/simultaneous-traces-for-one-controlled-remainder.json)
+
+At `cc7879d` replayed `lake env lean lean/JointRemainderTraces.lean` (six algebraic lemmas) and `python3 -B scripts/verify_joint_remainder_traces.py` (32 quartic pairs at primes 3, 5, 7, 17 and 28 mixed pairs at 5, 7, 17, including independent fixed-point counts for 20 inert reductions). The [Galois, modular and specialization arguments](proofs/JointRemainderTraces.md#checks) are written proofs.
+
+## Global images and boundary comparisons
+
+Can simultaneous global projective residual matches to these complex multiplication references occur for arbitrarily large companion labels? The equation supplies global comparisons on the stated branch but does not select this particular pair. [Research record](research/records/global-images-against-the-boundary-comparisons.json)
 
 ## Full second-case exclusions for two cubes and 2-3-p
 

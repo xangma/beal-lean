@@ -1,0 +1,100 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "exact-joint-projective-traces-at-one-controlled-remainder",
+  "question": "What simultaneous exact trace values are necessary if heights grow with one controlled remainder?",
+  "source": "proofs/JointRemainderTraces.md#from-residual-congruences-to-exact-traces",
+  "based_on": "14aaa2fb1be713b7c5c05918202be1bf2c85d72d",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Primitive positive X+Y=H in three nonunit powers with independent reduced labels. D=sf(XYH). P_j(W) is the largest prime of multiplicity indivisible by j on W, or 1 if absent."
+    },
+    {
+      "role": "extra",
+      "statement": "Fix L≥5 covering all primes of D. A term I has min(P₃(I),P₄(I))≤L. Consider a hypothetical sequence with height tending to infinity in this branch."
+    },
+    {
+      "role": "reported",
+      "statement": "Both companion labels and both least eligible divisors tend to infinity. Use d=4 if P₄(I)≤L and d=6 otherwise. Pass to a fixed paired template I=Cz^d, U=Ax², V=By², with U odd and AB dividing 2 or 6 respectively.",
+      "source": "proofs/OneRemainder.md#what-must-escape-together"
+    }
+  ],
+  "claim": "On a subsequence there are fixed weight-two newforms for U,V. For each fixed common good prime ℓ, both scaled projective traces a_ℓ²/ψ(ℓ) equal the integers in (2) on the same parameters eventually. The common good primes are ℓ∤2C for d=4 and ℓ∤6a for d=6 with C=a c³, a cube-free. In mixed or quartic split reduction the value is t_ℓ². At an inert quartic prime it is 2ℓ−(−2/ℓ)t_{ℓ²}, with t the elliptic point-count trace. Each nonzero discrepancy for a level n and unramified comparison in residual characteristic p≠ℓ forces p≤(8ℓ)^(1+n⁴).",
+  "connection": "The fixed-L comparison now requires exact joint values at every fixed good prime, with one tail of the sequence for any prescribed finite set. There is no simultaneous uniform tail for all primes claimed. Least height is unnecessary.",
+  "method": "Put I first in each mixed or quartic comparison. Absorb moving square factors, retain signs and all parities, check residual inertia and bounded levels before the removed-prime step. At an inert prime compose Frobenius with the marked 2-isogeny, whose square as a composite supplies the signed degree-two trace factor. Use the norm and degree bound for the difference of scaled traces.",
+  "outcome": "proved",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "proofs/JointRemainderTraces.md",
+      "scope": "Fixed levels and forms, characteristic, signs, coefficient support, exact common good set including the dyadic obstruction, split and inert formulas, and the finite-test-set limit for genuine equalities."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/JointRemainderTraces.lean",
+      "declaration": "Beal.JointRemainderTraces.absorb_square; Beal.JointRemainderTraces.cubic_input; Beal.JointRemainderTraces.scalar; Beal.JointRemainderTraces.inert; Beal.JointRemainderTraces.degree_two",
+      "command": "lake env lean lean/JointRemainderTraces.lean",
+      "scope": "Coefficient changes, cleared scalar invariance, trace of the square using determinant 2ℓ and the signed composition identity as hypotheses, and the nonscalar arithmetic test. The reduction, conductor and modular arguments are written."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "proofs/MedianTarget.md#one-rational-comparison-at-a-time",
+      "scope": "Weight two and explicit level envelopes, including even targets. Only the steps preceding the removed-prime estimate are applied without a bounded trace prime."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "proofs/OddQuarticExponents.md#extending-the-action-to-the-rationals",
+      "scope": "The chosen isogeny and sign of its composition with the conjugate map, splitting cochain, rational determinant and scalar normalization."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://math.mit.edu/~setia/7370sp20.pdf#page=61",
+      "scope": "Theorems 3.20.3–6 on good reduction, unramified torsion and the potentially good criterion from integral j."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://www.math.columbia.edu/~chaoli/docs/AbelianVarieties.html",
+      "scope": "Propositions 22–23 on extension over good models, applied to the product at 2."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://ocw.mit.edu/courses/18-783-elliptic-curves-spring-2021/0299e2fef94d866b78e3c3fcd036fb40_MIT18_783S21_notes6.pdf#page=8",
+      "scope": "Theorem 6.20 on trace and degree of an elliptic endomorphism on prime-to-characteristic torsion."
+    }
+  ],
+  "remaining": "These conditions impose no bound on heights in the full branch. Every fixed finite set may miss the moving primes of the two targets.",
+  "related": [
+    {
+      "relation": "consults",
+      "id": "simultaneous-traces-for-one-controlled-remainder"
+    },
+    {
+      "relation": "depends_on",
+      "id": "paired-binary-forms-for-one-controlled-remainder"
+    },
+    {
+      "relation": "depends_on",
+      "id": "one-controlled-remainder-and-a-bounded-companion"
+    },
+    {
+      "relation": "depends_on",
+      "id": "even-target-bound-from-mixed-and-quartic-comparisons"
+    },
+    {
+      "relation": "depends_on",
+      "id": "odd-target-bound-from-one-quartic-coefficient"
+    },
+    {
+      "relation": "depends_on",
+      "id": "odd-target-bound-from-a-cube-and-a-square"
+    }
+  ]
+}

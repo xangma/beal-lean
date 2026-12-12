@@ -1,0 +1,53 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "global-images-against-the-boundary-comparisons",
+  "question": "Can a genuine equality match the boundary curves globally?",
+  "source": "Results.md#global-images-and-boundary-comparisons",
+  "based_on": "cc7879d98ef673bc1ee89d0ea86d446dc96929e0",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Any primitive positive sum of three nonunit powers with independently reduced labels. Fix L≥5 covering the primes of D=sf(XYH). Consider a sequence of heights tending to infinity."
+    },
+    {
+      "role": "extra",
+      "statement": "One term I is a cube or fourth power outside L. Consider the branch where the two fixed lowered forms are a boundary pair of JointRemainderTraces (4)–(5), up to projective equivalence. No equality is known to force this choice."
+    }
+  ],
+  "claim": "In each degree, can simultaneous global projective residual matches to the boundary pair be excluded once both companion labels are sufficiently large?",
+  "connection": "Exclusion would remove specific reference pairs that survive every finite local trace test. Other lowered forms, growing supports and isolated heights would remain.",
+  "method": "Compare the global projective images with those of the complex multiplication references. Check which hypotheses of large image results follow from the actual equation, including the field, degree, non-CM condition and bad primes. Distinguish the rational mixed curve from the quadratic quartic comparison.",
+  "outcome": "open",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "proofs/JointRemainderTraces.md#a-pair-that-survives-in-each-degree",
+      "scope": "Boundary curves and comparison forms realizing both local trace profiles. The positive controls give no simultaneous global residual isomorphisms."
+    }
+  ],
+  "remaining": "Prove a global incompatibility or specify exactly which image cases cannot be excluded. No classification of all surviving reference pairs is assumed.",
+  "related": [
+    {
+      "relation": "consults",
+      "id": "boundary-comparisons-for-the-two-companions"
+    },
+    {
+      "relation": "consults",
+      "id": "exact-joint-projective-traces-at-one-controlled-remainder"
+    },
+    {
+      "relation": "consults",
+      "id": "simultaneous-traces-for-one-controlled-remainder"
+    },
+    {
+      "relation": "consults",
+      "id": "cm-restriction-on-the-complementary-sextic-powers"
+    },
+    {
+      "relation": "consults",
+      "id": "finiteness-from-one-cube-or-fourth-power-remainder"
+    }
+  ]
+}

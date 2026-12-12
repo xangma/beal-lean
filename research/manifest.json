@@ -1,17 +1,17 @@
 {
   "summary": {
-    "total_records": 429,
+    "total_records": 432,
     "outcomes": {
       "bounded": 4,
       "inconclusive": 41,
       "open": 37,
-      "proved": 338,
-      "refuted": 9
+      "proved": 340,
+      "refuted": 10
     },
     "active_cone_counts": {
-      "proofs": 186,
-      "lean": 76,
-      "scripts": 100,
+      "proofs": 187,
+      "lean": 77,
+      "scripts": 101,
       "data": 3
     }
   },
@@ -101,6 +101,7 @@
       "proofs/JointMultiplicities.md",
       "proofs/JointOrientations.md",
       "proofs/JointPureKernels.md",
+      "proofs/JointRemainderTraces.md",
       "proofs/JointTracePrime.md",
       "proofs/LeastHeightDescent.md",
       "proofs/LehmerBaseResidues.md",
@@ -236,6 +237,7 @@
       "lean/GapPrimeTraces.lean",
       "lean/HeightBaseFrobenius.lean",
       "lean/IntrinsicFactorMultipliers.lean",
+      "lean/JointRemainderTraces.lean",
       "lean/MarkedTenSquare.lean",
       "lean/MedianTarget.lean",
       "lean/MixedOddTarget.lean",
@@ -327,6 +329,7 @@
       "scripts/verify_genus_two_rank_588.gp",
       "scripts/verify_height_base_frobenius.py",
       "scripts/verify_intrinsic_factor_multipliers.py",
+      "scripts/verify_joint_remainder_traces.py",
       "scripts/verify_joint_trace_control.py",
       "scripts/verify_lehmer_base_residues.py",
       "scripts/verify_marked_primitive_divisors.py",
@@ -1270,6 +1273,40 @@
         }
       ],
       "remaining": "In the 51 surviving signed coefficient equations, exclude global primitive nonunit points with distinct genuine prime exponents on the terms divisible by 2 and 3. Each remaining height placement meets the two local depth conditions for every allowed prime pair. The earlier finiteness theorem leaves a possible isolated counterexample. Even success here would allow distinct primes on the witnessing term."
+    },
+    {
+      "id": "boundary-comparisons-for-the-two-companions",
+      "outcome": "proved",
+      "claim": "In each degree there are fixed weight-two comparison forms at the allowed levels matching the boundary (1,0) exactly at all common good primes. These are every odd prime in degree four, and all primes ≥5 in degree six. Arbitrarily large distinct labels f,r,s can be chosen such that for any subsequent finite test set there are arbitrarily large primitive specializations with maximal exponent f on I, the prescribed local r,s powers and both good traces, including local residual agreement with the boundary at the bad primes. The maximal global exponents on U,V are exactly two.",
+      "proofs": [
+        "proofs/JointRemainderTraces.md"
+      ],
+      "lean": [
+        "lean/JointRemainderTraces.lean"
+      ],
+      "scripts": [
+        "scripts/verify_joint_remainder_traces.py"
+      ],
+      "data": [],
+      "related": [
+        {
+          "relation": "consults",
+          "id": "simultaneous-traces-for-one-controlled-remainder"
+        },
+        {
+          "relation": "depends_on",
+          "id": "exact-joint-projective-traces-at-one-controlled-remainder"
+        },
+        {
+          "relation": "extends",
+          "id": "missing-trace-primes-with-one-controlled-remainder"
+        },
+        {
+          "relation": "consults",
+          "id": "paired-trace-tests-at-moving-prime-levels"
+        }
+      ],
+      "remaining": "No positive specialization here has either required global companion power. Additional global information on their roots or on the global residual matches is needed. This test does not refute finiteness or produce an equality for Beal."
     },
     {
       "id": "bounded-divisors-on-two-shared-exponent-pairs",
@@ -3140,6 +3177,49 @@
       "remaining": "The higher ideal root can have s-torsion class. A principal root in a real field still leaves a unit from a field depending on p. Even if both parameters are resolved, controlling the same integral Gauss value and its linear power uniformly in p,s remains open. The norm identity for disjoint labels supplies no rational separation of the cofactors."
     },
     {
+      "id": "exact-joint-projective-traces-at-one-controlled-remainder",
+      "outcome": "proved",
+      "claim": "On a subsequence there are fixed weight-two newforms for U,V. For each fixed common good prime ℓ, both scaled projective traces a_ℓ²/ψ(ℓ) equal the integers in (2) on the same parameters eventually. The common good primes are ℓ∤2C for d=4 and ℓ∤6a for d=6 with C=a c³, a cube-free. In mixed or quartic split reduction the value is t_ℓ². At an inert quartic prime it is 2ℓ−(−2/ℓ)t_{ℓ²}, with t the elliptic point-count trace. Each nonzero discrepancy for a level n and unramified comparison in residual characteristic p≠ℓ forces p≤(8ℓ)^(1+n⁴).",
+      "proofs": [
+        "proofs/JointRemainderTraces.md",
+        "proofs/MedianTarget.md",
+        "proofs/OddQuarticExponents.md",
+        "proofs/OneRemainder.md"
+      ],
+      "lean": [
+        "lean/JointRemainderTraces.lean"
+      ],
+      "scripts": [],
+      "data": [],
+      "related": [
+        {
+          "relation": "consults",
+          "id": "simultaneous-traces-for-one-controlled-remainder"
+        },
+        {
+          "relation": "depends_on",
+          "id": "paired-binary-forms-for-one-controlled-remainder"
+        },
+        {
+          "relation": "depends_on",
+          "id": "one-controlled-remainder-and-a-bounded-companion"
+        },
+        {
+          "relation": "depends_on",
+          "id": "even-target-bound-from-mixed-and-quartic-comparisons"
+        },
+        {
+          "relation": "depends_on",
+          "id": "odd-target-bound-from-one-quartic-coefficient"
+        },
+        {
+          "relation": "depends_on",
+          "id": "odd-target-bound-from-a-cube-and-a-square"
+        }
+      ],
+      "remaining": "These conditions impose no bound on heights in the full branch. Every fixed finite set may miss the moving primes of the two targets."
+    },
+    {
       "id": "exact-square-target-level-at-the-squarefree-part",
       "outcome": "proved",
       "claim": "The resulting Bennett–Skinner representation occurs in weight two with trivial character and level prime to p supported on 2D exactly when p divides v_l(V) at every prime l of V outside 2D, including p itself. On success its minimal level divides 2^8 D_odd². The written formula gives the prime-to-p conductor at every ordering and its precise dyadic exponent. Every actual shared odd prime counts both of its terms under the direct-or-comparison rule.",
@@ -4669,6 +4749,40 @@
         }
       ],
       "remaining": "The linked complete rational-point list settles the residual companion condition. Every point gives companion 29, so there is no whole fourth power on the gcd-two branch. The gcd-one branch and gcd two without a whole fourth power remain."
+    },
+    {
+      "id": "global-images-against-the-boundary-comparisons",
+      "outcome": "open",
+      "claim": "In each degree, can simultaneous global projective residual matches to the boundary pair be excluded once both companion labels are sufficiently large?",
+      "proofs": [
+        "proofs/JointRemainderTraces.md"
+      ],
+      "lean": [],
+      "scripts": [],
+      "data": [],
+      "related": [
+        {
+          "relation": "consults",
+          "id": "boundary-comparisons-for-the-two-companions"
+        },
+        {
+          "relation": "consults",
+          "id": "exact-joint-projective-traces-at-one-controlled-remainder"
+        },
+        {
+          "relation": "consults",
+          "id": "simultaneous-traces-for-one-controlled-remainder"
+        },
+        {
+          "relation": "consults",
+          "id": "cm-restriction-on-the-complementary-sextic-powers"
+        },
+        {
+          "relation": "consults",
+          "id": "finiteness-from-one-cube-or-fourth-power-remainder"
+        }
+      ],
+      "remaining": "Prove a global incompatibility or specify exactly which image cases cannot be excluded. No classification of all surviving reference pairs is assumed."
     },
     {
       "id": "global-parameters-for-two-cyclotomic-lines",
@@ -9515,9 +9629,10 @@
     },
     {
       "id": "simultaneous-traces-for-one-controlled-remainder",
-      "outcome": "open",
-      "claim": "Can every pair of fixed lowered forms for the two companion targets be excluded by a finite set of good primes testing both projective traces on the same local parameters of the paired forms?",
+      "outcome": "refuted",
+      "claim": "For the necessary conditions from such a sequence, every candidate pair of fixed lowered forms for the two companion targets can be excluded by a finite set of good primes testing both projective traces on the same local parameters of the paired forms.",
       "proofs": [
+        "proofs/JointRemainderTraces.md",
         "proofs/OneRemainder.md"
       ],
       "lean": [],
@@ -9545,7 +9660,7 @@
           "id": "paired-trace-tests-at-moving-prime-levels"
         }
       ],
-      "remaining": "Justify the comparison in both degrees and determine whether the local data distinguish every fixed pair. Local compatibility would not supply the global powers or a counterexample."
+      "remaining": "The reference pairs are not asserted to come from actual Beal equalities. Global higher powers on both companions, the global residual matches for positive specializations, and finiteness with one controlled remainder remain open. Varying D and isolated equalities remain unrestricted."
     },
     {
       "id": "single-split-fifth-power-for-a-failed-square-pair",
