@@ -6,13 +6,13 @@
 
 ## Current direction
 
-### Can the primes left after removing fourth powers bound exponents on both odd terms?
+### Can effective abc reach the verified search range for three powers?
 
-Every primitive equality $X+Y=H$ in three nonunit powers has exactly two odd terms. For each odd term, either 4 is already a valid exponent or some odd prime occurs in it with multiplicity indivisible by four. Let $P_4$ be the largest prime of such multiplicity in the whole product $XYH$. [An odd term supplies a prime above three](FreyDivisionFields.md#a-fourth-power-witness-on-an-odd-term)
+A primitive counterexample $X+Y=H$ must satisfy $H\ge2^{80}$ and $R^{105}<H^{71}$ for $R=\operatorname{rad}(XYH)$. The December 12 OpenAI release reports an effective $abc$ theorem. **Taking that external theorem as an input bounds the height across all reduced exponents.** The resulting finite interval is far beyond direct search. [Radical and search bounds](FullConjecture.md#a-height-estimate-that-would-suffice) · [OpenAI Theorem A](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/The-abc-conjecture-December-11-2026/build/main.tex#L123-L136)
 
-Can we compute a bound from $P_4$ for **one exponent on each odd term**? For either odd target that is not a fourth power, extracting fourth powers from the other terms leaves a signed equation with bounded coefficients. The target itself supplies a prime for a possible comparison. This uses no prescribed divisor and allows all original exponents to vary. Fixed $P_4$ already gives [finitely many heights](FreyDivisionFields.md#height-from-one-fourth-power-factor), with no known stopping height for a search. [Test and limits](Results.md#two-odd-term-exponents-from-the-fourth-power-free-part) · [Research record](research/records/two-odd-term-exponents-from-the-fourth-power-free-part.json)
+Can the three whole powers bring the logarithmic radical bound down to $H=2^{80}$? The needed inequality is $\log R\ge(71/105)\log H$ from that point onward. We checked the external statement and its implication here. The full external Lean development has not been replayed in this project. [Conditional reduction and gap](Results.md#effective-abc-at-the-beal-search-threshold) · [Research record](research/records/effective-abc-at-the-beal-search-threshold.json)
 
-The earlier argument starts with a prime exponent $p\ge5$ and retains odd primes other than $p$ whose multiplicity in $XYH$ is indivisible by $p$. It [bounds the exponent on a term carrying one](CompanionExponent.md) in terms of $p$ and the largest retained prime. If none is retained, $p$ itself must occur to such a multiplicity. At that prime the [local comparison admits matching curves](CharacteristicCompanion.md). The exponent bound in this case remains open.
+Independently, both odd terms now have computably bounded exponents in terms of $P_4$, the largest prime whose multiplicity in $XYH$ is indivisible by four. This holds at every height. The parameter can still grow. [Odd-term theorem](OddQuarticExponents.md)
 
 ## Pathways to resolving the conjecture
 
@@ -94,7 +94,8 @@ flowchart TD
     B --> PS["Retired · Polynomial substitutions on the multiplier<br/>surface return only the original primitive pair"]
     M --> FS["Opposite signs at a multiplicative prime<br/>restrict the congruence prime"]
     FS -.-> FC["Parked · Control full-level congruences<br/>when all multiplicative signs agree"]
-    H -.-> F["Fallback · Use a weaker uniform estimate<br/>and check the remaining finite range"]
+    H -->|Assuming OpenAI effective abc| F["Fallback · A finite range for all exponents<br/>remains to be checked"]
+    F -.-> ABCUT["Active · Bring the radical estimate down<br/>to the verified search threshold"]
     H -->|Test the wider estimate on Nitaj’s cubic| CP["On the Cohn family the estimate forces<br/>a large product of new primes of multiplicity one"]
     CP -.-> CH["Parked · Prove the wider height estimate<br/>along the Cohn family"]
     M -->|Odd prime of multiplicity indivisible by p| FI5["Full mod-p image for every prime p ≥ 5<br/>excludes classical CM comparison forms"]
@@ -153,7 +154,7 @@ flowchart TD
     KFW -->|Bound the largest surviving prime| KHC["The least fourth-power factor above the cutoff<br/>gives a computable height bound"]
     KHC -.-> KFH["Parked · Bound the height from<br/>the largest surviving prime alone"]
     KFW -->|Use the power on the even term| KFO["A prime at least five with multiplicity<br/>indivisible by four lies on an odd term"]
-    KFO -.-> K4OT["Active · Bound an exponent on each odd term<br/>from primes left after removing fourth powers"]
+    KFO --> K4OT["Both odd terms admit exponents<br/>bounded in terms of P₄"]
     KFO --> KQC["The odd terms give a real quadratic field<br/>ramified at one of these primes"]
     KFI -->|Locate the quadratic field in the 8-division field| KQC
     KQC -->|Apply the radical and height criteria| KRC["A ramified prime survives level lowering<br/>in the proved ranges"]
@@ -398,7 +399,7 @@ flowchart TD
     BCP -->|Three distinct primes in every remaining failure| WDP["Each term prime to six has two<br/>distinct whole prime exponents"]
     WDP -->|Each label is its only odd witness| WQG["Both primes satisfy mutual congruences<br/>modulo their squares"]
     WDP -.-> WRP["Parked · Force a different odd witness<br/>at one of the two whole prime exponents"]
-    class K4OT active
+    class ABCUT active
 click B "Beal.lean"
 click SC "#a-smaller-sum-in-the-same-square-classes"
 click SM "#minimum-height-conic-descent"
@@ -507,7 +508,8 @@ click WHL "#large-primes-on-each-whole-term"
 click WHP "#height-from-bounded-retained-primes"
 click WCE "#companion-exponent-from-a-retained-prime"
 click WCPX "#matching-curves-at-the-characteristic-prime"
-click K4OT "#current-direction"
+click K4OT "#odd-term-exponent-bounds"
+click ABCUT "#current-direction"
 click B3T "#all-three-exponents-on-total-witness-failure"
 click WTF "#wieferich-restrictions-on-total-witness-failure"
 click W35 "#retained-witnesses-through-exponent-3510"
@@ -736,6 +738,7 @@ Each route links to its hypotheses and evidence. The [full results catalogue](Re
 | <a name="retained-witnesses-through-exponent-3510"></a>Retained witnesses through exponent 3510 | Good-reduction FNS trace checks eliminate $(3,4,1093)$ in both placements and even-fourth-power $(4,3,3511)$ under total witness failure, proving an unconditional retained odd witness for every primitive equality with $\max I\le3510$ and leaving only three exponent-$3511$ cases below $6.7\times10^{15}$. [Proof](WitnessThrough3510.md) · [Python](verify_witness_through_3510.py) · [Lean](WitnessThrough3510.lean) · [Record](research/records/retained-witness-through-exponent-3510.json) |
 | <a name="wieferich-restrictions-on-total-witness-failure"></a>Wieferich restrictions on total witness failure | Verifying $C(1093)$ and $C(3511)$ bars $1093$ and $3511$ from dividing $v_2(E)$ or labelling $E$, forcing $P(D)>1.34\times10^{16}$ for any even or shared prime label $\ge5$, collapsing $P(D)\le1.34\times10^{16}$ and $\max I\le6.7\times10^{15}$ onto the disjoint all-Wieferich branch, and requiring two unknown Wieferich primes $>6.7\times10^{15}$ for any extra label $>(4M(D))^g$. [Proof](WieferichTotalFailure.md) · [Python](verify_wieferich_even_label.py) · [Lean](WieferichTotalFailure.lean) · [Record](research/records/wieferich-restrictions-on-total-witness-failure.json) |
 | <a name="companion-exponent-from-a-retained-prime"></a>A second exponent from a retained prime | For any actual prime exponent $p\ge5$, let $L$ bound all odd primes $\ell\ne p$ whose multiplicity in $XYH$ is indivisible by $p$. Every reduced label $r$ on a term containing such a prime satisfies $r\le B(p,L)$. This covers all placements and includes $\ell=3$. No bound on the primes of the designated base is needed. [Written proof](CompanionExponent.md) · [Lean identities](CompanionExponent.lean) · [Record](research/records/companion-exponent-from-a-retained-prime.json) |
+| <a name="odd-term-exponent-bounds"></a>Exponents on both odd terms | Each odd term admits a reduced label at most $F(P_4)$, with every label bounded on an odd term that is not a fourth power. The two odd terms need no shared exponent. [Proof](OddQuarticExponents.md) · [Lean](OddQuarticExponents.lean) · [Record](research/records/two-odd-term-exponents-from-the-fourth-power-free-part.json) |
 | <a name="large-primes-on-each-whole-term"></a>Large primes on each whole term | Let $S$ consist of $p$ and the primes at most $L$, with $L=2$ allowed if none are retained. For an effective absolute $C$, once $\log\log H\ge Cp^2(L+\log p)$ each term has its own prime outside $S$ exceeding $(\log\log H)/(Cp)$. Its multiplicity is divisible by both $p$ and that term's exponent. In particular a prime-power companion that is not a $p$th power cannot occur above this threshold. [Proof](RetainedPrimeHeight.md#an-effective-bound-in-terms-of-one-denominator) · [Record](research/records/prime-size-in-each-term-with-bounded-retained-primes.json) |
 | <a name="all-three-exponents-on-total-witness-failure"></a>All three exponents after failure at every label | Under total witness failure, every label on $E$ is at most $\max\{4,\lfloor(P-1)/2\rfloor\}$, every label on every nonsquare odd term is at most $B(D)$, and **all three whole terms** admit reduced labels at most $(4M(D))^g$ (all labels on all three terms when no prime $\ge5$ is shared). [Proof](AllThreeTotalFailure.md) · [Lean](AllThreeTotalFailure.lean) · [Record](research/records/all-three-exponents-after-total-witness-failure.json) |
 | <a name="two-bounded-exponents-on-total-witness-failure"></a>Two bounded exponents after failure at every label | Across all reduced presentations (disjoint or shared), if every retained-prime test fails, two distinct whole terms admit reduced labels at most $B(D)=\max\{163,(4P)^{h_D}\}$ (never both 4), every shared prime label $p\ge5$ is at most $B(D)$, and only finitely many heights occur at fixed $D$. [Proof](TotalWitnessFailure.md) · [Lean](TotalWitnessFailure.lean) · [Record](research/records/two-bounded-exponents-after-total-witness-failure.json) |
