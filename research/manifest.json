@@ -1,16 +1,16 @@
 {
   "summary": {
-    "total_records": 435,
+    "total_records": 439,
     "outcomes": {
       "bounded": 4,
       "inconclusive": 41,
       "open": 38,
-      "proved": 342,
+      "proved": 346,
       "refuted": 10
     },
     "active_cone_counts": {
-      "proofs": 188,
-      "lean": 78,
+      "proofs": 190,
+      "lean": 80,
       "scripts": 101,
       "data": 3
     }
@@ -121,6 +121,7 @@
       "proofs/MixedOddTarget.md",
       "proofs/MixedPowerAssignments.md",
       "proofs/MixedPrimitiveLists.md",
+      "proofs/MixedTwoDivision.md",
       "proofs/ModularDegree.md",
       "proofs/ModularityBridge.md",
       "proofs/MovingPrimePlus.md",
@@ -204,7 +205,8 @@
       "proofs/WieferichTotalFailure.md",
       "proofs/WitnessThrough3510.md",
       "proofs/WitnessedBaseOrders.md",
-      "proofs/WitnessedNormIdeals.md"
+      "proofs/WitnessedNormIdeals.md",
+      "proofs/YaoDivision.md"
     ],
     "lean": [
       "lean/AbcProbeBudget.lean",
@@ -243,6 +245,7 @@
       "lean/MarkedTenSquare.lean",
       "lean/MedianTarget.lean",
       "lean/MixedOddTarget.lean",
+      "lean/MixedTwoDivision.lean",
       "lean/NineteenNineteenNTwoAdic.lean",
       "lean/OddCompanionWitness.lean",
       "lean/OddMultiplicityHeight.lean",
@@ -284,7 +287,8 @@
       "lean/WholeBaseLogarithms.lean",
       "lean/WieferichTotalFailure.lean",
       "lean/WitnessThrough3510.lean",
-      "lean/WitnessedBaseOrders.lean"
+      "lean/WitnessedBaseOrders.lean",
+      "lean/YaoDivision.lean"
     ],
     "scripts": [
       "scripts/fourth_power_covers.py",
@@ -1861,6 +1865,44 @@
       "remaining": "A designation with no retained prime gives no trace here. Neither p nor the maximum retained prime is bounded absolutely. Even fixing both does not turn the known finiteness of heights into an effective height bound by this argument. A forbidden divisor on the designated base and Beal remain open."
     },
     {
+      "id": "companion-multiplicities-in-yao-rational-division",
+      "outcome": "proved",
+      "claim": "For (d₀,d∞)=(4,4) or (3,6) respectively, take A the maximum of the two sums of rℓ log ℓ at ℓ≥5 on Xⱼ or Xₖ with d₀ or d∞ not dividing rℓ=vℓ(a₁a₂c). Each signed valuation persists exactly and A≤h(πν Q)≤(h(sᵢ)+log 9)/b²+log cν for c₄=12, c₆=72. Also b² max{(log 2)/2,A−log cν}≤h(sᵢ)+log 9. For three powers the full sum of r_q log q at q≥7 with at least one of the two homomorphism spaces zero is ≤12 log(2(H+log 9)/log 2).",
+      "proofs": [
+        "proofs/CubicSupport.md",
+        "proofs/FreyDivisionFields.md",
+        "proofs/YaoDivision.md"
+      ],
+      "lean": [
+        "lean/YaoDivision.lean"
+      ],
+      "scripts": [],
+      "data": [],
+      "related": [
+        {
+          "relation": "consults",
+          "id": "a-class-group-test-at-every-large-prime-dividing-the-even-base"
+        },
+        {
+          "relation": "consults",
+          "id": "first-valuations-on-the-three-marked-denominators"
+        },
+        {
+          "relation": "consults",
+          "id": "finiteness-from-one-cube-or-fourth-power-remainder"
+        },
+        {
+          "relation": "depends_on",
+          "id": "prime-beyond-three-in-the-cube-free-product"
+        },
+        {
+          "relation": "depends_on",
+          "id": "prime-away-from-six-in-the-fourth-power-free-part"
+        }
+      ],
+      "remaining": "A small or vanishing companion sum gives no height-independent bound on b here. This estimate allows the two homomorphism spaces to be nonzero simultaneously at all prime divisors above five. This argument gives no upper bound for their weighted support, no universal height bound, and no exclusion of isolated counterexamples."
+    },
+    {
       "id": "companion-power-rescalings-at-a-base-prime",
       "outcome": "proved",
       "claim": "The powered and compressed reductions have the same possible sets of vanishing coordinates. A primitive axis point w=0 exists exactly for equal coefficient cosets D modulo J=(Fq×)ᵖ. In that case all primitive points have w=0 exactly when D avoids [(1+h)⁻¹] for h∈J∪{0}, h≠−1. For arbitrary r,s the extra condition to scale two nonzero compressed roots h,k is h/k∈(Fq×)^gcd(r,s). In the coprime case every good q≥p⁴ admits an all-unit point over ℚ_q, so a local forced q≡1 mod p satisfies p<q<p⁴.",
@@ -2897,6 +2939,42 @@
         }
       ],
       "remaining": "For arbitrary primitive exact equalities, no computable upper bound for Q in terms of p,L has been obtained. Large p-divisible depths can occur in every denominator under the tested local conditions. To finish this route one must use exact global addition on those same three whole powers to bound the outside support of at least one term. General failure at the single label (L=2) also remains open."
+    },
+    {
+      "id": "effective-transfer-and-irreducibility-of-the-mixed-two-torsion",
+      "outcome": "proved",
+      "claim": "Both lowered forms are rational. Every elliptic representative of either rational isogeny class and both actual curves have the same irreducible 2-torsion representation over F₂ and the identical 2-division field. Its group is S₃ except for δAB=−3 where it is C₃, with δ=−1 at height I and +1 otherwise. Reducible Cardano classes, including I=4h³, are excluded for these labels.",
+      "proofs": [
+        "proofs/FixedFreyTargets.md",
+        "proofs/JointRemainderTraces.md",
+        "proofs/MedianTarget.md",
+        "proofs/MixedOddTarget.md",
+        "proofs/MixedTwoDivision.md"
+      ],
+      "lean": [
+        "lean/MixedTwoDivision.lean"
+      ],
+      "scripts": [],
+      "data": [],
+      "related": [
+        {
+          "relation": "consults",
+          "id": "shared-two-division-field-in-the-mixed-comparison"
+        },
+        {
+          "relation": "depends_on",
+          "id": "exact-joint-projective-traces-at-one-controlled-remainder"
+        },
+        {
+          "relation": "consults",
+          "id": "nonsplit-image-required-for-mixed-cm-comparisons"
+        },
+        {
+          "relation": "consults",
+          "id": "fixed-rational-curves-for-a-common-prime-exponent"
+        }
+      ],
+      "remaining": "Two forms with the required irreducible field can still be distinct. The comparison does not yield a bound on both labels for all templates, an effective cutoff on the finite-height part, or an exclusion of arbitrary primitive sums."
     },
     {
       "id": "eleven-eleven-p-cm-reduction-and-all-prime-second-case",
@@ -5288,6 +5366,28 @@
         }
       ],
       "remaining": "The general bound still needs placements such as a sparse height or an even height beyond the split theorem, small height labels outside the proved range, and the large-p branch with p on the nonsparse summand and C having no further power of exponent at least three. The fixed-S norm argument leaves the two simultaneous powers on the corrected Lehmer factors there."
+    },
+    {
+      "id": "higher-class-group-quotients-on-yao-curves",
+      "outcome": "open",
+      "claim": "For each twist E and each 1≤d≤k−a, does the class group of ℚ(E[q^d]) admit a Galois-equivariant surjection onto E[q^d]? Can the sum of the lost depths a times log q over the six marks be bounded explicitly in terms of log log of the height?",
+      "proofs": [
+        "proofs/YaoDivision.md"
+      ],
+      "lean": [],
+      "scripts": [],
+      "data": [],
+      "related": [
+        {
+          "relation": "depends_on",
+          "id": "companion-multiplicities-in-yao-rational-division"
+        },
+        {
+          "relation": "consults",
+          "id": "a-class-group-test-at-every-large-prime-dividing-the-even-base"
+        }
+      ],
+      "remaining": "Prove the transfer or identify the obstruction. No large depth or bound on the support of simultaneous maps is assumed."
     },
     {
       "id": "how-a-prime-dividing-the-right-base-splits",
@@ -9422,12 +9522,16 @@
     },
     {
       "id": "shared-two-division-field-in-the-mixed-comparison",
-      "outcome": "open",
-      "claim": "Do both actual mixed curves have the same 2-division field from a finite list depending only on L, and what part of this common field must persist on both fixed lowered forms along a subsequence?",
+      "outcome": "proved",
+      "claim": "The two actual mixed curves have isomorphic mod-two actions and a common 2-division field from a finite list at fixed L, with one field per paired template. Along the stated sequence a subsequence gives two fixed rational linear newforms. Every representative of either corresponding elliptic isogeny class then has exactly this same irreducible mod-two action and field.",
       "proofs": [
-        "proofs/BoundaryImages.md"
+        "proofs/BoundaryImages.md",
+        "proofs/MixedTwoDivision.md",
+        "proofs/OneRemainder.md"
       ],
-      "lean": [],
+      "lean": [
+        "lean/MixedTwoDivision.lean"
+      ],
       "scripts": [],
       "data": [],
       "related": [
@@ -9452,7 +9556,7 @@
           "id": "global-images-against-the-boundary-comparisons"
         }
       ],
-      "remaining": "Prove or delimit the common field and its transfer for all mixed placements. No CM choice, rationality of arbitrary forms or equality of division fields after lowering is assumed."
+      "remaining": "The same full field is necessary on both fixed isogeny classes, with cyclic cubic action for δAB=−3 and S₃ otherwise. It does not identify the two forms or their actions at the large characteristics. Common-field pairs, unbounded support and isolated heights remain."
     },
     {
       "id": "short-common-root-at-the-cubic-denominator",
@@ -11155,6 +11259,35 @@
         }
       ],
       "remaining": "Above the effective pair cutoff, a match with the proposed integral-j reference requires gcd(Z,6abp)=1. Every prime of that same Z must satisfy the point-order, signed Frobenius and pairing conditions for that reference. No actual divisor failing those conditions, or incompatibility across all divisors for a genuine target power, has been forced. Local controls do not decide whether the full global match occurs. Other reference types and varying coefficients remain."
+    },
+    {
+      "id": "two-large-labels-off-an-odd-cube",
+      "outcome": "proved",
+      "claim": "I is a summand, U=x², V=2y², and 3∤IUV. Either U or V can be the height as far as this implication goes. The common field on both actual curves and both rational comparison classes is the splitting field of Z³+3Z−2.",
+      "proofs": [
+        "proofs/MixedTwoDivision.md",
+        "proofs/OneRemainder.md"
+      ],
+      "lean": [
+        "lean/MixedTwoDivision.lean"
+      ],
+      "scripts": [],
+      "data": [],
+      "related": [
+        {
+          "relation": "consults",
+          "id": "shared-two-division-field-in-the-mixed-comparison"
+        },
+        {
+          "relation": "depends_on",
+          "id": "effective-transfer-and-irreducibility-of-the-mixed-two-torsion"
+        },
+        {
+          "relation": "depends_on",
+          "id": "paired-binary-forms-for-one-controlled-remainder"
+        }
+      ],
+      "remaining": "The two true powers, and the simultaneous large-characteristic matches, must still hold with I=|x²−2y²|. No bound independent of the squarefree supports or on all signatures follows."
     },
     {
       "id": "two-odd-primes-in-the-even-base-of-an-odd-square-equality",

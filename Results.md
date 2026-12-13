@@ -808,7 +808,20 @@ At `2241b90` replayed `lake env lean lean/BoundaryImages.lean` and the five [pre
 
 ## Common division fields in the mixed comparison
 
-Without CM, do all three signed placements still give the same field of 2-torsion points for the two actual mixed curves? Determine what must transfer to the fixed lowered forms, including when the action modulo two is reducible. [Research record](research/records/shared-two-division-field-in-the-mixed-comparison.json)
+All three height placements give the same action on the two actual mixed curves’ points of order two. Take $L≥5$ covering the primes in the cube-free part of $I$ and the squarefree parts of $U,V$. If both companion labels exceed the explicit $B_2(L)$, both lowered forms are rational and all their elliptic representatives share this irreducible action and field. This excludes reducible pairs and $I=4h^3$. For an odd whole cube only $I=|x^2-2y^2|$, $3\nmid IUV$ and the splitting field of $Z^3+3Z-2$ survive. No common-field contradiction follows. [Proof and replay](proofs/MixedTwoDivision.md) · [Original question](research/records/shared-two-division-field-in-the-mixed-comparison.json) · [Transfer](research/records/effective-transfer-and-irreducibility-of-the-mixed-two-torsion.json) · [Odd cube](research/records/two-large-labels-off-an-odd-cube.json)
+
+Run `lake env lean lean/MixedTwoDivision.lean` for the algebraic identities. The field and modular arguments are written proofs.
+
+## Rational division on six marked curves
+
+Write $h=\log H$ for a primitive sum $X+Y=H$ of three nonunit powers. At each prime $q≥7$ of $XYH$, let $r_q=v_q(XYH)$. Let $S_*$ consist of those primes where both equivariant maps of [Yao, Proposition 8.3](https://hexagonmath.org/pdf/2612.00786v1#page=27) exist and are nonzero for the term divisible by $q$. Then
+$$
+\sum_{q≥7,\ q\mid XYH,\ q\notin S_*}r_q\log q
+\le 12\log\frac{2(h+\log 9)}{\log 2}.
+$$
+The two companion terms retain their full valuations at primes at least five where the branch index does not divide the depth. The smallest prime in a nontrivial division index gives a height gap of $(\log 2)/2$ on those division points. Neither step prescribes the prime support. The weighted product over $S_*\cup\{2,3,5\}$ required for an effective height bound is still uncontrolled. [Proof and support criterion](proofs/YaoDivision.md) · [Division record](research/records/companion-multiplicities-in-yao-rational-division.json) · [Higher quotients](research/records/higher-class-group-quotients-on-yao-curves.json)
+
+Run `lake env lean lean/YaoDivision.lean` for the identities and inequalities and `uv run --with-requirements research/requirements.txt python -B tools/verify_research_records.py` for the records. The local, height and class-field arguments are written proofs.
 
 ## Full second-case exclusions for two cubes and 2-3-p
 

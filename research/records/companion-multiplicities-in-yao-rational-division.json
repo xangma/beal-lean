@@ -1,0 +1,98 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "companion-multiplicities-in-yao-rational-division",
+  "question": "Which full companion multiplicities survive rational division on Yao’s six curves?",
+  "source": "proofs/YaoDivision.md",
+  "based_on": "d282b41d3d18d399aef0d4ae2696db57b043cdf8",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Primitive positive sum a₁+a₂=c, X=(a₁,a₂,−c), H=log c, cyclic (i,j,k), sᵢ=−Xⱼ/Xₖ. Use Yao’s actual marked twists (7.1)–(7.3) at ν=4,6 without changing the cyclic order."
+    },
+    {
+      "role": "extra",
+      "statement": "For the direct estimate suppose P_{ν,i}=[b]Q over ℚ, b≥1 supported on primes ≥7 of Xᵢ. This is a test of rational divisibility. For its application take all three terms to be nonunit powers with independently reduced labels, including a least counterexample. No rank, support or height restriction is imposed."
+    },
+    {
+      "role": "reported",
+      "statement": "Yao v1, Proposition 8.3 supplies the required prime powers q^⌊(v_q(Xᵢ)−1)/2⌋ in rational division when q≥7 divides Xᵢ to depth ≥3 and the specified first-layer equivariant class-group homomorphism space for ν is zero. The proof note checks this implication.",
+      "source": "https://hexagonmath.org/pdf/2612.00786v1#page=27"
+    }
+  ],
+  "claim": "For (d₀,d∞)=(4,4) or (3,6) respectively, take A the maximum of the two sums of rℓ log ℓ at ℓ≥5 on Xⱼ or Xₖ with d₀ or d∞ not dividing rℓ=vℓ(a₁a₂c). Each signed valuation persists exactly and A≤h(πν Q)≤(h(sᵢ)+log 9)/b²+log cν for c₄=12, c₆=72. Also b² max{(log 2)/2,A−log cν}≤h(sᵢ)+log 9. For three powers the full sum of r_q log q at q≥7 with at least one of the two homomorphism spaces zero is ≤12 log(2(H+log 9)/log 2).",
+  "connection": "If q^(2⌊(r_q−1)/2⌋) times the indicated maximum exceeds h(sᵢ)+log 9, the corresponding first-layer quotient is forced. Both quotients are forced when both tests pass. The aggregate estimate sharpens the unconditional term in Yao’s support criterion without assuming any companion contributes a fixed fraction of height.",
+  "method": "Descend multiplication on the two untwisted good models and compare the two values of a twist monomial. Its valuation forces the branch, whose local degree is one for multiplication away from the index. At the least prime of b>1, Hasse and the reduced 2-point force a pole in the first doubling. Combine the homogeneous height estimates and this restricted gap with Yao’s first-layer argument, independently for all six marks.",
+  "outcome": "proved",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "proofs/YaoDivision.md",
+      "scope": "Every cyclic placement and all three branch fibres, including the exact local loss whenever πν Q reduces to 1, even at a divisor of the index. Equations (1)–(3) are direct. Equations (4)–(5) check and apply the first-layer implication, sum over the six marks and distinguish the remaining support condition."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/YaoDivision.lean",
+      "declaration": "Beal.YaoDivision.marks; Beal.YaoDivision.twist4; Beal.YaoDivision.twist6; Beal.YaoDivision.indices; Beal.YaoDivision.duplication",
+      "command": "lake env lean lean/YaoDivision.lean",
+      "scope": "Marked equations, the two twist monomials, their branch divisibility tests and the cleared homogeneous duplication pairs."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/YaoDivision.lean",
+      "declaration": "Beal.YaoDivision.lower4; Beal.YaoDivision.lower6; Beal.YaoDivision.constants; Beal.YaoDivision.division_gap; Beal.YaoDivision.residual",
+      "command": "lake env lean lean/YaoDivision.lean",
+      "scope": "Archimedean lower bounds, integer constant comparisons, the logarithmic implication from a first pole and the prime-depth arithmetic. Good reduction, heights and class field arguments are written proofs."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://hexagonmath.org/pdf/2612.00786v1#page=22",
+      "scope": "Yiran Yao, A Conditional Proof of Beal’s Conjecture, with Geometric and Arithmetic Reductions, 2612.00786v1, §§7–9. Signed marks, Proposition 8.3, Lemma 8.5, Theorem 8.6 and the additional hypothesis in Corollary 9.5. No conditional abc input is used."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://stacks.math.columbia.edu/tag/0BF9",
+      "scope": "Lemmas 39.9.8 and 39.9.9 give the degree in both characteristics and étaleness for multiplication away from the characteristic."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "proofs/CubicSupport.md#a-prime-beyond-three-in-the-cube-free-product",
+      "scope": "The prime outside six of noncubic multiplicity contributes to two companion tests for ν=6."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "proofs/FreyDivisionFields.md#a-prime-away-from-six-after-removing-fourth-powers",
+      "scope": "The corresponding prime for ν=4 need not be the same."
+    }
+  ],
+  "remaining": "A small or vanishing companion sum gives no height-independent bound on b here. This estimate allows the two homomorphism spaces to be nonzero simultaneously at all prime divisors above five. This argument gives no upper bound for their weighted support, no universal height bound, and no exclusion of isolated counterexamples.",
+  "related": [
+    {
+      "relation": "consults",
+      "id": "a-class-group-test-at-every-large-prime-dividing-the-even-base"
+    },
+    {
+      "relation": "consults",
+      "id": "first-valuations-on-the-three-marked-denominators"
+    },
+    {
+      "relation": "consults",
+      "id": "finiteness-from-one-cube-or-fourth-power-remainder"
+    },
+    {
+      "relation": "depends_on",
+      "id": "prime-beyond-three-in-the-cube-free-product"
+    },
+    {
+      "relation": "depends_on",
+      "id": "prime-away-from-six-in-the-fourth-power-free-part"
+    }
+  ]
+}

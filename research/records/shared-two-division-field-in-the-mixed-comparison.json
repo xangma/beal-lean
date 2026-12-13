@@ -4,7 +4,7 @@
   "id": "shared-two-division-field-in-the-mixed-comparison",
   "question": "Must both mixed comparisons share a field of 2-torsion points?",
   "source": "Results.md#common-division-fields-in-the-mixed-comparison",
-  "based_on": "2241b90f11000ae1027e35a1cf471352d7c82db9",
+  "based_on": "cb07b63badfd851b1022f403b17091c63f90e358",
   "hypotheses": [
     {
       "role": "setting",
@@ -15,19 +15,45 @@
       "statement": "In the degree-six branch of OneRemainder, consider heights tending to infinity with I=Cz⁶, U=Ax² and V=By², AB dividing 6, and both companion labels tending to infinity. Allow all three height slots and no CM assumption."
     }
   ],
-  "claim": "Do both actual mixed curves have the same 2-division field from a finite list depending only on L, and what part of this common field must persist on both fixed lowered forms along a subsequence?",
+  "claim": "The two actual mixed curves have isomorphic mod-two actions and a common 2-division field from a finite list at fixed L, with one field per paired template. Along the stated sequence a subsequence gives two fixed rational linear newforms. Every representative of either corresponding elliptic isogeny class then has exactly this same irreducible mod-two action and field.",
   "connection": "A common field constraint on both reference curves could restrict non-CM pairs as well as the exceptional CM comparisons. It would not by itself exclude a genuine equality.",
-  "method": "Compare the cubic radicals for both signed models. Test transfer to the linear lowered forms by exact traces at each fixed good prime and reduction modulo two. Separate irreducible actions from the information lost under semisimplification.",
-  "outcome": "open",
+  "method": "Use θ±=Ax±√(δAB)y. Cardano radicals for one target give indexed sums and a scaled difference for the other. Conjugation cancels the sign of the scale. Clear the actual template cubes. Match linear traces to fixed rational newforms, use the 3-cycle subsets of the joint Galois group and resolve the parity ambiguity by reduction and a modulo-four test as in the linked all-height theorem.",
+  "outcome": "proved",
   "evidence": [
     {
       "kind": "written_proof",
       "covers": "support",
       "source": "proofs/BoundaryImages.md#both-division-fields-from-the-same-parameters",
       "scope": "Common field for the square pair in the mixed CM analysis. The general signed cases and transfer to lowered forms are not supplied by that calculation."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "proofs/MixedTwoDivision.md",
+      "scope": "The same labelled permutation action on both triples of roots, classification and computable finite field list, and transfer including the reducible case. On an escaping sequence the two fixed linear forms are rational and every representative of either elliptic isogeny class has the actual common irreducible 2-division field."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/MixedTwoDivision.lean",
+      "declaration": "Beal.MixedTwoDivision.signs; Beal.MixedTwoDivision.ratio; Beal.MixedTwoDivision.paired_roots; Beal.MixedTwoDivision.discriminant; Beal.MixedTwoDivision.exchange",
+      "command": "lake env lean lean/MixedTwoDivision.lean",
+      "scope": "Signed target identities, signed ratio including the sum of squares, both Cardano roots, discriminant and conjugation identities."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "proofs/OneRemainder.md#a-finite-list-of-pairs-of-binary-forms",
+      "scope": "At most 72·6^(2π(L)+1) degree-six templates in the remaining range, including the nonsplit denominator and real units."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "proofs/OneRemainder.md#what-must-escape-together",
+      "scope": "Both least labels tend to infinity in the sequence setting."
     }
   ],
-  "remaining": "Prove or delimit the common field and its transfer for all mixed placements. No CM choice, rationality of arbitrary forms or equality of division fields after lowering is assumed.",
+  "remaining": "The same full field is necessary on both fixed isogeny classes, with cyclic cubic action for δAB=−3 and S₃ otherwise. It does not identify the two forms or their actions at the large characteristics. Common-field pairs, unbounded support and isolated heights remain.",
   "related": [
     {
       "relation": "consults",

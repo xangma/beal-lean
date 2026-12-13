@@ -1,0 +1,37 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "higher-class-group-quotients-on-yao-curves",
+  "question": "How far must both class-group quotients lift at each prime?",
+  "source": "Results.md#rational-division-on-six-marked-curves",
+  "based_on": "f69fa2f616838d2606944bfedcd42cc263cbdbe1",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Any least-height primitive equality of three nonunit powers with independently reduced labels. For each q≥7 dividing the unique signed term Xᵢ take k=⌊(v_q(Xᵢ)−1)/2⌋. For each of Yao’s two marks at i let a be the largest integer ≤k for which the mark is rationally divisible by q^a."
+    }
+  ],
+  "claim": "For each twist E and each 1≤d≤k−a, does the class group of ℚ(E[q^d]) admit a Galois-equivariant surjection onto E[q^d]? Can the sum of the lost depths a times log q over the six marks be bounded explicitly in terms of log log of the height?",
+  "connection": "Missing higher quotients could restrict primes even when both first-layer maps exist. A depth bound alone need not bound the product of those primes.",
+  "method": "Test division of the rationally undivided point over higher torsion fields, local splitting at q and unramifiedness elsewhere. Use the product bound separately on each mark.",
+  "outcome": "open",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "proofs/YaoDivision.md#from-the-actual-powers-to-the-class-groups",
+      "scope": "First-layer implication and product bound. The higher torsion fields need not have degree prime to q."
+    }
+  ],
+  "remaining": "Prove the transfer or identify the obstruction. No large depth or bound on the support of simultaneous maps is assumed.",
+  "related": [
+    {
+      "relation": "depends_on",
+      "id": "companion-multiplicities-in-yao-rational-division"
+    },
+    {
+      "relation": "consults",
+      "id": "a-class-group-test-at-every-large-prime-dividing-the-even-base"
+    }
+  ]
+}
