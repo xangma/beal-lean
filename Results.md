@@ -819,9 +819,23 @@ $$
 \sum_{q≥7,\ q\mid XYH,\ q\notin S_*}r_q\log q
 \le 12\log\frac{2(h+\log 9)}{\log 2}.
 $$
-The two companion terms retain their full valuations at primes at least five where the branch index does not divide the depth. The smallest prime in a nontrivial division index gives a height gap of $(\log 2)/2$ on those division points. Neither step prescribes the prime support. The weighted product over $S_*\cup\{2,3,5\}$ required for an effective height bound is still uncontrolled. [Proof and support criterion](proofs/YaoDivision.md) · [Division record](research/records/companion-multiplicities-in-yao-rational-division.json) · [Higher quotients](research/records/higher-class-group-quotients-on-yao-curves.json)
+The two companion terms retain their full valuations at primes at least five where the branch index does not divide the depth. The smallest prime in a nontrivial division index gives a height gap of $(\log 2)/2$ on those division points. Neither step prescribes the prime support. The weighted product over $S_*\cup\{2,3,5\}$ required for an effective height bound is still uncontrolled. [Proof and support criterion](proofs/YaoDivision.md) · [Division record](research/records/companion-multiplicities-in-yao-rational-division.json) · [Higher quotients](#higher-quotients-on-six-marked-curves)
 
 Run `lake env lean lean/YaoDivision.lean` for the identities and inequalities and `uv run --with-requirements research/requirements.txt python -B tools/verify_research_records.py` for the records. The local, height and class-field arguments are written proofs.
+
+## Higher quotients on six marked curves
+
+For every primitive three-power equality and each $q\ge7$ dividing a term, let $k=\lfloor(v_q(XYH)-1)/2\rfloor$. On each of the two associated curves let $a$ be the number of rational divisions of the marked point by $q$, capped at $k$. For every $1\le d\le k-a$ the class group of $\mathbb Q(E[q^d])$ surjects equivariantly onto $E[q^d]$. Thus $q^{2d}$ divides its class number. The maps can be chosen compatibly under norms. When $a=0$ they kill the classes of all primes over $XYH$. This does not lift an arbitrary preselected map.
+
+With $U=2(\log H+\log 9)/\log 2$, the sum of $a\log q$ over all six marks and their primes is at most $3\log U$. A missing level $d\le k$ costs at least $(k-d+1)\log q$ on that curve. For $q^2>U$ no loss is possible. Depths three and four give no higher test, and no bound follows on the primes passing all levels. [Written proof](proofs/HigherYaoQuotients.md) · [Higher quotients](research/records/higher-class-group-quotients-on-yao-curves.json) · [Open norm question](research/records/norm-descent-to-untwisted-yao-torsion-fields.json)
+
+At `7feaf64` the seven new and ten prerequisite Lean checks passed. They cover algebraic and numerical steps. The CM action, local arguments and class-field theory are written proofs.
+
+```sh
+lake env lean lean/HigherYaoQuotients.lean
+lake env lean lean/YaoDivision.lean
+uv run --with-requirements research/requirements.txt python -B tools/verify_research_records.py
+```
 
 ## Full second-case exclusions for two cubes and 2-3-p
 

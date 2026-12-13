@@ -1,16 +1,16 @@
 {
   "summary": {
-    "total_records": 439,
+    "total_records": 440,
     "outcomes": {
       "bounded": 4,
       "inconclusive": 41,
       "open": 38,
-      "proved": 346,
+      "proved": 347,
       "refuted": 10
     },
     "active_cone_counts": {
-      "proofs": 190,
-      "lean": 80,
+      "proofs": 191,
+      "lean": 81,
       "scripts": 101,
       "data": 3
     }
@@ -94,6 +94,7 @@
       "proofs/GapPrimeTraces.md",
       "proofs/HalfRadical.md",
       "proofs/HeightBaseFrobenius.md",
+      "proofs/HigherYaoQuotients.md",
       "proofs/HilbertSources.md",
       "proofs/IntrinsicFactorMultipliers.md",
       "proofs/JointCuspRunge.md",
@@ -240,6 +241,7 @@
       "lean/FreyIsogenyUnitPairs.lean",
       "lean/GapPrimeTraces.lean",
       "lean/HeightBaseFrobenius.lean",
+      "lean/HigherYaoQuotients.lean",
       "lean/IntrinsicFactorMultipliers.lean",
       "lean/JointRemainderTraces.lean",
       "lean/MarkedTenSquare.lean",
@@ -5369,12 +5371,15 @@
     },
     {
       "id": "higher-class-group-quotients-on-yao-curves",
-      "outcome": "open",
-      "claim": "For each twist E and each 1≤d≤k−a, does the class group of ℚ(E[q^d]) admit a Galois-equivariant surjection onto E[q^d]? Can the sum of the lost depths a times log q over the six marks be bounded explicitly in terms of log log of the height?",
+      "outcome": "proved",
+      "claim": "For each E=E_{ν,i} and every 1≤d≤k−a, Cl(ℚ(E[q^d])) surjects Galois-equivariantly onto E[q^d]. These maps can be chosen compatibly under field norms and torsion reduction, killing all prime classes above q and bad reduction, and above XYH when a=0. The sum of a_{ν,i,q} log q over the six marks and their primes is ≤3 log U for U=2(log H+log 9)/log 2.",
       "proofs": [
+        "proofs/HigherYaoQuotients.md",
         "proofs/YaoDivision.md"
       ],
-      "lean": [],
+      "lean": [
+        "lean/HigherYaoQuotients.lean"
+      ],
       "scripts": [],
       "data": [],
       "related": [
@@ -5387,7 +5392,7 @@
           "id": "a-class-group-test-at-every-large-prime-dividing-the-even-base"
         }
       ],
-      "remaining": "Prove the transfer or identify the obstruction. No large depth or bound on the support of simultaneous maps is assumed."
+      "remaining": "The guarantee is empty at a=k. It produces compatible maps without prescribing any first map. At multiplicities three and four there is no higher test. No bound follows on the primes with both towers full, or on the weighted support of simultaneous first maps required by the height criterion. Isolated equalities and Beal remain open."
     },
     {
       "id": "how-a-prime-dividing-the-right-base-splits",
@@ -6698,6 +6703,32 @@
         }
       ],
       "remaining": "The designated value in these controls is not a global p-th power. They establish the limit of the companion-place tests and do not refute the effective vanishing question for actual primitive Beal equalities."
+    },
+    {
+      "id": "norm-descent-to-untwisted-yao-torsion-fields",
+      "outcome": "open",
+      "claim": "For both curves, can a nonzero scalar component of the first-layer map pulled to Cl(L) by norm from L to Kν factor through the norm to Cl(Bq)? Determine the obstruction from the actual twists in every placement.",
+      "proofs": [
+        "proofs/HigherYaoQuotients.md"
+      ],
+      "lean": [],
+      "scripts": [],
+      "data": [],
+      "related": [
+        {
+          "relation": "depends_on",
+          "id": "higher-class-group-quotients-on-yao-curves"
+        },
+        {
+          "relation": "consults",
+          "id": "prime-beyond-three-in-the-cube-free-product"
+        },
+        {
+          "relation": "consults",
+          "id": "prime-away-from-six-in-the-fourth-power-free-part"
+        }
+      ],
+      "remaining": "Decide if the equation supplies simultaneous descent or obstructs it. A failed descent does not exclude the equality. The weighted support of simultaneous maps remains uncontrolled."
     },
     {
       "id": "norm-one-class-of-the-designated-power",

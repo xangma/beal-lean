@@ -6,11 +6,11 @@
 
 ## Current direction
 
-### How far must both class-group quotients lift at each prime?
+### Can both class-group maps descend to a field depending only on the prime?
 
-Every primitive counterexample gives [six marked elliptic curves](proofs/YaoDivision.md), two for each term. At a prime $q≥7$ dividing a term, each curve gives a test. If a particular map from a class group to the curve’s $q$-torsion is missing, the marked point must be divisible by a power of $q$ over the rationals. The other two terms constrain that division. Together the tests bound the total logarithmic contribution of primes missing either map by $12\log(2(\log H+\log 9)/\log 2)$, where $H=X+Y$.
+Every primitive equality gives [six marked curves](proofs/YaoDivision.md), two per term. For each prime $q\ge7$ dividing a term with multiplicity $r$, put $k=\lfloor(r-1)/2\rfloor$ and $U=2(\log H+\log 9)/\log 2$. If $q^2>U$, [both curves force class-group quotients](proofs/HigherYaoQuotients.md) onto all their $q^d$-torsion for every $1\le d\le k$. Multiplicities three and four give only the first level. The product of distinct primes missing any required level is at most $U^3$.
 
-**Open step.** At primes with both maps, does the multiplicity of $q$ force maps onto higher $q$-power torsion after accounting for rational division? This matters even when all primes above five pass both first tests. A bound on their weighted product [would give a computable height cutoff](proofs/YaoDivision.md#scope). No such bound is known here. [Research record](research/records/higher-class-group-quotients-on-yao-curves.json)
+**Open step.** The fields in these tests depend on the unknown terms. Can the field norm carry information from both first levels to the corresponding untwisted curves, which are fixed in advance? The equation does not supply this transfer just by placing the fields in a common extension. Even complete success at every level leaves the [weighted support needed for a height cutoff](proofs/YaoDivision.md#scope) uncontrolled. [Research record](research/records/norm-descent-to-untwisted-yao-torsion-fields.json)
 
 **Fallback.** With bounded prime support for the cube remainder of one term and the squarefree parts of the other two, [the mixed comparison](proofs/MixedTwoDivision.md) forces one irreducible 2-division field on both lowered forms for sufficiently large companion labels. Pairs sharing the field remain possible. The equation supplies no fixed support bound.
 
@@ -108,7 +108,8 @@ flowchart TD
     FORMSI --> MIXCMPAIR["Two mixed CM matches require<br/>odd squares and a common 2-division field"]
     FORMSI -->|Large mixed labels at fixed support| MIXDIV["Both forms share an irreducible<br/>2-division field even without CM"]
     B -->|Six marked curves| YAODIV["Primes missing either map contribute<br/>at most logarithmically in log H"]
-    YAODIV -.-> YAOLIFT["Active · Must both maps lift<br/>to higher prime powers?"]
+    YAODIV --> YAOLIFT["Both curves force higher quotients<br/>up to the depth left by rational division"]
+    YAOLIFT -.-> YAONORM["Active · Can both first maps descend<br/>to fields independent of the bases?"]
     YAODIV -.->|Need a weighted bound on primes with both maps| YAOCUT["An effective height cutoff<br/>would leave a finite search"]
     H -->|Test the wider estimate on Nitaj’s cubic| CP["On the Cohn family the estimate forces<br/>a large product of new primes of multiplicity one"]
     CP -.-> CH["Parked · Prove the wider height estimate<br/>along the Cohn family"]
@@ -413,7 +414,7 @@ flowchart TD
     BCP -->|Three distinct primes in every remaining failure| WDP["Each term prime to six has two<br/>distinct whole prime exponents"]
     WDP -->|Each label is its only odd witness| WQG["Both primes satisfy mutual congruences<br/>modulo their squares"]
     WDP -.-> WRP["Parked · Force a different odd witness<br/>at one of the two whole prime exponents"]
-    class YAOLIFT active
+    class YAONORM active
 click B "lean/Beal.lean"
 click SC "#a-smaller-sum-in-the-same-square-classes"
 click SM "#minimum-height-conic-descent"
@@ -536,7 +537,8 @@ click GLOBIMG "#quartic-global-images"
 click MIXCMPAIR "#mixed-global-images"
 click MIXDIV "#mixed-field-transfer"
 click YAODIV "#yao-division"
-click YAOLIFT "#current-direction"
+click YAOLIFT "#yao-higher"
+click YAONORM "#current-direction"
 click YAOCUT "#yao-division"
 click B3T "#all-three-exponents-on-total-witness-failure"
 click WTF "#wieferich-restrictions-on-total-witness-failure"
@@ -767,6 +769,7 @@ Each route links to its hypotheses and evidence. The [full results catalogue](Re
 | <a name="wieferich-restrictions-on-total-witness-failure"></a>Wieferich restrictions on total witness failure | Verifying $C(1093)$ and $C(3511)$ bars $1093$ and $3511$ from dividing $v_2(E)$ or labelling $E$, forcing $P(D)>1.34\times10^{16}$ for any even or shared prime label $\ge5$, collapsing $P(D)\le1.34\times10^{16}$ and $\max I\le6.7\times10^{15}$ onto the disjoint all-Wieferich branch, and requiring two unknown Wieferich primes $>6.7\times10^{15}$ for any extra label $>(4M(D))^g$. [Proof](proofs/WieferichTotalFailure.md) · [Python](scripts/verify_wieferich_even_label.py) · [Lean](lean/WieferichTotalFailure.lean) · [Record](research/records/wieferich-restrictions-on-total-witness-failure.json) |
 | <a name="companion-exponent-from-a-retained-prime"></a>A second exponent from a retained prime | For any actual prime exponent $p\ge5$, let $L$ bound all odd primes $\ell\ne p$ whose multiplicity in $XYH$ is indivisible by $p$. Every reduced label $r$ on a term containing such a prime satisfies $r\le B(p,L)$. This covers all placements and includes $\ell=3$. No bound on the primes of the designated base is needed. [Written proof](proofs/CompanionExponent.md) · [Lean identities](lean/CompanionExponent.lean) · [Record](research/records/companion-exponent-from-a-retained-prime.json) |
 | <a name="one-remainder-bound"></a>One controlled term | A bounded label or eligible prime on either companion gives finitely many heights at fixed cutoff. Local powers alone cannot force such a prime. [Proof](proofs/OneRemainder.md) · [Result](research/records/one-controlled-remainder-and-a-bounded-companion.json) · [Controls](research/records/missing-trace-primes-with-one-controlled-remainder.json) |
+| <a name="yao-higher"></a>Higher class-group quotients | The same rational point gives compatible quotients through the available levels. The total lost depth weighted by log prime is at most $3\log U$. Primes passing every level can still carry unbounded support. [Proof](proofs/HigherYaoQuotients.md) · [Record](research/records/higher-class-group-quotients-on-yao-curves.json) |
 | <a name="yao-division"></a>Six rational division tests | Full companion depths persist at the selected primes. The total outside the simultaneous maps is bounded. Their weighted support remains open. [Proof and cutoff criterion](proofs/YaoDivision.md) · [Record](research/records/companion-multiplicities-in-yao-rational-division.json) |
 | <a name="mixed-field-transfer"></a>Mixed fields without CM | All signed placements share the actual 2-division field. The transfer to both lowered forms uses the explicit label threshold. [Proof](proofs/MixedTwoDivision.md) · [Record](research/records/effective-transfer-and-irreducibility-of-the-mixed-two-torsion.json) |
 | <a name="quartic-global-images"></a>Global quartic images | Above the stated threshold, either the height has full projective image or the even target rules out CM at 2. [Proof](proofs/BoundaryImages.md#the-quartic-comparison) · [Record](research/records/large-projective-image-at-a-quartic-height-target.json) |
