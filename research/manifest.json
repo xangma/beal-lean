@@ -1,16 +1,16 @@
 {
   "summary": {
-    "total_records": 442,
+    "total_records": 443,
     "outcomes": {
       "bounded": 4,
       "inconclusive": 41,
       "open": 38,
-      "proved": 349,
+      "proved": 350,
       "refuted": 10
     },
     "active_cone_counts": {
-      "proofs": 193,
-      "lean": 83,
+      "proofs": 194,
+      "lean": 84,
       "scripts": 101,
       "data": 3
     }
@@ -202,6 +202,7 @@
       "proofs/UniformParity.md",
       "proofs/UnmatchedDyadicPowers.md",
       "proofs/VaryingPrime.md",
+      "proofs/WeightedRadicalCost.md",
       "proofs/WholeBaseLogarithms.md",
       "proofs/WholeFreySpaces.md",
       "proofs/WieferichTotalFailure.md",
@@ -289,6 +290,7 @@
       "lean/ThreePowers.lean",
       "lean/TotalWitnessFailure.lean",
       "lean/TwiceSquareHalfPowers.lean",
+      "lean/WeightedRadicalCost.lean",
       "lean/WholeBaseLogarithms.lean",
       "lean/WieferichTotalFailure.lean",
       "lean/WitnessThrough3510.lean",
@@ -6029,6 +6031,40 @@
       "remaining": "The examples have nonzero defect, Z/H→0 for the smaller summand, and r/k→∞. A linear bound for genuine equalities, or for the stricter relaxation with comparable labels and both summands in the middle third, remains open here. When min(X,Y)<2^(kβ+2), size and divisibility force exact equality and give no independent contradiction."
     },
     {
+      "id": "least-largest-base-prime-at-positive-radical-exponent",
+      "outcome": "open",
+      "claim": "Do effective absolute C,A>0 give log log H ≤ C ρ^(−A) P*? Test the signed polynomial estimates for an arbitrary chosen base and give the strongest explicit uniform substitute if they fall short.",
+      "proofs": [
+        "proofs/MedianBasePrime.md"
+      ],
+      "lean": [],
+      "scripts": [],
+      "data": [],
+      "related": [
+        {
+          "relation": "consults",
+          "id": "radical-cost-of-the-weighted-support-test"
+        },
+        {
+          "relation": "consults",
+          "id": "median-base-prime-at-positive-radical-exponent"
+        },
+        {
+          "relation": "consults",
+          "id": "height-from-any-base-with-bounded-median"
+        },
+        {
+          "relation": "consults",
+          "id": "prime-divisor-growth-on-the-radical-exceptions"
+        },
+        {
+          "relation": "consults",
+          "id": "height-from-one-base-with-varying-companion-exponents"
+        }
+      ],
+      "remaining": "Can the varying second companion label be controlled sharply enough? Do not assume a second bounded label, prescribed smooth term or fixed radical exponent."
+    },
+    {
       "id": "level-129-frey-congruence-index",
       "outcome": "proved",
       "claim": "The index η_f([g]) is exactly 5. The curve has conductor 129=3·43 and minimal discriminant 3^6·43^2. Both forms have signs +1 at 3 and −1 at 43. The index prime divides neither input exponent, the level, nor either bad discriminant valuation.",
@@ -8465,12 +8501,15 @@
     },
     {
       "id": "radical-cost-of-the-weighted-support-test",
-      "outcome": "open",
-      "claim": "Does every such pruning obey an effective lower bound on W in terms of log R and the radical left after removing the two largest primes? In particular can the weighted target hold at arbitrarily large heights with R≥H^γ for fixed γ>0, or with the remaining radical larger than a fixed power of h?",
+      "outcome": "proved",
+      "claim": "Let Lᵢ=log(Rᵢ/gcd(Rᵢ,30)), F=(∑Lᵢ−4 log U)₊ and Fᵢ=(Lᵢ−12(log U)/eᵢ)₊. Every admissible pruning has W≥max{6(log 5)F, R(log p₁)(log p₂)/(U⁴p₁p₂), 30∑ᵢ<ⱼ Fᵢ Fⱼ, 15F(F−log p₁)₊}. Thus the extra weighted target requires log R/h≤(log 30+4 log U)/h+T/(6(log 5)λ^(2+η)) and R/(p₁p₂)≤U⁴Th/(λ^(2+η) log p₁ log p₂). For R≥H^γ, fixed γ>0, it can hold only for h≤max{(32/γ)², exp((T/(3γ log 5))^(1/(2+η))−1)}.",
       "proofs": [
-        "proofs/SplitYaoSupport.md"
+        "proofs/SplitYaoSupport.md",
+        "proofs/WeightedRadicalCost.md"
       ],
-      "lean": [],
+      "lean": [
+        "lean/WeightedRadicalCost.lean"
+      ],
       "scripts": [],
       "data": [],
       "related": [
@@ -8487,7 +8526,7 @@
           "id": "height-from-three-prime-supports"
         }
       ],
-      "remaining": "Test the direct radical obstruction, including a changing radical exponent. An upper bound or a different route for unrestricted equalities is still needed."
+      "remaining": "The pruning argument excludes no equality on its own. There is no assumed positive lower bound for log R/log H. Small, concentrated radicals are subject only to necessary conditions here. No weighted upper bound, guaranteed omission or means of enforcing the optimal deletion on the genuine quotient sets follows."
     },
     {
       "id": "radical-when-all-three-pairs-fail",

@@ -8,26 +8,45 @@
   "hypotheses": [
     {
       "role": "setting",
-      "statement": "Any least-height primitive equality X+Y=H in nonunit powers with independent reduced labels. Write h=log H, R=rad(XYH). Allow any retained set of actual prime divisors together with 2,3,5 whose omitted full logarithmic mass is at most 12 log(2(h+log 9)/log 2). The top split set qualifies."
+      "statement": "Every primitive X+Y=H in three nonunit powers Nᵢ with independent labels eᵢ≥3, including a least counterexample. Write h=log H, λ=1+log h, U=2(h+log 9)/log 2, Rᵢ=rad(Nᵢ), R=rad(XYH), and p₁>p₂ for the two largest actual primes of R. Allow any omitted subset of the prime divisors ℓ≥7 of R with ∑ vℓ(XYH) log ℓ≤12 log U. Retain 2,3,5 and all remaining prime divisors of R. W multiplies the two largest retained logarithms by all other retained primes."
+    },
+    {
+      "role": "reported",
+      "statement": "Both split quotient sets, including the version requiring each quotient on the top torsion field, satisfy this budget.",
+      "source": "proofs/SplitYaoSupport.md#full-mass-including-shallow-depths"
     },
     {
       "role": "extra",
       "statement": "For the conditional implications only, assume W(S)≤T h/(1+log h)^(2+η) for fixed effective T≥1 and η>0. This bound is not supplied by the equation."
     }
   ],
-  "claim": "Does every such pruning obey an effective lower bound on W in terms of log R and the radical left after removing the two largest primes? In particular can the weighted target hold at arbitrarily large heights with R≥H^γ for fixed γ>0, or with the remaining radical larger than a fixed power of h?",
-  "connection": "Measure what a proof based on omitting primes must first establish about all three bases, independently of the class-group construction. Failure of the test does not exclude the equality.",
-  "method": "Charge omitted distinct primes using the actual power multiplicities. Compare the ordered products and logarithms before and after omission, allowing the largest primes to move between terms. Avoid invoking the height cutoff itself.",
-  "outcome": "open",
+  "claim": "Let Lᵢ=log(Rᵢ/gcd(Rᵢ,30)), F=(∑Lᵢ−4 log U)₊ and Fᵢ=(Lᵢ−12(log U)/eᵢ)₊. Every admissible pruning has W≥max{6(log 5)F, R(log p₁)(log p₂)/(U⁴p₁p₂), 30∑ᵢ<ⱼ Fᵢ Fⱼ, 15F(F−log p₁)₊}. Thus the extra weighted target requires log R/h≤(log 30+4 log U)/h+T/(6(log 5)λ^(2+η)) and R/(p₁p₂)≤U⁴Th/(λ^(2+η) log p₁ log p₂). For R≥H^γ, fixed γ>0, it can hold only for h≤max{(32/γ)², exp((T/(3γ log 5))^(1/(2+η))−1)}.",
+  "connection": "Even optimal omissions under the proved budget cannot establish the proposed weighted upper bound at unbounded heights with positive radical exponent bounded away from zero. Such a strategy would need an independent exclusion there and in every range violating the necessary tail and distribution bounds. The test failing leaves the equality open.",
+  "method": "Price omissions by the true depths and give an exact minimum over retained leaders and remaining affordable deletions. Compare the logarithmic discounts under reordering. Bound W below by a linear sum and a sum over distinct pairs of retained prime logarithms, then regroup by original term. Work directly with the changing ratio log R/h. The unit-equation cutoff is never used.",
+  "outcome": "proved",
   "evidence": [
     {
       "kind": "written_proof",
       "covers": "support",
       "source": "proofs/SplitYaoSupport.md#full-mass-including-shallow-depths",
       "scope": "The full omitted-mass budget for the split test at arbitrary height."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "proofs/WeightedRadicalCost.md",
+      "scope": "All admissible pruning choices, including no omissions, reordering and the mandatory small primes. Depth-sensitive costs, inequalities (1)–(5), explicit thresholds (6)–(9) and concentration on one prime near the upper scale for log R/h. The weighted upper condition is extra throughout."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/WeightedRadicalCost.lean",
+      "declaration": "Beal.WeightedRadicalCost.distinct_price; Beal.WeightedRadicalCost.price_bound; Beal.WeightedRadicalCost.reorder; Beal.WeightedRadicalCost.linear_cost; Beal.WeightedRadicalCost.pair_cost; Beal.WeightedRadicalCost.three_owners; Beal.WeightedRadicalCost.outside_largest; Beal.WeightedRadicalCost.positive_exponent",
+      "command": "lake env lean lean/WeightedRadicalCost.lean",
+      "scope": "Finite sums at actual depths, monotonicity of log(x)/x, linear and quadratic costs from ordered logarithms, the cross-term and outside-largest comparisons, and the positive-exponent threshold from its real inequalities. The reductions to these hypotheses and the growth conclusions are written proofs."
     }
   ],
-  "remaining": "Test the direct radical obstruction, including a changing radical exponent. An upper bound or a different route for unrestricted equalities is still needed.",
+  "remaining": "The pruning argument excludes no equality on its own. There is no assumed positive lower bound for log R/log H. Small, concentrated radicals are subject only to necessary conditions here. No weighted upper bound, guaranteed omission or means of enforcing the optimal deletion on the genuine quotient sets follows.",
   "related": [
     {
       "relation": "depends_on",

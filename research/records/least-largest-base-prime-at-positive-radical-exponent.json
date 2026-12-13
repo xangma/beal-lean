@@ -1,0 +1,49 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "least-largest-base-prime-at-positive-radical-exponent",
+  "question": "How large must the largest prime of each base be in terms of the radical exponent?",
+  "source": "Results.md#limits-of-discarding-primes",
+  "based_on": "57d35d8cf7a9502df9817d287923057150a2c85c",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Any least-height primitive three-power sum X+Y=H with independent reduced labels and nonunit bases. Write ρ=log rad(XYH)/log H and P* for the least of the three largest base primes. Use the actual ρ, with no positive lower bound assumed."
+    }
+  ],
+  "claim": "Do effective absolute C,A>0 give log log H ≤ C ρ^(−A) P*? Test the signed polynomial estimates for an arbitrary chosen base and give the strongest explicit uniform substitute if they fall short.",
+  "connection": "This would force large primes on every term where discarding primes fails at positive radical exponent. It would bound height for bounded P* and ρ bounded below, leaving simultaneous growth and small ρ open.",
+  "method": "Separate the case where the chosen base accounts for much of the radical. Otherwise select a companion with bounded label in terms of ρ and track the degree and exponent costs in the signed superelliptic equation in every placement.",
+  "outcome": "open",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "proofs/MedianBasePrime.md#a-linear-bound-at-positive-radical-exponent",
+      "scope": "The estimate for the median of the largest base primes. It does not control their minimum."
+    }
+  ],
+  "remaining": "Can the varying second companion label be controlled sharply enough? Do not assume a second bounded label, prescribed smooth term or fixed radical exponent.",
+  "related": [
+    {
+      "relation": "consults",
+      "id": "radical-cost-of-the-weighted-support-test"
+    },
+    {
+      "relation": "consults",
+      "id": "median-base-prime-at-positive-radical-exponent"
+    },
+    {
+      "relation": "consults",
+      "id": "height-from-any-base-with-bounded-median"
+    },
+    {
+      "relation": "consults",
+      "id": "prime-divisor-growth-on-the-radical-exceptions"
+    },
+    {
+      "relation": "consults",
+      "id": "height-from-one-base-with-varying-companion-exponents"
+    }
+  ]
+}
