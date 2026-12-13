@@ -1,0 +1,145 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "global-rank-and-inertia-of-the-binomial-ratio-span",
+  "question": "How much of the canonical binomial ratio span survives all inertia restrictions?",
+  "source": "BinomialRatioInertia.md#exact-test-at-every-height",
+  "based_on": "445141e2e35a3a6e33ace956986bdc1fd8d1c877",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Any primitive equality in three nonunit powers V^k−εU^a=δZ^m with the actual signs, reduced labels a,k each four or an odd prime, and m>k prime. No height or ordering restriction on a. Set α^k=εU^a, ζ a primitive kth root, with the canonical choices of BinomialFactorOrders. Write K=ℚ(ζ,α), M=K(μ_m), F_i=V−ζⁱα, R=F_0/F_1."
+    },
+    {
+      "role": "extra",
+      "statement": "R has no mth root in K. Consider only the span W of its conjugates modulo mth powers over M."
+    }
+  ],
+  "claim": "W equals the span of all factors. For odd k with irrational α its dimension is k−1, and the unramified kernel is all of W exactly if k∤Z and all characteristic tests pass, zero otherwise. At k=4 use the opposite plane and alternating line separately. At rational α use the squarefree cyclic polynomial P_G for global activity, removing lcm(P_k,P_m) for the local losses. These give exact ranks in all cases. Every surviving class splits above kmUV and the dual of the kernel is a quotient of the class group with those primes inverted.",
+  "connection": "With gcd(k,Z)=1 and either a v_m(U)>k or m² dividing V the missing root forces a nonzero unramified quotient. With full translations and gcd(k,Z)>1 even the entire conjugate span supplies none. The alternatives constrain this construction at every height.",
+  "method": "Use the connected affine orbit of edges and the signed product, then the multiplicity-free constituent decomposition. Test each global component by an element power test and its inertia by integral valuations above k and Frobenius digits or exact lifting depths at m. Include reducible actions, m dividing Z, and the local quartic exception without ordering a below m.",
+  "outcome": "proved",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "BinomialRatioInertia.md",
+      "scope": "Galois span of the single canonical ratio, local inertia kernels over K(μ_m) above k and m, split places, ranks and class-group quotient. The missing-root branch is conditional. No assertion that an equality realizes or avoids all zero-kernel cases."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "BinomialFactorOrders.md#ideal-and-element-tests",
+      "scope": "Canonical affine action, common prime depths and ordinary ideal and unit test."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "RadicalInertia.md#when-both-outside-degrees-are-prime-to-the-largest-exponent",
+      "scope": "Earlier local splitting and irreducible-module tests with both outside degrees below m. The new proof handles the independent label and component tests."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "PowerRadicals.md#an-integral-polynomial-test",
+      "scope": "Finite logarithm and partial fractions for the one-ordering obstruction when m is prime to UV."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://perso.imj-prg.fr/loic-merel/wp-content/uploads/merel-pub/winding.pdf#page=2",
+      "scope": "Darmon–Merel, Main Theorem part 2, excludes the primitive nontrivial signed fifth powers summing to a square at k=4 and m=a v_m(U)=5."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://www.jmilne.org/math/CourseNotes/CFT.pdf#page=235",
+      "scope": "Milne, Kummer theory appendix, for duality with the abelian extension over the field containing μ_m."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://www.jmilne.org/math/CourseNotes/CFT.pdf#page=168",
+      "scope": "Milne, Hilbert class field and the ideal class group for the unramified quotient."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "BinomialRatioInertia.lean",
+      "declaration": "Beal.BinomialRatioInertia.span_of_differences",
+      "command": "lake env lean BinomialRatioInertia.lean",
+      "scope": "Recovers every class from differences when the total is zero and the number of factors is invertible."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "BinomialRatioInertia.lean",
+      "declaration": "Beal.BinomialRatioInertia.cyclic_kernel",
+      "command": "lake env lean BinomialRatioInertia.lean",
+      "scope": "Computes the annihilator modulo a polynomial after a common factor is cancelled, given coprimality of the remaining factors."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "BinomialRatioInertia.lean",
+      "declaration": "Beal.BinomialRatioInertia.quartic_projections",
+      "command": "lake env lean BinomialRatioInertia.lean",
+      "scope": "Recovers four times the first class from the opposite difference and alternating sum when the four classes total zero."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "BinomialRatioInertia.lean",
+      "declaration": "Beal.BinomialRatioInertia.quartic_depths",
+      "command": "lake env lean BinomialRatioInertia.lean",
+      "scope": "Arithmetic of the two projected valuations at a high dyadic index, given the local depths."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "BinomialRatioInertia.lean",
+      "declaration": "Beal.BinomialRatioInertia.quartic_logs",
+      "command": "lake env lean BinomialRatioInertia.lean",
+      "scope": "Both quartic logarithmic combinations from the product and adjacent entries when m divides Z."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "BinomialRatioInertia.lean",
+      "declaration": "Beal.BinomialRatioInertia.deep_threshold",
+      "command": "lake env lean BinomialRatioInertia.lean",
+      "scope": "Strict local lifting inequality d/k > m/(m−1) when d ≥ k+1 and k+1 < m."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "ThreePowers.lean",
+      "declaration": "Beal.radical_partial_fraction_bound",
+      "command": "{ printf 'import Mathlib.Tactic\\nnamespace Beal\\nopen Polynomial\\n'; sed -n '/^theorem radical_partial_fraction_bound /,/^$/p' ThreePowers.lean; printf '#print axioms radical_partial_fraction_bound\\nend Beal\\n'; } | lake env lean --stdin",
+      "scope": "Earlier numerator zero bound for a sum of simple fractions. The recorded command replays only that declaration."
+    }
+  ],
+  "remaining": "A nonzero kernel on every actual input would require excluding the zero-kernel patterns or forcing an active passing component in the reducible cases. This gives neither the realization of any such pattern by a counterexample nor a class number bound, an order prime on U or an exclusion of Beal equalities.",
+  "related": [
+    {
+      "relation": "consults",
+      "id": "unramified-combinations-of-binomial-factor-ratios"
+    },
+    {
+      "relation": "depends_on",
+      "id": "mass-of-order-primes-from-a-binomial-factor-root"
+    },
+    {
+      "relation": "depends_on",
+      "id": "even-cubic-reduction-for-a-fourth-power-and-a-square"
+    },
+    {
+      "relation": "depends_on",
+      "id": "specified-radicals-at-the-largest-exponent"
+    },
+    {
+      "relation": "depends_on",
+      "id": "ramification-for-three-distinct-exponents"
+    }
+  ]
+}

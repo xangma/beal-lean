@@ -17,7 +17,7 @@
   ],
   "claim": "In the span of the conjugates of R modulo mth powers over K(μ_m), must some nonzero class give an everywhere unramified extension on adjoining its mth root? Determine the global rank and the kernel after imposing local unramifiedness.",
   "connection": "A forced nonzero kernel would give a class-group constraint in the missing-root case. It would not itself force the prime on U or exclude a primitive equality.",
-  "method": "Compare the permutation action on the factors with the local ramification maps at primes above km. Account for the product relation, smaller Galois actions and persistence after adjoining roots of unity.",
+  "method": "Use the signed product and connected orbit to compute the factor module. Test ordinary global activity and local inertia component by component at k and m over K(μ_m). Compare the resulting exact kernel with what the three whole powers force.",
   "outcome": "open",
   "evidence": [
     {
@@ -25,9 +25,15 @@
       "covers": "support",
       "source": "BinomialFactorOrders.md#ideal-and-element-tests",
       "scope": "The ideal and ordinary-unit tests for the canonical ratio. They do not decide the inertia kernel on its full orbit."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "BinomialRatioInertia.md",
+      "scope": "Galois span of the single canonical ratio, local inertia kernels over K(μ_m) above k and m, split places, ranks and class-group quotient. The missing-root branch is conditional. No assertion that an equality realizes or avoids all zero-kernel cases."
     }
   ],
-  "remaining": "Decide what exact addition forces, distinguishing a conditional local test from a contradiction. A class-group upper bound is not assumed.",
+  "remaining": "The kernel is now computable at the point. For example full translations with gcd(k,Z)>1 force zero kernel, whereas gcd(k,Z)=1 with a v_m(U)>k or m² dividing V leaves the whole nonzero span. No proof forces a nonzero kernel in general, or exhibits a primitive three-power equality with zero kernel. In the smaller modules the global activity of the locally surviving constituents still matters.",
   "related": [
     {
       "relation": "depends_on",
