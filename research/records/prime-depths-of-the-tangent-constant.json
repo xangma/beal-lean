@@ -1,0 +1,62 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "prime-depths-of-the-tangent-constant",
+  "question": "What do repeated labels force on the tangent ceiling, and how deep can the constant be on simultaneous local solutions with distinct labels?",
+  "source": "TangentDepths.md#two-equal-labels-force-a-large-ceiling",
+  "based_on": "bbc045cc71d9fcd8d8b9884341393c2f2aab8309",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Any primitive positive X=A^r, Y=B^s, H=C^u=X+Y with independent reduced labels 4 or odd primes. Includes a hypothetical least-height input without using minimality."
+    },
+    {
+      "role": "reported",
+      "statement": "Any transverse endpoint satisfying powered addition and dropping height after normalization requires U_*(|K₀|)>Θ^min(r,s). U_L requires retention and U allows arbitrary relabelling. The input supplies no such endpoint.",
+      "source": "TangentNormalization.md#local-ceilings-and-surviving-indices"
+    },
+    {
+      "role": "extra",
+      "statement": "For the separate local test replace global primitivity by unit bases at a finite nonempty set of primes. Labels are distinct. At each prime remove the common p-power p^c from the three differences and require all three resulting differences to be units."
+    }
+  ],
+  "claim": "With labels k,k,l and l≠k every primitive input satisfies U≥U_L>Θ^k in all placements. With distinct labels the signed valuation rules hold and every tuple of finite depths d_p>c at the selected primes occurs simultaneously for K₀ on one exact positive integer equality primitive at those primes.",
+  "connection": "The ceiling alone cannot exclude a drop for two equal labels on a hypothetical input. For distinct labels even simultaneous local power conditions impose no absolute cap at ordinary primes.",
+  "method": "Remove at most one prime factor from the singleton base, compensate the gradient content by factoring the repeated powers, and compare with the height gap. For distinct labels split by support and use CRT on the term ratio and the scale exponents.",
+  "outcome": "proved",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "TangentDepths.md",
+      "scope": "All placements, including label 4. Conditional repeated-label inequality, distinct-label depth formulas and simultaneous local construction with explicit global gcd."
+    },
+    {
+      "kind": "computation",
+      "covers": "support",
+      "source": "verify_tangent_depths.py",
+      "command": "python3 -B verify_tangent_depths.py",
+      "domain": "All ordered distinct triples from 3,4,5,7,11,13. Eligible primes among 3,5,7,11,13,17,19 with depth increments cycling through 1,2,100. All ordered distinct pairs from the same labels with singleton base 2 through 256.",
+      "scope": "120 exact scale constructions with 708 local depths and 7650 repeated-label content checks. The latter check divisibilities only."
+    }
+  ],
+  "remaining": "No primitive global realization of the prescribed depths, no comparison with primitive height for distinct labels and no transverse endpoint follow.",
+  "related": [
+    {
+      "relation": "extends",
+      "id": "common-factors-on-an-integer-tangent-line"
+    },
+    {
+      "relation": "consults",
+      "id": "normalization-after-a-transverse-tangent-step"
+    },
+    {
+      "relation": "depends_on",
+      "id": "positive-integer-endpoints-in-the-affine-tangent-plane"
+    },
+    {
+      "relation": "consults",
+      "id": "rational-descent-maps-using-the-three-bases"
+    }
+  ]
+}
