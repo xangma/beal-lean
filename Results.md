@@ -1656,6 +1656,10 @@ Run `lake env lean ThreePowers.lean`. The full file passed with `Beal.wronskian_
 
 [Research record](research/records/why-the-derivative-product-does-not-bound-the-height.json)
 
+## Large prime coordinates on Wronskian layers
+
+Let $P>Q$ be the largest support primes, $L=\log_2 H$ and $\Delta$ the least positive attained Wronskian. For $P\le H^{8/25}$ the earlier bound gives $M/M_*-1<H^{-2/525}L^3$. Otherwise retain $P$ and also $Q$ if $Q>H^{3/10}$. These primes each occur exactly three times in the product of the terms. At $W=j\Delta$, $j\ge1$, let $T_j$ be the least maximum absolute value of their compatible integer lifts. The integer minimum on that layer is between $K_j=\max(jM_*,T_j)$ and $(1+4H^{-1/50}+L^4H^{-1/42})K_j$. Thus the effective uniform ratio $1+o(1)$ still requires $T_1\le(1+o(1))M_*$. The forced residues alone do not supply this size bound. [Proof and lift test](WronskianLifts.md) · [Lean checks](WronskianLifts.lean) · [Proved reduction](research/records/large-prime-lifts-on-wronskian-layers.json) · [Open estimate](research/records/uniform-integer-derivative-ratio.json)
+
 ## Exact spread of integer tangents
 
 For a primitive $A^r+B^s=C^u=H$ with independent reduced labels let $L=\operatorname{lcm}(r,s,u)$, $E=(LA/r,LB/s,LC/u)$ and $G=(rA^{r-1},sB^{s-1},-uC^{u-1})$. Write $d,g$ for their respective coordinate gcds. Among integer $v=(x,y,z)$ perpendicular to $G$ and outside $\mathbb Q E$, the minimum range of $rx/A,sy/B,uz/C$ is exactly $rsu\,dH/(LgABC)>1$. It exceeds the error allowed by choosing either neighbouring integer in each coordinate of any multiple of $E$. Thus every tangent obtained that way is radial. This rules out only the rounding construction. [Proof and gcd cases](TangentSpread.md) · [Lean checks](TangentSpread.lean) · [Small heights](verify_tangent_spread.py) · [Research record](research/records/exact-spread-of-integer-tangents.json)

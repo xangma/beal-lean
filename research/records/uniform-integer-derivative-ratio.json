@@ -1,0 +1,42 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "uniform-integer-derivative-ratio",
+  "question": "Does M/M_* tend effectively to one uniformly over primitive three-power equalities?",
+  "source": "WronskianLifts.md#higher-layers-and-the-gap",
+  "based_on": "21b9c59501f71b188176ded8219a5a0118fb652d",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Any primitive positive A^r+B^s=C^u=H with independent labels 4 or odd primes, including a hypothetical least counterexample. Put X=A^r, Y=B^s, R=rad(XYH), L=log₂ H, and P>Q the largest two support primes. Use every prime coordinate with its actual multiplicity."
+    },
+    {
+      "role": "reported",
+      "statement": "The full additive lattice gives the positive generator Δ of W=XY(z₂−z₁), integer ν=RΔ/(XYH), real minimum M_* at Δ and the earlier upper ratio 1+RPL³/H.",
+      "source": "PowerWronskian.md#the-full-lattice-and-its-zero-wronskian-sublattice"
+    }
+  ],
+  "claim": "For every positive rational ε an effective height threshold suffices for M≤(1+ε)M_* for every such primitive equality, including RPL³≥H.",
+  "connection": "This would determine the integer cost of a nonzero Wronskian asymptotically from the real first layer. The estimate alone does not exclude primitive equalities.",
+  "method": "Use the earlier estimate on the complementary range and reduce the large-prime layers to an effective bound on the least maximum of compatible first-layer lifts.",
+  "outcome": "open",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "WronskianLifts.md",
+      "scope": "Effective complementary bounds and a necessary and sufficient first-layer lift size condition. The size condition is not established."
+    }
+  ],
+  "remaining": "Control the compatible first-layer residues relative to Hν/(Rσ) for the surviving large cube primes, including possible simultaneous constraints on two primes. A lift exists on every layer, with no demonstrated uniform size bound of the required strength.",
+  "related": [
+    {
+      "relation": "depends_on",
+      "id": "large-prime-lifts-on-wronskian-layers"
+    },
+    {
+      "relation": "consults",
+      "id": "why-the-derivative-product-does-not-bound-the-height"
+    }
+  ]
+}
