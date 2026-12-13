@@ -1,0 +1,87 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "rational-descent-maps-using-the-three-bases",
+  "question": "Can rational functions of the three bases give more universal descent maps than rational functions of the marked parameter for pairwise distinct labels?",
+  "source": "BaseRatioDescent.md#statement",
+  "based_on": "a6d8d7219ca3d340cf50c4f02d6aa5254f5c9e21",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "On the affine surface A^r+B^s=C^u over Q let r,s,u independently be 4 or an odd prime. Put t=A^r/C^u. For specialization take a primitive positive equality, in particular a hypothetical least-height counterexample."
+    },
+    {
+      "role": "extra",
+      "statement": "For the six-map conclusion assume pairwise distinct source labels. For each nonconstant rational F fix three reduced target labels. On every affine prime divisor including coordinate components require orders over 0,1,∞ divisible by the corresponding label. No homogeneity is assumed. A solution at one point does not supply this divisor condition."
+    }
+  ],
+  "claim": "For any source labels the divisor condition forces scaling invariance. For pairwise distinct labels the invariant field is Q(t) and the maps are exactly the six marked permutations with target labels permuted accordingly. Specialization at a primitive positive input preserves height after primitive normalization. For two equal labels n,n,h the invariant field is Q(P/Q) for the two equal-label bases P,Q, of degree n over Q(t), with n marked points of multiplier h. For all labels equal the quotient is the projective Fermat curve.",
+  "connection": "For pairwise distinct labels even access to the actual bases gives no strict least-height descent by rational formulas satisfying this universal test. This does not rule out arithmetic descent at a special solution.",
+  "method": "Split the nonzero-coordinate locus by a monomial of weight one. A nonconstant map on the generic orbit needs at least three deficient points by Riemann–Hurwitz, but only the two endpoints are unrestricted. Compute invariant Laurent coordinates, restore orders on the coordinate divisors, and count again. Check the reduced integer pair and all signs at specialization.",
+  "outcome": "proved",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "BaseRatioDescent.md",
+      "scope": "Generic orbit and both endpoints, invariant fields and inherited orders, distinct-label classification in both directions, and primitive specialization. No classification of all maps in the larger repeated-label fields."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "BaseRatioDescent.lean",
+      "declaration": "Beal.BaseRatioDescent.distinct_det",
+      "command": "lake env lean BaseRatioDescent.lean",
+      "scope": "Determinant one for the distinct-label rows given a weight-one row."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "BaseRatioDescent.lean",
+      "declaration": "Beal.BaseRatioDescent.repeated_det",
+      "command": "lake env lean BaseRatioDescent.lean",
+      "scope": "Determinant minus one for the two-equal-label rows given a weight-one row."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "BaseRatioDescent.lean",
+      "declaration": "Beal.BaseRatioDescent.primitive_generators",
+      "command": "lake env lean BaseRatioDescent.lean",
+      "scope": "Coprimality of the two transformed integer pairs from coprimality of the input."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "ThreePowers.lean",
+      "declaration": "Beal.least_height_three_marks",
+      "command": "{ printf 'import Mathlib.Tactic\\nnamespace Beal\\n'; sed -n '/^theorem least_height_three_marks /,/^$/p; /^theorem least_height_permutations /,/^$/p' ThreePowers.lean; printf '#print axioms least_height_three_marks\\n#print axioms least_height_permutations\\nend Beal\\n'; } | lake env lean --stdin",
+      "scope": "At least three points from total deficit at least two and positive masses. The geometric input is written."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "ThreePowers.lean",
+      "declaration": "Beal.least_height_permutations",
+      "command": "{ printf 'import Mathlib.Tactic\\nnamespace Beal\\n'; sed -n '/^theorem least_height_three_marks /,/^$/p; /^theorem least_height_permutations /,/^$/p' ThreePowers.lean; printf '#print axioms least_height_three_marks\\n#print axioms least_height_permutations\\nend Beal\\n'; } | lake env lean --stdin",
+      "scope": "Maximum absolute height identity for the two generators."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://stacks.math.columbia.edu/tag/0C1B",
+      "scope": "Riemann–Hurwitz for the two projective-line counts in characteristic zero."
+    }
+  ],
+  "remaining": "For two equal labels this test leaves maps outside Q(t) unclassified. All-equal labels have no positive primitive input by Fermat's Last Theorem. For arbitrary signatures, special-value identities, further covers and operations lacking the divisor hypothesis require separate arguments. No Beal equality is excluded here.",
+  "related": [
+    {
+      "relation": "extends",
+      "id": "when-changing-the-isolated-term-can-lower-height"
+    },
+    {
+      "relation": "consults",
+      "id": "primitive-multiplier-substitutions"
+    }
+  ]
+}

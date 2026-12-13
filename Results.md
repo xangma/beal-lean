@@ -2036,6 +2036,10 @@ For pairwise distinct reduced exponents $r,s,u$, a nontrivial connected geometri
 
 [Research record](research/records/when-changing-the-isolated-term-can-lower-height.json)
 
+## Rational descent maps using the three bases
+
+On $A^r+B^s=C^u$ with pairwise distinct reduced labels, every nonconstant rational function of the bases whose zero, one and pole components have orders divisible by their respective fixed reduced target labels is a marked permutation of $A^r/C^u$. The condition includes the coordinate divisors. It forces scaling invariance even without assuming homogeneity. The six permutations preserve primitive height. With repeated labels scaling invariance still follows, but the invariant field is larger. A single integral equality supplies no universal divisor hypothesis. [Proof and limits](BaseRatioDescent.md) · [Lean arithmetic checks](BaseRatioDescent.lean) · [Research record](research/records/rational-descent-maps-using-the-three-bases.json)
+
 ## A divisor test for simultaneous powers
 
 For each odd squarefree $F>1$ and odd prime $p$, one can compute a squarefree $M(F,p)$ coprime to $2Fp$ such that a primitive positive equality $(F a^2)^r+B^p=2^n$, with $B>1$, odd $r\ge3$ and $n\ge3$, forces $M(F,p)\nmid B$. The same $M$ covers both parities of $n$ and all square factors of $A=Fa^2$. For $F=5$ and $p=7$, one can take $M=631$. At $r=11$ and $n=2050$, there is an exact balanced sum with first term $(5a^2)^{11}$ whose complement is a seventh power locally at 631 and 7. The divisor test forces a prime other than 631 to occur in the complement with multiplicity indivisible by seven. [Theorem and proof](RealQuadraticTraces.md) · [Example and certificate](RealQuadraticTraces.md#balanced-controls-and-an-exact-certificate)
