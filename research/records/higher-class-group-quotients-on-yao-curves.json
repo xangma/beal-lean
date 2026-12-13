@@ -8,22 +8,73 @@
   "hypotheses": [
     {
       "role": "setting",
-      "statement": "Any least-height primitive equality of three nonunit powers with independently reduced labels. For each q≥7 dividing the unique signed term Xᵢ take k=⌊(v_q(Xᵢ)−1)/2⌋. For each of Yao’s two marks at i let a be the largest integer ≤k for which the mark is rationally divisible by q^a."
+      "statement": "Any primitive X+Y=H of three nonunit powers with independently reduced labels at any height, including a least counterexample. For cyclic (i,j,k′) on (X,Y,−H) use Yao’s marks at sᵢ=−Xⱼ/Xₖ′. At every actual q≥7 dividing Xᵢ take k=⌊(v_q(Xᵢ)−1)/2⌋. For ν=4,6 let a=a_{ν,i,q} be the greatest t≤k for which P_{ν,i}∈[q^t]E_{ν,i}(ℚ)."
+    },
+    {
+      "role": "reported",
+      "statement": "For each mark and any rational division by b supported on the primes q≥7 of its term, b²≤2(log H+log 9)/log 2. The version retaining both companion contributions can be stronger.",
+      "source": "YaoDivision.md#the-inequality"
     }
   ],
-  "claim": "For each twist E and each 1≤d≤k−a, does the class group of ℚ(E[q^d]) admit a Galois-equivariant surjection onto E[q^d]? Can the sum of the lost depths a times log q over the six marks be bounded explicitly in terms of log log of the height?",
-  "connection": "Missing higher quotients could restrict primes even when both first-layer maps exist. A depth bound alone need not bound the product of those primes.",
-  "method": "Test division of the rationally undivided point over higher torsion fields, local splitting at q and unramifiedness elsewhere. Use the product bound separately on each mark.",
-  "outcome": "open",
+  "claim": "For each E=E_{ν,i} and every 1≤d≤k−a, Cl(ℚ(E[q^d])) surjects Galois-equivariantly onto E[q^d]. These maps can be chosen compatibly under field norms and torsion reduction, killing all prime classes above q and bad reduction, and above XYH when a=0. The sum of a_{ν,i,q} log q over the six marks and their primes is ≤3 log U for U=2(log H+log 9)/log 2.",
+  "connection": "At any q with q²>U, both towers through k are forced. Even among primes passing both first tests, a missing layer d≤k on either curve costs at least (k−d+1) log q. Counting this cost once per prime at the first missing layer gives a product of q^(k−d+1) at most U³.",
+  "method": "Use the cyclotomic determinant over the CM field and conjugation to obtain central −I in every torsion field. Descend indivisibility, fill the Kummer image from its reduction and check all local places of the rationally undivided point. Apply Artin reciprocity and multiply the actual rational indices at each mark before using the six height bounds.",
+  "outcome": "proved",
   "evidence": [
     {
       "kind": "written_proof",
       "covers": "support",
       "source": "YaoDivision.md#from-the-actual-powers-to-the-class-groups",
       "scope": "First-layer implication and product bound. The higher torsion fields need not have degree prime to q."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "HigherYaoQuotients.md",
+      "scope": "Persistence and full translation image, local splitting, norm-compatible quotients, weighted losses, missing layers and shallow cases. The maps constructed at different depths come from the same rational point on each fixed curve at that prime."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "HigherYaoQuotients.lean",
+      "declaration": "Beal.HigherYaoQuotients.descend_division; Beal.HigherYaoQuotients.local_division; Beal.HigherYaoQuotients.full_image; Beal.HigherYaoQuotients.reduce_translation",
+      "command": "lake env lean HigherYaoQuotients.lean",
+      "scope": "Group-theoretic descent given central negation on q-torsion, local cancellation given injectivity, the full translation subgroup from reduction, and reduction of compatible translations."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "HigherYaoQuotients.lean",
+      "declaration": "Beal.HigherYaoQuotients.missing_layer; Beal.HigherYaoQuotients.weighted_loss; Beal.HigherYaoQuotients.six_losses",
+      "command": "lake env lean HigherYaoQuotients.lean",
+      "scope": "The depth cost of a failed layer, the one-mark product-to-sum inequality and its six-mark consequence. CM, local fields and Artin reciprocity are written proofs."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "YaoDivision.md#the-inequality",
+      "scope": "Uniform bound for any supported rational division, including primes where both first homomorphism spaces are nonzero."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://hexagonmath.org/pdf/2612.00786v1#page=26",
+      "scope": "Yao v1, Lemmas 8.1–8.2 and Proposition 8.3. Local division and first-layer input for the specific twists."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://arxiv.org/pdf/1809.02584v3#page=27",
+      "scope": "Lozano-Robledo §6.2. Rank one over the CM ring modulo the torsion index, action over the CM field and cyclotomic determinant."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://www.jmilne.org/math/CourseNotes/CFT.pdf#page=231",
+      "scope": "Artin reciprocity and compatibility of norm and restriction for abelian extensions."
     }
   ],
-  "remaining": "Prove the transfer or identify the obstruction. No large depth or bound on the support of simultaneous maps is assumed.",
+  "remaining": "The guarantee is empty at a=k. It produces compatible maps without prescribing any first map. At multiplicities three and four there is no higher test. No bound follows on the primes with both towers full, or on the weighted support of simultaneous first maps required by the height criterion. Isolated equalities and Beal remain open.",
   "related": [
     {
       "relation": "depends_on",
