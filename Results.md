@@ -879,6 +879,20 @@ python3 -B verify_binomial_gap.py
 uv run --with-requirements research/requirements.txt python -B verify_research_records.py
 ```
 
+## Order primes from a binomial factor root
+
+For any primitive three-power equality write $N=U^a$ and $V^k-\varepsilon N=\pm Z^m$ with independently reduced labels and $m>k$ prime. For the specified orientation, put $\alpha^k=\varepsilon N$, $K=\mathbb Q(\zeta_k,\alpha)$ and $R=(V-\alpha)/(V-\zeta_k\alpha)$. The ideal of $R$ is an $m$th power exactly when $\gcd(k,Z)=1$. Extracting an element root also requires a trivial ideal class and vanishing unit residues.
+
+If $R=t^m$ in $K$, the product of the full prime powers of $N$ where $t$ has residue order $m$ at some place is at least $H^{1-4k^2/m}$. Thus $m>4k^2$ forces a prime $\ell\mid U$ with $\ell\nmid km$, $m\mid\ell^{f_\ell}-1$, $f_\ell\le k$ and $\operatorname{rad}(k)\mid v_\ell(N)$. No placement or size restriction on $N$ is needed. Adjoining a missing root loses a factor $m$ in the finite contribution. [Proof and height consequences](BinomialFactorOrders.md) · [Conditional bound](research/records/mass-of-order-primes-from-a-binomial-factor-root.json) · [Open divisor question](research/records/orders-from-binomial-factor-ratios-at-the-selected-base.json) · [Missing-root test](research/records/unramified-combinations-of-binomial-factor-ratios.json)
+
+At `8820c6d` six new and four earlier Lean declarations passed. The field, ideal, unit and product formula arguments are written proofs.
+
+```sh
+lake env lean BinomialFactorOrders.lean
+lake env lean LeastBasePrime.lean
+uv run --with-requirements research/requirements.txt python -B verify_research_records.py
+```
+
 ## Full second-case exclusions for two cubes and 2-3-p
 
 **At every height and every prime support**, let $p\ge17$ be prime (without assuming total witness failure): (1) $a^3+b^3=c^p$ has **no** nontrivial primitive solution with $p\mid c$ at **any** prime $p\ge17$, so combining with [SecondCase33pDensity](SecondCase33pDensity.md) excludes the **entire second case $p\mid abc$** on **natural density $1$** of all primes; (2) for $a^2+b^3=c^p$, $p\mid c$ is excluded on **natural density $1$** of all primes ($1197/1223=97.87\%$ across $17\le p\le10\,000$, including $1093$ and $3511$); and (3) combining with [SecondCase23pDensity](SecondCase23pDensity.md) excludes $p\mid ac$ on density $1/2$ ($p\equiv1\pmod4$), $p\mid bc$ on density $1/2$ ($p\equiv1\pmod3$), $4\mid a\land p\mid bc$ on density $3/4$ ($p\not\equiv11\pmod{12}$), and the **entire second case $p\mid abc$** on density $1/4$ ($p\equiv1\pmod{12}$). [Proof](SecondCaseCDensity.md) · [Python checks](verify_second_case_c_density.py) · [Lean certificates](SecondCaseCDensity.lean) · [Research record](research/records/full-second-case-density-for-two-cubes-and-2-3-p.json)
