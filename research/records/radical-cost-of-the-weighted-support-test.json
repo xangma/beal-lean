@@ -1,0 +1,45 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "radical-cost-of-the-weighted-support-test",
+  "question": "How small must the original radical be for the weighted support test to work?",
+  "source": "Results.md#split-quotients-and-the-height-test",
+  "based_on": "c273a7a061eed319f3138b3a40689b13085ead93",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Any least-height primitive equality X+Y=H in nonunit powers with independent reduced labels. Write h=log H, R=rad(XYH). Allow any retained set of actual prime divisors together with 2,3,5 whose omitted full logarithmic mass is at most 12 log(2(h+log 9)/log 2). The top split set qualifies."
+    },
+    {
+      "role": "extra",
+      "statement": "For the conditional implications only, assume W(S)≤T h/(1+log h)^(2+η) for fixed effective T≥1 and η>0. This bound is not supplied by the equation."
+    }
+  ],
+  "claim": "Does every such pruning obey an effective lower bound on W in terms of log R and the radical left after removing the two largest primes? In particular can the weighted target hold at arbitrarily large heights with R≥H^γ for fixed γ>0, or with the remaining radical larger than a fixed power of h?",
+  "connection": "Measure what a proof based on omitting primes must first establish about all three bases, independently of the class-group construction. Failure of the test does not exclude the equality.",
+  "method": "Charge omitted distinct primes using the actual power multiplicities. Compare the ordered products and logarithms before and after omission, allowing the largest primes to move between terms. Avoid invoking the height cutoff itself.",
+  "outcome": "open",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "SplitYaoSupport.md#full-mass-including-shallow-depths",
+      "scope": "The full omitted-mass budget for the split test at arbitrary height."
+    }
+  ],
+  "remaining": "Test the direct radical obstruction, including a changing radical exponent. An upper bound or a different route for unrestricted equalities is still needed.",
+  "related": [
+    {
+      "relation": "depends_on",
+      "id": "weighted-support-of-split-yao-quotients"
+    },
+    {
+      "relation": "consults",
+      "id": "median-base-prime-at-positive-radical-exponent"
+    },
+    {
+      "relation": "consults",
+      "id": "height-from-three-prime-supports"
+    }
+  ]
+}
