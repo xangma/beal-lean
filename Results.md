@@ -4,6 +4,10 @@ The proof notes below give the hypotheses, deductions and certificates for each 
 
 Each research section links to a structured account of its claim, assumptions, evidence and remaining gap. [Research record guide](research/README.md)
 
+## Three auxiliary rows on the tangent plane
+
+Under the imposed value and partial derivative congruences, three independent rows first occur at common coefficient budget $T=XYH$ in the actual monomial weights. The sharp determinant spacing $T^2 h/(ABCg)$, with label gcd $h$ and gradient gcd $g$, is attained there for every mixed degree budget at least one. The volume comparison accounts for the entire zero-row kernel and yields no height saving. [Proof and optimal constants](TangentRows.md) · [Research record](research/records/three-auxiliary-rows-on-the-tangent-plane.json)
+
 ## One auxiliary polynomial with three divisibilities
 
 Universal coordinate divisibility on the integral surface costs exactly $i/r+j/s+k/u$ in weighted degree. At a given primitive equality the three whole-term congruences leave an exact-zero kernel of codimension one. The first nonzero absolute evaluation is $A^rB^sC^u$, even when a smaller coefficient body exceeds the volume threshold. This yields no height saving. [Proof and exact minima](AuxiliaryDivisibility.md) · [Degree record](research/records/degree-cost-of-three-coordinate-divisibilities.json) · [Lattice record](research/records/kernel-cost-of-three-local-divisibilities.json)

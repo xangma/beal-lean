@@ -1,0 +1,27 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "three-auxiliary-rows-on-the-tangent-plane",
+  "question": "Can three independent value and tangent-derivative rows beat their determinant spacing under simultaneous value and partial derivative congruences?",
+  "source": "TangentRows.md",
+  "based_on": "7fc314494145c4dd4f660e6a3d85fa6cb419f497",
+  "hypotheses": [
+    {"role": "setting", "statement": "Hypothetical least-height primitive X=A^r,Y=B^s,H=C^u=X+Y with nonunit positive roots and independent labels 4 or odd primes. Take any real degree budget d≥1 with the mixed weighted monomial basis of c-degree below u. Use any basis of the full integral tangent kernel. Minimality is unused."},
+    {"role": "extra", "statement": "Require each polynomial value divisible by T=XYH and the three partials divisible respectively by A^(r−1), B^(s−1), C^(u−1). Measure coefficient size by the sum of absolute coefficients times actual monomial values."}
+  ],
+  "claim": "With h the label gcd and g the gradient gcd, the image has Smith factors 1, D=T h/(ABCg), T. Its sharp three-row determinant spacing TD is attained at the exact minimum common norm budget T for three independent images, for every d≥1. Even crediting the full zero-row kernel minima, the Minkowski product allowance accommodates the determinant lower cost.",
+  "connection": "The two additional tangent coordinates leave the third independent image subject to the whole evaluation spacing. This construction gives no new height restriction or Beal exclusion.",
+  "method": "Use centered affine lifts and Taylor subtraction, the saturated tangent cross product, planar convex hulls of logarithmic monomial derivatives, and successive central sections through the two kernels. Construct a bounded image basis by Bezout.",
+  "outcome": "proved",
+  "evidence": [
+    {"kind": "written_proof", "covers": "claim", "source": "TangentRows.md", "scope": "Descent, both kernels, covolumes, integral image, exact determinant and rank-three costs, optimal multiplicative determinant constants, and the volume obstruction. The degree-one volume example uses the recorded height floor."},
+    {"kind": "computation", "covers": "support", "source": "verify_tangent_rows.py", "command": "python3 -B verify_tangent_rows.py", "domain": "Formal gradients at ordered distinct roots from 2,3,5,7 and every ordered label triple from 3,4,5,7. All ordered coprime positive sums through 20000 in nonunit power presentations with labels at least two, at budgets 1,3/2,2 using verify_auxiliary_divisibility.py.", "scope": "1536 formal gradients including 216 with g>h. The 114 relaxed presentations include 24 with g>h. Checks 114 bounded determinant witnesses, 342 projected monomial spaces and all degree-one kernel Gram identities and maximum triangle determinants. Square labels allowed in these sums."}
+  ],
+  "remaining": "No independent nonvanishing or smallness estimate contradicts the explicit third threshold. The height target and unrestricted Beal remain open.",
+  "related": [
+    {"relation": "extends", "id": "kernel-cost-of-three-local-divisibilities"},
+    {"relation": "depends_on", "id": "degree-cost-of-three-coordinate-divisibilities"},
+    {"relation": "consults", "id": "why-the-derivative-product-does-not-bound-the-height"},
+    {"relation": "consults", "id": "height-bound-for-three-exact-powers"}
+  ]
+}
