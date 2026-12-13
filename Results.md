@@ -4,6 +4,10 @@ The proof notes below give the hypotheses, deductions and certificates for each 
 
 Each research section links to a structured account of its claim, assumptions, evidence and remaining gap. [Research record guide](research/README.md)
 
+## One auxiliary polynomial with three divisibilities
+
+Universal coordinate divisibility on the integral surface costs exactly $i/r+j/s+k/u$ in weighted degree. At a given primitive equality the three whole-term congruences leave an exact-zero kernel of codimension one. The first nonzero absolute evaluation is $A^rB^sC^u$, even when a smaller coefficient body exceeds the volume threshold. This yields no height saving. [Proof and exact minima](AuxiliaryDivisibility.md) · [Degree record](research/records/degree-cost-of-three-coordinate-divisibilities.json) · [Lattice record](research/records/kernel-cost-of-three-local-divisibilities.json)
+
 ## The largest discriminant of the three Frey quotients
 
 The three rational degree-two quotients of the normalized classical Frey curve have common conductor $N$. Their largest absolute minimal discriminant is $D=bXYHL^3$, where $L$ is the largest odd term and $b=256$ at dyadic depth three, $1/16$ otherwise. At the established height floor $D>2^{220/3}N^7$ and $D>N^{17q_0/(2(q_0+1))}/4$ for $q_0=1000000009$. The tested unconditional upper comparisons exclude no further case. [Proof and cutoff](FreyQuotientSize.md) · [Research record](research/records/largest-discriminant-of-the-three-frey-quotients.json)
