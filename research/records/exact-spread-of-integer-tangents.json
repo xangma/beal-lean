@@ -1,0 +1,31 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "exact-spread-of-integer-tangents",
+  "question": "What is the least relative spread of a transverse integral tangent, and can neighbouring integers of an Euler multiple attain transverse tangency?",
+  "source": "TangentSpread.md#the-minimum",
+  "based_on": "0ce3d38008fd89d46dd556d4b2556a94dcffce08",
+  "hypotheses": [
+    {"role": "setting", "statement": "Any primitive positive A^r+B^s=C^u=H with independent reduced labels 4 or odd primes, including a hypothetical unrestricted least-height counterexample. The bases are pairwise coprime and the unit reduction gives A,B,C>1."},
+    {"role": "setting", "statement": "Let L=lcm(r,s,u), E=(LA/r,LB/s,LC/u), G=(rA^(r−1),sB^(s−1),−uC^(u−1)), with respective positive coordinate gcds d,g. Consider all integer triples v=(x,y,z) satisfying G·v=0."},
+    {"role": "extra", "statement": "Only for the rounding test require each coordinate to be a floor or ceiling independently of the corresponding coordinate of λE for one real λ. The equality does not force a transverse tangent within this error."}
+  ],
+  "claim": "The signed difference rx/A−sy/B ranges over Δ times the integers, Δ=rsu dH/(LgABC). The exact minimum of the range of rx/A,sy/B,uz/C outside the rational Euler line is Δ>1. In fact Δ>r/A+s/B on every admissible input. Every exact tangent from the stated rounding rule is an integer multiple of E/d.",
+  "connection": "This prevents a transverse exact tangent from this rounding construction at a least point. It does not preclude other transverse vectors or yield a height bound.",
+  "method": "Compute the image of cross product with E/d using Bézout for each primitive row. Read the signed difference from the last coordinate and use addition to place the third relative change between the first two. Evaluate both gcds including repeated labels and fourth powers. Compare the rounding error with H/(ABC) above the cutoff and enumerate all smaller three-power sums.",
+  "outcome": "proved",
+  "evidence": [
+    {"kind": "written_proof", "covers": "claim", "source": "TangentSpread.md", "scope": "Exact image, attainment, spread, both gcd factors and all reduced signatures, plus the rounding comparison using the finite check below."},
+    {"kind": "lean_proof", "covers": "support", "source": "TangentSpread.lean", "declaration": "Beal.TangentSpread.cross_image", "command": "lake env lean TangentSpread.lean", "scope": "Exact cross-product image for two perpendicular integer rows given their Bézout witnesses."},
+    {"kind": "lean_proof", "covers": "support", "source": "TangentSpread.lean", "declaration": "Beal.TangentSpread.signed_spacing", "command": "lake env lean TangentSpread.lean", "scope": "Signed spacing after clearing denominators given the specified primitive coordinates and last minor."},
+    {"kind": "lean_proof", "covers": "support", "source": "TangentSpread.lean", "declaration": "Beal.TangentSpread.rounding_cutoff", "command": "lake env lean TangentSpread.lean", "scope": "For integers n≥15, (2n)^3<2^n."},
+    {"kind": "computation", "covers": "support", "source": "verify_tangent_spread.py", "command": "python3 -B verify_tangent_spread.py", "domain": "All nonunit powers below 32768 with base 2 through 31 and exponent 3 through 14. All unordered coprime pairs with sum below 32768.", "scope": "52 distinct values and 737 eligible pairs. No sum in the power set, covering all small primitive inputs."},
+    {"kind": "written_proof", "covers": "support", "source": "PrimitiveEqualityCount.md", "scope": "Unit reduction by the consecutive perfect powers theorem."}
+  ],
+  "remaining": "No argument requires a transverse tangent inside the rounding error or obtains a smaller primitive equality from any tangent. No reduced signature is excluded by the rounding obstruction.",
+  "related": [
+    {"relation": "consults", "id": "why-the-derivative-product-does-not-bound-the-height"},
+    {"relation": "consults", "id": "rational-descent-maps-using-the-three-bases"},
+    {"relation": "consults", "id": "forcing-a-smaller-euclidean-split"}
+  ]
+}

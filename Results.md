@@ -1656,6 +1656,10 @@ Run `lake env lean ThreePowers.lean`. The full file passed with `Beal.wronskian_
 
 [Research record](research/records/why-the-derivative-product-does-not-bound-the-height.json)
 
+## Exact spread of integer tangents
+
+For a primitive $A^r+B^s=C^u=H$ with independent reduced labels let $L=\operatorname{lcm}(r,s,u)$, $E=(LA/r,LB/s,LC/u)$ and $G=(rA^{r-1},sB^{s-1},-uC^{u-1})$. Write $d,g$ for their respective coordinate gcds. Among integer $v=(x,y,z)$ perpendicular to $G$ and outside $\mathbb Q E$, the minimum range of $rx/A,sy/B,uz/C$ is exactly $rsu\,dH/(LgABC)>1$. It exceeds the error allowed by choosing either neighbouring integer in each coordinate of any multiple of $E$. Thus every tangent obtained that way is radial. This rules out only the rounding construction. [Proof and gcd cases](TangentSpread.md) · [Lean checks](TangentSpread.lean) · [Small heights](verify_tangent_spread.py) · [Research record](research/records/exact-spread-of-integer-tangents.json)
+
 ## The complete test for rational-isogeny descent
 
 For **every** positive primitive equality $X+Y=H$ of three powers with independently reduced exponents, the rational isogeny class of its Frey curve contains **at most one strictly smaller primitive triple of root differences**. This includes paths of arbitrary length, with triples taken up to quadratic twist, primitive normalization and exchange of summands. There is an exact test for the smaller triple to have three power exponents greater than two. [Full statement and proof](ModularDegree.md#the-degree-three-quotient-and-the-complete-rational-isogeny-test)
