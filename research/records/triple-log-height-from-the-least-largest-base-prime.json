@@ -1,0 +1,99 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "triple-log-height-from-the-least-largest-base-prime",
+  "question": "What uniform height rate follows from a single base when both companion exponents may vary?",
+  "source": "proofs/LeastBasePrime.md#what-holds-at-all-heights",
+  "based_on": "a403d7fc810837561a16d9945de1608730a890f5",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "A positive primitive sum X+Y=H of three nonunit integer powers of arbitrary exponents ≥3. Set R=rad(XYH), ρ=log R/log H and Δ=1−max_{T=X,Y,H} log rad(T)/log R. Let P* be the least of the three largest base primes and logⱼ the j-fold natural logarithm. Neither ρ nor Δ has an assumed positive lower bound."
+    }
+  ],
+  "claim": "For every term U^a, d=log rad(U) gives log₃ H ≤ 32768 ρ^(−2)d and log₂ H ≤ 36288 Δ^(−3)ρ^(−7)d at every height. Thus log₃ H ≤ 65536 ρ^(−2)P* and log₂ H ≤ 65536 Δ^(−3)ρ^(−7)P*.",
+  "connection": "Every base must have a growing prime along any sequence with ρ² log₃ H tending to infinity. The double-log rate polynomial in 1/ρ follows whenever Δ≥cρ^b for fixed effective c>0 and b≥0, including ρ≥γ>1/3 for fixed γ.",
+  "method": "For each U^a, use the actual primes of U to normalize the signed polynomial of companion degree k with other exponent m≥k. Factorial support bounds give log m≤680 k²d and log₂ H≤56m³k⁴d. If U contributes little to the log radical, its complement bounds k, and the share Δ bounds m as well. Otherwise log H itself is bounded directly.",
+  "outcome": "proved",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "proofs/LeastBasePrime.md",
+      "scope": "All placements, support estimates, logarithmic constants, two radical splits, elementary primorial bound and consequences. No height or size-ratio restrictions."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://arxiv.org/pdf/2310.09704v1#page=4",
+      "scope": "Bérczes–Bugeaud–Győry–Mello–Ostafe–Sha, v1, Theorems 2.2 and 2.1(ii), (2.9), supply the exponent and height bounds for the signed polynomial over the actual rational S-integers."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/LeastBasePrime.lean",
+      "declaration": "Beal.LeastBasePrime.exponent_cost",
+      "command": "lake env lean lean/LeastBasePrime.lean",
+      "scope": "The algebraic estimate for log J from elementary support and logarithm bounds."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/LeastBasePrime.lean",
+      "declaration": "Beal.LeastBasePrime.height_cost",
+      "command": "lake env lean lean/LeastBasePrime.lean",
+      "scope": "The cubic cost in m for the height after the logarithm bounds."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/LeastBasePrime.lean",
+      "declaration": "Beal.LeastBasePrime.triple_rate",
+      "command": "lake env lean lean/LeastBasePrime.lean",
+      "scope": "The split at half the log radical giving 32768, assuming the companion and logarithmic inequalities."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/LeastBasePrime.lean",
+      "declaration": "Beal.LeastBasePrime.spread_rate",
+      "command": "lake env lean lean/LeastBasePrime.lean",
+      "scope": "The split at Δ/2 of the log radical giving 36288, assuming both companion and logarithmic inequalities."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/ThreePowers.lean",
+      "declaration": "Beal.power_gap_signed_normalization",
+      "command": "{ printf 'import Mathlib.Tactic\\nnamespace Beal\\n'; sed -n '/^theorem power_gap_signed_normalization /,/^$/p; /^theorem power_gap_signed_height_recovery /,/^$/p' lean/ThreePowers.lean; printf '#print axioms power_gap_signed_normalization\\n#print axioms power_gap_signed_height_recovery\\nend Beal\\n'; } | lake env lean --stdin",
+      "scope": "The signed polynomial normalization for nonzero denominator. Focused replay of the two relevant declarations."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/ThreePowers.lean",
+      "declaration": "Beal.power_gap_signed_height_recovery",
+      "command": "{ printf 'import Mathlib.Tactic\\nnamespace Beal\\n'; sed -n '/^theorem power_gap_signed_normalization /,/^$/p; /^theorem power_gap_signed_height_recovery /,/^$/p' lean/ThreePowers.lean; printf '#print axioms power_gap_signed_normalization\\n#print axioms power_gap_signed_height_recovery\\nend Beal\\n'; } | lake env lean --stdin",
+      "scope": "The inequality recovering H in all three placements. Focused replay of the two relevant declarations."
+    }
+  ],
+  "remaining": "The double-log argument still pays Δ^(−3) when one companion supplies almost the entire log radical. The rates allow isolated solutions, growing primes and small radical exponents.",
+  "related": [
+    {
+      "relation": "consults",
+      "id": "least-largest-base-prime-at-positive-radical-exponent"
+    },
+    {
+      "relation": "depends_on",
+      "id": "height-from-any-base-with-bounded-median"
+    },
+    {
+      "relation": "consults",
+      "id": "median-base-prime-at-positive-radical-exponent"
+    },
+    {
+      "relation": "consults",
+      "id": "prime-divisor-growth-on-the-radical-exceptions"
+    }
+  ]
+}

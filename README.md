@@ -6,13 +6,13 @@
 
 ## Current direction
 
-### How large must the largest prime of each base be in terms of the radical exponent?
+### Can exact divisibility at the selected base improve the prime bound?
 
-Put $R=\operatorname{rad}(XYH)$ and $\rho=\log R/\log H$. For any fixed $\gamma>0$, even [the best choice of primes to discard](proofs/WeightedRadicalCost.md) cannot meet the weighted height target at arbitrarily large heights with $\rho\ge\gamma$. This is a limit of the test. No equality is excluded.
+Write $R=\operatorname{rad}(XYH)$, $\rho=\log R/\log H$ and let $P_*$ be the least of the three largest base primes. [All three bases](proofs/LeastBasePrime.md) now satisfy $\log\log\log H\le65536\rho^{-2}P_*$. A stronger double-logarithmic rate holds whenever the share of $\log R$ outside its largest contributor is bounded below by a fixed positive constant times a fixed nonnegative power of $\rho$.
 
-**Open step.** In this range [two bases](proofs/MedianBasePrime.md#a-linear-bound-at-positive-radical-exponent) must each have a prime at least a constant times $\rho^2\log\log H$. Can a comparable estimate, allowing a different power of $\rho$, reach the third base? If that base contributes little to $R$, one companion must have a small exponent in terms of $\rho$. Test the [signed polynomial bounds](proofs/PerfectPowerGap.md#a-height-cutoff-from-any-one-base) with the other exponent still free. [Research record](research/records/least-largest-base-prime-at-positive-radical-exponent.json)
+**Open step.** The estimates lose strength when one term supplies nearly all of $\log R$. Select the term $U^a$ attaining $P_*$. Its companions $V^k,Z^m$ satisfy $V^k\equiv\pm Z^m\pmod{U^a}$ with a sign fixed by their placement. Can using all these prime-power congruences together recover the [double logarithm](research/records/least-largest-base-prime-at-positive-radical-exponent.json) when $m$ grows? [Research record](research/records/simultaneous-binomial-approximation-at-the-selected-base.json)
 
-**Fallback.** The [split quotient criterion](proofs/SplitYaoSupport.md) remains conditional on a weighted upper bound when $\rho$ is small. Even an estimate on all three largest base primes would leave the case where they grow together.
+**Fallback.** The [split quotient criterion](proofs/SplitYaoSupport.md) still requires a weighted upper bound for small $\rho$. Neither prime estimate excludes simultaneous growth on all three bases or an isolated equality.
 
 ## Pathways to resolving the conjecture
 
@@ -113,7 +113,8 @@ flowchart TD
     YAOLIFT --> YAOSPLIT["Large split quotients suffice<br/>at the same cost for discarded primes"]
     YAOSPLIT --> YAORAD["Retired · Discarding primes alone cannot cover<br/>a fixed positive radical exponent at large heights"]
     B --> YAOMEDIAN["Two bases have a large prime<br/>in terms of the radical exponent"]
-    YAOMEDIAN -.-> YAOMIN["Active · Can the prime bound<br/>reach the third base?"]
+    B --> YAOMIN["Every base satisfies a triple-log bound<br/>and a stronger rate for spread radicals"]
+    YAOMIN -.-> BASELOCAL["Active · Can exact divisibility handle<br/>a radical concentrated on one term?"]
     YAOSPLIT -.->|Need a weighted upper bound on retained primes| YAOCUT["An effective height cutoff<br/>would leave a finite search"]
     H -->|Test the wider estimate on Nitaj’s cubic| CP["On the Cohn family the estimate forces<br/>a large product of new primes of multiplicity one"]
     CP -.-> CH["Parked · Prove the wider height estimate<br/>along the Cohn family"]
@@ -418,7 +419,7 @@ flowchart TD
     BCP -->|Three distinct primes in every remaining failure| WDP["Each term prime to six has two<br/>distinct whole prime exponents"]
     WDP -->|Each label is its only odd witness| WQG["Both primes satisfy mutual congruences<br/>modulo their squares"]
     WDP -.-> WRP["Parked · Force a different odd witness<br/>at one of the two whole prime exponents"]
-    class YAOMIN active
+    class BASELOCAL active
 click B "lean/Beal.lean"
 click SC "#a-smaller-sum-in-the-same-square-classes"
 click SM "#minimum-height-conic-descent"
@@ -546,7 +547,8 @@ click YAONORM "#yao-norm"
 click YAOSPLIT "#yao-split"
 click YAORAD "#yao-radical"
 click YAOMEDIAN "#a-linear-bound-for-the-middle-base-prime"
-click YAOMIN "#current-direction"
+click YAOMIN "#least-base-prime"
+click BASELOCAL "#current-direction"
 click YAOCUT "#yao-split"
 click B3T "#all-three-exponents-on-total-witness-failure"
 click WTF "#wieferich-restrictions-on-total-witness-failure"
@@ -777,6 +779,7 @@ Each route links to its hypotheses and evidence. The [full results catalogue](Re
 | <a name="wieferich-restrictions-on-total-witness-failure"></a>Wieferich restrictions on total witness failure | Verifying $C(1093)$ and $C(3511)$ bars $1093$ and $3511$ from dividing $v_2(E)$ or labelling $E$, forcing $P(D)>1.34\times10^{16}$ for any even or shared prime label $\ge5$, collapsing $P(D)\le1.34\times10^{16}$ and $\max I\le6.7\times10^{15}$ onto the disjoint all-Wieferich branch, and requiring two unknown Wieferich primes $>6.7\times10^{15}$ for any extra label $>(4M(D))^g$. [Proof](proofs/WieferichTotalFailure.md) · [Python](scripts/verify_wieferich_even_label.py) · [Lean](lean/WieferichTotalFailure.lean) · [Record](research/records/wieferich-restrictions-on-total-witness-failure.json) |
 | <a name="companion-exponent-from-a-retained-prime"></a>A second exponent from a retained prime | For any actual prime exponent $p\ge5$, let $L$ bound all odd primes $\ell\ne p$ whose multiplicity in $XYH$ is indivisible by $p$. Every reduced label $r$ on a term containing such a prime satisfies $r\le B(p,L)$. This covers all placements and includes $\ell=3$. No bound on the primes of the designated base is needed. [Written proof](proofs/CompanionExponent.md) · [Lean identities](lean/CompanionExponent.lean) · [Record](research/records/companion-exponent-from-a-retained-prime.json) |
 | <a name="one-remainder-bound"></a>One controlled term | A bounded label or eligible prime on either companion gives finitely many heights at fixed cutoff. Local powers alone cannot force such a prime. [Proof](proofs/OneRemainder.md) · [Result](research/records/one-controlled-remainder-and-a-bounded-companion.json) · [Controls](research/records/missing-trace-primes-with-one-controlled-remainder.json) |
+| <a name="least-base-prime"></a>Prime growth on all three bases | A triple logarithm works at every height. The double logarithm has an extra cost for concentration on one term. [Proof](proofs/LeastBasePrime.md) · [Rates](research/records/triple-log-height-from-the-least-largest-base-prime.json) · [Open bound](research/records/least-largest-base-prime-at-positive-radical-exponent.json) |
 | <a name="yao-radical"></a>Limits of discarding primes | The weighted target requires a small radical even after optimal omissions. Removing the two largest actual primes must leave a product bounded by a constant times $(\log H)^5$. [Proof](proofs/WeightedRadicalCost.md) · [Record](research/records/radical-cost-of-the-weighted-support-test.json) |
 | <a name="yao-split"></a>Split quotients | The height criterion works with complete splitting at the top torsion levels. Neither strict shrinkage nor the required weighted upper bound follows. [Proof](proofs/SplitYaoSupport.md) · [Record](research/records/weighted-support-of-split-yao-quotients.json) |
 | <a name="yao-norm"></a>Norm descent retired | No nonzero scalar component of the quartic map descends. The sextic map has at most one possible index and prime per equality. The original quotients remain possible. [Proof](proofs/YaoNormDescent.md) · [Record](research/records/norm-descent-to-untwisted-yao-torsion-fields.json) |

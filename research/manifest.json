@@ -1,16 +1,16 @@
 {
   "summary": {
-    "total_records": 443,
+    "total_records": 445,
     "outcomes": {
       "bounded": 4,
       "inconclusive": 41,
-      "open": 38,
-      "proved": 350,
+      "open": 39,
+      "proved": 351,
       "refuted": 10
     },
     "active_cone_counts": {
-      "proofs": 194,
-      "lean": 84,
+      "proofs": 195,
+      "lean": 85,
       "scripts": 101,
       "data": 3
     }
@@ -105,6 +105,7 @@
       "proofs/JointPureKernels.md",
       "proofs/JointRemainderTraces.md",
       "proofs/JointTracePrime.md",
+      "proofs/LeastBasePrime.md",
       "proofs/LeastHeightDescent.md",
       "proofs/LehmerBaseResidues.md",
       "proofs/Level135.md",
@@ -247,6 +248,7 @@
       "lean/HigherYaoQuotients.lean",
       "lean/IntrinsicFactorMultipliers.lean",
       "lean/JointRemainderTraces.lean",
+      "lean/LeastBasePrime.lean",
       "lean/MarkedTenSquare.lean",
       "lean/MedianTarget.lean",
       "lean/MixedOddTarget.lean",
@@ -6035,6 +6037,7 @@
       "outcome": "open",
       "claim": "Do effective absolute C,A>0 give log log H ≤ C ρ^(−A) P*? Test the signed polynomial estimates for an arbitrary chosen base and give the strongest explicit uniform substitute if they fall short.",
       "proofs": [
+        "proofs/LeastBasePrime.md",
         "proofs/MedianBasePrime.md"
       ],
       "lean": [],
@@ -6062,7 +6065,7 @@
           "id": "height-from-one-base-with-varying-companion-exponents"
         }
       ],
-      "remaining": "Can the varying second companion label be controlled sharply enough? Do not assume a second bounded label, prescribed smooth term or fixed radical exponent."
+      "remaining": "The unrestricted double-log bound stays open when almost all the log radical can lie on one companion. Even at ρ bounded below the estimates allow that companion to have bounded degree and the other a growing label. A sharper use of exact addition is needed."
     },
     {
       "id": "level-129-frey-congruence-index",
@@ -9795,6 +9798,36 @@
       "remaining": "The two-power control retains exact addition, both designated and smaller powers, all three parities, independent local roots of the third term at the tested primes and a fixed q, but loses the other original power and does not fix N. It does not decide the uniform exponent question. Fields without a real embedding do not fall under the totally real lowering argument."
     },
     {
+      "id": "simultaneous-binomial-approximation-at-the-selected-base",
+      "outcome": "open",
+      "claim": "Can simultaneous approximation of the signed kth roots of ±Z^j by V/Z^b at primes dividing U, with the real place where applicable, give log log H ≤ C ρ^(−A) P* with effective absolute constants in the remaining concentration case?",
+      "proofs": [
+        "proofs/LeastBasePrime.md"
+      ],
+      "lean": [],
+      "scripts": [],
+      "data": [],
+      "related": [
+        {
+          "relation": "depends_on",
+          "id": "triple-log-height-from-the-least-largest-base-prime"
+        },
+        {
+          "relation": "consults",
+          "id": "least-largest-base-prime-at-positive-radical-exponent"
+        },
+        {
+          "relation": "consults",
+          "id": "the-gap-below-a-right-hand-power"
+        },
+        {
+          "relation": "consults",
+          "id": "full-summand-congruences-with-no-shared-exponent"
+        }
+      ],
+      "remaining": "Establish an effective gain or identify the exact obstruction. The equality supplies no nearby auxiliary perfect power or second approximation in advance."
+    },
+    {
       "id": "simultaneous-carrier-depths-on-primitive-conic-sums",
       "outcome": "proved",
       "claim": "Infinitely many positive primitive sums of square classes 1,1,17 realize the prescribed carrier depths and all three prescribed powers locally at the assigned primes, 2 and 17. The height has maximal global exponent r and both summands have maximal exponent two. For distinct labels r may moreover be chosen 1 mod (e₁e₂)² so both incoming Fermat quotient identities pass whenever applicable. A second globalization of the same data makes both summands genuine higher powers of maximal exponents 2e₁ and 2e₂, while a new prime of valuation one on the height certifies failure of the target power and changes the squarefree product.",
@@ -10946,6 +10979,39 @@
         }
       ],
       "remaining": "Rank at least ten already occurs for 2+3=5. The rank restriction alone places no effective bound on heights or test of the three original powers on positive-rank tuples. Repeated targets still need a separate rank comparison."
+    },
+    {
+      "id": "triple-log-height-from-the-least-largest-base-prime",
+      "outcome": "proved",
+      "claim": "For every term U^a, d=log rad(U) gives log₃ H ≤ 32768 ρ^(−2)d and log₂ H ≤ 36288 Δ^(−3)ρ^(−7)d at every height. Thus log₃ H ≤ 65536 ρ^(−2)P* and log₂ H ≤ 65536 Δ^(−3)ρ^(−7)P*.",
+      "proofs": [
+        "proofs/LeastBasePrime.md"
+      ],
+      "lean": [
+        "lean/LeastBasePrime.lean",
+        "lean/ThreePowers.lean"
+      ],
+      "scripts": [],
+      "data": [],
+      "related": [
+        {
+          "relation": "consults",
+          "id": "least-largest-base-prime-at-positive-radical-exponent"
+        },
+        {
+          "relation": "depends_on",
+          "id": "height-from-any-base-with-bounded-median"
+        },
+        {
+          "relation": "consults",
+          "id": "median-base-prime-at-positive-radical-exponent"
+        },
+        {
+          "relation": "consults",
+          "id": "prime-divisor-growth-on-the-radical-exceptions"
+        }
+      ],
+      "remaining": "The double-log argument still pays Δ^(−3) when one companion supplies almost the entire log radical. The rates allow isolated solutions, growing primes and small radical exponents."
     },
     {
       "id": "triple-logarithmic-height-from-two-smooth-terms",

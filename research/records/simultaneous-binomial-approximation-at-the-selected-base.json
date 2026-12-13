@@ -1,0 +1,45 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "simultaneous-binomial-approximation-at-the-selected-base",
+  "question": "Can exact divisibility at the selected base improve the prime bound?",
+  "source": "Results.md#prime-growth-on-all-three-bases",
+  "based_on": "27b8bf146074e18bda4906b641e7ca52bd93e9e8",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Any least-height primitive sum of three nonunit powers with independent reduced labels. Select N=U^a with least largest base prime P*. Order the companions V^k,Z^m with k≤m. Use the signs from the equality, m=bk+j with 0≤j<k, and ρ=log rad(XYH)/log H. No restriction on which term is the height."
+    }
+  ],
+  "claim": "Can simultaneous approximation of the signed kth roots of ±Z^j by V/Z^b at primes dividing U, with the real place where applicable, give log log H ≤ C ρ^(−A) P* with effective absolute constants in the remaining concentration case?",
+  "connection": "This would recover an estimate for the third base when the other two numerical height bounds lose a logarithm. Even that estimate permits all three largest primes to grow.",
+  "method": "Use the full valuation of V^k ∓ Z^m at each prime of U. Test a simultaneous binomial approximation or determinant bound with that prescribed denominator, tracking the cost of the varying radicand and any auxiliary approximation.",
+  "outcome": "open",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "proofs/LeastBasePrime.md#a-control-for-the-numerical-inequalities",
+      "scope": "The control fails addition modulo the selected prime. It does not test the full simultaneous valuations."
+    }
+  ],
+  "remaining": "Establish an effective gain or identify the exact obstruction. The equality supplies no nearby auxiliary perfect power or second approximation in advance.",
+  "related": [
+    {
+      "relation": "depends_on",
+      "id": "triple-log-height-from-the-least-largest-base-prime"
+    },
+    {
+      "relation": "consults",
+      "id": "least-largest-base-prime-at-positive-radical-exponent"
+    },
+    {
+      "relation": "consults",
+      "id": "the-gap-below-a-right-hand-power"
+    },
+    {
+      "relation": "consults",
+      "id": "full-summand-congruences-with-no-shared-exponent"
+    }
+  ]
+}
