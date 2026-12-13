@@ -1,0 +1,53 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "shared-carry-filters-with-a-height-divisor",
+  "question": "Can every eligible label triple pass the shared-carry tests while the new row fails for all labels when only a height divisor is retained?",
+  "source": "JointCarryClasses.md",
+  "based_on": "64360d4ff3771053922670929b778261d8f436c1",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Relax only the third power to 2^u dividing H=3^r+5^s. Choose odd k,m at least 3 and any l at least 3. Take primes r at least 2k with r−k+1 at least 12 and u at least 2m with u congruent to −r modulo 4. Use two levels ending at depths (k,l,m) with unit strides."
+    }
+  ],
+  "claim": "For every such choice infinitely many primes s at least 2l give an actual crossing with M=30, H congruent to 2^u modulo M, and all eligible reduced labels passing all carry, retained and unit filters. A depth-one cofactor prime defeats every labelling. The height has depth one at 23.",
+  "connection": "Shows that these simultaneous filters alone with two whole powers and a designated height divisor cannot exclude local passage or force cofactor powers.",
+  "method": "Prescribe a raw first entry by CRT. Choose the second exponent by unit orders, CRT and Dirichlet to fix content, height divisibility and the genuine carry. Force a shallow prime on the first new cofactor.",
+  "outcome": "proved",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "JointCarryClasses.md",
+      "scope": "Infinite relaxed family with two genuine powers and all three designated labels unbounded under the specified progressions. Separate weaker tie control."
+    },
+    {
+      "kind": "computation",
+      "covers": "support",
+      "source": "verify_joint_classes.py",
+      "command": "python3 -B verify_joint_classes.py",
+      "domain": "The two finite certificates in JointCarryClasses.md at (r,s,u)=(37,130447,7) and (X,Y)=(800243712,172342490663), using verify_incoming_carries.py and verify_neighbor_carries.py.",
+      "scope": "Actual predecessor and carry checks. Both (3,4,3),(5,4,3) pass for the two-power case. The squared-divisor control passes (3,3,3) with E=2. Each first cofactor fails."
+    }
+  ],
+  "remaining": "The small-span count need not supply crossings. No actual whole-height forcing or contradiction follows. Simultaneous integer cofactor powers remain open.",
+  "related": [
+    {
+      "relation": "depends_on",
+      "id": "common-incoming-carries-at-a-new-neighbor"
+    },
+    {
+      "relation": "consults",
+      "id": "dispersion-of-normalized-lattice-neighbors"
+    },
+    {
+      "relation": "consults",
+      "id": "forcing-a-three-power-lattice-neighbor"
+    },
+    {
+      "relation": "depends_on",
+      "id": "joint-power-classes-at-a-shared-carry"
+    }
+  ]
+}

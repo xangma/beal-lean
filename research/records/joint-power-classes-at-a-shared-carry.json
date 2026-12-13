@@ -1,0 +1,53 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "joint-power-classes-at-a-shared-carry",
+  "question": "How do the two off-support unit power requirements intersect at each forced carry factor with globally consistent output labels?",
+  "source": "JointCarryClasses.md",
+  "based_on": "64360d4ff3771053922670929b778261d8f436c1",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Primitive positive X=A^r,Y=B^s,H=C^u=X+Y in nonunit integer roots, independent reduced labels 4 or odd primes, either sign on a half-depth product subgrid."
+    },
+    {
+      "role": "extra",
+      "statement": "All three immediate predecessors have the same primitive output, and the current output differs. Use the actual shared carry and content."
+    }
+  ],
+  "claim": "The actual classes at each prime power are equal on a summand support and opposite on the height support. Their permitted intersection is the stated signed lcm power subgroup or empty. Two fourth-power summands require 4 not dividing M3 and all its odd prime divisors 1 modulo 8. The global surviving label triples form the product of the three consistently filtered lists. Exact retained depths already imply the joint carry cost.",
+  "connection": "Tests whether the joint conditions exclude one prospective smaller primitive sum. A failed crossing would not exclude the seed.",
+  "method": "Reduce by addition, classify both signs in each unit group, then intersect the tests for a single label in each position over the other two supports.",
+  "outcome": "proved",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "JointCarryClasses.md",
+      "scope": "All genuine crossings including tied losses, repeated labels, hidden powers, 2-primary groups and primes dividing the output exponent."
+    },
+    {
+      "kind": "computation",
+      "covers": "support",
+      "source": "verify_joint_classes.py",
+      "command": "python3 -B verify_joint_classes.py",
+      "domain": "All prime powers through 512, all units, both signs and both labels independently in 3,4,5,7,11,13.",
+      "scope": "1766664 local comparisons with direct enumeration."
+    }
+  ],
+  "remaining": "The small-span count need not supply crossings. No actual whole-height forcing or contradiction follows. Simultaneous integer cofactor powers remain open.",
+  "related": [
+    {
+      "relation": "extends",
+      "id": "common-incoming-carries-at-a-new-neighbor"
+    },
+    {
+      "relation": "consults",
+      "id": "dispersion-of-normalized-lattice-neighbors"
+    },
+    {
+      "relation": "consults",
+      "id": "forcing-a-three-power-lattice-neighbor"
+    }
+  ]
+}
