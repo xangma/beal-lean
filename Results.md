@@ -1137,6 +1137,10 @@ Increasing the selected divisor product by a factor $d$ sends each row $V$ of he
 
 If two primes witness depth one or two in every positive normalized row and the minimum label is at least 138, either one prime off the seed has all three base orders at most 66, or a split between signs repeats from one node along all three axes with the stated carry congruences. The proof gives thresholds for every fixed cover size. With only $C^u\mid H$, a persistent split with arbitrarily large orders survives even $H\equiv C^u$ to any fixed precision at both witnesses. Exclusion of this split for the genuine equality remains open. [Proof](BoundedCovers.md) · [Lean counting lemma](BoundedCovers.lean) · [Checks](verify_bounded_covers.py) · [Alternative](research/records/bounded-prime-covers-of-lattice-neighbors.json) · [Relaxed controls](research/records/persistent-split-witnesses-on-relaxed-grids.json)
 
+## Dispersion of primitive lattice neighbors
+
+On each sign in the half-depth box, one ordered normalized output occupies at most $5/6+O(1/m)$ of the nodes for $m=\min(r,s,u)$. At least $(m/1344)^2$ distinct outputs occur on each sign without a balance assumption. The argument counts first occurrences at the boundary of the exact height cutoff. It leaves power preservation open. [Proof and explicit bounds](NeighborDispersion.md) · [Research record](research/records/dispersion-of-normalized-lattice-neighbors.json)
+
 ## Minimum prime covers across normalized neighbors
 
 An aligned determinant and depth test characterizes the minimum cover across all presentations. For genuine three powers even nonemptiness of each witness set remains open. With only $C^u\mid H$ there are grids for every independent reduced triple with exact finite minimum $2+\pi(s-1)$ for odd primes $s\ge5$, 3 for $s=4$ and 1 for $s=3$. Pairwise disjoint full witness sets give the lower bound. [Proof](MinimumCovers.md) · [Three-power question](research/records/minimum-prime-covers-of-lattice-neighbors.json) · [Relaxed theorem](research/records/unbounded-minimum-covers-on-two-power-grids.json)

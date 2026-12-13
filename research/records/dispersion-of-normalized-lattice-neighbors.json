@@ -1,0 +1,41 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "dispersion-of-normalized-lattice-neighbors",
+  "question": "How often can one primitive neighbor recur on one sign and how many distinct outputs must the half-depth box contain?",
+  "source": "NeighborDispersion.md",
+  "based_on": "bb3c5bd2afc2dc22900d1b398da349ed5dc1e6ad",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Any primitive positive X=A^r,Y=B^s,H=C^u=X+Y with nonunit integer bases and independent reduced labels 4 or odd primes. For each presentation and sign take positive determinant-one rows with the three strict depth divisibilities and height below H, normalized by content. The box bounds restrict depths to at most half the label at every position."
+    }
+  ],
+  "claim": "The product cutoff above the least admissible node counts every occurrence. With m=min(r,s,u), on each sign in the half-depth box the proportion of any one ordered output is at most 1−(4/3)max(0,1/2−7/(2m))³ and there are at least (m/1344)² distinct outputs.",
+  "connection": "Rules out near-total repetition on either sign without a balance hypothesis and supplies many separate candidates for descent as all labels grow.",
+  "method": "Scale the raw row at the meet, use the positive complement to exclude a simplex corner, then count first occurrences by crossing a height threshold on a subgrid whose smallest log step is on the smaller summand.",
+  "outcome": "proved",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "NeighborDispersion.md",
+      "scope": "Exact count on full strict grids and unions of presentation chains. Individual box bounds include either summand order, repeated labels, hidden powers and a refined quadratic bound using log ratios for m at least 64."
+    },
+    {
+      "kind": "computation",
+      "covers": "support",
+      "source": "verify_neighbor_dispersion.py",
+      "command": "python3 -B verify_neighbor_dispersion.py",
+      "domain": "All coprime X<Y with X,Y,X+Y nonunit powers through height 20000 in all presentations of degree at least two, using verify_neighbor_carries.py. Separate synthetic rational log weights at five triples, three smaller weights, two larger weights and up to four thresholds per case as specified in thresholds().",
+      "scope": "57 grids allowing square labels, 354 positive rows and 265 distinct targets summed over grids, with 27 excess occurrences in boxes. Checked 100 synthetic thresholds and 2905 boundary nodes for stride, fit and predecessor inequalities. These are arithmetic controls only."
+    }
+  ],
+  "remaining": "No implication from dispersion to simultaneous compatible prime multiplicities in one output. Forcing a smaller primitive three-power equality remains open.",
+  "related": [
+    {"relation": "depends_on", "id": "nearest-fractions-with-three-base-divisibilities"},
+    {"relation": "extends", "id": "carries-across-complementary-lattice-neighbors"},
+    {"relation": "consults", "id": "minimum-prime-covers-of-lattice-neighbors"},
+    {"relation": "consults", "id": "forcing-a-three-power-lattice-neighbor"}
+  ]
+}
