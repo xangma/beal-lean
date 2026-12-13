@@ -1,0 +1,127 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "determinant-cost-of-the-simultaneous-binomial-approximations",
+  "question": "What precision and size would a second fraction need in the simultaneous diagonal binomial determinant test?",
+  "source": "SimultaneousBinomial.md#decision",
+  "based_on": "7c67e10528aae4d7f8352901962b29d7866a25ff",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Any positive primitive sum of three nonunit powers with independently reduced labels, at any height. Choose any term U^a with companions V^k and Z^m, k≤m. Let σ=−1 when U^a is the height and +1 otherwise. For m=bk+j put Q=Z^b, w=Z^(j/k), T=max(V,wQ) and κ=∏_{ℓ|U}ℓ^vℓ(k)."
+    },
+    {
+      "role": "setting",
+      "statement": "The approximation test concerns m>k and Z^j not a rational kth power. In the complementary cases the companion labels can both be taken to be k. Use the homogeneous diagonal Padé bound (4), including the gcd credits Gₙ, and for the area test only the precision and size certified by the specified symmetric lattice region and prescribed coordinate factors."
+    }
+  ],
+  "claim": "The combined precision for V/Q lies in [T^k/κ,kT^k/κ]. An independent fraction matching all of it has weighted size at least w G₀ T^(k−1)/(2κ). At every positive degree the strict test (6) fails for the original fraction and all signed Laurent monomials solving the formal root congruence. It fails also for any new numerator with denominator divisible by Q when Z^m≥H/2. A pure area guarantee cannot certify (6) even granting primitivity, the prescribed powers absorbed from Z^j and divisor credits from both V and Q.",
+  "connection": "The full selected-base divisibilities give an explicit separation bound for of distinct approximations. The tested uses of them do not remove the m³ cost from the double-logarithmic height estimate for the least largest base prime. No Beal equality is excluded by this limitation.",
+  "method": "Choose roots at every selected prime and record the real contribution in both difference orderings. Homogenize the Taylor identity to keep integrality at primes of k. Compare the product of the local precision overlaps with the cleared determinant cost. Formal substitution forces reduced argument height ≥T^k. In the plane area test the exponent margin is (k−2)(n(k−2)−1), nonnegative for every k≥3 and n≥1.",
+  "outcome": "proved",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "SimultaneousBinomial.md",
+      "scope": "All signs and selected primes including the extension at k=4 and v₂(U^a)=3. Derives (1)–(10), proves the formal and area limitations and states which additional arithmetic information is outside them."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "BinomialPowerGap.md#the-approximation-with-the-prescribed-denominator",
+      "scope": "Diagonal Taylor identity and adjacent determinant for exponent 1/k, and integral scaling of the binomial coefficients. The near-power offset hypothesis of the earlier height application is unused."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "SimultaneousBinomial.lean",
+      "declaration": "Beal.SimultaneousBinomial.fourth_correction",
+      "command": "lake env lean SimultaneousBinomial.lean",
+      "scope": "The integer identity giving the exceptional dyadic polynomial after scaling at depth three."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "SimultaneousBinomial.lean",
+      "declaration": "Beal.SimultaneousBinomial.real_overlap",
+      "command": "lake env lean SimultaneousBinomial.lean",
+      "scope": "Real determinant bound from the two real error bounds and sizes."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "SimultaneousBinomial.lean",
+      "declaration": "Beal.SimultaneousBinomial.first_step",
+      "command": "lake env lean SimultaneousBinomial.lean",
+      "scope": "Exact first diagonal determinant for the original fraction."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "SimultaneousBinomial.lean",
+      "declaration": "Beal.SimultaneousBinomial.full_seed",
+      "command": "lake env lean SimultaneousBinomial.lean",
+      "scope": "Failure of the strict numerical comparison when the starting weighted size and reduced height are at least T and T^k, given the available precision and factor bounds."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "SimultaneousBinomial.lean",
+      "declaration": "Beal.SimultaneousBinomial.seed_threshold",
+      "command": "lake env lean SimultaneousBinomial.lean",
+      "scope": "Logarithmic elimination of log T in the second necessary condition of (7)."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "SimultaneousBinomial.lean",
+      "declaration": "Beal.SimultaneousBinomial.area_cost",
+      "command": "lake env lean SimultaneousBinomial.lean",
+      "scope": "Algebraic lower cost after the lattice area requirement and the prescribed factor credits."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "SimultaneousBinomial.lean",
+      "declaration": "Beal.SimultaneousBinomial.area_margin",
+      "command": "lake env lean SimultaneousBinomial.lean",
+      "scope": "The degree inequality and its unique equality case k=3 and n=1."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "ThreePowers.lean",
+      "declaration": "Beal.pade_adjacent_separation",
+      "command": "{ printf 'import Mathlib.Tactic\\nnamespace Beal\\n'; sed -n '/^theorem pade_adjacent_separation /,/^$/p' ThreePowers.lean; printf '#print axioms pade_adjacent_separation\\nend Beal\\n'; } | lake env lean --stdin",
+      "scope": "Focused replay. A nonzero adjacent determinant ensures one of the two comparisons with the given fraction is independent."
+    },
+    {
+      "kind": "computation",
+      "covers": "support",
+      "source": "verify_binomial_gap.py",
+      "command": "python3 -B verify_binomial_gap.py",
+      "domain": "Inherited exact check for degrees 0 through 7, all 0<j<r for r=3,4,5,7,11,13 and offsets −3,1,2 at 3^r.",
+      "scope": "Checks the inherited Padé identities, scalings and signed remainders on this finite domain. The uniform argument and new local precision estimates are written proofs."
+    }
+  ],
+  "remaining": "The area estimate allows individual lattice points of smaller size. A better second approximation, unexpected common factors or a different construction may still yield a height estimate. The unrestricted double-log rate and Beal remain open.",
+  "related": [
+    {
+      "relation": "consults",
+      "id": "simultaneous-binomial-approximation-at-the-selected-base"
+    },
+    {
+      "relation": "depends_on",
+      "id": "the-gap-below-a-right-hand-power"
+    },
+    {
+      "relation": "consults",
+      "id": "triple-log-height-from-the-least-largest-base-prime"
+    },
+    {
+      "relation": "consults",
+      "id": "full-summand-congruences-with-no-shared-exponent"
+    }
+  ]
+}

@@ -13,7 +13,7 @@
   ],
   "claim": "Can simultaneous approximation of the signed kth roots of ±Z^j by V/Z^b at primes dividing U, with the real place where applicable, give log log H ≤ C ρ^(−A) P* with effective absolute constants in the remaining concentration case?",
   "connection": "This would recover an estimate for the third base when the other two numerical height bounds lose a logarithm. Even that estimate permits all three largest primes to grow.",
-  "method": "Use the full valuation of V^k ∓ Z^m at each prime of U. Test a simultaneous binomial approximation or determinant bound with that prescribed denominator, tracking the cost of the varying radicand and any auxiliary approximation.",
+  "method": "Choose the local root at V/Z^b with depth a vℓ(U)−vℓ(k) at every ℓ|U, using the unramified quadratic extension at the exceptional dyadic depth. Combine with the real precision in the difference placements. Compare homogeneous diagonal binomial Padé pairs by one integer determinant with explicit credits for factors shared with V and Z^b. Test both formal monomial lifts and a new fraction from lattice area.",
   "outcome": "open",
   "evidence": [
     {
@@ -21,9 +21,15 @@
       "covers": "support",
       "source": "LeastBasePrime.md#a-control-for-the-numerical-inequalities",
       "scope": "The control fails addition modulo the selected prime. It does not test the full simultaneous valuations."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "SimultaneousBinomial.md#what-the-test-needs",
+      "scope": "The product of available precisions, the varying radicand cost and the exact remaining overlap threshold. Neither the given point, monomial substitutions nor the usual plane area guarantee makes this diagonal estimate strict. The argument applies to actual equalities and does not assert impossibility of a stronger approximation."
     }
   ],
-  "remaining": "Establish an effective gain or identify the exact obstruction. The equality supplies no nearby auxiliary perfect power or second approximation in advance.",
+  "remaining": "The target remains open. The previous height estimate still costs m³ when nearly all of the log radical lies on V^k. A different fraction beating the area guarantee with sufficient precision on the same local branches, new common factors or a sharper estimate would need a further arithmetic argument.",
   "related": [
     {
       "relation": "depends_on",
