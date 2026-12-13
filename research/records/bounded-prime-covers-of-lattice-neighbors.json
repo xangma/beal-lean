@@ -1,0 +1,53 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "bounded-prime-covers-of-lattice-neighbors",
+  "question": "Does a bounded prime cover force bounded base orders or a repeated split with constrained carries?",
+  "source": "BoundedCovers.md#a-bounded-order-or-split-alternative",
+  "based_on": "de79aa2aa1f9f41b771da483dc2aac687847c9d4",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Any primitive positive X=A^r,Y=B^s,H=C^u=X+Y with nonunit bases and independent reduced labels 4 or odd primes. Fix a presentation and the full strict depth grid."
+    },
+    {
+      "role": "extra",
+      "statement": "A set of at most t primes, t≥1, witnesses depth one or two in some normalized entry of each positive row. Witnesses may vary by sign and node. Require minimum label at least 2(n+2) for n=6t+27t(t−1)+1. Smaller boxes have separate bounds."
+    }
+  ],
+  "claim": "Either some covering prime outside XYH has all three base orders at most n−1 or a fixed ordered split of witnesses returns along all three axes from one node within n−1 steps, with the stated carry divisibilities. For t=2 this gives 66 at minimum label 138.",
+  "connection": "Constrains the remaining split. General simultaneous failure need not come from a bounded set of witnesses.",
+  "method": "Count overlaps along lines after excluding seed overlap by retained depth. Color the remaining nodes by split prime and outside position on each sign. Count last occurrences on each axis and apply the complementary carry equations.",
+  "outcome": "proved",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "BoundedCovers.md",
+      "scope": "All t, uniform and refined box bounds, seed primes, normalized depths, unequal returns, zero carries and consequences of large covering primes."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "BoundedCovers.lean",
+      "declaration": "Beal.BoundedCovers.returns",
+      "command": "(cat BoundedCovers.lean; echo '#print axioms Beal.BoundedCovers.returns') | lake env lean --stdin",
+      "scope": "Three forward same-color returns from one point of a finite cube after at most b n² deletions when n exceeds b plus three times the number of colors."
+    }
+  ],
+  "remaining": "No proof excludes all persistent splits for genuine inputs or forces bounded order unconditionally for t≥2.",
+  "related": [
+    {
+      "relation": "extends",
+      "id": "carries-across-complementary-lattice-neighbors"
+    },
+    {
+      "relation": "depends_on",
+      "id": "nearest-fractions-with-three-base-divisibilities"
+    },
+    {
+      "relation": "consults",
+      "id": "forcing-a-three-power-lattice-neighbor"
+    }
+  ]
+}

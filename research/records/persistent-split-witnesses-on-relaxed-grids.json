@@ -1,0 +1,53 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "persistent-split-witnesses-on-relaxed-grids",
+  "question": "Can the signs have disjoint persistent witnesses with large orders even if the missing third equality holds locally at both witnesses?",
+  "source": "BoundedCovers.md#persistent-split-with-a-missing-whole-power",
+  "based_on": "de79aa2aa1f9f41b771da483dc2aac687847c9d4",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "For every ordered reduced label triple, order bound K and precision N≥2, test exact primitive X=A^r,Y=B^s,H=X+Y with prime bases A,B,C and strict depth grid."
+    },
+    {
+      "role": "extra",
+      "statement": "Replace H=C^u by C^u dividing H and equality modulo (pq)^N for the two covering primes p,q off the seed. Require H≡2 modulo 4 to mark the missing power."
+    }
+  ],
+  "claim": "Arbitrarily large such controls exist with all three base orders above K at both primes. All normalized entries are nonunits. The first upper and lower entries have respective depths one at p and q with no opposite witnessing by either prime. Both carries are positive on every strict axis increase.",
+  "connection": "The carry and partial divisibility hypotheses even with prescribed finite precision at both witnesses allow a persistent split.",
+  "method": "Choose local power data avoiding the two-position determinants. Use complete polynomial exponential sums to prescribe simultaneous residues of the first coordinate and CRT with primes in progressions to complete the input.",
+  "outcome": "proved",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "BoundedCovers.md",
+      "scope": "Uniform construction including repeated labels, 3 and 4, and proof of the polynomial distribution statement."
+    },
+    {
+      "kind": "computation",
+      "covers": "support",
+      "source": "verify_bounded_covers.py",
+      "command": "python3 -B verify_bounded_covers.py",
+      "domain": "Five finite CRT variants (3,3,3),(4,3,3),(3,3,4),(5,3,5),(4,4,3) at primes and residues in the script. Uses verify_neighbor_carries.py. Bases may be composite and only the displayed presentations are tested.",
+      "scope": "82 nodes and 149 adjacent edges. Both witnesses have all orders above seven, third equality modulo (pq)^3, strict split at every node after normalization and both carries positive on every checked edge."
+    }
+  ],
+  "remaining": "The relaxed examples do not settle the cover problem for three integer powers. The height in each fails to be any nontrivial power.",
+  "related": [
+    {
+      "relation": "extends",
+      "id": "two-power-grids-with-simultaneous-neighbor-failure"
+    },
+    {
+      "relation": "consults",
+      "id": "bounded-prime-covers-of-lattice-neighbors"
+    },
+    {
+      "relation": "consults",
+      "id": "forcing-a-three-power-lattice-neighbor"
+    }
+  ]
+}
