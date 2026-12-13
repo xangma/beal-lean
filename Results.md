@@ -792,13 +792,27 @@ Run `lake env lean YaoDivision.lean` for the identities and inequalities and `uv
 
 For every primitive three-power equality and each $q\ge7$ dividing a term, let $k=\lfloor(v_q(XYH)-1)/2\rfloor$. On each of the two associated curves let $a$ be the number of rational divisions of the marked point by $q$, capped at $k$. For every $1\le d\le k-a$ the class group of $\mathbb Q(E[q^d])$ surjects equivariantly onto $E[q^d]$. Thus $q^{2d}$ divides its class number. The maps can be chosen compatibly under norms. When $a=0$ they kill the classes of all primes over $XYH$. This does not lift an arbitrary preselected map.
 
-With $U=2(\log H+\log 9)/\log 2$, the sum of $a\log q$ over all six marks and their primes is at most $3\log U$. A missing level $d\le k$ costs at least $(k-d+1)\log q$ on that curve. For $q^2>U$ no loss is possible. Depths three and four give no higher test, and no bound follows on the primes passing all levels. [Written proof](HigherYaoQuotients.md) · [Higher quotients](research/records/higher-class-group-quotients-on-yao-curves.json) · [Open norm question](research/records/norm-descent-to-untwisted-yao-torsion-fields.json)
+With $U=2(\log H+\log 9)/\log 2$, the sum of $a\log q$ over all six marks and their primes is at most $3\log U$. A missing level $d\le k$ costs at least $(k-d+1)\log q$ on that curve. For $q^2>U$ no loss is possible. Depths three and four give no higher test, and no bound follows on the primes passing all levels. [Written proof](HigherYaoQuotients.md) · [Higher quotients](research/records/higher-class-group-quotients-on-yao-curves.json) · [Norm obstruction](research/records/norm-descent-to-untwisted-yao-torsion-fields.json)
 
 At `7feaf64` the seven new and ten prerequisite Lean checks passed. They cover algebraic and numerical steps. The CM action, local arguments and class-field theory are written proofs.
 
 ```sh
 lake env lean HigherYaoQuotients.lean
 lake env lean YaoDivision.lean
+uv run --with-requirements research/requirements.txt python -B verify_research_records.py
+```
+
+## Norm descent of the first two maps
+
+For any primitive three-power sum and actual $q\ge7$ on the marked term, a nonzero scalar component of an existing first map survives pullback. It factors through the norm to the untwisted field $B_q$ of [Yao, Remark 7.8](https://hexagonmath.org/pdf/2612.00786v1#page=25) exactly when the actual torsion field lies in $B_q$. The quartic map never qualifies. For the sextic map the cyclic magnitudes must be $T,(2u)^3,v^6$ with $T,u,v$ odd, $3\mid T$ and $\operatorname{sf}(T)\in\{q,3q\}$. This condition also suffices for factorization of an existing sextic map. It permits at most one index and prime per equality. No occurrence is asserted. This rules out simultaneous norm transfer, leaving the original quotients and their weighted support open. [Proof](YaoNormDescent.md) · [Norm record](research/records/norm-descent-to-untwisted-yao-torsion-fields.json) · [Split support question](research/records/weighted-support-of-split-yao-quotients.json)
+
+At `9789177` the three Lean files passed and PARI certified rank zero and six rational points on $y^2=x^3+1$. Lean checks the algebraic steps. The field, inertia and power arguments are written proofs.
+
+```sh
+lake env lean YaoNormDescent.lean
+lake env lean HigherYaoQuotients.lean
+lake env lean YaoDivision.lean
+uv run --with cypari==2.5.7 python -B -c 'from verify_square_branch_cube_radical import check_repeated_cubes; check_repeated_cubes()'
 uv run --with-requirements research/requirements.txt python -B verify_research_records.py
 ```
 
