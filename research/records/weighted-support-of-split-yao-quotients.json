@@ -1,0 +1,46 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "weighted-support-of-split-yao-quotients",
+  "question": "Can the height test use only primes with large quotients that split over all three terms?",
+  "source": "Results.md#norm-descent-of-the-first-two-maps",
+  "based_on": "97891772c76040a82f9687fb4c20e39abff5cf45",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Any least-height primitive three-power equality with independent reduced labels. Put h=log H and k=⌊(v_q(XYH)−1)/2⌋ at each actual q≥7. Retain 2,3,5. Retain q when for each actual curve E at its index there exists some ⌈k/2⌉≤d≤k with an equivariant quotient of Cl(ℚ(E[q^d])) onto E[q^⌈k/2⌉] killing every prime class over XYH. The two d may differ."
+    },
+    {
+      "role": "reported",
+      "statement": "Yao v1 §9 gives an effective height criterion for varying prime sets under bounds on omitted mass and weighted support.",
+      "source": "https://hexagonmath.org/pdf/2612.00786v1#page=31"
+    }
+  ],
+  "claim": "Is the sum of v_q(XYH) log q over all omitted primes at most C(1+log h) for an effective absolute C, and does the weighted support criterion then apply to this smaller set?",
+  "connection": "This would reduce the support question to quotients on the actual fields with complete splitting above the product, including at shallow depths. A weighted upper bound would still be necessary.",
+  "method": "Test the order of local Frobenius translations after rational division, project within the same field and charge failed splitting to the total loss. Check the hypotheses of the varying-set unit estimate.",
+  "outcome": "open",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "proofs/HigherYaoQuotients.md#the-kummer-image-and-local-splitting",
+      "scope": "At good product primes away from q the translation is killed by q^a. Complete splitting was proved for a=0."
+    }
+  ],
+  "remaining": "Prove the omitted-mass bound or find a failure of the splitting argument. No small weighted support or descent to a fixed field is assumed.",
+  "related": [
+    {
+      "relation": "consults",
+      "id": "norm-descent-to-untwisted-yao-torsion-fields"
+    },
+    {
+      "relation": "depends_on",
+      "id": "higher-class-group-quotients-on-yao-curves"
+    },
+    {
+      "relation": "depends_on",
+      "id": "companion-multiplicities-in-yao-rational-division"
+    }
+  ]
+}

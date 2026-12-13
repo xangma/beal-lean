@@ -1,16 +1,16 @@
 {
   "summary": {
-    "total_records": 440,
+    "total_records": 441,
     "outcomes": {
       "bounded": 4,
       "inconclusive": 41,
       "open": 38,
-      "proved": 347,
+      "proved": 348,
       "refuted": 10
     },
     "active_cone_counts": {
-      "proofs": 191,
-      "lean": 81,
+      "proofs": 192,
+      "lean": 82,
       "scripts": 101,
       "data": 3
     }
@@ -207,7 +207,8 @@
       "proofs/WitnessThrough3510.md",
       "proofs/WitnessedBaseOrders.md",
       "proofs/WitnessedNormIdeals.md",
-      "proofs/YaoDivision.md"
+      "proofs/YaoDivision.md",
+      "proofs/YaoNormDescent.md"
     ],
     "lean": [
       "lean/AbcProbeBudget.lean",
@@ -290,7 +291,8 @@
       "lean/WieferichTotalFailure.lean",
       "lean/WitnessThrough3510.lean",
       "lean/WitnessedBaseOrders.lean",
-      "lean/YaoDivision.lean"
+      "lean/YaoDivision.lean",
+      "lean/YaoNormDescent.lean"
     ],
     "scripts": [
       "scripts/fourth_power_covers.py",
@@ -6706,13 +6708,19 @@
     },
     {
       "id": "norm-descent-to-untwisted-yao-torsion-fields",
-      "outcome": "open",
-      "claim": "For both curves, can a nonzero scalar component of the first-layer map pulled to Cl(L) by norm from L to Kν factor through the norm to Cl(Bq)? Determine the obstruction from the actual twists in every placement.",
+      "outcome": "proved",
+      "claim": "Pullback by norm to Cl(L)/q preserves each nonzero scalar component. It factors through norm to Cl(Bq)/q iff Kν⊆Bq. This never holds at ν=4, so simultaneous descent is impossible. At ν=6 it holds precisely if |Xᵢ| is an odd multiple of 3 with squarefree part q or 3q, |Xⱼ|=(2u)³ and |Xₖ|=v⁶ with positive odd u,v. At most one (i,q) per equality can qualify.",
       "proofs": [
-        "proofs/HigherYaoQuotients.md"
+        "proofs/HigherYaoQuotients.md",
+        "proofs/YaoNormDescent.md"
       ],
-      "lean": [],
-      "scripts": [],
+      "lean": [
+        "lean/YaoDivision.lean",
+        "lean/YaoNormDescent.lean"
+      ],
+      "scripts": [
+        "scripts/verify_square_branch_cube_radical.py"
+      ],
       "data": [],
       "related": [
         {
@@ -6726,9 +6734,25 @@
         {
           "relation": "consults",
           "id": "prime-away-from-six-in-the-fourth-power-free-part"
+        },
+        {
+          "relation": "depends_on",
+          "id": "fourth-power-witness-on-an-odd-term"
+        },
+        {
+          "relation": "depends_on",
+          "id": "even-cubic-reduction-for-a-fourth-power-and-a-square"
+        },
+        {
+          "relation": "depends_on",
+          "id": "two-cube-terms-exclude-a-rational-half"
+        },
+        {
+          "relation": "depends_on",
+          "id": "square-branch-height-exceeds-the-cube-of-the-radical"
         }
       ],
-      "remaining": "Decide if the equation supplies simultaneous descent or obstructs it. A failed descent does not exclude the equality. The weighted support of simultaneous maps remains uncontrolled."
+      "remaining": "No assertion that the exceptional sextic pattern occurs. Quotients on the actual fields remain possible, as do unrelated quotients on Bq. No bound on the weighted support of simultaneous maps, height cutoff or contradiction to Beal follows."
     },
     {
       "id": "norm-one-class-of-the-designated-power",
@@ -11696,6 +11720,32 @@
         }
       ],
       "remaining": "For a general counterexample, no second all-nonunit power triple on these bases and no unit-plus-product equality in these generators has been forced. Individual primes dividing a binomial cannot substitute for the required whole-base multiplicities."
+    },
+    {
+      "id": "weighted-support-of-split-yao-quotients",
+      "outcome": "open",
+      "claim": "Is the sum of v_q(XYH) log q over all omitted primes at most C(1+log h) for an effective absolute C, and does the weighted support criterion then apply to this smaller set?",
+      "proofs": [
+        "proofs/HigherYaoQuotients.md"
+      ],
+      "lean": [],
+      "scripts": [],
+      "data": [],
+      "related": [
+        {
+          "relation": "consults",
+          "id": "norm-descent-to-untwisted-yao-torsion-fields"
+        },
+        {
+          "relation": "depends_on",
+          "id": "higher-class-group-quotients-on-yao-curves"
+        },
+        {
+          "relation": "depends_on",
+          "id": "companion-multiplicities-in-yao-rational-division"
+        }
+      ],
+      "remaining": "Prove the omitted-mass bound or find a failure of the splitting argument. No small weighted support or descent to a fixed field is assumed."
     },
     {
       "id": "what-a-finite-list-of-brauer-conditions-can-detect",
