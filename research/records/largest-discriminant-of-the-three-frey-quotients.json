@@ -1,0 +1,31 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "largest-discriminant-of-the-three-frey-quotients",
+  "question": "What height comparison follows from the largest minimal discriminant of the three rational degree-two quotients of the normalized classical Frey curve?",
+  "source": "FreyQuotientSize.md",
+  "based_on": "f7ba4880df8975f2b0727566322b4f3004fa7506",
+  "hypotheses": [
+    {"role": "setting", "statement": "Hypothetical least-height primitive positive X=A^r,Y=B^s,H=C^u=X+Y with nonunit roots and independent labels 4 or odd primes. Use the single normalized classical curve and its three rational order-two kernels. The discriminant calculation requires just coprime addition and 8 dividing T=XYH."},
+    {"role": "reported", "statement": "H at least 2^80 and reciprocal sum at most 71/105.", "source": "FullConjecture.md#a-height-estimate-that-would-suffice"},
+    {"role": "reported", "statement": "Two cubes require remaining prime q at least 1000000009 with the signed cube factorization and 3 dividing the first factor base.", "source": "CommonPowerFreePrimes.md#both-multiplicity-conditions-on-the-target-of-two-cubes"}
+  ],
+  "claim": "The three absolute minimal discriminants have product equal to the cube of the source minimal discriminant and maximum D=b T L^3 with L the largest odd term and b=256 at v2(T)=3, 1/16 otherwise. At the common conductor N one has D>N^K/4 and D>2^(220/3) N^7 for K=17q0/(2(q0+1)), q0=1000000009.",
+  "connection": "An independent D≤2^73 N^7 would contradict the recorded height floor. An effective upper bound with slope below K would bound the conductor. The tested unconditional bounds give no new elimination.",
+  "method": "Translate each kernel, compute the signed quotient invariants and minimal changes at two, and take the exact maximum. Keep the summand ratio and the radical deficit. Use the signed cube gap for a small high power between cubes. Compare with the radical estimate, the modular-degree divisor and effective height bounds.",
+  "outcome": "proved",
+  "evidence": [
+    {"kind": "written_proof", "covers": "claim", "source": "FreyQuotientSize.md", "scope": "All placements, normalized twist, dyadic branches, exact simultaneous ratio and two lower bounds. Slope optimization restricted to the displayed height powers. Upper thresholds conditional."},
+    {"kind": "computation", "covers": "support", "source": "verify_frey_quotients.gp", "command": "gp -q -f verify_frey_quotients.gp", "domain": "PARI/GP 2.15.4. All ordered positive coprime sums through height 256 with 8 dividing XYH, allowing unit terms, arbitrary multiplicities, all three kernels.", "scope": "5038 seeds and 15114 actual isogenies. Both orientations, each even position and all three dyadic branches. Signed minimal discriminants, conductors, product and maximum agree."},
+    {"kind": "computation", "covers": "support", "source": "verify_frey_quotient_bounds.py", "command": "python3 -B verify_frey_quotient_bounds.py", "domain": "Exact rational endpoint inequalities for k=7 and 17/2, symbolic two-cube threshold evaluated at q0, dyadic transfer constants, and verify_reciprocal_radical.py.", "scope": "Checks the lower comparison margins and the conditional cutoff arithmetic."},
+    {"kind": "reference", "covers": "support", "source": "https://arxiv.org/html/2609.17390v1#S1", "scope": "Pastén (1.1), Theorem 1.1 and Corollary 1.3 give an effective log discriminant upper bound linear in the conductor for semistability outside 2."}
+  ],
+  "remaining": "No independent polynomial upper estimate at the required slope and constants. The Stewart–Yu consequence recovers the original radical scale and the tested conductor bounds do not shrink the unrestricted range.",
+  "related": [
+    {"relation": "extends", "id": "height-bound-for-three-exact-powers"},
+    {"relation": "depends_on", "id": "reciprocal-radical-partition"},
+    {"relation": "consults", "id": "a-fourth-power-free-prime-on-the-two-cube-target"},
+    {"relation": "consults", "id": "full-level-frey-congruence-primes"},
+    {"relation": "consults", "id": "prime-to-six-valuation-product-in-the-modular-degree"}
+  ]
+}

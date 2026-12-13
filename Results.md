@@ -4,6 +4,10 @@ The proof notes below give the hypotheses, deductions and certificates for each 
 
 Each research section links to a structured account of its claim, assumptions, evidence and remaining gap. [Research record guide](research/README.md)
 
+## The largest discriminant of the three Frey quotients
+
+The three rational degree-two quotients of the normalized classical Frey curve have common conductor $N$. Their largest absolute minimal discriminant is $D=bXYHL^3$, where $L$ is the largest odd term and $b=256$ at dyadic depth three, $1/16$ otherwise. At the established height floor $D>2^{220/3}N^7$ and $D>N^{17q_0/(2(q_0+1))}/4$ for $q_0=1000000009$. The tested unconditional upper comparisons exclude no further case. [Proof and cutoff](FreyQuotientSize.md) · [Research record](research/records/largest-discriminant-of-the-three-frey-quotients.json)
+
 ## Height from one base on the radical exceptions
 
 If a primitive positive three-power equality has $H^{103}\le\operatorname{rad}(ABC)^{156}$, its height is bounded by an explicit function of the least of the largest prime divisors of its three bases. For any chosen base $U$, one gets $H<\operatorname{rad}(U)^{13}$ whenever a companion label exceeds three. If both companions are cubes, a signed superelliptic equation gives the remaining bound independently of the exponent on $U$. More generally, a bound on the median label and a bound on the primes of any one base give an effective height cutoff with no radical condition. All three supports can still grow together. [Proof and explicit functions](PerfectPowerGap.md#a-height-cutoff-from-any-one-base) · [Radical-exception record](research/records/height-from-one-base-on-the-radical-exceptions.json) · [Bounded-median record](research/records/height-from-any-base-with-bounded-median.json)
