@@ -893,6 +893,14 @@ lake env lean LeastBasePrime.lean
 uv run --with-requirements research/requirements.txt python -B verify_research_records.py
 ```
 
+## Shallow congruence for an integral binomial root
+
+Let $V^k-\alpha^k=\delta Z^m$ and $\alpha^k=\varepsilon U^a$ with $\gcd(V,U)=1$, integral $\alpha$, either sign for each of $\varepsilon,\delta$, and odd primes $k<m$. If $m\parallel V$, then $k\mid Z$ and $k(V-\alpha)=A^m$ for some integer $A$. Moreover $(-\alpha)^m\equiv-\alpha\pmod{m^2}$ and
+$$
+V\equiv\alpha(1-k^{m-1})\pmod{m^2}.
+$$
+The proof allows every natural $a$ and uses no hypothesis on the factor ratio. Whether a primitive three-power equality realizes the surviving residue class remains open. [Lean proof](ShallowRatio.lean) · [Research record](research/records/shallow-congruence-for-an-integral-binomial-root.json)
+
 ## Full second-case exclusions for two cubes and 2-3-p
 
 **At every height and every prime support**, let $p\ge17$ be prime (without assuming total witness failure): (1) $a^3+b^3=c^p$ has **no** nontrivial primitive solution with $p\mid c$ at **any** prime $p\ge17$, so combining with [SecondCase33pDensity](SecondCase33pDensity.md) excludes the **entire second case $p\mid abc$** on **natural density $1$** of all primes; (2) for $a^2+b^3=c^p$, $p\mid c$ is excluded on **natural density $1$** of all primes ($1197/1223=97.87\%$ across $17\le p\le10\,000$, including $1093$ and $3511$); and (3) combining with [SecondCase23pDensity](SecondCase23pDensity.md) excludes $p\mid ac$ on density $1/2$ ($p\equiv1\pmod4$), $p\mid bc$ on density $1/2$ ($p\equiv1\pmod3$), $4\mid a\land p\mid bc$ on density $3/4$ ($p\not\equiv11\pmod{12}$), and the **entire second case $p\mid abc$** on density $1/4$ ($p\equiv1\pmod{12}$). [Proof](SecondCaseCDensity.md) · [Python checks](verify_second_case_c_density.py) · [Lean certificates](SecondCaseCDensity.lean) · [Research record](research/records/full-second-case-density-for-two-cubes-and-2-3-p.json)

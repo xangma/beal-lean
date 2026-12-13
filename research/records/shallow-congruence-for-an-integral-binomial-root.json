@@ -1,0 +1,53 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "shallow-congruence-for-an-integral-binomial-root",
+  "question": "When m exactly divides V and the binomial root is integral, what must the signed equality force modulo m² independently of the ratio class?",
+  "source": "Results.md#shallow-congruence-for-an-integral-binomial-root",
+  "based_on": "fca3f7a2473476c1d7e87fb729ada4bde37134fc",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "For all integers V,U,Z and signs ε,δ in {1,−1}, take V^k−εU^a=δZ^m with gcd(V,U)=1 as supplied by primitivity. Allow every natural a."
+    },
+    {
+      "role": "extra",
+      "statement": "Restrict to odd primes k<m, an integer α with α^k=εU^a, and m dividing V but m² not dividing V. No assumption on R or on height."
+    }
+  ],
+  "claim": "For every such input k divides Z and some integer A satisfies k(V−α)=A^m. Modulo m² one has A^m ≡ k(V−α), (−α)^m ≡ −α and V ≡ α(1−k^(m−1)).",
+  "connection": "This restricts primitive Beal equalities in the shallow integral-root case to one residue of V for each α, without invoking the conditional inertia classification.",
+  "method": "Absorb δ into Z. Put x=−α. Modulo m², x^k is an mth power and hence fixed by raising to m. Expand at x and cancel the unit kx^(k−1) to get x^m ≡ x. If k does not divide F=V−α, the two factors of the difference are coprime, making F an mth power. The congruence lemma with multiplier 1 contradicts m² not dividing V. Thus k divides F and Z. The quadratic expansion gives a product kF times a cofactor congruent to α^(k−1) modulo F, coprime to kF. Extract the signed power and apply the lemma with multiplier k.",
+  "outcome": "proved",
+  "evidence": [
+    {
+      "kind": "lean_proof",
+      "covers": "claim",
+      "source": "ShallowRatio.lean",
+      "declaration": "Beal.ShallowRatio.primitive_shallow_ratio",
+      "command": "lake env lean ShallowRatio.lean",
+      "scope": "Full implication for both independent signs and arbitrary natural a, deriving coprimality of V and α from that of V and U."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "ShallowRatio.lean",
+      "declaration": "Beal.ShallowRatio.shallow_signed",
+      "command": "lake env lean ShallowRatio.lean",
+      "scope": "Divisibility, exact signed factor, fixed power of −α and final residue from V^k−α^k=z^m and gcd(V,α)=1 under the same prime and depth hypotheses."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "ShallowRatio.lean",
+      "declaration": "Beal.ShallowRatio.shallow_ratio_congruence",
+      "command": "lake env lean ShallowRatio.lean",
+      "scope": "For prime m dividing V and any integer multiplier k coprime to m, deduces the residue from A^m ≡ k(V−α) and B^m ≡ −α modulo m²."
+    }
+  ],
+  "remaining": "Whether a primitive nonunit three-power equality can realize the surviving residue class remains open. This gives no general unramified class.",
+  "related": [
+    {"relation": "consults", "id": "global-rank-and-inertia-of-the-binomial-ratio-span"},
+    {"relation": "consults", "id": "unramified-combinations-of-binomial-factor-ratios"}
+  ]
+}
