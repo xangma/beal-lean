@@ -822,7 +822,7 @@ For every primitive three-power sum let $h=\log H$. Keep $2,3,5$. At each prime 
 $$
 \sum_{q\mid XYH,\ q\notin S}v_q(XYH)\log q\le12\log\frac{2(h+\log9)}{\log2}\le24(1+\log h).
 $$
-Writing $S=\{P_1>\cdots>P_t\}$, an upper bound $(\log P_1)(\log P_2)\prod_{j=3}^t P_j\le T h/(1+\log h)^{2+\eta}$ for fixed effective $T\ge1,\eta>0$ would give a computable cutoff. The equation supplies the omitted-mass estimate. Neither the upper bound nor any strict decrease of support has been proved. [Proof and explicit constants](SplitYaoSupport.md) · [Split support](research/records/weighted-support-of-split-yao-quotients.json) · [Radical question](research/records/radical-cost-of-the-weighted-support-test.json)
+Writing $S=\{P_1>\cdots>P_t\}$, an upper bound $(\log P_1)(\log P_2)\prod_{j=3}^t P_j\le T h/(1+\log h)^{2+\eta}$ for fixed effective $T\ge1,\eta>0$ would give a computable cutoff. The equation supplies the omitted-mass estimate. Neither the upper bound nor any strict decrease of support has been proved. [Proof and explicit constants](SplitYaoSupport.md) · [Split support](research/records/weighted-support-of-split-yao-quotients.json) · [Radical obstruction](research/records/radical-cost-of-the-weighted-support-test.json)
 
 At `c273a7a` eight new Lean checks and seventeen prerequisites passed. The field, local and unit-equation arguments are written proofs.
 
@@ -830,6 +830,22 @@ At `c273a7a` eight new Lean checks and seventeen prerequisites passed. The field
 lake env lean SplitYaoSupport.lean
 lake env lean HigherYaoQuotients.lean
 lake env lean YaoDivision.lean
+uv run --with-requirements research/requirements.txt python -B verify_research_records.py
+```
+
+## Limits of discarding primes
+
+Let $R=\operatorname{rad}(XYH)$, $p_1>p_2$ its largest primes, $h=\log H$ and $U=2(h+\log9)/\log2$. For every primitive three-power equality, keep $2,3,5$ and allow any omissions of full logarithmic mass at most $12\log U$. Even after reordering the retained primes, their weight satisfies
+$$
+ W(S)\ge\max\left\{6\log5\left(\log\frac{R}{\gcd(R,30)}-4\log U\right)_+,\ \frac{R\log p_1\log p_2}{U^4p_1p_2}\right\}.
+$$
+The target $W(S)\le T h/(1+\log h)^{2+\eta}$ therefore requires $\log R/h=O_{T,\eta}((1+\log h)^{-2-\eta})$. For any fixed positive lower bound on this ratio, the proof gives an explicit height beyond which the test fails. It also bounds the contributions of separate terms. Failure of this sufficient condition eliminates no equality. [Proof and thresholds](WeightedRadicalCost.md) · [Cost record](research/records/radical-cost-of-the-weighted-support-test.json) · [Next question](research/records/least-largest-base-prime-at-positive-radical-exponent.json)
+
+At `57d35d8` the eight new and eight prerequisite Lean declarations passed. The prime ordering, assignment to terms and asymptotic deductions are written proofs.
+
+```sh
+lake env lean WeightedRadicalCost.lean
+lake env lean SplitYaoSupport.lean
 uv run --with-requirements research/requirements.txt python -B verify_research_records.py
 ```
 
