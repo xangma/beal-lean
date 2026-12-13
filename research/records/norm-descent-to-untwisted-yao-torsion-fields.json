@@ -8,27 +8,78 @@
   "hypotheses": [
     {
       "role": "setting",
-      "statement": "Start with any least-height primitive three-power equality with independent reduced labels. At each actual q≥7 dividing term i consider both first-layer maps when forced. Let Kν=ℚ(Eν,i[q]), Bq=ℚ(i₄,ζ₃,E₄⁰[q],E₆⁰[q]) with i₄²=−1 and untwisted coefficients 1, and L=Bq K₄ K₆."
+      "statement": "Any primitive positive X+Y=H in three nonunit whole powers, including a least counterexample, with arbitrary independently reduced labels. For each q≥7 prime dividing the product, use cyclic (i,j,k) on (X,Y,−H) with q|Xᵢ. Put s=−Xⱼ/Xₖ and use the actual Yao coefficients t₄=−s(1−s)² and t₆=s²(1−s)³. Let Kν=ℚ(Eν,i[q]), Bq=ℚ(ζ₁₂,E₄⁰[q],E₆⁰[q]) with untwisted coefficients 1, and L=Bq K₄ K₆."
     },
     {
       "role": "reported",
       "statement": "Yao §7 places the actual fields in the compositum of Bq with the simultaneous untwisting field, of relative degree dividing 144 over Bq.",
       "source": "https://hexagonmath.org/pdf/2612.00786v1#page=25"
+    },
+    {
+      "role": "setting",
+      "statement": "For each twist test any existing nonzero Gal(Kν/ℚ)-equivariant first map Cl(Kν)/q → Eν,i[q]. A scalar component uses a nonzero linear functional on the torsion, also allowing scalar extension."
+    },
+    {
+      "role": "reported",
+      "statement": "Both first maps exist whenever q²>2(log H+log 9)/log 2. The test applies at smaller primes if the maps exist.",
+      "source": "HigherYaoQuotients.md#how-much-depth-can-be-lost"
     }
   ],
-  "claim": "For both curves, can a nonzero scalar component of the first-layer map pulled to Cl(L) by norm from L to Kν factor through the norm to Cl(Bq)? Determine the obstruction from the actual twists in every placement.",
-  "connection": "Descent would give class-group tests independent of the unknown bases. Containment in a common field alone provides no such implication.",
-  "method": "Test norm factorization via the relative Galois action on q-torsion and inertia at companion primes. Check that pulling back preserves nonzero maps.",
-  "outcome": "open",
+  "claim": "Pullback by norm to Cl(L)/q preserves each nonzero scalar component. It factors through norm to Cl(Bq)/q iff Kν⊆Bq. This never holds at ν=4, so simultaneous descent is impossible. At ν=6 it holds precisely if |Xᵢ| is an odd multiple of 3 with squarefree part q or 3q, |Xⱼ|=(2u)³ and |Xₖ|=v⁶ with positive odd u,v. At most one (i,q) per equality can qualify.",
+  "connection": "Rules out replacing the two actual first quotients by their scalar norm descents to one field fixed by q. This obstructs a proposed transfer for every possible counterexample without excluding a counterexample.",
+  "method": "Use first-layer CM degrees prime to q, ideal extension and norm, then the relative twist action. Compare tame inertia at all primes ≥5 away from q. Independent CM conjugations show inertia above q generates Gal(Bq/ℚ(ζ₁₂)). After removing the common square root of q to the actual depth, the residual roots must lie in ℚ(ζ₁₂). Classify these rational powers and apply the original signed equation, the odd-term fourth-power witness, the fourth-power and square theorem and the signed two-cube results.",
+  "outcome": "proved",
   "evidence": [
     {
       "kind": "written_proof",
       "covers": "support",
       "source": "HigherYaoQuotients.md#the-kummer-image-and-local-splitting",
       "scope": "Provides compatible maps within each actual tower, without descent to the untwisted fields."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "YaoNormDescent.md",
+      "scope": "All first-map and placement quantifiers. Includes the inertia table, common determinant and norm kernels, exact rational twists and necessity and sufficiency of the exceptional sextic configuration on a hypothetical equality."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "YaoNormDescent.lean",
+      "declaration": "Beal.YaoNormDescent.norm_onto; Beal.YaoNormDescent.norm_iff; Beal.YaoNormDescent.no_scalar; Beal.YaoNormDescent.separate; Beal.YaoNormDescent.joint_norm; Beal.YaoNormDescent.twist_ratio; Beal.YaoNormDescent.quartic_residues",
+      "command": "lake env lean YaoNormDescent.lean",
+      "scope": "Norm surjectivity and factorization given the ideal identities and invertibility, scalar obstruction, separation and generation in the two Cartans given the group inputs, common twist ratio and the quartic residues. Arithmetic over number fields and the global exclusions are written proofs."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "YaoDivision.lean",
+      "declaration": "Beal.YaoDivision.indices",
+      "command": "lake env lean YaoDivision.lean",
+      "scope": "Integer divisibility equivalences for the two twist orders at the three positions."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://wstein.org/sage_summer/bsd_comp/Serre-properties_galoisiennes_des_points_dordre_fini_des_courbes_elliptiques.pdf#page=16",
+      "scope": "Serre, §1.11, Propositions 11–12. Inertia at good reduction at q with absolute ramification index one on the untwisted curves."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://samirsiksek.github.io/siksek.github.io/papers/qr8.pdf#page=3",
+      "scope": "Chen–Siksek, Theorem 2 and Proposition 2.1(i)–(iii), pp. 3–4. For the primitive signed sum of two nonzero cubes, exclude bounded labels through 10⁹ and force an odd target multiple of three and exact depth three on the even term at the remaining prime labels."
+    },
+    {
+      "kind": "computation",
+      "covers": "support",
+      "source": "verify_square_branch_cube_radical.py",
+      "domain": "Only y²=x³+1 over ℚ, the two PARI descent fields and the six multiples of a torsion generator.",
+      "command": "uv run --with cypari==2.5.7 python -B -c 'from verify_square_branch_cube_radical import check_repeated_cubes; check_repeated_cubes()'",
+      "scope": "cypari 2.5.7, PARI 2.15.4. Certified fields, rank bounds 0,0 and full torsion of order six. Only (2,±3) lie off the axes in the affine chart. Used to exclude even q-depth in the sextic case."
     }
   ],
-  "remaining": "Decide if the equation supplies simultaneous descent or obstructs it. A failed descent does not exclude the equality. The weighted support of simultaneous maps remains uncontrolled.",
+  "remaining": "No assertion that the exceptional sextic pattern occurs. Quotients on the actual fields remain possible, as do unrelated quotients on Bq. No bound on the weighted support of simultaneous maps, height cutoff or contradiction to Beal follows.",
   "related": [
     {
       "relation": "depends_on",
@@ -41,6 +92,22 @@
     {
       "relation": "consults",
       "id": "prime-away-from-six-in-the-fourth-power-free-part"
+    },
+    {
+      "relation": "depends_on",
+      "id": "fourth-power-witness-on-an-odd-term"
+    },
+    {
+      "relation": "depends_on",
+      "id": "even-cubic-reduction-for-a-fourth-power-and-a-square"
+    },
+    {
+      "relation": "depends_on",
+      "id": "two-cube-terms-exclude-a-rational-half"
+    },
+    {
+      "relation": "depends_on",
+      "id": "square-branch-height-exceeds-the-cube-of-the-radical"
     }
   ]
 }
