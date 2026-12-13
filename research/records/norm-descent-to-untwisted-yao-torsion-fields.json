@@ -1,0 +1,46 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "norm-descent-to-untwisted-yao-torsion-fields",
+  "question": "Can both class-group maps descend to a field depending only on the prime?",
+  "source": "Results.md#higher-quotients-on-six-marked-curves",
+  "based_on": "7feaf64967188abc278ef599def1aec6aa58b9a4",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Start with any least-height primitive three-power equality with independent reduced labels. At each actual q≥7 dividing term i consider both first-layer maps when forced. Let Kν=ℚ(Eν,i[q]), Bq=ℚ(i₄,ζ₃,E₄⁰[q],E₆⁰[q]) with i₄²=−1 and untwisted coefficients 1, and L=Bq K₄ K₆."
+    },
+    {
+      "role": "reported",
+      "statement": "Yao §7 places the actual fields in the compositum of Bq with the simultaneous untwisting field, of relative degree dividing 144 over Bq.",
+      "source": "https://hexagonmath.org/pdf/2612.00786v1#page=25"
+    }
+  ],
+  "claim": "For both curves, can a nonzero scalar component of the first-layer map pulled to Cl(L) by norm from L to Kν factor through the norm to Cl(Bq)? Determine the obstruction from the actual twists in every placement.",
+  "connection": "Descent would give class-group tests independent of the unknown bases. Containment in a common field alone provides no such implication.",
+  "method": "Test norm factorization via the relative Galois action on q-torsion and inertia at companion primes. Check that pulling back preserves nonzero maps.",
+  "outcome": "open",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "HigherYaoQuotients.md#the-kummer-image-and-local-splitting",
+      "scope": "Provides compatible maps within each actual tower, without descent to the untwisted fields."
+    }
+  ],
+  "remaining": "Decide if the equation supplies simultaneous descent or obstructs it. A failed descent does not exclude the equality. The weighted support of simultaneous maps remains uncontrolled.",
+  "related": [
+    {
+      "relation": "depends_on",
+      "id": "higher-class-group-quotients-on-yao-curves"
+    },
+    {
+      "relation": "consults",
+      "id": "prime-beyond-three-in-the-cube-free-product"
+    },
+    {
+      "relation": "consults",
+      "id": "prime-away-from-six-in-the-fourth-power-free-part"
+    }
+  ]
+}
