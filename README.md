@@ -6,13 +6,13 @@
 
 ## Current direction
 
-### Must both mixed comparisons share a field of 2-torsion points?
+### How far must both class-group quotients lift at each prime?
 
-Fix a set of primes through $L$ covering the squarefree part of $XYH$. Suppose a term $I$ becomes a cube or fourth power after removing those primes. When the other two exponents are sufficiently large, [the quartic comparison](BoundaryImages.md#the-quartic-comparison) rules out simultaneous matches to two forms with complex multiplication (CM). This removes the quartic pair that survived the local tests. The equation does not force CM.
+Every primitive counterexample gives [six marked elliptic curves](YaoDivision.md), two for each term. At a prime $q≥7$ dividing a term, each curve gives a test. If a particular map from a class group to the curve’s $q$-torsion is missing, the marked point must be divisible by a power of $q$ over the rationals. The other two terms constrain that division. Together the tests bound the total logarithmic contribution of primes missing either map by $12\log(2(\log H+\log 9)/\log 2)$, where $H=X+Y$.
 
-In the [mixed comparison](BoundaryImages.md#the-mixed-comparison), a simultaneous CM match forces the two targets to be odd squares. The two curves then have the same field of 2-torsion points. Does that link hold in every mixed placement, and how much of it survives on the two modular forms without assuming CM? [Research record](research/records/shared-two-division-field-in-the-mixed-comparison.json)
+**Open step.** At primes with both maps, does the multiplicity of $q$ force maps onto higher $q$-power torsion after accounting for rational division? This matters even when all primes above five pass both first tests. A bound on their weighted product [would give a computable height cutoff](YaoDivision.md#scope). No such bound is known here. [Research record](research/records/higher-class-group-quotients-on-yao-curves.json)
 
-**Fallback.** The [shared integer parameters](OneRemainder.md#what-must-escape-together) still have to give three genuine powers. Non-CM comparisons, the remaining mixed CM case, varying prime supports and isolated equalities are open.
+**Fallback.** With bounded prime support for the cube remainder of one term and the squarefree parts of the other two, [the mixed comparison](MixedTwoDivision.md) forces one irreducible 2-division field on both lowered forms for sufficiently large companion labels. Pairs sharing the field remain possible. The equation supplies no fixed support bound.
 
 ## Pathways to resolving the conjecture
 
@@ -106,7 +106,10 @@ flowchart TD
     FORMSI --> TRPAIR["Retired · Finite joint trace tests<br/>admit boundary pairs"]
     TRPAIR --> GLOBIMG["Large quartic labels exclude<br/>two simultaneous CM matches"]
     FORMSI --> MIXCMPAIR["Two mixed CM matches require<br/>odd squares and a common 2-division field"]
-    MIXCMPAIR -.-> MIXDIV["Active · Does the field link persist<br/>without complex multiplication?"]
+    FORMSI -->|Large mixed labels at fixed support| MIXDIV["Both forms share an irreducible<br/>2-division field even without CM"]
+    B -->|Six marked curves| YAODIV["Primes missing either map contribute<br/>at most logarithmically in log H"]
+    YAODIV -.-> YAOLIFT["Active · Must both maps lift<br/>to higher prime powers?"]
+    YAODIV -.->|Need a weighted bound on primes with both maps| YAOCUT["An effective height cutoff<br/>would leave a finite search"]
     H -->|Test the wider estimate on Nitaj’s cubic| CP["On the Cohn family the estimate forces<br/>a large product of new primes of multiplicity one"]
     CP -.-> CH["Parked · Prove the wider height estimate<br/>along the Cohn family"]
     M -->|Odd prime of multiplicity indivisible by p| FI5["Full mod-p image for every prime p ≥ 5<br/>excludes classical CM comparison forms"]
@@ -410,7 +413,7 @@ flowchart TD
     BCP -->|Three distinct primes in every remaining failure| WDP["Each term prime to six has two<br/>distinct whole prime exponents"]
     WDP -->|Each label is its only odd witness| WQG["Both primes satisfy mutual congruences<br/>modulo their squares"]
     WDP -.-> WRP["Parked · Force a different odd witness<br/>at one of the two whole prime exponents"]
-    class MIXDIV active
+    class YAOLIFT active
 click B "Beal.lean"
 click SC "#a-smaller-sum-in-the-same-square-classes"
 click SM "#minimum-height-conic-descent"
@@ -531,7 +534,10 @@ click FORMSI "#paired-remainder-forms"
 click TRPAIR "#joint-trace-boundary"
 click GLOBIMG "#quartic-global-images"
 click MIXCMPAIR "#mixed-global-images"
-click MIXDIV "#current-direction"
+click MIXDIV "#mixed-field-transfer"
+click YAODIV "#yao-division"
+click YAOLIFT "#current-direction"
+click YAOCUT "#yao-division"
 click B3T "#all-three-exponents-on-total-witness-failure"
 click WTF "#wieferich-restrictions-on-total-witness-failure"
 click W35 "#retained-witnesses-through-exponent-3510"
@@ -761,6 +767,8 @@ Each route links to its hypotheses and evidence. The [full results catalogue](Re
 | <a name="wieferich-restrictions-on-total-witness-failure"></a>Wieferich restrictions on total witness failure | Verifying $C(1093)$ and $C(3511)$ bars $1093$ and $3511$ from dividing $v_2(E)$ or labelling $E$, forcing $P(D)>1.34\times10^{16}$ for any even or shared prime label $\ge5$, collapsing $P(D)\le1.34\times10^{16}$ and $\max I\le6.7\times10^{15}$ onto the disjoint all-Wieferich branch, and requiring two unknown Wieferich primes $>6.7\times10^{15}$ for any extra label $>(4M(D))^g$. [Proof](WieferichTotalFailure.md) · [Python](verify_wieferich_even_label.py) · [Lean](WieferichTotalFailure.lean) · [Record](research/records/wieferich-restrictions-on-total-witness-failure.json) |
 | <a name="companion-exponent-from-a-retained-prime"></a>A second exponent from a retained prime | For any actual prime exponent $p\ge5$, let $L$ bound all odd primes $\ell\ne p$ whose multiplicity in $XYH$ is indivisible by $p$. Every reduced label $r$ on a term containing such a prime satisfies $r\le B(p,L)$. This covers all placements and includes $\ell=3$. No bound on the primes of the designated base is needed. [Written proof](CompanionExponent.md) · [Lean identities](CompanionExponent.lean) · [Record](research/records/companion-exponent-from-a-retained-prime.json) |
 | <a name="one-remainder-bound"></a>One controlled term | A bounded label or eligible prime on either companion gives finitely many heights at fixed cutoff. Local powers alone cannot force such a prime. [Proof](OneRemainder.md) · [Result](research/records/one-controlled-remainder-and-a-bounded-companion.json) · [Controls](research/records/missing-trace-primes-with-one-controlled-remainder.json) |
+| <a name="yao-division"></a>Six rational division tests | Full companion depths persist at the selected primes. The total outside the simultaneous maps is bounded. Their weighted support remains open. [Proof and cutoff criterion](YaoDivision.md) · [Record](research/records/companion-multiplicities-in-yao-rational-division.json) |
+| <a name="mixed-field-transfer"></a>Mixed fields without CM | All signed placements share the actual 2-division field. The transfer to both lowered forms uses the explicit label threshold. [Proof](MixedTwoDivision.md) · [Record](research/records/effective-transfer-and-irreducibility-of-the-mixed-two-torsion.json) |
 | <a name="quartic-global-images"></a>Global quartic images | Above the stated threshold, either the height has full projective image or the even target rules out CM at 2. [Proof](BoundaryImages.md#the-quartic-comparison) · [Record](research/records/large-projective-image-at-a-quartic-height-target.json) |
 | <a name="mixed-global-images"></a>Global mixed images | Simultaneous CM matches require two full nonsplit Cartan normalizers. The specific mixed boundary requires cube-free part 12 or 36 on the controlled term. [Proof](BoundaryImages.md#the-mixed-comparison) · [Record](research/records/nonsplit-image-required-for-mixed-cm-comparisons.json) |
 | <a name="paired-remainder-forms"></a>Paired forms | After the finite branches, both power tests and the power on the controlled term use the same two integers. The list of forms is finite. Their arguments remain unbounded. [Reduction](OneRemainder.md#a-finite-list-of-pairs-of-binary-forms) · [Record](research/records/paired-binary-forms-for-one-controlled-remainder.json) |
