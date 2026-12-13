@@ -1,0 +1,49 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "minimum-prime-covers-of-lattice-neighbors",
+  "question": "Does an absolute number of primes witness all positive normalized neighbors of a least primitive three-power equality?",
+  "source": "MinimumCovers.md",
+  "based_on": "75d5b46f8a684c15eab3208a23a1c337982c1be3",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Primitive positive X=A^r,Y=B^s,H=X+Y, nonunit bases, independent labels 4 or odd primes, all distinct positive primitive neighbors over both signs and all strict depths in every reduced presentation of X,Y,C^u. A prime hits a row at depth one or two on any entry. H=C^u at least counterexample height."
+    }
+  ],
+  "claim": "Some absolute t hits every such grid with at most t primes, independently of height, bases and labels.",
+  "connection": "Would supply the cover hypothesis in the order or split alternative for large labels.",
+  "method": "Compute normalized rows in the seed basis. Align independently chosen positions and compare pivot minors with maximum prime depths.",
+  "outcome": "open",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "MinimumCovers.md",
+      "scope": "Exact finite partition criterion including mixed positions, contents, hidden powers and empty sets."
+    }
+  ],
+  "remaining": "Both exclusion of empty witness sets and a uniform bound conditional on nonemptiness remain open. No descent follows.",
+  "related": [
+    {
+      "relation": "consults",
+      "id": "bounded-prime-covers-of-lattice-neighbors"
+    },
+    {
+      "relation": "consults",
+      "id": "persistent-split-witnesses-on-relaxed-grids"
+    },
+    {
+      "relation": "consults",
+      "id": "forcing-a-three-power-lattice-neighbor"
+    },
+    {
+      "relation": "depends_on",
+      "id": "carries-across-complementary-lattice-neighbors"
+    },
+    {
+      "relation": "consults",
+      "id": "unbounded-minimum-covers-on-two-power-grids"
+    }
+  ]
+}
