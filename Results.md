@@ -839,7 +839,7 @@ uv run --with-requirements research/requirements.txt python -B tools/verify_rese
 
 ## Norm descent of the first two maps
 
-For any primitive three-power sum and actual $q\ge7$ on the marked term, a nonzero scalar component of an existing first map survives pullback. It factors through the norm to the untwisted field $B_q$ of [Yao, Remark 7.8](https://hexagonmath.org/pdf/2612.00786v1#page=25) exactly when the actual torsion field lies in $B_q$. The quartic map never qualifies. For the sextic map the cyclic magnitudes must be $T,(2u)^3,v^6$ with $T,u,v$ odd, $3\mid T$ and $\operatorname{sf}(T)\in\{q,3q\}$. This condition also suffices for factorization of an existing sextic map. It permits at most one index and prime per equality. No occurrence is asserted. This rules out simultaneous norm transfer, leaving the original quotients and their weighted support open. [Proof](proofs/YaoNormDescent.md) · [Norm record](research/records/norm-descent-to-untwisted-yao-torsion-fields.json) · [Split support question](research/records/weighted-support-of-split-yao-quotients.json)
+For any primitive three-power sum and actual $q\ge7$ on the marked term, a nonzero scalar component of an existing first map survives pullback. It factors through the norm to the untwisted field $B_q$ of [Yao, Remark 7.8](https://hexagonmath.org/pdf/2612.00786v1#page=25) exactly when the actual torsion field lies in $B_q$. The quartic map never qualifies. For the sextic map the cyclic magnitudes must be $T,(2u)^3,v^6$ with $T,u,v$ odd, $3\mid T$ and $\operatorname{sf}(T)\in\{q,3q\}$. This condition also suffices for factorization of an existing sextic map. It permits at most one index and prime per equality. No occurrence is asserted. This rules out simultaneous norm transfer, leaving the original quotients and their weighted support open. [Proof](proofs/YaoNormDescent.md) · [Norm record](research/records/norm-descent-to-untwisted-yao-torsion-fields.json) · [Split support result](research/records/weighted-support-of-split-yao-quotients.json)
 
 At `9789177` the three Lean files passed and PARI certified rank zero and six rational points on $y^2=x^3+1$. Lean checks the algebraic steps. The field, inertia and power arguments are written proofs.
 
@@ -848,6 +848,23 @@ lake env lean lean/YaoNormDescent.lean
 lake env lean lean/HigherYaoQuotients.lean
 lake env lean lean/YaoDivision.lean
 uv run --with cypari==2.5.7 python -B -c 'from scripts.verify_square_branch_cube_radical import check_repeated_cubes; check_repeated_cubes()'
+uv run --with-requirements research/requirements.txt python -B tools/verify_research_records.py
+```
+
+## Split quotients and the height test
+
+For every primitive three-power sum let $h=\log H$. Keep $2,3,5$. At each prime $q\ge7$ of $XYH$ put $k=\lfloor(v_q(XYH)-1)/2\rfloor$ and $m=\lceil k/2\rceil$. Keep $q$ if on both actual curves the class group of $\mathbb Q(E[q^k])$ surjects equivariantly onto $E[q^m]$ killing all prime classes over $XYH$. This top-level set lies inside the variable-level set and hence inside Yao’s first-layer set. For either split set $S$,
+$$
+\sum_{q\mid XYH,\ q\notin S}v_q(XYH)\log q\le12\log\frac{2(h+\log9)}{\log2}\le24(1+\log h).
+$$
+Writing $S=\{P_1>\cdots>P_t\}$, an upper bound $(\log P_1)(\log P_2)\prod_{j=3}^t P_j\le T h/(1+\log h)^{2+\eta}$ for fixed effective $T\ge1,\eta>0$ would give a computable cutoff. The equation supplies the omitted-mass estimate. Neither the upper bound nor any strict decrease of support has been proved. [Proof and explicit constants](proofs/SplitYaoSupport.md) · [Split support](research/records/weighted-support-of-split-yao-quotients.json) · [Radical question](research/records/radical-cost-of-the-weighted-support-test.json)
+
+At `c273a7a` eight new Lean checks and seventeen prerequisites passed. The field, local and unit-equation arguments are written proofs.
+
+```sh
+lake env lean lean/SplitYaoSupport.lean
+lake env lean lean/HigherYaoQuotients.lean
+lake env lean lean/YaoDivision.lean
 uv run --with-requirements research/requirements.txt python -B tools/verify_research_records.py
 ```
 

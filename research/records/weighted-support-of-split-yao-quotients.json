@@ -8,27 +8,86 @@
   "hypotheses": [
     {
       "role": "setting",
-      "statement": "Any least-height primitive three-power equality with independent reduced labels. Put h=log H and k=⌊(v_q(XYH)−1)/2⌋ at each actual q≥7. Retain 2,3,5. Retain q when for each actual curve E at its index there exists some ⌈k/2⌉≤d≤k with an equivariant quotient of Cl(ℚ(E[q^d])) onto E[q^⌈k/2⌉] killing every prime class over XYH. The two d may differ."
+      "statement": "Every primitive positive X+Y=H in three nonunit powers, including a least counterexample, with independently reduced labels and unrestricted supports. Set h=log H, Lₕ=1+log h, U=2(h+log 9)/log 2. For each q≥7 dividing XYH put k=⌊(v_q(XYH)−1)/2⌋, m=⌈k/2⌉. At the unique index of q take both actual cyclic Yao curves E. Write K_d=ℚ(E[q^d]). Keep 2,3,5 and retain q in S when each curve has some m≤d≤k with a Gal(K_d/ℚ)-equivariant quotient Cl(K_d) ↠ E[q^m] killing every prime class above XYH. The two levels may differ. S_top uses d=k for both. S_f is Yao’s simultaneous first-layer set including 2,3,5."
     },
     {
       "role": "reported",
       "statement": "Yao v1 §9 gives an effective height criterion for varying prime sets under bounds on omitted mass and weighted support.",
       "source": "https://hexagonmath.org/pdf/2612.00786v1#page=31"
+    },
+    {
+      "role": "reported",
+      "statement": "The rational q-division depths a on the six marks cost at most 3 log U in total after weighting by log q. The original mark is q^k-divisible locally at q and all product primes.",
+      "source": "proofs/HigherYaoQuotients.md#the-kummer-image-and-local-splitting"
+    },
+    {
+      "role": "extra",
+      "statement": "Only for the height ceiling, take fixed effective T≥1 and η>0 and assume W(S)≤T h/Lₕ^(2+η), where W multiplies the logs of the two largest primes by the product of all others. One may instead use S_top."
     }
   ],
-  "claim": "Is the sum of v_q(XYH) log q over all omitted primes at most C(1+log h) for an effective absolute C, and does the weighted support criterion then apply to this smaller set?",
-  "connection": "This would reduce the support question to quotients on the actual fields with complete splitting above the product, including at shallow depths. A weighted upper bound would still be necessary.",
-  "method": "Test the order of local Frobenius translations after rational division, project within the same field and charge failed splitting to the total loss. Check the hypotheses of the varying-set unit estimate.",
-  "outcome": "open",
+  "claim": "Unconditionally S_top⊆S⊆S_f and the full omitted mass ∑_{q∣XYH, q∉S} v_q(XYH) log q is at most 12 log U≤24 Lₕ, also for S_top. At each level d≤k the original mark itself gives an everywhere unramified quotient onto E[q^max(d−a,0)] over K_d, split above XYH. With K=24, b=32·48⁴ and C=48⁷ b^(b²+3), h≥16K² forces W(S)≥h/(4CK Lₕ²). The extra upper bound gives h≤max(16K², exp((4CKT)^(1/η)−1)).",
+  "connection": "The weighted-support test can use only primes with simultaneous split quotients of increasing target depth on the actual fields. It incurs the same full omitted-mass bound as the earlier first-layer test. An independent weighted upper bound would give an effective height ceiling, leaving finite verification.",
+  "method": "Over the full K_d divide R with P=[q^a]R by q^(d−a). This is a q^d-division of P and splits at all product primes. Prove its translation image using central negation and irreducibility, then project on the same field. Any top failure costs v_q≤4a on one of the six marks. For arbitrary qualifying quotients a commutator with a lift of −I gives a first map, using splitting over q and absence of local q-torsion over the CM completion. Apply Yao §9 over ℚ with the full complementary prime powers in the coefficients.",
+  "outcome": "proved",
   "evidence": [
     {
       "kind": "written_proof",
       "covers": "support",
       "source": "proofs/HigherYaoQuotients.md#the-kummer-image-and-local-splitting",
       "scope": "At good product primes away from q the translation is killed by q^a. Complete splitting was proved for a=0."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "proofs/SplitYaoSupport.md",
+      "scope": "All signatures and heights. Exact split image at each level, same-field projection, shallow cases, support inclusions for the existence tests, full omitted mass and effective conditional height bound with explicit constants independent of the prime set."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/SplitYaoSupport.lean",
+      "declaration": "Beal.SplitYaoSupport.original_mark; Beal.SplitYaoSupport.split_translation; Beal.SplitYaoSupport.project_image; Beal.SplitYaoSupport.comm_mul; Beal.SplitYaoSupport.comm_lift; Beal.SplitYaoSupport.depth_cost; Beal.SplitYaoSupport.omitted_mass; Beal.SplitYaoSupport.support_window",
+      "command": "lake env lean lean/SplitYaoSupport.lean",
+      "scope": "Original-mark division, local translation, projection on an unchanged source, commutator product and independence of lift, depth threshold, omitted mass from the loss bound, and final inequality after absorbing the small term. Arithmetic field and S-unit applications are written proofs."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "proofs/HigherYaoQuotients.md#indivisibility-in-every-torsion-field",
+      "scope": "Central negation at every level of each actual CM twist, irreducibility and persistence of rational indivisibility."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "proofs/HigherYaoQuotients.md#how-much-depth-can-be-lost",
+      "scope": "Six division-index inequalities for all the primes on each mark taken together."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://hexagonmath.org/pdf/2612.00786v1#page=31",
+      "scope": "Yao v1, Theorem 8.6 for S_f, Lemmas 9.1–9.2 and Theorem 9.3 for varying finite prime sets. The new omitted-mass estimate supplies only the first hypothesis of Theorem 9.3."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://publi.math.unideb.hu/paper/2308/download/10_5486_PMD_2019_8557.pdf#page=5",
+      "scope": "Győry, Theorem 1, with the infinite place and t finite places over ℚ. The regulator and coefficient-height factors depend on the actual retained set and omitted mass."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://publi.math.unideb.hu/load_doc.php?p=2418&t=abs#page=1",
+      "scope": "The correction of a sign misprint in Proposition 5 leaves Győry’s bound unchanged."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://www.math.ens.psl.eu/~obenoist/refs/Silverman.pdf#page=159",
+      "scope": "Silverman, The Arithmetic of Elliptic Curves, V.2.3.1, VII.5.5 and VII.7.3. Point counts over the residue field of degree at most two, potential good reduction and finite inertia away from the torsion prime."
     }
   ],
-  "remaining": "Prove the omitted-mass bound or find a failure of the splitting argument. No small weighted support or descent to a fixed field is assumed.",
+  "remaining": "The equality supplies the mass bound. The required weighted upper bound remains open. No strict decrease of support is proved. The retained set might contain every divisor above five as far as these estimates show. No change to untwisted fields, unconditional height ceiling, exclusion of isolated solutions or proof of Beal follows.",
   "related": [
     {
       "relation": "consults",

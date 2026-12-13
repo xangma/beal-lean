@@ -1,16 +1,16 @@
 {
   "summary": {
-    "total_records": 441,
+    "total_records": 442,
     "outcomes": {
       "bounded": 4,
       "inconclusive": 41,
       "open": 38,
-      "proved": 348,
+      "proved": 349,
       "refuted": 10
     },
     "active_cone_counts": {
-      "proofs": 192,
-      "lean": 82,
+      "proofs": 193,
+      "lean": 83,
       "scripts": 101,
       "data": 3
     }
@@ -177,6 +177,7 @@
       "proofs/SignedHalfCurves.md",
       "proofs/SingleFreyPrime.md",
       "proofs/SmallerSummandRoots.md",
+      "proofs/SplitYaoSupport.md",
       "proofs/SquareBranchCubeRadical.md",
       "proofs/SquareBranchRationalPoints.md",
       "proofs/SquareNormHalves.md",
@@ -273,6 +274,7 @@
       "lean/SharedPrimeGauss.lean",
       "lean/SignedHalfCurves.lean",
       "lean/SmallerSummandRoots.lean",
+      "lean/SplitYaoSupport.lean",
       "lean/SquareBranchCubeRadical.lean",
       "lean/SquareBranchWitnesses.lean",
       "lean/SquarePairDetection.lean",
@@ -8462,6 +8464,32 @@
       "remaining": "The full mod-3 image branch still admits the exceptional signature sets of the general partition. On the half branch neither an independent height upper bound nor exclusion of the remaining distinct odd prime signatures is established."
     },
     {
+      "id": "radical-cost-of-the-weighted-support-test",
+      "outcome": "open",
+      "claim": "Does every such pruning obey an effective lower bound on W in terms of log R and the radical left after removing the two largest primes? In particular can the weighted target hold at arbitrarily large heights with R≥H^γ for fixed γ>0, or with the remaining radical larger than a fixed power of h?",
+      "proofs": [
+        "proofs/SplitYaoSupport.md"
+      ],
+      "lean": [],
+      "scripts": [],
+      "data": [],
+      "related": [
+        {
+          "relation": "depends_on",
+          "id": "weighted-support-of-split-yao-quotients"
+        },
+        {
+          "relation": "consults",
+          "id": "median-base-prime-at-positive-radical-exponent"
+        },
+        {
+          "relation": "consults",
+          "id": "height-from-three-prime-supports"
+        }
+      ],
+      "remaining": "Test the direct radical obstruction, including a changing radical exponent. An upper bound or a different route for unrestricted equalities is still needed."
+    },
+    {
       "id": "radical-when-all-three-pairs-fail",
       "outcome": "proved",
       "claim": "At every height under these hypotheses, R<6H^(1/5). Together with the published exclusion below 2^80 this forces H>R^4 on this branch.",
@@ -11723,12 +11751,15 @@
     },
     {
       "id": "weighted-support-of-split-yao-quotients",
-      "outcome": "open",
-      "claim": "Is the sum of v_q(XYH) log q over all omitted primes at most C(1+log h) for an effective absolute C, and does the weighted support criterion then apply to this smaller set?",
+      "outcome": "proved",
+      "claim": "Unconditionally S_top⊆S⊆S_f and the full omitted mass ∑_{q∣XYH, q∉S} v_q(XYH) log q is at most 12 log U≤24 Lₕ, also for S_top. At each level d≤k the original mark itself gives an everywhere unramified quotient onto E[q^max(d−a,0)] over K_d, split above XYH. With K=24, b=32·48⁴ and C=48⁷ b^(b²+3), h≥16K² forces W(S)≥h/(4CK Lₕ²). The extra upper bound gives h≤max(16K², exp((4CKT)^(1/η)−1)).",
       "proofs": [
-        "proofs/HigherYaoQuotients.md"
+        "proofs/HigherYaoQuotients.md",
+        "proofs/SplitYaoSupport.md"
       ],
-      "lean": [],
+      "lean": [
+        "lean/SplitYaoSupport.lean"
+      ],
       "scripts": [],
       "data": [],
       "related": [
@@ -11745,7 +11776,7 @@
           "id": "companion-multiplicities-in-yao-rational-division"
         }
       ],
-      "remaining": "Prove the omitted-mass bound or find a failure of the splitting argument. No small weighted support or descent to a fixed field is assumed."
+      "remaining": "The equality supplies the mass bound. The required weighted upper bound remains open. No strict decrease of support is proved. The retained set might contain every divisor above five as far as these estimates show. No change to untwisted fields, unconditional height ceiling, exclusion of isolated solutions or proof of Beal follows."
     },
     {
       "id": "what-a-finite-list-of-brauer-conditions-can-detect",
