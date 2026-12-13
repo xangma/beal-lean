@@ -1,17 +1,17 @@
 {
   "summary": {
-    "total_records": 445,
+    "total_records": 447,
     "outcomes": {
       "bounded": 4,
       "inconclusive": 41,
-      "open": 39,
-      "proved": 351,
+      "open": 40,
+      "proved": 352,
       "refuted": 10
     },
     "active_cone_counts": {
-      "proofs": 195,
-      "lean": 85,
-      "scripts": 101,
+      "proofs": 196,
+      "lean": 86,
+      "scripts": 102,
       "data": 3
     }
   },
@@ -176,6 +176,7 @@
       "proofs/SharedPrimeGauss.md",
       "proofs/SharedWholeTerms.md",
       "proofs/SignedHalfCurves.md",
+      "proofs/SimultaneousBinomial.md",
       "proofs/SingleFreyPrime.md",
       "proofs/SmallerSummandRoots.md",
       "proofs/SplitYaoSupport.md",
@@ -276,6 +277,7 @@
       "lean/ShallowSquarePairs.lean",
       "lean/SharedPrimeGauss.lean",
       "lean/SignedHalfCurves.lean",
+      "lean/SimultaneousBinomial.lean",
       "lean/SmallerSummandRoots.lean",
       "lean/SplitYaoSupport.lean",
       "lean/SquareBranchCubeRadical.lean",
@@ -303,6 +305,7 @@
     "scripts": [
       "scripts/fourth_power_covers.py",
       "scripts/verify_base_divisor_orders.py",
+      "scripts/verify_binomial_gap.py",
       "scripts/verify_common_multiplicity.py",
       "scripts/verify_common_power_free_primes.py",
       "scripts/verify_common_trace_norm.py",
@@ -2490,6 +2493,42 @@
         }
       ],
       "remaining": "Decide (2) in ShallowSquarePairs.md with its genuine label and exact edge conditions, or force a smaller primitive three-power equality. The reduced norm has 3-depth β/s and the factor powers away from three do not supply a whole height exponent. The value β=s would leave depth one. The calculation does not exclude a point in this one split depth-five placement. A detecting pair still needs a further contradiction for Beal."
+    },
+    {
+      "id": "determinant-cost-of-the-simultaneous-binomial-approximations",
+      "outcome": "proved",
+      "claim": "The combined precision for V/Q lies in [T^k/κ,kT^k/κ]. An independent fraction matching all of it has weighted size at least w G₀ T^(k−1)/(2κ). At every positive degree the strict test (6) fails for the original fraction and all signed Laurent monomials solving the formal root congruence. It fails also for any new numerator with denominator divisible by Q when Z^m≥H/2. A pure area guarantee cannot certify (6) even granting primitivity, the prescribed powers absorbed from Z^j and divisor credits from both V and Q.",
+      "proofs": [
+        "proofs/BinomialPowerGap.md",
+        "proofs/SimultaneousBinomial.md"
+      ],
+      "lean": [
+        "lean/SimultaneousBinomial.lean",
+        "lean/ThreePowers.lean"
+      ],
+      "scripts": [
+        "scripts/verify_binomial_gap.py"
+      ],
+      "data": [],
+      "related": [
+        {
+          "relation": "consults",
+          "id": "simultaneous-binomial-approximation-at-the-selected-base"
+        },
+        {
+          "relation": "depends_on",
+          "id": "the-gap-below-a-right-hand-power"
+        },
+        {
+          "relation": "consults",
+          "id": "triple-log-height-from-the-least-largest-base-prime"
+        },
+        {
+          "relation": "consults",
+          "id": "full-summand-congruences-with-no-shared-exponent"
+        }
+      ],
+      "remaining": "The area estimate allows individual lattice points of smaller size. A better second approximation, unexpected common factors or a different construction may still yield a height estimate. The unrestricted double-log rate and Beal remain open."
     },
     {
       "id": "different-trace-magnitudes-at-conjugate-gap-primes",
@@ -7537,6 +7576,40 @@
       "remaining": "The mixed roots cannot be identified. The two real unit classes, the exceptional primes dividing the opposite coordinates, and an independent upper bound on c remain uncontrolled. Even when both orders are rational, a third nonunit power in one smaller additive triple is still needed for descent. The other square classes and a fourth-power-only odd root retain their earlier status. The G=1 branch of Beal remains open."
     },
     {
+      "id": "orders-from-binomial-factor-ratios-at-the-selected-base",
+      "outcome": "open",
+      "claim": "For the ratio (V−α)/(V−ζα), can the equality force an actual prime ℓ of U with m dividing ℓ^f−1 for a residue degree f in K, or bound precisely what prevents this?",
+      "proofs": [
+        "proofs/LeastBasePrime.md"
+      ],
+      "lean": [],
+      "scripts": [],
+      "data": [],
+      "related": [
+        {
+          "relation": "consults",
+          "id": "determinant-cost-of-the-simultaneous-binomial-approximations"
+        },
+        {
+          "relation": "consults",
+          "id": "triple-log-height-from-the-least-largest-base-prime"
+        },
+        {
+          "relation": "consults",
+          "id": "ideal-and-unit-criterion-for-the-cubic-factor"
+        },
+        {
+          "relation": "consults",
+          "id": "ordinary-unit-criterion-for-the-intrinsic-factor-ratios"
+        },
+        {
+          "relation": "consults",
+          "id": "a-common-order-prime-on-the-even-term"
+        }
+      ],
+      "remaining": "No mth root, unit cancellation, prime of prescribed order or lower bound on the relative size of U^a is assumed. Identify what follows in the absence of each."
+    },
+    {
       "id": "ordinary-unit-criterion-for-the-intrinsic-factor-ratios",
       "outcome": "proved",
       "claim": "The height list is finite and computable. After a fixed dyadic correction, each real summand leaves just a squared norm-one ordinary unit in Rᵢ^m modulo rᵢth powers, with free exponent κᵢ well-defined modulo rᵢ. A split summand leaves no unit. Arbitrary finite pairs as in the standing question exist effectively exactly when the minimum centered summand residue is effectively bounded in the ordered square classes. For p≥5 the ratio is a local pth power at every prime of both companions, including p when present. The stated odd-summand unit test forces κᵢ=0.",
@@ -9802,7 +9875,8 @@
       "outcome": "open",
       "claim": "Can simultaneous approximation of the signed kth roots of ±Z^j by V/Z^b at primes dividing U, with the real place where applicable, give log log H ≤ C ρ^(−A) P* with effective absolute constants in the remaining concentration case?",
       "proofs": [
-        "proofs/LeastBasePrime.md"
+        "proofs/LeastBasePrime.md",
+        "proofs/SimultaneousBinomial.md"
       ],
       "lean": [],
       "scripts": [],
@@ -9825,7 +9899,7 @@
           "id": "full-summand-congruences-with-no-shared-exponent"
         }
       ],
-      "remaining": "Establish an effective gain or identify the exact obstruction. The equality supplies no nearby auxiliary perfect power or second approximation in advance."
+      "remaining": "The target remains open. The previous height estimate still costs m³ when nearly all of the log radical lies on V^k. A different fraction beating the area guarantee with sufficient precision on the same local branches, new common factors or a sharper estimate would need a further arithmetic argument."
     },
     {
       "id": "simultaneous-carrier-depths-on-primitive-conic-sums",

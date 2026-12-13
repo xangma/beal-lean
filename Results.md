@@ -901,6 +901,19 @@ lake env lean lean/LeastBasePrime.lean
 uv run --with-requirements research/requirements.txt python -B tools/verify_research_records.py
 ```
 
+## Simultaneous approximation at the selected base
+
+For a primitive three-power equality with independent reduced labels, write $N=U^a$ and order the companions $V^k,Z^m$ with $m>k$. Put $m=bk+j$. At every prime $\ell\mid U$, the supplied fraction $V/Z^b$ approximates a signed binomial root at depth $a v_\ell(U)-v_\ell(k)$. For $k=4$ and dyadic depth three the root needs an unramified quadratic extension. In the nonrational case every positive diagonal Padé degree fails the strict determinant test from this fraction and the formal monomial lifts. The area guarantee for a second fraction has margin $(k-2)(n(k-2)-1)\ge0$. Even the cubic degree-one tie needs an extra saving. The proof does not rule out a better individual fraction or unexpected common factors. [Proof and thresholds](proofs/SimultaneousBinomial.md) · [Determinant obstruction](research/records/determinant-cost-of-the-simultaneous-binomial-approximations.json) · [Open approximation question](research/records/simultaneous-binomial-approximation-at-the-selected-base.json) · [Factor ratio question](research/records/orders-from-binomial-factor-ratios-at-the-selected-base.json)
+
+At `b84564f` seven new declarations, the earlier adjacent-determinant lemma and the finite arithmetic checks passed. The local, polynomial and lattice arguments are written proofs.
+
+```sh
+lake env lean lean/SimultaneousBinomial.lean
+{ printf 'import Mathlib.Tactic\nnamespace Beal\n'; sed -n '/^theorem pade_adjacent_separation /,/^$/p' lean/ThreePowers.lean; printf '#print axioms pade_adjacent_separation\nend Beal\n'; } | lake env lean --stdin
+python3 -B scripts/verify_binomial_gap.py
+uv run --with-requirements research/requirements.txt python -B tools/verify_research_records.py
+```
+
 ## Full second-case exclusions for two cubes and 2-3-p
 
 **At every height and every prime support**, let $p\ge17$ be prime (without assuming total witness failure): (1) $a^3+b^3=c^p$ has **no** nontrivial primitive solution with $p\mid c$ at **any** prime $p\ge17$, so combining with [SecondCase33pDensity](proofs/SecondCase33pDensity.md) excludes the **entire second case $p\mid abc$** on **natural density $1$** of all primes; (2) for $a^2+b^3=c^p$, $p\mid c$ is excluded on **natural density $1$** of all primes ($1197/1223=97.87\%$ across $17\le p\le10\,000$, including $1093$ and $3511$); and (3) combining with [SecondCase23pDensity](proofs/SecondCase23pDensity.md) excludes $p\mid ac$ on density $1/2$ ($p\equiv1\pmod4$), $p\mid bc$ on density $1/2$ ($p\equiv1\pmod3$), $4\mid a\land p\mid bc$ on density $3/4$ ($p\not\equiv11\pmod{12}$), and the **entire second case $p\mid abc$** on density $1/4$ ($p\equiv1\pmod{12}$). [Proof](proofs/SecondCaseCDensity.md) · [Python checks](scripts/verify_second_case_c_density.py) · [Lean certificates](lean/SecondCaseCDensity.lean) · [Research record](research/records/full-second-case-density-for-two-cubes-and-2-3-p.json)
