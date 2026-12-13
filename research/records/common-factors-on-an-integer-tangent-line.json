@@ -1,0 +1,87 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "common-factors-on-an-integer-tangent-line",
+  "question": "What restrictions do the signed tangent index and the paired minimum valuations impose on a possible normalization drop?",
+  "source": "TangentNormalization.md#exact-index-and-base-content",
+  "based_on": "e3def972ed1215d6929886a2d6332162edd8a80a",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Any primitive positive X=A^r, Y=B^s, H=C^u=X+Y with independent reduced labels 4 or odd primes. Includes a hypothetical least-height input without using minimality."
+    },
+    {
+      "role": "extra",
+      "statement": "Test positive integral endpoints P=(A′,B′,C′) in the affine tangent plane with transverse displacement and A′^r+B′^s=C′^u=h. Let b be the base gcd and D the powered gcd. For the smaller-height test require h/D<H. Original label retention is a separate optional restriction."
+    },
+    {
+      "role": "reported",
+      "statement": "The exact integer tangent lattice gives the primitive Euler and gradient rows E₀,G₀ and relative spread |n|κH/(ABC) at signed index n.",
+      "source": "TangentSpread.md#the-minimum"
+    },
+    {
+      "role": "reported",
+      "statement": "The positive endpoint comparison uses the height floor and reciprocal signature bound. With the actual index inserted it gives h/H>(|n|Θ)^e, where Θ=κH^(1−σ)/floor(log₂ H) and e is the label of the summand with larger relative change.",
+      "source": "TangentBox.md#the-box-and-a-quantitative-margin"
+    }
+  ],
+  "claim": "K=0 has no transverse endpoint. Otherwise for K₀=K/g and a the stated dual coordinate of E₀×(A,B,C), the cross-product content at index n is B_n=gcd(|K₀|,|a+n|). The base gcd is gcd(|t|,B_n) on the integer line with coordinate t. Every normalized height drop satisfies (|n|Θ)^e < D, with D dividing the paired valuation ceiling U(B_n) and the weighted powers of the three affine minors. Retaining the labels replaces the ceiling by U_L(B_n). The finite index, divisibility, interval and polynomial tests characterize the possible drops at each fixed input.",
+  "connection": "Rules out normalization drops whenever the explicit ceilings are too small, including original-label retention with distinct labels and squarefree primitive constant. It also bounds the remaining search without assuming the normalized point stays tangent.",
+  "method": "Complete the primitive Euler vector to a unimodular basis adapted to the primitive gradient. Combine the exact index congruence with the label lcm on any pair attaining the minimum valuation, then restrict the resulting one-parameter family by weighted divisibility, endpoint sizes and addition. Separate equal labels, the zero constant and independent relabelling.",
+  "outcome": "proved",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "TangentNormalization.md",
+      "scope": "Exact integer-line parametrization and content, all placements and repeated labels, size and divisibility ceilings, squarefree-constant consequences, and the remaining polynomial test. No uniform absence of roots is claimed."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "TangentNormalization.lean",
+      "declaration": "Beal.TangentNormalization.index_shift",
+      "command": "{ cat TangentSpread.lean; sed '1d' TangentNormalization.lean; printf '#print axioms Beal.TangentNormalization.%s\\n' index_shift frame cross_test weighted_minor; } | lake env lean --stdin",
+      "scope": "Shift of the dual coordinate by the signed index."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "TangentNormalization.lean",
+      "declaration": "Beal.TangentNormalization.frame",
+      "command": "{ cat TangentSpread.lean; sed '1d' TangentNormalization.lean; printf '#print axioms Beal.TangentNormalization.%s\\n' index_shift frame cross_test weighted_minor; } | lake env lean --stdin",
+      "scope": "Cramer expansion for a determinant-one integer frame."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "TangentNormalization.lean",
+      "declaration": "Beal.TangentNormalization.cross_test",
+      "command": "{ cat TangentSpread.lean; sed '1d' TangentNormalization.lean; printf '#print axioms Beal.TangentNormalization.%s\\n' index_shift frame cross_test weighted_minor; } | lake env lean --stdin",
+      "scope": "Divisibility of all cross-product entries is equivalent to divisibility of both nonradial coordinates."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "TangentNormalization.lean",
+      "declaration": "Beal.TangentNormalization.weighted_minor",
+      "command": "{ cat TangentSpread.lean; sed '1d' TangentNormalization.lean; printf '#print axioms Beal.TangentNormalization.%s\\n' index_shift frame cross_test weighted_minor; } | lake env lean --stdin",
+      "scope": "Divisibility of an affine minor by a common divisor of its weighted factors."
+    }
+  ],
+  "remaining": "For the surviving indices and valuation patterns no proof excludes all positive integer roots with the required gcd and normalized height. A power-preserving descent further needs the residual multiplicity conditions.",
+  "related": [
+    {
+      "relation": "extends",
+      "id": "positive-integer-endpoints-in-the-affine-tangent-plane"
+    },
+    {
+      "relation": "depends_on",
+      "id": "exact-spread-of-integer-tangents"
+    },
+    {
+      "relation": "depends_on",
+      "id": "height-and-radical"
+    }
+  ]
+}
