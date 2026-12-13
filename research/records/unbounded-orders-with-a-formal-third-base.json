@@ -1,0 +1,77 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "unbounded-orders-with-a-formal-third-base",
+  "question": "Can the combined order and exponent inequalities alone bound height when the third size is formal and its power relation is imposed in the oriented quotient?",
+  "source": "CubicProfiles.md#scope-and-conclusion",
+  "based_on": "ffe1f7ea7767ca23ddb00db9f07e8d028773c070",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Every ordered triple r,s,u independently chosen from 4 and odd primes, including repeats, and any positive threshold K. Require positive coprime nonunit A,B with X=A^r, Y=B^s, H=X+Y, G=X²+XY+Y², and use the actual quotient by the single global orientation."
+    },
+    {
+      "role": "extra",
+      "statement": "Relax the third integer power to formal size H^(1/u) and a unit C mod G with [C]^u=[H]. Require C^u≡H mod G for odd u. For u=4 only C^4≡−H is constructed. Allow extra powers on both summands."
+    },
+    {
+      "role": "reported",
+      "statement": "The only distinct pair of positive units below H with ratio in the orientation is X,Y.",
+      "source": "CubicCollisions.md#the-only-short-pair"
+    },
+    {
+      "role": "reported",
+      "statement": "Use the four terms of D₀ and the previous CRT divisor comparison as numerical tests. Their satisfaction is proved for these controls.",
+      "source": "CubicSigned.md#comparison-and-localization"
+    },
+    {
+      "role": "reported",
+      "statement": "Jacobi reductions on the full quotient and on local projection preimages.",
+      "source": "CubicJacobi.md#applying-the-capacities"
+    },
+    {
+      "role": "reported",
+      "statement": "Oriented cubic evaluation at divisors of the three terms and the projection kernel test.",
+      "source": "CubicReciprocity.md"
+    }
+  ],
+  "claim": "For each triple and K there are such inputs with H,D>K, M=TD, D dividing the actual exponent E, D₀≤4L<D, exactly six nonzero closed signed relations, and both global characters nontrivial and trivial on the generated subgroup. The combined capacities hold for full and actual local projections. A prime divides H exactly once.",
+  "connection": "The numerical tests allow arbitrarily large profiles even with independently unbounded minimum label and an actual modular third root for every odd target label. The missing integer identity is essential to any further Beal inference.",
+  "method": "Prescribe the same ratio order at two denominator primes and force a simple prime on the sum. Twist a modular representative at one denominator prime to determine the kernel in the plane of zero coordinate sum. Lift the other prime to force an unbounded factor of D. Bound all formal size tests by balancing the summands.",
+  "outcome": "proved",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "CubicProfiles.md",
+      "scope": "Uniform construction, exact quotient relation and odd modular root, signed lattice and character tests, lower bounds on actual orders, and separate residual sign requirement at u=4."
+    },
+    {
+      "kind": "computation",
+      "covers": "support",
+      "source": "verify_cubic_profiles.py",
+      "command": "python3 -B verify_cubic_profiles.py",
+      "domain": "The ten ordered triples listed in the script, each with n−c=1,2. First admissible primes and explicit lifts as in the script. Uses verify_cubic_jacobi.py for small order factorization.",
+      "scope": "20 inputs of 211 to 47780 bits and 138 horizontal classes. Checks forced depths, balance, local order growth, signs, twist and signed relations. No factorization of the residual G or full order computation."
+    }
+  ],
+  "remaining": "Park order-size comparisons alone. The controls neither restore the integer third power nor settle the positive modular fourth root for all controls. A new arithmetic implication must use information lost by the relaxation.",
+  "related": [
+    {
+      "relation": "extends",
+      "id": "oriented-cubic-reciprocity-at-the-cubic-denominator"
+    },
+    {
+      "relation": "depends_on",
+      "id": "short-ratios-at-the-cubic-denominator"
+    },
+    {
+      "relation": "depends_on",
+      "id": "signed-products-at-the-cubic-denominator"
+    },
+    {
+      "relation": "depends_on",
+      "id": "jacobi-kernel-at-the-cubic-denominator"
+    }
+  ]
+}
