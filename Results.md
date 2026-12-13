@@ -1137,6 +1137,10 @@ Increasing the selected divisor product by a factor $d$ sends each row $V$ of he
 
 If two primes witness depth one or two in every positive normalized row and the minimum label is at least 138, either one prime off the seed has all three base orders at most 66, or a split between signs repeats from one node along all three axes with the stated carry congruences. The proof gives thresholds for every fixed cover size. With only $C^u\mid H$, a persistent split with arbitrarily large orders survives even $H\equiv C^u$ to any fixed precision at both witnesses. Exclusion of this split for the genuine equality remains open. [Proof](BoundedCovers.md) · [Lean counting lemma](BoundedCovers.lean) · [Checks](verify_bounded_covers.py) · [Alternative](research/records/bounded-prime-covers-of-lattice-neighbors.json) · [Relaxed controls](research/records/persistent-split-witnesses-on-relaxed-grids.json)
 
+## Three equal predecessors at a new neighbor
+
+When all three immediate predecessors on a depth subgrid give the same primitive row and the next row changes, the three incoming carries coincide. Their common value is smaller than each step multiplier. Every position retains a nonunit factor, with exact content determined even at tied prime depths. A carry divisibility condition and power residues on the other two supports restrict possible output labels. The large-span dispersion construction supplies these transitions conditionally. Simultaneous power preservation remains open. [Proof and arithmetic controls](IncomingCarries.md) · [Research record](research/records/common-incoming-carries-at-a-new-neighbor.json)
+
 ## Dispersion of primitive lattice neighbors
 
 On each sign in the half-depth box, one ordered normalized output occupies at most $5/6+O(1/m)$ of the nodes for $m=\min(r,s,u)$. At least $(m/1344)^2$ distinct outputs occur on each sign without a balance assumption. The argument counts first occurrences at the boundary of the exact height cutoff. It leaves power preservation open. [Proof and explicit bounds](NeighborDispersion.md) · [Research record](research/records/dispersion-of-normalized-lattice-neighbors.json)
