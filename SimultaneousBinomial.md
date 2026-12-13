@@ -160,12 +160,12 @@ $$
 with equality only for $k=3,n=1$. Thus the size allowance and guaranteed precisions alone cannot certify (6) with $D$, even dropping $K^n$. A new factor in $G_n/D$, a substantially better lattice point or savings in the cleared coefficient estimates would need separate justification. This argument allows credit for divisor constraints, including the entire prescribed denominator.
 
 More precisely, now using the **actual** size and precisions of a primitive seed with $D\mid G_0$, write $B=M^2/(w\lambda D S)$ and $\lambda=g^{1/k}$. Substitution in (6) with the last bound from (5) requires
-$
+$$
  B^{(kn+1)/2} S^{(k-2)(n(k-2)-1)/(2k)}
  <
  \frac{(k/\kappa)^{1/k}}{2K^n}\frac{G_n}{D}
  \left(\frac{\lambda}{wD}\right)^{(kn-1)/2}.                         \tag{10}
-$
+$$
 Thus when $G_n=D$, one needs a saving over the area budget even in the cubic tie, and a power saving in $S$ at every other degree.
 
 ## Scope and verification

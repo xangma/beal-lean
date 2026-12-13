@@ -1,0 +1,49 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "orders-from-binomial-factor-ratios-at-the-selected-base",
+  "question": "Can the large exponent force a prime of prescribed order on the selected base?",
+  "source": "Results.md#simultaneous-approximation-at-the-selected-base",
+  "based_on": "b84564f9536b08ff7f7b100047f9e6c6b8f5922d",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Any least-height primitive three-power equality with independent reduced labels. Choose U^a attaining the least largest base prime P*. Order companions V^k,Z^m by k≤m, focusing on m an odd prime greater than k. Write V^k−εU^a=±Z^m with the actual signs. Take α^k=εU^a and a primitive kth root ζ. Work in K=ℚ(ζ,α)."
+    }
+  ],
+  "claim": "For the ratio (V−α)/(V−ζα), can the equality force an actual prime ℓ of U with m dividing ℓ^f−1 for a residue degree f in K, or bound precisely what prevents this?",
+  "connection": "A forced divisor would constrain the unbounded companion exponent in terms of actual primes of the selected base. It would still require a quantitative comparison with the desired height rate.",
+  "method": "Separate ideal divisibility from existence of an mth root in K. Test the product formula on a root minus one at primes of U with no residue element of order m, retaining the full local depths. Account for primes over km, all placements and small U^a.",
+  "outcome": "open",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "LeastBasePrime.md#the-cost-of-the-other-exponent",
+      "scope": "The height estimate still contains m cubed. It gives no global root of a factor ratio."
+    }
+  ],
+  "remaining": "No mth root, unit cancellation, prime of prescribed order or lower bound on the relative size of U^a is assumed. Identify what follows in the absence of each.",
+  "related": [
+    {
+      "relation": "consults",
+      "id": "determinant-cost-of-the-simultaneous-binomial-approximations"
+    },
+    {
+      "relation": "consults",
+      "id": "triple-log-height-from-the-least-largest-base-prime"
+    },
+    {
+      "relation": "consults",
+      "id": "ideal-and-unit-criterion-for-the-cubic-factor"
+    },
+    {
+      "relation": "consults",
+      "id": "ordinary-unit-criterion-for-the-intrinsic-factor-ratios"
+    },
+    {
+      "relation": "consults",
+      "id": "a-common-order-prime-on-the-even-term"
+    }
+  ]
+}
