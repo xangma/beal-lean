@@ -839,13 +839,30 @@ Let $R=\operatorname{rad}(XYH)$, $p_1>p_2$ its largest primes, $h=\log H$ and $U
 $$
  W(S)\ge\max\left\{6\log5\left(\log\frac{R}{\gcd(R,30)}-4\log U\right)_+,\ \frac{R\log p_1\log p_2}{U^4p_1p_2}\right\}.
 $$
-The target $W(S)\le T h/(1+\log h)^{2+\eta}$ therefore requires $\log R/h=O_{T,\eta}((1+\log h)^{-2-\eta})$. For any fixed positive lower bound on this ratio, the proof gives an explicit height beyond which the test fails. It also bounds the contributions of separate terms. Failure of this sufficient condition eliminates no equality. [Proof and thresholds](WeightedRadicalCost.md) · [Cost record](research/records/radical-cost-of-the-weighted-support-test.json) · [Next question](research/records/least-largest-base-prime-at-positive-radical-exponent.json)
+The target $W(S)\le T h/(1+\log h)^{2+\eta}$ therefore requires $\log R/h=O_{T,\eta}((1+\log h)^{-2-\eta})$. For any fixed positive lower bound on this ratio, the proof gives an explicit height beyond which the test fails. It also bounds the contributions of separate terms. Failure of this sufficient condition eliminates no equality. [Proof and thresholds](WeightedRadicalCost.md) · [Cost record](research/records/radical-cost-of-the-weighted-support-test.json) · [Open double-log bound](research/records/least-largest-base-prime-at-positive-radical-exponent.json)
 
 At `57d35d8` the eight new and eight prerequisite Lean declarations passed. The prime ordering, assignment to terms and asymptotic deductions are written proofs.
 
 ```sh
 lake env lean WeightedRadicalCost.lean
 lake env lean SplitYaoSupport.lean
+uv run --with-requirements research/requirements.txt python -B verify_research_records.py
+```
+
+## Prime growth on all three bases
+
+For any primitive sum of three nonunit powers with independent integer exponents at least three, put $R=\operatorname{rad}(XYH)$, $\rho=\log R/\log H$ and $\Delta=1-\max_{N\in\{X,Y,H\}}\log\operatorname{rad}(N)/\log R$. Let $P_*$ be the least of the largest prime divisors of the three bases. At every height,
+$$
+ \log\log\log H\le65536\rho^{-2}P_*,\qquad
+ \log\log H\le65536\Delta^{-3}\rho^{-7}P_*.
+$$
+The second bound gives a rate depending only on $\rho$ and $P_*$ when $\Delta\ge c\rho^b$ for fixed effective $c>0,b\ge0$. This includes every fixed range $\rho\ge\gamma>1/3$. The numerical estimates alone admit coprime powers violating the proposed unrestricted double-log rate, but those triples fail exact addition. [Proof and control](LeastBasePrime.md) · [Proved bounds](research/records/triple-log-height-from-the-least-largest-base-prime.json) · [Open rate](research/records/least-largest-base-prime-at-positive-radical-exponent.json) · [Exact divisibility test](research/records/simultaneous-binomial-approximation-at-the-selected-base.json)
+
+At `27b8bf1` four new Lean declarations and two earlier signed identities passed. The applications of the superelliptic estimates, prime bounds and infinite control are written proofs.
+
+```sh
+lake env lean LeastBasePrime.lean
+{ printf 'import Mathlib.Tactic\nnamespace Beal\n'; sed -n '/^theorem power_gap_signed_normalization /,/^$/p; /^theorem power_gap_signed_height_recovery /,/^$/p' ThreePowers.lean; printf '#print axioms power_gap_signed_normalization\n#print axioms power_gap_signed_height_recovery\nend Beal\n'; } | lake env lean --stdin
 uv run --with-requirements research/requirements.txt python -B verify_research_records.py
 ```
 
