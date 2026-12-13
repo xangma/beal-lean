@@ -13,7 +13,7 @@
   ],
   "claim": "Do effective absolute C,A>0 give log log H ≤ C ρ^(−A) P*? Test the signed polynomial estimates for an arbitrary chosen base and give the strongest explicit uniform substitute if they fall short.",
   "connection": "This would force large primes on every term where discarding primes fails at positive radical exponent. It would bound height for bounded P* and ρ bounded below, leaving simultaneous growth and small ρ open.",
-  "method": "Separate the case where the chosen base accounts for much of the radical. Otherwise select a companion with bounded label in terms of ρ and track the degree and exponent costs in the signed superelliptic equation in every placement.",
+  "method": "Use R₀=rad U for a chosen term U^a. Either log R₀≥(ρ/2)log H or the smaller companion degree k is below 4/ρ. In the latter case the signed superelliptic estimates control log m for the other companion exponent m, but log log H still costs m³. Measure the fraction Δ of the log radical outside its largest contributor to identify when m can also be bounded.",
   "outcome": "open",
   "evidence": [
     {
@@ -21,9 +21,21 @@
       "covers": "support",
       "source": "MedianBasePrime.md#a-linear-bound-at-positive-radical-exponent",
       "scope": "The estimate for the median of the largest base primes. It does not control their minimum."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "LeastBasePrime.md#what-holds-at-all-heights",
+      "scope": "Explicit triple-log estimate for the minimum and double-log estimate with factor Δ⁻³. The target follows when Δ≥cρ^b for fixed effective c>0, b≥0."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "LeastBasePrime.md#a-control-for-the-numerical-inequalities",
+      "scope": "An infinite control with three pairwise coprime whole powers, positive relative defect tending to zero and all numerical bounds (4) in every ordering violates any proposed double-log rate. Exact addition already fails modulo the prime on the height, so this tests only those inequalities."
     }
   ],
-  "remaining": "Can the varying second companion label be controlled sharply enough? Do not assume a second bounded label, prescribed smooth term or fixed radical exponent.",
+  "remaining": "The unrestricted double-log bound stays open when almost all the log radical can lie on one companion. Even at ρ bounded below the estimates allow that companion to have bounded degree and the other a growing label. A sharper use of exact addition is needed.",
   "related": [
     {
       "relation": "consults",
