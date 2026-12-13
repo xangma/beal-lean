@@ -6,13 +6,13 @@
 
 ## Current direction
 
-### Can the large exponent force a prime of prescribed order on the selected base?
+### If the factor ratio has no root, can its conjugates give an unramified extension?
 
-Choose the term $U^a$ whose base has the smallest largest prime factor. Order the companions $V^k,Z^m$ by $k\le m$. When one term supplies nearly all the logarithm of the radical, the [height estimate](proofs/LeastBasePrime.md) still pays a factor $m^3$. Exact divisibility gives one good approximation. The [diagonal Padé test](proofs/SimultaneousBinomial.md) cannot extract the required gain from it or from the usual lattice area guarantee.
+Write $V^k-\varepsilon U^a=\pm Z^m$ with $m>k$ prime. In the splitting field of $x^k-\varepsilon U^a$, take the [specified ratio of two factors](proofs/BinomialFactorOrders.md). If it has an $m$th root there and $m>4k^2$, some prime $\ell$ of $U$ satisfies $m\mid\ell^f-1$ with residue degree $f\le k$. The equality alone has not supplied that root.
 
-**Open step.** For a large prime $m>k$, factor $V^k-\varepsilon U^a=\pm Z^m$ using the sign from the equality. Can the ratio of two factors force some prime $\ell$ dividing $U$ to satisfy $m\mid\ell^f-1$, where $f$ is a residue degree in the splitting field? The equation does not immediately give an $m$th root of the ratio. [Research record](research/records/orders-from-binomial-factor-ratios-at-the-selected-base.json)
+**Open step.** If the root is missing, can a product of conjugate ratios give a nontrivial extension unramified at every prime after adjoining the $m$th roots of unity? This would constrain the class group on the branch where the [order-prime argument](research/records/orders-from-binomial-factor-ratios-at-the-selected-base.json) stops. [Research record](research/records/unramified-combinations-of-binomial-factor-ratios.json)
 
-**Fallback.** The [prime bounds for all three bases](proofs/LeastBasePrime.md) still apply. A different approximation would have to beat the [determinant threshold](proofs/SimultaneousBinomial.md#what-the-test-needs). The [unrestricted double-logarithmic bound](research/records/least-largest-base-prime-at-positive-radical-exponent.json) remains open.
+**Fallback.** With a root, [the qualifying prime powers](proofs/BinomialFactorOrders.md#what-this-buys-for-the-height) must account for at least $H^{1-4k^2/m}$. When they carry almost the full height, the order condition still falls short of the [linear double-logarithmic bound](research/records/least-largest-base-prime-at-positive-radical-exponent.json).
 
 ## Pathways to resolving the conjecture
 
@@ -115,7 +115,8 @@ flowchart TD
     B --> YAOMEDIAN["Two bases have a large prime<br/>in terms of the radical exponent"]
     B --> YAOMIN["Every base satisfies a triple-log bound<br/>and a stronger rate for spread radicals"]
     YAOMIN --> BASELOCAL["Retired · The supplied approximation and<br/>lattice area bound fall short"]
-    YAOMIN -.-> BASEORDER["Active · Can the factor ratio force<br/>an order condition at a base prime?"]
+    YAOMIN -->|With a global factor root and m above 4k²| BASEORDER["A base prime has the required order<br/>and qualifying powers carry most of the height as m grows at fixed k"]
+    YAOMIN -.-> BASERAM["Active · Without a root, can conjugates<br/>give an unramified extension?"]
     YAOSPLIT -.->|Need a weighted upper bound on retained primes| YAOCUT["An effective height cutoff<br/>would leave a finite search"]
     H -->|Test the wider estimate on Nitaj’s cubic| CP["On the Cohn family the estimate forces<br/>a large product of new primes of multiplicity one"]
     CP -.-> CH["Parked · Prove the wider height estimate<br/>along the Cohn family"]
@@ -420,7 +421,7 @@ flowchart TD
     BCP -->|Three distinct primes in every remaining failure| WDP["Each term prime to six has two<br/>distinct whole prime exponents"]
     WDP -->|Each label is its only odd witness| WQG["Both primes satisfy mutual congruences<br/>modulo their squares"]
     WDP -.-> WRP["Parked · Force a different odd witness<br/>at one of the two whole prime exponents"]
-    class BASEORDER active
+    class BASERAM active
 click B "lean/Beal.lean"
 click SC "#a-smaller-sum-in-the-same-square-classes"
 click SM "#minimum-height-conic-descent"
@@ -550,7 +551,8 @@ click YAORAD "#yao-radical"
 click YAOMEDIAN "#a-linear-bound-for-the-middle-base-prime"
 click YAOMIN "#least-base-prime"
 click BASELOCAL "#base-local"
-click BASEORDER "#current-direction"
+click BASEORDER "#base-order"
+click BASERAM "#current-direction"
 click YAOCUT "#yao-split"
 click B3T "#all-three-exponents-on-total-witness-failure"
 click WTF "#wieferich-restrictions-on-total-witness-failure"
@@ -781,6 +783,7 @@ Each route links to its hypotheses and evidence. The [full results catalogue](Re
 | <a name="wieferich-restrictions-on-total-witness-failure"></a>Wieferich restrictions on total witness failure | Verifying $C(1093)$ and $C(3511)$ bars $1093$ and $3511$ from dividing $v_2(E)$ or labelling $E$, forcing $P(D)>1.34\times10^{16}$ for any even or shared prime label $\ge5$, collapsing $P(D)\le1.34\times10^{16}$ and $\max I\le6.7\times10^{15}$ onto the disjoint all-Wieferich branch, and requiring two unknown Wieferich primes $>6.7\times10^{15}$ for any extra label $>(4M(D))^g$. [Proof](proofs/WieferichTotalFailure.md) · [Python](scripts/verify_wieferich_even_label.py) · [Lean](lean/WieferichTotalFailure.lean) · [Record](research/records/wieferich-restrictions-on-total-witness-failure.json) |
 | <a name="companion-exponent-from-a-retained-prime"></a>A second exponent from a retained prime | For any actual prime exponent $p\ge5$, let $L$ bound all odd primes $\ell\ne p$ whose multiplicity in $XYH$ is indivisible by $p$. Every reduced label $r$ on a term containing such a prime satisfies $r\le B(p,L)$. This covers all placements and includes $\ell=3$. No bound on the primes of the designated base is needed. [Written proof](proofs/CompanionExponent.md) · [Lean identities](lean/CompanionExponent.lean) · [Record](research/records/companion-exponent-from-a-retained-prime.json) |
 | <a name="one-remainder-bound"></a>One controlled term | A bounded label or eligible prime on either companion gives finitely many heights at fixed cutoff. Local powers alone cannot force such a prime. [Proof](proofs/OneRemainder.md) · [Result](research/records/one-controlled-remainder-and-a-bounded-companion.json) · [Controls](research/records/missing-trace-primes-with-one-controlled-remainder.json) |
+| <a name="base-order"></a>Order primes with a factor root | The ideal test is equivalent to $\gcd(k,Z)=1$. Ideal classes and units can still obstruct the root. [Proof](proofs/BinomialFactorOrders.md) · [Conditional theorem](research/records/mass-of-order-primes-from-a-binomial-factor-root.json) |
 | <a name="base-local"></a>Simultaneous binomial approximation | The diagonal test fails on the supplied fraction and its formal monomial lifts. The area estimate does not guarantee a better fraction. [Proof](proofs/SimultaneousBinomial.md) · [Record](research/records/determinant-cost-of-the-simultaneous-binomial-approximations.json) |
 | <a name="least-base-prime"></a>Prime growth on all three bases | A triple logarithm works at every height. The double logarithm has an extra cost for concentration on one term. [Proof](proofs/LeastBasePrime.md) · [Rates](research/records/triple-log-height-from-the-least-largest-base-prime.json) · [Open bound](research/records/least-largest-base-prime-at-positive-radical-exponent.json) |
 | <a name="yao-radical"></a>Limits of discarding primes | The weighted target requires a small radical even after optimal omissions. Removing the two largest actual primes must leave a product bounded by a constant times $(\log H)^5$. [Proof](proofs/WeightedRadicalCost.md) · [Record](research/records/radical-cost-of-the-weighted-support-test.json) |

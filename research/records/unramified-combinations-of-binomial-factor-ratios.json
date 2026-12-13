@@ -1,0 +1,49 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "unramified-combinations-of-binomial-factor-ratios",
+  "question": "If the factor ratio has no root, can its conjugates give an unramified extension?",
+  "source": "Results.md#order-primes-from-a-binomial-factor-root",
+  "based_on": "8820c6d63040ab606a359cb8a7ec7b0c84af6ca4",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Any least-height primitive equality in three nonunit powers with independent reduced labels. Select U^a attaining the least largest base prime. Write V^k−εU^a=±Z^m with m>k prime and actual signs. Take K, ζ, α and R=(V−α)/(V−ζα) as in BinomialFactorOrders."
+    },
+    {
+      "role": "extra",
+      "statement": "Test the unresolved alternative R not in K raised to mth powers. Do not assume gcd(k,Z)=1, full translations, m maximal among all labels, or local splitting at m."
+    }
+  ],
+  "claim": "In the span of the conjugates of R modulo mth powers over K(μ_m), must some nonzero class give an everywhere unramified extension on adjoining its mth root? Determine the global rank and the kernel after imposing local unramifiedness.",
+  "connection": "A forced nonzero kernel would give a class-group constraint in the missing-root case. It would not itself force the prime on U or exclude a primitive equality.",
+  "method": "Compare the permutation action on the factors with the local ramification maps at primes above km. Account for the product relation, smaller Galois actions and persistence after adjoining roots of unity.",
+  "outcome": "open",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "proofs/BinomialFactorOrders.md#ideal-and-element-tests",
+      "scope": "The ideal and ordinary-unit tests for the canonical ratio. They do not decide the inertia kernel on its full orbit."
+    }
+  ],
+  "remaining": "Decide what exact addition forces, distinguishing a conditional local test from a contradiction. A class-group upper bound is not assumed.",
+  "related": [
+    {
+      "relation": "depends_on",
+      "id": "mass-of-order-primes-from-a-binomial-factor-root"
+    },
+    {
+      "relation": "consults",
+      "id": "orders-from-binomial-factor-ratios-at-the-selected-base"
+    },
+    {
+      "relation": "consults",
+      "id": "specified-radicals-at-the-largest-exponent"
+    },
+    {
+      "relation": "consults",
+      "id": "ramification-for-three-distinct-exponents"
+    }
+  ]
+}

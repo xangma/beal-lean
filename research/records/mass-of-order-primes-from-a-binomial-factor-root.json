@@ -1,0 +1,146 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "mass-of-order-primes-from-a-binomial-factor-root",
+  "question": "How much of the original selected power must carry residue order m if the binomial factor ratio has an mth root?",
+  "source": "proofs/BinomialFactorOrders.md#statement-at-every-height",
+  "based_on": "110bad58c99f326cd297cc4a5df72298fbd545f6",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Any primitive positive sum with nonunit terms N=U^a,V^k,Z^m, independently reduced labels and m>k prime. In V^k−εN=±Z^m use the actual signs. Take α^k=εN, α real for odd k. For k=4 use ζ=i and arg α equal to 0 for ε=1 and π/4 for ε=−1. In general ζ is a primitive kth root. Set K=ℚ(ζ,α), R=(V−α)/(V−ζα), H the largest term."
+    },
+    {
+      "role": "reported",
+      "statement": "For k=4 the other term N cannot be a square because the third term has label m≥5.",
+      "source": "proofs/FourthPowerAndSquare.md"
+    },
+    {
+      "role": "extra",
+      "statement": "For the order and height conclusions assume R=t^m with t in K. No restriction on the relative size of N is needed for the order estimate."
+    },
+    {
+      "role": "extra",
+      "statement": "Only for the linear height corollary, choose U attaining P*, assume Nₒ≤H^θ for fixed 0≤θ<1 and write ρ=log rad(UVZ)/log H."
+    }
+  ],
+  "claim": "The ideal (R) is an mth power exactly for gcd(k,Z)=1. In that case root extraction is equivalent to the two ordinary class and unit tests in the proof. If the root exists, let Nₒ contain the full prime powers of N where t has order m at some place above the prime. Then Nₒ≥H^(1−4k²/m). Each such ℓ is prime to km, rad(k)|vℓ(N), and m|ℓ^f−1 for the actual residue degree f≤k. Under the extra share condition, log log H≤2^33(1−θ)^(−3)ρ^(−10)P*.",
+  "connection": "The condition m>4k² now forces an order prime on the selected base in the global-root case, even with a small selected summand. Controls the double logarithm linearly in the least largest base prime when that prime mass is limited. Neither extraction nor the share condition is assumed for an unrestricted candidate.",
+  "method": "At a divisor of gcd(k,Z) compare the unique deeper factor with adjacent and opposite factors at all places. At primes of U, inertia excludes full translation orbits from the order set. The product formula on t−1 measures the other finite depths, with a correction at m. Apply it also to t times its complex conjugate minus one, using commuting embeddings to recover the missing real size. Combine via the original mth power.",
+  "outcome": "proved",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "proofs/BinomialFactorOrders.md",
+      "scope": "All signed placements, actual and alternate root choices, ideal and unit criteria, inertia, characteristic valuations, product formula including the small-term bound, height implications and the degree loss for an adjoined root."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://math.mit.edu/classes/18.785/2025/LectureNotes7.pdf#page=4",
+      "scope": "Corollary 7.11 and Proposition 7.12 on decomposition, inertia and residue groups."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://math.mit.edu/classes/18.785/2025/LectureNotes13.pdf#page=7",
+      "scope": "Theorem 13.21 on product formula normalization."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://math.mit.edu/classes/18.785/2025/LectureNotes15.pdf#page=8",
+      "scope": "Theorem 15.12 on ordinary unit groups."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/BinomialFactorOrders.lean",
+      "declaration": "Beal.BinomialFactorOrders.inversion_commutator",
+      "command": "lake env lean lean/BinomialFactorOrders.lean",
+      "scope": "The affine commutator identity used to bound the residue degree over the prime of k."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/BinomialFactorOrders.lean",
+      "declaration": "Beal.BinomialFactorOrders.characteristic_depth",
+      "command": "lake env lean lean/BinomialFactorOrders.lean",
+      "scope": "Algebraic depth lower bound at m after the binomial calculation."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/BinomialFactorOrders.lean",
+      "declaration": "Beal.BinomialFactorOrders.conjugate_error",
+      "command": "lake env lean lean/BinomialFactorOrders.lean",
+      "scope": "The real error estimate for |τR|^(2/m) from the two ratio bounds."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/BinomialFactorOrders.lean",
+      "declaration": "Beal.BinomialFactorOrders.mass_budget",
+      "command": "lake env lean lean/BinomialFactorOrders.lean",
+      "scope": "Combination of the finite and archimedean contributions given their displayed local bounds and the global height budget."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/BinomialFactorOrders.lean",
+      "declaration": "Beal.BinomialFactorOrders.order_mass",
+      "command": "lake env lean lean/BinomialFactorOrders.lean",
+      "scope": "Conversion to the exponent 1−4k²/m via log H≥m log 2."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/BinomialFactorOrders.lean",
+      "declaration": "Beal.BinomialFactorOrders.share_cutoff",
+      "command": "lake env lean lean/BinomialFactorOrders.lean",
+      "scope": "Given the mass estimate, the height-share hypothesis and the signed height cost, gives the exponent cutoff and coefficient 3584."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "proofs/LeastBasePrime.md#the-cost-of-the-other-exponent",
+      "scope": "Signed superelliptic height cost and radical split."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/LeastBasePrime.lean",
+      "declaration": "Beal.LeastBasePrime.height_cost",
+      "command": "lake env lean lean/LeastBasePrime.lean",
+      "scope": "Earlier coefficient calculation for the cubic dependence on m."
+    }
+  ],
+  "remaining": "The equation supplies the ideal valuations but has not been shown to force the global root. The residue order alone bounds m by 2P*^(k−1), which still allows a nonlinear power of P* in the signed height estimate. The proof gives no contradiction for all heights.",
+  "related": [
+    {
+      "relation": "consults",
+      "id": "orders-from-binomial-factor-ratios-at-the-selected-base"
+    },
+    {
+      "relation": "depends_on",
+      "id": "even-cubic-reduction-for-a-fourth-power-and-a-square"
+    },
+    {
+      "relation": "depends_on",
+      "id": "triple-log-height-from-the-least-largest-base-prime"
+    },
+    {
+      "relation": "consults",
+      "id": "ideal-and-unit-criterion-for-the-cubic-factor"
+    },
+    {
+      "relation": "consults",
+      "id": "ordinary-unit-criterion-for-the-intrinsic-factor-ratios"
+    },
+    {
+      "relation": "consults",
+      "id": "common-cofactor-mass-on-the-even-term"
+    }
+  ]
+}

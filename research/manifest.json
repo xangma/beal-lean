@@ -1,16 +1,16 @@
 {
   "summary": {
-    "total_records": 447,
+    "total_records": 449,
     "outcomes": {
       "bounded": 4,
       "inconclusive": 41,
-      "open": 40,
-      "proved": 352,
+      "open": 41,
+      "proved": 353,
       "refuted": 10
     },
     "active_cone_counts": {
-      "proofs": 196,
-      "lean": 86,
+      "proofs": 197,
+      "lean": 87,
       "scripts": 102,
       "data": 3
     }
@@ -23,6 +23,7 @@
       "proofs/BalancedCharacters.md",
       "proofs/BalancedOutsidePrimes.md",
       "proofs/BaseDivisorOrders.md",
+      "proofs/BinomialFactorOrders.md",
       "proofs/BinomialPowerGap.md",
       "proofs/BoundaryImages.md",
       "proofs/BoundedRadicalQuality.md",
@@ -218,6 +219,7 @@
       "lean/AbcProbeBudget.lean",
       "lean/AllThreeTotalFailure.lean",
       "lean/Beal.lean",
+      "lean/BinomialFactorOrders.lean",
       "lean/BoundaryImages.lean",
       "lean/BoundedRadicalQuality.lean",
       "lean/CharacteristicCompanion.lean",
@@ -6224,6 +6226,49 @@
       "remaining": "Other dyadic or square-class placements need separate inputs. In a general primitive equality a detecting pair still leaves the conjecture open."
     },
     {
+      "id": "mass-of-order-primes-from-a-binomial-factor-root",
+      "outcome": "proved",
+      "claim": "The ideal (R) is an mth power exactly for gcd(k,Z)=1. In that case root extraction is equivalent to the two ordinary class and unit tests in the proof. If the root exists, let Nₒ contain the full prime powers of N where t has order m at some place above the prime. Then Nₒ≥H^(1−4k²/m). Each such ℓ is prime to km, rad(k)|vℓ(N), and m|ℓ^f−1 for the actual residue degree f≤k. Under the extra share condition, log log H≤2^33(1−θ)^(−3)ρ^(−10)P*.",
+      "proofs": [
+        "proofs/BinomialFactorOrders.md",
+        "proofs/FourthPowerAndSquare.md",
+        "proofs/LeastBasePrime.md"
+      ],
+      "lean": [
+        "lean/BinomialFactorOrders.lean",
+        "lean/LeastBasePrime.lean"
+      ],
+      "scripts": [],
+      "data": [],
+      "related": [
+        {
+          "relation": "consults",
+          "id": "orders-from-binomial-factor-ratios-at-the-selected-base"
+        },
+        {
+          "relation": "depends_on",
+          "id": "even-cubic-reduction-for-a-fourth-power-and-a-square"
+        },
+        {
+          "relation": "depends_on",
+          "id": "triple-log-height-from-the-least-largest-base-prime"
+        },
+        {
+          "relation": "consults",
+          "id": "ideal-and-unit-criterion-for-the-cubic-factor"
+        },
+        {
+          "relation": "consults",
+          "id": "ordinary-unit-criterion-for-the-intrinsic-factor-ratios"
+        },
+        {
+          "relation": "consults",
+          "id": "common-cofactor-mass-on-the-even-term"
+        }
+      ],
+      "remaining": "The equation supplies the ideal valuations but has not been shown to force the global root. The residue order alone bounds m by 2P*^(k−1), which still allows a nonlinear power of P* in the signed height estimate. The proof gives no contradiction for all heights."
+    },
+    {
       "id": "median-base-prime-at-positive-radical-exponent",
       "outcome": "proved",
       "claim": "There is an effective absolute C such that log₂H≤Cγ⁻²Q for all such equalities at every height. Equivalently Q≫(log₂H)(log R/log H)² without fixing γ. If γ>1/3 then log H≤ϑ(Q)/(γ−1/3).",
@@ -7580,6 +7625,7 @@
       "outcome": "open",
       "claim": "For the ratio (V−α)/(V−ζα), can the equality force an actual prime ℓ of U with m dividing ℓ^f−1 for a residue degree f in K, or bound precisely what prevents this?",
       "proofs": [
+        "proofs/BinomialFactorOrders.md",
         "proofs/LeastBasePrime.md"
       ],
       "lean": [],
@@ -7607,7 +7653,7 @@
           "id": "a-common-order-prime-on-the-even-term"
         }
       ],
-      "remaining": "No mth root, unit cancellation, prime of prescribed order or lower bound on the relative size of U^a is assumed. Identify what follows in the absence of each."
+      "remaining": "An actual prime of prescribed order is not proved unconditionally. At gcd(k,Z)>1 the canonical ratio has a valuation obstruction, and at gcd(k,Z)=1 a class or unit obstruction could still survive. Even with a root and an order prime, the direct substitution m≤2P*^(k−1) into the cubic cost does not give the desired linear dependence on P* when the order primes can carry nearly all the height."
     },
     {
       "id": "ordinary-unit-criterion-for-the-intrinsic-factor-ratios",
@@ -11927,6 +11973,36 @@
         }
       ],
       "remaining": "For a general counterexample, no second all-nonunit power triple on these bases and no unit-plus-product equality in these generators has been forced. Individual primes dividing a binomial cannot substitute for the required whole-base multiplicities."
+    },
+    {
+      "id": "unramified-combinations-of-binomial-factor-ratios",
+      "outcome": "open",
+      "claim": "In the span of the conjugates of R modulo mth powers over K(μ_m), must some nonzero class give an everywhere unramified extension on adjoining its mth root? Determine the global rank and the kernel after imposing local unramifiedness.",
+      "proofs": [
+        "proofs/BinomialFactorOrders.md"
+      ],
+      "lean": [],
+      "scripts": [],
+      "data": [],
+      "related": [
+        {
+          "relation": "depends_on",
+          "id": "mass-of-order-primes-from-a-binomial-factor-root"
+        },
+        {
+          "relation": "consults",
+          "id": "orders-from-binomial-factor-ratios-at-the-selected-base"
+        },
+        {
+          "relation": "consults",
+          "id": "specified-radicals-at-the-largest-exponent"
+        },
+        {
+          "relation": "consults",
+          "id": "ramification-for-three-distinct-exponents"
+        }
+      ],
+      "remaining": "Decide what exact addition forces, distinguishing a conditional local test from a contradiction. A class-group upper bound is not assumed."
     },
     {
       "id": "weighted-support-of-split-yao-quotients",

@@ -13,7 +13,7 @@
   ],
   "claim": "For the ratio (V−α)/(V−ζα), can the equality force an actual prime ℓ of U with m dividing ℓ^f−1 for a residue degree f in K, or bound precisely what prevents this?",
   "connection": "A forced divisor would constrain the unbounded companion exponent in terms of actual primes of the selected base. It would still require a quantitative comparison with the desired height rate.",
-  "method": "Separate ideal divisibility from existence of an mth root in K. Test the product formula on a root minus one at primes of U with no residue element of order m, retaining the full local depths. Account for primes over km, all placements and small U^a.",
+  "method": "Choose α real for odd k and use the specified adjacent pair for k=4. Compute the ideal at every prime, then test the ideal class and ordinary units. If R=(V−α)/(V−ζα)=t^m in K, use inertia and the product formula on t−1 and on t times its complex conjugate minus one. The second comparison accounts for small N=U^a by retaining at least 1/k of the embeddings.",
   "outcome": "open",
   "evidence": [
     {
@@ -21,9 +21,21 @@
       "covers": "support",
       "source": "proofs/LeastBasePrime.md#the-cost-of-the-other-exponent",
       "scope": "The height estimate still contains m cubed. It gives no global root of a factor ratio."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "proofs/BinomialFactorOrders.md#ideal-and-element-tests",
+      "scope": "For this choice (R) is an ideal mth power exactly for gcd(k,Z)=1. The further ordinary class and unit tests are necessary and sufficient. Includes different orientations in the split case."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "proofs/BinomialFactorOrders.md#product-formula-including-a-small-selected-term",
+      "scope": "With a global root, primes of U at which that root reduces to order m carry at least H^(1−4k²/m) in N. This forces a prime for m>4k² at any height. Adjoining a missing root divides the normalized finite contribution by m."
     }
   ],
-  "remaining": "No mth root, unit cancellation, prime of prescribed order or lower bound on the relative size of U^a is assumed. Identify what follows in the absence of each.",
+  "remaining": "An actual prime of prescribed order is not proved unconditionally. At gcd(k,Z)>1 the canonical ratio has a valuation obstruction, and at gcd(k,Z)=1 a class or unit obstruction could still survive. Even with a root and an order prime, the direct substitution m≤2P*^(k−1) into the cubic cost does not give the desired linear dependence on P* when the order primes can carry nearly all the height.",
   "related": [
     {
       "relation": "consults",
