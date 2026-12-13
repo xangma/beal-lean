@@ -1,0 +1,81 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "nearest-fractions-with-three-base-divisibilities",
+  "question": "When do the nearest fractions with three simultaneous strict base divisibilities exist and which normalized targets can they reach?",
+  "source": "LatticeNeighbors.md#the-two-candidates",
+  "based_on": "27606999037cb2b0062dbc1df50ad014c77577df",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Take a hypothetical least-height primitive positive X=A^r, Y=B^s, H=C^u=X+Y over all nonunit powers with independent reduced labels 4 or odd primes. The arithmetic criteria work at every such input without minimality."
+    },
+    {
+      "role": "extra",
+      "statement": "At each 1≤i<r, 1≤j<s, 1≤k<u restrict to A^i dividing x, B^j dividing y, C^k dividing x+y, x,y positive and x+y<H. Test nearest fractions on each side after dividing by gcd(x,y)."
+    }
+  ],
+  "claim": "The signed determinant-one rows are complementary and give exactly the nearest fractions wherever positive. Both are positive precisely when c is not a positive combination of P and Q. The diagonal gcds determine every retained factor. Equality of the reduced determinant with their product and the minimal lift condition characterize reachability of any specified primitive target. The multiplicity test decides power preservation.",
+  "connection": "Guarantees both neighbors at root depth and excludes excess determinant factors at every depth. Separates arithmetic requirements for a smaller three-power sum from mere existence of lattice points.",
+  "method": "Use the residual modular inverse for the height, compare integer shifts on each side and solve the two-positive condition by residues. Factor the content through all three minors, split the normalized terms into coprime factors and invert the lift.",
+  "outcome": "proved",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "LatticeNeighbors.md",
+      "scope": "All placements, repeated labels and hidden powers, failed positivity, nearest multiples, normalized cofactors, squarefree consequences and forward and inverse tests."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "LatticeNeighbors.lean",
+      "declaration": "Beal.LatticeNeighbors.minors",
+      "command": "(cat LatticeNeighbors.lean; printf '#print axioms Beal.LatticeNeighbors.%s\\n' minors nearest no_positive_sum) | lake env lean --stdin",
+      "scope": "Three cleared identities from the signed determinant and addition."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "LatticeNeighbors.lean",
+      "declaration": "Beal.LatticeNeighbors.nearest",
+      "command": "(cat LatticeNeighbors.lean; printf '#print axioms Beal.LatticeNeighbors.%s\\n' minors nearest no_positive_sum) | lake env lean --stdin",
+      "scope": "Height inequality and equality case given the lattice shift."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "LatticeNeighbors.lean",
+      "declaration": "Beal.LatticeNeighbors.no_positive_sum",
+      "command": "(cat LatticeNeighbors.lean; printf '#print axioms Beal.LatticeNeighbors.%s\\n' minors nearest no_positive_sum) | lake env lean --stdin",
+      "scope": "Obstruction to a positive representation using the residue shift."
+    },
+    {
+      "kind": "computation",
+      "covers": "support",
+      "source": "verify_lattice_neighbors.py",
+      "command": "python3 -B verify_lattice_neighbors.py",
+      "domain": "All ordered coprime sums X+Y=H≤2000 of three powerful integers greater than one, with all nonunit divisors leaving full prime support in the residuals. Allow exponents below three. Uses verify_cubic_jacobi.py for factorization.",
+      "scope": "52 seeds, 912 depth triples, 479536 positive lattice points. Both, one or neither side positive in 844, 62 and 6 tests. Of 1750 positive determinant-one rows, 1184 have nontrivial content. Checks the inverse test against all enumerated lattice points."
+    }
+  ],
+  "remaining": "The original three-power equality has not been shown to force the compatible multiplicities at any depth. The finite tests check lattice arithmetic only.",
+  "related": [
+    {
+      "relation": "extends",
+      "id": "forcing-a-smaller-euclidean-split"
+    },
+    {
+      "relation": "consults",
+      "id": "unbounded-orders-with-a-formal-third-base"
+    },
+    {
+      "relation": "consults",
+      "id": "six-laurent-identities-on-the-three-power-surface"
+    },
+    {
+      "relation": "consults",
+      "id": "determinant-cost-of-the-simultaneous-binomial-approximations"
+    }
+  ]
+}
