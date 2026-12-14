@@ -2,7 +2,7 @@
 
 [Ramified prime record](../research/records/ramified-exponent-in-quartic-sums.json) · [Power test record](../research/records/perfect-powers-in-nine-quartic-trace-fields.json) · [Replay](../scripts/verify_quartic_power.py) · [Second finite-field calculation](../scripts/check_quartic_projection.py)
 
-**Subsequent result.** [Elliptic Chabauty](QuarticChabauty.md) excludes $W=7,111$ for $m=5$ with arbitrary positive $Y$, leaving $W=31,71$ among the quintic cases below.
+**Subsequent result.** [Elliptic Chabauty](QuarticChabauty.md) excludes $W=7,111$ for $m=5$ with arbitrary positive $Y$. The [rank-three argument](QuarticRankThree.md) classifies $W=31,71$ and completes the quintic Beal exclusions for $W<128$ with even target.
 
 ## Scope
 
@@ -15,7 +15,7 @@ Write $U^a=WY^2$ with $W$ squarefree. Necessarily $W\equiv7\pmod8$, so $a$ must 
 **There are no solutions at any height** for the following parameters.
 
 * For $m=5,7$ and $W<128$, it suffices that $a$ have a prime divisor at most 499.
-* For $m=5,7$ in that range, the only pairs left open for unrestricted $a\ge3$ are $m=5$ with $W=7,31,71,111$ and $m=7$ with $W=15,47,79,95,127$.
+* For $m=5,7$ in that range, the only pairs left open by this sieve for unrestricted $a\ge3$ are $m=5$ with $W=7,31,71,111$ and $m=7$ with $W=15,47,79,95,127$.
 * The [previous unit proof](QuarticTraceUnits.md#exclusions) already covers $m=11,13$ with $W<128$ and $m=17$ with $W<64$ for all $a\ge3$.
 
 These ranges cover 67 parity-compatible pairs. The [unit and prime tests](QuarticTraceSupport.md#new-exclusions-and-checks) left 14 of them open without using the power condition on $WY^2$. The next argument removes five. A second argument uses two different powers in the same degree-$m$ field for the other nine.

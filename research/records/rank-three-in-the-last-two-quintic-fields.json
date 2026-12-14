@@ -1,0 +1,128 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "rank-three-in-the-last-two-quintic-fields",
+  "question": "Do the companion classes at W=31 and 71 survive second descent, and what is the exact rank in each quintic field?",
+  "source": "proofs/QuarticRankThree.md",
+  "based_on": "f89b8138c81edd278a333297b5adec8ceec03cda",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "For p=W=31 or 71 use m=5 and the surviving trace unit u in the field F defined by the stated polynomial. Set D=pu and E_b given by y²=x(x²+bDx+5D²)."
+    },
+    {
+      "role": "reported",
+      "statement": "The initial two-isogeny sieve bounds the two images by 8 and 8 at 31 and by 4 and 8 at 71.",
+      "source": "proofs/QuarticDescent.md#two-isogeny-descent"
+    }
+  ],
+  "claim": "At each prime the two Kummer images of E₋₁₀ and E₅ have sizes 4 and 8 respectively. All eight companion classes have global representatives. Both E₋₁₀(F) have rank exactly three.",
+  "connection": "These images explain why the previous companion obstruction does not reduce the ranks to one. Three independent points supply two linear constraints on the five local logarithm coordinates of a global point.",
+  "method": "At 31 add the dyadic row 129 using 1+π₂+π₂³. Find two companion points and one slope point in each field. Check that their classes with torsion generate all surviving classes. Apply the index formula and verify independence using a logarithm minor at the three places over p.",
+  "outcome": "proved",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "proofs/QuarticRankThree.md",
+      "scope": "Dyadic test, explicit class generators, two-isogeny rank bound and nonzero logarithm determinant for each field."
+    },
+    {
+      "kind": "computation",
+      "covers": "support",
+      "source": "scripts/verify_quartic_rank_three.py",
+      "command": "uv run scripts/verify_quartic_rank_three.py",
+      "domain": "Two quintic fields, both curves in each, eight mask bits, three global points per field and three embeddings over each p. PARI seed 1, cypari2 2.2.4 and NumPy 2.5.5.",
+      "scope": "Checks the local masks, global class representatives and generated images, point equations, local logarithms and determinants 12 modulo 31 and 53 modulo 71. Compares generated Lean inputs with the source."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/QuarticRankThree.lean",
+      "declaration": "Beal.QuarticRankThree.classes31",
+      "command": "lake build QuarticRankThree",
+      "scope": "Both mask counts from the local rows including the extra dyadic test at 31."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/QuarticRankThree.lean",
+      "declaration": "Beal.QuarticRankThree.classes71",
+      "command": "lake build QuarticRankThree",
+      "scope": "Both mask counts from the local rows at 71."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/QuarticRankThree.lean",
+      "declaration": "Beal.QuarticRankThree.index_le_three",
+      "command": "lake build QuarticRankThree",
+      "scope": "Rank bound conditional on the index formula and the two image bounds."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/QuarticRankThree.lean",
+      "declaration": "Beal.QuarticRankThree.point31_0",
+      "command": "lake build QuarticRankThree",
+      "scope": "Equation of P0 at 31 after clearing denominators, modulo the defining polynomial."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/QuarticRankThree.lean",
+      "declaration": "Beal.QuarticRankThree.point31_1",
+      "command": "lake build QuarticRankThree",
+      "scope": "Equation of P1 at 31 after clearing denominators, modulo the defining polynomial."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/QuarticRankThree.lean",
+      "declaration": "Beal.QuarticRankThree.point31_2",
+      "command": "lake build QuarticRankThree",
+      "scope": "Equation of P2 at 31 after clearing denominators, modulo the defining polynomial."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/QuarticRankThree.lean",
+      "declaration": "Beal.QuarticRankThree.point71_0",
+      "command": "lake build QuarticRankThree",
+      "scope": "Equation of P0 at 71 after clearing denominators, modulo the defining polynomial."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/QuarticRankThree.lean",
+      "declaration": "Beal.QuarticRankThree.point71_1",
+      "command": "lake build QuarticRankThree",
+      "scope": "Equation of P1 at 71 after clearing denominators, modulo the defining polynomial."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/QuarticRankThree.lean",
+      "declaration": "Beal.QuarticRankThree.point71_2",
+      "command": "lake build QuarticRankThree",
+      "scope": "Equation of P2 at 71 after clearing denominators, modulo the defining polynomial."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://davidzywina.github.io/papers/Rank1WithStability.pdf#page=3",
+      "scope": "Two-isogeny class maps and exact sequence."
+    }
+  ],
+  "remaining": "No saturation or index of the subgroup of the three points is asserted. The descent theorem, number field calculations and analytic interpretation of the logarithms remain outside Lean.",
+  "related": [
+    {
+      "relation": "extends",
+      "id": "chabauty-on-quintic-trace-curves"
+    },
+    {
+      "relation": "consults",
+      "id": "rank-one-in-two-quintic-trace-fields"
+    }
+  ]
+}

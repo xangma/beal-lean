@@ -2,7 +2,7 @@
 
 [Rank and point bounds](../research/records/chabauty-on-quintic-trace-curves.json) · [Deep congruences](../research/records/deep-directions-in-four-quintic-fields.json) · [Tangent calculation](../research/records/tangent-classes-on-quintic-trace-curves.json) · [Lean](../lean/QuarticDescent.lean) · [Replay](../scripts/verify_quartic_descent.py)
 
-**Subsequent result.** [Elliptic Chabauty](QuarticChabauty.md) excludes $W=7,111$ for $m=5$ with arbitrary positive $Y$, leaving $W=31,71$ among the quintic cases below.
+**Subsequent result.** [Elliptic Chabauty](QuarticChabauty.md) excludes $W=7,111$ for $m=5$ with arbitrary positive $Y$. The [rank-three argument](QuarticRankThree.md) classifies $W=31,71$ and completes the quintic Beal exclusions for $W<128$ with even target.
 
 Consider positive integers satisfying
 $$

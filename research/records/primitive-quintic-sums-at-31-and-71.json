@@ -1,0 +1,181 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "primitive-quintic-sums-at-31-and-71",
+  "question": "Which positive primitive triples with even Z solve V⁴+WY²=Z⁵ at W=31 or 71, and can either row contribute a Beal solution?",
+  "source": "proofs/QuarticRankThree.md",
+  "based_on": "f89b8138c81edd278a333297b5adec8ceec03cda",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Positive integers V,Y,Z satisfy V⁴+WY²=Z⁵ and gcd(V,WY)=1."
+    },
+    {
+      "role": "extra",
+      "statement": "Assume even Z and W=31 or 71 for the classification. For the combined Beal conclusion only, impose WY²=Uᵃ with a≥3 and W the squarefree part below 128."
+    },
+    {
+      "role": "reported",
+      "source": "proofs/QuarticDescent.md#an-elliptic-curve-over-the-quintic-field",
+      "statement": "The equation supplies a global point on the trace elliptic curve with a rational slope integral at p=W."
+    },
+    {
+      "role": "reported",
+      "source": "proofs/QuarticRankThree.md#the-elliptic-curves-and-their-ranks",
+      "statement": "The three displayed global points at each prime span the rank-three group over the rationals."
+    }
+  ],
+  "claim": "The complete lists of (V,Y,Z) are (1,1,2) at 31 and (44059,1107503003,9810) at 71. Neither permits WY²=Uᵃ for a≥3. Combining with earlier exclusions gives no positive primitive V⁴+Uᵃ=Z⁵ with Z even, a≥3 and sf(Uᵃ)<128.",
+  "connection": "Removes the last two quintic cases in the stated range without an upper bound on height or exponent and without requiring a small prime divisor of a.",
+  "method": "Normalize three local logarithms by s with s²=−p. Clear a possible subgroup index and compute the two resulting linear relations. Interpolate the quadratic reductions on the full slope disk and test four sign choices. The reference root is simple in both fields and the extra residue at 31 fails modulo 31². Recover the primitive ratios and test the prime dividing W.",
+  "outcome": "proved",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "proofs/QuarticRankThree.md",
+      "scope": "Analytic disk and divided difference estimates, sign enumeration, lifting obstruction, recovery and the partition of the 15 parity-compatible squarefree values below 128."
+    },
+    {
+      "kind": "computation",
+      "covers": "support",
+      "source": "scripts/verify_quartic_rank_three.py",
+      "command": "uv run scripts/verify_quartic_rank_three.py",
+      "domain": "For p=31,71 take three embeddings each, three global points and three slope samples per embedding, four signs times p residues and 31 possible lifts at 31. PARI seed 1, cypari2 2.2.4 and NumPy 2.5.5.",
+      "scope": "Checks field embeddings and scaled coordinates, calculates 36 normalized logarithms by affine operations, compares the Lean input tables and verifies the residue tests."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/QuarticRankThree.lean",
+      "declaration": "Beal.QuarticRankThree.test31",
+      "command": "lake build QuarticRankThree",
+      "scope": "Minor, two relations modulo p², interpolation, derivative and all 124 sign and residue choices for p=31."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/QuarticRankThree.lean",
+      "declaration": "Beal.QuarticRankThree.test71",
+      "command": "lake build QuarticRankThree",
+      "scope": "Minor, two relations modulo p², interpolation, derivative and all 284 sign and residue choices for p=71."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/QuarticRankThree.lean",
+      "declaration": "Beal.QuarticRankThree.log71_2_3",
+      "command": "lake build QuarticRankThree",
+      "scope": "One of the 36 kernel evaluations of a projective multiple and truncated formal logarithm on supplied local coordinates."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/QuarticRankThree.lean",
+      "declaration": "Beal.QuarticRankThree.clear_denominator",
+      "command": "lake build QuarticRankThree",
+      "scope": "Elimination of a nonzero multiplier before reducing the integral relations."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/QuarticRankThree.lean",
+      "declaration": "Beal.QuarticRankThree.reduced_relation",
+      "command": "lake build QuarticRankThree",
+      "scope": "Recovery of the linear relations with an invertible minor."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/QuarticRankThree.lean",
+      "declaration": "Beal.QuarticRankThree.unique_zero",
+      "command": "lake build QuarticRankThree",
+      "scope": "Divided difference argument given a divisible remainder and a unit derivative modulo p."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/QuarticRankThree.lean",
+      "declaration": "Beal.QuarticRankThree.lift31",
+      "command": "lake build QuarticRankThree",
+      "scope": "Checks all possible second digits for the other residue."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/QuarticRankThree.lean",
+      "declaration": "Beal.QuarticRankThree.ratio31",
+      "command": "lake build QuarticRankThree",
+      "scope": "Quadratic field identity at slope −1."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/QuarticRankThree.lean",
+      "declaration": "Beal.QuarticRankThree.ratio71",
+      "command": "lake build QuarticRankThree",
+      "scope": "Quadratic field identity at slope −373/409."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/QuarticRankThree.lean",
+      "declaration": "Beal.QuarticRankThree.recover",
+      "command": "lake build QuarticRankThree",
+      "scope": "Primitive coordinates and target from proportionality."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/QuarticRankThree.lean",
+      "declaration": "Beal.QuarticRankThree.exclude",
+      "command": "lake build QuarticRankThree",
+      "scope": "Excludes every a≥3 conditional on either forced ratio, coprimality and the equation."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/QuarticRankThree.lean",
+      "declaration": "Beal.QuarticRankThree.coverage",
+      "command": "lake build QuarticRankThree",
+      "scope": "Enumerates W below 128 with W≡7 modulo 8 and 9 not dividing W."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://www.math.ens.psl.eu/~obenoist/refs/Silverman.pdf#page=145",
+      "scope": "Silverman IV.5–6 on the invariant differential and formal logarithm."
+    }
+  ],
+  "remaining": "The unrestricted exponent problem remains for m=7 and W=15,47,79,95,127 in this range. The result does not address unrestricted W or odd Z. The trace-field construction, descent theory and analytic series estimates are not formalised end to end.",
+  "related": [
+    {
+      "relation": "depends_on",
+      "id": "rank-three-in-the-last-two-quintic-fields"
+    },
+    {
+      "relation": "depends_on",
+      "id": "chabauty-on-quintic-trace-curves"
+    },
+    {
+      "relation": "extends",
+      "id": "two-quintic-exclusions-by-elliptic-chabauty"
+    },
+    {
+      "relation": "depends_on",
+      "id": "unit-obstruction-in-even-quartic-sums"
+    },
+    {
+      "relation": "depends_on",
+      "id": "prime-classes-in-even-quartic-sums"
+    },
+    {
+      "relation": "depends_on",
+      "id": "ramified-exponent-in-quartic-sums"
+    },
+    {
+      "relation": "extends",
+      "id": "perfect-powers-in-nine-quartic-trace-fields"
+    }
+  ]
+}

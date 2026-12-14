@@ -118,7 +118,7 @@ end Algebra
 @[expose] def survivors (n : ℕ) (rows : List ℕ) : List ℕ :=
   (List.range (2^n)).filter fun x => rows.all (orthogonal x)
 
-def sizes (n : ℕ) (a b : List ℕ) : ℕ × ℕ :=
+@[expose] def sizes (n : ℕ) (a b : List ℕ) : ℕ × ℕ :=
   ((survivors n a).length, (survivors n b).length)
 
 -- Original independent test rows from scripts/verify_quartic_descent.py.

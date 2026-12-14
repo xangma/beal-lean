@@ -2,6 +2,8 @@
 
 [Rank record](../research/records/rank-one-in-two-quintic-trace-fields.json) · [Exclusion record](../research/records/two-quintic-exclusions-by-elliptic-chabauty.json) · [Lean](../lean/QuarticChabauty.lean) · [Replay](../scripts/verify_quartic_chabauty.py)
 
+**Subsequent result.** The [rank-three argument](QuarticRankThree.md) settles the remaining quintic cases $W=31,71$.
+
 **Theorem.** For $W=7$ or $111$, there are no positive integers $V,Y,Z$ satisfying
 $$
              V^4+WY^2=Z^5,\qquad Z\text{ even},\quad \gcd(V,WY)=1 .
