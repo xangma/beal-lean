@@ -891,6 +891,10 @@ python3 -B verify_binomial_gap.py
 uv run --with-requirements research/requirements.txt python -B verify_research_records.py
 ```
 
+## Global constraints on the 70 cubic orbits
+
+Signed multiplicities of roots versus their inverses give a principal cyclotomic ideal that determines the candidate. Its quadratic projection requires compensation for nontrivial ideal classes, distinguishing 55 mixed orbits from 15 monochromatic ones. At $\log V\ge8\cdot10^{17}$ the signed vectors still determine at most one candidate after the specified 13 orbit deletions. [Proof and limitations](CubicOrbitArithmetic.md) · [Research record](research/records/global-constraints-on-the-70-cubic-orbits.json)
+
 ## Size of the cubic reference split part
 
 In the surviving class, the product $G$ of the full prime powers with distinct nontrivial component roots satisfies $G\le1771\cdot2^{20}V^{20/23}$ and $\log G/\log V=9240/12167+o(1)$ effectively. For $\log V\ge2\cdot10^{17}$ all 70 permutation and scaling orbits must occur. This leading fraction is compatible with the earlier lower bound and optimal for the tested common contact comparison. [Proof and thresholds](CubicSplitMass.md) · [Research record](research/records/size-of-the-cubic-reference-split-part.json)
