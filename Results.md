@@ -891,6 +891,10 @@ python3 -B verify_binomial_gap.py
 uv run --with-requirements research/requirements.txt python -B verify_research_records.py
 ```
 
+## Double logarithm on the global binomial root branch
+
+For any primitive sum of three nonunit powers $U^a,V^k,Z^m$ with independent reduced labels and $m>k$ prime, suppose the specified ratio below has an $m$th root in $K$. Then $\log\log H\le2^{10}k^3\log\operatorname{rad}U$. At a base $U$ realizing $P_*$ this gives $\log\log H\le2^{17}\rho^{-3}P_*$, without a restriction on the order primes. Three distinct factors in one class modulo $K^{\times m}$ suffice. Ratios of differences of their relative roots use only places above $kU$ and infinity. The equality alone has not supplied this class condition. [Proof](GlobalRootHeight.md) · [Research record](research/records/double-log-height-from-three-binomial-factors.json) · [Unrestricted question](research/records/least-largest-base-prime-at-positive-radical-exponent.json)
+
 ## Order primes from a binomial factor root
 
 For any primitive three-power equality write $N=U^a$ and $V^k-\varepsilon N=\pm Z^m$ with independently reduced labels and $m>k$ prime. For the specified orientation, put $\alpha^k=\varepsilon N$, $K=\mathbb Q(\zeta_k,\alpha)$ and $R=(V-\alpha)/(V-\zeta_k\alpha)$. The ideal of $R$ is an $m$th power exactly when $\gcd(k,Z)=1$. Extracting an element root also requires a trivial ideal class and vanishing unit residues.

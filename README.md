@@ -12,7 +12,7 @@ Write $V^k-\varepsilon U^a=\pm Z^m$ with $m>k$ prime. In the splitting field of 
 
 **Open step.** If the root is missing, can a product of conjugate ratios give a nontrivial extension unramified at every prime after adjoining the $m$th roots of unity? This would constrain the class group on the branch where the [order-prime argument](research/records/orders-from-binomial-factor-ratios-at-the-selected-base.json) stops. [Research record](research/records/unramified-combinations-of-binomial-factor-ratios.json)
 
-**Fallback.** With a root, [the qualifying prime powers](BinomialFactorOrders.md#what-this-buys-for-the-height) must account for at least $H^{1-4k^2/m}$. When they carry almost the full height, the order condition still falls short of the [linear double-logarithmic bound](research/records/least-largest-base-prime-at-positive-radical-exponent.json).
+**With the specified root**, ratios of differences give $\log\log H\le2^{10}k^3\log\operatorname{rad}U$ independently of the [order-prime mass](BinomialFactorOrders.md#what-this-buys-for-the-height). At a minimizing base this proves the [double-logarithmic bound](research/records/least-largest-base-prime-at-positive-radical-exponent.json) on that branch. [Proof](GlobalRootHeight.md) · [Conditional theorem](research/records/double-log-height-from-three-binomial-factors.json)
 
 ## Pathways to resolving the conjecture
 

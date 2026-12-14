@@ -1,0 +1,33 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "double-log-height-from-three-binomial-factors",
+  "question": "Does the specified global binomial ratio root give the double-logarithmic height bound without any order-prime mass restriction?",
+  "source": "GlobalRootHeight.md",
+  "based_on": "86b7e2b624d3c483e2ca36b17d88b50dbc9004ca",
+  "hypotheses": [
+    {"role": "setting", "statement": "Any primitive positive sum of nonunit powers N=U^a,V^k,Z^m with height H and independently reduced labels 4 or odd primes, m>k prime. Use V^k−εN=δZ^m in any placement, K=Q(ζ,α), ζ primitive of order k, α^k=εN, F_i=V−ζ^i α. Put d=log rad U, ρ=log rad(UVZ)/log H and P* the least largest base prime."},
+    {"role": "extra", "statement": "F_0/F_1 is an mth power in K with the orientation in BinomialFactorOrders.md, or more generally any three distinct factors share one class modulo K^{×m}. The bound in terms of P* uses the hypothesis at a minimizing U."},
+    {"role": "reported", "statement": "The equality gives log m≤680 k²d independently of order-prime mass.", "source": "LeastBasePrime.md#the-cost-of-the-other-exponent"}
+  ],
+  "claim": "Under the extra class condition log log H≤2^10 k³d. If U minimizes the largest prime factor then log log H≤2^17 ρ^(−3)P*. No restriction on the ordering of a, the radical concentration or the mass of order primes is needed.",
+  "connection": "Proves the requested double logarithm throughout the specified global-root branch and on any three-factor coincidence. It does not prove universal extraction or the unrestricted estimate.",
+  "method": "Use the conjugate edge action and signed product, or take relative roots of three factors and normalize at each place. A difference ratio and its complement are S-units over kU. Bound their heights by Győry–Yu with explicit regulator, discriminant and place costs. Recover the scale by a nonzero binomial polynomial and use primitivity and the logarithmic bound on m.",
+  "outcome": "proved",
+  "evidence": [
+    {"kind": "written_proof", "covers": "claim", "source": "GlobalRootHeight.md", "scope": "All heights and sign placements. Includes the specified split odd orientation, fourth powers, the wider three-class hypothesis, rank zero, exceptional leading cancellation and explicit constants. No assertion that an arbitrary split conjugate pair connects three factors."},
+    {"kind": "reference", "covers": "support", "source": "https://publi.math.unideb.hu/paper/2308/download/10_5486_PMD_2019_8557.pdf#page=3", "scope": "Győry, Theorem A (Győry–Yu) equation (2.1) and Lemma 1 on page 515, for the explicit S-unit and S-regulator upper bounds."},
+    {"kind": "reference", "covers": "support", "source": "https://publi.math.unideb.hu/load_doc.php?p=2418&t=abs#page=1", "scope": "The 2020 corrigendum fixes the sign in Proposition 5 and preserves the conclusions."},
+    {"kind": "reference", "covers": "support", "source": "https://arxiv.org/pdf/2310.09704#page=7", "scope": "Bérczes et al., Lemma 3.1, bound on the class number times ordinary regulator."},
+    {"kind": "computation", "covers": "support", "source": "verify_global_root_height.py", "command": "python3 -B verify_global_root_height.py", "domain": "Finite fields for (k,m,p)=(3,5,13),(4,7,17),(5,7,31),(7,11,29),(11,13,23). Every nonzero V outside the kth roots of unity, α=1, every ordered triple of distinct roots, and separate t=λ checks. Translation and split edge orbits and arithmetic constants.", "scope": "17142 field triples verified the normalized scale equation and recovery. Algebra controls only, no number-field height search."}
+  ],
+  "remaining": "The equality has not supplied a common class for three factors. In particular the double logarithm without any global class hypothesis at the minimizing base remains open.",
+  "related": [
+    {"relation": "extends", "id": "least-largest-base-prime-at-positive-radical-exponent"},
+    {"relation": "depends_on", "id": "triple-log-height-from-the-least-largest-base-prime"},
+    {"relation": "extends", "id": "mass-of-order-primes-from-a-binomial-factor-root"},
+    {"relation": "consults", "id": "global-rank-and-inertia-of-the-binomial-ratio-span"},
+    {"relation": "depends_on", "id": "even-cubic-reduction-for-a-fourth-power-and-a-square"},
+    {"relation": "consults", "id": "power-s-unit-place-and-regulator-bounds"}
+  ]
+}
