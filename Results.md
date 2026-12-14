@@ -891,6 +891,10 @@ python3 -B verify_binomial_gap.py
 uv run --with-requirements research/requirements.txt python -B verify_research_records.py
 ```
 
+## Contact after clearing both cubic root phases
+
+On the irrational cubic missing-root branch the two ratios have independent classes. A degree $D$ polynomial has total contact at most the actual phase product degree $n\le mD$. The bound is attained, and single-phase maximizers survive specialization. Removing all contact leaves a polynomial of nonnegative degree and yields no height saving by this comparison. [Proof and examples](CubicPhaseContact.md) · [Research record](research/records/contact-after-clearing-both-cubic-root-phases.json)
+
 ## Inverse trace on one unit line
 
 In the irrational cubic missing-root field, the inverse trace equals $m$ at most $m$ times per progression modulo $q-1$ along any nontorsion relative norm-one ordinary unit direction, for a chosen unramified place of residue size $q$ and characteristic $p>m+1$ in the splitting field over $K$. The square control gives at most 1470 integer exponents in total. A computable further power isolates zero for each supplied direction. This counts exponents without bounding height. [Proof and square control](InverseTraceLine.md) · [Research record](research/records/inverse-trace-count-on-one-unit-line.json)

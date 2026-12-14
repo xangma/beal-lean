@@ -1,0 +1,26 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "contact-after-clearing-both-cubic-root-phases",
+  "question": "Can contact at the simultaneous near-one branches of two cubic factor roots beat the height cost of their full phase product for a single candidate?",
+  "source": "CubicPhaseContact.md",
+  "based_on": "23d11e60bb333f33460f127791e0608b0020a01e",
+  "hypotheses": [
+    {"role": "setting", "statement": "Primitive nonunit V³−εU^a=δZ^m in any placement, independent reduced a, prime m>3, real irrational α³=εU^a. Let K=Q(ζ₃,α), M=K(μ_m), F_i=V−ζ₃^i α, x^m=A=F₁/F₀, z^m=B=F₂/F₀."},
+    {"role": "extra", "statement": "Assume A is not an mth power in K. Test one polynomial over M of total degree at most D, nonzero on the curve, using its contact and coefficient estimate after clearing the full orbit. Require nonzero evaluation for the product formula."}
+  ],
+  "claim": "A and B are independent modulo mth powers over M. The sum r of phase contacts equals the zero order of the norm polynomial in T=A−1, hence r≤n≤mD for its actual degree n. The bound is attained. The maximal single contact lies between mD−(m−1)(m−2)/2 and mD for D≥m−1 and its maximizers survive specialization. The coefficient comparison leaves degree n−r and cannot give a strict height saving.",
+  "connection": "An effective saving for one candidate on the missing-root branch could control its height. Simultaneous contact with fixed coefficients across phases does not supply that saving.",
+  "method": "Use the S3 difference plane and the exact Kummer orbit. Clear both rotations, compare formal orders and degrees, use the reduced monomial basis for specialization and apply the product formula after removing the zero at the origin.",
+  "outcome": "proved",
+  "evidence": [
+    {"kind": "written_proof", "covers": "claim", "source": "CubicPhaseContact.md", "scope": "All stated placements and degrees, including the sharp uniform phase minimum, single-phase slope, equality examples and the precise coefficient comparison."},
+    {"kind": "computation", "covers": "support", "source": "verify_cubic_phase_contact.py", "command": "python3 -B verify_cubic_phase_contact.py", "domain": "Exact jets for m=5,7 and D=1 through 7. Three reductions above 211 on the relaxed square control 17³+2⁷=71².", "scope": "Fourteen single-phase maxima and the two residue logarithms at each cubic embedding. No Beal example claimed."}
+  ],
+  "remaining": "No bound on the residual value beyond coefficient estimates or on the candidate height. Coefficients changing with the phases and other height arguments are outside the comparison.",
+  "related": [
+    {"relation": "extends", "id": "global-rank-and-inertia-of-the-binomial-ratio-span"},
+    {"relation": "consults", "id": "inverse-trace-count-on-one-unit-line"},
+    {"relation": "consults", "id": "determinant-cost-of-the-simultaneous-binomial-approximations"}
+  ]
+}
