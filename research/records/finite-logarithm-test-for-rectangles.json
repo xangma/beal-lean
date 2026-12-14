@@ -1,0 +1,53 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "finite-logarithm-test-for-rectangles",
+  "question": "At which largest exponents can all rectangles be pth powers when p divides neither outside base?",
+  "source": "proofs/BinomialFactorGrid.md#a-local-test-independent-of-irreducibility",
+  "based_on": "919d013bda818c0931731dccbf8de214c719f26c",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "For distinct odd primes r<s<p let B^s−A^r=C^p with pairwise coprime signed integers of absolute value above one. Write n=rs, D=(r−1)(s−1), X^s=A, Y^r=B with real radicals, K=Q(μ_n,X,Y), M=K(μ_p). Put T_ij=ω^iY−η^jX with ω,η primitive of orders r,s. Rectangles are T_ij T_hl/(T_il T_hj) for distinct rows i,h and columns j,l."
+    },
+    {
+      "role": "extra",
+      "statement": "All rectangle ratios have pth roots in K. This is an additional hypothesis, without assuming that any margin has a root or that either radical is irrational."
+    }
+  ],
+  "claim": "If p divides A then v_p(A)≥s+1, and if p divides B then v_p(B)≥r+1. Otherwise with p=hn+t the sums of w^j/(a+jn) for 0≤j and a+jn<p must vanish modulo p at w=A^r/B^s for all 1≤a<n with gcd(a(a−t),n)=1. In particular (r−2)(s−2)≤2h−1. There is no such rectangle extraction for p≤3000 with p∤AB.",
+  "connection": "This separates the case of independent rectangle classes from one in which their roots could bound the height. Excluding extraction leaves the primitive equality open.",
+  "method": "Apply the Frobenius logarithm modulo p to the grid after removing valuations. Interpolate in the residue field to eliminate row and column terms, count admissible frequencies and compute exact polynomial gcds.",
+  "outcome": "proved",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "proofs/BinomialFactorGrid.md#a-local-test-independent-of-irreducibility",
+      "scope": "Necessary conditions for all triples including p|C and the exceptional coefficient comparison at (3,5,7). The finite conclusion also uses the replay."
+    },
+    {
+      "kind": "computation",
+      "covers": "claim",
+      "source": "scripts/verify_binomial_grid.py",
+      "command": "python3 -B scripts/verify_binomial_grid.py",
+      "domain": "All distinct odd primes r<s<p≤3000. Use both frequency counts to prune, then test the common polynomials at nonzero residues by gcd and root evaluation.",
+      "scope": "429 odd primes, 3654 triples after the counts and no common nonzero residue. Checks the exceptional pair of coefficient equations at p=7."
+    }
+  ],
+  "remaining": "Larger p beyond the counting inequality and deep divisibility of either outside base remain. This test is necessary only.",
+  "related": [
+    {
+      "relation": "consults",
+      "id": "independence-in-a-binomial-factor-grid"
+    },
+    {
+      "relation": "extends",
+      "id": "specified-radicals-at-the-largest-exponent"
+    },
+    {
+      "relation": "consults",
+      "id": "ramification-for-three-distinct-exponents"
+    }
+  ]
+}

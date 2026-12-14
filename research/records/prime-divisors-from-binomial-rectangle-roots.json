@@ -1,0 +1,66 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "prime-divisors-from-binomial-rectangle-roots",
+  "question": "Can rectangle roots force completely split prime divisors on each outside base?",
+  "source": "proofs/BinomialGridHeight.md#projecting-away-both-margins",
+  "based_on": "919d013bda818c0931731dccbf8de214c719f26c",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "For distinct odd primes r<s<p let B^s−A^r=C^p with pairwise coprime signed integers of absolute value above one. Write n=rs, D=(r−1)(s−1), X^s=A, Y^r=B with real radicals, K=Q(μ_n,X,Y), M=K(μ_p). Put T_ij=ω^iY−η^jX with ω,η primitive of orders r,s. Rectangles are T_ij T_hl/(T_il T_hj) for distinct rows i,h and columns j,l."
+    },
+    {
+      "role": "extra",
+      "statement": "All rectangle ratios have pth roots in K. This is an additional hypothesis, without assuming that any margin has a root or that either radical is irrational."
+    },
+    {
+      "role": "extra",
+      "statement": "Set N=p^(n−1), R=8nN and assume log max(|X|,|Y|)≥100 N² R² log(2pNR)."
+    },
+    {
+      "role": "reported",
+      "statement": "The contact construction for distinct slopes provides coefficient estimates, nonvanishing and local depth bounds.",
+      "source": "proofs/RequiredBinomialReductions.md#contact-at-all-other-lists"
+    }
+  ],
+  "claim": "Each of A and B has at least ceil(p^(D−1)/(2nD))−1 distinct prime divisors q≡1 mod np splitting completely in K. For these divisors of A the valuation is divisible by s, and for those of B by r.",
+  "connection": "Any large primitive equality satisfying the rectangle hypothesis has large support on each outside base.",
+  "method": "Project phase lists modulo row and column functions. Contact and the norm force all nonzero orbits except possibly one per side. Count lines with trivial affine stabilizer and use the decomposition group.",
+  "outcome": "proved",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "proofs/BinomialGridHeight.md#projecting-away-both-margins",
+      "scope": "Both outside bases, the loss at infinity, the p-adic comparison and splitting for free orbits. No restriction that n<p."
+    },
+    {
+      "kind": "computation",
+      "covers": "support",
+      "source": "scripts/verify_binomial_grid.py",
+      "command": "python3 -B scripts/verify_binomial_grid.py",
+      "domain": "All 119 nonidentity affine pairs at (r,s)=(3,5), each over F_7 and F_11, and every nonzero eigenvalue in the corresponding field.",
+      "scope": "238 checks of the eigenspace and union bounds on formal phase spaces. No solutions of the primitive equality assumed in these tests."
+    }
+  ],
+  "remaining": "Neither an upper bound for the available primes nor an unconditional rectangle relation has been proved.",
+  "related": [
+    {
+      "relation": "extends",
+      "id": "projected-phases-on-equal-prime-bases"
+    },
+    {
+      "relation": "depends_on",
+      "id": "required-binomial-reductions-on-both-terms"
+    },
+    {
+      "relation": "consults",
+      "id": "independence-in-a-binomial-factor-grid"
+    },
+    {
+      "relation": "consults",
+      "id": "height-from-binomial-rectangle-roots"
+    }
+  ]
+}

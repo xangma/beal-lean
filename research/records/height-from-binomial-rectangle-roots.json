@@ -1,0 +1,69 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "height-from-binomial-rectangle-roots",
+  "question": "Do rectangle roots alone give a double logarithmic height bound even without either ordinary ratio root?",
+  "source": "proofs/BinomialGridHeight.md#four-points-suffice-for-the-height",
+  "based_on": "919d013bda818c0931731dccbf8de214c719f26c",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "For distinct odd primes r<s<p let B^s−A^r=C^p with pairwise coprime signed integers of absolute value above one. Write n=rs, D=(r−1)(s−1), X^s=A, Y^r=B with real radicals, K=Q(μ_n,X,Y), M=K(μ_p). Put T_ij=ω^iY−η^jX with ω,η primitive of orders r,s. Rectangles are T_ij T_hl/(T_il T_hj) for distinct rows i,h and columns j,l."
+    },
+    {
+      "role": "extra",
+      "statement": "All rectangle ratios have pth roots in K. This is an additional hypothesis, without assuming that any margin has a root or that either radical is irrational."
+    },
+    {
+      "role": "reported",
+      "statement": "The explicit S-unit height calculation applies with the indicated degree, discriminant and support bounds.",
+      "source": "proofs/GlobalRootHeight.md#explicit-height-of-the-difference-ratio"
+    },
+    {
+      "role": "reported",
+      "statement": "Choosing the term |B|^s gives log p≤680 r² log rad |B|.",
+      "source": "proofs/LeastBasePrime.md#the-cost-of-the-other-exponent"
+    }
+  ],
+  "claim": "For H=max(|A|^r,|B|^s,|C|^p) one has log log H≤1024 (rs)^3 log rad |rsAB| at every height.",
+  "connection": "The cost of the largest exponent is absorbed under a relation involving both factorizations. The support still contains both outside bases.",
+  "method": "Form a cross-ratio of roots at four columns. Cancellation removes all primes outside rsAB from both complementary units. Bound their heights and recover X/Y by a nonzero polynomial from independent formal rotations.",
+  "outcome": "proved",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "proofs/BinomialGridHeight.md#four-points-suffice-for-the-height",
+      "scope": "All signs and reducible or irreducible radicals. Includes the possible pole at a prime of C and the coefficient heights after clearing denominators."
+    },
+    {
+      "kind": "computation",
+      "covers": "support",
+      "source": "scripts/verify_binomial_grid.py",
+      "command": "python3 -B scripts/verify_binomial_grid.py",
+      "domain": "For (r,s,p,q)=(3,5,7,31),(3,7,11,43),(5,7,11,71) take Y=1 and every nonzero X in F_q with X^n≠1.",
+      "scope": "71 grids satisfy the determinant, rectangle and complementary cross-ratio identities in finite fields. The height estimate is a written argument."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://publi.math.unideb.hu/paper/2308/download/10_5486_PMD_2019_8557.pdf#page=3",
+      "scope": "Győry, Theorem A (2.1), the explicit Győry–Yu estimate used in the unit argument."
+    }
+  ],
+  "remaining": "No uniform bound in the least of the largest base primes follows here. Extraction is not guaranteed and is obstructed in a large range.",
+  "related": [
+    {
+      "relation": "extends",
+      "id": "double-log-height-from-three-binomial-factors"
+    },
+    {
+      "relation": "depends_on",
+      "id": "triple-log-height-from-the-least-largest-base-prime"
+    },
+    {
+      "relation": "consults",
+      "id": "finite-logarithm-test-for-rectangles"
+    }
+  ]
+}

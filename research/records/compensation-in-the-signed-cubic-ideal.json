@@ -1,0 +1,28 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "compensation-in-the-signed-cubic-ideal",
+  "question": "Can the simultaneous signed ideal, congruences at both factors of P and all orbit mass estimates prevent compensation of nonprincipal contributions?",
+  "source": "proofs/CubicRayCompensation.md",
+  "based_on": "e5f528ff8355b8e775f6c0977832dac0a1453f86",
+  "hypotheses": [
+    {"role": "setting", "statement": "P=8388607, θ=∛P, h=−εP^j for j≥1 and either sign, R=V−h^23. On the surviving branch c in Q(θ) satisfies (1+θ)c^23=V+h^23 θ and 2N(c)=Z with V,P,Z primitive. The signed generator is D(ξ)/D(ξ^−1) for D(T)=N(c−hT) and ξ primitive of order 23."},
+    {"role": "extra", "statement": "Controls use any fixed j, sign and k>11j. They retain local roots with local norms at primes of R, 2, 3 and P, the signed ideal with unit complex moduli and prescribed local quotients modulo P^k and 23^k, and all orbit log weights. They relax the common global c and Z, archimedean proximity and other places."}
+  ],
+  "claim": "The eleven minus coefficients of the p-adic logarithm at either prime of P have exact depths lj and leading digits −3/(l b^l) after dividing by h^l for a single residue b. Arbitrarily large controls with actual prime ideals compensate the nonprincipal contribution at 277 and meet the simultaneous tests to any fixed precision, with bounded absolute errors in every orbit log mass. The controls can be forced to fail rational cubic reconstruction.",
+  "connection": "This rules out exclusion based solely on the specified compensation tests. The joint local and global cubic condition remains essential to pursue a height bound.",
+  "method": "Expand the logarithm in the anti-invariant basis. Prescribe a correcting prime in a cyclotomic ray class disjoint from the cubic splitting extension, add primes in trivial ray classes of the appropriate sizes, then adjust R by a zero-triple prime. Force failure at an auxiliary modulus by disjoint polynomial supports.",
+  "outcome": "proved",
+  "evidence": [
+    {"kind": "written_proof", "covers": "claim", "source": "proofs/CubicRayCompensation.md", "scope": "All fixed signs, j and precisions in the stated model. Qualitative prime existence and local arithmetic. No primitive integer equality or shrinking archimedean approximation asserted."},
+    {"kind": "reference", "covers": "support", "source": "https://live.ocw.mit.edu/courses/18-785-number-theory-i-fall-2021/mit18_785f21_lec28.pdf#page=6", "scope": "Sutherland, global class field theory and ray class fields."},
+    {"kind": "reference", "covers": "support", "source": "https://websites.math.leidenuniv.nl/algebra/Lenstra-Chebotarev.pdf#page=3", "scope": "Lenstra, Chebotarev density theorem for splitting and ray prescriptions."},
+    {"kind": "computation", "covers": "support", "source": "scripts/verify_cubic_ray_compensation.py", "command": "python3 -B scripts/verify_cubic_ray_compensation.py", "domain": "All 23³ triples, 277 norm and splitting test, j=1,2 and both signs at each factor of P modulo p^(11j+1), both signs at j=1 for R=529 and 529+23^14 modulo 23^16.", "scope": "106 orbits, 176 split evaluations, 88 log depths and digits, four local cubics at 23 and the auxiliary support obstruction. No large ray fields built."}
+  ],
+  "remaining": "The controls fail rational cubic reconstruction. The shrinking archimedean distance condition is untested. The existence of a genuine primitive equality in the surviving branch remains open.",
+  "related": [
+    {"relation": "extends", "id": "global-constraints-on-the-70-cubic-orbits"},
+    {"relation": "consults", "id": "size-of-the-cubic-reference-split-part"},
+    {"relation": "depends_on", "id": "prime-powers-in-the-cubic-reference-difference"}
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "independence-in-a-binomial-factor-grid",
+  "question": "Can combining the two binomial factorizations force more distinct rational primes when both radicals are irrational?",
+  "source": "proofs/BinomialFactorGrid.md#independence-when-both-radicals-are-irrational",
+  "based_on": "919d013bda818c0931731dccbf8de214c719f26c",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "For distinct odd primes r<s<p let B^s−A^r=C^p with pairwise coprime signed integers of absolute value above one. Write n=rs, D=(r−1)(s−1), X^s=A, Y^r=B with real radicals, K=Q(μ_n,X,Y), M=K(μ_p). Put T_ij=ω^iY−η^jX with ω,η primitive of orders r,s. Rectangles are T_ij T_hl/(T_il T_hj) for distinct rows i,h and columns j,l."
+    },
+    {
+      "role": "extra",
+      "statement": "A is not an sth power and B is not an rth power. The assertion about all local lists also requires nonzero classes in each of the three summands."
+    }
+  ],
+  "claim": "In K modulo pth powers the row, column and rectangle classes are independent summands of dimensions zero or respectively r−1, s−1, D. Any one rectangle generates the third under conjugation. When nonzero its roots have degree p^D over M with both sets of margin roots adjoined. If all summands are nonzero, above one place at any q|AB away from p all p^D rectangle lists occur even after fixing both margin lists.",
+  "connection": "Counting the two ordinary reductions together with their common refinement cannot separate rational primes in the full degree case.",
+  "method": "Separate translation characters into three orbits under the affine multipliers. Use Kummer theory and simple local lifting for the ratios to the first entry.",
+  "outcome": "proved",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "proofs/BinomialFactorGrid.md#independence-when-both-radicals-are-irrational",
+      "scope": "All distinct odd prime triples with irrational radicals. Includes norm descent and the full degree local splitting statement."
+    },
+    {
+      "kind": "computation",
+      "covers": "support",
+      "source": "scripts/verify_binomial_grid.py",
+      "command": "python3 -B scripts/verify_binomial_grid.py",
+      "domain": "For (r,s,p,q)=(3,5,7,31),(3,7,11,43),(5,7,11,71) take Y=1 and every nonzero X in F_q with X^n≠1. Also evaluate the phase coordinate maps on standard bases over F_p.",
+      "scope": "Three full ranks and 71 checks of the margins and determinants on finite grids. The field degree proof is separate."
+    }
+  ],
+  "remaining": "The equality does not yet force a relation in this grid. The list calculation gives no height bound when every summand has full dimension.",
+  "related": [
+    {
+      "relation": "extends",
+      "id": "full-phase-fibres-at-irrational-prime-degree"
+    },
+    {
+      "relation": "consults",
+      "id": "three-designated-exponents"
+    },
+    {
+      "relation": "consults",
+      "id": "ramification-for-three-distinct-exponents"
+    }
+  ]
+}

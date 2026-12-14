@@ -942,6 +942,15 @@ For odd $k$, every nontorsion product $z$ of conjugates of $u$ or root of such a
 
 The [fixed-field control](proofs/TraceOrbit.md#fixed-ambient-regulator-and-growing-orbit-covolumes) shows that the ambient regulators, all finite valuations and bounded extraction alone allow unbounded orbit covolume. These units can fail the exact inverse trace identity and are not Beal solutions. [Counterexample record](research/records/fixed-field-controls-for-the-orbit-regulator.json)
 
+## Comparing two binomial factorizations
+
+Take $B^s-A^r=C^p$ with nonunit pairwise coprime signed bases and distinct odd primes $r<s<p$. Put $X^s=A,Y^r=B$ with real roots, $n=rs$, $D=(r-1)(s-1)$ and $K=\mathbb Q(\mu_n,X,Y)$. For primitive roots $\omega,\eta$ of orders $r,s$, the row and column products of $T_{ij}=\omega^iY-\eta^jX$ give the two ordinary factorizations. A rectangle ratio is $T_{ij}T_{hl}/(T_{il}T_{hj})$ for two distinct rows and two distinct columns.
+
+* With $X,Y$ irrational, the row, column and rectangle classes modulo $p$th powers are independent summands, each zero or of dimension $r-1,s-1,D$ respectively. When all three are nonzero, fixing the two margin lists leaves every one of the $p^D$ rectangle patterns over a single place above any $q\mid AB$, $q\ne p$. [Proof](proofs/BinomialFactorGrid.md#independence-when-both-radicals-are-irrational) · [Record](research/records/independence-in-a-binomial-factor-grid.json)
+* With or without irrationality, if every rectangle ratio has a $p$th root in $K$, then $p^{s+1}\mid A$, $p^{r+1}\mid B$, or $p\nmid AB$ and $(r-2)(s-2)\le2\lfloor p/n\rfloor-1$. In the third case the additional polynomial tests exclude all triples through $p=3000$, including $p\mid C$. This excludes extraction only. [Proof](proofs/BinomialFactorGrid.md#a-local-test-independent-of-irreducibility) · [Record](research/records/finite-logarithm-test-for-rectangles.json) · [Replay](scripts/verify_binomial_grid.py)
+* Under that same extraction hypothesis a cross-ratio gives $\log\log H\le 2^{10}n^3\log\operatorname{rad}|rsAB|$ for $H=\max(|A|^r,|B|^s,|C|^p)$. [Proof](proofs/BinomialGridHeight.md#four-points-suffice-for-the-height) · [Record](research/records/height-from-binomial-rectangle-roots.json)
+* Still assuming extraction, put $N=p^{n-1}$ and $R=8nN$. If $\log\max(|X|,|Y|)\ge100N^2R^2\log(2pNR)$, each of $A,B$ has at least $\lceil p^{D-1}/(2nD)\rceil-1$ distinct prime divisors $q\equiv1\bmod np$ splitting completely in $K$. [Proof](proofs/BinomialGridHeight.md#projecting-away-both-margins) · [Record](research/records/prime-divisors-from-binomial-rectangle-roots.json) · [Checks](scripts/verify_binomial_grid.py)
+
 ## Equal prime exponents without global extraction
 
 Let $5\le k<m$ be primes. For pairwise coprime signed bases of absolute value greater than one with $V^k-U^k=Z^m$, let $H$ be the greatest absolute term, $d_A=\log\operatorname{rad}|A|$, $\rho=\log\operatorname{rad}|UVZ|/\log H$ and $P_*$ the least largest base prime. At every height,
@@ -996,6 +1005,8 @@ For $T=1$, $a=1+69j$, $j\ge1$, the worker's calculation at revision `32c3b42` fo
 The worker's follow-up at revision `bda39d6` bounds this product by $1771\cdot2^{20}V^{20/23}$ and gives $\log G/\log V=9240/12167+o(1)$ with an explicit error. This is compatible with $17/23$. All 70 orbits of triples of distinct nonidentity roots occur when $\log V\ge2\cdot10^{17}$. The branch remains open. [Proof](proofs/CubicSplitMass.md) · [Research record](research/records/size-of-the-cubic-reference-split-part.json) · [Orbit and dimension checks](scripts/verify_cubic_split_mass.py)
 
 At worker revision `e5f528f`, the signed multiplicities at all $q\equiv1\bmod23$ dividing the reference difference determine a cyclotomic ideal that recovers the candidate. The quadratic class projection separates 55 mixed and 15 monochromatic orbits. A mixed occurrence at 277 of depth one requires compensation. For $\log V\ge8\cdot10^{17}$ the uniqueness statement survives deletion of the ten inverse-pair orbits and three other fixed good orbits. No individual compulsory orbit has been excluded. [Proof](proofs/CubicOrbitArithmetic.md) · [Research record](research/records/global-constraints-on-the-70-cubic-orbits.json) · [Checks](scripts/verify_cubic_orbit_arithmetic.py)
+
+The worker at revision `1e2141f` found eleven exact logarithmic depths at each factor of $P$. For fixed $j\ge1$, either sign and any fixed precision $k>11j$, arbitrarily large examples compensate the class at 277, match the prescribed local quotients at 47, 178481 and 23 and achieve bounded errors in all 106 orbit log weights. They fail rational cubic reconstruction. The shrinking archimedean condition and the common global root remain open. [Proof](proofs/CubicRayCompensation.md) · [Research record](research/records/compensation-in-the-signed-cubic-ideal.json) · [Checks](scripts/verify_cubic_ray_compensation.py)
 
 ## Comparing two representatives and clearing cubic phases
 

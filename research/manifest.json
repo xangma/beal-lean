@@ -1,17 +1,17 @@
 {
   "summary": {
-    "total_records": 485,
+    "total_records": 490,
     "outcomes": {
       "bounded": 4,
       "inconclusive": 41,
       "open": 42,
-      "proved": 387,
+      "proved": 392,
       "refuted": 11
     },
     "active_cone_counts": {
-      "proofs": 227,
+      "proofs": 230,
       "lean": 87,
-      "scripts": 123,
+      "scripts": 125,
       "data": 3
     }
   },
@@ -24,7 +24,9 @@
       "proofs/BalancedOutsidePrimes.md",
       "proofs/BaseDivisorOrders.md",
       "proofs/BinomialDifferenceUnits.md",
+      "proofs/BinomialFactorGrid.md",
       "proofs/BinomialFactorOrders.md",
+      "proofs/BinomialGridHeight.md",
       "proofs/BinomialHeightGap.md",
       "proofs/BinomialPadeSeparation.md",
       "proofs/BinomialPowerGap.md",
@@ -59,6 +61,7 @@
       "proofs/CubicPairDetection.md",
       "proofs/CubicPhaseContact.md",
       "proofs/CubicRamifiedExclusion.md",
+      "proofs/CubicRayCompensation.md",
       "proofs/CubicReferenceDifference.md",
       "proofs/CubicSplitMass.md",
       "proofs/CubicSupport.md",
@@ -340,6 +343,7 @@
       "scripts/verify_binomial_chords.py",
       "scripts/verify_binomial_difference_units.py",
       "scripts/verify_binomial_gap.py",
+      "scripts/verify_binomial_grid.py",
       "scripts/verify_binomial_height_gap.py",
       "scripts/verify_binomial_pade.py",
       "scripts/verify_common_multiplicity.py",
@@ -362,6 +366,7 @@
       "scripts/verify_cubic_pade_infinity.py",
       "scripts/verify_cubic_phase_contact.py",
       "scripts/verify_cubic_ramified.gp",
+      "scripts/verify_cubic_ray_compensation.py",
       "scripts/verify_cubic_reference_difference.py",
       "scripts/verify_cubic_split_mass.py",
       "scripts/verify_cubic_target_conductors.gp",
@@ -2091,6 +2096,34 @@
         }
       ],
       "remaining": "The order of the scalar, and even the occurrence of p-torsion elsewhere in the full unit group of the base, remains unforced in a genuine least equality. The controls do not refute the existential same-base claim."
+    },
+    {
+      "id": "compensation-in-the-signed-cubic-ideal",
+      "outcome": "proved",
+      "claim": "The eleven minus coefficients of the p-adic logarithm at either prime of P have exact depths lj and leading digits −3/(l b^l) after dividing by h^l for a single residue b. Arbitrarily large controls with actual prime ideals compensate the nonprincipal contribution at 277 and meet the simultaneous tests to any fixed precision, with bounded absolute errors in every orbit log mass. The controls can be forced to fail rational cubic reconstruction.",
+      "proofs": [
+        "proofs/CubicRayCompensation.md"
+      ],
+      "lean": [],
+      "scripts": [
+        "scripts/verify_cubic_ray_compensation.py"
+      ],
+      "data": [],
+      "related": [
+        {
+          "relation": "extends",
+          "id": "global-constraints-on-the-70-cubic-orbits"
+        },
+        {
+          "relation": "consults",
+          "id": "size-of-the-cubic-reference-split-part"
+        },
+        {
+          "relation": "depends_on",
+          "id": "prime-powers-in-the-cubic-reference-difference"
+        }
+      ],
+      "remaining": "The controls fail rational cubic reconstruction. The shrinking archimedean distance condition is untested. The existence of a genuine primitive equality in the surviving branch remains open."
     },
     {
       "id": "complementary-lehmer-power-factors-of-a-primitive-sum",
@@ -3996,6 +4029,34 @@
       "remaining": "The finitely many eligible heights at fixed L can include isolated points. Computing a bound in L alone still requires an effective height argument on the residual equations. H>R³ and sequences with P growing lie outside this finiteness conclusion."
     },
     {
+      "id": "finite-logarithm-test-for-rectangles",
+      "outcome": "proved",
+      "claim": "If p divides A then v_p(A)≥s+1, and if p divides B then v_p(B)≥r+1. Otherwise with p=hn+t the sums of w^j/(a+jn) for 0≤j and a+jn<p must vanish modulo p at w=A^r/B^s for all 1≤a<n with gcd(a(a−t),n)=1. In particular (r−2)(s−2)≤2h−1. There is no such rectangle extraction for p≤3000 with p∤AB.",
+      "proofs": [
+        "proofs/BinomialFactorGrid.md"
+      ],
+      "lean": [],
+      "scripts": [
+        "scripts/verify_binomial_grid.py"
+      ],
+      "data": [],
+      "related": [
+        {
+          "relation": "consults",
+          "id": "independence-in-a-binomial-factor-grid"
+        },
+        {
+          "relation": "extends",
+          "id": "specified-radicals-at-the-largest-exponent"
+        },
+        {
+          "relation": "consults",
+          "id": "ramification-for-three-distinct-exponents"
+        }
+      ],
+      "remaining": "Larger p beyond the counting inequality and deep divisibility of either outside base remain. This test is necessary only."
+    },
+    {
       "id": "finite-odd-witness-failures-outside-three-small-label-pairs",
       "outcome": "proved",
       "claim": "Every such presentation has largest label below 1024. Only finitely many distinct heights of such failures exist. Equivalently, if failure persists along heights tending to infinity in H≤R³, eventually every reduced presentation has smallest pair (3,3), (3,4) or (4,5).",
@@ -5499,6 +5560,36 @@
       "remaining": "Neither K nor the least largest base prime has a known absolute bound for all Beal equalities. The indicated finite searches have not been performed."
     },
     {
+      "id": "height-from-binomial-rectangle-roots",
+      "outcome": "proved",
+      "claim": "For H=max(|A|^r,|B|^s,|C|^p) one has log log H≤1024 (rs)^3 log rad |rsAB| at every height.",
+      "proofs": [
+        "proofs/BinomialGridHeight.md",
+        "proofs/GlobalRootHeight.md",
+        "proofs/LeastBasePrime.md"
+      ],
+      "lean": [],
+      "scripts": [
+        "scripts/verify_binomial_grid.py"
+      ],
+      "data": [],
+      "related": [
+        {
+          "relation": "extends",
+          "id": "double-log-height-from-three-binomial-factors"
+        },
+        {
+          "relation": "depends_on",
+          "id": "triple-log-height-from-the-least-largest-base-prime"
+        },
+        {
+          "relation": "consults",
+          "id": "finite-logarithm-test-for-rectangles"
+        }
+      ],
+      "remaining": "No uniform bound in the least of the largest base primes follows here. Extraction is not guaranteed and is obstructed in a large range."
+    },
+    {
       "id": "height-from-one-base-at-bounded-catalan-degree",
       "outcome": "proved",
       "claim": "The height H is bounded by a computable function of B₀,D₀, with no restriction on the radical or the companion supports. In particular, when lcm(k,m) divides b there is a B₀-only cutoff even when all three labels are independently large. The least degree for the two literal normalized roots is d(k,m).",
@@ -5920,6 +6011,34 @@
         }
       ],
       "remaining": "A nonzero unit exponent is possible on a true norm equation with one Beal companion. For all genuine three-power equalities at fixed a,b, ruling out the valuation obstruction and forcing the unit exponent to vanish at all large p remain open."
+    },
+    {
+      "id": "independence-in-a-binomial-factor-grid",
+      "outcome": "proved",
+      "claim": "In K modulo pth powers the row, column and rectangle classes are independent summands of dimensions zero or respectively r−1, s−1, D. Any one rectangle generates the third under conjugation. When nonzero its roots have degree p^D over M with both sets of margin roots adjoined. If all summands are nonzero, above one place at any q|AB away from p all p^D rectangle lists occur even after fixing both margin lists.",
+      "proofs": [
+        "proofs/BinomialFactorGrid.md"
+      ],
+      "lean": [],
+      "scripts": [
+        "scripts/verify_binomial_grid.py"
+      ],
+      "data": [],
+      "related": [
+        {
+          "relation": "extends",
+          "id": "full-phase-fibres-at-irrational-prime-degree"
+        },
+        {
+          "relation": "consults",
+          "id": "three-designated-exponents"
+        },
+        {
+          "relation": "consults",
+          "id": "ramification-for-three-distinct-exponents"
+        }
+      ],
+      "remaining": "The equality does not yet force a relation in this grid. The list calculation gives no height bound when every summand has full dimension."
     },
     {
       "id": "independence-of-the-marked-frey-isogeny-pairs",
@@ -8720,6 +8839,39 @@
         }
       ],
       "remaining": "The inequalities permit all three largest primes to grow together. Existence of any such equality remains open. No absolute height cutoff or exclusion of an entire Beal signature follows. The effective constants have not been evaluated numerically. The statement about every base requires the radical hypothesis. The binary form estimate on a chosen base opposite two cubes holds independently of it."
+    },
+    {
+      "id": "prime-divisors-from-binomial-rectangle-roots",
+      "outcome": "proved",
+      "claim": "Each of A and B has at least ceil(p^(D−1)/(2nD))−1 distinct prime divisors q≡1 mod np splitting completely in K. For these divisors of A the valuation is divisible by s, and for those of B by r.",
+      "proofs": [
+        "proofs/BinomialGridHeight.md",
+        "proofs/RequiredBinomialReductions.md"
+      ],
+      "lean": [],
+      "scripts": [
+        "scripts/verify_binomial_grid.py"
+      ],
+      "data": [],
+      "related": [
+        {
+          "relation": "extends",
+          "id": "projected-phases-on-equal-prime-bases"
+        },
+        {
+          "relation": "depends_on",
+          "id": "required-binomial-reductions-on-both-terms"
+        },
+        {
+          "relation": "consults",
+          "id": "independence-in-a-binomial-factor-grid"
+        },
+        {
+          "relation": "consults",
+          "id": "height-from-binomial-rectangle-roots"
+        }
+      ],
+      "remaining": "Neither an upper bound for the available primes nor an unconditional rectangle relation has been proved."
     },
     {
       "id": "prime-factors-and-ideal-classes",
