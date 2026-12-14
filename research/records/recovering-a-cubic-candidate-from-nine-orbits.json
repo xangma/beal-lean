@@ -1,0 +1,28 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "recovering-a-cubic-candidate-from-nine-orbits",
+  "question": "What do exact rational cubic reconstruction and shrinking proximity force, and how much signed data suffices when the original cubic equation is retained?",
+  "source": "proofs/CubicTraceRecovery.md",
+  "based_on": "1e2141fd0fc715ef797a17bac4f0e13e944a9114",
+  "hypotheses": [
+    {"role": "setting", "statement": "For the general coefficient inequality take a nonzero rational polynomial D of degree at most three, ξ a primitive 23rd root, α=D(ξ)/D(ξ^−1) with maximum distance η<1 from one over complex embeddings. For the surviving branch P=8388607, θ=∛P, a=1+69j, j≥1, h=−εP^j, V³−εP^a=Z^23 primitive."},
+    {"role": "reported", "source": "proofs/CubicSplitMass.md#bounds", "statement": "Use V³>P^(2.01a), c in Q(θ) with (1+θ)c^23=V+h^23 θ, D(Y)=N(c−hY). The orbit log weights are used only to deduce the nine-orbit corollary."},
+    {"role": "extra", "statement": "For the uniqueness comparison specify signed vectors and primes on any nine fixed good orbits without inverse pairs, with consistent residue generators. Relaxed controls discard the cubic equation and the required signed support and masses."}
+  ],
+  "claim": "Reconstruction and proximity bound the nonconstant coefficients by Fourier orthogonality. On the true branch the pair sum divided by squared trace of 2c lies within 10^−4 of one of 23 separated values, which determines the norm by rounding from the trace. Shared three-positive-entry signed data with full prime-power product exceeding 24 max(V,V')^(2/23) force equality. Thus any nine specified orbits suffice when both log heights are at least 8·10^17. Reconstruction and proximity alone permit infinitely many primitive relaxed controls failing the ratio test.",
+  "connection": "The test restricts simultaneous prime assignments and reduces the data needed for uniqueness. It cannot by itself exclude a single compatible Beal candidate.",
+  "method": "Use reciprocal interpolation modulo prime powers, certify complex root disks for normalized conjugates at infinity, separate the scale-independent ratios and round the integral norm. Distinguish necessary use of the true equation by explicit CRT controls.",
+  "outcome": "proved",
+  "evidence": [
+    {"kind": "written_proof", "covers": "claim", "source": "proofs/CubicTraceRecovery.md", "scope": "General Fourier bound, all genuine candidates in the given class, common modulus threshold, nine-orbit consequence and unbounded relaxed controls."},
+    {"kind": "computation", "covers": "claim", "source": "scripts/verify_cubic_trace_recovery.py", "command": "python3 -B scripts/verify_cubic_trace_recovery.py", "domain": "All 23 complex root choices, their 253 unordered pairs, numerical margins and four relaxed controls. Rational residuals certify proposed centers independently of floating-point accuracy.", "scope": "Certifies the finite separation assertions used in the proof, the rounding and orbit margins and the relaxed ratio obstruction."},
+    {"kind": "written_proof", "covers": "support", "source": "proofs/CubicSplitMass.md#accounting-for-every-type-of-reduction", "scope": "Earlier effective mass input for nine selected orbits."}
+  ],
+  "remaining": "The relaxed controls do not realize the signed ideal on the prescribed reference difference with all required masses. The nine retained orbit profiles are unknown. No exclusion of a genuine primitive equality follows.",
+  "related": [
+    {"relation": "extends", "id": "compensation-in-the-signed-cubic-ideal"},
+    {"relation": "extends", "id": "global-constraints-on-the-70-cubic-orbits"},
+    {"relation": "depends_on", "id": "size-of-the-cubic-reference-split-part"}
+  ]
+}

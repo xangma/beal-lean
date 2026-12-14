@@ -1,0 +1,73 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "cubic-exponent-from-one-ramified-prime",
+  "question": "Can one ramified prime bound the cubic target exponent even when the terms have comparable sizes?",
+  "source": "proofs/CubicRamifiedPrimeBound.md",
+  "based_on": "19119f9dbb700c42c6577d8c48716adfe560158b",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Pairwise coprime positive integers N,V,Z>1 satisfy V³−εN=δZ^m with either sign in both positions and prime m≥5. On Beal inputs N is also a power."
+    },
+    {
+      "role": "extra",
+      "statement": "Assume 3∤Z, choose q|N with 3∤v_q(N), and assume m does not divide the class number of F=Q(∛N). Choose a norm-one unit g generating the units modulo mth powers."
+    },
+    {
+      "role": "setting",
+      "statement": "Write B=max(1,h(g),log q), λ=v_q(N) log q/log N, T=10+log m, H=log max(N,V³)/3."
+    }
+  ],
+  "claim": "m≤240000 B² T²/λ. If m>240000 B T²/λ then H≤40000 B² T²/λ. For N=U^a with U fixed cube-free and 3∤a this bounds m effectively independently of a on the 3∤Z branch after allowing the class number divisors.",
+  "connection": "This requires no size deficit. It controls a cubic subfamily of the missing-root problem without assuming extraction, with costs in one unit height and the share of N on one prime.",
+  "method": "Use a real norm-one ratio and the same two logarithms at infinity and the ramified place. Total ramification bounds the order parameter by three even at large q.",
+  "outcome": "proved",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "proofs/CubicRamifiedPrimeBound.md",
+      "scope": "All qualifying primes including 2 and 3. Includes the zero unit exponent, the lower height bound from Z>1, and the large exponent absorption step."
+    },
+    {
+      "kind": "computation",
+      "covers": "support",
+      "source": "scripts/verify_cubic_norm_exclusion.py",
+      "command": "python3 -B scripts/verify_cubic_norm_exclusion.py",
+      "domain": "Rational constant bounds at m=5 and q=2, the minimal height and prime endpoints. Also test the cubic identities in the moving family.",
+      "scope": "Checks the logarithm coefficients, height absorption and the unit norm separation with rational inequalities. These checks do not replace either external theorem."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://www.numdam.org/item/10.5802/jtnb.1055.pdf#page=9",
+      "scope": "He, Pu, Shen and Togbé, Lemma 3.1, Laurent's two real logarithms estimate with coefficient 17.9."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://irma.math.unistra.fr/~bugeaud/travaux/logpadicdef.pdf#page=4",
+      "scope": "Bugeaud and Laurent, Théorème 3 and the common residue order on page 3. The valuation is normalized by v_q(q)=1."
+    }
+  ],
+  "remaining": "Unit heights need not stay small. The weight can shrink for unrestricted N. This leaves 3|Z and class number obstructions, and does not control every exponent or height as the base varies.",
+  "related": [
+    {
+      "relation": "extends",
+      "id": "target-exponent-with-a-cubic-unit-factor"
+    },
+    {
+      "relation": "consults",
+      "id": "ideal-and-unit-criterion-for-the-cubic-factor"
+    },
+    {
+      "relation": "extends",
+      "id": "all-large-primes-in-the-moving-cubic-family"
+    },
+    {
+      "relation": "consults",
+      "id": "uniform-height-for-binomial-difference-units"
+    }
+  ]
+}

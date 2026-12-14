@@ -1,17 +1,17 @@
 {
   "summary": {
-    "total_records": 490,
+    "total_records": 493,
     "outcomes": {
       "bounded": 4,
       "inconclusive": 41,
       "open": 42,
-      "proved": 392,
+      "proved": 395,
       "refuted": 11
     },
     "active_cone_counts": {
-      "proofs": 230,
+      "proofs": 233,
       "lean": 87,
-      "scripts": 125,
+      "scripts": 127,
       "data": 3
     }
   },
@@ -53,6 +53,7 @@
       "proofs/ConjugateHalfNorms.md",
       "proofs/CubePartitionDepths.md",
       "proofs/CubicClassSieve.md",
+      "proofs/CubicNormExclusion.md",
       "proofs/CubicNormFactor.md",
       "proofs/CubicOrbitArithmetic.md",
       "proofs/CubicPade23.md",
@@ -61,11 +62,13 @@
       "proofs/CubicPairDetection.md",
       "proofs/CubicPhaseContact.md",
       "proofs/CubicRamifiedExclusion.md",
+      "proofs/CubicRamifiedPrimeBound.md",
       "proofs/CubicRayCompensation.md",
       "proofs/CubicReferenceDifference.md",
       "proofs/CubicSplitMass.md",
       "proofs/CubicSupport.md",
       "proofs/CubicTargetAtThree.md",
+      "proofs/CubicTraceRecovery.md",
       "proofs/CubicTraceUnit.md",
       "proofs/CubicUnitFamily.md",
       "proofs/CubicUnitHeights.md",
@@ -361,6 +364,7 @@
       "scripts/verify_cubic_class_sieve.py",
       "scripts/verify_cubic_family.py",
       "scripts/verify_cubic_halving.py",
+      "scripts/verify_cubic_norm_exclusion.py",
       "scripts/verify_cubic_orbit_arithmetic.py",
       "scripts/verify_cubic_pade_23.gp",
       "scripts/verify_cubic_pade_infinity.py",
@@ -370,6 +374,7 @@
       "scripts/verify_cubic_reference_difference.py",
       "scripts/verify_cubic_split_mass.py",
       "scripts/verify_cubic_target_conductors.gp",
+      "scripts/verify_cubic_trace_recovery.py",
       "scripts/verify_cubic_trace_unit.py",
       "scripts/verify_cubic_unit_heights.py",
       "scripts/verify_descended_lehmer_obstructions.py",
@@ -923,6 +928,35 @@
       "data": [],
       "related": [],
       "remaining": "The base bound is essential to this proof."
+    },
+    {
+      "id": "all-large-primes-in-the-moving-cubic-family",
+      "outcome": "proved",
+      "claim": "No solution with d≤P^(a m^(1/8)). More precisely d>P^(am/450) up to m=b^(2/3), and d>P^(am/(1100(log m)^4)) thereafter. At most six primes m≥√b per b can be class number exceptions.",
+      "proofs": [
+        "proofs/CubicNormExclusion.md",
+        "proofs/CubicUnitFamily.md"
+      ],
+      "lean": [],
+      "scripts": [
+        "scripts/verify_cubic_norm_exclusion.py"
+      ],
+      "data": [],
+      "related": [
+        {
+          "relation": "extends",
+          "id": "cubic-unit-family-with-moving-exponent"
+        },
+        {
+          "relation": "extends",
+          "id": "ramified-cubic-unit-exclusions"
+        },
+        {
+          "relation": "consults",
+          "id": "target-exponent-with-a-cubic-unit-factor"
+        }
+      ],
+      "remaining": "Prime factors of the class number, larger multipliers and unrelated radicands remain. The unit of small height depends on the family."
     },
     {
       "id": "all-noncuspidal-field-parameters",
@@ -2290,6 +2324,38 @@
       "data": [],
       "related": [],
       "remaining": "Positive rank can already occur on two-power examples. A point with the original three integral powers remains to be forced or ruled out."
+    },
+    {
+      "id": "cubic-exponent-from-one-ramified-prime",
+      "outcome": "proved",
+      "claim": "m≤240000 B² T²/λ. If m>240000 B T²/λ then H≤40000 B² T²/λ. For N=U^a with U fixed cube-free and 3∤a this bounds m effectively independently of a on the 3∤Z branch after allowing the class number divisors.",
+      "proofs": [
+        "proofs/CubicRamifiedPrimeBound.md"
+      ],
+      "lean": [],
+      "scripts": [
+        "scripts/verify_cubic_norm_exclusion.py"
+      ],
+      "data": [],
+      "related": [
+        {
+          "relation": "extends",
+          "id": "target-exponent-with-a-cubic-unit-factor"
+        },
+        {
+          "relation": "consults",
+          "id": "ideal-and-unit-criterion-for-the-cubic-factor"
+        },
+        {
+          "relation": "extends",
+          "id": "all-large-primes-in-the-moving-cubic-family"
+        },
+        {
+          "relation": "consults",
+          "id": "uniform-height-for-binomial-difference-units"
+        }
+      ],
+      "remaining": "Unit heights need not stay small. The weight can shrink for unrestricted N. This leaves 3|Z and class number obstructions, and does not control every exponent or height as the base varies."
     },
     {
       "id": "cubic-pade-exclusion-at-23",
@@ -10301,6 +10367,35 @@
         }
       ],
       "remaining": "The reciprocal witnesses supply the modular input. The equation still has to place a divisor of the designated base w in its forbidden set. At unrestricted height the case with a nonsquare odd term remains open outside earlier proved ranges. This theorem alone excludes no primitive three-power equality."
+    },
+    {
+      "id": "recovering-a-cubic-candidate-from-nine-orbits",
+      "outcome": "proved",
+      "claim": "Reconstruction and proximity bound the nonconstant coefficients by Fourier orthogonality. On the true branch the pair sum divided by squared trace of 2c lies within 10^−4 of one of 23 separated values, which determines the norm by rounding from the trace. Shared three-positive-entry signed data with full prime-power product exceeding 24 max(V,V')^(2/23) force equality. Thus any nine specified orbits suffice when both log heights are at least 8·10^17. Reconstruction and proximity alone permit infinitely many primitive relaxed controls failing the ratio test.",
+      "proofs": [
+        "proofs/CubicSplitMass.md",
+        "proofs/CubicTraceRecovery.md"
+      ],
+      "lean": [],
+      "scripts": [
+        "scripts/verify_cubic_trace_recovery.py"
+      ],
+      "data": [],
+      "related": [
+        {
+          "relation": "extends",
+          "id": "compensation-in-the-signed-cubic-ideal"
+        },
+        {
+          "relation": "extends",
+          "id": "global-constraints-on-the-70-cubic-orbits"
+        },
+        {
+          "relation": "depends_on",
+          "id": "size-of-the-cubic-reference-split-part"
+        }
+      ],
+      "remaining": "The relaxed controls do not realize the signed ideal on the prescribed reference difference with all required masses. The nine retained orbit profiles are unknown. No exclusion of a genuine primitive equality follows."
     },
     {
       "id": "relaxed-controls-for-the-cubic-trace-unit",

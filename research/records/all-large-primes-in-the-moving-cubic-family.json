@@ -1,0 +1,70 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "all-large-primes-in-the-moving-cubic-family",
+  "question": "Can the norm-one unit for b³−1 exclude all cube sizes at every sufficiently large prime exponent apart from the class number exceptions?",
+  "source": "proofs/CubicNormExclusion.md",
+  "based_on": "19119f9dbb700c42c6577d8c48716adfe560158b",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Pairwise coprime positive integers N,V,Z>1 satisfy V³−εN=δZ^m with either sign in both positions and prime m≥5. On Beal inputs N is also a power."
+    },
+    {
+      "role": "extra",
+      "statement": "Take b≥2^48 with b≡2 mod 6, P=b³−1 cube-free. Set N=P^a d³ with integers a≥2, 3∤a and d≥1. Assume m≥√b does not divide the class number of Q(∛P)."
+    },
+    {
+      "role": "reported",
+      "statement": "For m≤b^(2/3) the finite Padé comparison forces log max(N,V³)/3 > am log(P)/27. The field has class number below b^(7/2).",
+      "source": "proofs/CubicUnitFamily.md"
+    }
+  ],
+  "claim": "No solution with d≤P^(a m^(1/8)). More precisely d>P^(am/450) up to m=b^(2/3), and d>P^(am/(1100(log m)^4)) thereafter. At most six primes m≥√b per b can be class number exceptions.",
+  "connection": "Excludes all placements and all V in a moving family including N=(P^s t³)^r for r>2, 3∤sr and t≤P^(s m^(1/8)). The earlier estimate allowed arbitrarily large cubes.",
+  "method": "Center the unit exponent after dividing the cube of the real factor by its exact norm. Compare two real logarithms without complex phases. Above the earlier interval compare the same two numbers at the largest prime of P, where their common residue order divides three.",
+  "outcome": "proved",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "proofs/CubicNormExclusion.md",
+      "scope": "Both signs, both exponent ranges, centered exponent zero, m|P including m²|P, and the class number exception count. The finite interval uses the prior Padé estimate."
+    },
+    {
+      "kind": "computation",
+      "covers": "support",
+      "source": "scripts/verify_cubic_norm_exclusion.py",
+      "command": "python3 -B scripts/verify_cubic_norm_exclusion.py",
+      "domain": "Exact rational bounds at b=2^48 and m=2^24,2^32, product of primes from 5 through 53, 8≤b≤500 with b≡2 mod 6 and prime divisors below 100, all centered exponents for m=5,7,23,73,211.",
+      "scope": "Checks both numerical cutoffs, 2280 norm reductions and 210 difference identities. The universal exclusion is by written proof."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://www.numdam.org/item/10.5802/jtnb.1055.pdf#page=9",
+      "scope": "He, Pu, Shen and Togbé, Lemma 3.1, Laurent's two real logarithms estimate with coefficient 17.9."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://irma.math.unistra.fr/~bugeaud/travaux/logpadicdef.pdf#page=4",
+      "scope": "Bugeaud and Laurent, Théorème 3 and the common residue order on page 3. The valuation is normalized by v_q(q)=1."
+    }
+  ],
+  "remaining": "Prime factors of the class number, larger multipliers and unrelated radicands remain. The unit of small height depends on the family.",
+  "related": [
+    {
+      "relation": "extends",
+      "id": "cubic-unit-family-with-moving-exponent"
+    },
+    {
+      "relation": "extends",
+      "id": "ramified-cubic-unit-exclusions"
+    },
+    {
+      "relation": "consults",
+      "id": "target-exponent-with-a-cubic-unit-factor"
+    }
+  ]
+}
