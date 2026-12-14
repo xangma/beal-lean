@@ -891,6 +891,10 @@ python3 -B verify_binomial_gap.py
 uv run --with-requirements research/requirements.txt python -B verify_research_records.py
 ```
 
+## Prime powers in the cubic reference difference
+
+In the surviving review class $a=1+69j$, the part of $V+\varepsilon P^{23j}$ supported on completely split primes $q\equiv1\bmod69$ exceeds $(P/2048)V^{17/23}$, even requiring three distinct nontrivial component roots. The norm and index of integral elements control coincidences. Separate local solutions exist for both parities of $Z$ at every finite set of primes. [Proof and exact depths](CubicReferenceDifference.md) · [Research record](research/records/prime-powers-in-the-cubic-reference-difference.json)
+
 ## Infinite places of the cubic comparison at 23
 
 For the review's class representation with $N=(2^{23}-1)^a d^3$, put $X=(\log N)/3$ and $D=\log V-X\ge4$. The centered branch matches all embeddings or none. A match gives $D\le0.31X+72$. The trivial class gives $D\le22X+80$ for every offset. With nontrivial class and offset the tested phase corrections lose too much contact for the separate height comparison at $\log V\ge500$. [Proof and precise input](CubicPadeInfinity.md) · [Research record](research/records/infinite-places-of-the-cubic-comparison-at-23.json)

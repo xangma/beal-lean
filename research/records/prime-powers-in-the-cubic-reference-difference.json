@@ -1,0 +1,25 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "prime-powers-in-the-cubic-reference-difference",
+  "question": "What global factorization restriction does the integral cubic root impose on the reference difference, and can fixed finite local solvability tests exclude this class?",
+  "source": "CubicReferenceDifference.md",
+  "based_on": "7a7c4dcba0b778b52b86d780f5e70cef09e830d7",
+  "hypotheses": [
+    {"role": "setting", "statement": "P=8388607, θ=∛P, a=1+69j with j≥1, either sign ε, pairwise coprime positive V,P,Z satisfying V³−εP^a=Z^23. Put h=−εP^j and R=V−h^23."},
+    {"role": "reported", "source": "CubicReferenceDifference.md#a-necessary-split-part", "statement": "The sibling review at 6edf5784b37ac2ae6b515545f3f69d6bd9572c85 supplies V³>P^(2.01a) and V+h^23 θ=(1+θ)c^23 with c in Q(θ). The proof uses these inputs for the surviving class without assuming any further phase restriction."}
+  ],
+  "claim": "The product of full prime powers in R away from 2,3,23 with three distinct nontrivial reductions of c/h exceeds (P/2048)V^(17/23). All such primes split completely and are 1 modulo 69. Requiring nontrivial product still gives more than (P/8192)V^(14/23). For each j and sign there are separate primitive finite local lifts at any finite set of primes with either parity of Z.",
+  "connection": "The restriction applies to surviving nonzero offsets even though the separate twisted height comparison fails. It constrains a moving factor of a possible Beal equality without an upper bound on its size.",
+  "method": "Subtract the scaled reference in the cubic basis. Charge every trivial component or coincident pair with its full multiplicity to the norm of 2(c−h) or the index of 2c. Treat 2,3,23 directly and bound both integers at infinity. Patch scaled reference lifts at the primes dividing 2P.",
+  "outcome": "proved",
+  "evidence": [
+    {"kind": "written_proof", "covers": "claim", "source": "CubicReferenceDifference.md", "scope": "Both signs and parities, all j≥1 in the given class, exceptional depths, full prime-power estimates, and a local construction at arbitrary finite precision. The local points do not supply a single integer equality."},
+    {"kind": "computation", "covers": "support", "source": "verify_cubic_reference_difference.py", "command": "python3 -B verify_cubic_reference_difference.py", "domain": "Dyadic j=1,2, both signs and v₂(Z)=0 through 3 modulo 2^128. For h=−P local patches at 3,23,47,178481 modulo p^12 and 1058 lifted component assignments (i,j,k) in {0,…,22}² × {0,1} at 277 with v_277(R)=3.", "scope": "Checks the integral coefficient identity, norm, denominator pattern, index and coincidence depths, and the product condition in local rings. No global solution claimed."}
+  ],
+  "remaining": "No independent upper bound on the completely split part of R. The local controls do not enforce the archimedean phase and size on one global element. No exclusion of the surviving class follows.",
+  "related": [
+    {"relation": "extends", "id": "infinite-places-of-the-cubic-comparison-at-23"},
+    {"relation": "consults", "id": "mass-of-order-primes-from-a-binomial-factor-root"}
+  ]
+}
