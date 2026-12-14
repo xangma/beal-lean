@@ -891,6 +891,10 @@ python3 -B verify_binomial_gap.py
 uv run --with-requirements research/requirements.txt python -B verify_research_records.py
 ```
 
+## Recovering a cubic candidate from nine orbits
+
+For $\log V\ge8\cdot10^{17}$ the signed data on any nine good orbits without inverse pairs determine at most one surviving candidate. The original cubic equation separates 23 possible coefficient ratios and forces the norm by rounding. Exact reciprocal reconstruction and shrinking proximity alone admit primitive relaxed controls that fail this ratio test. [Proof and thresholds](CubicTraceRecovery.md) · [Research record](research/records/recovering-a-cubic-candidate-from-nine-orbits.json)
+
 ## Compensation in the signed cubic ideal
 
 At each prime dividing $P$, the eleven logarithmic coefficients of the signed generator have depths $j,2j,\ldots,11j$ with linked leading digits. For every fixed $j$ and precision, genuine prime ideals can compensate the mixed contribution at 277, match the local quotients at both primes and at 23, and realize all orbit weights to bounded logarithmic error. These controls fail global cubic reconstruction. [Proof and scope](CubicRayCompensation.md) · [Research record](research/records/compensation-in-the-signed-cubic-ideal.json)
