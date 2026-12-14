@@ -980,6 +980,8 @@ In the missing-root case, write $z=\delta Z$ and let $t_i$ be the roots of $D_m(
 
 For the sum $V^4+WY^2=Z^m$ with $W$ squarefree, $\gcd(V,WY)=1$ and $Z$ even, [unit signs in a fixed real field](proofs/QuarticTraceUnits.md) exclude every $W<128$ for $m=11,13$ and every $W<64$ for $m=17$, at any height. The same test excludes eight pairs at $m=5,7$. For Beal take $W$ to be the squarefree part of $U^a$. [Unit test record](research/records/unit-obstruction-in-even-quartic-sums.json)
 
+In each fixed class of the quadratic factor, [reciprocity restricts the possible shifts](proofs/QuarticTraceSupport.md) of the negative trace signs to two progressions of length $\lfloor m/4\rfloor+1$, or one if $m\nmid V$. The ideal class at two and tests at primes of $W$ exclude eight more pairs. At $m=5$ these have $W=47,79,87,103,119,127$, and at $m=7$ they have $W=71,87$. At $m=5$ with $W=55,95$ one needs $8\mid Z$. [Sign record](research/records/shift-restrictions-for-quartic-traces.json) · [Exclusion record](research/records/prime-classes-in-even-quartic-sums.json)
+
 At $m=181$ the square alternative forces $5,7,19,29,31$ all to divide $UZ$, and all to divide $Z$ when $U$ is squarefree. [Finite checks](scripts/verify_quartic_trace_squares.py)
 
 ## A double logarithm for opposite quartic pairs
@@ -1088,6 +1090,8 @@ At the two ramified primes all genuine candidates approach the same local roots.
 For two distinct phases with both $V_i^3\ge P^{5a_i}$, [combining finite and infinite Taylor orders](proofs/CubicMixedContact.md) falls short of the direct degree cost after the known factors are removed. This limitation applies to polynomial products of any degree in the two oriented ratios. It leaves open cancellation and sharper denominator bounds. [Comparison record](research/records/mixed-finite-and-infinite-contact-at-23.json)
 
 On the same exponent-23 branch the [trace of a cubic quotient](proofs/CubicPairTrace.md) gives $\log V_2/\log V_1>31/15$ for any such pair ordered by height. Across the whole branch, removing at most one candidate leaves every ratio above $5/4$, and above $17/6$ when $a_1\le a_2$. The absolute count remains at most 22. [Spacing record](research/records/height-separation-by-the-trace-of-a-cubic-quotient.json)
+
+A [product of three ratios](proofs/CubicTriple.md) cancels the phases with total absolute weight at most ten. After the same possible exception is removed, any three phases in arithmetic progression modulo 23 require $\log V_3/\log V_1>5.27$ in height order. This rules out some configurations allowed by the pair bounds and leaves the count unchanged. [Triple record](research/records/cancellation-of-three-cubic-phases.json)
 
 On the surviving branch at $P=8388607$, each nonconstant remainder earns less than 99.9% of the direct bidegree cost in this comparison. Each coordinate binomial breaks even and the difference factor satisfies the earlier pair estimate. The global ceiling remains 22. [Dimension and margin checks](scripts/verify_cubic_mixed_contact.py)
 

@@ -1,0 +1,26 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "shift-restrictions-for-quartic-traces",
+  "question": "What restricts the shifts of the negative trace signs uniformly in the squarefree part and prime degree?",
+  "source": "proofs/QuarticTraceSupport.md#the-rank-of-the-unit-test",
+  "based_on": "0e45c539ad4baf94895b67dcf15b3c870d5763d9",
+  "hypotheses": [
+    {"role": "setting", "statement": "Positive integers V,Y,Z, squarefree W>0, gcd(V,WY)=1, V⁴+WY²=Z^m, prime m≥5. For a primitive quartic Beal sum take WY²=U^a."},
+    {"role": "extra", "statement": "Z even. Fix one class of f=V²±Y√(−W) modulo mth powers in E=Q(√(−W)), using the sign of valuation one at a fixed prime above two. Consider the real degree-m trace field and any chosen list of global units."},
+    {"role": "reported", "statement": "The negative signs form a shifted even block and the finite symbols with units can occur only above two and m.", "source": "proofs/QuarticTraceUnits.md#the-finite-symbols"}
+  ],
+  "claim": "If the unit sign matrix has rank r and the finite character vectors span dimension d then d≤3, and at most m−r+d shifts pass when r>d+1. Independently of r, actual shifts lie in two progressions modulo m of step two and length floor(m/4)+1. One suffices for all solutions with m not dividing V.",
+  "connection": "Restricts the simultaneous possibilities in every fixed class, including when m divides the quadratic class number. At full signature rank it excludes the case 8|Z and m not dividing V.",
+  "method": "Reduce the dyadic symbol vectors to two generators. Use the unique relation of the shifted indicators for the rank test. Apply Hilbert reciprocity between two solution traces and use the parity of their sign overlap.",
+  "outcome": "proved",
+  "evidence": [
+    {"kind": "written_proof", "covers": "claim", "source": "proofs/QuarticTraceSupport.md", "scope": "All prime degrees m≥5, including the separation into two groups by local characters when m divides V. Counts shifts per class, with no count of solutions in a shift."},
+    {"kind": "computation", "covers": "support", "source": "scripts/verify_quartic_trace_support.py", "command": "uv run scripts/verify_quartic_trace_support.py", "domain": "44 prime degrees from 5 through 199 and all subsets up to translation through degree 17.", "scope": "Checks intersection parity, a family attaining the combinatorial size bound and containment for small degrees. The general proof is independent of this enumeration."},
+    {"kind": "reference", "covers": "support", "source": "https://math.uchicago.edu/~may/REU2016/REUPapers/Kirsche.pdf#page=8", "scope": "Hilbert symbol identities and global reciprocity."}
+  ],
+  "remaining": "Signature ranks vary with the field and a shift can contain more than one candidate. Neither a universal exclusion nor a height bound follows.",
+  "related": [
+    {"relation": "extends", "id": "unit-obstruction-in-even-quartic-sums"}
+  ]
+}

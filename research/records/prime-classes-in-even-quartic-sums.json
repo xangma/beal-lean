@@ -1,0 +1,26 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "prime-classes-in-even-quartic-sums",
+  "question": "Can the ideal above two and test elements supported on the squarefree part eliminate pairs beyond the ordinary unit calculation?",
+  "source": "proofs/QuarticTraceSupport.md#new-exclusions-and-checks",
+  "based_on": "0e45c539ad4baf94895b67dcf15b3c870d5763d9",
+  "hypotheses": [
+    {"role": "setting", "statement": "Positive integers V,Y,Z, squarefree W>0 and gcd(V,WY)=1 with V⁴+WY²=Z^m for prime m≥5. Let j be the class number of Q(√(−W))."},
+    {"role": "extra", "statement": "Z even. For the numerical application use W<128 for m=5,7,11,13 and W<64 for m=17, always W≡7 modulo 8 by parity."},
+    {"role": "reported", "statement": "The fixed-field unit test supplies the previous exclusions and remaining local choices for j prime to m.", "source": "proofs/QuarticTraceUnits.md#replay-and-scope"}
+  ],
+  "claim": "Whenever m divides j one needs W≤2^(j/m+2)−1. In the numerical ranges this and the ramified prime tests additionally exclude m=5 with W=47,79,87,103,119,127 and m=7 with W=71,87 at all heights. For m=5 with W=55,95 one needs 8|Z.",
+  "connection": "Taking W to be the squarefree part of U^a excludes eight more primitive quartic sum families even allowing any positive Y with WY² replacing U^a. The combined exclusions cover 53 of the 67 parity-compatible pairs in these ranges.",
+  "method": "Show that the prime over two is an mth power in the ideal class group. For m not dividing j, reduce the doubled trace modulo each odd prime of W distinct from m and apply reciprocity to certified generators of selected prime ideals.",
+  "outcome": "proved",
+  "evidence": [
+    {"kind": "written_proof", "covers": "claim", "source": "proofs/QuarticTraceSupport.md", "scope": "The class inequality at every prime degree, the local trace formula at primes of W, and the finite applications with their specified witnesses."},
+    {"kind": "computation", "covers": "support", "source": "scripts/verify_quartic_trace_support.py", "command": "uv run scripts/verify_quartic_trace_support.py", "domain": "Six class number cases and seven remaining local choices in four fields at m=5 and 7. cypari2 2.2.4 with PARI 2.17.2.", "scope": "Recomputes reduced form counts, verifies principal ideal generators, signatures, dyadic symbols and the quadratic residue signs by reduction and local Hilbert symbols."},
+    {"kind": "computation", "covers": "support", "source": "scripts/verify_quartic_trace_units.py", "command": "uv run scripts/verify_quartic_trace_units.py", "domain": "The earlier 61 fields and 566 explicit units.", "scope": "Replays the earlier 45 exclusions and the surviving shifts and residues before the extra tests."}
+  ],
+  "remaining": "Fourteen pairs in the ranges remain compatible with the stated tests. The conditions do not decide arbitrary W and m or odd Z.",
+  "related": [
+    {"relation": "extends", "id": "unit-obstruction-in-even-quartic-sums"}
+  ]
+}

@@ -1,17 +1,17 @@
 {
   "summary": {
-    "total_records": 513,
+    "total_records": 516,
     "outcomes": {
       "bounded": 4,
       "inconclusive": 41,
       "open": 42,
-      "proved": 415,
+      "proved": 418,
       "refuted": 11
     },
     "active_cone_counts": {
-      "proofs": 247,
+      "proofs": 249,
       "lean": 87,
-      "scripts": 139,
+      "scripts": 141,
       "data": 4
     }
   },
@@ -77,6 +77,7 @@
       "proofs/CubicTraceDenominator.md",
       "proofs/CubicTraceRecovery.md",
       "proofs/CubicTraceUnit.md",
+      "proofs/CubicTriple.md",
       "proofs/CubicUnitFamily.md",
       "proofs/CubicUnitHeights.md",
       "proofs/CubicUnitLattice.md",
@@ -194,6 +195,7 @@
       "proofs/QuarticPairs.md",
       "proofs/QuarticTraceField.md",
       "proofs/QuarticTraceSquares.md",
+      "proofs/QuarticTraceSupport.md",
       "proofs/QuarticTraceUnits.md",
       "proofs/RadicalInertia.md",
       "proofs/RamifiedBinomialClasses.md",
@@ -396,6 +398,7 @@
       "scripts/verify_cubic_trace_denominator.py",
       "scripts/verify_cubic_trace_recovery.py",
       "scripts/verify_cubic_trace_unit.py",
+      "scripts/verify_cubic_triple.py",
       "scripts/verify_cubic_unit_heights.py",
       "scripts/verify_cubic_unit_lattice.py",
       "scripts/verify_descended_lehmer_obstructions.py",
@@ -453,6 +456,7 @@
       "scripts/verify_quartic_inertia.py",
       "scripts/verify_quartic_pairs.py",
       "scripts/verify_quartic_trace_squares.py",
+      "scripts/verify_quartic_trace_support.py",
       "scripts/verify_quartic_trace_units.py",
       "scripts/verify_ramified_classes.gp",
       "scripts/verify_rank_one_cubic_ratio.py",
@@ -1621,6 +1625,37 @@
         }
       ],
       "remaining": "The argument leaves equality possible with a detecting pair. All-pair failure with fewer than two cubes outside six remains open above the improved radical range."
+    },
+    {
+      "id": "cancellation-of-three-cubic-phases",
+      "outcome": "proved",
+      "claim": "Every nonzero integer vector r with sum zero, phase dot product zero modulo 23 and n=Σ|r_i|≤10 gives min(H_i−X_i)+min X_i≤Σ|r_i|T_i+n. Such a vector always exists. After the earlier possible exception, every arithmetic progression triple has H₃/H₁>5.27.",
+      "proofs": [
+        "proofs/CubicCrossPhase.md",
+        "proofs/CubicPadeInfinity.md",
+        "proofs/CubicPhaseUniqueness.md",
+        "proofs/CubicTriple.md"
+      ],
+      "lean": [],
+      "scripts": [
+        "scripts/verify_cubic_triple.py"
+      ],
+      "data": [],
+      "related": [
+        {
+          "relation": "extends",
+          "id": "height-separation-by-the-trace-of-a-cubic-quotient"
+        },
+        {
+          "relation": "depends_on",
+          "id": "cross-phase-comparison-at-23"
+        },
+        {
+          "relation": "depends_on",
+          "id": "one-simultaneous-denominator-per-cubic-phase"
+        }
+      ],
+      "remaining": "The ceiling of 22 stays unchanged. No height upper bound, exclusion of single candidates or unrestricted Beal conclusion follows."
     },
     {
       "id": "characteristic-prime-inertia-and-local-match",
@@ -9271,6 +9306,28 @@
       "remaining": "All cube-free n supported on 2 and 3 are excluded. With q≥5 dividing n, both q and the companion coefficients can vary. The label bound then depends on them; no contradiction or absolute height cutoff follows for this remaining domain."
     },
     {
+      "id": "prime-classes-in-even-quartic-sums",
+      "outcome": "proved",
+      "claim": "Whenever m divides j one needs W≤2^(j/m+2)−1. In the numerical ranges this and the ramified prime tests additionally exclude m=5 with W=47,79,87,103,119,127 and m=7 with W=71,87 at all heights. For m=5 with W=55,95 one needs 8|Z.",
+      "proofs": [
+        "proofs/QuarticTraceSupport.md",
+        "proofs/QuarticTraceUnits.md"
+      ],
+      "lean": [],
+      "scripts": [
+        "scripts/verify_quartic_trace_support.py",
+        "scripts/verify_quartic_trace_units.py"
+      ],
+      "data": [],
+      "related": [
+        {
+          "relation": "extends",
+          "id": "unit-obstruction-in-even-quartic-sums"
+        }
+      ],
+      "remaining": "Fourteen pairs in the ranges remain compatible with the stated tests. The conditions do not decide arbitrary W and m or odd Z."
+    },
+    {
       "id": "prime-divisor-growth-on-the-radical-exceptions",
       "outcome": "proved",
       "claim": "An effective absolute D≥2 gives log H≤D^w(P∏_{ℓ|U}log ℓ)² for every base U. Hence the proposed log log H inequality holds with K=2+log D/log 2. For every 0<c<1/2 all three P exceed c log₂H log₃H/log₄H above an effective height depending only on c. Here logⱼ denotes j-fold natural logarithm. With w≤W the bound strengthens to P≫_W √(log H)/(log₂H)^W. If a companion label exceeds three then P>max{H^(1/(13w)),log H/14} at every height.",
@@ -11362,6 +11419,27 @@
         }
       ],
       "remaining": "The same full field is necessary on both fixed isogeny classes, with cyclic cubic action for δAB=−3 and S₃ otherwise. It does not identify the two forms or their actions at the large characteristics. Common-field pairs, unbounded support and isolated heights remain."
+    },
+    {
+      "id": "shift-restrictions-for-quartic-traces",
+      "outcome": "proved",
+      "claim": "If the unit sign matrix has rank r and the finite character vectors span dimension d then d≤3, and at most m−r+d shifts pass when r>d+1. Independently of r, actual shifts lie in two progressions modulo m of step two and length floor(m/4)+1. One suffices for all solutions with m not dividing V.",
+      "proofs": [
+        "proofs/QuarticTraceSupport.md",
+        "proofs/QuarticTraceUnits.md"
+      ],
+      "lean": [],
+      "scripts": [
+        "scripts/verify_quartic_trace_support.py"
+      ],
+      "data": [],
+      "related": [
+        {
+          "relation": "extends",
+          "id": "unit-obstruction-in-even-quartic-sums"
+        }
+      ],
+      "remaining": "Signature ranks vary with the field and a shift can contain more than one candidate. Neither a universal exclusion nor a height bound follows."
     },
     {
       "id": "short-common-root-at-the-cubic-denominator",

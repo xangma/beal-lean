@@ -1,0 +1,29 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "cancellation-of-three-cubic-phases",
+  "question": "Can three candidates on the surviving exponent-23 branch cancel their phases simultaneously and force spacing beyond the pair bounds?",
+  "source": "proofs/CubicTriple.md",
+  "based_on": "0e45c539ad4baf94895b67dcf15b3c870d5763d9",
+  "hypotheses": [
+    {"role": "setting", "statement": "Three distinct primitive candidates with P=8388607, θ=∛P, a_i=1+69j_i for j_i≥1, h_i=±P^j_i, V_i³+Ph_i^69=Z_i^23. Put H_i=log V_i, X_i=a_i log P/3 and T_i=H_i/23 in increasing order."},
+    {"role": "reported", "statement": "On this branch H_i>2.01X_i, (1+θ)c_i^23=V_i+h_i^23 θ with 2N(c_i)=Z_i, and the phases k_i are distinct.", "source": "proofs/CubicPhaseUniqueness.md#uniform-decision"},
+    {"role": "extra", "statement": "For the factor 5.27 assume H_i>46X_i/19 for all three and that their phases form an arithmetic progression in some order modulo 23. The general weighted inequality requires neither condition."}
+  ],
+  "claim": "Every nonzero integer vector r with sum zero, phase dot product zero modulo 23 and n=Σ|r_i|≤10 gives min(H_i−X_i)+min X_i≤Σ|r_i|T_i+n. Such a vector always exists. After the earlier possible exception, every arithmetic progression triple has H₃/H₁>5.27.",
+  "connection": "A phase-sensitive condition beyond the pair comparisons, applying across the signs and exponent indices of the cubic family. Widely spaced triples can still survive.",
+  "method": "Cancel all archimedean offsets and common finite roots in a product of oriented ratios. Strict concavity of a logarithmic curve prevents exact equality. Combine the product formula with the preceding trace gap.",
+  "outcome": "proved",
+  "evidence": [
+    {"kind": "written_proof", "covers": "claim", "source": "proofs/CubicTriple.md", "scope": "All triples under the stated hypotheses, including the nonvanishing argument, finite and real estimates, progression bound and a comparison of inequalities on abstract real weights."},
+    {"kind": "computation", "covers": "support", "source": "scripts/verify_cubic_triple.py", "command": "python3 -B scripts/verify_cubic_triple.py", "domain": "All 21 normalized phase ratios with absolute weights summing to at most ten, two progression cases and one pair-compatible normalized control.", "scope": "Exact relation lengths, exponential and spacing margins, and the phase-dependent difference on the control. No construction of integer candidates."},
+    {"kind": "written_proof", "covers": "support", "source": "proofs/CubicPadeInfinity.md#one-phase-determines-all-embeddings", "scope": "Phase offsets at all infinite embeddings."},
+    {"kind": "written_proof", "covers": "support", "source": "proofs/CubicCrossPhase.md#common-finite-roots", "scope": "Common finite roots, absolute heights and lower cutoff."}
+  ],
+  "remaining": "The ceiling of 22 stays unchanged. No height upper bound, exclusion of single candidates or unrestricted Beal conclusion follows.",
+  "related": [
+    {"relation": "extends", "id": "height-separation-by-the-trace-of-a-cubic-quotient"},
+    {"relation": "depends_on", "id": "cross-phase-comparison-at-23"},
+    {"relation": "depends_on", "id": "one-simultaneous-denominator-per-cubic-phase"}
+  ]
+}
