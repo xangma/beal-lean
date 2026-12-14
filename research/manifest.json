@@ -1,17 +1,17 @@
 {
   "summary": {
-    "total_records": 516,
+    "total_records": 519,
     "outcomes": {
       "bounded": 4,
       "inconclusive": 41,
       "open": 42,
-      "proved": 418,
+      "proved": 421,
       "refuted": 11
     },
     "active_cone_counts": {
-      "proofs": 249,
+      "proofs": 251,
       "lean": 87,
-      "scripts": 141,
+      "scripts": 144,
       "data": 4
     }
   },
@@ -65,6 +65,7 @@
       "proofs/CubicPairDetection.md",
       "proofs/CubicPairTrace.md",
       "proofs/CubicPhaseContact.md",
+      "proofs/CubicPhaseSets.md",
       "proofs/CubicPhaseUniqueness.md",
       "proofs/CubicRadicalCutoff.md",
       "proofs/CubicRamifiedExclusion.md",
@@ -194,6 +195,7 @@
       "proofs/QuarticInertia.md",
       "proofs/QuarticPairs.md",
       "proofs/QuarticTraceField.md",
+      "proofs/QuarticTracePower.md",
       "proofs/QuarticTraceSquares.md",
       "proofs/QuarticTraceSupport.md",
       "proofs/QuarticTraceUnits.md",
@@ -357,6 +359,7 @@
       "lean/YaoNormDescent.lean"
     ],
     "scripts": [
+      "scripts/check_quartic_projection.py",
       "scripts/fourth_power_covers.py",
       "scripts/verify_base_divisor_orders.py",
       "scripts/verify_binomial_chords.py",
@@ -389,6 +392,7 @@
       "scripts/verify_cubic_pade_infinity.py",
       "scripts/verify_cubic_pair_trace.py",
       "scripts/verify_cubic_phase_contact.py",
+      "scripts/verify_cubic_phase_sets.py",
       "scripts/verify_cubic_phase_uniqueness.py",
       "scripts/verify_cubic_ramified.gp",
       "scripts/verify_cubic_ray_compensation.py",
@@ -455,6 +459,7 @@
       "scripts/verify_quadratic_phases.py",
       "scripts/verify_quartic_inertia.py",
       "scripts/verify_quartic_pairs.py",
+      "scripts/verify_quartic_power.py",
       "scripts/verify_quartic_trace_squares.py",
       "scripts/verify_quartic_trace_support.py",
       "scripts/verify_quartic_trace_units.py",
@@ -1625,6 +1630,31 @@
         }
       ],
       "remaining": "The argument leaves equality possible with a detecting pair. All-pair failure with fewer than two cubes outside six remains open above the improved radical range."
+    },
+    {
+      "id": "cancellation-of-larger-cubic-phase-sets",
+      "outcome": "proved",
+      "claim": "The product inequality extends to larger subsets. Every ordered triple has T₃/T₁>85/24. Four phases can add a restriction at lengths four and six, with explicit controls separating these from pair and triple bounds. At four phases and length at least eight, or at five or more phases, the direct cost already exceeds the specified gain. The inequalities accommodate all 22 phase labels as abstract weights.",
+      "proofs": [
+        "proofs/CubicPhaseSets.md",
+        "proofs/CubicTriple.md"
+      ],
+      "lean": [],
+      "scripts": [
+        "scripts/verify_cubic_phase_sets.py"
+      ],
+      "data": [],
+      "related": [
+        {
+          "relation": "extends",
+          "id": "cancellation-of-three-cubic-phases"
+        },
+        {
+          "relation": "depends_on",
+          "id": "height-separation-by-the-trace-of-a-cubic-quotient"
+        }
+      ],
+      "remaining": "These estimates permit arbitrarily separated heights. Arithmetic savings on the actual denominators and a separate upper height argument remain open."
     },
     {
       "id": "cancellation-of-three-cubic-phases",
@@ -9056,6 +9086,35 @@
       "remaining": "The universal transfer is unproved. A restriction on an equality would require the same target to carry every prime multiplicity of a proper power and to have a suitable even index. The natural forward image acquires a new coprime factor, and a rational dual lift supplies only the odd index three. The proved restrictions eliminate uses of the denominator theorem, without excluding a primitive Beal equality."
     },
     {
+      "id": "perfect-powers-in-nine-quartic-trace-fields",
+      "outcome": "proved",
+      "claim": "There is no such solution. The nine remaining pairs are excluded for all 43 prime divisors p between 5 and 199 distinct from m per pair by the simultaneous sieve. Published theorems handle p=3 and p=m, and parity excludes even a.",
+      "proofs": [
+        "proofs/QuarticTracePower.md"
+      ],
+      "lean": [],
+      "scripts": [
+        "scripts/check_quartic_projection.py",
+        "scripts/verify_quartic_power.py"
+      ],
+      "data": [],
+      "related": [
+        {
+          "relation": "depends_on",
+          "id": "ramified-exponent-in-quartic-sums"
+        },
+        {
+          "relation": "extends",
+          "id": "prime-classes-in-even-quartic-sums"
+        },
+        {
+          "relation": "depends_on",
+          "id": "unit-obstruction-in-even-quartic-sums"
+        }
+      ],
+      "remaining": "All prime factors of a could exceed 199. No general guarantee that enough split primes give empty intersections, no treatment of odd Z here and no uniform extension in m,W."
+    },
+    {
       "id": "perfect-powers-neighboring-an-even-integer-with-one-odd-prime",
       "outcome": "proved",
       "claim": "The unique such integer is N=26, with N−1=5² and N+1=3³.",
@@ -10171,6 +10230,26 @@
         }
       ],
       "remaining": "Requires the ramified exponent, the class test and the restriction on d."
+    },
+    {
+      "id": "ramified-exponent-in-quartic-sums",
+      "outcome": "proved",
+      "claim": "One must have m|d. This excludes m=5 with W=15,55,95 and m=7 with W=7,119 for every a≥3.",
+      "proofs": [
+        "proofs/QuarticTracePower.md"
+      ],
+      "lean": [],
+      "scripts": [
+        "scripts/verify_quartic_power.py"
+      ],
+      "data": [],
+      "related": [
+        {
+          "relation": "extends",
+          "id": "prime-classes-in-even-quartic-sums"
+        }
+      ],
+      "remaining": "The test alone leaves m not dividing W or m dividing d, and does not apply to odd targets."
     },
     {
       "id": "ramified-quadratic-prime-retained-at-an-exponent",

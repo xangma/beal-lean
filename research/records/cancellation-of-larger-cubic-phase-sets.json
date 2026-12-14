@@ -1,0 +1,26 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "cancellation-of-larger-cubic-phase-sets",
+  "question": "Can direct product cancellation on four or more cubic phases improve the pair and triple bounds or the absolute count?",
+  "source": "proofs/CubicPhaseSets.md",
+  "based_on": "17b001af83895e78c1092ec2179e66eac4dfb152",
+  "hypotheses": [
+    {"role": "setting", "statement": "Distinct candidates of the surviving primitive exponent-23 branch with P=8388607, a_i=1+69j_i, j_i≥1, h_i=±P^j_i, V_i³+Ph_i^69=Z_i^23. Order T_i=(log V_i)/23 increasingly and write X_i=a_i log P/3."},
+    {"role": "reported", "statement": "The cubic representation, common finite roots, phase formula, height bound and pair inequality of the three-phase comparison hold.", "source": "proofs/CubicTriple.md"},
+    {"role": "extra", "statement": "Set aside the at most one candidate with 23T_i≤46X_i/19. For nonvanishing and the inequality use weights with zero sum, zero phase sum modulo 23 and total absolute weight at most ten. Count the direct sum of ratio heights."}
+  ],
+  "claim": "The product inequality extends to larger subsets. Every ordered triple has T₃/T₁>85/24. Four phases can add a restriction at lengths four and six, with explicit controls separating these from pair and triple bounds. At four phases and length at least eight, or at five or more phases, the direct cost already exceeds the specified gain. The inequalities accommodate all 22 phase labels as abstract weights.",
+  "connection": "Locates which larger phase comparisons can add information. Does not improve the upper count or produce integer candidates.",
+  "method": "The earliest archimedean error dominates by pair spacing. Apply the product formula, compare costs by ordered support and construct two four-phase controls and a full 22-phase abstract model.",
+  "outcome": "proved",
+  "evidence": [
+    {"kind": "written_proof", "covers": "claim", "source": "proofs/CubicPhaseSets.md", "scope": "Nonvanishing for weights through ten, pair consequences, direct cost limitations and abstract weights. Longer weights use only the numerical cost comparison."},
+    {"kind": "computation", "covers": "support", "source": "scripts/verify_cubic_phase_sets.py", "command": "python3 -B scripts/verify_cubic_phase_sets.py", "domain": "Two rational four-phase profiles, all triples therein and their relations of length at most ten, four-term cost checks at lengths eight and ten.", "scope": "Verifies both profile separations and rational margins for dominance, spacing and redundancy."}
+  ],
+  "remaining": "These estimates permit arbitrarily separated heights. Arithmetic savings on the actual denominators and a separate upper height argument remain open.",
+  "related": [
+    {"relation": "extends", "id": "cancellation-of-three-cubic-phases"},
+    {"relation": "depends_on", "id": "height-separation-by-the-trace-of-a-cubic-quotient"}
+  ]
+}

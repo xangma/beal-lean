@@ -1,0 +1,32 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "perfect-powers-in-nine-quartic-trace-fields",
+  "question": "Can one simultaneous square class and power class in a quartic trace field exclude the nine remaining pairs at all heights for a finite range of prime exponents?",
+  "source": "proofs/QuarticTracePower.md",
+  "based_on": "17b001af83895e78c1092ec2179e66eac4dfb152",
+  "hypotheses": [
+    {"role": "setting", "statement": "Primitive V⁴+U^a=Z^m with V,U,Z>1 and a≥3. Write U^a=WY² with W squarefree."},
+    {"role": "extra", "statement": "Z even, m=5 or 7, W<128 and a has a prime divisor p≤199. For the finite sieve p≥5 and p≠m. No bound is imposed on the bases or on a itself."},
+    {"role": "reported", "statement": "The earlier unit and prime tests and the ramified exponent argument leave m=5 with W=7,31,71,111 and m=7 with W=15,47,79,95,127.", "source": "proofs/QuarticTracePower.md#scope"}
+  ],
+  "claim": "There is no such solution. The nine remaining pairs are excluded for all 43 prime divisors p between 5 and 199 distinct from m per pair by the simultaneous sieve. Published theorems handle p=3 and p=m, and parity excludes even a.",
+  "connection": "Covers the specified squarefree parts of the other summand at all heights, including U with arbitrary square factors. Together with the earlier degree 11, 13 and 17 exclusions this covers 67 parity-compatible pairs for the indicated exponent range.",
+  "method": "Certify principal ideals and fundamental units in nine real fields. Pair the square class of 2t with the pth power class of 4Z−t², allowing the correction above m. Test every projective direction at split primes. Intersect the permitted unit exponent vectors globally.",
+  "outcome": "proved",
+  "evidence": [
+    {"kind": "written_proof", "covers": "claim", "source": "proofs/QuarticTracePower.md", "scope": "Reduction of all solutions to the finite calculation, both possible ideal descriptions above m, the square and unit classes, projective scaling and treatment of zero residues. Includes endpoint references."},
+    {"kind": "computation", "covers": "support", "source": "scripts/verify_quartic_power.py", "command": "uv run scripts/verify_quartic_power.py --cross-check", "domain": "387 combinations of m,W,p, using 803 prime projections through q=842311 and 42424786 projective directions. cypari2 2.2.4, PARI 2.17.2, numpy 2.5.5.", "scope": "Full bnfcertify, principal generators, sign-compatible square classes and exhaustive finite direction tests. Every intersection is empty."},
+    {"kind": "computation", "covers": "support", "source": "scripts/check_quartic_projection.py", "command": "uv run scripts/verify_quartic_power.py --cross-check", "domain": "The same 803 projections and every allowed pair of classes.", "scope": "Second implementation using power residue symbols, the opposite chart and row reduction after subtraction. All exponent sets agree. Both implementations use the same algebraic reduction and certified fields."},
+    {"kind": "reference", "covers": "support", "source": "https://pari.math.u-bordeaux.fr/dochtml/html/General_number_fields.html#bnfcertify", "scope": "Certification of PARI class group and fundamental unit data."},
+    {"kind": "reference", "covers": "support", "source": "https://perso.imj-prg.fr/loic-merel/wp-content/uploads/merel-pub/winding.pdf#page=2", "scope": "Darmon–Merel, Main Theorem (2), for p=m."},
+    {"kind": "reference", "covers": "support", "source": "https://arxiv.org/pdf/1103.1979#page=2", "scope": "Siksek–Stoll, Theorem 1.1, for p=3 and m=5."},
+    {"kind": "reference", "covers": "support", "source": "https://arxiv.org/pdf/math/0508174#page=1", "scope": "Poonen–Schaefer–Stoll, Theorem 1.1, for p=3 and m=7."}
+  ],
+  "remaining": "All prime factors of a could exceed 199. No general guarantee that enough split primes give empty intersections, no treatment of odd Z here and no uniform extension in m,W.",
+  "related": [
+    {"relation": "depends_on", "id": "ramified-exponent-in-quartic-sums"},
+    {"relation": "extends", "id": "prime-classes-in-even-quartic-sums"},
+    {"relation": "depends_on", "id": "unit-obstruction-in-even-quartic-sums"}
+  ]
+}

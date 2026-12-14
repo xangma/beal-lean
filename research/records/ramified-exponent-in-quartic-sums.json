@@ -1,0 +1,24 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "ramified-exponent-in-quartic-sums",
+  "question": "Does the perfect-power condition force a new obstruction when the target exponent divides the squarefree part?",
+  "source": "proofs/QuarticTracePower.md#a-prime-dividing-the-squarefree-part",
+  "based_on": "17b001af83895e78c1092ec2179e66eac4dfb152",
+  "hypotheses": [
+    {"role": "setting", "statement": "Primitive V⁴+U^a=Z^m with V,U,Z>1, a≥3 and m≥5 prime. Write U^a=WY² with W squarefree."},
+    {"role": "extra", "statement": "Z even and m|W. Thus W≡7 mod 8 and a is odd. Put j=h(Q(√−W)) and take a generator (A+d√−W)/2 of the jth power of a prime above two."}
+  ],
+  "claim": "One must have m|d. This excludes m=5 with W=15,55,95 and m=7 with W=7,119 for every a≥3.",
+  "connection": "Five previously surviving pairs are excluded at arbitrary height by W|Y. The preceding tests had allowed arbitrary Y.",
+  "method": "Raise the quadratic factor to the class number and divide by the prescribed ratio of generators. Reduce the mth power modulo m in the ramified quadratic ring, where all mth powers are scalars.",
+  "outcome": "proved",
+  "evidence": [
+    {"kind": "written_proof", "covers": "claim", "source": "proofs/QuarticTracePower.md#a-prime-dividing-the-squarefree-part", "scope": "General divisibility including m dividing j, and its application to the five listed pairs."},
+    {"kind": "computation", "covers": "support", "source": "scripts/verify_quartic_power.py", "command": "uv run scripts/verify_quartic_power.py", "domain": "The five pairs in the ramified table.", "scope": "Recomputes the class number using reduced forms and verifies the norm and nonvanishing of both coordinates modulo m."}
+  ],
+  "remaining": "The test alone leaves m not dividing W or m dividing d, and does not apply to odd targets.",
+  "related": [
+    {"relation": "extends", "id": "prime-classes-in-even-quartic-sums"}
+  ]
+}
