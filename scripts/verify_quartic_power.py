@@ -110,9 +110,9 @@ def primes(m, w, g, a, limit=3000000):
             yield q, roots
 
 
-def projections(info, a, limit=3000000):
+def projections(info, a, limit=3000000, *, diagnostics=None):
     m, w, g, units, b, h, candidates = info
-    assert a <= 199 and limit <= 3000000 and m <= 7 and w <= 127
+    assert a <= 499 and limit <= 3000000 and m <= 7 and w <= 127
     for q, roots in primes(m, w, g, a, limit):
         assert q != m and len(set(roots)) == m and all(g(r) % q == 0 for r in roots)
 
@@ -153,6 +153,7 @@ def projections(info, a, limit=3000000):
         for u, base in candidates:
             assert all(ev(u)) and all(ev(base))
             groups.append((logs[ev(u)] % 2, logs[ev(base)] % a, set()))
+        counts = [{"points": 0, "h_zero": 0, "trace_zero": 0} for _ in groups]
         for start in range(0, q + 1, 32768):
             x = np.arange(start, min(q + 1, start + 32768), dtype=np.int64)[:, None]
             # (1:x) followed by (0:1).
@@ -164,11 +165,15 @@ def projections(info, a, limit=3000000):
             vals = (disc - t * t) % q
             assert np.all((vals == 0).sum(axis=1) <= 1)
             parity = logs[t] % 2
-            for sq, mult, allowed in groups:
+            for (sq, mult, allowed), count in zip(groups, counts):
                 ok = np.all((parity == sq) | (t == 0), axis=1) | np.all(
                     (parity != sq) | (t == 0), axis=1
                 )
                 v = vals[ok]
+                if diagnostics is not None:
+                    count["points"] += len(v)
+                    count["h_zero"] += int((v == 0).sum())
+                    count["trace_zero"] += int((t[ok] == 0).sum())
                 co = ((logs[v] - mult) % a) @ inv.T % a
                 allowed.update(map(tuple, co.tolist()))
                 # A zero has unknown unit part. Include all a possibilities.
@@ -184,6 +189,8 @@ def projections(info, a, limit=3000000):
                 a,
                 q,
             )
+        if diagnostics is not None:
+            diagnostics.append(counts)
         yield q, [r[2] for r in groups]
 
 

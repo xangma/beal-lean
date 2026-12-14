@@ -1,18 +1,18 @@
 {
   "summary": {
-    "total_records": 519,
+    "total_records": 521,
     "outcomes": {
       "bounded": 4,
       "inconclusive": 41,
       "open": 42,
-      "proved": 421,
+      "proved": 423,
       "refuted": 11
     },
     "active_cone_counts": {
-      "proofs": 251,
+      "proofs": 253,
       "lean": 87,
-      "scripts": 144,
-      "data": 4
+      "scripts": 146,
+      "data": 5
     }
   },
   "active_file_cone": {
@@ -192,8 +192,10 @@
       "proofs/PrimitivePowerAmplification.md",
       "proofs/QuadraticPhases.md",
       "proofs/QuadraticPowerDescent.md",
+      "proofs/QuarticExponentPlace.md",
       "proofs/QuarticInertia.md",
       "proofs/QuarticPairs.md",
+      "proofs/QuarticProjectionBounds.md",
       "proofs/QuarticTraceField.md",
       "proofs/QuarticTracePower.md",
       "proofs/QuarticTraceSquares.md",
@@ -457,9 +459,11 @@
       "scripts/verify_prime_degree_lattice.py",
       "scripts/verify_projected_phases.py",
       "scripts/verify_quadratic_phases.py",
+      "scripts/verify_quartic_exponent_place.py",
       "scripts/verify_quartic_inertia.py",
       "scripts/verify_quartic_pairs.py",
       "scripts/verify_quartic_power.py",
+      "scripts/verify_quartic_range.py",
       "scripts/verify_quartic_trace_squares.py",
       "scripts/verify_quartic_trace_support.py",
       "scripts/verify_quartic_trace_units.py",
@@ -508,6 +512,7 @@
       "data/Canonical31Adjoints.json.xz",
       "data/DescentField31.json.xz",
       "data/TorusUnits19.json",
+      "data/quartic_power_211_499.json",
       "data/quartic_trace_units.json"
     ]
   },
@@ -9088,14 +9093,15 @@
     {
       "id": "perfect-powers-in-nine-quartic-trace-fields",
       "outcome": "proved",
-      "claim": "There is no such solution. The nine remaining pairs are excluded for all 43 prime divisors p between 5 and 199 distinct from m per pair by the simultaneous sieve. Published theorems handle p=3 and p=m, and parity excludes even a.",
+      "claim": "There is no such solution. The nine remaining pairs are excluded for all 92 prime divisors p between 5 and 499 distinct from m per pair by the simultaneous sieve. Published theorems handle p=3 and p=m, and parity excludes even a.",
       "proofs": [
         "proofs/QuarticTracePower.md"
       ],
       "lean": [],
       "scripts": [
         "scripts/check_quartic_projection.py",
-        "scripts/verify_quartic_power.py"
+        "scripts/verify_quartic_power.py",
+        "scripts/verify_quartic_range.py"
       ],
       "data": [],
       "related": [
@@ -9112,7 +9118,7 @@
           "id": "unit-obstruction-in-even-quartic-sums"
         }
       ],
-      "remaining": "All prime factors of a could exceed 199. No general guarantee that enough split primes give empty intersections, no treatment of odd Z here and no uniform extension in m,W."
+      "remaining": "All prime factors of a could exceed 499. No general guarantee that enough split primes give empty intersections, no treatment of odd Z here and no uniform extension in m,W."
     },
     {
       "id": "perfect-powers-neighboring-an-even-integer-with-one-odd-prime",
@@ -12018,6 +12024,27 @@
       "remaining": "The fraction 9240/12167 exceeds 17/23. No obstruction here prevents all required orbits from occurring. An independent incompatibility or height bound is still needed."
     },
     {
+      "id": "size-of-the-split-prime-trace-test",
+      "outcome": "proved",
+      "claim": "Among good split primes the relative density of full rank is the product of 1−p^(−i) for 1≤i<m. For d=2^(m−1) the square passes N weighted by subtracting half the trace-zero passes differ from (q+1)/d by at most (m/2−2+2/d)√q. At full rank there are at most N+(p−1)h vectors, with h in {0,1,m} the number of H-zero passes. With or without full rank every vector passes once q+1>2G√q+B* for the explicit genus and boundary in the proof.",
+      "proofs": [
+        "proofs/QuarticProjectionBounds.md",
+        "proofs/QuarticTracePower.md"
+      ],
+      "lean": [],
+      "scripts": [
+        "scripts/verify_quartic_range.py"
+      ],
+      "data": [],
+      "related": [
+        {
+          "relation": "extends",
+          "id": "perfect-powers-in-nine-quartic-trace-fields"
+        }
+      ],
+      "remaining": "No guarantee of a conflicting set of small primes uniformly in p. Small fractions can overlap."
+    },
+    {
       "id": "small-groups-for-one-trace-quotient",
       "outcome": "proved",
       "claim": "For every such choice, 1+h(P)≤exp(8F)(mr)^(128r) ∏ h(η_i). No factor exponential in the cyclotomic degree is required at a large local value of P.",
@@ -14099,6 +14126,31 @@
         }
       ],
       "remaining": "For a general counterexample, no second all-nonunit power triple on these bases and no unit-plus-product equality in these generators has been forced. Individual primes dividing a binomial cannot substitute for the required whole-base multiplicities."
+    },
+    {
+      "id": "unit-vectors-at-the-quartic-exponent-prime",
+      "outcome": "proved",
+      "claim": "At least one projective direction at p satisfies the quotient congruence (2) and the residue square condition. Under the spanning hypothesis the vectors lie in at most p+1 affine lines per class, hence number at most p(p+1). For (5,31) and (7,127) the direction (W:1) admits n=0 in both the split and exponent power tests alone for every admissible p with the certified generator choice.",
+      "proofs": [
+        "proofs/QuarticExponentPlace.md",
+        "proofs/QuarticTracePower.md"
+      ],
+      "lean": [],
+      "scripts": [
+        "scripts/verify_quartic_exponent_place.py"
+      ],
+      "data": [],
+      "related": [
+        {
+          "relation": "depends_on",
+          "id": "perfect-powers-in-nine-quartic-trace-fields"
+        },
+        {
+          "relation": "depends_on",
+          "id": "size-of-the-split-prime-trace-test"
+        }
+      ],
+      "remaining": "Rank is checked only in the stated range. There is no proof of a conflicting small split prime for every larger p, with or without the rank hypothesis."
     },
     {
       "id": "unramified-combinations-of-binomial-factor-ratios",

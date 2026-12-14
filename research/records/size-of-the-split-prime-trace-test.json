@@ -1,0 +1,28 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "size-of-the-split-prime-trace-test",
+  "question": "For a fixed exponent prime, how many unit vectors can a split prime admit, how frequent is full rank and can arbitrarily large split primes still exclude a vector?",
+  "source": "proofs/QuarticProjectionBounds.md",
+  "based_on": "92b2f79990d02f899acf770b05a5fe11576aabe8",
+  "hypotheses": [
+    {"role": "setting", "statement": "Fix one of the nine quartic trace fields, an allowed pair (u,C) and any prime p≥5 different from m."},
+    {"role": "reported", "statement": "For a primitive V⁴+U^a=Z^m with even Z, squarefree part W of U^a in these fields and p dividing a, one unit vector must pass at every good split prime for a single class pair.", "source": "proofs/QuarticTracePower.md#two-power-conditions-in-one-field"},
+    {"role": "extra", "statement": "Use odd primes q prime to mW, q≡1 mod p, with distinct full splitting of g, defined reductions and invertible class representatives. The local vector count assumes the augmented matrix has full rank."}
+  ],
+  "claim": "Among good split primes the relative density of full rank is the product of 1−p^(−i) for 1≤i<m. For d=2^(m−1) the square passes N weighted by subtracting half the trace-zero passes differ from (q+1)/d by at most (m/2−2+2/d)√q. At full rank there are at most N+(p−1)h vectors, with h in {0,1,m} the number of H-zero passes. With or without full rank every vector passes once q+1>2G√q+B* for the explicit genus and boundary in the proof.",
+  "connection": "Explains the sparsity of useful local sets and limits the search for each fixed p. Infinitely many full-rank primes alone cannot force a Beal exclusion.",
+  "method": "Use disjoint zeros of the trace and difference forms, double covers for the weighted count, a geometrically connected simultaneous radical cover for the ceiling, and the affine action on the conjugates of the fundamental units for the density.",
+  "outcome": "proved",
+  "evidence": [
+    {"kind": "written_proof", "covers": "claim", "source": "proofs/QuarticProjectionBounds.md", "scope": "Character estimate, exceptional zero counts, genus, boundary and relative density in the nine fields for arbitrary indicated p."},
+    {"kind": "computation", "covers": "support", "source": "scripts/verify_quartic_range.py", "command": "uv run scripts/verify_quartic_range.py --cross-check", "domain": "All 886 projections for the 441 triples in data/quartic_power_211_499.json and every class choice.", "scope": "Checks the squared count inequality, exceptional zero alternatives, local size bound and nonemptiness. No extrapolation in p."},
+    {"kind": "reference", "covers": "support", "source": "https://www.ctnt-summer.math.uconn.edu/wp-content/uploads/sites/1632/2020/06/Notes__Curves_over_Finite_Fields_Final.pdf#page=8", "scope": "Hasse–Weil point count for curves."},
+    {"kind": "reference", "covers": "support", "source": "https://math.mit.edu/classes/18.785/2018fa/LectureNotes20.pdf#page=5", "scope": "Kummer pairing for classes modulo powers."},
+    {"kind": "reference", "covers": "support", "source": "https://math.mit.edu/classes/18.785/2021fa/LectureNotes28.pdf#page=6", "scope": "Chebotarev density theorem for conjugation-stable subsets."}
+  ],
+  "remaining": "No guarantee of a conflicting set of small primes uniformly in p. Small fractions can overlap.",
+  "related": [
+    {"relation": "extends", "id": "perfect-powers-in-nine-quartic-trace-fields"}
+  ]
+}

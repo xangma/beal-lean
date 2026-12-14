@@ -1,0 +1,26 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "unit-vectors-at-the-quartic-exponent-prime",
+  "question": "How much does reduction at the exponent prime itself restrict the global unit vector, even at nonsplit primes or primes dividing U?",
+  "source": "proofs/QuarticExponentPlace.md",
+  "based_on": "92b2f79990d02f899acf770b05a5fe11576aabe8",
+  "hypotheses": [
+    {"role": "setting", "statement": "Primitive V⁴+U^a=Z^m with bases greater than one, Z even, a≥3 and (m,W) in the nine remaining pairs, with W the squarefree part of U^a. Let p≥5 divide a."},
+    {"role": "reported", "statement": "One allowed pair (u,C) and one global unit vector n satisfy both power conditions in the trace field.", "source": "proofs/QuarticTracePower.md#two-power-conditions-in-one-field"},
+    {"role": "extra", "statement": "Assume p does not divide mW, g is squarefree modulo p, the coefficients are integral there and u,C are units. Only the affine line bound requires the unit logarithms together with 1 to span the residue algebra."}
+  ],
+  "claim": "At least one projective direction at p satisfies the quotient congruence (2) and the residue square condition. Under the spanning hypothesis the vectors lie in at most p+1 affine lines per class, hence number at most p(p+1). For (5,31) and (7,127) the direction (W:1) admits n=0 in both the split and exponent power tests alone for every admissible p with the certified generator choice.",
+  "connection": "The congruence paired with a single suitable split prime excludes every one of the 441 cases from 211 through 499. The fixed direction identifies a limitation of the power condition alone.",
+  "method": "Compute a Fermat quotient modulo p² in the residue algebra. Account for zero components by valuation, project away two unknown lift coordinates and impose the square condition at the same direction.",
+  "outcome": "proved",
+  "evidence": [
+    {"kind": "written_proof", "covers": "claim", "source": "proofs/QuarticExponentPlace.md", "scope": "Necessary congruence for all indicated p, rank-conditional bound, residue square condition and explicit power-only witness for the two stated fields."},
+    {"kind": "computation", "covers": "support", "source": "scripts/verify_quartic_exponent_place.py", "command": "uv run scripts/verify_quartic_exponent_place.py", "domain": "All nine fields and all primes 211 through 499. PARI with seed 1 and the same fundamental units and prime generator choices as the split replay.", "scope": "Checks the two exact generator identities, square signs for the direction at six split primes and rank for all 441 triples. Of 2592688 vectors counted by class at the first split primes, 25 survive (2) and 13 also pass the square condition. One split prime chosen from the first three suffices with p in every case."}
+  ],
+  "remaining": "Rank is checked only in the stated range. There is no proof of a conflicting small split prime for every larger p, with or without the rank hypothesis.",
+  "related": [
+    {"relation": "depends_on", "id": "perfect-powers-in-nine-quartic-trace-fields"},
+    {"relation": "depends_on", "id": "size-of-the-split-prime-trace-test"}
+  ]
+}

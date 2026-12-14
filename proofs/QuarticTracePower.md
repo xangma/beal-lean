@@ -12,7 +12,7 @@ Write $U^a=WY^2$ with $W$ squarefree. Necessarily $W\equiv7\pmod8$, so $a$ must 
 
 **There are no solutions at any height** for the following parameters.
 
-* For $m=5,7$ and $W<128$, it suffices that $a$ have a prime divisor at most 199.
+* For $m=5,7$ and $W<128$, it suffices that $a$ have a prime divisor at most 499.
 * For $m=5,7$ in that range, the only pairs left open for unrestricted $a\ge3$ are $m=5$ with $W=7,31,71,111$ and $m=7$ with $W=15,47,79,95,127$.
 * The [previous unit proof](QuarticTraceUnits.md#exclusions) already covers $m=11,13$ with $W<128$ and $m=17$ with $W<64$ for all $a\ge3$.
 
@@ -40,7 +40,7 @@ All five fail. The replay uses the previous reduced-form calculation of $j$. Odd
 
 ## Two power conditions in one field
 
-For the nine other pairs $m\nmid jW$. Fix a prime divisor $p$ of $a$ with $5\le p\le199$ and $p\ne m$. Keep $U^a$ unchanged. We need only $p\mid a$. Use the [trace field construction](QuarticTraceUnits.md#fixing-the-field)
+For the nine other pairs $m\nmid jW$. Fix a prime divisor $p$ of $a$ with $5\le p\le499$ and $p\ne m$. Keep $U^a$ unchanged. We need only $p\mid a$. Use the [trace field construction](QuarticTraceUnits.md#fixing-the-field)
 $$
  b^m=f,\quad c'=Z/b,\quad t=b+c',\quad F=\mathbb Q(t),
  \quad \beta=b^j/y,\quad T=\beta+\beta^{-1},\quad X=2^c T,\quad c=\lceil j/m\rceil .
@@ -87,7 +87,7 @@ Use primes where adjoining the all-ones column makes the matrix invertible. Its 
 
 ## Exact replay and endpoints
 
-Run `uv run scripts/verify_quartic_power.py --cross-check`. The main calculation uses a checked primitive root table and the chart $(1:x)$ plus its omitted point. The second calculation uses $(x:1)$ and its omitted point, Euler's criterion, the $(q-1)/p$ power map and row reduction on differences from the last coordinate. It compares the entire set of vectors for each pair of classes at each selected prime. The calculations share the certified number fields and the algebraic reduction. All vectorized modular arithmetic uses signed 64-bit integers. The search has $q<3\cdot10^6$, and the largest unreduced quadratic expression is bounded by $4(1+127q^2)+q^2<2^{63}$. Matrix products have dimension at most seven and entries reduced modulo $p$ or differences of such entries.
+Run `uv run scripts/verify_quartic_power.py --cross-check`. The main calculation uses a checked primitive root table and the chart $(1:x)$ plus its omitted point. The second calculation uses $(x:1)$ and its omitted point, a table of nonzero squares, Euler's criterion for class representatives, the $(q-1)/p$ power map and row reduction on differences from the last coordinate. It compares the entire set of vectors for each pair of classes at each selected prime. The calculations share the certified number fields and the algebraic reduction. All vectorized modular arithmetic uses signed 64-bit integers. The search has $q<3\cdot10^6$, and the largest unreduced quadratic expression is bounded by $4(1+127q^2)+q^2<2^{63}$. Matrix products have dimension at most seven and entries reduced modulo $p$ or differences of such entries.
 
 | $m$ | $W$ | Pairs $(u,C)$ tested | Prime projections for 43 exponents | Largest $q$ |
 |---|---|---|---|---|
@@ -101,8 +101,28 @@ Run `uv run scripts/verify_quartic_power.py --cross-check`. The main calculation
 | 7 | 95 | 6 | 87 | 344987 |
 | 7 | 127 | 1 | 86 | 741509 |
 
-All 387 cases give empty intersections for every allowed pair. The two implementations agree on all 803 projections covering 42,424,786 projective directions before multiplication by the number of class choices. This computation enumerates residues, with no bound on the bases.
+All 387 cases through 199 give empty intersections for every allowed pair. The two implementations agree on all 803 projections covering 42,424,786 projective directions before multiplication by the number of class choices. This computation enumerates residues, with no bound on the bases.
+
+## Extension through 499
+
+Run `uv run scripts/verify_quartic_range.py --cross-check` with the [recorded primes and counts](../data/quartic_power_211_499.json). This covers all 49 primes from 211 to 499 in each field, completing 92 distinct prime labels per field together with the first run. Both finite-field implementations agree on the entire local sets for 886 more projections, covering 171,091,622 directions.
+
+| $m$ | $W$ | Projections | Largest $q$ |
+|---|---|---:|---:|
+| 5 | 7 | 98 | 680209 |
+| 5 | 31 | 101 | 505201 |
+| 5 | 71 | 98 | 1437959 |
+| 5 | 111 | 99 | 707981 |
+| 7 | 15 | 98 | 1611079 |
+| 7 | 47 | 98 | 1923293 |
+| 7 | 79 | 98 | 1208521 |
+| 7 | 95 | 98 | 1359329 |
+| 7 | 127 | 98 | 1394177 |
+
+Every one of the 441 cases has a two-prime exclusion. In 437 the first two primes suffice. For $m=5$ with $(W,p)=(31,211),(31,251),(31,379),(111,251)$ the first two leave one vector each. In all four cases the first and third alone have empty intersection. The [size estimates](QuarticProjectionBounds.md) explain the small local sets. A [second approach](QuarticExponentPlace.md) also excludes each of these 441 cases with one suitably chosen split prime together with the prime $p$ itself.
+
+## Endpoints and remaining cases
 
 If $p=m$, write $Z^m+(-U^{a/m})^m=(V^2)^2$ and apply [Darmon–Merel, Main Theorem (2)](https://perso.imj-prg.fr/loic-merel/wp-content/uploads/merel-pub/winding.pdf#page=2). For $3\mid a$ and $m=5$, apply [Siksek–Stoll, Theorem 1.1](https://arxiv.org/pdf/1103.1979#page=2) with signed fifth base $-Z$. For $3\mid a$ and $m=7$, the positive nonzero triples in [Poonen–Schaefer–Stoll, Theorem 1.1](https://arxiv.org/pdf/math/0508174#page=1) have odd seventh base, whereas $Z$ is even. Thus the smaller and repeated prime cases are covered separately.
 
-The sieve gives no upper bound on $p$. The nine pairs for which all prime factors of $a$ exceed 199, odd $Z$, and other ranges of $m,W$ are outside this exclusion.
+The sieve gives no upper bound on $p$. The nine pairs for which all prime factors of $a$ exceed 499, odd $Z$, and other ranges of $m,W$ are outside this exclusion.

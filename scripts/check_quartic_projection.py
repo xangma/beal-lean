@@ -66,6 +66,12 @@ def direct_sets(info, a, q, roots):
         (power(values(e), (q - 1) // 2, q), character(values(base)))
         for e, base in candidates
     ]
+    # Tabulate the Euler signs directly from the nonzero squares. This
+    # avoids repeated modular exponentiation for millions of directions.
+    squares = np.arange(1, (q + 1) // 2, dtype=np.int64)
+    quadratic = np.full(q, q - 1, dtype=np.int64)
+    quadratic[0] = 0
+    quadratic[squares * squares % q] = 1
     for start in range(0, q + 1, 65536):
         x = np.arange(start, min(q + 1, start + 65536), dtype=np.int64)[:, None]
         # (x:1), then (1:0)
@@ -74,7 +80,7 @@ def direct_sets(info, a, q, roots):
         if x[-1, 0] == q:
             t[-1] = L
             norm[-1] = 1
-        signs = power(t, (q - 1) // 2, q)
+        signs = quadratic[t]
         for allowed, (square, base) in zip(vectors, tests):
             test = signs * square % q
             good = (~np.any(test == 1, axis=1)) | (~np.any(test == q - 1, axis=1))
