@@ -891,6 +891,10 @@ python3 -B verify_binomial_gap.py
 uv run --with-requirements research/requirements.txt python -B verify_research_records.py
 ```
 
+## Rank-one exponent of the cubic unit ratio
+
+On the irrational cubic missing-root branch let $L=K(\xi_m,x)$, $n=[L:\mathbb Q]$ and $B$ be the largest prime of $U$. For the conjugate unit ratio $\gamma=\tau(u)/\tau^{-1}(u)$, any expression $\gamma=\omega\eta^D$ in $L$ with $\omega$ torsion satisfies $D\le512n^4B^8$. A local Frobenius comparison over $K$ controls large multiplicities without using the full residue size in $L$. Existence of a sufficiently small generator remains open. [Proof and prime depths](RankOneCubicRatio.md) · [Research record](research/records/rank-one-exponent-of-the-cubic-unit-ratio.json)
+
 ## Trace and denominator on the missing cubic root branch
 
 The relative norm-one unit, trace identities and exact denominator survive removal of the $m$th-power companion. Primitive two-power controls realize $\log(1+h(P))=m^2\log m-\log m+O(1)$ at fixed $\log\operatorname{rad}U$. They ramify outside $3mU$, where the genuine equation requires unramifiedness. The trace comparison alone gives no improved height bound. [Proof](CubicTraceUnit.md) · [Trace and ramification](research/records/cubic-trace-unit-and-ramification.json) · [Relaxed controls](research/records/relaxed-controls-for-the-cubic-trace-unit.json)
