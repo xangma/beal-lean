@@ -942,6 +942,12 @@ For odd $k$, every nontorsion product $z$ of conjugates of $u$ or root of such a
 
 The [fixed-field control](proofs/TraceOrbit.md#fixed-ambient-regulator-and-growing-orbit-covolumes) shows that the ambient regulators, all finite valuations and bounded extraction alone allow unbounded orbit covolume. These units can fail the exact inverse trace identity and are not Beal solutions. [Counterexample record](research/records/fixed-field-controls-for-the-orbit-regulator.json)
 
+## Ramification in four degrees and a test on the multiplier
+
+For pairwise coprime positive $N,V,Z$ satisfying $V^k-\varepsilon N=\delta Z^m$ in any placement, let $N=m^e d^k$, $e\ge3$, $(e,k)=1$, $m\nmid d$. Take prime $m$ in $[19,101],[29,101],[37,101],[53,73]$ for $k=3,4,5,7$ respectively. In all 57 pairs **$e\ge k+1$ and $d=1$ is impossible**, with no upper bound on $V$.
+
+Let $D$ contain the full prime powers of $d$ passing the [factor degree test](proofs/RamifiedBinomialClasses.md#statement) and put $B=d/D$. Then $D>m^{1/7+(m-k-1)(e-k-1)/k}B^{(m-2k)/\binom{k}{2}-1}$. A logarithmic derivative modulo $m$ detects the unit class. The discriminant charges primes where two conjugates coincide. [Proof](proofs/RamifiedBinomialClasses.md) · [Research record](research/records/ramified-binomial-classes-and-distinct-reductions.json) · [Class, rank and endpoint checks](scripts/verify_ramified_classes.gp)
+
 ## Cubic units with varying radicands and exponents
 
 Let $P=b^3-1$ be cube-free with $b\equiv2\bmod6$ and let $N=P^a d^3$, $a\ge2$, $3\nmid a$, $d\ge1$. Consider pairwise coprime positive $N,V,Z$ with $V^3-\varepsilon N=\delta Z^m$ in any placement.
@@ -955,6 +961,8 @@ For $b\ge8$, if prime $m\ge73$ divides $P$ and avoids that class number, **there
 Put $P=2^{23}-1=47\cdot178481$. For pairwise coprime positive $N,V,Z$ with $V^3-\varepsilon N=\delta Z^{23}$, $N=P^a d^3$, $a\ge2$, $3\nmid a$ and $d\ge1$, one has $\max(N,V^3)>P^{201a/100}$. For $d\le P^{101a/300}$ the cube exceeds this threshold. The class number of $\mathbb Q(\sqrt[3]P)$ divides 105. A Cauchy estimate improves the exponent from $11/8$. [Sharper proof](proofs/CubicPade23Sharp.md) · [Earlier proof](proofs/CubicPade23.md) · [Research record](research/records/cubic-pade-exclusion-at-23.json) · [Class check](scripts/verify_cubic_pade_23.gp) · [Rational estimates](scripts/verify_cubic_family.py)
 
 For $d=T^{23}$ with $1\le T\le P^{a/200}$, every remaining candidate satisfies $a\equiv1\bmod69$, class $i=1$ and nonzero phase $t$. The [infinite-place comparison](proofs/CubicPadeInfinity.md) at worker revision `7a7c4dc` excludes the centered branch in combination with the sharper lower bound and split residue tests. [Sieve proof](proofs/CubicClassSieve.md) · [Sieve record](research/records/surviving-cubic-class-at-23.json) · [Phase record](research/records/infinite-places-of-the-cubic-comparison-at-23.json) · [Residue replay](scripts/verify_cubic_class_sieve.py) · [Phase replay](scripts/verify_cubic_pade_infinity.py)
+
+For $T=1$, $a=1+69j$, $j\ge1$, the worker's calculation at revision `32c3b42` forces a product of full prime powers in $V+\varepsilon P^{23j}$ exceeding $(P/2048)V^{17/23}$. Their primes are $1\bmod69$ and split completely in $\mathbb Q(\sqrt[3]P)$. Separate primitive local points exist at every finite set of primes for either parity of $Z$. The size of that split part remains uncontrolled from above. [Proof](proofs/CubicReferenceDifference.md) · [Research record](research/records/prime-powers-in-the-cubic-reference-difference.json) · [Local checks](scripts/verify_cubic_reference_difference.py)
 
 ## Comparing two representatives and clearing cubic phases
 

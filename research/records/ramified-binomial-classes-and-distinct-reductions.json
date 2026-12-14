@@ -1,0 +1,53 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "ramified-binomial-classes-and-distinct-reductions",
+  "question": "Does ramification force a global root in degrees beyond three, and how much of a multiplier must support distinct reductions?",
+  "source": "proofs/RamifiedBinomialClasses.md",
+  "based_on": "6edf5784b37ac2ae6b515545f3f69d6bd9572c85",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Pairwise coprime positive integers N,V,Z satisfying V^k−εN=δZ^m with either sign in each position."
+    },
+    {
+      "role": "extra",
+      "statement": "N=m^e d^k with integers e≥3, d≥1, gcd(e,k)=1 and m∤d. Prime m in [19,101], [29,101], [37,101], [53,73] for k=3,4,5,7 respectively. Put s=1 for odd k and s=ε otherwise."
+    },
+    {
+      "role": "setting",
+      "statement": "D is the product of full prime powers of d at q∤k for which the factor degrees of x^k−sm modulo q are all 1 if r=ord_m(q)=1, or all r apart from at most one linear factor if r>1. B=d/D, b=k(k−1)/2."
+    }
+  ],
+  "claim": "Necessarily e≥k+1 and D>m^(1/7+(m−k−1)(e−k−1)/k) B^((m−2k)/b−1). In fact this holds with D restricted to the primes where all conjugates of the resulting integral root have distinct reductions, and B adjusted accordingly.",
+  "connection": "Excludes N=m^e in all placements for the 57 pairs under the exponent assumptions, without bounding V. Also excludes N=(m^u t^k)^a with a>2, u≥1, au coprime to k and m∤t whenever the necessary inequality fails at e=au and d=t^a.",
+  "method": "Project logarithmic derivatives of S-units modulo m. Use dyadic valuation rows and a split test at 389 for exceptional quartics. Bound the discriminant from coincident reductions and compare conjugate moduli at infinity.",
+  "outcome": "proved",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "proofs/RamifiedBinomialClasses.md",
+      "scope": "Class reduction, both quartic signs and parities, local coefficient and Frobenius tests, the discriminant and norm inequalities, and the application of the finite certificates to unbounded e,d,V,Z."
+    },
+    {
+      "kind": "computation",
+      "covers": "support",
+      "source": "scripts/verify_ramified_classes.gp",
+      "command": "gp -fq -s 128M scripts/verify_ramified_classes.gp",
+      "domain": "PARI/GP 2.15.4 over all 57 pairs in the four prime intervals, 74 fields including both quartic signs, all permitted projections, eight dyadic systems and 390 projective choices per surviving class modulo 389.",
+      "scope": "Certifies class number multiples coprime to m, ideal support, requisite ranks, the two exceptional character vectors with no survivors and the strict integer inequality at e=k+1."
+    }
+  ],
+  "remaining": "The table does not establish the rank or class hypotheses for arbitrary primes. Multipliers with enough prime powers passing the factor test remain possible. This does not treat general selected bases.",
+  "related": [
+    {
+      "relation": "extends",
+      "id": "ramified-cubic-unit-exclusions"
+    },
+    {
+      "relation": "extends",
+      "id": "mass-of-order-primes-from-a-binomial-factor-root"
+    }
+  ]
+}

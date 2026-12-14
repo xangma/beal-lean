@@ -1,17 +1,17 @@
 {
   "summary": {
-    "total_records": 474,
+    "total_records": 476,
     "outcomes": {
       "bounded": 4,
       "inconclusive": 41,
       "open": 42,
-      "proved": 376,
+      "proved": 378,
       "refuted": 11
     },
     "active_cone_counts": {
-      "proofs": 217,
+      "proofs": 219,
       "lean": 87,
-      "scripts": 117,
+      "scripts": 119,
       "data": 3
     }
   },
@@ -58,6 +58,7 @@
       "proofs/CubicPairDetection.md",
       "proofs/CubicPhaseContact.md",
       "proofs/CubicRamifiedExclusion.md",
+      "proofs/CubicReferenceDifference.md",
       "proofs/CubicSupport.md",
       "proofs/CubicTargetAtThree.md",
       "proofs/CubicTraceUnit.md",
@@ -171,6 +172,7 @@
       "proofs/QuadraticPowerDescent.md",
       "proofs/QuarticInertia.md",
       "proofs/RadicalInertia.md",
+      "proofs/RamifiedBinomialClasses.md",
       "proofs/RankOneCubicRatio.md",
       "proofs/RationalCubePartitions.md",
       "proofs/RealQuadraticTraces.md",
@@ -350,6 +352,7 @@
       "scripts/verify_cubic_pade_infinity.py",
       "scripts/verify_cubic_phase_contact.py",
       "scripts/verify_cubic_ramified.gp",
+      "scripts/verify_cubic_reference_difference.py",
       "scripts/verify_cubic_target_conductors.gp",
       "scripts/verify_cubic_trace_unit.py",
       "scripts/verify_cubic_unit_heights.py",
@@ -403,6 +406,7 @@
       "scripts/verify_paired_square_targets.py",
       "scripts/verify_power_s_unit.gp",
       "scripts/verify_quartic_inertia.py",
+      "scripts/verify_ramified_classes.gp",
       "scripts/verify_rank_one_cubic_ratio.py",
       "scripts/verify_rational_cube_partitions.py",
       "scripts/verify_reciprocal_radical.py",
@@ -8597,6 +8601,35 @@
       "remaining": "After absorbing powers already in the bases the left exponents can still be coprime. In that case the prime count can be vacuous."
     },
     {
+      "id": "prime-powers-in-the-cubic-reference-difference",
+      "outcome": "proved",
+      "claim": "The product of full prime powers in R away from 2,3,23 with three distinct nontrivial reductions of c/h exceeds (P/2048)V^(17/23). All such primes split completely and are 1 modulo 69. Requiring nontrivial product still gives more than (P/8192)V^(14/23). For each j and sign there are separate primitive finite local lifts at any finite set of primes with either parity of Z.",
+      "proofs": [
+        "proofs/CubicClassSieve.md",
+        "proofs/CubicReferenceDifference.md"
+      ],
+      "lean": [],
+      "scripts": [
+        "scripts/verify_cubic_reference_difference.py"
+      ],
+      "data": [],
+      "related": [
+        {
+          "relation": "depends_on",
+          "id": "surviving-cubic-class-at-23"
+        },
+        {
+          "relation": "extends",
+          "id": "infinite-places-of-the-cubic-comparison-at-23"
+        },
+        {
+          "relation": "consults",
+          "id": "mass-of-order-primes-from-a-binomial-factor-root"
+        }
+      ],
+      "remaining": "No independent upper bound on the completely split part of R. The local controls do not enforce the archimedean phase and size on one global element. No exclusion of the surviving class follows."
+    },
+    {
       "id": "prime-size-in-each-term-with-bounded-retained-primes",
       "outcome": "proved",
       "claim": "There is an effective absolute C with log log H < Cp max{Q,p(L+log p)}. If log log H ≥ Cp²(L+log p), each of the three terms has its own prime outside S greater than (log log H)/(Cp), with depth divisible by lcm(p,r) for each actual label r there. An effective height ceiling depending only on p,L follows, in particular, when a companion with label r≠p has a pth-power-free base outside S.",
@@ -9181,6 +9214,30 @@
       "data": [],
       "related": [],
       "remaining": "Reducible or unramified orderings and the other signatures require their own tests. A local splitting decision alone does not give a nontrivial global class."
+    },
+    {
+      "id": "ramified-binomial-classes-and-distinct-reductions",
+      "outcome": "proved",
+      "claim": "Necessarily e≥k+1 and D>m^(1/7+(m−k−1)(e−k−1)/k) B^((m−2k)/b−1). In fact this holds with D restricted to the primes where all conjugates of the resulting integral root have distinct reductions, and B adjusted accordingly.",
+      "proofs": [
+        "proofs/RamifiedBinomialClasses.md"
+      ],
+      "lean": [],
+      "scripts": [
+        "scripts/verify_ramified_classes.gp"
+      ],
+      "data": [],
+      "related": [
+        {
+          "relation": "extends",
+          "id": "ramified-cubic-unit-exclusions"
+        },
+        {
+          "relation": "extends",
+          "id": "mass-of-order-primes-from-a-binomial-factor-root"
+        }
+      ],
+      "remaining": "The table does not establish the rank or class hypotheses for arbitrary primes. Multipliers with enough prime powers passing the factor test remain possible. This does not treat general selected bases."
     },
     {
       "id": "ramified-cubic-unit-exclusions",
