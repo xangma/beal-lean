@@ -891,6 +891,10 @@ python3 -B verify_binomial_gap.py
 uv run --with-requirements research/requirements.txt python -B verify_research_records.py
 ```
 
+## Height separation by the trace of a cubic quotient
+
+For any two distinct candidates on the surviving exponent-23 branch with $V_i^3\ge P^{5a_i}$, the larger log height exceeds $31/15$ times the smaller. An integer from all three conjugates also charges common norm primes selecting the same cubic root. The gap leaves widely separated candidates open. [Proof](CubicPairTrace.md) · [Research record](research/records/height-separation-by-the-trace-of-a-cubic-quotient.json)
+
 ## Mixed finite and infinite contact at 23
 
 For two different phases with $V_i^3\ge P^{5a_i}$, combining the finite and infinite Taylor orders over the cubic splitting field gives less than 99.9% of direct degree cost after removing the coordinate binomials and the difference factor. This limits the comparison and leaves the count unchanged. [Proof](CubicMixedContact.md) · [Research record](research/records/mixed-finite-and-infinite-contact-at-23.json)

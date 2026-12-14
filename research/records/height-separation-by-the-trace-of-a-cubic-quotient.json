@@ -1,0 +1,28 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "height-separation-by-the-trace-of-a-cubic-quotient",
+  "question": "Can arithmetic cancellation in all three conjugates and exact ideal denominators separate candidates of different phases beyond the two-ratio Taylor comparison?",
+  "source": "CubicPairTrace.md",
+  "based_on": "37cb799a5500a530383d44f9607656401c8d3b39",
+  "hypotheses": [
+    {"role": "setting", "statement": "Two distinct primitive candidates with P=8388607, θ=∛P, a=1+69j for any j≥1, h=±P^j and V³+Ph^69=Z^23. Write H=log V, T=H/23, X=a log P/3 with T₁≤T₂."},
+    {"role": "reported", "source": "CubicCrossPhase.md#one-candidate-in-a-common-size-interval", "statement": "On the branch H>2.01X, (1+θ)c^23=V+h^23 θ with c in the pure cubic field and 2N(c)=Z."},
+    {"role": "extra", "statement": "For the 31/15 gap only, both V³≥P^(5a). The general pair inequality has no extra size or phase restriction."}
+  ],
+  "claim": "For b the matched common ideal norm, min(Hᵢ−Xᵢ)+3 min Xᵢ+4 log b < 6(T₁+T₂)+log 2. In the stated large cube range H₂/H₁>31/15 across all phases and signs.",
+  "connection": "Gives at most one such candidate in each closed log height interval [L,31L/15] with L positive, including the range where the earlier mixed termwise comparison loses.",
+  "method": "Cancel the twist in r=c₁/c₂, remove matched ideal factors and clear the norm of r³/N(r)−1 by an integral trace identity. Compute exact depths over P and use the small real conjugate with norm one controlling the complex pair.",
+  "outcome": "proved",
+  "evidence": [
+    {"kind": "written_proof", "covers": "claim", "source": "CubicPairTrace.md", "scope": "All distinct pairs in the stated branch, both signs, matched denominators including 2 and 23, exact depths and archimedean estimates."},
+    {"kind": "computation", "covers": "support", "source": "verify_cubic_pair_trace.py", "command": "python3 -B verify_cubic_pair_trace.py", "domain": "343 polynomial interpolation nodes, exact real bound constants and nine split local controls modulo 19^24.", "scope": "Checks the trace identity, inequalities and matching of linear factors. Local controls do not give global candidates."},
+    {"kind": "computation", "covers": "support", "source": "verify_cubic_reference_difference.py", "command": "python3 -B verify_cubic_reference_difference.py", "domain": "16 dyadic lifts, patches at 3, 23, 47 and 178481 and 1058 split controls.", "scope": "Rechecks the earlier local denominator evidence."}
+  ],
+  "remaining": "A necessary gap gives no upper height and leaves a lone candidate and widely separated pairs open. No reduction in the absolute count of 22 or unrestricted Beal conclusion.",
+  "related": [
+    {"relation": "extends", "id": "cross-phase-comparison-at-23"},
+    {"relation": "extends", "id": "mixed-finite-and-infinite-contact-at-23"},
+    {"relation": "depends_on", "id": "prime-powers-in-the-cubic-reference-difference"}
+  ]
+}
