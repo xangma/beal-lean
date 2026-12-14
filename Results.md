@@ -891,6 +891,10 @@ python3 -B verify_binomial_gap.py
 uv run --with-requirements research/requirements.txt python -B verify_research_records.py
 ```
 
+## Infinite places of the cubic comparison at 23
+
+For the review's class representation with $N=(2^{23}-1)^a d^3$, put $X=(\log N)/3$ and $D=\log V-X\ge4$. The centered branch matches all embeddings or none. A match gives $D\le0.31X+72$. The trivial class gives $D\le22X+80$ for every offset. With nontrivial class and offset the tested phase corrections lose too much contact for the separate height comparison at $\log V\ge500$. [Proof and precise input](CubicPadeInfinity.md) · [Research record](research/records/infinite-places-of-the-cubic-comparison-at-23.json)
+
 ## Contact after clearing both cubic root phases
 
 On the irrational cubic missing-root branch the two ratios have independent classes. A degree $D$ polynomial has total contact at most the actual phase product degree $n\le mD$. The bound is attained, and single-phase maximizers survive specialization. Removing all contact leaves a polynomial of nonnegative degree and yields no height saving by this comparison. [Proof and examples](CubicPhaseContact.md) · [Research record](research/records/contact-after-clearing-both-cubic-root-phases.json)

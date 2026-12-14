@@ -1,0 +1,27 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "infinite-places-of-the-cubic-comparison-at-23",
+  "question": "Which infinite places match a centered analytic branch in the cubic Padé comparison at 23, and can correcting the phase recover a height saving?",
+  "source": "CubicPadeInfinity.md",
+  "based_on": "1bb77b464465c870cffcfb0910b260e3205424d1",
+  "hypotheses": [
+    {"role": "setting", "statement": "P=2^23−1, θ=∛P real, N=P^a d³ for integers a≥2, 3∤a and d≥1. Pairwise coprime positive N,V,Z satisfy V³−εN=δZ^23 with either sign. Put X=(log N)/3, D=log V−X, F=Q(θ), K=F(ζ₃), σθ=ζ₃θ with σ fixing ζ₃."},
+    {"role": "reported", "source": "CubicPadeInfinity.md#input-and-conclusion", "statement": "Sibling review proofs/CubicPade23.md at 3f095556f4941017100cc64580bf3c0641ea92e1 supplies f=V−εdθ^a=g^i c^23, g=1+θ nontrivial modulo 23rd powers in F, c in F, −11≤i≤11. Its separate lower bound max(N,V³)>P^(11a/8) is used only for the d=1 corollary."},
+    {"role": "extra", "statement": "D≥4. For the obstruction use products of exact cyclotomic twists of one centered K-approximant, triangle estimates through the analytic branch and separate projective heights. The simultaneous match is a case condition."}
+  ],
+  "claim": "The offsets for c/σc are (t,−2t,t) modulo 23 and their conjugates. For t=0 one has D≤0.31X+72, incompatible with the reported lower bound if d=1 and a≥210. For i=0 every t gives D≤22X+80. For nonzero i and t, the matched fraction per twist is 1/22 even after grouping. At log V≥500 the tested credit falls below the separate height cost.",
+  "connection": "Provides an archimedean upper bound on the simultaneous branch of a special cubic comparison and identifies the remaining large-V phase obstruction. The family includes Beal inputs when N is a suitable power.",
+  "method": "Normalize conjugates at infinity and track one discrete phase. Use a complex series for the diagonal Padé remainder and consecutive determinants. For nonzero offsets count cyclotomic extensions and bound centered precision by the height of the difference of 23rd powers.",
+  "outcome": "proved",
+  "evidence": [
+    {"kind": "written_proof", "covers": "claim", "source": "CubicPadeInfinity.md", "scope": "All stated inputs with the reported class representation. Infinite place estimates, zero-class exception and obstruction for exact twists of one approximant. The review class certificate and finite lower bound are inputs."},
+    {"kind": "written_proof", "covers": "support", "source": "BinomialPowerGap.md#the-approximation-with-the-prescribed-denominator", "scope": "Diagonal binomial polynomials and denominator clearing. The new proof handles the complex remainder and signed exponents."},
+    {"kind": "computation", "covers": "support", "source": "verify_cubic_pade_infinity.py", "command": "python3 -B verify_cubic_pade_infinity.py", "domain": "All 23 offsets, 22 nonzero twists, four subgroup sizes, signed nonzero i from −11 to 11 and degrees 0 through 8. Rational logarithm enclosures for the stated cutoffs.", "scope": "Checks branch counts, 198 series and determinant cases including five terms from the first omitted order, and numerical inequalities. No class group computation repeated."}
+  ],
+  "remaining": "The large-V range with nontrivial class and nonzero offset remains open. Exact phase corrections do not test further cancellation, shared denominators or other auxiliary forms. No claim that a specific offset occurs in a primitive equality.",
+  "related": [
+    {"relation": "consults", "id": "contact-after-clearing-both-cubic-root-phases"},
+    {"relation": "consults", "id": "determinant-cost-of-the-simultaneous-binomial-approximations"}
+  ]
+}
