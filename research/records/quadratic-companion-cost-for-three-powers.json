@@ -1,0 +1,76 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "quadratic-companion-cost-for-three-powers",
+  "question": "How much does the larger companion exponent cost when the two binomial roots may require a field extension?",
+  "source": "proofs/BinomialUnitHeight.md",
+  "based_on": "af6cebc5db0456d05b1f1cb395cd492b4042d7b7",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Any primitive positive sum of nonunit powers N=U^a,V^k,Z^m in any placement with exponents independently reduced to four or odd primes, k≤m. Let H be the largest term, d=log rad U, ρ=log rad(UVZ)/log H and Δ the fraction of log rad(UVZ) outside its largest contributor."
+    },
+    {
+      "role": "setting",
+      "statement": "Take the actual signs V^k−εN=δZ^m, α^k=εN, a primitive kth root ζ, K=ℚ(ζ,α) and F_i=V−ζ^i α. For any x^m=F_1/F_0, y^m=F_2/F_0 let E=K(x,y), n=[E:ℚ] and t=(y−1)/(x−1). Neither a common class nor a bound on the support, exponents or height is assumed."
+    },
+    {
+      "role": "reported",
+      "statement": "The corollaries in (2) also use log m≤680 k²d. The main inequality (1) is independent of this input.",
+      "source": "proofs/LeastBasePrime.md#the-cost-of-the-other-exponent"
+    }
+  ],
+  "claim": "With g=d+log(km), log(1+h(t))≤248 n g for absolute logarithmic height h and log log H≤256 n g≤256 k²m²g. Consequently log log H≤2^18 k⁴m²d and log log H≤2^27 Δ^(−2)ρ^(−6)d.",
+  "connection": "The explicit dependence on m in the double logarithm improves from cubic to m² log m at fixed k and base support. The power of the inverse fraction Δ improves from three to two with a larger constant. It gives no contradiction for an isolated equality.",
+  "method": "Take the field of two roots without requiring the mth roots of unity. Use the signed product for ramification, the different bound at the two possible wild primes, and uniqueness of the pair of simple lifts reducing to one to control the number of small places. Apply the explicit S-unit bound and recover the scale by the binomial polynomial.",
+  "outcome": "proved",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "proofs/BinomialUnitHeight.md",
+      "scope": "All reduced labels including equal companions and fourth powers, every choice of the selected term and all sign placements. Includes the discriminant, place count, constants and the two radical estimates."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://math.mit.edu/classes/18.785/2019fa/LectureNotes12.pdf#page=9",
+      "scope": "Sutherland, Theorem 12.26 on the exponent of the local different in a separable extension."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://publi.math.unideb.hu/paper/2308/download/10_5486_PMD_2019_8557.pdf#page=3",
+      "scope": "Győry, Theorem A (2.1) and Lemma 1 for the S-unit equation and S-regulator."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://arxiv.org/pdf/2310.09704v1#page=7",
+      "scope": "Bérczes et al., Lemma 3.1 on class number times regulator."
+    },
+    {
+      "kind": "computation",
+      "covers": "support",
+      "source": "scripts/verify_binomial_difference_units.py",
+      "command": "python3 -B scripts/verify_binomial_difference_units.py",
+      "domain": "For m in 3,4,5,7,11,13,17,19 and each integer q from 2 to 128 coprime to m, every nonzero orbit under multiplication by q on (ℤ/mℤ)². Also the arithmetic combining the constants in (1), (2) and (4).",
+      "scope": "28,149 orbits for 834 pairs (m,q) satisfy the order and residue size inequalities. Includes formal multipliers q that are not prime powers. These controls do not prove the number-field estimates."
+    }
+  ],
+  "remaining": "Relative degree m² is possible on the relaxed square control. The proof uses the support of the selected power but needs no lower bound on a. A uniform estimate avoiding positive powers of m in the double logarithm and an argument when all supports grow are missing.",
+  "related": [
+    {
+      "relation": "extends",
+      "id": "triple-log-height-from-the-least-largest-base-prime"
+    },
+    {
+      "relation": "depends_on",
+      "id": "double-log-height-from-three-binomial-factors"
+    },
+    {
+      "relation": "extends",
+      "id": "height-of-the-binomial-difference-ratio"
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "height-of-the-binomial-difference-ratio",
+  "question": "What field and height does the difference ratio retain when the binomial root is missing?",
+  "source": "proofs/BinomialDifferenceUnits.md#degree-and-recovery-under-a-missing-root",
+  "based_on": "af6cebc5db0456d05b1f1cb395cd492b4042d7b7",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Any primitive positive three-power sum with terms N=U^a, V^k, Z^m, height H, nonunit bases and independent reduced labels 4 or odd primes. Use m>k prime and V^k−εN=δZ^m with the actual signs. Take α^k=εN, ζ primitive of order k as in BinomialFactorOrders, K=ℚ(ζ,α), M=K(μ_m), F_i=V−ζ^i α, A=F_1/F_0, B=F_2/F_0."
+    },
+    {
+      "role": "setting",
+      "statement": "Choose x^m=A, y^m=B in an algebraic closure. Put L=M(x,y), t=(y−1)/(x−1), λ=1+ζ, w=V/α and d=log rad U. Use absolute logarithmic heights h."
+    },
+    {
+      "role": "extra",
+      "statement": "For the degree and lower height estimates assume F_0/F_1 has no mth root in K. No order condition, condition on ramification at m, or restriction on the relative size of a is imposed."
+    }
+  ],
+  "claim": "Both t and 1−t are units outside kU and infinity. L is unramified outside kmU. Under the missing-root hypothesis L=M(t) has degree m^r over M, with r the dimension of the span of A,B modulo mth powers in K. The height inequalities (2) hold for every choice of roots. For r=2 the norms are λ^m and (1−λ)^m, the trace divided by m² is (w−1)/(ζ−1), and (4) gives the height up to 3 log 2. Odd prime k with irrational α forces r=2 on this branch. In degree m over K the intermediate parameter P=1/(1−x) has equal norm and normalized trace C. The polynomial value P^m−(P−1)^m is a unit outside kU with norm one. In rank two the partial norms of t,1−t are proportional to this unit.",
+  "connection": "The two units have no support over Z away from k, even on the branch without a global root. The price of extracting both roots can be a field of relative degree m². Bounding the height of either ratio uniformly enough would control the original height.",
+  "method": "Factor integral differences in a common extension. Use valuations of the signed product for ramification and the Kummer action for the degree and reconstruction from a second conjugate. In rank two take all pairs of conjugates, isolate the nearest roots at each place and use the product formula.",
+  "outcome": "proved",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "proofs/BinomialDifferenceUnits.md",
+      "scope": "The two units, degree, support, ramification, recovery, trace, norms and height bounds at ranks one and two as stated. The full affine action is used only for the rank-two criterion. Also the degree-m parameter, minimal polynomial, local valuations over U away from km and recovery of the exact denominator."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://www.jmilne.org/math/CourseNotes/FT.pdf#page=75",
+      "scope": "Kummer theory for fields containing all mth roots of unity gives the size and action of the group over M."
+    },
+    {
+      "kind": "computation",
+      "covers": "support",
+      "source": "scripts/verify_binomial_difference_units.py",
+      "command": "python3 -B scripts/verify_binomial_difference_units.py",
+      "domain": "The relaxed equality 17^3+2^7=71² at all three choices of α modulo 211 with ζ=14. For (k,m,p)=(3,7,211),(4,5,241),(5,7,211),(7,11,463), every primitive kth root and every w mod p with 1,A,B distinct nonzero and A,B mth powers. All m² root pairs in each fiber.",
+      "scope": "The square control gives independent classes by two residue tests. The full and intermediate norm, trace and cross-multiplied recovery identities pass for 60 split pairs and 4,044 root choices. These checks do not prove a number-field height bound."
+    }
+  ],
+  "remaining": "Estimate h(t) independently with at most polynomial dependence on m for fixed k and d. The norms at rank two are independent of the bases. The square control lacks a third reduced power and the inequalities provide no new Beal exclusion.",
+  "related": [
+    {
+      "relation": "extends",
+      "id": "double-log-height-from-three-binomial-factors"
+    },
+    {
+      "relation": "consults",
+      "id": "unramified-combinations-of-binomial-factor-ratios"
+    },
+    {
+      "relation": "depends_on",
+      "id": "mass-of-order-primes-from-a-binomial-factor-root"
+    }
+  ]
+}

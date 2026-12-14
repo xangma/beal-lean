@@ -1,0 +1,70 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "uniform-height-for-binomial-difference-units",
+  "question": "Can we bound the difference ratio when the binomial root is missing?",
+  "source": "proofs/BinomialDifferenceUnits.md#the-quantitative-question",
+  "based_on": "af6cebc5db0456d05b1f1cb395cd492b4042d7b7",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Any primitive positive three-power sum with terms N=U^a, V^k, Z^m, height H, nonunit bases and independent reduced labels 4 or odd primes. Use m>k prime and V^k−εN=δZ^m with the actual signs. Take α^k=εN, ζ primitive of order k as in BinomialFactorOrders, K=ℚ(ζ,α), M=K(μ_m), F_i=V−ζ^i α, A=F_1/F_0, B=F_2/F_0."
+    },
+    {
+      "role": "setting",
+      "statement": "Choose x^m=A, y^m=B in an algebraic closure. Put L=M(x,y), t=(y−1)/(x−1), λ=1+ζ, w=V/α and d=log rad U. Use absolute logarithmic heights h."
+    },
+    {
+      "role": "extra",
+      "statement": "For the degree and lower height estimates assume F_0/F_1 has no mth root in K. No order condition, condition on ramification at m, or restriction on the relative size of a is imposed."
+    },
+    {
+      "role": "reported",
+      "statement": "The elementary reduction and signed superelliptic estimate give log m≤680 k²d for the same U.",
+      "source": "proofs/LeastBasePrime.md#the-cost-of-the-other-exponent"
+    }
+  ],
+  "claim": "Are there effective absolute C₀,b>0 such that every input on the missing-root branch admits a choice of x,y with log(1+h(t)) ≤ C₀ k^b d + C₀ log m?",
+  "connection": "This would give log log H ≪ k^max(b,2) d. At a minimizing base it would imply the desired estimate polynomial in 1/ρ and linear in P*, where ρ=log rad(UVZ)/log H. Even this would allow unbounded P* and isolated counterexamples.",
+  "method": "See proofs/BealStrategyReview.md for the comparison with other approaches. Test whether one can bound the height of these particular S-units in fields of growing degree. In rank two the normalized trace recovers w and both norms are constant in the bases. Track the dependence on m before substituting the bound on log m. In degree m test the unit P^m−(P−1)^m, with P=1/(1−x), using the exact denominator U^a of the rational kth power recovered from its normalized trace. The partial norms of t,1−t are proportional in rank two.",
+  "outcome": "open",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "proofs/BinomialDifferenceUnits.md",
+      "scope": "Height comparison in both directions, field generation and the precise numerical implication of the proposed estimate. No independent upper estimate at this scale."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "proofs/GlobalRootHeight.md",
+      "scope": "In the presence of three equal power classes the two units can instead be formed over K, giving the desired height rate on that branch."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "proofs/BinomialUnitHeight.md",
+      "scope": "All reduced labels give log(1+h(t))≤248 k²m²(d+log(km)) and log log H≤2^27 Δ^(−2)ρ^(−6)d. A cost in m or in radical concentration Δ is still present."
+    }
+  ],
+  "remaining": "Obtain an independent upper estimate that avoids an exponential cost in m. Concentration on a single companion and growth of the two least controlled base primes remain possible. The proposed bound alone would not settle Beal.",
+  "related": [
+    {
+      "relation": "depends_on",
+      "id": "height-of-the-binomial-difference-ratio"
+    },
+    {
+      "relation": "consults",
+      "id": "least-largest-base-prime-at-positive-radical-exponent"
+    },
+    {
+      "relation": "consults",
+      "id": "triple-log-height-from-the-least-largest-base-prime"
+    },
+    {
+      "relation": "consults",
+      "id": "quadratic-companion-cost-for-three-powers"
+    }
+  ]
+}

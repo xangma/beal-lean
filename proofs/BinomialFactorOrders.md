@@ -131,7 +131,7 @@ Otherwise an order prime gives at most the following direct size estimate. Eithe
 $$
  \log\log H\le 2^{33}\rho^{-10} P_*^{12/\rho-2}.
 $$
-The residue degree can enter the power of $P_*$, and even $f_\ell=1$ would still allow $m^3$ of order $P_*^3$ in this substitution. No fixed positive lower bound on $\rho$ is assumed. To reach the linear rate one still needs more when order primes can carry almost all the height.
+The residue degree can enter the power of $P_*$, and even $f_\ell=1$ would still allow $m^3$ of order $P_*^3$ in this substitution. No fixed positive lower bound on $\rho$ is assumed. The [difference ratio of three extracted roots](GlobalRootHeight.md) now gives the linear rate on this branch even when order primes carry almost all the height.
 
 On the other branches the ratio need not have an available root. Simply adjoining it loses precisely the degree in the finite calculation. If $R\notin K^{\times m}$, any root $t$ has degree $m$ over $K$, since otherwise its norm and Bézout would give a root in $K$. At $\ell\mid U$ it is a unit at all places and $N_{K(t)/K}(t-1)=R-1$. The contribution above this entire support to $\mathrm h(1/(t-1))$ is therefore
 $$

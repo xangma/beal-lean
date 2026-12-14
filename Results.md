@@ -928,6 +928,23 @@ lake env lean lean/LeastBasePrime.lean
 uv run --with-requirements research/requirements.txt python -B tools/verify_research_records.py
 ```
 
+## Height from three binomial factors
+
+Let $U^a,V^k,Z^m$ be a primitive positive sum in any placement, with nonunit bases and independent reduced labels, $k\le m$. Write $H$ for the maximum term and $V^k-\varepsilon U^a=\delta Z^m$. Take $\alpha^k=\varepsilon U^a$ and $\zeta$ as in the [factor test](proofs/BinomialFactorOrders.md), $K=\mathbb Q(\zeta,\alpha)$ and $F_i=V-\zeta^i\alpha$. Put $d=\log\operatorname{rad}U$ and $\rho=\log\operatorname{rad}(UVZ)/\log H$.
+
+**All reduced exponents.** Without any power-class condition, $\log\log H\le256 k^2m^2(d+\log(km))$. The estimate uses two roots, the discriminant of their field and a count of places at which both roots reduce to one. It implies $\log\log H\le 2^{27}\Delta^{-2}\rho^{-6}d$, where $\Delta$ is the fraction of the log radical outside its largest contributor. This improves the dependence on concentration from an inverse cube to an inverse square with a larger constant. [Proof](proofs/BinomialUnitHeight.md) · [Unconditional bound](research/records/quadratic-companion-cost-for-three-powers.json)
+
+**Three factors in one class.** Suppose $m>k$ is prime. If any three distinct $F_i$ have equal classes modulo $K^{\times m}$, then $\log\log H\le 2^{10}k^3 d$. At a base $U$ attaining the least largest prime divisor $P_*$ this implies $\log\log H\le2^{17}\rho^{-3}P_*$. A root of $F_0/F_1$ suffices. Ratios of differences of the extracted roots avoid the primes of $Z$ away from $k$. A polynomial recovers the scale, so only $\log m$ enters the final inequality. [Written proof](proofs/GlobalRootHeight.md) · [Global-root theorem](research/records/double-log-height-from-three-binomial-factors.json)
+
+**Missing root.** Again suppose $m>k$ is prime. If $F_0/F_1$ has no $m$th root in $K$, take $x^m=F_1/F_0$, $y^m=F_2/F_0$ and $t=(y-1)/(x-1)$. Both $t,1-t$ still have finite support only over $kU$. Over $M=K(\mu_m)$ the degree of $t$ is $m$ or $m^2$. For odd prime $k$ and irrational $\alpha$ it is $m^2$. In that case both norms are independent of the bases, but the trace divided by $m^2$ is $(V/\alpha-1)/(\zeta-1)$. The [intermediate trace](proofs/BinomialDifferenceUnits.md#a-trace-in-degree-m) keeps the height information in degree $m$ over $K$ and the two partial norms are proportional. The height comparisons give the estimate still needed to reach the [unrestricted rate](research/records/least-largest-base-prime-at-positive-radical-exponent.json). [Written proof and control](proofs/BinomialDifferenceUnits.md) · [Degree and height](research/records/height-of-the-binomial-difference-ratio.json) · [Open estimate](research/records/uniform-height-for-binomial-difference-units.json)
+
+The proof for a common class and its check come from `642e0f4` with links adapted to this layout. The first script checks 17,142 ordered triples over finite fields. The second checks independence for $17^3+2^7=71^2$ and identities on 4,044 root choices. It also checks 28,149 residue orbits. The square control lacks a third Beal power. The number-field arguments are written proofs. No additional primitive signature has been excluded.
+
+```sh
+python3 -B scripts/verify_global_root_height.py
+python3 -B scripts/verify_binomial_difference_units.py
+```
+
 ## Full second-case exclusions for two cubes and 2-3-p
 
 **At every height and every prime support**, let $p\ge17$ be prime (without assuming total witness failure): (1) $a^3+b^3=c^p$ has **no** nontrivial primitive solution with $p\mid c$ at **any** prime $p\ge17$, so combining with [SecondCase33pDensity](proofs/SecondCase33pDensity.md) excludes the **entire second case $p\mid abc$** on **natural density $1$** of all primes; (2) for $a^2+b^3=c^p$, $p\mid c$ is excluded on **natural density $1$** of all primes ($1197/1223=97.87\%$ across $17\le p\le10\,000$, including $1093$ and $3511$); and (3) combining with [SecondCase23pDensity](proofs/SecondCase23pDensity.md) excludes $p\mid ac$ on density $1/2$ ($p\equiv1\pmod4$), $p\mid bc$ on density $1/2$ ($p\equiv1\pmod3$), $4\mid a\land p\mid bc$ on density $3/4$ ($p\not\equiv11\pmod{12}$), and the **entire second case $p\mid abc$** on density $1/4$ ($p\equiv1\pmod{12}$). [Proof](proofs/SecondCaseCDensity.md) · [Python checks](scripts/verify_second_case_c_density.py) · [Lean certificates](lean/SecondCaseCDensity.lean) · [Research record](research/records/full-second-case-density-for-two-cubes-and-2-3-p.json)

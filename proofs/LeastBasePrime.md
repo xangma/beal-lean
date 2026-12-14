@@ -34,7 +34,7 @@ $$
  \log_2 H\le56m^3 k^4 d,\qquad
  \log_3 H\le2048 k^2 d.                                                 \tag{3}
 $$
-In particular the double logarithm retains the **actual** $m$.
+In particular the double logarithm retains the **actual** $m$. For independently reduced labels the [bound from two binomial roots](BinomialUnitHeight.md) improves the dependence on $m$ and the power of $\Delta^{-1}$ in (1).
 
 Take $S$ to consist of infinity and exactly the primes of $U$, and $t=|S|=1+\omega(U)$. Divide each depth on $N$ by $k$ with remainder to write $N=WD^k$, $1\le W\le R_0^{k-1}$. For $H=N,V^k,Z^m$ in that order the sign pair $(\epsilon,\eta)$ is $(+,-),(-,+),(+,+)$. Use
 $$

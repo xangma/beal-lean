@@ -6,13 +6,19 @@
 
 ## Current direction
 
-### If the factor ratio has no root, can its conjugates give an unramified extension?
+[Strategy review and next calculation](proofs/BealStrategyReview.md) · [What would suffice for Beal](proofs/FullConjecture.md#a-height-estimate-that-would-suffice)
 
-Write $V^k-\varepsilon U^a=\pm Z^m$ with $m>k$ prime. In the splitting field of $x^k-\varepsilon U^a$, take the [specified ratio of two factors](proofs/BinomialFactorOrders.md). If it has an $m$th root there and $m>4k^2$, some prime $\ell$ of $U$ satisfies $m\mid\ell^f-1$ with residue degree $f\le k$. The equality alone has not supplied that root.
+### Can we bound the difference ratio when the binomial root is missing?
 
-**Open step.** If the root is missing, can a product of conjugate ratios give a nontrivial extension unramified at every prime after adjoining the $m$th roots of unity? This would constrain the class group on the branch where the [order-prime argument](research/records/orders-from-binomial-factor-ratios-at-the-selected-base.json) stops. [Research record](research/records/unramified-combinations-of-binomial-factor-ratios.json)
+For each base take its largest prime divisor. Choose $U$ where this is smallest and denote that prime by $P_*$. Write $V^k-\varepsilon U^a=\pm Z^m$ with $k\le m$, let $H$ be the largest term, $\rho=\log\operatorname{rad}(UVZ)/\log H$ and $d=\log\operatorname{rad}U$.
 
-**Fallback.** With a root, [the qualifying prime powers](proofs/BinomialFactorOrders.md#what-this-buys-for-the-height) must account for at least $H^{1-4k^2/m}$. When they carry almost the full height, the order condition still falls short of the [linear double-logarithmic bound](research/records/least-largest-base-prime-at-positive-radical-exponent.json).
+For every reduced signature the [new estimate](proofs/BinomialUnitHeight.md) gives $\log\log H\le256 k^2 m^2(d+\log(km))$. The hard case has $m>k$ prime and almost all the log radical on one companion.
+
+For $m>k$ prime, if [three binomial factors](proofs/GlobalRootHeight.md) agree modulo $m$th powers in their splitting field, then $\log\log H\le2^{17}\rho^{-3}P_*$. The [specified ratio](proofs/BinomialFactorOrders.md) having an $m$th root suffices. The proof works even when primes of the prescribed order carry the whole selected term.
+
+**Open step.** Without that root, [a ratio of differences](proofs/BinomialDifferenceUnits.md) still gives two numbers $t,1-t$ supported only over $kU$ and infinity. Their field can have relative degree $m^2$. A [trace in degree $m$](proofs/BinomialDifferenceUnits.md#a-trace-in-degree-m) keeps the height information and the exact denominator $U^a$ of a rational power. Can we use this to prove $\log(1+h(t))\le C k^b d+C\log m$ for effective absolute $C,b>0$, where $h$ denotes logarithmic height? [Research record](research/records/uniform-height-for-binomial-difference-units.json)
+
+**Scope.** This would give a [double logarithm](research/records/least-largest-base-prime-at-positive-radical-exponent.json) at every base. It would still allow all three largest prime factors to grow. A [uniform bound for Beal](proofs/FullConjecture.md#a-height-estimate-that-would-suffice) needs a further argument.
 
 ## Pathways to resolving the conjecture
 
@@ -116,7 +122,11 @@ flowchart TD
     B --> YAOMIN["Every base satisfies a triple-log bound<br/>and a stronger rate for spread radicals"]
     YAOMIN --> BASELOCAL["Retired · The supplied approximation and<br/>lattice area bound fall short"]
     YAOMIN -->|With a global factor root and m above 4k²| BASEORDER["A base prime has the required order<br/>and qualifying powers carry most of the height as m grows at fixed k"]
-    YAOMIN -.-> BASERAM["Active · Without a root, can conjugates<br/>give an unramified extension?"]
+    YAOMIN -->|Three factors in one power class| BASETHREE["A double logarithm even when the<br/>radical concentrates on one term"]
+    YAOMIN -->|Without the specified root| BASEDIFF["Two units over the selected support<br/>in relative degree m or m²"]
+    B --> BASECOST["A bound for log log H with cost<br/>m² times the log of k m rad U"]
+    BASEDIFF -.-> BASERAM["Active · Can we use the trace and the<br/>third power to reduce the cost to log m?"]
+    BASECOST -.-> BASERAM
     YAOSPLIT -.->|Need a weighted upper bound on retained primes| YAOCUT["An effective height cutoff<br/>would leave a finite search"]
     H -->|Test the wider estimate on Nitaj’s cubic| CP["On the Cohn family the estimate forces<br/>a large product of new primes of multiplicity one"]
     CP -.-> CH["Parked · Prove the wider height estimate<br/>along the Cohn family"]
@@ -552,6 +562,9 @@ click YAOMEDIAN "#a-linear-bound-for-the-middle-base-prime"
 click YAOMIN "#least-base-prime"
 click BASELOCAL "#base-local"
 click BASEORDER "#base-order"
+click BASETHREE "#base-three"
+click BASEDIFF "#base-diff"
+click BASECOST "#base-cost"
 click BASERAM "#current-direction"
 click YAOCUT "#yao-split"
 click B3T "#all-three-exponents-on-total-witness-failure"
@@ -783,6 +796,9 @@ Each route links to its hypotheses and evidence. The [full results catalogue](Re
 | <a name="wieferich-restrictions-on-total-witness-failure"></a>Wieferich restrictions on total witness failure | Verifying $C(1093)$ and $C(3511)$ bars $1093$ and $3511$ from dividing $v_2(E)$ or labelling $E$, forcing $P(D)>1.34\times10^{16}$ for any even or shared prime label $\ge5$, collapsing $P(D)\le1.34\times10^{16}$ and $\max I\le6.7\times10^{15}$ onto the disjoint all-Wieferich branch, and requiring two unknown Wieferich primes $>6.7\times10^{15}$ for any extra label $>(4M(D))^g$. [Proof](proofs/WieferichTotalFailure.md) · [Python](scripts/verify_wieferich_even_label.py) · [Lean](lean/WieferichTotalFailure.lean) · [Record](research/records/wieferich-restrictions-on-total-witness-failure.json) |
 | <a name="companion-exponent-from-a-retained-prime"></a>A second exponent from a retained prime | For any actual prime exponent $p\ge5$, let $L$ bound all odd primes $\ell\ne p$ whose multiplicity in $XYH$ is indivisible by $p$. Every reduced label $r$ on a term containing such a prime satisfies $r\le B(p,L)$. This covers all placements and includes $\ell=3$. No bound on the primes of the designated base is needed. [Written proof](proofs/CompanionExponent.md) · [Lean identities](lean/CompanionExponent.lean) · [Record](research/records/companion-exponent-from-a-retained-prime.json) |
 | <a name="one-remainder-bound"></a>One controlled term | A bounded label or eligible prime on either companion gives finitely many heights at fixed cutoff. Local powers alone cannot force such a prime. [Proof](proofs/OneRemainder.md) · [Result](research/records/one-controlled-remainder-and-a-bounded-companion.json) · [Controls](research/records/missing-trace-primes-with-one-controlled-remainder.json) |
+| <a name="base-cost"></a>Height for all reduced exponents | Bounding the number of primes in the field of two roots reduces the penalty for radical concentration from an inverse cube to an inverse square. [Proof](proofs/BinomialUnitHeight.md) · [Record](research/records/quadratic-companion-cost-for-three-powers.json) |
+| <a name="base-three"></a>Height from three factors | A common class gives a double logarithm without the restriction on how much of the height lies on order primes. [Proof](proofs/GlobalRootHeight.md) · [Record](research/records/double-log-height-from-three-binomial-factors.json) |
+| <a name="base-diff"></a>Two units without the root | The difference ratio generates the extension over the field containing the roots of unity. Its height recovers the input height. [Proof](proofs/BinomialDifferenceUnits.md) · [Record](research/records/height-of-the-binomial-difference-ratio.json) |
 | <a name="base-order"></a>Order primes with a factor root | The ideal test is equivalent to $\gcd(k,Z)=1$. Ideal classes and units can still obstruct the root. [Proof](proofs/BinomialFactorOrders.md) · [Conditional theorem](research/records/mass-of-order-primes-from-a-binomial-factor-root.json) |
 | <a name="base-local"></a>Simultaneous binomial approximation | The diagonal test fails on the supplied fraction and its formal monomial lifts. The area estimate does not guarantee a better fraction. [Proof](proofs/SimultaneousBinomial.md) · [Record](research/records/determinant-cost-of-the-simultaneous-binomial-approximations.json) |
 | <a name="least-base-prime"></a>Prime growth on all three bases | A triple logarithm works at every height. The double logarithm has an extra cost for concentration on one term. [Proof](proofs/LeastBasePrime.md) · [Rates](research/records/triple-log-height-from-the-least-largest-base-prime.json) · [Open bound](research/records/least-largest-base-prime-at-positive-radical-exponent.json) |
@@ -1014,6 +1030,7 @@ Each route links to its hypotheses and evidence. The [full results catalogue](Re
 
 | Route | Reopening condition and evidence |
 | --- | --- |
+| <a name="base-inertia"></a>Unramified products without the root | A [nonzero unramified class](research/records/unramified-combinations-of-binomial-factor-ratios.json) would constrain a class group. An independent upper bound or exclusion is still needed to control height. |
 | <a name="descent-in-the-coprime-half-case"></a>Descent in the coprime half case | When the gcd in the half criterion is one, the two smaller candidates have maximal exponents one and two. Both quadratic roots can exist locally at every prime of the even base and all the exponent labels on controls missing the two global powers. Reopen with a consequence of the simultaneous global powers that excludes this case or produces a different descent. [Criterion and controls](proofs/TwiceSquareHalfPowers.md) · [Local control record](research/records/simultaneous-local-norm-roots-without-a-higher-even-half.json) |
 | <a name="two-uncontrolled-companion-denominators"></a>Two uncontrolled companion denominators | For either designated term and each parity placement, primitive sums with two true powers and prescribed local roots on the third term obstruct both real models. The third global power fails at 11. Reopen with a restriction from that global power that controls an extra denominator or its signs. [Controls](proofs/CompanionGapDenominators.md#two-powers-and-simultaneous-obstructions) · [Open record](research/records/a-companion-exponent-from-the-gap-curve-denominators.json) |
 | <a name="a-comparison-over-the-root-field"></a>A comparison over the root field | On the matched placement the gap has a prime $3\bmod4$. To bound the smaller exponent, every tuple of admissible forms must fail at an actual place. Forms whose twist classes vary under conjugation survive the present criterion. Reopen with a restriction on those forms from the three global powers. [Exact scope and controls](proofs/GapPrimeTraces.md#global-powers-and-the-limit-of-the-comparison) · [Open record](research/records/a-forced-odd-prime-in-the-global-gap-curve-comparison.json) |

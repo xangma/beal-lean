@@ -1,17 +1,17 @@
 {
   "summary": {
-    "total_records": 449,
+    "total_records": 453,
     "outcomes": {
       "bounded": 4,
       "inconclusive": 41,
-      "open": 41,
-      "proved": 353,
+      "open": 42,
+      "proved": 356,
       "refuted": 10
     },
     "active_cone_counts": {
-      "proofs": 197,
+      "proofs": 200,
       "lean": 87,
-      "scripts": 102,
+      "scripts": 104,
       "data": 3
     }
   },
@@ -23,8 +23,10 @@
       "proofs/BalancedCharacters.md",
       "proofs/BalancedOutsidePrimes.md",
       "proofs/BaseDivisorOrders.md",
+      "proofs/BinomialDifferenceUnits.md",
       "proofs/BinomialFactorOrders.md",
       "proofs/BinomialPowerGap.md",
+      "proofs/BinomialUnitHeight.md",
       "proofs/BoundaryImages.md",
       "proofs/BoundedRadicalQuality.md",
       "proofs/CharacteristicCompanion.md",
@@ -93,6 +95,7 @@
       "proofs/FullConjecture.md",
       "proofs/FullLevelFreyCongruences.md",
       "proofs/GapPrimeTraces.md",
+      "proofs/GlobalRootHeight.md",
       "proofs/HalfRadical.md",
       "proofs/HeightBaseFrobenius.md",
       "proofs/HigherYaoQuotients.md",
@@ -307,6 +310,7 @@
     "scripts": [
       "scripts/fourth_power_covers.py",
       "scripts/verify_base_divisor_orders.py",
+      "scripts/verify_binomial_difference_units.py",
       "scripts/verify_binomial_gap.py",
       "scripts/verify_common_multiplicity.py",
       "scripts/verify_common_power_free_primes.py",
@@ -348,6 +352,7 @@
       "scripts/verify_full_support.py",
       "scripts/verify_gap_prime_traces.gp",
       "scripts/verify_genus_two_rank_588.gp",
+      "scripts/verify_global_root_height.py",
       "scripts/verify_height_base_frobenius.py",
       "scripts/verify_intrinsic_factor_multipliers.py",
       "scripts/verify_joint_remainder_traces.py",
@@ -2644,6 +2649,47 @@
         }
       ],
       "remaining": "The comparisons leave candidates. A global field or point obstruction is still required."
+    },
+    {
+      "id": "double-log-height-from-three-binomial-factors",
+      "outcome": "proved",
+      "claim": "Under the extra class condition log log H≤2^10 k³d. If U minimizes the largest prime factor then log log H≤2^17 ρ^(−3)P*. No restriction on the ordering of a, the radical concentration or the mass of order primes is needed.",
+      "proofs": [
+        "proofs/GlobalRootHeight.md",
+        "proofs/LeastBasePrime.md"
+      ],
+      "lean": [],
+      "scripts": [
+        "scripts/verify_global_root_height.py"
+      ],
+      "data": [],
+      "related": [
+        {
+          "relation": "extends",
+          "id": "least-largest-base-prime-at-positive-radical-exponent"
+        },
+        {
+          "relation": "depends_on",
+          "id": "triple-log-height-from-the-least-largest-base-prime"
+        },
+        {
+          "relation": "extends",
+          "id": "mass-of-order-primes-from-a-binomial-factor-root"
+        },
+        {
+          "relation": "consults",
+          "id": "unramified-combinations-of-binomial-factor-ratios"
+        },
+        {
+          "relation": "depends_on",
+          "id": "even-cubic-reduction-for-a-fourth-power-and-a-square"
+        },
+        {
+          "relation": "consults",
+          "id": "power-s-unit-place-and-regulator-bounds"
+        }
+      ],
+      "remaining": "The equality has not supplied a common class for three factors. In particular the double logarithm without any global class hypothesis at the minimizing base remains open."
     },
     {
       "id": "dyadic-conductor-of-the-three-root-differences",
@@ -5380,6 +5426,34 @@
       "remaining": "No proof forces V above either threshold for an unrestricted equality. The constants and finite remainders have not been numerically evaluated. When the prime divisors are large compared with their labels, neither the divisor count nor the gap and local share estimates supply the height bound for full Beal."
     },
     {
+      "id": "height-of-the-binomial-difference-ratio",
+      "outcome": "proved",
+      "claim": "Both t and 1−t are units outside kU and infinity. L is unramified outside kmU. Under the missing-root hypothesis L=M(t) has degree m^r over M, with r the dimension of the span of A,B modulo mth powers in K. The height inequalities (2) hold for every choice of roots. For r=2 the norms are λ^m and (1−λ)^m, the trace divided by m² is (w−1)/(ζ−1), and (4) gives the height up to 3 log 2. Odd prime k with irrational α forces r=2 on this branch. In degree m over K the intermediate parameter P=1/(1−x) has equal norm and normalized trace C. The polynomial value P^m−(P−1)^m is a unit outside kU with norm one. In rank two the partial norms of t,1−t are proportional to this unit.",
+      "proofs": [
+        "proofs/BinomialDifferenceUnits.md"
+      ],
+      "lean": [],
+      "scripts": [
+        "scripts/verify_binomial_difference_units.py"
+      ],
+      "data": [],
+      "related": [
+        {
+          "relation": "extends",
+          "id": "double-log-height-from-three-binomial-factors"
+        },
+        {
+          "relation": "consults",
+          "id": "unramified-combinations-of-binomial-factor-ratios"
+        },
+        {
+          "relation": "depends_on",
+          "id": "mass-of-order-primes-from-a-binomial-factor-root"
+        }
+      ],
+      "remaining": "Estimate h(t) independently with at most polynomial dependence on m for fixed k and d. The norms at rank two are independent of the bases. The square control lacks a third reduced power and the inequalities provide no new Beal exclusion."
+    },
+    {
       "id": "height-with-one-unrestricted-prime-on-a-term",
       "outcome": "open",
       "claim": "There is a computable function G(D,B) such that H≤G(D,B) in every equality in this setting, uniformly in the exceptional rational prime, its placement and all original exponents.",
@@ -6078,6 +6152,9 @@
       "outcome": "open",
       "claim": "Do effective absolute C,A>0 give log log H ≤ C ρ^(−A) P*? Test the signed polynomial estimates for an arbitrary chosen base and give the strongest explicit uniform substitute if they fall short.",
       "proofs": [
+        "proofs/BinomialDifferenceUnits.md",
+        "proofs/BinomialUnitHeight.md",
+        "proofs/GlobalRootHeight.md",
         "proofs/LeastBasePrime.md",
         "proofs/MedianBasePrime.md"
       ],
@@ -6106,7 +6183,7 @@
           "id": "height-from-one-base-with-varying-companion-exponents"
         }
       ],
-      "remaining": "The unrestricted double-log bound stays open when almost all the log radical can lie on one companion. Even at ρ bounded below the estimates allow that companion to have bounded degree and the other a growing label. A sharper use of exact addition is needed."
+      "remaining": "The unrestricted double logarithm stays open when one companion carries nearly all the log radical, the larger companion label grows, and no three factors at the minimizing base share an mth-power class. A height estimate for the difference ratio in growing fields would suffice."
     },
     {
       "id": "level-129-frey-congruence-index",
@@ -8400,6 +8477,35 @@
       "data": [],
       "related": [],
       "remaining": "No bound uniform in d,e or exclusion of all the finite survivors follows here."
+    },
+    {
+      "id": "quadratic-companion-cost-for-three-powers",
+      "outcome": "proved",
+      "claim": "With g=d+log(km), log(1+h(t))≤248 n g for absolute logarithmic height h and log log H≤256 n g≤256 k²m²g. Consequently log log H≤2^18 k⁴m²d and log log H≤2^27 Δ^(−2)ρ^(−6)d.",
+      "proofs": [
+        "proofs/BinomialUnitHeight.md",
+        "proofs/LeastBasePrime.md"
+      ],
+      "lean": [],
+      "scripts": [
+        "scripts/verify_binomial_difference_units.py"
+      ],
+      "data": [],
+      "related": [
+        {
+          "relation": "extends",
+          "id": "triple-log-height-from-the-least-largest-base-prime"
+        },
+        {
+          "relation": "depends_on",
+          "id": "double-log-height-from-three-binomial-factors"
+        },
+        {
+          "relation": "extends",
+          "id": "height-of-the-binomial-difference-ratio"
+        }
+      ],
+      "remaining": "Relative degree m² is possible on the relaxed square control. The proof uses the support of the selected power but needs no lower bound on a. A uniform estimate avoiding positive powers of m in the double logarithm and an argument when all supports grow are missing."
     },
     {
       "id": "quadratic-ramification-at-a-forced-fourth-power-prime",
@@ -11947,6 +12053,39 @@
         }
       ],
       "remaining": "For odd u one must bound prime exponents in J(r,s)=±g⁶b^m at coprime moving parameters. For 4|u the two coprime nonunit sextics must simultaneously be mth powers and obey the prime-by-prime CM conditions. Here m can divide rs, and the computable trace-zero condition for m∤rs gives no cutoff. Univariate exponent bounds still depend on the denominator primes."
+    },
+    {
+      "id": "uniform-height-for-binomial-difference-units",
+      "outcome": "open",
+      "claim": "Are there effective absolute C₀,b>0 such that every input on the missing-root branch admits a choice of x,y with log(1+h(t)) ≤ C₀ k^b d + C₀ log m?",
+      "proofs": [
+        "proofs/BinomialDifferenceUnits.md",
+        "proofs/BinomialUnitHeight.md",
+        "proofs/GlobalRootHeight.md",
+        "proofs/LeastBasePrime.md"
+      ],
+      "lean": [],
+      "scripts": [],
+      "data": [],
+      "related": [
+        {
+          "relation": "depends_on",
+          "id": "height-of-the-binomial-difference-ratio"
+        },
+        {
+          "relation": "consults",
+          "id": "least-largest-base-prime-at-positive-radical-exponent"
+        },
+        {
+          "relation": "consults",
+          "id": "triple-log-height-from-the-least-largest-base-prime"
+        },
+        {
+          "relation": "consults",
+          "id": "quadratic-companion-cost-for-three-powers"
+        }
+      ],
+      "remaining": "Obtain an independent upper estimate that avoids an exponential cost in m. Concentration on a single companion and growth of the two least controlled base primes remain possible. The proposed bound alone would not settle Beal."
     },
     {
       "id": "unit-pairs-on-rational-powers-of-the-seed-ratios",
