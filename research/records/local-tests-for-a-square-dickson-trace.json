@@ -1,0 +1,62 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "local-tests-for-a-square-dickson-trace",
+  "question": "Which primes are forced onto U or Z if twice the Dickson trace is square?",
+  "source": "proofs/QuarticTraceSquares.md#local-tests-for-the-square-alternative",
+  "based_on": "675961f74949fc5afda5248b686ea88e686f70d4",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Primitive positive sum of nonunit powers V⁴−εN=δZ^m with N=U^a, signs ε,δ, a four or an odd prime and m≥5 prime. Put d=log rad U, H=max(V⁴,N,Z^m), α⁴=εN, K=Q(i,α), E=Q(α²), F_j=V−i^j α and r the dimension of their span modulo mth powers in K."
+    },
+    {
+      "role": "extra",
+      "statement": "For s=α² the ratio A=(V²−s)/(V²+s) is not an mth power in E. This includes dimension three."
+    },
+    {
+      "role": "reported",
+      "statement": "Write z=δZ, x^m=A, J=E(x), ξ a primitive mth root of unity, L=J(ξ). Let J₀ be the degree-m field fixed in J by conjugation on E and inversion of x.",
+      "source": "proofs/QuarticTraceField.md#a-field-of-degree-m"
+    },
+    {
+      "role": "setting",
+      "statement": "With bc=z, b^m=V²−s and c^m=V²+s choose b/c=x and set t_i=ξ^i b+ξ^(−i)c, t=t₀."
+    },
+    {
+      "role": "extra",
+      "statement": "Assume 2t is a square in J₀. For the explicit support theorem take a pair (q,m) from the displayed table."
+    }
+  ],
+  "claim": "For each of the 46 pairs either q divides Z or q divides U to positive even depth and (χ_q q)^d ≡ −1 mod m, with χ_q the Legendre symbol of the q-unit part of N and d the least positive integer with q^d ≡ ±1 mod m. At m=181 all of 5,7,19,29,31 divide UZ.",
+  "connection": "Supplies an explicit necessary condition for the remaining square case for unbounded input heights at the listed labels.",
+  "method": "Check the square character of twice a root via the norm of an irreducible factor. At repeated roots follow the two lifts under inertia and Frobenius. Normalize residue models by fourth powers.",
+  "outcome": "proved",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "proofs/QuarticTraceSquares.md#local-tests-for-the-square-alternative",
+      "scope": "The proof treats simple and double roots, including V zero modulo q. The companion finite certificate covers all normalized residues for the 46 pairs only."
+    },
+    {
+      "kind": "computation",
+      "covers": "claim",
+      "source": "scripts/verify_quartic_trace_squares.py",
+      "command": "uv run scripts/verify_quartic_trace_squares.py",
+      "domain": "For the sign and dyadic controls, all 44 primes from 5 through 199. For the local table, the 46 (q,m) pairs in the proof with q∤Z, each possible nonzero z and each V² in F_q. python-flint 0.8.0.",
+      "scope": "Checks the cyclic sign differences, dyadic residue formulas and exponent margins. Certifies nonsquare residue witnesses by factorization, Frobenius and norms on 1456 normalized models covering 12884 models before scaling. The universal field arguments use the written proofs."
+    }
+  ],
+  "remaining": "All tested primes may divide Z. This does not rule out the square alternative or a whole signature.",
+  "related": [
+    {
+      "relation": "depends_on",
+      "id": "square-classes-of-the-quartic-dickson-traces"
+    },
+    {
+      "relation": "consults",
+      "id": "unramified-squares-at-deep-even-targets"
+    }
+  ]
+}

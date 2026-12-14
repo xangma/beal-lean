@@ -1,17 +1,17 @@
 {
   "summary": {
-    "total_records": 507,
+    "total_records": 511,
     "outcomes": {
       "bounded": 4,
       "inconclusive": 41,
       "open": 42,
-      "proved": 409,
+      "proved": 413,
       "refuted": 11
     },
     "active_cone_counts": {
-      "proofs": 243,
+      "proofs": 245,
       "lean": 87,
-      "scripts": 135,
+      "scripts": 137,
       "data": 3
     }
   },
@@ -55,6 +55,7 @@
       "proofs/CubicClassSieve.md",
       "proofs/CubicCrossPhase.md",
       "proofs/CubicDenominatorCutoff.md",
+      "proofs/CubicMixedContact.md",
       "proofs/CubicNormExclusion.md",
       "proofs/CubicNormFactor.md",
       "proofs/CubicOrbitArithmetic.md",
@@ -191,6 +192,7 @@
       "proofs/QuarticInertia.md",
       "proofs/QuarticPairs.md",
       "proofs/QuarticTraceField.md",
+      "proofs/QuarticTraceSquares.md",
       "proofs/RadicalInertia.md",
       "proofs/RamifiedBinomialClasses.md",
       "proofs/RankOneCubicRatio.md",
@@ -376,6 +378,7 @@
       "scripts/verify_cubic_denominator_cutoff.py",
       "scripts/verify_cubic_family.py",
       "scripts/verify_cubic_halving.py",
+      "scripts/verify_cubic_mixed_contact.py",
       "scripts/verify_cubic_norm_exclusion.py",
       "scripts/verify_cubic_orbit_arithmetic.py",
       "scripts/verify_cubic_pade_23.gp",
@@ -446,6 +449,7 @@
       "scripts/verify_quadratic_phases.py",
       "scripts/verify_quartic_inertia.py",
       "scripts/verify_quartic_pairs.py",
+      "scripts/verify_quartic_trace_squares.py",
       "scripts/verify_ramified_classes.gp",
       "scripts/verify_rank_one_cubic_ratio.py",
       "scripts/verify_rational_cube_partitions.py",
@@ -7162,6 +7166,31 @@
       "remaining": "The trivial-solution-aligned branches (7∤c ∧ 4|ab with p∤c, matching (1,0,1)→196a1; and 7|c ∧ 4∤ab with p∤ab, matching (1,-1,0)→392c1) and the density-0 trace-collision primes remain open for general primes p≥11."
     },
     {
+      "id": "local-tests-for-a-square-dickson-trace",
+      "outcome": "proved",
+      "claim": "For each of the 46 pairs either q divides Z or q divides U to positive even depth and (χ_q q)^d ≡ −1 mod m, with χ_q the Legendre symbol of the q-unit part of N and d the least positive integer with q^d ≡ ±1 mod m. At m=181 all of 5,7,19,29,31 divide UZ.",
+      "proofs": [
+        "proofs/QuarticTraceField.md",
+        "proofs/QuarticTraceSquares.md"
+      ],
+      "lean": [],
+      "scripts": [
+        "scripts/verify_quartic_trace_squares.py"
+      ],
+      "data": [],
+      "related": [
+        {
+          "relation": "depends_on",
+          "id": "square-classes-of-the-quartic-dickson-traces"
+        },
+        {
+          "relation": "consults",
+          "id": "unramified-squares-at-deep-even-targets"
+        }
+      ],
+      "remaining": "All tested primes may divide Z. This does not rule out the square alternative or a whole signature."
+    },
+    {
       "id": "logarithmic-sizes-with-two-fixed-cube-free-parts",
       "outcome": "proved",
       "claim": "There is an effective C(a,b)≥1 with log(H/m)≤C(a,b)(log H)log(2p)/p for every such equality and every unit residue k. Consequently m≤H^(1−δ) implies p≤8(C(a,b)/δ)². There are finitely many heights on that subrange for each fixed pair and δ.",
@@ -7546,6 +7575,33 @@
         }
       ],
       "remaining": "No control here retains the two genuine global companion powers. Whether those simultaneous conditions force finiteness is open."
+    },
+    {
+      "id": "mixed-finite-and-infinite-contact-at-23",
+      "outcome": "proved",
+      "claim": "After removing the two coordinate binomials and the difference factor, any nonconstant remainder has combined weighted order strictly below 0.999 times its direct degree cost. The binomials break even and the difference contributes at most its cost plus 3 per copy in unscaled logs.",
+      "proofs": [
+        "proofs/CubicCrossPhase.md",
+        "proofs/CubicMixedContact.md"
+      ],
+      "lean": [],
+      "scripts": [
+        "scripts/verify_cubic_cross_phase.py",
+        "scripts/verify_cubic_mixed_contact.py",
+        "scripts/verify_cubic_phase_uniqueness.py"
+      ],
+      "data": [],
+      "related": [
+        {
+          "relation": "extends",
+          "id": "cross-phase-comparison-at-23"
+        },
+        {
+          "relation": "depends_on",
+          "id": "infinite-places-of-the-cubic-comparison-at-23"
+        }
+      ],
+      "remaining": "No candidate is excluded. Pairs outside this size range, stronger arithmetic cancellation and comparisons with different variables remain open. Real approximation alone does not supply the finite contact or the difference inequality."
     },
     {
       "id": "mixed-power-assignments-on-three-primitive-terms",
@@ -11893,6 +11949,35 @@
       "remaining": "The square branch above R³ and the branch with odd multiplicity at some prime above three remain open. The result provides no absolute height cutoff."
     },
     {
+      "id": "square-classes-of-the-quartic-dickson-traces",
+      "outcome": "proved",
+      "claim": "J₀=Q(t) and ∏(2t_i)=(2^((m+1)/2)V)². The classes of 2t_i in L× modulo squares have dimension zero or m−1, with dimension zero exactly when 2t is square in J₀. The dimension is m−1 if ε=−1, 8∤Z or m|V.",
+      "proofs": [
+        "proofs/QuarticTraceField.md",
+        "proofs/QuarticTraceSquares.md"
+      ],
+      "lean": [],
+      "scripts": [
+        "scripts/verify_quartic_trace_squares.py"
+      ],
+      "data": [],
+      "related": [
+        {
+          "relation": "extends",
+          "id": "quartic-height-from-the-squarefree-part"
+        },
+        {
+          "relation": "depends_on",
+          "id": "double-log-height-through-quartic-rank-two"
+        },
+        {
+          "relation": "consults",
+          "id": "companion-exponent-from-a-retained-prime"
+        }
+      ],
+      "remaining": "If ε=+1, 8|Z and m∤V the rank is undecided by these three tests. The rank dichotomy alone gives no uniform height ceiling."
+    },
+    {
       "id": "square-pair-restrictions-at-the-two-small-primes",
       "outcome": "proved",
       "claim": "In the split placement gcd(c,β)=1. For even a, 5∤α. Odd β then forces α=4 and a comparison at level 72, while even β requires a rational 5-isogeny of the square-target curve. For even b one has 2∥b. Even α forces α=4 and V a cube. At α≥6 one has α odd, a a power of five and a rational 5-isogeny. At α=4,5 each prime p≥7 dividing a requires p∤β and the unique level-24 comparison. In the co-owned two-odd-squares exception neither incident edge of the even fifth power contains five. At least one has a prime p≥7 and requires level 24.",
@@ -13826,6 +13911,31 @@
         }
       ],
       "remaining": "Decide what exact addition forces, distinguishing a conditional local test from a contradiction. A class-group upper bound is not assumed."
+    },
+    {
+      "id": "unramified-squares-at-deep-even-targets",
+      "outcome": "proved",
+      "claim": "Adjoining the square roots of all 2t_i to L gives an unramified elementary abelian extension of degree 2^(m−1) in which all primes above Z split completely. The class group of L modulo those prime classes surjects onto (Z/2)^(m−1). At ε=+1 the corresponding quotient for J₀ has even order.",
+      "proofs": [
+        "proofs/QuarticTraceField.md",
+        "proofs/QuarticTraceSquares.md"
+      ],
+      "lean": [],
+      "scripts": [
+        "scripts/verify_quartic_trace_squares.py"
+      ],
+      "data": [],
+      "related": [
+        {
+          "relation": "depends_on",
+          "id": "square-classes-of-the-quartic-dickson-traces"
+        },
+        {
+          "relation": "extends",
+          "id": "quartic-height-from-the-squarefree-part"
+        }
+      ],
+      "remaining": "The fields vary with the hypothetical equality. No contradictory upper bound for these quotient ranks is known here."
     },
     {
       "id": "weighted-support-of-split-yao-quotients",

@@ -1,0 +1,62 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "square-classes-of-the-quartic-dickson-traces",
+  "question": "What square relations does the exact fourth power impose on the conjugates of a generator of the smaller trace field?",
+  "source": "proofs/QuarticTraceSquares.md",
+  "based_on": "675961f74949fc5afda5248b686ea88e686f70d4",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Primitive positive sum of nonunit powers V⁴−εN=δZ^m with N=U^a, signs ε,δ, a four or an odd prime and m≥5 prime. Put d=log rad U, H=max(V⁴,N,Z^m), α⁴=εN, K=Q(i,α), E=Q(α²), F_j=V−i^j α and r the dimension of their span modulo mth powers in K."
+    },
+    {
+      "role": "extra",
+      "statement": "For s=α² the ratio A=(V²−s)/(V²+s) is not an mth power in E. This includes dimension three."
+    },
+    {
+      "role": "reported",
+      "statement": "Write z=δZ, x^m=A, J=E(x), ξ a primitive mth root of unity, L=J(ξ). Let J₀ be the degree-m field fixed in J by conjugation on E and inversion of x.",
+      "source": "proofs/QuarticTraceField.md#a-field-of-degree-m"
+    },
+    {
+      "role": "setting",
+      "statement": "With bc=z, b^m=V²−s and c^m=V²+s choose b/c=x and set t_i=ξ^i b+ξ^(−i)c, t=t₀."
+    }
+  ],
+  "claim": "J₀=Q(t) and ∏(2t_i)=(2^((m+1)/2)V)². The classes of 2t_i in L× modulo squares have dimension zero or m−1, with dimension zero exactly when 2t is square in J₀. The dimension is m−1 if ε=−1, 8∤Z or m|V.",
+  "connection": "Uses the fourth-power coordinate in the missing quadratic root case and narrows the search for additional square relations.",
+  "method": "Recover the Dickson polynomial and the previous trace unit. Use the affine group for real E and translates of a consecutive sign block for imaginary E. Descend square roots by their rational product. Test the trace at m and use odd-depth, dyadic square and unramified-unit calculations at two.",
+  "outcome": "proved",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "proofs/QuarticTraceSquares.md",
+      "scope": "All primes m≥5 on the stated nonpower branch. The rank assertion is over the field L containing the roots of unity and includes both signs of the target."
+    },
+    {
+      "kind": "computation",
+      "covers": "support",
+      "source": "scripts/verify_quartic_trace_squares.py",
+      "command": "uv run scripts/verify_quartic_trace_squares.py",
+      "domain": "For the sign and dyadic controls, all 44 primes from 5 through 199. For the local table, the 46 (q,m) pairs in the proof with q∤Z, each possible nonzero z and each V² in F_q. python-flint 0.8.0.",
+      "scope": "Checks the cyclic sign differences, dyadic residue formulas and exponent margins. Certifies nonsquare residue witnesses by factorization, Frobenius and norms on 1456 normalized models covering 12884 models before scaling. The universal field arguments use the written proofs."
+    }
+  ],
+  "remaining": "If ε=+1, 8|Z and m∤V the rank is undecided by these three tests. The rank dichotomy alone gives no uniform height ceiling.",
+  "related": [
+    {
+      "relation": "extends",
+      "id": "quartic-height-from-the-squarefree-part"
+    },
+    {
+      "relation": "depends_on",
+      "id": "double-log-height-through-quartic-rank-two"
+    },
+    {
+      "relation": "consults",
+      "id": "companion-exponent-from-a-retained-prime"
+    }
+  ]
+}

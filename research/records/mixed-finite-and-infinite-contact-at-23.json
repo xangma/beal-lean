@@ -1,0 +1,28 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "mixed-finite-and-infinite-contact-at-23",
+  "question": "Can a polynomial or product in the two oriented ratios beat direct degree cost by combining diagonal finite and distinct infinite Taylor orders in the large cube range?",
+  "source": "proofs/CubicMixedContact.md",
+  "based_on": "85d286633b0f199c2c912a17ea9521b1c0608ccc",
+  "hypotheses": [
+    {"role": "setting", "statement": "Two distinct phases on the surviving primitive branch with P=8388607, θ=∛P, a=1+69j for j≥1, h=±P^j, V³+Ph^69=Z^23, (1+θ)c^23=V+h^23 θ and 2N(c)=Z. Use u=c/σc with the same orientation."},
+    {"role": "reported", "source": "proofs/CubicCrossPhase.md", "statement": "For X=a log P/3 and T=(log V)/23, T₂≥T₁>100000 and min(X₁,X₂)≤T₁+T₂+3. The finite target pairs are diagonal and the distinct infinite targets have 506 ordered conjugates."},
+    {"role": "extra", "statement": "Both V³≥P^(5a). Test termwise Taylor orders for arbitrary nonzero bivariate polynomials over K=Q(θ,ζ₃) against direct bidegree cost. No leading cancellation or coefficient gain is credited."}
+  ],
+  "claim": "After removing the two coordinate binomials and the difference factor, any nonconstant remainder has combined weighted order strictly below 0.999 times its direct degree cost. The binomials break even and the difference contributes at most its cost plus 3 per copy in unscaled logs.",
+  "connection": "The large cube range cannot be covered by a leading degree saving from this combined order comparison alone. The count of at most 22 candidates is unchanged.",
+  "method": "Count diagonal and off-diagonal zeros on both coordinate slices, then intersect each irreducible factor with its first partial derivative. A weighted local length bound at all 23 diagonal points limits the remaining finite order. Use the earlier pair inequality and add orders on products.",
+  "outcome": "proved",
+  "evidence": [
+    {"kind": "written_proof", "covers": "claim", "source": "proofs/CubicMixedContact.md", "scope": "All degrees and multiplicities over K, including the three exceptions, and abstract weights satisfying the stated numerical inputs."},
+    {"kind": "computation", "covers": "support", "source": "scripts/verify_cubic_mixed_contact.py", "command": "python3 -B scripts/verify_cubic_mixed_contact.py", "domain": "Quadratic interpolation grids for two dimension identities, both concavity endpoints and three polar inequalities.", "scope": "Exact rational checks of the dimension formulas and strict numerical margins."},
+    {"kind": "computation", "covers": "support", "source": "scripts/verify_cubic_cross_phase.py", "command": "python3 -B scripts/verify_cubic_cross_phase.py", "domain": "All phase offsets and earlier finite comparison constants and nine interpolation cases.", "scope": "Rechecks the prior phase and finite comparison controls."},
+    {"kind": "computation", "covers": "support", "source": "scripts/verify_cubic_phase_uniqueness.py", "command": "python3 -B scripts/verify_cubic_phase_uniqueness.py", "domain": "Roots modulo 277 and earlier n=1 through 10 controls.", "scope": "Rechecks the nonpower witness used for conjugacy."}
+  ],
+  "remaining": "No candidate is excluded. Pairs outside this size range, stronger arithmetic cancellation and comparisons with different variables remain open. Real approximation alone does not supply the finite contact or the difference inequality.",
+  "related": [
+    {"relation": "extends", "id": "cross-phase-comparison-at-23"},
+    {"relation": "depends_on", "id": "infinite-places-of-the-cubic-comparison-at-23"}
+  ]
+}

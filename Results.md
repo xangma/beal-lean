@@ -972,6 +972,14 @@ At dimension two the alternating relation makes $(V^2-\alpha^2)/(V^2+\alpha^2)$ 
 
 For $V^3-U^3=Z^m$ with signed nonunit bases and $m\ge5$ prime, [both cube bases](proofs/QuadraticPhases.md#two-cubes-including-a-target-divisible-by-three) satisfy $\log\log H\le2^{25}\min(\log\operatorname{rad}|U|,\log\operatorname{rad}|V|)$, including $3\mid Z$. [Two-cube record](research/records/double-log-height-for-both-cube-bases.json)
 
+## The fourth power in the smaller trace field
+
+Use $V^4-\varepsilon U^a=\delta Z^m$ with the primitive nonunit hypotheses above, $m\ge5$ prime, $s^2=\varepsilon U^a$ and $(V^2-s)/(V^2+s)$ a nonpower modulo $m$th powers in $\mathbb Q(s)$. This includes every dimension-three case.
+
+In the missing-root case, write $z=\delta Z$ and let $t_i$ be the roots of $D_m(T,z)-2V^2$ for the Dickson polynomial. [Their square classes](proofs/QuarticTraceSquares.md) after scaling by two have rank zero or $m-1$ over the field $L$ of the trace calculation. The product is a square, and it gives the only relation if $\varepsilon=-1$, $8\nmid Z$ or $m\mid V$. For $8\mid Z$ and $m\nmid V$, full rank forces an unramified extension of degree $2^{m-1}$ in which all primes above $Z$ split. Rank zero imposes prime tests for 46 pairs $(q,m)$. [Square classes](research/records/square-classes-of-the-quartic-dickson-traces.json) · [Class group](research/records/unramified-squares-at-deep-even-targets.json) · [Local tests](research/records/local-tests-for-a-square-dickson-trace.json)
+
+At $m=181$ the square alternative forces $5,7,19,29,31$ all to divide $UZ$, and all to divide $Z$ when $U$ is squarefree. [Finite checks](scripts/verify_quartic_trace_squares.py)
+
 ## A double logarithm for opposite quartic pairs
 
 For a primitive sum $V^4-\varepsilon U^a=\delta Z^m$ of nonunit powers with reduced $a$ and prime $m\ge5$, take $\alpha^4=\varepsilon U^a$ and $F_j=V-i^j\alpha$. Use power classes modulo $m$th powers in $\mathbb Q(i,\alpha)$, $d=\log\operatorname{rad}U$ and $H$ the largest term.
@@ -1072,6 +1080,12 @@ For each fixed pair $(U,W)$ the count applies to all primitive triples $(q,p,r)$
 For $P=8388607$ and $a=1+69j$ on the surviving exponent-23 branch, [a comparison at 47 and 178481](proofs/CubicCrossPhase.md) leaves **at most one candidate across all phases and both signs** with $P^{2.01a}<V^3\le P^{46a/19}$. The overall ceiling remains 22. [Cross-phase record](research/records/cross-phase-comparison-at-23.json)
 
 At the two ramified primes all genuine candidates approach the same local roots. At infinity two distinct phase targets have 506 ordered conjugate pairs, limiting direct polynomial contact. The proof uses nine exact interpolation checks and a family of overlapping intervals for the ratio of logarithmic heights. [Replay](scripts/verify_cubic_cross_phase.py)
+
+## Mixed contact at large cube sizes
+
+For two distinct phases with both $V_i^3\ge P^{5a_i}$, [combining finite and infinite Taylor orders](proofs/CubicMixedContact.md) falls short of the direct degree cost after the known factors are removed. This limitation applies to polynomial products of any degree in the two oriented ratios. It leaves open cancellation and sharper denominator bounds. [Comparison record](research/records/mixed-finite-and-infinite-contact-at-23.json)
+
+On the surviving branch at $P=8388607$, each nonconstant remainder earns less than 99.9% of the direct bidegree cost in this comparison. Each coordinate binomial breaks even and the difference factor satisfies the earlier pair estimate. The global ceiling remains 22. [Dimension and margin checks](scripts/verify_cubic_mixed_contact.py)
 
 ## Comparing two representatives and clearing cubic phases
 

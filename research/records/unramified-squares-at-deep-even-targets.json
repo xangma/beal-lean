@@ -1,0 +1,74 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "unramified-squares-at-deep-even-targets",
+  "question": "If the target is deeply even, what does a nonsquare Dickson trace force in the class group?",
+  "source": "proofs/QuarticTraceSquares.md#a-class-group-consequence-at-deep-even-targets",
+  "based_on": "675961f74949fc5afda5248b686ea88e686f70d4",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Primitive positive sum of nonunit powers V⁴−εN=δZ^m with N=U^a, signs ε,δ, a four or an odd prime and m≥5 prime. Put d=log rad U, H=max(V⁴,N,Z^m), α⁴=εN, K=Q(i,α), E=Q(α²), F_j=V−i^j α and r the dimension of their span modulo mth powers in K."
+    },
+    {
+      "role": "extra",
+      "statement": "For s=α² the ratio A=(V²−s)/(V²+s) is not an mth power in E. This includes dimension three."
+    },
+    {
+      "role": "reported",
+      "statement": "Write z=δZ, x^m=A, J=E(x), ξ a primitive mth root of unity, L=J(ξ). Let J₀ be the degree-m field fixed in J by conjugation on E and inversion of x.",
+      "source": "proofs/QuarticTraceField.md#a-field-of-degree-m"
+    },
+    {
+      "role": "setting",
+      "statement": "With bc=z, b^m=V²−s and c^m=V²+s choose b/c=x and set t_i=ξ^i b+ξ^(−i)c, t=t₀."
+    },
+    {
+      "role": "extra",
+      "statement": "Assume 8|Z, m∤V and 2t nonsquare in J₀. Nonsquareness is automatic at ε=−1."
+    }
+  ],
+  "claim": "Adjoining the square roots of all 2t_i to L gives an unramified elementary abelian extension of degree 2^(m−1) in which all primes above Z split completely. The class group of L modulo those prime classes surjects onto (Z/2)^(m−1). At ε=+1 the corresponding quotient for J₀ has even order.",
+  "connection": "An obstruction in the varying trace fields even when all dyadic square tests pass. A small class group quotient would force the square alternative for real E and exclude the imaginary case.",
+  "method": "Use the Dickson linear term for odd orders, local square lifting above the target, the signature at infinity and Hilbert class field reciprocity.",
+  "outcome": "proved",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "proofs/QuarticTraceSquares.md#a-class-group-consequence-at-deep-even-targets",
+      "scope": "The entire stated nonsquare case, including the splitting condition at two and the real-place check on J₀. No use of a numerical class group calculation."
+    },
+    {
+      "kind": "computation",
+      "covers": "support",
+      "source": "scripts/verify_quartic_trace_squares.py",
+      "command": "uv run scripts/verify_quartic_trace_squares.py",
+      "domain": "For the sign and dyadic controls, all 44 primes from 5 through 199. For the local table, the 46 (q,m) pairs in the proof with q∤Z, each possible nonzero z and each V² in F_q. python-flint 0.8.0.",
+      "scope": "Checks the cyclic sign differences, dyadic residue formulas and exponent margins. Certifies nonsquare residue witnesses by factorization, Frobenius and norms on 1456 normalized models covering 12884 models before scaling. The universal field arguments use the written proofs."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://www.jmilne.org/math/CourseNotes/FT.pdf#page=75",
+      "scope": "Kummer theory for adjoining independent square roots."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://math.mit.edu/classes/18.785/2018fa/LectureNotes24.pdf#page=8",
+      "scope": "Sutherland, section 24.4, unramified abelian class fields and Artin reciprocity."
+    }
+  ],
+  "remaining": "The fields vary with the hypothetical equality. No contradictory upper bound for these quotient ranks is known here.",
+  "related": [
+    {
+      "relation": "depends_on",
+      "id": "square-classes-of-the-quartic-dickson-traces"
+    },
+    {
+      "relation": "extends",
+      "id": "quartic-height-from-the-squarefree-part"
+    }
+  ]
+}
