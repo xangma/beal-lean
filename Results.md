@@ -891,6 +891,10 @@ python3 -B verify_binomial_gap.py
 uv run --with-requirements research/requirements.txt python -B verify_research_records.py
 ```
 
+## Compensation in the signed cubic ideal
+
+At each prime dividing $P$, the eleven logarithmic coefficients of the signed generator have depths $j,2j,\ldots,11j$ with linked leading digits. For every fixed $j$ and precision, genuine prime ideals can compensate the mixed contribution at 277, match the local quotients at both primes and at 23, and realize all orbit weights to bounded logarithmic error. These controls fail global cubic reconstruction. [Proof and scope](CubicRayCompensation.md) · [Research record](research/records/compensation-in-the-signed-cubic-ideal.json)
+
 ## Global constraints on the 70 cubic orbits
 
 Signed multiplicities of roots versus their inverses give a principal cyclotomic ideal that determines the candidate. Its quadratic projection requires compensation for nontrivial ideal classes, distinguishing 55 mixed orbits from 15 monochromatic ones. At $\log V\ge8\cdot10^{17}$ the signed vectors still determine at most one candidate after the specified 13 orbit deletions. [Proof and limitations](CubicOrbitArithmetic.md) · [Research record](research/records/global-constraints-on-the-70-cubic-orbits.json)
