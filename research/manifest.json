@@ -1,17 +1,17 @@
 {
   "summary": {
-    "total_records": 480,
+    "total_records": 485,
     "outcomes": {
       "bounded": 4,
       "inconclusive": 41,
       "open": 42,
-      "proved": 382,
+      "proved": 387,
       "refuted": 11
     },
     "active_cone_counts": {
-      "proofs": 223,
+      "proofs": 227,
       "lean": 87,
-      "scripts": 121,
+      "scripts": 123,
       "data": 3
     }
   },
@@ -52,6 +52,7 @@
       "proofs/CubePartitionDepths.md",
       "proofs/CubicClassSieve.md",
       "proofs/CubicNormFactor.md",
+      "proofs/CubicOrbitArithmetic.md",
       "proofs/CubicPade23.md",
       "proofs/CubicPade23Sharp.md",
       "proofs/CubicPadeInfinity.md",
@@ -81,6 +82,7 @@
       "proofs/EisensteinSupport.md",
       "proofs/ElevenElevenPCMAndSecondCase.md",
       "proofs/ElevenElevenPTwist.md",
+      "proofs/EqualExponentPhases.md",
       "proofs/EulerPeriodTest.md",
       "proofs/EvenCubicPairing.md",
       "proofs/EvenRightBase.md",
@@ -106,6 +108,7 @@
       "proofs/FreyWitnessFrobenius.md",
       "proofs/FullConjecture.md",
       "proofs/FullLevelFreyCongruences.md",
+      "proofs/FullPhaseFibres.md",
       "proofs/GapPrimeTraces.md",
       "proofs/GlobalRootHeight.md",
       "proofs/HalfRadical.md",
@@ -182,6 +185,7 @@
       "proofs/ReciprocalWitnessesV2.md",
       "proofs/RemainderMedian.md",
       "proofs/RequiredBinomialReductions.md",
+      "proofs/RestrictedTraceSupport.md",
       "proofs/RetainedPrimeAllocations.md",
       "proofs/RetainedPrimeHeight.md",
       "proofs/RootUnitPairs.md",
@@ -353,6 +357,7 @@
       "scripts/verify_cubic_class_sieve.py",
       "scripts/verify_cubic_family.py",
       "scripts/verify_cubic_halving.py",
+      "scripts/verify_cubic_orbit_arithmetic.py",
       "scripts/verify_cubic_pade_23.gp",
       "scripts/verify_cubic_pade_infinity.py",
       "scripts/verify_cubic_phase_contact.py",
@@ -411,6 +416,7 @@
       "scripts/verify_ordered_square_roots.py",
       "scripts/verify_paired_square_targets.py",
       "scripts/verify_power_s_unit.gp",
+      "scripts/verify_projected_phases.py",
       "scripts/verify_quartic_inertia.py",
       "scripts/verify_ramified_classes.gp",
       "scripts/verify_rank_one_cubic_ratio.py",
@@ -3295,6 +3301,51 @@
       "remaining": "The conclusions leave non-CM targets over L. At odd Y, rational Hecke eigenvalues alone do not establish an elliptic realization. None of these exclusions implies a height bound when an allowed target survives."
     },
     {
+      "id": "equal-prime-labels-without-global-extraction",
+      "outcome": "proved",
+      "claim": "For every such equality, log log H≤2^15 k³ min(d_U,d_V) and log log H≤2^21 ρ^(−4) P*. No lower bound on ρ, root condition, divisibility condition or size cutoff is assumed.",
+      "proofs": [
+        "proofs/EqualExponentPhases.md",
+        "proofs/LeastBasePrime.md"
+      ],
+      "lean": [],
+      "scripts": [
+        "scripts/verify_projected_phases.py"
+      ],
+      "data": [],
+      "related": [
+        {
+          "relation": "depends_on",
+          "id": "trace-quotient-with-restricted-prime-support"
+        },
+        {
+          "relation": "depends_on",
+          "id": "projected-phases-on-equal-prime-bases"
+        },
+        {
+          "relation": "depends_on",
+          "id": "double-log-height-from-three-binomial-factors"
+        },
+        {
+          "relation": "depends_on",
+          "id": "triple-log-height-from-the-least-largest-base-prime"
+        },
+        {
+          "relation": "depends_on",
+          "id": "linear-companion-cost-from-conjugate-trace-units"
+        },
+        {
+          "relation": "extends",
+          "id": "least-largest-base-prime-at-positive-radical-exponent"
+        },
+        {
+          "relation": "extends",
+          "id": "uniform-height-for-binomial-difference-units"
+        }
+      ],
+      "remaining": "An upper bound with growing P* permits isolated solutions. Distinct smaller labels and the k=3 missing-root case are outside this theorem."
+    },
+    {
       "id": "euler-periods-and-a-rank-condition-at-2",
       "outcome": "proved",
       "claim": "At a place over some ℓ dividing L away from 2dep with p dividing ℓ^{f_ℓ}−1, the original twisted extension splits and a change of lattice ramifies. The Euler-period polynomial excludes specified ℓ in the split progression.",
@@ -4968,6 +5019,34 @@
       "remaining": "An argument using the third global root would have to rule out same-sign congruences at primes outside the proposed set. The retained local data permit them and the certificate realizes one for two powers. No primitive three-power equality is excluded by this test, and the full-level contribution to the required height bound remains uncontrolled."
     },
     {
+      "id": "full-phase-fibres-at-irrational-prime-degree",
+      "outcome": "proved",
+      "claim": "L/M has degree m^(k−1). Above every place of M over a single q|N away from m all normalized lists occur once on the extensions to L. The same holds for the rotated ratios over q|V away from m. Counting the occurrence of lists over these lifts alone gives no distinct rational prime count.",
+      "proofs": [
+        "proofs/FullPhaseFibres.md"
+      ],
+      "lean": [],
+      "scripts": [
+        "scripts/verify_projected_phases.py"
+      ],
+      "data": [],
+      "related": [
+        {
+          "relation": "depends_on",
+          "id": "height-of-the-binomial-difference-ratio"
+        },
+        {
+          "relation": "extends",
+          "id": "contact-after-clearing-both-cubic-root-phases"
+        },
+        {
+          "relation": "consults",
+          "id": "projected-phases-on-equal-prime-bases"
+        }
+      ],
+      "remaining": "The result leaves open methods correlating distinct primes or using information beyond the residue list."
+    },
+    {
       "id": "full-products-of-the-marked-isogeny-parameters",
       "outcome": "proved",
       "claim": "The full products of λ_L and 1−λ_L are t^(p+1) and (1−t)^(p+1), respectively, both with constant +1. At a primitive positive equality their sum is strictly below one.",
@@ -5121,6 +5200,31 @@
         }
       ],
       "remaining": "The linked complete rational-point list settles the residual companion condition. Every point gives companion 29, so there is no whole fourth power on the gcd-two branch. The gcd-one branch and gcd two without a whole fourth power remain."
+    },
+    {
+      "id": "global-constraints-on-the-70-cubic-orbits",
+      "outcome": "proved",
+      "claim": "The signed vectors give a principal ideal in Q(μ_23) with a unique generator of unit archimedean moduli congruent to one modulo P^j. They determine the candidate. Projection to Q(√−23) yields a class balance with 55 mixed and 15 monochromatic good orbits. No individual label is prohibited by the projection alone. For log V≥8·10^17 the vectors after deleting all ten inverse-pair good orbits and any three other fixed good orbits still determine at most one candidate.",
+      "proofs": [
+        "proofs/CubicOrbitArithmetic.md",
+        "proofs/CubicSplitMass.md"
+      ],
+      "lean": [],
+      "scripts": [
+        "scripts/verify_cubic_orbit_arithmetic.py"
+      ],
+      "data": [],
+      "related": [
+        {
+          "relation": "extends",
+          "id": "size-of-the-cubic-reference-split-part"
+        },
+        {
+          "relation": "depends_on",
+          "id": "prime-powers-in-the-cubic-reference-difference"
+        }
+      ],
+      "remaining": "Other prime contributions may compensate each mixed class, and the retained signed vectors are unknown. No compulsory orbit or primitive equality is excluded outright."
     },
     {
       "id": "global-images-against-the-boundary-comparisons",
@@ -8878,6 +8982,31 @@
       "remaining": "The smaller neighbor can lose a power label. The other rational isogenies require the degree-three calculation."
     },
     {
+      "id": "projected-phases-on-equal-prime-bases",
+      "outcome": "proved",
+      "claim": "h≥2. Above the threshold each of U,V has at least ceil((m^h−1)/((m−1)t))−1 different primes q∤km with m|q^ord_k(q)−1. Hence m log m≤(k−1)² log rad |A| for A=U,V. For k=5 or 7 at least (m−3)/2 or (m²+m−2)/3−1 respectively have q≡±1 mod km.",
+      "proofs": [
+        "proofs/EqualExponentPhases.md",
+        "proofs/RequiredBinomialReductions.md"
+      ],
+      "lean": [],
+      "scripts": [
+        "scripts/verify_projected_phases.py"
+      ],
+      "data": [],
+      "related": [
+        {
+          "relation": "extends",
+          "id": "required-binomial-reductions-on-both-terms"
+        },
+        {
+          "relation": "extends",
+          "id": "asymmetric-coincidences-at-equal-exponents"
+        }
+      ],
+      "remaining": "The threshold is large. This projection requires at least two independent relations and the argument gives none in the irrational odd prime missing-root case."
+    },
+    {
       "id": "projective-conductor-of-the-quartic-comparison",
       "outcome": "open",
       "claim": "For every such target some admissible ordering and quartic presentation of the other two terms gives trivial projective inertia at every odd prime q≠r of multiplicity 2 modulo 4 in those terms simultaneously.",
@@ -11910,6 +12039,31 @@
         }
       ],
       "remaining": "Rank at least ten already occurs for 2+3=5. The rank restriction alone places no effective bound on heights or test of the three original powers on positive-rank tuples. Repeated targets still need a separate rank comparison."
+    },
+    {
+      "id": "trace-quotient-with-restricted-prime-support",
+      "outcome": "proved",
+      "claim": "log log H ≤ 2^13 b(d+m log(kmW)). Primes removed from the radicand by kth powers are charged without the multiplier m in the d term.",
+      "proofs": [
+        "proofs/RestrictedTraceSupport.md",
+        "proofs/SmallTraceGroups.md"
+      ],
+      "lean": [],
+      "scripts": [
+        "scripts/verify_projected_phases.py"
+      ],
+      "data": [],
+      "related": [
+        {
+          "relation": "depends_on",
+          "id": "small-groups-for-one-trace-quotient"
+        },
+        {
+          "relation": "extends",
+          "id": "linear-companion-cost-from-conjugate-trace-units"
+        }
+      ],
+      "remaining": "The term m log W persists when most of the radical survives in the field. No general bound for m log m in terms of d follows here."
     },
     {
       "id": "triple-log-height-from-the-least-largest-base-prime",

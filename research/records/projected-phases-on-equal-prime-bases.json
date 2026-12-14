@@ -1,0 +1,64 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "projected-phases-on-equal-prime-bases",
+  "question": "Which phase orbits force distinct rational primes on equal prime bases even without full extraction?",
+  "source": "proofs/EqualExponentPhases.md#relations-from-conjugate-factors",
+  "based_on": "8fb061dbc2d95e43568bad009fd4586e743f075a",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Five or larger odd prime k, prime m>k. Pairwise coprime rational integers V,U,Z of absolute value above one satisfy V^k−U^k=Z^m. Put Y=log max(|V|,|U|), H=max(|V|^k,|U|^k,|Z|^m)."
+    },
+    {
+      "role": "setting",
+      "statement": "Let t=(k−1)/2, n=m^(k−1), r=8kn, Y₀=100n²r² log(2mnr). Let h be the dimension of relations modulo mth powers among the t ratios (V−Uζ^i)/(V−Uζ^(−i)) in Q(ζ), ζ primitive of order k."
+    },
+    {
+      "role": "extra",
+      "statement": "The prime count assumes Y≥Y₀. The dimension estimate needs no height threshold."
+    },
+    {
+      "role": "reported",
+      "statement": "The simultaneous contact polynomial, its coefficient estimates and its specialization bound apply before any extraction assumption.",
+      "source": "proofs/RequiredBinomialReductions.md#contact-at-all-other-lists"
+    }
+  ],
+  "claim": "h≥2. Above the threshold each of U,V has at least ceil((m^h−1)/((m−1)t))−1 different primes q∤km with m|q^ord_k(q)−1. Hence m log m≤(k−1)² log rad |A| for A=U,V. For k=5 or 7 at least (m−3)/2 or (m²+m−2)/3−1 respectively have q≡±1 mod km.",
+  "connection": "This supplies enough distinct prime factors on both bases to absorb the exponent cost even if individual binomial roots are missing.",
+  "method": "Bound the minus class group using the relative class number, choose roots respecting its kernel and project local lists to the dual of the relation space. All embeddings at infinity cost at most one orbit. A norm comparison forces every other nonzero orbit at finite primes.",
+  "outcome": "proved",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "proofs/EqualExponentPhases.md#relations-from-conjugate-factors",
+      "scope": "Both bases and signs, k|Z allowed, possible m-torsion, projection at the characteristic prime, all other residue types, orbit count and Frobenius refinement."
+    },
+    {
+      "kind": "computation",
+      "covers": "support",
+      "source": "scripts/verify_projected_phases.py",
+      "command": "python3 -B scripts/verify_projected_phases.py",
+      "domain": "Class inequalities for primes from 5 through 501, a synthetic rank-two projection on three coordinates modulo 13, all lines for (k,m)=(5,7),(5,13),(7,11),(7,13),(7,73).",
+      "scope": "2197 projected vectors and projective orbit counts including 1800 free and three fixed orbits at (7,73). These are algebra controls, not candidate searches."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://publi.math.unideb.hu/paper/1570/download/10_5486_PMD_2011_4882.pdf#page=1",
+      "scope": "Louboutin, equation (2), upper bound on the relative class number at prime conductor."
+    }
+  ],
+  "remaining": "The threshold is large. This projection requires at least two independent relations and the argument gives none in the irrational odd prime missing-root case.",
+  "related": [
+    {
+      "relation": "extends",
+      "id": "required-binomial-reductions-on-both-terms"
+    },
+    {
+      "relation": "extends",
+      "id": "asymmetric-coincidences-at-equal-exponents"
+    }
+  ]
+}

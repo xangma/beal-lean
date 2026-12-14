@@ -1,0 +1,79 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "equal-prime-labels-without-global-extraction",
+  "question": "Does a uniform double logarithm follow for two equal prime labels at least five with no extraction assumption?",
+  "source": "proofs/EqualExponentPhases.md",
+  "based_on": "8fb061dbc2d95e43568bad009fd4586e743f075a",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Five or larger odd prime k, prime m>k. Pairwise coprime rational integers V,U,Z of absolute value above one satisfy V^k−U^k=Z^m. Put Y=log max(|V|,|U|), H=max(|V|^k,|U|^k,|Z|^m)."
+    },
+    {
+      "role": "setting",
+      "statement": "Write d_A=log rad |A|, ρ=log rad |UVZ|/log H and P* for the least largest base prime."
+    },
+    {
+      "role": "reported",
+      "statement": "The one-base estimate log m≤680 k²d_A for A=U,V controls the range below the prime count threshold.",
+      "source": "proofs/LeastBasePrime.md#the-cost-of-the-other-exponent"
+    },
+    {
+      "role": "reported",
+      "statement": "At large Y the projected prime count gives m log m≤(k−1)²d_A separately on both sides.",
+      "source": "proofs/EqualExponentPhases.md#how-many-orbits-must-occur"
+    }
+  ],
+  "claim": "For every such equality, log log H≤2^15 k³ min(d_U,d_V) and log log H≤2^21 ρ^(−4) P*. No lower bound on ρ, root condition, divisibility condition or size cutoff is assumed.",
+  "connection": "Proves the desired type of double logarithm for (k,k,m), primes 5≤k<m, including the branch with no global binomial ratio root.",
+  "method": "Use the signed exponent bound below the explicit threshold and the projected prime count with the restricted trace quotient or the global root estimate above it. For a minimizing Z use the tied trace estimate.",
+  "outcome": "proved",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "proofs/EqualExponentPhases.md",
+      "scope": "Both signs on each term, all sizes, either status of the specified ratio, and all choices of minimizing base."
+    },
+    {
+      "kind": "computation",
+      "covers": "support",
+      "source": "scripts/verify_projected_phases.py",
+      "command": "python3 -B scripts/verify_projected_phases.py",
+      "domain": "Exact inequalities on constants in the trace estimate, small-height transfer and least largest prime bound.",
+      "scope": "Confirms the transfers from 680 and 2^13 to 2^15 and from the two choices of minimum to 2^21. Proof of the universal bounds is written."
+    }
+  ],
+  "remaining": "An upper bound with growing P* permits isolated solutions. Distinct smaller labels and the k=3 missing-root case are outside this theorem.",
+  "related": [
+    {
+      "relation": "depends_on",
+      "id": "trace-quotient-with-restricted-prime-support"
+    },
+    {
+      "relation": "depends_on",
+      "id": "projected-phases-on-equal-prime-bases"
+    },
+    {
+      "relation": "depends_on",
+      "id": "double-log-height-from-three-binomial-factors"
+    },
+    {
+      "relation": "depends_on",
+      "id": "triple-log-height-from-the-least-largest-base-prime"
+    },
+    {
+      "relation": "depends_on",
+      "id": "linear-companion-cost-from-conjugate-trace-units"
+    },
+    {
+      "relation": "extends",
+      "id": "least-largest-base-prime-at-positive-radical-exponent"
+    },
+    {
+      "relation": "extends",
+      "id": "uniform-height-for-binomial-difference-units"
+    }
+  ]
+}

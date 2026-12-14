@@ -1,0 +1,26 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "global-constraints-on-the-70-cubic-orbits",
+  "question": "Can global arithmetic of the signed reductions exclude a compulsory cubic orbit or constrain their joint occurrence?",
+  "source": "proofs/CubicOrbitArithmetic.md",
+  "based_on": "bda39d6253ccd9f19cdacfd9dbc12c7af27799da",
+  "hypotheses": [
+    {"role": "setting", "statement": "P=8388607, θ=∛P, a=1+69j with j≥1, h=−εP^j. Pairwise coprime positive V,P,Z satisfy V³−εP^a=Z^23 for either sign. At every q≡1 modulo 23 dividing R=V−h^23 record the multiplicities of the reductions of c_i/h minus those of their inverses, weighted by v_q(R), in a fixed residue generator. Include nongood primes."},
+    {"role": "reported", "source": "proofs/CubicSplitMass.md#bounds", "statement": "Use V³>P^(2.01a) and (1+θ)c^23=V+h^23 θ in the pure cubic field. The earlier effective distribution estimate is used only for the deletion corollary."}
+  ],
+  "claim": "The signed vectors give a principal ideal in Q(μ_23) with a unique generator of unit archimedean moduli congruent to one modulo P^j. They determine the candidate. Projection to Q(√−23) yields a class balance with 55 mixed and 15 monochromatic good orbits. No individual label is prohibited by the projection alone. For log V≥8·10^17 the vectors after deleting all ten inverse-pair good orbits and any three other fixed good orbits still determine at most one candidate.",
+  "connection": "Excluding a compulsory orbit would bound large candidates. Instead the result prohibits uncompensated class contributions and gives a quantitative global separation test on possible factorizations.",
+  "method": "Evaluate the cubic norm polynomial at inverse roots of unity, take the quotient, compute all finite valuations, project the ideal to the quadratic subfield and reconstruct the cubic by a reciprocal polynomial identity. Compare heights of distinct quotients with their closeness at infinity.",
+  "outcome": "proved",
+  "evidence": [
+    {"kind": "written_proof", "covers": "claim", "source": "proofs/CubicOrbitArithmetic.md", "scope": "Full oriented divisor, exact depths above P, reconstruction, projected obstruction and its limitation, separation and high-height uniqueness after the stated deletions."},
+    {"kind": "written_proof", "covers": "support", "source": "proofs/CubicSplitMass.md#accounting-for-every-type-of-reduction", "scope": "Log weights on the retained and deleted sets used for the deletion corollary."},
+    {"kind": "computation", "covers": "support", "source": "scripts/verify_cubic_orbit_arithmetic.py", "command": "python3 -B scripts/verify_cubic_orbit_arithmetic.py", "domain": "All 70 good orbits and 12167 triples modulo 23, ideal norm tests at 2,8,277,2347, and the explicit separation margins.", "scope": "Checks class projection, orbit partition, support recognition, split principal and nonprincipal examples, and numerical inequalities. No global candidate claimed."}
+  ],
+  "remaining": "Other prime contributions may compensate each mixed class, and the retained signed vectors are unknown. No compulsory orbit or primitive equality is excluded outright.",
+  "related": [
+    {"relation": "extends", "id": "size-of-the-cubic-reference-split-part"},
+    {"relation": "depends_on", "id": "prime-powers-in-the-cubic-reference-difference"}
+  ]
+}

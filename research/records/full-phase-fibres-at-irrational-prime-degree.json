@@ -1,0 +1,53 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "full-phase-fibres-at-irrational-prime-degree",
+  "question": "Can counting normalized lists alone force different primes when the irrational odd prime binomial has no ratio root?",
+  "source": "proofs/FullPhaseFibres.md",
+  "based_on": "8fb061dbc2d95e43568bad009fd4586e743f075a",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Primitive signed equality V^k−εN=δZ^m in nonunit positive powers, k<m odd primes. Real α^k=εN, K=Q(ζ,α), ζ primitive of order k. Write F_i=V−ζ^i α, M=K(μ_m) and L=M((F_i/F_0)^(1/m):1≤i<k)."
+    },
+    {
+      "role": "extra",
+      "statement": "α is irrational and F_1/F_0 is not an mth power in K. The finite-place assertion concerns q|NV away from m."
+    }
+  ],
+  "claim": "L/M has degree m^(k−1). Above every place of M over a single q|N away from m all normalized lists occur once on the extensions to L. The same holds for the rotated ratios over q|V away from m. Counting the occurrence of lists over these lifts alone gives no distinct rational prime count.",
+  "connection": "Locates the obstruction to applying the equal-exponent projection or the earlier extraction-based count on the general irrational odd prime branch.",
+  "method": "Use simplicity of the affine permutation module modulo constants, then independent Kummer rotations and simple lifting at every base place. Average indicators over the extensions.",
+  "outcome": "proved",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "proofs/FullPhaseFibres.md",
+      "scope": "Full orbit and local splitting for all such primes, both orientations, and the precise limitation for labels depending only on the list."
+    },
+    {
+      "kind": "computation",
+      "covers": "support",
+      "source": "scripts/verify_projected_phases.py",
+      "command": "python3 -B scripts/verify_projected_phases.py",
+      "domain": "Local model F_i=1−qζ^i modulo q² for (k,m,q)=(3,5,31),(3,7,211),(5,7,71).",
+      "scope": "2475 lifted lists, including the unique branch reducing to one on each coordinate. These model a local fibre only."
+    }
+  ],
+  "remaining": "The result leaves open methods correlating distinct primes or using information beyond the residue list.",
+  "related": [
+    {
+      "relation": "depends_on",
+      "id": "height-of-the-binomial-difference-ratio"
+    },
+    {
+      "relation": "extends",
+      "id": "contact-after-clearing-both-cubic-root-phases"
+    },
+    {
+      "relation": "consults",
+      "id": "projected-phases-on-equal-prime-bases"
+    }
+  ]
+}

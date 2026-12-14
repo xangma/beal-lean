@@ -1,0 +1,54 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "trace-quotient-with-restricted-prime-support",
+  "question": "Can the trace quotient avoid paying the degree m at every prime of the selected base?",
+  "source": "proofs/RestrictedTraceSupport.md",
+  "based_on": "8fb061dbc2d95e43568bad009fd4586e743f075a",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Primitive positive sum in nonunit terms V^k−εN=δZ^m in any placement with N=U^a and independently reduced labels, m>k prime. Put H=max(N,V^k,Z^m), d=log rad U, W=∏q over q|N with k∤v_q(N), K=Q(ζ,α), α^k=εN, ζ primitive of order k, b=[K:Q]."
+    },
+    {
+      "role": "extra",
+      "statement": "For j=1 or 2, (V−ζ^j α)/(V−α) is not an mth power in K."
+    },
+    {
+      "role": "reported",
+      "statement": "The smaller-group inequality applies to any nontorsion generators spanning the same trace quotient up to torsion.",
+      "source": "proofs/SmallTraceGroups.md#what-a-smaller-group-must-supply"
+    }
+  ],
+  "claim": "log log H ≤ 2^13 b(d+m log(kmW)). Primes removed from the radicand by kth powers are charged without the multiplier m in the d term.",
+  "connection": "When W=1 the new bound reduces the large-label cost to m log(km) inside a linear expression. This permits a prime count to absorb it for equal labels.",
+  "method": "Divide the trace unit by a base-field factor before taking the conjugate quotient. Over U outside km only the unique lift of one contributes to the normalized representative. Bound the remaining regulator with field ramification over kmW.",
+  "outcome": "proved",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "proofs/RestrictedTraceSupport.md",
+      "scope": "Entire stated missing-root branch including places above k and m, exact pole support, generator heights and recovery."
+    },
+    {
+      "kind": "computation",
+      "covers": "support",
+      "source": "scripts/verify_projected_phases.py",
+      "command": "python3 -B scripts/verify_projected_phases.py",
+      "domain": "Nonzero field elements with x^m≠1 for (m,q)=(5,31),(7,211),(7,71) and the stated numerical margins.",
+      "scope": "291 finite-field quotient identities and constant transfers. Local and global degree arguments are written."
+    }
+  ],
+  "remaining": "The term m log W persists when most of the radical survives in the field. No general bound for m log m in terms of d follows here.",
+  "related": [
+    {
+      "relation": "depends_on",
+      "id": "small-groups-for-one-trace-quotient"
+    },
+    {
+      "relation": "extends",
+      "id": "linear-companion-cost-from-conjugate-trace-units"
+    }
+  ]
+}

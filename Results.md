@@ -942,6 +942,27 @@ For odd $k$, every nontorsion product $z$ of conjugates of $u$ or root of such a
 
 The [fixed-field control](proofs/TraceOrbit.md#fixed-ambient-regulator-and-growing-orbit-covolumes) shows that the ambient regulators, all finite valuations and bounded extraction alone allow unbounded orbit covolume. These units can fail the exact inverse trace identity and are not Beal solutions. [Counterexample record](research/records/fixed-field-controls-for-the-orbit-regulator.json)
 
+## Equal prime exponents without global extraction
+
+Let $5\le k<m$ be primes. For pairwise coprime signed bases of absolute value greater than one with $V^k-U^k=Z^m$, let $H$ be the greatest absolute term, $d_A=\log\operatorname{rad}|A|$, $\rho=\log\operatorname{rad}|UVZ|/\log H$ and $P_*$ the least largest base prime. At every height,
+$$
+ \log\log H\le2^{15}k^3\min(d_U,d_V),\qquad
+ \log\log H\le2^{21}\rho^{-4}P_* .
+$$
+No root or class number hypothesis is needed. [Proof](proofs/EqualExponentPhases.md) · [Height record](research/records/equal-prime-labels-without-global-extraction.json) · [Checks](scripts/verify_projected_phases.py)
+
+Above the [explicit logarithmic threshold](proofs/EqualExponentPhases.md#statement) each of $U,V$ has enough distinct primes $q$ with $m\mid q^{\operatorname{ord}_k(q)}-1$ to imply $m\log m\le(k-1)^2d_A$ for both bases. At $(7,73)$ each needs at least 1,799 primes $\pm1\bmod511$. This uses a space of at least two relations among conjugate ratios. [Projection proof](proofs/EqualExponentPhases.md#relations-from-conjugate-factors) · [Prime count record](research/records/projected-phases-on-equal-prime-bases.json)
+
+## Trace support and the limitation of counting root choices
+
+For a primitive equality $V^k-\varepsilon N=\delta Z^m$ in nonunit powers, independently reduced labels, $m>k$ prime, put $\alpha^k=\varepsilon N$, $\zeta$ primitive of order $k$, $K=\mathbb Q(\zeta,\alpha)$, $F_i=V-\zeta^i\alpha$, $W=\prod_{k\nmid v_q(N)}q$. If $F_j/F_0$ for $j=1$ or $2$ has no $m$th root in $K$, then
+$$
+ \log\log H\le 2^{13}[K:\mathbb Q]\big(\log\operatorname{rad}N+m\log(kmW)\big).
+$$
+Dividing the trace unit by a base-field factor leaves just one relevant place above each place over $N$ away from $km$. [Trace proof](proofs/RestrictedTraceSupport.md) · [Trace record](research/records/trace-quotient-with-restricted-prime-support.json) · [Checks](scripts/verify_projected_phases.py)
+
+For irrational real $\alpha$ and odd prime $k$ with $F_1/F_0$ missing its root, every prime of $NV$ away from $m$ realizes all $m^{k-1}$ normalized lists on the corresponding lifts, using the rotated ratios at primes of $V$. This prevents a count of distinct primes based just on the presence of those lists. [Proof](proofs/FullPhaseFibres.md) · [Limitation record](research/records/full-phase-fibres-at-irrational-prime-degree.json)
+
 ## Prime divisors on both terms after extracting the binomial roots
 
 Write $V^k-\varepsilon N=\delta Z^m$ for a primitive equality in nonunit powers, $k$ four or an odd prime, $m>k+1$ prime. Suppose each $V-\zeta^i\alpha$ has an $m$th root in $\mathbb Q(\zeta,\alpha)$ with $\alpha^k=\varepsilon N$ and $\zeta$ primitive of order $k$. For $m\ge16k^2\log_2 k$ (base two), the full prime powers with distinct reductions in the two orientations have product at least $\sqrt H$ on **each** of $N$ and $V^k$. Only primes with partial coincidences and the field support enter the unit estimate. [Proof](proofs/TwoBinomialDiscriminants.md) · [Research record](research/records/two-discriminants-and-partial-coincidences.json) · [Checks](scripts/verify_binomial_chords.py)
@@ -973,6 +994,8 @@ For $d=T^{23}$ with $1\le T\le P^{a/200}$, every remaining candidate satisfies $
 For $T=1$, $a=1+69j$, $j\ge1$, the worker's calculation at revision `32c3b42` forces a product of full prime powers in $V+\varepsilon P^{23j}$ exceeding $(P/2048)V^{17/23}$. Their primes are $1\bmod69$ and split completely in $\mathbb Q(\sqrt[3]P)$. Separate primitive local points exist at every finite set of primes for either parity of $Z$. [Proof](proofs/CubicReferenceDifference.md) · [Research record](research/records/prime-powers-in-the-cubic-reference-difference.json) · [Local checks](scripts/verify_cubic_reference_difference.py)
 
 The worker's follow-up at revision `bda39d6` bounds this product by $1771\cdot2^{20}V^{20/23}$ and gives $\log G/\log V=9240/12167+o(1)$ with an explicit error. This is compatible with $17/23$. All 70 orbits of triples of distinct nonidentity roots occur when $\log V\ge2\cdot10^{17}$. The branch remains open. [Proof](proofs/CubicSplitMass.md) · [Research record](research/records/size-of-the-cubic-reference-split-part.json) · [Orbit and dimension checks](scripts/verify_cubic_split_mass.py)
+
+At worker revision `e5f528f`, the signed multiplicities at all $q\equiv1\bmod23$ dividing the reference difference determine a cyclotomic ideal that recovers the candidate. The quadratic class projection separates 55 mixed and 15 monochromatic orbits. A mixed occurrence at 277 of depth one requires compensation. For $\log V\ge8\cdot10^{17}$ the uniqueness statement survives deletion of the ten inverse-pair orbits and three other fixed good orbits. No individual compulsory orbit has been excluded. [Proof](proofs/CubicOrbitArithmetic.md) · [Research record](research/records/global-constraints-on-the-70-cubic-orbits.json) · [Checks](scripts/verify_cubic_orbit_arithmetic.py)
 
 ## Comparing two representatives and clearing cubic phases
 
