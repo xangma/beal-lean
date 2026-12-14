@@ -1,0 +1,80 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "double-log-height-from-opposite-quartic-factors",
+  "question": "Does a single pair of quartic factors in one power class suffice to remove the larger exponent from the double logarithm?",
+  "source": "proofs/QuarticPairs.md",
+  "based_on": "88c943b1676facda13fe22c2b67fb395119fec10",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Any primitive positive sum of three nonunit powers V⁴−εN=δZ^m with signs ε,δ, N=U^a, reduced label a, prime m≥5. Set H=max(V⁴,N,Z^m), d=log rad U, α⁴=εN, K=Q(i,α), F_j=V−i^j α. Classes are taken in K× modulo mth powers."
+    },
+    {
+      "role": "extra",
+      "statement": "Any distinct pair of F_j agree in power class. Equivalently the classes span dimension at most one over F_m."
+    },
+    {
+      "role": "reported",
+      "statement": "N is nonsquare since a fourth power and a separate square force a third label three. Thus the quartic splitting field has degree eight with the full dihedral action and no nonidentity mth roots of unity.",
+      "source": "proofs/BinomialFactorOrders.md#ideal-and-element-tests"
+    }
+  ],
+  "claim": "log log H≤2^16 d under the pair assumption, and ≤2^11 d for exactly two distinct classes. At a minimizing U this gives log log H≤2^17 P_* for the least largest base prime P_*.",
+  "connection": "Gives the double logarithm in the disjoint-pair quartic case, where three equal classes are unavailable.",
+  "method": "Compare the quadratic quotient with an explicit cyclotomic coefficient at large local values of w. An exact coincidence would join adjacent classes. At the relevant places the roots of unity are already local and the number of primes in the generator group times log m is controlled by d.",
+  "outcome": "proved",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "proofs/QuarticPairs.md",
+      "scope": "All quartic placements under the stated pair hypothesis. The previous three-factor bound handles equal classes. The new calculation includes arbitrary phases and m=5."
+    },
+    {
+      "kind": "computation",
+      "covers": "support",
+      "source": "scripts/verify_quartic_pairs.py",
+      "command": "python3 -B scripts/verify_quartic_pairs.py",
+      "domain": "m=5,7,11,13,17,19,23. Scalar dihedral characters and mixed residue exponents under all affine actions modulo four. For the first two primes q≡1 mod 4m per m, lift every pair of mth roots of unity at 1/w=q^j, j=1,2,3.",
+      "scope": "9258 local lifts check inversion, quotient identity, valuation support and phase contact. 704 mixed Frobenius models check the congruence. Verifies the threshold inequality at 53 and the successive ratio. Algebra checks only."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://publi.math.unideb.hu/paper/2308/download/10_5486_PMD_2019_8557.pdf#page=11",
+      "scope": "Győry, Proposition 5 on logarithmic forms in a multiplicative subgroup and Lemmas 1 and 2 for generators and regulator."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://publi.math.unideb.hu/paper/2418/",
+      "scope": "The 2020 correction to the sign of the bound in Proposition 5."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://arxiv.org/pdf/2310.09704#page=7",
+      "scope": "Bérczes et al., Lemma 3.1 for the class number times the regulator."
+    }
+  ],
+  "remaining": "For class span two or three the opposite pair roots need not lie in K. The unrestricted double logarithm and Beal remain open.",
+  "related": [
+    {
+      "relation": "depends_on",
+      "id": "quadratic-unit-from-opposite-quartic-factors"
+    },
+    {
+      "relation": "extends",
+      "id": "double-log-height-from-three-binomial-factors"
+    },
+    {
+      "relation": "consults",
+      "id": "small-groups-for-one-trace-quotient"
+    },
+    {
+      "relation": "consults",
+      "id": "least-largest-base-prime-at-positive-radical-exponent"
+    }
+  ]
+}

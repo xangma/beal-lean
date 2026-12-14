@@ -1,17 +1,17 @@
 {
   "summary": {
-    "total_records": 499,
+    "total_records": 502,
     "outcomes": {
       "bounded": 4,
       "inconclusive": 41,
       "open": 42,
-      "proved": 401,
+      "proved": 404,
       "refuted": 11
     },
     "active_cone_counts": {
-      "proofs": 238,
+      "proofs": 240,
       "lean": 87,
-      "scripts": 131,
+      "scripts": 133,
       "data": 3
     }
   },
@@ -62,6 +62,7 @@
       "proofs/CubicPadeInfinity.md",
       "proofs/CubicPairDetection.md",
       "proofs/CubicPhaseContact.md",
+      "proofs/CubicPhaseUniqueness.md",
       "proofs/CubicRadicalCutoff.md",
       "proofs/CubicRamifiedExclusion.md",
       "proofs/CubicRamifiedPrimeBound.md",
@@ -186,6 +187,7 @@
       "proofs/PrimitivePowerAmplification.md",
       "proofs/QuadraticPowerDescent.md",
       "proofs/QuarticInertia.md",
+      "proofs/QuarticPairs.md",
       "proofs/RadicalInertia.md",
       "proofs/RamifiedBinomialClasses.md",
       "proofs/RankOneCubicRatio.md",
@@ -375,6 +377,7 @@
       "scripts/verify_cubic_pade_23.gp",
       "scripts/verify_cubic_pade_infinity.py",
       "scripts/verify_cubic_phase_contact.py",
+      "scripts/verify_cubic_phase_uniqueness.py",
       "scripts/verify_cubic_ramified.gp",
       "scripts/verify_cubic_ray_compensation.py",
       "scripts/verify_cubic_reference_difference.py",
@@ -437,6 +440,7 @@
       "scripts/verify_prime_degree_lattice.py",
       "scripts/verify_projected_phases.py",
       "scripts/verify_quartic_inertia.py",
+      "scripts/verify_quartic_pairs.py",
       "scripts/verify_ramified_classes.gp",
       "scripts/verify_rank_one_cubic_ratio.py",
       "scripts/verify_rational_cube_partitions.py",
@@ -2967,6 +2971,39 @@
         }
       ],
       "remaining": "The comparisons leave candidates. A global field or point obstruction is still required."
+    },
+    {
+      "id": "double-log-height-from-opposite-quartic-factors",
+      "outcome": "proved",
+      "claim": "log log H≤2^16 d under the pair assumption, and ≤2^11 d for exactly two distinct classes. At a minimizing U this gives log log H≤2^17 P_* for the least largest base prime P_*.",
+      "proofs": [
+        "proofs/BinomialFactorOrders.md",
+        "proofs/QuarticPairs.md"
+      ],
+      "lean": [],
+      "scripts": [
+        "scripts/verify_quartic_pairs.py"
+      ],
+      "data": [],
+      "related": [
+        {
+          "relation": "depends_on",
+          "id": "quadratic-unit-from-opposite-quartic-factors"
+        },
+        {
+          "relation": "extends",
+          "id": "double-log-height-from-three-binomial-factors"
+        },
+        {
+          "relation": "consults",
+          "id": "small-groups-for-one-trace-quotient"
+        },
+        {
+          "relation": "consults",
+          "id": "least-largest-base-prime-at-positive-radical-exponent"
+        }
+      ],
+      "remaining": "For class span two or three the opposite pair roots need not lie in K. The unrestricted double logarithm and Beal remain open."
     },
     {
       "id": "double-log-height-from-three-binomial-factors",
@@ -8334,6 +8371,38 @@
       "remaining": "It remains to force overlap when one high-labelled base carries distinct primes of the two kinds, or to exclude every isolated disjoint equality in the finite sets. With at most one cube, disjointness needs R^11<H^7. On the old radical exceptions only the two-cube tail with both cubes exceeding H^(49/50) can still be disjoint. The common-prime conclusion would supply a target divisor, possibly its own residual prime, and would still leave the comparison level and Beal open."
     },
     {
+      "id": "one-simultaneous-denominator-per-cubic-phase",
+      "outcome": "proved",
+      "claim": "At most one primitive triple meets the simultaneous approximation test per phase, with no upper cutoff. Across all j and both signs the surviving branch contains at most 22 candidates. Reusing one point in the polynomial comparison gives at most d/23 contact for nonzero diagonal degree d.",
+      "proofs": [
+        "proofs/CubicDenominatorCutoff.md",
+        "proofs/CubicPadeInfinity.md",
+        "proofs/CubicPhaseUniqueness.md",
+        "proofs/CubicTraceDenominator.md"
+      ],
+      "lean": [],
+      "scripts": [
+        "scripts/verify_cubic_denominator_cutoff.py",
+        "scripts/verify_cubic_phase_uniqueness.py"
+      ],
+      "data": [],
+      "related": [
+        {
+          "relation": "depends_on",
+          "id": "finite-exclusion-for-the-simultaneous-trace-denominator"
+        },
+        {
+          "relation": "extends",
+          "id": "the-recovered-trace-as-a-simultaneous-denominator"
+        },
+        {
+          "relation": "depends_on",
+          "id": "infinite-places-of-the-cubic-comparison-at-23"
+        }
+      ],
+      "remaining": "The count is explicit but gives no upper bound for the first denominator in a phase. The direct diagonal estimate does not rule out an isolated solution. No unrestricted Beal conclusion."
+    },
+    {
       "id": "opposite-signs-at-full-frey-level",
       "outcome": "proved",
       "claim": "For every such l, q divides both l+1 and v_l(Δ).",
@@ -9476,6 +9545,31 @@
         }
       ],
       "remaining": "A counterexample would carry this quadratic field. The field depends on the actual odd terms. An independent contradiction for such an equality, or a bound permitting its elimination, remains open."
+    },
+    {
+      "id": "quadratic-unit-from-opposite-quartic-factors",
+      "outcome": "proved",
+      "claim": "With D(t)=(1−t)^m/(1−t^m), G=D(x)/D(y) is nontorsion of norm one in Q(α²), supported exactly above mixed primes, which split there, are ±1 mod m and satisfy 4|v_q(N). Also Z is odd and log m≤8d. If ε=−1 a mixed prime is necessary. For ε=+1 and m≥7, the full part of N on primes where x reduces to order m somewhere is at least H^(1−3/m)/(2^24 m^4). For m≥53 some prime occurs in U to positive multiplicity divisible by four.",
+      "proofs": [
+        "proofs/BinomialFactorOrders.md",
+        "proofs/QuarticPairs.md"
+      ],
+      "lean": [],
+      "scripts": [
+        "scripts/verify_quartic_pairs.py"
+      ],
+      "data": [],
+      "related": [
+        {
+          "relation": "extends",
+          "id": "mass-of-order-primes-from-a-binomial-factor-root"
+        },
+        {
+          "relation": "depends_on",
+          "id": "even-cubic-reduction-for-a-fourth-power-and-a-square"
+        }
+      ],
+      "remaining": "The equation does not force this class pattern. The prime test permits support growing with m."
     },
     {
       "id": "quartic-half-norms-and-ramification",

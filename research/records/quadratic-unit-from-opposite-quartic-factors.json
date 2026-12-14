@@ -1,0 +1,54 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "quadratic-unit-from-opposite-quartic-factors",
+  "question": "When exactly the opposite quartic factors agree in power classes, what prime support and exponent restrictions follow?",
+  "source": "proofs/QuarticPairs.md#the-quadratic-unit-and-its-support",
+  "based_on": "88c943b1676facda13fe22c2b67fb395119fec10",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Any primitive positive sum of three nonunit powers V⁴−εN=δZ^m with signs ε,δ, N=U^a, reduced label a, prime m≥5. Set H=max(V⁴,N,Z^m), d=log rad U, α⁴=εN, K=Q(i,α), F_j=V−i^j α. Classes are taken in K× modulo mth powers."
+    },
+    {
+      "role": "extra",
+      "statement": "F₀ and F₂ agree, F₁ and F₃ agree, and the two classes are distinct. Write x^m=F₀/F₂, y^m=F₁/F₃ in K. A mixed prime q is odd, divides N, differs from m and has exactly one of x,y reducing to one."
+    },
+    {
+      "role": "reported",
+      "statement": "N is nonsquare since a fourth power and a separate square force a third label three. Thus the quartic splitting field has degree eight with the full dihedral action and no nonidentity mth roots of unity.",
+      "source": "proofs/BinomialFactorOrders.md#ideal-and-element-tests"
+    }
+  ],
+  "claim": "With D(t)=(1−t)^m/(1−t^m), G=D(x)/D(y) is nontorsion of norm one in Q(α²), supported exactly above mixed primes, which split there, are ±1 mod m and satisfy 4|v_q(N). Also Z is odd and log m≤8d. If ε=−1 a mixed prime is necessary. For ε=+1 and m≥7, the full part of N on primes where x reduces to order m somewhere is at least H^(1−3/m)/(2^24 m^4). For m≥53 some prime occurs in U to positive multiplicity divisible by four.",
+  "connection": "Excludes this two-class case on fourth-power-free U for every m≥53, and restricts the number of generators required in a height bound.",
+  "method": "Use the inversion symmetry of D, the quadratic norm, opposite-factor valuations, inertia and Frobenius. In real sign combine the height of 1−x with all real-root embeddings.",
+  "outcome": "proved",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "proofs/QuarticPairs.md#the-quadratic-unit-and-its-support",
+      "scope": "Equations (2) through (4a) for both signs and all indicated primes including the dyadic and residue characteristic m cases."
+    },
+    {
+      "kind": "computation",
+      "covers": "support",
+      "source": "scripts/verify_quartic_pairs.py",
+      "command": "python3 -B scripts/verify_quartic_pairs.py",
+      "domain": "m=5,7,11,13,17,19,23. Scalar dihedral characters and mixed residue exponents under all affine actions modulo four. For the first two primes q≡1 mod 4m per m, lift every pair of mth roots of unity at 1/w=q^j, j=1,2,3.",
+      "scope": "9258 local lifts check inversion, quotient identity, valuation support and phase contact. 704 mixed Frobenius models check the congruence. Verifies the threshold inequality at 53 and the successive ratio. Algebra checks only."
+    }
+  ],
+  "remaining": "The equation does not force this class pattern. The prime test permits support growing with m.",
+  "related": [
+    {
+      "relation": "extends",
+      "id": "mass-of-order-primes-from-a-binomial-factor-root"
+    },
+    {
+      "relation": "depends_on",
+      "id": "even-cubic-reduction-for-a-fourth-power-and-a-square"
+    }
+  ]
+}

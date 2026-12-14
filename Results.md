@@ -962,6 +962,14 @@ The product comes from a discriminant and the maximum from the local estimates. 
 
 For **all reduced degrees** the [norm and lattice argument](proofs/PrimeDegreeLattice.md) gives $\log m\le300 k(d+\log k)$ and $\log_3 H\le512 k(d+\log k)$, where $\log_3$ means three iterated natural logarithms. In particular $\log_3 H\le4096\rho^{-1}(P_*+\log(4/\rho))$. The trace bound still costs a factor $m$ at the double logarithm. [Exponent record](research/records/prime-exponent-cutoff-in-reduced-degrees.json) · [Height record](research/records/linear-degree-cost-for-the-triple-logarithm.json) · [Arithmetic and lattice checks](scripts/verify_prime_degree_lattice.py)
 
+## A double logarithm for opposite quartic pairs
+
+For a primitive sum $V^4-\varepsilon U^a=\delta Z^m$ of nonunit powers with reduced $a$ and prime $m\ge5$, take $\alpha^4=\varepsilon U^a$ and $F_j=V-i^j\alpha$. Use power classes modulo $m$th powers in $\mathbb Q(i,\alpha)$, $d=\log\operatorname{rad}U$ and $H$ the largest term.
+
+For $k=4$, [any two factors in one power class](proofs/QuarticPairs.md) now suffice for $\log\log H\le2^{16}d$. When precisely the opposite pairs agree, their quotient lies in a quadratic field and only primes with different reductions for the two pairs enter its support. This case is impossible for fourth-power-free $U$ and $m\ge53$. Class dimensions two and three remain open. [Prime support record](research/records/quadratic-unit-from-opposite-quartic-factors.json) · [Height record](research/records/double-log-height-from-opposite-quartic-factors.json)
+
+For two distinct classes $x^m=F_0/F_2$, $y^m=F_1/F_3$ give the norm-one quotient $D(x)/D(y)$ with $D(t)=(1-t)^m/(1-t^m)$. Its support consists exactly of the primes over odd $q\mid U$, $q\ne m$ where just one root reduces to one. These primes split in $\mathbb Q(\alpha^2)$ and satisfy $q\equiv\pm1\bmod m$. This gives a bound on the cost of the logarithmic form even when the two local phases differ. In this case $\log m\le8d$ and $\log\log H\le2^{11}d$. [Arithmetic replay](scripts/verify_quartic_pairs.py)
+
 ## Equal prime exponents without global extraction
 
 Let $5\le k<m$ be primes. For pairwise coprime signed bases of absolute value greater than one with $V^k-U^k=Z^m$, let $H$ be the greatest absolute term, $d_A=\log\operatorname{rad}|A|$, $\rho=\log\operatorname{rad}|UVZ|/\log H$ and $P_*$ the least largest base prime. At every height,
@@ -1042,6 +1050,12 @@ At worker revision `7d182ee`, the normalized trace $q$ is the exact common denom
 On the surviving exponent-23 branch with $P=8388607$ and $a=1+69j$, $j\ge1$, [92 determinant certificates](proofs/CubicDenominatorCutoff.md) force $q>2^{145000}$ and $V>10^{1000000}$. The four closed bands cover all 23 phases. Larger denominators remain open. [Finite exclusion record](research/records/finite-exclusion-for-the-simultaneous-trace-denominator.json)
 
 For the [two trace approximations](proofs/CubicTraceDenominator.md) with common denominator $q$, adding the numerators gives $|q(U+W)-p|<2^{39}q^{-21/2}$. A second coprime pair would give a nonzero integer of absolute value less than one anywhere in the certified bands. [Replay with rigorous intervals](scripts/verify_cubic_denominator_cutoff.py)
+
+## A uniform count for simultaneous cubic approximations
+
+On that same exponent-23 branch, [at most one simultaneous approximation per phase](proofs/CubicPhaseUniqueness.md) survives at arbitrarily large denominators. With the centered phase excluded, there are **at most 22 candidates** across all $j\ge1$ and both signs. The comparison needs two points and gives no upper bound for a lone denominator. [Uniqueness record](research/records/one-simultaneous-denominator-per-cubic-phase.json)
+
+For each fixed pair $(U,W)$ the count applies to all primitive triples $(q,p,r)$ with $q\ge2^{30}$ and both approximation errors below $2^{38}q^{-23/2}$. A four-column Wronskian certifies a nonzero derivative for a two-point comparison at every height ratio left by the finite bands. [Exact replay](scripts/verify_cubic_phase_uniqueness.py)
 
 ## Comparing two representatives and clearing cubic phases
 
