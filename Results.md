@@ -942,6 +942,14 @@ For odd $k$, every nontorsion product $z$ of conjugates of $u$ or root of such a
 
 The [fixed-field control](proofs/TraceOrbit.md#fixed-ambient-regulator-and-growing-orbit-covolumes) shows that the ambient regulators, all finite valuations and bounded extraction alone allow unbounded orbit covolume. These units can fail the exact inverse trace identity and are not Beal solutions. [Counterexample record](research/records/fixed-field-controls-for-the-orbit-regulator.json)
 
+## Counts from the inverse trace and a height gap between triples
+
+The [inverse trace](proofs/InverseTraceCount.md) bounds the number of units of specified norm in a fixed degree-$m$ extension by $\exp((6m)^{3m}(r+1))$, where $r$ is the relative unit rank for the allowed places. The worker's [one-line argument](proofs/InverseTraceLine.md) at `23d11e6` gives at most 1,470 integer exponents on the square control $17^3+2^7=71^2$ and isolates zero after a computable power depending on the direction. The [dyadic calculation](proofs/InverseTraceLine.md#a-sharper-count-at-two) improves the original-line bound to **434**. The square lies outside Beal. [Group record](research/records/inverse-trace-on-the-relative-unit-group.json) · [Line record](research/records/inverse-trace-count-on-one-unit-line.json) · [Replay](scripts/verify_inverse_trace_line.py)
+
+Independently, let $D>1$ be squarefree. For fixed integers $3\le k\le m$ there are at most $(Dkm)^{64 k^2}$ pairwise coprime triples $N,V,Z>1$ with $\operatorname{rad} N\mid D$ and $V^k-\varepsilon N=\delta Z^m$ in all placements combined. Summing over $m\ge k$ gives at most $D^{100000 k^4}$. No power on $N$ is required. [Height gap proof](proofs/BinomialHeightGap.md) · [Record](research/records/height-gap-for-two-binomial-ratios.json) · [Replay](scripts/verify_binomial_height_gap.py)
+
+Even an isolated candidate on the missing-root branch gives [a small target](proofs/SingleBinomialApproximation.md) of degree $m$ over $K$ and height at most $4\log(k\operatorname{rad}N)$. The local proximity sum differs from $h(V/\alpha)$ by at most $\log(16m)$. Saving one in the coefficient of the approximant height with the stated error would suffice for the open estimate. [Reduction record](research/records/small-targets-for-one-binomial-ratio.json) · [Height question](research/records/uniform-height-for-binomial-difference-units.json)
+
 ## Height from one trace unit and two of its conjugates
 
 Let $U^a,V^k,Z^m$ be the terms of any primitive positive three-power sum with nonunit bases, independently reduced exponents and $k\le m$. Write $H$ for the largest term, $d=\log\operatorname{rad}U$ and $\rho=\log\operatorname{rad}(UVZ)/\log H$. At every height

@@ -1,0 +1,47 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "small-targets-for-one-binomial-ratio",
+  "question": "Can a single missing-root candidate be expressed as a simultaneous approximation to conjugates of a target of bounded height?",
+  "source": "proofs/SingleBinomialApproximation.md",
+  "based_on": "371de2ae989cc2614269e3a9dede935fb5d85657",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Pairwise coprime N,V,Z>1 with V^k−εN=δZ^m, any placement, m>k≥3 with m prime. Take α^k=εN, ζ primitive of order k, K=ℚ(ζ,α), w=V/α, A=(w−ζ)/(w−1), G=log(k rad N). Use all places over N and infinity with normalized weights."
+    },
+    {
+      "role": "extra",
+      "statement": "A is not an mth power in K."
+    }
+  ],
+  "claim": "There exist y in K and β of degree m over K with β^m=y^m/A, h(β)≤4G and |h(w)−m h(y)|≤4mG+log 2. The sum L of the weighted positive log inverse distances |1−y/η| to the best local roots η of β^m lies between h(w)−log(16m) and h(w)+log(12m).",
+  "connection": "For Beal, an effective upper bound L≤(m−1)h(y)+exp(C k^c log rad N+C log m) would give the requested height rate even for an isolated candidate.",
+  "method": "Remove multiples of m from the ideal valuations. Apply Minkowski in disks scaled by |A|^(1/m) to choose a small target. Compare all local roots by the derivative product and the principal logarithm.",
+  "outcome": "proved",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "proofs/SingleBinomialApproximation.md",
+      "scope": "Uniform target height, both proximity inequalities, and the conditional implication for one point. No saving in the leading coefficient is claimed."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://math.mit.edu/classes/18.785/2025/LectureNotes14.pdf#page=3",
+      "scope": "Minkowski's lattice theorem and the ideal covolume, Theorem 14.13 and Corollary 14.17."
+    }
+  ],
+  "remaining": "The direct comparison gives coefficient m on h(y). An effective saving with the required error is open.",
+  "related": [
+    {
+      "relation": "depends_on",
+      "id": "height-gap-for-two-binomial-ratios"
+    },
+    {
+      "relation": "consults",
+      "id": "height-of-the-binomial-difference-ratio"
+    }
+  ]
+}

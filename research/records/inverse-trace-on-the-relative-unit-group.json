@@ -1,0 +1,47 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "inverse-trace-on-the-relative-unit-group",
+  "question": "How many relative units in one field can have the prescribed inverse trace?",
+  "source": "proofs/InverseTraceCount.md",
+  "based_on": "371de2ae989cc2614269e3a9dede935fb5d85657",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Any degree m≥2 extension J/K of number fields, all places of J over a finite set of K-places containing infinity, and any nonzero prescribed trace c and norm n in K. The binomial case has c=m and n=1."
+    },
+    {
+      "role": "extra",
+      "statement": "For the ordinary-unit rank bound fix every finite valuation. For the coset version impose membership in one coset of a rank r′ multiplicative subgroup."
+    }
+  ],
+  "claim": "At most exp((6m)^(3m)(r+1)) allowed units z have trace of z⁻¹ equal to c and norm n, where r is the difference of the two place counts. With all finite valuations fixed use only infinite places. For the trace alone on one coset use r′.",
+  "connection": "Rules out an infinite fixed-field family preserving the exact inverse trace even if one uses the whole relative unit group.",
+  "method": "Average every subsum over the normal closure. Apply the quantitative linear equation theorem to tuples of conjugates in the norm kernel.",
+  "outcome": "proved",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "proofs/InverseTraceCount.md",
+      "scope": "General coset bound, relative ranks, and specialization to the degree-seven control with rank 18 after fixing valuations."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://arxiv.org/pdf/math/0409604#page=2",
+      "scope": "Evertse, Schlickewei and Schmidt, Theorem 1.1 for nondegenerate tuples in a multiplicative group of finite rank."
+    }
+  ],
+  "remaining": "The bound is per field and counts candidates without bounding their heights.",
+  "related": [
+    {
+      "relation": "extends",
+      "id": "fixed-field-controls-for-the-orbit-regulator"
+    },
+    {
+      "relation": "depends_on",
+      "id": "cubic-trace-unit-and-ramification"
+    }
+  ]
+}

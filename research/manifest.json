@@ -1,17 +1,17 @@
 {
   "summary": {
-    "total_records": 462,
+    "total_records": 466,
     "outcomes": {
       "bounded": 4,
       "inconclusive": 41,
       "open": 42,
-      "proved": 364,
+      "proved": 368,
       "refuted": 11
     },
     "active_cone_counts": {
-      "proofs": 205,
+      "proofs": 209,
       "lean": 87,
-      "scripts": 108,
+      "scripts": 110,
       "data": 3
     }
   },
@@ -25,6 +25,7 @@
       "proofs/BaseDivisorOrders.md",
       "proofs/BinomialDifferenceUnits.md",
       "proofs/BinomialFactorOrders.md",
+      "proofs/BinomialHeightGap.md",
       "proofs/BinomialPowerGap.md",
       "proofs/BinomialUnitHeight.md",
       "proofs/BoundaryImages.md",
@@ -102,6 +103,8 @@
       "proofs/HigherYaoQuotients.md",
       "proofs/HilbertSources.md",
       "proofs/IntrinsicFactorMultipliers.md",
+      "proofs/InverseTraceCount.md",
+      "proofs/InverseTraceLine.md",
       "proofs/JointCuspRunge.md",
       "proofs/JointFactorSelmer.md",
       "proofs/JointFreyComparisons.md",
@@ -183,6 +186,7 @@
       "proofs/SharedWholeTerms.md",
       "proofs/SignedHalfCurves.md",
       "proofs/SimultaneousBinomial.md",
+      "proofs/SingleBinomialApproximation.md",
       "proofs/SingleFreyPrime.md",
       "proofs/SmallTraceGroups.md",
       "proofs/SmallerSummandRoots.md",
@@ -317,6 +321,7 @@
       "scripts/verify_base_divisor_orders.py",
       "scripts/verify_binomial_difference_units.py",
       "scripts/verify_binomial_gap.py",
+      "scripts/verify_binomial_height_gap.py",
       "scripts/verify_common_multiplicity.py",
       "scripts/verify_common_power_free_primes.py",
       "scripts/verify_common_trace_norm.py",
@@ -361,6 +366,7 @@
       "scripts/verify_global_root_height.py",
       "scripts/verify_height_base_frobenius.py",
       "scripts/verify_intrinsic_factor_multipliers.py",
+      "scripts/verify_inverse_trace_line.py",
       "scripts/verify_joint_remainder_traces.py",
       "scripts/verify_joint_trace_control.py",
       "scripts/verify_lehmer_base_residues.py",
@@ -5487,6 +5493,31 @@
       "remaining": "No proof forces V above either threshold for an unrestricted equality. The constants and finite remainders have not been numerically evaluated. When the prime divisors are large compared with their labels, neither the divisor count nor the gap and local share estimates supply the height bound for full Beal."
     },
     {
+      "id": "height-gap-for-two-binomial-ratios",
+      "outcome": "proved",
+      "claim": "For h*=log max(N,V^k)/k above 8 log(128m), in each part successive h* increase by a factor at least 3m/4−1. Across all parts and placements at most (Dkm)^(64 k²) triples occur for fixed k,m. At fixed k even summing over m≥k gives at most D^(100000 k⁴) triples with label m.",
+      "proofs": [
+        "proofs/BinomialHeightGap.md",
+        "proofs/LeastBasePrime.md"
+      ],
+      "lean": [],
+      "scripts": [
+        "scripts/verify_binomial_height_gap.py"
+      ],
+      "data": [],
+      "related": [
+        {
+          "relation": "depends_on",
+          "id": "triple-log-height-from-the-least-largest-base-prime"
+        },
+        {
+          "relation": "consults",
+          "id": "linear-companion-cost-from-conjugate-trace-units"
+        }
+      ],
+      "remaining": "A first or isolated point has no comparator. The sharper uniform height estimate and the case of unrestricted supports remain open."
+    },
+    {
       "id": "height-of-the-binomial-difference-ratio",
       "outcome": "proved",
       "claim": "Both t and 1−t are units outside kU and infinity. L is unramified outside kmU. Under the missing-root hypothesis L=M(t) has degree m^r over M, with r the dimension of the span of A,B modulo mth powers in K. The height inequalities (2) hold for every choice of roots. For r=2 the norms are λ^m and (1−λ)^m, the trace divided by m² is (w−1)/(ζ−1), and (4) gives the height up to 3 log 2. Odd prime k with irrational α forces r=2 on this branch. In degree m over K the intermediate parameter P=1/(1−x) has equal norm and normalized trace C. The polynomial value P^m−(P−1)^m is a unit outside kU with norm one. In rank two the partial norms of t,1−t are proportional to this unit.",
@@ -5697,6 +5728,52 @@
       "data": [],
       "related": [],
       "remaining": "The cube class varies, and the restriction alone allows one triple in each such class."
+    },
+    {
+      "id": "inverse-trace-count-on-one-unit-line",
+      "outcome": "proved",
+      "claim": "Tr_{J/K}(z_t^−1)=m occurs at most m times per residue class modulo q−1 and at most m(q−1) times overall, uniformly in v. A computable power depending on v isolates t=0. At the square control q=211 gives 7 per class and 1470 overall. At the same control the place over 2 improves the total bound to 434.",
+      "proofs": [
+        "proofs/InverseTraceLine.md"
+      ],
+      "lean": [],
+      "scripts": [
+        "scripts/verify_inverse_trace_line.py"
+      ],
+      "data": [],
+      "related": [
+        {
+          "relation": "extends",
+          "id": "cubic-trace-unit-and-ramification"
+        },
+        {
+          "relation": "consults",
+          "id": "rank-one-exponent-of-the-cubic-unit-ratio"
+        }
+      ],
+      "remaining": "The count gives no exponent size or height bound and does not count the full relative unit group. No Beal case is excluded."
+    },
+    {
+      "id": "inverse-trace-on-the-relative-unit-group",
+      "outcome": "proved",
+      "claim": "At most exp((6m)^(3m)(r+1)) allowed units z have trace of z⁻¹ equal to c and norm n, where r is the difference of the two place counts. With all finite valuations fixed use only infinite places. For the trace alone on one coset use r′.",
+      "proofs": [
+        "proofs/InverseTraceCount.md"
+      ],
+      "lean": [],
+      "scripts": [],
+      "data": [],
+      "related": [
+        {
+          "relation": "extends",
+          "id": "fixed-field-controls-for-the-orbit-regulator"
+        },
+        {
+          "relation": "depends_on",
+          "id": "cubic-trace-unit-and-ramification"
+        }
+      ],
+      "remaining": "The bound is per field and counts candidates without bounding their heights."
     },
     {
       "id": "isogeny-lift-after-adjoining-the-three-power-roots",
@@ -10633,6 +10710,28 @@
       "remaining": "No small generators independent of the unknown solution have been constructed. No additional signature is excluded."
     },
     {
+      "id": "small-targets-for-one-binomial-ratio",
+      "outcome": "proved",
+      "claim": "There exist y in K and β of degree m over K with β^m=y^m/A, h(β)≤4G and |h(w)−m h(y)|≤4mG+log 2. The sum L of the weighted positive log inverse distances |1−y/η| to the best local roots η of β^m lies between h(w)−log(16m) and h(w)+log(12m).",
+      "proofs": [
+        "proofs/SingleBinomialApproximation.md"
+      ],
+      "lean": [],
+      "scripts": [],
+      "data": [],
+      "related": [
+        {
+          "relation": "depends_on",
+          "id": "height-gap-for-two-binomial-ratios"
+        },
+        {
+          "relation": "consults",
+          "id": "height-of-the-binomial-difference-ratio"
+        }
+      ],
+      "remaining": "The direct comparison gives coefficient m on h(y). An effective saving with the required error is open."
+    },
+    {
       "id": "smaller-conditional-abc-cutoff-for-three-powers",
       "outcome": "proved",
       "claim": "Conditional on the indicated external implications, log H < T₃(5346615) for every such equality, where T₀(u)=u and Tᵢ₊₁(u)=2^Tᵢ(u). The numerical Case conditions at ε=(34/105)/100 require log H > T₃(5346300), and even with any admissible ε they require log H > T₃(1731000).",
@@ -12316,11 +12415,15 @@
       "claim": "Are there effective absolute C₀,b>0 such that every input on the missing-root branch admits a choice of x,y with log(1+h(t)) ≤ C₀ k^b d + C₀ log m?",
       "proofs": [
         "proofs/BinomialDifferenceUnits.md",
+        "proofs/BinomialHeightGap.md",
         "proofs/BinomialUnitHeight.md",
         "proofs/CubicTraceUnit.md",
         "proofs/GlobalRootHeight.md",
+        "proofs/InverseTraceCount.md",
+        "proofs/InverseTraceLine.md",
         "proofs/LeastBasePrime.md",
         "proofs/RankOneCubicRatio.md",
+        "proofs/SingleBinomialApproximation.md",
         "proofs/SmallTraceGroups.md",
         "proofs/TraceOrbit.md",
         "proofs/TraceUnitHeight.md"
@@ -12372,9 +12475,25 @@
         {
           "relation": "consults",
           "id": "fixed-field-controls-for-the-orbit-regulator"
+        },
+        {
+          "relation": "consults",
+          "id": "inverse-trace-count-on-one-unit-line"
+        },
+        {
+          "relation": "consults",
+          "id": "inverse-trace-on-the-relative-unit-group"
+        },
+        {
+          "relation": "consults",
+          "id": "height-gap-for-two-binomial-ratios"
+        },
+        {
+          "relation": "consults",
+          "id": "small-targets-for-one-binomial-ratio"
         }
       ],
-      "remaining": "An independent upper bound on the height of one nontorsion element in the saturated orbit or on the normalized orbit covolume is missing. Optimizing generators alone leaves the original unknown height. A further argument would still be needed when all base supports grow."
+      "remaining": "Counts and height gaps leave a single large point possible. For the small target, an effective saving from coefficient m to m−1 on h(y) with error exp(C k^b d+C log m) would suffice. An independent upper bound on the height of one nontorsion element in the saturated orbit or on the normalized orbit covolume is missing. Optimizing generators alone leaves the original unknown height. A further argument would still be needed when all base supports grow."
     },
     {
       "id": "unit-pairs-on-rational-powers-of-the-seed-ratios",

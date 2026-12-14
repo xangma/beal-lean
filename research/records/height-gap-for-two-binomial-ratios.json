@@ -1,0 +1,60 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "height-gap-for-two-binomial-ratios",
+  "question": "How rapidly must two triples in one binomial power class and the same local cells separate in height?",
+  "source": "proofs/BinomialHeightGap.md",
+  "based_on": "371de2ae989cc2614269e3a9dede935fb5d85657",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Integers 3≤k≤m, pairwise coprime positive N,V,Z>1 with V^k−εN=δZ^m in any placement. No power condition on N."
+    },
+    {
+      "role": "extra",
+      "statement": "Fix a finite nonempty rational prime set T of product D with rad N dividing D. Compare distinct triples in the same part defined in the proof by signs, N modulo kth powers, ratio class, local labels and rounded height proportions."
+    },
+    {
+      "role": "reported",
+      "statement": "The signed estimates give log m≤680 k² log D and log log H≤56m³k⁴ log D. The proof checks the normalization for arbitrary N.",
+      "source": "proofs/LeastBasePrime.md#the-cost-of-the-other-exponent"
+    }
+  ],
+  "claim": "For h*=log max(N,V^k)/k above 8 log(128m), in each part successive h* increase by a factor at least 3m/4−1. Across all parts and placements at most (Dkm)^(64 k²) triples occur for fixed k,m. At fixed k even summing over m≥k gives at most D^(100000 k⁴) triples with label m.",
+  "connection": "Controls the number of possible three-power equalities with one prescribed prime support and one prescribed companion label. This also covers both branches of the binomial root test.",
+  "method": "Classify factor ratios modulo mth powers by ideal and unit classes. Compare the quotient of two roots in the smaller field at every place carrying height. Use the product formula and then the existing signed height ceiling.",
+  "outcome": "proved",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "proofs/BinomialHeightGap.md",
+      "scope": "Height separation, bounds for class and residue counts, and both counts across all fields. The separation itself uses no height ceiling."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://arxiv.org/pdf/2310.09704v1#page=4",
+      "scope": "Theorems 2.1(ii) and 2.2 provide the two superelliptic estimates used to sum the separated heights."
+    },
+    {
+      "kind": "computation",
+      "covers": "support",
+      "source": "scripts/verify_binomial_height_gap.py",
+      "command": "python3 -B scripts/verify_binomial_height_gap.py",
+      "domain": "Finite local tests at 2,3,5,7,11 with 3≤m≤40. Archimedean grid 3≤k≤8 and k≤m≤16. Weight vectors in {0,…,6} of lengths 2 through 5 excluding zero. Constant checks 3≤k≤20 with k≤m≤100 on four supports.",
+      "scope": "1,482 exact finite comparisons, 9,936 numerical sector tests, 19,596 rounding checks and 6,444 estimates of constants. Tests concern inequalities only."
+    }
+  ],
+  "remaining": "A first or isolated point has no comparator. The sharper uniform height estimate and the case of unrestricted supports remain open.",
+  "related": [
+    {
+      "relation": "depends_on",
+      "id": "triple-log-height-from-the-least-largest-base-prime"
+    },
+    {
+      "relation": "consults",
+      "id": "linear-companion-cost-from-conjugate-trace-units"
+    }
+  ]
+}
