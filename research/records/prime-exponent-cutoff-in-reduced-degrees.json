@@ -1,0 +1,82 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "prime-exponent-cutoff-in-reduced-degrees",
+  "question": "Can the cubic exponent cutoff be extended to four and all odd prime degrees with log m bounded linearly in k times d+log k?",
+  "source": "proofs/PrimeDegreeLattice.md",
+  "based_on": "a2a238f1d38e6b21aa32bfe13292e95baabfe3db",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Pairwise coprime integers N,V,Z>1 satisfy V^k−εN=δZ^m with ε,δ signs, k four or an odd prime, m>k prime. No perfect power condition is required on N."
+    },
+    {
+      "role": "extra",
+      "statement": "When k=4 require N nonsquare. In a primitive sum of three nonunit powers the preceding fourth-power theorem supplies this restriction for m>4.",
+      "source": "proofs/FourthPowerAndSquare.md"
+    },
+    {
+      "role": "setting",
+      "statement": "Over primes q|N put g_q=gcd(k,v_q(N)), D=∏ q^((k−g_q)/2), L=max q^(g_q−1) and d=log rad N."
+    }
+  ],
+  "claim": "m≤(100k)^(50k) D L (1+d)^(k+1), hence log m≤300k(d+log k) without excluding class number divisors, primes on k or kth powers of N in odd degree.",
+  "connection": "Controls the larger companion exponent using one term’s support and the smaller reduced companion degree, in every placement.",
+  "method": "Bound the discriminant with an integral lattice. Use successive minima to control the product of generator heights at the same time as the coefficients. Apply Yu with the norm restriction on residue groups and sum over the support. For a split binomial use a cyclotomic ratio and complex conjugation.",
+  "outcome": "proved",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "proofs/PrimeDegreeLattice.md",
+      "scope": "All indicated inputs, including a target supported on the prime of k and the separate cyclotomic case. Uses external height, regulator and logarithmic form estimates."
+    },
+    {
+      "kind": "computation",
+      "covers": "support",
+      "source": "scripts/verify_prime_degree_lattice.py",
+      "command": "python3 -B scripts/verify_prime_degree_lattice.py",
+      "domain": "All k=4 or odd primes through 101, depths 1..3k, and single-place models for all g|k, f|g and odd primes through 97. Ranks 2..6 for m=5,7,11 with diagonal m, final spacing 1 and shifts (s i²+i−1) mod m, 0≤s<m and 1≤i<rank.",
+      "scope": "Checks 3489 discriminant exponents, 1944 residue order bounds, the numerical coefficients through degree 101 and 115 exact lattices with successive minima, primitive lifts and vertical coefficients. These finite checks support the exponent argument only."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://arxiv.org/pdf/1511.00607#page=2",
+      "scope": "Blanksby and Montgomery height bound in (2)."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://arxiv.org/pdf/2310.09704#page=7",
+      "scope": "Bérczes et al., Lemma 3.1 on class number and regulator."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://archive.ymsc.tsinghua.edu.cn/pacm_download/117/6782-11511_2013_Article_106.pdf#page=8",
+      "scope": "Yu, Theorem 1, formulas (1.6), (1.9), (1.22)–(1.24), and tables (1.28) and (1.30)."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://msp.org/ant/2025/19-4/ant-v19-n4-s.pdf#page=69",
+      "scope": "Gherga and Siksek, Theorems 5.4 and 5.5 for the ordinary local and archimedean estimates."
+    }
+  ],
+  "remaining": "The bound grows with k and with the prime support. It does not give an absolute exponent cutoff or exclude any whole reduced signature by itself.",
+  "related": [
+    {
+      "relation": "extends",
+      "id": "cubic-exponent-from-the-base-radical"
+    },
+    {
+      "relation": "extends",
+      "id": "linear-unit-cost-for-the-cubic-exponent"
+    },
+    {
+      "relation": "consults",
+      "id": "even-cubic-reduction-for-a-fourth-power-and-a-square"
+    }
+  ]
+}

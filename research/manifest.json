@@ -1,17 +1,17 @@
 {
   "summary": {
-    "total_records": 496,
+    "total_records": 499,
     "outcomes": {
       "bounded": 4,
       "inconclusive": 41,
       "open": 42,
-      "proved": 398,
+      "proved": 401,
       "refuted": 11
     },
     "active_cone_counts": {
-      "proofs": 236,
+      "proofs": 238,
       "lean": 87,
-      "scripts": 129,
+      "scripts": 131,
       "data": 3
     }
   },
@@ -53,6 +53,7 @@
       "proofs/ConjugateHalfNorms.md",
       "proofs/CubePartitionDepths.md",
       "proofs/CubicClassSieve.md",
+      "proofs/CubicDenominatorCutoff.md",
       "proofs/CubicNormExclusion.md",
       "proofs/CubicNormFactor.md",
       "proofs/CubicOrbitArithmetic.md",
@@ -179,6 +180,7 @@
       "proofs/PowerRadicals.md",
       "proofs/PowerSUnitHeight.md",
       "proofs/PowerWronskian.md",
+      "proofs/PrimeDegreeLattice.md",
       "proofs/PrimitiveCubicPoint.md",
       "proofs/PrimitiveEqualityCount.md",
       "proofs/PrimitivePowerAmplification.md",
@@ -365,6 +367,7 @@
       "scripts/verify_cube_partition_depths.py",
       "scripts/verify_cube_product_partition.py",
       "scripts/verify_cubic_class_sieve.py",
+      "scripts/verify_cubic_denominator_cutoff.py",
       "scripts/verify_cubic_family.py",
       "scripts/verify_cubic_halving.py",
       "scripts/verify_cubic_norm_exclusion.py",
@@ -431,6 +434,7 @@
       "scripts/verify_ordered_square_roots.py",
       "scripts/verify_paired_square_targets.py",
       "scripts/verify_power_s_unit.gp",
+      "scripts/verify_prime_degree_lattice.py",
       "scripts/verify_projected_phases.py",
       "scripts/verify_quartic_inertia.py",
       "scripts/verify_ramified_classes.gp",
@@ -4104,6 +4108,31 @@
       "remaining": "The bare equation with C odd has dyadic depth one. Other rows and unrestricted Beal equalities are outside this calibration."
     },
     {
+      "id": "finite-exclusion-for-the-simultaneous-trace-denominator",
+      "outcome": "proved",
+      "claim": "All such candidates satisfy q>2^145000 and V>2^3334977>10^1000000. For each of the 23 analytic phases, no integers p,q with 2^30≤q≤2^145000 satisfy |q(U+W)−p|<2^39 q^(−21/2).",
+      "proofs": [
+        "proofs/CubicDenominatorCutoff.md",
+        "proofs/CubicTraceDenominator.md"
+      ],
+      "lean": [],
+      "scripts": [
+        "scripts/verify_cubic_denominator_cutoff.py"
+      ],
+      "data": [],
+      "related": [
+        {
+          "relation": "extends",
+          "id": "the-recovered-trace-as-a-simultaneous-denominator"
+        },
+        {
+          "relation": "consults",
+          "id": "recovering-a-cubic-candidate-from-nine-orbits"
+        }
+      ],
+      "remaining": "The determinant certificates terminate at a finite denominator. No upper bound closes the larger range and the polynomial congruences there remain open."
+    },
+    {
       "id": "finite-heights-with-bounded-odd-multiplicity-primes",
       "outcome": "proved",
       "claim": "For every L there are only finitely many distinct heights with P≤L under these hypotheses. Consequently P tends to infinity whenever H tends to infinity in the range, across all signatures. This finiteness assertion is ineffective.",
@@ -6908,6 +6937,39 @@
       "remaining": "The cost m g still grows too quickly to absorb via the estimate on log m. Neither the uniform target nor exclusion of a new signature follows."
     },
     {
+      "id": "linear-degree-cost-for-the-triple-logarithm",
+      "outcome": "proved",
+      "claim": "With log₃ denoting three iterated natural logarithms, log₃ H₀≤512 k(d+log k) and log₃ H₀≤2048 ρ⁻¹(d+log(4/ρ)). In particular log₃ H₀≤4096 ρ⁻¹(P_*+log(4/ρ)).",
+      "proofs": [
+        "proofs/PrimeDegreeLattice.md",
+        "proofs/TraceUnitHeight.md"
+      ],
+      "lean": [],
+      "scripts": [
+        "scripts/verify_prime_degree_lattice.py"
+      ],
+      "data": [],
+      "related": [
+        {
+          "relation": "depends_on",
+          "id": "prime-exponent-cutoff-in-reduced-degrees"
+        },
+        {
+          "relation": "depends_on",
+          "id": "linear-companion-cost-from-conjugate-trace-units"
+        },
+        {
+          "relation": "depends_on",
+          "id": "even-cubic-reduction-for-a-fourth-power-and-a-square"
+        },
+        {
+          "relation": "extends",
+          "id": "triple-log-height-from-the-least-largest-base-prime"
+        }
+      ],
+      "remaining": "The factor m in the double logarithm estimate remains. At fixed radical share the new result still permits P_* to grow without bound."
+    },
+    {
       "id": "linear-unit-cost-for-the-cubic-exponent",
       "outcome": "proved",
       "claim": "m≤4·10^7 R T²/λ. The auxiliary basis has product of height parameters at most 500 R H/m for H=log max(N,V³)/3, while the exponents are at most 5m in absolute value.",
@@ -9001,6 +9063,35 @@
         }
       ],
       "remaining": "Neither an upper bound for the available primes nor an unconditional rectangle relation has been proved."
+    },
+    {
+      "id": "prime-exponent-cutoff-in-reduced-degrees",
+      "outcome": "proved",
+      "claim": "m≤(100k)^(50k) D L (1+d)^(k+1), hence log m≤300k(d+log k) without excluding class number divisors, primes on k or kth powers of N in odd degree.",
+      "proofs": [
+        "proofs/FourthPowerAndSquare.md",
+        "proofs/PrimeDegreeLattice.md"
+      ],
+      "lean": [],
+      "scripts": [
+        "scripts/verify_prime_degree_lattice.py"
+      ],
+      "data": [],
+      "related": [
+        {
+          "relation": "extends",
+          "id": "cubic-exponent-from-the-base-radical"
+        },
+        {
+          "relation": "extends",
+          "id": "linear-unit-cost-for-the-cubic-exponent"
+        },
+        {
+          "relation": "consults",
+          "id": "even-cubic-reduction-for-a-fourth-power-and-a-square"
+        }
+      ],
+      "remaining": "The bound grows with k and with the prime support. It does not give an absolute exponent cutoff or exclude any whole reduced signature by itself."
     },
     {
       "id": "prime-factors-and-ideal-classes",

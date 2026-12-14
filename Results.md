@@ -951,6 +951,17 @@ Take $B^s-A^r=C^p$ with nonunit pairwise coprime signed bases and distinct odd p
 * Under that same extraction hypothesis a cross-ratio gives $\log\log H\le 2^{10}n^3\log\operatorname{rad}|rsAB|$ for $H=\max(|A|^r,|B|^s,|C|^p)$. [Proof](proofs/BinomialGridHeight.md#four-points-suffice-for-the-height) · [Record](research/records/height-from-binomial-rectangle-roots.json)
 * Still assuming extraction, put $N=p^{n-1}$ and $R=8nN$. If $\log\max(|X|,|Y|)\ge100N^2R^2\log(2pNR)$, each of $A,B$ has at least $\lceil p^{D-1}/(2nD)\rceil-1$ distinct prime divisors $q\equiv1\bmod np$ splitting completely in $K$. [Proof](proofs/BinomialGridHeight.md#projecting-away-both-margins) · [Record](research/records/prime-divisors-from-binomial-rectangle-roots.json) · [Checks](scripts/verify_binomial_grid.py)
 
+## Larger exponent and triple logarithm in every reduced degree
+
+Let $N,V,Z>1$ be pairwise coprime with $V^k-\varepsilon N=\delta Z^m$ for signs $\varepsilon,\delta$, $k$ four or an odd prime, and $m>k$ prime. Require $N$ nonsquare for $k=4$, as [forced for three powers](proofs/FourthPowerAndSquare.md). With $g_q=\gcd(k,v_q(N))$ over primes of $N$ and $d=\log\operatorname{rad}N$,
+$$
+ m\le(100k)^{50k}(1+d)^{k+1}
+ \left(\prod_{q\mid N}q^{(k-g_q)/2}\right)\max_{q\mid N}q^{g_q-1}.
+$$
+The product comes from a discriminant and the maximum from the local estimates. For odd $k$ this includes $N$ a $k$th power. In a primitive three-power sum choose any $N$ and order the reduced companion labels $k\le m$. Let $H$ be the largest term, $\rho$ the log radical of the product divided by $\log H$ and $P_*$ the least of the largest base primes.
+
+For **all reduced degrees** the [norm and lattice argument](proofs/PrimeDegreeLattice.md) gives $\log m\le300 k(d+\log k)$ and $\log_3 H\le512 k(d+\log k)$, where $\log_3$ means three iterated natural logarithms. In particular $\log_3 H\le4096\rho^{-1}(P_*+\log(4/\rho))$. The trace bound still costs a factor $m$ at the double logarithm. [Exponent record](research/records/prime-exponent-cutoff-in-reduced-degrees.json) · [Height record](research/records/linear-degree-cost-for-the-triple-logarithm.json) · [Arithmetic and lattice checks](scripts/verify_prime_degree_lattice.py)
+
 ## Equal prime exponents without global extraction
 
 Let $5\le k<m$ be primes. For pairwise coprime signed bases of absolute value greater than one with $V^k-U^k=Z^m$, let $H$ be the greatest absolute term, $d_A=\log\operatorname{rad}|A|$, $\rho=\log\operatorname{rad}|UVZ|/\log H$ and $P_*$ the least largest base prime. At every height,
@@ -1025,6 +1036,12 @@ The worker at revision `1e2141f` found eleven exact logarithmic depths at each f
 At worker revision `042e8ef`, the equation separates 23 possible limiting ratios of the pair sum to the squared trace of $2c$, and determines the norm by rounding. When $\log V\ge8\cdot10^{17}$ the primes and signed vectors on any nine fixed good orbits without inverse pairs determine at most one candidate. Exact reconstruction and shrinking proximity alone allow infinitely many relaxed examples that fail the ratio test. [Proof](proofs/CubicTraceRecovery.md) · [Record](research/records/recovering-a-cubic-candidate-from-nine-orbits.json) · [Checks](scripts/verify_cubic_trace_recovery.py)
 
 At worker revision `7d182ee`, the normalized trace $q$ is the exact common denominator of two continued fraction convergents for one of 23 phases. The 20 monomials through degree five give convergents with exact denominators $q^d$ in degree $d$. The two numerators satisfy simultaneous congruences modulo $q$, including a root test for a degree-23 polynomial with Galois group $S_{23}$. Possible $q$ have density zero among integers. This does not imply that the convergents miss them. [Proof](proofs/CubicTraceDenominator.md) · [Record](research/records/the-recovered-trace-as-a-simultaneous-denominator.json) · [Checks](scripts/verify_cubic_trace_denominator.py)
+
+## A finite exclusion for the simultaneous trace denominator
+
+On the surviving exponent-23 branch with $P=8388607$ and $a=1+69j$, $j\ge1$, [92 determinant certificates](proofs/CubicDenominatorCutoff.md) force $q>2^{145000}$ and $V>10^{1000000}$. The four closed bands cover all 23 phases. Larger denominators remain open. [Finite exclusion record](research/records/finite-exclusion-for-the-simultaneous-trace-denominator.json)
+
+For the [two trace approximations](proofs/CubicTraceDenominator.md) with common denominator $q$, adding the numerators gives $|q(U+W)-p|<2^{39}q^{-21/2}$. A second coprime pair would give a nonzero integer of absolute value less than one anywhere in the certified bands. [Replay with rigorous intervals](scripts/verify_cubic_denominator_cutoff.py)
 
 ## Comparing two representatives and clearing cubic phases
 

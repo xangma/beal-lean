@@ -1,0 +1,63 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "linear-degree-cost-for-the-triple-logarithm",
+  "question": "How far does the reduced-degree exponent cutoff improve the triple logarithm of the height at every base?",
+  "source": "proofs/PrimeDegreeLattice.md#consequence-for-the-triple-logarithm",
+  "based_on": "a2a238f1d38e6b21aa32bfe13292e95baabfe3db",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Any primitive positive sum of three nonunit powers with exponents at least three. Choose any term N, let d=log rad N, and order the independently reduced companion labels k≤m, each four or an odd prime. Let H₀ be the largest term, ρ the log radical of the product divided by log H₀, and P_* the least of the three largest base primes."
+    },
+    {
+      "role": "reported",
+      "statement": "The conjugate trace estimate gives log log H₀≤1024 k² m(d+log(km)).",
+      "source": "proofs/TraceUnitHeight.md"
+    },
+    {
+      "role": "reported",
+      "statement": "For m>k prime, log m≤300k(d+log k), using the fourth-power and square theorem at k=4.",
+      "source": "proofs/PrimeDegreeLattice.md#exponent-bound"
+    }
+  ],
+  "claim": "With log₃ denoting three iterated natural logarithms, log₃ H₀≤512 k(d+log k) and log₃ H₀≤2048 ρ⁻¹(d+log(4/ρ)). In particular log₃ H₀≤4096 ρ⁻¹(P_*+log(4/ρ)).",
+  "connection": "Improves the quadratic dependence on the smaller companion degree for the triple logarithm without a distribution assumption on the radical.",
+  "method": "Take logarithms of the trace estimate. Either the selected support supplies half the log radical or the smaller companion degree is below 4/ρ. Use the elementary primorial estimate at a minimizing base.",
+  "outcome": "proved",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "proofs/PrimeDegreeLattice.md#consequence-for-the-triple-logarithm",
+      "scope": "Equations (7) and (8) for all stated triples and placements, including equal labels and m=4."
+    },
+    {
+      "kind": "computation",
+      "covers": "support",
+      "source": "scripts/verify_prime_degree_lattice.py",
+      "command": "python3 -B scripts/verify_prime_degree_lattice.py",
+      "domain": "All k=4 or odd primes through 101, depths 1..3k, and single-place models for all g|k, f|g and odd primes through 97. Ranks 2..6 for m=5,7,11 with diagonal m, final spacing 1 and shifts (s i²+i−1) mod m, 0≤s<m and 1≤i<rank.",
+      "scope": "Checks 3489 discriminant exponents, 1944 residue order bounds, the numerical coefficients through degree 101 and 115 exact lattices with successive minima, primitive lifts and vertical coefficients. These finite checks support the exponent argument only."
+    }
+  ],
+  "remaining": "The factor m in the double logarithm estimate remains. At fixed radical share the new result still permits P_* to grow without bound.",
+  "related": [
+    {
+      "relation": "depends_on",
+      "id": "prime-exponent-cutoff-in-reduced-degrees"
+    },
+    {
+      "relation": "depends_on",
+      "id": "linear-companion-cost-from-conjugate-trace-units"
+    },
+    {
+      "relation": "depends_on",
+      "id": "even-cubic-reduction-for-a-fourth-power-and-a-square"
+    },
+    {
+      "relation": "extends",
+      "id": "triple-log-height-from-the-least-largest-base-prime"
+    }
+  ]
+}
