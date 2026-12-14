@@ -8,6 +8,7 @@ Use --cross-check to compare every split set with the opposite affine chart.
 """
 
 from math import gcd, lcm
+from pathlib import Path
 
 import numpy as np
 from verify_quartic_power import (
@@ -126,6 +127,25 @@ def right_inverse(mat, r):
     return inv
 
 
+def matrix_proof(m, w, r, mat, inv):
+    """Bind the two concrete Lean matrices to this field calculation."""
+    name = f"m{m}w{w}"
+
+    def table(label, rows):
+        a, b = rows.shape
+        body = ",\n    ".join(str(row.tolist()) for row in rows)
+        return f"def {label}_{name} := table {r} {a} {b}\n   [{body}]\n"
+
+    return (
+        table("M", mat)
+        + table("J", inv)
+        + f"theorem check_{name} : M_{name} * J_{name} = 1 := by\n"
+        + "  apply Matrix.ext\n"
+        + "  simp only [Matrix.mul_apply, Matrix.one_apply]\n"
+        + "  decide +kernel\n"
+    )
+
+
 def run(m, w, j, c, g):
     m, w, g, units, L, M, pairs = setup(m, w, j, c, g)
     nf = p.bnfinit(g, 1)
@@ -167,6 +187,7 @@ def run(m, w, j, c, g):
     for expected in primes[2:]:
         q, S, D = next(stream)
         assert q == expected
+        assert all(S)
         for i, ss in enumerate(survivors):
             if len(ss):
                 v = (ss[:, : m - 1] + ss[:, m - 1 :] @ D) % r
@@ -176,13 +197,18 @@ def run(m, w, j, c, g):
     assert counts[-1] == 0
     if (m, w) == (5, 7):
         assert counts == [764, 55, 4, 0]
+    return matrix_proof(m, w, r, mat, inv)
 
 
 if __name__ == "__main__":
     p.setrand(1)
+    proofs = []
     pending = set(SPLIT)
     for m, w, j, c, g in fields():
         if (m, w) in pending:
-            run(m, w, j, c, g)
+            proofs.append(run(m, w, j, c, g))
             pending.remove((m, w))
     assert not pending
+    path = Path(__file__).resolve().parents[1] / "lean/QuarticMatrices.lean"
+    assert "\n".join(proofs) in path.read_text()
+    print("All nine matrix pairs agree with the Lean file.")

@@ -1,17 +1,17 @@
 {
   "summary": {
-    "total_records": 522,
+    "total_records": 523,
     "outcomes": {
       "bounded": 4,
       "inconclusive": 41,
       "open": 42,
-      "proved": 424,
+      "proved": 425,
       "refuted": 11
     },
     "active_cone_counts": {
-      "proofs": 254,
-      "lean": 88,
-      "scripts": 147,
+      "proofs": 255,
+      "lean": 91,
+      "scripts": 148,
       "data": 5
     }
   },
@@ -196,6 +196,7 @@
       "proofs/QuarticInertia.md",
       "proofs/QuarticPairs.md",
       "proofs/QuarticProjectionBounds.md",
+      "proofs/QuarticRay.md",
       "proofs/QuarticSupport.md",
       "proofs/QuarticTraceField.md",
       "proofs/QuarticTracePower.md",
@@ -323,6 +324,9 @@
       "lean/PairedMultiplicities.lean",
       "lean/PairedSquareTargets.lean",
       "lean/QuarticInertia.lean",
+      "lean/QuarticLocal.lean",
+      "lean/QuarticMatrices.lean",
+      "lean/QuarticRay.lean",
       "lean/QuarticSupport.lean",
       "lean/ReciprocalWitnesses.lean",
       "lean/ReciprocalWitnessesV2.lean",
@@ -463,6 +467,7 @@
       "scripts/verify_quadratic_phases.py",
       "scripts/verify_quartic_exponent_place.py",
       "scripts/verify_quartic_inertia.py",
+      "scripts/verify_quartic_local.py",
       "scripts/verify_quartic_pairs.py",
       "scripts/verify_quartic_power.py",
       "scripts/verify_quartic_range.py",
@@ -5110,6 +5115,8 @@
         "proofs/QuarticTracePower.md"
       ],
       "lean": [
+        "lean/QuarticMatrices.lean",
+        "lean/QuarticRay.lean",
         "lean/QuarticSupport.lean"
       ],
       "scripts": [
@@ -5130,7 +5137,7 @@
           "id": "unit-vectors-at-the-quartic-exponent-prime"
         }
       ],
-      "remaining": "An outside prime of the required type may occur. No contradiction for unrestricted support when every prime divisor of a exceeds 499. The concrete trace-field construction, local identifications and finite data remain external to Lean."
+      "remaining": "An outside prime of the required type may occur. No contradiction for unrestricted support when every prime divisor of a exceeds 499. The concrete trace-field construction, local identifications, derivation of the matrix entries and rejection of the candidate sets remain external to Lean."
     },
     {
       "id": "forced-right-divisors-in-three-five-p",
@@ -8602,6 +8609,34 @@
         }
       ],
       "remaining": "Above the automatically bounded labels 3 and 4, even for three distinct odd labels, no bound in D has been proved for the minimum admissible order times the normalized height cost after division by the modulus-depth gain. The exact controls lose two global labels and the three-label controls lose exact addition. A global restriction coupling the two missing powers to addition at the actual base primes, or an independent argument, remains necessary for this approach."
+    },
+    {
+      "id": "one-outside-prime-for-quartic-characters",
+      "outcome": "proved",
+      "claim": "Every target in the product of the ramified radical and the projected log spaces is 2a times the vector of a totally positive prime generator of prime norm q, for infinitely many q splitting in L and congruent to 1 modulo any fixed modulus. Separately, for the concrete lists, allowing a changed congruence at the indicated split primes, infinitely many q give compatible local solutions with the same Y=W^((a−1)/2)q^a. They meet the full split r-th power conditions, the ramified digit equation and a separate local square and valuation check at q.",
+      "proofs": [
+        "proofs/QuarticRay.md",
+        "proofs/QuarticSupport.md"
+      ],
+      "lean": [
+        "lean/QuarticLocal.lean",
+        "lean/QuarticRay.lean"
+      ],
+      "scripts": [
+        "scripts/verify_quartic_local.py"
+      ],
+      "data": [],
+      "related": [
+        {
+          "relation": "extends",
+          "id": "forced-outside-prime-in-nine-quartic-fields"
+        },
+        {
+          "relation": "depends_on",
+          "id": "size-of-the-split-prime-trace-test"
+        }
+      ],
+      "remaining": "The directions, V and Z are local. The ramified test only uses the digit. The conjugate power symbols at the moving prime itself and the existence of a single global direction are not established. No exponent cutoff has been removed for arbitrary support."
     },
     {
       "id": "one-prime-for-both-frobenius-traces",

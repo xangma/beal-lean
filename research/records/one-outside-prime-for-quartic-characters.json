@@ -1,0 +1,35 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "one-outside-prime-for-quartic-characters",
+  "question": "Does reciprocity prevent a single prime outside the quartic support list from supplying the joint character vector, especially if the square part must be the same at all listed split primes?",
+  "source": "proofs/QuarticRay.md",
+  "based_on": "03be34dd11d1f616142b5dce2b67f35dc961a08c",
+  "hypotheses": [
+    {"role": "setting", "statement": "Fix one of the nine fields for (5,W) with W=7,31,71,111 or (7,W) with W=15,47,79,95,127. Put r equal to the largest prime of W and take an odd integer a≥3 prime to r."},
+    {"role": "reported", "statement": "The previous sieve uses the ramified digit and projected unit logs at split primes with invertible augmented matrix. A Beal solution must supply a nonzero outside contribution.", "source": "proofs/QuarticSupport.md#split-primes-and-the-outside-contribution"},
+    {"role": "extra", "statement": "For arbitrary character targets use a finite list of good split primes and an optional finite Galois field L over Q containing F with r prime to [L:F]. For prescribed Y take the specific lists of the preceding sieve, a fixed allowed square class and U=Wq². Permit independent local directions at the tested places."}
+  ],
+  "claim": "Every target in the product of the ramified radical and the projected log spaces is 2a times the vector of a totally positive prime generator of prime norm q, for infinitely many q splitting in L and congruent to 1 modulo any fixed modulus. Separately, for the concrete lists, allowing a changed congruence at the indicated split primes, infinitely many q give compatible local solutions with the same Y=W^((a−1)/2)q^a. They meet the full split r-th power conditions, the ramified digit equation and a separate local square and valuation check at q.",
+  "connection": "The tested character data and local square-part matching cannot exclude all outside primes for large a. This identifies a limitation of the existing sieve. It gives no global Beal equality.",
+  "method": "Prescribe local digits by CRT, correct the norm by a rational factor, and raise an Artin lift to the relative degree. Vary the norm using an even r-th power. Lift the explicit residue witnesses and recover the scalar log from the norm.",
+  "outcome": "proved",
+  "evidence": [
+    {"kind": "written_proof", "covers": "claim", "source": "proofs/QuarticRay.md", "scope": "Ray-class proof, arbitrary fixed congruences in the character result, splitting and local calculation at q, prescribed square part and full scalar recovery for the listed primes."},
+    {"kind": "lean_proof", "covers": "support", "source": "lean/QuarticRay.lean", "declaration": "Beal.QuarticRay.simultaneous", "command": "lake build QuarticRay", "scope": "Simultaneous CRT and weighted character calculation assuming the stated character laws, local surjections and prime lift. The class field theorem is a written input."},
+    {"kind": "lean_proof", "covers": "support", "source": "lean/QuarticRay.lean", "declaration": "Beal.QuarticRay.norm_correction", "command": "lake build QuarticRay", "scope": "Norm-one identity for finite field extensions using the algebra norm."},
+    {"kind": "lean_proof", "covers": "support", "source": "lean/QuarticRay.lean", "declaration": "Beal.QuarticRay.digit_section", "command": "lake build QuarticRay", "scope": "Every square-zero element is the digit of one plus that element under the period hypothesis."},
+    {"kind": "lean_proof", "covers": "support", "source": "lean/QuarticRay.lean", "declaration": "Beal.QuarticRay.adjust_norm", "command": "lake build QuarticRay", "scope": "The changed norm is a prescribed square modulo (2m)-th powers given the inverse exponent."},
+    {"kind": "lean_proof", "covers": "support", "source": "lean/QuarticRay.lean", "declaration": "Beal.QuarticRay.scale", "command": "lake build QuarticRay", "scope": "Square scaling preserves the equality and the trace-square witness."},
+    {"kind": "lean_proof", "covers": "support", "source": "lean/QuarticRay.lean", "declaration": "Beal.QuarticRay.recover_scalar", "command": "lake build QuarticRay", "scope": "A constant log column with zero sum vanishes for m prime to r."},
+    {"kind": "lean_proof", "covers": "support", "source": "lean/QuarticLocal.lean", "declaration": "Beal.QuarticLocal.m5w7u0l491", "command": "lake build QuarticLocal", "scope": "This declaration covers the first ten witnesses. The file has 43 separate kernel-checked declarations named by m, W, class index and prime, totalling 518 witnesses. They check the finite residue identities and signs, conditional on the field inputs."},
+    {"kind": "computation", "covers": "support", "source": "scripts/verify_quartic_local.py", "command": "uv run scripts/verify_quartic_local.py", "domain": "All nine fields, allowed square classes, listed auxiliary primes and 2m residues of (a−1)/2. PARI seed 1, cypari2 2.2.4 and NumPy 2.5.5.", "scope": "Recomputes field and class data, ordered roots, coefficients and the 518 witnesses including four changed rows. Compares the generated declarations to the Lean file."},
+    {"kind": "reference", "covers": "support", "source": "https://math.mit.edu/classes/18.785/2021fa/LectureNotes21.pdf#page=4", "scope": "Narrow ray class and principal subgroup."},
+    {"kind": "reference", "covers": "support", "source": "https://math.mit.edu/classes/18.785/2021fa/LectureNotes28.pdf#page=5", "scope": "Global class field theory and Chebotarev density theorem, Theorems 28.4, 28.6 and 28.9."}
+  ],
+  "remaining": "The directions, V and Z are local. The ramified test only uses the digit. The conjugate power symbols at the moving prime itself and the existence of a single global direction are not established. No exponent cutoff has been removed for arbitrary support.",
+  "related": [
+    {"relation": "extends", "id": "forced-outside-prime-in-nine-quartic-fields"},
+    {"relation": "depends_on", "id": "size-of-the-split-prime-trace-test"}
+  ]
+}

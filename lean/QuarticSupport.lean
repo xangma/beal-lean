@@ -36,7 +36,7 @@ theorem unit_period (h : R) (u : IsUnit h) (N : ℕ) (hf : h^(N+1) = h) :
   rw [← pow_succ', hf, mul_one]
 
 /-- A unit whose N-th power differs from one by a square-zero element. -/
-def digit (N : ℕ) (x : R) := 1 - x^N
+@[expose] def digit (N : ℕ) (x : R) := 1 - x^N
 
 theorem digit_mul (N : ℕ) (x y : R) (h : digit N x * digit N y = 0) :
     digit N (x*y) = digit N x + digit N y := by
