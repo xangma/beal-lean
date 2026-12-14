@@ -1,0 +1,27 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "the-recovered-trace-as-a-simultaneous-denominator",
+  "question": "What joint restriction does the missing quadratic coefficient impose on the trace recovered from one exponent-23 candidate and its archimedean phase?",
+  "source": "proofs/CubicTraceDenominator.md",
+  "based_on": "042e8efebca2cd2f3c6c9ac9b6b5afaf535b2b1c",
+  "hypotheses": [
+    {"role": "setting", "statement": "P=8388607, θ=∛P, h=−εP^j, a=1+69j, j≥1, either sign. Positive pairwise coprime V,P,Z satisfy V³−εP^a=Z^23. Let m=1 for even Z and m=2 for odd Z."},
+    {"role": "reported", "source": "proofs/CubicTraceRecovery.md#decision", "statement": "Use the surviving class inputs V³>P^(2.01a), (1+θ)c^23=V+h^23 θ with c in the pure cubic field and 2N(c)=Z. Write mc=x+yθ+zθ², q=|x|=m|Tr(2c)|/6."}
+  ],
+  "claim": "The two recovered ratios y/x,z/x are convergents to fixed targets of the same phase with exact denominator q. All 20 positive-degree monomials through degree five are convergents with exact denominator q^d and the stated partial quotient lower bounds. Modulo q the numerator ratio y/z is a prescribed root of F, with a simultaneous linear-coefficient congruence. F has Galois group S23 and the no-root prime density exceeds 0.3678, leaving a density-zero set of possible q among integers.",
+  "connection": "An individual nine-orbit trace can fail these arithmetic tests even without comparing two candidates. The prime density alone does not exclude the synchronized continued fraction denominators.",
+  "method": "Normalize the integral basis by parity, prove simultaneous coprimality, reduce the exact coefficient equation modulo the constant coordinate, determine the Galois group from two factor patterns, and use the original size gap and phase estimates with Legendre's criterion.",
+  "outcome": "proved",
+  "evidence": [
+    {"kind": "written_proof", "covers": "claim", "source": "proofs/CubicTraceDenominator.md", "scope": "All stated candidates and phases, including full denominator congruences, prime density, irrationality and partial quotient bounds."},
+    {"kind": "computation", "covers": "claim", "source": "scripts/verify_cubic_trace_denominator.py", "command": "python3 -B scripts/verify_cubic_trace_denominator.py", "domain": "Full degree-23 coefficient polynomial over the integers, squarefree Frobenius factor patterns at 2 and 5 via degrees 1 through 23, split witness at 277, derangement fraction and approximation margins through degree five.", "scope": "Exact finite calculations for the Galois group, nontrivial radical classes and numerical inequalities. No scan for candidate heights."},
+    {"kind": "written_proof", "covers": "support", "source": "proofs/CubicTraceRecovery.md#two-coefficients-force-the-third", "scope": "Lower bound for the limiting trace over all 23 phases and the archimedean error from the actual equation."},
+    {"kind": "reference", "covers": "support", "source": "https://websites.math.leidenuniv.nl/algebra/Lenstra-Chebotarev.pdf#page=3", "scope": "Cycle types from polynomial factorizations and Chebotarev density."}
+  ],
+  "remaining": "No proof that a shared denominator at the required precision must contain a forbidden prime or fail either numerator congruence. The surviving primitive branch remains open.",
+  "related": [
+    {"relation": "extends", "id": "recovering-a-cubic-candidate-from-nine-orbits"},
+    {"relation": "depends_on", "id": "prime-powers-in-the-cubic-reference-difference"}
+  ]
+}

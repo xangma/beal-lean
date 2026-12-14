@@ -1,0 +1,80 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "cubic-exponent-from-the-base-radical",
+  "question": "Can the cubic exponent be bounded only by the prime support of the selected noncube term, including targets divisible by three?",
+  "source": "proofs/CubicRadicalCutoff.md",
+  "based_on": "25dd6fe661bbc664c5a8deaa17a46b7385d75ad5",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Take pairwise coprime integers N,V,Z>1 with V³−εN=δZ^m for signs ε,δ and prime m≥5. N is not a cube. The proof does not assume the third power label on N."
+    },
+    {
+      "role": "setting",
+      "statement": "D is the product of primes dividing N with multiplicity not divisible by three, J is the product of the other primes of N, S=1+log(DJ)."
+    },
+    {
+      "role": "reported",
+      "statement": "If 3 divides Z then 3 splits in the cubic field into two places of residue degree one. Away from 3 the positive valuations of the real cubic factor above Z are multiples of m.",
+      "source": "proofs/CubicNormFactor.md#the-complete-obstruction"
+    }
+  ],
+  "claim": "m≤10^35 D J² S^4 without a class number exclusion or a condition on Z modulo 3. For N=U^a with 3∤a and cube-free U this is 10^35 rad(U)(1+log rad(U))^4, independent of a.",
+  "connection": "Effective exponent cutoff as the base varies, even for comparable terms, arbitrarily large repeated factors and targets supported at 3. It does not give a uniform absolute bound over all supports.",
+  "method": "Use a rank-two group of norm-one units outside 3 when needed. Bound the height product on a basis including a root away from 3. Control local residue groups after saturation using norms, sum the local logarithm bounds, and eliminate the regulator and class number using the cubic discriminant.",
+  "outcome": "proved",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "proofs/CubicRadicalCutoff.md",
+      "scope": "All stated noncube inputs including the separate pure power of three case, the prime 2, inert primes and class number divisors. The explicit logarithm estimates are external inputs."
+    },
+    {
+      "kind": "computation",
+      "covers": "support",
+      "source": "scripts/verify_cubic_unit_lattice.py",
+      "command": "python3 -B scripts/verify_cubic_unit_lattice.py",
+      "domain": "The 184 rank-two and 8688 rank-three rational lattices described in the predecessor. Finite residue group checks at every prime through 200. Rational bounds on the main constants. Signed norm identities for coprime V=2..30, Z=2..20, m=5,7 and δ=±1 with noncube N=|V³−δZ^m|>1.",
+      "scope": "Checks the geometry, 46 primes in the ramified and inert models, and the factors used to combine the field, local and archimedean inequalities. Checks 1312 identities including 152 pure powers of three and 168 mixed targets divisible by three. No search for Beal candidates."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://arxiv.org/pdf/2310.09704#page=7",
+      "scope": "Bérczes et al., Lemma 3.1, lower regulator and upper class number times regulator bounds."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://archive.ymsc.tsinghua.edu.cn/pacm_download/117/6782-11511_2013_Article_106.pdf#page=8",
+      "scope": "Yu, p-adic logarithmic forms and a problem of Erdős, Theorem 1 with (1.6), (1.9), (1.22), (1.28) and (1.30) for odd primes."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://msp.org/ant/2025/19-4/ant-v19-n4-s.pdf#page=69",
+      "scope": "Gherga and Siksek, Theorems 5.4 and 5.5, Yu at 2 and Matveev at infinity."
+    }
+  ],
+  "remaining": "The numerical cutoff is large and depends on support. It gives no absolute height bound. The case of a cubic selected term is outside this calculation.",
+  "related": [
+    {
+      "relation": "depends_on",
+      "id": "linear-unit-cost-for-the-cubic-exponent"
+    },
+    {
+      "relation": "depends_on",
+      "id": "ideal-and-unit-criterion-for-the-cubic-factor"
+    },
+    {
+      "relation": "extends",
+      "id": "cubic-exponent-from-one-ramified-prime"
+    },
+    {
+      "relation": "consults",
+      "id": "classical-level-bound-at-a-target-divisible-by-three"
+    }
+  ]
+}

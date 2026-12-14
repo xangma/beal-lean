@@ -1,17 +1,17 @@
 {
   "summary": {
-    "total_records": 493,
+    "total_records": 496,
     "outcomes": {
       "bounded": 4,
       "inconclusive": 41,
       "open": 42,
-      "proved": 395,
+      "proved": 398,
       "refuted": 11
     },
     "active_cone_counts": {
-      "proofs": 233,
+      "proofs": 236,
       "lean": 87,
-      "scripts": 127,
+      "scripts": 129,
       "data": 3
     }
   },
@@ -61,6 +61,7 @@
       "proofs/CubicPadeInfinity.md",
       "proofs/CubicPairDetection.md",
       "proofs/CubicPhaseContact.md",
+      "proofs/CubicRadicalCutoff.md",
       "proofs/CubicRamifiedExclusion.md",
       "proofs/CubicRamifiedPrimeBound.md",
       "proofs/CubicRayCompensation.md",
@@ -68,10 +69,12 @@
       "proofs/CubicSplitMass.md",
       "proofs/CubicSupport.md",
       "proofs/CubicTargetAtThree.md",
+      "proofs/CubicTraceDenominator.md",
       "proofs/CubicTraceRecovery.md",
       "proofs/CubicTraceUnit.md",
       "proofs/CubicUnitFamily.md",
       "proofs/CubicUnitHeights.md",
+      "proofs/CubicUnitLattice.md",
       "proofs/CuspExclusion.md",
       "proofs/CuspLog19.md",
       "proofs/CuspLog31.md",
@@ -374,9 +377,11 @@
       "scripts/verify_cubic_reference_difference.py",
       "scripts/verify_cubic_split_mass.py",
       "scripts/verify_cubic_target_conductors.gp",
+      "scripts/verify_cubic_trace_denominator.py",
       "scripts/verify_cubic_trace_recovery.py",
       "scripts/verify_cubic_trace_unit.py",
       "scripts/verify_cubic_unit_heights.py",
+      "scripts/verify_cubic_unit_lattice.py",
       "scripts/verify_descended_lehmer_obstructions.py",
       "scripts/verify_diagonal_sextic.py",
       "scripts/verify_direct_companion_isogeny.gp",
@@ -2356,6 +2361,39 @@
         }
       ],
       "remaining": "Unit heights need not stay small. The weight can shrink for unrestricted N. This leaves 3|Z and class number obstructions, and does not control every exponent or height as the base varies."
+    },
+    {
+      "id": "cubic-exponent-from-the-base-radical",
+      "outcome": "proved",
+      "claim": "m≤10^35 D J² S^4 without a class number exclusion or a condition on Z modulo 3. For N=U^a with 3∤a and cube-free U this is 10^35 rad(U)(1+log rad(U))^4, independent of a.",
+      "proofs": [
+        "proofs/CubicNormFactor.md",
+        "proofs/CubicRadicalCutoff.md"
+      ],
+      "lean": [],
+      "scripts": [
+        "scripts/verify_cubic_unit_lattice.py"
+      ],
+      "data": [],
+      "related": [
+        {
+          "relation": "depends_on",
+          "id": "linear-unit-cost-for-the-cubic-exponent"
+        },
+        {
+          "relation": "depends_on",
+          "id": "ideal-and-unit-criterion-for-the-cubic-factor"
+        },
+        {
+          "relation": "extends",
+          "id": "cubic-exponent-from-one-ramified-prime"
+        },
+        {
+          "relation": "consults",
+          "id": "classical-level-bound-at-a-target-divisible-by-three"
+        }
+      ],
+      "remaining": "The numerical cutoff is large and depends on support. It gives no absolute height bound. The case of a cubic selected term is outside this calculation."
     },
     {
       "id": "cubic-pade-exclusion-at-23",
@@ -6868,6 +6906,31 @@
         }
       ],
       "remaining": "The cost m g still grows too quickly to absorb via the estimate on log m. Neither the uniform target nor exclusion of a new signature follows."
+    },
+    {
+      "id": "linear-unit-cost-for-the-cubic-exponent",
+      "outcome": "proved",
+      "claim": "m≤4·10^7 R T²/λ. The auxiliary basis has product of height parameters at most 500 R H/m for H=log max(N,V³)/3, while the exponents are at most 5m in absolute value.",
+      "proofs": [
+        "proofs/CubicRamifiedPrimeBound.md",
+        "proofs/CubicUnitLattice.md"
+      ],
+      "lean": [],
+      "scripts": [
+        "scripts/verify_cubic_unit_lattice.py"
+      ],
+      "data": [],
+      "related": [
+        {
+          "relation": "extends",
+          "id": "cubic-exponent-from-one-ramified-prime"
+        },
+        {
+          "relation": "consults",
+          "id": "all-large-primes-in-the-moving-cubic-family"
+        }
+      ],
+      "remaining": "A large regulator may still permit large exponents. This estimate alone leaves the class number exceptions and 3|Z."
     },
     {
       "id": "local-dichotomy-and-second-case-for-seven-seven-p",
@@ -11900,6 +11963,31 @@
       "data": [],
       "related": [],
       "remaining": "Other cube classes and larger dyadic valuations can satisfy the available conditions."
+    },
+    {
+      "id": "the-recovered-trace-as-a-simultaneous-denominator",
+      "outcome": "proved",
+      "claim": "The two recovered ratios y/x,z/x are convergents to fixed targets of the same phase with exact denominator q. All 20 positive-degree monomials through degree five are convergents with exact denominator q^d and the stated partial quotient lower bounds. Modulo q the numerator ratio y/z is a prescribed root of F, with a simultaneous linear-coefficient congruence. F has Galois group S23 and the no-root prime density exceeds 0.3678, leaving a density-zero set of possible q among integers.",
+      "proofs": [
+        "proofs/CubicTraceDenominator.md",
+        "proofs/CubicTraceRecovery.md"
+      ],
+      "lean": [],
+      "scripts": [
+        "scripts/verify_cubic_trace_denominator.py"
+      ],
+      "data": [],
+      "related": [
+        {
+          "relation": "extends",
+          "id": "recovering-a-cubic-candidate-from-nine-orbits"
+        },
+        {
+          "relation": "depends_on",
+          "id": "prime-powers-in-the-cubic-reference-difference"
+        }
+      ],
+      "remaining": "No proof that a shared denominator at the required precision must contain a forbidden prime or fail either numerator congruence. The surviving primitive branch remains open."
     },
     {
       "id": "the-smaller-summand-exponent-from-three-square-roots",

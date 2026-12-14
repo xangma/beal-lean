@@ -1,0 +1,72 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "linear-unit-cost-for-the-cubic-exponent",
+  "question": "Can one avoid paying twice for the height of a generator when using the cubic norm at one ramified prime?",
+  "source": "proofs/CubicUnitLattice.md",
+  "based_on": "25dd6fe661bbc664c5a8deaa17a46b7385d75ad5",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Take pairwise coprime integers N,V,Z>1 with V³−εN=δZ^m for signs ε,δ and prime m≥5. N is not a cube. The proof does not assume the third power label on N."
+    },
+    {
+      "role": "extra",
+      "statement": "Assume 3∤Z and m∤h_F for F=Q(∛N). For any q with 3∤v_q(N) set λ=v_q(N) log q/log N, T=10+log m, and let R be the ordinary regulator of F."
+    },
+    {
+      "role": "reported",
+      "statement": "Under these assumptions the real norm ratio W is a unit power times an mth power, with a nonzero valuation above Z.",
+      "source": "proofs/CubicRamifiedPrimeBound.md#one-identity-at-two-places"
+    }
+  ],
+  "claim": "m≤4·10^7 R T²/λ. The auxiliary basis has product of height parameters at most 500 R H/m for H=log max(N,V³)/3, while the exponents are at most 5m in absolute value.",
+  "connection": "This replaces the previous quadratic cost in the unit height by a linear dependence on the regulator at a larger numerical constant. No special form of the noncubic term is required.",
+  "method": "Choose a short basis for a two-dimensional lattice scaled by R and H/m. Control the coefficients of the distinguished vertical vector by orthogonal projection and apply the real and local two-logarithm inequalities.",
+  "outcome": "proved",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "proofs/CubicUnitLattice.md",
+      "scope": "Both signs, every indicated prime, all allowed sizes. The geometric lemma also treats three dimensions. Includes a vanishing basis coefficient and the local order and height parameter checks."
+    },
+    {
+      "kind": "computation",
+      "covers": "support",
+      "source": "scripts/verify_cubic_unit_lattice.py",
+      "command": "python3 -B scripts/verify_cubic_unit_lattice.py",
+      "domain": "Rational lattice models for m=5,7,11,23 and every residue for the unit exponent in four pairs of scales, and all pairs of residues with three extra generator choices for rank three.",
+      "scope": "184 rank-two and 8688 rank-three models. Exact checks of length products, coefficient bounds, projection ratios and numerical constants."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://www.numdam.org/item/10.5802/jtnb.1055.pdf#page=9",
+      "scope": "He, Pu, Shen and Togbé, Lemma 3.1, Laurent's two real logarithms estimate with coefficient 17.9."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://irma.math.unistra.fr/~bugeaud/travaux/logpadicdef.pdf#page=4",
+      "scope": "Bugeaud and Laurent, Théorème 3 and the common residue order on page 3. The valuation is normalized by v_q(q)=1."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://arxiv.org/pdf/2310.09704#page=7",
+      "scope": "Bérczes et al., Lemma 3.1, lower regulator and upper class number times regulator bounds."
+    }
+  ],
+  "remaining": "A large regulator may still permit large exponents. This estimate alone leaves the class number exceptions and 3|Z.",
+  "related": [
+    {
+      "relation": "extends",
+      "id": "cubic-exponent-from-one-ramified-prime"
+    },
+    {
+      "relation": "consults",
+      "id": "all-large-primes-in-the-moving-cubic-family"
+    }
+  ]
+}
