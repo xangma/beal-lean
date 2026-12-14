@@ -1,0 +1,53 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "cubic-trace-unit-and-ramification",
+  "question": "Which degree-m trace and unit data use the mth-power companion on the irrational cubic branch?",
+  "source": "proofs/CubicTraceUnit.md",
+  "based_on": "642e0f4e6ed47c8e5d35b1b216ede1c88f0b0550",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Primitive positive nonunit sum of N=U^a, V^3, W with V^3−εN=δW in any placement. Use an irrational real cube root α of εN, K=Q(ζ₃,α), A=(V−ζ₃α)/(V−α), prime m>3 and x^m=A. Put J=K(x), P=1/(1−x), C=1/(1−A), u=P^m/C. The genuine input has W=Z^m. To test the listed identities alone allow arbitrary integer W>1."
+    },
+    {
+      "role": "extra",
+      "statement": "A is not an mth power in K."
+    }
+  ],
+  "claim": "The trace, norm, unit support, local profile over U away from 3m, and reduced denominator hold even without a companion power. Tr(u inverse)=m, Tr(u) has leading term m^m C^(m−1), and |3m h(P)−log H|≤(3m+10)log 2. At ℓ outside 3mU the relative discriminant norm has depth 4(m−1) exactly if m does not divide vℓ(W), and zero otherwise.",
+  "connection": "Separates the power-dependent ramification restriction from identities that merely recover the parameter and gives the exact arithmetic obstruction at all omitted primes.",
+  "method": "Newton sums and power heights for the transformed binomial, valuation profiles, then local tame ramification and transitivity on the three factors.",
+  "outcome": "proved",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "proofs/CubicTraceUnit.md",
+      "scope": "Uniform in m, irrational cubic, all signs. Includes an absolute unit height comparison and the exact equivalence between unramifiedness outside 3mU and the prime-to-3m part of W being an mth power."
+    },
+    {
+      "kind": "computation",
+      "covers": "support",
+      "source": "scripts/verify_cubic_trace_unit.py",
+      "command": "python3 -B scripts/verify_cubic_trace_unit.py",
+      "domain": "(m,p)=(5,11),(7,29),(11,23),(13,53). All nonzero x mod p with x^m≠1, Newton coefficients and local depths 1,2,4.",
+      "scope": "76 split parameters and 12 local profiles, finite polynomial and Hensel checks only."
+    }
+  ],
+  "remaining": "The relaxed controls do not satisfy the ramification restriction used by the conjugate comparison. Eliminating the remaining dependence on m for genuine inputs remains open.",
+  "related": [
+    {
+      "relation": "consults",
+      "id": "height-of-the-binomial-difference-ratio"
+    },
+    {
+      "relation": "consults",
+      "id": "double-log-height-from-three-binomial-factors"
+    },
+    {
+      "relation": "consults",
+      "id": "unramified-combinations-of-binomial-factor-ratios"
+    }
+  ]
+}

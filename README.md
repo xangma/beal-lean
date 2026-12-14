@@ -6,17 +6,17 @@
 
 ## Current direction
 
-[Strategy review and next calculation](proofs/BealStrategyReview.md) · [What would suffice for Beal](proofs/FullConjecture.md#a-height-estimate-that-would-suffice)
+[Strategy review and trace result](proofs/BealStrategyReview.md) · [What would suffice for Beal](proofs/FullConjecture.md#a-height-estimate-that-would-suffice)
 
 ### Can we bound the difference ratio when the binomial root is missing?
 
 For each base take its largest prime divisor. Choose $U$ where this is smallest and denote that prime by $P_*$. Write $V^k-\varepsilon U^a=\pm Z^m$ with $k\le m$, let $H$ be the largest term, $\rho=\log\operatorname{rad}(UVZ)/\log H$ and $d=\log\operatorname{rad}U$.
 
-For every reduced signature the [new estimate](proofs/BinomialUnitHeight.md) gives $\log\log H\le256 k^2 m^2(d+\log(km))$. The hard case has $m>k$ prime and almost all the log radical on one companion.
+For every reduced signature the [conjugate comparison](proofs/TraceUnitHeight.md) gives $\log\log H\le 2^{10} k^2 m(d+\log(km))$. The hard case has $m>k$ prime and almost all the log radical on one companion.
 
 For $m>k$ prime, if [three binomial factors](proofs/GlobalRootHeight.md) agree modulo $m$th powers in their splitting field, then $\log\log H\le2^{17}\rho^{-3}P_*$. The [specified ratio](proofs/BinomialFactorOrders.md) having an $m$th root suffices. The proof works even when primes of the prescribed order carry the whole selected term.
 
-**Open step.** Without that root, [a ratio of differences](proofs/BinomialDifferenceUnits.md) still gives two numbers $t,1-t$ supported only over $kU$ and infinity. Their field can have relative degree $m^2$. A [trace in degree $m$](proofs/BinomialDifferenceUnits.md#a-trace-in-degree-m) keeps the height information and the exact denominator $U^a$ of a rational power. Can we use this to prove $\log(1+h(t))\le C k^b d+C\log m$ for effective absolute $C,b>0$, where $h$ denotes logarithmic height? [Research record](research/records/uniform-height-for-binomial-difference-units.json)
+**Open step.** Without that root, [a ratio of differences](proofs/BinomialDifferenceUnits.md) still gives two numbers $t,1-t$ supported only over $kU$ and infinity. Their field can have relative degree $m^2$. A [trace in degree $m$](proofs/BinomialDifferenceUnits.md#a-trace-in-degree-m) keeps the height information and the exact denominator $U^a$ of a rational power. The [unit group used so far](proofs/TraceUnitHeight.md#why-the-full-group-still-costs-a-factor-of-m) has rank at least $m-1$. Can we control a single quotient without using the full group and prove $\log(1+h(t))\le C k^b d+C\log m$ for effective absolute $C,b>0$, where $h$ denotes logarithmic height? [Research record](research/records/uniform-height-for-binomial-difference-units.json)
 
 **Scope.** This would give a [double logarithm](research/records/least-largest-base-prime-at-positive-radical-exponent.json) at every base. It would still allow all three largest prime factors to grow. A [uniform bound for Beal](proofs/FullConjecture.md#a-height-estimate-that-would-suffice) needs a further argument.
 
@@ -125,8 +125,9 @@ flowchart TD
     YAOMIN -->|Three factors in one power class| BASETHREE["A double logarithm even when the<br/>radical concentrates on one term"]
     YAOMIN -->|Without the specified root| BASEDIFF["Two units over the selected support<br/>in relative degree m or m²"]
     B --> BASECOST["A bound for log log H with cost<br/>m² times the log of k m rad U"]
-    BASEDIFF -.-> BASERAM["Active · Can we use the trace and the<br/>third power to reduce the cost to log m?"]
-    BASECOST -.-> BASERAM
+    BASEDIFF --> BASETRACE["Two conjugates of one unit give a bound<br/>with cost m times the log of k m rad U"]
+    BASECOST --> BASETRACE
+    BASETRACE -.-> BASERAM["Active · Can we reduce the cost to log m<br/>without paying for the whole orbit?"]
     YAOSPLIT -.->|Need a weighted upper bound on retained primes| YAOCUT["An effective height cutoff<br/>would leave a finite search"]
     H -->|Test the wider estimate on Nitaj’s cubic| CP["On the Cohn family the estimate forces<br/>a large product of new primes of multiplicity one"]
     CP -.-> CH["Parked · Prove the wider height estimate<br/>along the Cohn family"]
@@ -565,6 +566,7 @@ click BASEORDER "#base-order"
 click BASETHREE "#base-three"
 click BASEDIFF "#base-diff"
 click BASECOST "#base-cost"
+click BASETRACE "#base-trace"
 click BASERAM "#current-direction"
 click YAOCUT "#yao-split"
 click B3T "#all-three-exponents-on-total-witness-failure"
@@ -796,6 +798,7 @@ Each route links to its hypotheses and evidence. The [full results catalogue](Re
 | <a name="wieferich-restrictions-on-total-witness-failure"></a>Wieferich restrictions on total witness failure | Verifying $C(1093)$ and $C(3511)$ bars $1093$ and $3511$ from dividing $v_2(E)$ or labelling $E$, forcing $P(D)>1.34\times10^{16}$ for any even or shared prime label $\ge5$, collapsing $P(D)\le1.34\times10^{16}$ and $\max I\le6.7\times10^{15}$ onto the disjoint all-Wieferich branch, and requiring two unknown Wieferich primes $>6.7\times10^{15}$ for any extra label $>(4M(D))^g$. [Proof](proofs/WieferichTotalFailure.md) · [Python](scripts/verify_wieferich_even_label.py) · [Lean](lean/WieferichTotalFailure.lean) · [Record](research/records/wieferich-restrictions-on-total-witness-failure.json) |
 | <a name="companion-exponent-from-a-retained-prime"></a>A second exponent from a retained prime | For any actual prime exponent $p\ge5$, let $L$ bound all odd primes $\ell\ne p$ whose multiplicity in $XYH$ is indivisible by $p$. Every reduced label $r$ on a term containing such a prime satisfies $r\le B(p,L)$. This covers all placements and includes $\ell=3$. No bound on the primes of the designated base is needed. [Written proof](proofs/CompanionExponent.md) · [Lean identities](lean/CompanionExponent.lean) · [Record](research/records/companion-exponent-from-a-retained-prime.json) |
 | <a name="one-remainder-bound"></a>One controlled term | A bounded label or eligible prime on either companion gives finitely many heights at fixed cutoff. Local powers alone cannot force such a prime. [Proof](proofs/OneRemainder.md) · [Result](research/records/one-controlled-remainder-and-a-bounded-companion.json) · [Controls](research/records/missing-trace-primes-with-one-controlled-remainder.json) |
+| <a name="base-trace"></a>Height from a single trace unit | Ramification supplied by the companion power permits a saving of $m/4$ for $m>4$. The full orbit of the conjugate quotient has rank $m-1$. [Proof](proofs/TraceUnitHeight.md) · [Record](research/records/linear-companion-cost-from-conjugate-trace-units.json) · [Cubic controls](proofs/CubicTraceUnit.md) |
 | <a name="base-cost"></a>Height for all reduced exponents | Bounding the number of primes in the field of two roots reduces the penalty for radical concentration from an inverse cube to an inverse square. [Proof](proofs/BinomialUnitHeight.md) · [Record](research/records/quadratic-companion-cost-for-three-powers.json) |
 | <a name="base-three"></a>Height from three factors | A common class gives a double logarithm without the restriction on how much of the height lies on order primes. [Proof](proofs/GlobalRootHeight.md) · [Record](research/records/double-log-height-from-three-binomial-factors.json) |
 | <a name="base-diff"></a>Two units without the root | The difference ratio generates the extension over the field containing the roots of unity. Its height recovers the input height. [Proof](proofs/BinomialDifferenceUnits.md) · [Record](research/records/height-of-the-binomial-difference-ratio.json) |

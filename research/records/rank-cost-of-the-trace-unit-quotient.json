@@ -1,0 +1,59 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "rank-cost-of-the-trace-unit-quotient",
+  "question": "Can a change of generators alone remove the factor m from the conjugate quotient comparison?",
+  "source": "proofs/TraceUnitHeight.md#why-the-full-group-still-costs-a-factor-of-m",
+  "based_on": "da1303ead06ca2c676f659db844a52c32a865d41",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "In a primitive positive sum of nonunit powers N=U^a,V^k,Z^m with exponents independently reduced to four or odd primes, k≤m, write V^k−εN=δZ^m in any placement. Let H be the largest term, d=log rad U, g=d+log(km), ρ=log rad(UVZ)/log H and Δ the fraction of log rad(UVZ) outside its largest contributor."
+    },
+    {
+      "role": "setting",
+      "statement": "Take α^k=εN, ζ primitive of order k, F_i=V−ζ^i α, K=ℚ(ζ,α), b=[K:ℚ]. When m is odd prime and A=F_j/F_0 for j=1 or 2 has no mth root in K, take x^m=A, J=K(x), ξ primitive of order m, M=K(ξ), L=M(x), q=[L:ℚ], P=1/(1−x), u=P^m−(P−1)^m. Use absolute logarithmic heights."
+    },
+    {
+      "role": "extra",
+      "statement": "Use the odd-prime missing-root case. Take the group Γ of quotients of the two images x↦ξx,ξ⁻¹x on all units of J outside kU and infinity. Let γ be the quotient on u. For the alternative group assume it contains γ and is stable under Gal(L/M). The numerical limitation concerns Győry’s corrected Proposition 5 only."
+    }
+  ],
+  "claim": "Γ has rank |S_J|−|S_K|≥b(m−1)/2 for S above kU and infinity. The orbit of γ over M has rank m−1. For either Γ or a finitely generated stable group as above, the stated prefactor c11 times the product of the generator heights is at least q^((m−1)/2) for any basis modulo torsion.",
+  "connection": "The new estimate cannot reach logarithmic cost in m merely by choosing a better basis of these groups. This is a limitation on an inequality, with no lower bound on the height of a solution.",
+  "method": "Identify the kernel modulo torsion by prime degree and use the S-unit rank formula. Over M use the irreducible rational cyclotomic representation and the norm relation. Combine the explicit constant with the lower height bound.",
+  "outcome": "proved",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "proofs/TraceUnitHeight.md#why-the-full-group-still-costs-a-factor-of-m",
+      "scope": "Exact rank of the full image, orbit rank and lower bound on the explicit prefactor for the two stated choices of group."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://publi.math.unideb.hu/paper/2308/download/10_5486_PMD_2019_8557.pdf#page=11",
+      "scope": "Győry, Proposition 5 with the correction below, for the logarithmic form and constants. Lemmas 1 and 2 and the S-unit rank on pp. 515–516."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://publi.math.unideb.hu/load_doc.php?p=2418&t=abs#page=1",
+      "scope": "The 2020 corrigendum restores the minus sign in the lower bound for the logarithm."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://arxiv.org/pdf/1511.00607#page=2",
+      "scope": "Blanksby–Montgomery height lower bound as stated in (2)."
+    }
+  ],
+  "remaining": "Other estimates or a smaller group without stability under Gal(L/M) are still possible. The heights of its generators would need independent control.",
+  "related": [
+    {
+      "relation": "depends_on",
+      "id": "linear-companion-cost-from-conjugate-trace-units"
+    }
+  ]
+}

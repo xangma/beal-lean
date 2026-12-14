@@ -1,0 +1,80 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "linear-companion-cost-from-conjugate-trace-units",
+  "question": "Can the degree-m trace unit save a factor m in the double logarithm for the larger companion exponent?",
+  "source": "proofs/TraceUnitHeight.md",
+  "based_on": "da1303ead06ca2c676f659db844a52c32a865d41",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "In a primitive positive sum of nonunit powers N=U^a,V^k,Z^m with exponents independently reduced to four or odd primes, k≤m, write V^k−εN=δZ^m in any placement. Let H be the largest term, d=log rad U, g=d+log(km), ρ=log rad(UVZ)/log H and Δ the fraction of log rad(UVZ) outside its largest contributor."
+    },
+    {
+      "role": "setting",
+      "statement": "Take α^k=εN, ζ primitive of order k, F_i=V−ζ^i α, K=ℚ(ζ,α), b=[K:ℚ]. When m is odd prime and A=F_j/F_0 for j=1 or 2 has no mth root in K, take x^m=A, J=K(x), ξ primitive of order m, M=K(ξ), L=M(x), q=[L:ℚ], P=1/(1−x), u=P^m−(P−1)^m. Use absolute logarithmic heights."
+    },
+    {
+      "role": "reported",
+      "statement": "For the bounds on radical concentration only use log m≤680 k²d. The branch with both roots in K and the case m=4 use the earlier two-root theorem.",
+      "source": "proofs/BinomialUnitHeight.md"
+    }
+  ],
+  "claim": "At every height, log log H≤2^10 k² m g, with no extraction assumption. For each missing A as specified, log(1+h(P))≤922 b m g. Consequently log log H≤2^20 k⁴ m d and log log H≤2^28 Δ^(−1)ρ^(−5)d.",
+  "connection": "Saves a factor m/4 in the earlier estimate for m>4. The penalty for a radical concentrated on one term falls from inverse square to inverse first power with a larger absolute constant. An isolated counterexample could still satisfy these bounds.",
+  "method": "Use the mth power of the actual companion to bound ramification of J. The quotient of two conjugates of u approaches −1 where P is large. Bound this logarithmic form in L using the image of the S-units of J. Control residue degrees via the affine action and adjust the generators to a basis modulo torsion.",
+  "outcome": "proved",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "proofs/TraceUnitHeight.md",
+      "scope": "Equations (1)–(6) for all reduced exponents, including ties, both possible missing ratios and the small-label cases. The class-number, regulator and place estimates use the preceding discriminant argument."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://publi.math.unideb.hu/paper/2308/download/10_5486_PMD_2019_8557.pdf#page=11",
+      "scope": "Győry, Proposition 5 with the correction below, for the logarithmic form and constants. Lemmas 1 and 2 and the S-unit rank on pp. 515–516."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://publi.math.unideb.hu/load_doc.php?p=2418&t=abs#page=1",
+      "scope": "The 2020 corrigendum restores the minus sign in the lower bound for the logarithm."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://arxiv.org/pdf/1511.00607#page=2",
+      "scope": "Blanksby–Montgomery height lower bound as stated in (2)."
+    },
+    {
+      "kind": "computation",
+      "covers": "support",
+      "source": "scripts/verify_trace_unit_height.py",
+      "command": "python3 -B scripts/verify_trace_unit_height.py",
+      "domain": "m in {3,5,7,11,13,17,19}, primes p≤257 congruent to 1 mod m, every x≠0 with x^m≠1 and every primitive mth root. Also x=1+p^d at depths d=1 to 4 modulo p^(d+1), and every affine permutation of the m indices.",
+      "scope": "39,190 quotients over 59 pairs (m,p), 2,708 modular zeros of 1+γ, 1,288 simple lifts and 948 affine maps. Also checks combinations of numerical constants. The replay tests algebra, not the number-field theorem."
+    }
+  ],
+  "remaining": "The cost m g still grows too quickly to absorb via the estimate on log m. Neither the uniform target nor exclusion of a new signature follows.",
+  "related": [
+    {
+      "relation": "extends",
+      "id": "quadratic-companion-cost-for-three-powers"
+    },
+    {
+      "relation": "depends_on",
+      "id": "height-of-the-binomial-difference-ratio"
+    },
+    {
+      "relation": "consults",
+      "id": "cubic-trace-unit-and-ramification"
+    },
+    {
+      "relation": "consults",
+      "id": "relaxed-controls-for-the-cubic-trace-unit"
+    }
+  ]
+}

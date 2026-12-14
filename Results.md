@@ -928,6 +928,18 @@ lake env lean lean/LeastBasePrime.lean
 uv run --with-requirements research/requirements.txt python -B tools/verify_research_records.py
 ```
 
+## Height from one trace unit and two of its conjugates
+
+Let $U^a,V^k,Z^m$ be the terms of any primitive positive three-power sum with nonunit bases, independently reduced exponents and $k\le m$. Write $H$ for the largest term, $d=\log\operatorname{rad}U$ and $\rho=\log\operatorname{rad}(UVZ)/\log H$. At every height
+$$
+ \log\log H\le2^{10} k^2m(d+\log(km)).
+$$
+For $m>4$ this saves a factor $m/4$ over the preceding general estimate. The cost of concentration outside the largest contributor to the log radical drops from $\Delta^{-2}$ to $\Delta^{-1}$ with a larger constant. The argument bounds a logarithmic form in the splitting field using generators from a degree-$m$ extension. [Proof](proofs/TraceUnitHeight.md) · [Height record](research/records/linear-companion-cost-from-conjugate-trace-units.json) · [Arithmetic checks](scripts/verify_trace_unit_height.py)
+
+For the irrational cubic, the unit and exact denominator identities persist on two-power controls of arbitrarily large height. Outside $3mU$ a prime with companion multiplicity indivisible by $m$ contributes exactly $4(m-1)$ to the valuation of the relative discriminant norm. The height proof uses the absence of this ramification. [Cubic calculation from `e9fa490`](proofs/CubicTraceUnit.md) · [Ramification record](research/records/cubic-trace-unit-and-ramification.json) · [Relaxed controls](research/records/relaxed-controls-for-the-cubic-trace-unit.json) · [Replay](scripts/verify_cubic_trace_unit.py)
+
+The quotient's orbit has rank $m-1$. Even an optimal basis of the full image group leaves at least $(m-1)\log(m)/2$ in the logarithm of the explicit prefactor. This constrains this method alone. [Rank record](research/records/rank-cost-of-the-trace-unit-quotient.json) · [Open estimate](research/records/uniform-height-for-binomial-difference-units.json)
+
 ## Height from three binomial factors
 
 Let $U^a,V^k,Z^m$ be a primitive positive sum in any placement, with nonunit bases and independent reduced labels, $k\le m$. Write $H$ for the maximum term and $V^k-\varepsilon U^a=\delta Z^m$. Take $\alpha^k=\varepsilon U^a$ and $\zeta$ as in the [factor test](proofs/BinomialFactorOrders.md), $K=\mathbb Q(\zeta,\alpha)$ and $F_i=V-\zeta^i\alpha$. Put $d=\log\operatorname{rad}U$ and $\rho=\log\operatorname{rad}(UVZ)/\log H$.

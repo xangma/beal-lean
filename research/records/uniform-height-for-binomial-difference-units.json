@@ -26,7 +26,7 @@
   ],
   "claim": "Are there effective absolute C₀,b>0 such that every input on the missing-root branch admits a choice of x,y with log(1+h(t)) ≤ C₀ k^b d + C₀ log m?",
   "connection": "This would give log log H ≪ k^max(b,2) d. At a minimizing base it would imply the desired estimate polynomial in 1/ρ and linear in P*, where ρ=log rad(UVZ)/log H. Even this would allow unbounded P* and isolated counterexamples.",
-  "method": "See proofs/BealStrategyReview.md for the comparison with other approaches. Test whether one can bound the height of these particular S-units in fields of growing degree. In rank two the normalized trace recovers w and both norms are constant in the bases. Track the dependence on m before substituting the bound on log m. In degree m test the unit P^m−(P−1)^m, with P=1/(1−x), using the exact denominator U^a of the rational kth power recovered from its normalized trace. The partial norms of t,1−t are proportional in rank two.",
+  "method": "See proofs/BealStrategyReview.md for the comparison with other approaches. Test whether one can bound the height of these particular S-units in fields of growing degree. In rank two the normalized trace recovers w and both norms are constant in the bases. Track the dependence on m before substituting the bound on log m. In degree m test the unit P^m−(P−1)^m, with P=1/(1−x), using the exact denominator U^a of the rational kth power recovered from its normalized trace. The partial norms of t,1−t are proportional in rank two. Compare two conjugates of a single trace unit using the smaller field for the generating group and the ramification restriction for the regulator.",
   "outcome": "open",
   "evidence": [
     {
@@ -46,9 +46,21 @@
       "covers": "support",
       "source": "proofs/BinomialUnitHeight.md",
       "scope": "All reduced labels give log(1+h(t))≤248 k²m²(d+log(km)) and log log H≤2^27 Δ^(−2)ρ^(−6)d. A cost in m or in radical concentration Δ is still present."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "proofs/TraceUnitHeight.md",
+      "scope": "All reduced labels give log log H≤2^10 k²m(d+log(km)) and the cost of radical concentration is now inverse linear. The full group retains a rank cost growing with m."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "proofs/CubicTraceUnit.md",
+      "scope": "When the companion power is relaxed, the exact denominator and unit data admit unbounded height at fixed m and d. The controls ramify at extra primes."
     }
   ],
-  "remaining": "Obtain an independent upper estimate that avoids an exponential cost in m. Concentration on a single companion and growth of the two least controlled base primes remain possible. The proposed bound alone would not settle Beal.",
+  "remaining": "Remove the positive factor m in the new upper bound. The orbit has rank m−1 and the stated logarithmic form estimate applied to the full group retains at least order m log m in the logarithm of its prefactor. A generator bound for a smaller group would need to be independent of h(P).",
   "related": [
     {
       "relation": "depends_on",
@@ -65,6 +77,18 @@
     {
       "relation": "consults",
       "id": "quadratic-companion-cost-for-three-powers"
+    },
+    {
+      "relation": "consults",
+      "id": "linear-companion-cost-from-conjugate-trace-units"
+    },
+    {
+      "relation": "consults",
+      "id": "rank-cost-of-the-trace-unit-quotient"
+    },
+    {
+      "relation": "consults",
+      "id": "relaxed-controls-for-the-cubic-trace-unit"
     }
   ]
 }

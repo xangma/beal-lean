@@ -1,0 +1,57 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "relaxed-controls-for-the-cubic-trace-unit",
+  "question": "Do the degree-m trace, unit and denominator data alone yield a subquadratic height estimate on the irrational cubic branch?",
+  "source": "proofs/CubicTraceUnit.md",
+  "based_on": "642e0f4e6ed47c8e5d35b1b216ede1c88f0b0550",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Primitive positive nonunit sum of N=U^a, V^3, W with V^3−εN=δW in any placement. Use an irrational real cube root α of εN, K=Q(ζ₃,α), A=(V−ζ₃α)/(V−α), prime m>3 and x^m=A. Put J=K(x), P=1/(1−x), C=1/(1−A), u=P^m/C. The genuine input has W=Z^m. To test the listed identities alone allow arbitrary integer W>1."
+    },
+    {
+      "role": "extra",
+      "statement": "For the controls set a=4 and U a power of two. Omit the unramifiedness condition outside 3mU. The missing-root property will follow from a depth-one prime of W."
+    }
+  ],
+  "claim": "For every prime m>3 and each placement, exact primitive two-power sums with fixed K and d=log 2 realize all listed trace, norm, unit and denominator data with arbitrarily large h(P). A family has log(1+h(P))=m² log m−log m+O(1), so the numerical quadratic scale plus those data does not imply a subquadratic multiplier on d+log m.",
+  "connection": "Rules out an improvement from these identities alone. The controls fail the power and ramification hypotheses, so no genuine equality is eliminated.",
+  "method": "Prescribe a simple omitted prime by CRT and choose the exponent on 2 to control height with fixed cubic field. Apply the trace height comparison.",
+  "outcome": "proved",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "proofs/CubicTraceUnit.md",
+      "scope": "All prime m>3 and all placements with only the companion power relaxed. The controls force ramification above a prime larger than m."
+    },
+    {
+      "kind": "computation",
+      "covers": "support",
+      "source": "scripts/verify_cubic_trace_unit.py",
+      "command": "python3 -B scripts/verify_cubic_trace_unit.py",
+      "domain": "For m=5,7,11,13 take ℓ=719,11,53,17 respectively. All three placements, B=31 and B=1+3m^(m²).",
+      "scope": "12 exact relaxed integer controls at B=31 and 12 checks using modular exponentiation for the large parameter."
+    }
+  ],
+  "remaining": "The relaxed controls do not satisfy the ramification restriction used by the conjugate comparison. Eliminating the remaining dependence on m for genuine inputs remains open.",
+  "related": [
+    {
+      "relation": "consults",
+      "id": "height-of-the-binomial-difference-ratio"
+    },
+    {
+      "relation": "consults",
+      "id": "double-log-height-from-three-binomial-factors"
+    },
+    {
+      "relation": "consults",
+      "id": "unramified-combinations-of-binomial-factor-ratios"
+    },
+    {
+      "relation": "depends_on",
+      "id": "cubic-trace-unit-and-ramification"
+    }
+  ]
+}

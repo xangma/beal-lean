@@ -1,17 +1,17 @@
 {
   "summary": {
-    "total_records": 453,
+    "total_records": 457,
     "outcomes": {
       "bounded": 4,
       "inconclusive": 41,
       "open": 42,
-      "proved": 356,
+      "proved": 360,
       "refuted": 10
     },
     "active_cone_counts": {
-      "proofs": 200,
+      "proofs": 202,
       "lean": 87,
-      "scripts": 104,
+      "scripts": 106,
       "data": 3
     }
   },
@@ -52,6 +52,7 @@
       "proofs/CubicPairDetection.md",
       "proofs/CubicSupport.md",
       "proofs/CubicTargetAtThree.md",
+      "proofs/CubicTraceUnit.md",
       "proofs/CubicUnitHeights.md",
       "proofs/CuspExclusion.md",
       "proofs/CuspLog19.md",
@@ -201,6 +202,7 @@
       "proofs/ToricIsogenyHeight.md",
       "proofs/TorusClass19.md",
       "proofs/TotalWitnessFailure.md",
+      "proofs/TraceUnitHeight.md",
       "proofs/TwiceSquareHalfPowers.md",
       "proofs/TwistedPicardPeriod.md",
       "proofs/TwoFreyTargetPrimes.md",
@@ -326,6 +328,7 @@
       "scripts/verify_cube_product_partition.py",
       "scripts/verify_cubic_halving.py",
       "scripts/verify_cubic_target_conductors.gp",
+      "scripts/verify_cubic_trace_unit.py",
       "scripts/verify_cubic_unit_heights.py",
       "scripts/verify_descended_lehmer_obstructions.py",
       "scripts/verify_diagonal_sextic.py",
@@ -403,6 +406,7 @@
       "scripts/verify_three_five_p_extended.py",
       "scripts/verify_three_five_p_second_case.py",
       "scripts/verify_three_four_p_symplectic_second_case.py",
+      "scripts/verify_trace_unit_height.py",
       "scripts/verify_twice_square_half_powers.gp",
       "scripts/verify_two_frey_target_primes.py",
       "scripts/verify_two_witness_exponents.py",
@@ -2202,6 +2206,34 @@
         }
       ],
       "remaining": "There is no implication here forcing a prime divisor q of the designated base into its forbidden set. The witness ℓ divides a companion coefficient, so it is distinct from every such q. The complementary small-radical branch still needs an effective height bound or a separate exclusion."
+    },
+    {
+      "id": "cubic-trace-unit-and-ramification",
+      "outcome": "proved",
+      "claim": "The trace, norm, unit support, local profile over U away from 3m, and reduced denominator hold even without a companion power. Tr(u inverse)=m, Tr(u) has leading term m^m C^(m−1), and |3m h(P)−log H|≤(3m+10)log 2. At ℓ outside 3mU the relative discriminant norm has depth 4(m−1) exactly if m does not divide vℓ(W), and zero otherwise.",
+      "proofs": [
+        "proofs/CubicTraceUnit.md"
+      ],
+      "lean": [],
+      "scripts": [
+        "scripts/verify_cubic_trace_unit.py"
+      ],
+      "data": [],
+      "related": [
+        {
+          "relation": "consults",
+          "id": "height-of-the-binomial-difference-ratio"
+        },
+        {
+          "relation": "consults",
+          "id": "double-log-height-from-three-binomial-factors"
+        },
+        {
+          "relation": "consults",
+          "id": "unramified-combinations-of-binomial-factor-ratios"
+        }
+      ],
+      "remaining": "The relaxed controls do not satisfy the ramification restriction used by the conjugate comparison. Eliminating the remaining dependence on m for genuine inputs remains open."
     },
     {
       "id": "cyclotomic-inertia-on-the-two-conic-clusters",
@@ -6156,7 +6188,8 @@
         "proofs/BinomialUnitHeight.md",
         "proofs/GlobalRootHeight.md",
         "proofs/LeastBasePrime.md",
-        "proofs/MedianBasePrime.md"
+        "proofs/MedianBasePrime.md",
+        "proofs/TraceUnitHeight.md"
       ],
       "lean": [],
       "scripts": [],
@@ -6217,6 +6250,39 @@
       "data": [],
       "related": [],
       "remaining": "Even within this signature, density zero permits infinitely many possible B and leaves their equality unresolved."
+    },
+    {
+      "id": "linear-companion-cost-from-conjugate-trace-units",
+      "outcome": "proved",
+      "claim": "At every height, log log H≤2^10 k² m g, with no extraction assumption. For each missing A as specified, log(1+h(P))≤922 b m g. Consequently log log H≤2^20 k⁴ m d and log log H≤2^28 Δ^(−1)ρ^(−5)d.",
+      "proofs": [
+        "proofs/BinomialUnitHeight.md",
+        "proofs/TraceUnitHeight.md"
+      ],
+      "lean": [],
+      "scripts": [
+        "scripts/verify_trace_unit_height.py"
+      ],
+      "data": [],
+      "related": [
+        {
+          "relation": "extends",
+          "id": "quadratic-companion-cost-for-three-powers"
+        },
+        {
+          "relation": "depends_on",
+          "id": "height-of-the-binomial-difference-ratio"
+        },
+        {
+          "relation": "consults",
+          "id": "cubic-trace-unit-and-ramification"
+        },
+        {
+          "relation": "consults",
+          "id": "relaxed-controls-for-the-cubic-trace-unit"
+        }
+      ],
+      "remaining": "The cost m g still grows too quickly to absorb via the estimate on log m. Neither the uniform target nor exclusion of a new signature follows."
     },
     {
       "id": "local-dichotomy-and-second-case-for-seven-seven-p",
@@ -8910,6 +8976,24 @@
       "remaining": "The rank-one premise is false. Rank two equals the genus. No eligible rational point has been exhibited or ruled out, and the two known infinities fail the power test at 49. The elliptic rank-one input remains valid. A full point determination or a global exclusion with the reconstruction and all three powers would reopen this fixed-curve branch."
     },
     {
+      "id": "rank-cost-of-the-trace-unit-quotient",
+      "outcome": "proved",
+      "claim": "Γ has rank |S_J|−|S_K|≥b(m−1)/2 for S above kU and infinity. The orbit of γ over M has rank m−1. For either Γ or a finitely generated stable group as above, the stated prefactor c11 times the product of the generator heights is at least q^((m−1)/2) for any basis modulo torsion.",
+      "proofs": [
+        "proofs/TraceUnitHeight.md"
+      ],
+      "lean": [],
+      "scripts": [],
+      "data": [],
+      "related": [
+        {
+          "relation": "depends_on",
+          "id": "linear-companion-cost-from-conjugate-trace-units"
+        }
+      ],
+      "remaining": "Other estimates or a smaller group without stability under Gal(L/M) are still possible. The heights of its generators would need independent control."
+    },
+    {
       "id": "rank-forced-by-a-full-point-field",
       "outcome": "proved",
       "claim": "The rank gain of the marked Jacobian over L relative to K is at least d−1. Relative to the fixed field of any subgroup of order q it is at least d−d/q.",
@@ -9480,6 +9564,38 @@
         }
       ],
       "remaining": "The reciprocal witnesses supply the modular input. The equation still has to place a divisor of the designated base w in its forbidden set. At unrestricted height the case with a nonsquare odd term remains open outside earlier proved ranges. This theorem alone excludes no primitive three-power equality."
+    },
+    {
+      "id": "relaxed-controls-for-the-cubic-trace-unit",
+      "outcome": "proved",
+      "claim": "For every prime m>3 and each placement, exact primitive two-power sums with fixed K and d=log 2 realize all listed trace, norm, unit and denominator data with arbitrarily large h(P). A family has log(1+h(P))=m² log m−log m+O(1), so the numerical quadratic scale plus those data does not imply a subquadratic multiplier on d+log m.",
+      "proofs": [
+        "proofs/CubicTraceUnit.md"
+      ],
+      "lean": [],
+      "scripts": [
+        "scripts/verify_cubic_trace_unit.py"
+      ],
+      "data": [],
+      "related": [
+        {
+          "relation": "consults",
+          "id": "height-of-the-binomial-difference-ratio"
+        },
+        {
+          "relation": "consults",
+          "id": "double-log-height-from-three-binomial-factors"
+        },
+        {
+          "relation": "consults",
+          "id": "unramified-combinations-of-binomial-factor-ratios"
+        },
+        {
+          "relation": "depends_on",
+          "id": "cubic-trace-unit-and-ramification"
+        }
+      ],
+      "remaining": "The relaxed controls do not satisfy the ramification restriction used by the conjugate comparison. Eliminating the remaining dependence on m for genuine inputs remains open."
     },
     {
       "id": "remaining-prime-label-with-cubic-coefficients-4-and-49",
@@ -12061,8 +12177,10 @@
       "proofs": [
         "proofs/BinomialDifferenceUnits.md",
         "proofs/BinomialUnitHeight.md",
+        "proofs/CubicTraceUnit.md",
         "proofs/GlobalRootHeight.md",
-        "proofs/LeastBasePrime.md"
+        "proofs/LeastBasePrime.md",
+        "proofs/TraceUnitHeight.md"
       ],
       "lean": [],
       "scripts": [],
@@ -12083,9 +12201,21 @@
         {
           "relation": "consults",
           "id": "quadratic-companion-cost-for-three-powers"
+        },
+        {
+          "relation": "consults",
+          "id": "linear-companion-cost-from-conjugate-trace-units"
+        },
+        {
+          "relation": "consults",
+          "id": "rank-cost-of-the-trace-unit-quotient"
+        },
+        {
+          "relation": "consults",
+          "id": "relaxed-controls-for-the-cubic-trace-unit"
         }
       ],
-      "remaining": "Obtain an independent upper estimate that avoids an exponential cost in m. Concentration on a single companion and growth of the two least controlled base primes remain possible. The proposed bound alone would not settle Beal."
+      "remaining": "Remove the positive factor m in the new upper bound. The orbit has rank m−1 and the stated logarithmic form estimate applied to the full group retains at least order m log m in the logarithm of its prefactor. A generator bound for a smaller group would need to be independent of h(P)."
     },
     {
       "id": "unit-pairs-on-rational-powers-of-the-seed-ratios",

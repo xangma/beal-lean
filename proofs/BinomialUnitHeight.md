@@ -2,6 +2,8 @@
 
 [Research record](../research/records/quadratic-companion-cost-for-three-powers.json) · [Construction of the units](BinomialDifferenceUnits.md) · [Stronger bound under a class condition](GlobalRootHeight.md) · [Open estimate](../research/records/uniform-height-for-binomial-difference-units.json)
 
+The later [conjugate comparison](TraceUnitHeight.md) improves (1) with $n$ replaced by its worst-case upper bound $k^2m^2$ when $m>4$. The actual degree in (1) remains useful for smaller fields.
+
 ## Bound for all reduced exponents
 
 Choose any one term $N=U^a$ of a primitive positive three-power sum with nonunit bases. Write the companions $V^k,Z^m$ in order $k\le m$, with independent exponents reduced to four or odd primes. Let $H$ be the largest term, $d=\log\operatorname{rad}U$, and $g=d+\log k+\log m$. All logarithms are natural.
