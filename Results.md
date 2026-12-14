@@ -891,6 +891,10 @@ python3 -B verify_binomial_gap.py
 uv run --with-requirements research/requirements.txt python -B verify_research_records.py
 ```
 
+## Trace and denominator on the missing cubic root branch
+
+The relative norm-one unit, trace identities and exact denominator survive removal of the $m$th-power companion. Primitive two-power controls realize $\log(1+h(P))=m^2\log m-\log m+O(1)$ at fixed $\log\operatorname{rad}U$. They ramify outside $3mU$, where the genuine equation requires unramifiedness. The trace comparison alone gives no improved height bound. [Proof](CubicTraceUnit.md) · [Trace and ramification](research/records/cubic-trace-unit-and-ramification.json) · [Relaxed controls](research/records/relaxed-controls-for-the-cubic-trace-unit.json)
+
 ## Double logarithm on the global binomial root branch
 
 For any primitive sum of three nonunit powers $U^a,V^k,Z^m$ with independent reduced labels and $m>k$ prime, suppose the specified ratio below has an $m$th root in $K$. Then $\log\log H\le2^{10}k^3\log\operatorname{rad}U$. At a base $U$ realizing $P_*$ this gives $\log\log H\le2^{17}\rho^{-3}P_*$, without a restriction on the order primes. Three distinct factors in one class modulo $K^{\times m}$ suffice. Ratios of differences of their relative roots use only places above $kU$ and infinity. The equality alone has not supplied this class condition. [Proof](GlobalRootHeight.md) · [Research record](research/records/double-log-height-from-three-binomial-factors.json) · [Unrestricted question](research/records/least-largest-base-prime-at-positive-radical-exponent.json)
