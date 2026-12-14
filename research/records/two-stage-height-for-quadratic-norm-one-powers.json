@@ -1,0 +1,63 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "two-stage-height-for-quadratic-norm-one-powers",
+  "question": "Can a quadratic norm-one element whose mth power approaches one be bounded with only a logarithmic cost for m?",
+  "source": "proofs/QuadraticPhases.md#a-bound-for-one-quadratic-root",
+  "based_on": "ffdf04927669836d49d9cc684da3ca492aacfb28",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Any quadratic field E, x in E of rational norm one and any prime m≥5 with x^m≠1. S₀ is any finite set of rational primes containing those below positive valuations of 1−x^m. The denominator is unrestricted."
+    }
+  ],
+  "claim": "For absolute logarithmic height h, log(1+h(x))≤8192(log(2m|Δ_E|)+∑_{q∈S₀} log q).",
+  "connection": "Provides a double logarithm of the required form when the power equation supplies one such root with controlled discriminant, numerator support and log m.",
+  "method": "Partition the nonidentity roots of unity by quadratic character. Compare their quotient at one to control all primes where x reduces to one. Absorb those depths into a single rational coefficient before comparing to a nonidentity root using the opposite set of factors. Only primes admitting order m and m itself contribute to the group rank.",
+  "outcome": "proved",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "proofs/QuadraticPhases.md#a-bound-for-one-quadratic-root",
+      "scope": "Equations (1) through (6), including exact coincidences, torsion values, primes over m and both archimedean types."
+    },
+    {
+      "kind": "computation",
+      "covers": "support",
+      "source": "scripts/verify_quadratic_phases.py",
+      "command": "python3 -B scripts/verify_quadratic_phases.py",
+      "domain": "m=5,7,11,13,17,19,23. First three primes q=1 mod m for each. All m phases with q-adic perturbations of depth 1,2,3 and every nonzero residue outside the mth roots. All triples over F_m specifying a class functional modulo the constant vector.",
+      "scope": "855 local phase tests, 2143 inversion and trace product identities, 27935 dihedral class models with repetitions and the two final numerical margins. Only the written proofs establish the number-field bounds."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://publi.math.unideb.hu/paper/2308/download/10_5486_PMD_2019_8557.pdf#page=11",
+      "scope": "Győry, Lemmas 1 and 2 and Proposition 5 for the regulator, generator heights and logarithmic form."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://publi.math.unideb.hu/paper/2418/",
+      "scope": "Correction to the sign in Proposition 5."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://arxiv.org/pdf/2310.09704#page=7",
+      "scope": "Bérczes et al., Lemma 3.1 on the ordinary regulator and class number."
+    }
+  ],
+  "remaining": "The root is assumed to lie in the quadratic field. There is no uniform estimate here for an arbitrary degree-m extension containing it.",
+  "related": [
+    {
+      "relation": "consults",
+      "id": "small-groups-for-one-trace-quotient"
+    },
+    {
+      "relation": "consults",
+      "id": "double-log-height-from-opposite-quartic-factors"
+    }
+  ]
+}

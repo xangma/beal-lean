@@ -962,6 +962,16 @@ The product comes from a discriminant and the maximum from the local estimates. 
 
 For **all reduced degrees** the [norm and lattice argument](proofs/PrimeDegreeLattice.md) gives $\log m\le300 k(d+\log k)$ and $\log_3 H\le512 k(d+\log k)$, where $\log_3$ means three iterated natural logarithms. In particular $\log_3 H\le4096\rho^{-1}(P_*+\log(4/\rho))$. The trace bound still costs a factor $m$ at the double logarithm. [Exponent record](research/records/prime-exponent-cutoff-in-reduced-degrees.json) · [Height record](research/records/linear-degree-cost-for-the-triple-logarithm.json) · [Arithmetic and lattice checks](scripts/verify_prime_degree_lattice.py)
 
+## Quadratic roots, quartic classes and two cubes
+
+In a primitive positive sum of three nonunit powers write $V^k-\varepsilon U^a=\delta Z^m$ with reduced labels, $m>k$ prime, $H$ the largest term and $d=\log\operatorname{rad}U$.
+
+For $k=4$ let $r$ be the dimension of the span of the four factor classes modulo $m$th powers. A [quadratic norm-one estimate](proofs/QuadraticPhases.md) gives $\log\log H\le2^{25}d$ for **every $r\le2$**, even if no pair coincides. At $r=3$ the [smaller trace field](proofs/QuarticTraceField.md) gives $\log\log H\le2^{14}(d+m\log(2mW))$ with $W$ the squarefree part of $U^a$. Only primes of odd depth retain the factor $m$ in the support cost. [Quadratic estimate](research/records/two-stage-height-for-quadratic-norm-one-powers.json) · [Quartic application](research/records/double-log-height-through-quartic-rank-two.json) · [Missing-root estimate](research/records/quartic-height-from-the-squarefree-part.json)
+
+At dimension two the alternating relation makes $(V^2-\alpha^2)/(V^2+\alpha^2)$ an $m$th power in $\mathbb Q(\alpha^2)$, where $\alpha^4=\varepsilon U^a$. For a norm-one root $x$ in a quadratic field $E$, split the nonidentity $m$th roots of unity by quadratic character. First compare the two products at one, then use the resulting bound on the primes where $x$ reduces to one in a second comparison. This gives $\log(1+h(x))\le8192(\log(2m|\Delta_E|)+\sum_{q\in S_0}\log q)$ if $S_0$ contains the primes below the numerator of $1-x^m\ne0$. [Phase and trace checks](scripts/verify_quadratic_phases.py)
+
+For $V^3-U^3=Z^m$ with signed nonunit bases and $m\ge5$ prime, [both cube bases](proofs/QuadraticPhases.md#two-cubes-including-a-target-divisible-by-three) satisfy $\log\log H\le2^{25}\min(\log\operatorname{rad}|U|,\log\operatorname{rad}|V|)$, including $3\mid Z$. [Two-cube record](research/records/double-log-height-for-both-cube-bases.json)
+
 ## A double logarithm for opposite quartic pairs
 
 For a primitive sum $V^4-\varepsilon U^a=\delta Z^m$ of nonunit powers with reduced $a$ and prime $m\ge5$, take $\alpha^4=\varepsilon U^a$ and $F_j=V-i^j\alpha$. Use power classes modulo $m$th powers in $\mathbb Q(i,\alpha)$, $d=\log\operatorname{rad}U$ and $H$ the largest term.
@@ -1056,6 +1066,12 @@ For the [two trace approximations](proofs/CubicTraceDenominator.md) with common 
 On that same exponent-23 branch, [at most one simultaneous approximation per phase](proofs/CubicPhaseUniqueness.md) survives at arbitrarily large denominators. With the centered phase excluded, there are **at most 22 candidates** across all $j\ge1$ and both signs. The comparison needs two points and gives no upper bound for a lone denominator. [Uniqueness record](research/records/one-simultaneous-denominator-per-cubic-phase.json)
 
 For each fixed pair $(U,W)$ the count applies to all primitive triples $(q,p,r)$ with $q\ge2^{30}$ and both approximation errors below $2^{38}q^{-23/2}$. A four-column Wronskian certifies a nonzero derivative for a two-point comparison at every height ratio left by the finite bands. [Exact replay](scripts/verify_cubic_phase_uniqueness.py)
+
+## A common size interval for different cubic phases
+
+For $P=8388607$ and $a=1+69j$ on the surviving exponent-23 branch, [a comparison at 47 and 178481](proofs/CubicCrossPhase.md) leaves **at most one candidate across all phases and both signs** with $P^{2.01a}<V^3\le P^{46a/19}$. The overall ceiling remains 22. [Cross-phase record](research/records/cross-phase-comparison-at-23.json)
+
+At the two ramified primes all genuine candidates approach the same local roots. At infinity two distinct phase targets have 506 ordered conjugate pairs, limiting direct polynomial contact. The proof uses nine exact interpolation checks and a family of overlapping intervals for the ratio of logarithmic heights. [Replay](scripts/verify_cubic_cross_phase.py)
 
 ## Comparing two representatives and clearing cubic phases
 

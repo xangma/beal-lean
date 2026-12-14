@@ -1,0 +1,67 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "double-log-height-through-quartic-rank-two",
+  "question": "Does one relation beyond the product among the four quartic factors suffice for a double logarithm?",
+  "source": "proofs/QuadraticPhases.md#the-quartic-cases-through-dimension-two",
+  "based_on": "ffdf04927669836d49d9cc684da3ca492aacfb28",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Primitive positive sum of nonunit powers V⁴−εN=δZ^m with N=U^a, signs ε,δ, a four or an odd prime and m≥5 prime. Put d=log rad U, H=max(V⁴,N,Z^m), α⁴=εN, K=Q(i,α), E=Q(α²), F_j=V−i^j α and r the dimension of their span modulo mth powers in K."
+    },
+    {
+      "role": "extra",
+      "statement": "The dimension r is at most two. Only the bound r≤3 follows here from the product."
+    },
+    {
+      "role": "reported",
+      "statement": "N is nonsquare, K has the full dihedral action, and r≤1 gives log log H≤2^16 d.",
+      "source": "proofs/QuarticPairs.md#statement"
+    },
+    {
+      "role": "reported",
+      "statement": "log m≤1200(d+log 4) in any placement.",
+      "source": "proofs/PrimeDegreeLattice.md#exponent-bound"
+    }
+  ],
+  "claim": "Under r≤2, log log H≤2^25 d. The ratio (V²−α²)/(V²+α²) is an mth power in E exactly at r=0,2. For ε=−1 and odd Z the bound applies whenever m does not divide the class number of E.",
+  "connection": "The rank-two case has no pair of matching classes. This gives the desired height scale there without a restriction on the distribution of the radical.",
+  "method": "Decompose the dihedral representation, extract the alternating ratio in E and apply the quadratic estimate. Test the remaining obstruction by ideal and unit classes or the dyadic valuations.",
+  "outcome": "proved",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "proofs/QuadraticPhases.md#the-quartic-cases-through-dimension-two",
+      "scope": "All r≤2 with the stated signed equation. Includes the class test for odd targets, the even-target implication r=3 and the prior result for r≤1."
+    },
+    {
+      "kind": "computation",
+      "covers": "support",
+      "source": "scripts/verify_quadratic_phases.py",
+      "command": "python3 -B scripts/verify_quadratic_phases.py",
+      "domain": "m=5,7,11,13,17,19,23. First three primes q=1 mod m for each. All m phases with q-adic perturbations of depth 1,2,3 and every nonzero residue outside the mth roots. All triples over F_m specifying a class functional modulo the constant vector.",
+      "scope": "855 local phase tests, 2143 inversion and trace product identities, 27935 dihedral class models with repetitions and the two final numerical margins. Only the written proofs establish the number-field bounds."
+    }
+  ],
+  "remaining": "At r=3 the quadratic ratio is a nonpower. No bound linear in d is obtained here throughout that case.",
+  "related": [
+    {
+      "relation": "depends_on",
+      "id": "two-stage-height-for-quadratic-norm-one-powers"
+    },
+    {
+      "relation": "extends",
+      "id": "double-log-height-from-opposite-quartic-factors"
+    },
+    {
+      "relation": "depends_on",
+      "id": "prime-exponent-cutoff-in-reduced-degrees"
+    },
+    {
+      "relation": "depends_on",
+      "id": "even-cubic-reduction-for-a-fourth-power-and-a-square"
+    }
+  ]
+}

@@ -1,17 +1,17 @@
 {
   "summary": {
-    "total_records": 502,
+    "total_records": 507,
     "outcomes": {
       "bounded": 4,
       "inconclusive": 41,
       "open": 42,
-      "proved": 404,
+      "proved": 409,
       "refuted": 11
     },
     "active_cone_counts": {
-      "proofs": 240,
+      "proofs": 243,
       "lean": 87,
-      "scripts": 133,
+      "scripts": 135,
       "data": 3
     }
   },
@@ -53,6 +53,7 @@
       "proofs/ConjugateHalfNorms.md",
       "proofs/CubePartitionDepths.md",
       "proofs/CubicClassSieve.md",
+      "proofs/CubicCrossPhase.md",
       "proofs/CubicDenominatorCutoff.md",
       "proofs/CubicNormExclusion.md",
       "proofs/CubicNormFactor.md",
@@ -185,9 +186,11 @@
       "proofs/PrimitiveCubicPoint.md",
       "proofs/PrimitiveEqualityCount.md",
       "proofs/PrimitivePowerAmplification.md",
+      "proofs/QuadraticPhases.md",
       "proofs/QuadraticPowerDescent.md",
       "proofs/QuarticInertia.md",
       "proofs/QuarticPairs.md",
+      "proofs/QuarticTraceField.md",
       "proofs/RadicalInertia.md",
       "proofs/RamifiedBinomialClasses.md",
       "proofs/RankOneCubicRatio.md",
@@ -369,6 +372,7 @@
       "scripts/verify_cube_partition_depths.py",
       "scripts/verify_cube_product_partition.py",
       "scripts/verify_cubic_class_sieve.py",
+      "scripts/verify_cubic_cross_phase.py",
       "scripts/verify_cubic_denominator_cutoff.py",
       "scripts/verify_cubic_family.py",
       "scripts/verify_cubic_halving.py",
@@ -439,6 +443,7 @@
       "scripts/verify_power_s_unit.gp",
       "scripts/verify_prime_degree_lattice.py",
       "scripts/verify_projected_phases.py",
+      "scripts/verify_quadratic_phases.py",
       "scripts/verify_quartic_inertia.py",
       "scripts/verify_quartic_pairs.py",
       "scripts/verify_ramified_classes.gp",
@@ -2326,6 +2331,37 @@
       "remaining": "The bound gives neither emptiness nor finiteness across all signatures. It gives no largest possible height and excludes no individual equality beyond the unit and three-cube cases already known. The effective constant has not been evaluated."
     },
     {
+      "id": "cross-phase-comparison-at-23",
+      "outcome": "proved",
+      "claim": "Across all phases and signs at most one candidate lies in the stated size interval. Every distinct pair satisfies inequality (1) for each listed degree choice. For distinct phases at infinity the first-variable order after removing the full second binomial factor is at most d/22, sharply.",
+      "proofs": [
+        "proofs/CubicCrossPhase.md",
+        "proofs/CubicDenominatorCutoff.md"
+      ],
+      "lean": [],
+      "scripts": [
+        "scripts/verify_cubic_cross_phase.py",
+        "scripts/verify_cubic_denominator_cutoff.py",
+        "scripts/verify_cubic_phase_uniqueness.py"
+      ],
+      "data": [],
+      "related": [
+        {
+          "relation": "extends",
+          "id": "one-simultaneous-denominator-per-cubic-phase"
+        },
+        {
+          "relation": "depends_on",
+          "id": "finite-exclusion-for-the-simultaneous-trace-denominator"
+        },
+        {
+          "relation": "depends_on",
+          "id": "infinite-places-of-the-cubic-comparison-at-23"
+        }
+      ],
+      "remaining": "The comparison leaves open multiple candidates above the interval, and cannot exclude a lone candidate. The contact obstruction concerns termwise estimates only. No unrestricted Beal exclusion."
+    },
+    {
       "id": "cubic-descent",
       "outcome": "proved",
       "claim": "The number n is a sum of two rational cubes and the elliptic curve y²=x³−432n² has positive rational rank. The proof gives rank-zero obstructions for specified exponent residues.",
@@ -2973,6 +3009,39 @@
       "remaining": "The comparisons leave candidates. A global field or point obstruction is still required."
     },
     {
+      "id": "double-log-height-for-both-cube-bases",
+      "outcome": "proved",
+      "claim": "log log H≤2^25 min(log rad |U|,log rad |V|) for either sign of any base, including 3|Z.",
+      "proofs": [
+        "proofs/PrimeDegreeLattice.md",
+        "proofs/QuadraticPhases.md"
+      ],
+      "lean": [],
+      "scripts": [
+        "scripts/verify_quadratic_phases.py"
+      ],
+      "data": [],
+      "related": [
+        {
+          "relation": "depends_on",
+          "id": "two-stage-height-for-quadratic-norm-one-powers"
+        },
+        {
+          "relation": "depends_on",
+          "id": "prime-exponent-cutoff-in-reduced-degrees"
+        },
+        {
+          "relation": "consults",
+          "id": "asymmetric-coincidences-at-equal-exponents"
+        },
+        {
+          "relation": "consults",
+          "id": "equal-prime-labels-without-global-extraction"
+        }
+      ],
+      "remaining": "The cube supports can grow. The estimate does not supply an absolute height bound or a proof of Beal."
+    },
+    {
       "id": "double-log-height-from-opposite-quartic-factors",
       "outcome": "proved",
       "claim": "log log H≤2^16 d under the pair assumption, and ≤2^11 d for exactly two distinct classes. At a minimizing U this gives log log H≤2^17 P_* for the least largest base prime P_*.",
@@ -3045,6 +3114,40 @@
         }
       ],
       "remaining": "The equality has not supplied a common class for three factors. In particular the double logarithm without any global class hypothesis at the minimizing base remains open."
+    },
+    {
+      "id": "double-log-height-through-quartic-rank-two",
+      "outcome": "proved",
+      "claim": "Under r≤2, log log H≤2^25 d. The ratio (V²−α²)/(V²+α²) is an mth power in E exactly at r=0,2. For ε=−1 and odd Z the bound applies whenever m does not divide the class number of E.",
+      "proofs": [
+        "proofs/PrimeDegreeLattice.md",
+        "proofs/QuadraticPhases.md",
+        "proofs/QuarticPairs.md"
+      ],
+      "lean": [],
+      "scripts": [
+        "scripts/verify_quadratic_phases.py"
+      ],
+      "data": [],
+      "related": [
+        {
+          "relation": "depends_on",
+          "id": "two-stage-height-for-quadratic-norm-one-powers"
+        },
+        {
+          "relation": "extends",
+          "id": "double-log-height-from-opposite-quartic-factors"
+        },
+        {
+          "relation": "depends_on",
+          "id": "prime-exponent-cutoff-in-reduced-degrees"
+        },
+        {
+          "relation": "depends_on",
+          "id": "even-cubic-reduction-for-a-fourth-power-and-a-square"
+        }
+      ],
+      "remaining": "At r=3 the quadratic ratio is a nonpower. No bound linear in d is obtained here throughout that case."
     },
     {
       "id": "dyadic-conductor-of-the-three-root-differences",
@@ -9623,6 +9726,38 @@
       "remaining": "The integer roots of a genuine equality make w_T a d-th power for an odd label d and give the outside part of the original base for label four. An effective upper bound for m in terms of B₀ alone is still missing. No bounded range has been searched."
     },
     {
+      "id": "quartic-height-from-the-squarefree-part",
+      "outcome": "proved",
+      "claim": "log log H≤2^14(d+m log(2mW)). For c representing A or its inverse modulo mth powers, any rational function over an extension of E of degree prime to m with divisor supported on the roots of T^m−c is constant.",
+      "proofs": [
+        "proofs/QuarticTraceField.md"
+      ],
+      "lean": [],
+      "scripts": [
+        "scripts/verify_quadratic_phases.py"
+      ],
+      "data": [],
+      "related": [
+        {
+          "relation": "extends",
+          "id": "trace-quotient-with-restricted-prime-support"
+        },
+        {
+          "relation": "consults",
+          "id": "double-log-height-through-quartic-rank-two"
+        },
+        {
+          "relation": "consults",
+          "id": "small-groups-for-one-trace-quotient"
+        },
+        {
+          "relation": "consults",
+          "id": "linear-companion-cost-from-conjugate-trace-units"
+        }
+      ],
+      "remaining": "The coefficient of m log(2mW) remains. The argument does not rule out alternative functions with additional support or a different method at rank three."
+    },
+    {
       "id": "quartic-inertia-and-the-common-ordering",
       "outcome": "proved",
       "claim": "With companions U first and V second the projective inertia at q∤2Dr is cyclic of order two exactly for q∈Z_r(U), trivial otherwise. One ordering removes all these primes if and only if Z_r(U) or Z_r(V) is empty. In the scalar normalization unramified outside the support of 2 sf(UV), the linear conductor outside 2Dr is the product of q² over Z_r(U).",
@@ -13302,6 +13437,30 @@
         }
       ],
       "remaining": "The other prime divisors of the actual difference are unrestricted. The control provides neither a bound on J nor a counterexample with all three genuine global powers."
+    },
+    {
+      "id": "two-stage-height-for-quadratic-norm-one-powers",
+      "outcome": "proved",
+      "claim": "For absolute logarithmic height h, log(1+h(x))≤8192(log(2m|Δ_E|)+∑_{q∈S₀} log q).",
+      "proofs": [
+        "proofs/QuadraticPhases.md"
+      ],
+      "lean": [],
+      "scripts": [
+        "scripts/verify_quadratic_phases.py"
+      ],
+      "data": [],
+      "related": [
+        {
+          "relation": "consults",
+          "id": "small-groups-for-one-trace-quotient"
+        },
+        {
+          "relation": "consults",
+          "id": "double-log-height-from-opposite-quartic-factors"
+        }
+      ],
+      "remaining": "The root is assumed to lie in the quadratic field. There is no uniform estimate here for an arbitrary degree-m extension containing it."
     },
     {
       "id": "two-term-level-lowering-at-the-squarefree-part",

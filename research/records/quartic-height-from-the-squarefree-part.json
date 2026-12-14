@@ -1,0 +1,79 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "quartic-height-from-the-squarefree-part",
+  "question": "Can the quartic trace estimate avoid charging m for primes occurring to depth two modulo four when the quadratic root is missing?",
+  "source": "proofs/QuarticTraceField.md",
+  "based_on": "ffdf04927669836d49d9cc684da3ca492aacfb28",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Primitive positive sum of nonunit powers V⁴−εN=δZ^m with N=U^a, signs ε,δ, a four or an odd prime and m≥5 prime. Put d=log rad U, H=max(V⁴,N,Z^m), α⁴=εN, K=Q(i,α), E=Q(α²), F_j=V−i^j α and r the dimension of their span modulo mth powers in K."
+    },
+    {
+      "role": "extra",
+      "statement": "A=(V²−α²)/(V²+α²) is not an mth power in E. This holds in particular for r=3."
+    },
+    {
+      "role": "setting",
+      "statement": "W is the product of primes with odd multiplicity in N."
+    }
+  ],
+  "claim": "log log H≤2^14(d+m log(2mW)). For c representing A or its inverse modulo mth powers, any rational function over an extension of E of degree prime to m with divisor supported on the roots of T^m−c is constant.",
+  "connection": "Provides the desired linear rate for r=3 when m log(2mW)≤d and removes the multiplier on all even multiplicities. Identifies a limitation of the phase partition.",
+  "method": "Descend the squared unit to the inversion-fixed degree-m field. Use only the pole places, bound the discriminant using the quadratic base and project the generators by the quadratic character before applying the logarithmic form. Use irreducibility for the final limitation.",
+  "outcome": "proved",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "proofs/QuarticTraceField.md",
+      "scope": "All stated nonpower inputs, with any parity of Z. Field discriminant, support and character estimates are written arguments. The divisor obstruction is restricted to the specified geometric support."
+    },
+    {
+      "kind": "computation",
+      "covers": "support",
+      "source": "scripts/verify_quadratic_phases.py",
+      "command": "python3 -B scripts/verify_quadratic_phases.py",
+      "domain": "m=5,7,11,13,17,19,23. First three primes q=1 mod m for each. All m phases with q-adic perturbations of depth 1,2,3 and every nonzero residue outside the mth roots. All triples over F_m specifying a class functional modulo the constant vector.",
+      "scope": "855 local phase tests, 2143 inversion and trace product identities, 27935 dihedral class models with repetitions and the two final numerical margins. Only the written proofs establish the number-field bounds."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://publi.math.unideb.hu/paper/2308/download/10_5486_PMD_2019_8557.pdf#page=11",
+      "scope": "Győry, Lemmas 1 and 2 and Proposition 5 for the regulator, generator heights and logarithmic form."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://publi.math.unideb.hu/paper/2418/",
+      "scope": "Correction to the sign in Proposition 5."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://arxiv.org/pdf/2310.09704#page=7",
+      "scope": "Bérczes et al., Lemma 3.1 on the ordinary regulator and class number."
+    }
+  ],
+  "remaining": "The coefficient of m log(2mW) remains. The argument does not rule out alternative functions with additional support or a different method at rank three.",
+  "related": [
+    {
+      "relation": "extends",
+      "id": "trace-quotient-with-restricted-prime-support"
+    },
+    {
+      "relation": "consults",
+      "id": "double-log-height-through-quartic-rank-two"
+    },
+    {
+      "relation": "consults",
+      "id": "small-groups-for-one-trace-quotient"
+    },
+    {
+      "relation": "consults",
+      "id": "linear-companion-cost-from-conjugate-trace-units"
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "double-log-height-for-both-cube-bases",
+  "question": "Can the double logarithm at each cube base be obtained even when three divides the other base?",
+  "source": "proofs/QuadraticPhases.md#two-cubes-including-a-target-divisible-by-three",
+  "based_on": "ffdf04927669836d49d9cc684da3ca492aacfb28",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Pairwise coprime signed integers U,V,Z of absolute value greater than one satisfy V³−U³=Z^m with prime m≥5. H is the largest absolute term."
+    },
+    {
+      "role": "reported",
+      "statement": "The logarithm of m is at most 900(log rad |U|+log 3) and likewise for V.",
+      "source": "proofs/PrimeDegreeLattice.md#exponent-bound"
+    }
+  ],
+  "claim": "log log H≤2^25 min(log rad |U|,log rad |V|) for either sign of any base, including 3|Z.",
+  "connection": "Complements the double-logarithm bounds for higher equal odd prime exponents below a larger prime. No claim of excluding the two-cube signature.",
+  "method": "At the prime over three the conjugate Eisenstein factors have equal valuation. Extract only their ratio, use its norm one and the quadratic estimate, then swap bases.",
+  "outcome": "proved",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "proofs/QuadraticPhases.md#two-cubes-including-a-target-divisible-by-three",
+      "scope": "All signed placements in (8), relying on principality of the Eisenstein integers and the exponent bound."
+    },
+    {
+      "kind": "computation",
+      "covers": "support",
+      "source": "scripts/verify_quadratic_phases.py",
+      "command": "python3 -B scripts/verify_quadratic_phases.py",
+      "domain": "m=5,7,11,13,17,19,23. First three primes q=1 mod m for each. All m phases with q-adic perturbations of depth 1,2,3 and every nonzero residue outside the mth roots. All triples over F_m specifying a class functional modulo the constant vector.",
+      "scope": "855 local phase tests, 2143 inversion and trace product identities, 27935 dihedral class models with repetitions and the two final numerical margins. Only the written proofs establish the number-field bounds."
+    }
+  ],
+  "remaining": "The cube supports can grow. The estimate does not supply an absolute height bound or a proof of Beal.",
+  "related": [
+    {
+      "relation": "depends_on",
+      "id": "two-stage-height-for-quadratic-norm-one-powers"
+    },
+    {
+      "relation": "depends_on",
+      "id": "prime-exponent-cutoff-in-reduced-degrees"
+    },
+    {
+      "relation": "consults",
+      "id": "asymmetric-coincidences-at-equal-exponents"
+    },
+    {
+      "relation": "consults",
+      "id": "equal-prime-labels-without-global-extraction"
+    }
+  ]
+}
