@@ -18,9 +18,9 @@ For $m>k$ prime, if [three binomial factors](proofs/GlobalRootHeight.md) agree m
 
 **Open step.** Without that root, [a ratio of differences](proofs/BinomialDifferenceUnits.md) still gives two numbers $t,1-t$ supported only over $kU$ and infinity. Their field can have relative degree $m^2$. A [trace in degree $m$](proofs/BinomialDifferenceUnits.md#a-trace-in-degree-m) keeps the height information and the exact denominator $U^a$ of a rational power. The [smaller-group bound](proofs/SmallTraceGroups.md) works for any proposed generators. For odd $k$ the [orbit calculation](proofs/TraceOrbit.md) reduces the problem to finding one small nontorsion product or bounding the regulator in its own span. A [fixed-field family](proofs/TraceOrbit.md#fixed-ambient-regulator-and-growing-orbit-covolumes) defeats the ambient regulator comparison.
 
-The [exact inverse trace](proofs/InverseTraceCount.md) gives a count in each field. A separate [height gap](proofs/BinomialHeightGap.md) bounds the number of triples even across fields at fixed $k$ and prescribed support of $U$. Neither controls an isolated point.
+The [exact inverse trace](proofs/InverseTraceCount.md) gives a count in each field. A separate [height gap](proofs/BinomialHeightGap.md) bounds the number of triples even across fields at fixed $k$ and prescribed support of $U$. The [Padé comparison](proofs/BinomialPadeSeparation.md) now gives at most one large triple in each part for $m\ge6$, and for $m=5$ after refining the labels. For [a cubic family at 23](proofs/CubicPade23.md), the identity $1+(2^{23}-1)=2^{23}$ supplies a second representative and excludes a range of heights.
 
-**Current test.** For the missing binomial root, [one point](proofs/SingleBinomialApproximation.md) yields $y\in K$ approximating local conjugates of a degree-$m$ target of height at most $4(d+\log k)$. Can we lower the coefficient of $h(y)$ in the proximity bound from $m$ to $m-1$ with error at most $\exp(C k^b d+C\log m)$? This would give $\log(1+h(t))\le C' k^{b'} d+C'\log m$ for effective absolute constants. [Research record](research/records/uniform-height-for-binomial-difference-units.json)
+**Current test.** For the missing binomial root, [one point](proofs/SingleBinomialApproximation.md) yields $y\in K$ approximating local conjugates of a degree-$m$ target of height at most $4(d+\log k)$. Can a separate norm identity supply a representative close to one at enough of the same places? More generally, can we lower the coefficient of $h(y)$ in the proximity bound from $m$ to $m-1$ with error at most $\exp(C k^b d+C\log m)$? This would give $\log(1+h(t))\le C' k^{b'} d+C'\log m$ for effective absolute constants. [Research record](research/records/uniform-height-for-binomial-difference-units.json)
 
 **Scope.** This would give a [double logarithm](research/records/least-largest-base-prime-at-positive-radical-exponent.json) at every base. It would still allow all three largest prime factors to grow. A [uniform bound for Beal](proofs/FullConjecture.md#a-height-estimate-that-would-suffice) needs a further argument.
 
@@ -135,6 +135,9 @@ flowchart TD
     BASEQUOT --> BASECOUNT["Exact inverse trace bounds the number<br/>of units in each field"]
     YAOMIN --> BASEGAP["At fixed companion label and prime support<br/>a height gap bounds the number of triples"]
     BASEDIFF --> BASEAPPROX["One candidate approximates conjugates<br/>of a target of bounded height"]
+    BASEGAP --> BASEPADE["Matching local data force uniqueness<br/>above a threshold for m at least five"]
+    BASEPADE --> BASEC23["A separate norm identity excludes a range<br/>for a cubic family at exponent 23"]
+    BASEAPPROX --> BASEPHASE["Retired · Clear both cubic phases and<br/>use polynomial contact alone"]
     BASEAPPROX -.-> BASERAM["Active · Can we save one in the coefficient<br/>of the approximant height?"]
     YAOSPLIT -.->|Need a weighted upper bound on retained primes| YAOCUT["An effective height cutoff<br/>would leave a finite search"]
     H -->|Test the wider estimate on Nitaj’s cubic| CP["On the Cohn family the estimate forces<br/>a large product of new primes of multiplicity one"]
@@ -579,6 +582,9 @@ click BASEQUOT "#base-quotient"
 click BASECOUNT "#base-count"
 click BASEGAP "#base-gap"
 click BASEAPPROX "#base-approx"
+click BASEPADE "#base-pade"
+click BASEC23 "#base-c23"
+click BASEPHASE "#base-phase"
 click BASERAM "#current-direction"
 click YAOCUT "#yao-split"
 click B3T "#all-three-exponents-on-total-witness-failure"
@@ -812,6 +818,9 @@ Each route links to its hypotheses and evidence. The [full results catalogue](Re
 | <a name="one-remainder-bound"></a>One controlled term | A bounded label or eligible prime on either companion gives finitely many heights at fixed cutoff. Local powers alone cannot force such a prime. [Proof](proofs/OneRemainder.md) · [Result](research/records/one-controlled-remainder-and-a-bounded-companion.json) · [Controls](research/records/missing-trace-primes-with-one-controlled-remainder.json) |
 | <a name="base-count"></a>Inverse trace | Nonempty subsums cannot vanish. A unit equation counts the entire group and local interpolation gives a smaller count on a line. [Group record](research/records/inverse-trace-on-the-relative-unit-group.json) · [Line record](research/records/inverse-trace-count-on-one-unit-line.json) |
 | <a name="base-gap"></a>Two candidates | In the same part the logarithmic heights grow by a factor of at least $3m/4-1$ above the threshold. [Proof](proofs/BinomialHeightGap.md) · [Record](research/records/height-gap-for-two-binomial-ratios.json) |
+| <a name="base-pade"></a>Two-sided comparison | Matching residue, argument and height labels give uniqueness above the threshold for $m\ge5$, refining the labels at five. [Proof](proofs/BinomialPadeSeparation.md) · [Comparison](research/records/pade-comparison-in-one-power-class.json) · [Count](research/records/uniqueness-of-large-binomial-ratios.json) |
+| <a name="base-c23"></a>Cubic case at 23 | For $P=2^{23}-1$, $N=P^a d^3$, $a\ge2$ and $3\nmid a$, the larger of $N,V^3$ exceeds $P^{11a/8}$. [Proof](proofs/CubicPade23.md) · [Record](research/records/cubic-pade-exclusion-at-23.json) |
+| <a name="base-phase"></a>Both cubic phases | The sum of contacts cannot exceed the actual degree of the phase product. [Proof](proofs/CubicPhaseContact.md) · [Record](research/records/contact-after-clearing-both-cubic-root-phases.json) |
 | <a name="base-approx"></a>One candidate | A scaled fractional ideal produces a target with height independent of $m$. [Proof](proofs/SingleBinomialApproximation.md) · [Record](research/records/small-targets-for-one-binomial-ratio.json) |
 | <a name="base-quotient"></a>One quotient in a smaller group | A quadratic character product controls the local degree. Extracting powers only saves a bounded factor for fixed exponents and base support. [Group estimate](proofs/SmallTraceGroups.md) · [Cubic comparison](proofs/RankOneCubicRatio.md) · [Orbit record](research/records/heights-in-the-saturated-trace-orbit.json) |
 | <a name="base-trace"></a>Height from a single trace unit | Ramification supplied by the companion power permits a saving of $m/4$ for $m>4$. The full orbit of the conjugate quotient has rank $m-1$. [Proof](proofs/TraceUnitHeight.md) · [Record](research/records/linear-companion-cost-from-conjugate-trace-units.json) · [Cubic controls](proofs/CubicTraceUnit.md) |

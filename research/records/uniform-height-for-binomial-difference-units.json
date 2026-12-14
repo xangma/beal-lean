@@ -26,7 +26,7 @@
   ],
   "claim": "Are there effective absolute C₀,b>0 such that every input on the missing-root branch admits a choice of x,y with log(1+h(t)) ≤ C₀ k^b d + C₀ log m?",
   "connection": "This would give log log H ≪ k^max(b,2) d. At a minimizing base it would imply the desired estimate polynomial in 1/ρ and linear in P*, where ρ=log rad(UVZ)/log H. Even this would allow unbounded P* and isolated counterexamples.",
-  "method": "See proofs/BealStrategyReview.md for the comparison with other approaches. Test whether one can bound the height of these particular S-units in fields of growing degree. In rank two the normalized trace recovers w and both norms are constant in the bases. Track the dependence on m before substituting the bound on log m. In degree m test the unit P^m−(P−1)^m, with P=1/(1−x), using the exact denominator U^a of the rational kth power recovered from its normalized trace. The partial norms of t,1−t are proportional in rank two. Compare two conjugates of a single trace unit using the smaller field for the generating group and the ramification restriction for the regulator. Project a single quotient by the quadratic character modulo m to reduce the local prime norm, then compare arbitrary generators and project their orbit using the stabilizer of x. Test the exact inverse trace relation together with the unit constraints since the ambient regulator comparison fails on relaxed inputs. Compare triples in the same binomial class. For an isolated candidate use a scaled fractional ideal to select a small approximation target and seek a saving in the coefficient of the approximant height.",
+  "method": "See proofs/BealStrategyReview.md for the comparison with other approaches. Test whether one can bound the height of these particular S-units in fields of growing degree. In rank two the normalized trace recovers w and both norms are constant in the bases. Track the dependence on m before substituting the bound on log m. In degree m test the unit P^m−(P−1)^m, with P=1/(1−x), using the exact denominator U^a of the rational kth power recovered from its normalized trace. The partial norms of t,1−t are proportional in rank two. Compare two conjugates of a single trace unit using the smaller field for the generating group and the ramification restriction for the regulator. Project a single quotient by the quadratic character modulo m to reduce the local prime norm, then compare arbitrary generators and project their orbit using the stabilizer of x. Test the exact inverse trace relation together with the unit constraints since the ambient regulator comparison fails on relaxed inputs. Compare triples in the same binomial class. For an isolated candidate use a scaled fractional ideal to select a small approximation target and seek a saving in the coefficient of the approximant height. Test the joint phase product on cubic ratios. In one power class compare two representatives by consecutive Padé forms and try to supply the second one using a separate norm equation.",
   "outcome": "open",
   "evidence": [
     {
@@ -106,9 +106,33 @@
       "covers": "support",
       "source": "proofs/SingleBinomialApproximation.md",
       "scope": "Even an isolated point gives a simultaneous approximation to a target of height at most 4(d+log k). The local proximity sum differs from h(w) by at most log(16m)."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "proofs/CubicPhaseContact.md",
+      "scope": "For an irrational cubic the full phase product admits no strict saving from polynomial contact and coefficient heights alone."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "proofs/BinomialPadeSeparation.md",
+      "scope": "Two-sided inequalities on the relative height and the common local precision. A representative with sufficient matching precision would bound an isolated point."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "proofs/BinomialPadeSeparation.md#consequences-for-the-parts",
+      "scope": "At most one large point per original part for m≥6. The refined labels give the same conclusion at m=5."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "proofs/CubicPade23.md",
+      "scope": "The cubic field of ∛(2^23−1) supplies the comparison through a unit class. The result excludes a range for N=(2^23−1)^a d³ at m=23, without an upper bound on larger cubes."
     }
   ],
-  "remaining": "Counts and height gaps leave a single large point possible. For the small target, an effective saving from coefficient m to m−1 on h(y) with error exp(C k^b d+C log m) would suffice. An independent upper bound on the height of one nontorsion element in the saturated orbit or on the normalized orbit covolume is missing. Optimizing generators alone leaves the original unknown height. A further argument would still be needed when all base supports grow.",
+  "remaining": "The small target need not come with the local precision required of an auxiliary representative. The special cubic norm construction has no general replacement yet. Counts and height gaps leave a single large point possible. For the small target, an effective saving from coefficient m to m−1 on h(y) with error exp(C k^b d+C log m) would suffice. An independent upper bound on the height of one nontorsion element in the saturated orbit or on the normalized orbit covolume is missing. Optimizing generators alone leaves the original unknown height. A further argument would still be needed when all base supports grow.",
   "related": [
     {
       "relation": "depends_on",
@@ -169,6 +193,22 @@
     {
       "relation": "consults",
       "id": "small-targets-for-one-binomial-ratio"
+    },
+    {
+      "relation": "consults",
+      "id": "contact-after-clearing-both-cubic-root-phases"
+    },
+    {
+      "relation": "consults",
+      "id": "pade-comparison-in-one-power-class"
+    },
+    {
+      "relation": "consults",
+      "id": "uniqueness-of-large-binomial-ratios"
+    },
+    {
+      "relation": "consults",
+      "id": "cubic-pade-exclusion-at-23"
     }
   ]
 }

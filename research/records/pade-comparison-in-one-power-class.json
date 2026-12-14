@@ -1,0 +1,53 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "pade-comparison-in-one-power-class",
+  "question": "How large can two elements of the same power class be when they approach one at matching places?",
+  "source": "proofs/BinomialPadeSeparation.md",
+  "based_on": "e64bda3ba60bcd6560ed944f690198f11898b099",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Number field K, m≥3 an integer, distinct A,B in K outside 0,1 with u^m=B/A in K for u∈K. Use H_A≥H_B≥64 log(2^14 m^4), h(A)≤H_A+log 2 and h(B)≤H_B+log 2."
+    },
+    {
+      "role": "extra",
+      "statement": "Local depths have weighted sums bounded by the corresponding H. On their common positive support assume the depth inequalities and residue and sector conditions of the proof. θ is the sum of the local minima of the normalized depths."
+    }
+  ],
+  "claim": "With R=H_A/H_B, one has R≥m(θ−1/64)−1 and θ≤1/2+1/m+1/64+(1/2+1/m+3/64)/R.",
+  "connection": "A separate representative with enough common precision would give an upper bound for one candidate even on the missing-root branch.",
+  "method": "Use the product formula on u−1 for the lower bound, then on one of two consecutive scaled Padé forms with degree chosen from R. Compare at all matched places, including those over m.",
+  "outcome": "proved",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "proofs/BinomialPadeSeparation.md",
+      "scope": "Both inequalities for arbitrary number fields and all m≥3, including the vanishing of one candidate form."
+    },
+    {
+      "kind": "computation",
+      "covers": "support",
+      "source": "scripts/verify_binomial_pade.py",
+      "command": "python3 -B scripts/verify_binomial_pade.py",
+      "domain": "42 distinct exponents ±i/23 for 1≤i≤11 and 1/m for 3≤m≤23, degrees 0 through 8. Ratios 1 to 100 in steps of 1/16 and four overlaps.",
+      "scope": "Checks homogeneous coefficients, formal contact, consecutive determinants, the choices of degree and three threshold calculations. The written proof handles unrestricted degrees."
+    }
+  ],
+  "remaining": "No matching representative is guaranteed by a small height alone.",
+  "related": [
+    {
+      "relation": "depends_on",
+      "id": "the-gap-below-a-right-hand-power"
+    },
+    {
+      "relation": "extends",
+      "id": "height-gap-for-two-binomial-ratios"
+    },
+    {
+      "relation": "consults",
+      "id": "small-targets-for-one-binomial-ratio"
+    }
+  ]
+}

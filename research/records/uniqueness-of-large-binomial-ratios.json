@@ -1,0 +1,49 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "uniqueness-of-large-binomial-ratios",
+  "question": "Can two large triples lie in the same part of the binomial count?",
+  "source": "proofs/BinomialPadeSeparation.md#consequences-for-the-parts",
+  "based_on": "e64bda3ba60bcd6560ed944f690198f11898b099",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Fixed integers 3≤k≤m and squarefree D>1. Pairwise coprime N,V,Z>1 with rad N dividing D and V^k−εN=δZ^m. Group triples by the signs, remainder of N modulo kth powers, ratio class, residue, argument and height labels from the earlier gap proof."
+    },
+    {
+      "role": "extra",
+      "statement": "Count only H*=log max(N,V^k)/k≥64 log(2^14 m^4). Use denominator 8(s+1) in rounding, or 16(s+1) in the stated refinement, with s the number of primes in D."
+    }
+  ],
+  "claim": "Each original part contains at most eight such triples and at most one for m≥6. For m=5 the refined parts also contain at most one.",
+  "connection": "For fixed companion labels and one prescribed support this removes reliance on a prior height bound in the count.",
+  "method": "Use both inequalities of the Padé comparison at normalized overlap at least 7/8 or 15/16. Compare endpoints and successive heights for the smallest exponents.",
+  "outcome": "proved",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "proofs/BinomialPadeSeparation.md#consequences-for-the-parts",
+      "scope": "Application to every part and the new count including the elementary small-height range."
+    },
+    {
+      "kind": "computation",
+      "covers": "support",
+      "source": "scripts/verify_binomial_pade.py",
+      "command": "python3 -B scripts/verify_binomial_pade.py",
+      "domain": "42 distinct exponents ±i/23 for 1≤i≤11 and 1/m for 3≤m≤23, degrees 0 through 8. Ratios 1 to 100 in steps of 1/16 and four overlaps.",
+      "scope": "Checks homogeneous coefficients, formal contact, consecutive determinants, the choices of degree and three threshold calculations. The written proof handles unrestricted degrees."
+    }
+  ],
+  "remaining": "A unique large point in a part can still have uncontrolled height. The count alone does not bound m.",
+  "related": [
+    {
+      "relation": "depends_on",
+      "id": "pade-comparison-in-one-power-class"
+    },
+    {
+      "relation": "extends",
+      "id": "height-gap-for-two-binomial-ratios"
+    }
+  ]
+}

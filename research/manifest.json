@@ -1,17 +1,17 @@
 {
   "summary": {
-    "total_records": 466,
+    "total_records": 470,
     "outcomes": {
       "bounded": 4,
       "inconclusive": 41,
       "open": 42,
-      "proved": 368,
+      "proved": 372,
       "refuted": 11
     },
     "active_cone_counts": {
-      "proofs": 209,
+      "proofs": 212,
       "lean": 87,
-      "scripts": 110,
+      "scripts": 113,
       "data": 3
     }
   },
@@ -26,6 +26,7 @@
       "proofs/BinomialDifferenceUnits.md",
       "proofs/BinomialFactorOrders.md",
       "proofs/BinomialHeightGap.md",
+      "proofs/BinomialPadeSeparation.md",
       "proofs/BinomialPowerGap.md",
       "proofs/BinomialUnitHeight.md",
       "proofs/BoundaryImages.md",
@@ -50,7 +51,9 @@
       "proofs/ConjugateHalfNorms.md",
       "proofs/CubePartitionDepths.md",
       "proofs/CubicNormFactor.md",
+      "proofs/CubicPade23.md",
       "proofs/CubicPairDetection.md",
+      "proofs/CubicPhaseContact.md",
       "proofs/CubicSupport.md",
       "proofs/CubicTargetAtThree.md",
       "proofs/CubicTraceUnit.md",
@@ -322,6 +325,7 @@
       "scripts/verify_binomial_difference_units.py",
       "scripts/verify_binomial_gap.py",
       "scripts/verify_binomial_height_gap.py",
+      "scripts/verify_binomial_pade.py",
       "scripts/verify_common_multiplicity.py",
       "scripts/verify_common_power_free_primes.py",
       "scripts/verify_common_trace_norm.py",
@@ -335,6 +339,8 @@
       "scripts/verify_cube_partition_depths.py",
       "scripts/verify_cube_product_partition.py",
       "scripts/verify_cubic_halving.py",
+      "scripts/verify_cubic_pade_23.gp",
+      "scripts/verify_cubic_phase_contact.py",
       "scripts/verify_cubic_target_conductors.gp",
       "scripts/verify_cubic_trace_unit.py",
       "scripts/verify_cubic_unit_heights.py",
@@ -2120,6 +2126,34 @@
       "remaining": "A different modular target need not agree with the conjugate model. An uncontrolled residue degree changes the trace bound, ramification divisible by e can remove the dyadic distinction, and a bounded prime on a rational chart may be on the opposite signed factor. The general companion exponent remains unbounded by this argument."
     },
     {
+      "id": "contact-after-clearing-both-cubic-root-phases",
+      "outcome": "proved",
+      "claim": "A and B are independent modulo mth powers over M. The sum r of phase contacts equals the zero order of the norm polynomial in T=A−1, hence r≤n≤mD for its actual degree n. The bound is attained. The maximal single contact lies between mD−(m−1)(m−2)/2 and mD for D≥m−1 and its maximizers survive specialization. The coefficient comparison leaves degree n−r and cannot give a strict height saving.",
+      "proofs": [
+        "proofs/CubicPhaseContact.md"
+      ],
+      "lean": [],
+      "scripts": [
+        "scripts/verify_cubic_phase_contact.py"
+      ],
+      "data": [],
+      "related": [
+        {
+          "relation": "extends",
+          "id": "height-of-the-binomial-difference-ratio"
+        },
+        {
+          "relation": "consults",
+          "id": "inverse-trace-count-on-one-unit-line"
+        },
+        {
+          "relation": "consults",
+          "id": "determinant-cost-of-the-simultaneous-binomial-approximations"
+        }
+      ],
+      "remaining": "No bound on the residual value beyond coefficient estimates or on the candidate height. Coefficients changing with the phases and other height arguments are outside the comparison."
+    },
+    {
       "id": "counting-diagonal-sums-on-prime-support",
       "outcome": "proved",
       "claim": "The number of these pairs, with no bound on the valuations of W or support of ab, is at most C_(r,s) R^E_(r,s) with explicit constants depending on r,s alone.",
@@ -2174,6 +2208,35 @@
       "data": [],
       "related": [],
       "remaining": "Positive rank can already occur on two-power examples. A point with the original three integral powers remains to be forced or ruled out."
+    },
+    {
+      "id": "cubic-pade-exclusion-at-23",
+      "outcome": "proved",
+      "claim": "max(N,V³)>P^(11a/8). In particular if d≤P^(a/8) then V³>P^(11a/8) and N cannot be the largest term.",
+      "proofs": [
+        "proofs/CubicPade23.md"
+      ],
+      "lean": [],
+      "scripts": [
+        "scripts/verify_binomial_pade.py",
+        "scripts/verify_cubic_pade_23.gp"
+      ],
+      "data": [],
+      "related": [
+        {
+          "relation": "extends",
+          "id": "pade-comparison-in-one-power-class"
+        },
+        {
+          "relation": "consults",
+          "id": "norm-one-class-of-the-designated-power"
+        },
+        {
+          "relation": "depends_on",
+          "id": "the-gap-below-a-right-hand-power"
+        }
+      ],
+      "remaining": "The larger-cube range remains, and this particular representative is tied to the radicand and exponent."
     },
     {
       "id": "cubic-primes-retained-on-the-radical-exceptions",
@@ -8008,6 +8071,34 @@
       "remaining": "The assertion allows spaces of maps of dimension zero. General nonvanishing, higher levels and a forced excluded outside divisor remain open."
     },
     {
+      "id": "pade-comparison-in-one-power-class",
+      "outcome": "proved",
+      "claim": "With R=H_A/H_B, one has R≥m(θ−1/64)−1 and θ≤1/2+1/m+1/64+(1/2+1/m+3/64)/R.",
+      "proofs": [
+        "proofs/BinomialPadeSeparation.md"
+      ],
+      "lean": [],
+      "scripts": [
+        "scripts/verify_binomial_pade.py"
+      ],
+      "data": [],
+      "related": [
+        {
+          "relation": "depends_on",
+          "id": "the-gap-below-a-right-hand-power"
+        },
+        {
+          "relation": "extends",
+          "id": "height-gap-for-two-binomial-ratios"
+        },
+        {
+          "relation": "consults",
+          "id": "small-targets-for-one-binomial-ratio"
+        }
+      ],
+      "remaining": "No matching representative is guaranteed by a small height alone."
+    },
+    {
       "id": "pair-detection-from-the-two-odd-squares",
       "outcome": "proved",
       "claim": "In every such equality some pair has gcd one or two at every height. When G=2 that pair gcd is exactly two.",
@@ -12416,7 +12507,10 @@
       "proofs": [
         "proofs/BinomialDifferenceUnits.md",
         "proofs/BinomialHeightGap.md",
+        "proofs/BinomialPadeSeparation.md",
         "proofs/BinomialUnitHeight.md",
+        "proofs/CubicPade23.md",
+        "proofs/CubicPhaseContact.md",
         "proofs/CubicTraceUnit.md",
         "proofs/GlobalRootHeight.md",
         "proofs/InverseTraceCount.md",
@@ -12491,9 +12585,49 @@
         {
           "relation": "consults",
           "id": "small-targets-for-one-binomial-ratio"
+        },
+        {
+          "relation": "consults",
+          "id": "contact-after-clearing-both-cubic-root-phases"
+        },
+        {
+          "relation": "consults",
+          "id": "pade-comparison-in-one-power-class"
+        },
+        {
+          "relation": "consults",
+          "id": "uniqueness-of-large-binomial-ratios"
+        },
+        {
+          "relation": "consults",
+          "id": "cubic-pade-exclusion-at-23"
         }
       ],
-      "remaining": "Counts and height gaps leave a single large point possible. For the small target, an effective saving from coefficient m to m−1 on h(y) with error exp(C k^b d+C log m) would suffice. An independent upper bound on the height of one nontorsion element in the saturated orbit or on the normalized orbit covolume is missing. Optimizing generators alone leaves the original unknown height. A further argument would still be needed when all base supports grow."
+      "remaining": "The small target need not come with the local precision required of an auxiliary representative. The special cubic norm construction has no general replacement yet. Counts and height gaps leave a single large point possible. For the small target, an effective saving from coefficient m to m−1 on h(y) with error exp(C k^b d+C log m) would suffice. An independent upper bound on the height of one nontorsion element in the saturated orbit or on the normalized orbit covolume is missing. Optimizing generators alone leaves the original unknown height. A further argument would still be needed when all base supports grow."
+    },
+    {
+      "id": "uniqueness-of-large-binomial-ratios",
+      "outcome": "proved",
+      "claim": "Each original part contains at most eight such triples and at most one for m≥6. For m=5 the refined parts also contain at most one.",
+      "proofs": [
+        "proofs/BinomialPadeSeparation.md"
+      ],
+      "lean": [],
+      "scripts": [
+        "scripts/verify_binomial_pade.py"
+      ],
+      "data": [],
+      "related": [
+        {
+          "relation": "depends_on",
+          "id": "pade-comparison-in-one-power-class"
+        },
+        {
+          "relation": "extends",
+          "id": "height-gap-for-two-binomial-ratios"
+        }
+      ],
+      "remaining": "A unique large point in a part can still have uncontrolled height. The count alone does not bound m."
     },
     {
       "id": "unit-pairs-on-rational-powers-of-the-seed-ratios",

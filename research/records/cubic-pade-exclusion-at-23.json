@@ -1,0 +1,67 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "cubic-pade-exclusion-at-23",
+  "question": "Can the norm identity 1+(2^23−1)=2^23 supply an auxiliary representative and exclude a range of genuine cubic triples?",
+  "source": "proofs/CubicPade23.md",
+  "based_on": "e64bda3ba60bcd6560ed944f690198f11898b099",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Pairwise coprime positive N,V,Z satisfying V³−εN=δZ^23 with ε,δ signs, in every placement."
+    },
+    {
+      "role": "extra",
+      "statement": "P=2^23−1, N=P^a d³ with a≥2, 3∤a, d≥1 arbitrary integers. No upper bound on V or Z is assumed."
+    }
+  ],
+  "claim": "max(N,V³)>P^(11a/8). In particular if d≤P^(a/8) then V³>P^(11a/8) and N cannot be the largest term.",
+  "connection": "Excludes the entire N-largest placement for these shapes, including N=(P^s t³)^r with r>2, s,t≥1, 3∤sr, t≤P^(s/8).",
+  "method": "Certify absence of 23-torsion in the real cubic class group. Show 1+∛P generates the ordinary unit classes modulo 23rd powers after removing ideal powers. Use inertia at both factors of P to select the near-one roots, then compare integral Padé forms of consecutive degrees.",
+  "outcome": "proved",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "proofs/CubicPade23.md",
+      "scope": "All signs and admissible a,d, including the proof of the generator and both the trivial and nontrivial classes. Uses the certified divisibility of the class number and the stated rational estimates."
+    },
+    {
+      "kind": "computation",
+      "covers": "support",
+      "source": "scripts/verify_cubic_pade_23.gp",
+      "command": "gp -q -f -s 128M scripts/verify_cubic_pade_23.gp",
+      "domain": "PARI/GP 2.15.4, polynomial x³−8388607 and radicand primes 47 and 178481.",
+      "scope": "bnfinit with exact units and bnfcertify(b,1) certify that the true class number divides 105, enough to exclude 23-torsion."
+    },
+    {
+      "kind": "computation",
+      "covers": "support",
+      "source": "scripts/verify_binomial_pade.py",
+      "command": "python3 -B scripts/verify_binomial_pade.py",
+      "domain": "42 distinct exponents ±i/23 for 1≤i≤11 and 1/m for 3≤m≤23, degrees 0 through 8. Ratios 1 to 100 in steps of 1/16 and four overlaps. Integer a from 2 to 1000 for the degree range. Exact rational logarithm bounds for the numerical constants.",
+      "scope": "Proves the slope and intercept inequalities by rational series bounds and checks the polynomial identities in the indicated finite range."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://pari.math.u-bordeaux.fr/dochtml/ref/General_number_fields.html#bnfcertify",
+      "scope": "The flag 1 certificate suffices to prove the quotient assertion."
+    }
+  ],
+  "remaining": "The larger-cube range remains, and this particular representative is tied to the radicand and exponent.",
+  "related": [
+    {
+      "relation": "extends",
+      "id": "pade-comparison-in-one-power-class"
+    },
+    {
+      "relation": "consults",
+      "id": "norm-one-class-of-the-designated-power"
+    },
+    {
+      "relation": "depends_on",
+      "id": "the-gap-below-a-right-hand-power"
+    }
+  ]
+}

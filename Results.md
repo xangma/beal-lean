@@ -942,6 +942,20 @@ For odd $k$, every nontorsion product $z$ of conjugates of $u$ or root of such a
 
 The [fixed-field control](proofs/TraceOrbit.md#fixed-ambient-regulator-and-growing-orbit-covolumes) shows that the ambient regulators, all finite valuations and bounded extraction alone allow unbounded orbit covolume. These units can fail the exact inverse trace identity and are not Beal solutions. [Counterexample record](research/records/fixed-field-controls-for-the-orbit-regulator.json)
 
+## Cubic exclusion for a family at exponent 23
+
+Put $P=2^{23}-1=47\cdot178481$. For pairwise coprime positive $N,V,Z$ with $V^3-\varepsilon N=\delta Z^{23}$, $N=P^a d^3$, $a\ge2$, $3\nmid a$ and $d\ge1$, one has
+$$
+ \max(N,V^3)>P^{11a/8}.
+$$
+For $d\le P^{a/8}$ this excludes the placement $N=V^3+Z^{23}$ and forces $V^3>P^{11a/8}$ in both others. The class number of $\mathbb Q(\sqrt[3]P)$ divides 105 by a PARI/GP quotient certificate. The norm of $1+\sqrt[3]P$ supplies the comparison even when the candidate ratio has no 23rd root. [Proof](proofs/CubicPade23.md) · [Research record](research/records/cubic-pade-exclusion-at-23.json) · [Class check](scripts/verify_cubic_pade_23.gp) · [Rational estimates](scripts/verify_binomial_pade.py)
+
+## Comparing two representatives and clearing cubic phases
+
+In the [earlier parts](proofs/BinomialHeightGap.md), at most eight triples satisfy $h(w)\ge64\log(2^{14}m^4)$ per part for any $m\ge3$. There is at most one for $m\ge6$, and for $m=5$ after doubling the rounding denominator. The proof compares local gains from two consecutive Padé forms with a lower bound on the height ratio. No height ceiling is used. [Proof](proofs/BinomialPadeSeparation.md) · [Comparison record](research/records/pade-comparison-in-one-power-class.json) · [Count record](research/records/uniqueness-of-large-binomial-ratios.json) · [Checks](scripts/verify_binomial_pade.py)
+
+For irrational cubic $\alpha$ on the missing-root branch, the worker's calculation at `1bb77b4` proves that all $m^2$ phase pairs occur. Clearing them for a fixed polynomial of degree $D$ gives total contact at most the product polynomial's actual degree $n\le mD$. The bound is sharp and leaves no strict gain from contact alone. [Proof](proofs/CubicPhaseContact.md) · [Record](research/records/contact-after-clearing-both-cubic-root-phases.json) · [Exact jets](scripts/verify_cubic_phase_contact.py)
+
 ## Counts from the inverse trace and a height gap between triples
 
 The [inverse trace](proofs/InverseTraceCount.md) bounds the number of units of specified norm in a fixed degree-$m$ extension by $\exp((6m)^{3m}(r+1))$, where $r$ is the relative unit rank for the allowed places. The worker's [one-line argument](proofs/InverseTraceLine.md) at `23d11e6` gives at most 1,470 integer exponents on the square control $17^3+2^7=71^2$ and isolates zero after a computable power depending on the direction. The [dyadic calculation](proofs/InverseTraceLine.md#a-sharper-count-at-two) improves the original-line bound to **434**. The square lies outside Beal. [Group record](research/records/inverse-trace-on-the-relative-unit-group.json) · [Line record](research/records/inverse-trace-count-on-one-unit-line.json) · [Replay](scripts/verify_inverse_trace_line.py)
