@@ -1,0 +1,57 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "tangent-classes-on-quintic-trace-curves",
+  "question": "Can the tangent square class after adjoining √5 distinguish rational directions on a fixed quintic trace curve?",
+  "source": "proofs/QuarticDescent.md",
+  "based_on": "708fd6afbdb8e7732e4474f67702c7244bfabbea",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Take any of the five Cᵤ for W=7,31,71,111 and a fixed representation η²−5θ²=u in F. For any rational point form α=A′+w as in the proof, changing the sign of w when necessary for nonvanishing."
+    }
+  ],
+  "claim": "The image of α in F(√5) modulo squares is constant on rational points. Its class in F is fixed up to multiplication by 5.",
+  "connection": "This tangent test in the extension cannot distinguish solutions on the same trace curve.",
+  "method": "Factor the tangent identity over F(√5) and match the linear factor to an unordered pair of conjugate traces. Their product already has fixed square class there.",
+  "outcome": "proved",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "proofs/QuarticDescent.md",
+      "scope": "Factorization, descent of the conjugate pair and kernel of the restriction on square classes."
+    },
+    {
+      "kind": "computation",
+      "covers": "support",
+      "source": "scripts/verify_quartic_descent.py",
+      "command": "uv run scripts/verify_quartic_descent.py",
+      "domain": "Five candidate units in the four quintic fields. PARI seed 1, cypari2 2.2.4 and NumPy 2.5.5.",
+      "scope": "Solve the relative norm equations and verify each result by exact substitution."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/QuarticDescent.lean",
+      "declaration": "Beal.QuarticDescent.tangent",
+      "command": "lake build QuarticDescent",
+      "scope": "Square identity for the tangent construction."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/QuarticDescent.lean",
+      "declaration": "Beal.QuarticDescent.pair_product",
+      "command": "lake build QuarticDescent",
+      "scope": "Coefficient identity for the product of the two conjugate traces."
+    }
+  ],
+  "remaining": "The ambiguity by 5 over F remains. This argument gives no obstruction to other descents.",
+  "related": [
+    {
+      "relation": "depends_on",
+      "id": "chabauty-on-quintic-trace-curves"
+    }
+  ]
+}

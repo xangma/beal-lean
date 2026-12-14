@@ -1,17 +1,17 @@
 {
   "summary": {
-    "total_records": 523,
+    "total_records": 526,
     "outcomes": {
       "bounded": 4,
       "inconclusive": 41,
       "open": 42,
-      "proved": 425,
+      "proved": 428,
       "refuted": 11
     },
     "active_cone_counts": {
-      "proofs": 255,
-      "lean": 91,
-      "scripts": 148,
+      "proofs": 256,
+      "lean": 92,
+      "scripts": 149,
       "data": 5
     }
   },
@@ -192,6 +192,7 @@
       "proofs/PrimitivePowerAmplification.md",
       "proofs/QuadraticPhases.md",
       "proofs/QuadraticPowerDescent.md",
+      "proofs/QuarticDescent.md",
       "proofs/QuarticExponentPlace.md",
       "proofs/QuarticInertia.md",
       "proofs/QuarticPairs.md",
@@ -323,6 +324,7 @@
       "lean/OneRemainder.lean",
       "lean/PairedMultiplicities.lean",
       "lean/PairedSquareTargets.lean",
+      "lean/QuarticDescent.lean",
       "lean/QuarticInertia.lean",
       "lean/QuarticLocal.lean",
       "lean/QuarticMatrices.lean",
@@ -465,6 +467,7 @@
       "scripts/verify_prime_degree_lattice.py",
       "scripts/verify_projected_phases.py",
       "scripts/verify_quadratic_phases.py",
+      "scripts/verify_quartic_descent.py",
       "scripts/verify_quartic_exponent_place.py",
       "scripts/verify_quartic_inertia.py",
       "scripts/verify_quartic_local.py",
@@ -1701,6 +1704,33 @@
       "remaining": "The ceiling of 22 stays unchanged. No height upper bound, exclusion of single candidates or unrestricted Beal conclusion follows."
     },
     {
+      "id": "chabauty-on-quintic-trace-curves",
+      "outcome": "proved",
+      "claim": "The five genus-five trace curves ordered by (W,index) have Jacobian rank at most 3,4,3,3,3 and at most 6,12,0,8,6 rational points. The four W admit at most 6,12,8,6 primitive triples respectively. Across them at most 31 triples can have WY²=Uᵃ with integer U>1 and a≥3.",
+      "proofs": [
+        "proofs/QuarticDescent.md",
+        "proofs/QuarticTracePower.md"
+      ],
+      "lean": [
+        "lean/QuarticDescent.lean"
+      ],
+      "scripts": [
+        "scripts/verify_quartic_descent.py"
+      ],
+      "data": [],
+      "related": [
+        {
+          "relation": "depends_on",
+          "id": "perfect-powers-in-nine-quartic-trace-fields"
+        },
+        {
+          "relation": "extends",
+          "id": "one-outside-prime-for-quartic-characters"
+        }
+      ],
+      "remaining": "The actual rational points and exact ranks remain undetermined. The five remaining degree-seven fields are outside this count."
+    },
+    {
       "id": "characteristic-prime-inertia-and-local-match",
       "outcome": "proved",
       "claim": "Write n=r v_p(z). After the indicated twist the Dickson nodes have thickness m=(p−1)n−p, and projective inertia on every natural residual factor has order r. In the unit-coefficient elliptic construction the choices through index zero have minimal discriminant valuation 2m and the others have good reduction. Any extension of ramification index prime to r preserves the projective order at the multiplicative choices. In each case a modular elliptic curve over K good outside 2p matches the full local residual module up to isomorphism over an algebraic closure of the coefficient field.",
@@ -2674,6 +2704,33 @@
         }
       ],
       "remaining": "The calculation supplies a lower bound on target dimension. It neither constructs a target nor determines geometric factors requiring other fields. The independent whole-power restriction at the marked point and the existence of primitive Beal equalities remain open."
+    },
+    {
+      "id": "deep-directions-in-four-quintic-fields",
+      "outcome": "proved",
+      "claim": "For p the largest prime dividing W, the slope z=B₁/A₁ lies in the unique zero class of G modulo p^251. Its reduction modulo p³ is 176,18438,352874,33153 in the four respective fields. The entire residue in each case is specified in Lean.",
+      "proofs": [
+        "proofs/QuarticDescent.md",
+        "proofs/QuarticTracePower.md"
+      ],
+      "lean": [
+        "lean/QuarticDescent.lean"
+      ],
+      "scripts": [
+        "scripts/verify_quartic_descent.py"
+      ],
+      "data": [],
+      "related": [
+        {
+          "relation": "depends_on",
+          "id": "chabauty-on-quintic-trace-curves"
+        },
+        {
+          "relation": "depends_on",
+          "id": "perfect-powers-in-nine-quartic-trace-fields"
+        }
+      ],
+      "remaining": "Membership in the residue class gives no contradiction by itself. The logarithms of global points still need to be compared with these neighbourhoods."
     },
     {
       "id": "deep-dyadic-classes-for-both-odd-targets",
@@ -12394,6 +12451,28 @@
         }
       ],
       "remaining": "These controls fail the third global integer power. They do not produce a global p-torsion match or settle any genuine equality on this coefficient family. The uniform exponent bound for genuine even powers prime to their exponent needs an additional global implication."
+    },
+    {
+      "id": "tangent-classes-on-quintic-trace-curves",
+      "outcome": "proved",
+      "claim": "The image of α in F(√5) modulo squares is constant on rational points. Its class in F is fixed up to multiplication by 5.",
+      "proofs": [
+        "proofs/QuarticDescent.md"
+      ],
+      "lean": [
+        "lean/QuarticDescent.lean"
+      ],
+      "scripts": [
+        "scripts/verify_quartic_descent.py"
+      ],
+      "data": [],
+      "related": [
+        {
+          "relation": "depends_on",
+          "id": "chabauty-on-quintic-trace-curves"
+        }
+      ],
+      "remaining": "The ambiguity by 5 over F remains. This argument gives no obstruction to other descents."
     },
     {
       "id": "target-coprime-to-six-for-a-cube-and-a-fourth",

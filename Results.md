@@ -990,6 +990,8 @@ For the same primitive sum with $Z$ even, $m=5,7$ and $W<128$, write $U=WD^2$ an
 
 In each of the nine fields, [one outside prime can supply any prescribed list of the tested characters](proofs/QuarticRay.md) for odd $a\ge3$ prime to $r$. For $U=Wq^2$, infinitely many primes $q$ allow the same $Y=W^{(a-1)/2}q^a$ at every listed split prime, with local choices of $V,Z$. The missing condition is a single global direction. [Ray class record](research/records/one-outside-prime-for-quartic-characters.json) · [Lean local witnesses](lean/QuarticLocal.lean) · [Lean matrix certificates](lean/QuarticMatrices.lean)
 
+For $m=5$ and $W=7,31,71,111$, [descent and Chabauty on genus-five curves](proofs/QuarticDescent.md) bound the number of primitive triples $(V,Y,Z)$ with $V^4+WY^2=Z^5$ and $Z$ even by $6,12,8,6$ respectively. Removing $(1,1,2)$ at $W=31$ leaves **at most 31 triples** that could contribute to Beal, across all exponents. Each remaining direction has a unique prescribed slope modulo $p^{251}$ for the largest prime $p\mid W$. The next test is to evaluate annihilating differentials on at most twelve local neighbourhoods. [Rank and count](research/records/chabauty-on-quintic-trace-curves.json) · [Slope congruences](research/records/deep-directions-in-four-quintic-fields.json) · [Tangent limitation](research/records/tangent-classes-on-quintic-trace-curves.json) · [Lean certificates](lean/QuarticDescent.lean)
+
 At $m=181$ the square alternative forces $5,7,19,29,31$ all to divide $UZ$, and all to divide $Z$ when $U$ is squarefree. [Finite checks](scripts/verify_quartic_trace_squares.py)
 
 ## A double logarithm for opposite quartic pairs

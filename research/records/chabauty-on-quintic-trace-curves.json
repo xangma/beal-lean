@@ -1,0 +1,122 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "chabauty-on-quintic-trace-curves",
+  "question": "Can descent and Chabauty bound the number of global directions in the four remaining quintic trace fields?",
+  "source": "proofs/QuarticDescent.md",
+  "based_on": "708fd6afbdb8e7732e4474f67702c7244bfabbea",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Positive integers V,Y,Z with V⁴+WY²=Z⁵, gcd(V,WY)=1 and Z even."
+    },
+    {
+      "role": "extra",
+      "statement": "Restrict W to 7,31,71,111. No bound on height."
+    },
+    {
+      "role": "reported",
+      "statement": "Each solution gives a direction (A₁:B₁) with V²±Ys=λᵏ(A₁+sB₁)⁵ and a square class 2(LA₁+MB₁)=ur². The square-class step allows arbitrary Y.",
+      "source": "proofs/QuarticTracePower.md#two-power-conditions-in-one-field"
+    }
+  ],
+  "claim": "The five genus-five trace curves ordered by (W,index) have Jacobian rank at most 3,4,3,3,3 and at most 6,12,0,8,6 rational points. The four W admit at most 6,12,8,6 primitive triples respectively. Across them at most 31 triples can have WY²=Uᵃ with integer U>1 and a≥3.",
+  "connection": "A simultaneous bound on the number of possible triples across all exponents includes arbitrary prime support. One triple may have several exponent presentations.",
+  "method": "Use five conjugate elliptic maps to identify the Jacobian up to isogeny. Bound the two isogeny images using real signs and Hilbert symbols. Count reduction disks after a ramified quadratic extension and unramified splitting. Bound common zeros of differentials by plane sections and at 7 by four jets. Remove the triple (1,1,2) at W=31 for Beal.",
+  "outcome": "proved",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "proofs/QuarticDescent.md",
+      "scope": "Trace injection, genus, isogeny, proof of the local tests, disk and differential bounds and transfer to triples with computed inputs."
+    },
+    {
+      "kind": "computation",
+      "covers": "support",
+      "source": "scripts/verify_quartic_descent.py",
+      "command": "uv run scripts/verify_quartic_descent.py",
+      "domain": "All five units at m=5 for W=7,31,71,111, both isogeny directions, 256 or 512 masks per side. PARI seed 1, cypari2 2.2.4 and NumPy 2.5.5.",
+      "scope": "Certified number fields, local tests, ranks bounded from image sizes, ramified disk counts and exact comparison of the ten mask lists with Lean."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/QuarticDescent.lean",
+      "declaration": "Beal.QuarticDescent.projective_quartic",
+      "command": "lake build QuarticDescent",
+      "scope": "Pass from the trace, norm and complementary square identities to the genus-one quartic over a field."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/QuarticDescent.lean",
+      "declaration": "Beal.QuarticDescent.elliptic",
+      "command": "lake build QuarticDescent",
+      "scope": "The quartic equation implies the elliptic equation under the stated coordinate map."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/QuarticDescent.lean",
+      "declaration": "Beal.QuarticDescent.local_norm",
+      "command": "lake build QuarticDescent",
+      "scope": "Explicit norm witness from an ordinary point and dual local point with nonzero denominator."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/QuarticDescent.lean",
+      "declaration": "Beal.QuarticDescent.check_w111u0",
+      "command": "lake build QuarticDescent",
+      "scope": "Kernel check on both 512-mask lists. The four other check_w declarations in the file cover both sides for the other four curves. The input rows are computed externally."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/QuarticDescent.lean",
+      "declaration": "Beal.QuarticDescent.rank_bound",
+      "command": "lake build QuarticDescent",
+      "scope": "Rank inequality assuming the two-isogeny index formula and image bounds."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/QuarticDescent.lean",
+      "declaration": "Beal.QuarticDescent.jet",
+      "command": "lake build QuarticDescent",
+      "scope": "Four moments at distinct slopes give the coefficient elimination used at 7."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/QuarticDescent.lean",
+      "declaration": "Beal.QuarticDescent.disk_bound",
+      "command": "lake build QuarticDescent",
+      "scope": "Sum of per-disk inequalities given the common zero budget and disk count."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://davidzywina.github.io/papers/Rank1WithStability.pdf#page=3",
+      "scope": "Section 2, isogeny class maps, kernel and exact sequence."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://arxiv.org/pdf/math/0603557#page=11",
+      "scope": "Stoll, Lemma 6.1 and Proposition 6.3 over local extensions, with reduction of annihilating differentials in Theorem 6.4."
+    }
+  ],
+  "remaining": "The actual rational points and exact ranks remain undetermined. The five remaining degree-seven fields are outside this count.",
+  "related": [
+    {
+      "relation": "depends_on",
+      "id": "perfect-powers-in-nine-quartic-trace-fields"
+    },
+    {
+      "relation": "extends",
+      "id": "one-outside-prime-for-quartic-characters"
+    }
+  ]
+}

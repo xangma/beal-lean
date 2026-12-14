@@ -1,0 +1,119 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "deep-directions-in-four-quintic-fields",
+  "question": "How closely must a surviving quintic direction approximate the local direction giving Y=0?",
+  "source": "proofs/QuarticDescent.md",
+  "based_on": "708fd6afbdb8e7732e4474f67702c7244bfabbea",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Positive integers V,Y,Z with V⁴+WY²=Z⁵, gcd(V,WY)=1 and Z even."
+    },
+    {
+      "role": "extra",
+      "statement": "Restrict W to 7,31,71,111. No bound on height."
+    },
+    {
+      "role": "reported",
+      "statement": "Each solution gives a direction (A₁:B₁) with V²±Ys=λᵏ(A₁+sB₁)⁵ and a square class 2(LA₁+MB₁)=ur². The square-class step allows arbitrary Y.",
+      "source": "proofs/QuarticTracePower.md#two-power-conditions-in-one-field"
+    },
+    {
+      "role": "setting",
+      "statement": "WY²=Uᵃ with U>1 and a≥3 integers."
+    },
+    {
+      "role": "reported",
+      "source": "proofs/QuarticTracePower.md#endpoints-and-remaining-cases",
+      "statement": "Every prime factor of a exceeds 499."
+    }
+  ],
+  "claim": "For p the largest prime dividing W, the slope z=B₁/A₁ lies in the unique zero class of G modulo p^251. Its reduction modulo p³ is 176,18438,352874,33153 in the four respective fields. The entire residue in each case is specified in Lean.",
+  "connection": "At most twelve local neighbourhoods across the four fields remain to test with the Mordell–Weil logarithms.",
+  "method": "Extract the imaginary coefficient, show that A₁ is a p-adic unit and the divided difference of G is a unit, then lift its root and verify uniqueness over the finite ring.",
+  "outcome": "proved",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "proofs/QuarticDescent.md",
+      "scope": "Power divisibility, choice of chart, derivation of the polynomial and lifting argument."
+    },
+    {
+      "kind": "computation",
+      "covers": "support",
+      "source": "scripts/verify_quartic_descent.py",
+      "command": "uv run scripts/verify_quartic_descent.py",
+      "domain": "Four W, 251 successive digits at p=7,31,71,37 respectively. PARI seed 1, cypari2 2.2.4 and NumPy 2.5.5.",
+      "scope": "Recover λᵏ and regenerate the four Lean constants and declarations."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/QuarticDescent.lean",
+      "declaration": "Beal.QuarticDescent.imag_expansion",
+      "command": "lake build QuarticDescent",
+      "scope": "Difference of conjugate fifth powers equals twice the imaginary term."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/QuarticDescent.lean",
+      "declaration": "Beal.QuarticDescent.deep_power",
+      "command": "lake build QuarticDescent",
+      "scope": "The divisibility p^251 given p dividing W and a≥503 in the expression for Y."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/QuarticDescent.lean",
+      "declaration": "Beal.QuarticDescent.unique_centre",
+      "command": "lake build QuarticDescent",
+      "scope": "Uniqueness in any commutative ring where W is nilpotent and 5C is a unit."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/QuarticDescent.lean",
+      "declaration": "Beal.QuarticDescent.unique7",
+      "command": "lake build QuarticDescent",
+      "scope": "Every zero of the specified polynomial for W=7 modulo p^251 equals the displayed residue. The proof checks that residue by kernel reduction."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/QuarticDescent.lean",
+      "declaration": "Beal.QuarticDescent.unique31",
+      "command": "lake build QuarticDescent",
+      "scope": "Every zero of the specified polynomial for W=31 modulo p^251 equals the displayed residue. The proof checks that residue by kernel reduction."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/QuarticDescent.lean",
+      "declaration": "Beal.QuarticDescent.unique71",
+      "command": "lake build QuarticDescent",
+      "scope": "Every zero of the specified polynomial for W=71 modulo p^251 equals the displayed residue. The proof checks that residue by kernel reduction."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/QuarticDescent.lean",
+      "declaration": "Beal.QuarticDescent.unique111",
+      "command": "lake build QuarticDescent",
+      "scope": "Every zero of the specified polynomial for W=111 modulo p^251 equals the displayed residue. The proof checks that residue by kernel reduction."
+    }
+  ],
+  "remaining": "Membership in the residue class gives no contradiction by itself. The logarithms of global points still need to be compared with these neighbourhoods.",
+  "related": [
+    {
+      "relation": "depends_on",
+      "id": "chabauty-on-quintic-trace-curves"
+    },
+    {
+      "relation": "depends_on",
+      "id": "perfect-powers-in-nine-quartic-trace-fields"
+    }
+  ]
+}
