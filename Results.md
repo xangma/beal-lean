@@ -891,6 +891,10 @@ python3 -B verify_binomial_gap.py
 uv run --with-requirements research/requirements.txt python -B verify_research_records.py
 ```
 
+## Inverse trace on one unit line
+
+In the irrational cubic missing-root field, the inverse trace equals $m$ at most $m$ times per progression modulo $q-1$ along any nontorsion relative norm-one ordinary unit direction, for a chosen unramified place of residue size $q$ and characteristic $p>m+1$ in the splitting field over $K$. The square control gives at most 1470 integer exponents in total. A computable further power isolates zero for each supplied direction. This counts exponents without bounding height. [Proof and square control](InverseTraceLine.md) · [Research record](research/records/inverse-trace-count-on-one-unit-line.json)
+
 ## Rank-one exponent of the cubic unit ratio
 
 On the irrational cubic missing-root branch let $L=K(\xi_m,x)$, $n=[L:\mathbb Q]$ and $B$ be the largest prime of $U$. For the conjugate unit ratio $\gamma=\tau(u)/\tau^{-1}(u)$, any expression $\gamma=\omega\eta^D$ in $L$ with $\omega$ torsion satisfies $D\le512n^4B^8$. A local Frobenius comparison over $K$ controls large multiplicities without using the full residue size in $L$. Existence of a sufficiently small generator remains open. [Proof and prime depths](RankOneCubicRatio.md) · [Research record](research/records/rank-one-exponent-of-the-cubic-unit-ratio.json)

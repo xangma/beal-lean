@@ -1,0 +1,25 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "inverse-trace-count-on-one-unit-line",
+  "question": "How many integer exponents on one fixed relative unit line preserve the inverse trace, and can a computable power isolate zero?",
+  "source": "InverseTraceLine.md",
+  "based_on": "b56aae4383ac345a1cb16dafb4e37c4ed3f485b4",
+  "hypotheses": [
+    {"role": "setting", "statement": "Irrational real α with α³=εU^a, K=Q(ζ₃,α), A=(V−ζ₃α)/(V−α), x^m=A for prime m>3, J=K(x), L=J(ξ_m), u=(1−A)/(1−x)^m. Norm one and inverse trace m follow algebraically without the companion power."},
+    {"role": "extra", "statement": "A is not an mth power in K. Take any nontorsion ordinary unit v in J of norm one to K and a place of L unramified over p>m+1 of residue size q. Test z_t=u v^t for all integer t. The square control 17³+2⁷=71² relaxes the label on U to 2."}
+  ],
+  "claim": "Tr_{J/K}(z_t^−1)=m occurs at most m times per residue class modulo q−1 and at most m(q−1) times overall, uniformly in v. A computable power depending on v isolates t=0. At the square control q=211 gives 7 per class and 1470 overall.",
+  "connection": "Norm and finite valuations persist on the entire line and any finite congruences can be preserved on a subprogression. The inverse trace supplies an additional sparsity condition on these controls for the missing-root branch.",
+  "method": "Prime cyclic shifts give independent conjugates modulo the norm relation. Interpolate on principal units and use the moment recurrence and Strassmann. Baker–Brumer gives a nonzero derivative at zero and hence an effective isolating step.",
+  "outcome": "proved",
+  "evidence": [
+    {"kind": "written_proof", "covers": "claim", "source": "InverseTraceLine.md", "scope": "All specified fixed fields, directions and integer exponents. Includes construction from a supplied unit, dependence on local precision, and the relaxed square control."},
+    {"kind": "computation", "covers": "support", "source": "verify_inverse_trace_line.py", "command": "python3 -B verify_inverse_trace_line.py", "domain": "Three cubic residues at 211, all seven roots at the split choice modulo 211³, and one synthetic zero-sum slope tuple through moment 512.", "scope": "Checks extraction obstruction, split place, lifted norm and trace, recurrence, factorial depths and dominance. No global unit basis computed."}
+  ],
+  "remaining": "The count gives no exponent size or height bound and does not count the full relative unit group. No Beal case is excluded.",
+  "related": [
+    {"relation": "extends", "id": "cubic-trace-unit-and-ramification"},
+    {"relation": "consults", "id": "rank-one-exponent-of-the-cubic-unit-ratio"}
+  ]
+}
