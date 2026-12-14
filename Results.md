@@ -986,6 +986,8 @@ For the primitive sum $V^4+U^a=Z^m$ with $Z$ even, $a\ge3$ and $W=\operatorname{
 
 In the nine remaining fields, [counts on a projective line](proofs/QuarticProjectionBounds.md) bound the number of possible unit vectors and show that every sufficiently large split prime admits all vectors for fixed $p$. [Testing at $p$ itself](proofs/QuarticExponentPlace.md) confines the vectors to at most $p+1$ affine lines per class under a rank condition. This condition holds in all 441 cases with $211\le p\le499$. Each is excluded using $p$ and one suitable split prime. [Split prime bounds](research/records/size-of-the-split-prime-trace-test.json) · [Exponent prime record](research/records/unit-vectors-at-the-quartic-exponent-prime.json)
 
+For the same primitive sum with $Z$ even, $m=5,7$ and $W<128$, write $U=WD^2$ and let $r$ be the largest prime of $W$. **For every $a\ge3$**, [the square part must have a prime](proofs/QuarticSupport.md) $q>17$ with $q\nmid W$ and $r\nmid v_q(D)$. For $(m,W)=(5,7)$ one can require $q>23$. This excludes squarefree $U$ and all $U$ supported on the primes of $W$ and the primes through 17. [Forced prime record](research/records/forced-outside-prime-in-nine-quartic-fields.json) · [Lean implications](lean/QuarticSupport.lean)
+
 At $m=181$ the square alternative forces $5,7,19,29,31$ all to divide $UZ$, and all to divide $Z$ when $U$ is squarefree. [Finite checks](scripts/verify_quartic_trace_squares.py)
 
 ## A double logarithm for opposite quartic pairs

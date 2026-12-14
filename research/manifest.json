@@ -1,17 +1,17 @@
 {
   "summary": {
-    "total_records": 521,
+    "total_records": 522,
     "outcomes": {
       "bounded": 4,
       "inconclusive": 41,
       "open": 42,
-      "proved": 423,
+      "proved": 424,
       "refuted": 11
     },
     "active_cone_counts": {
-      "proofs": 253,
-      "lean": 87,
-      "scripts": 146,
+      "proofs": 254,
+      "lean": 88,
+      "scripts": 147,
       "data": 5
     }
   },
@@ -196,6 +196,7 @@
       "proofs/QuarticInertia.md",
       "proofs/QuarticPairs.md",
       "proofs/QuarticProjectionBounds.md",
+      "proofs/QuarticSupport.md",
       "proofs/QuarticTraceField.md",
       "proofs/QuarticTracePower.md",
       "proofs/QuarticTraceSquares.md",
@@ -322,6 +323,7 @@
       "lean/PairedMultiplicities.lean",
       "lean/PairedSquareTargets.lean",
       "lean/QuarticInertia.lean",
+      "lean/QuarticSupport.lean",
       "lean/ReciprocalWitnesses.lean",
       "lean/ReciprocalWitnessesV2.lean",
       "lean/RemainderMedian.lean",
@@ -464,6 +466,7 @@
       "scripts/verify_quartic_pairs.py",
       "scripts/verify_quartic_power.py",
       "scripts/verify_quartic_range.py",
+      "scripts/verify_quartic_support.py",
       "scripts/verify_quartic_trace_squares.py",
       "scripts/verify_quartic_trace_support.py",
       "scripts/verify_quartic_trace_units.py",
@@ -5097,6 +5100,37 @@
         }
       ],
       "remaining": "Decide whether Y²=N has an eligible rational point. The known point (A,B)=(1,0) has 49|v|³=49 and fails. At 7 the independent local point passes even with labels (5,5,4). Neither implies a global decision, and other partitions at this n and all other coefficient pairs need their own arithmetic."
+    },
+    {
+      "id": "forced-outside-prime-in-nine-quartic-fields",
+      "outcome": "proved",
+      "claim": "Let r be the largest prime of W. There is a prime q>17 outside W dividing D with r not dividing v_q(D). For (m,W)=(5,7) one can require q>23. On the nine pairs, already for V⁴+WY²=Z^m with positive V,Y,Z, gcd(V,WY)=1, even Z and r dividing Y, the corresponding conclusion holds for v_q(Y). The outside contribution is nonzero in the joint quotient with separate auxiliary coordinates defined in the proof.",
+      "proofs": [
+        "proofs/QuarticSupport.md",
+        "proofs/QuarticTracePower.md"
+      ],
+      "lean": [
+        "lean/QuarticSupport.lean"
+      ],
+      "scripts": [
+        "scripts/verify_quartic_support.py"
+      ],
+      "data": [],
+      "related": [
+        {
+          "relation": "extends",
+          "id": "perfect-powers-in-nine-quartic-trace-fields"
+        },
+        {
+          "relation": "depends_on",
+          "id": "unit-obstruction-in-even-quartic-sums"
+        },
+        {
+          "relation": "consults",
+          "id": "unit-vectors-at-the-quartic-exponent-prime"
+        }
+      ],
+      "remaining": "An outside prime of the required type may occur. No contradiction for unrestricted support when every prime divisor of a exceeds 499. The concrete trace-field construction, local identifications and finite data remain external to Lean."
     },
     {
       "id": "forced-right-divisors-in-three-five-p",
