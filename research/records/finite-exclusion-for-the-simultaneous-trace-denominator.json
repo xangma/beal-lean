@@ -1,0 +1,26 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "finite-exclusion-for-the-simultaneous-trace-denominator",
+  "question": "Can the simultaneous trace approximations exclude a certified finite range of denominators across all 23 phases?",
+  "source": "CubicDenominatorCutoff.md",
+  "based_on": "7d182eeeb1884d6a0be8569843fc7f442764ce7c",
+  "hypotheses": [
+    {"role": "setting", "statement": "P=8388607, θ=∛P, h=−εP^j, a=1+69j with j≥1 and either sign. Pairwise coprime positive V,P,Z satisfy V³−εP^a=Z^23."},
+    {"role": "reported", "source": "CubicTraceDenominator.md#a-test-on-one-candidate", "statement": "Use V³>P^(2.01a), (1+θ)c^23=V+h^23 θ, c in Q(θ) and 2N(c)=Z. For m=1 if Z is even and 2 otherwise write mc=x+yθ+zθ² and q=|x|."}
+  ],
+  "claim": "All such candidates satisfy q>2^145000 and V>2^3334977>10^1000000. For each of the 23 analytic phases, no integers p,q with 2^30≤q≤2^145000 satisfy |q(U+W)−p|<2^39 q^(−21/2).",
+  "connection": "This rules out a finite size range on the specified surviving branch. It leaves unbounded larger candidates open.",
+  "method": "Sum the two same-denominator approximations. For each phase and band propose a coprime multiplier pair by recursive Euclidean reduction and verify exact unimodularity, size and a rigorous ball residual. A nonzero integer of absolute value below one would result anywhere in the band.",
+  "outcome": "proved",
+  "evidence": [
+    {"kind": "written_proof", "covers": "claim", "source": "CubicDenominatorCutoff.md", "scope": "Derives the projection, determinant exclusion for entire closed bands, and the translation to V including both parities and signs."},
+    {"kind": "computation", "covers": "claim", "source": "verify_cubic_denominator_cutoff.py", "command": "uv run verify_cubic_denominator_cutoff.py", "domain": "All 23 phases and the four closed dyadic bands with successive log₂ endpoints 30,180,1600,15500,145000. python-flint 0.8.0, 302000-bit Arb and Acb enclosures.", "scope": "Checks 92 unimodular determinant certificates, all phase denominators, projection constant and endpoints. No extrapolation beyond 2^145000."},
+    {"kind": "written_proof", "covers": "support", "source": "CubicTraceDenominator.md#the-archimedean-condition-on-the-same-integers", "scope": "Common denominator, size bounds and simultaneous errors from the original equation."}
+  ],
+  "remaining": "The determinant certificates terminate at a finite denominator. No upper bound closes the larger range and the polynomial congruences there remain open.",
+  "related": [
+    {"relation": "extends", "id": "the-recovered-trace-as-a-simultaneous-denominator"},
+    {"relation": "consults", "id": "recovering-a-cubic-candidate-from-nine-orbits"}
+  ]
+}
