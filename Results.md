@@ -891,6 +891,10 @@ python3 -B verify_binomial_gap.py
 uv run --with-requirements research/requirements.txt python -B verify_research_records.py
 ```
 
+## Mixed finite and infinite contact at 23
+
+For two different phases with $V_i^3\ge P^{5a_i}$, combining the finite and infinite Taylor orders over the cubic splitting field gives less than 99.9% of direct degree cost after removing the coordinate binomials and the difference factor. This limits the comparison and leaves the count unchanged. [Proof](CubicMixedContact.md) · [Research record](research/records/mixed-finite-and-infinite-contact-at-23.json)
+
 ## Comparing different cubic phases at 23
 
 Across all phases and both signs on the surviving branch, at most one candidate has $V^3\le P^{46a/19}$. The common roots at 47 and 178481 link genuine candidates. Distinct phases at infinity alone incur a sharp factor 22 in first-variable contact. The overall count remains at most 22. [Proof](CubicCrossPhase.md) · [Research record](research/records/cross-phase-comparison-at-23.json)
