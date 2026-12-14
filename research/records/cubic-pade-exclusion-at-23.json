@@ -3,7 +3,7 @@
   "schema_version": 2,
   "id": "cubic-pade-exclusion-at-23",
   "question": "Can the norm identity 1+(2^23−1)=2^23 supply an auxiliary representative and exclude a range of genuine cubic triples?",
-  "source": "proofs/CubicPade23.md",
+  "source": "proofs/CubicPade23Sharp.md",
   "based_on": "e64bda3ba60bcd6560ed944f690198f11898b099",
   "hypotheses": [
     {
@@ -15,16 +15,16 @@
       "statement": "P=2^23−1, N=P^a d³ with a≥2, 3∤a, d≥1 arbitrary integers. No upper bound on V or Z is assumed."
     }
   ],
-  "claim": "max(N,V³)>P^(11a/8). In particular if d≤P^(a/8) then V³>P^(11a/8) and N cannot be the largest term.",
-  "connection": "Excludes the entire N-largest placement for these shapes, including N=(P^s t³)^r with r>2, s,t≥1, 3∤sr, t≤P^(s/8).",
-  "method": "Certify absence of 23-torsion in the real cubic class group. Show 1+∛P generates the ordinary unit classes modulo 23rd powers after removing ideal powers. Use inertia at both factors of P to select the near-one roots, then compare integral Padé forms of consecutive degrees.",
+  "claim": "max(N,V³)>P^(201a/100). When d≤P^(101a/300) the cube exceeds this threshold. The earlier proof gave the smaller exponent 11a/8.",
+  "connection": "Excludes the N-largest placement for these shapes, including N=(P^s t³)^r with r>2, 3∤sr, s,t≥1 and t≤P^(101s/300).",
+  "method": "Certify absence of 23-torsion in the real cubic class group. Show 1+∛P generates the ordinary unit classes modulo 23rd powers after removing ideal powers. Use inertia at both factors of P to select the near-one roots, then compare integral Padé forms of consecutive degrees. Use the relative arguments of complex conjugates and a Cauchy estimate on the homogeneous form to improve the exponential cost.",
   "outcome": "proved",
   "evidence": [
     {
       "kind": "written_proof",
-      "covers": "claim",
+      "covers": "support",
       "source": "proofs/CubicPade23.md",
-      "scope": "All signs and admissible a,d, including the proof of the generator and both the trivial and nontrivial classes. Uses the certified divisibility of the class number and the stated rational estimates."
+      "scope": "Earlier exponent 11/8. Supplies the class representation, nonvanishing and local contact for the sharper proof."
     },
     {
       "kind": "computation",
@@ -47,9 +47,23 @@
       "covers": "support",
       "source": "https://pari.math.u-bordeaux.fr/dochtml/ref/General_number_fields.html#bnfcertify",
       "scope": "The flag 1 certificate suffices to prove the quotient assertion."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "proofs/CubicPade23Sharp.md",
+      "scope": "Bounds the two homogeneous polynomials at every complex embedding and combines the improved cost with the earlier local inequalities."
+    },
+    {
+      "kind": "computation",
+      "covers": "support",
+      "source": "scripts/verify_cubic_family.py",
+      "command": "python3 -B scripts/verify_cubic_family.py",
+      "domain": "Rational logarithm enclosures for P=8388607, 204.2, 613.6, 23, 2 and 4/3.",
+      "scope": "Checks the strict slope and intercept comparisons for exponent 201/100."
     }
   ],
-  "remaining": "The larger-cube range remains, and this particular representative is tied to the radicand and exponent.",
+  "remaining": "Larger cubes are still possible under this bound. Separate phase and residue tests give further restrictions for special multipliers.",
   "related": [
     {
       "relation": "extends",

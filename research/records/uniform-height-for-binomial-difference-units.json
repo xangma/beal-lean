@@ -26,7 +26,7 @@
   ],
   "claim": "Are there effective absolute C₀,b>0 such that every input on the missing-root branch admits a choice of x,y with log(1+h(t)) ≤ C₀ k^b d + C₀ log m?",
   "connection": "This would give log log H ≪ k^max(b,2) d. At a minimizing base it would imply the desired estimate polynomial in 1/ρ and linear in P*, where ρ=log rad(UVZ)/log H. Even this would allow unbounded P* and isolated counterexamples.",
-  "method": "See proofs/BealStrategyReview.md for the comparison with other approaches. Test whether one can bound the height of these particular S-units in fields of growing degree. In rank two the normalized trace recovers w and both norms are constant in the bases. Track the dependence on m before substituting the bound on log m. In degree m test the unit P^m−(P−1)^m, with P=1/(1−x), using the exact denominator U^a of the rational kth power recovered from its normalized trace. The partial norms of t,1−t are proportional in rank two. Compare two conjugates of a single trace unit using the smaller field for the generating group and the ramification restriction for the regulator. Project a single quotient by the quadratic character modulo m to reduce the local prime norm, then compare arbitrary generators and project their orbit using the stabilizer of x. Test the exact inverse trace relation together with the unit constraints since the ambient regulator comparison fails on relaxed inputs. Compare triples in the same binomial class. For an isolated candidate use a scaled fractional ideal to select a small approximation target and seek a saving in the coefficient of the approximant height. Test the joint phase product on cubic ratios. In one power class compare two representatives by consecutive Padé forms and try to supply the second one using a separate norm equation.",
+  "method": "See proofs/BealStrategyReview.md for the comparison with other approaches. Test whether one can bound the height of these particular S-units in fields of growing degree. In rank two the normalized trace recovers w and both norms are constant in the bases. Track the dependence on m before substituting the bound on log m. In degree m test the unit P^m−(P−1)^m, with P=1/(1−x), using the exact denominator U^a of the rational kth power recovered from its normalized trace. The partial norms of t,1−t are proportional in rank two. Compare two conjugates of a single trace unit using the smaller field for the generating group and the ramification restriction for the regulator. Project a single quotient by the quadratic character modulo m to reduce the local prime norm, then compare arbitrary generators and project their orbit using the stabilizer of x. Test the exact inverse trace relation together with the unit constraints since the ambient regulator comparison fails on relaxed inputs. Compare triples in the same binomial class. For an isolated candidate use a scaled fractional ideal to select a small approximation target and seek a saving in the coefficient of the approximant height. Test the joint phase product on cubic ratios. In one power class compare two representatives by consecutive Padé forms and try to supply the second one using a separate norm equation. Compare unit generators from pure cubic fields across m. Use the special case m dividing the radicand to force the trivial class, and use split prime characters to restrict other classes.",
   "outcome": "open",
   "evidence": [
     {
@@ -130,9 +130,39 @@
       "covers": "support",
       "source": "proofs/CubicPade23.md",
       "scope": "The cubic field of ∛(2^23−1) supplies the comparison through a unit class. The result excludes a range for N=(2^23−1)^a d³ at m=23, without an upper bound on larger cubes."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "proofs/CubicPadeInfinity.md",
+      "scope": "At 23 the centered phase has an upper bound. Exact nonzero twists lose a factor of 22 in the tested comparison."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "proofs/CubicClassSieve.md",
+      "scope": "When N=(2^23−1)^a and 3∤a, a≥2, only a≡1 mod 69 with nonzero phase can remain."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "proofs/CubicUnitFamily.md",
+      "scope": "A norm-one element yields lower bounds for the cube on a positive lower density set of parameters b, with at most six exponent exceptions in the stated interval."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "proofs/CubicRamifiedExclusion.md",
+      "scope": "If m divides the radicand and the stated conditions hold, the trivial class is forced and all cube sizes are excluded."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "proofs/CubicPade23Sharp.md",
+      "scope": "The sharper coefficient comparison gives exponent 201/100 at 23."
     }
   ],
-  "remaining": "The small target need not come with the local precision required of an auxiliary representative. The special cubic norm construction has no general replacement yet. Counts and height gaps leave a single large point possible. For the small target, an effective saving from coefficient m to m−1 on h(y) with error exp(C k^b d+C log m) would suffice. An independent upper bound on the height of one nontorsion element in the saturated orbit or on the normalized orbit covolume is missing. Optimizing generators alone leaves the original unknown height. A further argument would still be needed when all base supports grow.",
+  "remaining": "The small target need not come with the local precision required of an auxiliary representative. The cubic unit family still needs its special radicand. Nonzero phases can survive at 23. Counts and height gaps leave a single large point possible. For the small target, an effective saving from coefficient m to m−1 on h(y) with error exp(C k^b d+C log m) would suffice. An independent upper bound on the height of one nontorsion element in the saturated orbit or on the normalized orbit covolume is missing. Optimizing generators alone leaves the original unknown height. A further argument would still be needed when all base supports grow.",
   "related": [
     {
       "relation": "depends_on",
@@ -209,6 +239,22 @@
     {
       "relation": "consults",
       "id": "cubic-pade-exclusion-at-23"
+    },
+    {
+      "relation": "consults",
+      "id": "infinite-places-of-the-cubic-comparison-at-23"
+    },
+    {
+      "relation": "consults",
+      "id": "surviving-cubic-class-at-23"
+    },
+    {
+      "relation": "consults",
+      "id": "cubic-unit-family-with-moving-exponent"
+    },
+    {
+      "relation": "consults",
+      "id": "ramified-cubic-unit-exclusions"
     }
   ]
 }

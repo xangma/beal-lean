@@ -1,17 +1,17 @@
 {
   "summary": {
-    "total_records": 470,
+    "total_records": 474,
     "outcomes": {
       "bounded": 4,
       "inconclusive": 41,
       "open": 42,
-      "proved": 372,
+      "proved": 376,
       "refuted": 11
     },
     "active_cone_counts": {
-      "proofs": 212,
+      "proofs": 217,
       "lean": 87,
-      "scripts": 113,
+      "scripts": 117,
       "data": 3
     }
   },
@@ -50,13 +50,18 @@
       "proofs/ConjugateFrobenius.md",
       "proofs/ConjugateHalfNorms.md",
       "proofs/CubePartitionDepths.md",
+      "proofs/CubicClassSieve.md",
       "proofs/CubicNormFactor.md",
       "proofs/CubicPade23.md",
+      "proofs/CubicPade23Sharp.md",
+      "proofs/CubicPadeInfinity.md",
       "proofs/CubicPairDetection.md",
       "proofs/CubicPhaseContact.md",
+      "proofs/CubicRamifiedExclusion.md",
       "proofs/CubicSupport.md",
       "proofs/CubicTargetAtThree.md",
       "proofs/CubicTraceUnit.md",
+      "proofs/CubicUnitFamily.md",
       "proofs/CubicUnitHeights.md",
       "proofs/CuspExclusion.md",
       "proofs/CuspLog19.md",
@@ -338,9 +343,13 @@
       "scripts/verify_conjugate_half_norms.gp",
       "scripts/verify_cube_partition_depths.py",
       "scripts/verify_cube_product_partition.py",
+      "scripts/verify_cubic_class_sieve.py",
+      "scripts/verify_cubic_family.py",
       "scripts/verify_cubic_halving.py",
       "scripts/verify_cubic_pade_23.gp",
+      "scripts/verify_cubic_pade_infinity.py",
       "scripts/verify_cubic_phase_contact.py",
+      "scripts/verify_cubic_ramified.gp",
       "scripts/verify_cubic_target_conductors.gp",
       "scripts/verify_cubic_trace_unit.py",
       "scripts/verify_cubic_unit_heights.py",
@@ -2212,13 +2221,15 @@
     {
       "id": "cubic-pade-exclusion-at-23",
       "outcome": "proved",
-      "claim": "max(N,V³)>P^(11a/8). In particular if d≤P^(a/8) then V³>P^(11a/8) and N cannot be the largest term.",
+      "claim": "max(N,V³)>P^(201a/100). When d≤P^(101a/300) the cube exceeds this threshold. The earlier proof gave the smaller exponent 11a/8.",
       "proofs": [
-        "proofs/CubicPade23.md"
+        "proofs/CubicPade23.md",
+        "proofs/CubicPade23Sharp.md"
       ],
       "lean": [],
       "scripts": [
         "scripts/verify_binomial_pade.py",
+        "scripts/verify_cubic_family.py",
         "scripts/verify_cubic_pade_23.gp"
       ],
       "data": [],
@@ -2236,7 +2247,7 @@
           "id": "the-gap-below-a-right-hand-power"
         }
       ],
-      "remaining": "The larger-cube range remains, and this particular representative is tied to the radicand and exponent."
+      "remaining": "Larger cubes are still possible under this bound. Separate phase and residue tests give further restrictions for special multipliers."
     },
     {
       "id": "cubic-primes-retained-on-the-radical-exceptions",
@@ -2308,6 +2319,26 @@
         }
       ],
       "remaining": "The relaxed controls do not satisfy the ramification restriction used by the conjugate comparison. Eliminating the remaining dependence on m for genuine inputs remains open."
+    },
+    {
+      "id": "cubic-unit-family-with-moving-exponent",
+      "outcome": "proved",
+      "claim": "max(N,V³)>P^(am/9). At most six primes in this interval are excluded by the class hypothesis for each b. The admissible b have lower density at least 1/6−1/64 among all positive integers.",
+      "proofs": [
+        "proofs/CubicUnitFamily.md"
+      ],
+      "lean": [],
+      "scripts": [
+        "scripts/verify_cubic_family.py"
+      ],
+      "data": [],
+      "related": [
+        {
+          "relation": "extends",
+          "id": "cubic-pade-exclusion-at-23"
+        }
+      ],
+      "remaining": "The six possible exceptions vary with b. The argument does not give an upper bound for a very large cube."
     },
     {
       "id": "cyclotomic-inertia-on-the-two-conic-clusters",
@@ -5793,6 +5824,36 @@
       "remaining": "The cube class varies, and the restriction alone allows one triple in each such class."
     },
     {
+      "id": "infinite-places-of-the-cubic-comparison-at-23",
+      "outcome": "proved",
+      "claim": "The offsets for c/σc are (t,−2t,t) modulo 23 and their conjugates. For t=0 one has D≤0.31X+72, incompatible with the reported lower bound if d=1 and a≥210. For i=0 every t gives D≤22X+80. For nonzero i and t, the matched fraction per twist is 1/22 even after grouping. At log V≥500 the tested credit falls below the separate height cost.",
+      "proofs": [
+        "proofs/BinomialPowerGap.md",
+        "proofs/CubicPade23.md",
+        "proofs/CubicPadeInfinity.md"
+      ],
+      "lean": [],
+      "scripts": [
+        "scripts/verify_cubic_pade_infinity.py"
+      ],
+      "data": [],
+      "related": [
+        {
+          "relation": "depends_on",
+          "id": "cubic-pade-exclusion-at-23"
+        },
+        {
+          "relation": "consults",
+          "id": "contact-after-clearing-both-cubic-root-phases"
+        },
+        {
+          "relation": "consults",
+          "id": "determinant-cost-of-the-simultaneous-binomial-approximations"
+        }
+      ],
+      "remaining": "The large-V range with nontrivial class and nonzero offset remains open. Exact phase corrections do not test further cancellation, shared denominators or other auxiliary forms. No claim that a specific offset occurs in a primitive equality."
+    },
+    {
       "id": "inverse-trace-count-on-one-unit-line",
       "outcome": "proved",
       "claim": "Tr_{J/K}(z_t^−1)=m occurs at most m times per residue class modulo q−1 and at most m(q−1) times overall, uniformly in v. A computable power depending on v isolates t=0. At the square control q=211 gives 7 per class and 1470 overall. At the same control the place over 2 improves the total bound to 434.",
@@ -9122,6 +9183,31 @@
       "remaining": "Reducible or unramified orderings and the other signatures require their own tests. A local splitting decision alone does not give a nontrivial global class."
     },
     {
+      "id": "ramified-cubic-unit-exclusions",
+      "outcome": "proved",
+      "claim": "No such triple exists, without any upper bound on V. The eight pairs (b,m) in the proof satisfy the needed hypotheses.",
+      "proofs": [
+        "proofs/CubicRamifiedExclusion.md"
+      ],
+      "lean": [],
+      "scripts": [
+        "scripts/verify_cubic_family.py",
+        "scripts/verify_cubic_ramified.gp"
+      ],
+      "data": [],
+      "related": [
+        {
+          "relation": "depends_on",
+          "id": "cubic-unit-family-with-moving-exponent"
+        },
+        {
+          "relation": "extends",
+          "id": "mass-of-order-primes-from-a-binomial-factor-root"
+        }
+      ],
+      "remaining": "Requires the ramified exponent, the class test and the restriction on d."
+    },
+    {
       "id": "ramified-quadratic-prime-retained-at-an-exponent",
       "outcome": "inconclusive",
       "claim": "There are a prime ℓ≥5 dividing disc(D) and a label p∈I of this presentation for which ℓ≠p and p does not divide vℓ(V).",
@@ -10977,6 +11063,30 @@
       "remaining": "The complementary factorization is an extra input. For a varying even right base the analogous index can be one."
     },
     {
+      "id": "surviving-cubic-class-at-23",
+      "outcome": "proved",
+      "claim": "Necessarily a≡1 mod 69, T is coprime to 23·277·967·1657, V≡−εT^23 P^((a−1)/3) mod 529, δ=1, V³>P^(201a/100), i=1 and t≠0 in the linked cubic comparison.",
+      "proofs": [
+        "proofs/CubicClassSieve.md"
+      ],
+      "lean": [],
+      "scripts": [
+        "scripts/verify_cubic_class_sieve.py"
+      ],
+      "data": [],
+      "related": [
+        {
+          "relation": "depends_on",
+          "id": "cubic-pade-exclusion-at-23"
+        },
+        {
+          "relation": "depends_on",
+          "id": "infinite-places-of-the-cubic-comparison-at-23"
+        }
+      ],
+      "remaining": "The class a≡1 mod 69 with nonzero phase remains. The local tests include the comparison residue itself."
+    },
+    {
       "id": "symplectic-cubic-reference-at-full-even-depth",
       "outcome": "proved",
       "claim": "The fixed non-CM reference J_(−1,1) has conductor 2·3³(ab)². There are signed coprime odd terms with maximal power labels r,s in each positive placement whose sum W>1 has v₂(W)=pβ and is a local p-th power at every place in S∪{p}, a unit away from 2 in this set. The actual cubic covariant has that exact truncated conductor and admits a pairing-preserving local p-torsion isomorphism to this reference at every one of these places. A further prime w has v_w(W)=1.",
@@ -12509,9 +12619,14 @@
         "proofs/BinomialHeightGap.md",
         "proofs/BinomialPadeSeparation.md",
         "proofs/BinomialUnitHeight.md",
+        "proofs/CubicClassSieve.md",
         "proofs/CubicPade23.md",
+        "proofs/CubicPade23Sharp.md",
+        "proofs/CubicPadeInfinity.md",
         "proofs/CubicPhaseContact.md",
+        "proofs/CubicRamifiedExclusion.md",
         "proofs/CubicTraceUnit.md",
+        "proofs/CubicUnitFamily.md",
         "proofs/GlobalRootHeight.md",
         "proofs/InverseTraceCount.md",
         "proofs/InverseTraceLine.md",
@@ -12601,9 +12716,25 @@
         {
           "relation": "consults",
           "id": "cubic-pade-exclusion-at-23"
+        },
+        {
+          "relation": "consults",
+          "id": "infinite-places-of-the-cubic-comparison-at-23"
+        },
+        {
+          "relation": "consults",
+          "id": "surviving-cubic-class-at-23"
+        },
+        {
+          "relation": "consults",
+          "id": "cubic-unit-family-with-moving-exponent"
+        },
+        {
+          "relation": "consults",
+          "id": "ramified-cubic-unit-exclusions"
         }
       ],
-      "remaining": "The small target need not come with the local precision required of an auxiliary representative. The special cubic norm construction has no general replacement yet. Counts and height gaps leave a single large point possible. For the small target, an effective saving from coefficient m to m−1 on h(y) with error exp(C k^b d+C log m) would suffice. An independent upper bound on the height of one nontorsion element in the saturated orbit or on the normalized orbit covolume is missing. Optimizing generators alone leaves the original unknown height. A further argument would still be needed when all base supports grow."
+      "remaining": "The small target need not come with the local precision required of an auxiliary representative. The cubic unit family still needs its special radicand. Nonzero phases can survive at 23. Counts and height gaps leave a single large point possible. For the small target, an effective saving from coefficient m to m−1 on h(y) with error exp(C k^b d+C log m) would suffice. An independent upper bound on the height of one nontorsion element in the saturated orbit or on the normalized orbit covolume is missing. Optimizing generators alone leaves the original unknown height. A further argument would still be needed when all base supports grow."
     },
     {
       "id": "uniqueness-of-large-binomial-ratios",

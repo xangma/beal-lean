@@ -1,0 +1,51 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "cubic-unit-family-with-moving-exponent",
+  "question": "Can a cubic norm-one element supply a comparison simultaneously for many different bases and companion exponents?",
+  "source": "proofs/CubicUnitFamily.md",
+  "based_on": "3f095556f4941017100cc64580bf3c0641ea92e1",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Pairwise coprime positive integers N,V,Z satisfying V³−εN=δZ^m in any placement, ε,δ signs."
+    },
+    {
+      "role": "extra",
+      "statement": "b≥2^48, b≡2 mod 6, P=b³−1 cube-free, N=P^a d³ with a≥2, 3∤a, d≥1 integers. Take prime √b≤m≤b^(2/3) not dividing the class number of ℚ(∛P)."
+    }
+  ],
+  "claim": "max(N,V³)>P^(am/9). At most six primes in this interval are excluded by the class hypothesis for each b. The admissible b have lower density at least 1/6−1/64 among all positive integers.",
+  "connection": "If d≤P^(a(m−9)/27) the cube must exceed P^(am/9) and the placement N=V³+Z^m is impossible. Includes whole power terms with bases P^s t³.",
+  "method": "Use the unit b−∛P, inertia at each divisor of P and consecutive Padé forms. Bound the class number with Minkowski and count cube-free b³−1 by elementary lifting.",
+  "outcome": "proved",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "proofs/CubicUnitFamily.md",
+      "scope": "All parameters, both signs, the case m dividing P, the uniform exception count and the lower density argument."
+    },
+    {
+      "kind": "computation",
+      "covers": "support",
+      "source": "scripts/verify_cubic_family.py",
+      "command": "python3 -B scripts/verify_cubic_family.py",
+      "domain": "Exact rational series bounds at the stated endpoints. Degree choices at 2≤a≤1000 and nine exponents through degree eight. Trial division at b=281474976710690 and the first 2048 integers above its square root.",
+      "scope": "Checks the constant inequalities, verifies a cube-free example and finds 116 primes in the sample. The class-number argument guarantees at least 110 covered without identifying individual exceptions."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://math.mit.edu/classes/18.785/2025/LectureNotes14.pdf#page=7",
+      "scope": "Minkowski ideal class bound, Theorem 14.20."
+    }
+  ],
+  "remaining": "The six possible exceptions vary with b. The argument does not give an upper bound for a very large cube.",
+  "related": [
+    {
+      "relation": "extends",
+      "id": "cubic-pade-exclusion-at-23"
+    }
+  ]
+}

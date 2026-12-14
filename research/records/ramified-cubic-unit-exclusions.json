@@ -1,0 +1,57 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "ramified-cubic-unit-exclusions",
+  "question": "Can inertia at the companion exponent remove the restriction on cube size?",
+  "source": "proofs/CubicRamifiedExclusion.md",
+  "based_on": "3f095556f4941017100cc64580bf3c0641ea92e1",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Pairwise coprime positive integers N,V,Z satisfying V³−εN=δZ^m in any placement, ε,δ signs."
+    },
+    {
+      "role": "extra",
+      "statement": "b≥8, b≡2 mod 6, P=b³−1 cube-free. Prime m≥73 divides P and does not divide the class number of ℚ(∛P). Write N=P^a d³, a≥2, 3∤a, 1≤d≤P^(am/144), a,d integers."
+    }
+  ],
+  "claim": "No such triple exists, without any upper bound on V. The eight pairs (b,m) in the proof satisfy the needed hypotheses.",
+  "connection": "In each certified family all three placements are impossible, including N=P^r for every r>2 with 3∤r and the indicated range of additional cube factors.",
+  "method": "The characteristic-m valuation forces the trivial unit class. Combine the finite depths at every divisor of P with the product with the complex conjugate at infinity.",
+  "outcome": "proved",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "proofs/CubicRamifiedExclusion.md",
+      "scope": "All b,m under the stated hypotheses and application of the eight class certificates."
+    },
+    {
+      "kind": "computation",
+      "covers": "support",
+      "source": "scripts/verify_cubic_family.py",
+      "command": "python3 -B scripts/verify_cubic_family.py",
+      "domain": "Rational logarithm intervals at 511 and 2.",
+      "scope": "Checks the strict comparison at b=8,m=73,a=2, the worst endpoint."
+    },
+    {
+      "kind": "computation",
+      "covers": "support",
+      "source": "scripts/verify_cubic_ramified.gp",
+      "command": "gp -q -f -s 128M scripts/verify_cubic_ramified.gp",
+      "domain": "PARI/GP 2.15.4 at (b,m)=(8,73),(14,211),(20,421),(32,151),(38,1483),(44,283),(50,2551),(56,103).",
+      "scope": "Checks prime divisibility, cube-free radicands and quotient certificates showing absence of m-torsion."
+    }
+  ],
+  "remaining": "Requires the ramified exponent, the class test and the restriction on d.",
+  "related": [
+    {
+      "relation": "depends_on",
+      "id": "cubic-unit-family-with-moving-exponent"
+    },
+    {
+      "relation": "extends",
+      "id": "mass-of-order-primes-from-a-binomial-factor-root"
+    }
+  ]
+}

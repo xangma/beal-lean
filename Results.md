@@ -942,13 +942,19 @@ For odd $k$, every nontorsion product $z$ of conjugates of $u$ or root of such a
 
 The [fixed-field control](proofs/TraceOrbit.md#fixed-ambient-regulator-and-growing-orbit-covolumes) shows that the ambient regulators, all finite valuations and bounded extraction alone allow unbounded orbit covolume. These units can fail the exact inverse trace identity and are not Beal solutions. [Counterexample record](research/records/fixed-field-controls-for-the-orbit-regulator.json)
 
+## Cubic units with varying radicands and exponents
+
+Let $P=b^3-1$ be cube-free with $b\equiv2\bmod6$ and let $N=P^a d^3$, $a\ge2$, $3\nmid a$, $d\ge1$. Consider pairwise coprime positive $N,V,Z$ with $V^3-\varepsilon N=\delta Z^m$ in any placement.
+
+For $b\ge2^{48}$, all but at most six primes $\sqrt b\le m\le b^{2/3}$ give $\max(N,V^3)>P^{am/9}$. The possible exceptions divide the class number of $\mathbb Q(\sqrt[3]P)$. The admissible $b$ have positive lower density. [Proof](proofs/CubicUnitFamily.md) · [Research record](research/records/cubic-unit-family-with-moving-exponent.json) · [Arithmetic checks](scripts/verify_cubic_family.py)
+
+For $b\ge8$, if prime $m\ge73$ divides $P$ and avoids that class number, **there is no solution for $d\le P^{am/144}$**, even for arbitrarily large $V$. Eight certified pairs $(b,m)$ are $(8,73),(14,211),(20,421),(32,151),(38,1483),(44,283),(50,2551),(56,103)$. [Proof](proofs/CubicRamifiedExclusion.md) · [Research record](research/records/ramified-cubic-unit-exclusions.json) · [Class certificates](scripts/verify_cubic_ramified.gp)
+
 ## Cubic exclusion for a family at exponent 23
 
-Put $P=2^{23}-1=47\cdot178481$. For pairwise coprime positive $N,V,Z$ with $V^3-\varepsilon N=\delta Z^{23}$, $N=P^a d^3$, $a\ge2$, $3\nmid a$ and $d\ge1$, one has
-$$
- \max(N,V^3)>P^{11a/8}.
-$$
-For $d\le P^{a/8}$ this excludes the placement $N=V^3+Z^{23}$ and forces $V^3>P^{11a/8}$ in both others. The class number of $\mathbb Q(\sqrt[3]P)$ divides 105 by a PARI/GP quotient certificate. The norm of $1+\sqrt[3]P$ supplies the comparison even when the candidate ratio has no 23rd root. [Proof](proofs/CubicPade23.md) · [Research record](research/records/cubic-pade-exclusion-at-23.json) · [Class check](scripts/verify_cubic_pade_23.gp) · [Rational estimates](scripts/verify_binomial_pade.py)
+Put $P=2^{23}-1=47\cdot178481$. For pairwise coprime positive $N,V,Z$ with $V^3-\varepsilon N=\delta Z^{23}$, $N=P^a d^3$, $a\ge2$, $3\nmid a$ and $d\ge1$, one has $\max(N,V^3)>P^{201a/100}$. For $d\le P^{101a/300}$ the cube exceeds this threshold. The class number of $\mathbb Q(\sqrt[3]P)$ divides 105. A Cauchy estimate improves the exponent from $11/8$. [Sharper proof](proofs/CubicPade23Sharp.md) · [Earlier proof](proofs/CubicPade23.md) · [Research record](research/records/cubic-pade-exclusion-at-23.json) · [Class check](scripts/verify_cubic_pade_23.gp) · [Rational estimates](scripts/verify_cubic_family.py)
+
+For $d=T^{23}$ with $1\le T\le P^{a/200}$, every remaining candidate satisfies $a\equiv1\bmod69$, class $i=1$ and nonzero phase $t$. The [infinite-place comparison](proofs/CubicPadeInfinity.md) at worker revision `7a7c4dc` excludes the centered branch in combination with the sharper lower bound and split residue tests. [Sieve proof](proofs/CubicClassSieve.md) · [Sieve record](research/records/surviving-cubic-class-at-23.json) · [Phase record](research/records/infinite-places-of-the-cubic-comparison-at-23.json) · [Residue replay](scripts/verify_cubic_class_sieve.py) · [Phase replay](scripts/verify_cubic_pade_infinity.py)
 
 ## Comparing two representatives and clearing cubic phases
 
