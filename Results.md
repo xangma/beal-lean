@@ -978,6 +978,8 @@ Use $V^4-\varepsilon U^a=\delta Z^m$ with the primitive nonunit hypotheses above
 
 In the missing-root case, write $z=\delta Z$ and let $t_i$ be the roots of $D_m(T,z)-2V^2$ for the Dickson polynomial. [Their square classes](proofs/QuarticTraceSquares.md) after scaling by two have rank zero or $m-1$ over the field $L$ of the trace calculation. The product is a square, and it gives the only relation if $\varepsilon=-1$, $8\nmid Z$ or $m\mid V$. For $8\mid Z$ and $m\nmid V$, full rank forces an unramified extension of degree $2^{m-1}$ in which all primes above $Z$ split. Rank zero imposes prime tests for 46 pairs $(q,m)$. [Square classes](research/records/square-classes-of-the-quartic-dickson-traces.json) · [Class group](research/records/unramified-squares-at-deep-even-targets.json) · [Local tests](research/records/local-tests-for-a-square-dickson-trace.json)
 
+For the sum $V^4+WY^2=Z^m$ with $W$ squarefree, $\gcd(V,WY)=1$ and $Z$ even, [unit signs in a fixed real field](proofs/QuarticTraceUnits.md) exclude every $W<128$ for $m=11,13$ and every $W<64$ for $m=17$, at any height. The same test excludes eight pairs at $m=5,7$. For Beal take $W$ to be the squarefree part of $U^a$. [Unit test record](research/records/unit-obstruction-in-even-quartic-sums.json)
+
 At $m=181$ the square alternative forces $5,7,19,29,31$ all to divide $UZ$, and all to divide $Z$ when $U$ is squarefree. [Finite checks](scripts/verify_quartic_trace_squares.py)
 
 ## A double logarithm for opposite quartic pairs
@@ -1084,6 +1086,8 @@ At the two ramified primes all genuine candidates approach the same local roots.
 ## Mixed contact at large cube sizes
 
 For two distinct phases with both $V_i^3\ge P^{5a_i}$, [combining finite and infinite Taylor orders](proofs/CubicMixedContact.md) falls short of the direct degree cost after the known factors are removed. This limitation applies to polynomial products of any degree in the two oriented ratios. It leaves open cancellation and sharper denominator bounds. [Comparison record](research/records/mixed-finite-and-infinite-contact-at-23.json)
+
+On the same exponent-23 branch the [trace of a cubic quotient](proofs/CubicPairTrace.md) gives $\log V_2/\log V_1>31/15$ for any such pair ordered by height. Across the whole branch, removing at most one candidate leaves every ratio above $5/4$, and above $17/6$ when $a_1\le a_2$. The absolute count remains at most 22. [Spacing record](research/records/height-separation-by-the-trace-of-a-cubic-quotient.json)
 
 On the surviving branch at $P=8388607$, each nonconstant remainder earns less than 99.9% of the direct bidegree cost in this comparison. Each coordinate binomial breaks even and the difference factor satisfies the earlier pair estimate. The global ceiling remains 22. [Dimension and margin checks](scripts/verify_cubic_mixed_contact.py)
 

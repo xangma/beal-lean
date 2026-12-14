@@ -1,0 +1,29 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "unit-obstruction-in-even-quartic-sums",
+  "question": "Can the quadratic character from a doubled quartic trace be obstructed on global units before the unknown bases are fixed?",
+  "source": "proofs/QuarticTraceUnits.md",
+  "based_on": "6d2a415894bb684bcbb9544d31425065357dba21",
+  "hypotheses": [
+    {"role": "setting", "statement": "Positive integers V,Y,Z and positive squarefree W with gcd(V,WY)=1 and V⁴+WY²=Z^m. For a primitive Beal sum V⁴+U^a=Z^m write U^a=WY². No other power assumption on WY² is used."},
+    {"role": "extra", "statement": "Z even. Test m=5,7,11,13 for W<128 and m=17 for W<64. Parity forces W≡7 mod 8. The fixed field calculation requires m not dividing the class number of Q(√−W), verified for all listed exclusions."}
+  ],
+  "claim": "At arbitrary height no such solution exists for m=11 or 13 and W<128, for m=17 and W<64, for m=5 and W in {23,39}, or for m=7 and W in {23,31,39,55,103,111}. The proof also gives the necessary residues of Z modulo 8 for the 16 remaining tested pairs.",
+  "connection": "Excludes these primitive quartic sums for all exponents on the other summand and all multiplicities with the stated squarefree part. This extends the test to shallow even targets and m dividing V.",
+  "method": "Fix the degree-m trace field using a principal power of a prime over two in the imaginary quadratic field. Enumerate all possible real sign shifts, dyadic classes and contributions at m. Hilbert reciprocity must hold on every global unit. Explicit unit witnesses contradict all choices in the excluded fields.",
+  "outcome": "proved",
+  "evidence": [
+    {"kind": "written_proof", "covers": "claim", "source": "proofs/QuarticTraceUnits.md", "scope": "Reduction for every hypothetical solution to the certified finite tests, including all four even residue classes and the m-adic Newton polygon. The field and unit calculations are part of the proof."},
+    {"kind": "computation", "covers": "support", "source": "scripts/verify_quartic_trace_units.py", "command": "uv run scripts/verify_quartic_trace_units.py --pari-check", "domain": "61 pairs with W≡7 mod 8 squarefree in the stated ranges and m not dividing the imaginary quadratic class number. 566 explicit units and 2696 local patterns. cypari2 2.2.4, PARI 2.17.2.", "scope": "Checks class numbers by reduced forms, integral units by characteristic polynomials, signs by rational root isolation and Sturm counts, and local symbols by norm reduction at two with a direct PARI cross-check. Only 21 patterns in 16 pairs remain. No assumption that the units generate the whole group."},
+    {"kind": "reference", "covers": "support", "source": "data/quartic_trace_units.json", "scope": "Rational polynomial coefficients of unit witnesses indexed by m and W for the fixed defining polynomials."},
+    {"kind": "reference", "covers": "support", "source": "https://math.uchicago.edu/~may/REU2016/REUPapers/Kirsche.pdf#page=8", "scope": "Quadratic Hilbert reciprocity over number fields."},
+    {"kind": "reference", "covers": "support", "source": "https://math.mit.edu/classes/18.786/2018/LectureNotes31.pdf#page=6", "scope": "Local reciprocity and the index of norms for the ramified quadratic extensions."},
+    {"kind": "reference", "covers": "support", "source": "https://math.mit.edu/classes/18.785/2021fa/ProblemSet9.pdf#page=8", "scope": "Reduced binary forms for the imaginary quadratic class number."}
+  ],
+  "remaining": "No uniform exclusion as W and m vary, no treatment here of odd Z or m dividing the quadratic class number, and no sufficiency claim for surviving residues. The positive-sign quadratic field and the general height question remain open.",
+  "related": [
+    {"relation": "extends", "id": "unramified-squares-at-deep-even-targets"},
+    {"relation": "extends", "id": "square-classes-of-the-quartic-dickson-traces"}
+  ]
+}
