@@ -891,6 +891,10 @@ python3 -B verify_binomial_gap.py
 uv run --with-requirements research/requirements.txt python -B verify_research_records.py
 ```
 
+## The recovered trace as a simultaneous denominator
+
+In the surviving exponent-23 branch the normalized absolute trace $q$ must be the exact denominator of two convergents from one phase. Their numerators prescribe a root modulo $q$ of a fixed degree-23 polynomial with Galois group $S_{23}$. The primes with no root have density greater than $0.3678$. The restriction applies to a single candidate and leaves open whether its simultaneous denominators can pass. [Proof and denominator test](CubicTraceDenominator.md) · [Research record](research/records/the-recovered-trace-as-a-simultaneous-denominator.json)
+
 ## Recovering a cubic candidate from nine orbits
 
 For $\log V\ge8\cdot10^{17}$ the signed data on any nine good orbits without inverse pairs determine at most one surviving candidate. The original cubic equation separates 23 possible coefficient ratios and forces the norm by rounding. Exact reciprocal reconstruction and shrinking proximity alone admit primitive relaxed controls that fail this ratio test. [Proof and thresholds](CubicTraceRecovery.md) · [Research record](research/records/recovering-a-cubic-candidate-from-nine-orbits.json)
