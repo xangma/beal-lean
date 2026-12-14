@@ -891,6 +891,10 @@ python3 -B verify_binomial_gap.py
 uv run --with-requirements research/requirements.txt python -B verify_research_records.py
 ```
 
+## Comparing different cubic phases at 23
+
+Across all phases and both signs on the surviving branch, at most one candidate has $V^3\le P^{46a/19}$. The common roots at 47 and 178481 link genuine candidates. Distinct phases at infinity alone incur a sharp factor 22 in first-variable contact. The overall count remains at most 22. [Proof](CubicCrossPhase.md) · [Research record](research/records/cross-phase-comparison-at-23.json)
+
 ## One simultaneous denominator per cubic phase
 
 For each exponent-23 phase there is at most one primitive rational pair of common denominator $q\ge2^{30}$ within $2^{38}q^{-23/2}$ of both targets. A two-point polynomial comparison works for unbounded height ratios. The surviving branch has at most 22 candidates across both signs and all $j$. The single remaining possibility in each phase has no upper height bound here. [Proof and diagonal limitation](CubicPhaseUniqueness.md) · [Research record](research/records/one-simultaneous-denominator-per-cubic-phase.json)

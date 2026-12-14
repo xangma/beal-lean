@@ -1,0 +1,30 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "cross-phase-comparison-at-23",
+  "question": "Can two candidates with different exponent-23 phases be compared to reduce the count on the surviving branch?",
+  "source": "CubicCrossPhase.md",
+  "based_on": "1a552a8523469a7fa389a235b1772902680adc2c",
+  "hypotheses": [
+    {"role": "setting", "statement": "P=8388607, θ=∛P, a=1+69j for any j≥1, h=±P^j. Take pairwise coprime positive V,P,Z with V³+Ph^69=Z^23."},
+    {"role": "reported", "source": "CubicDenominatorCutoff.md#result", "statement": "On the surviving branch V³>P^(2.01a), (1+θ)c^23=V+h^23 θ in Q(θ), 2N(c)=Z. The trace certificates imply (log V)/23>100000."},
+    {"role": "extra", "statement": "For the count of one impose V³≤P^(46a/19) on each counted candidate. The pair inequality needs no such upper cutoff."},
+    {"role": "setting", "statement": "For the separate contact test use two distinct phase targets with the same ratio orientation over K=Q(θ,ζ3) and only the supplied simultaneous real error exponent 23/2."}
+  ],
+  "claim": "Across all phases and signs at most one candidate lies in the stated size interval. Every distinct pair satisfies inequality (1) for each listed degree choice. For distinct phases at infinity the first-variable order after removing the full second binomial factor is at most d/22, sharply.",
+  "connection": "This restricts how two solutions in the surviving class could coexist. The global count stays at most 22.",
+  "method": "Compare ratios at their common simple roots over both factors of P. Truncated interpolation and a divided Wronskian give overlapping forbidden intervals for every height ratio after the elementary gap. At infinity count ordered conjugate pairs and price a nonzero Taylor term.",
+  "outcome": "proved",
+  "evidence": [
+    {"kind": "written_proof", "covers": "claim", "source": "CubicCrossPhase.md", "scope": "All pairs on the branch, all n≥2 with the stated truncations, and the distinct-phase termwise contact limitation over K."},
+    {"kind": "computation", "covers": "support", "source": "verify_cubic_cross_phase.py", "command": "python3 -B verify_cubic_cross_phase.py", "domain": "Six initial degree choices and n=5,6,7 for the affine tail, all 23 offsets.", "scope": "Exact interval overlaps and tail slope, nine coefficient, interpolation and Wronskian checks."},
+    {"kind": "computation", "covers": "support", "source": "verify_cubic_phase_uniqueness.py", "command": "python3 -B verify_cubic_phase_uniqueness.py", "domain": "Cubic roots modulo 277 and earlier interpolation for n=1 through 10.", "scope": "Checks the earlier nonpower witness and comparison identities."},
+    {"kind": "computation", "covers": "support", "source": "verify_cubic_denominator_cutoff.py", "command": "uv run --offline verify_cubic_denominator_cutoff.py", "domain": "Four denominator bands for each of 23 phases through 2^145000.", "scope": "Replays all 92 certificates supporting the lower height input."}
+  ],
+  "remaining": "The comparison leaves open multiple candidates above the interval, and cannot exclude a lone candidate. The contact obstruction concerns termwise estimates only. No unrestricted Beal exclusion.",
+  "related": [
+    {"relation": "extends", "id": "one-simultaneous-denominator-per-cubic-phase"},
+    {"relation": "depends_on", "id": "finite-exclusion-for-the-simultaneous-trace-denominator"},
+    {"relation": "depends_on", "id": "infinite-places-of-the-cubic-comparison-at-23"}
+  ]
+}
