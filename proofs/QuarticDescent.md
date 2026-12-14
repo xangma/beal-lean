@@ -2,6 +2,8 @@
 
 [Rank and point bounds](../research/records/chabauty-on-quintic-trace-curves.json) · [Deep congruences](../research/records/deep-directions-in-four-quintic-fields.json) · [Tangent calculation](../research/records/tangent-classes-on-quintic-trace-curves.json) · [Lean](../lean/QuarticDescent.lean) · [Replay](../scripts/verify_quartic_descent.py)
 
+**Subsequent result.** [Elliptic Chabauty](QuarticChabauty.md) excludes $W=7,111$ for $m=5$ with arbitrary positive $Y$, leaving $W=31,71$ among the quintic cases below.
+
 Consider positive integers satisfying
 $$
  V^4+WY^2=Z^5,\qquad Z\text{ even},\quad \gcd(V,WY)=1.

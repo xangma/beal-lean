@@ -1,0 +1,157 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "two-quintic-exclusions-by-elliptic-chabauty",
+  "question": "Can one exclude all primitive even-target quintic sums with squarefree part 7 or 111 by a global elliptic logarithm comparison?",
+  "source": "proofs/QuarticChabauty.md",
+  "based_on": "e35b766deb18435743e4ef841e80c079fb8903c0",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "V,Y,Z are positive integers, Z is even and gcd(V,WY)=1."
+    },
+    {
+      "role": "extra",
+      "statement": "Restrict W to 7 and 111. No condition on the exponent of a perfect power or the size of the variables."
+    },
+    {
+      "role": "reported",
+      "source": "proofs/QuarticDescent.md#an-elliptic-curve-over-the-quintic-field",
+      "statement": "A solution supplies a global point on E₋₁₀ with abscissa determined by a rational slope."
+    },
+    {
+      "role": "reported",
+      "source": "proofs/QuarticChabauty.md#a-second-descent",
+      "statement": "Each E₋₁₀ has rank one over the corresponding quintic field."
+    }
+  ],
+  "claim": "There are no primitive positive solutions of V⁴+WY²=Z⁵ with Z even for W=7 or 111. The only possible global slope in the local chart is −1 or −3/5 respectively, and both force V²=5.",
+  "connection": "Removes two of the nine previously open (m,W) pairs for Beal at m=5,7 and W<128 without an exponent cutoff. The earlier count now leaves at most 19 primitive quintic triples with WY²=Uᵃ and a≥3 in that range.",
+  "method": "Work at the ramified prime of local degree four above 7 or 37. Compare the formal logarithm of the difference from the global point with that of a formal multiple. Divide by the slope difference before reduction. Independence of two nonconstant columns contradicts a scalar residue for every other slope.",
+  "outcome": "proved",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "proofs/QuarticChabauty.md",
+      "scope": "Trace chart, good model, logarithm comparison for arbitrary nonzero slope differences, local basis, coefficient contradiction and return to primitive integers."
+    },
+    {
+      "kind": "computation",
+      "covers": "support",
+      "source": "scripts/verify_quartic_chabauty.py",
+      "command": "uv run scripts/verify_quartic_chabauty.py",
+      "domain": "Two fields, their degree-four completions at 7 and 37, explicit multiples 30 and 82 and the local rings modulo p and p². PARI seed 1, cypari2 2.2.4 and NumPy 2.5.5.",
+      "scope": "Exact global multiplication, valuation and coefficient checks, and comparison with Lean finite inputs. The extension to all rational slopes is in the proof."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/QuarticChabauty.lean",
+      "declaration": "Beal.QuarticChabauty.log_ratio",
+      "command": "lake build QuarticChabauty",
+      "scope": "Proportionality of elements of a rational subspace of dimension at most one."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/QuarticChabauty.lean",
+      "declaration": "Beal.QuarticChabauty.slope_difference",
+      "command": "lake build QuarticChabauty",
+      "scope": "Exact slope difference in the trace chart."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/QuarticChabauty.lean",
+      "declaration": "Beal.QuarticChabauty.chord",
+      "command": "lake build QuarticChabauty",
+      "scope": "Denominator identity for the difference of elliptic points."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/QuarticChabauty.lean",
+      "declaration": "Beal.QuarticChabauty.first_order",
+      "command": "lake build QuarticChabauty",
+      "scope": "First-order expansion in a commutative ring with products of the indicated infinitesimals zero."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/QuarticChabauty.lean",
+      "declaration": "Beal.QuarticChabauty.duplication",
+      "command": "lake build QuarticChabauty",
+      "scope": "Doubling formula after clearing denominators."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/QuarticChabauty.lean",
+      "declaration": "Beal.QuarticChabauty.addition",
+      "command": "lake build QuarticChabauty",
+      "scope": "Secant abscissa product for differential addition."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/QuarticChabauty.lean",
+      "declaration": "Beal.QuarticChabauty.local7",
+      "command": "lake build QuarticChabauty",
+      "scope": "Kernel calculation for 30 times the point, the quotient and all possible scalar residues at 7."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/QuarticChabauty.lean",
+      "declaration": "Beal.QuarticChabauty.local111",
+      "command": "lake build QuarticChabauty",
+      "scope": "Kernel calculation for 82 times the point, the quotient and all possible scalar residues at 37."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/QuarticChabauty.lean",
+      "declaration": "Beal.QuarticChabauty.ratio7",
+      "command": "lake build QuarticChabauty",
+      "scope": "Fifth power identity at slope −1."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/QuarticChabauty.lean",
+      "declaration": "Beal.QuarticChabauty.ratio111",
+      "command": "lake build QuarticChabauty",
+      "scope": "Fifth power identity at slope −3/5."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/QuarticChabauty.lean",
+      "declaration": "Beal.QuarticChabauty.no_ratio",
+      "command": "lake build QuarticChabauty",
+      "scope": "Primitive integer contradiction for either forced ratio."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://www.math.ens.psl.eu/~obenoist/refs/Silverman.pdf#page=150",
+      "scope": "Silverman, The Arithmetic of Elliptic Curves, IV.6.4 on the formal logarithm and its range of convergence."
+    }
+  ],
+  "remaining": "For m=5 the W=31 and 71 cases remain open for unrestricted a. This calculation does not treat the five remaining m=7 fields, odd Z or general W. The formal logarithm, local field and global descent inputs are not fully formalised in Lean.",
+  "related": [
+    {
+      "relation": "depends_on",
+      "id": "rank-one-in-two-quintic-trace-fields"
+    },
+    {
+      "relation": "extends",
+      "id": "chabauty-on-quintic-trace-curves"
+    },
+    {
+      "relation": "consults",
+      "id": "deep-directions-in-four-quintic-fields"
+    }
+  ]
+}

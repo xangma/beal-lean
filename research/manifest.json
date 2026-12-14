@@ -1,17 +1,17 @@
 {
   "summary": {
-    "total_records": 526,
+    "total_records": 528,
     "outcomes": {
       "bounded": 4,
       "inconclusive": 41,
       "open": 42,
-      "proved": 428,
+      "proved": 430,
       "refuted": 11
     },
     "active_cone_counts": {
-      "proofs": 256,
-      "lean": 92,
-      "scripts": 149,
+      "proofs": 257,
+      "lean": 93,
+      "scripts": 150,
       "data": 5
     }
   },
@@ -192,6 +192,7 @@
       "proofs/PrimitivePowerAmplification.md",
       "proofs/QuadraticPhases.md",
       "proofs/QuadraticPowerDescent.md",
+      "proofs/QuarticChabauty.md",
       "proofs/QuarticDescent.md",
       "proofs/QuarticExponentPlace.md",
       "proofs/QuarticInertia.md",
@@ -324,6 +325,7 @@
       "lean/OneRemainder.lean",
       "lean/PairedMultiplicities.lean",
       "lean/PairedSquareTargets.lean",
+      "lean/QuarticChabauty.lean",
       "lean/QuarticDescent.lean",
       "lean/QuarticInertia.lean",
       "lean/QuarticLocal.lean",
@@ -467,6 +469,7 @@
       "scripts/verify_prime_degree_lattice.py",
       "scripts/verify_projected_phases.py",
       "scripts/verify_quadratic_phases.py",
+      "scripts/verify_quartic_chabauty.py",
       "scripts/verify_quartic_descent.py",
       "scripts/verify_quartic_exponent_place.py",
       "scripts/verify_quartic_inertia.py",
@@ -10616,6 +10619,33 @@
       "remaining": "This argument does not supply an independent small generator or exclude the genuine branch."
     },
     {
+      "id": "rank-one-in-two-quintic-trace-fields",
+      "outcome": "proved",
+      "claim": "In each field the two Kummer image sizes are four and two respectively, and E₋₁₀(F) has rank exactly one. The reference slope −1 at W=7 and −3/5 at W=111 gives a point of infinite order.",
+      "proofs": [
+        "proofs/QuarticChabauty.md",
+        "proofs/QuarticDescent.md"
+      ],
+      "lean": [
+        "lean/QuarticChabauty.lean"
+      ],
+      "scripts": [
+        "scripts/verify_quartic_chabauty.py"
+      ],
+      "data": [],
+      "related": [
+        {
+          "relation": "extends",
+          "id": "chabauty-on-quintic-trace-curves"
+        },
+        {
+          "relation": "consults",
+          "id": "tangent-classes-on-quintic-trace-curves"
+        }
+      ],
+      "remaining": "This does not determine a saturated Mordell–Weil generator or the exact ranks at W=31 and 71."
+    },
+    {
       "id": "rank-required-at-exponent-nineteen",
       "outcome": "proved",
       "claim": "A solution would force Mordell–Weil rank at least three on the genus-four Jacobian.",
@@ -13797,6 +13827,37 @@
       "data": [],
       "related": [],
       "remaining": "The hypothesis that the even base is an outside power need not hold. The bound does not settle the remaining finite searches."
+    },
+    {
+      "id": "two-quintic-exclusions-by-elliptic-chabauty",
+      "outcome": "proved",
+      "claim": "There are no primitive positive solutions of V⁴+WY²=Z⁵ with Z even for W=7 or 111. The only possible global slope in the local chart is −1 or −3/5 respectively, and both force V²=5.",
+      "proofs": [
+        "proofs/QuarticChabauty.md",
+        "proofs/QuarticDescent.md"
+      ],
+      "lean": [
+        "lean/QuarticChabauty.lean"
+      ],
+      "scripts": [
+        "scripts/verify_quartic_chabauty.py"
+      ],
+      "data": [],
+      "related": [
+        {
+          "relation": "depends_on",
+          "id": "rank-one-in-two-quintic-trace-fields"
+        },
+        {
+          "relation": "extends",
+          "id": "chabauty-on-quintic-trace-curves"
+        },
+        {
+          "relation": "consults",
+          "id": "deep-directions-in-four-quintic-fields"
+        }
+      ],
+      "remaining": "For m=5 the W=31 and 71 cases remain open for unrestricted a. This calculation does not treat the five remaining m=7 fields, odd Z or general W. The formal logarithm, local field and global descent inputs are not fully formalised in Lean."
     },
     {
       "id": "two-ray-class-rank-tests-for-the-same-even-base",

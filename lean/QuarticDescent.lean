@@ -108,14 +108,14 @@ end Algebra
 #print axioms norm_identity
 
 /-- Binary inner product zero for masks of at most nine bits. -/
-def orthogonal (a b : ℕ) : Bool :=
+@[expose] def orthogonal (a b : ℕ) : Bool :=
   let x := a &&& b
   let y := x ^^^ (x >>> 8)
   let z := y ^^^ (y >>> 4)
   let w := z ^^^ (z >>> 2)
   (w ^^^ (w >>> 1)) % 2 == 0
 
-def survivors (n : ℕ) (rows : List ℕ) : List ℕ :=
+@[expose] def survivors (n : ℕ) (rows : List ℕ) : List ℕ :=
   (List.range (2^n)).filter fun x => rows.all (orthogonal x)
 
 def sizes (n : ℕ) (a b : List ℕ) : ℕ × ℕ :=

@@ -1,0 +1,142 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "rank-one-in-two-quintic-trace-fields",
+  "question": "Can the initial rank bounds of three for the quintic trace elliptic curves at W=7 and 111 be made exact?",
+  "source": "proofs/QuarticChabauty.md",
+  "based_on": "e35b766deb18435743e4ef841e80c079fb8903c0",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Fix W=7 or 111 and m=5, using the quintic field F, unit u and forms L,M in the trace construction. Put D₀=Wu and E_c given by y²=x(x²+cD₀x+5D₀²)."
+    },
+    {
+      "role": "reported",
+      "statement": "The initial two-isogeny image sizes for c=−10,5 are bounded above by four and eight respectively.",
+      "source": "proofs/QuarticDescent.md#two-isogeny-descent"
+    }
+  ],
+  "claim": "In each field the two Kummer image sizes are four and two respectively, and E₋₁₀(F) has rank exactly one. The reference slope −1 at W=7 and −3/5 at W=111 gives a point of infinite order.",
+  "connection": "Rank one forces proportionality of the formal logarithms of global points. No Mordell–Weil basis or index computation is needed.",
+  "method": "Take a primitive conic tangent on each of three companion quartics. Use a polar identity and dual norm test to compute a fixed Hilbert product from local samples. The six products exclude all classes except torsion and identity on the companion. Verify the global reference point and a nonzero formal multiple.",
+  "outcome": "proved",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "proofs/QuarticChabauty.md",
+      "scope": "Second descent, even valuations at good places, local sampling independence, reciprocity and infinite order from the exact local valuation."
+    },
+    {
+      "kind": "computation",
+      "covers": "support",
+      "source": "scripts/verify_quartic_chabauty.py",
+      "command": "uv run scripts/verify_quartic_chabauty.py",
+      "domain": "Both quintic fields, three conic tangents each, both isogeny images, all real places and places above 10W, and one global point per field. PARI seed 1, cypari2 2.2.4 and NumPy 2.5.5.",
+      "scope": "Certifies number fields and class representatives, conic equations, signs, local witnesses, Hilbert products and multiples 30 and 82. Matches the input tables and point equations to Lean."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/QuarticChabauty.lean",
+      "declaration": "Beal.QuarticChabauty.gram",
+      "command": "lake build QuarticChabauty",
+      "scope": "Polar determinant identity for three null vectors."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/QuarticChabauty.lean",
+      "declaration": "Beal.QuarticChabauty.conjugate_polar",
+      "command": "lake build QuarticChabauty",
+      "scope": "Product of the polar values at the two signs of a conic point."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/QuarticChabauty.lean",
+      "declaration": "Beal.QuarticChabauty.dual",
+      "command": "lake build QuarticChabauty",
+      "scope": "Companion equation with squared denominators cleared."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/QuarticChabauty.lean",
+      "declaration": "Beal.QuarticChabauty.second7",
+      "command": "lake build QuarticChabauty",
+      "scope": "Kernel check of both translated class eliminations for each of the three units at 7 given the local masks."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/QuarticChabauty.lean",
+      "declaration": "Beal.QuarticChabauty.second111",
+      "command": "lake build QuarticChabauty",
+      "scope": "The analogous 512-mask calculation at 111."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/QuarticChabauty.lean",
+      "declaration": "Beal.QuarticChabauty.rank_one",
+      "command": "lake build QuarticChabauty",
+      "scope": "Rank inequality conditional on the index formula and the two image bounds."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/QuarticChabauty.lean",
+      "declaration": "Beal.QuarticChabauty.point7",
+      "command": "lake build QuarticChabauty",
+      "scope": "Global point equation at 7 with denominators cleared, modulo the field polynomial."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/QuarticChabauty.lean",
+      "declaration": "Beal.QuarticChabauty.point111",
+      "command": "lake build QuarticChabauty",
+      "scope": "Global point equation at 111 with denominators cleared, modulo the field polynomial."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/QuarticChabauty.lean",
+      "declaration": "Beal.QuarticChabauty.local7",
+      "command": "lake build QuarticChabauty",
+      "scope": "Modular ladder and formal parameter valuation at 7 with the supplied local coordinates."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/QuarticChabauty.lean",
+      "declaration": "Beal.QuarticChabauty.local111",
+      "command": "lake build QuarticChabauty",
+      "scope": "Modular ladder and formal parameter valuation at 37 with the supplied local coordinates."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://davidzywina.github.io/papers/Rank1WithStability.pdf#page=3",
+      "scope": "Two-isogeny exact sequence and class maps."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://www.math.ens.psl.eu/~obenoist/refs/Silverman.pdf#page=150",
+      "scope": "Silverman, The Arithmetic of Elliptic Curves, IV.6.4 on the formal logarithm and its range of convergence."
+    }
+  ],
+  "remaining": "This does not determine a saturated Mordell–Weil generator or the exact ranks at W=31 and 71.",
+  "related": [
+    {
+      "relation": "extends",
+      "id": "chabauty-on-quintic-trace-curves"
+    },
+    {
+      "relation": "consults",
+      "id": "tangent-classes-on-quintic-trace-curves"
+    }
+  ]
+}
