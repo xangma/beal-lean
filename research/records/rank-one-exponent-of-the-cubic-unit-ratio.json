@@ -1,0 +1,27 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "rank-one-exponent-of-the-cubic-unit-ratio",
+  "question": "How deep a power modulo torsion can the single conjugate quotient of the norm-one unit be on the irrational cubic missing-root branch?",
+  "source": "proofs/RankOneCubicRatio.md",
+  "based_on": "e9fa4900fdfe6a3143d88250e1d6a8e94e86a615",
+  "hypotheses": [
+    {"role": "setting", "statement": "Primitive positive sum of nonunit powers N=U^a,V^3,Z^m of height H with independent reduced labels and prime m>3. Use V^3−εN=δZ^m, irrational real α with α^3=εN, K=Q(ζ₃,α), A=(V−ζ₃α)/(V−α). Set x^m=A, ξ primitive of order m, L=K(ξ,x), n=[L:Q], u=(1−A)/(1−x)^m and γ=τ(u)/τ⁻¹(u) where τ fixes K(ξ) and sends x to ξx. B is the largest prime of U."},
+    {"role": "extra", "statement": "A is not an mth power in K. Test any γ=ωη^D with ω torsion, η in L and D a positive integer. No small-height hypothesis or Galois stability of the cyclic group is assumed."}
+  ],
+  "claim": "D≤512 n^4 B^8 and log H≤3 log D+128 n^4 B^8 h(η). The finite multiplicity table gives the exact divisor constraint and an ordinary class and unit test for each candidate D. Rank-one extraction saves at most O(log rad U+log m) in the logarithm of the generator height.",
+  "connection": "A generator with log(1+h(η)) bounded by a constant times log rad U+log m would suffice for the target double logarithm. Such a bound itself requires new input.",
+  "method": "Propagate divisibility modulo torsion along the step-two cycle. Compute exceptional depths separately at 3 and m. Compare the power with its Frobenius translate at the near-one branch using residue size in K and an explicit lift. At infinity use a conjugate near one and the height of η times its complex conjugate.",
+  "outcome": "proved",
+  "evidence": [
+    {"kind": "written_proof", "covers": "claim", "source": "proofs/RankOneCubicRatio.md", "scope": "All specified cubic placements, arbitrary rank-one representations over L, exact finite valuation costs and effective bounds including the unbalanced size direction."},
+    {"kind": "computation", "covers": "support", "source": "scripts/verify_rank_one_cubic_ratio.py", "command": "python3 -B scripts/verify_rank_one_cubic_ratio.py", "domain": "Characteristic primes 5 through 47 and depths 4 through 100. Lift thresholds for primes through 47 and degrees 2 through 500. Synthetic unramified quadratic local rings modulo p^32 with parameters in the script. Split field identities for (m,p)=(5,11),(7,29),(11,23),(13,53).", "scope": "1261 depth profiles, 7485 lift bounds, 735 quadratic Frobenius and lifting tests, 800 finite field ratio identities. No genuine Beal inputs claimed."}
+  ],
+  "remaining": "This argument does not supply an independent small generator or exclude the genuine branch.",
+  "related": [
+    {"relation": "extends", "id": "cubic-trace-unit-and-ramification"},
+    {"relation": "consults", "id": "rank-cost-of-the-trace-unit-quotient"},
+    {"relation": "consults", "id": "relaxed-controls-for-the-cubic-trace-unit"},
+    {"relation": "consults", "id": "least-largest-base-prime-at-positive-radical-exponent"}
+  ]
+}

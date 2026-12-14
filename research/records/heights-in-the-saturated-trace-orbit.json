@@ -1,0 +1,61 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "heights-in-the-saturated-trace-orbit",
+  "question": "Can recombining and extracting roots of the conjugates produce a substantially shorter element than the trace unit?",
+  "source": "proofs/TraceOrbit.md",
+  "based_on": "94ee743b8770194213674807211b744f5f2026e9",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Primitive positive sum of nonunit powers U^a,V^k,Z^m in any placement with independently reduced labels, m>k prime. Write V^k−εU^a=δZ^m, α^k=εU^a, ζ primitive of order k, K=ℚ(ζ,α), b=[K:ℚ], d=log rad U, F=b(d+log k)."
+    },
+    {
+      "role": "extra",
+      "statement": "A=(V−ζ^j α)/(V−α) is not an mth power in K for the chosen j=1 or 2. Let x^m=A, ξ primitive of order m, M=K(ξ), J=K(x), L=M(x), τ fix M with τ(x)=ξx, P=1/(1−x), u=P^m−(P−1)^m and γ=τ(u)/τ⁻¹(u). Use absolute logarithmic heights."
+    },
+    {
+      "role": "setting",
+      "statement": "Let Λ be generated modulo torsion by τ^i u in L and let z represent any nonzero class in its saturation inside L. Write D_u for the greatest power depth of u and t=[K∩ℚ(ξ):ℚ]."
+    }
+  ],
+  "claim": "For odd k, h(u)≤(m−1)D_u h(z), h(P)≤2D_u h(z)+2 log 2, and the index in the saturation is at most (m D_u)^(m−1). For all reduced k, t≤2 and 1+h(P)≤exp(8F)(mt)^(128t)(2m h(z))^t. For t=1 the covolume formula in the proof holds, giving a fixed-odd-k equivalence of the normalized covolume and height targets.",
+  "connection": "Controls all directions in the rational span, not just the original quotient or one chosen root. Finding even one very small element there still requires independent input.",
+  "method": "Sum translates over the stabilizer of x. Full multipliers project onto the rational line of u, and in the other case at most two independent projections suffice. Use double transitivity for the Gram matrix in the full case.",
+  "outcome": "proved",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "proofs/TraceOrbit.md",
+      "scope": "Projection, index, and height bounds for all elements of the saturation and the covolume identity in the full multiplier case."
+    },
+    {
+      "kind": "computation",
+      "covers": "support",
+      "source": "scripts/verify_small_trace_groups.py",
+      "command": "python3 -B scripts/verify_small_trace_groups.py",
+      "domain": "m in {5,7,11,13,17,19,23}, every cyclic shift of the m−1 standard differences in the augmentation space.",
+      "scope": "1,448 pairs of full and index-two projection checks, with orbit sums and fixed coordinates verified."
+    }
+  ],
+  "remaining": "An independent upper bound for the normalized covolume or for any nonzero element of this span is missing. The full ambient unit regulator can have higher rank.",
+  "related": [
+    {
+      "relation": "depends_on",
+      "id": "small-groups-for-one-trace-quotient"
+    },
+    {
+      "relation": "depends_on",
+      "id": "power-depth-of-the-trace-quotient"
+    },
+    {
+      "relation": "depends_on",
+      "id": "rank-cost-of-the-trace-unit-quotient"
+    },
+    {
+      "relation": "consults",
+      "id": "rank-one-exponent-of-the-cubic-unit-ratio"
+    }
+  ]
+}

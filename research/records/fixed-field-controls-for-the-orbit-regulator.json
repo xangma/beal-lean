@@ -1,0 +1,50 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "fixed-field-controls-for-the-orbit-regulator",
+  "question": "Do the fixed ambient regulators, finite valuations and bounded power depth bound the normalized covolume of one trace orbit?",
+  "source": "proofs/TraceOrbit.md#fixed-ambient-regulator-and-growing-orbit-covolumes",
+  "based_on": "94ee743b8770194213674807211b744f5f2026e9",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Fix the cubic fields K,J,M,L, the coefficient C and unit u from 17³+2⁷=71² with U=71, j=1, x⁷=A, J=K(x). This is an auxiliary equality with one square. Keep the fixed allowed primes over 3·71 and infinity."
+    },
+    {
+      "role": "extra",
+      "statement": "Allow z in J of norm one to K with the same finite valuations as u and power depth at most two in L modulo torsion. Relative congruences to u at any fixed finite set of finite places may be imposed. Omit the exact binomial formula and inverse trace for z."
+    }
+  ],
+  "claim": "In these fixed fields the normalized covolume in the saturated orbit span of z is bounded above over all these relaxed units by a function of the ambient regulators and fixed finite data.",
+  "connection": "Refutes the proposed regulator comparison on relaxed units. It leaves the genuine binomial orbit and its exact inverse trace constraint open.",
+  "method": "Multiply by increasing powers of an ordinary norm-one unit of J. The fixed valuations over 71 bound extraction and hence the saturation index. Use the Gram identity to force unbounded covolumes and Vandermonde independence to detect failures of the inverse trace.",
+  "outcome": "refuted",
+  "evidence": [
+    {
+      "kind": "counterexample",
+      "covers": "claim",
+      "source": "proofs/TraceOrbit.md#fixed-ambient-regulator-and-growing-orbit-covolumes",
+      "scope": "An infinite family in one field with uniformly bounded indices and arbitrarily large normalized covolumes. Every eight consecutive exponents contain a failure of the inverse trace identity.",
+      "witness": "z_t=u v^t for positive integers t and a nontorsion ordinary unit v of norm one to K in the fixed degree-7 extension J. Replace v by a fixed positive power for any prescribed finite congruences."
+    },
+    {
+      "kind": "computation",
+      "covers": "support",
+      "source": "scripts/verify_binomial_difference_units.py",
+      "command": "python3 -B scripts/verify_binomial_difference_units.py",
+      "domain": "17³+2⁷=71², ζ=14 and α=21,83,107 modulo 211.",
+      "scope": "The residue rows certify the missing seventh root needed to fix the example. The infinite family and rank statements are written arguments."
+    }
+  ],
+  "remaining": "The units need not be binomial trace units. Bound the orbit covolume using the genuine inverse trace or another condition lost on this family.",
+  "related": [
+    {
+      "relation": "depends_on",
+      "id": "heights-in-the-saturated-trace-orbit"
+    },
+    {
+      "relation": "depends_on",
+      "id": "height-of-the-binomial-difference-ratio"
+    }
+  ]
+}

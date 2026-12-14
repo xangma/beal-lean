@@ -1,17 +1,17 @@
 {
   "summary": {
-    "total_records": 457,
+    "total_records": 462,
     "outcomes": {
       "bounded": 4,
       "inconclusive": 41,
       "open": 42,
-      "proved": 360,
-      "refuted": 10
+      "proved": 364,
+      "refuted": 11
     },
     "active_cone_counts": {
-      "proofs": 202,
+      "proofs": 205,
       "lean": 87,
-      "scripts": 106,
+      "scripts": 108,
       "data": 3
     }
   },
@@ -160,6 +160,7 @@
       "proofs/QuadraticPowerDescent.md",
       "proofs/QuarticInertia.md",
       "proofs/RadicalInertia.md",
+      "proofs/RankOneCubicRatio.md",
       "proofs/RationalCubePartitions.md",
       "proofs/RealQuadraticTraces.md",
       "proofs/ReciprocalRadical.md",
@@ -183,6 +184,7 @@
       "proofs/SignedHalfCurves.md",
       "proofs/SimultaneousBinomial.md",
       "proofs/SingleFreyPrime.md",
+      "proofs/SmallTraceGroups.md",
       "proofs/SmallerSummandRoots.md",
       "proofs/SplitYaoSupport.md",
       "proofs/SquareBranchCubeRadical.md",
@@ -202,6 +204,7 @@
       "proofs/ToricIsogenyHeight.md",
       "proofs/TorusClass19.md",
       "proofs/TotalWitnessFailure.md",
+      "proofs/TraceOrbit.md",
       "proofs/TraceUnitHeight.md",
       "proofs/TwiceSquareHalfPowers.md",
       "proofs/TwistedPicardPeriod.md",
@@ -379,6 +382,7 @@
       "scripts/verify_paired_square_targets.py",
       "scripts/verify_power_s_unit.gp",
       "scripts/verify_quartic_inertia.py",
+      "scripts/verify_rank_one_cubic_ratio.py",
       "scripts/verify_rational_cube_partitions.py",
       "scripts/verify_reciprocal_radical.py",
       "scripts/verify_reciprocal_witnesses_v2.py",
@@ -393,6 +397,7 @@
       "scripts/verify_shared_prime_gauss.py",
       "scripts/verify_shared_whole_terms.py",
       "scripts/verify_signed_half_curves.gp",
+      "scripts/verify_small_trace_groups.py",
       "scripts/verify_smaller_summand_roots.gp",
       "scripts/verify_square_branch_cube_radical.py",
       "scripts/verify_square_branch_rational_points.py",
@@ -4193,6 +4198,30 @@
       "remaining": "No effective bound is proved for the largest index at which the three primitive parts can pass all the label conditions. In the finite-place reindexing control, any increase of a first valuation increases the largest prime power in the actual free index. The absence of a bound here is a limitation of the multiplicity comparison."
     },
     {
+      "id": "fixed-field-controls-for-the-orbit-regulator",
+      "outcome": "refuted",
+      "claim": "In these fixed fields the normalized covolume in the saturated orbit span of z is bounded above over all these relaxed units by a function of the ambient regulators and fixed finite data.",
+      "proofs": [
+        "proofs/TraceOrbit.md"
+      ],
+      "lean": [],
+      "scripts": [
+        "scripts/verify_binomial_difference_units.py"
+      ],
+      "data": [],
+      "related": [
+        {
+          "relation": "depends_on",
+          "id": "heights-in-the-saturated-trace-orbit"
+        },
+        {
+          "relation": "depends_on",
+          "id": "height-of-the-binomial-difference-ratio"
+        }
+      ],
+      "remaining": "The units need not be binomial trace units. Bound the orbit covolume using the genuine inverse trace or another condition lost on this family."
+    },
+    {
       "id": "fixed-multipliers-for-two-quadratic-factor-ratios",
       "outcome": "open",
       "claim": "There is an algorithm which, from the ordered dᵢ alone, returns finite lists Tᵢ of pairs in the multiplicative groups K₃^× × Kᵢ^× for i=1,2. For every equality and every choice of its reduced labels there exist i∈{1,2} and (a,b)∈Tᵢ with R₃^m/a∈(K₃×)^{r₃} and Rᵢ^m/b∈(Kᵢ×)^{rᵢ} on the same equality. The lists are independent of all labels, bases and heights.",
@@ -5523,6 +5552,38 @@
         }
       ],
       "remaining": "The general bound still needs placements such as a sparse height or an even height beyond the split theorem, small height labels outside the proved range, and the large-p branch with p on the nonsparse summand and C having no further power of exponent at least three. The fixed-S norm argument leaves the two simultaneous powers on the corrected Lehmer factors there."
+    },
+    {
+      "id": "heights-in-the-saturated-trace-orbit",
+      "outcome": "proved",
+      "claim": "For odd k, h(u)≤(m−1)D_u h(z), h(P)≤2D_u h(z)+2 log 2, and the index in the saturation is at most (m D_u)^(m−1). For all reduced k, t≤2 and 1+h(P)≤exp(8F)(mt)^(128t)(2m h(z))^t. For t=1 the covolume formula in the proof holds, giving a fixed-odd-k equivalence of the normalized covolume and height targets.",
+      "proofs": [
+        "proofs/TraceOrbit.md"
+      ],
+      "lean": [],
+      "scripts": [
+        "scripts/verify_small_trace_groups.py"
+      ],
+      "data": [],
+      "related": [
+        {
+          "relation": "depends_on",
+          "id": "small-groups-for-one-trace-quotient"
+        },
+        {
+          "relation": "depends_on",
+          "id": "power-depth-of-the-trace-quotient"
+        },
+        {
+          "relation": "depends_on",
+          "id": "rank-cost-of-the-trace-unit-quotient"
+        },
+        {
+          "relation": "consults",
+          "id": "rank-one-exponent-of-the-cubic-unit-ratio"
+        }
+      ],
+      "remaining": "An independent upper bound for the normalized covolume or for any nonzero element of this span is missing. The full ambient unit regulator can have higher rank."
     },
     {
       "id": "higher-class-group-quotients-on-yao-curves",
@@ -8083,6 +8144,28 @@
       "remaining": "Distinct odd prime labels with maximum at least eleven can pass this test. If a cube occurs it must be on the even nonsquare term. For a term of odd multiplicity above three the square-branch restrictions need not apply."
     },
     {
+      "id": "power-depth-of-the-trace-quotient",
+      "outcome": "proved",
+      "claim": "Every such D is at most 4 exp(8F)m^129.",
+      "proofs": [
+        "proofs/SmallTraceGroups.md"
+      ],
+      "lean": [],
+      "scripts": [],
+      "data": [],
+      "related": [
+        {
+          "relation": "depends_on",
+          "id": "small-groups-for-one-trace-quotient"
+        },
+        {
+          "relation": "consults",
+          "id": "rank-one-exponent-of-the-cubic-unit-ratio"
+        }
+      ],
+      "remaining": "No small generators independent of the unknown solution have been constructed. No additional signature is excluded."
+    },
+    {
       "id": "power-multiplicities-in-a-rational-cube-partition",
       "outcome": "proved",
       "claim": "For every such n, assignment, seed, label tuple and depth thresholds, one can choose a common integer k≡1 mod 3 so that the primitive additive triple from kP in the same assignment has v_q(|Mᵢ|) divisible by eᵢ and above the prescribed threshold for every q|cᵢ with q≠3. When 3|n the occupied term retains the seed's exact 3-adic valuation. The nonzero terms may be labelled in their original real sign placement.",
@@ -9069,6 +9152,38 @@
         }
       ],
       "remaining": "Each application needs its own rank upper bound and a point meeting the reduction condition. The even-target contradiction does not dispose of all odd n. A nonconstant image leaves the integer power conditions on its rational representatives."
+    },
+    {
+      "id": "rank-one-exponent-of-the-cubic-unit-ratio",
+      "outcome": "proved",
+      "claim": "D≤512 n^4 B^8 and log H≤3 log D+128 n^4 B^8 h(η). The finite multiplicity table gives the exact divisor constraint and an ordinary class and unit test for each candidate D. Rank-one extraction saves at most O(log rad U+log m) in the logarithm of the generator height.",
+      "proofs": [
+        "proofs/RankOneCubicRatio.md"
+      ],
+      "lean": [],
+      "scripts": [
+        "scripts/verify_rank_one_cubic_ratio.py"
+      ],
+      "data": [],
+      "related": [
+        {
+          "relation": "extends",
+          "id": "cubic-trace-unit-and-ramification"
+        },
+        {
+          "relation": "consults",
+          "id": "rank-cost-of-the-trace-unit-quotient"
+        },
+        {
+          "relation": "consults",
+          "id": "relaxed-controls-for-the-cubic-trace-unit"
+        },
+        {
+          "relation": "consults",
+          "id": "least-largest-base-prime-at-positive-radical-exponent"
+        }
+      ],
+      "remaining": "This argument does not supply an independent small generator or exclude the genuine branch."
     },
     {
       "id": "rank-required-at-exponent-nineteen",
@@ -10491,6 +10606,31 @@
         }
       ],
       "remaining": "Heights above R^6 can still fail the pair test subject to R<6H^(1/7). Even where guaranteed, the pair's witnesses alone do not exclude an equality or force a forbidden prime divisor of a designated base."
+    },
+    {
+      "id": "small-groups-for-one-trace-quotient",
+      "outcome": "proved",
+      "claim": "For every such choice, 1+h(P)≤exp(8F)(mr)^(128r) ∏ h(η_i). No factor exponential in the cyclotomic degree is required at a large local value of P.",
+      "proofs": [
+        "proofs/SmallTraceGroups.md",
+        "proofs/TraceUnitHeight.md"
+      ],
+      "lean": [],
+      "scripts": [
+        "scripts/verify_small_trace_groups.py"
+      ],
+      "data": [],
+      "related": [
+        {
+          "relation": "depends_on",
+          "id": "linear-companion-cost-from-conjugate-trace-units"
+        },
+        {
+          "relation": "depends_on",
+          "id": "rank-cost-of-the-trace-unit-quotient"
+        }
+      ],
+      "remaining": "No small generators independent of the unknown solution have been constructed. No additional signature is excluded."
     },
     {
       "id": "smaller-conditional-abc-cutoff-for-three-powers",
@@ -12180,6 +12320,9 @@
         "proofs/CubicTraceUnit.md",
         "proofs/GlobalRootHeight.md",
         "proofs/LeastBasePrime.md",
+        "proofs/RankOneCubicRatio.md",
+        "proofs/SmallTraceGroups.md",
+        "proofs/TraceOrbit.md",
         "proofs/TraceUnitHeight.md"
       ],
       "lean": [],
@@ -12213,9 +12356,25 @@
         {
           "relation": "consults",
           "id": "relaxed-controls-for-the-cubic-trace-unit"
+        },
+        {
+          "relation": "consults",
+          "id": "small-groups-for-one-trace-quotient"
+        },
+        {
+          "relation": "consults",
+          "id": "rank-one-exponent-of-the-cubic-unit-ratio"
+        },
+        {
+          "relation": "consults",
+          "id": "heights-in-the-saturated-trace-orbit"
+        },
+        {
+          "relation": "consults",
+          "id": "fixed-field-controls-for-the-orbit-regulator"
         }
       ],
-      "remaining": "Remove the positive factor m in the new upper bound. The orbit has rank m−1 and the stated logarithmic form estimate applied to the full group retains at least order m log m in the logarithm of its prefactor. A generator bound for a smaller group would need to be independent of h(P)."
+      "remaining": "An independent upper bound on the height of one nontorsion element in the saturated orbit or on the normalized orbit covolume is missing. Optimizing generators alone leaves the original unknown height. A further argument would still be needed when all base supports grow."
     },
     {
       "id": "unit-pairs-on-rational-powers-of-the-seed-ratios",

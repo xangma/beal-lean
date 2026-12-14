@@ -1,0 +1,45 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "power-depth-of-the-trace-quotient",
+  "question": "How much can extracting a power from the trace unit or its conjugate quotient save for every smaller exponent k?",
+  "source": "proofs/SmallTraceGroups.md#power-depth-and-the-remaining-problem",
+  "based_on": "94ee743b8770194213674807211b744f5f2026e9",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Primitive positive sum of nonunit powers U^a,V^k,Z^m in any placement with independently reduced labels, m>k prime. Write V^k−εU^a=δZ^m, α^k=εU^a, ζ primitive of order k, K=ℚ(ζ,α), b=[K:ℚ], d=log rad U, F=b(d+log k)."
+    },
+    {
+      "role": "extra",
+      "statement": "A=(V−ζ^j α)/(V−α) is not an mth power in K for the chosen j=1 or 2. Let x^m=A, ξ primitive of order m, M=K(ξ), J=K(x), L=M(x), τ fix M with τ(x)=ξx, P=1/(1−x), u=P^m−(P−1)^m and γ=τ(u)/τ⁻¹(u). Use absolute logarithmic heights."
+    },
+    {
+      "role": "extra",
+      "statement": "Suppose γ or u equals a Dth power in L up to torsion, D a positive integer."
+    }
+  ],
+  "claim": "Every such D is at most 4 exp(8F)m^129.",
+  "connection": "The reduction in generator height through extraction alone is at most a factor polynomial in m and rad U at fixed k. It cannot supply a generator height bound independently of the solution.",
+  "method": "Apply the one-generator comparison and cancel the unknown height via h(γ)≤4m h(P). Divisibility of u passes to its quotient.",
+  "outcome": "proved",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "proofs/SmallTraceGroups.md#power-depth-and-the-remaining-problem",
+      "scope": "Inequality (5) for every possible exponent of extraction in L, including torsion factors."
+    }
+  ],
+  "remaining": "No small generators independent of the unknown solution have been constructed. No additional signature is excluded.",
+  "related": [
+    {
+      "relation": "depends_on",
+      "id": "small-groups-for-one-trace-quotient"
+    },
+    {
+      "relation": "consults",
+      "id": "rank-one-exponent-of-the-cubic-unit-ratio"
+    }
+  ]
+}

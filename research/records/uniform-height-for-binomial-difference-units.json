@@ -26,7 +26,7 @@
   ],
   "claim": "Are there effective absolute C₀,b>0 such that every input on the missing-root branch admits a choice of x,y with log(1+h(t)) ≤ C₀ k^b d + C₀ log m?",
   "connection": "This would give log log H ≪ k^max(b,2) d. At a minimizing base it would imply the desired estimate polynomial in 1/ρ and linear in P*, where ρ=log rad(UVZ)/log H. Even this would allow unbounded P* and isolated counterexamples.",
-  "method": "See proofs/BealStrategyReview.md for the comparison with other approaches. Test whether one can bound the height of these particular S-units in fields of growing degree. In rank two the normalized trace recovers w and both norms are constant in the bases. Track the dependence on m before substituting the bound on log m. In degree m test the unit P^m−(P−1)^m, with P=1/(1−x), using the exact denominator U^a of the rational kth power recovered from its normalized trace. The partial norms of t,1−t are proportional in rank two. Compare two conjugates of a single trace unit using the smaller field for the generating group and the ramification restriction for the regulator.",
+  "method": "See proofs/BealStrategyReview.md for the comparison with other approaches. Test whether one can bound the height of these particular S-units in fields of growing degree. In rank two the normalized trace recovers w and both norms are constant in the bases. Track the dependence on m before substituting the bound on log m. In degree m test the unit P^m−(P−1)^m, with P=1/(1−x), using the exact denominator U^a of the rational kth power recovered from its normalized trace. The partial norms of t,1−t are proportional in rank two. Compare two conjugates of a single trace unit using the smaller field for the generating group and the ramification restriction for the regulator. Project a single quotient by the quadratic character modulo m to reduce the local prime norm, then compare arbitrary generators and project their orbit using the stabilizer of x. Test the exact inverse trace relation together with the unit constraints since the ambient regulator comparison fails on relaxed inputs.",
   "outcome": "open",
   "evidence": [
     {
@@ -58,9 +58,33 @@
       "covers": "support",
       "source": "proofs/CubicTraceUnit.md",
       "scope": "When the companion power is relaxed, the exact denominator and unit data admit unbounded height at fixed m and d. The controls ramify at extra primes."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "proofs/SmallTraceGroups.md",
+      "scope": "Any proposed generators give a bound with their product of heights and a rank cost. No independent small generators are supplied."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "proofs/RankOneCubicRatio.md",
+      "scope": "A Frobenius lift bounds extraction independently of H in the irrational cubic case."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "proofs/TraceOrbit.md",
+      "scope": "Every nontorsion element of the saturated orbit controls P up to explicit costs. For odd k the height question can be expressed via the normalized covolume in the orbit span."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "proofs/TraceOrbit.md#fixed-ambient-regulator-and-growing-orbit-covolumes",
+      "scope": "The ambient regulator and finite data alone leave the orbit covolume unbounded. The exact inverse trace can fail."
     }
   ],
-  "remaining": "Remove the positive factor m in the new upper bound. The orbit has rank m−1 and the stated logarithmic form estimate applied to the full group retains at least order m log m in the logarithm of its prefactor. A generator bound for a smaller group would need to be independent of h(P).",
+  "remaining": "An independent upper bound on the height of one nontorsion element in the saturated orbit or on the normalized orbit covolume is missing. Optimizing generators alone leaves the original unknown height. A further argument would still be needed when all base supports grow.",
   "related": [
     {
       "relation": "depends_on",
@@ -89,6 +113,22 @@
     {
       "relation": "consults",
       "id": "relaxed-controls-for-the-cubic-trace-unit"
+    },
+    {
+      "relation": "consults",
+      "id": "small-groups-for-one-trace-quotient"
+    },
+    {
+      "relation": "consults",
+      "id": "rank-one-exponent-of-the-cubic-unit-ratio"
+    },
+    {
+      "relation": "consults",
+      "id": "heights-in-the-saturated-trace-orbit"
+    },
+    {
+      "relation": "consults",
+      "id": "fixed-field-controls-for-the-orbit-regulator"
     }
   ]
 }
