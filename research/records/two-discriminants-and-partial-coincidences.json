@@ -1,0 +1,62 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "two-discriminants-and-partial-coincidences",
+  "question": "How much of each term forces distinct reductions, and which primes enter the difference ratio height?",
+  "source": "proofs/TwoBinomialDiscriminants.md",
+  "based_on": "f78a04824c7b2ebce3839e8591ae19f9ca35ce48",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Primitive positive equality V^k−εN=δZ^m in nonunit terms N=U^a,V^k,Z^m with signs in any placement, a>2, k four or an odd prime, m>k+1 prime, H the largest term. Put α^k=εN, ζ primitive of order k, K=Q(ζ,α) and Y=log max(V,|α|)."
+    },
+    {
+      "role": "extra",
+      "statement": "The binomial factors V−ζ^i α have mth roots β_i in K. For L=N use c_i=β_i and for L=V^k use c_i=ζ^(li)β_{−i}, lm≡1 mod k."
+    },
+    {
+      "role": "setting",
+      "statement": "For q|L count coincident pairs among the c_i at any place above q. G_L contains full prime powers with no coincidence and R_L is the radical on primes with some but not all coincidences. W is the product of primes where v_q(N) is not divisible by k. Put b=k(k−1)/2, T=(Y+log 2)/m, C=log(k)/(k−1), d_L=log(2 W R_L)."
+    },
+    {
+      "role": "reported",
+      "statement": "The existing difference ratio bound and recovery apply once the field discriminant and the set of places are bounded.",
+      "source": "proofs/GlobalRootHeight.md#explicit-height-of-the-difference-ratio"
+    }
+  ],
+  "claim": "For each L, log(G_L)/k ≥ Y−(b+2k)T−bC−(k+2)log 2−1_{m|L}log m. Both G_L≥√H if m≥16k² log₂(k) with base two. Also log log H≤100k³d_L+log(25k)+3 log m, hence ≤128k³d_L if R_L>1.",
+  "connection": "On the root branch this forces prime powers with prescribed Frobenius types on both terms. Only the field support and partial coincidences enter the unit bound, independent of the 57-pair table.",
+  "method": "Rotate and reindex the extracted roots. Compare the two Vandermonde determinants with pairwise depths at finite places and conjugate moduli at infinity. Common depths cancel from the normalized difference ratios.",
+  "outcome": "proved",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "proofs/TwoBinomialDiscriminants.md",
+      "scope": "Both rows for every stated label and sign, including characteristic m, the factor degree tests, explicit mass and reduced support estimates."
+    },
+    {
+      "kind": "computation",
+      "covers": "support",
+      "source": "scripts/verify_binomial_chords.py",
+      "command": "python3 -B scripts/verify_binomial_chords.py",
+      "domain": "Every nonzero V outside the kth roots of unity at (k,m,p)=(3,5,13),(4,7,17),(5,7,31),(7,11,29),(11,13,23), α=1. All affine index shifts and invertible slopes modulo these k.",
+      "scope": "156 finite-field rows check the rotation, nonzero determinants and normalization. These do not certify any candidate equality."
+    }
+  ],
+  "remaining": "The root condition can fail. The inequalities alone do not force partial coincidences or prohibit large products of primes with permitted splitting.",
+  "related": [
+    {
+      "relation": "extends",
+      "id": "ramified-binomial-classes-and-distinct-reductions"
+    },
+    {
+      "relation": "depends_on",
+      "id": "double-log-height-from-three-binomial-factors"
+    },
+    {
+      "relation": "depends_on",
+      "id": "mass-of-order-primes-from-a-binomial-factor-root"
+    }
+  ]
+}

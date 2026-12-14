@@ -1,0 +1,70 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "required-binomial-reductions-on-both-terms",
+  "question": "Can the same candidate be forced to realize every reduction configuration without reflection symmetry on both terms?",
+  "source": "proofs/RequiredBinomialReductions.md",
+  "based_on": "f78a04824c7b2ebce3839e8591ae19f9ca35ce48",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Primitive positive equality V^k−εN=δZ^m in nonunit terms N=U^a,V^k,Z^m with signs in any placement, a>2, k four or an odd prime, m>k+1 prime, H the largest term. Put α^k=εN, ζ primitive of order k, K=Q(ζ,α) and Y=log max(V,|α|)."
+    },
+    {
+      "role": "extra",
+      "statement": "The binomial factors V−ζ^i α have mth roots β_i in K. For L=N use c_i=β_i and for L=V^k use c_i=ζ^(li)β_{−i}, lm≡1 mod k."
+    },
+    {
+      "role": "setting",
+      "statement": "For q|L take the multiset of exponents of the reductions of c_i/c_0 in μ_m, up to common affine change over F_m, with all zeros at m. For a configuration without a reflection x↦b−x write u for its number of ordered lists starting with zero."
+    },
+    {
+      "role": "extra",
+      "statement": "n=m^(k−1), r=8kn and Y≥100 n² r² log(2mnr)."
+    },
+    {
+      "role": "reported",
+      "source": "proofs/RamifiedBinomialClasses.md",
+      "statement": "For the example at k=7,m=73, N=73^e d^7, e≥3, 7∤e, 73∤d, the existing class certificate gives extraction."
+    }
+  ],
+  "claim": "On each row each such configuration has sum of (v_q(L)/k) log q at least uY/(2n). Both bases require a partial coincidence prime 1 mod m, and one distinct prime 1 mod km per orbit of k-element subsets with trivial affine stabilizer. In that example Y≥10^52 forces at least 309895 distinct primes 1 mod 511 on each of d and V, plus a separate prime 1 mod 73.",
+  "connection": "Forces partial coincidences beyond the split case at explicit large height, so the reduced support bound absorbs log m. Also forces many distinct prime divisors as m grows at fixed k.",
+  "method": "Impose Taylor contact on all other lists in the simultaneous radical function field. Use a rotation product to protect specialization by height. Complex conjugation forces a reflection when the parameter is small at infinity, so those places contribute the missing size in the norm comparison.",
+  "outcome": "proved",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "proofs/RequiredBinomialReductions.md",
+      "scope": "All stated labels and both rows, finite and infinite places, the explicit threshold, distinct prime implications and count for triples. Includes the seven-element stabilizer count at m=73."
+    },
+    {
+      "kind": "computation",
+      "covers": "support",
+      "source": "scripts/verify_binomial_chords.py",
+      "command": "python3 -B scripts/verify_binomial_chords.py",
+      "domain": "All k-element subsets for k=3 with primes 5≤m≤31 and (k,m)=(4,7),(5,7). All 0≤s≤m^(k−1) for each pair. Also the inclusion-exclusion formula and a rational exponential estimate at (7,73).",
+      "scope": "6100 dimension and degree bounds, singleton reflection checks and affine orbit enumeration including three free orbits at (3,23). The auxiliary polynomials are constructed in the proof only. Verifies 309895 orbits by the formula and Y₀<10^52."
+    }
+  ],
+  "remaining": "Requires extraction in the original field and a large height. No bound is obtained on the available number of primes of the prescribed types.",
+  "related": [
+    {
+      "relation": "depends_on",
+      "id": "two-discriminants-and-partial-coincidences"
+    },
+    {
+      "relation": "extends",
+      "id": "size-of-the-cubic-reference-split-part"
+    },
+    {
+      "relation": "consults",
+      "id": "asymmetric-coincidences-at-equal-exponents"
+    },
+    {
+      "relation": "depends_on",
+      "id": "ramified-binomial-classes-and-distinct-reductions"
+    }
+  ]
+}

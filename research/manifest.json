@@ -1,17 +1,17 @@
 {
   "summary": {
-    "total_records": 476,
+    "total_records": 480,
     "outcomes": {
       "bounded": 4,
       "inconclusive": 41,
       "open": 42,
-      "proved": 378,
+      "proved": 382,
       "refuted": 11
     },
     "active_cone_counts": {
-      "proofs": 219,
+      "proofs": 223,
       "lean": 87,
-      "scripts": 119,
+      "scripts": 121,
       "data": 3
     }
   },
@@ -59,6 +59,7 @@
       "proofs/CubicPhaseContact.md",
       "proofs/CubicRamifiedExclusion.md",
       "proofs/CubicReferenceDifference.md",
+      "proofs/CubicSplitMass.md",
       "proofs/CubicSupport.md",
       "proofs/CubicTargetAtThree.md",
       "proofs/CubicTraceUnit.md",
@@ -180,6 +181,7 @@
       "proofs/ReciprocalWitnesses.md",
       "proofs/ReciprocalWitnessesV2.md",
       "proofs/RemainderMedian.md",
+      "proofs/RequiredBinomialReductions.md",
       "proofs/RetainedPrimeAllocations.md",
       "proofs/RetainedPrimeHeight.md",
       "proofs/RootUnitPairs.md",
@@ -200,6 +202,7 @@
       "proofs/SingleFreyPrime.md",
       "proofs/SmallTraceGroups.md",
       "proofs/SmallerSummandRoots.md",
+      "proofs/SplitBinomialChords.md",
       "proofs/SplitYaoSupport.md",
       "proofs/SquareBranchCubeRadical.md",
       "proofs/SquareBranchRationalPoints.md",
@@ -222,6 +225,7 @@
       "proofs/TraceUnitHeight.md",
       "proofs/TwiceSquareHalfPowers.md",
       "proofs/TwistedPicardPeriod.md",
+      "proofs/TwoBinomialDiscriminants.md",
       "proofs/TwoFreyTargetPrimes.md",
       "proofs/TwoWitnessExponents.md",
       "proofs/UniformParity.md",
@@ -329,6 +333,7 @@
     "scripts": [
       "scripts/fourth_power_covers.py",
       "scripts/verify_base_divisor_orders.py",
+      "scripts/verify_binomial_chords.py",
       "scripts/verify_binomial_difference_units.py",
       "scripts/verify_binomial_gap.py",
       "scripts/verify_binomial_height_gap.py",
@@ -353,6 +358,7 @@
       "scripts/verify_cubic_phase_contact.py",
       "scripts/verify_cubic_ramified.gp",
       "scripts/verify_cubic_reference_difference.py",
+      "scripts/verify_cubic_split_mass.py",
       "scripts/verify_cubic_target_conductors.gp",
       "scripts/verify_cubic_trace_unit.py",
       "scripts/verify_cubic_unit_heights.py",
@@ -1075,6 +1081,30 @@
       "data": [],
       "related": [],
       "remaining": "The field depends on the bases. An independent obstruction to that quotient or a proof for the cases failing a test is still required."
+    },
+    {
+      "id": "asymmetric-coincidences-at-equal-exponents",
+      "outcome": "proved",
+      "claim": "Each of |U| and |V| has a prime q∤km with f=ord_k(q) odd and m|q^f−1. In the corresponding orientation some pair of extracted roots coincides but its conjugate pair does not at a place over q. If k−1 is a power of two, each base has its own q≡1 mod km.",
+      "proofs": [
+        "proofs/SplitBinomialChords.md"
+      ],
+      "lean": [],
+      "scripts": [
+        "scripts/verify_binomial_chords.py"
+      ],
+      "data": [],
+      "related": [
+        {
+          "relation": "depends_on",
+          "id": "two-discriminants-and-partial-coincidences"
+        },
+        {
+          "relation": "extends",
+          "id": "mass-of-order-primes-from-a-binomial-factor-root"
+        }
+      ],
+      "remaining": "No upper bound on the forced primes. Extraction is not automatic for general k. The cubic application here assumes 3∤Z."
     },
     {
       "id": "at-most-four-dyadic-moves-between-three-power-equalities",
@@ -10095,6 +10125,39 @@
       "remaining": "With three distinct labels an additional p-th root on a different term has yet to be forced. Detecting order p modulo this prime of G also gives no p-th root of the third term."
     },
     {
+      "id": "required-binomial-reductions-on-both-terms",
+      "outcome": "proved",
+      "claim": "On each row each such configuration has sum of (v_q(L)/k) log q at least uY/(2n). Both bases require a partial coincidence prime 1 mod m, and one distinct prime 1 mod km per orbit of k-element subsets with trivial affine stabilizer. In that example Y≥10^52 forces at least 309895 distinct primes 1 mod 511 on each of d and V, plus a separate prime 1 mod 73.",
+      "proofs": [
+        "proofs/RamifiedBinomialClasses.md",
+        "proofs/RequiredBinomialReductions.md"
+      ],
+      "lean": [],
+      "scripts": [
+        "scripts/verify_binomial_chords.py"
+      ],
+      "data": [],
+      "related": [
+        {
+          "relation": "depends_on",
+          "id": "two-discriminants-and-partial-coincidences"
+        },
+        {
+          "relation": "extends",
+          "id": "size-of-the-cubic-reference-split-part"
+        },
+        {
+          "relation": "consults",
+          "id": "asymmetric-coincidences-at-equal-exponents"
+        },
+        {
+          "relation": "depends_on",
+          "id": "ramified-binomial-classes-and-distinct-reductions"
+        }
+      ],
+      "remaining": "Requires extraction in the original field and a large height. No bound is obtained on the available number of primes of the prescribed types."
+    },
+    {
       "id": "residue-degree-weights-in-the-common-trace-norm",
       "outcome": "proved",
       "claim": "For every such equality and good ℓ, let Iₐ indicate a nonidentity reduction for each intrinsic root. The normalized norm exponent is vℓ(E) times the product of the intrinsic Iₐ and of (rₐ−1)/rₐ for all missing slots. The contribution satisfying both rational Frobenius signs equals that exponent times the product of the indicators rₐ | ℓ−χₐ(ℓ) over missing slots. The total good part is the full intrinsic-support part of E to the power ∏_{a∈J}(1−1/rₐ); the signed part restricts that same support by all missing signs. The field has degree ∏_{a∈J}rₐ over K. Above a place of K of degree f₀, a residue tuple with nonidentity missing coordinates S has relative degree lcm_{a∈S} ord_{rₐ}(ℓ^f₀). Every contributing valuation before squaring has exact depth vℓ(E)/2 divisible by s/gcd(2,s).",
@@ -10917,6 +10980,35 @@
         }
       ],
       "remaining": "Heights above R^6 can still fail the pair test subject to R<6H^(1/7). Even where guaranteed, the pair's witnesses alone do not exclude an equality or force a forbidden prime divisor of a designated base."
+    },
+    {
+      "id": "size-of-the-cubic-reference-split-part",
+      "outcome": "proved",
+      "claim": "G≤1771·2^20 V^(20/23). For every permutation and common scaling invariant subset S of the 23³ exponent triples, assign exceptional primes to zero. If H=log V≥10^11 r²(1+log r), r a positive integer, the log mass of its full prime powers divided by H differs from |S|/12167 by at most 4/r. In particular G has effective leading fraction 9240/12167, optimal for the stated common contact bound. At H≥2·10^17 all 70 good orbits must occur.",
+      "proofs": [
+        "proofs/CubicReferenceDifference.md",
+        "proofs/CubicSplitMass.md"
+      ],
+      "lean": [],
+      "scripts": [
+        "scripts/verify_cubic_split_mass.py"
+      ],
+      "data": [],
+      "related": [
+        {
+          "relation": "extends",
+          "id": "prime-powers-in-the-cubic-reference-difference"
+        },
+        {
+          "relation": "consults",
+          "id": "contact-after-clearing-both-cubic-root-phases"
+        },
+        {
+          "relation": "consults",
+          "id": "infinite-places-of-the-cubic-comparison-at-23"
+        }
+      ],
+      "remaining": "The fraction 9240/12167 exceeds 17/23. No obstruction here prevents all required orbits from occurring. An independent incompatibility or height bound is still needed."
     },
     {
       "id": "small-groups-for-one-trace-quotient",
@@ -12171,6 +12263,35 @@
         }
       ],
       "remaining": "Prime selection alone leaves both primes unbounded. The subsequent all-height exclusion uses the level of the whole cubic target opposite the deep three-input."
+    },
+    {
+      "id": "two-discriminants-and-partial-coincidences",
+      "outcome": "proved",
+      "claim": "For each L, log(G_L)/k ≥ Y−(b+2k)T−bC−(k+2)log 2−1_{m|L}log m. Both G_L≥√H if m≥16k² log₂(k) with base two. Also log log H≤100k³d_L+log(25k)+3 log m, hence ≤128k³d_L if R_L>1.",
+      "proofs": [
+        "proofs/GlobalRootHeight.md",
+        "proofs/TwoBinomialDiscriminants.md"
+      ],
+      "lean": [],
+      "scripts": [
+        "scripts/verify_binomial_chords.py"
+      ],
+      "data": [],
+      "related": [
+        {
+          "relation": "extends",
+          "id": "ramified-binomial-classes-and-distinct-reductions"
+        },
+        {
+          "relation": "depends_on",
+          "id": "double-log-height-from-three-binomial-factors"
+        },
+        {
+          "relation": "depends_on",
+          "id": "mass-of-order-primes-from-a-binomial-factor-root"
+        }
+      ],
+      "remaining": "The root condition can fail. The inequalities alone do not force partial coincidences or prohibit large products of primes with permitted splitting."
     },
     {
       "id": "two-exponents-from-the-squarefree-part-of-the-product",
