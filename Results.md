@@ -891,6 +891,10 @@ python3 -B verify_binomial_gap.py
 uv run --with-requirements research/requirements.txt python -B verify_research_records.py
 ```
 
+## One simultaneous denominator per cubic phase
+
+For each exponent-23 phase there is at most one primitive rational pair of common denominator $q\ge2^{30}$ within $2^{38}q^{-23/2}$ of both targets. A two-point polynomial comparison works for unbounded height ratios. The surviving branch has at most 22 candidates across both signs and all $j$. The single remaining possibility in each phase has no upper height bound here. [Proof and diagonal limitation](CubicPhaseUniqueness.md) · [Research record](research/records/one-simultaneous-denominator-per-cubic-phase.json)
+
 ## A finite exclusion for the simultaneous trace denominator
 
 For the surviving $a=1+69j$ class at exponent 23, the normalized trace denominator satisfies $q>2^{145000}$ and hence $V>10^{1000000}$. Four determinant certificates per phase exclude the entire required range up to that endpoint. [Proof and bounds](CubicDenominatorCutoff.md) · [Research record](research/records/finite-exclusion-for-the-simultaneous-trace-denominator.json)

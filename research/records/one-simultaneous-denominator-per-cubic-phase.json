@@ -1,0 +1,29 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "one-simultaneous-denominator-per-cubic-phase",
+  "question": "Can simultaneous approximations to one exponent-23 phase recur at arbitrarily separated heights beyond the finite cutoff?",
+  "source": "CubicPhaseUniqueness.md",
+  "based_on": "fd341574c18f4719084c48faef013ea8a658077b",
+  "hypotheses": [
+    {"role": "setting", "statement": "For each of the 23 fixed target pairs U,W, test all primitive triples of integers q,p,r with q≥2^30 and both errors below 2^38 q^(−23/2). No arithmetic equation is assumed for this count."},
+    {"role": "reported", "source": "CubicDenominatorCutoff.md#four-certificates-per-phase", "statement": "The 92 determinant certificates exclude q through 2^145000 for the summed approximation."},
+    {"role": "reported", "source": "CubicTraceDenominator.md#a-test-on-one-candidate", "statement": "For application take P=8388607, θ=∛P, a=1+69j with j≥1 and h=−εP^j. Use primitive positive Z^23=V³+Ph^69 with V³>P^(2.01a) and (1+θ)c^23=V+h^23 θ in the pure cubic field, 2N(c)=Z."}
+  ],
+  "claim": "At most one primitive triple meets the simultaneous approximation test per phase, with no upper cutoff. Across all j and both signs the surviving branch contains at most 22 candidates. Reusing one point in the polynomial comparison gives at most d/23 contact for nonzero diagonal degree d.",
+  "connection": "This explicit count for unbounded heights needs no supplied prime profile. It cannot exclude a lone candidate or bound its height.",
+  "method": "Pass to a ratio of two cubic linear forms approaching roots of the same degree-23 binomial at all embeddings. Construct an auxiliary polynomial of bidegree (23n+3,3) by interpolation. A four-column Wronskian forces a surviving derivative. Compare two heights by the integral norm and test the diagonal restriction separately.",
+  "outcome": "proved",
+  "evidence": [
+    {"kind": "written_proof", "covers": "claim", "source": "CubicPhaseUniqueness.md", "scope": "Uniform comparison for all height ratios occurring after the finite certificates, including coefficient growth, contact, Wronskian nonvanishing, application to the stated branch and the single-point cost."},
+    {"kind": "computation", "covers": "support", "source": "verify_cubic_phase_uniqueness.py", "command": "python3 -B verify_cubic_phase_uniqueness.py", "domain": "Simple cubic residues at 277, exact coefficient and symbolic Wronskian checks for n=1 through 10, and affine exponent margins from n=3 onward.", "scope": "Checks finite identities and constants. The written interpolation argument covers unbounded n."},
+    {"kind": "computation", "covers": "support", "source": "verify_cubic_denominator_cutoff.py", "command": "uv run verify_cubic_denominator_cutoff.py", "domain": "All 23 phases and four bands from 2^30 through 2^145000.", "scope": "Earlier 92 projected determinant certificates used before the uniform comparison."},
+    {"kind": "written_proof", "covers": "support", "source": "CubicPadeInfinity.md#gain-when-t-is-zero", "scope": "Excludes the centered phase in conjunction with the surviving size gap."}
+  ],
+  "remaining": "The count is explicit but gives no upper bound for the first denominator in a phase. The direct diagonal estimate does not rule out an isolated solution. No unrestricted Beal conclusion.",
+  "related": [
+    {"relation": "depends_on", "id": "finite-exclusion-for-the-simultaneous-trace-denominator"},
+    {"relation": "extends", "id": "the-recovered-trace-as-a-simultaneous-denominator"},
+    {"relation": "depends_on", "id": "infinite-places-of-the-cubic-comparison-at-23"}
+  ]
+}
