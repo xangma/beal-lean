@@ -891,6 +891,10 @@ python3 -B verify_binomial_gap.py
 uv run --with-requirements research/requirements.txt python -B verify_research_records.py
 ```
 
+## Size of the cubic reference split part
+
+In the surviving class, the product $G$ of the full prime powers with distinct nontrivial component roots satisfies $G\le1771\cdot2^{20}V^{20/23}$ and $\log G/\log V=9240/12167+o(1)$ effectively. For $\log V\ge2\cdot10^{17}$ all 70 permutation and scaling orbits must occur. This leading fraction is compatible with the earlier lower bound and optimal for the tested common contact comparison. [Proof and thresholds](CubicSplitMass.md) · [Research record](research/records/size-of-the-cubic-reference-split-part.json)
+
 ## Prime powers in the cubic reference difference
 
 In the surviving review class $a=1+69j$, the part of $V+\varepsilon P^{23j}$ supported on completely split primes $q\equiv1\bmod69$ exceeds $(P/2048)V^{17/23}$, even requiring three distinct nontrivial component roots. The norm and index of integral elements control coincidences. Separate local solutions exist for both parities of $Z$ at every finite set of primes. [Proof and exact depths](CubicReferenceDifference.md) · [Research record](research/records/prime-powers-in-the-cubic-reference-difference.json)

@@ -1,0 +1,26 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "size-of-the-cubic-reference-split-part",
+  "question": "How large can the completely split part G of the cubic reference difference be under the simultaneous coefficient equations and the actual archimedean size gap?",
+  "source": "CubicSplitMass.md",
+  "based_on": "32c3b42886c915ffddee1a89e385bf41e32e0e91",
+  "hypotheses": [
+    {"role": "setting", "statement": "P=8388607, θ=∛P, a=1+69j with j≥1, h=−εP^j. Pairwise coprime positive V,P,Z satisfy V³−εP^a=Z^23 for either sign. R=V−h^23. G includes full prime powers in R away from 2,3,23 with distinct nonidentity reductions of the three c_i/h."},
+    {"role": "reported", "source": "CubicReferenceDifference.md#a-necessary-split-part", "statement": "Use the surviving class inputs V³>P^(2.01a) and (1+θ)c^23=V+h^23 θ for c in the pure cubic field. In particular N(c)=Z/2 and 2c is integral. No extra archimedean phase assumption."}
+  ],
+  "claim": "G≤1771·2^20 V^(20/23). For every permutation and common scaling invariant subset S of the 23³ exponent triples, assign exceptional primes to zero. If H=log V≥10^11 r²(1+log r), r a positive integer, the log mass of its full prime powers divided by H differs from |S|/12167 by at most 4/r. In particular G has effective leading fraction 9240/12167, optimal for the stated common contact bound. At H≥2·10^17 all 70 good orbits must occur.",
+  "connection": "An upper bound below the previous lower exponent would exclude large candidates in the surviving class. The resulting precise fraction leaves the class open but forces many distinct completely split primes for sufficiently large inputs.",
+  "method": "Use a symmetric third divided difference for a direct bound. Construct small auxiliary polynomials on the simultaneous three-radical curve with high contact on any invariant subset. Use a formal rotation product and the archimedean gap to ensure nonvanishing at the actual specialization. Apply integral norms to both the subset and its complement.",
+  "outcome": "proved",
+  "evidence": [
+    {"kind": "written_proof", "covers": "claim", "source": "CubicSplitMass.md", "scope": "Uniform degree-20 bound, effective estimates for every invariant subset, exceptional depths, specialization, threshold for 70 distinct primes and sharp leading contact cost. No assumption of independent root choices at the integer point."},
+    {"kind": "computation", "covers": "support", "source": "verify_cubic_split_mass.py", "command": "python3 -B verify_cubic_split_mass.py", "domain": "All ordered distinct nonzero triples modulo 23, degree-20 complete homogeneous polynomial in four variables, s=0 through 12167 at r=1,2,23,500 and numerical envelopes.", "scope": "Checks the 70 orbits, product refinement, integral alternant identity, coefficient margins and 48672 dimension inequalities. No candidate search or large matrix construction."}
+  ],
+  "remaining": "The fraction 9240/12167 exceeds 17/23. No obstruction here prevents all required orbits from occurring. An independent incompatibility or height bound is still needed.",
+  "related": [
+    {"relation": "extends", "id": "prime-powers-in-the-cubic-reference-difference"},
+    {"relation": "consults", "id": "contact-after-clearing-both-cubic-root-phases"},
+    {"relation": "consults", "id": "infinite-places-of-the-cubic-comparison-at-23"}
+  ]
+}
