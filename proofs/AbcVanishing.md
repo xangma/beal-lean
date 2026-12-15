@@ -6,7 +6,7 @@ For a primitive positive integer equality $X+Y=H$, $X\le Y$, assume the three te
 $$
  \log H < 2^{10603537275271177900005},\qquad H<2^{2^{2^{74}}}.
 $$
-All logarithms without a base are natural. This improves the earlier tower entry 79 on the remaining Beal signatures. It leaves a finite interval far beyond the known search.
+All logarithms without a base are natural. This improves the earlier tower entry 79 on the remaining Beal signatures. The Beal application has been superseded by the [external proof](BealComparison.md). See [three power factors](OrdinaryTest.md) for a broader application.
 
 ## The point at which to change the proof
 
@@ -53,7 +53,7 @@ $$
 $$
 Thus $h/M\le L\log q\le (1+1/M)h/M$. Give each old variable of integer value $a_i$ the scaled value $a_i Z^{w_i}$. For each of the three relations homogenize to its maximum monomial weight using $Z$ of weight one. The resulting relations vanish and their degrees are at most $513M$.
 
-For a test polynomial $A$ (write $H$ as $X+Y$), let $d_f$ be its maximum monomial weight and $A^*$ its homogenization. Choose
+For a test polynomial $A$ (write $H$ as $X+Y$), let $d_f$ be its maximum monomial weight, taking $d_H=M$ for $X+Y$ even if $w_Y<M$, and $A^*$ its homogenization. Choose
 $$
  b_f=\lfloor\log A_f/\log q\rfloor,\qquad
  T_f=A_f/q^{b_f},\qquad R_f=q^{b_f}/q^{Ld_f}.
@@ -100,7 +100,7 @@ Finally apply `splitUnity` with $z=[Z]$, $t=[T_f]$, $c=[C_0]$, $d=[C_1]\prod_{i\
 $$
                   1=z^{S-l_j}A+t^gB+rE
 $$
-with coefficient degrees at most $6(S-l_j+g)$. Indeed each bracketed symbol has ordinary polynomial degree $\ell^m$, so use $D=6\ell^m$ in Lean and divide degrees by $\ell^m$. For the filtered span use `cancelScale` with $L_{\rm norm}=\ell^m$ and integer monomial weights $\ell^a$ on coordinate $a$, taking a polynomial’s maximum with zero included. The weight of a product is at most the sum and each weight is at most ordinary degree times $L_{\rm norm}$. Use the entire generator subspace as $G$ and $2S L_{\rm norm}$ as the initial cofactor bound. Multiplication by $\widehat F$ now removes the extra power without division in the subspace. The last two terms use the test and the source relation of degree one. All cofactor degrees are at most $2S+6(S+k)\le K$. For the dummy test membership follows directly from the generator 1. This proves the induction.
+with coefficient degrees at most $6(S-l_j+g)$. Both `splitUnity` and `cancelScale` now use the same integer weight on the whole polynomial ring, giving coordinate $a$ weight $\ell^a$. Put $L_{\rm norm}=\ell^m$ and $D=6L_{\rm norm}$. Every bracketed symbol has integer weight $L_{\rm norm}$. The product bound is subadditive and the sum bound is a maximum. Divide the resulting bound by $L_{\rm norm}$ once. Use the entire generator subspace as $G$ and $2S L_{\rm norm}$ as the initial cofactor bound. Multiplication by $\widehat F$ now removes the extra power without division in the subspace. The last two terms use the test and the source relation of degree one. All cofactor degrees are at most $2S+6(S+k)\le K$. For the dummy test membership follows directly from the generator 1. This proves the induction.
 
 Choose integer representatives of the scaled coordinates modulo $\ell^n$ by inverting $q$. At this evaluation $[Z]\ne0$. Every old stage-two element splits as a sum of old summands, each of whose cleared images vanishes. Divide by their respective powers of $[Z]$ **at this evaluation** and add. Applied to the certificate this forces $[Y(X+Y)]^{2\kappa+1}=0$ in the recovered variables. Their first coordinates are the original integers modulo $\ell$, so this contradicts $\ell\nmid YH$. No equality of the two clearing exponents is needed.
 

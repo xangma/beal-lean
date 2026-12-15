@@ -1,0 +1,62 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "shared-local-siegel-cost",
+  "source": "proofs/JointSiegel.md",
+  "based_on": "10b4668879c0f6e8b73d4b8f5d38b220c080ed0c",
+  "question": "Can the support and tame discriminant be charged jointly?",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "The setting of CoupledSiegel with reduced exponents r≤s≤u, C=3^(2^420), E=2^55 and B=2^(426E+1)."
+    },
+    {
+      "role": "reported",
+      "source": "proofs/CoupledSiegel.md",
+      "statement": "Three Siegel applications and bounds on the first two exponents."
+    }
+  ],
+  "claim": "The joint local cost gives u≤150 C^4 B from the three unit estimates.",
+  "connection": "An improvement within the separate Siegel argument, superseded for Beal by the external proof.",
+  "method": "Charge support and the tame part together at every place, keeping the same height in the final two inequalities.",
+  "outcome": "proved",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "proofs/JointSiegel.md",
+      "scope": "Charge support and the tame part together at every place, keeping the same height in the final two inequalities."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/JointSiegel.lean",
+      "declaration": "Beal.JointSiegel.localCost",
+      "command": "lake build JointSiegel",
+      "scope": "Local tame and support arithmetic."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/JointSiegel.lean",
+      "declaration": "Beal.JointSiegel.twoRows",
+      "command": "lake build JointSiegel",
+      "scope": "Determinant identities for a separated product equation."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/JointSiegel.lean",
+      "declaration": "Beal.JointSiegel.sharedHeight",
+      "command": "lake build JointSiegel",
+      "scope": "Elimination under the refined scalar inequalities."
+    }
+  ],
+  "remaining": "No independent height bound on the bases follows. Number field inputs are written.",
+  "related": [
+    {
+      "id": "coupled-siegel-exponent-bounds",
+      "relation": "extends"
+    }
+  ]
+}

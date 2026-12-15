@@ -54,7 +54,7 @@
       "source": "lean/AbcVanishing.lean",
       "command": "lake build AbcVanishing",
       "declaration": "Beal.AbcVanishing.cancelScale",
-      "scope": "Cancellation in the span of products with bounded cofactors for a subadditive polynomial weight bounded by scaled total degree."
+      "scope": "Weighted cancellation in a filtered span. The cofactor bound is N+6L(i+j) in the integer weight, with no additional scale factor."
     },
     {
       "kind": "lean_proof",

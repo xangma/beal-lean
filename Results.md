@@ -712,9 +712,15 @@ At `18dde01`, `lake env lean lean/OddQuarticExponents.lean` replayed eight suppo
 
 ## Effective abc at the Beal search threshold
 
-The [rational abc statement checked at MIT](https://math.mit.edu/~drew/alpoge-anon-claude/project-11/index.html#AbcInequalityRationalsProved) and the radical restriction give $H^{31}<(2^{2^{2^{114}}})^{315}$ for every remaining signature. The [local Lean deduction](lean/AbcExplicit.lean) assumes both inputs. The finite range above the existing search remains open. [Proof](proofs/AbcExplicit.md) · [Cutoff record](research/records/rational-abc-cutoff-for-beal.json)
+[OpenAI’s verified Lean statement](proofs/BealComparison.md) agrees with the local goal. The separate paper uses spectral estimates on two covers to reduce the case with at most one exponent three below $2^{57}$. [Comparison record](research/records/beal-statement-and-height-comparison.json) · [Lean](lean/BealComparison.lean)
 
-For [three exact powers](proofs/AbcPowerSlots.md), specializing the intermediate results of MIT project 11 to eight variables gives $H<2^{2^{2^{79}}}$ throughout the remaining signatures. The external lemmas and Witt polynomial substitution are written inputs to the [local Lean calculation](lean/AbcPowerSlots.lean). The finite interval remains open. [Transfer record](research/records/eight-variables-for-three-powers.json)
+For [three power factors](proofs/OrdinaryTest.md), the same transfer works with $(\prod W_iU_i)^{105}\le H^{71}$ and $L_i=W_iU_i^{d_i}$, $1\le d_i\le512$. The exact minimum weight for ordinary test ideals explains why the Witt step matters. [Factor record](research/records/height-for-three-power-factors.json) · [Minimum record](research/records/ordinary-test-minimum.json) · [Lean](lean/OrdinaryTest.lean)
+
+In the earlier Siegel approach, [jointly charging local costs](proofs/JointSiegel.md) improves the scalar exponent estimate. [Local cost record](research/records/shared-local-siegel-cost.json) · [Lean](lean/JointSiegel.lean)
+
+The [rational abc statement checked at MIT](https://math.mit.edu/~drew/alpoge-anon-claude/project-11/index.html#AbcInequalityRationalsProved) and the radical restriction give $H^{31}<(2^{2^{2^{114}}})^{315}$ for every remaining signature. The [local Lean deduction](lean/AbcExplicit.lean) assumes both inputs. This reduction alone leaves the finite range above the existing search. [Proof](proofs/AbcExplicit.md) · [Cutoff record](research/records/rational-abc-cutoff-for-beal.json)
+
+For [three exact powers](proofs/AbcPowerSlots.md), specializing the intermediate results of MIT project 11 to eight variables gives $H<2^{2^{2^{79}}}$ throughout the remaining signatures. The external lemmas and Witt polynomial substitution are written inputs to the [local Lean calculation](lean/AbcPowerSlots.lean). That argument alone leaves a large finite interval. [Transfer record](research/records/eight-variables-for-three-powers.json)
 
 Using [one Bézout relation for five tests](proofs/AbcVanishing.md) in the vanishing step lowers this to $H<2^{2^{2^{74}}}$ under the project 11 inputs. Lean checks the polynomial cancellation and numerical bounds. The Witt argument is written. [Vanishing record](research/records/shared-bezout-for-rational-vanishing.json) · [Lean](lean/AbcVanishing.lean)
 

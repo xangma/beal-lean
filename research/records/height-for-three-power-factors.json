@@ -1,0 +1,54 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "height-for-three-power-factors",
+  "source": "proofs/OrdinaryTest.md",
+  "based_on": "10b4668879c0f6e8b73d4b8f5d38b220c080ed0c",
+  "question": "What height bound follows for three power factors of small total cost?",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Coprime X+Y=H with 0<X≤Y, L=(X,Y,H), L_i=W_i U_i^{d_i} for positive integers with 1≤d_i≤512 and (∏ W_i U_i)^105≤H^71."
+    },
+    {
+      "role": "reported",
+      "source": "proofs/AbcVanishing.md",
+      "statement": "The certificate and scaled vanishing inputs from project 11 as identified there."
+    }
+  ],
+  "claim": "Given the project 11 inputs, H<2^(2^(2^74)) for all such factorizations.",
+  "connection": "The factors W_i allow examples outside the scope of the Beal theorem.",
+  "method": "Derive the same aggregate stage-zero inequality directly from the total cost and apply the scaled Witt argument.",
+  "outcome": "proved",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "proofs/OrdinaryTest.md",
+      "scope": "Derive the same aggregate stage-zero inequality directly from the total cost and apply the scaled Witt argument."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/OrdinaryTest.lean",
+      "declaration": "Beal.OrdinaryTest.contribution",
+      "command": "lake build OrdinaryTest",
+      "scope": "Test contribution from the logarithms of W and U."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/OrdinaryTest.lean",
+      "declaration": "Beal.OrdinaryTest.reyssat",
+      "command": "lake build OrdinaryTest",
+      "scope": "Reyssat’s example satisfies the integer cost bound."
+    }
+  ],
+  "remaining": "External inputs, specialization and Witt transport remain written dependencies. No claim for arbitrary rational abc triples.",
+  "related": [
+    {
+      "id": "shared-bezout-for-rational-vanishing",
+      "relation": "extends"
+    }
+  ]
+}

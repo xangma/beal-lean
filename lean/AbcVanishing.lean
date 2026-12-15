@@ -93,16 +93,20 @@ variable {σ R : Type} [CommRing R]
 /-- Split unity with bounded coefficients. Here z and t are the Frobenius
 images of the scale and one test. The factor d contains all other tests.
 The residual polynomial r is itself the image of a defining relation. -/
-theorem splitUnity (z t c d r : MvPolynomial σ R) (h : z*c+t*d+r = 1)
-    (D : ℕ) (hc : c.totalDegree ≤ D) (hd : d.totalDegree ≤ D)
-    (hz : (z*c).totalDegree ≤ D) (ht : (t*d).totalDegree ≤ D) (i j : ℕ) :
+theorem splitUnity (wt : MvPolynomial σ R → ℕ)
+    (hzero : wt 0 = 0) (hone : wt 1 = 0)
+    (hadd : ∀ a b, wt (a+b) ≤ max (wt a) (wt b))
+    (hmul : ∀ a b, wt (a*b) ≤ wt a + wt b)
+    (z t c d r : MvPolynomial σ R) (h : z*c+t*d+r = 1)
+    (D : ℕ) (hc : wt c ≤ D) (hd : wt d ≤ D)
+    (hz : wt (z*c) ≤ D) (ht : wt (t*d) ≤ D) (i j : ℕ) :
     ∃ A B E : MvPolynomial σ R, z^i*A+t^j*B+r*E = 1 ∧
-      A.totalDegree ≤ D*(i+j) ∧ B.totalDegree ≤ D*(i+j) ∧ E.totalDegree ≤ D*(i+j) := by
+      wt A ≤ D*(i+j) ∧ wt B ≤ D*(i+j) ∧ wt E ≤ D*(i+j) := by
   induction i generalizing j with
-  | zero => exact ⟨1,0,0,by simp,by simp,by simp,by simp⟩
+  | zero => exact ⟨1,0,0,by simp,by simp [hone],by simp [hzero],by simp [hzero]⟩
   | succ i ih =>
     induction j with
-    | zero => exact ⟨0,1,0,by simp,by simp,by simp,by simp⟩
+    | zero => exact ⟨0,1,0,by simp,by simp [hzero],by simp [hone],by simp [hzero]⟩
     | succ j jh =>
       obtain ⟨a,b,e,h₁,ha,hb,he⟩ := ih (j+1)
       obtain ⟨u,v,w,h₂,hu,hv,hw⟩ := jh
@@ -110,15 +114,15 @@ theorem splitUnity (z t c d r : MvPolynomial σ R) (h : z*c+t*d+r = 1)
       · rw [pow_succ, pow_succ]
         rw [pow_succ] at h₁ h₂
         linear_combination z*c*h₁ + t*d*h₂ + h
-      · apply (totalDegree_add _ _).trans
-        apply max_le <;> apply (totalDegree_mul _ _).trans <;>
+      · apply (hadd _ _).trans
+        apply max_le <;> apply (hmul _ _).trans <;>
           simp only [Nat.mul_add, Nat.mul_succ] at * <;> omega
-      · apply (totalDegree_add _ _).trans
-        apply max_le <;> apply (totalDegree_mul _ _).trans <;>
+      · apply (hadd _ _).trans
+        apply max_le <;> apply (hmul _ _).trans <;>
           simp only [Nat.mul_add, Nat.mul_succ] at * <;> omega
-      · apply (totalDegree_add _ _).trans
-        refine max_le ((totalDegree_add _ _).trans ?_) (by simp)
-        apply max_le <;> apply (totalDegree_mul _ _).trans <;>
+      · apply (hadd _ _).trans
+        refine max_le ((hadd _ _).trans ?_) (by simp [hone])
+        apply max_le <;> apply (hmul _ _).trans <;>
           simp only [Nat.mul_add, Nat.mul_succ] at * <;> omega
 
 theorem clearance {d Γ : ℝ} (hg : 0 ≤ Γ) (hd : d ≤ 10000*Γ) :
@@ -178,23 +182,25 @@ noncomputable def bounded (G : Set (MvPolynomial σ R)) (wt : MvPolynomial σ R 
   Submodule.span R {f | ∃ g ∈ G, ∃ a, wt a ≤ N ∧ f = g*a}
 
 /-- Cancel z^i inside a filtered span. L is the normalization factor ℓ^m.
-Only the cofactors from splitUnity need the coarse ordinary degree estimate. -/
+The coefficient bound uses the same filtration throughout. -/
 theorem cancelScale (G : Set (MvPolynomial σ R)) (wt : MvPolynomial σ R → ℕ)
-    (L N i j : ℕ) (hm : ∀ a b, wt (a*b) ≤ wt a + wt b)
-    (hw : ∀ a, wt a ≤ a.totalDegree*L)
+    (hzero : wt 0 = 0) (hone : wt 1 = 0)
+    (hadd : ∀ a b, wt (a+b) ≤ max (wt a) (wt b))
+    (hmul : ∀ a b, wt (a*b) ≤ wt a + wt b)
+    (L N i j : ℕ)
     (z t c d r f : MvPolynomial σ R) (h : z*c+t*d+r = 1)
-    (hc : c.totalDegree ≤ 6*L) (hd : d.totalDegree ≤ 6*L)
-    (hz : (z*c).totalDegree ≤ 6*L) (ht : (t*d).totalDegree ≤ 6*L)
+    (hc : wt c ≤ 6*L) (hd : wt d ≤ 6*L)
+    (hz : wt (z*c) ≤ 6*L) (ht : wt (t*d) ≤ 6*L)
     (hr : r ∈ G) (hj : t^j ∈ G) (hf : wt f ≤ N)
     (hs : z^i*f ∈ bounded G wt N) :
-    f ∈ bounded G wt (N + 6*L*(i+j)*L) := by
-  obtain ⟨A,B,E,he,ha,hb,hE⟩ := splitUnity z t c d r h (6*L) hc hd hz ht i j
-  let W := bounded G wt (N + 6*L*(i+j)*L)
+    f ∈ bounded G wt (N + 6*L*(i+j)) := by
+  obtain ⟨A,B,E,he,ha,hb,hE⟩ := splitUnity wt hzero hone hadd hmul z t c d r h (6*L) hc hd hz ht i j
+  let W := bounded G wt (N + 6*L*(i+j))
   have term (a b g : MvPolynomial σ R) (hg : g ∈ G) (h₁ : wt a ≤ N)
-      (h₂ : b.totalDegree ≤ 6*L*(i+j)) : g*(a*b) ∈ W := by
+      (h₂ : wt b ≤ 6*L*(i+j)) : g*(a*b) ∈ W := by
     apply Submodule.subset_span
-    exact ⟨g,hg,a*b,(hm a b).trans
-      (Nat.add_le_add h₁ ((hw b).trans (Nat.mul_le_mul_right L h₂))),rfl⟩
+    exact ⟨g,hg,a*b,(hmul a b).trans
+      (Nat.add_le_add h₁ h₂),rfl⟩
   have lift (x : MvPolynomial σ R) (hx : x ∈ bounded G wt N) : x*A ∈ W := by
     unfold bounded at hx
     induction hx using Submodule.span_induction with

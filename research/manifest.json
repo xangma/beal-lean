@@ -1,16 +1,16 @@
 {
   "summary": {
-    "total_records": 557,
+    "total_records": 561,
     "outcomes": {
       "bounded": 5,
       "inconclusive": 42,
-      "open": 40,
-      "proved": 459,
+      "open": 39,
+      "proved": 464,
       "refuted": 11
     },
     "active_cone_counts": {
-      "proofs": 275,
-      "lean": 112,
+      "proofs": 278,
+      "lean": 115,
       "scripts": 156,
       "data": 7
     }
@@ -26,6 +26,7 @@
       "proofs/BalancedCharacters.md",
       "proofs/BalancedOutsidePrimes.md",
       "proofs/BaseDivisorOrders.md",
+      "proofs/BealComparison.md",
       "proofs/BinomialDifferenceUnits.md",
       "proofs/BinomialFactorGrid.md",
       "proofs/BinomialFactorOrders.md",
@@ -146,6 +147,7 @@
       "proofs/JointOrientations.md",
       "proofs/JointPureKernels.md",
       "proofs/JointRemainderTraces.md",
+      "proofs/JointSiegel.md",
       "proofs/JointTracePrime.md",
       "proofs/LeastBasePrime.md",
       "proofs/LeastHeightDescent.md",
@@ -184,6 +186,7 @@
       "proofs/OnePrimeOnASummand.md",
       "proofs/OneRemainder.md",
       "proofs/OrderedSquareRoots.md",
+      "proofs/OrdinaryTest.md",
       "proofs/OutsideHeisenberg.md",
       "proofs/OutsidePowerPrimes.md",
       "proofs/OutsideRayCompatibility.md",
@@ -300,6 +303,7 @@
       "lean/AbcVanishing.lean",
       "lean/AllThreeTotalFailure.lean",
       "lean/Beal.lean",
+      "lean/BealComparison.lean",
       "lean/BinomialFactorOrders.lean",
       "lean/BoundaryImages.lean",
       "lean/BoundedRadicalQuality.lean",
@@ -334,6 +338,7 @@
       "lean/IntrinsicFactorMultipliers.lean",
       "lean/InverseHeight.lean",
       "lean/JointRemainderTraces.lean",
+      "lean/JointSiegel.lean",
       "lean/LeastBasePrime.lean",
       "lean/MarkedTenSquare.lean",
       "lean/MedianTarget.lean",
@@ -348,6 +353,7 @@
       "lean/OddSquareWitnesses.lean",
       "lean/OnePrimeOnASummand.lean",
       "lean/OneRemainder.lean",
+      "lean/OrdinaryTest.lean",
       "lean/PairedMultiplicities.lean",
       "lean/PairedSquareTargets.lean",
       "lean/QuarticChabauty.lean",
@@ -1358,6 +1364,26 @@
       "data": [],
       "related": [],
       "remaining": "A general equality can have well-separated bases. Passing congruences on balanced candidates is still insufficient."
+    },
+    {
+      "id": "beal-statement-and-height-comparison",
+      "outcome": "proved",
+      "claim": "The common-prime statement at d8a83e95f278 is definitionally equivalent to the local goal. The paper’s rational bound for at most one cube exponent lies inside the existing search.",
+      "proofs": [
+        "proofs/BealComparison.md"
+      ],
+      "lean": [
+        "lean/BealComparison.lean"
+      ],
+      "scripts": [],
+      "data": [],
+      "related": [
+        {
+          "id": "rational-abc-cutoff-for-beal",
+          "relation": "extends"
+        }
+      ],
+      "remaining": "The external project was not replayed locally. The paper takes a different route from Lean."
     },
     {
       "id": "blocked-square-target-orderings-on-fixed-square-class-sums",
@@ -6184,13 +6210,14 @@
     },
     {
       "id": "height-bound-for-three-exact-powers",
-      "outcome": "open",
+      "outcome": "proved",
       "claim": "Every such equality with H≥2^80 satisfies H^6≤2^96 R^7. All exponent labels, base prime divisors and their multiplicities are allowed to vary.",
       "proofs": [
         "proofs/AbcExplicit.md",
         "proofs/AbcPowerSlots.md",
         "proofs/AbcVanishing.md",
         "proofs/BalancedOutsidePrimes.md",
+        "proofs/BealComparison.md",
         "proofs/CoupledSiegel.md",
         "proofs/FullConjecture.md",
         "proofs/PerfectPowerGap.md",
@@ -6259,7 +6286,7 @@
           "relation": "consults"
         }
       ],
-      "remaining": "Large base primes can keep the product of (exponent+1) below both support thresholds. In the middle third the smaller summand supplies no fixed power-saving gap. The missing step is a uniform upper bound on log H linear in log rad(ABC) at the required slope on those actual equalities, including treatment of any finite remainder."
+      "remaining": "No primitive examples exist by the external theorem. A direct height argument and a broader hypothesis on the factors are separate questions."
     },
     {
       "id": "height-bound-without-power-hypotheses",
@@ -6275,6 +6302,27 @@
       "data": [],
       "related": [],
       "remaining": "The first summand has valuation one at 79. The proposed estimate on cube-full sums with two perfect powers remains open."
+    },
+    {
+      "id": "height-for-three-power-factors",
+      "outcome": "proved",
+      "claim": "Given the project 11 inputs, H<2^(2^(2^74)) for all such factorizations.",
+      "proofs": [
+        "proofs/AbcVanishing.md",
+        "proofs/OrdinaryTest.md"
+      ],
+      "lean": [
+        "lean/OrdinaryTest.lean"
+      ],
+      "scripts": [],
+      "data": [],
+      "related": [
+        {
+          "id": "shared-bezout-for-rational-vanishing",
+          "relation": "extends"
+        }
+      ],
+      "remaining": "External inputs, specialization and Witt transport remain written dependencies. No claim for arbitrary rational abc triples."
     },
     {
       "id": "height-from-a-power-s-unit-equation",
@@ -9475,6 +9523,26 @@
       "remaining": "An actual prime of prescribed order is not proved unconditionally. At gcd(k,Z)>1 the canonical ratio has a valuation obstruction, and at gcd(k,Z)=1 a class or unit obstruction could still survive. Even with a root and an order prime, the direct substitution m≤2P*^(k−1) into the cubic cost does not give the desired linear dependence on P* when the order primes can carry nearly all the height."
     },
     {
+      "id": "ordinary-test-minimum",
+      "outcome": "proved",
+      "claim": "The exact minimum for a nonzero class divisible by each U_i^{g_i} is the sum of wt(L_i) ceil(g_i/d_i).",
+      "proofs": [
+        "proofs/OrdinaryTest.md"
+      ],
+      "lean": [
+        "lean/OrdinaryTest.lean"
+      ],
+      "scripts": [],
+      "data": [],
+      "related": [
+        {
+          "id": "shared-bezout-for-rational-vanishing",
+          "relation": "extends"
+        }
+      ],
+      "remaining": "The normal-form argument is written. Other choices of tests or auxiliary spaces are unrestricted."
+    },
+    {
       "id": "ordinary-unit-criterion-for-the-intrinsic-factor-ratios",
       "outcome": "proved",
       "claim": "The height list is finite and computable. After a fixed dyadic correction, each real summand leaves just a squared norm-one ordinary unit in Rᵢ^m modulo rᵢth powers, with free exponent κᵢ well-defined modulo rᵢ. A split summand leaves no unit. Arbitrary finite pairs as in the standing question exist effectively exactly when the minimum centered summand residue is effectively bounded in the ordered square classes. For p≥5 the ratio is a local pth power at every prime of both companions, including p when present. The stated odd-summand unit test forces κᵢ=0.",
@@ -12338,6 +12406,27 @@
         }
       ],
       "remaining": "For a split primitive rational point with the prescribed depths, numerator powers and all three genuine labels, it is still open whether a whole pair must share a reduced exponent. The congruence controls miss exact addition. At least one odd term must be nonsquare. No descent from a least counterexample is supplied here. The repeated-exponent and two-witness alternatives would each require another argument for Beal."
+    },
+    {
+      "id": "shared-local-siegel-cost",
+      "outcome": "proved",
+      "claim": "The joint local cost gives u≤150 C^4 B from the three unit estimates.",
+      "proofs": [
+        "proofs/CoupledSiegel.md",
+        "proofs/JointSiegel.md"
+      ],
+      "lean": [
+        "lean/JointSiegel.lean"
+      ],
+      "scripts": [],
+      "data": [],
+      "related": [
+        {
+          "id": "coupled-siegel-exponent-bounds",
+          "relation": "extends"
+        }
+      ],
+      "remaining": "No independent height bound on the bases follows. Number field inputs are written."
     },
     {
       "id": "shared-loss-for-septic-selmer-groups",

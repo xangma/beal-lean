@@ -1,6 +1,6 @@
 # Partial results on Beal’s conjecture
 
-**Beal’s conjecture remains open.** If positive integers satisfy $A^r+B^s=C^u$ with $r,s,u>2$, the conjecture says that a prime divides all three bases. A primitive equality, with $\gcd(A,B,C)=1$, would be a counterexample. It suffices to consider exponents that are each 4 or an odd prime. [Exponent reduction](lean/Beal.lean)
+**OpenAI has released a [Lean proof of Beal’s conjecture](proofs/BealComparison.md).** [MIT reports all checks passed](https://math.mit.edu/~drew/beal/index.html). The original investigations below document our independent work before that result. If positive integers satisfy $A^r+B^s=C^u$ with $r,s,u>2$, the conjecture says that a prime divides all three bases. A primitive equality, with $\gcd(A,B,C)=1$, would be a counterexample. It suffices to consider exponents that are each 4 or an odd prime. [Exponent reduction](lean/Beal.lean)
 
 [Current question](#current-direction) · [Active theorems](THEOREMS.md) · [Proof map](#pathways-to-resolving-the-conjecture) · [Route status](#route-status) · [Full results catalogue](Results.md) · [Reproduce](#reproduce)
 
@@ -8,19 +8,25 @@
 
 [Strategy review and trace result](proofs/BealStrategyReview.md) · [What would suffice for Beal](proofs/FullConjecture.md#a-height-estimate-that-would-suffice)
 
-### Can the three exact powers bound the height uniformly as the exponents and primes vary?
+### What height bound follows for three power factors of small total cost?
 
-[Research record](research/records/height-bound-for-three-exact-powers.json)
+[Research record](research/records/height-for-three-power-factors.json)
 
-The aim is to rule out even one isolated equality $X+Y=H$ in three coprime powers. The [sufficient estimate](proofs/FullConjecture.md#a-height-estimate-that-would-suffice) $H^6\le 2^{96}R^7$ remains open. Comparing two hypothetical solutions or extending a finite table cannot settle this question alone.
+[OpenAI’s verified Lean statement](proofs/BealComparison.md) agrees with the local goal. The separate paper uses spectral estimates on two covers to reduce the case with at most one exponent three below $2^{57}$. [Comparison record](research/records/beal-statement-and-height-comparison.json) · [Lean](lean/BealComparison.lean)
+
+For [three power factors](proofs/OrdinaryTest.md), the same transfer works with $(\prod W_iU_i)^{105}\le H^{71}$ and $L_i=W_iU_i^{d_i}$, $1\le d_i\le512$. The exact minimum weight for ordinary test ideals explains why the Witt step matters. [Factor record](research/records/height-for-three-power-factors.json) · [Minimum record](research/records/ordinary-test-minimum.json) · [Lean](lean/OrdinaryTest.lean)
+
+In the earlier Siegel approach, [jointly charging local costs](proofs/JointSiegel.md) improves the scalar exponent estimate. [Local cost record](research/records/shared-local-siegel-cost.json) · [Lean](lean/JointSiegel.lean)
+
+The [original objective](research/records/height-bound-for-three-exact-powers.json) is now vacuous on primitive Beal solutions. The following route descriptions are historical.
 
 For a single primitive equality $X+Y=H$ with $R=\operatorname{rad}(XYH)$, the [three simultaneous divisibility conditions](proofs/ThreeContact.md) have an exact coefficient cost in every degree. Each step in the specified Taylor coefficient norm costs a factor $H/R$. For pairwise coprime labels, evaluating the residual powers of the bases changes only the first diagonal entry. The same minimum is sharp from auxiliary degree eight onward on the remaining inputs. This leaves the height estimate open. [Divisibility record](research/records/three-divisibilities-in-every-degree.json) · [Lean](lean/ThreeContact.lean)
 
 For pairwise coprime labels, [mixing weighted degrees](proofs/MixedContact.md) preserves the minimum at each order in the sum of the block norms. Cancelling $m$ orders costs at least $2m(H/R)^m$ times that minimum. For a unit transverse derivative the minimum lies between $2MD^n$ and $7MD^n$, where $D=XYH/R$ and $M$ measures three modular inverses. [Orders record](research/records/mixed-weights-and-transverse-orders.json) · [Inverse record](research/records/three-inverses-for-a-unit-transverse-derivative.json) · [Lean](lean/MixedContact.lean)
 
-The [rational abc statement checked at MIT](https://math.mit.edu/~drew/alpoge-anon-claude/project-11/index.html#AbcInequalityRationalsProved) and the radical restriction give $H^{31}<(2^{2^{2^{114}}})^{315}$ for every remaining signature. The [local Lean deduction](lean/AbcExplicit.lean) assumes both inputs. The finite range above the existing search remains open. [Proof](proofs/AbcExplicit.md) · [Cutoff record](research/records/rational-abc-cutoff-for-beal.json)
+The [rational abc statement checked at MIT](https://math.mit.edu/~drew/alpoge-anon-claude/project-11/index.html#AbcInequalityRationalsProved) and the radical restriction give $H^{31}<(2^{2^{2^{114}}})^{315}$ for every remaining signature. The [local Lean deduction](lean/AbcExplicit.lean) assumes both inputs. This reduction alone leaves the finite range above the existing search. [Proof](proofs/AbcExplicit.md) · [Cutoff record](research/records/rational-abc-cutoff-for-beal.json)
 
-For [three exact powers](proofs/AbcPowerSlots.md), specializing the intermediate results of MIT project 11 to eight variables gives $H<2^{2^{2^{79}}}$ throughout the remaining signatures. The external lemmas and Witt polynomial substitution are written inputs to the [local Lean calculation](lean/AbcPowerSlots.lean). The finite interval remains open. [Transfer record](research/records/eight-variables-for-three-powers.json)
+For [three exact powers](proofs/AbcPowerSlots.md), specializing the intermediate results of MIT project 11 to eight variables gives $H<2^{2^{2^{79}}}$ throughout the remaining signatures. The external lemmas and Witt polynomial substitution are written inputs to the [local Lean calculation](lean/AbcPowerSlots.lean). That argument alone leaves a large finite interval. [Transfer record](research/records/eight-variables-for-three-powers.json)
 
 Using [one Bézout relation for five tests](proofs/AbcVanishing.md) in the vanishing step lowers this to $H<2^{2^{2^{74}}}$ under the project 11 inputs. Lean checks the polynomial cancellation and numerical bounds. The Witt argument is written. [Vanishing record](research/records/shared-bezout-for-rational-vanishing.json) · [Lean](lean/AbcVanishing.lean)
 

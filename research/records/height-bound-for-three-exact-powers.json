@@ -14,12 +14,17 @@
       "role": "reported",
       "statement": "A counterexample would have H≥2^80 and R^105<H^71. The published search covers every candidate below that height.",
       "source": "proofs/FullConjecture.md#a-height-estimate-that-would-suffice"
+    },
+    {
+      "role": "reported",
+      "source": "https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/lean/OAI/NumberTheory/Beal/Main.lean#L31-L44",
+      "statement": "The externally checked Beal theorem excludes any such primitive equality."
     }
   ],
   "claim": "Every such equality with H≥2^80 satisfies H^6≤2^96 R^7. All exponent labels, base prime divisors and their multiplicities are allowed to vary.",
   "connection": "The estimate and R^105<H^71 would give H^19<2^1440, contradicting H≥2^80. A weaker effective estimate with slope below 105/71 would leave an explicit finite range to discharge.",
-  "method": "Apply the existing height, gap and prime-support estimates to the same putative least-height triple. Track the constants when the right radical, largest prime and all three exponent labels vary. Test whether the exact third power controls a parameter on which the other estimates depend.",
-  "outcome": "open",
+  "method": "Apply the existing height, gap and prime-support estimates to the same putative least-height triple. Track the constants when the right radical, largest prime and all three exponent labels vary. Test whether the exact third power controls a parameter on which the other estimates depend. On 15 December 2026 the pinned external theorem was compared to the local target. It makes this implication vacuous.",
+  "outcome": "proved",
   "evidence": [
     {
       "kind": "reference",
@@ -128,9 +133,15 @@
       "covers": "support",
       "source": "proofs/CoupledSiegel.md",
       "scope": "With the effective Siegel input and C=3^(2^420), r≤5C, s≤20C^3 and u≤400C^6, independently of the prime supports."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "proofs/BealComparison.md",
+      "scope": "Vacuity using the externally checked common-prime theorem. This is not an independent height proof."
     }
   ],
-  "remaining": "Large base primes can keep the product of (exponent+1) below both support thresholds. In the middle third the smaller summand supplies no fixed power-saving gap. The missing step is a uniform upper bound on log H linear in log rad(ABC) at the required slope on those actual equalities, including treatment of any finite remainder.",
+  "remaining": "No primitive examples exist by the external theorem. A direct height argument and a broader hypothesis on the factors are separate questions.",
   "related": [
     {
       "relation": "consults",

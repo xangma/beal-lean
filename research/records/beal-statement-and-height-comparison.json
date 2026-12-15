@@ -1,0 +1,59 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "beal-statement-and-height-comparison",
+  "source": "proofs/BealComparison.md",
+  "based_on": "10b4668879c0f6e8b73d4b8f5d38b220c080ed0c",
+  "question": "Does the external theorem resolve the exact local goal and where did the methods diverge?",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "All positive integer bases and integer exponents at least three."
+    },
+    {
+      "role": "reported",
+      "source": "https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/lean/OAI/NumberTheory/Beal/Main.lean#L31-L44",
+      "statement": "OpenAI common-prime theorem."
+    },
+    {
+      "role": "reported",
+      "source": "https://math.mit.edu/~drew/beal/index.html",
+      "statement": "MIT checks and target match."
+    }
+  ],
+  "claim": "The common-prime statement at d8a83e95f278 is definitionally equivalent to the local goal. The paper’s rational bound for at most one cube exponent lies inside the existing search.",
+  "connection": "The external proof settles the target. Our own methods did not prove the spectral estimate.",
+  "method": "Compare the pinned theorem with the local definition, then compare the separate paper’s two height reductions with the search and known two-cube range.",
+  "outcome": "proved",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "proofs/BealComparison.md",
+      "scope": "Compare the pinned theorem with the local definition, then compare the separate paper’s two height reductions with the search and known two-cube range."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/BealComparison.lean",
+      "declaration": "Beal.Comparison.sameGoal",
+      "command": "lake build BealComparison",
+      "scope": "Definitional equivalence of the transcribed statement and Beal.Conjecture."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/BealComparison.lean",
+      "declaration": "Beal.Comparison.heightOverlap",
+      "command": "lake build BealComparison",
+      "scope": "Comparison of the powers of two in the two search ranges."
+    }
+  ],
+  "remaining": "The external project was not replayed locally. The paper takes a different route from Lean.",
+  "related": [
+    {
+      "id": "rational-abc-cutoff-for-beal",
+      "relation": "extends"
+    }
+  ]
+}

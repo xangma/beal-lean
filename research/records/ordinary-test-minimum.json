@@ -1,0 +1,73 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "ordinary-test-minimum",
+  "source": "proofs/OrdinaryTest.md",
+  "based_on": "10b4668879c0f6e8b73d4b8f5d38b220c080ed0c",
+  "question": "What is the minimum weight in the ordinary intersection of three divisibility tests?",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Over any field take W_i U_i^{d_i}=L_i for L=(X,Y,X+Y), d_i≥1, g_i≥0. Give X,Y weights 0≤x′≤y≤1 and W,U weight one."
+    }
+  ],
+  "claim": "The exact minimum for a nonzero class divisible by each U_i^{g_i} is the sum of wt(L_i) ceil(g_i/d_i).",
+  "connection": "This rules out a direct ordinary-polynomial replacement of the two Witt stages at the given parameters for H≥2^1000 under the factor-cost condition.",
+  "method": "Reduce monomials, separate their Laurent exponents and force linear factors in each coefficient. Exhibit a product attaining the minimum.",
+  "outcome": "proved",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "proofs/OrdinaryTest.md",
+      "scope": "Reduce monomials, separate their Laurent exponents and force linear factors in each coefficient. Exhibit a product attaining the minimum."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/OrdinaryTest.lean",
+      "declaration": "Beal.OrdinaryTest.packet",
+      "command": "lake build OrdinaryTest",
+      "scope": "Weight cost per surviving packet."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/OrdinaryTest.lean",
+      "declaration": "Beal.OrdinaryTest.witness",
+      "command": "lake build OrdinaryTest",
+      "scope": "The power of each linear form is divisible by the test."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/OrdinaryTest.lean",
+      "declaration": "Beal.OrdinaryTest.discrepancy",
+      "command": "lake build OrdinaryTest",
+      "scope": "Loss when replacing the third test by its weight."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/OrdinaryTest.lean",
+      "declaration": "Beal.OrdinaryTest.impossibleZero",
+      "command": "lake build OrdinaryTest",
+      "scope": "Stage zero margin."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/OrdinaryTest.lean",
+      "declaration": "Beal.OrdinaryTest.impossibleOne",
+      "command": "lake build OrdinaryTest",
+      "scope": "Second stage margin."
+    }
+  ],
+  "remaining": "The normal-form argument is written. Other choices of tests or auxiliary spaces are unrestricted.",
+  "related": [
+    {
+      "id": "shared-bezout-for-rational-vanishing",
+      "relation": "extends"
+    }
+  ]
+}
