@@ -1,0 +1,147 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "shared-bezout-for-rational-vanishing",
+  "question": "Can a shared Bézout relation lower the rational vanishing threshold for three perfect powers?",
+  "source": "proofs/AbcVanishing.md",
+  "based_on": "94d3eb75036fb8bbaf590bc53ef47989ae0ff241",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Every primitive positive sum X+Y=H of powers with nonunit bases, labels at least 3 and reciprocal sum at most 71/105. Order the summands X≤Y."
+    },
+    {
+      "role": "reported",
+      "source": "proofs/AbcPowerSlots.md",
+      "statement": "Eight-variable certificate at depth 512 with the volume and membership inputs of project 11."
+    },
+    {
+      "role": "reported",
+      "source": "https://math.mit.edu/~drew/alpoge-anon-claude/source/index.html",
+      "statement": "Intermediate scaled vanishing statement w157367 via M86123.w244005, M95433.w586686 inputs and M12451.w269760 in the 12 December 2026 source. The published theorem alone does not state this specialization."
+    }
+  ],
+  "claim": "With the intermediate project 11 inputs, log H < 2^10603537275271177900005 and H < 2^(2^(2^74)).",
+  "connection": "Improves the uniform absolute height cutoff for all surviving reduced signatures.",
+  "method": "Raise the smaller weight to at least 1/10000, homogenize the certificate and cancel the excess power at each stage using a single identity for all tests. Apply scaled vanishing with 21 symbols and parameter 2^60 k.",
+  "outcome": "proved",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "proofs/AbcVanishing.md",
+      "scope": "Conditional argument including substitution on Witt coordinates, preservation of the lower degree restriction, and the vanishing contradiction."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/AbcVanishing.lean",
+      "command": "lake build AbcVanishing",
+      "declaration": "Beal.AbcVanishing.sharedDivision",
+      "scope": "Shared quotient and remainder with bounded quotient."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/AbcVanishing.lean",
+      "command": "lake build AbcVanishing",
+      "declaration": "Beal.AbcVanishing.splitUnity",
+      "scope": "Polynomial decomposition of unity with bounded coefficient degrees for arbitrary powers of a test and the scale."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/AbcVanishing.lean",
+      "command": "lake build AbcVanishing",
+      "declaration": "Beal.AbcVanishing.cancelScale",
+      "scope": "Cancellation in the span of products with bounded cofactors for a subadditive polynomial weight bounded by scaled total degree."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/AbcVanishing.lean",
+      "command": "lake build AbcVanishing",
+      "declaration": "Beal.AbcVanishing.clearance",
+      "scope": "Rounding and clearing cost given the bound on ordinary degree."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/AbcVanishing.lean",
+      "command": "lake build AbcVanishing",
+      "declaration": "Beal.AbcVanishing.price",
+      "scope": "Scaled threshold with rounding and strictness allowance."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/AbcVanishing.lean",
+      "command": "lake build AbcVanishing",
+      "declaration": "Beal.AbcVanishing.stageZero",
+      "scope": "Stage zero with minimum weight."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/AbcVanishing.lean",
+      "command": "lake build AbcVanishing",
+      "declaration": "Beal.AbcVanishing.stageOne",
+      "scope": "Stage one after rescaling."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/AbcVanishing.lean",
+      "command": "lake build AbcVanishing",
+      "declaration": "Beal.AbcVanishing.degrees",
+      "scope": "Cofactor budgets."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/AbcVanishing.lean",
+      "command": "lake build AbcVanishing",
+      "declaration": "Beal.AbcVanishing.primeCost",
+      "scope": "Auxiliary prime estimate above the stated threshold."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/AbcVanishing.lean",
+      "command": "lake build AbcVanishing",
+      "declaration": "Beal.AbcVanishing.logarithms",
+      "scope": "Logarithm and square root parameters at c=147."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/AbcVanishing.lean",
+      "command": "lake build AbcVanishing",
+      "declaration": "Beal.AbcVanishing.transferBound",
+      "scope": "Symbolic upper bound for the transfer constant given the auxiliary k bound."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/AbcVanishing.lean",
+      "command": "lake build AbcVanishing",
+      "declaration": "Beal.AbcVanishing.budget",
+      "scope": "Numerical exponent and tower comparison."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/AbcVanishing.lean",
+      "command": "lake build AbcVanishing",
+      "declaration": "Beal.AbcVanishing.height",
+      "scope": "Final logarithmic bound conditional on the obstruction from the written proof."
+    }
+  ],
+  "remaining": "The Witt substitution and external inputs are outside the local Lean proof. The finite interval above the existing search remains open.",
+  "related": [
+    {
+      "id": "eight-variables-for-three-powers",
+      "relation": "extends"
+    }
+  ]
+}

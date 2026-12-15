@@ -1,0 +1,67 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "coupled-siegel-exponent-bounds",
+  "question": "Can three Siegel inequalities bound the largest exponent independently of all three bases?",
+  "source": "proofs/CoupledSiegel.md",
+  "based_on": "94d3eb75036fb8bbaf590bc53ef47989ae0ff241",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Any primitive positive three-power sum of nonunit bases with reduced labels 4 or odd primes, sorted as r≤s≤u."
+    },
+    {
+      "role": "reported",
+      "source": "https://math.mit.edu/~drew/alpoge-anon-claude/project-06/index.html#EffectiveMordellSharpProvedB",
+      "statement": "Siegel in EffectiveMordellSharp.AllDegrees. The additional fixed-signature observation also uses Mordell."
+    },
+    {
+      "role": "reported",
+      "source": "proofs/MordellUnits.md",
+      "statement": "Cubic S-unit estimate, two-unit transform, field discriminant and height recovery for the third application."
+    }
+  ],
+  "claim": "With the effective Siegel input and C=3^(2^420), r≤5C, s≤20C^3 and u≤400C^6, independently of the prime supports.",
+  "connection": "Bounds all labels in a potential reduced counterexample without rational abc, even when base primes vary freely.",
+  "method": "Pass from the rational fraction to a binomial quotient and then to a transformed root of a binomial quotient. Absorb the extension costs successively using the preceding exponent estimates.",
+  "outcome": "proved",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "proofs/CoupledSiegel.md",
+      "scope": "Three unit inequalities, field costs and exponent bounds. A separate fixed-signature observation uses a monic plane model of the marked cover."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/CoupledSiegel.lean",
+      "command": "lake build CoupledSiegel",
+      "declaration": "Beal.CoupledSiegel.overhead",
+      "scope": "Absorption of the field terms up to C^5."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/CoupledSiegel.lean",
+      "command": "lake build CoupledSiegel",
+      "declaration": "Beal.CoupledSiegel.couple",
+      "scope": "Eliminate the common logarithmic height from the three estimates."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/CoupledSiegel.lean",
+      "command": "lake build CoupledSiegel",
+      "declaration": "Beal.CoupledSiegel.exponentBounds",
+      "scope": "Full exponent conclusion from the three scalar Siegel inequalities for the specified constants."
+    }
+  ],
+  "remaining": "The unit and field calculations are written proofs. The finite set of signatures is enormous and an exponent bound alone does not exclude isolated solutions.",
+  "related": [
+    {
+      "id": "uniform-height-for-binomial-difference-units",
+      "relation": "extends"
+    }
+  ]
+}

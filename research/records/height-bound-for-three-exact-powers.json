@@ -116,6 +116,18 @@
       "covers": "support",
       "source": "proofs/AbcPowerSlots.md",
       "scope": "With the project 11 intermediate statements, eight variables and depth 512 suffice for a smaller absolute cutoff. No small multiplier follows."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "proofs/AbcVanishing.md",
+      "scope": "With the intermediate project 11 inputs, log H < 2^10603537275271177900005 and H < 2^(2^(2^74))."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "proofs/CoupledSiegel.md",
+      "scope": "With the effective Siegel input and C=3^(2^420), r≤5C, s≤20C^3 and u≤400C^6, independently of the prime supports."
     }
   ],
   "remaining": "Large base primes can keep the product of (exponent+1) below both support thresholds. In the middle third the smaller summand supplies no fixed power-saving gap. The missing step is a uniform upper bound on log H linear in log rad(ABC) at the required slope on those actual equalities, including treatment of any finite remainder.",
@@ -166,6 +178,14 @@
     },
     {
       "id": "eight-variables-for-three-powers",
+      "relation": "consults"
+    },
+    {
+      "id": "shared-bezout-for-rational-vanishing",
+      "relation": "consults"
+    },
+    {
+      "id": "coupled-siegel-exponent-bounds",
       "relation": "consults"
     }
   ]

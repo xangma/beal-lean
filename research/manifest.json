@@ -1,16 +1,16 @@
 {
   "summary": {
-    "total_records": 555,
+    "total_records": 557,
     "outcomes": {
       "bounded": 5,
       "inconclusive": 42,
       "open": 40,
-      "proved": 457,
+      "proved": 459,
       "refuted": 11
     },
     "active_cone_counts": {
-      "proofs": 273,
-      "lean": 110,
+      "proofs": 275,
+      "lean": 112,
       "scripts": 156,
       "data": 7
     }
@@ -20,6 +20,7 @@
       "proofs/AbcExplicit.md",
       "proofs/AbcPowerSlots.md",
       "proofs/AbcProbeBudget.md",
+      "proofs/AbcVanishing.md",
       "proofs/AdaptedFrey.md",
       "proofs/AllThreeTotalFailure.md",
       "proofs/BalancedCharacters.md",
@@ -53,6 +54,7 @@
       "proofs/ConicPowerFactors.md",
       "proofs/ConjugateFrobenius.md",
       "proofs/ConjugateHalfNorms.md",
+      "proofs/CoupledSiegel.md",
       "proofs/CubePartitionDepths.md",
       "proofs/CubicClassSieve.md",
       "proofs/CubicCrossPhase.md",
@@ -295,6 +297,7 @@
       "lean/AbcExplicit.lean",
       "lean/AbcPowerSlots.lean",
       "lean/AbcProbeBudget.lean",
+      "lean/AbcVanishing.lean",
       "lean/AllThreeTotalFailure.lean",
       "lean/Beal.lean",
       "lean/BinomialFactorOrders.lean",
@@ -309,6 +312,7 @@
       "lean/ComplementaryCubicPowers.lean",
       "lean/ConicClusterInertia.lean",
       "lean/ConicPowerFactors.lean",
+      "lean/CoupledSiegel.lean",
       "lean/CubicPairDetection.lean",
       "lean/DescendedLehmerObstructions.lean",
       "lean/DirectCompanionIsogeny.lean",
@@ -2519,6 +2523,27 @@
         }
       ],
       "remaining": "The bound gives neither emptiness nor finiteness across all signatures. It gives no largest possible height and excludes no individual equality beyond the unit and three-cube cases already known. The effective constant has not been evaluated."
+    },
+    {
+      "id": "coupled-siegel-exponent-bounds",
+      "outcome": "proved",
+      "claim": "With the effective Siegel input and C=3^(2^420), r≤5C, s≤20C^3 and u≤400C^6, independently of the prime supports.",
+      "proofs": [
+        "proofs/CoupledSiegel.md",
+        "proofs/MordellUnits.md"
+      ],
+      "lean": [
+        "lean/CoupledSiegel.lean"
+      ],
+      "scripts": [],
+      "data": [],
+      "related": [
+        {
+          "id": "uniform-height-for-binomial-difference-units",
+          "relation": "extends"
+        }
+      ],
+      "remaining": "The unit and field calculations are written proofs. The finite set of signatures is enormous and an exponent bound alone does not exclude isolated solutions."
     },
     {
       "id": "cross-phase-comparison-at-23",
@@ -6164,7 +6189,9 @@
       "proofs": [
         "proofs/AbcExplicit.md",
         "proofs/AbcPowerSlots.md",
+        "proofs/AbcVanishing.md",
         "proofs/BalancedOutsidePrimes.md",
+        "proofs/CoupledSiegel.md",
         "proofs/FullConjecture.md",
         "proofs/PerfectPowerGap.md",
         "proofs/PowerSUnitHeight.md",
@@ -6221,6 +6248,14 @@
         },
         {
           "id": "eight-variables-for-three-powers",
+          "relation": "consults"
+        },
+        {
+          "id": "shared-bezout-for-rational-vanishing",
+          "relation": "consults"
+        },
+        {
+          "id": "coupled-siegel-exponent-bounds",
           "relation": "consults"
         }
       ],
@@ -12255,6 +12290,27 @@
         }
       ],
       "remaining": "Good reduction of the full curve and recovery from unmarked models have not been established."
+    },
+    {
+      "id": "shared-bezout-for-rational-vanishing",
+      "outcome": "proved",
+      "claim": "With the intermediate project 11 inputs, log H < 2^10603537275271177900005 and H < 2^(2^(2^74)).",
+      "proofs": [
+        "proofs/AbcPowerSlots.md",
+        "proofs/AbcVanishing.md"
+      ],
+      "lean": [
+        "lean/AbcVanishing.lean"
+      ],
+      "scripts": [],
+      "data": [],
+      "related": [
+        {
+          "id": "eight-variables-for-three-powers",
+          "relation": "extends"
+        }
+      ],
+      "remaining": "The Witt substitution and external inputs are outside the local Lean proof. The finite interval above the existing search remains open."
     },
     {
       "id": "shared-exponent-on-two-whole-terms",
