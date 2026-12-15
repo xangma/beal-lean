@@ -1,0 +1,61 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "rational-abc-cutoff-for-beal",
+  "question": "What uniform cutoff follows from the rational abc statement checked at MIT?",
+  "source": "proofs/AbcExplicit.md",
+  "based_on": "d6d7a9da8ae1e78499a37383939b380858df58ff",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Positive coprime X,Y with X+Y=H and R=rad(XYH). Write T₀(t)=t and Tⱼ₊₁(t)=2^Tⱼ(t)."
+    },
+    {
+      "role": "reported",
+      "statement": "R^105<H^71 for every surviving primitive Beal equality.",
+      "source": "proofs/FullConjecture.md#a-height-estimate-that-would-suffice"
+    },
+    {
+      "role": "reported",
+      "statement": "Alpöge–Anonymous–Claude rational abc statement, checked as w072955.w765667 by MIT project 11. Used as an explicit premise.",
+      "source": "https://math.mit.edu/~drew/alpoge-anon-claude/project-11/index.html#AbcInequalityRationalsProved"
+    }
+  ],
+  "claim": "Given the rational abc statement and R^105<H^71, H^31<T₃(114)^315.",
+  "connection": "This supplies a uniform effective cutoff for all remaining signatures. Its size leaves the finite remainder unresolved.",
+  "method": "Specialize to n=2, raise the resulting bound to power 315 and use the fourth power of the radical restriction.",
+  "outcome": "proved",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "proofs/AbcExplicit.md",
+      "scope": "Uniform implication, logarithmic comparison and the constant at exponent 7/6."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://math.mit.edu/~drew/alpoge-anon-claude/project-11/logs/AbcInequalityRationals.lean",
+      "scope": "Published specification of the rational inequality, prime product and recursive tower."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "claim",
+      "source": "lean/AbcExplicit.lean",
+      "declaration": "Beal.AbcExplicit.cutoff",
+      "command": "lake env lean lean/AbcExplicit.lean",
+      "scope": "Deduction from the local restatement of rational abc and the explicit radical restriction."
+    }
+  ],
+  "remaining": "The external proof is not linked locally. Its constant is too large to discharge the interval above 2^80 by the existing search.",
+  "related": [
+    {
+      "relation": "extends",
+      "id": "smaller-conditional-abc-cutoff-for-three-powers"
+    },
+    {
+      "relation": "depends_on",
+      "id": "height-and-radical"
+    }
+  ]
+}

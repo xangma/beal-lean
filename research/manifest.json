@@ -1,22 +1,23 @@
 {
   "summary": {
-    "total_records": 551,
+    "total_records": 552,
     "outcomes": {
       "bounded": 5,
       "inconclusive": 41,
       "open": 42,
-      "proved": 452,
+      "proved": 453,
       "refuted": 11
     },
     "active_cone_counts": {
-      "proofs": 270,
-      "lean": 107,
+      "proofs": 271,
+      "lean": 108,
       "scripts": 156,
       "data": 7
     }
   },
   "active_file_cone": {
     "proofs": [
+      "proofs/AbcExplicit.md",
       "proofs/AbcProbeBudget.md",
       "proofs/AdaptedFrey.md",
       "proofs/AllThreeTotalFailure.md",
@@ -289,6 +290,7 @@
       "proofs/YaoNormDescent.md"
     ],
     "lean": [
+      "lean/AbcExplicit.lean",
       "lean/AbcProbeBudget.lean",
       "lean/AllThreeTotalFailure.lean",
       "lean/Beal.lean",
@@ -6135,6 +6137,7 @@
       "outcome": "open",
       "claim": "Every such equality with H≥2^80 satisfies H^6≤2^96 R^7. All exponent labels, base prime divisors and their multiplicities are allowed to vary.",
       "proofs": [
+        "proofs/AbcExplicit.md",
         "proofs/BalancedOutsidePrimes.md",
         "proofs/FullConjecture.md",
         "proofs/PerfectPowerGap.md",
@@ -6185,6 +6188,10 @@
         {
           "relation": "consults",
           "id": "six-shifts-at-arbitrary-local-depth"
+        },
+        {
+          "relation": "consults",
+          "id": "rational-abc-cutoff-for-beal"
         }
       ],
       "remaining": "Large base primes can keep the product of (exponent+1) below both support thresholds. In the middle third the smaller summand supplies no fixed power-saving gap. The missing step is a uniform upper bound on log H linear in log rad(ABC) at the required slope on those actual equalities, including treatment of any finite remainder."
@@ -11278,6 +11285,31 @@
         }
       ],
       "remaining": "No surviving field has certified vanishing of the ray contribution and a localization matrix giving the needed rank deficit."
+    },
+    {
+      "id": "rational-abc-cutoff-for-beal",
+      "outcome": "proved",
+      "claim": "Given the rational abc statement and R^105<H^71, H^31<T₃(114)^315.",
+      "proofs": [
+        "proofs/AbcExplicit.md",
+        "proofs/FullConjecture.md"
+      ],
+      "lean": [
+        "lean/AbcExplicit.lean"
+      ],
+      "scripts": [],
+      "data": [],
+      "related": [
+        {
+          "relation": "extends",
+          "id": "smaller-conditional-abc-cutoff-for-three-powers"
+        },
+        {
+          "relation": "depends_on",
+          "id": "height-and-radical"
+        }
+      ],
+      "remaining": "The external proof is not linked locally. Its constant is too large to discharge the interval above 2^80 by the existing search."
     },
     {
       "id": "rational-cover-transfer-from-three-five-p",

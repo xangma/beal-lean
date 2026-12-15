@@ -104,6 +104,12 @@
       "covers": "support",
       "source": "research/records/six-shifts-at-arbitrary-local-depth.json",
       "scope": "All six centered shifts can meet the prime tests separately with moving supports at arbitrary local depth and real precision. The defect is positive."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "proofs/AbcExplicit.md",
+      "scope": "The rational abc input gives an explicit uniform cutoff and the desired slope with an excessively large multiplier."
     }
   ],
   "remaining": "Large base primes can keep the product of (exponent+1) below both support thresholds. In the middle third the smaller summand supplies no fixed power-saving gap. The missing step is a uniform upper bound on log H linear in log rad(ABC) at the required slope on those actual equalities, including treatment of any finite remainder.",
@@ -147,6 +153,10 @@
     {
       "relation": "consults",
       "id": "six-shifts-at-arbitrary-local-depth"
+    },
+    {
+      "relation": "consults",
+      "id": "rational-abc-cutoff-for-beal"
     }
   ]
 }
