@@ -1,6 +1,6 @@
 # Two projective traces on a single remainder
 
-[Question](../research/records/simultaneous-traces-for-one-controlled-remainder.json) · [Necessary comparisons](../research/records/exact-joint-projective-traces-at-one-controlled-remainder.json) · [Surviving pairs](../research/records/boundary-comparisons-for-the-two-companions.json)
+[Question](../research/results/remainders.md#simultaneous-traces-for-one-controlled-remainder) · [Necessary comparisons](../research/results/remainders.md#exact-joint-projective-traces-at-one-controlled-remainder) · [Surviving pairs](../research/results/remainders.md#boundary-comparisons-for-the-two-companions)
 
 **Decision.** Along a hypothetical sequence with the stated bounded remainder, two fixed weight-two newforms must pass simultaneous exact projective trace tests at every fixed common good prime. **These tests cannot exclude every pair.** In each degree a pair comes from a single boundary value of the parameters. Any finite set of the tests also admits primitive positive integer specializations with one genuine higher power and both other powers locally. The two missing global powers are essential to the distinction.
 

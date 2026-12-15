@@ -1,6 +1,6 @@
 # Counting only the poles of the trace parameter
 
-[Research record](../research/records/trace-quotient-with-restricted-prime-support.json) · [Arithmetic checks](../scripts/verify_projected_phases.py) · [Equal exponents](EqualExponentPhases.md)
+[Research record](../research/results/traces.md#trace-quotient-with-restricted-prime-support) · [Arithmetic checks](../scripts/verify_projected_phases.py) · [Equal exponents](EqualExponentPhases.md)
 
 ## Statement
 

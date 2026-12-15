@@ -1,6 +1,6 @@
 # Two factorizations of the same power and their common refinement
 
-[Structure record](../research/records/independence-in-a-binomial-factor-grid.json) · [Local obstruction](../research/records/finite-logarithm-test-for-rectangles.json) · [Checks](../scripts/verify_binomial_grid.py) · [What a relation would give](BinomialGridHeight.md)
+[Structure record](../research/results/binomial.md#independence-in-a-binomial-factor-grid) · [Local obstruction](../research/results/binomial.md#finite-logarithm-test-for-rectangles) · [Checks](../scripts/verify_binomial_grid.py) · [What a relation would give](BinomialGridHeight.md)
 
 ## The grid
 

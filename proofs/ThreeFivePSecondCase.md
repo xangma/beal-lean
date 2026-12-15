@@ -6,7 +6,7 @@ For $p\mid Z$, the two classes with complex multiplication give exclusions at ev
 
 Here $(X,Y,Z)$ are nonzero coprime integers. Since all the exponents are odd, sign changes cover every positive ordering of the three powers. Throughout we take primes $p$ outside the exceptional set of Pacetti and Villagra Torcomian,
 $$\mathcal P := \{2, 3, 5, 7, 11, 13, 19, 29, 31, 41, 61, 71, 79, 89, 101, 109\}.$$
-The proof uses the [modularity theorem of Golfieri Madriaga and Pacetti](https://arxiv.org/abs/2412.08804v2) and the [level-135 argument](Level135.md) for $15\mid Y$. [Lean arithmetic](../lean/ThreeFivePSecondCase.lean) · [Verification script](../scripts/verify_three_five_p_second_case.py) · [Research record](../research/records/second-case-exclusions-for-3-5-p.json)
+The proof uses the [modularity theorem of Golfieri Madriaga and Pacetti](https://arxiv.org/abs/2412.08804v2) and the [level-135 argument](Level135.md) for $15\mid Y$. [Lean arithmetic](../lean/ThreeFivePSecondCase.lean) · [Verification script](../scripts/verify_three_five_p_second_case.py) · [Research record](../research/results/signatures.md#second-case-exclusions-for-3-5-p)
 
 ---
 

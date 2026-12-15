@@ -1,6 +1,6 @@
 # Large prime coordinates on Wronskian layers
 
-[Reduction record](../research/records/large-prime-lifts-on-wronskian-layers.json) · [Open estimate](../research/records/uniform-integer-derivative-ratio.json) · [Lean checks](../lean/WronskianLifts.lean)
+[Reduction record](../research/results/polynomials.md#large-prime-lifts-on-wronskian-layers) · [Open estimate](../research/results/polynomials.md#uniform-integer-derivative-ratio) · [Lean checks](../lean/WronskianLifts.lean)
 
 ## Setting and result
 

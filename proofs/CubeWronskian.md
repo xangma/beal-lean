@@ -1,6 +1,6 @@
 # Cube factors and the first Wronskian layer
 
-[Research record](../research/records/cube-factors-on-the-first-wronskian-layer.json) · [Open ratio](../research/records/uniform-integer-derivative-ratio.json) · [Lean checks](../lean/CubeWronskian.lean)
+[Research record](../research/results/polynomials.md#cube-factors-on-the-first-wronskian-layer) · [Open ratio](../research/results/polynomials.md#uniform-integer-derivative-ratio) · [Lean checks](../lean/CubeWronskian.lean)
 
 ## Scope and signs
 

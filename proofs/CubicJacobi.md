@@ -1,6 +1,6 @@
 # The Jacobi kernel at the cubic denominator
 
-[Research record](../research/records/jacobi-kernel-at-the-cubic-denominator.json) · [Exact checks](../scripts/verify_cubic_jacobi.py)
+[Research record](../research/results/cubic-residues.md#jacobi-kernel-at-the-cubic-denominator) · [Exact checks](../scripts/verify_cubic_jacobi.py)
 
 ## Global sign
 

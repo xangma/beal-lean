@@ -1,6 +1,8 @@
 # Comparing two conjugates of the trace unit
 
-[Theorem record](../research/records/linear-companion-cost-from-conjugate-trace-units.json) · [Trace calculation](BinomialDifferenceUnits.md#a-trace-in-degree-m) · [Earlier two-root bound](BinomialUnitHeight.md) · [Open target](../research/records/uniform-height-for-binomial-difference-units.json)
+[Theorem record](../research/results/traces.md#linear-companion-cost-from-conjugate-trace-units) · [Trace calculation](BinomialDifferenceUnits.md#a-trace-in-degree-m) · [Earlier two-root bound](BinomialUnitHeight.md) · [Open target](../research/results/abc.md#uniform-height-for-binomial-difference-units)
+
+**Which exponent costs less?** Hold one term $U^a$ apart and call the other two exponents $k\le m$. Comparing two conjugates reduces the dependence of the estimate on $m$ from quadratic to linear. This improvement still allows the height bound to grow with $m$, which was the obstacle to a uniform search cutoff.
 
 ## Statement
 
@@ -113,7 +115,7 @@ The remaining factor $m$ is significant. The bound on $\log m$ does not remove i
 
 ## Why the full group still costs a factor of m
 
-[Rank and constant record](../research/records/rank-cost-of-the-trace-unit-quotient.json)
+[Rank and constant record](../research/results/traces.md#rank-cost-of-the-trace-unit-quotient)
 
 In the missing-root case write $S_K$ for the places of $K$ below $S$. The group used above has exact rank
 $$

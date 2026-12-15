@@ -1,6 +1,6 @@
 # A double logarithm from three binomial factors in one power class
 
-[Theorem record](../research/records/double-log-height-from-three-binomial-factors.json) · [Open unrestricted bound](../research/records/least-largest-base-prime-at-positive-radical-exponent.json) · [Arithmetic replay](../scripts/verify_global_root_height.py)
+[Theorem record](../research/results/binomial.md#double-log-height-from-three-binomial-factors) · [Open unrestricted bound](../research/results/abc.md#least-largest-base-prime-at-positive-radical-exponent) · [Arithmetic replay](../scripts/verify_global_root_height.py)
 
 ## Statement
 

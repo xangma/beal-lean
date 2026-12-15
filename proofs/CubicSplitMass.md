@@ -1,6 +1,6 @@
 # The size of the split part of the cubic reference difference
 
-[Record](../research/records/size-of-the-cubic-reference-split-part.json) · [Prior restrictions and integral basis](CubicReferenceDifference.md) · [Replay](../scripts/verify_cubic_split_mass.py) · [Earlier phase product](CubicPhaseContact.md)
+[Record](../research/results/phase.md#size-of-the-cubic-reference-split-part) · [Prior restrictions and integral basis](CubicReferenceDifference.md) · [Replay](../scripts/verify_cubic_split_mass.py) · [Earlier phase product](CubicPhaseContact.md)
 
 ## Bounds
 

@@ -1,6 +1,6 @@
 # Oriented cubic reciprocity at the cubic denominator
 
-[Research record](../research/records/oriented-cubic-reciprocity-at-the-cubic-denominator.json) · [Exact replay](../scripts/verify_cubic_reciprocity.py)
+[Research record](../research/results/cubic-residues.md#oriented-cubic-reciprocity-at-the-cubic-denominator) · [Exact replay](../scripts/verify_cubic_reciprocity.py)
 
 ## Orientation and descent
 

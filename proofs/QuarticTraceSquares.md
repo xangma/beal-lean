@@ -1,6 +1,6 @@
 # The square relation in the quartic trace field
 
-[Square classes](../research/records/square-classes-of-the-quartic-dickson-traces.json) · [Unramified extension](../research/records/unramified-squares-at-deep-even-targets.json) · [Local tests](../research/records/local-tests-for-a-square-dickson-trace.json) · [Checks](../scripts/verify_quartic_trace_squares.py)
+[Square classes](../research/results/quartic.md#square-classes-of-the-quartic-dickson-traces) · [Unramified extension](../research/results/quartic.md#unramified-squares-at-deep-even-targets) · [Local tests](../research/results/quartic.md#local-tests-for-a-square-dickson-trace) · [Checks](../scripts/verify_quartic_trace_squares.py)
 
 ## What the fourth power supplies
 

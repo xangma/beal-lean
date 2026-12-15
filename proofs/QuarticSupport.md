@@ -1,6 +1,6 @@
 # A forced prime in the square part of a quartic sum
 
-[Research record](../research/records/forced-outside-prime-in-nine-quartic-fields.json) · [Lean](../lean/QuarticSupport.lean) · [Finite calculation](../scripts/verify_quartic_support.py)
+[Research record](../research/results/quartic.md#forced-outside-prime-in-nine-quartic-fields) · [Lean](../lean/QuarticSupport.lean) · [Finite calculation](../scripts/verify_quartic_support.py)
 
 ## Statement
 

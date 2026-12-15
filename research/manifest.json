@@ -4269,7 +4269,7 @@
     {
       "id": "eleven-eleven-p-cm-reduction-and-all-prime-second-case",
       "outcome": "proved",
-      "claim": "Unconditionally on Darmon's Cartan Conjecture, GRH, and abc: (Theorem 1) for every prime p∉{2,3,11}, any nontrivial primitive integer solution (a,b,c) to a¹¹+b¹¹=c^p satisfies ρ̄_{J₁₁(a,b),𝔭} ≃ ρ̄_{J₀,𝔓} ⊗ χ over 𝔽̄_p for some prime 𝔓|p of K=ℚ(ζ₁₁)^+ and χ∈{1, χ_{-1}|_{G_K}} (with χ=1 when normalized to a≡0 mod 2, b≡1 mod 4); (Theorem 2) for every prime p≥2 (zero exceptions), a¹¹+b¹¹=c^p has no nontrivial primitive integer solution satisfying p|c (hence for composite n≥2, gcd(n,c)=1, and combined with four-divides-ab-for-11-11-n, every remaining primitive solution to a¹¹+b¹¹=c^n satisfies 4|ab and gcd(22n,c)=1).",
+      "claim": "The argument does not assume Darmon’s Cartan conjecture, GRH or abc. (Theorem 1) For every prime p∉{2,3,11}, any nontrivial primitive integer solution (a,b,c) to a¹¹+b¹¹=c^p satisfies ρ̄_{J₁₁(a,b),𝔭} ≃ ρ̄_{J₀,𝔓} ⊗ χ over 𝔽̄_p for some prime 𝔓|p of K=ℚ(ζ₁₁)^+ and χ∈{1, χ_{-1}|_{G_K}} (with χ=1 when normalized to a≡0 mod 2, b≡1 mod 4); (Theorem 2) for every prime p≥2 (zero exceptions), a¹¹+b¹¹=c^p has no nontrivial primitive integer solution satisfying p|c (hence for composite n≥2, gcd(n,c)=1, and combined with four-divides-ab-for-11-11-n, every remaining primitive solution to a¹¹+b¹¹=c^n satisfies 4|ab and gcd(22n,c)=1).",
       "proofs": [
         "proofs/ElevenElevenPCMAndSecondCase.md"
       ],
@@ -4286,7 +4286,7 @@
           "id": "four-divides-ab-for-11-11-n"
         }
       ],
-      "remaining": "The first case 4|ab, gcd(22n,c)=1 (including large primes p via Darmon's Cartan Conjecture 1.3 in BCDF Vol. I, and small explicit exponents p=5,7,13,...) remains open."
+      "remaining": "This argument leaves the first case p ∤ c. Even the additional restrictions 4 ∣ ab and gcd(22n,c)=1 do not eliminate that case by this method."
     },
     {
       "id": "elliptic-targets-for-the-marked-trace-at-three",
@@ -5928,7 +5928,7 @@
     {
       "id": "four-divides-ab-and-second-case-for-13-13-p",
       "outcome": "proved",
-      "claim": "Unconditionally at every height and every prime support away from the exponent: (1) for every integer n≥2, every nontrivial primitive solution to a¹³+b¹³=c^n satisfies 4|ab and 2∤c (alongside 13∤c); (2) for every prime p≥5, p≠13, ρ̄_{E_{a,b},p} ≃ ρ̄_{E_{1,0},p} exclusively (eliminating E_{1,1} unconditionally); (3) for every prime p, a¹³+b¹³=c^p has no nontrivial primitive solution with p|φ₁₃(a,b)=(a¹³+b¹³)/(a+b), so p|c forces p|a+b; and (4) on a set of primes p of natural density 1 (including p∈{2,3,5,7,11,13} unconditionally without GRH, all 609/609 split primes in [17,10000], and all 20/20 inert primes in [17,200]), a¹³+b¹³=c^p has no nontrivial primitive solution with p|c.",
+      "claim": "(1) For every integer n≥2, every nontrivial primitive solution to a¹³+b¹³=c^n satisfies 4|ab and 2∤c (alongside 13∤c); (2) for every prime p≥5 dividing n with p≠13, after writing cⁿ=(c^(n/p))^p, ρ̄_{E_{a,b},p} ≃ ρ̄_{E_{1,0},p} exclusively (eliminating E_{1,1} unconditionally); (3) for every prime p, a¹³+b¹³=c^p has no nontrivial primitive solution with p|φ₁₃(a,b)=(a¹³+b¹³)/(a+b), so p|c forces p|a+b; and (4) on a set of primes p of natural density 1 (including p∈{2,3,5,7,11,13} unconditionally without GRH, all 609/609 split primes in [17,10000], and all 20/20 inert primes in [17,200]), a¹³+b¹³=c^p has no nontrivial primitive solution with p|c.",
       "proofs": [
         "proofs/ThirteenThirteenP.md"
       ],
@@ -6735,9 +6735,13 @@
         {
           "id": "shared-bezout-for-rational-vanishing",
           "relation": "extends"
+        },
+        {
+          "id": "witt-ratio-polynomial-clearance",
+          "relation": "consults"
         }
       ],
-      "remaining": "External inputs, specialization and Witt transport remain written dependencies. No claim for arbitrary rational abc triples."
+      "remaining": "The general polynomial clearance and scaling lemma is now in WittTransport.lean. The support bound in this application, the two-stage induction and the external inputs have not been checked together in Lean. No claim for arbitrary rational abc triples."
     },
     {
       "id": "height-from-a-power-s-unit-equation",
@@ -11278,9 +11282,13 @@
         {
           "relation": "extends",
           "id": "perfect-powers-in-nine-quartic-trace-fields"
+        },
+        {
+          "id": "dyadic-descent-at-127",
+          "relation": "consults"
         }
       ],
-      "remaining": "The unrestricted exponent problem remains for m=7 and W=15,47,79,95,127 in this range. The result does not address unrestricted W or odd Z. The trace-field construction, descent theory and analytic series estimates are not formalised end to end."
+      "remaining": "This classification does not cover unbounded W or odd Z. The trace-field construction, descent theory and analytic estimates have not been formalized end to end. The separate exponent-seven question for W<128 was resolved later in the series of notes ending at W=127."
     },
     {
       "id": "primitive-reductions-of-the-mixed-coefficient-equations",
@@ -13232,9 +13240,13 @@
         {
           "id": "eight-variables-for-three-powers",
           "relation": "extends"
+        },
+        {
+          "id": "witt-ratio-polynomial-clearance",
+          "relation": "consults"
         }
       ],
-      "remaining": "The Witt substitution and external inputs are outside the local Lean proof. The finite interval above the existing search remains open."
+      "remaining": "The general polynomial clearance and scaling lemma is now in WittTransport.lean. The support bound in this application, the two-stage induction and the external inputs have not been checked together in Lean. The numerical cutoff left a large interval above the search range."
     },
     {
       "id": "shared-carry-filters-with-a-height-divisor",
@@ -14889,7 +14901,7 @@
     {
       "id": "three-five-p-class-e-s-z-exclusions",
       "outcome": "proved",
-      "claim": "Unconditionally on GRH, abc, and Darmon's Large Image Conjecture: (Thm 1, Class (E)) If 30|Z and p≥11 is prime (zero exceptions, including P_{≥11}), then p∤XY. (Thm 2, Class (S)) For p∉P in the 10 classes {11,17,19,23,29,31,41,47,49,53} mod 60 (density 5/8) and on the Chebotarev subset 5|a_p(27a1) inside {7,13,37,43} mod 60 (relative density 1/3, additional 1/12; total density 17/24), p∤X in Class (S). (Thm 3, Class (Z)) For p∉P in Class (Z): (1) no prime ℓ≡7,13 mod 15 divides Y; if (15/p)=-1 then every ℓ|Y splits mod 5 (Y≡±1 mod 5); if p≡2,3 mod 5 then no ℓ≡11 mod 15 divides Y; if p≡4 mod 5 then every ℓ|Y with ℓ≡11 mod 15 satisfies (-ℓ/p)=-1; (2) every prime ℓ|Z with ℓ≡4 mod 5 satisfies ℓ≡-1 mod 10p, and ℓ≡2,3 mod 5 satisfies ℓ²≡-1 mod p (excluded when p≡3 mod 4, giving Z≡±1 mod 5); for p≢1 mod 5, every ℓ|Z satisfies ℓ⁴≡1 mod 10p (and Z≡±1 mod 10p with Z^p≡±1 mod 10p² when additionally p≡3 mod 4). (Cor 1, without 30∤Z) Without any 30-divisibility hypothesis, p|X forces Class (Z) (6|X, gcd(Z,30)=1, 5∤Y) on the 9 full classes {11,17,19,23,31,41,47,49,53} mod 60 plus 5|a_p(27a1) on {7,13,37,43} mod 60 (density 31/48); p|Z forces Class (E) on density 1 (all p∉P in {11,19,29,31,41,59} mod 60); and on natural density 7/8, p|XYZ forces p|X⇒6|X, p|Y⇒30|Y, p|Z⇒30|Z.",
+      "claim": "The argument does not assume GRH, abc or Darmon’s large image conjecture. (Thm 1, Class (E)) If 30|Z and p≥11 is prime (zero exceptions, including P_{≥11}), then p∤XY. (Thm 2, Class (S)) For p∉P in the 10 classes {11,17,19,23,29,31,41,47,49,53} mod 60 (density 5/8) and on the Chebotarev subset 5|a_p(27a1) inside {7,13,37,43} mod 60 (relative density 1/3, additional 1/12; total density 17/24), p∤X in Class (S). (Thm 3, Class (Z)) For p∉P in Class (Z): (1) no prime ℓ≡7,13 mod 15 divides Y; if (15/p)=-1 then every ℓ|Y splits mod 5 (Y≡±1 mod 5); if p≡2,3 mod 5 then no ℓ≡11 mod 15 divides Y; if p≡4 mod 5 then every ℓ|Y with ℓ≡11 mod 15 satisfies (-ℓ/p)=-1; (2) every prime ℓ|Z with ℓ≡4 mod 5 satisfies ℓ≡-1 mod 10p, and ℓ≡2,3 mod 5 satisfies ℓ²≡-1 mod p (excluded when p≡3 mod 4, giving Z≡±1 mod 5); for p≢1 mod 5, every ℓ|Z satisfies ℓ⁴≡1 mod 10p (and Z≡±1 mod 10p with Z^p≡±1 mod 10p² when additionally p≡3 mod 4). (Corollary 1) Without any 30-divisibility hypothesis, p|X forces Class (Z) (6|X, gcd(Z,30)=1, 5∤Y) on the 9 full classes {11,17,19,23,31,41,47,49,53} mod 60 plus 5|a_p(27a1) on {7,13,37,43} mod 60 (density 31/48); p|Z forces Class (E) on density 1 (all p∉P in {11,19,29,31,41,59} mod 60); and on natural density 7/8, p|XYZ forces p|X⇒6|X, p|Y⇒30|Y, p|Z⇒30|Z.",
       "proofs": [
         "proofs/ThreeFivePExtended.md"
       ],

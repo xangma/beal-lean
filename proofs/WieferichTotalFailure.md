@@ -4,7 +4,7 @@ Let $X+Y=H$ be a primitive positive equality of three nonunit powers, with actua
 $$
 W_2=\{w\ge5\text{ prime}:2^{w-1}\equiv1\pmod{w^2}\}
 $$
-be the set of base-two Wieferich primes. Assume **total witness failure**: every $p\in I$ has $T_p=\{\ell\mid T\text{ odd prime}:p\nmid v_\ell(T)\}=\{p\}$. [All-three-terms theorem](AllThreeTotalFailure.md) · [Diagonal Frey prime](DiagonalFreyPrime.md#using-all-labels-on-the-same-equality) · [Research record](../research/records/wieferich-restrictions-on-total-witness-failure.json)
+be the set of base-two Wieferich primes. Assume **total witness failure**: every $p\in I$ has $T_p=\{\ell\mid T\text{ odd prime}:p\nmid v_\ell(T)\}=\{p\}$. [All-three-terms theorem](AllThreeTotalFailure.md) · [Diagonal Frey prime](DiagonalFreyPrime.md#using-all-labels-on-the-same-equality) · [Research record](../research/results/witness.md#wieferich-restrictions-on-total-witness-failure)
 
 **Theorem.** Under total witness failure on $X+Y=H$:
 1. **Known Wieferich primes satisfy $C(p)$:** Both $1093$ and $3511$ satisfy the Bennett–Győry–Mignotte–Pintér cyclotomic condition $C(p)$, so neither can divide $v_2(E)$ when labelling any term, and neither can label $E$.

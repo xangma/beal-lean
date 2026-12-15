@@ -1,6 +1,8 @@
 # Clearing a polynomial in Witt ratios
 
-[Research record](../research/records/witt-ratio-polynomial-clearance.json) · [Lean proofs](../lean/WittTransport.lean) · [Application](AbcVanishing.md#transporting-the-two-stages-of-vanishing)
+[Research record](../research/results/abc.md#witt-ratio-polynomial-clearance) · [Lean proofs](../lean/WittTransport.lean) · [Application](AbcVanishing.md#transporting-the-two-stages-of-vanishing)
+
+**Why clear the ratios?** In length one, multiplying a polynomial in $X_i/Z^{w_i}$ by a sufficiently high power of $Z$ clears its denominators. For longer Witt vectors each component has its own weight. Moreover, $Z$ may become invertible only after mapping to another ring. We construct the numerator in the original ring and prove that it works after any admissible map. The application must still check the weight bound for the particular polynomial it uses.
 
 ## Statement
 

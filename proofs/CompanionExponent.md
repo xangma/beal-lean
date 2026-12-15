@@ -1,6 +1,6 @@
 # Bounding the exponent on a companion that contains a retained prime
 
-**Theorem.** In any primitive positive $X+Y=H$ in three nonunit powers, fix any actual prime exponent $p\ge5$ on one term. Retain the odd primes $\ell\ne p$ with $p\nmid v_\ell(XYH)$. Let $L\ge3$ bound them all. **Every reduced label $r$ on every term containing a retained prime satisfies $r\le B(p,L)$**, for the terminating construction [below](#one-level-bound-and-the-trace). It is enough to take the actual maximum for $L$. There is no height, square-class, parity or support assumption. [Research record](../research/records/companion-exponent-from-a-retained-prime.json)
+**Theorem.** In any primitive positive $X+Y=H$ in three nonunit powers, fix any actual prime exponent $p\ge5$ on one term. Retain the odd primes $\ell\ne p$ with $p\nmid v_\ell(XYH)$. Let $L\ge3$ bound them all. **Every reduced label $r$ on every term containing a retained prime satisfies $r\le B(p,L)$**, for the terminating construction [below](#one-level-bound-and-the-trace). It is enough to take the actual maximum for $L$. There is no height, square-class, parity or support assumption. [Research record](../research/results/support.md#companion-exponent-from-a-retained-prime)
 
 If the set is empty for this $p$, the theorem gives no bound on a companion. This includes the $L=2$ case of the [height question](RetainedPrimeHeight.md). Failure for **every** actual $p$ is a separate hypothesis with [bounds in the squarefree part](AllThreeTotalFailure.md).
 

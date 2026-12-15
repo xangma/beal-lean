@@ -1,6 +1,8 @@
 # Eight variables for the three exact powers
 
-[Record](../research/records/eight-variables-for-three-powers.json) · [Local Lean proofs](../lean/AbcPowerSlots.lean) · [Earlier direct application](AbcExplicit.md)
+[Record](../research/results/abc.md#eight-variables-for-three-powers) · [Local Lean proofs](../lean/AbcPowerSlots.lean) · [Earlier direct application](AbcExplicit.md)
+
+**Why eight variables?** Two variables describe the sum, and each of its three terms gets a base and a residual factor. Project 11 allows many more factors. We keep the full certificate until the required ideal membership is known, then set the unused slots to 1. The point of this order is that a valid membership survives substitution. This lets us count with fewer variables. The [next argument](AbcVanishing.md) also reduces the number of denominator relations.
 
 ## Conditional cutoff
 

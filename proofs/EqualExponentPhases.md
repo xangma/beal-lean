@@ -1,6 +1,6 @@
 # A double logarithm for two equal prime exponents without a root assumption
 
-[Height record](../research/records/equal-prime-labels-without-global-extraction.json) · [Prime count record](../research/records/projected-phases-on-equal-prime-bases.json) · [Checks](../scripts/verify_projected_phases.py)
+[Height record](../research/results/traces.md#equal-prime-labels-without-global-extraction) · [Prime count record](../research/results/traces.md#projected-phases-on-equal-prime-bases) · [Checks](../scripts/verify_projected_phases.py)
 
 ## Statement
 

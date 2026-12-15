@@ -1,6 +1,6 @@
 # A single trace quotient in a smaller group
 
-[Height and group record](../research/records/small-groups-for-one-trace-quotient.json) · [Power depth](../research/records/power-depth-of-the-trace-quotient.json) · [Previous bound](TraceUnitHeight.md) · [Open question](../research/records/uniform-height-for-binomial-difference-units.json)
+[Height and group record](../research/results/division.md#small-groups-for-one-trace-quotient) · [Power depth](../research/results/division.md#power-depth-of-the-trace-quotient) · [Previous bound](TraceUnitHeight.md) · [Open question](../research/results/abc.md#uniform-height-for-binomial-difference-units)
 
 ## What a smaller group must supply
 

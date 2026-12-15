@@ -1,6 +1,6 @@
 # Two controlled remainders at fixed squarefree support
 
-[Median finiteness](../research/records/finiteness-from-the-median-of-cube-and-fourth-power-remainders.json) · [Two bounded labels with a whole fourth power](../research/records/two-bounded-labels-with-a-whole-fourth-power.json)
+[Median finiteness](../research/results/remainders.md#finiteness-from-the-median-of-cube-and-fourth-power-remainders) · [Two bounded labels with a whole fourth power](../research/results/remainders.md#two-bounded-labels-with-a-whole-fourth-power)
 
 **Theorem.** Let $X+Y=H$ be primitive and positive, each term a nonunit integer power with an independently chosen exponent greater than two. Put $D=\operatorname{sf}(XYH)$, the squarefree part modulo squares. Write $P(n)$ for the largest prime divisor, $P(1)=1$, and
 $$

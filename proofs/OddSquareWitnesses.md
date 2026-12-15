@@ -5,7 +5,7 @@ $$
  \ell\mid V,\quad q\mid U,\quad \ell,q\ge5,\quad
  \ell\ne p,\quad p\nmid v_\ell(V),\quad f\nmid v_q(U).
 $$
-This holds at every height, with arbitrary base multiplicities and squarefree part. We may choose the presentation. The reverse prime may equal $f$. [Research record](../research/records/reciprocal-witnesses-with-two-odd-square-terms.json)
+This holds at every height, with arbitrary base multiplicities and squarefree part. We may choose the presentation. The reverse prime may equal $f$. [Research record](../research/results/squares.md#reciprocal-witnesses-with-two-odd-square-terms)
 
 Write $m_T=\gcd_{\ell\mid T,\ \ell\ge5}v_\ell(T)$ with empty gcd zero. Say that $T$ detects $t$ if $t\nmid m_T$. For $G=\gcd_T m_T=2$ the theorem already holds in every reduced presentation. The collective gcd theorem leaves $G=1$. The two odd squares already guarantee an ordinary pair with multiplicity gcd at most two. To delete $p$ from the forward support, we will choose between the two companions of the same $U$. If both detect $p$, their coprimality ensures that one has a witness different from $p$. If $U$ detects the label of each companion, the chosen companion retains its reverse witness. On a term prime to six, divisibility of $m_T$ by a label is exactly the whole-term power condition. [Collective gcd](FreyDivisionFields.md#the-common-exponent-outside-two-and-three) · [Ordinary pair](PairedMultiplicities.md#proof-for-the-two-values-of-the-total-gcd) · [Last ordinary-pair placement](ShallowSquarePairs.md#two-odd-squares-with-both-small-primes-on-the-even-term) · [Selection and the $G=2$ theorem](ReciprocalWitnesses.md#all-heights-on-the-square-branch)
 

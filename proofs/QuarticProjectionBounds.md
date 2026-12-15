@@ -1,6 +1,6 @@
 # How much can a split prime exclude?
 
-[Research record](../research/records/size-of-the-split-prime-trace-test.json) · [Simultaneous test](QuarticTracePower.md) · [Test at the exponent](QuarticExponentPlace.md)
+[Research record](../research/results/quartic.md#size-of-the-split-prime-trace-test) · [Simultaneous test](QuarticTracePower.md) · [Test at the exponent](QuarticExponentPlace.md)
 
 Fix any one of the nine fields and one allowed pair $(u,C)$ in the [power test](QuarticTracePower.md#two-power-conditions-in-one-field). Let $p\ge5$ be any prime different from $m$. A good split prime $q$ is odd, prime to $mW$, congruent to 1 modulo $p$, with $g$ split into distinct linear factors and all reductions in the test defined, with $u,C$ and the units invertible. We require invertibility of the log matrix only where stated.
 

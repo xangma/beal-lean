@@ -78,4 +78,4 @@ uv run --python 3.13 --with cypari==2.5.7 python -B verify_common_trace_norm.py
 uv run --with-requirements research/requirements.txt python -B verify_research_records.py
 ```
 
-[Norm inference](../research/records/common-trace-norm-after-adjoining-the-unit-roots.json) · [Prime-by-prime norm formula](../research/records/residue-degree-weights-in-the-common-trace-norm.json)
+[Norm inference](../research/results/support.md#common-trace-norm-after-adjoining-the-unit-roots) · [Prime-by-prime norm formula](../research/results/traces.md#residue-degree-weights-in-the-common-trace-norm)

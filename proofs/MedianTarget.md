@@ -1,6 +1,6 @@
 # A large pair in any placement
 
-[Pair question](../research/records/median-exponent-from-mixed-and-quartic-comparisons.json) · [Even target](../research/records/even-target-bound-from-mixed-and-quartic-comparisons.json) · [Median estimate](../research/records/median-label-from-two-prime-medians.json)
+[Pair question](../research/results/congruences.md#median-exponent-from-mixed-and-quartic-comparisons) · [Even target](../research/results/remainders.md#even-target-bound-from-mixed-and-quartic-comparisons) · [Median estimate](../research/results/remainders.md#median-label-from-two-prime-medians)
 
 Let $X+Y=H$ be any primitive equality in three positive nonunit powers. Write $E$ for the unique even term, $D=\operatorname{sf}(XYH)$ for the squarefree part modulo squares, and $e(W)$ for the least label among 4 and the odd primes actually available on a term $W$. Repeated labels are allowed. Write $P_d(W)=\max(\{1\}\cup\{q:d\nmid v_q(W)\})$ over primes $q$, and $P(n)$ for the largest prime divisor with $P(1)=1$. Put
 $$

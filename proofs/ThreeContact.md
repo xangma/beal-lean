@@ -1,6 +1,6 @@
 # Three simultaneous divisibilities in every degree
 
-[Record](../research/records/three-divisibilities-in-every-degree.json) · [Lean](../lean/ThreeContact.lean) · [Height target](FullConjecture.md#a-height-estimate-that-would-suffice)
+[Record](../research/results/polynomials.md#three-divisibilities-in-every-degree) · [Lean](../lean/ThreeContact.lean) · [Height target](FullConjecture.md#a-height-estimate-that-would-suffice)
 
 Can we improve the height estimate for a **single** primitive equality by using high degree and forcing divisibility at each of the three terms? For the following coefficient constraints the exact price of keeping one more coefficient independent is $H/R$, at every degree. The calculation includes the full prime multiplicities. It also explains precisely how much changes when the auxiliary polynomial uses the power bases directly.
 

@@ -1,6 +1,6 @@
 # Carries across complementary lattice neighbors
 
-[Grid theorem](../research/records/carries-across-complementary-lattice-neighbors.json) · [Relaxed controls](../research/records/two-power-grids-with-simultaneous-neighbor-failure.json) · [Open forcing question](../research/records/forcing-a-three-power-lattice-neighbor.json) · [Lean](../lean/NeighborCarries.lean) · [Replay](../scripts/verify_neighbor_carries.py)
+[Grid theorem](../research/results/lattices.md#carries-across-complementary-lattice-neighbors) · [Relaxed controls](../research/results/lattices.md#two-power-grids-with-simultaneous-neighbor-failure) · [Open forcing question](../research/results/lattices.md#forcing-a-three-power-lattice-neighbor) · [Lean](../lean/NeighborCarries.lean) · [Replay](../scripts/verify_neighbor_carries.py)
 
 ## One grid for all presentations
 
@@ -102,4 +102,4 @@ The fixed pattern exposes where the missing third equality was used. Here $A,B,C
 
 [Lean](../lean/NeighborCarries.lean) checks carry complementation and composition, the determinant in the unimodular basis and the final field contradiction for fixed positions. [Replay](../scripts/verify_neighbor_carries.py) tests generalized divisor grids, small residue fields and finite relaxed constructions. The finite construction allows composite $A,B$ satisfying the same congruences and requires $B$ coprime to $w$ and every $P-cw^v$ in place of primality. It tests the displayed grid only. The written family uses primes.
 
-For the genuine input neither the shared-prime restrictions nor the transition formulas exclude changing witnesses, units or incompatible multiplicities across all distinct rows. Forcing one simultaneous success remains [open](../research/records/forcing-a-three-power-lattice-neighbor.json). The missing implication must exploit the actual third equality beyond the fixed-position obstruction.
+For the genuine input neither the shared-prime restrictions nor the transition formulas exclude changing witnesses, units or incompatible multiplicities across all distinct rows. Forcing one simultaneous success remains [open](../research/results/lattices.md#forcing-a-three-power-lattice-neighbor). The missing implication must exploit the actual third equality beyond the fixed-position obstruction.

@@ -16,7 +16,7 @@ from jsonschema import Draft202012Validator
 from generate_manifest import build_outputs
 
 ROOT = Path(__file__).resolve().parent.parent
-RECORD_LINK = re.compile(r"\[[^\]\n]+\]\((?:\./)?research/records/([^/)]+)\.json\)")
+RECORD_LINK = re.compile(r"\[[^\]\n]+\]\((?:\./)?research/(?:records/([\w-]+)\.json|results/[\w-]+\.md#([\w-]+))\)")
 HEADING = re.compile(r"^ {0,3}(#{1,6})[ \t]+(.*)")
 ROOT_ALLOWLIST = {
     "README.md",
@@ -190,6 +190,8 @@ def check_markdown_links(root):
         root / "THEOREMS.md",
         root / "AGENTS.md",
         *sorted((root / "research").glob("*.md")),
+        *sorted((root / "research/results").glob("*.md")),
+        *sorted((root / "lean").glob("*.md")),
         *sorted((root / "proofs").glob("*.md")),
     ]
     for md_path in md_files:
@@ -334,7 +336,7 @@ def check(root, base=None):
     for title, body in sections(root / "Results.md").items():
         if title == "Reproduce":
             continue
-        ids = RECORD_LINK.findall(body)
+        ids = [raw or guide for raw, guide in RECORD_LINK.findall(body)]
         unknown = set(ids) - records.keys()
         if unknown:
             raise ValueError(f"Results.md / {title}: unknown record {sorted(unknown)}")

@@ -1,6 +1,6 @@
 # Ramification and distinct reductions in degrees 3, 4, 5 and 7
 
-[Research record](../research/records/ramified-binomial-classes-and-distinct-reductions.json) · [PARI/GP certificate](../scripts/verify_ramified_classes.gp) · [Earlier cubic families](CubicRamifiedExclusion.md) · [Conditional order bound](BinomialFactorOrders.md)
+[Research record](../research/results/binomial.md#ramified-binomial-classes-and-distinct-reductions) · [PARI/GP certificate](../scripts/verify_ramified_classes.gp) · [Earlier cubic families](CubicRamifiedExclusion.md) · [Conditional order bound](BinomialFactorOrders.md)
 
 ## Statement
 

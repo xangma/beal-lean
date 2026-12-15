@@ -1,6 +1,6 @@
 # Rank one for the cubic unit ratio
 
-[Research record](../research/records/rank-one-exponent-of-the-cubic-unit-ratio.json) · [Cubic setup](CubicTraceUnit.md#what-the-trace-retains) · [Local inputs](CubicTraceUnit.md#exactly-where-the-companion-enters) · [Replay](../scripts/verify_rank_one_cubic_ratio.py)
+[Research record](../research/results/cubic-units.md#rank-one-exponent-of-the-cubic-unit-ratio) · [Cubic setup](CubicTraceUnit.md#what-the-trace-retains) · [Local inputs](CubicTraceUnit.md#exactly-where-the-companion-enters) · [Replay](../scripts/verify_rank_one_cubic_ratio.py)
 
 ## Bound independent of height
 

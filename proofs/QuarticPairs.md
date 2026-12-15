@@ -1,6 +1,6 @@
 # A double logarithm from opposite quartic factors
 
-[Height record](../research/records/double-log-height-from-opposite-quartic-factors.json) · [Prime support record](../research/records/quadratic-unit-from-opposite-quartic-factors.json) · [Checks](../scripts/verify_quartic_pairs.py)
+[Height record](../research/results/quartic.md#double-log-height-from-opposite-quartic-factors) · [Prime support record](../research/results/quartic.md#quadratic-unit-from-opposite-quartic-factors) · [Checks](../scripts/verify_quartic_pairs.py)
 
 ## Statement
 

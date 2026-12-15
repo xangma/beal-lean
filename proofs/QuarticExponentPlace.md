@@ -1,6 +1,6 @@
 # Testing the unit vector at the exponent prime
 
-[Research record](../research/records/unit-vectors-at-the-quartic-exponent-prime.json) · [Replay](../scripts/verify_quartic_exponent_place.py) · [Split prime bounds](QuarticProjectionBounds.md)
+[Research record](../research/results/quartic.md#unit-vectors-at-the-quartic-exponent-prime) · [Replay](../scripts/verify_quartic_exponent_place.py) · [Split prime bounds](QuarticProjectionBounds.md)
 
 For the [nine remaining fields](QuarticTracePower.md#scope), fix an allowed pair $(u,C)$ and a prime $p\ge5$ dividing $a$ with $p\nmid mW$. Assume $g$ is squarefree modulo $p$, all the indicated coefficients are integral at $p$ and $u,C$ are units there. Splitting is unnecessary. The global vector $n$ of the [two power conditions](QuarticTracePower.md#two-power-conditions-in-one-field) must satisfy the following additional linear equations for at least one of $p+1$ directions.
 

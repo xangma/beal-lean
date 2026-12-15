@@ -1,6 +1,6 @@
 # The infinite places of the cubic comparison at 23
 
-[Record](../research/records/infinite-places-of-the-cubic-comparison-at-23.json) · [Replay](../scripts/verify_cubic_pade_infinity.py) · [Diagonal comparison](BinomialPowerGap.md#the-approximation-with-the-prescribed-denominator) · [Earlier phase product](CubicPhaseContact.md)
+[Record](../research/results/phase.md#infinite-places-of-the-cubic-comparison-at-23) · [Replay](../scripts/verify_cubic_pade_infinity.py) · [Diagonal comparison](BinomialPowerGap.md#the-approximation-with-the-prescribed-denominator) · [Earlier phase product](CubicPhaseContact.md)
 
 ## Input and conclusion
 

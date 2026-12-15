@@ -1,6 +1,6 @@
 # The same 2-division field on both mixed targets
 
-[Question and answer](../research/records/shared-two-division-field-in-the-mixed-comparison.json) · [Effective transfer](../research/records/effective-transfer-and-irreducibility-of-the-mixed-two-torsion.json) · [Odd cube](../research/records/two-large-labels-off-an-odd-cube.json)
+[Question and answer](../research/results/covers.md#shared-two-division-field-in-the-mixed-comparison) · [Effective transfer](../research/results/division.md#effective-transfer-and-irreducibility-of-the-mixed-two-torsion) · [Odd cube](../research/results/division.md#two-large-labels-off-an-odd-cube)
 
 **Both actual curves have the same 2-division field.** For sufficiently large companion labels the common action is irreducible, and every rational elliptic curve in either of the two lowered isogeny classes has exactly this field. The threshold below is effective and no CM hypothesis is needed. In the reducible case parity of the traces alone would lose the quadratic field. The proof uses group orders modulo four and bad reduction to eliminate that case.
 

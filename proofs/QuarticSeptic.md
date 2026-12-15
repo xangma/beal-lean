@@ -1,6 +1,6 @@
 # Two elliptic quotients in the five septic trace fields
 
-[Descent record](../research/records/two-descent-in-five-septic-trace-fields.json) · [Exclusion record](../research/records/two-places-on-septic-trace-curves.json) · [Series record](../research/records/integration-of-ramified-logarithm-series.json) · [Replay](../scripts/verify_quartic_septic.py) · [Lean descent](../lean/QuarticSeptic.lean) · [Lean series](../lean/QuarticLogSeries.lean)
+[Descent record](../research/results/descent.md#two-descent-in-five-septic-trace-fields) · [Exclusion record](../research/results/descent.md#two-places-on-septic-trace-curves) · [Series record](../research/results/descent.md#integration-of-ramified-logarithm-series) · [Replay](../scripts/verify_quartic_septic.py) · [Lean descent](../lean/QuarticSeptic.lean) · [Lean series](../lean/QuarticLogSeries.lean)
 
 **Theorem.** Suppose $V,Y,Z$ are positive integers with
 $$

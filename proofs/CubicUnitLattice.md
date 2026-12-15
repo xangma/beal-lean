@@ -1,6 +1,6 @@
 # A linear unit cost in the cubic exponent bound
 
-[Exponent record](../research/records/linear-unit-cost-for-the-cubic-exponent.json) · [Checks](../scripts/verify_cubic_unit_lattice.py) · [Including targets divisible by three](CubicRadicalCutoff.md)
+[Exponent record](../research/results/cubic-units.md#linear-unit-cost-for-the-cubic-exponent) · [Checks](../scripts/verify_cubic_unit_lattice.py) · [Including targets divisible by three](CubicRadicalCutoff.md)
 
 Let $N,V,Z>1$ be pairwise coprime integers with
 $$

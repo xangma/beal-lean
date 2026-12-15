@@ -1,6 +1,6 @@
 # The surviving class at exponent 23
 
-[Research record](../research/records/surviving-cubic-class-at-23.json) · [Exact residue checks](../scripts/verify_cubic_class_sieve.py) · [Infinite places](CubicPadeInfinity.md)
+[Research record](../research/results/cubes.md#surviving-cubic-class-at-23) · [Exact residue checks](../scripts/verify_cubic_class_sieve.py) · [Infinite places](CubicPadeInfinity.md)
 
 Set $P=2^{23}-1$. Suppose pairwise coprime positive $N,V,Z$ satisfy
 $$

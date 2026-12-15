@@ -1,6 +1,6 @@
 # Common factors on an integer tangent line
 
-[Quantitative test](../research/records/common-factors-on-an-integer-tangent-line.json) · [Open height comparison](../research/records/normalization-after-a-transverse-tangent-step.json) · [Lean checks](../lean/TangentNormalization.lean)
+[Quantitative test](../research/results/lattices.md#common-factors-on-an-integer-tangent-line) · [Open height comparison](../research/results/lattices.md#normalization-after-a-transverse-tangent-step) · [Lean checks](../lean/TangentNormalization.lean)
 
 ## Inputs and the zero constant
 

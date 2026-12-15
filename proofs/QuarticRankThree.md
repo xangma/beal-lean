@@ -1,6 +1,6 @@
 # Primitive quintic sums at 31 and 71
 
-[Descent and rank](../research/records/rank-three-in-the-last-two-quintic-fields.json) · [Classification](../research/records/primitive-quintic-sums-at-31-and-71.json) · [Lean](../lean/QuarticRankThree.lean) · [Replay](../scripts/verify_quartic_rank_three.py)
+[Descent and rank](../research/results/descent.md#rank-three-in-the-last-two-quintic-fields) · [Classification](../research/results/descent.md#primitive-quintic-sums-at-31-and-71) · [Lean](../lean/QuarticRankThree.lean) · [Replay](../scripts/verify_quartic_rank_three.py)
 
 **Theorem.** Let $V,Y,Z$ be positive integers with $\gcd(V,WY)=1$ and $Z$ even. The complete list for $V^4+WY^2=Z^5$ at $W=31,71$ is
 

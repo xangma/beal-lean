@@ -1,6 +1,6 @@
 # Prime depths of the tangent constant
 
-[Depth results](../research/records/prime-depths-of-the-tangent-constant.json) · [Open distinct-label test](../research/records/distinct-label-tangent-ceiling.json)
+[Depth results](../research/results/lattices.md#prime-depths-of-the-tangent-constant) · [Open distinct-label test](../research/results/lattices.md#distinct-label-tangent-ceiling)
 
 ## The comparison
 
@@ -70,4 +70,4 @@ Put $H=M^I V^J S^F$, $X=HM/S$, $Y=HV/S$. Every factor exponent is divisible by t
 
 ## Decision
 
-Park the ceiling route. For repeated labels the ceiling necessarily exceeds the cutoff conditional on an input. For distinct labels there is no absolute local cap at ordinary primes, even testing finitely many together. A global bound on the weighted depth sum relative to height remains open. The local construction gives neither a primitive integer counterexample to that bound nor a tangent endpoint. A large ceiling leaves the [actual index and endpoint tests](../proofs/TangentNormalization.md#exact-remaining-test-at-a-fixed-input) in force. No normalized point is assumed tangent and the [general comparison](../research/records/normalization-after-a-transverse-tangent-step.json) remains open.
+Park the ceiling route. For repeated labels the ceiling necessarily exceeds the cutoff conditional on an input. For distinct labels there is no absolute local cap at ordinary primes, even testing finitely many together. A global bound on the weighted depth sum relative to height remains open. The local construction gives neither a primitive integer counterexample to that bound nor a tangent endpoint. A large ceiling leaves the [actual index and endpoint tests](../proofs/TangentNormalization.md#exact-remaining-test-at-a-fixed-input) in force. No normalized point is assumed tangent and the [general comparison](../research/results/lattices.md#normalization-after-a-transverse-tangent-step) remains open.

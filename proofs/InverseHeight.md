@@ -1,6 +1,6 @@
 # Heights from the three modular inverses
 
-[Record](../research/records/height-from-the-three-inverse-residues.json) · [Lean](../lean/InverseHeight.lean) · [Cost of the derivative](MixedContact.md#the-cost-of-one-unit-derivative)
+[Record](../research/results/lattices.md#height-from-the-three-inverse-residues) · [Lean](../lean/InverseHeight.lean) · [Cost of the derivative](MixedContact.md#the-cost-of-one-unit-derivative)
 
 The three centered inverses control the cost of an auxiliary polynomial. What do they control about the original height? Each of the three gives an effective height bound with **one additional squarefree factor**. All exponents can vary and repeated labels are allowed. The factor measures primes occurring to odd order in a neighbouring integer.
 

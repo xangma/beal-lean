@@ -6,89 +6,15 @@ from pathlib import Path
 import re
 import sys
 
+from result_guide import DIR_BUCKETS, TOPICS, chapter, files_for, plain, reading_path
+
 ROOT = Path(__file__).resolve().parent.parent
 RECORDS_DIR = ROOT / "research" / "records"
 MANIFEST_PATH = ROOT / "research" / "manifest.json"
 THEOREMS_PATH = ROOT / "THEOREMS.md"
 RESULTS_PATH = ROOT / "Results.md"
 
-DIR_BUCKETS = ("proofs", "lean", "scripts", "data")
-
-
-def _clean_local_path(src: str) -> str | None:
-    if not src or src.startswith(("http://", "https://")):
-        return None
-    path_part = src.split("#", 1)[0].lstrip("./")
-    return path_part or None
-
-
-def _extract_files(record: dict) -> dict[str, list[str]]:
-    buckets: dict[str, set[str]] = {b: set() for b in DIR_BUCKETS}
-    candidates = [record.get("source", "")]
-    for h in record.get("hypotheses", []):
-        if "source" in h:
-            candidates.append(h["source"])
-    for ev in record.get("evidence", []):
-        if "source" in ev:
-            candidates.append(ev["source"])
-    for raw in candidates:
-        path = _clean_local_path(raw)
-        if not path:
-            continue
-        top = path.split("/", 1)[0]
-        if top in buckets:
-            buckets[top].add(path)
-    return {k: sorted(v) for k, v in buckets.items()}
-
-
-def _classify_programme(rec: dict) -> str:
-    rid = rec["id"]
-    text = " ".join(
-        [
-            rid,
-            rec.get("claim", ""),
-            rec.get("connection", ""),
-            " ".join(_extract_files(rec)["proofs"]),
-        ]
-    ).lower()
-
-    if any(k in text for k in ("(3,5,p)", "(3, 5, p)", "threefivep", "3-5-p", "x^5+y^3=z^p", "x⁵+y³=z^p")):
-        return "Signature (3, 5, p)"
-    if any(k in text for k in ("(3,4,p)", "(3, 4, p)", "threefourp", "3-4-p", "a^4+b^3=c^p", "864a1", "864b1")):
-        return "Signature (3, 4, p)"
-    if any(k in text for k in ("(7,7,", "(7, 7,", "sevensevenp", "7-7-p", "7-7-n", "a^7+b^7=c")):
-        return "Signature (7, 7, p) / (7, 7, n)"
-    if any(k in text for k in ("(11,11,", "(11, 11,", "elevenelevenp", "11-11-p", "11-11-n", "a^{11}+b^{11}", "a^11+b^11")):
-        return "Signature (11, 11, p) / (11, 11, n)"
-    if any(k in text for k in ("(13,13,", "(13, 13,", "thirteenthirteenp", "13-13-p", "13-13-n", "a^{13}+b^{13}", "a^13+b^13")):
-        return "Signature (13, 13, p) / (13, 13, n)"
-    if any(k in text for k in ("(19,19,", "(19, 19,", "nineteennineteenn", "19-19-n", "a^{19}+b^{19}")):
-        return "Signature (19, 19, n)"
-    if any(
-        k in text
-        for k in (
-            "(5,5,p)", "(5, 5, p)", "fivefivep", "5-5-p",
-            "(3,3,p)", "(3, 3, p)", "3-3-p", "a^3+b^3=c^p",
-            "(2,3,p)", "(2, 3, p)", "2-3-p", "a^2+b^3=c^p",
-        )
-    ):
-        return "Signatures (5, 5, p), (3, 3, p), and (2, 3, p)"
-    if any(k in text for k in ("reciprocal", "witness", "modular degree", "modular-degree", "total-failure", "total-witness")):
-        return "Reciprocal Witnesses & Modular Degree"
-    return "General Beal, Frey, Radical & Height Obstructions"
-
-
-PROGRAMME_ORDER = [
-    "Signature (3, 5, p)",
-    "Signature (3, 4, p)",
-    "Signature (7, 7, p) / (7, 7, n)",
-    "Signature (11, 11, p) / (11, 11, n)",
-    "Signature (13, 13, p) / (13, 13, n)",
-    "Signature (19, 19, n)",
-    "Signatures (5, 5, p), (3, 3, p), and (2, 3, p)",
-    "Reciprocal Witnesses & Modular Degree",
-    "General Beal, Frey, Radical & Height Obstructions",
-]
+PROGRAMME_ORDER = [title for title, _, _ in TOPICS.values()]
 
 
 def _results_section_map() -> dict[str, list[str]]:
@@ -104,18 +30,16 @@ def _results_section_map() -> dict[str, list[str]]:
             current_slug = re.sub(r"[^\w -]", "", title.lower()).replace(" ", "-")
             continue
         if current_slug:
-            for rid in re.findall(r"research/records/([^/)]+)\.json", line):
+            for rid in re.findall(r"research/(?:records/|results/[\w-]+\.md#)([\w-]+)", line):
                 mapping.setdefault(rid, [])
                 if current_slug not in mapping[rid]:
                     mapping[rid].append(current_slug)
     return mapping
 
 
-def _escape_table_cell(text: str, max_len: int = 200) -> str:
+def _escape_table_cell(text: str) -> str:
     flat = " ".join(text.split())
-    if len(flat) > max_len:
-        flat = flat[: max_len - 1].rstrip() + "…"
-    return flat.replace("|", "\\|")
+    return plain(flat).replace("|", "&#124;")
 
 
 def build_outputs() -> tuple[str, str]:
@@ -141,7 +65,7 @@ def build_outputs() -> tuple[str, str]:
 
     active_cone: dict[str, set[str]] = {b: set() for b in DIR_BUCKETS}
     for rid in sorted(cone_ids):
-        files = _extract_files(records_by_id[rid])
+        files = files_for(records_by_id[rid])
         for b in DIR_BUCKETS:
             active_cone[b].update(files[b])
 
@@ -168,7 +92,7 @@ def build_outputs() -> tuple[str, str]:
     manifest_records = []
     for rid in sorted(records_by_id):
         rec = records_by_id[rid]
-        files = _extract_files(rec)
+        files = files_for(rec)
         manifest_records.append(
             {
                 "id": rid,
@@ -206,7 +130,7 @@ def build_outputs() -> tuple[str, str]:
 
     grouped: dict[str, list[dict]] = {p: [] for p in PROGRAMME_ORDER}
     for rec in proved_recs:
-        grouped[_classify_programme(rec)].append(rec)
+        grouped[TOPICS[chapter(rec)][0]].append(rec)
 
     lines = [
         "# Theorem index and historical questions",
@@ -230,12 +154,15 @@ def build_outputs() -> tuple[str, str]:
         f"{len(active_cone['scripts'])} verification scripts (`scripts/`), "
         f"{len(active_cone['data'])} data files (`data/`)",
         "",
+        "Use the [topic guide](research/CLAIMS.md) for plain-language context and the [verification guide](research/REPRODUCE.md) for replay instructions.",
+        "",
         "## Quick verification",
         "",
         "```sh",
         "lake build",
         "uv run --with-requirements research/requirements.txt python -B tools/verify_research_records.py",
         "python3 -B tools/generate_manifest.py --check",
+        "python3 -B tools/build_research_index.py --check",
         "```",
         "",
         "## Results under the recorded assumptions",
@@ -244,8 +171,8 @@ def build_outputs() -> tuple[str, str]:
 
     def format_links(rec: dict) -> str:
         rid = rec["id"]
-        files = _extract_files(rec)
-        parts = [f"[record](research/records/{rid}.json)"]
+        files = files_for(rec)
+        parts = [f"[statement and scope](research/{reading_path(rec)})"]
         for p in files["proofs"][:2]:
             parts.append(f"[{Path(p).name}]({p})")
         for l in files["lean"][:2]:
@@ -266,7 +193,7 @@ def build_outputs() -> tuple[str, str]:
         lines.append("| --- | --- | --- |")
         for rec in recs:
             rid = rec["id"]
-            claim = _escape_table_cell(rec["claim"], 180)
+            claim = _escape_table_cell(rec["claim"])
             artifacts = format_links(rec)
             lines.append(f"| `{rid}` | {claim} | {artifacts} |")
         lines.append("")
@@ -279,8 +206,8 @@ def build_outputs() -> tuple[str, str]:
     ])
     for rec in open_recs:
         rid = rec["id"]
-        q = _escape_table_cell(rec["question"], 140)
-        rem = _escape_table_cell(rec["remaining"], 140)
+        q = _escape_table_cell(rec["question"])
+        rem = _escape_table_cell(rec["remaining"])
         lines.append(f"| `{rid}` | {q} | {rem} | {format_links(rec)} |")
     lines.append("")
 
@@ -290,12 +217,12 @@ def build_outputs() -> tuple[str, str]:
         "<details>",
         f"<summary>Show {len(archive_recs)} non-proved records (dead ends, refuted guesses, and finite bounds)</summary>",
         "",
-        "| Record | Outcome | Claim | Links |",
+        "| Record | Outcome | Question | Links |",
         "| --- | --- | --- | --- |",
     ])
     for rec in archive_recs:
         rid = rec["id"]
-        claim = _escape_table_cell(rec["claim"], 160)
+        claim = _escape_table_cell(rec["question"])
         lines.append(f"| `{rid}` | `{rec['outcome']}` | {claim} | {format_links(rec)} |")
     lines.extend(["", "</details>", ""])
 

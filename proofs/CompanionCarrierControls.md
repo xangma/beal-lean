@@ -1,6 +1,6 @@
 # Simultaneous carrier depths on primitive sums
 
-The carrier primes can belong to the same term, form a chain or a cycle, or be a shared label on two terms with the third as carrier. The following construction tests all these placements on one integer equality. It separates retaining the global square class of the height from retaining both global summand powers. [Question and coefficient tests](CompanionExponentDivisors.md) · [Control record](../research/records/simultaneous-carrier-depths-on-primitive-conic-sums.json)
+The carrier primes can belong to the same term, form a chain or a cycle, or be a shared label on two terms with the third as carrier. The following construction tests all these placements on one integer equality. It separates retaining the global square class of the height from retaining both global summand powers. [Question and coefficient tests](CompanionExponentDivisors.md) · [Control record](../research/results/remainders.md#simultaneous-carrier-depths-on-primitive-conic-sums)
 
 **Claim.** Fix \(D=17\). There are independently unbounded odd primes \(e_1,e_2,r>L(17)\) for which *every* assignment of each distinct label \(\ell\) to a term on which it is not a label can be realized as follows. Write the prescribed labels on \(X,Y,H\) as \(e_1,e_2,r\). For each carrier select any positive integer \(h_\ell\). There are infinitely many positive primitive sums \(X+Y=H\) of square classes \(1,1,17\) with these properties.
 

@@ -1,6 +1,6 @@
 # Simultaneous prime witnesses for the six shifts
 
-[Incidence record](../research/records/prime-sharing-among-six-shifts.json) · [Compatibility record](../research/records/six-shifts-at-arbitrary-local-depth.json) · [Lean](../lean/SixShifts.lean) · [Height estimate](InverseHeight.md)
+[Incidence record](../research/results/lattices.md#prime-sharing-among-six-shifts) · [Compatibility record](../research/results/lattices.md#six-shifts-at-arbitrary-local-depth) · [Lean](../lean/SixShifts.lean) · [Height estimate](InverseHeight.md)
 
 ## How a prime can be shared
 

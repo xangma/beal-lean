@@ -1,6 +1,6 @@
 # Bounded prime covers of complementary neighbors
 
-[Cover alternative](../research/records/bounded-prime-covers-of-lattice-neighbors.json) · [Split controls](../research/records/persistent-split-witnesses-on-relaxed-grids.json) · [Replay](../scripts/verify_bounded_covers.py) · [Open forcing question](../research/records/forcing-a-three-power-lattice-neighbor.json)
+[Cover alternative](../research/results/lattices.md#bounded-prime-covers-of-lattice-neighbors) · [Split controls](../research/results/lattices.md#persistent-split-witnesses-on-relaxed-grids) · [Replay](../scripts/verify_bounded_covers.py) · [Open forcing question](../research/results/lattices.md#forcing-a-three-power-lattice-neighbor)
 
 ## A bounded-order or split alternative
 
@@ -100,4 +100,4 @@ Since $d$ is a base power with exponent below its order at either prime, the res
 
 [Finite replay](../scripts/verify_bounded_covers.py) uses smaller CRT variants with possibly composite bases and checks the specified depths only. It checks actual normalized valuations and every adjacent carry, without using the distribution result. The [previous one-prime control](../proofs/NeighborCarries.md#an-unbounded-relaxed-grid-with-failure-everywhere) used a fixed pair of positions forbidden by the genuine equality already modulo its one prime. Here the split survives the equality at both witnesses to any prescribed finite precision in the written construction.
 
-For genuine inputs the alternative forces a bounded-order prime when the split can be excluded, for example by ruling out all the required carry classes. A persistent split has not been excluded using the exact third power. Neither unconditional bounded order for a general two-prime cover nor impossibility of bounded covers is proved. Moreover failure of the [three-power descent](../research/records/forcing-a-three-power-lattice-neighbor.json) need not give a bounded cover at all.
+For genuine inputs the alternative forces a bounded-order prime when the split can be excluded, for example by ruling out all the required carry classes. A persistent split has not been excluded using the exact third power. Neither unconditional bounded order for a general two-prime cover nor impossibility of bounded covers is proved. Moreover failure of the [three-power descent](../research/results/lattices.md#forcing-a-three-power-lattice-neighbor) need not give a bounded cover at all.

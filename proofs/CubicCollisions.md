@@ -1,6 +1,6 @@
 # Short ratios at the cubic denominator
 
-[Research record](../research/records/short-ratios-at-the-cubic-denominator.json) · [Lean lattice proof](../lean/CubicCollisions.lean) · [Finite checks](../scripts/verify_cubic_collisions.py)
+[Research record](../research/results/cubic-residues.md#short-ratios-at-the-cubic-denominator) · [Lean lattice proof](../lean/CubicCollisions.lean) · [Finite checks](../scripts/verify_cubic_collisions.py)
 
 ## The only short pair
 
@@ -64,4 +64,4 @@ The following exact controls test localization. Both have $X=A^4,Y=B^4,H=X+Y$ wi
 
 [Replay](../scripts/verify_cubic_collisions.py) enumerates products of the three cyclic images modulo the single $\mu$. In both rows even the formal simplex with the modular third base has exactly the one predicted collision after omitting the total vertex. Every local quotient is smaller than even the actual two-base count. In the second row the factor seven disappears modulo 7. This proves splitting for the group and collision tests. It does not refute a possible stronger prime witness using the missing integer third power.
 
-The [short common root](../research/records/short-common-root-at-the-cubic-denominator.json) concerns transfer to another term. The [repeated-power test](../research/records/repeated-power-torsion-at-the-cubic-denominator.json) locates particular torsion. Here one excludes every extra short monomial relation and every proposed group or local order profile violating the displayed bounds, with no shared exponent required. No entire reduced signature is eliminated. A contradiction would still need to force a forbidden relation or order profile from the integer equality, or supply another global obstruction.
+The [short common root](../research/results/cubes.md#short-common-root-at-the-cubic-denominator) concerns transfer to another term. The [repeated-power test](../research/results/cubes.md#repeated-power-torsion-at-the-cubic-denominator) locates particular torsion. Here one excludes every extra short monomial relation and every proposed group or local order profile violating the displayed bounds, with no shared exponent required. No entire reduced signature is eliminated. A contradiction would still need to force a forbidden relation or order profile from the integer equality, or supply another global obstruction.

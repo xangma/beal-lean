@@ -20,7 +20,7 @@ Under total witness failure (every actual prime label $p\ge5$ satisfies $p\mid v
 3. **All three terms:** **All three whole terms** admit actual reduced labels at most $B_3(D)=(4M(D))^g$. Moreover:
    - Whenever **no prime $p\ge5$ labels two distinct whole terms** (removing the both-odd-large-labels hypothesis of the earlier disjoint bound), **every** actual reduced label on **all three terms** is at most $(4M(D))^g$.
    - Even with shared labels, the **only** configuration that can carry an extra label $q>(4M(D))^g$ on any term is when one odd term $S$ is a whole square ($3\nmid S$) that already shares a prime $p\ge5$ ($p\le B(D)$) with the nonsquare odd term $U$ **and** shares a different prime $r\ge5$ ($r\le\lfloor(P-1)/2\rfloor$, $r\mid U$) with $E$, while $q$ is unshared on $S$ (with $q\mid U$, $q\nmid v_q(U)$).
-4. **Finite signature list:** For each fixed $D$, total witness failure occurs only on a finite, explicitly bounded set of reduced Beal signatures $(r_1,r_2,r_3)$ with $r_i\le(4M(D))^g$, giving finitely many heights per fixed $D$ directly from unit-coefficient Darmon–Granville signatures. [Research record](../research/records/all-three-exponents-after-total-witness-failure.json)
+4. **Finite signature list:** For each fixed $D$, total witness failure occurs only on a finite, explicitly bounded set of reduced Beal signatures $(r_1,r_2,r_3)$ with $r_i\le(4M(D))^g$, giving finitely many heights per fixed $D$ directly from unit-coefficient Darmon–Granville signatures. [Research record](../research/results/witness.md#all-three-exponents-after-total-witness-failure)
 
 ## Elementary bound on the even term
 

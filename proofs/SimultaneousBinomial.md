@@ -1,6 +1,6 @@
 # Simultaneous approximation at one base
 
-[Open height rate](../research/records/simultaneous-binomial-approximation-at-the-selected-base.json) · [Determinant result](../research/records/determinant-cost-of-the-simultaneous-binomial-approximations.json) · [Previous bounds](LeastBasePrime.md)
+[Open height rate](../research/results/support.md#simultaneous-binomial-approximation-at-the-selected-base) · [Determinant result](../research/results/binomial.md#determinant-cost-of-the-simultaneous-binomial-approximations) · [Previous bounds](LeastBasePrime.md)
 
 ## Decision
 

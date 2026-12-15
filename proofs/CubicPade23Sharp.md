@@ -1,6 +1,6 @@
 # A stronger cubic exclusion at exponent 23
 
-[Research record](../research/records/cubic-pade-exclusion-at-23.json) · [Earlier exponent 11/8](CubicPade23.md) · [Rational checks](../scripts/verify_cubic_family.py)
+[Research record](../research/results/phase.md#cubic-pade-exclusion-at-23) · [Earlier exponent 11/8](CubicPade23.md) · [Rational checks](../scripts/verify_cubic_family.py)
 
 Put $P=2^{23}-1=47\cdot178481$. Let $N=P^a d^3$, $d\ge1$, $a\ge2$, $3\nmid a$ with integral parameters. For all pairwise coprime positive $N,V,Z$ satisfying $V^3-\varepsilon N=\delta Z^{23}$ with either sign in each position,
 $$

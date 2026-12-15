@@ -1,6 +1,6 @@
 # A height gap for two binomial ratios
 
-[Research record](../research/records/height-gap-for-two-binomial-ratios.json) · [Signed height bounds](LeastBasePrime.md#the-cost-of-the-other-exponent) · [Height question](../research/records/uniform-height-for-binomial-difference-units.json)
+[Research record](../research/results/binomial.md#height-gap-for-two-binomial-ratios) · [Signed height bounds](LeastBasePrime.md#the-cost-of-the-other-exponent) · [Height question](../research/results/abc.md#uniform-height-for-binomial-difference-units)
 
 ## Count with one prescribed prime support
 

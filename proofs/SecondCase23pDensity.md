@@ -4,7 +4,7 @@ For a primitive solution of $a^2+b^3=c^p$, what can we say if the exponent divid
 
 Each density below counts prime exponents. In particular, the two density-$1/2$ results apply to different divisibility conditions. The simultaneous exclusion uses their overlap. The [case $p\mid c$](SecondCaseCDensity.md) requires a separate argument.
 
-Let $p\ge17$ be prime and let $(a,b,c)\in\mathbb Z^3$ be any nontrivial primitive integer solution ($|a|,|b|,|c|>1$, $\gcd(a,b,c)=1$) to $a^2+b^3=c^p$. (For Beal's signature $(3,4,p)$ with pairwise coprime nonunits $A^4,B^3,C^p$ in any positive ordering, setting $(a,b,c)=(A^2,\pm B,\pm C)$ produces such a solution.) No witness failure is assumed. [Witness theorem through 3510](WitnessThrough3510.md) · [Research record](../research/records/second-case-density-for-2-3-p-and-3-4-p.json)
+Let $p\ge17$ be prime and let $(a,b,c)\in\mathbb Z^3$ be any nontrivial primitive integer solution ($|a|,|b|,|c|>1$, $\gcd(a,b,c)=1$) to $a^2+b^3=c^p$. (For Beal's signature $(3,4,p)$ with pairwise coprime nonunits $A^4,B^3,C^p$ in any positive ordering, setting $(a,b,c)=(A^2,\pm B,\pm C)$ produces such a solution.) No witness failure is assumed. [Witness theorem through 3510](WitnessThrough3510.md) · [Research record](../research/results/signatures.md#second-case-density-for-2-3-p-and-3-4-p)
 
 **Theorem.** Across primes $p\ge17$ (at every height and every prime support away from $p$):
 1. **Half of all primes for $p\mid a$:** On a subset of primes of relative density $1$ inside $p\equiv1\pmod4$ (natural density $1/2$ of all primes), $a^2+b^3=c^p$ has no nontrivial primitive solution with $p\mid a$. In particular, Beal even-cube $(3,4,p)$ with $p\mid A$ is excluded on density $1/2$ of all primes.

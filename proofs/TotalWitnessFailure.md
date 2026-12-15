@@ -7,7 +7,7 @@ $$
  B(D)=\max\{163,(4P)^{h_D}\}.
 $$
 
-**Theorem.** At every height and across all reduced presentations (allowing shared labels and relabelling), either some actual prime label $p\ge5$ has an odd prime $\ell\ne p$ dividing $T$ (necessarily on a companion, with $\ell=3$ allowed) such that $p\nmid v_\ell(T)$, or two distinct whole terms admit actual reduced labels at most $B(D)$—never both $4$. Under total witness failure, every shared prime label $p\ge5$ satisfies $p\le B(D)$, the even term admits only labels $3$ or $4$ whenever no prime label at least five is shared, and at each fixed $D$ only finitely many primitive heights can occur. [Research record](../research/records/two-bounded-exponents-after-total-witness-failure.json)
+**Theorem.** At every height and across all reduced presentations (allowing shared labels and relabelling), either some actual prime label $p\ge5$ has an odd prime $\ell\ne p$ dividing $T$ (necessarily on a companion, with $\ell=3$ allowed) such that $p\nmid v_\ell(T)$, or two distinct whole terms admit actual reduced labels at most $B(D)$—never both $4$. Under total witness failure, every shared prime label $p\ge5$ satisfies $p\le B(D)$, the even term admits only labels $3$ or $4$ whenever no prime label at least five is shared, and at each fixed $D$ only finitely many primitive heights can occur. [Research record](../research/results/witness.md#two-bounded-exponents-after-total-witness-failure)
 
 ## Genus bound and impossible squarefree parts
 

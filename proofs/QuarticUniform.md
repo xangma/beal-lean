@@ -1,6 +1,6 @@
 # Counting septic triples by divided differences
 
-[General criterion](../research/records/dyadic-divided-differences-for-septic-traces.json) · [Application](../research/records/nine-septic-triples-below-512.json) · [Replay](../scripts/verify_quartic_uniform.py) · [Lean](../lean/QuarticUniform.lean)
+[General criterion](../research/results/quartic.md#dyadic-divided-differences-for-septic-traces) · [Application](../research/results/quartic.md#nine-septic-triples-below-512) · [Replay](../scripts/verify_quartic_uniform.py) · [Lean](../lean/QuarticUniform.lean)
 
 **Result.** Suppose $V,U,Z>1$ are pairwise coprime integers,
 $V^4+U^a=Z^7$, $a\ge3$, and $Z$ is even. Write $U^a=WY^2$ with $W$ squarefree and $Y>0$.

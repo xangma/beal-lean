@@ -1,6 +1,6 @@
 # Euclidean splits at the actual base powers
 
-[Open descent question](../research/records/forcing-a-smaller-euclidean-split.json) · [Exact two-power controls](../research/records/two-power-controls-for-euclidean-splits.json) · [Replay](../scripts/verify_euclidean_splits.py)
+[Open descent question](../research/results/lattices.md#forcing-a-smaller-euclidean-split) · [Exact two-power controls](../research/results/lattices.md#two-power-controls-for-euclidean-splits) · [Replay](../scripts/verify_euclidean_splits.py)
 
 ## Exact test
 

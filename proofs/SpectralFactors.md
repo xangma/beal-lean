@@ -1,6 +1,8 @@
 # Spectral losses for three power factors
 
-[Record](../research/records/spectral-loss-for-three-power-factors.json) · [Lean arithmetic](../lean/SpectralFactors.lean) · [Earlier factor bound](OrdinaryTest.md) · [Shared Bézout relation](AbcVanishing.md)
+[Record](../research/results/abc.md#spectral-loss-for-three-power-factors) · [Lean arithmetic](../lean/SpectralFactors.lean) · [Earlier factor bound](OrdinaryTest.md) · [Shared Bézout relation](AbcVanishing.md)
+
+**Why count small prime orders?** A prime occurring to order one, two or three in a term cannot come from its fourth or higher power factor. It has to occur in the leftover factor. We use this observation to bound the cost in OpenAI’s comparison by the distinct primes in the leftovers. The application below depends on that comparison. Its arithmetic is separate from the earlier vanishing argument.
 
 ## A bound sensitive to low orders
 

@@ -1,6 +1,6 @@
 # Prime powers in the cubic reference difference
 
-[Record](../research/records/prime-powers-in-the-cubic-reference-difference.json) · [Replay](../scripts/verify_cubic_reference_difference.py) · [Infinite phase test](CubicPadeInfinity.md) · [Earlier order mass](BinomialFactorOrders.md#statement-at-every-height)
+[Record](../research/results/phase.md#prime-powers-in-the-cubic-reference-difference) · [Replay](../scripts/verify_cubic_reference_difference.py) · [Infinite phase test](CubicPadeInfinity.md) · [Earlier order mass](BinomialFactorOrders.md#statement-at-every-height)
 
 ## A necessary split part
 

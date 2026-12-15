@@ -1,6 +1,6 @@
 # A unit test in a fixed real trace field
 
-[Research record](../research/records/unit-obstruction-in-even-quartic-sums.json) · [Certificates](../data/quartic_trace_units.json) · [Replay](../scripts/verify_quartic_trace_units.py) · [Trace square classes](QuarticTraceSquares.md)
+[Research record](../research/results/quartic.md#unit-obstruction-in-even-quartic-sums) · [Certificates](../data/quartic_trace_units.json) · [Replay](../scripts/verify_quartic_trace_units.py) · [Trace square classes](QuarticTraceSquares.md)
 
 ## Exclusions
 

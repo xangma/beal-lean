@@ -4,7 +4,13 @@
 
 After editing a record or changing citations, run `python3 -B tools/generate_manifest.py` and `python3 -B tools/build_research_index.py` from the repository root. Both accept `--check`. The second script generates the claim and URL indexes offline. Edit the underlying records or cited files to correct an entry. Keep the manually curated reading list separate from proof citations.
 
-The [results catalogue](../Results.md) and [theorem index](../THEOREMS.md) link to versioned JSON records. This is an archive. “Open” records where a method stopped, even if a later theorem settled the original problem. Each record describes one mathematical claim or question at its stated scope. The detailed mathematics stays in the existing proof notes and certificates.
+The [results catalogue](../Results.md) and [theorem index](../THEOREMS.md) link to readable statements. Each statement links to its versioned JSON record. This is an archive. “Open” records where a method stopped, even if a later theorem settled the original problem. Each record describes one mathematical claim or question at its stated scope. The detailed mathematics stays in the existing proof notes and certificates.
+
+## Editing the reader guides
+
+The [question index](CLAIMS.md), [topic pages](results/abc.md) and [proof guide](../proofs/README.md) are generated. Edit the underlying record to correct a statement, assumption or evidence description. Put editorial comparisons with prior work in `research/contributions.json` under the stable record ID. The topic introductions and assignment of proof families live in `tools/result_guide.py`. Keep existing topic paths and record anchors stable.
+
+Link readers to `research/results/TOPIC.md#record-id`. Each entry links back to its JSON source. Run `python3 -B tools/generate_manifest.py` and `python3 -B tools/build_research_index.py` when changing the records. Both accept `--check`.
 
 ## Write a record
 

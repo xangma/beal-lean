@@ -1,6 +1,6 @@
 # A height bound with quadratic dependence on the larger companion exponent
 
-[Research record](../research/records/quadratic-companion-cost-for-three-powers.json) · [Construction of the units](BinomialDifferenceUnits.md) · [Stronger bound under a class condition](GlobalRootHeight.md) · [Open estimate](../research/records/uniform-height-for-binomial-difference-units.json)
+[Research record](../research/results/binomial.md#quadratic-companion-cost-for-three-powers) · [Construction of the units](BinomialDifferenceUnits.md) · [Stronger bound under a class condition](GlobalRootHeight.md) · [Open estimate](../research/results/abc.md#uniform-height-for-binomial-difference-units)
 
 The later [conjugate comparison](TraceUnitHeight.md) improves (1) with $n$ replaced by its worst-case upper bound $k^2m^2$ when $m>4$. The actual degree in (1) remains useful for smaller fields.
 

@@ -1,6 +1,6 @@
 # Which coefficient keeps a prime of depth two modulo four?
 
-[Question](../research/records/projective-conductor-of-the-quartic-comparison.json) · [Local theorem and ordering](../research/records/quartic-inertia-and-the-common-ordering.json) · [Exponent bound](../research/records/odd-target-bound-from-one-quartic-coefficient.json)
+[Question](../research/results/squares.md#projective-conductor-of-the-quartic-comparison) · [Local theorem and ordering](../research/results/quartic.md#quartic-inertia-and-the-common-ordering) · [Exponent bound](../research/results/quartic.md#odd-target-bound-from-one-quartic-coefficient)
 
 Let $X+Y=H$ be a primitive equality in three positive nonunit powers, at any height. This includes a least counterexample. Write $D=\operatorname{sf}(XYH)$, the squarefree part modulo squares. Take **either** odd term $T$ which is not a fourth power and **any** actual prime label $r\ge5$ on it, so $T=z^r$. Call its companions $U,V$. For a whole term $W$ put
 $$

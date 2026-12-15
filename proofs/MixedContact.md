@@ -1,6 +1,6 @@
 # Mixing weights at one power equality
 
-[Orders record](../research/records/mixed-weights-and-transverse-orders.json) · [Inverse record](../research/records/three-inverses-for-a-unit-transverse-derivative.json) · [Lean](../lean/MixedContact.lean) · [Single weight](ThreeContact.md)
+[Orders record](../research/results/polynomials.md#mixed-weights-and-transverse-orders) · [Inverse record](../research/results/polynomials.md#three-inverses-for-a-unit-transverse-derivative) · [Lean](../lean/MixedContact.lean) · [Single weight](ThreeContact.md)
 
 Does cancellation across different weighted degrees make a small auxiliary polynomial possible at a single candidate? In the norm below the minimum at each order stays unchanged. Prescribing a unit transverse derivative costs more, by an amount controlled within a factor of $7/2$ by three modular inverses.
 

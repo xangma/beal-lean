@@ -1,6 +1,6 @@
 # The trace field for a missing quadratic root
 
-[Record](../research/records/quartic-height-from-the-squarefree-part.json) · [Quadratic root cases](QuadraticPhases.md) · [Checks](../scripts/verify_quadratic_phases.py)
+[Record](../research/results/quartic.md#quartic-height-from-the-squarefree-part) · [Quadratic root cases](QuadraticPhases.md) · [Checks](../scripts/verify_quadratic_phases.py)
 
 ## Statement
 

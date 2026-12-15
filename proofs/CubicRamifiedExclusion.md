@@ -1,6 +1,6 @@
 # Excluding all cube sizes when the exponent divides the selected base
 
-[Research record](../research/records/ramified-cubic-unit-exclusions.json) · [Class certificates](../scripts/verify_cubic_ramified.gp) · [Moving family](CubicUnitFamily.md)
+[Research record](../research/results/cubic-units.md#ramified-cubic-unit-exclusions) · [Class certificates](../scripts/verify_cubic_ramified.gp) · [Moving family](CubicUnitFamily.md)
 
 ## Statement
 

@@ -1,4 +1,6 @@
-# Which approaches could still settle Beal?
+# Strategy review during the Beal search
+
+This is a historical recommendation. [OpenAI’s proof](BealComparison.md) superseded the search described here.
 
 **Recommendation, 14 December 2026.** Use the [conjugate comparison](TraceUnitHeight.md) as the benchmark. The [orbit calculation](TraceOrbit.md) now gives a test for improvements. Keep the main research question at the scale of the whole sum. The test for a proposed proof is whether it can exclude even one isolated primitive equality when the exponents and prime divisors all vary.
 
@@ -10,7 +12,7 @@ Write $X+Y=H$ for a primitive sum of three powers and $R=\operatorname{rad}(XYH)
 $$
  H^6\le 2^{96} R^7
 $$
-on the remaining **three-power** inputs alone would force $H^{19}<2^{1440}$, a contradiction. The [wider two-power question](../research/records/two-power-height-bound.json) is a useful test, but Beal permits using the third power. Any other uniform estimate $H\le K R^\kappa$ with $\kappa<105/71$ should be evaluated by computing the residual cutoff $K^{1/(1-71\kappa/105)}$ and checking whether that range can be covered.
+on the remaining **three-power** inputs alone would force $H^{19}<2^{1440}$, a contradiction. The [wider two-power question](../research/results/strategy.md#two-power-height-bound) is a useful test, but Beal permits using the third power. Any other uniform estimate $H\le K R^\kappa$ with $\kappa<105/71$ should be evaluated by computing the residual cutoff $K^{1/(1-71\kappa/105)}$ and checking whether that range can be covered.
 
 ## What the previous approaches buy
 
@@ -53,4 +55,4 @@ The worker [bounded extraction in the cubic case](RankOneCubicRatio.md) by a loc
 
 **What survives.** For $N=(2^{23}-1)^a$, $a\ge2$, $3\nmid a$, the [finite estimate](CubicPade23Sharp.md) forces $V^3>N^{2.01}$. The [split sieve](CubicClassSieve.md) leaves $a\equiv1\bmod69$ and the class of $1+\sqrt[3]{2^{23}-1}$. The worker’s [infinite-place calculation](CubicPadeInfinity.md) rules out the centered phase in this range. Each exact nonzero twist matches just one of 22 extensions per embedding. A comparison would need to exploit additional arithmetic, for instance a common denominator saving across those extensions. Adding more tests that admit the reference solution's residues cannot by itself remove that class.
 
-Reaching the [intermediate target](../research/records/uniform-height-for-binomial-difference-units.json) would still allow the largest prime divisor of every base to grow. A further argument must control that simultaneous growth or reach the whole-sum inequality directly.
+Reaching the [intermediate target](../research/results/abc.md#uniform-height-for-binomial-difference-units) would still allow the largest prime divisor of every base to grow. A further argument must control that simultaneous growth or reach the whole-sum inequality directly.

@@ -1,6 +1,6 @@
 # Orders from a binomial factor ratio
 
-[Open question](../research/records/orders-from-binomial-factor-ratios-at-the-selected-base.json) · [Conditional mass theorem](../research/records/mass-of-order-primes-from-a-binomial-factor-root.json) · [Height estimates](LeastBasePrime.md)
+[Open question](../research/results/support.md#orders-from-binomial-factor-ratios-at-the-selected-base) · [Conditional mass theorem](../research/results/binomial.md#mass-of-order-primes-from-a-binomial-factor-root) · [Height estimates](LeastBasePrime.md)
 
 ## Statement at every height
 

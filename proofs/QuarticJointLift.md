@@ -1,6 +1,6 @@
 # A paired Cassels test for a first septic trace
 
-[Record](../research/records/paired-cassels-test-for-septic-traces.json) · [Lean](../lean/QuarticJointLift.lean) · [Forced class](QuarticKummer.md)
+[Record](../research/results/descent.md#paired-cassels-test-for-septic-traces) · [Lean](../lean/QuarticJointLift.lean) · [Forced class](QuarticKummer.md)
 
 A solution of $V^4+WY^2=Z^7$ in the [unit branch](QuarticKummer.md#statement) would give points on the [direct and reverse elliptic curves](QuarticSeptic.md#trace-classes-and-elliptic-maps). Their images modulo doubling are the same class $\mathcal C$. A **companion** means a second class $\eta$ in the intersection of the two 2-Selmer groups. On global point classes the [Cassels pairing](https://www.dpmms.cam.ac.uk/~taf1000/papers/casselspairing.pdf#page=3) is trivial, written $+1$ here. Thus a single companion with
 $$

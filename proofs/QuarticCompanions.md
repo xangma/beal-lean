@@ -1,6 +1,6 @@
 # Detecting companions on the two septic curves
 
-[Global comparison record](../research/records/shared-loss-for-septic-selmer-groups.json) · [Companion record](../research/records/detecting-companions-on-the-septic-quotients.json) · [Lean](../lean/QuarticCompanions.lean) · [Replay](../scripts/verify_quartic_companions.py)
+[Global comparison record](../research/results/descent.md#shared-loss-for-septic-selmer-groups) · [Companion record](../research/results/descent.md#detecting-companions-on-the-septic-quotients) · [Lean](../lean/QuarticCompanions.lean) · [Replay](../scripts/verify_quartic_companions.py)
 
 Can a nontrivial product of Cassels pairings exclude the trace that gave rise to the curves? At $W=95$ the distinction is visible in the integer identity
 $$

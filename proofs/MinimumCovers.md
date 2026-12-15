@@ -1,6 +1,6 @@
 # Minimum prime covers of normalized neighbors
 
-[Three-power question](../research/records/minimum-prime-covers-of-lattice-neighbors.json) · [Relaxed theorem](../research/records/unbounded-minimum-covers-on-two-power-grids.json) · [Replay](../scripts/verify_minimum_covers.py)
+[Three-power question](../research/results/lattices.md#minimum-prime-covers-of-lattice-neighbors) · [Relaxed theorem](../research/results/lattices.md#unbounded-minimum-covers-on-two-power-grids) · [Replay](../scripts/verify_minimum_covers.py)
 
 ## The genuine grid
 
@@ -91,6 +91,6 @@ For $s\ge4$ take $p$ for all lowers, the $W_1$ prime, the primes for $d\le s-3$,
 
 ## Decision and replay
 
-Park the bounded-cover assumption as a general descent strategy. [Bounded-cover consequences](../research/records/bounded-prime-covers-of-lattice-neighbors.json) and [persistent splits](../research/records/persistent-split-witnesses-on-relaxed-grids.json) leave both genuine obligations open. Even when every row fails via a shallow prime, the carries and partial divisibilities permit unbounded minimum covers. The actual third equality would have to supply new control on shared witnesses or rule out the difficult inputs. A bounded cover alone would still need a contradiction from its order or split alternative. [Forcing a successful row](../research/records/forcing-a-three-power-lattice-neighbor.json) remains open.
+Park the bounded-cover assumption as a general descent strategy. [Bounded-cover consequences](../research/results/lattices.md#bounded-prime-covers-of-lattice-neighbors) and [persistent splits](../research/results/lattices.md#persistent-split-witnesses-on-relaxed-grids) leave both genuine obligations open. Even when every row fails via a shallow prime, the carries and partial divisibilities permit unbounded minimum covers. The actual third equality would have to supply new control on shared witnesses or rule out the difficult inputs. A bounded cover alone would still need a contradiction from its order or split alternative. [Forcing a successful row](../research/results/lattices.md#forcing-a-three-power-lattice-neighbor) remains open.
 
 Run `python3 -B scripts/verify_minimum_covers.py`. The six finite variants impose the needed gcds directly instead of enumerating resultant primes. They check the determinant, strip via positive complements, contents, full coverage and disjointness by removing known supports and testing pairwise gcds. The written proof supplies the universal construction. No Lean formalization is claimed.

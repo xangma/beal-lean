@@ -1,6 +1,8 @@
 # Ordinary tests and three power factors
 
-[Minimum record](../research/records/ordinary-test-minimum.json) · [Application record](../research/records/height-for-three-power-factors.json) · [Lean](../lean/OrdinaryTest.lean) · [Standalone paper](https://github.com/xangma/power-sum-vanishing/blob/main/main.tex)
+[Minimum record](../research/results/abc.md#ordinary-test-minimum) · [Application record](../research/results/abc.md#height-for-three-power-factors) · [Lean](../lean/OrdinaryTest.lean) · [Standalone paper](https://github.com/xangma/power-sum-vanishing/blob/main/main.tex)
+
+**How much does divisibility cost?** We can write the same element using a term of the sum or the factors that make it up. For example, if $X=W_1U_1^3$, then $X^2=W_1^2U_1^6$ is divisible by $U_1^5$. Written as $X^2$ it has weight $2x'$. The formula below says that no nonzero multiple has a cheaper representative when this is the only test. The argument uses a normal form to show that the three costs add even though the third term is the sum of the first two.
 
 ## The minimum
 
@@ -21,4 +23,4 @@ Use [the scaled argument](AbcVanishing.md) with the same parameters and the give
 $$\sum_i g_i\log U_i/\log H\ge D(x+y+1-71/105)-4n^2(x+y+1)>\Gamma_0+D/1000.$$
 This follows from $(d_i-1)\log U_i=\log L_i-\log(W_iU_i)$ and $d_i\log U_i\le\log L_i$. Only the third form can lose weight in the ordinary minimum compared with this test sum, by at most $(g_3/d_3)(1-y)\le D/1000$. Thus the ordinary stage zero has zero image at the permitted weight. Stage one would then cost at least $2y(3\kappa+2)>\Gamma_1$. This rules out exactly the ordinary version of the two stages at these parameters.
 
-For the Witt argument the displayed lower estimate supplies the stage-zero inequality in place of the exact-power cost bound. The certificate works for all slot choices and the rest of the scaled transfer is unchanged, with $H$ homogenized to degree $M$. Under the same two project 11 inputs we therefore obtain $\log H<2^{10603537275271177900005}$ and $H<2^{2^{2^{74}}}$. The smaller heights satisfy these bounds directly. Lean checks the component arithmetic, the attaining divisibility, the example and the separate filtered cancellation. The normal form proof and the Witt argument remain written.
+For the Witt argument the displayed lower estimate supplies the stage-zero inequality in place of the exact-power cost bound. The certificate works for all slot choices and the rest of the scaled transfer is unchanged, with $H$ homogenized to degree $M$. Under the same two project 11 inputs we therefore obtain $\log H<2^{10603537275271177900005}$ and $H<2^{2^{2^{74}}}$. The smaller heights satisfy these bounds directly. Lean checks the component arithmetic, the attaining divisibility, the example and the separate filtered cancellation. The [general Witt lemma](WittTransport.md) is also formalised. The normal form proof, the application’s support bounds and the two stages of vanishing remain written arguments.

@@ -1,6 +1,6 @@
 # An exclusion from a cubic comparison at exponent 23
 
-[Research record](../research/records/cubic-pade-exclusion-at-23.json) · [Class group check](../scripts/verify_cubic_pade_23.gp) · [Polynomial and constant checks](../scripts/verify_binomial_pade.py) · [General comparison](BinomialPadeSeparation.md)
+[Research record](../research/results/phase.md#cubic-pade-exclusion-at-23) · [Class group check](../scripts/verify_cubic_pade_23.gp) · [Polynomial and constant checks](../scripts/verify_binomial_pade.py) · [General comparison](BinomialPadeSeparation.md)
 
 ## The excluded range
 

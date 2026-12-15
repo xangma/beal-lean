@@ -1,6 +1,6 @@
 # Recovering a cubic candidate from nine orbits
 
-[Record](../research/records/recovering-a-cubic-candidate-from-nine-orbits.json) · [Signed vectors](CubicOrbitArithmetic.md) · [Compensation controls](CubicRayCompensation.md) · [Replay](../scripts/verify_cubic_trace_recovery.py)
+[Record](../research/results/phase.md#recovering-a-cubic-candidate-from-nine-orbits) · [Signed vectors](CubicOrbitArithmetic.md) · [Compensation controls](CubicRayCompensation.md) · [Replay](../scripts/verify_cubic_trace_recovery.py)
 
 ## Decision
 

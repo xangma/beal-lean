@@ -44,11 +44,15 @@
       "scope": "Reyssat’s example satisfies the integer cost bound."
     }
   ],
-  "remaining": "External inputs, specialization and Witt transport remain written dependencies. No claim for arbitrary rational abc triples.",
+  "remaining": "The general polynomial clearance and scaling lemma is now in WittTransport.lean. The support bound in this application, the two-stage induction and the external inputs have not been checked together in Lean. No claim for arbitrary rational abc triples.",
   "related": [
     {
       "id": "shared-bezout-for-rational-vanishing",
       "relation": "extends"
+    },
+    {
+      "id": "witt-ratio-polynomial-clearance",
+      "relation": "consults"
     }
   ]
 }

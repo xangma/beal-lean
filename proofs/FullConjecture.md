@@ -1,5 +1,7 @@
 # What reaches the full Beal conjecture?
 
+This note gathers necessary conditions we used during the search. Sikora supplied the search range and von Känel and Matschke supplied the unit tables. We tested which entries could be sums of three powers and combined the exclusions. See the [retrospective comparison](BealComparison.md) for how the conjecture was settled.
+
 In `conjecture_iff_reduced`, each of $r,s,u$ independently ranges over $4$ and the odd primes. A counterexample is a positive primitive equality $X+Y=H$ with $X=A^r$, $Y=B^s$, $H=C^u$. Put $R=\operatorname{rad}(ABC)$, the product of the distinct primes dividing $XYH$. Every such counterexample must satisfy
 
 $$
@@ -7,7 +9,7 @@ H\ge 2^{80},\qquad R^{105}<H^{71},\qquad R>10^7,\qquad
 \text{some prime }\ell\mid R\text{ satisfies }\ell\ge59.
 $$
 
-The height cutoff comes from a published search. The last two conclusions follow from a new filter on two complete published $S$-unit tables. The upper bound on $R$ in terms of $H$ comes from the exponents. [Lean reduction](../lean/Beal.lean) · [Sikora, §2](https://arxiv.org/pdf/2410.21552#page=2) · [von Känel–Matschke, Theorem B](https://arxiv.org/pdf/1605.06079#page=8)
+The height cutoff comes from a published search. The last two conclusions follow from our filter on two complete published $S$-unit tables. The upper bound on $R$ in terms of $H$ comes from the exponents. [Lean reduction](../lean/Beal.lean) · [Sikora, §2](https://arxiv.org/pdf/2410.21552#page=2) · [von Känel–Matschke, Theorem B](https://arxiv.org/pdf/1605.06079#page=8)
 
 ## How far the existing covers reach
 

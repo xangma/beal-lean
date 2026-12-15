@@ -2,7 +2,7 @@
 
 The [variable-exponent argument](ThreeFivePSecondCase.md) sets aside the prime 11. What can we recover at this exponent when $3\mid BC$ and $5\mid AC$? Starting from [Pacetti and Villagra Torcomian’s Frey family](https://arxiv.org/html/2512.17845v1#S7), the calculation treats both primes above 11 in $\mathbb Q(\sqrt5)$. It forces stable lines in the two residual representations and specific prime divisors of $C$.
 
-The [genus-two argument](CuspExclusion.md) uses those lines and the divisors $19,31,59$ to exclude this branch. The two divisibility conditions remain part of that conclusion. [Research record](../research/records/three-five-eleven-divisibility-branch.json)
+The [genus-two argument](CuspExclusion.md) uses those lines and the divisors $19,31,59$ to exclude this branch. The two divisibility conditions remain part of that conclusion. [Research record](../research/results/curves.md#three-five-eleven-divisibility-branch)
 
 Suppose positive integers satisfy $A^3+B^5=C^{11}$, $\gcd(A,B)=1$, $3\mid BC$, and $5\mid AC$. Local tests force **$1{,}740{,}853{,}256{,}652{,}510\mid C$**. Both residual Frey representations above 11 have the same semisimplification $\eta_3\eta_5\otimes(1\oplus\bar\chi_{11})$. Here $\bar\chi_{11}$ is the mod-11 cyclotomic character and $\eta_q$ is the quadratic character of $\mathbb Q(\sqrt5,\zeta_q)/\mathbb Q(\sqrt5)$. [Argument at 11](IsogenyCover.md#why-11-divides-c) · [Genus-two exclusion](CuspExclusion.md)
 

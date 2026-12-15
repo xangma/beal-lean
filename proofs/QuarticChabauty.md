@@ -1,6 +1,6 @@
 # Two quintic exclusions by elliptic Chabauty
 
-[Rank record](../research/records/rank-one-in-two-quintic-trace-fields.json) · [Exclusion record](../research/records/two-quintic-exclusions-by-elliptic-chabauty.json) · [Lean](../lean/QuarticChabauty.lean) · [Replay](../scripts/verify_quartic_chabauty.py)
+[Rank record](../research/results/descent.md#rank-one-in-two-quintic-trace-fields) · [Exclusion record](../research/results/descent.md#two-quintic-exclusions-by-elliptic-chabauty) · [Lean](../lean/QuarticChabauty.lean) · [Replay](../scripts/verify_quartic_chabauty.py)
 
 **Theorem.** For $W=7$ or $111$, there are no positive integers $V,Y,Z$ satisfying
 $$

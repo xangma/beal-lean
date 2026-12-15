@@ -2,7 +2,7 @@
   "$schema": "../record.schema.json",
   "schema_version": 2,
   "id": "eleven-eleven-p-cm-reduction-and-all-prime-second-case",
-  "question": "For Beal signature (11,11,p), does every nontrivial primitive solution satisfy ρ̄_{J₁₁(a,b),𝔭} ≃ ρ̄_{J₀,𝔓} ⊗ χ unconditionally for p∉{2,3,11}, and is p∤c excluded unconditionally for every prime p≥2?",
+  "question": "For a¹¹+b¹¹=c^p, when does the representation reduce to a CM twist, and can the prime p divide c?",
   "source": "Results.md#unconditional-cm-reduction-and-all-prime-second-case-exclusion-for-11-11-p",
   "based_on": "38407ec12ea51fdae0f06b7b2fde833cb9305633",
   "hypotheses": [
@@ -16,7 +16,7 @@
       "source": "https://arxiv.org/abs/2205.15861"
     }
   ],
-  "claim": "Unconditionally on Darmon's Cartan Conjecture, GRH, and abc: (Theorem 1) for every prime p∉{2,3,11}, any nontrivial primitive integer solution (a,b,c) to a¹¹+b¹¹=c^p satisfies ρ̄_{J₁₁(a,b),𝔭} ≃ ρ̄_{J₀,𝔓} ⊗ χ over 𝔽̄_p for some prime 𝔓|p of K=ℚ(ζ₁₁)^+ and χ∈{1, χ_{-1}|_{G_K}} (with χ=1 when normalized to a≡0 mod 2, b≡1 mod 4); (Theorem 2) for every prime p≥2 (zero exceptions), a¹¹+b¹¹=c^p has no nontrivial primitive integer solution satisfying p|c (hence for composite n≥2, gcd(n,c)=1, and combined with four-divides-ab-for-11-11-n, every remaining primitive solution to a¹¹+b¹¹=c^n satisfies 4|ab and gcd(22n,c)=1).",
+  "claim": "The argument does not assume Darmon’s Cartan conjecture, GRH or abc. (Theorem 1) For every prime p∉{2,3,11}, any nontrivial primitive integer solution (a,b,c) to a¹¹+b¹¹=c^p satisfies ρ̄_{J₁₁(a,b),𝔭} ≃ ρ̄_{J₀,𝔓} ⊗ χ over 𝔽̄_p for some prime 𝔓|p of K=ℚ(ζ₁₁)^+ and χ∈{1, χ_{-1}|_{G_K}} (with χ=1 when normalized to a≡0 mod 2, b≡1 mod 4); (Theorem 2) for every prime p≥2 (zero exceptions), a¹¹+b¹¹=c^p has no nontrivial primitive integer solution satisfying p|c (hence for composite n≥2, gcd(n,c)=1, and combined with four-divides-ab-for-11-11-n, every remaining primitive solution to a¹¹+b¹¹=c^n satisfies 4|ab and gcd(22n,c)=1).",
   "connection": "Complements four-divides-ab-for-11-11-n by reducing the entire 4|ab branch of a¹¹+b¹¹=c^p to the CM representation of J₀ for every prime p∉{2,3,11}, and unconditionally eliminates the second case p|c across all primes p≥2 (mirroring the all-prime p∤c upgrade on (7,7,p) and closing p|c while leaving the first case under Cartan/multi-Frey open).",
   "method": "Theorem 1 normalizes 2|a, b≡1 mod 4, 11∤a+b, level lowers J₁₁(a,b) via BCDF Thm 8.3 to S₂^new(q₂²q₁₁²), pins depth-zero supercuspidal types χ₁₁ at q₂ (11∤31) and σ(χ₄) at q₁₁ (Res(Φ₄, Φ_{3,6,12})=3 excludes d∈{3,6,12} for p≠2,3), and transfers via Jacquet–Langlands to B=(-1,-1)_K (3 ideal classes of unit indices [1,11,12], mass 155/132), obtaining an 11-dimensional Brandt module decomposing into CM V₆=J₀ (dim 1), CM V₈, V₉ (dim 1 each), non-CM V₄, V₇ (dim 1 each), and V₃₀ (dim 6, deg-3 charpoly f₃=X³-6X²-21X+36). Exact Brandt matrices at q∈{3,23,43,67,89,109} eliminate all non-J₀ forms across all p≥5, p≠11 (with p=5 resolved on V₃₀ via exact mod-5 3×3 nilpotent Jordan block / unique rank-10 maximal ideal m_{J₀}, V₈ at p=5 via Φ₂₃ mod 5, and p=23 via q=43 full-splitting roots, q=89, and q=5/3/67/23 all-5-conjugate checks). Theorem 2 combines Darmon–Merel/BCDT (p=2,3) and Wiles (p=11) with purely toric reduction of C₁₁(a,b) at p|c (p≥5, p≠11): for non-ordinary p≢1 mod 11, Cartier–Manin M⁴=0 gives p-rank(J₀)=0 contradicting Raynaud (e=1<p-1) with BCDF Prop 6.5; for ordinary p≡1 mod 11 (p≥23), all 5 nodes give λ(ε)χ̄_p⊕λ(ε) across all 5 primes p_1..p_5|p, Stickelberger forces J₀ ordinary, Raynaud pins a_{q₁}(J₀)≡ε mod p𝒪_K, and the Weil bound |σ(α)|≤2√p<p forces α=ε=±1, contradicting Jacobi-sum parity α∈2𝒪_K.",
   "outcome": "proved",
@@ -25,7 +25,7 @@
       "kind": "written_proof",
       "covers": "claim",
       "source": "proofs/ElevenElevenPCMAndSecondCase.md",
-      "scope": "Complete unconditional proof of Theorem 1 (CM reduction for p∉{2,3,11}) and Theorem 2 (all-prime p∤c exclusion for p≥2, plus gcd(n,c)=1 corollary)."
+      "scope": "Written proof of Theorem 1 (CM reduction for p∉{2,3,11}) and Theorem 2 (exclusion of p ∣ c for every prime p≥2, with the consequence gcd(n,c)=1 for exponent n)."
     },
     {
       "kind": "computation",
@@ -56,7 +56,7 @@
       "scope": "Raynaud (1974), Théorème 3.3.3 and Corollaire 3.3.6 (finite flat group schemes over e<p-1 DVRs)."
     }
   ],
-  "remaining": "The first case 4|ab, gcd(22n,c)=1 (including large primes p via Darmon's Cartan Conjecture 1.3 in BCDF Vol. I, and small explicit exponents p=5,7,13,...) remains open.",
+  "remaining": "This argument leaves the first case p ∤ c. Even the additional restrictions 4 ∣ ab and gcd(22n,c)=1 do not eliminate that case by this method.",
   "related": [
     {
       "relation": "extends",

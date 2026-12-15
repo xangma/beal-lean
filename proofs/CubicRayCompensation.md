@@ -1,6 +1,6 @@
 # Compensation in the signed cubic ideal
 
-[Record](../research/records/compensation-in-the-signed-cubic-ideal.json) · [Signed divisor and reconstruction](CubicOrbitArithmetic.md) · [Orbit masses](CubicSplitMass.md) · [Replay](../scripts/verify_cubic_ray_compensation.py)
+[Record](../research/results/phase.md#compensation-in-the-signed-cubic-ideal) · [Signed divisor and reconstruction](CubicOrbitArithmetic.md) · [Orbit masses](CubicSplitMass.md) · [Replay](../scripts/verify_cubic_ray_compensation.py)
 
 ## Result and scope
 

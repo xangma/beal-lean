@@ -7,24 +7,8 @@ import json
 import re
 from urllib.parse import urlsplit
 
-from generate_manifest import ROOT, RECORDS_DIR, _classify_programme, _extract_files
-
-
-def topic(record):
-    name = _classify_programme(record)
-    if name.startswith("Signature"):
-        return "Fixed signatures"
-    key = record["id"] + " " + record["source"].lower()
-    for label, terms in [
-        ("Heights and abc", "abc|spectral|vanishing|siegel|witt|mordell|ordinary-test|height|three-power-factors"),
-        ("Descent and traces", "descent|selmer|trace|twist|chabauty|conic|quartic|quintic|companion|paired"),
-        ("Frey curves and modular methods", "frey|modular|representation|isogen|division|conductor|yao|elliptic|inertia"),
-        ("Local and radical tests", "local|radical|witness|reciprocal|dyadic|adic|support|squarefree|prime"),
-        ("Powers and identities", "power|binomial|cubic|cube|ratio|unit|factor|exponent"),
-    ]:
-        if re.search(terms, key):
-            return label
-    return "Other reductions and controls"
+from generate_manifest import ROOT, RECORDS_DIR
+from result_guide import TOPICS, build_guides, chapter, files_for, plain, reading_path
 
 
 def urls(text):
@@ -58,18 +42,19 @@ def evidence(row):
 
 def outputs():
     rows = [json.loads(p.read_text()) for p in sorted(RECORDS_DIR.glob("*.json"))]
+    records = {r["id"]: r for r in rows}
     files = defaultdict(set)
     direct = defaultdict(set)
     for row in rows:
         key = row["id"]
         for url in urls(json.dumps(row, ensure_ascii=False)):
             direct[url].add(key)
-    for pattern in ("README.md", "Results.md", "proofs/*.md", "lean/*.lean", "scripts/*",
+    for pattern in ("research/NOTATION.md", "README.md", "Results.md", "proofs/*.md", "lean/*.lean", "scripts/*",
                     "research/PRIOR-ART.md", "research/DESCENT-SOURCES.md", "research/CONTEXT.md",
                     "research/README.md", "research/METHODS.md", "research/HISTORY.md",
                     "research/ROUTES.md", "research/REPRODUCE.md", "lakefile.toml"):
         for path in sorted(ROOT.glob(pattern)):
-            if path.is_file():
+            if path.is_file() and path != ROOT / "proofs/README.md":
                 for url in urls(path.read_text()):
                     files[url].add(path.relative_to(ROOT).as_posix())
 
@@ -87,7 +72,7 @@ def outputs():
         anchor = f"S{n:03d}"
         sources += [f"### {anchor}", "", f"[{link_label(url)}](<{url}>)", ""]
         if direct[url]:
-            sources += ["In the records · " + ", ".join(f"[{key}](records/{key}.json)"
+            sources += ["In the records · " + ", ".join(f"[{key}]({reading_path(records[key])})"
                                                  for key in sorted(direct[url])), ""]
         if files[url]:
             sources += ["In the files · " + ", ".join(f"[{Path(f).name}](../{f})"
@@ -99,55 +84,58 @@ def outputs():
     for line in (ROOT / "research/METHODS.md").read_text().splitlines():
         if line.startswith("## "):
             section = re.sub(r"[^\w -]", "", line[3:].strip().lower()).replace(" ", "-")
-        for key in re.findall(r"\]\(records/([\w-]+)\.json\)", line):
-            methods[key] = f"[method](METHODS.md#{section})"
+        for raw, guide in re.findall(r"\]\((?:records/([\w-]+)\.json|results/[\w-]+\.md#([\w-]+))\)", line):
+            key = raw or guide
+            methods[key] = f"METHODS.md#{section}"
 
     groups = defaultdict(list)
     for row in rows:
-        groups[topic(row)].append(row)
+        groups[chapter(row)].append(row)
     counts = Counter(r["outcome"] for r in rows)
     counts_text = " · ".join(f"{n} {status}" for status, n in counts.most_common())
-    index = ["# Claims and investigations", "", f"**{len(rows)} records** · {counts_text}", "",
-             "[OpenAI proved Beal’s conjecture](../proofs/BealComparison.md). An open entry marks a question "
-             "left by a particular approach. Each question opens the full claim with its assumptions, evidence and remaining gap. "
-             "Read the outcome under those assumptions. A proof of a conditional statement, a failed "
-             "test and a verified identity have different implications. The topic grouping is heuristic. "
-             "No outcome establishes novelty. See [the priority review](PRIOR-ART.md) and "
-             "[the list of candidates](CONTEXT.md).", "",
-             "The evidence column reflects each record’s own scope. “Part” means that kind of evidence "
-             "only supports a step. The source column gives direct web references first. Where none are "
-             "recorded, “file” gives leads from associated proof notes or code, which may discuss other "
-             "claims. “Method” links to a separately researched comparison. A dash marks an outstanding gap. Follow related records "
-             "for inherited dependencies.", "", "[Source index](SOURCES.md) · [Theorem index](../THEOREMS.md) "
-             "· [Results](../Results.md) · [Record guide](README.md)", ""]
-    for label, entries in sorted(groups.items()):
-        index.append(f"- [{label}](#{label.lower().replace(' ', '-')}) ({len(entries)})")
+    index = ["# Results by question", "",
+             "[What we contributed](CONTEXT.md) · [Notation](NOTATION.md) · "
+             "[Proof notes](../proofs/README.md) · [Prior work](PRIOR-ART.md) · [Source index](SOURCES.md)", "",
+             "Choose a topic for a survey, or follow an individual question for its full statement, assumptions, "
+             "method, earlier inputs and limitations. The evidence link opens the proof or catalogue entry.", "",
+             f"**{len(rows)} records** · {counts_text}", "",
+             "The outcomes describe individual arguments. A proved implication can have extra hypotheses. "
+             "An open entry marks a gap at that stage of the investigation. "
+             "[OpenAI proved Beal’s conjecture](../proofs/BealComparison.md).", "",
+             "“Part” means the evidence of that type checks only a step. See the [Lean guide](../lean/README.md) "
+             "for statements with full formal proofs recorded. Source numbers lead to direct "
+             "mentions in the record. “File” gives possible references from a related file and “method” links to "
+             "a comparison with the literature. No status establishes priority.", "",
+             "## Topics", ""]
+    for slug, (label, _, _) in TOPICS.items():
+        index.append(f"- [{label}](results/{slug}.md) ({len(groups[slug])})")
     index.append("")
     stats = Counter()
-    for label, entries in sorted(groups.items()):
-        index += ["## " + label, "", "| Question and record | Outcome | Evidence | Sources |",
+    for slug, (label, _, _) in TOPICS.items():
+        entries = groups[slug]
+        index += ["## " + label, "", "| Question | Outcome | Evidence | Sources |",
                   "|---|---|---|---|"]
         for row in entries:
             key = row["id"]
-            question = " ".join(row["question"].split()).replace("|", "∣").replace("[", r"\[").replace("]", r"\]")
+            question = plain(row["question"]).replace("|", "&#124;")
             path = row["source"]
             related = refs[key]
             prefix = ""
             if not related:
-                extracted = _extract_files(row)
+                extracted = files_for(row)
                 related = set().union(*(refs[f] for d in ("proofs", "scripts", "lean") for f in extracted[d]))
                 prefix = "file " if related else ""
             stats["file" if prefix else "direct" if related else "gap"] += 1
             cites = prefix + " ".join(f"[{a}](SOURCES.md#{a.lower()})" for a in sorted(related))
             if key in methods:
-                cites = (cites + " " + methods[key]).strip()
-            index.append(f"| [{question}](records/{key}.json) | {row['outcome']} | "
+                cites = (cites + f" [method]({methods[key]})").strip()
+            index.append(f"| [{question}]({reading_path(row)}) | {row['outcome']} | "
                          f"[{evidence(row)}](../{path}) | {cites or '—'} |")
         index.append("")
-    index[4:4] = [f"Source coverage includes {stats['direct']} records with direct web links, "
+    index.extend([f"Source coverage includes {stats['direct']} records with direct web links, "
                   f"{stats['file']} with file leads only and {stats['gap']} without either. "
-                  "See the [method review](METHODS.md) for the original gaps. None of these counts measures originality.", ""]
-    return {"CLAIMS.md": index, "SOURCES.md": sources}
+                  "See the [method review](METHODS.md) for the original gaps. None of these counts measures originality.", ""])
+    return {"CLAIMS.md": index, "SOURCES.md": sources, **build_guides(rows, methods)}
 
 
 def main():
@@ -161,6 +149,7 @@ def main():
             if not path.exists() or path.read_text() != data:
                 raise SystemExit(f"Stale {name}. Run python3 -B tools/build_research_index.py")
         else:
+            path.parent.mkdir(exist_ok=True)
             path.write_text(data)
 
 

@@ -1,6 +1,6 @@
 # Counting units with the exact inverse trace
 
-[Research record](../research/records/inverse-trace-on-the-relative-unit-group.json) · [Fixed-field controls](TraceOrbit.md#fixed-ambient-regulator-and-growing-orbit-covolumes) · [Height question](../research/records/uniform-height-for-binomial-difference-units.json)
+[Research record](../research/results/traces.md#inverse-trace-on-the-relative-unit-group) · [Fixed-field controls](TraceOrbit.md#fixed-ambient-regulator-and-growing-orbit-covolumes) · [Height question](../research/results/abc.md#uniform-height-for-binomial-difference-units)
 
 ## A count in every relative unit group
 

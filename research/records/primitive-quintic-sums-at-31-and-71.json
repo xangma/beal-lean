@@ -147,7 +147,7 @@
       "scope": "Silverman IV.5–6 on the invariant differential and formal logarithm."
     }
   ],
-  "remaining": "The unrestricted exponent problem remains for m=7 and W=15,47,79,95,127 in this range. The result does not address unrestricted W or odd Z. The trace-field construction, descent theory and analytic series estimates are not formalised end to end.",
+  "remaining": "This classification does not cover unbounded W or odd Z. The trace-field construction, descent theory and analytic estimates have not been formalized end to end. The separate exponent-seven question for W<128 was resolved later in the series of notes ending at W=127.",
   "related": [
     {
       "relation": "depends_on",
@@ -176,6 +176,10 @@
     {
       "relation": "extends",
       "id": "perfect-powers-in-nine-quartic-trace-fields"
+    },
+    {
+      "id": "dyadic-descent-at-127",
+      "relation": "consults"
     }
   ]
 }

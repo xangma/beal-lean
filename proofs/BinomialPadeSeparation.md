@@ -1,6 +1,6 @@
 # When two large binomial ratios cannot coexist
 
-[Comparison record](../research/records/pade-comparison-in-one-power-class.json) · [Counting record](../research/records/uniqueness-of-large-binomial-ratios.json) · [Earlier height gap](BinomialHeightGap.md) · [One-point question](SingleBinomialApproximation.md)
+[Comparison record](../research/results/binomial.md#pade-comparison-in-one-power-class) · [Counting record](../research/results/binomial.md#uniqueness-of-large-binomial-ratios) · [Earlier height gap](BinomialHeightGap.md) · [One-point question](SingleBinomialApproximation.md)
 
 ## Result
 

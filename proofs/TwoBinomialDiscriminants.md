@@ -1,6 +1,6 @@
 # Distinct reductions on both terms and the primes left in the unit equation
 
-[Record](../research/records/two-discriminants-and-partial-coincidences.json) · [Split case](SplitBinomialChords.md) · [Checks](../scripts/verify_binomial_chords.py)
+[Record](../research/results/binomial.md#two-discriminants-and-partial-coincidences) · [Split case](SplitBinomialChords.md) · [Checks](../scripts/verify_binomial_chords.py)
 
 ## One extraction gives two discriminants
 

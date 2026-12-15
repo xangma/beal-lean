@@ -1,6 +1,6 @@
 # Joint power classes at a shared carry
 
-[Local theorem](../research/records/joint-power-classes-at-a-shared-carry.json) · [Two-power limitation](../research/records/shared-carry-filters-with-a-height-divisor.json) · [Prior crossing formulas](../proofs/IncomingCarries.md) · [Replay](../scripts/verify_joint_classes.py)
+[Local theorem](../research/results/lattices.md#joint-power-classes-at-a-shared-carry) · [Two-power limitation](../research/results/lattices.md#shared-carry-filters-with-a-height-divisor) · [Prior crossing formulas](../proofs/IncomingCarries.md) · [Replay](../scripts/verify_joint_classes.py)
 
 ## The genuine crossing
 
@@ -73,4 +73,4 @@ A separate, weaker control assumes only squared selected divisors in the seed te
 
 Run `python3 -B scripts/verify_joint_classes.py` for both certificates and direct enumeration of local pairs. The general proof is written, with no new Lean formalization.
 
-[Dispersion](../proofs/NeighborDispersion.md#quadratically-many-outputs) supplies these crossings for marked outputs in its large-span branch $nT\ge40$ with its own subgrid strides and notation. The small-span branch counts outputs without ensuring such a crossing. A genuine seed need not be assumed to enter the large-span branch. Even excluding a crossing's success would leave the seed uncontradicted. The relaxed family establishes insufficiency of the shared-carry tests with a height divisor, leaving the actual whole-height implication open. Park this route unless a further use of $H=C^u$ can control [simultaneous cofactor powers](../research/records/forcing-a-three-power-lattice-neighbor.json) or force a contradiction independently.
+[Dispersion](../proofs/NeighborDispersion.md#quadratically-many-outputs) supplies these crossings for marked outputs in its large-span branch $nT\ge40$ with its own subgrid strides and notation. The small-span branch counts outputs without ensuring such a crossing. A genuine seed need not be assumed to enter the large-span branch. Even excluding a crossing's success would leave the seed uncontradicted. The relaxed family establishes insufficiency of the shared-carry tests with a height divisor, leaving the actual whole-height implication open. Park this route unless a further use of $H=C^u$ can control [simultaneous cofactor powers](../research/results/lattices.md#forcing-a-three-power-lattice-neighbor) or force a contradiction independently.

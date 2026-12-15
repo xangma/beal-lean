@@ -1,6 +1,6 @@
 # The recovered trace as a simultaneous denominator
 
-[Record](../research/records/the-recovered-trace-as-a-simultaneous-denominator.json) · [Nine-orbit recovery](CubicTraceRecovery.md) · [Integral basis and parity](CubicReferenceDifference.md#two-small-integers-and-the-denominator) · [Replay](../scripts/verify_cubic_trace_denominator.py)
+[Record](../research/results/phase.md#the-recovered-trace-as-a-simultaneous-denominator) · [Nine-orbit recovery](CubicTraceRecovery.md) · [Integral basis and parity](CubicReferenceDifference.md#two-small-integers-and-the-denominator) · [Replay](../scripts/verify_cubic_trace_denominator.py)
 
 ## A test on one candidate
 

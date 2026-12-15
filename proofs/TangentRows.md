@@ -1,6 +1,6 @@
 # Three auxiliary rows on the tangent plane
 
-[Record](../research/records/three-auxiliary-rows-on-the-tangent-plane.json) · [Reduced spaces](../proofs/AuxiliaryDivisibility.md#universal-degree-cost) · [Single evaluation](../proofs/AuxiliaryDivisibility.md#conditions-imposed-only-at-the-point) · [Earlier product comparison](../Results.md#why-the-derivative-product-does-not-bound-the-height) · [Replay](../scripts/verify_tangent_rows.py)
+[Record](../research/results/lattices.md#three-auxiliary-rows-on-the-tangent-plane) · [Reduced spaces](../proofs/AuxiliaryDivisibility.md#universal-degree-cost) · [Single evaluation](../proofs/AuxiliaryDivisibility.md#conditions-imposed-only-at-the-point) · [Earlier product comparison](../Results.md#why-the-derivative-product-does-not-bound-the-height) · [Replay](../scripts/verify_tangent_rows.py)
 
 Let $P=(A,B,C)$ come from a hypothetical least-height primitive positive $X=A^r,Y=B^s,H=C^u=X+Y$ with nonunit roots and independent reduced labels 4 or odd primes. No minimality is used. Put
 $$
@@ -11,7 +11,7 @@ $$
 $$
 Take a basis $v,w$ of the full integer kernel of $n$. Orient it so $v\times w=n/g$, possible since a vector pairing to one with $n/g$ completes that basis unimodularly. Reversal only changes determinant sign.
 
-For any real $d\ge1$ use the $m$ monomials $a^i b^j c^k$ of $i/r+j/s+k/u\le d$ and $0\le k<u$, including 1. As in the [degree calculation](../research/records/degree-cost-of-three-coordinate-divisibilities.json), monic division preserves the filtered space. For an integer coefficient vector with polynomial $F$, **impose**
+For any real $d\ge1$ use the $m$ monomials $a^i b^j c^k$ of $i/r+j/s+k/u\le d$ and $0\le k<u$, including 1. As in the [degree calculation](../research/results/polynomials.md#degree-cost-of-three-coordinate-divisibilities), monic division preserves the filtered space. For an integer coefficient vector with polynomial $F$, **impose**
 $$
  T\mid F(P),\qquad p_i\mid \partial_i F(P)\quad(1\le i\le3).
 $$
@@ -93,6 +93,6 @@ using $J\le H^3$, $M(P)\le H$, $XY\ge H/2$ and $m!\le m^{m-1}$. Yet all rows the
 
 ## Decision
 
-The [earlier derivative product](../research/records/why-the-derivative-product-does-not-bound-the-height.json) concerned arithmetic derivatives on primes. Here the [single evaluation obstruction](../research/records/kernel-cost-of-three-local-divisibilities.json) survives as the last projection even after both tangent directions are included. The equality supplies no triple with nonzero determinant strictly below its spacing. A proof deriving one under extra size assumptions would need a separate arithmetic incompatibility with the explicit lattices above. No case is eliminated, and neither $H^6\le2^{96}R^7$ for $R=\operatorname{rad}(ABC)$ nor a weaker independent height bound results. Stop this construction.
+The [earlier derivative product](../research/results/polynomials.md#why-the-derivative-product-does-not-bound-the-height) concerned arithmetic derivatives on primes. Here the [single evaluation obstruction](../research/results/polynomials.md#kernel-cost-of-three-local-divisibilities) survives as the last projection even after both tangent directions are included. The equality supplies no triple with nonzero determinant strictly below its spacing. A proof deriving one under extra size assumptions would need a separate arithmetic incompatibility with the explicit lattices above. No case is eliminated, and neither $H^6\le2^{96}R^7$ for $R=\operatorname{rad}(ABC)$ nor a weaker independent height bound results. Stop this construction.
 
 Run `python3 -B scripts/verify_tangent_rows.py`. Formal gradient controls need no equation. Primitive sums in the replay allow square labels. The general proof is written, with no new Lean formalization.

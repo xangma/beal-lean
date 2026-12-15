@@ -1,6 +1,6 @@
 # A cubic exponent bound from one prime of the selected term
 
-[Record](../research/records/cubic-exponent-from-one-ramified-prime.json) · [Checks](../scripts/verify_cubic_norm_exclusion.py) · [Sharper moving family](CubicNormExclusion.md)
+[Record](../research/results/cubic-units.md#cubic-exponent-from-one-ramified-prime) · [Checks](../scripts/verify_cubic_norm_exclusion.py) · [Sharper moving family](CubicNormExclusion.md)
 
 ## Statement
 

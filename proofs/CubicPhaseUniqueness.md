@@ -1,6 +1,6 @@
 # One simultaneous denominator per cubic phase
 
-[Record](../research/records/one-simultaneous-denominator-per-cubic-phase.json) · [Finite certificates](CubicDenominatorCutoff.md) · [Trace denominators](CubicTraceDenominator.md) · [Replay](../scripts/verify_cubic_phase_uniqueness.py)
+[Record](../research/results/phase.md#one-simultaneous-denominator-per-cubic-phase) · [Finite certificates](CubicDenominatorCutoff.md) · [Trace denominators](CubicTraceDenominator.md) · [Replay](../scripts/verify_cubic_phase_uniqueness.py)
 
 ## Uniform decision
 

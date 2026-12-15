@@ -1,6 +1,6 @@
 # Effective Mordell for the binomial units and the quartic descent
 
-[Difference ratio](../research/records/uniform-height-for-binomial-difference-units.json) · [Prime growth](../research/records/least-largest-base-prime-at-positive-radical-exponent.json) · [Quartic estimate](../research/records/mordell-for-quartic-traces.json) · [Curve models](../research/records/shafarevich-for-the-cyclic-curve.json) · [Lean](../lean/MordellUnits.lean)
+[Difference ratio](../research/results/abc.md#uniform-height-for-binomial-difference-units) · [Prime growth](../research/results/abc.md#least-largest-base-prime-at-positive-radical-exponent) · [Quartic estimate](../research/results/abc.md#mordell-for-quartic-traces) · [Curve models](../research/results/abc.md#shafarevich-for-the-cyclic-curve) · [Lean](../lean/MordellUnits.lean)
 
 The implications below take the cited MIT-checked statements as external inputs. Use natural logarithms and the absolute logarithmic Weil height $h$. The bounds here are independent of the [abc argument](AbcPowerSlots.md). Their point is the dependence on the individual bases and exponents. The absolute abc cutoff already implies very large constant bounds on the reduced Beal domain.
 

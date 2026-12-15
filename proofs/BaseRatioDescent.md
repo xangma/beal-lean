@@ -1,6 +1,6 @@
 # Rational descent maps using the three bases
 
-[Research record](../research/records/rational-descent-maps-using-the-three-bases.json) · [Earlier parameter theorem](../proofs/LeastHeightDescent.md#rational-changes-of-parameter) · [Scaling for regular multipliers](../proofs/PrimitivePowerAmplification.md#polynomial-substitutions-using-the-third-root)
+[Research record](../research/results/lattices.md#rational-descent-maps-using-the-three-bases) · [Earlier parameter theorem](../proofs/LeastHeightDescent.md#rational-changes-of-parameter) · [Scaling for regular multipliers](../proofs/PrimitivePowerAmplification.md#polynomial-substitutions-using-the-third-root)
 
 ## Statement
 

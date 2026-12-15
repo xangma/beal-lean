@@ -1,6 +1,6 @@
 # The least of the three largest base primes
 
-[Open double logarithm](../research/records/least-largest-base-prime-at-positive-radical-exponent.json) · [Proved rates](../research/records/triple-log-height-from-the-least-largest-base-prime.json) · [Signed normalization](PerfectPowerGap.md#a-height-cutoff-from-any-one-base)
+[Open double logarithm](../research/results/abc.md#least-largest-base-prime-at-positive-radical-exponent) · [Proved rates](../research/results/support.md#triple-log-height-from-the-least-largest-base-prime) · [Signed normalization](PerfectPowerGap.md#a-height-cutoff-from-any-one-base)
 
 ## What holds at all heights
 

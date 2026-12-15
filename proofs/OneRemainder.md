@@ -1,6 +1,6 @@
 # One cube or fourth power outside a fixed set
 
-[Question](../research/records/finiteness-from-one-cube-or-fourth-power-remainder.json) · [Finite branches](../research/records/one-controlled-remainder-and-a-bounded-companion.json) · [Paired forms](../research/records/paired-binary-forms-for-one-controlled-remainder.json) · [Missing primes](../research/records/missing-trace-primes-with-one-controlled-remainder.json)
+[Question](../research/results/remainders.md#finiteness-from-one-cube-or-fourth-power-remainder) · [Finite branches](../research/results/remainders.md#one-controlled-remainder-and-a-bounded-companion) · [Paired forms](../research/results/remainders.md#paired-binary-forms-for-one-controlled-remainder) · [Missing primes](../research/results/remainders.md#missing-trace-primes-with-one-controlled-remainder)
 
 Let $X+Y=H$ be any primitive equality in three positive nonunit powers. Each term can independently use any reduced label (4 or an odd prime) it actually admits. Write $e(W)$ for the least such label. Put $D=\operatorname{sf}(XYH)$ modulo squares, $P(D)$ its largest prime divisor with $P(1)=1$, and
 $$

@@ -1,8 +1,8 @@
 # Sharing the local costs in the three Siegel estimates
 
-[Record](../research/records/shared-local-siegel-cost.json) · [Lean](../lean/JointSiegel.lean) · [Previous bounds and notation](CoupledSiegel.md)
+[Record](../research/results/abc.md#shared-local-siegel-cost) · [Lean](../lean/JointSiegel.lean) · [Previous bounds and notation](CoupledSiegel.md)
 
-This records a refinement obtained during the earlier investigation. Retain the original hypotheses and Siegel input. The Beal application is now superseded by [the external theorem](BealComparison.md). For the three estimates alone one gets $u\le150 C^4 B$, where $B=2^{426E+1}$ and $2\le B\le C$.
+In a primitive sum of three powers of nonunit bases, let $r\le s\le u$ be the reduced exponents, $h$ the logarithm of the largest term, $C=3^{2^{420}}$ and $E=2^{55}$. The [first estimate](CoupledSiegel.md) used the effective Siegel theorem of project 06 three times and gave $u\le400C^6$. We can charge two contributions at a prime together. Below $e$ and $f$ denote the ramification index and residue degree. The Beal application is now superseded by [the external theorem](BealComparison.md). For the three estimates alone one gets $u\le150 C^4 B$, where $B=2^{426E+1}$ and $2\le B\le C$.
 
 At a place above $p$ the tame part of the different bound and the unit-set indicator $t$ cost $f(e-1)+ft\le ef$ in units of $\log p$. Sum over the field and normalize by the degree. Thus the support and tame part cost at most $\log p$ jointly. The extra cost per potentially wild prime is at most the log degree as before. The second bracket now costs at most $h/s+h/u+3\log r+(1+2\log r)^E$, and the third at most $h/u+5\log(rs)+(1+2\log(rs))^E$.
 

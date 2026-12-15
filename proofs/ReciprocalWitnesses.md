@@ -7,7 +7,7 @@ $$
  \ell\mid V,\quad q\mid U,\quad \ell,q\ge5,\quad
  \ell\ne p,\quad p\nmid v_\ell(V),\quad e\nmid v_q(U).
 $$
-Within $H\le R^5$ some designation always has a retained prime above 3 distinct from its label. Only finitely many heights in this range can fail the reciprocal test. Each such failure must have $G=1$, a nonsquare odd term, $R^3<H$, and the signed equation and whole-label restrictions below. On $G=2$ every presentation works. The all-height result for two odd squares allows a choice among the actual labels. [All heights on the square branch](#all-heights-on-the-square-branch) · [Two odd squares with arbitrary squarefree part](OddSquareWitnesses.md) · [Research record](../research/records/reciprocal-witnesses-with-two-odd-square-terms.json)
+Within $H\le R^5$ some designation always has a retained prime above 3 distinct from its label. Only finitely many heights in this range can fail the reciprocal test. Each such failure must have $G=1$, a nonsquare odd term, $R^3<H$, and the signed equation and whole-label restrictions below. On $G=2$ every presentation works. The all-height result for two odd squares allows a choice among the actual labels. [All heights on the square branch](#all-heights-on-the-square-branch) · [Two odd squares with arbitrary squarefree part](OddSquareWitnesses.md) · [Research record](../research/results/squares.md#reciprocal-witnesses-with-two-odd-square-terms)
 
 ## Which term supplies each witness
 
@@ -92,7 +92,7 @@ Outside the stated ranges, (1) and the unrestricted tests above still apply. At 
 
 ## All heights on the square branch
 
-**Every primitive three-nonunit-power equality with $G=2$ supplies a reciprocal pair as in (1), at any height and in every reduced presentation.** Write $E$ for its even term. If its label is at least five, the pair can include $E$. [Research record](../research/records/reciprocal-witnesses-on-the-square-branch-at-every-height.json)
+**Every primitive three-nonunit-power equality with $G=2$ supplies a reciprocal pair as in (1), at any height and in every reduced presentation.** Write $E$ for its even term. If its label is at least five, the pair can include $E$. [Research record](../research/results/witness.md#reciprocal-witnesses-on-the-square-branch-at-every-height)
 
 The square-branch theorem gives the two original odd terms $a^2=A^{2r}$ and $c^2=C^{2s}=a^2+E$, with $E=(Db^2)^e$ and $D=\operatorname{sf}(XYH)\in\{1,2,3,6\}$. Here $r,s\ge5$ and $e\ge3$ are distinct odd primes. The theorem excludes every shared whole prime label and every sixth or fourth power. In particular, an odd term prime to three detects **each** companion label at some prime at least five. Otherwise the label divides every prime multiplicity on this whole term, giving a shared label. This also handles the label three. Only the earlier elimination of $D=1$ uses least height. [Square-branch labels](SquareBranchCubeRadical.md) · [Least-height descent](SquareProductDescent.md#the-split-descent)
 

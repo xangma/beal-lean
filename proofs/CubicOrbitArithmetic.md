@@ -1,6 +1,6 @@
 # Global constraints on the 70 cubic orbits
 
-[Record](../research/records/global-constraints-on-the-70-cubic-orbits.json) · [Replay](../scripts/verify_cubic_orbit_arithmetic.py) · [Split mass theorem](CubicSplitMass.md) · [Integral basis and reference difference](CubicReferenceDifference.md)
+[Record](../research/results/phase.md#global-constraints-on-the-70-cubic-orbits) · [Replay](../scripts/verify_cubic_orbit_arithmetic.py) · [Split mass theorem](CubicSplitMass.md) · [Integral basis and reference difference](CubicReferenceDifference.md)
 
 ## What the primes must satisfy together
 

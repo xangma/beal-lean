@@ -93,4 +93,4 @@ uv run --python 3.13 --with cypari==2.5.7 python -B verify_intrinsic_factor_mult
 uv run --with-requirements research/requirements.txt python -B verify_research_records.py
 ```
 
-[Common-prime question](../research/records/a-common-order-prime-on-the-even-term.json) · [Proved common cofactor bound](../research/records/common-cofactor-mass-on-the-even-term.json)
+[Common-prime question](../research/results/covers.md#a-common-order-prime-on-the-even-term) · [Proved common cofactor bound](../research/results/support.md#common-cofactor-mass-on-the-even-term)

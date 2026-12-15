@@ -1,12 +1,18 @@
 # A shared Bézout relation in the rational vanishing argument
 
-[Record](../research/records/shared-bezout-for-rational-vanishing.json) · [Lean](../lean/AbcVanishing.lean) · [Eight-variable certificate](AbcPowerSlots.md)
+[Record](../research/results/abc.md#shared-bezout-for-rational-vanishing) · [Lean](../lean/AbcVanishing.lean) · [Eight-variable certificate](AbcPowerSlots.md)
 
 For a primitive positive integer equality $X+Y=H$, $X\le Y$, assume the three terms are powers of **nonunit** bases with labels $p_i\ge3$ and $\sum 1/p_i\le71/105$. Using the external inputs below, we obtain
 $$
  \log H < 2^{10603537275271177900005},\qquad H<2^{2^{2^{74}}}.
 $$
 All logarithms without a base are natural. This improves the earlier tower entry 79 on the remaining Beal signatures. The Beal application has been superseded by the [external proof](BealComparison.md). See [three power factors](OrdinaryTest.md) for a broader application.
+
+**Why one relation helps.** The argument tests three bases $U_1,U_2,U_3$ and then the terms $Y,H$. Each test has a symbol $T_f$. We want to invert a common denominator $Z$ modulo each $T_f$. A single identity suffices,
+
+$$Z C_0+C_1\prod_f T_f=1,$$
+
+since reducing modulo any one $T_f$ gives $Z C_0=1$. The work is to [choose the coordinates](#coordinates-chosen-after-the-auxiliary-prime) with small enough denominators and to [preserve the degree bounds](#transporting-the-two-stages-of-vanishing) when passing through both stages. The certificate and scaled vanishing theorem come from project 11. The [verification summary](#numerical-threshold-and-verification-scope) separates the written argument from the formal checks.
 
 ## The point at which to change the proof
 

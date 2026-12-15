@@ -1,6 +1,6 @@
 # Norm descent of the first two Yao maps
 
-[Research record](../research/records/norm-descent-to-untwisted-yao-torsion-fields.json) · [Actual class-group maps](HigherYaoQuotients.md#the-forced-levels) · [Yao, v1, Remark 7.8](https://hexagonmath.org/pdf/2612.00786v1#page=25)
+[Research record](../research/results/division.md#norm-descent-to-untwisted-yao-torsion-fields) · [Actual class-group maps](HigherYaoQuotients.md#the-forced-levels) · [Yao, v1, Remark 7.8](https://hexagonmath.org/pdf/2612.00786v1#page=25)
 
 ## What descends
 

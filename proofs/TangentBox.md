@@ -1,6 +1,6 @@
 # Positive integer endpoints in the affine tangent plane
 
-[Research record](../research/records/positive-integer-endpoints-in-the-affine-tangent-plane.json) · [Exact tangent spread](../proofs/TangentSpread.md#the-minimum) · [Lean checks](../lean/TangentBox.lean)
+[Research record](../research/results/lattices.md#positive-integer-endpoints-in-the-affine-tangent-plane) · [Exact tangent spread](../proofs/TangentSpread.md#the-minimum) · [Lean checks](../lean/TangentBox.lean)
 
 ## The box and a quantitative margin
 
@@ -55,7 +55,7 @@ Each base derivative is integral even for repeated prime factors. The identity $
 $$
  \alpha-\beta=-tW/(XY),\qquad W=X d_\psi Y-Y d_\psi X.
 $$
-Every nonzero rational step with integral endpoint has integral displacement. The lattice bound applies to **that displacement**, even if the step divides out a common factor of $w$. A nonzero Wronskian therefore forces a transverse step for every $t\ne0$. Zero step gives the input. Neither optimality among $W\ne0$ derivatives nor the [open estimate for $M/M_*$](../research/records/uniform-integer-derivative-ratio.json) is needed. The [product estimate](../proofs/PowerWronskian.md#the-full-lattice-and-its-zero-wronskian-sublattice) and [first-layer lift tests](../proofs/CubeWronskian.md) concern how costly such a direction is to produce.
+Every nonzero rational step with integral endpoint has integral displacement. The lattice bound applies to **that displacement**, even if the step divides out a common factor of $w$. A nonzero Wronskian therefore forces a transverse step for every $t\ne0$. Zero step gives the input. Neither optimality among $W\ne0$ derivatives nor the [open estimate for $M/M_*$](../research/results/polynomials.md#uniform-integer-derivative-ratio) is needed. The [product estimate](../proofs/PowerWronskian.md#the-full-lattice-and-its-zero-wronskian-sublattice) and [first-layer lift tests](../proofs/CubeWronskian.md) concern how costly such a direction is to produce.
 
 For $W=0$, additivity makes all three relative derivatives equal. The zero vector is possible. More generally every radial integral displacement is $kE/d$, $k\in\mathbb Z$. Its common relative change is $t_0=kL/d$, an integer since $d$ divides $LA,LB,LC$ and the original bases are coprime. The positive box intersection is exactly
 $$

@@ -1,6 +1,6 @@
 # A finite exclusion for the simultaneous trace denominator
 
-[Record](../research/records/finite-exclusion-for-the-simultaneous-trace-denominator.json) · [Replay](../scripts/verify_cubic_denominator_cutoff.py) · [Denominator theorem](CubicTraceDenominator.md) · [Phase recovery](CubicTraceRecovery.md)
+[Record](../research/results/phase.md#finite-exclusion-for-the-simultaneous-trace-denominator) · [Replay](../scripts/verify_cubic_denominator_cutoff.py) · [Denominator theorem](CubicTraceDenominator.md) · [Phase recovery](CubicTraceRecovery.md)
 
 ## Result
 

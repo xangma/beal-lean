@@ -1,6 +1,6 @@
 # Heights and prime divisors from rectangle ratios
 
-[Height record](../research/records/height-from-binomial-rectangle-roots.json) · [Prime count](../research/records/prime-divisors-from-binomial-rectangle-roots.json) · [Exact checks](../scripts/verify_binomial_grid.py)
+[Height record](../research/results/binomial.md#height-from-binomial-rectangle-roots) · [Prime count](../research/results/binomial.md#prime-divisors-from-binomial-rectangle-roots) · [Exact checks](../scripts/verify_binomial_grid.py)
 
 ## Statement
 

@@ -1,6 +1,6 @@
 # Global images at a controlled remainder
 
-[Question](../research/records/global-images-against-the-boundary-comparisons.json) · [Quartic theorem](../research/records/large-projective-image-at-a-quartic-height-target.json) · [Mixed theorem](../research/records/nonsplit-image-required-for-mixed-cm-comparisons.json)
+[Question](../research/results/remainders.md#global-images-against-the-boundary-comparisons) · [Quartic theorem](../research/results/covers.md#large-projective-image-at-a-quartic-height-target) · [Mixed theorem](../research/results/covers.md#nonsplit-image-required-for-mixed-cm-comparisons)
 
 **The quartic pair cannot be CM on both targets.** In the mixed case both rational curves would have to attain the full nonsplit Cartan normalizers at their respective labels. For the specific mixed pair with $j=0$ the cube-free part of the controlled term must be **12 or 36**. At least height the factor of three is on a specified half. The global mixed comparison in this remaining case is open.
 

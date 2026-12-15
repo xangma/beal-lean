@@ -1,6 +1,6 @@
 # When one prime supplies all normalized lists
 
-[Record](../research/records/full-phase-fibres-at-irrational-prime-degree.json) · [Checks](../scripts/verify_projected_phases.py) · [Contrasting equal-exponent case](EqualExponentPhases.md)
+[Record](../research/results/binomial.md#full-phase-fibres-at-irrational-prime-degree) · [Checks](../scripts/verify_projected_phases.py) · [Contrasting equal-exponent case](EqualExponentPhases.md)
 
 Let $V^k-\varepsilon N=\delta Z^m$ be a primitive positive equality in nonunit powers as in [the factor test](BinomialFactorOrders.md#statement-at-every-height). Take odd primes $k<m$, real $\alpha^k=\varepsilon N$, $\zeta$ primitive of order $k$, $F_i=V-\zeta^i\alpha$ and $K=\mathbb Q(\zeta,\alpha)$. Suppose $\alpha$ is irrational and $F_1/F_0$ is not an $m$th power in $K$. These are extra hypotheses.
 

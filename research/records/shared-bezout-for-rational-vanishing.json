@@ -137,11 +137,15 @@
       "scope": "Final logarithmic bound conditional on the obstruction from the written proof."
     }
   ],
-  "remaining": "The Witt substitution and external inputs are outside the local Lean proof. The finite interval above the existing search remains open.",
+  "remaining": "The general polynomial clearance and scaling lemma is now in WittTransport.lean. The support bound in this application, the two-stage induction and the external inputs have not been checked together in Lean. The numerical cutoff left a large interval above the search range.",
   "related": [
     {
       "id": "eight-variables-for-three-powers",
       "relation": "extends"
+    },
+    {
+      "id": "witt-ratio-polynomial-clearance",
+      "relation": "consults"
     }
   ]
 }

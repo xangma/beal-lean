@@ -1,6 +1,6 @@
 # Comparing three cubic phases at 23
 
-[Record](../research/records/cancellation-of-three-cubic-phases.json) · [Pair theorem](CubicPairTrace.md) · [Replay](../scripts/verify_cubic_triple.py)
+[Record](../research/results/phase.md#cancellation-of-three-cubic-phases) · [Pair theorem](CubicPairTrace.md) · [Replay](../scripts/verify_cubic_triple.py)
 
 ## An inequality from three phases
 

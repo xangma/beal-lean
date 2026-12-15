@@ -1,6 +1,8 @@
 # Height separation by the trace of a cubic quotient
 
-[Record](../research/records/height-separation-by-the-trace-of-a-cubic-quotient.json) · [Mixed contact limitation](CubicMixedContact.md) · [Replay](../scripts/verify_cubic_pair_trace.py)
+[Record](../research/results/phase.md#height-separation-by-the-trace-of-a-cubic-quotient) · [Mixed contact limitation](CubicMixedContact.md) · [Replay](../scripts/verify_cubic_pair_trace.py)
+
+**What can two candidates tell us?** On the branch with exponent 23, taking a quotient cancels a factor common to both candidates. Its trace gives a minimum separation between their sizes, even when their complex arguments differ. Here height means $H=\log V$. A separation bound still allows one isolated candidate.
 
 ## Pair obstruction
 

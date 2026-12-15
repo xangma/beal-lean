@@ -1,6 +1,6 @@
 # Dispersion of primitive lattice neighbors
 
-[Record](../research/records/dispersion-of-normalized-lattice-neighbors.json) · [Inverse criterion](../proofs/LatticeNeighbors.md#exact-descent-criterion-and-inverse-test) · [Meets and carries](../proofs/NeighborCarries.md#exact-carry-and-content) · [Earlier normalization question](../proofs/MinimumCovers.md#the-genuine-grid) · [Replay](../scripts/verify_neighbor_dispersion.py)
+[Record](../research/results/lattices.md#dispersion-of-normalized-lattice-neighbors) · [Inverse criterion](../proofs/LatticeNeighbors.md#exact-descent-criterion-and-inverse-test) · [Meets and carries](../proofs/NeighborCarries.md#exact-carry-and-content) · [Earlier normalization question](../proofs/MinimumCovers.md#the-genuine-grid) · [Replay](../scripts/verify_neighbor_dispersion.py)
 
 Take any primitive positive $X=A^r,Y=B^s,H=C^u=X+Y$ in nonunit integer bases with independent reduced labels (4 or odd primes). Order the summands so $X<Y$, swapping $r,s$ and reversing the sign if necessary. Both conclusions hold **on each sign separately**. No minimality, balance, common growth rate or absence of hidden powers is assumed.
 
@@ -70,4 +70,4 @@ Thus in the second case at least $(nT/40)^2$ distinct new outputs account for at
 
 ## Scope
 
-Run `python3 -B scripts/verify_neighbor_dispersion.py` for arithmetic controls. The written argument is uniform and has no new Lean formalization. Distinctness supplies no simultaneous multiplicity test on a single row. [Forcing a smaller three-power neighbor](../research/records/forcing-a-three-power-lattice-neighbor.json) remains open.
+Run `python3 -B scripts/verify_neighbor_dispersion.py` for arithmetic controls. The written argument is uniform and has no new Lean formalization. Distinctness supplies no simultaneous multiplicity test on a single row. [Forcing a smaller three-power neighbor](../research/results/lattices.md#forcing-a-three-power-lattice-neighbor) remains open.

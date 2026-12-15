@@ -1,6 +1,6 @@
 # Exact spread of integer tangents
 
-[Research record](../research/records/exact-spread-of-integer-tangents.json) · [Lean checks](../lean/TangentSpread.lean) · [Small heights](../scripts/verify_tangent_spread.py)
+[Research record](../research/results/lattices.md#exact-spread-of-integer-tangents) · [Lean checks](../lean/TangentSpread.lean) · [Small heights](../scripts/verify_tangent_spread.py)
 
 ## The minimum
 

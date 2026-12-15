@@ -1,6 +1,6 @@
 # Heights throughout the orbit of the trace unit
 
-[Record](../research/records/heights-in-the-saturated-trace-orbit.json) · [Group estimate and notation](SmallTraceGroups.md) · [Sharper cubic input](RankOneCubicRatio.md)
+[Record](../research/results/traces.md#heights-in-the-saturated-trace-orbit) · [Group estimate and notation](SmallTraceGroups.md) · [Sharper cubic input](RankOneCubicRatio.md)
 
 ## Can another product of conjugates be much smaller?
 
@@ -54,7 +54,7 @@ For fixed odd $k$, a bound $R_0^{1/(m-1)}\le(m\operatorname{rad}U)^{O_k(1)}$ wit
 
 ## Fixed ambient regulator and growing orbit covolumes
 
-[Control record](../research/records/fixed-field-controls-for-the-orbit-regulator.json)
+[Control record](../research/results/traces.md#fixed-field-controls-for-the-orbit-regulator)
 
 In the irrational cubic case $b=6$, the norm-one ordinary units of $J/K$ already have rank $3(m-1)$. Indeed $J$ and $K$ are totally imaginary and the norm image contains the $m$th powers of the units of $K$. The intersection of the orbit span with $J^\times$ modulo torsion has rank just one by the stabilizer calculation. Likewise, the relative units of $L/M$ have ordinary rank $3(m-1)^2$ and the orbit has rank $m-1$. These ranks follow from [Dirichlet's unit theorem](https://math.mit.edu/classes/18.785/2025/LectureNotes15.pdf#page=8).
 

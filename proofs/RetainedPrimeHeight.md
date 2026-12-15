@@ -1,6 +1,6 @@
 # Height with bounded retained primes
 
-Let $T_1+T_2=T_3=H$ be a primitive positive sum of three nonunit powers. Fix **any** actual prime label $p\ge5$ on a term and an integer $L\ge2$. Assume that every odd companion prime $t\ne p$ with $p\nmid v_t(T_1T_2T_3)$ is at most $L$. Put $S=\{p\}\cup\{t\le L:t\text{ prime}\}$, so $2\in S$. No condition is imposed on $D=\operatorname{sf}(T_1T_2T_3)$. [Open question](../research/records/effective-height-with-bounded-retained-primes.json)
+Let $T_1+T_2=T_3=H$ be a primitive positive sum of three nonunit powers. Fix **any** actual prime label $p\ge5$ on a term and an integer $L\ge2$. Assume that every odd companion prime $t\ne p$ with $p\nmid v_t(T_1T_2T_3)$ is at most $L$. Put $S=\{p\}\cup\{t\le L:t\text{ prime}\}$, so $2\in S$. No condition is imposed on $D=\operatorname{sf}(T_1T_2T_3)$. [Open question](../research/results/support.md#effective-height-with-bounded-retained-primes)
 
 ## The primitive coordinates
 
@@ -21,7 +21,7 @@ Let $Q_i$ be the largest prime outside $S$ dividing $T_i$, taking $Q_i=1$ for em
 $$
                          \log\log H < C p J.                         \tag{1}
 $$
-In particular, if $\log\log H\ge Cp^2(L+\log p)$, **each** term has a prime outside $S$ greater than $(\log\log H)/(Cp)$. The three primes are distinct by primitivity. Their full multiplicities on their respective terms are divisible by $\operatorname{lcm}(p,r_i)$ for every actual reduced label $r_i$ there. [Quantitative record](../research/records/prime-size-in-each-term-with-bounded-retained-primes.json)
+In particular, if $\log\log H\ge Cp^2(L+\log p)$, **each** term has a prime outside $S$ greater than $(\log\log H)/(Cp)$. The three primes are distinct by primitivity. Their full multiplicities on their respective terms are divisible by $\operatorname{lcm}(p,r_i)$ for every actual reduced label $r_i$ there. [Quantitative record](../research/results/support.md#prime-size-in-each-term-with-bounded-retained-primes)
 
 Choose $k$ attaining $Q$. If $T_k=H$, take $T_k=c_i x_i^p+c_j x_j^p$. If $T_k$ is either summand, use the height as the positive input and subtract the other summand. In either case take as value primes **only the actual prime divisors of $T_k$**. They are at most $K$ and avoid both nonzero signed coefficients by primitivity. There is at least one value prime since $T_k>1$. The inputs $x_i,x_j$ are coprime and may equal one. The binomial has $p$ simple roots in characteristic zero, and Proposition 3 of Bugeaud–Győry allows reducible forms, both signs and arbitrary nonnegative exponents on the value primes. In particular a shared label or a characteristic dividing a term causes no exception. [Bugeaud–Győry, Proposition 3, p. 4](https://irma.math.unistra.fr/~bugeaud/travaux/BuKa1.pdf#page=4)
 
@@ -40,7 +40,7 @@ At $L=2$ the allowed set is $\{2,p\}$. Failure here is at the designated label a
 
 ## Three large denominators in one congruence control
 
-For every prime $p\ge5$, integer modulus $m\ge1$ and cutoff $B\ge p$, one can realize all of the following on **one** positive, pairwise coprime triple. Its three maximal power exponents are distinct primes $p,r,s$, with $r,s$ independently selectable outside a finite set depending on $p,m$. The $p$th-power-free coefficients are $(1,8,9)$, so 3 is the only retained prime at $p$. Every chart denominator contains its own prime $q_i>B$. The defect vanishes modulo $m$, and at each $q_i$ and at 2 and 3 it vanishes to at least one digit beyond the full multiplicity on the occupied term. The defect is nonzero as an integer. [Control record](../research/records/three-large-denominators-with-bounded-retained-primes.json)
+For every prime $p\ge5$, integer modulus $m\ge1$ and cutoff $B\ge p$, one can realize all of the following on **one** positive, pairwise coprime triple. Its three maximal power exponents are distinct primes $p,r,s$, with $r,s$ independently selectable outside a finite set depending on $p,m$. The $p$th-power-free coefficients are $(1,8,9)$, so 3 is the only retained prime at $p$. Every chart denominator contains its own prime $q_i>B$. The defect vanishes modulo $m$, and at each $q_i$ and at 2 and 3 it vanishes to at least one digit beyond the full multiplicity on the occupied term. The defect is nonzero as an integer. [Control record](../research/results/support.md#three-large-denominators-with-bounded-retained-primes)
 
 Take $m_0=\operatorname{lcm}(p^2,m_{\rm prime\ to\ }6)$, where the second argument is the largest divisor of $m$ coprime to six. Set $d_0=\operatorname{lcm}(p,\varphi(m_0))$. Choose any distinct odd primes $r,s$ prime to $d_0$, and positive integers $h,j$ with $rh\equiv sj\equiv1\bmod d_0$. Put $I=8^{rh}$ and $J=9^{sj}$. Use the three whole powers
 $$

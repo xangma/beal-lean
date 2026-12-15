@@ -1,6 +1,6 @@
 # Inertia on the conjugate binomial factor ratios
 
-[Open question](../research/records/unramified-combinations-of-binomial-factor-ratios.json) · [Rank and kernel theorem](../research/records/global-rank-and-inertia-of-the-binomial-ratio-span.json) · [Root alternative](../proofs/BinomialFactorOrders.md)
+[Open question](../research/results/binomial.md#unramified-combinations-of-binomial-factor-ratios) · [Rank and kernel theorem](../research/results/binomial.md#global-rank-and-inertia-of-the-binomial-ratio-span) · [Root alternative](../proofs/BinomialFactorOrders.md)
 
 ## Exact test at every height
 

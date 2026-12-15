@@ -4,7 +4,7 @@
 $$
  \frac{ks}{\sqrt{k}\log H}\longrightarrow\frac{1}{4\log 2}.
 $$
-The same triples satisfy all the real, prime-power and divisor-count conditions of the [combined test](../research/records/two-smallest-exponents-from-combined-tests-at-fixed-squarefree-part.json). In particular, $Y<H/2<X<H$, and their defects $\Delta=X+Y-H$ satisfy
+The same triples satisfy all the real, prime-power and divisor-count conditions of the [combined test](../research/results/covers.md#two-smallest-exponents-from-combined-tests-at-fixed-squarefree-part). In particular, $Y<H/2<X<H$, and their defects $\Delta=X+Y-H$ satisfy
 $$
  0<\frac{\Delta}{Y}<\frac1{4k},\qquad
  2^{v_2(XYH)+1}5^{v_5(XYH)+1}\mid\Delta .

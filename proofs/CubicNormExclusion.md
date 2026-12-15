@@ -1,6 +1,6 @@
 # Excluding all cube sizes in a family with a moving prime exponent
 
-[Research record](../research/records/all-large-primes-in-the-moving-cubic-family.json) · [Rational checks](../scripts/verify_cubic_norm_exclusion.py) · [Earlier finite estimate](CubicUnitFamily.md) · [Earlier fixed-field comparison](CubicUnitHeights.md)
+[Research record](../research/results/cubes.md#all-large-primes-in-the-moving-cubic-family) · [Rational checks](../scripts/verify_cubic_norm_exclusion.py) · [Earlier finite estimate](CubicUnitFamily.md) · [Earlier fixed-field comparison](CubicUnitHeights.md)
 
 ## The exclusion
 

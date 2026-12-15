@@ -1,6 +1,6 @@
 # One outside prime can supply all the tested characters
 
-[Research record](../research/records/one-outside-prime-for-quartic-characters.json) · [Support test](QuarticSupport.md) · [Lean](../lean/QuarticRay.lean)
+[Research record](../research/results/quartic.md#one-outside-prime-for-quartic-characters) · [Support test](QuarticSupport.md) · [Lean](../lean/QuarticRay.lean)
 
 ## Question and answer
 

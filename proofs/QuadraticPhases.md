@@ -1,6 +1,6 @@
 # A quadratic root and two sets of cyclotomic factors
 
-[Quadratic estimate](../research/records/two-stage-height-for-quadratic-norm-one-powers.json) · [Quartic consequence](../research/records/double-log-height-through-quartic-rank-two.json) · [Two cubes](../research/records/double-log-height-for-both-cube-bases.json) · [Arithmetic checks](../scripts/verify_quadratic_phases.py)
+[Quadratic estimate](../research/results/traces.md#two-stage-height-for-quadratic-norm-one-powers) · [Quartic consequence](../research/results/traces.md#double-log-height-through-quartic-rank-two) · [Two cubes](../research/results/traces.md#double-log-height-for-both-cube-bases) · [Arithmetic checks](../scripts/verify_quadratic_phases.py)
 
 ## A bound for one quadratic root
 

@@ -1,6 +1,6 @@
 # Three applications of Siegel bound the largest exponent
 
-[Record](../research/records/coupled-siegel-exponent-bounds.json) · [Lean](../lean/CoupledSiegel.lean) · [Binomial units](MordellUnits.md)
+[Record](../research/results/abc.md#coupled-siegel-exponent-bounds) · [Lean](../lean/CoupledSiegel.lean) · [Binomial units](MordellUnits.md)
 
 Let $X+Y=H$ be a primitive sum of powers of integer bases greater than one. Sort the three reduced labels (4 or odd primes) as $r\le s\le u$, independently of the order in the sum. Write $h=\log H$, $C=3^{2^{420}}$, $E=2^{55}$. Then, using the Siegel part of [project 06, EffectiveMordellSharp.AllDegrees](https://math.mit.edu/~drew/alpoge-anon-claude/project-06/index.html#EffectiveMordellSharpProvedB),
 $$

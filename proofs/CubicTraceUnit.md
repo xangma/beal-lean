@@ -1,6 +1,6 @@
 # The degree-m trace and the cubic denominator
 
-[Trace and ramification record](../research/records/cubic-trace-unit-and-ramification.json) · [Limitation record](../research/records/relaxed-controls-for-the-cubic-trace-unit.json) · [Replay](../scripts/verify_cubic_trace_unit.py)
+[Trace and ramification record](../research/results/cubic-units.md#cubic-trace-unit-and-ramification) · [Limitation record](../research/results/cubic-units.md#relaxed-controls-for-the-cubic-trace-unit) · [Replay](../scripts/verify_cubic_trace_unit.py)
 
 ## What the trace retains
 

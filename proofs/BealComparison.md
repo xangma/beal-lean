@@ -1,6 +1,6 @@
 # Comparing our reductions with the proof of Beal
 
-[Record](../research/records/beal-statement-and-height-comparison.json) · [Local Lean check](../lean/BealComparison.lean) · 15 December 2026
+[Record](../research/results/strategy.md#beal-statement-and-height-comparison) · [Local Lean check](../lean/BealComparison.lean) · 15 December 2026
 
 ## Statement and evidence
 

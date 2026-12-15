@@ -1,6 +1,6 @@
 # How many cubic phases can help in one comparison?
 
-[Research record](../research/records/cancellation-of-larger-cubic-phase-sets.json) · [Triple comparison](CubicTriple.md) · [Checks](../scripts/verify_cubic_phase_sets.py)
+[Research record](../research/results/phase.md#cancellation-of-larger-cubic-phase-sets) · [Triple comparison](CubicTriple.md) · [Checks](../scripts/verify_cubic_phase_sets.py)
 
 Use the [same surviving exponent-23 branch](CubicTriple.md#an-inequality-from-three-phases), with $P=8388607$, $H_i=\log V_i$, $T_i=H_i/23>100000$, $X_i=a_i\log P/3$, $D_i=H_i-X_i$ and distinct phase labels $k_i$ modulo 23. Set aside the [at most one candidate](CubicCrossPhase.md#one-candidate-in-a-common-size-interval) with $H_i\le46X_i/19$. Thus $D_i>13.5T_i$ throughout. Index any subset in increasing height order.
 

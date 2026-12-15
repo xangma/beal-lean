@@ -2,7 +2,7 @@
 
 The [earlier argument](ThreeFivePSecondCase.md) leaves out $30\mid Z$ in $X^5+Y^3=Z^p$. Theorem 1 asks whether $p$ can then divide either base on the left. The proof uses the [Pacetti–Villagra Torcomian family](https://arxiv.org/abs/2512.17845v1) to determine the residual characters and compare traces at $p$. This part covers every prime $p\ge11$, including the primes set aside in Theorems 2 and 3.
 
-The other two questions use [Jaswal’s classification](https://doi.org/10.5281/zenodo.23149237). In class `(S)`, five further residue classes exclude $p\mid X$. The total of ten includes four from Jaswal and one from the earlier note. In class `(Z)` the tests concern prime divisors of $Y$ and $Z$, which can be different from the exponent. [Research record](../research/records/three-five-p-class-e-s-z-exclusions.json)
+The other two questions use [Jaswal’s classification](https://doi.org/10.5281/zenodo.23149237). In class `(S)`, five further residue classes exclude $p\mid X$. The total of ten includes four from Jaswal and one from the earlier note. In class `(Z)` the tests concern prime divisors of $Y$ and $Z$, which can be different from the exponent. [Research record](../research/results/signatures.md#three-five-p-class-e-s-z-exclusions)
 
 *(Companion and extension to [`ThreeFivePSecondCase.md`](ThreeFivePSecondCase.md) and [`Level135.md`](Level135.md); computational verification in [`verify_three_five_p_extended.py`](../scripts/verify_three_five_p_extended.py) and formal arithmetic backbone in [`ThreeFivePExtended.lean`](../lean/ThreeFivePExtended.lean).)*
 

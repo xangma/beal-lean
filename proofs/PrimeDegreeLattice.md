@@ -1,6 +1,6 @@
 # A bound for the larger exponent in every reduced degree
 
-[Exponent record](../research/records/prime-exponent-cutoff-in-reduced-degrees.json) · [Height record](../research/records/linear-degree-cost-for-the-triple-logarithm.json) · [Finite checks](../scripts/verify_prime_degree_lattice.py)
+[Exponent record](../research/results/binomial.md#prime-exponent-cutoff-in-reduced-degrees) · [Height record](../research/results/binomial.md#linear-degree-cost-for-the-triple-logarithm) · [Finite checks](../scripts/verify_prime_degree_lattice.py)
 
 ## Exponent bound
 
@@ -178,4 +178,4 @@ $$
 $$
 If $\log H_0\le2d/\rho$ the first estimate is immediate. Otherwise the two companions contribute more than half the log radical, but at most $2\log H_0/k$, so $k<4/\rho$ and (7) applies. For the second inequality choose $N$ attaining $P_*$ and use the [primorial estimate](LeastBasePrime.md) $d\le P_*\log 4$.
 
-This replaces the earlier quadratic dependence on $k$ by a linear factor with an additive $\log k$ inside the parentheses. The conclusion still concerns **three** logarithms. For the [double logarithm question](../research/records/least-largest-base-prime-at-positive-radical-exponent.json), a remaining difficulty is the factor $m$ in the trace estimate when the log radical concentrates on one companion.
+This replaces the earlier quadratic dependence on $k$ by a linear factor with an additive $\log k$ inside the parentheses. The conclusion still concerns **three** logarithms. For the [double logarithm question](../research/results/abc.md#least-largest-base-prime-at-positive-radical-exponent), a remaining difficulty is the factor $m$ in the trace estimate when the log radical concentrates on one companion.

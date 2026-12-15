@@ -1,6 +1,6 @@
 # One auxiliary polynomial with three simultaneous divisibilities
 
-[Degree theorem](../research/records/degree-cost-of-three-coordinate-divisibilities.json) · [Evaluation lattice](../research/records/kernel-cost-of-three-local-divisibilities.json) · [Replay](../scripts/verify_auxiliary_divisibility.py)
+[Degree theorem](../research/results/polynomials.md#degree-cost-of-three-coordinate-divisibilities) · [Evaluation lattice](../research/results/polynomials.md#kernel-cost-of-three-local-divisibilities) · [Replay](../scripts/verify_auxiliary_divisibility.py)
 
 Assume a least-height primitive positive $X=A^r,Y=B^s,H=C^u=X+Y$ with nonunit roots and independent reduced labels (4 or odd primes). Write $R=\operatorname{rad}(ABC)$ and $T=XYH$. The arguments do not use minimality or any separation among the labels. We test one integer polynomial and its one integer value. The universal and pointwise conditions give different coefficient spaces.
 

@@ -1,6 +1,6 @@
 # Exponents on both odd terms from the fourth-power-free part
 
-**Theorem.** Let $X+Y=H$ be any primitive positive equality in three nonunit powers. Let $B\ge P_4$, where $P_4$ is the largest prime of multiplicity indivisible by four in $XYH$. Each odd term admits an actual reduced label at most the computable $F(B)$ below. In fact on an odd term that is not a fourth power, **every** reduced label satisfies the bound. [Research record](../research/records/two-odd-term-exponents-from-the-fourth-power-free-part.json)
+**Theorem.** Let $X+Y=H$ be any primitive positive equality in three nonunit powers. Let $B\ge P_4$, where $P_4$ is the largest prime of multiplicity indivisible by four in $XYH$. Each odd term admits an actual reduced label at most the computable $F(B)$ below. In fact on an odd term that is not a fourth power, **every** reduced label satisfies the bound. [Research record](../research/results/division.md#two-odd-term-exponents-from-the-fourth-power-free-part)
 
 Use the [odd-term witness](FreyDivisionFields.md#a-fourth-power-witness-on-an-odd-term) to ensure $P_4\ge5$. For integer $B\ge5$ the following deliberately large integers suffice, with products over rational primes.
 $$

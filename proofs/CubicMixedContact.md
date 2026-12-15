@@ -1,6 +1,6 @@
 # Mixed finite and infinite contact at 23
 
-[Record](../research/records/mixed-finite-and-infinite-contact-at-23.json) · [Pair inequality and conjugates](CubicCrossPhase.md) · [Replay](../scripts/verify_cubic_mixed_contact.py)
+[Record](../research/results/phase.md#mixed-finite-and-infinite-contact-at-23) · [Pair inequality and conjugates](CubicCrossPhase.md) · [Replay](../scripts/verify_cubic_mixed_contact.py)
 
 ## What the comparison can certify
 

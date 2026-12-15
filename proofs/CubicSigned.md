@@ -1,6 +1,6 @@
 # Signed products at the cubic denominator
 
-[Research record](../research/records/signed-products-at-the-cubic-denominator.json) · [Lean inequalities](../lean/CubicSigned.lean) · [Exact checks](../scripts/verify_cubic_signed.py)
+[Research record](../research/results/cubic-residues.md#signed-products-at-the-cubic-denominator) · [Lean inequalities](../lean/CubicSigned.lean) · [Exact checks](../scripts/verify_cubic_signed.py)
 
 ## The kernel and its boundary
 
@@ -89,4 +89,4 @@ This also works replacing each $m_q$ by its stated capacity, by divisibility. Wi
 
 [Exact replay](../scripts/verify_cubic_signed.py) checks the [earlier split controls](../proofs/CubicCollisions.md#split-controls-and-scope) even on the closed signed body. Each has exactly the six nonzero boundary relations. For $(4,4,7)$ and $(4,4,5)$ the plane bounds are 68 and 52, while the global orders are 360 and 504 and the largest local orders only 6 and 7. These controls have a modular third power only, so they test the label geometry and group inference without testing the actual logarithmic bound or refuting stronger localization from three integer powers.
 
-The [short-root obstruction](../research/records/short-common-root-at-the-cubic-denominator.json) and [repeated-power detection](../research/records/repeated-power-torsion-at-the-cubic-denominator.json) remain separate. The gain here excludes additional small global orders and insufficient local order profiles across signatures. No contradiction for unrestricted Beal follows without forcing such a profile or another obstruction from the equality.
+The [short-root obstruction](../research/results/cubes.md#short-common-root-at-the-cubic-denominator) and [repeated-power detection](../research/results/cubes.md#repeated-power-torsion-at-the-cubic-denominator) remain separate. The gain here excludes additional small global orders and insufficient local order profiles across signatures. No contradiction for unrestricted Beal follows without forcing such a profile or another obstruction from the equality.

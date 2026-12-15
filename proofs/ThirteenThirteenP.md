@@ -2,7 +2,7 @@
 
 For $a^{13}+b^{13}=c^n$, which curve can match the Frey curve of Dieulefait and Freitas at a prime exponent? [Best, Dahmen and Freitas](https://arxiv.org/abs/2510.12092v2) supply the alternatives $E_{1,0}$ and $E_{1,1}$ in the setting of §1. The calculation here compares conductors at 2, using both a quadratic twist and a field extension, to remove $E_{1,1}$. We use the model in [Billerey, Chen, Dieulefait and Freitas, §7.1](https://arxiv.org/abs/1703.06530). Here the coefficient of $c^n$ is one. Compare the [equation with coefficient three](https://arxiv.org/abs/1802.04330).
 
-For nonzero coprime integers $a,b,c$, the parity conclusion applies to every $n\ge2$. For the residual comparison, take an eligible prime divisor $p$ of $n$ and replace $c$ by $c^{n/p}$ as in §2. With prime exponent $p$, the exclusion of $p\mid\phi_{13}(a,b)$ holds for every prime, while the exclusion of $p\mid c$ has density one. [Research record](../research/records/four-divides-ab-and-second-case-for-13-13-p.json)
+For nonzero coprime integers $a,b,c$, the parity conclusion applies to every $n\ge2$. For the residual comparison, take an eligible prime divisor $p$ of $n$ and replace $c$ by $c^{n/p}$ as in §2. With prime exponent $p$, the exclusion of $p\mid\phi_{13}(a,b)$ holds for every prime, while the exclusion of $p\mid c$ has density one. [Research record](../research/results/signatures.md#four-divides-ab-and-second-case-for-13-13-p)
 
 ## Main Theorem
 

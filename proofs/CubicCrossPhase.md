@@ -1,6 +1,6 @@
 # Comparing different cubic phases at 23
 
-[Record](../research/records/cross-phase-comparison-at-23.json) · [Previous count](CubicPhaseUniqueness.md) · [Replay](../scripts/verify_cubic_cross_phase.py)
+[Record](../research/results/phase.md#cross-phase-comparison-at-23) · [Previous count](CubicPhaseUniqueness.md) · [Replay](../scripts/verify_cubic_cross_phase.py)
 
 ## One candidate in a common size interval
 

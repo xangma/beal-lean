@@ -1,6 +1,6 @@
 # Nearest fractions with three base divisibilities
 
-[Proved criterion](../research/records/nearest-fractions-with-three-base-divisibilities.json) · [Open descent](../research/records/forcing-a-three-power-lattice-neighbor.json) · [Lean inequalities](../lean/LatticeNeighbors.lean) · [Exact replay](../scripts/verify_lattice_neighbors.py)
+[Proved criterion](../research/results/lattices.md#nearest-fractions-with-three-base-divisibilities) · [Open descent](../research/results/lattices.md#forcing-a-three-power-lattice-neighbor) · [Lean inequalities](../lean/LatticeNeighbors.lean) · [Exact replay](../scripts/verify_lattice_neighbors.py)
 
 ## The two candidates
 

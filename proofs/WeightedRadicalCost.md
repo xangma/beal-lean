@@ -1,6 +1,6 @@
 # The radical cost of the weighted support test
 
-[Research record](../research/records/radical-cost-of-the-weighted-support-test.json) · [Source of the full mass budget](SplitYaoSupport.md#full-mass-including-shallow-depths)
+[Research record](../research/results/division.md#radical-cost-of-the-weighted-support-test) · [Source of the full mass budget](SplitYaoSupport.md#full-mass-including-shallow-depths)
 
 ## Necessary conditions before any choice of primes
 

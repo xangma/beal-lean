@@ -1,6 +1,6 @@
 # A cubic exponent cutoff in terms of the selected base
 
-[Research record](../research/records/cubic-exponent-from-the-base-radical.json) · [Rational checks](../scripts/verify_cubic_unit_lattice.py) · [Two-generator bound](CubicUnitLattice.md)
+[Research record](../research/results/cubic-units.md#cubic-exponent-from-the-base-radical) · [Rational checks](../scripts/verify_cubic_unit_lattice.py) · [Two-generator bound](CubicUnitLattice.md)
 
 ## Result
 

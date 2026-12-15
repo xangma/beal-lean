@@ -1,6 +1,6 @@
 # Dyadic descent settles the septic trace at 127
 
-[Classification record](../research/records/dyadic-descent-at-127.json) · [Selmer record](../research/records/dyadic-detection-in-the-septic-field.json) · [Replay](../scripts/verify_quartic_dyadic.py) · [Lean](../lean/QuarticDyadic.lean)
+[Classification record](../research/results/descent.md#dyadic-descent-at-127) · [Selmer record](../research/results/descent.md#dyadic-detection-in-the-septic-field) · [Replay](../scripts/verify_quartic_dyadic.py) · [Lean](../lean/QuarticDyadic.lean)
 
 **Theorem.** The only positive integers satisfying
 $$

@@ -1,6 +1,6 @@
 # When can the shallow congruence be applied?
 
-[Research record](../research/records/transfer-to-the-shallow-integral-root-congruence.json) · [Lean theorem being tested](../lean/ShallowRatio.lean)
+[Research record](../research/results/lattices.md#transfer-to-the-shallow-integral-root-congruence) · [Lean theorem being tested](../lean/ShallowRatio.lean)
 
 ## Exact criterion
 
@@ -43,4 +43,4 @@ Take the lcm to handle any finite list of moduli fixed before choosing the bases
 
 The [full summand controls](../proofs/SharedWholeTerms.md#what-simultaneous-congruences-allow) impose stronger moving moduli for special composite multiplicities. The [fixed squarefree part controls](../proofs/WholeBaseLogarithms.md#an-exact-fixed-squarefree-part-control) preserve order obstructions at specified places. Here the labels are arbitrary odd primes and are the exact maximal exponents. Neither moving summand moduli nor a fixed squarefree part is asserted.
 
-These examples have no claim to least height. To apply the shallow theorem universally one would still need a global proof from exact addition and possibly minimality that some ordered triple meets **all four** conditions above, or a separate treatment of the complement. Even on that triple the [shallow result](../research/records/shallow-congruence-for-an-integral-binomial-root.json) is only necessary. Existence in its surviving residue class remains open.
+These examples have no claim to least height. To apply the shallow theorem universally one would still need a global proof from exact addition and possibly minimality that some ordered triple meets **all four** conditions above, or a separate treatment of the complement. Even on that triple the [shallow result](../research/results/binomial.md#shallow-congruence-for-an-integral-binomial-root) is only necessary. Existence in its surviving residue class remains open.

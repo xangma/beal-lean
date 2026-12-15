@@ -1,6 +1,6 @@
 # Restrictions on the signs of quartic traces
 
-[Sign record](../research/records/shift-restrictions-for-quartic-traces.json) · [Exclusion record](../research/records/prime-classes-in-even-quartic-sums.json) · [Checks](../scripts/verify_quartic_trace_support.py) · [Previous unit test](QuarticTraceUnits.md)
+[Sign record](../research/results/quartic.md#shift-restrictions-for-quartic-traces) · [Exclusion record](../research/results/quartic.md#prime-classes-in-even-quartic-sums) · [Checks](../scripts/verify_quartic_trace_support.py) · [Previous unit test](QuarticTraceUnits.md)
 
 Consider positive integers with
 $$

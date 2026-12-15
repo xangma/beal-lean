@@ -1,6 +1,6 @@
 # Higher class-group quotients on Yao’s curves
 
-[Research record](../research/records/higher-class-group-quotients-on-yao-curves.json) · [Six rational division bounds](YaoDivision.md) · [Yao, v1, §8](https://hexagonmath.org/pdf/2612.00786v1#page=26)
+[Research record](../research/results/division.md#higher-class-group-quotients-on-yao-curves) · [Six rational division bounds](YaoDivision.md) · [Yao, v1, §8](https://hexagonmath.org/pdf/2612.00786v1#page=26)
 
 ## The forced levels
 

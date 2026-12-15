@@ -1,6 +1,6 @@
 # Counting inverse traces on one unit line
 
-[Record](../research/records/inverse-trace-count-on-one-unit-line.json) · [Replay](../scripts/verify_inverse_trace_line.py) · [Trace setup](CubicTraceUnit.md) · [Earlier quotient test](RankOneCubicRatio.md)
+[Record](../research/results/traces.md#inverse-trace-count-on-one-unit-line) · [Replay](../scripts/verify_inverse_trace_line.py) · [Trace setup](CubicTraceUnit.md) · [Earlier quotient test](RankOneCubicRatio.md)
 
 ## Scope and count
 

@@ -1,6 +1,6 @@
 # Which reductions must occur on the two terms?
 
-[Record](../research/records/required-binomial-reductions-on-both-terms.json) · [Checks](../scripts/verify_binomial_chords.py) · [Cubic reference argument](CubicSplitMass.md)
+[Record](../research/results/binomial.md#required-binomial-reductions-on-both-terms) · [Checks](../scripts/verify_binomial_chords.py) · [Cubic reference argument](CubicSplitMass.md)
 
 ## A prime for every configuration without reflection symmetry
 

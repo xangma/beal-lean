@@ -1,6 +1,6 @@
 # Full companion multiplicities under rational division
 
-[Research record](../research/records/companion-multiplicities-in-yao-rational-division.json) · [Yiran Yao, v1, §§7–9](https://hexagonmath.org/pdf/2612.00786v1#page=22)
+[Research record](../research/results/division.md#companion-multiplicities-in-yao-rational-division) · [Yiran Yao, v1, §§7–9](https://hexagonmath.org/pdf/2612.00786v1#page=22)
 
 ## The inequality
 

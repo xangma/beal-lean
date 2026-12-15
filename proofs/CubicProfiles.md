@@ -1,6 +1,6 @@
 # Unbounded orders with a formal third base
 
-[Research record](../research/records/unbounded-orders-with-a-formal-third-base.json) · [Exact checks](../scripts/verify_cubic_profiles.py)
+[Research record](../research/results/cubic-residues.md#unbounded-orders-with-a-formal-third-base) · [Exact checks](../scripts/verify_cubic_profiles.py)
 
 ## Scope and conclusion
 

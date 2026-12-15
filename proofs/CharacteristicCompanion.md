@@ -1,6 +1,6 @@
 # Why the characteristic prime stays in the level
 
-[Exponent question](../research/records/companion-exponent-at-the-characteristic-prime.json) · [Local comparison theorem](../research/records/characteristic-prime-inertia-and-local-match.json) · [Earlier transfer away from the characteristic](CompanionExponent.md)
+[Exponent question](../research/results/division.md#companion-exponent-at-the-characteristic-prime) · [Local comparison theorem](../research/results/remainders.md#characteristic-prime-inertia-and-local-match) · [Earlier transfer away from the characteristic](CompanionExponent.md)
 
 **Result.** In the large-$r$ comparison for $x^p+2^k y^p=z^r$ below, the place over $p$ has a different monodromy length from the places away from $2p$. Write $n=v_p(z^r)$. The integral length after a quadratic twist is
 $$

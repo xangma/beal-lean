@@ -1,6 +1,6 @@
 # Contact after clearing both cubic root phases
 
-[Record](../research/records/contact-after-clearing-both-cubic-root-phases.json) · [Replay](../scripts/verify_cubic_phase_contact.py) · [Ratio rank](BinomialDifferenceUnits.md#degree-and-recovery-under-a-missing-root) · [Earlier approximation test](SimultaneousBinomial.md)
+[Record](../research/results/phase.md#contact-after-clearing-both-cubic-root-phases) · [Replay](../scripts/verify_cubic_phase_contact.py) · [Ratio rank](BinomialDifferenceUnits.md#degree-and-recovery-under-a-missing-root) · [Earlier approximation test](SimultaneousBinomial.md)
 
 ## The actual orbit
 

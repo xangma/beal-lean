@@ -1,6 +1,6 @@
 # Which companions can test both septic curves?
 
-[Record](../research/records/common-local-images-for-the-paired-descent.json) · [Lean](../lean/QuarticLocalPair.lean) · [Paired test](QuarticJointLift.md)
+[Record](../research/results/descent.md#common-local-images-for-the-paired-descent) · [Lean](../lean/QuarticLocalPair.lean) · [Paired test](QuarticJointLift.md)
 
 The [paired Cassels test](QuarticJointLift.md) needs a class that passes the local tests for **both** elliptic curves. How many independent conditions must we impose on the first 2-Selmer group to reach their intersection? We locate the places where the local images can differ and bound the dimension lost at each one.
 

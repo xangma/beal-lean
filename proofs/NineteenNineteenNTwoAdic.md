@@ -2,7 +2,7 @@
 
 Can exactly one factor of 2 divide $ab$ in $a^{19}+b^{19}=dc^p$? The proof takes the orbit $(1,7,8)$ in [Freitas’s construction](https://arxiv.org/abs/1203.3371) and twists the resulting curve over a totally real cubic field. After [Freitas–Siksek level lowering](https://arxiv.org/abs/1307.3162), the local types give two spaces of dimension 39. The calculation tests their Hecke operators at primes above 7 and 11.
 
-For a general coefficient the argument needs $p\ge5$, $p\ne19$, and no prime divisor of $d$ congruent to 1 modulo 19. The examples in §4 illustrate why the coefficient restriction matters. When $d=1$, the reduction in §3 extends the parity conclusion to every exponent $n\ge2$. [Research record](../research/records/nineteen-nineteen-n-two-adic-exclusion.json)
+For a general coefficient the argument needs $p\ge5$, $p\ne19$, and no prime divisor of $d$ congruent to 1 modulo 19. The examples in §4 illustrate why the coefficient restriction matters. When $d=1$, the reduction in §3 extends the parity conclusion to every exponent $n\ge2$. [Research record](../research/results/signatures.md#nineteen-nineteen-n-two-adic-exclusion)
 
 ---
 

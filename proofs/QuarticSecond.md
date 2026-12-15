@@ -1,6 +1,6 @@
 # Four local coordinates on septic trace curves
 
-[Rank and exclusion record](../research/records/four-coordinates-on-septic-trace-curves.json) · [Pairing record](../research/records/second-descent-at-95-and-127.json) · [Search record](../research/records/eight-septic-cover-searches.json) · [Replay](../scripts/verify_quartic_second.py) · [Input](../data/quartic_second.json) · [Lean](../lean/QuarticSecond.lean)
+[Rank and exclusion record](../research/results/descent.md#four-coordinates-on-septic-trace-curves) · [Pairing record](../research/results/descent.md#second-descent-at-95-and-127) · [Search record](../research/results/descent.md#eight-septic-cover-searches) · [Replay](../scripts/verify_quartic_second.py) · [Input](../data/quartic_second.json) · [Lean](../lean/QuarticSecond.lean)
 
 **Theorem.** Let $V,Y,Z$ be positive integers with
 $$

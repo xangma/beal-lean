@@ -68,4 +68,4 @@ When $H$ is the even term, $8\mid H$ because its exponent is at least three. Bot
 
 Put $D=\operatorname{sf}(XYH)$ and $d_g=\operatorname{sf}(g)$. The exact relation is $N=Dd_g/\gcd(D,d_g)^2$, with $\gcd(D,d_g)\mid2$. The estimate leaves both $H$ and the squarefree contribution of the gap uncontrolled by $D$. It yields neither a height-free bound for a label from $D$ nor a contradiction for an isolated primitive equality.
 
-[Dyadic bound](../research/records/even-term-valuation-on-the-summand-gap-curve.json) · [Odd-term corollary](../research/records/nonsquare-odd-term-exponents-on-the-summand-gap-curve.json) · [Lean verification of the point, translates and pole depths](../lean/SummandGapValuation.lean) · [PARI group-law controls](../scripts/verify_summand_gap_valuation.gp)
+[Dyadic bound](../research/results/gaps.md#even-term-valuation-on-the-summand-gap-curve) · [Odd-term corollary](../research/results/gaps.md#nonsquare-odd-term-exponents-on-the-summand-gap-curve) · [Lean verification of the point, translates and pole depths](../lean/SummandGapValuation.lean) · [PARI group-law controls](../scripts/verify_summand_gap_valuation.gp)

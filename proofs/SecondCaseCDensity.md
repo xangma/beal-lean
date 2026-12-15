@@ -2,7 +2,7 @@
 
 What changes when the prime exponent $p\ge17$ divides the right-hand base $c$? The Frey curve now has multiplicative reduction at $p$. Tate uniformization and [Serre’s local description of $p$-torsion](https://doi.org/10.1007/BF01405086) force the good-reduction comparison curve to have Frobenius trace $1$ or $-1$. See also Kraus–Oesterlé, Proposition 3(iii), and [Billerey, Chen, Dieulefait and Freitas, Proposition 7.1](https://arxiv.org/pdf/1703.06530#page=19). For two cubes, the remaining curve in [Freitas’s argument](https://arxiv.org/abs/1601.06361) has rational 2-torsion, so its trace is even. This rules out $p\mid c$ for every such prime.
 
-For a square and a cube, several curves from [Freitas, Naskręcki and Stoll](https://arxiv.org/abs/1703.05058) must be tested. The conclusion for $p\mid c$ here has density one. To treat $p\mid abc$, combine these results with the good-reduction tests for [two cubes](SecondCase33pDensity.md) or [a square and a cube](SecondCase23pDensity.md). [Research record](../research/records/full-second-case-density-for-two-cubes-and-2-3-p.json)
+For a square and a cube, several curves from [Freitas, Naskręcki and Stoll](https://arxiv.org/abs/1703.05058) must be tested. The conclusion for $p\mid c$ here has density one. To treat $p\mid abc$, combine these results with the good-reduction tests for [two cubes](SecondCase33pDensity.md) or [a square and a cube](SecondCase23pDensity.md). [Research record](../research/results/signatures.md#full-second-case-density-for-two-cubes-and-2-3-p)
 
 **Theorem.** Let $p\ge17$ be prime (at any height and any prime support away from $p$):
 1. **Two cubes ($a^3+b^3=c^p$, $abc\ne0$, $\gcd(a,b,c)=1$):**

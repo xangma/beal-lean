@@ -1,6 +1,6 @@
 # A forced prime on each of two equal-exponent bases
 
-[Record](../research/records/asymmetric-coincidences-at-equal-exponents.json) · [Two discriminants](TwoBinomialDiscriminants.md) · [Checks](../scripts/verify_binomial_chords.py)
+[Record](../research/results/binomial.md#asymmetric-coincidences-at-equal-exponents) · [Two discriminants](TwoBinomialDiscriminants.md) · [Checks](../scripts/verify_binomial_chords.py)
 
 ## Statement
 

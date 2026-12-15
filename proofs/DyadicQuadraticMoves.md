@@ -4,7 +4,7 @@
 \[
  (aU-bV)^2+4abUV=(aU+bV)^2,\qquad \{a,b\}=\{1,2^k\},\quad k\ge0,
 \]
-can have that same three-power property at every step after primitive normalization. At each step one may change the two signed input terms, their order, the weight and every exponent. The bound holds at all heights, with unrestricted prime supports and without a growth condition. [Research record](../research/records/at-most-four-dyadic-moves-between-three-power-equalities.json)
+can have that same three-power property at every step after primitive normalization. At each step one may change the two signed input terms, their order, the weight and every exponent. The bound holds at all heights, with unrestricted prime supports and without a growth condition. [Research record](../research/results/congruences.md#at-most-four-dyadic-moves-between-three-power-equalities)
 
 ## The exact test for one move
 
@@ -45,4 +45,4 @@ In both applications an odd prime divides $xy$, and the Frey curve has nonintegr
 
 After the first move, every further product admits either five or a prime at least seven, by the exclusions of fourth powers and cubes. At most one such move can admit a prime at least seven, because it reduces a nontrivial odd squarefree part to one. Two consecutive fifth powers are impossible. Four further moves would therefore require a large prime exponent in each of two disjoint consecutive pairs. This proves the stated bound of four moves in total, even when a term admits several labels.
 
-From any member of a nonempty $\mathcal F(S)$, allowing only strictly growing moves inside the same family, take a path of maximal length among the attainable lengths $0,\ldots,4$. Its last vertex has no such successor. Even with unrestricted support and height a path must terminate. This gives an obstruction to the proposed iteration on the actual three powers. Whether any vertex exists is the original Beal question. The single-step criterion still allows a move from particular inputs, and the argument makes no claim that the upper bound is attained. [Standing question](../research/records/larger-primitive-equality-in-the-same-finite-prime-family.json)
+From any member of a nonempty $\mathcal F(S)$, allowing only strictly growing moves inside the same family, take a path of maximal length among the attainable lengths $0,\ldots,4$. Its last vertex has no such successor. Even with unrestricted support and height a path must terminate. This gives an obstruction to the proposed iteration on the actual three powers. Whether any vertex exists is the original Beal question. The single-step criterion still allows a move from particular inputs, and the argument makes no claim that the upper bound is attained. [Standing question](../research/results/strategy.md#larger-primitive-equality-in-the-same-finite-prime-family)

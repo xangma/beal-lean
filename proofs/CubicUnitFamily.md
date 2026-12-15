@@ -1,6 +1,6 @@
 # Cubic exclusions with a moving base and exponent
 
-[Research record](../research/records/cubic-unit-family-with-moving-exponent.json) · [First comparison at 23](CubicPade23.md) · [Arithmetic checks](../scripts/verify_cubic_family.py)
+[Research record](../research/results/cubic-units.md#cubic-unit-family-with-moving-exponent) · [First comparison at 23](CubicPade23.md) · [Arithmetic checks](../scripts/verify_cubic_family.py)
 
 ## The family
 

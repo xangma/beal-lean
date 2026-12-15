@@ -1,6 +1,6 @@
 # What the one-target abc argument costs for Beal
 
-[Search question](../research/records/effective-abc-at-the-beal-search-threshold.json) · [Conditional cutoff](../research/records/smaller-conditional-abc-cutoff-for-three-powers.json) · [Necessary probe size](../research/records/minimum-size-for-the-one-target-abc-probes.json)
+[Search question](../research/results/abc.md#effective-abc-at-the-beal-search-threshold) · [Conditional cutoff](../research/results/abc.md#smaller-conditional-abc-cutoff-for-three-powers) · [Necessary probe size](../research/results/abc.md#minimum-size-for-the-one-target-abc-probes)
 
 A better choice of parameters in the external argument still gives a tower. Even after relaxing its parameter requirements, **the particular integer probes and replacement estimates below require a height above $2^{5376}$**. This is a lower bound on where that proof can be applied. It gives no new lower bound for counterexamples. The conclusion concerns a specified proof mechanism, with no lower bound on the complexity of other proofs or searches.
 

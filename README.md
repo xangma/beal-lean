@@ -31,8 +31,8 @@ Our [work on rational abc](research/CONTEXT.md#sums-with-large-power-factors) gr
 ## Explore the archive
 
 - [Research map](research/ROUTES.md) and [technical notes by topic](research/HISTORY.md) explain what we tried and why particular approaches stopped.
-- The [claims index](research/CLAIMS.md) links to each result, failed test and unresolved step. “Open” describes a gap in an argument here. Beal’s conjecture is settled.
+- [Results by question](research/CLAIMS.md) gives the assumptions and limits of each argument. See also the [notation guide](research/NOTATION.md). “Open” describes a gap in an argument here. Beal’s conjecture is settled.
 - The [prior work guide](research/PRIOR-ART.md) credits earlier results and identifies overlaps.
 - The [verification guide](research/REPRODUCE.md) explains what Lean and the calculation scripts check.
 
-[Project credits](research/CONTEXT.md) · [Results catalogue](Results.md) · [Theorem index](THEOREMS.md)
+[What we contributed](research/CONTEXT.md) · [Proof notes by topic](proofs/README.md) · [Results catalogue](Results.md) · [Theorem index](THEOREMS.md)

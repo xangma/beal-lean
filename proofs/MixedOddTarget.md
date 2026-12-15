@@ -1,6 +1,6 @@
 # A cube and a square for either odd target
 
-[Exponent record](../research/records/odd-target-bound-from-a-cube-and-a-square.json) · [Two-target consequences](../research/records/simultaneous-large-odd-labels-and-companion-prime-depths.json)
+[Exponent record](../research/results/quartic.md#odd-target-bound-from-a-cube-and-a-square) · [Two-target consequences](../research/results/congruences.md#simultaneous-large-odd-labels-and-companion-prime-depths)
 
 Start with any primitive $X+Y=H$ in three positive nonunit powers, including a least counterexample. Choose either odd non-fourth-power term $T=z^r$ and any prime label $r\ge5$ actually on it. Call the companions $U,V$. No size, ordering of labels, parity of $H$ or outside support is fixed. The least labels 3 and 4 are already bounded.
 

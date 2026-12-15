@@ -1,6 +1,6 @@
 # One forced class on both septic curves
 
-[Record](../research/records/one-forced-class-on-both-septic-curves.json) · [Lean](../lean/QuarticKummer.lean) · [The two maps](QuarticSeptic.md#trace-classes-and-elliptic-maps) · [Counting triples](QuarticUniform.md)
+[Record](../research/results/descent.md#one-forced-class-on-both-septic-curves) · [Lean](../lean/QuarticKummer.lean) · [The two maps](QuarticSeptic.md#trace-classes-and-elliptic-maps) · [Counting triples](QuarticUniform.md)
 
 Start with the relaxed equation $V^4+WY^2=Z^7$ in positive integers, with $Z$ even and $\gcd(V,WY)=1$. The [trace construction](QuarticSeptic.md#trace-classes-and-elliptic-maps) sends a solution to points on two elliptic curves. Can either first descent alone exclude a solution before we know any global point?
 

@@ -1,6 +1,6 @@
 # Three equal predecessors of a primitive neighbor
 
-[Record](../research/records/common-incoming-carries-at-a-new-neighbor.json) · [Dispersion](../proofs/NeighborDispersion.md#quadratically-many-outputs) · [Carries](../proofs/NeighborCarries.md#exact-carry-and-content) · [Inverse test](../proofs/LatticeNeighbors.md#exact-descent-criterion-and-inverse-test) · [Replay](../scripts/verify_incoming_carries.py)
+[Record](../research/results/lattices.md#common-incoming-carries-at-a-new-neighbor) · [Dispersion](../proofs/NeighborDispersion.md#quadratically-many-outputs) · [Carries](../proofs/NeighborCarries.md#exact-carry-and-content) · [Inverse test](../proofs/LatticeNeighbors.md#exact-descent-criterion-and-inverse-test) · [Replay](../scripts/verify_incoming_carries.py)
 
 Let $O=(X,Y,H)=(A^r,B^s,C^u)$ be a hypothetical least-height primitive positive sum $X+Y=H$ of nonunit powers with independent reduced labels (4 or odd primes). The argument needs no minimality. Use either sign, either summand order and a product of increasing depth subchains in the half-depth box. Both signed candidates there are positive. All calculations apply separately to each presentation, including hidden ones.
 
@@ -88,4 +88,4 @@ Two explicit controls illustrate the distinction. In both the last multipliers a
 * At $O=(23328,103226875,103250203)$ with first divisors $(6,5,7)$, the positive determinant sign gives $V_0=(246,1088555,1088801)$ and $q=2$. Here $g_0=1$, $\delta=2$, $E=2$, and $V'=(5004,22142800,22147804)$ has content 4.
 * At $O=(93312,142856734375,142856827687)$ with first divisors $(36,25,49)$, the negative determinant sign gives $V_0=(612,936946175,936946787)$ and $q=1$. Both contents are one. The retained factors $(216,125,343)$ force label 3 in every position. The first unit class is $33$ modulo $35$, reducing to $5$ modulo 7, outside the cubes $0,1,6$. Thus even allowing independent relabelling gives no success on this row.
 
-No argument forces one crossing to pass all cofactor tests or excludes the original equality. The [simultaneous descent question](../research/records/forcing-a-three-power-lattice-neighbor.json) remains open.
+No argument forces one crossing to pass all cofactor tests or excludes the original equality. The [simultaneous descent question](../research/results/lattices.md#forcing-a-three-power-lattice-neighbor) remains open.

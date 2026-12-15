@@ -1,6 +1,6 @@
 # Weighted support of split quotients on Yao’s curves
 
-[Research record](../research/records/weighted-support-of-split-yao-quotients.json) · [Six rational division bounds](YaoDivision.md#the-inequality) · [Higher quotients](HigherYaoQuotients.md#the-forced-levels) · [Yao v1, §§8–9](https://hexagonmath.org/pdf/2612.00786v1#page=29)
+[Research record](../research/results/division.md#weighted-support-of-split-yao-quotients) · [Six rational division bounds](YaoDivision.md#the-inequality) · [Higher quotients](HigherYaoQuotients.md#the-forced-levels) · [Yao v1, §§8–9](https://hexagonmath.org/pdf/2612.00786v1#page=29)
 
 ## The smaller support test
 

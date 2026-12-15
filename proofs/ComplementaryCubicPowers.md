@@ -6,9 +6,9 @@ Consider the exact remaining equations
  \qquad a,b,|u|,|v|>1 .
 \tag{1}
 \]
-Here $m\ge11$ is prime. Every solution gives $a^4-b^{2m}=(2uv)^3$, with the fourth power larger for $uv>0$ and the other square larger for $uv<0$. The preceding theorem gives $3\mid uv$ and, if $4\mid u$, $m\equiv2\bmod3$. These are consequences of the equality. [Reduction and converse](FourthPowerAndSquare.md) · [Uniform exponent question](../research/records/uniform-exponent-bound-for-the-complementary-cubic-power.json)
+Here $m\ge11$ is prime. Every solution gives $a^4-b^{2m}=(2uv)^3$, with the fourth power larger for $uv>0$ and the other square larger for $uv<0$. The preceding theorem gives $3\mid uv$ and, if $4\mid u$, $m\equiv2\bmod3$. These are consequences of the equality. [Reduction and converse](FourthPowerAndSquare.md) · [Uniform exponent question](../research/results/squares.md#uniform-exponent-bound-for-the-complementary-cubic-power)
 
-There are **two primitive families**. For $4\mid u$ the opposite norm has two coprime nonunit sextic factors, each a signed $m$th power. In particular $b$ has at least two distinct prime divisors. For odd $u$ the opposite norm is an irreducible binary form of degree twelve divided by a specified sixth power of $1$ or $2$. The two factors in the first family exclude **$4\mid u,\ 3\mid v,\ m\equiv23\bmod24$ at every height**. An absolute upper bound on $m$ remains open. [Parametrization record](../research/records/primitive-binary-forms-for-the-complementary-cubic-power.json) · [CM restriction](../research/records/cm-restriction-on-the-complementary-sextic-powers.json)
+There are **two primitive families**. For $4\mid u$ the opposite norm has two coprime nonunit sextic factors, each a signed $m$th power. In particular $b$ has at least two distinct prime divisors. For odd $u$ the opposite norm is an irreducible binary form of degree twelve divided by a specified sixth power of $1$ or $2$. The two factors in the first family exclude **$4\mid u,\ 3\mid v,\ m\equiv23\bmod24$ at every height**. An absolute upper bound on $m$ remains open. [Parametrization record](../research/results/cubes.md#primitive-binary-forms-for-the-complementary-cubic-power) · [CM restriction](../research/results/cubes.md#cm-restriction-on-the-complementary-sextic-powers)
 
 ## The integral square parametrization
 

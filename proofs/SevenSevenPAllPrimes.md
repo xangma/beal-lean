@@ -2,7 +2,7 @@
 
 Can the prime exponent $p$ divide $c$ in a primitive solution of $a^7+b^7=c^p$? [Billerey, Chen, Dieulefait and Freitas, II, Theorem 1.2](https://arxiv.org/abs/2308.07062v2) supply the comparison of Kraus’s genus-three Frey Jacobian with the Jacobian of $y^2=x^7+1$ after normalization. The [earlier density argument](SevenSevenPUpgrade.md) left open primes where traces could agree.
 
-Here the extra information comes from reduction at $p$ itself. We treat $p=2,3,7$ separately. For other primes, $p\mid c$ gives three nodes in the reduction of the Frey curve. In the ordinary case the three nodes give the same Frobenius sign, constraining the comparisons at all three primes above $p$ simultaneously. The resulting exclusion covers every prime exponent on the branch $p\mid c$. [Research record](../research/records/all-prime-p-nmid-c-for-7-7-p.json)
+Here the extra information comes from reduction at $p$ itself. We treat $p=2,3,7$ separately. For other primes, $p\mid c$ gives three nodes in the reduction of the Frey curve. In the ordinary case the three nodes give the same Frobenius sign, constraining the comparisons at all three primes above $p$ simultaneously. The resulting exclusion covers every prime exponent on the branch $p\mid c$. [Research record](../research/results/signatures.md#all-prime-p-nmid-c-for-7-7-p)
 
 ## Main Theorem
 

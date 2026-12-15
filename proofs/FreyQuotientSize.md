@@ -1,6 +1,6 @@
 # The largest discriminant among the three Frey quotients
 
-[Record](../research/records/largest-discriminant-of-the-three-frey-quotients.json) · [Curve checks](../scripts/verify_frey_quotients.gp) · [Constants](../scripts/verify_frey_quotient_bounds.py)
+[Record](../research/results/modular.md#largest-discriminant-of-the-three-frey-quotients) · [Curve checks](../scripts/verify_frey_quotients.gp) · [Constants](../scripts/verify_frey_quotient_bounds.py)
 
 Start with a hypothetical least-height primitive positive $X=A^r,Y=B^s,H=C^u=X+Y$ with nonunit bases and independent reduced labels (4 or odd primes). Set $T=XYH$, $R=\operatorname{rad}(T)$, $n=v_2(T)\ge3$. We use the [recorded floor and exclusions](../proofs/FullConjecture.md#a-height-estimate-that-would-suffice), including $H\ge2^{80}$. The local calculation only requires coprime addition and $8\mid T$.
 

@@ -1,6 +1,6 @@
 # What one large candidate would approximate
 
-[Research record](../research/records/small-targets-for-one-binomial-ratio.json) · [Two-candidate gap](BinomialHeightGap.md) · [Height question](../research/records/uniform-height-for-binomial-difference-units.json)
+[Research record](../research/results/binomial.md#small-targets-for-one-binomial-ratio) · [Two-candidate gap](BinomialHeightGap.md) · [Height question](../research/results/abc.md#uniform-height-for-binomial-difference-units)
 
 Use the [binomial classes](BinomialHeightGap.md#binomial-classes) with $T$ the actual prime support of $N$, $m>k$ prime and $A\notin K^{\times m}$. Write $d=\log\operatorname{rad}N$, $G=d+\log k$, $b=[K:\mathbb Q]$, $S$ for infinity and the places over $N$, and $\lambda_v=[K_v:\mathbb Q_p]/b$ for $v\mid p$.
 
