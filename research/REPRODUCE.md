@@ -1,6 +1,6 @@
 # Checking the archive
 
-[Archive overview](../README.md) · [Full verification instructions](../Results.md#reproduce) · [Record checks](README.md#validate-and-find-records)
+[Archive overview](../README.md) · [Full verification instructions](catalogue/reproduce.md) · [Record checks](README.md#validate-and-find-records)
 
 For a list of [statements covered in Lean](../lean/README.md), start with the proof files and their hypotheses. For a particular result, expand the evidence below its statement to find the commands recorded for that result.
 

@@ -42,7 +42,9 @@ The two original powers give smaller summands of the same labels when p∤AB. A 
 
 For an unrestricted odd base the prefactors can give a smaller sum whose right side has only exponent one, or a p² correction can remain. The first valuations of both varying whole factors are not bounded by the class number or by existence of primitive divisors. Even right bases require the separate dyadic factorization.
 
-[Catalogue entry](../../Results.md#an-exponent-bound-from-the-two-squarefree-parts) · [Related note](../../proofs/ComplementaryLehmerPowers.md) · [Computation (supporting steps)](../../scripts/verify_complementary_lehmer.py) · [Source record (JSON)](../records/complementary-lehmer-power-factors-of-a-primitive-sum.json) · [Index](../CLAIMS.md)
+**Sources cited in the record** · [S316](../sources/s301.md#s316) [S574](../sources/s526.md#s574)
+
+[Catalogue entry](../../research/catalogue/part-07.md#an-exponent-bound-from-the-two-squarefree-parts) · [Related note](../../proofs/ComplementaryLehmerPowers.md) · [Computation (supporting steps)](../../scripts/verify_complementary_lehmer.py) · [Source record (JSON)](../records/complementary-lehmer-power-factors-of-a-primitive-sum.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>
@@ -89,7 +91,9 @@ Uniform failure would force the oriented class of every actual equality on this 
 
 The residue tests exclude principal candidates on specified bases, without forcing an obstructing prime power to occur on every actual C. Global cofactor powers, a computable cutoff from F,G alone, and the separate even-base branch remain unresolved.
 
-[Catalogue entry](../../Results.md#lehmer-power-residues-at-the-right-base) · [Related note](../../proofs/ComplementaryLehmerPowers.md) · [Computation (supporting steps)](../../scripts/verify_lehmer_base_residues.py) · [Source record (JSON)](../records/complementary-lehmer-power-residues-at-the-right-base.json) · [Index](../CLAIMS.md)
+**Possible sources in related files** · [S263](../sources/s226.md#s263) [S316](../sources/s301.md#s316) [S458](../sources/s451.md#s458) [S462](../sources/s451.md#s462) [S574](../sources/s526.md#s574)
+
+[Catalogue entry](../../research/catalogue/part-07.md#lehmer-power-residues-at-the-right-base) · [Related note](../../proofs/ComplementaryLehmerPowers.md) · [Computation (supporting steps)](../../scripts/verify_lehmer_base_residues.py) · [Source record (JSON)](../records/complementary-lehmer-power-residues-at-the-right-base.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>
@@ -141,7 +145,9 @@ This puts a divisor of the necessary residue class on the same height base as th
 
 An order prime may grow with the base. Its Frobenius in the specified Frey comparison and a bound on p in terms of D remain open. A correction replaces the common unit by a ratio involving p, and an ordinary cofactor obstruction introduces its own scalar.
 
-[Catalogue entry](../../Results.md#quadratic-descent-with-one-obstructing-prime-per-summand) · [Related note](../../proofs/DescendedLehmerObstructions.md) · [Lean (supporting steps)](../../lean/DescendedLehmerObstructions.lean) · [Computation (supporting steps)](../../scripts/verify_descended_lehmer_obstructions.py) · [Source record (JSON)](../records/height-base-divisors-from-complementary-lehmer-powers.json) · [Index](../CLAIMS.md)
+**Possible sources in related files** · [S137](../sources/s076.md#s137) [S263](../sources/s226.md#s263) [S316](../sources/s301.md#s316) [S332](../sources/s301.md#s332) [S574](../sources/s526.md#s574) [S686](../sources/s676.md#s686)
+
+[Catalogue entry](../../research/catalogue/part-02.md#quadratic-descent-with-one-obstructing-prime-per-summand) · [Related note](../../proofs/DescendedLehmerObstructions.md) · [Lean (supporting steps)](../../lean/DescendedLehmerObstructions.lean) · [Computation (supporting steps)](../../scripts/verify_descended_lehmer_obstructions.py) · [Source record (JSON)](../records/height-base-divisors-from-complementary-lehmer-powers.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>
@@ -197,7 +203,9 @@ This would give one bounded actual exponent for arbitrary counterexamples at fix
 
 The odd cofactor-power branch supplies both an actual order prime and a tame companion witness. Its abelian reciprocity relation has a complementary sum at primes outside XYH and supplies no conflicting target matrix on C. In the remaining placements the norm alone need not supply an order prime, and a sole odd witness at p is not tame. No cutoff on the height exponent in terms of D follows.
 
-[Catalogue entry](../../Results.md#frobenius-at-the-actual-primes-of-the-height-base) · [Related note](../../proofs/DescendedLehmerObstructions.md) · [Source record (JSON)](../records/height-base-frobenius-from-the-squarefree-parts.json) · [Index](../CLAIMS.md)
+**Possible sources in related files** · [S089](../sources/s076.md#s089) [S099](../sources/s076.md#s099) [S137](../sources/s076.md#s137) [S157](../sources/s151.md#s157) [S211](../sources/s151.md#s211) [S263](../sources/s226.md#s263) [S331](../sources/s301.md#s331) [S332](../sources/s301.md#s332) [S453](../sources/s451.md#s453) [S457](../sources/s451.md#s457) [S458](../sources/s451.md#s458) [S459](../sources/s451.md#s459) [S462](../sources/s451.md#s462) [S463](../sources/s451.md#s463) [S464](../sources/s451.md#s464) [S466](../sources/s451.md#s466) [S574](../sources/s526.md#s574) [S590](../sources/s526.md#s590) [S612](../sources/s601.md#s612) [S618](../sources/s601.md#s618) [S686](../sources/s676.md#s686) [S725](../sources/s676.md#s725) [S727](../sources/s676.md#s727) [S728](../sources/s676.md#s728) [S768](../sources/s751.md#s768) [S774](../sources/s751.md#s774) [S837](../sources/s826.md#s837)
+
+[Catalogue entry](../../research/catalogue/part-02.md#frobenius-at-the-actual-primes-of-the-height-base) · [Related note](../../proofs/DescendedLehmerObstructions.md) · [Source record (JSON)](../records/height-base-frobenius-from-the-squarefree-parts.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>
@@ -248,7 +256,9 @@ A singleton equal to p on one term strengthens the necessary order congruence on
 
 The congruence gives no upper bound for the moving cofactor primes or for p. The identities still allow a common nonzero residue and supply no upper bound when both cofactor obstructions vary.
 
-[Catalogue entry](../../Results.md#quadratic-descent-with-one-obstructing-prime-per-summand) · [Related note](../../proofs/DescendedLehmerObstructions.md) · [Lean (supporting steps)](../../lean/DescendedLehmerObstructions.lean) · [Computation (supporting steps)](../../scripts/verify_descended_lehmer_obstructions.py) · [Source record (JSON)](../records/singleton-lehmer-depths-at-the-height-exponent.json) · [Index](../CLAIMS.md)
+**Possible sources in related files** · [S137](../sources/s076.md#s137) [S263](../sources/s226.md#s263) [S316](../sources/s301.md#s316) [S332](../sources/s301.md#s332) [S574](../sources/s526.md#s574) [S686](../sources/s676.md#s686)
+
+[Catalogue entry](../../research/catalogue/part-02.md#quadratic-descent-with-one-obstructing-prime-per-summand) · [Related note](../../proofs/DescendedLehmerObstructions.md) · [Lean (supporting steps)](../../lean/DescendedLehmerObstructions.lean) · [Computation (supporting steps)](../../scripts/verify_descended_lehmer_obstructions.py) · [Source record (JSON)](../records/singleton-lehmer-depths-at-the-height-exponent.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>
@@ -302,7 +312,9 @@ This forces an actual divisor and excludes middle bases whose every odd divisor 
 
 The existence of a qualifying divisor is compatible with unbounded middle bases. For arbitrary multiplicities the proof needs residual reducibility.
 
-[Catalogue entry](../../Results.md#an-odd-prime-forced-to-divide-the-even-base) · [Related note](../../proofs/EisensteinSupport.md) · [Source record (JSON)](../records/an-odd-prime-forced-to-divide-the-even-base.json) · [Index](../CLAIMS.md)
+**Possible sources in related files** · [S096](../sources/s076.md#s096) [S103](../sources/s076.md#s103) [S104](../sources/s076.md#s104) [S138](../sources/s076.md#s138) [S249](../sources/s226.md#s249) [S256](../sources/s226.md#s256) [S542](../sources/s526.md#s542) [S782](../sources/s751.md#s782) [S798](../sources/s751.md#s798)
+
+[Catalogue entry](../../research/catalogue/part-10.md#an-odd-prime-forced-to-divide-the-even-base) · [Related note](../../proofs/EisensteinSupport.md) · [Source record (JSON)](../records/an-odd-prime-forced-to-divide-the-even-base.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>
@@ -335,7 +347,9 @@ If 2 fails the appropriate power condition on a supplied prime power of C on an 
 
 A fixed obstructing prime need not divide a given C. Whole-base passage leaves both global integer power requirements to be tested. The cutoff in terms of F,G and the restrictions for even C retain their earlier scope.
 
-[Catalogue entry](../../Results.md#lehmer-power-residues-at-the-right-base) · [Related note](../../proofs/LehmerBaseResidues.md) · [Computation (supporting steps)](../../scripts/verify_lehmer_base_residues.py) · [Source record (JSON)](../records/signed-lehmer-power-classes-modulo-the-right-base.json) · [Index](../CLAIMS.md)
+**Sources cited in the record** · [S458](../sources/s451.md#s458) [S462](../sources/s451.md#s462)
+
+[Catalogue entry](../../research/catalogue/part-07.md#lehmer-power-residues-at-the-right-base) · [Related note](../../proofs/LehmerBaseResidues.md) · [Computation (supporting steps)](../../scripts/verify_lehmer_base_residues.py) · [Source record (JSON)](../records/signed-lehmer-power-classes-modulo-the-right-base.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>

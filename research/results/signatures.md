@@ -51,7 +51,9 @@ Extends the repo's multiplicative-at-p torsion splitting, good-reduction trace m
 
 The reducible branch 30|Z (Class (E)), the 16 exceptional primes in P, the first case p∤XYZ, the trivial-axis second cases (p|X in Class (Z) and p|Y in Class (T)), the cross-axis class p≡-1 mod 15 (p|Y in Class (Z) and p|X in Class (T)), and the natural-density-0 set of ghost collision primes remain open.
 
-[Catalogue entry](../../Results.md#second-case-exclusions-for-3-5-p-away-from-30-dividing-z) · [Related note](../../proofs/ThreeFivePSecondCase.md) · [Lean (supporting steps)](../../lean/ThreeFivePSecondCase.lean) · [Computation (supporting steps)](../../scripts/verify_three_five_p_second_case.py) · [Source record (JSON)](../records/second-case-exclusions-for-3-5-p.json) · [Index](../CLAIMS.md)
+**Sources cited in the record** · [S034](../sources/s001.md#s034) [S070](../sources/s001.md#s070) [S078](../sources/s076.md#s078) [S251](../sources/s226.md#s251) [S324](../sources/s301.md#s324) [S337](../sources/s301.md#s337)
+
+[Catalogue entry](../../research/catalogue/part-05.md#second-case-exclusions-for-3-5-p-away-from-30-dividing-z) · [Related note](../../proofs/ThreeFivePSecondCase.md) · [Lean (supporting steps)](../../lean/ThreeFivePSecondCase.lean) · [Computation (supporting steps)](../../scripts/verify_three_five_p_second_case.py) · [Source record (JSON)](../records/second-case-exclusions-for-3-5-p.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>
@@ -111,7 +113,9 @@ Closes the reducible Class (E) branch away from p|Z for all p≥11, expands Clas
 
 p|Z in Class (E) (e.g. matching trivial (1,-1,0) via θ₁₅), trivial-axis second cases (p|X in Class (Z) and p|Y in Class (T)), p≡-1 mod 15 in Class (Z) (p|Y) and Class (T) (p|X), p|X in Class (S) when p≡1,7,13,37,43,59 mod 60 without 5|a&#95;p(27a1), the 16 exceptional primes P, and the first case p∤XYZ remain open.
 
-[Catalogue entry](../../Results.md#class-e-class-s-and-class-z-exclusions-for-3-5-p) · [Related note](../../proofs/ThreeFivePExtended.md) · [Lean (supporting steps)](../../lean/ThreeFivePExtended.lean) · [Computation (supporting steps)](../../scripts/verify_three_five_p_extended.py) · [Source record (JSON)](../records/three-five-p-class-e-s-z-exclusions.json) · [Index](../CLAIMS.md)
+**Sources cited in the record** · [S078](../sources/s076.md#s078) [S337](../sources/s301.md#s337)
+
+[Catalogue entry](../../research/catalogue/part-01.md#class-e-class-s-and-class-z-exclusions-for-3-5-p) · [Related note](../../proofs/ThreeFivePExtended.md) · [Lean (supporting steps)](../../lean/ThreeFivePExtended.lean) · [Computation (supporting steps)](../../scripts/verify_three_five_p_extended.py) · [Source record (JSON)](../records/three-five-p-class-e-s-z-exclusions.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>
@@ -163,7 +167,9 @@ Specializes FNS (2020) and FMS (2025) from general (2,3,p) to Beal signature (3,
 
 The first case p∤Abc away from the symplectic exclusions of Theorem A (notably the 25 non-CM cells on p≡1,5,7,11,19,23 mod 24 where X⁺&#95;{864&#42;}(p)(ℚ) may have rational points), the 17 surviving primes ≤10000 for p|c (and 36 primes ≤5000 for p|b), the density-0 Open-Image collision set ℰ, and p=11 CM bounds for 27a1/288a1 (without GRH) remain open.
 
-[Catalogue entry](../../Results.md#symplectic-sturm-and-second-case-exclusions-for-3-4-p) · [Related note](../../proofs/ThreeFourPSymplecticSecondCase.md) · [Lean (supporting steps)](../../lean/ThreeFourPSymplecticSecondCase.lean) · [Computation (supporting steps)](../../scripts/verify_three_four_p_symplectic_second_case.py) · [Source record (JSON)](../records/three-four-p-symplectic-and-second-case-exclusions.json) · [Index](../CLAIMS.md)
+**Sources cited in the record** · [S040](../sources/s001.md#s040) [S041](../sources/s001.md#s041) [S077](../sources/s076.md#s077)
+
+[Catalogue entry](../../research/catalogue/part-01.md#symplectic-sturm-and-second-case-exclusions-for-3-4-p) · [Related note](../../proofs/ThreeFourPSymplecticSecondCase.md) · [Lean (supporting steps)](../../lean/ThreeFourPSymplecticSecondCase.lean) · [Computation (supporting steps)](../../scripts/verify_three_four_p_symplectic_second_case.py) · [Source record (JSON)](../records/three-four-p-symplectic-and-second-case-exclusions.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>
@@ -209,7 +215,9 @@ Closes the entire 2‖ab (level-400) branch of Beal's signature (5,5,n) uncondit
 
 The 4|ab branch of a⁵+b⁵=c^p (with 2,5,p∤c, matching W&#95;{1,0}=200b1 at level 200) remains open for general primes p≥11 because the trivial solutions ±(1,0,1), ±(0,1,1) satisfy all local conditions of that branch.
 
-[Catalogue entry](../../Results.md#unconditional-4-divides-ab-and-level-400-elimination-for-5-5-p) · [Related note](../../proofs/FiveFivePTwist.md) · [Lean (supporting steps)](../../lean/FiveFivePTwist.lean) · [Computation (supporting steps)](../../scripts/verify_five_five_p_twist.py) · [Source record (JSON)](../records/four-divides-ab-for-five-five-p.json) · [Index](../CLAIMS.md)
+**Sources cited in the record** · [S139](../sources/s076.md#s139) [S162](../sources/s151.md#s162)
+
+[Catalogue entry](../../research/catalogue/part-05.md#unconditional-4-divides-ab-and-level-400-elimination-for-5-5-p) · [Related note](../../proofs/FiveFivePTwist.md) · [Lean (supporting steps)](../../lean/FiveFivePTwist.lean) · [Computation (supporting steps)](../../scripts/verify_five_five_p_twist.py) · [Source record (JSON)](../records/four-divides-ab-for-five-five-p.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>
@@ -258,7 +266,9 @@ Extends the repo's exact local/second-case modular-curve elimination machinery f
 
 The trivial-solution-aligned branches (7∤c ∧ 4|ab with p∤c, matching (1,0,1)→196a1; and 7|c ∧ 4∤ab with p∤ab, matching (1,-1,0)→392c1) and the density-0 trace-collision primes remain open for general primes p≥11.
 
-[Catalogue entry](../../Results.md#local-dichotomy-and-second-case-exclusions-for-7-7-p) · [Related note](../../proofs/SevenSevenPSecondCase.md) · [Lean (supporting steps)](../../lean/SevenSevenPSecondCase.lean) · [Computation (supporting steps)](../../scripts/verify_seven_seven_p.py) · [Source record (JSON)](../records/local-dichotomy-and-second-case-for-seven-seven-p.json) · [Index](../CLAIMS.md)
+**Sources cited in the record** · [S139](../sources/s076.md#s139) [S252](../sources/s226.md#s252)
+
+[Catalogue entry](../../research/catalogue/part-05.md#local-dichotomy-and-second-case-exclusions-for-7-7-p) · [Related note](../../proofs/SevenSevenPSecondCase.md) · [Lean (supporting steps)](../../lean/SevenSevenPSecondCase.lean) · [Computation (supporting steps)](../../scripts/verify_seven_seven_p.py) · [Source record (JSON)](../records/local-dichotomy-and-second-case-for-seven-seven-p.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>
@@ -311,7 +321,9 @@ Removes the 7∤c case split from our (7,7,p) theorems and sharpens BCDF Vol. II
 
 The single trivial-solution-aligned branch (4|ab, 2∤c, 7∤c matching 196a1 and the CM Jacobian J&#95;7(0,1) up to quadratic twist) with p∤c, together with the density-0 set of trace-collision primes (first p=19) in the second case, remains open for general primes p≥11.
 
-[Catalogue entry](../../Results.md#unconditional-4-divides-ab-and-full-second-case-exclusion-for-7-7-n) · [Related note](../../proofs/SevenSevenPUpgrade.md) · [Computation (supporting steps)](../../scripts/verify_seven_seven_p.py) · [Source record (JSON)](../records/unconditional-four-divides-ab-and-p-nmid-c-for-7-7-p.json) · [Index](../CLAIMS.md)
+**Sources cited in the record** · [S067](../sources/s001.md#s067)
+
+[Catalogue entry](../../research/catalogue/part-05.md#unconditional-4-divides-ab-and-full-second-case-exclusion-for-7-7-n) · [Related note](../../proofs/SevenSevenPUpgrade.md) · [Computation (supporting steps)](../../scripts/verify_seven_seven_p.py) · [Source record (JSON)](../records/unconditional-four-divides-ab-and-p-nmid-c-for-7-7-p.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>
@@ -361,7 +373,9 @@ Closes the entire second case p|c of Beal's signature (7,7,p) for 100% of primes
 
 Only the single trivial-solution-aligned branch 4|ab, 2∤c, 7∤c, p∤c (matching (1,0,1)→196a1 on E&#95;{a,b} and J&#95;7(0,1) on J&#95;7(a,b)) remains open for general primes p≥11, blocked by the Cartan case of Darmon's big-image conjecture (BCDF Vol. I Conjecture 1.3) and the Frey–Mazur conjecture.
 
-[Catalogue entry](../../Results.md#all-prime-exclusion-of-p-dividing-c-for-7-7-p) · [Related note](../../proofs/SevenSevenPAllPrimes.md) · [Lean (supporting steps)](../../lean/SevenSevenPAllPrimes.lean) · [Computation (supporting steps)](../../scripts/verify_seven_seven_p_all_primes.py) · [Source record (JSON)](../records/all-prime-p-nmid-c-for-7-7-p.json) · [Index](../CLAIMS.md)
+**Sources cited in the record** · [S060](../sources/s001.md#s060) [S067](../sources/s001.md#s067) [S324](../sources/s301.md#s324)
+
+[Catalogue entry](../../research/catalogue/part-05.md#all-prime-exclusion-of-p-dividing-c-for-7-7-p) · [Related note](../../proofs/SevenSevenPAllPrimes.md) · [Lean (supporting steps)](../../lean/SevenSevenPAllPrimes.lean) · [Computation (supporting steps)](../../scripts/verify_seven_seven_p_all_primes.py) · [Source record (JSON)](../records/all-prime-p-nmid-c-for-7-7-p.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>
@@ -411,7 +425,9 @@ Upgrades the BCDF Vol. I (2025) parity condition 2|ab for Beal's signature (11,1
 
 The 4|ab, 11∤c branch of a¹¹+b¹¹=c^p (p≥5, p≠11) remains open: all 20 Freitas elliptic curves over ℚ(ζ₁₁)^+ have minimum conductor q₂³ (Type III) for 4|ab (matching the trivial solution (0,1,1)), while Kraus's genus-5 Jacobian J₁₁(a,b) lands at level q₂²q₁₁² obstructed by the CM form J₁₁(0,1) (CM by ℚ(ζ₁₁)).
 
-[Catalogue entry](../../Results.md#unconditional-4-divides-ab-for-11-11-n) · [Related note](../../proofs/ElevenElevenPTwist.md) · [Lean (supporting steps)](../../lean/ElevenElevenPTwist.lean) · [Computation (supporting steps)](../../scripts/verify_eleven_eleven_p_twist.py) · [Source record (JSON)](../records/four-divides-ab-for-11-11-n.json) · [Index](../CLAIMS.md)
+**Sources cited in the record** · [S030](../sources/s001.md#s030) [S031](../sources/s001.md#s031) [S060](../sources/s001.md#s060)
+
+[Catalogue entry](../../research/catalogue/part-05.md#unconditional-4-divides-ab-for-11-11-n) · [Related note](../../proofs/ElevenElevenPTwist.md) · [Lean (supporting steps)](../../lean/ElevenElevenPTwist.lean) · [Computation (supporting steps)](../../scripts/verify_eleven_eleven_p_twist.py) · [Source record (JSON)](../records/four-divides-ab-for-11-11-n.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>
@@ -465,7 +481,9 @@ Complements four-divides-ab-for-11-11-n by reducing the entire 4|ab branch of a�
 
 This argument leaves the first case p ∤ c. Even the additional restrictions 4 ∣ ab and gcd(22n,c)=1 do not eliminate that case by this method.
 
-[Catalogue entry](../../Results.md#unconditional-cm-reduction-and-all-prime-second-case-exclusion-for-11-11-p) · [Related note](../../proofs/ElevenElevenPCMAndSecondCase.md) · [Lean (supporting steps)](../../lean/ElevenElevenPCMAndSecondCase.lean) · [Computation (supporting steps)](../../scripts/verify_eleven_eleven_p_cm_second_case.py) · [Source record (JSON)](../records/eleven-eleven-p-cm-reduction-and-all-prime-second-case.json) · [Index](../CLAIMS.md)
+**Sources cited in the record** · [S060](../sources/s001.md#s060) [S324](../sources/s301.md#s324)
+
+[Catalogue entry](../../research/catalogue/part-01.md#unconditional-cm-reduction-and-all-prime-second-case-exclusion-for-11-11-p) · [Related note](../../proofs/ElevenElevenPCMAndSecondCase.md) · [Lean (supporting steps)](../../lean/ElevenElevenPCMAndSecondCase.lean) · [Computation (supporting steps)](../../scripts/verify_eleven_eleven_p_cm_second_case.py) · [Source record (JSON)](../records/eleven-eleven-p-cm-reduction-and-all-prime-second-case.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>
@@ -518,7 +536,9 @@ Extends the repo's exact 2-adic twisting, 3-torsion base-change, cyclotomic 2-to
 
 The first-case branch matching the trivial solution (1,0,1)→E&#95;{1,0} (4|ab, 2∤c, 13∤c, p∤c, ρ̄&#95;{E&#95;{a,b},p} ≃ ρ̄&#95;{E&#95;{1,0},p}) and the natural-density-0 set of trace-collision primes in the second case remain open for general primes p≥7 (p=7 solved under GRH by Best–Dahmen–Freitas 2025).
 
-[Catalogue entry](../../Results.md#unconditional-4-divides-ab-2-nmid-c-and-second-case-exclusion-for-13-13-n) · [Related note](../../proofs/ThirteenThirteenP.md) · [Lean (supporting steps)](../../lean/ThirteenThirteenP.lean) · [Computation (supporting steps)](../../scripts/verify_thirteen_thirteen_p.py) · [Source record (JSON)](../records/four-divides-ab-and-second-case-for-13-13-p.json) · [Index](../CLAIMS.md)
+**Sources cited in the record** · [S042](../sources/s001.md#s042) [S075](../sources/s001.md#s075) [S252](../sources/s226.md#s252) [S324](../sources/s301.md#s324)
+
+[Catalogue entry](../../research/catalogue/part-05.md#unconditional-4-divides-ab-2-nmid-c-and-second-case-exclusion-for-13-13-n) · [Related note](../../proofs/ThirteenThirteenP.md) · [Lean (supporting steps)](../../lean/ThirteenThirteenP.lean) · [Computation (supporting steps)](../../scripts/verify_thirteen_thirteen_p.py) · [Source record (JSON)](../records/four-divides-ab-and-second-case-for-13-13-p.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>
@@ -576,7 +596,9 @@ Extends unconditional 2-adic 2‖ab elimination beyond the 4|ab results for (5,5
 
 Excluding the remaining 4|ab, 2|c, and 19|c branches of a^{19}+b^{19}=c^n (where every local twist of E&#95;{a,b} over K&#95;{0,𝔮₂} has conductor exponent ≥3 rather than 2, matching the Type II/III trivial solutions (1,0,1) and (1,-1,0)) remains open.
 
-[Catalogue entry](../../Results.md#unconditional-two-adic-exclusion-for-19-19-n) · [Related note](../../proofs/NineteenNineteenNTwoAdic.md) · [Lean (supporting steps)](../../lean/NineteenNineteenNTwoAdic.lean) · [Computation (supporting steps)](../../scripts/verify_nineteen_nineteen_n_two_adic.py) · [Source record (JSON)](../records/nineteen-nineteen-n-two-adic-exclusion.json) · [Index](../CLAIMS.md)
+**Sources cited in the record** · [S030](../sources/s001.md#s030) [S050](../sources/s001.md#s050)
+
+[Catalogue entry](../../research/catalogue/part-01.md#unconditional-two-adic-exclusion-for-19-19-n) · [Related note](../../proofs/NineteenNineteenNTwoAdic.md) · [Lean (supporting steps)](../../lean/NineteenNineteenNTwoAdic.lean) · [Computation (supporting steps)](../../scripts/verify_nineteen_nineteen_n_two_adic.py) · [Source record (JSON)](../records/nineteen-nineteen-n-two-adic-exclusion.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>
@@ -625,7 +647,9 @@ Extends the trace exclusions proved for 1093 and 3511 to positive-density sets o
 
 The first case p∤ab (p|c), the density-0 collision primes where a non-CM comparison trace hits the CM Frobenius norm or 0, and non-split Cartan CM curves (27a1 at p≡2 mod 3 and 288a1 at p≡3 mod 4) remain open.
 
-[Catalogue entry](../../Results.md#prime-density-exclusions-for-the-second-case-of-2-3-p-and-3-4-p) · [Related note](../../proofs/SecondCase23pDensity.md) · [Lean (supporting steps)](../../lean/SecondCase23pDensity.lean) · [Computation (supporting steps)](../../scripts/verify_second_case_23p_density.py) · [Source record (JSON)](../records/second-case-density-for-2-3-p-and-3-4-p.json) · [Index](../CLAIMS.md)
+**Sources cited in the record** · [S252](../sources/s226.md#s252) [S789](../sources/s751.md#s789)
+
+[Catalogue entry](../../research/catalogue/part-05.md#prime-density-exclusions-for-the-second-case-of-2-3-p-and-3-4-p) · [Related note](../../proofs/SecondCase23pDensity.md) · [Lean (supporting steps)](../../lean/SecondCase23pDensity.lean) · [Computation (supporting steps)](../../scripts/verify_second_case_23p_density.py) · [Source record (JSON)](../records/second-case-density-for-2-3-p-and-3-4-p.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>
@@ -675,7 +699,9 @@ Applies the good-reduction trace + Serre–Chebotarev machine to Kraus and Freit
 
 The first case p∤ab (p|c) of a³+b³=c^p and the density-0 set of collision primes above 10⁹ satisfying p=(a&#95;p(24a4)/2)²+3y² remain open.
 
-[Catalogue entry](../../Results.md#density-one-exclusion-for-the-second-case-of-two-cubes) · [Related note](../../proofs/SecondCase33pDensity.md) · [Lean (supporting steps)](../../lean/SecondCase33pDensity.lean) · [Computation (supporting steps)](../../scripts/verify_second_case_33p_density.py) · [Source record (JSON)](../records/second-case-density-one-for-two-cubes.json) · [Index](../CLAIMS.md)
+**Sources cited in the record** · [S152](../sources/s151.md#s152)
+
+[Catalogue entry](../../research/catalogue/part-05.md#density-one-exclusion-for-the-second-case-of-two-cubes) · [Related note](../../proofs/SecondCase33pDensity.md) · [Lean (supporting steps)](../../lean/SecondCase33pDensity.lean) · [Computation (supporting steps)](../../scripts/verify_second_case_33p_density.py) · [Source record (JSON)](../records/second-case-density-one-for-two-cubes.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>
@@ -727,7 +753,9 @@ Closes the remaining multiplicative-at-p factor p|c across all primes ≥17 for 
 
 The true first case p∤abc remains open for both a³+b³=c^p and a²+b³=c^p, as do the density-0 collision primes for p|c on a²+b³=c^p and the non-split Cartan CM curves on p|ab of a²+b³=c^p.
 
-[Catalogue entry](../../Results.md#full-second-case-exclusions-for-two-cubes-and-2-3-p) · [Related note](../../proofs/SecondCaseCDensity.md) · [Lean (supporting steps)](../../lean/SecondCaseCDensity.lean) · [Computation (supporting steps)](../../scripts/verify_second_case_c_density.py) · [Source record (JSON)](../records/full-second-case-density-for-two-cubes-and-2-3-p.json) · [Index](../CLAIMS.md)
+**Sources cited in the record** · [S162](../sources/s151.md#s162) [S252](../sources/s226.md#s252)
+
+[Catalogue entry](../../research/catalogue/part-05.md#full-second-case-exclusions-for-two-cubes-and-2-3-p) · [Related note](../../proofs/SecondCaseCDensity.md) · [Lean (supporting steps)](../../lean/SecondCaseCDensity.lean) · [Computation (supporting steps)](../../scripts/verify_second_case_c_density.py) · [Source record (JSON)](../records/full-second-case-density-for-two-cubes-and-2-3-p.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>
@@ -784,7 +812,9 @@ This eliminates every prime-power right base in the branch with a shared odd pri
 
 Coprime left exponents carry no shared odd prime. Right bases with the required factors survive this test.
 
-[Catalogue entry](../../Results.md#prime-factors-and-ideal-classes) · [Lean (claim)](../../lean/Beal.lean) · [Source record (JSON)](../records/two-right-base-primes-at-a-shared-odd-exponent.json) · [Index](../CLAIMS.md)
+**Sources cited in the record** · [S357](../sources/s301.md#s357)
+
+[Catalogue entry](../../research/catalogue/part-11.md#prime-factors-and-ideal-classes) · [Lean (claim)](../../lean/Beal.lean) · [Source record (JSON)](../records/two-right-base-primes-at-a-shared-odd-exponent.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>

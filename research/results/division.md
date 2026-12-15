@@ -66,6 +66,8 @@ For each actual label d a prime ℓ≥5 on a differently labelled term has d∤v
 
 A prime witness may equal the designated prime label and may change with the label. Its valuation is divisible by the label on its own term. Equalities with G=1 or 2 and arbitrary height remain open for Beal.
 
+**Sources cited in the record** · [S137](../sources/s076.md#s137) [S293](../sources/s226.md#s293)
+
 [Read the note](../../proofs/FreyDivisionFields.md#the-common-exponent-outside-two-and-three) · [Computation (supporting steps)](../../scripts/verify_common_multiplicity.py) · [Source record (JSON)](../records/common-exponent-of-multiplicities-outside-two-and-three.json) · [Index](../CLAIMS.md)
 
 <details>
@@ -122,7 +124,9 @@ Together with the retained-prime theorem this would bound a second exponent for 
 
 The p-only bound is open. For large prime r the required local modules already occur for elliptic curves over the comparison field, good outside 2p. No match of all global data or even the exact dyadic conductor is asserted. One would need an additional global exclusion or another method. Failure for this p alone does not imply total witness failure.
 
-[Catalogue entry](../../Results.md#companion-exponent-at-the-characteristic-prime) · [Related note](../../proofs/FreyDivisionFields.md) · [Source record (JSON)](../records/companion-exponent-at-the-characteristic-prime.json) · [Index](../CLAIMS.md)
+**Possible sources in related files** · [S085](../sources/s076.md#s085) [S122](../sources/s076.md#s122) [S137](../sources/s076.md#s137) [S138](../sources/s076.md#s138) [S140](../sources/s076.md#s140) [S141](../sources/s076.md#s141) [S146](../sources/s076.md#s146) [S151](../sources/s151.md#s151) [S156](../sources/s151.md#s156) [S164](../sources/s151.md#s164) [S179](../sources/s151.md#s179) [S183](../sources/s151.md#s183) [S184](../sources/s151.md#s184) [S194](../sources/s151.md#s194) [S199](../sources/s151.md#s199) [S213](../sources/s151.md#s213) [S221](../sources/s151.md#s221) [S291](../sources/s226.md#s291) [S293](../sources/s226.md#s293) [S312](../sources/s301.md#s312) [S332](../sources/s301.md#s332) [S442](../sources/s376.md#s442) [S465](../sources/s451.md#s465) [S484](../sources/s451.md#s484) [S538](../sources/s526.md#s538) [S539](../sources/s526.md#s539) [S595](../sources/s526.md#s595) [S613](../sources/s601.md#s613) [S766](../sources/s751.md#s766) [S769](../sources/s751.md#s769) [S798](../sources/s751.md#s798) [S803](../sources/s751.md#s803)
+
+[Catalogue entry](../../research/catalogue/part-03.md#companion-exponent-at-the-characteristic-prime) · [Related note](../../proofs/FreyDivisionFields.md) · [Source record (JSON)](../records/companion-exponent-at-the-characteristic-prime.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>
@@ -165,12 +169,14 @@ An effective bound would give a finite, computably searchable range for all equa
 
 When all three w&#95;T exceed one, every fully normalized chart has genuine denominator primes above B₀. For an odd original label d, w&#95;T is a d-th power, but its size is uncontrolled in this estimate. No bound for min&#95;T w&#95;T in terms of B₀ alone, or algorithm computing the last primitive height in this unrestricted case, follows here. Unbounded P₄ and elimination within any finite cutoff are further gaps for Beal.
 
-[Catalogue entry](../../Results.md#height-from-the-largest-prime-left-after-removing-fourth-powers) · [Related note](../../proofs/FreyDivisionFields.md) · [Source record (JSON)](../records/effective-height-from-the-fourth-power-free-part.json) · [Index](../CLAIMS.md)
+**Sources cited in the record** · [S442](../sources/s376.md#s442) [S769](../sources/s751.md#s769)
+
+[Catalogue entry](../../research/catalogue/part-06.md#height-from-the-largest-prime-left-after-removing-fourth-powers) · [Related note](../../proofs/FreyDivisionFields.md) · [Source record (JSON)](../records/effective-height-from-the-fourth-power-free-part.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>
 
-- **Written argument · support** · [Results.md](../../Results.md#height-from-the-largest-prime-left-after-removing-fourth-powers) — The coefficient reduction uses only prime multiplicities modulo four and coprimality. For P₄≤B₀ it leaves at most 10^π(B₀) ordered diagonal quartics. Coprimality makes each positive integer coordinate triple primitive.
+- **Written argument · support** · [part-06.md](../../research/catalogue/part-06.md#height-from-the-largest-prime-left-after-removing-fourth-powers) — The coefficient reduction uses only prime multiplicities modulo four and coprimality. For P₄≤B₀ it leaves at most 10^π(B₀) ordered diagonal quartics. Coprimality makes each positive integer coordinate triple primitive.
 - **Reference** · [math.mcgill.ca](<https://www.math.mcgill.ca/darmon/pub/Articles/Research/12.Granville/pub12.pdf#page=1>) — The introduction states finiteness of proper integer solutions of Axᵖ+Byᵖ=Czᵖ for fixed nonzero coefficients and p≥4 via Faltings. Here p=4 is the auxiliary quartic degree, independently of the three Beal labels.
 - **Written argument · support** · [FreyDivisionFields.md](../../proofs/FreyDivisionFields.md#a-prime-away-from-six-after-removing-fourth-powers) — For any primitive Beal equality at least one prime ℓ≥5 has valuation indivisible by four, and inertia on the Frey 8-torsion is then nontrivial at ℓ.
 - **Written argument · support** · [FreyDivisionFields.md](../../proofs/FreyDivisionFields.md#height-from-one-fourth-power-factor) — Fixed B₀ gives finitely many heights and forces P₄→∞ along every sequence with H→∞. With w&#95;T⁴ the full part of T at primes greater than B₀, effective integers K,D depending only on B₀ satisfy m⁴≤H≤K mᴰ for m=min&#95;T w&#95;T. A full effective cutoff is equivalent to an effective upper bound for this minimum on the actual three-power points.
@@ -212,7 +218,9 @@ The common multiplicity condition now forces one of finitely many nonisogenous r
 
 Ruling out all the remaining nonisogenous rational p-torsion matches needs another global input. Frey–Mazur would do so conditionally. The original signed labels constrain residues and multiplicities on the actual Frey curve. No transfer of all three characteristic-zero powers to the reference or general existence of a large common exponent is proved.
 
-[Catalogue entry](../../Results.md#rational-elliptic-curves-for-a-common-exponent-outside-bounded-primes) · [Related note](../../proofs/FreyDivisionFields.md) · [Computation (supporting steps)](../../scripts/verify_fixed_frey_targets.py) · [Source record (JSON)](../records/fixed-rational-curves-for-a-common-prime-exponent.json) · [Index](../CLAIMS.md)
+**Sources cited in the record** · [S137](../sources/s076.md#s137) [S308](../sources/s301.md#s308) [S331](../sources/s301.md#s331)
+
+[Catalogue entry](../../research/catalogue/part-01.md#rational-elliptic-curves-for-a-common-exponent-outside-bounded-primes) · [Related note](../../proofs/FreyDivisionFields.md) · [Computation (supporting steps)](../../scripts/verify_fixed_frey_targets.py) · [Source record (JSON)](../records/fixed-rational-curves-for-a-common-prime-exponent.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>
@@ -268,6 +276,8 @@ Excludes the entire configuration of fourth-power-free parts supported on three 
 
 The forced prime can vary with the two odd terms. Existence of this divisor places a necessary restriction on a counterexample and does not exclude the configurations that meet it.
 
+**Sources cited in the record** · [S613](../sources/s601.md#s613) [S803](../sources/s751.md#s803)
+
 [Read the note](../../proofs/FreyDivisionFields.md#a-fourth-power-witness-on-an-odd-term) · [Lean (supporting steps)](../../lean/ThreePowers.lean) · [Source record (JSON)](../records/fourth-power-witness-on-an-odd-term.json) · [Index](../CLAIMS.md)
 
 <details>
@@ -317,7 +327,9 @@ This rules out classical CM comparison forms at every such p, with no bound on h
 
 Full-image comparison forms without complex multiplication remain available at levels depending on the bases.
 
-[Catalogue entry](../../Results.md#full-galois-image-for-the-classical-frey-curve) · [Related note](../../proofs/FreyDivisionFields.md) · [Source record (JSON)](../records/full-galois-image-for-the-classical-frey-curve.json) · [Index](../CLAIMS.md)
+**Possible sources in related files** · [S137](../sources/s076.md#s137) [S151](../sources/s151.md#s151) [S164](../sources/s151.md#s164) [S184](../sources/s151.md#s184) [S291](../sources/s226.md#s291) [S293](../sources/s226.md#s293) [S332](../sources/s301.md#s332) [S442](../sources/s376.md#s442) [S465](../sources/s451.md#s465) [S484](../sources/s451.md#s484) [S539](../sources/s526.md#s539) [S595](../sources/s526.md#s595) [S613](../sources/s601.md#s613) [S766](../sources/s751.md#s766) [S769](../sources/s751.md#s769) [S803](../sources/s751.md#s803)
+
+[Catalogue entry](../../research/catalogue/part-07.md#full-galois-image-for-the-classical-frey-curve) · [Related note](../../proofs/FreyDivisionFields.md) · [Source record (JSON)](../records/full-galois-image-for-the-classical-frey-curve.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>
@@ -350,7 +362,9 @@ This would exclude the square case G=2 at minimum height, for arbitrary exponent
 
 For a least counterexample this question is open only when G=2, d=2,3,6 and H&gt;rad(XYH)³, with distinct odd prime labels and no whole sixth power. The smaller even half can lack any exponent greater than two, and a correction can occur at s|aO. At d=2 the conditional lower bound for the two root orders permits large c. A descent retaining three powers or a contradictory upper bound is still needed. The G=1 branch supplies the requested prime and can still contain a counterexample.
 
-[Catalogue entry](../../Results.md#an-odd-multiplicity-above-three-at-least-height) · [Related note](../../proofs/FreyDivisionFields.md) · [Computation (supporting steps)](../../scripts/verify_square_product_descent.py) · [Source record (JSON)](../records/odd-multiplicity-above-three-at-least-height.json) · [Index](../CLAIMS.md)
+**Possible sources in related files** · [S137](../sources/s076.md#s137) [S151](../sources/s151.md#s151) [S153](../sources/s151.md#s153) [S164](../sources/s151.md#s164) [S184](../sources/s151.md#s184) [S206](../sources/s151.md#s206) [S211](../sources/s151.md#s211) [S233](../sources/s226.md#s233) [S279](../sources/s226.md#s279) [S291](../sources/s226.md#s291) [S293](../sources/s226.md#s293) [S309](../sources/s301.md#s309) [S313](../sources/s301.md#s313) [S316](../sources/s301.md#s316) [S326](../sources/s301.md#s326) [S332](../sources/s301.md#s332) [S442](../sources/s376.md#s442) [S443](../sources/s376.md#s443) [S465](../sources/s451.md#s465) [S484](../sources/s451.md#s484) [S530](../sources/s526.md#s530) [S539](../sources/s526.md#s539) [S595](../sources/s526.md#s595) [S596](../sources/s526.md#s596) [S610](../sources/s601.md#s610) [S613](../sources/s601.md#s613) [S614](../sources/s601.md#s614) [S623](../sources/s601.md#s623) [S626](../sources/s601.md#s626) [S645](../sources/s601.md#s645) [S739](../sources/s676.md#s739) [S766](../sources/s751.md#s766) [S769](../sources/s751.md#s769) [S803](../sources/s751.md#s803)
+
+[Catalogue entry](../../research/catalogue/part-01.md#an-odd-multiplicity-above-three-at-least-height) · [Related note](../../proofs/FreyDivisionFields.md) · [Computation (supporting steps)](../../scripts/verify_square_product_descent.py) · [Source record (JSON)](../records/odd-multiplicity-above-three-at-least-height.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>
@@ -411,7 +425,9 @@ This would rule out the entire family where both odd terms are squares, with all
 
 At least height the square branch can still have two or more odd primes in B, both D+O and |D−O| proper powers with different exponents, and neither D nor 2D a power of exponent at least three. O=1 with D of larger support and D−1 nonsquare is also unresolved. At arbitrary height a strict descent for B=2^h L^j, L≥5, e≥5 prime and B^e neither square nor cube does not exclude its starting point. No universal odd-valuation witness or Beal contradiction follows.
 
-[Catalogue entry](../../Results.md#odd-multiplicity-on-an-odd-term) · [Related note](../../proofs/FreyDivisionFields.md) · [Source record (JSON)](../records/odd-multiplicity-prime-on-an-odd-term.json) · [Index](../CLAIMS.md)
+**Possible sources in related files** · [S002](../sources/s001.md#s002) [S005](../sources/s001.md#s005) [S128](../sources/s076.md#s128) [S137](../sources/s076.md#s137) [S147](../sources/s076.md#s147) [S151](../sources/s151.md#s151) [S153](../sources/s151.md#s153) [S164](../sources/s151.md#s164) [S165](../sources/s151.md#s165) [S166](../sources/s151.md#s166) [S178](../sources/s151.md#s178) [S184](../sources/s151.md#s184) [S233](../sources/s226.md#s233) [S272](../sources/s226.md#s272) [S291](../sources/s226.md#s291) [S293](../sources/s226.md#s293) [S307](../sources/s301.md#s307) [S316](../sources/s301.md#s316) [S331](../sources/s301.md#s331) [S332](../sources/s301.md#s332) [S442](../sources/s376.md#s442) [S465](../sources/s451.md#s465) [S484](../sources/s451.md#s484) [S485](../sources/s451.md#s485) [S487](../sources/s451.md#s487) [S538](../sources/s526.md#s538) [S539](../sources/s526.md#s539) [S595](../sources/s526.md#s595) [S613](../sources/s601.md#s613) [S651](../sources/s601.md#s651) [S715](../sources/s676.md#s715) [S734](../sources/s676.md#s734) [S766](../sources/s751.md#s766) [S769](../sources/s751.md#s769) [S770](../sources/s751.md#s770) [S803](../sources/s751.md#s803) [S838](../sources/s826.md#s838)
+
+[Catalogue entry](../../research/catalogue/part-07.md#odd-multiplicity-on-an-odd-term) · [Related note](../../proofs/FreyDivisionFields.md) · [Source record (JSON)](../records/odd-multiplicity-prime-on-an-odd-term.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>
@@ -457,13 +473,15 @@ This excludes every primitive counterexample whose fourth-power-free factors use
 
 A prime ℓ≥5 must divide a single odd-labelled term with multiplicity indivisible by four, but its size, its placement and any contradiction from the resulting ramification remain open. The witness may itself be an exponent prime.
 
+**Sources cited in the record** · [S595](../sources/s526.md#s595) [S613](../sources/s601.md#s613) [S803](../sources/s751.md#s803)
+
 [Read the note](../../proofs/FreyDivisionFields.md#a-prime-away-from-six-after-removing-fourth-powers) · [Lean (supporting steps)](../../lean/ThreePowers.lean) · [Source record (JSON)](../records/prime-away-from-six-in-the-fourth-power-free-part.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>
 
 - **Written argument · claim** · [FreyDivisionFields.md](../../proofs/FreyDivisionFields.md#a-prime-away-from-six-after-removing-fourth-powers) — Reconciles every coefficient assignment at 2 and 3 in both positive placements. The difference theorem and Lucas's equal-coordinate classification leave only 1+8=9, which fails the right-hand power condition. For m=vℓ(XYH) the full 8-torsion inertia has order 4/gcd(4,m) at the supplied prime.
-- **Written argument · support** · [Results.md](../../Results.md#a-prime-away-from-six-after-removing-fourth-powers) — Unique factorization and pairwise coprimality reduce failure to 100 ordered coefficient assignments independently of the exponents and base supports.
+- **Written argument · support** · [part-06.md](../../research/catalogue/part-06.md#a-prime-away-from-six-after-removing-fourth-powers) — Unique factorization and pairwise coprimality reduce failure to 100 ordered coefficient assignments independently of the exponents and base supports.
 - **Reference** · [personal.math.ubc.ca](<https://personal.math.ubc.ca/~bennett/Bennett-BullAusMS-2021.pdf#page=1>) — The opening of §1 states the established impossibility of x⁴−y⁴=wⁿ for coprime positive x,y, positive w and n≥2. This is the pure difference result, independent of the later asymptotic bounds with extra coefficients.
 - **Reference** · [numdam.org](<https://www.numdam.org/article/NAM_1877_2_16__409_1.pdf#page=8>) — Lucas, Remarque I, printed page 415, gives equality of the positive variables for 9z⁴−w⁴=8v⁴ taken separately. Hence (x,y,z)=(1,1,1) is the only primitive positive point on x⁴+8y⁴=9z⁴.
 - **Lean · support** · [ThreePowers.lean](../../lean/ThreePowers.lean) `Beal.fourth_remainder_odd_terms` — Checks odd fourth powers modulo sixteen and the sum and difference restrictions modulo eight for all four exponents of the coefficient three.
@@ -509,6 +527,8 @@ Every counterexample supplies an explicit real quadratic character in the Frey 8
 **What this argument left unresolved**
 
 A counterexample would carry this quadratic field. The field depends on the actual odd terms. An independent contradiction for such an equality, or a bound permitting its elimination, remains open.
+
+**Sources cited in the record** · [S164](../sources/s151.md#s164)
 
 [Read the note](../../proofs/FreyDivisionFields.md#the-quadratic-field-from-the-two-odd-terms) · [Lean (supporting steps)](../../lean/ThreePowers.lean) · [Source record (JSON)](../records/quadratic-ramification-at-a-forced-fourth-power-prime.json) · [Index](../CLAIMS.md)
 
@@ -563,6 +583,8 @@ This gives a computable height cutoff without controlling the other two prime su
 
 The integer roots of a genuine equality make w&#95;T a d-th power for an odd label d and give the outside part of the original base for label four. An effective upper bound for m in terms of B₀ alone is still missing. No bounded range has been searched.
 
+**Sources cited in the record** · [S442](../sources/s376.md#s442)
+
 [Read the note](../../proofs/FreyDivisionFields.md#height-from-one-fourth-power-factor) · [Lean (supporting steps)](../../lean/ThreePowers.lean) · [Source record (JSON)](../records/quartic-height-from-one-outside-fourth-power-factor.json) · [Index](../CLAIMS.md)
 
 <details>
@@ -611,7 +633,9 @@ The same place would supply quadratic ramification and nontrivial inertia on the
 
 The universal claim requires a global exclusion of any least counterexample with even cube and odd labels 4,p, and an argument for other configurations outside the height and radical criteria. The local controls leave the original third global power unused. Even on the proved overlap branch, a different prime in the forbidden set would have to divide the designated base.
 
-[Catalogue entry](../../Results.md#one-prime-for-quadratic-ramification-and-level-lowering) · [Related note](../../proofs/FreyDivisionFields.md) · [Lean (supporting steps)](../../lean/ThreePowers.lean) · [Source record (JSON)](../records/ramified-quadratic-prime-retained-at-an-exponent.json) · [Index](../CLAIMS.md)
+**Possible sources in related files** · [S020](../sources/s001.md#s020) [S089](../sources/s076.md#s089) [S099](../sources/s076.md#s099) [S101](../sources/s076.md#s101) [S103](../sources/s076.md#s103) [S137](../sources/s076.md#s137) [S151](../sources/s151.md#s151) [S155](../sources/s151.md#s155) [S157](../sources/s151.md#s157) [S164](../sources/s151.md#s164) [S184](../sources/s151.md#s184) [S208](../sources/s151.md#s208) [S211](../sources/s151.md#s211) [S226](../sources/s226.md#s226) [S235](../sources/s226.md#s235) [S273](../sources/s226.md#s273) [S291](../sources/s226.md#s291) [S293](../sources/s226.md#s293) [S302](../sources/s301.md#s302) [S325](../sources/s301.md#s325) [S331](../sources/s301.md#s331) [S332](../sources/s301.md#s332) [S348](../sources/s301.md#s348) [S442](../sources/s376.md#s442) [S453](../sources/s451.md#s453) [S457](../sources/s451.md#s457) [S459](../sources/s451.md#s459) [S465](../sources/s451.md#s465) [S466](../sources/s451.md#s466) [S484](../sources/s451.md#s484) [S539](../sources/s526.md#s539) [S590](../sources/s526.md#s590) [S595](../sources/s526.md#s595) [S597](../sources/s526.md#s597) [S608](../sources/s601.md#s608) [S613](../sources/s601.md#s613) [S618](../sources/s601.md#s618) [S620](../sources/s601.md#s620) [S621](../sources/s601.md#s621) [S645](../sources/s601.md#s645) [S661](../sources/s601.md#s661) [S722](../sources/s676.md#s722) [S725](../sources/s676.md#s725) [S727](../sources/s676.md#s727) [S728](../sources/s676.md#s728) [S766](../sources/s751.md#s766) [S768](../sources/s751.md#s768) [S769](../sources/s751.md#s769) [S770](../sources/s751.md#s770) [S803](../sources/s751.md#s803) [S818](../sources/s751.md#s818) [S837](../sources/s826.md#s837)
+
+[Catalogue entry](../../research/catalogue/part-06.md#one-prime-for-quadratic-ramification-and-level-lowering) · [Related note](../../proofs/FreyDivisionFields.md) · [Lean (supporting steps)](../../lean/ThreePowers.lean) · [Source record (JSON)](../records/ramified-quadratic-prime-retained-at-an-exponent.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>
@@ -669,14 +693,16 @@ This would bound the smallest actual exponent by 2^(8F(D)+8)−1. A second bound
 
 The count now reads p+1≤2^(8(p+2)). The open component is an independent effective upper bound on p at fixed D for genuine equalities. Allowing auxiliary p to vary on a fixed ordinary sum proves rank growth for those auxiliary levels, but does not refute such a bound on actual exponent labels.
 
-[Catalogue entry](../../Results.md#unit-pairs-from-cyclic-isogenies-of-the-frey-curve) · [Related note](../../proofs/FreyDivisionFields.md) · [Source record (JSON)](../records/rank-of-unit-pairs-from-cyclic-frey-isogenies.json) · [Index](../CLAIMS.md)
+**Sources cited in the record** · [S044](../sources/s001.md#s044) [S682](../sources/s676.md#s682)
+
+[Catalogue entry](../../research/catalogue/part-02.md#unit-pairs-from-cyclic-isogenies-of-the-frey-curve) · [Related note](../../proofs/FreyDivisionFields.md) · [Source record (JSON)](../records/rank-of-unit-pairs-from-cyclic-frey-isogenies.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>
 
 - **Written argument · support** · [FreyDivisionFields.md](../../proofs/FreyDivisionFields.md#the-equality-supplies-a-transvection) — Full residual image, rational two-torsion and multiplicative reduction at every odd prime of XYH. This provides the conjugate lines and an actual place of multiplicative reduction.
 - **Reference** · [arxiv.org](<https://arxiv.org/abs/1708.08637>) — Describes finite subgroups and quotients of the Tate curve via isogenies. The rank for the actual Legendre pairs is a separate calculation.
-- **Written argument · support** · [Results.md](../../Results.md#unit-pairs-from-cyclic-isogenies-of-the-frey-curve) — The rank bound in Theorem 1.1 would bound p if its p+1 pairs are distinct and the rank of the group they generate can be bounded at fixed D.
+- **Written argument · support** · [part-02.md](../../research/catalogue/part-02.md#unit-pairs-from-cyclic-isogenies-of-the-frey-curve) — The rank bound in Theorem 1.1 would bound p if its p+1 pairs are distinct and the rank of the group they generate can be bounded at fixed D.
 - **Written argument · support** · [FreyIsogenyUnitPairs.md](../../proofs/FreyIsogenyUnitPairs.md#independence-at-one-bad-prime) — The p+1 pairs are distinct and independent modulo torsion on every equality in the question. Each selection of k lines generates rank k. A uniform effective bound on this rank requires exactly a uniform effective bound on the actual least label up to the shift by one.
 - **Written argument · support** · [FreyIsogenyUnitPairs.md](../../proofs/FreyIsogenyUnitPairs.md#both-products-with-their-signs) — The full orbit gives norms t^(p+1) and (1−t)^(p+1). On the actual positive sum their sum is strictly below one.
 
@@ -716,7 +742,9 @@ The calculation exhausts the proposed field-intersection compatibility test for 
 
 Both intersection degrees already occur for sums with two exact powers. The compatibility does not force a further base exclusion.
 
-[Catalogue entry](../../Results.md#the-intersection-of-the-frey-division-fields) · [Related note](../../proofs/FreyDivisionFields.md) · [Source record (JSON)](../records/the-intersection-of-the-frey-division-fields.json) · [Index](../CLAIMS.md)
+**Possible sources in related files** · [S137](../sources/s076.md#s137) [S151](../sources/s151.md#s151) [S164](../sources/s151.md#s164) [S184](../sources/s151.md#s184) [S291](../sources/s226.md#s291) [S293](../sources/s226.md#s293) [S332](../sources/s301.md#s332) [S442](../sources/s376.md#s442) [S465](../sources/s451.md#s465) [S484](../sources/s451.md#s484) [S539](../sources/s526.md#s539) [S595](../sources/s526.md#s595) [S613](../sources/s601.md#s613) [S766](../sources/s751.md#s766) [S769](../sources/s751.md#s769) [S803](../sources/s751.md#s803)
+
+[Catalogue entry](../../research/catalogue/part-07.md#the-intersection-of-the-frey-division-fields) · [Related note](../../proofs/FreyDivisionFields.md) · [Source record (JSON)](../records/the-intersection-of-the-frey-division-fields.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>
@@ -748,13 +776,15 @@ At all heights, including a least counterexample, both odd terms have bounded la
 
 This bounds every reduced label on each non-fourth-power odd term and allows label 4 otherwise. It gives no effective maximum height or bound for the even label by this method. Primes of depth 2 modulo 4 need not occur in sf(XYH). The stronger squarefree-part problem, growing P₄ and exclusion of isolated equalities remain open.
 
-[Catalogue entry](../../Results.md#two-odd-term-exponents-from-the-fourth-power-free-part) · [Related note](../../proofs/FreyDivisionFields.md) · [Lean (supporting steps)](../../lean/OddQuarticExponents.lean) · [Source record (JSON)](../records/two-odd-term-exponents-from-the-fourth-power-free-part.json) · [Index](../CLAIMS.md)
+**Sources cited in the record** · [S001](../sources/s001.md#s001) [S167](../sources/s151.md#s167) [S183](../sources/s151.md#s183) [S187](../sources/s151.md#s187) [S220](../sources/s151.md#s220) [S222](../sources/s151.md#s222) [S261](../sources/s226.md#s261) [S785](../sources/s751.md#s785)
+
+[Catalogue entry](../../research/catalogue/part-03.md#two-odd-term-exponents-from-the-fourth-power-free-part) · [Related note](../../proofs/FreyDivisionFields.md) · [Lean (supporting steps)](../../lean/OddQuarticExponents.lean) · [Source record (JSON)](../records/two-odd-term-exponents-from-the-fourth-power-free-part.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>
 
 - **Written argument · support** · [FreyDivisionFields.md](../../proofs/FreyDivisionFields.md#height-from-one-fourth-power-factor) — Signed fourth-power extraction and finite coefficient lists at fixed P₄. The fixed-curve finiteness argument provides no effective label bound.
-- **Written argument · support** · [Results.md](../../Results.md#two-odd-term-exponents-from-the-fourth-power-free-part) — The starting dichotomy on each odd term and signed binomial follow by prime factorization and primitivity. The question at this revision had no comparison at r.
+- **Written argument · support** · [part-03.md](../../research/catalogue/part-03.md#two-odd-term-exponents-from-the-fourth-power-free-part) — The starting dichotomy on each odd term and signed binomial follow by prime factorization and primitivity. The question at this revision had no comparison at r.
 - **Written argument · claim** · [OddQuarticExponents.md](../../proofs/OddQuarticExponents.md) — Explicit F(B) for every B≥P₄ and both odd terms independently. For all other labels and supports, both signs, real, imaginary and split cases, ℓ=3 and r dividing a base, the proof checks the actual isogenies, local conditions, oddness, twists, irreducibility, conductor and nonzero trace obstruction. No effective height conclusion.
 - **Reference** · [arxiv.org](<https://arxiv.org/pdf/2007.11486v3#page=5>) — Pacetti–Villagra Torcomian, (4) and Proposition 2.2, supply the curve and conjugate twist model. The scalar descent and conductor bounds here do not assume their real-unit hypothesis.
 - **Reference** · [arxiv.org](<https://arxiv.org/pdf/alg-geom/9208002#page=13>) — Ribet (6.3), Tate vanishing for discrete algebraic scalars with trivial action. The proof normalizes the cochain at every prime outside 2ab and bounds its order.
@@ -816,6 +846,8 @@ If q^(2⌊(r&#95;q−1)/2⌋) times the indicated maximum exceeds h(sᵢ)+log 9,
 
 A small or vanishing companion sum gives no height-independent bound on b here. This estimate allows the two homomorphism spaces to be nonzero simultaneously at all prime divisors above five. This argument gives no upper bound for their weighted support, no universal height bound, and no exclusion of isolated counterexamples.
 
+**Sources cited in the record** · [S432](../sources/s376.md#s432) [S656](../sources/s601.md#s656)
+
 [Read the note](../../proofs/YaoDivision.md) · [Lean (supporting steps)](../../lean/YaoDivision.lean) · [Source record (JSON)](../records/companion-multiplicities-in-yao-rational-division.json) · [Index](../CLAIMS.md)
 
 <details>
@@ -871,7 +903,9 @@ At any q with q²&gt;U, both towers through k are forced. Even among primes pass
 
 The guarantee is empty at a=k. It produces compatible maps without prescribing any first map. At multiplicities three and four there is no higher test. No bound follows on the primes with both towers full, or on the weighted support of simultaneous first maps required by the height criterion. Isolated equalities and Beal remain open.
 
-[Catalogue entry](../../Results.md#rational-division-on-six-marked-curves) · [Related note](../../proofs/YaoDivision.md) · [Lean (supporting steps)](../../lean/HigherYaoQuotients.lean) · [Source record (JSON)](../records/higher-class-group-quotients-on-yao-curves.json) · [Index](../CLAIMS.md)
+**Sources cited in the record** · [S176](../sources/s151.md#s176) [S432](../sources/s376.md#s432) [S727](../sources/s676.md#s727)
+
+[Catalogue entry](../../research/catalogue/part-04.md#rational-division-on-six-marked-curves) · [Related note](../../proofs/YaoDivision.md) · [Lean (supporting steps)](../../lean/HigherYaoQuotients.lean) · [Source record (JSON)](../records/higher-class-group-quotients-on-yao-curves.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>
@@ -926,7 +960,9 @@ Rules out replacing the two actual first quotients by their scalar norm descents
 
 No assertion that the exceptional sextic pattern occurs. Quotients on the actual fields remain possible, as do unrelated quotients on Bq. No bound on the weighted support of simultaneous maps, height cutoff or contradiction to Beal follows.
 
-[Catalogue entry](../../Results.md#higher-quotients-on-six-marked-curves) · [Related note](../../proofs/HigherYaoQuotients.md) · [Lean (supporting steps)](../../lean/YaoNormDescent.lean) · [Computation (supporting steps)](../../scripts/verify_square_branch_cube_radical.py) · [Source record (JSON)](../records/norm-descent-to-untwisted-yao-torsion-fields.json) · [Index](../CLAIMS.md)
+**Sources cited in the record** · [S432](../sources/s376.md#s432) [S645](../sources/s601.md#s645) [S695](../sources/s676.md#s695)
+
+[Catalogue entry](../../research/catalogue/part-04.md#higher-quotients-on-six-marked-curves) · [Related note](../../proofs/HigherYaoQuotients.md) · [Lean (supporting steps)](../../lean/YaoNormDescent.lean) · [Computation (supporting steps)](../../scripts/verify_square_branch_cube_radical.py) · [Source record (JSON)](../records/norm-descent-to-untwisted-yao-torsion-fields.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>
@@ -988,7 +1024,9 @@ The weighted-support test can use only primes with simultaneous split quotients 
 
 The equality supplies the mass bound. The required weighted upper bound remains open. No strict decrease of support is proved. The retained set might contain every divisor above five as far as these estimates show. No change to untwisted fields, unconditional height ceiling, exclusion of isolated solutions or proof of Beal follows.
 
-[Catalogue entry](../../Results.md#norm-descent-of-the-first-two-maps) · [Related note](../../proofs/HigherYaoQuotients.md) · [Lean (supporting steps)](../../lean/SplitYaoSupport.lean) · [Source record (JSON)](../records/weighted-support-of-split-yao-quotients.json) · [Index](../CLAIMS.md)
+**Sources cited in the record** · [S432](../sources/s376.md#s432) [S623](../sources/s601.md#s623) [S626](../sources/s601.md#s626) [S766](../sources/s751.md#s766)
+
+[Catalogue entry](../../research/catalogue/part-04.md#norm-descent-of-the-first-two-maps) · [Related note](../../proofs/HigherYaoQuotients.md) · [Lean (supporting steps)](../../lean/SplitYaoSupport.lean) · [Source record (JSON)](../records/weighted-support-of-split-yao-quotients.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>
@@ -1044,7 +1082,9 @@ Even optimal omissions under the proved budget cannot establish the proposed wei
 
 The pruning argument excludes no equality on its own. There is no assumed positive lower bound for log R/log H. Small, concentrated radicals are subject only to necessary conditions here. No weighted upper bound, guaranteed omission or means of enforcing the optimal deletion on the genuine quotient sets follows.
 
-[Catalogue entry](../../Results.md#split-quotients-and-the-height-test) · [Related note](../../proofs/SplitYaoSupport.md) · [Lean (supporting steps)](../../lean/WeightedRadicalCost.lean) · [Source record (JSON)](../records/radical-cost-of-the-weighted-support-test.json) · [Index](../CLAIMS.md)
+**Possible sources in related files** · [S432](../sources/s376.md#s432) [S623](../sources/s601.md#s623) [S626](../sources/s601.md#s626) [S766](../sources/s751.md#s766)
+
+[Catalogue entry](../../research/catalogue/part-04.md#split-quotients-and-the-height-test) · [Related note](../../proofs/SplitYaoSupport.md) · [Lean (supporting steps)](../../lean/WeightedRadicalCost.lean) · [Source record (JSON)](../records/radical-cost-of-the-weighted-support-test.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>
@@ -1092,7 +1132,9 @@ The field bound applies across signatures. A sufficiently strong upper bound for
 
 The field bound alone leaves the integral index uncontrolled. The proposed upper coefficient must be below 140/71 with the stated effective errors.
 
-[Catalogue entry](../../Results.md#what-the-field-of-a-lifted-point-controls) · [Related note](../../proofs/LiftedPointHeight.md) · [Source record (JSON)](../records/what-the-field-of-a-lifted-point-controls.json) · [Index](../CLAIMS.md)
+**Possible sources in related files** · [S114](../sources/s076.md#s114) [S117](../sources/s076.md#s117) [S181](../sources/s151.md#s181) [S327](../sources/s301.md#s327) [S649](../sources/s601.md#s649) [S654](../sources/s601.md#s654) [S660](../sources/s601.md#s660) [S661](../sources/s601.md#s661) [S769](../sources/s751.md#s769) [S792](../sources/s751.md#s792)
+
+[Catalogue entry](../../research/catalogue/part-09.md#what-the-field-of-a-lifted-point-controls) · [Related note](../../proofs/LiftedPointHeight.md) · [Source record (JSON)](../records/what-the-field-of-a-lifted-point-controls.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>
@@ -1124,7 +1166,9 @@ It excludes explicitly described dominant-prime configurations independently of 
 
 A dominant divisor satisfying the progression need not exist. An adequate upper bound for the shortest actual cusp section also remains open.
 
-[Catalogue entry](../../Results.md#which-primes-can-dominate-a-squarefree-odd-part) · [Related note](../../proofs/MarkedComponentHeight.md) · [Source record (JSON)](../records/which-primes-can-dominate-a-squarefree-odd-part.json) · [Index](../CLAIMS.md)
+**Possible sources in related files** · [S106](../sources/s076.md#s106) [S655](../sources/s601.md#s655) [S661](../sources/s601.md#s661) [S696](../sources/s676.md#s696) [S702](../sources/s676.md#s702) [S727](../sources/s676.md#s727) [S796](../sources/s751.md#s796)
+
+[Catalogue entry](../../research/catalogue/part-09.md#which-primes-can-dominate-a-squarefree-odd-part) · [Related note](../../proofs/MarkedComponentHeight.md) · [Source record (JSON)](../records/which-primes-can-dominate-a-squarefree-odd-part.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>
@@ -1157,7 +1201,9 @@ A label violation on any required primitive part excludes all candidate points w
 
 No effective bound is proved for the largest index at which the three primitive parts can pass all the label conditions. In the finite-place reindexing control, any increase of a first valuation increases the largest prime power in the actual free index. The absence of a bound here is a limitation of the multiplicity comparison.
 
-[Catalogue entry](../../Results.md#new-denominator-primes-at-the-largest-prime-power-in-the-index) · [Related note](../../proofs/MarkedPrimitiveDivisors.md) · [Computation (supporting steps)](../../scripts/verify_marked_primitive_divisors.py) · [Source record (JSON)](../records/first-valuations-on-the-three-marked-denominators.json) · [Index](../CLAIMS.md)
+**Sources cited in the record** · [S562](../sources/s526.md#s562)
+
+[Catalogue entry](../../research/catalogue/part-06.md#new-denominator-primes-at-the-largest-prime-power-in-the-index) · [Related note](../../proofs/MarkedPrimitiveDivisors.md) · [Computation (supporting steps)](../../scripts/verify_marked_primitive_divisors.py) · [Source record (JSON)](../records/first-valuations-on-the-three-marked-denominators.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>
@@ -1209,7 +1255,9 @@ An independent smaller rank bound on any one of the indicated factors would excl
 
 The required rank upper bound for these varying factors is not known.
 
-[Catalogue entry](../../Results.md#all-scalar-translates-on-the-marked-vector-curve) · [Related note](../../proofs/MarkedVectorQuotients.md) · [Source record (JSON)](../records/all-scalar-translates-on-the-marked-vector-curve.json) · [Index](../CLAIMS.md)
+**Possible sources in related files** · [S103](../sources/s076.md#s103) [S658](../sources/s601.md#s658) [S731](../sources/s676.md#s731)
+
+[Catalogue entry](../../research/catalogue/part-10.md#all-scalar-translates-on-the-marked-vector-curve) · [Related note](../../proofs/MarkedVectorQuotients.md) · [Source record (JSON)](../records/all-scalar-translates-on-the-marked-vector-curve.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>
@@ -1241,6 +1289,8 @@ Excludes pairs of non-CM comparison forms with different fields and all rational
 **What this argument left unresolved**
 
 Two forms with the required irreducible field can still be distinct. The comparison does not yield a bound on both labels for all templates, an effective cutoff on the finite-height part, or an exclusion of arbitrary primitive sums.
+
+**Sources cited in the record** · [S137](../sources/s076.md#s137) [S173](../sources/s151.md#s173) [S665](../sources/s601.md#s665) [S795](../sources/s751.md#s795)
 
 [Read the note](../../proofs/MixedTwoDivision.md#the-two-linear-comparisons) · [Lean (supporting steps)](../../lean/MixedTwoDivision.lean) · [Source record (JSON)](../records/effective-transfer-and-irreducibility-of-the-mixed-two-torsion.json) · [Index](../CLAIMS.md)
 
@@ -1299,6 +1349,8 @@ Excludes all other signed square classes and fields on this entire odd-cube bran
 
 The two true powers, and the simultaneous large-characteristic matches, must still hold with I=|x²−2y²|. No bound independent of the squarefree supports or on all signatures follows.
 
+**Sources cited in the record** · [S498](../sources/s451.md#s498)
+
 [Read the note](../../proofs/MixedTwoDivision.md#an-odd-whole-cube) · [Lean (supporting steps)](../../lean/MixedTwoDivision.lean) · [Source record (JSON)](../records/two-large-labels-off-an-odd-cube.json) · [Index](../CLAIMS.md)
 
 <details>
@@ -1350,6 +1402,8 @@ The reduction in generator height through extraction alone is at most a factor p
 
 No small generators independent of the unknown solution have been constructed. No additional signature is excluded.
 
+**Possible sources in related files** · [S150](../sources/s076.md#s150) [S623](../sources/s601.md#s623) [S626](../sources/s601.md#s626)
+
 [Read the note](../../proofs/SmallTraceGroups.md#power-depth-and-the-remaining-problem) · [Source record (JSON)](../records/power-depth-of-the-trace-quotient.json) · [Index](../CLAIMS.md)
 
 <details>
@@ -1391,6 +1445,8 @@ A bounded number of generators with suitably bounded heights would suffice for t
 **What this argument left unresolved**
 
 No small generators independent of the unknown solution have been constructed. No additional signature is excluded.
+
+**Sources cited in the record** · [S150](../sources/s076.md#s150) [S623](../sources/s601.md#s623) [S626](../sources/s601.md#s626)
 
 [Read the note](../../proofs/SmallTraceGroups.md) · [Computation (supporting steps)](../../scripts/verify_small_trace_groups.py) · [Source record (JSON)](../records/small-groups-for-one-trace-quotient.json) · [Index](../CLAIMS.md)
 
@@ -1440,7 +1496,9 @@ An independent smaller rank upper bound would exclude this field outside an expl
 
 The lower bound also holds for full fibres from other rational parameters. No contradictory Selmer upper bound is supplied for general fields.
 
-[Catalogue entry](../../Results.md#rank-forced-by-a-full-point-field) · [Related note](../../proofs/TwistedPicardPeriod.md) · [Source record (JSON)](../records/rank-forced-by-a-full-point-field.json) · [Index](../CLAIMS.md)
+**Possible sources in related files** · [S114](../sources/s076.md#s114) [S117](../sources/s076.md#s117) [S170](../sources/s151.md#s170) [S181](../sources/s151.md#s181) [S224](../sources/s151.md#s224) [S230](../sources/s226.md#s230) [S327](../sources/s301.md#s327) [S528](../sources/s526.md#s528) [S531](../sources/s526.md#s531) [S632](../sources/s601.md#s632) [S649](../sources/s601.md#s649) [S654](../sources/s601.md#s654) [S660](../sources/s601.md#s660) [S661](../sources/s601.md#s661) [S693](../sources/s676.md#s693) [S724](../sources/s676.md#s724) [S769](../sources/s751.md#s769) [S792](../sources/s751.md#s792)
+
+[Catalogue entry](../../research/catalogue/part-09.md#rank-forced-by-a-full-point-field) · [Related note](../../proofs/TwistedPicardPeriod.md) · [Source record (JSON)](../records/rank-forced-by-a-full-point-field.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>
@@ -1473,7 +1531,9 @@ An independent rank-zero certificate would contradict the point supplied by a so
 
 No surviving field has certified vanishing of the ray contribution and a localization matrix giving the needed rank deficit.
 
-[Catalogue entry](../../Results.md#why-the-quotient-rank-test-is-parked) · [Related note](../../proofs/TwistedPicardPeriod.md) · [Source record (JSON)](../records/rank-zero-on-the-point-stabilizer-quotient.json) · [Index](../CLAIMS.md)
+**Possible sources in related files** · [S170](../sources/s151.md#s170) [S224](../sources/s151.md#s224) [S230](../sources/s226.md#s230) [S528](../sources/s526.md#s528) [S531](../sources/s526.md#s531) [S632](../sources/s601.md#s632) [S693](../sources/s676.md#s693) [S724](../sources/s676.md#s724)
+
+[Catalogue entry](../../research/catalogue/part-09.md#why-the-quotient-rank-test-is-parked) · [Related note](../../proofs/TwistedPicardPeriod.md) · [Source record (JSON)](../records/rank-zero-on-the-point-stabilizer-quotient.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>
@@ -1509,7 +1569,9 @@ This isolates which independent arithmetic computations would turn the rank requ
 
 Neither the ray-class bound nor a nonsingular localization matrix is certified for a surviving field.
 
-[Catalogue entry](../../Results.md#why-the-quotient-rank-test-is-parked) · [Related note](../../proofs/TwistedPicardPeriod.md) · [Source record (JSON)](../records/why-the-quotient-rank-test-is-parked.json) · [Index](../CLAIMS.md)
+**Possible sources in related files** · [S170](../sources/s151.md#s170) [S224](../sources/s151.md#s224) [S230](../sources/s226.md#s230) [S528](../sources/s526.md#s528) [S531](../sources/s526.md#s531) [S632](../sources/s601.md#s632) [S693](../sources/s676.md#s693) [S724](../sources/s676.md#s724)
+
+[Catalogue entry](../../research/catalogue/part-09.md#why-the-quotient-rank-test-is-parked) · [Related note](../../proofs/TwistedPicardPeriod.md) · [Source record (JSON)](../records/why-the-quotient-rank-test-is-parked.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>

@@ -49,6 +49,8 @@ The exact ratio H/R measures what increased degree costs in this approach to a u
 
 The argument gives no upper bound for H/R. Mixed weights, other norms and cancellation between blocks are outside the minimum calculation. The polynomial ideal identification and interpretation of independent rows are outside Lean.
 
+**Possible sources in related files** · [S020](../sources/s001.md#s020) [S101](../sources/s076.md#s101) [S103](../sources/s076.md#s103) [S155](../sources/s151.md#s155) [S208](../sources/s151.md#s208) [S211](../sources/s151.md#s211) [S226](../sources/s226.md#s226) [S235](../sources/s226.md#s235) [S302](../sources/s301.md#s302) [S325](../sources/s301.md#s325) [S348](../sources/s301.md#s348) [S597](../sources/s526.md#s597) [S613](../sources/s601.md#s613) [S620](../sources/s601.md#s620) [S621](../sources/s601.md#s621) [S645](../sources/s601.md#s645) [S661](../sources/s601.md#s661) [S722](../sources/s676.md#s722)
+
 [Read the note](../../proofs/ThreeContact.md) · [Lean (supporting steps)](../../lean/ThreeContact.lean) · [Source record (JSON)](../records/three-divisibilities-in-every-degree.json) · [Index](../CLAIMS.md)
 
 <details>
@@ -313,6 +315,8 @@ This isolates the additional arithmetic size estimate required for this derivati
 
 The compatibility equations do not bound the first-layer lift size by (1+o(1))M&#95;&#42; uniformly. Larger layers may compete if the first layer costs at least twice the real minimum.
 
+**Possible sources in related files** · [S020](../sources/s001.md#s020) [S101](../sources/s076.md#s101) [S103](../sources/s076.md#s103) [S110](../sources/s076.md#s110) [S125](../sources/s076.md#s125) [S152](../sources/s151.md#s152) [S155](../sources/s151.md#s155) [S189](../sources/s151.md#s189) [S208](../sources/s151.md#s208) [S211](../sources/s151.md#s211) [S218](../sources/s151.md#s218) [S226](../sources/s226.md#s226) [S235](../sources/s226.md#s235) [S270](../sources/s226.md#s270) [S302](../sources/s301.md#s302) [S316](../sources/s301.md#s316) [S325](../sources/s301.md#s325) [S336](../sources/s301.md#s336) [S339](../sources/s301.md#s339) [S341](../sources/s301.md#s341) [S348](../sources/s301.md#s348) [S576](../sources/s526.md#s576) [S597](../sources/s526.md#s597) [S603](../sources/s601.md#s603) [S613](../sources/s601.md#s613) [S620](../sources/s601.md#s620) [S621](../sources/s601.md#s621) [S645](../sources/s601.md#s645) [S661](../sources/s601.md#s661) [S722](../sources/s676.md#s722) [S769](../sources/s751.md#s769) [S789](../sources/s751.md#s789)
+
 [Read the note](../../proofs/WronskianLifts.md#setting-and-result) · [Lean (supporting steps)](../../lean/WronskianLifts.lean) · [Source record (JSON)](../records/large-prime-lifts-on-wronskian-layers.json) · [Index](../CLAIMS.md)
 
 <details>
@@ -370,6 +374,8 @@ This would determine the integer cost of a nonzero Wronskian asymptotically from
 
 Control the compatible first-layer residues relative to Hν/(Rσ) for the surviving large cube primes, including possible simultaneous constraints on two primes. A lift exists on every layer, with no demonstrated uniform size bound of the required strength.
 
+**Possible sources in related files** · [S110](../sources/s076.md#s110) [S189](../sources/s151.md#s189) [S576](../sources/s526.md#s576)
+
 [Read the note](../../proofs/WronskianLifts.md#higher-layers-and-the-gap) · [Source record (JSON)](../records/uniform-integer-derivative-ratio.json) · [Index](../CLAIMS.md)
 
 <details>
@@ -411,6 +417,8 @@ The bound reduces the required derivative estimate on an explicit additional siz
 **What this argument left unresolved**
 
 Outside the sufficient ranges in (3,5,7), (3,4,11) and the signed two-cube tail, the compatible first-layer integer representatives still need an effective size estimate. The two substitutions are the same class modulo p. The uniform derivative ratio remains open.
+
+**Possible sources in related files** · [S645](../sources/s601.md#s645) [S769](../sources/s751.md#s769)
 
 [Read the note](../../proofs/CubeWronskian.md#scope-and-signs) · [Lean (supporting steps)](../../lean/CubeWronskian.lean) · [Source record (JSON)](../records/cube-factors-on-the-first-wronskian-layer.json) · [Index](../CLAIMS.md)
 
@@ -465,7 +473,9 @@ This identifies the failure of a proposed uniform height contradiction for every
 
 An independent effective upper bound on the least nonzero derivative, stronger than the product estimate, would be needed.
 
-[Catalogue entry](../../Results.md#why-the-derivative-product-does-not-bound-the-height) · [Related note](../../proofs/PowerWronskian.md) · [Lean (supporting steps)](../../lean/ThreePowers.lean) · [Source record (JSON)](../records/why-the-derivative-product-does-not-bound-the-height.json) · [Index](../CLAIMS.md)
+**Possible sources in related files** · [S110](../sources/s076.md#s110) [S189](../sources/s151.md#s189) [S576](../sources/s526.md#s576)
+
+[Catalogue entry](../../research/catalogue/part-08.md#why-the-derivative-product-does-not-bound-the-height) · [Related note](../../proofs/PowerWronskian.md) · [Lean (supporting steps)](../../lean/ThreePowers.lean) · [Source record (JSON)](../records/why-the-derivative-product-does-not-bound-the-height.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>

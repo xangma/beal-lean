@@ -74,7 +74,9 @@ This forces a prime outside each prescribed S in the remainders of a sufficientl
 
 The cutoff is ineffective and the remainders of an arbitrary equality are not supported on a prescribed set.
 
-[Catalogue entry](../../Results.md#finiteness-with-fixed-primes-in-the-cube-free-and-squarefree-parts) · [Related note](../../proofs/AdaptedFrey.md) · [Source record (JSON)](../records/finiteness-with-fixed-primes-in-the-cube-free-and-squarefree-parts.json) · [Index](../CLAIMS.md)
+**Possible sources in related files** · [S004](../sources/s001.md#s004) [S043](../sources/s001.md#s043) [S096](../sources/s076.md#s096) [S103](../sources/s076.md#s103) [S146](../sources/s076.md#s146) [S157](../sources/s151.md#s157) [S249](../sources/s226.md#s249) [S282](../sources/s226.md#s282) [S455](../sources/s451.md#s455) [S477](../sources/s451.md#s477) [S530](../sources/s526.md#s530) [S539](../sources/s526.md#s539) [S566](../sources/s526.md#s566) [S686](../sources/s676.md#s686) [S689](../sources/s676.md#s689) [S694](../sources/s676.md#s694) [S733](../sources/s676.md#s733) [S764](../sources/s751.md#s764) [S769](../sources/s751.md#s769) [S771](../sources/s751.md#s771) [S789](../sources/s751.md#s789) [S798](../sources/s751.md#s798) [S825](../sources/s751.md#s825) [S830](../sources/s826.md#s830) [S837](../sources/s826.md#s837)
+
+[Catalogue entry](../../research/catalogue/part-08.md#finiteness-with-fixed-primes-in-the-cube-free-and-squarefree-parts) · [Related note](../../proofs/AdaptedFrey.md) · [Source record (JSON)](../records/finiteness-with-fixed-primes-in-the-cube-free-and-squarefree-parts.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>
@@ -89,7 +91,7 @@ The cutoff is ineffective and the remainders of an arbitrary equality are not su
 
 - **Setting** · Take a primitive positive equality in three nonunit powers at any height and any reduced signature. Write W for a term prime to six, U for the even term, V for the other odd term.
 - **Additional condition** · All outside-six pair gcds exceed two. Choose primes p,q,r≥5 on WU,WV,UV respectively. Assume the sets of all odd primes of multiplicity indivisible by p and q are {p} and {q}.
-- **Input** · These distinct edge labels make W a (pq)-th power, put p on V and q on U and force the pqr multiplicities off 6pq. Both p and q divide v₃(XYH). [Results.md](../../Results.md#two-whole-prime-exponents-on-a-term-prime-to-six)
+- **Input** · These distinct edge labels make W a (pq)-th power, put p on V and q on U and force the pqr multiplicities off 6pq. Both p and q divide v₃(XYH). [part-05.md](../../research/catalogue/part-05.md#two-whole-prime-exponents-on-a-term-prime-to-six)
 
 **Conclusion under these assumptions**
 
@@ -106,6 +108,8 @@ If any necessary congruence fails, a different odd witness is available on one o
 **What this argument left unresolved**
 
 No universal exclusion of the simultaneous exceptional congruences and signed equality is established. The retained-witness question is parked.
+
+**Sources cited in the record** · [S818](../sources/s751.md#s818)
 
 [Read the note](../../proofs/DiagonalFreyPrime.md#reciprocity-between-two-singleton-labels-on-one-term) · [Lean (supporting steps)](../../lean/WitnessedBaseOrders.lean) · [Source record (JSON)](../records/mutual-congruences-for-two-singleton-edge-labels.json) · [Index](../CLAIMS.md)
 
@@ -156,7 +160,9 @@ The retained prime supplies the witness needed for an inertia comparison for eve
 
 Other exponents and valuations need their own witness or a different argument. A retained prime alone gives no contradiction.
 
-[Catalogue entry](../../Results.md#an-odd-prime-away-from-the-largest-exponent) · [Related note](../../proofs/DiagonalFreyPrime.md) · [Lean (supporting steps)](../../lean/ThreePowers.lean) · [Source record (JSON)](../records/odd-witness-away-from-exponent.json) · [Index](../CLAIMS.md)
+**Possible sources in related files** · [S273](../sources/s226.md#s273) [S539](../sources/s526.md#s539) [S608](../sources/s601.md#s608) [S770](../sources/s751.md#s770) [S818](../sources/s751.md#s818)
+
+[Catalogue entry](../../research/catalogue/part-07.md#an-odd-prime-away-from-the-largest-exponent) · [Related note](../../proofs/DiagonalFreyPrime.md) · [Lean (supporting steps)](../../lean/ThreePowers.lean) · [Source record (JSON)](../records/odd-witness-away-from-exponent.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>
@@ -178,7 +184,7 @@ lake env lean lean/ThreePowers.lean
 
 - **Setting** · A primitive positive equality X+Y=H in three nonunit powers with all reduced exponents independently 4 or odd primes. Write m&#95;N for the gcd of the valuations of a term N at primes dividing N above three, with empty gcd zero.
 - **Additional condition** · Each of the three pair gcds of the m-values exceeds two. Impose no bound on height, labels, prime divisors or their multiplicities.
-- **Input** · For any term W prime to six, choose distinct p,q≥5 from its two pair gcds and r≥5 from the third. W is a genuine (pq)-th power and each of the other terms supplies a witness above three for the opposite exponent. [Results.md](../../Results.md#two-whole-prime-exponents-on-a-term-prime-to-six)
+- **Input** · For any term W prime to six, choose distinct p,q≥5 from its two pair gcds and r≥5 from the third. W is a genuine (pq)-th power and each of the other terms supplies a witness above three for the opposite exponent. [part-05.md](../../research/catalogue/part-05.md#two-whole-prime-exponents-on-a-term-prime-to-six)
 
 **Proposed statement left undecided**
 
@@ -196,12 +202,14 @@ A positive answer supplies the retained odd prime needed to apply the forbidden-
 
 Parked at the signed equation with the mutual congruences, base-two Wieferich condition on the odd-located characteristic and pq dividing the valuation at 3. No contradiction for all such labels is proved. A set of forbidden primes alone gives no actual divisor of the base.
 
-[Catalogue entry](../../Results.md#two-whole-prime-exponents-on-a-term-prime-to-six) · [Related note](../../proofs/DiagonalFreyPrime.md) · [Source record (JSON)](../records/retained-companion-prime-when-all-three-pair-tests-fail.json) · [Index](../CLAIMS.md)
+**Possible sources in related files** · [S089](../sources/s076.md#s089) [S099](../sources/s076.md#s099) [S157](../sources/s151.md#s157) [S211](../sources/s151.md#s211) [S273](../sources/s226.md#s273) [S331](../sources/s301.md#s331) [S453](../sources/s451.md#s453) [S457](../sources/s451.md#s457) [S459](../sources/s451.md#s459) [S466](../sources/s451.md#s466) [S539](../sources/s526.md#s539) [S590](../sources/s526.md#s590) [S608](../sources/s601.md#s608) [S618](../sources/s601.md#s618) [S725](../sources/s676.md#s725) [S727](../sources/s676.md#s727) [S728](../sources/s676.md#s728) [S768](../sources/s751.md#s768) [S770](../sources/s751.md#s770) [S818](../sources/s751.md#s818) [S837](../sources/s826.md#s837)
+
+[Catalogue entry](../../research/catalogue/part-05.md#two-whole-prime-exponents-on-a-term-prime-to-six) · [Related note](../../proofs/DiagonalFreyPrime.md) · [Source record (JSON)](../records/retained-companion-prime-when-all-three-pair-tests-fail.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>
 
-- **Written argument · support** · [Results.md](../../Results.md#two-whole-prime-exponents-on-a-term-prime-to-six) — Uniform whole exponents, two multiplicity witnesses and the normalized terms when both witnesses above three can only equal their own labels.
+- **Written argument · support** · [part-05.md](../../research/catalogue/part-05.md#two-whole-prime-exponents-on-a-term-prime-to-six) — Uniform whole exponents, two multiplicity witnesses and the normalized terms when both witnesses above three can only equal their own labels.
 - **Written argument · support** · [DiagonalFreyPrime.md](../../proofs/DiagonalFreyPrime.md#using-all-labels-on-the-same-equality) — The older single-label implications and reciprocity at other primes apply to an odd witness set that counts 3. Simultaneous conclusions there have hypotheses on the complete presentation.
 - **Written argument · support** · [FreyWitnessFrobenius.md](../../proofs/FreyWitnessFrobenius.md#can-the-two-companion-powers-force-a-forbidden-divisor) — The modular comparison can be used at any genuine prime label with an odd retained prime distinct from that label.
 - **Written argument · support** · [DiagonalFreyPrime.md](../../proofs/DiagonalFreyPrime.md#reciprocity-between-two-singleton-labels-on-one-term) — On a joint failure the odd-located p is base-two Wieferich and each of p,q is Wieferich to the other. The reverse congruence uses the full cofactor and permits p not dividing the even valuation.
@@ -241,6 +249,8 @@ If no eligible label is Wieferich to base 2, some eligible exponent must have a 
 **What this argument left unresolved**
 
 Mixed presentations satisfying both reciprocal congruences and all-Wieferich presentations still need an obstruction where the stated placement conditions hold. If I is empty, existing small-signature results apply. No distribution theorem for Wieferich primes is assumed. Even on a branch with a guaranteed distinct witness there is no proof that the designated base contains a forbidden prime.
+
+**Sources cited in the record** · [S818](../sources/s751.md#s818)
 
 [Read the note](../../proofs/DiagonalFreyPrime.md#using-all-labels-on-the-same-equality) · [Lean (supporting steps)](../../lean/ThreePowers.lean) · [Source record (JSON)](../records/simultaneous-singleton-witnesses.json) · [Index](../CLAIMS.md)
 
@@ -297,7 +307,9 @@ Separates two residual restrictions from the unconditional geometric obstruction
 
 A different modular target need not agree with the conjugate model. An uncontrolled residue degree changes the trace bound, ramification divisible by e can remove the dyadic distinction, and a bounded prime on a rational chart may be on the opposite signed factor. The general companion exponent remains unbounded by this argument.
 
-[Catalogue entry](../../Results.md#real-isogeny-descent-for-the-direct-companion-curve) · [Related note](../../proofs/DirectCompanionIsogeny.md) · [Computation (supporting steps)](../../scripts/verify_direct_companion_isogeny.gp) · [Source record (JSON)](../records/conjugate-residual-comparisons-on-the-direct-companion-chart.json) · [Index](../CLAIMS.md)
+**Sources cited in the record** · [S137](../sources/s076.md#s137)
+
+[Catalogue entry](../../research/catalogue/part-03.md#real-isogeny-descent-for-the-direct-companion-curve) · [Related note](../../proofs/DirectCompanionIsogeny.md) · [Computation (supporting steps)](../../scripts/verify_direct_companion_isogeny.gp) · [Source record (JSON)](../records/conjugate-residual-comparisons-on-the-direct-companion-chart.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>
@@ -347,7 +359,9 @@ Closes the characteristic-zero real-isogeny route at the single original denomin
 
 No chart, relative sign, height placement or isogeny degree survives for this characteristic-zero construction. A comparison modulo an original exponent to a different target, an unrestricted companion exponent bound at fixed N and the Beal conjecture remain open. Without an odd q|sf(T), the squarefree part of T supplies no bounded odd comparison prime.
 
-[Catalogue entry](../../Results.md#real-isogeny-descent-for-the-direct-companion-curve) · [Related note](../../proofs/DirectCompanionIsogeny.md) · [Lean (supporting steps)](../../lean/DirectCompanionIsogeny.lean) · [Computation (supporting steps)](../../scripts/verify_direct_companion_isogeny.gp) · [Source record (JSON)](../records/real-isogeny-descent-for-the-direct-companion-curve.json) · [Index](../CLAIMS.md)
+**Sources cited in the record** · [S004](../sources/s001.md#s004) [S211](../sources/s151.md#s211)
+
+[Catalogue entry](../../research/catalogue/part-03.md#real-isogeny-descent-for-the-direct-companion-curve) · [Related note](../../proofs/DirectCompanionIsogeny.md) · [Lean (supporting steps)](../../lean/DirectCompanionIsogeny.lean) · [Computation (supporting steps)](../../scripts/verify_direct_companion_isogeny.gp) · [Source record (JSON)](../records/real-isogeny-descent-for-the-direct-companion-curve.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>
@@ -404,7 +418,9 @@ This excludes equality with the comparison prime itself on a base or with an omi
 
 The removed prime divisors of the actual terms can all exceed the lower bound. At genuine three-power inputs the signed local traces and the single multiplier still need an independent obstruction to every remaining rational match.
 
-[Catalogue entry](../../Results.md#rational-elliptic-curves-for-a-common-exponent-outside-bounded-primes) · [Related note](../../proofs/FixedFreyTargets.md) · [Source record (JSON)](../records/omitted-primes-in-a-bounded-conductor-frey-comparison.json) · [Index](../CLAIMS.md)
+**Sources cited in the record** · [S331](../sources/s301.md#s331)
+
+[Catalogue entry](../../research/catalogue/part-01.md#rational-elliptic-curves-for-a-common-exponent-outside-bounded-primes) · [Related note](../../proofs/FixedFreyTargets.md) · [Source record (JSON)](../records/omitted-primes-in-a-bounded-conductor-frey-comparison.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>
@@ -445,7 +461,9 @@ This excludes all rationally descended comparisons on an unbounded family with v
 
 Genuinely Hilbert-modular comparisons remain. The local conductor tests do not enforce the hypotheses on a general triple.
 
-[Catalogue entry](../../Results.md#conductor-tests-for-varying-exponents) · [Related note](../../proofs/FreyConductorCoverage.md) · [Source record (JSON)](../records/conductor-tests-for-varying-exponents.json) · [Index](../CLAIMS.md)
+**Possible sources in related files** · [S096](../sources/s076.md#s096) [S103](../sources/s076.md#s103) [S105](../sources/s076.md#s105) [S544](../sources/s526.md#s544) [S717](../sources/s676.md#s717) [S727](../sources/s676.md#s727) [S783](../sources/s751.md#s783)
+
+[Catalogue entry](../../research/catalogue/part-10.md#conductor-tests-for-varying-exponents) · [Related note](../../proofs/FreyConductorCoverage.md) · [Source record (JSON)](../records/conductor-tests-for-varying-exponents.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>
@@ -476,7 +494,9 @@ At a Frey sum in the rank theorem these products are both norms from the same de
 
 The two norm values settle the full-product test for a positive primitive sum. The effective bound on the least exponent at fixed squarefree part remains open.
 
-[Catalogue entry](../../Results.md#unit-pairs-from-cyclic-isogenies-of-the-frey-curve) · [Related note](../../proofs/FreyIsogenyUnitPairs.md) · [Lean (supporting steps)](../../lean/FreyIsogenyUnitPairs.lean) · [Computation (supporting steps)](../../scripts/verify_frey_isogeny_unit_pairs.py) · [Source record (JSON)](../records/full-products-of-the-marked-isogeny-parameters.json) · [Index](../CLAIMS.md)
+**Possible sources in related files** · [S002](../sources/s001.md#s002) [S595](../sources/s526.md#s595) [S682](../sources/s676.md#s682)
+
+[Catalogue entry](../../research/catalogue/part-02.md#unit-pairs-from-cyclic-isogenies-of-the-frey-curve) · [Related note](../../proofs/FreyIsogenyUnitPairs.md) · [Lean (supporting steps)](../../lean/FreyIsogenyUnitPairs.lean) · [Computation (supporting steps)](../../scripts/verify_frey_isogeny_unit_pairs.py) · [Source record (JSON)](../records/full-products-of-the-marked-isogeny-parameters.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>
@@ -529,7 +549,9 @@ When the smallest actual reduced label is p&gt;5, the Beukers–Schlickewei coun
 
 Only the full image, nonunits and dyadic depth enter this rank computation. Independent arithmetic on the three powers is needed to bound the least label from D alone.
 
-[Catalogue entry](../../Results.md#unit-pairs-from-cyclic-isogenies-of-the-frey-curve) · [Related note](../../proofs/FreyIsogenyUnitPairs.md) · [Lean (supporting steps)](../../lean/FreyIsogenyUnitPairs.lean) · [Computation (supporting steps)](../../scripts/verify_frey_isogeny_unit_pairs.py) · [Source record (JSON)](../records/independence-of-the-marked-frey-isogeny-pairs.json) · [Index](../CLAIMS.md)
+**Sources cited in the record** · [S595](../sources/s526.md#s595)
+
+[Catalogue entry](../../research/catalogue/part-02.md#unit-pairs-from-cyclic-isogenies-of-the-frey-curve) · [Related note](../../proofs/FreyIsogenyUnitPairs.md) · [Lean (supporting steps)](../../lean/FreyIsogenyUnitPairs.lean) · [Computation (supporting steps)](../../scripts/verify_frey_isogeny_unit_pairs.py) · [Source record (JSON)](../records/independence-of-the-marked-frey-isogeny-pairs.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>
@@ -579,6 +601,8 @@ An independent D≤2^73 N^7 would contradict the recorded height floor. An effec
 **What this argument left unresolved**
 
 No independent polynomial upper estimate at the required slope and constants. The Stewart–Yu consequence recovers the original radical scale and the tested conductor bounds do not shrink the unrestricted range.
+
+**Sources cited in the record** · [S107](../sources/s076.md#s107)
 
 [Read the note](../../proofs/FreyQuotientSize.md) · [Computation (supporting steps)](../../scripts/verify_frey_quotients.gp) · [Source record (JSON)](../records/largest-discriminant-of-the-three-frey-quotients.json) · [Index](../CLAIMS.md)
 
@@ -638,6 +662,8 @@ This would restrict the primes contributing to the full-level part of Pasten’s
 
 An argument using the third global root would have to rule out same-sign congruences at primes outside the proposed set. The retained local data permit them and the certificate realizes one for two powers. No primitive three-power equality is excluded by this test, and the full-level contribution to the required height bound remains uncontrolled.
 
+**Sources cited in the record** · [S107](../sources/s076.md#s107)
+
 [Read the note](../../proofs/FullLevelFreyCongruences.md) · [Lean (supporting steps)](../../lean/ThreePowers.lean) · [Source record (JSON)](../records/full-level-frey-congruence-primes.json) · [Index](../CLAIMS.md)
 
 <details>
@@ -687,6 +713,8 @@ The example proves that retaining inertia at all the bad primes of a primitive t
 
 The sum 43 is prime. A proof or counterexample under the third global power condition is still missing, as is a height bound for a least primitive three-power equality.
 
+**Sources cited in the record** · [S107](../sources/s076.md#s107)
+
 [Read the note](../../proofs/FullLevelFreyCongruences.md#an-exact-index-at-level-129) · [Computation (supporting steps)](../../scripts/verify_full_level_congruence.gp) · [Source record (JSON)](../records/level-129-frey-congruence-index.json) · [Index](../CLAIMS.md)
 
 <details>
@@ -731,6 +759,8 @@ Opposite signs rule out a candidate congruence whenever either divisibility fail
 
 If every multiplicative sign agrees, this implication places no restriction on q. The three-power full-level question remains open.
 
+**Sources cited in the record** · [S148](../sources/s076.md#s148)
+
 [Read the note](../../proofs/FullLevelFreyCongruences.md#the-condition-at-a-retained-prime) · [Source record (JSON)](../records/opposite-signs-at-full-frey-level.json) · [Index](../CLAIMS.md)
 
 <details>
@@ -769,7 +799,9 @@ This removes all sufficiently large p under both own-base divisibilities and iso
 
 The base divisibilities, modularity hypotheses and fixed outside pair limit this conclusion. The smaller exponents are unchecked.
 
-[Catalogue entry](../../Results.md#a-bound-for-the-exponent-on-the-even-base) · [Related note](../../proofs/HilbertSources.md) · [Source record (JSON)](../records/a-bound-for-the-exponent-on-the-even-base.json) · [Index](../CLAIMS.md)
+**Possible sources in related files** · [S004](../sources/s001.md#s004) [S019](../sources/s001.md#s019) [S029](../sources/s001.md#s029) [S085](../sources/s076.md#s085) [S096](../sources/s076.md#s096) [S103](../sources/s076.md#s103) [S111](../sources/s076.md#s111) [S129](../sources/s076.md#s129) [S131](../sources/s076.md#s131) [S138](../sources/s076.md#s138) [S146](../sources/s076.md#s146) [S154](../sources/s151.md#s154) [S193](../sources/s151.md#s193) [S212](../sources/s151.md#s212) [S286](../sources/s226.md#s286) [S523](../sources/s451.md#s523) [S646](../sources/s601.md#s646) [S701](../sources/s676.md#s701) [S733](../sources/s676.md#s733) [S798](../sources/s751.md#s798) [S826](../sources/s826.md#s826)
+
+[Catalogue entry](../../research/catalogue/part-10.md#a-bound-for-the-exponent-on-the-even-base) · [Related note](../../proofs/HilbertSources.md) · [Source record (JSON)](../records/a-bound-for-the-exponent-on-the-even-base.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>
@@ -800,7 +832,9 @@ Missing either outside prime from b gives an effective bound on the moving expon
 
 The reducible branch satisfying the divisibilities and the exponents below the cutoff remain.
 
-[Catalogue entry](../../Results.md#a-bound-on-the-even-exponent-with-an-outside-cube) · [Related note](../../proofs/HilbertSources.md) · [Source record (JSON)](../records/a-bound-on-the-even-exponent-with-an-outside-cube.json) · [Index](../CLAIMS.md)
+**Possible sources in related files** · [S004](../sources/s001.md#s004) [S019](../sources/s001.md#s019) [S029](../sources/s001.md#s029) [S085](../sources/s076.md#s085) [S096](../sources/s076.md#s096) [S103](../sources/s076.md#s103) [S111](../sources/s076.md#s111) [S129](../sources/s076.md#s129) [S131](../sources/s076.md#s131) [S138](../sources/s076.md#s138) [S146](../sources/s076.md#s146) [S154](../sources/s151.md#s154) [S193](../sources/s151.md#s193) [S212](../sources/s151.md#s212) [S286](../sources/s226.md#s286) [S523](../sources/s451.md#s523) [S646](../sources/s601.md#s646) [S701](../sources/s676.md#s701) [S733](../sources/s676.md#s733) [S798](../sources/s751.md#s798) [S826](../sources/s826.md#s826)
+
+[Catalogue entry](../../research/catalogue/part-08.md#a-bound-on-the-even-exponent-with-an-outside-cube) · [Related note](../../proofs/HilbertSources.md) · [Source record (JSON)](../records/a-bound-on-the-even-exponent-with-an-outside-cube.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>
@@ -832,7 +866,9 @@ This bounds the even exponent across unbounded bases in a specified moving-signa
 
 The bound has not been evaluated. Crossed divisors and the outside congruence are additional hypotheses.
 
-[Catalogue entry](../../Results.md#a-bound-when-the-outside-primes-divide-opposite-bases) · [Related note](../../proofs/HilbertSources.md) · [Source record (JSON)](../records/a-bound-when-the-outside-primes-divide-opposite-bases.json) · [Index](../CLAIMS.md)
+**Possible sources in related files** · [S004](../sources/s001.md#s004) [S019](../sources/s001.md#s019) [S029](../sources/s001.md#s029) [S085](../sources/s076.md#s085) [S096](../sources/s076.md#s096) [S103](../sources/s076.md#s103) [S111](../sources/s076.md#s111) [S129](../sources/s076.md#s129) [S131](../sources/s076.md#s131) [S138](../sources/s076.md#s138) [S146](../sources/s076.md#s146) [S154](../sources/s151.md#s154) [S193](../sources/s151.md#s193) [S212](../sources/s151.md#s212) [S286](../sources/s226.md#s286) [S523](../sources/s451.md#s523) [S646](../sources/s601.md#s646) [S701](../sources/s676.md#s701) [S733](../sources/s676.md#s733) [S798](../sources/s751.md#s798) [S826](../sources/s826.md#s826)
+
+[Catalogue entry](../../research/catalogue/part-08.md#a-bound-when-the-outside-primes-divide-opposite-bases) · [Related note](../../proofs/HilbertSources.md) · [Source record (JSON)](../records/a-bound-when-the-outside-primes-divide-opposite-bases.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>
@@ -863,7 +899,9 @@ For each fixed outside pair, both CM forms are excluded apart from finitely many
 
 Other forms and reducible representations require separate arguments.
 
-[Catalogue entry](../../Results.md#the-two-boundary-forms-at-the-even-prime) · [Related note](../../proofs/HilbertSources.md) · [Source record (JSON)](../records/the-two-boundary-forms-at-the-even-prime.json) · [Index](../CLAIMS.md)
+**Possible sources in related files** · [S004](../sources/s001.md#s004) [S019](../sources/s001.md#s019) [S029](../sources/s001.md#s029) [S085](../sources/s076.md#s085) [S096](../sources/s076.md#s096) [S103](../sources/s076.md#s103) [S111](../sources/s076.md#s111) [S129](../sources/s076.md#s129) [S131](../sources/s076.md#s131) [S138](../sources/s076.md#s138) [S146](../sources/s076.md#s146) [S154](../sources/s151.md#s154) [S193](../sources/s151.md#s193) [S212](../sources/s151.md#s212) [S286](../sources/s226.md#s286) [S523](../sources/s451.md#s523) [S646](../sources/s601.md#s646) [S701](../sources/s676.md#s701) [S733](../sources/s676.md#s733) [S798](../sources/s751.md#s798) [S826](../sources/s826.md#s826)
+
+[Catalogue entry](../../research/catalogue/part-08.md#the-two-boundary-forms-at-the-even-prime) · [Related note](../../proofs/HilbertSources.md) · [Source record (JSON)](../records/the-two-boundary-forms-at-the-even-prime.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>
@@ -895,7 +933,9 @@ This excludes both trivial-solution matches even with arbitrary multiplicity of 
 
 Other middle primes, other forms and bases prime to p remain possible.
 
-[Catalogue entry](../../Results.md#two-cm-forms-at-the-middle-exponent) · [Related note](../../proofs/HilbertSources.md) · [Source record (JSON)](../records/two-cm-forms-at-the-middle-exponent.json) · [Index](../CLAIMS.md)
+**Possible sources in related files** · [S004](../sources/s001.md#s004) [S019](../sources/s001.md#s019) [S029](../sources/s001.md#s029) [S085](../sources/s076.md#s085) [S096](../sources/s076.md#s096) [S103](../sources/s076.md#s103) [S111](../sources/s076.md#s111) [S129](../sources/s076.md#s129) [S131](../sources/s076.md#s131) [S138](../sources/s076.md#s138) [S146](../sources/s076.md#s146) [S154](../sources/s151.md#s154) [S193](../sources/s151.md#s193) [S212](../sources/s151.md#s212) [S286](../sources/s226.md#s286) [S523](../sources/s451.md#s523) [S646](../sources/s601.md#s646) [S701](../sources/s676.md#s701) [S733](../sources/s676.md#s733) [S798](../sources/s751.md#s798) [S826](../sources/s826.md#s826)
+
+[Catalogue entry](../../research/catalogue/part-08.md#two-cm-forms-at-the-middle-exponent) · [Related note](../../proofs/HilbertSources.md) · [Source record (JSON)](../records/two-cm-forms-at-the-middle-exponent.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>
@@ -926,7 +966,9 @@ Pairs can fail the common sign test even when each form passes its own compariso
 
 Other pairs pass the joint signs and tested traces at arbitrarily large levels. A contradiction for every possible pair remains open.
 
-[Catalogue entry](../../Results.md#what-the-two-modular-comparisons-exclude) · [Related note](../../proofs/JointFreyComparisons.md) · [Source record (JSON)](../records/what-the-two-modular-comparisons-exclude.json) · [Index](../CLAIMS.md)
+**Possible sources in related files** · [S109](../sources/s076.md#s109) [S178](../sources/s151.md#s178) [S271](../sources/s226.md#s271) [S331](../sources/s301.md#s331) [S346](../sources/s301.md#s346) [S429](../sources/s376.md#s429) [S470](../sources/s451.md#s470) [S482](../sources/s451.md#s482) [S539](../sources/s526.md#s539) [S629](../sources/s601.md#s629) [S837](../sources/s826.md#s837)
+
+[Catalogue entry](../../research/catalogue/part-09.md#what-the-two-modular-comparisons-exclude) · [Related note](../../proofs/JointFreyComparisons.md) · [Source record (JSON)](../records/what-the-two-modular-comparisons-exclude.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>
@@ -958,7 +1000,9 @@ The permitted quintic bases have density zero in this divisibility branch.
 
 Even within this signature, density zero permits infinitely many possible B and leaves their equality unresolved.
 
-[Catalogue entry](../../Results.md#varying-the-right-exponent) · [Related note](../../proofs/Level135.md) · [Source record (JSON)](../records/level-135-quintic-base-restrictions.json) · [Index](../CLAIMS.md)
+**Possible sources in related files** · [S103](../sources/s076.md#s103) [S251](../sources/s226.md#s251) [S253](../sources/s226.md#s253) [S338](../sources/s301.md#s338) [S480](../sources/s451.md#s480) [S523](../sources/s451.md#s523) [S691](../sources/s676.md#s691) [S808](../sources/s751.md#s808)
+
+[Catalogue entry](../../research/catalogue/part-11.md#varying-the-right-exponent) · [Related note](../../proofs/Level135.md) · [Source record (JSON)](../records/level-135-quintic-base-restrictions.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>
@@ -991,7 +1035,9 @@ The labelled valuations contribute simultaneously to the same optimal degree at 
 
 The size of the entire divisor is at most δ^η for each η&gt;0 at effectively large conductor. No independent upper valuation on this same degree contradicts the lower bound here. No individual eigenform of the summed precision or new exclusion of a three-power equality follows.
 
-[Catalogue entry](../../Results.md#all-prime-labels-in-one-modular-degree) · [Related note](../../proofs/ModularDegree.md) · [Lean (supporting steps)](../../lean/ThreePowers.lean) · [Source record (JSON)](../records/exponent-labels-in-one-modular-degree.json) · [Index](../CLAIMS.md)
+**Possible sources in related files** · [S002](../sources/s001.md#s002) [S005](../sources/s001.md#s005) [S128](../sources/s076.md#s128) [S137](../sources/s076.md#s137) [S147](../sources/s076.md#s147) [S151](../sources/s151.md#s151) [S164](../sources/s151.md#s164) [S165](../sources/s151.md#s165) [S166](../sources/s151.md#s166) [S178](../sources/s151.md#s178) [S184](../sources/s151.md#s184) [S272](../sources/s226.md#s272) [S291](../sources/s226.md#s291) [S293](../sources/s226.md#s293) [S307](../sources/s301.md#s307) [S316](../sources/s301.md#s316) [S331](../sources/s301.md#s331) [S332](../sources/s301.md#s332) [S442](../sources/s376.md#s442) [S465](../sources/s451.md#s465) [S484](../sources/s451.md#s484) [S485](../sources/s451.md#s485) [S487](../sources/s451.md#s487) [S538](../sources/s526.md#s538) [S539](../sources/s526.md#s539) [S595](../sources/s526.md#s595) [S613](../sources/s601.md#s613) [S651](../sources/s601.md#s651) [S715](../sources/s676.md#s715) [S734](../sources/s676.md#s734) [S766](../sources/s751.md#s766) [S769](../sources/s751.md#s769) [S770](../sources/s751.md#s770) [S803](../sources/s751.md#s803) [S838](../sources/s826.md#s838)
+
+[Catalogue entry](../../research/catalogue/part-08.md#all-prime-labels-in-one-modular-degree) · [Related note](../../proofs/ModularDegree.md) · [Lean (supporting steps)](../../lean/ThreePowers.lean) · [Source record (JSON)](../records/exponent-labels-in-one-modular-degree.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>
@@ -1046,7 +1092,9 @@ A uniform bound for one matching trace per equality would yield fixed-pair finit
 
 The dimensions of the moving newspaces can grow. The equality has not supplied that upper bound.
 
-[Catalogue entry](../../Results.md#finiteness-when-one-lowered-form-has-bounded-trace-degree) · [Related note](../../proofs/ModularDegree.md) · [Lean (supporting steps)](../../lean/ThreePowers.lean) · [Source record (JSON)](../records/finiteness-when-one-lowered-form-has-bounded-trace-degree.json) · [Index](../CLAIMS.md)
+**Possible sources in related files** · [S002](../sources/s001.md#s002) [S004](../sources/s001.md#s004) [S005](../sources/s001.md#s005) [S043](../sources/s001.md#s043) [S103](../sources/s076.md#s103) [S128](../sources/s076.md#s128) [S146](../sources/s076.md#s146) [S147](../sources/s076.md#s147) [S165](../sources/s151.md#s165) [S166](../sources/s151.md#s166) [S178](../sources/s151.md#s178) [S184](../sources/s151.md#s184) [S249](../sources/s226.md#s249) [S272](../sources/s226.md#s272) [S282](../sources/s226.md#s282) [S291](../sources/s226.md#s291) [S307](../sources/s301.md#s307) [S316](../sources/s301.md#s316) [S331](../sources/s301.md#s331) [S484](../sources/s451.md#s484) [S485](../sources/s451.md#s485) [S487](../sources/s451.md#s487) [S538](../sources/s526.md#s538) [S595](../sources/s526.md#s595) [S651](../sources/s601.md#s651) [S715](../sources/s676.md#s715) [S733](../sources/s676.md#s733) [S734](../sources/s676.md#s734) [S769](../sources/s751.md#s769) [S770](../sources/s751.md#s770) [S771](../sources/s751.md#s771) [S798](../sources/s751.md#s798) [S830](../sources/s826.md#s830) [S838](../sources/s826.md#s838)
+
+[Catalogue entry](../../research/catalogue/part-08.md#finiteness-when-one-lowered-form-has-bounded-trace-degree) · [Related note](../../proofs/ModularDegree.md) · [Lean (supporting steps)](../../lean/ThreePowers.lean) · [Source record (JSON)](../records/finiteness-when-one-lowered-form-has-bounded-trace-degree.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>
@@ -1085,7 +1133,9 @@ Even a large total congruence exponent need not supply the precision required fr
 
 The estimate gives an upper bound for one form. It supplies no upper bound for the total modular degree.
 
-[Catalogue entry](../../Results.md#finiteness-when-one-lowered-form-has-bounded-trace-degree) · [Related note](../../proofs/ModularDegree.md) · [Source record (JSON)](../records/precision-of-a-single-lowered-eigenform.json) · [Index](../CLAIMS.md)
+**Possible sources in related files** · [S002](../sources/s001.md#s002) [S005](../sources/s001.md#s005) [S128](../sources/s076.md#s128) [S147](../sources/s076.md#s147) [S165](../sources/s151.md#s165) [S166](../sources/s151.md#s166) [S178](../sources/s151.md#s178) [S184](../sources/s151.md#s184) [S272](../sources/s226.md#s272) [S291](../sources/s226.md#s291) [S307](../sources/s301.md#s307) [S316](../sources/s301.md#s316) [S331](../sources/s301.md#s331) [S484](../sources/s451.md#s484) [S485](../sources/s451.md#s485) [S487](../sources/s451.md#s487) [S538](../sources/s526.md#s538) [S595](../sources/s526.md#s595) [S651](../sources/s601.md#s651) [S715](../sources/s676.md#s715) [S734](../sources/s676.md#s734) [S769](../sources/s751.md#s769) [S770](../sources/s751.md#s770) [S838](../sources/s826.md#s838)
+
+[Catalogue entry](../../research/catalogue/part-08.md#finiteness-when-one-lowered-form-has-bounded-trace-degree) · [Related note](../../proofs/ModularDegree.md) · [Source record (JSON)](../records/precision-of-a-single-lowered-eigenform.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>
@@ -1121,6 +1171,8 @@ The theorem gives an exact divisibility on one curve even when the only availabl
 **What this argument left unresolved**
 
 The guaranteed integer can occupy an arbitrarily small fraction of log δ at growing conductor in the precise sense of the upper estimate. The comparison supplies neither a height cutoff nor an incompatible upper p-valuation for actual three-power equalities.
+
+**Sources cited in the record** · [S166](../sources/s151.md#s166)
 
 [Read the note](../../proofs/ModularDegree.md#all-prime-labels-in-the-classical-modular-degree) · [Lean (supporting steps)](../../lean/ThreePowers.lean) · [Source record (JSON)](../records/prime-to-six-valuation-product-in-the-modular-degree.json) · [Index](../CLAIMS.md)
 
@@ -1170,7 +1222,9 @@ The calculation covers arbitrary chains of rational 2-isogenies and separates st
 
 The smaller neighbor can lose a power label. The other rational isogenies require the degree-three calculation.
 
-[Catalogue entry](../../Results.md#primitive-triples-reached-by-rational-2-isogenies) · [Related note](../../proofs/ModularDegree.md) · [Source record (JSON)](../records/primitive-triples-reached-by-rational-2-isogenies.json) · [Index](../CLAIMS.md)
+**Possible sources in related files** · [S002](../sources/s001.md#s002) [S005](../sources/s001.md#s005) [S128](../sources/s076.md#s128) [S147](../sources/s076.md#s147) [S165](../sources/s151.md#s165) [S166](../sources/s151.md#s166) [S178](../sources/s151.md#s178) [S184](../sources/s151.md#s184) [S272](../sources/s226.md#s272) [S291](../sources/s226.md#s291) [S307](../sources/s301.md#s307) [S316](../sources/s301.md#s316) [S331](../sources/s301.md#s331) [S484](../sources/s451.md#s484) [S485](../sources/s451.md#s485) [S487](../sources/s451.md#s487) [S538](../sources/s526.md#s538) [S595](../sources/s526.md#s595) [S651](../sources/s601.md#s651) [S715](../sources/s676.md#s715) [S734](../sources/s676.md#s734) [S769](../sources/s751.md#s769) [S770](../sources/s751.md#s770) [S838](../sources/s826.md#s838)
+
+[Catalogue entry](../../research/catalogue/part-08.md#primitive-triples-reached-by-rational-2-isogenies) · [Related note](../../proofs/ModularDegree.md) · [Source record (JSON)](../records/primitive-triples-reached-by-rational-2-isogenies.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>
@@ -1201,7 +1255,9 @@ A least-height counterexample must fail the relevant power-preserving descent te
 
 The existence of such an endpoint satisfying the power tests is not forced in general.
 
-[Catalogue entry](../../Results.md#the-complete-test-for-rational-isogeny-descent) · [Related note](../../proofs/ModularDegree.md) · [Source record (JSON)](../records/the-complete-test-for-rational-isogeny-descent.json) · [Index](../CLAIMS.md)
+**Possible sources in related files** · [S002](../sources/s001.md#s002) [S005](../sources/s001.md#s005) [S128](../sources/s076.md#s128) [S147](../sources/s076.md#s147) [S165](../sources/s151.md#s165) [S166](../sources/s151.md#s166) [S178](../sources/s151.md#s178) [S184](../sources/s151.md#s184) [S272](../sources/s226.md#s272) [S291](../sources/s226.md#s291) [S307](../sources/s301.md#s307) [S316](../sources/s301.md#s316) [S331](../sources/s301.md#s331) [S484](../sources/s451.md#s484) [S485](../sources/s451.md#s485) [S487](../sources/s451.md#s487) [S538](../sources/s526.md#s538) [S595](../sources/s526.md#s595) [S651](../sources/s601.md#s651) [S715](../sources/s676.md#s715) [S734](../sources/s676.md#s734) [S769](../sources/s751.md#s769) [S770](../sources/s751.md#s770) [S838](../sources/s826.md#s838)
+
+[Catalogue entry](../../research/catalogue/part-08.md#the-complete-test-for-rational-isogeny-descent) · [Related note](../../proofs/ModularDegree.md) · [Source record (JSON)](../records/the-complete-test-for-rational-isogeny-descent.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>
@@ -1232,7 +1288,9 @@ Each distinct odd base divisor contributes to the same global modular degree. Th
 
 Actual two-power controls admit large degree ratios. A conflicting upper bound for the three-power case remains open.
 
-[Catalogue entry](../../Results.md#the-even-exponent-in-the-classical-modular-degree) · [Related note](../../proofs/ModularDegree.md) · [Source record (JSON)](../records/the-even-exponent-in-the-classical-modular-degree.json) · [Index](../CLAIMS.md)
+**Possible sources in related files** · [S002](../sources/s001.md#s002) [S005](../sources/s001.md#s005) [S128](../sources/s076.md#s128) [S147](../sources/s076.md#s147) [S165](../sources/s151.md#s165) [S166](../sources/s151.md#s166) [S178](../sources/s151.md#s178) [S184](../sources/s151.md#s184) [S272](../sources/s226.md#s272) [S291](../sources/s226.md#s291) [S307](../sources/s301.md#s307) [S316](../sources/s301.md#s316) [S331](../sources/s301.md#s331) [S484](../sources/s451.md#s484) [S485](../sources/s451.md#s485) [S487](../sources/s451.md#s487) [S538](../sources/s526.md#s538) [S595](../sources/s526.md#s595) [S651](../sources/s601.md#s651) [S715](../sources/s676.md#s715) [S734](../sources/s676.md#s734) [S769](../sources/s751.md#s769) [S770](../sources/s751.md#s770) [S838](../sources/s826.md#s838)
+
+[Catalogue entry](../../research/catalogue/part-08.md#the-even-exponent-in-the-classical-modular-degree) · [Related note](../../proofs/ModularDegree.md) · [Source record (JSON)](../records/the-even-exponent-in-the-classical-modular-degree.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>
@@ -1263,7 +1321,9 @@ Halving and descent results now imply mod-3 irreducibility or full image across 
 
 The full-image branch itself remains possible, and a rational half requires the separate height and power tests.
 
-[Catalogue entry](../../Results.md#the-four-halves-determine-the-frey-mod-3-image) · [Related note](../../proofs/ModularDegree.md) · [Lean (supporting steps)](../../lean/ThreePowers.lean) · [Source record (JSON)](../records/the-four-halves-determine-the-frey-mod-3-image.json) · [Index](../CLAIMS.md)
+**Possible sources in related files** · [S002](../sources/s001.md#s002) [S005](../sources/s001.md#s005) [S128](../sources/s076.md#s128) [S147](../sources/s076.md#s147) [S165](../sources/s151.md#s165) [S166](../sources/s151.md#s166) [S178](../sources/s151.md#s178) [S184](../sources/s151.md#s184) [S272](../sources/s226.md#s272) [S291](../sources/s226.md#s291) [S307](../sources/s301.md#s307) [S316](../sources/s301.md#s316) [S331](../sources/s301.md#s331) [S484](../sources/s451.md#s484) [S485](../sources/s451.md#s485) [S487](../sources/s451.md#s487) [S538](../sources/s526.md#s538) [S595](../sources/s526.md#s595) [S651](../sources/s601.md#s651) [S715](../sources/s676.md#s715) [S734](../sources/s676.md#s734) [S769](../sources/s751.md#s769) [S770](../sources/s751.md#s770) [S838](../sources/s826.md#s838)
+
+[Catalogue entry](../../research/catalogue/part-08.md#the-four-halves-determine-the-frey-mod-3-image) · [Related note](../../proofs/ModularDegree.md) · [Lean (supporting steps)](../../lean/ThreePowers.lean) · [Source record (JSON)](../records/the-four-halves-determine-the-frey-mod-3-image.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>
@@ -1302,7 +1362,9 @@ For an even cube this supplies the irreducibility needed by the modular degree l
 
 Other even terms require a different argument. On the irreducible branch a contradictory upper bound is still missing.
 
-[Catalogue entry](../../Results.md#when-a-rational-3-isogeny-forces-descent) · [Related note](../../proofs/ModularDegree.md) · [Source record (JSON)](../records/when-a-rational-3-isogeny-forces-descent.json) · [Index](../CLAIMS.md)
+**Possible sources in related files** · [S002](../sources/s001.md#s002) [S005](../sources/s001.md#s005) [S128](../sources/s076.md#s128) [S147](../sources/s076.md#s147) [S165](../sources/s151.md#s165) [S166](../sources/s151.md#s166) [S178](../sources/s151.md#s178) [S184](../sources/s151.md#s184) [S272](../sources/s226.md#s272) [S291](../sources/s226.md#s291) [S307](../sources/s301.md#s307) [S316](../sources/s301.md#s316) [S331](../sources/s301.md#s331) [S484](../sources/s451.md#s484) [S485](../sources/s451.md#s485) [S487](../sources/s451.md#s487) [S538](../sources/s526.md#s538) [S595](../sources/s526.md#s595) [S651](../sources/s601.md#s651) [S715](../sources/s676.md#s715) [S734](../sources/s676.md#s734) [S769](../sources/s751.md#s769) [S770](../sources/s751.md#s770) [S838](../sources/s826.md#s838)
+
+[Catalogue entry](../../research/catalogue/part-08.md#when-a-rational-3-isogeny-forces-descent) · [Related note](../../proofs/ModularDegree.md) · [Source record (JSON)](../records/when-a-rational-3-isogeny-forces-descent.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>
@@ -1333,7 +1395,9 @@ This gives an effective finite search for every fixed outside pair when the only
 
 No bound uniform in d,e or exclusion of all the finite survivors follows here.
 
-[Catalogue entry](../../Results.md#a-bound-for-the-exponent-on-the-even-base) · [Related note](../../proofs/ModularityBridge.md) · [Source record (JSON)](../records/pure-power-of-two-middle-base.json) · [Index](../CLAIMS.md)
+**Possible sources in related files** · [S032](../sources/s001.md#s032) [S047](../sources/s001.md#s047) [S096](../sources/s076.md#s096) [S103](../sources/s076.md#s103) [S105](../sources/s076.md#s105) [S111](../sources/s076.md#s111) [S138](../sources/s076.md#s138) [S146](../sources/s076.md#s146) [S154](../sources/s151.md#s154) [S206](../sources/s151.md#s206) [S212](../sources/s151.md#s212) [S221](../sources/s151.md#s221) [S474](../sources/s451.md#s474) [S567](../sources/s526.md#s567) [S798](../sources/s751.md#s798)
+
+[Catalogue entry](../../research/catalogue/part-10.md#a-bound-for-the-exponent-on-the-even-base) · [Related note](../../proofs/ModularityBridge.md) · [Source record (JSON)](../records/pure-power-of-two-middle-base.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>
@@ -1365,7 +1429,9 @@ The excluded base shapes allow arbitrary further pth-power factors. Separate tes
 
 The equality need not supply the designated singleton, its multiplicity, or the specified right support.
 
-[Catalogue entry](../../Results.md#one-exceptional-prime-in-the-first-base) · [Related note](../../proofs/SingleFreyPrime.md) · [Source record (JSON)](../records/one-exceptional-prime-in-the-first-base.json) · [Index](../CLAIMS.md)
+**Possible sources in related files** · [S011](../sources/s001.md#s011) [S157](../sources/s151.md#s157) [S178](../sources/s151.md#s178) [S331](../sources/s301.md#s331) [S473](../sources/s451.md#s473) [S725](../sources/s676.md#s725) [S729](../sources/s676.md#s729) [S818](../sources/s751.md#s818)
+
+[Catalogue entry](../../research/catalogue/part-09.md#one-exceptional-prime-in-the-first-base) · [Related note](../../proofs/SingleFreyPrime.md) · [Source record (JSON)](../records/one-exceptional-prime-in-the-first-base.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>
@@ -1397,7 +1463,9 @@ This handles arbitrary numbers of odd base divisors in the dyadically dominant b
 
 The complementary primes can carry nearly all the height. An effective bound for p with arbitrary odd part is still missing.
 
-[Catalogue entry](../../Results.md#a-height-bound-when-all-three-exponents-divide-the-even-base) · [Related note](../../proofs/ToricIsogenyHeight.md) · [Source record (JSON)](../records/a-height-bound-when-all-three-exponents-divide-the-even-base.json) · [Index](../CLAIMS.md)
+**Possible sources in related files** · [S033](../sources/s001.md#s033) [S103](../sources/s076.md#s103) [S111](../sources/s076.md#s111) [S116](../sources/s076.md#s116) [S138](../sources/s076.md#s138) [S171](../sources/s151.md#s171) [S177](../sources/s151.md#s177) [S206](../sources/s151.md#s206) [S268](../sources/s226.md#s268) [S297](../sources/s226.md#s297) [S591](../sources/s526.md#s591) [S604](../sources/s601.md#s604) [S696](../sources/s676.md#s696) [S769](../sources/s751.md#s769) [S772](../sources/s751.md#s772) [S779](../sources/s751.md#s779)
+
+[Catalogue entry](../../research/catalogue/part-10.md#a-height-bound-when-all-three-exponents-divide-the-even-base) · [Related note](../../proofs/ToricIsogenyHeight.md) · [Source record (JSON)](../records/a-height-bound-when-all-three-exponents-divide-the-even-base.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>
@@ -1429,6 +1497,8 @@ This comparison gives no bound on p for arbitrary even B. An independent support
 **What this argument left unresolved**
 
 An independent upper bound for the actual log B with smaller growth than the forced lower bound is missing. No primitive equality is excluded here. Per-pair finiteness would still leave small exponents, the infinitely many outside pairs, repeated exponents and the other reduced signatures.
+
+**Sources cited in the record** · [S206](../sources/s151.md#s206)
 
 [Read the note](../../proofs/ToricIsogenyHeight.md#testing-a-superelliptic-upper-bound-on-the-even-base) · [Lean (supporting steps)](../../lean/ThreePowers.lean) · [Source record (JSON)](../records/even-base-superelliptic-height-comparison.json) · [Index](../CLAIMS.md)
 
@@ -1480,7 +1550,9 @@ This eliminates the whole elliptic-quotient branch for every sufficiently large 
 
 The outside-pair threshold includes an ineffective step. The existence of such a quotient for a general fibre remains open.
 
-[Catalogue entry](../../Results.md#finiteness-when-the-frey-variety-has-an-elliptic-quotient) · [Related note](../../proofs/ToricIsogenyHeight.md) · [Source record (JSON)](../records/finiteness-when-the-frey-variety-has-an-elliptic-quotient.json) · [Index](../CLAIMS.md)
+**Possible sources in related files** · [S004](../sources/s001.md#s004) [S033](../sources/s001.md#s033) [S043](../sources/s001.md#s043) [S103](../sources/s076.md#s103) [S111](../sources/s076.md#s111) [S116](../sources/s076.md#s116) [S138](../sources/s076.md#s138) [S146](../sources/s076.md#s146) [S171](../sources/s151.md#s171) [S177](../sources/s151.md#s177) [S206](../sources/s151.md#s206) [S249](../sources/s226.md#s249) [S268](../sources/s226.md#s268) [S282](../sources/s226.md#s282) [S297](../sources/s226.md#s297) [S591](../sources/s526.md#s591) [S604](../sources/s601.md#s604) [S696](../sources/s676.md#s696) [S733](../sources/s676.md#s733) [S769](../sources/s751.md#s769) [S771](../sources/s751.md#s771) [S772](../sources/s751.md#s772) [S779](../sources/s751.md#s779) [S798](../sources/s751.md#s798) [S830](../sources/s826.md#s830)
+
+[Catalogue entry](../../research/catalogue/part-08.md#finiteness-when-the-frey-variety-has-an-elliptic-quotient) · [Related note](../../proofs/ToricIsogenyHeight.md) · [Source record (JSON)](../records/finiteness-when-the-frey-variety-has-an-elliptic-quotient.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>
@@ -1512,6 +1584,8 @@ Eliminates every large target exponent dividing its own base at each fixed irred
 **What this argument left unresolved**
 
 There is no effective maximum height here from fixed-signature finiteness. For p∤Z the finite-flat comparison at a target divisor over the residual characteristic is unavailable. A bound at that fixed coefficient pair for arbitrary Z, the reducible pair (1,1), and a cutoff across unbounded coefficient pairs need other inputs.
+
+**Sources cited in the record** · [S009](../sources/s001.md#s009) [S769](../sources/s751.md#s769) [S798](../sources/s751.md#s798)
 
 [Read the note](../../proofs/TwoFreyTargetPrimes.md#two-torsion-on-every-permitted-reference) · [Computation (supporting steps)](../../scripts/verify_two_frey_target_primes.py) · [Source record (JSON)](../records/bounded-exponent-dividing-the-cubic-target.json) · [Index](../CLAIMS.md)
 
@@ -1565,7 +1639,9 @@ A bound would give finitely many heights for every fixed pair of cube-free parts
 
 For p prime to Z the comparison still needs a consequence of the third global power that excludes each surviving reference. Even the fixed reference at (−1,1) for a=5,b=37 passes the local multiplier tests for unbounded primes with arbitrarily deep local powers at 2. Its controls fail the global target power and are distinguished from the reference at their defect prime. This does not settle the proposed exponent bound. The existing result covers p dividing Z, and the construction leaves the additional conditions when 3 divides Z or an odd companion is a fourth power.
 
-[Catalogue entry](../../Results.md#the-weil-pairing-at-two-for-the-even-target) · [Related note](../../proofs/TwoFreyTargetPrimes.md) · [Computation (supporting steps)](../../scripts/verify_even_cubic_pairing.py) · [Source record (JSON)](../records/pairing-at-two-for-the-even-target.json) · [Index](../CLAIMS.md)
+**Sources cited in the record** · [S063](../sources/s001.md#s063)
+
+[Catalogue entry](../../research/catalogue/part-06.md#the-weil-pairing-at-two-for-the-even-target) · [Related note](../../proofs/TwoFreyTargetPrimes.md) · [Computation (supporting steps)](../../scripts/verify_even_cubic_pairing.py) · [Source record (JSON)](../records/pairing-at-two-for-the-even-target.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>
@@ -1619,7 +1695,9 @@ This eliminates all comparison forms for the stated levels. The source also give
 
 At larger moving levels genuine comparisons can satisfy all the tested signs and small traces. Their prime supports are not forced into those fixed spaces.
 
-[Catalogue entry](../../Results.md#exclusions-from-entire-spaces-of-modular-forms) · [Related note](../../proofs/WholeFreySpaces.md) · [Source record (JSON)](../records/exclusions-from-entire-spaces-of-modular-forms.json) · [Index](../CLAIMS.md)
+**Possible sources in related files** · [S259](../sources/s226.md#s259) [S331](../sources/s301.md#s331) [S461](../sources/s451.md#s461) [S589](../sources/s526.md#s589) [S619](../sources/s601.md#s619) [S805](../sources/s751.md#s805) [S806](../sources/s751.md#s806) [S837](../sources/s826.md#s837)
+
+[Catalogue entry](../../research/catalogue/part-09.md#exclusions-from-entire-spaces-of-modular-forms) · [Related note](../../proofs/WholeFreySpaces.md) · [Source record (JSON)](../records/exclusions-from-entire-spaces-of-modular-forms.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>

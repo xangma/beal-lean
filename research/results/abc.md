@@ -55,6 +55,8 @@ This supplies a uniform effective cutoff for all remaining signatures. Its size 
 
 The external proof is not linked locally. Its constant is too large to discharge the interval above 2^80 by the existing search.
 
+**Sources cited in the record** · [S518](../sources/s451.md#s518) [S519](../sources/s451.md#s519)
+
 [Read the note](../../proofs/AbcExplicit.md) · [Lean (claim)](../../lean/AbcExplicit.lean) · [Source record (JSON)](../records/rational-abc-cutoff-for-beal.json) · [Index](../CLAIMS.md)
 
 <details>
@@ -104,14 +106,16 @@ This would contradict the strict radical bound for any surviving primitive count
 
 The log-radical inequality from H=2^80 stays open. The substantial gap below the conditional cutoff needs a different proof input or changes to the comparison requirements. This investigation covers the stated construction only.
 
-[Catalogue entry](../../Results.md#effective-abc-at-the-beal-search-threshold) · [Related note](../../proofs/AbcProbeBudget.md) · [Source record (JSON)](../records/effective-abc-at-the-beal-search-threshold.json) · [Index](../CLAIMS.md)
+**Sources cited in the record** · [S366](../sources/s301.md#s366) [S389](../sources/s376.md#s389)
+
+[Catalogue entry](../../research/catalogue/part-03.md#effective-abc-at-the-beal-search-threshold) · [Related note](../../proofs/AbcProbeBudget.md) · [Source record (JSON)](../records/effective-abc-at-the-beal-search-threshold.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>
 
 - **Reference** · [github.com](<https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/The-abc-conjecture-December-11-2026/build/main.tex#L123-L136>) — Theorem A gives a six-level tower cutoff for the rational abc inequality.
 - **Reference** · [github.com](<https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/ABC/Effective/Main.lean#L20-L28>) — The formal log&#95;radical&#95;bound uses an explicit threshold. Source inspected, external library not replayed.
-- **Written argument · support** · [Results.md](../../Results.md#effective-abc-at-the-beal-search-threshold) — Conditional finite reduction at every signature. No enumeration or exclusion of the finite remainder.
+- **Written argument · support** · [part-03.md](../../research/catalogue/part-03.md#effective-abc-at-the-beal-search-threshold) — Conditional finite reduction at every signature. No enumeration or exclusion of the finite remainder.
 - **Written argument · support** · [AbcProbeBudget.md](../../proofs/AbcProbeBudget.md#the-conditional-interval) — The linked result smaller-conditional-abc-cutoff-for-three-powers gives a smaller conditional tower. The stated numerical entry conditions remain prohibitive even with the actual deficit.
 - **Written argument · support** · [AbcProbeBudget.md](../../proofs/AbcProbeBudget.md#a-necessary-cost-even-without-the-tower-parameters) — The linked result minimum-size-for-the-one-target-abc-probes rules out reaching 2^80 by tuning parameters with these integer probe and replacement conditions. It supplies no new exclusion of primitive triples.
 
@@ -146,6 +150,8 @@ This excludes applying those conditions throughout the gap from 2^80. It gives n
 **What this argument left unresolved**
 
 A successful proof near 2^80 must change one or more retained conditions or supply a different argument for the interval. The theorem says nothing against another use of the exact powers. It assumes neither abc nor the validity of the external comparison theorem.
+
+**Sources cited in the record** · [S369](../sources/s301.md#s369) [S370](../sources/s301.md#s370) [S375](../sources/s301.md#s375) [S380](../sources/s376.md#s380) [S386](../sources/s376.md#s386) [S390](../sources/s376.md#s390)
 
 [Read the note](../../proofs/AbcProbeBudget.md#a-necessary-cost-even-without-the-tower-parameters) · [Lean (supporting steps)](../../lean/AbcProbeBudget.lean) · [Source record (JSON)](../records/minimum-size-for-the-one-target-abc-probes.json) · [Index](../CLAIMS.md)
 
@@ -200,6 +206,8 @@ This lowers the formal sufficient cutoff simultaneously at all signatures. Even 
 **What this argument left unresolved**
 
 The full external proof has not been replayed here. The much smaller tower is still out of search range. No heights in the finite remainder are discharged by parameter fitting.
+
+**Sources cited in the record** · [S365](../sources/s301.md#s365) [S367](../sources/s301.md#s367) [S368](../sources/s301.md#s368) [S372](../sources/s301.md#s372) [S374](../sources/s301.md#s374)
 
 [Read the note](../../proofs/AbcProbeBudget.md#the-conditional-interval) · [Lean (supporting steps)](../../lean/AbcProbeBudget.lean) · [Source record (JSON)](../records/smaller-conditional-abc-cutoff-for-three-powers.json) · [Index](../CLAIMS.md)
 
@@ -258,6 +266,8 @@ This lowers the earlier all-signature cutoff from the rational abc statement. Th
 **What this argument left unresolved**
 
 The Witt specialization remains a written deduction. The finite interval starting at 2^80 is far beyond the published search.
+
+**Sources cited in the record** · [S520](../sources/s451.md#s520) [S521](../sources/s451.md#s521)
 
 [Read the note](../../proofs/AbcPowerSlots.md) · [Lean (supporting steps)](../../lean/AbcPowerSlots.lean) · [Source record (JSON)](../records/eight-variables-for-three-powers.json) · [Index](../CLAIMS.md)
 
@@ -318,6 +328,8 @@ Improves the uniform absolute height cutoff for all surviving reduced signatures
 **What this argument left unresolved**
 
 The general polynomial clearance and scaling lemma is now in WittTransport.lean. The support bound in this application, the two-stage induction and the external inputs have not been checked together in Lean. The numerical cutoff left a large interval above the search range.
+
+**Sources cited in the record** · [S520](../sources/s451.md#s520)
 
 [Read the note](../../proofs/AbcVanishing.md) · [Lean (supporting steps)](../../lean/AbcVanishing.lean) · [Source record (JSON)](../records/shared-bezout-for-rational-vanishing.json) · [Index](../CLAIMS.md)
 
@@ -382,6 +394,8 @@ The factors W&#95;i allow examples outside the scope of the Beal theorem.
 
 The general polynomial clearance and scaling lemma is now in WittTransport.lean. The support bound in this application, the two-stage induction and the external inputs have not been checked together in Lean. No claim for arbitrary rational abc triples.
 
+**Possible sources in related files** · [S427](../sources/s376.md#s427) [S518](../sources/s451.md#s518) [S520](../sources/s451.md#s520) [S684](../sources/s676.md#s684)
+
 [Read the note](../../proofs/OrdinaryTest.md) · [Lean (supporting steps)](../../lean/OrdinaryTest.lean) · [Source record (JSON)](../records/height-for-three-power-factors.json) · [Index](../CLAIMS.md)
 
 <details>
@@ -433,6 +447,8 @@ This rules out a direct ordinary-polynomial replacement of the two Witt stages a
 
 The normal-form argument is written. Other choices of tests or auxiliary spaces are unrestricted.
 
+**Possible sources in related files** · [S427](../sources/s376.md#s427) [S684](../sources/s676.md#s684)
+
 [Read the note](../../proofs/OrdinaryTest.md) · [Lean (supporting steps)](../../lean/OrdinaryTest.lean) · [Source record (JSON)](../records/ordinary-test-minimum.json) · [Index](../CLAIMS.md)
 
 <details>
@@ -482,6 +498,8 @@ Provides the clearance bound used in the two-stage vanishing argument for three 
 **What this argument left unresolved**
 
 Identifying homogeneous support in the application and transporting the source relation subspace through the two vanishing stages remain written arguments.
+
+**Possible sources in related files** · [S361](../sources/s301.md#s361) [S362](../sources/s301.md#s362) [S363](../sources/s301.md#s363) [S520](../sources/s451.md#s520)
 
 [Read the note](../../proofs/WittTransport.md) · [Lean (claim)](../../lean/WittTransport.lean) · [Source record (JSON)](../records/witt-ratio-polynomial-clearance.json) · [Index](../CLAIMS.md)
 
@@ -535,6 +553,8 @@ This applies to general factors outside the Beal statement. It uses OpenAI’s e
 **What this argument left unresolved**
 
 Written local analysis depends on external spectral results. Lean checks components only. Rescaling alone gives no extra spectral saving or sharp rational abc exponent.
+
+**Sources cited in the record** · [S394](../sources/s376.md#s394) [S395](../sources/s376.md#s395)
 
 [Read the note](../../proofs/SpectralFactors.md) · [Lean (supporting steps)](../../lean/SpectralFactors.lean) · [Source record (JSON)](../records/spectral-loss-for-three-power-factors.json) · [Index](../CLAIMS.md)
 
@@ -595,6 +615,8 @@ Bounds all labels in a potential reduced counterexample without rational abc, ev
 
 The unit and field calculations are written proofs. The finite set of signatures is enormous and an exponent bound alone does not exclude isolated solutions.
 
+**Sources cited in the record** · [S516](../sources/s451.md#s516)
+
 [Read the note](../../proofs/CoupledSiegel.md) · [Lean (supporting steps)](../../lean/CoupledSiegel.lean) · [Source record (JSON)](../records/coupled-siegel-exponent-bounds.json) · [Index](../CLAIMS.md)
 
 <details>
@@ -644,6 +666,8 @@ An improvement within the separate Siegel argument, superseded for Beal by the e
 
 No independent height bound on the bases follows. Number field inputs are written.
 
+**Possible sources in related files** · [S516](../sources/s451.md#s516) [S517](../sources/s451.md#s517)
+
 [Read the note](../../proofs/JointSiegel.md) · [Lean (supporting steps)](../../lean/JointSiegel.lean) · [Source record (JSON)](../records/shared-local-siegel-cost.json) · [Index](../CLAIMS.md)
 
 <details>
@@ -690,6 +714,8 @@ This would force large primes on every term where discarding primes fails at pos
 **What this argument left unresolved**
 
 The external theorem and number field steps have not been linked in Lean. P&#42; may grow and ρ may tend to zero.
+
+**Sources cited in the record** · [S516](../sources/s451.md#s516)
 
 [Read the note](../../proofs/MordellUnits.md#the-least-of-the-largest-base-primes) · [Lean (supporting steps)](../../lean/MordellUnits.lean) · [Source record (JSON)](../records/least-largest-base-prime-at-positive-radical-exponent.json) · [Index](../CLAIMS.md)
 
@@ -748,6 +774,8 @@ Includes a sextic over a field of degree at most 14 for m=7. It also applies to 
 
 Growing m or W is uncontrolled. The field and external curve height statements are written inputs.
 
+**Sources cited in the record** · [S514](../sources/s451.md#s514)
+
 [Read the note](../../proofs/MordellUnits.md#a-smaller-field-for-the-quartic-descent) · [Lean (supporting steps)](../../lean/MordellUnits.lean) · [Source record (JSON)](../records/mordell-for-quartic-traces.json) · [Index](../CLAIMS.md)
 
 <details>
@@ -793,6 +821,8 @@ A positive result could allow a fixed-signature search without the earlier endom
 
 Good reduction of the full curve and recovery from unmarked models have not been established.
 
+**Sources cited in the record** · [S512](../sources/s451.md#s512) [S513](../sources/s451.md#s513)
+
 [Read the note](../../proofs/MordellUnits.md#what-shafarevich-controls) · [Source record (JSON)](../records/shafarevich-for-the-cyclic-curve.json) · [Index](../CLAIMS.md)
 
 <details>
@@ -833,6 +863,8 @@ This would give log log H ≪ k^max(b,2) d. At a minimizing base it would imply 
 **What this argument left unresolved**
 
 The external theorem and number field steps have not been replayed locally. This estimate allows growth of all three prime supports.
+
+**Sources cited in the record** · [S516](../sources/s451.md#s516) [S517](../sources/s451.md#s517)
 
 [Read the note](../../proofs/MordellUnits.md#a-genus-zero-application) · [Lean (supporting steps)](../../lean/MordellUnits.lean) · [Source record (JSON)](../records/uniform-height-for-binomial-difference-units.json) · [Index](../CLAIMS.md)
 

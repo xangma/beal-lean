@@ -73,7 +73,9 @@ This would bound a specific label on the entire least-height square branch, wher
 
 The normalized e-levels are twice disjoint nonempty odd products on C and A, each containing a prime above 3 outside D. At s or r the retained odd primes move to E. Formula (3) still needs one bounded trace degree when 3 is removed. When D=2, 3∤E and e∤v₃(C), 3 is retained on the plus curve and the other trace is zero. The global equalities O+K=Cˢ and |O−K|=Aʳ would need to restrict separate targets or their primes beyond these local conditions. No D-only bound or exclusion of a Beal equality follows.
 
-[Catalogue entry](../../Results.md#the-even-exponent-from-the-two-signed-half-curves) · [Related note](../../proofs/ReciprocalWitnesses.md) · [Source record (JSON)](../records/even-exponent-from-the-two-signed-half-curves.json) · [Index](../CLAIMS.md)
+**Possible sources in related files** · [S137](../sources/s076.md#s137) [S145](../sources/s076.md#s145) [S151](../sources/s151.md#s151) [S164](../sources/s151.md#s164) [S184](../sources/s151.md#s184) [S206](../sources/s151.md#s206) [S211](../sources/s151.md#s211) [S279](../sources/s226.md#s279) [S291](../sources/s226.md#s291) [S293](../sources/s226.md#s293) [S316](../sources/s301.md#s316) [S317](../sources/s301.md#s317) [S332](../sources/s301.md#s332) [S442](../sources/s376.md#s442) [S465](../sources/s451.md#s465) [S481](../sources/s451.md#s481) [S484](../sources/s451.md#s484) [S530](../sources/s526.md#s530) [S539](../sources/s526.md#s539) [S595](../sources/s526.md#s595) [S596](../sources/s526.md#s596) [S603](../sources/s601.md#s603) [S609](../sources/s601.md#s609) [S610](../sources/s601.md#s610) [S613](../sources/s601.md#s613) [S614](../sources/s601.md#s614) [S645](../sources/s601.md#s645) [S692](../sources/s676.md#s692) [S739](../sources/s676.md#s739) [S764](../sources/s751.md#s764) [S766](../sources/s751.md#s766) [S767](../sources/s751.md#s767) [S769](../sources/s751.md#s769) [S803](../sources/s751.md#s803) [S828](../sources/s826.md#s828)
+
+[Catalogue entry](../../research/catalogue/part-03.md#the-even-exponent-from-the-two-signed-half-curves) · [Related note](../../proofs/ReciprocalWitnesses.md) · [Source record (JSON)](../records/even-exponent-from-the-two-signed-half-curves.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>
@@ -122,14 +124,16 @@ The equality supplies an actual prime divisor of the designated base on ten cand
 
 To exclude any further row one must show that an actual forced base prime is incompatible with every target allowed by the original equality. The other rows, higher height ranges and unrestricted coefficient problem remain.
 
-[Catalogue entry](../../Results.md#forced-divisors-on-the-52-reciprocal-witness-equations) · [Related note](../../proofs/ReciprocalWitnesses.md) · [Computation (claim)](../../scripts/verify_forced_frey_divisor.py) · [Source record (JSON)](../records/forced-divisors-on-the-reciprocal-witness-equations.json) · [Index](../CLAIMS.md)
+**Possible sources in related files** · [S539](../sources/s526.md#s539) [S603](../sources/s601.md#s603) [S609](../sources/s601.md#s609) [S614](../sources/s601.md#s614) [S645](../sources/s601.md#s645) [S769](../sources/s751.md#s769)
+
+[Catalogue entry](../../research/catalogue/part-05.md#forced-divisors-on-the-52-reciprocal-witness-equations) · [Related note](../../proofs/ReciprocalWitnesses.md) · [Computation (claim)](../../scripts/verify_forced_frey_divisor.py) · [Source record (JSON)](../records/forced-divisors-on-the-reciprocal-witness-equations.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>
 
 - **Computation · claim** · [verify_forced_frey_divisor.py](../../scripts/verify_forced_frey_divisor.py) — Exact finite-field test for a forced prime dividing A. It verifies every row-prime entry and the absence of further entries in this range.
   - All 52 coefficient rows; all primes p&lt;s&lt;p^4 with s≡1 modulo p; every p-th power residue including zero.
-- **Written argument · support** · [Results.md](../../Results.md#forced-divisors-on-the-52-reciprocal-witness-equations) — The axis and A=1 tests are equivalent to the asserted local condition.
+- **Written argument · support** · [part-05.md](../../research/catalogue/part-05.md#forced-divisors-on-the-52-reciprocal-witness-equations) — The axis and A=1 tests are equivalent to the asserted local condition.
 
 Recorded checks from the repository root
 
@@ -173,7 +177,9 @@ The prime on V would survive in the prime-to-p conductor when U is designated, w
 
 Above R³, any unresolved case has a nonsquare odd term and G=1. Through R⁵ the possible failures obey the 52-equation classification with label 5 or 7. At unrestricted height an ordinary pair on this remaining geometry can lose its only forward witness at its own characteristic or carry only small labels. Even a reciprocal pair leaves the forbidden base divisor unforced.
 
-[Catalogue entry](../../Results.md#a-witness-away-from-the-prime-label-on-a-detecting-pair) · [Related note](../../proofs/ReciprocalWitnesses.md) · [Source record (JSON)](../records/off-diagonal-witness-on-a-mutually-detecting-pair.json) · [Index](../CLAIMS.md)
+**Possible sources in related files** · [S155](../sources/s151.md#s155) [S206](../sources/s151.md#s206) [S211](../sources/s151.md#s211) [S273](../sources/s226.md#s273) [S293](../sources/s226.md#s293) [S332](../sources/s301.md#s332) [S484](../sources/s451.md#s484) [S539](../sources/s526.md#s539) [S603](../sources/s601.md#s603) [S608](../sources/s601.md#s608) [S609](../sources/s601.md#s609) [S610](../sources/s601.md#s610) [S614](../sources/s601.md#s614) [S645](../sources/s601.md#s645) [S769](../sources/s751.md#s769) [S770](../sources/s751.md#s770) [S818](../sources/s751.md#s818)
+
+[Catalogue entry](../../research/catalogue/part-01.md#a-witness-away-from-the-prime-label-on-a-detecting-pair) · [Related note](../../proofs/ReciprocalWitnesses.md) · [Source record (JSON)](../records/off-diagonal-witness-on-a-mutually-detecting-pair.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>
@@ -222,7 +228,9 @@ Supplies an odd retained prime away from the characteristic on the same partner 
 
 The 52 equations give qualitative finiteness only. Within R³&lt;H≤R⁵ the remaining failures would have a nonsquare odd term and all three original powers. At greater height the case with a nonsquare odd term stays open in general. The subsequent all-height proof for two odd squares includes every G=2 equality. A forbidden base divisor remains unforced.
 
-[Catalogue entry](../../Results.md#a-witness-away-from-the-prime-label-on-a-detecting-pair) · [Related note](../../proofs/ReciprocalWitnesses.md) · [Lean (supporting steps)](../../lean/ReciprocalWitnesses.lean) · [Computation (supporting steps)](../../scripts/verify_full_support.py) · [Source record (JSON)](../records/reciprocal-witnesses-at-bounded-radical-quality.json) · [Index](../CLAIMS.md)
+**Sources cited in the record** · [S539](../sources/s526.md#s539) [S603](../sources/s601.md#s603) [S645](../sources/s601.md#s645) [S769](../sources/s751.md#s769)
+
+[Catalogue entry](../../research/catalogue/part-01.md#a-witness-away-from-the-prime-label-on-a-detecting-pair) · [Related note](../../proofs/ReciprocalWitnesses.md) · [Lean (supporting steps)](../../lean/ReciprocalWitnesses.lean) · [Computation (supporting steps)](../../scripts/verify_full_support.py) · [Source record (JSON)](../records/reciprocal-witnesses-at-bounded-radical-quality.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>
@@ -292,7 +300,9 @@ The forward and reverse primes exist on the same pair at all heights on G=2, in 
 
 A reciprocal pair does not yet force an actual prime divisor of the chosen base w into its forbidden set. The reverse prime has no prescribed Frobenius or residue modulo p and may equal f. The all-height reciprocal-pair question for G=1 remains open outside the previously established ranges. The witnesses alone exclude no primitive Beal equality.
 
-[Catalogue entry](../../Results.md#reciprocal-witnesses-on-the-square-branch-at-every-height) · [Related note](../../proofs/ReciprocalWitnesses.md) · [Lean (supporting steps)](../../lean/SquareBranchWitnesses.lean) · [Computation (supporting steps)](../../scripts/verify_common_multiplicity.py) · [Source record (JSON)](../records/reciprocal-witnesses-on-the-square-branch-at-every-height.json) · [Index](../CLAIMS.md)
+**Sources cited in the record** · [S609](../sources/s601.md#s609) [S614](../sources/s601.md#s614)
+
+[Catalogue entry](../../research/catalogue/part-03.md#reciprocal-witnesses-on-the-square-branch-at-every-height) · [Related note](../../proofs/ReciprocalWitnesses.md) · [Lean (supporting steps)](../../lean/SquareBranchWitnesses.lean) · [Computation (supporting steps)](../../scripts/verify_common_multiplicity.py) · [Source record (JSON)](../records/reciprocal-witnesses-on-the-square-branch-at-every-height.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>
@@ -358,7 +368,9 @@ Eliminates the entire 52-equation residual family left at finiteness in reciproc
 
 Equations in the 52-parameter family with v₂(2^j 3^k C^p)≤4 (where (-1)^5+5²·1^5=2³·3 and (-1)^7+7²·1^7=2⁴·3 are actual solutions) and the regime H&gt;R⁵ (where forced-divisor / height-bound reductions require sharper radical bounds) remain open; Corollary B also inherits the bounded search and small-exponent prerequisites of ReciprocalWitnesses.md.
 
-[Catalogue entry](../../Results.md#elimination-of-all-52-reciprocal-witness-equations-at-dyadic-depth-at-least-5) · [Related note](../../proofs/ReciprocalWitnessesV2.md) · [Lean (supporting steps)](../../lean/ReciprocalWitnessesV2.lean) · [Computation (supporting steps)](../../scripts/verify_reciprocal_witnesses_v2.py) · [Source record (JSON)](../records/reciprocal-witnesses-v2-ge-5.json) · [Index](../CLAIMS.md)
+**Sources cited in the record** · [S005](../sources/s001.md#s005) [S254](../sources/s226.md#s254)
+
+[Catalogue entry](../../research/catalogue/part-01.md#elimination-of-all-52-reciprocal-witness-equations-at-dyadic-depth-at-least-5) · [Related note](../../proofs/ReciprocalWitnessesV2.md) · [Lean (supporting steps)](../../lean/ReciprocalWitnessesV2.lean) · [Computation (supporting steps)](../../scripts/verify_reciprocal_witnesses_v2.py) · [Source record (JSON)](../records/reciprocal-witnesses-v2-ge-5.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>
@@ -410,6 +422,8 @@ Such a margin, combined with an independently proved upper estimate H≤K R^(3/2
 
 The established sources leave (3,5,7), (3,4,11), and (3,3,q) for primes q&gt;10^9 congruent to 1 modulo 3 outside the four Chen–Siksek lists. A radical improvement on those cases or verified exclusions of them would complete this step. Even a uniform 1/156 margin still needs an independent effective height estimate and the remaining finite check.
 
+**Possible sources in related files** · [S020](../sources/s001.md#s020) [S101](../sources/s076.md#s101) [S103](../sources/s076.md#s103) [S125](../sources/s076.md#s125) [S152](../sources/s151.md#s152) [S155](../sources/s151.md#s155) [S208](../sources/s151.md#s208) [S211](../sources/s151.md#s211) [S218](../sources/s151.md#s218) [S226](../sources/s226.md#s226) [S235](../sources/s226.md#s235) [S270](../sources/s226.md#s270) [S302](../sources/s301.md#s302) [S316](../sources/s301.md#s316) [S325](../sources/s301.md#s325) [S336](../sources/s301.md#s336) [S339](../sources/s301.md#s339) [S341](../sources/s301.md#s341) [S348](../sources/s301.md#s348) [S597](../sources/s526.md#s597) [S603](../sources/s601.md#s603) [S613](../sources/s601.md#s613) [S620](../sources/s601.md#s620) [S621](../sources/s601.md#s621) [S645](../sources/s601.md#s645) [S661](../sources/s601.md#s661) [S722](../sources/s676.md#s722) [S789](../sources/s751.md#s789)
+
 [Read the note](../../proofs/ReciprocalRadical.md#what-the-newer-inputs-would-change) · [Source record (JSON)](../records/radical-below-two-thirds.json) · [Index](../CLAIMS.md)
 
 <details>
@@ -451,6 +465,8 @@ This gives a uniform radical bound below two thirds on the complement. There an 
 **What this argument left unresolved**
 
 The three exceptional sets prevent this reciprocal-sum argument from giving the asserted margin globally. The preprint-dependent conclusions and any stronger GRH-dependent margin are separate from the proved claim. An independent height upper bound remains necessary even on the complement.
+
+**Possible sources in related files** · [S125](../sources/s076.md#s125) [S152](../sources/s151.md#s152) [S211](../sources/s151.md#s211) [S218](../sources/s151.md#s218) [S226](../sources/s226.md#s226) [S270](../sources/s226.md#s270) [S316](../sources/s301.md#s316) [S325](../sources/s301.md#s325) [S336](../sources/s301.md#s336) [S339](../sources/s301.md#s339) [S341](../sources/s301.md#s341) [S597](../sources/s526.md#s597) [S603](../sources/s601.md#s603) [S613](../sources/s601.md#s613) [S645](../sources/s601.md#s645) [S789](../sources/s751.md#s789)
 
 [Read the note](../../proofs/ReciprocalRadical.md#the-partition) · [Lean (supporting steps)](../../lean/Beal.lean) · [Computation (supporting steps)](../../scripts/verify_reciprocal_radical.py) · [Source record (JSON)](../records/reciprocal-radical-partition.json) · [Index](../CLAIMS.md)
 
@@ -504,7 +520,9 @@ Strengthens the two-term bound on total witness failure to all three terms, clos
 
 At fixed D, Darmon–Granville Theorem 2 on the bounded signatures (r₁,r₂,r₃)≤(4M(D))^g still yields no effective height cutoff or exclusion of isolated equalities, D may vary, and the complementary retained-prime branch still needs a forbidden divisor forced onto the designated base.
 
-[Catalogue entry](../../Results.md#all-three-exponents-after-failure-at-every-label) · [Related note](../../proofs/AllThreeTotalFailure.md) · [Lean (supporting steps)](../../lean/AllThreeTotalFailure.lean) · [Source record (JSON)](../records/all-three-exponents-after-total-witness-failure.json) · [Index](../CLAIMS.md)
+**Sources cited in the record** · [S645](../sources/s601.md#s645)
+
+[Catalogue entry](../../research/catalogue/part-05.md#all-three-exponents-after-failure-at-every-label) · [Related note](../../proofs/AllThreeTotalFailure.md) · [Lean (supporting steps)](../../lean/AllThreeTotalFailure.lean) · [Source record (JSON)](../records/all-three-exponents-after-total-witness-failure.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>
@@ -566,7 +584,9 @@ In the residual configuration where the exceptional characteristics have even de
 
 This strengthens the exponent bound in the stated residual system. The fixed-D height projection is qualitative. Neither comparison forces a classical forbidden divisor or excludes a primitive equality.
 
-[Catalogue entry](../../Results.md#two-bounded-exponents-after-failure-at-every-disjoint-label) · [Related note](../../proofs/DisjointWitnessFailure.md) · [Lean (supporting steps)](../../lean/DisjointWitnessFailure.lean) · [Source record (JSON)](../records/both-odd-term-exponents-after-disjoint-witness-failure.json) · [Index](../CLAIMS.md)
+**Possible sources in related files** · [S137](../sources/s076.md#s137) [S332](../sources/s301.md#s332) [S688](../sources/s676.md#s688) [S769](../sources/s751.md#s769)
+
+[Catalogue entry](../../research/catalogue/part-03.md#two-bounded-exponents-after-failure-at-every-disjoint-label) · [Related note](../../proofs/DisjointWitnessFailure.md) · [Lean (supporting steps)](../../lean/DisjointWitnessFailure.lean) · [Source record (JSON)](../records/both-odd-term-exponents-after-disjoint-witness-failure.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>
@@ -615,7 +635,9 @@ Proves the disjoint-label disjunction at all heights, including a globally least
 
 The fixed-D finiteness argument supplies no effective height ceiling or exclusion of isolated heights. D may vary. The shared-prime-exponent branch retains its prior scope, and the complementary retained-prime branch still needs a forbidden prime divisor on the same designated base.
 
-[Catalogue entry](../../Results.md#two-bounded-exponents-after-failure-at-every-disjoint-label) · [Related note](../../proofs/DisjointWitnessFailure.md) · [Lean (supporting steps)](../../lean/DisjointWitnessFailure.lean) · [Computation (supporting steps)](../../scripts/verify_square_target_levels.py) · [Source record (JSON)](../records/two-bounded-exponents-after-disjoint-witness-failure.json) · [Index](../CLAIMS.md)
+**Possible sources in related files** · [S089](../sources/s076.md#s089) [S099](../sources/s076.md#s099) [S137](../sources/s076.md#s137) [S157](../sources/s151.md#s157) [S206](../sources/s151.md#s206) [S211](../sources/s151.md#s211) [S273](../sources/s226.md#s273) [S291](../sources/s226.md#s291) [S293](../sources/s226.md#s293) [S316](../sources/s301.md#s316) [S317](../sources/s301.md#s317) [S331](../sources/s301.md#s331) [S332](../sources/s301.md#s332) [S453](../sources/s451.md#s453) [S457](../sources/s451.md#s457) [S459](../sources/s451.md#s459) [S466](../sources/s451.md#s466) [S484](../sources/s451.md#s484) [S538](../sources/s526.md#s538) [S539](../sources/s526.md#s539) [S590](../sources/s526.md#s590) [S595](../sources/s526.md#s595) [S608](../sources/s601.md#s608) [S610](../sources/s601.md#s610) [S618](../sources/s601.md#s618) [S688](../sources/s676.md#s688) [S725](../sources/s676.md#s725) [S727](../sources/s676.md#s727) [S728](../sources/s676.md#s728) [S764](../sources/s751.md#s764) [S767](../sources/s751.md#s767) [S768](../sources/s751.md#s768) [S769](../sources/s751.md#s769) [S770](../sources/s751.md#s770) [S818](../sources/s751.md#s818) [S828](../sources/s826.md#s828) [S837](../sources/s826.md#s837)
+
+[Catalogue entry](../../research/catalogue/part-03.md#two-bounded-exponents-after-failure-at-every-disjoint-label) · [Related note](../../proofs/DisjointWitnessFailure.md) · [Lean (supporting steps)](../../lean/DisjointWitnessFailure.lean) · [Computation (supporting steps)](../../scripts/verify_square_target_levels.py) · [Source record (JSON)](../records/two-bounded-exponents-after-disjoint-witness-failure.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>
@@ -680,7 +702,9 @@ Covers every primitive counterexample with freely varying exponents, signs, prim
 
 Fixed-D finiteness on the total-failure branch provides no effective height cutoff or exclusion of isolated equalities, D may vary, and the complementary retained-prime branch still needs an actual forbidden divisor forced onto the designated base.
 
-[Catalogue entry](../../Results.md#a-retained-prime-or-two-bounded-exponents-for-every-equality) · [Related note](../../proofs/TotalWitnessFailure.md) · [Lean (supporting steps)](../../lean/TotalWitnessFailure.lean) · [Computation (supporting steps)](../../scripts/verify_common_multiplicity.py) · [Source record (JSON)](../records/two-bounded-exponents-after-total-witness-failure.json) · [Index](../CLAIMS.md)
+**Possible sources in related files** · [S120](../sources/s076.md#s120) [S137](../sources/s076.md#s137) [S172](../sources/s151.md#s172) [S206](../sources/s151.md#s206) [S291](../sources/s226.md#s291) [S293](../sources/s226.md#s293) [S316](../sources/s301.md#s316) [S317](../sources/s301.md#s317) [S320](../sources/s301.md#s320) [S332](../sources/s301.md#s332) [S484](../sources/s451.md#s484) [S538](../sources/s526.md#s538) [S539](../sources/s526.md#s539) [S595](../sources/s526.md#s595) [S603](../sources/s601.md#s603) [S610](../sources/s601.md#s610) [S688](../sources/s676.md#s688) [S720](../sources/s676.md#s720) [S725](../sources/s676.md#s725) [S764](../sources/s751.md#s764) [S767](../sources/s751.md#s767) [S769](../sources/s751.md#s769) [S770](../sources/s751.md#s770) [S828](../sources/s826.md#s828)
+
+[Catalogue entry](../../research/catalogue/part-03.md#a-retained-prime-or-two-bounded-exponents-for-every-equality) · [Related note](../../proofs/TotalWitnessFailure.md) · [Lean (supporting steps)](../../lean/TotalWitnessFailure.lean) · [Computation (supporting steps)](../../scripts/verify_common_multiplicity.py) · [Source record (JSON)](../records/two-bounded-exponents-after-total-witness-failure.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>
@@ -747,7 +771,9 @@ Uses BGMP's cyclotomic criterion and Dorais–Klyve's Wieferich bound to collaps
 
 Unshared odd-term labels p∈{1093,3511} with p∤v&#95;2(E) and even label 3 or 4 remain open under total witness failure even at small D (e.g. D∈{3,6}). Making the fixed-D Darmon–Granville height ceiling effective, allowing D to vary, and forcing a forbidden prime divisor on the complementary retained-prime branch also remain open.
 
-[Catalogue entry](../../Results.md#wieferich-restrictions-on-total-witness-failure) · [Related note](../../proofs/WieferichTotalFailure.md) · [Lean (supporting steps)](../../lean/WieferichTotalFailure.lean) · [Computation (supporting steps)](../../scripts/verify_wieferich_even_label.py) · [Source record (JSON)](../records/wieferich-restrictions-on-total-witness-failure.json) · [Index](../CLAIMS.md)
+**Sources cited in the record** · [S270](../sources/s226.md#s270) [S273](../sources/s226.md#s273) [S322](../sources/s301.md#s322)
+
+[Catalogue entry](../../research/catalogue/part-05.md#wieferich-restrictions-on-total-witness-failure) · [Related note](../../proofs/WieferichTotalFailure.md) · [Lean (supporting steps)](../../lean/WieferichTotalFailure.lean) · [Computation (supporting steps)](../../scripts/verify_wieferich_even_label.py) · [Source record (JSON)](../records/wieferich-restrictions-on-total-witness-failure.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>
@@ -798,6 +824,8 @@ Gives an explicit all-placement order test on each genuine reciprocal designatio
 **What this argument left unresolved**
 
 The order of the scalar, and even the occurrence of p-torsion elsewhere in the full unit group of the base, remains unforced in a genuine least equality. The controls do not refute the existential same-base claim.
+
+**Sources cited in the record** · [S332](../sources/s301.md#s332)
 
 [Read the note](../../proofs/WitnessedBaseOrders.md) · [Lean (supporting steps)](../../lean/WitnessedBaseOrders.lean) · [Computation (supporting steps)](../../scripts/verify_witnessed_base_orders.py) · [Source record (JSON)](../records/companion-root-subgroup-in-the-two-square-norms.json) · [Index](../CLAIMS.md)
 
@@ -856,6 +884,8 @@ This proves a limitation of the norm test on the field of each actual seed. The 
 
 The replacement element generally has higher θ-coefficients. A proof on the actual equality must use the vanishing of all of them together with the two global companion powers on the same sparse element. This theorem does not construct a new three-power equality, yield a height cutoff or place an incompatible Frobenius on an actual divisor.
 
+**Sources cited in the record** · [S503](../sources/s451.md#s503) [S769](../sources/s751.md#s769)
+
 [Read the note](../../proofs/WitnessedNormIdeals.md#replacing-the-primes-while-keeping-the-global-power-class) · [Computation (supporting steps)](../../scripts/verify_witnessed_norm_ideals.py) · [Source record (JSON)](../records/ray-replacement-for-the-witnessed-norm-generator.json) · [Index](../CLAIMS.md)
 
 <details>
@@ -907,6 +937,8 @@ Bounded q bounds all three labels when the two companions are cubes outside six.
 
 The two least primes can both miss the target when the cube and fourth power are in the surviving placement. With arbitrary companions the level or the trace degree can grow. A bounded exponent gives fixed-signature finiteness and leaves isolated points open.
 
+**Sources cited in the record** · [S009](../sources/s001.md#s009) [S789](../sources/s751.md#s789)
+
 [Read the note](../../proofs/TwoWitnessExponents.md#when-the-companions-put-a-bound-on-the-target) · [Lean (supporting steps)](../../lean/ThreePowers.lean) · [Source record (JSON)](../records/largest-exponent-with-cubic-or-quartic-companions.json) · [Index](../CLAIMS.md)
 
 <details>
@@ -955,6 +987,8 @@ Even simultaneous removal of the two prescribed least witnesses cannot bound a t
 
 Every constructed triple fails the third global power at s. No example here refutes a bound for actual primitive Beal equalities or decides whether their own trace degrees can grow this way.
 
+**Possible sources in related files** · [S009](../sources/s001.md#s009) [S109](../sources/s076.md#s109) [S178](../sources/s151.md#s178) [S271](../sources/s226.md#s271) [S331](../sources/s301.md#s331) [S346](../sources/s301.md#s346) [S429](../sources/s376.md#s429) [S470](../sources/s451.md#s470) [S482](../sources/s451.md#s482) [S539](../sources/s526.md#s539) [S629](../sources/s601.md#s629) [S645](../sources/s601.md#s645) [S789](../sources/s751.md#s789) [S837](../sources/s826.md#s837)
+
 [Read the note](../../proofs/TwoWitnessExponents.md#fixed-least-witnesses-and-unbounded-trace-degrees) · [Lean (supporting steps)](../../lean/ThreePowers.lean) · [Computation (supporting steps)](../../scripts/verify_two_witness_exponents.py) · [Source record (JSON)](../records/unbounded-trace-degrees-at-two-fixed-witnesses.json) · [Index](../CLAIMS.md)
 
 <details>
@@ -1002,7 +1036,9 @@ The equality specifies a common root to full precision at w. Its full orbit in t
 
 A partial orbit would need a global relation selecting its places. If p divides rs the per-place proof does not apply. The existence of a forbidden divisor and an unconditional height bound both remain open.
 
-[Catalogue entry](../../Results.md#what-companion-reciprocity-at-a-base-prime-decides) · [Related note](../../proofs/FreyWitnessFrobenius.md) · [Lean (supporting steps)](../../lean/ThreePowers.lean) · [Source record (JSON)](../records/companion-reciprocity-at-each-base-prime.json) · [Index](../CLAIMS.md)
+**Possible sources in related files** · [S089](../sources/s076.md#s089) [S099](../sources/s076.md#s099) [S157](../sources/s151.md#s157) [S211](../sources/s151.md#s211) [S331](../sources/s301.md#s331) [S453](../sources/s451.md#s453) [S457](../sources/s451.md#s457) [S459](../sources/s451.md#s459) [S466](../sources/s451.md#s466) [S590](../sources/s526.md#s590) [S618](../sources/s601.md#s618) [S725](../sources/s676.md#s725) [S727](../sources/s676.md#s727) [S728](../sources/s676.md#s728) [S768](../sources/s751.md#s768) [S837](../sources/s826.md#s837)
+
+[Catalogue entry](../../research/catalogue/part-07.md#what-companion-reciprocity-at-a-base-prime-decides) · [Related note](../../proofs/FreyWitnessFrobenius.md) · [Lean (supporting steps)](../../lean/ThreePowers.lean) · [Source record (JSON)](../records/companion-reciprocity-at-each-base-prime.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>
@@ -1051,6 +1087,8 @@ Either the radical estimate holds or the equality supplies actual witnesses for 
 **What this argument left unresolved**
 
 There is no implication here forcing a prime divisor q of the designated base into its forbidden set. The witness ℓ divides a companion coefficient, so it is distinct from every such q. The complementary small-radical branch still needs an effective height bound or a separate exclusion.
+
+**Sources cited in the record** · [S211](../sources/s151.md#s211) [S309](../sources/s301.md#s309)
 
 [Read the note](../../proofs/FreyWitnessFrobenius.md#a-cube-base-supplies-a-retained-prime) · [Lean (supporting steps)](../../lean/Beal.lean) · [Source record (JSON)](../records/cubic-primes-retained-on-the-radical-exceptions.json) · [Index](../CLAIMS.md)
 
@@ -1113,7 +1151,9 @@ This would contradict the forbidden-divisor theorem for that same choice and exc
 
 The Frobenius condition is open even where the odd height base has a proved divisor one modulo its exponent and the companions supply retained witnesses. Throughout H≤rad(XYH)^5 a retained witness is guaranteed, but a suitable residue on that same base is open in general, including the reciprocal-witness ranges. At greater radical quality the earlier exponent-product tests cover additional cases. The companion orbit product cancels in its coprime range.
 
-[Catalogue entry](../../Results.md#what-companion-reciprocity-at-a-base-prime-decides) · [Related note](../../proofs/FreyWitnessFrobenius.md) · [Source record (JSON)](../records/force-forbidden-base-divisor.json) · [Index](../CLAIMS.md)
+**Possible sources in related files** · [S089](../sources/s076.md#s089) [S099](../sources/s076.md#s099) [S103](../sources/s076.md#s103) [S137](../sources/s076.md#s137) [S157](../sources/s151.md#s157) [S211](../sources/s151.md#s211) [S273](../sources/s226.md#s273) [S297](../sources/s226.md#s297) [S298](../sources/s226.md#s298) [S331](../sources/s301.md#s331) [S332](../sources/s301.md#s332) [S453](../sources/s451.md#s453) [S457](../sources/s451.md#s457) [S459](../sources/s451.md#s459) [S464](../sources/s451.md#s464) [S466](../sources/s451.md#s466) [S539](../sources/s526.md#s539) [S574](../sources/s526.md#s574) [S590](../sources/s526.md#s590) [S603](../sources/s601.md#s603) [S608](../sources/s601.md#s608) [S609](../sources/s601.md#s609) [S614](../sources/s601.md#s614) [S618](../sources/s601.md#s618) [S645](../sources/s601.md#s645) [S686](../sources/s676.md#s686) [S725](../sources/s676.md#s725) [S727](../sources/s676.md#s727) [S728](../sources/s676.md#s728) [S768](../sources/s751.md#s768) [S769](../sources/s751.md#s769) [S770](../sources/s751.md#s770) [S810](../sources/s751.md#s810) [S818](../sources/s751.md#s818) [S837](../sources/s826.md#s837)
+
+[Catalogue entry](../../research/catalogue/part-07.md#what-companion-reciprocity-at-a-base-prime-decides) · [Related note](../../proofs/FreyWitnessFrobenius.md) · [Source record (JSON)](../records/force-forbidden-base-divisor.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>
@@ -1123,7 +1163,7 @@ The Frobenius condition is open even where the odd height base has a proved divi
 - **Written argument · support** · [FreyWitnessFrobenius.md](../../proofs/FreyWitnessFrobenius.md#a-cube-base-supplies-a-retained-prime) — On every least counterexample with H^103≤rad(ABC)^156, each cube-labelled term supplies retained primes for the largest prime exponent p, including Wieferich p. These primes divide a companion to the term labelled p.
 - **Written argument · support** · [FreyWitnessFrobenius.md](../../proofs/FreyWitnessFrobenius.md#retained-primes-from-large-exponent-products) — For any designated prime label p≥5, let h be the least different label. The retained witness exists if ph≥10000 log H, or if p occurs twice and ph log p≥log H. The prime divides a companion term and supplies the input to the forbidden-divisor theorem.
 - **Written argument · support** · [ReciprocalWitnesses.md](../../proofs/ReciprocalWitnesses.md#two-ranges-with-a-reciprocal-pair) — For every H≤rad(XYH)^5 there is a choice of prime label p≥5 and retained companion prime ℓ≥5 different from p. If H≤rad(XYH)^3, or if the stripped product is square and H≤rad(XYH)^5, the same pair also supplies an actual prime q≥5 on the designated base whose multiplicity is indivisible by the companion label. Its congruence and Frobenius at p are undetermined.
-- **Counterexample · support** · [Results.md](../../Results.md#a-witness-away-from-the-prime-label-on-a-detecting-pair) — With a square allowed on the third term, H≤R³ and the same pair has reciprocal witnesses ℓ=101 and q=5. Neither prime of the seventh-power base is one modulo seven. The example tests the inference from the pair alone and fails the third-power hypothesis.
+- **Counterexample · support** · [part-01.md](../../research/catalogue/part-01.md#a-witness-away-from-the-prime-label-on-a-detecting-pair) — With a square allowed on the third term, H≤R³ and the same pair has reciprocal witnesses ℓ=101 and q=5. Neither prime of the seventh-power base is one modulo seven. The example tests the inference from the pair alone and fails the third-power hypothesis.
   - 1414³+2213459²=65⁷ with 1414=2·7·101, 2213459=479·4621 and 65=5·13.
 - **Written argument · support** · [DescendedLehmerObstructions.md](../../proofs/DescendedLehmerObstructions.md#an-order-prime-divisor-of-the-height-base) — On the uncorrected odd-height branch with one obstruction on each prefactor, the height designation supplies both tame companion witnesses and an actual q|C with q≡1 mod 2p. Its membership in a forbidden set remains open.
 - **Written argument · support** · [HeightBaseFrobenius.md](../../proofs/HeightBaseFrobenius.md#what-the-witness-comparison-would-require) — Above the square-class cutoff the norm determines the symplectic Frey class at each eligible actual height-base prime for either parity. On the odd branch with two signed cofactor powers the oriented sum has an additional term at primes outside the equality. The action of every comparison target at an actual divisor remains to be constrained.
@@ -1163,7 +1203,9 @@ This excludes all designated bases containing a prime in the specified set, at a
 
 A particular w can avoid the whole set. The three powers would have to force some forbidden divisor to occur to give a contradiction.
 
-[Catalogue entry](../../Results.md#prime-divisors-excluded-from-the-designated-base) · [Related note](../../proofs/FreyWitnessFrobenius.md) · [Lean (supporting steps)](../../lean/ThreePowers.lean) · [Computation (supporting steps)](../../scripts/verify_witness_frobenius.gp) · [Source record (JSON)](../records/frey-forbidden-base-divisors.json) · [Index](../CLAIMS.md)
+**Possible sources in related files** · [S089](../sources/s076.md#s089) [S099](../sources/s076.md#s099) [S157](../sources/s151.md#s157) [S211](../sources/s151.md#s211) [S331](../sources/s301.md#s331) [S453](../sources/s451.md#s453) [S457](../sources/s451.md#s457) [S459](../sources/s451.md#s459) [S466](../sources/s451.md#s466) [S590](../sources/s526.md#s590) [S618](../sources/s601.md#s618) [S725](../sources/s676.md#s725) [S727](../sources/s676.md#s727) [S728](../sources/s676.md#s728) [S768](../sources/s751.md#s768) [S837](../sources/s826.md#s837)
+
+[Catalogue entry](../../research/catalogue/part-07.md#prime-divisors-excluded-from-the-designated-base) · [Related note](../../proofs/FreyWitnessFrobenius.md) · [Lean (supporting steps)](../../lean/ThreePowers.lean) · [Computation (supporting steps)](../../scripts/verify_witness_frobenius.gp) · [Source record (JSON)](../records/frey-forbidden-base-divisors.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>
@@ -1193,7 +1235,7 @@ gp -q -f scripts/verify_witness_frobenius.gp
 - **Setting** · Start with a least-height primitive positive X+Y=H with all three terms powers of independently reduced exponents r,s,u. Set R=rad(XYH) and use the classical Frey curve E. Allow all placements and prime multiplicities.
 - **Additional condition** · Take the branch H^103≤R^156.
 - **Input** · This branch supplies a cube U³ and primes ℓ∤6rsu occurring once in U with product exceeding H^(1/10). Each has vℓ(XYH)=3. The 3-torsion is unramified at ℓ by the multiplicative Tate description. [FreyWitnessFrobenius.md](../../proofs/FreyWitnessFrobenius.md#a-cube-base-supplies-a-retained-prime)
-- **Input** · Every least radical exception has full Frey mod-three image. [Results.md](../../Results.md#the-radical-on-the-rational-half-branch)
+- **Input** · Every least radical exception has full Frey mod-three image. [part-06.md](../../research/catalogue/part-06.md#the-radical-on-the-rational-half-branch)
 - **Input** · The cubic resolvent of the four projective lines is Q(∛(4XYH)). [ConjugateHalfNorms.md](../../proofs/ConjugateHalfNorms.md#residue-degrees-at-the-actual-base-primes)
 
 **Conclusion under these assumptions**
@@ -1211,6 +1253,8 @@ The intersection prevents prescribing an opposite transvection on the actual Fre
 **What this argument left unresolved**
 
 The product bound selects no class modulo three. Compatibility in the joint field gives no new elimination of an actual cube-base prime. At every prime label p≥5 the same ℓ is still a retained witness. A contradiction there requires a different prime divisor of the p-labelled base in the forbidden set for the actual coefficients. No absolute height bound follows.
+
+**Sources cited in the record** · [S089](../sources/s076.md#s089) [S453](../sources/s451.md#s453)
 
 [Read the note](../../proofs/FreyWitnessFrobenius.md#mod-three-frobenius-at-a-prime-of-the-cube-base) · [Lean (supporting steps)](../../lean/ThreePowers.lean) · [Source record (JSON)](../records/mod-three-frobenius-at-the-forced-cube-primes.json) · [Index](../CLAIMS.md)
 
@@ -1269,6 +1313,8 @@ In the covered placements the same prime witnesses quadratic ramification and no
 
 The result classifies a modular input, without proving existence or exclusion of a three-power equality in any placement. A forbidden divisor of the designated base and a universal overlap or a different argument outside the proved ranges remain open.
 
+**Possible sources in related files** · [S089](../sources/s076.md#s089) [S099](../sources/s076.md#s099) [S125](../sources/s076.md#s125) [S137](../sources/s076.md#s137) [S151](../sources/s151.md#s151) [S152](../sources/s151.md#s152) [S157](../sources/s151.md#s157) [S164](../sources/s151.md#s164) [S184](../sources/s151.md#s184) [S211](../sources/s151.md#s211) [S218](../sources/s151.md#s218) [S226](../sources/s226.md#s226) [S270](../sources/s226.md#s270) [S291](../sources/s226.md#s291) [S293](../sources/s226.md#s293) [S316](../sources/s301.md#s316) [S325](../sources/s301.md#s325) [S331](../sources/s301.md#s331) [S332](../sources/s301.md#s332) [S336](../sources/s301.md#s336) [S339](../sources/s301.md#s339) [S341](../sources/s301.md#s341) [S442](../sources/s376.md#s442) [S453](../sources/s451.md#s453) [S457](../sources/s451.md#s457) [S459](../sources/s451.md#s459) [S465](../sources/s451.md#s465) [S466](../sources/s451.md#s466) [S484](../sources/s451.md#s484) [S539](../sources/s526.md#s539) [S590](../sources/s526.md#s590) [S595](../sources/s526.md#s595) [S597](../sources/s526.md#s597) [S603](../sources/s601.md#s603) [S613](../sources/s601.md#s613) [S618](../sources/s601.md#s618) [S645](../sources/s601.md#s645) [S725](../sources/s676.md#s725) [S727](../sources/s676.md#s727) [S728](../sources/s676.md#s728) [S766](../sources/s751.md#s766) [S768](../sources/s751.md#s768) [S769](../sources/s751.md#s769) [S789](../sources/s751.md#s789) [S803](../sources/s751.md#s803) [S837](../sources/s826.md#s837)
+
 [Read the note](../../proofs/FreyWitnessFrobenius.md#when-a-ramified-odd-prime-survives-level-lowering) · [Lean (supporting steps)](../../lean/ThreePowers.lean) · [Source record (JSON)](../records/ramified-retained-primes-on-the-radical-exceptions.json) · [Index](../CLAIMS.md)
 
 <details>
@@ -1321,6 +1367,8 @@ The retained-prime hypothesis of the forbidden-divisor comparison holds at the d
 **What this argument left unresolved**
 
 For a single occurrence and 2≤λ&#95;p&lt;10000, failure requires exactly the two companion supports {2} and {p}. Smaller λ&#95;p can evade the valuation ceiling. For a repeated p, failure requires λ&#95;p log p&lt;1. Even when the witness is guaranteed, the designated base must avoid the resulting forbidden primes q. No divisor q of that base has been forced into this set. The full-multiplicity lower bound is not a lower bound of the same size for the squarefree conductor.
+
+**Possible sources in related files** · [S013](../sources/s001.md#s013) [S015](../sources/s001.md#s015) [S089](../sources/s076.md#s089) [S091](../sources/s076.md#s091) [S099](../sources/s076.md#s099) [S119](../sources/s076.md#s119) [S157](../sources/s151.md#s157) [S158](../sources/s151.md#s158) [S161](../sources/s151.md#s161) [S165](../sources/s151.md#s165) [S192](../sources/s151.md#s192) [S195](../sources/s151.md#s195) [S206](../sources/s151.md#s206) [S211](../sources/s151.md#s211) [S269](../sources/s226.md#s269) [S309](../sources/s301.md#s309) [S311](../sources/s301.md#s311) [S316](../sources/s301.md#s316) [S331](../sources/s301.md#s331) [S437](../sources/s376.md#s437) [S438](../sources/s376.md#s438) [S441](../sources/s376.md#s441) [S442](../sources/s376.md#s442) [S453](../sources/s451.md#s453) [S456](../sources/s451.md#s456) [S457](../sources/s451.md#s457) [S458](../sources/s451.md#s458) [S459](../sources/s451.md#s459) [S466](../sources/s451.md#s466) [S539](../sources/s526.md#s539) [S568](../sources/s526.md#s568) [S569](../sources/s526.md#s569) [S572](../sources/s526.md#s572) [S590](../sources/s526.md#s590) [S607](../sources/s601.md#s607) [S611](../sources/s601.md#s611) [S616](../sources/s601.md#s616) [S617](../sources/s601.md#s617) [S618](../sources/s601.md#s618) [S625](../sources/s601.md#s625) [S671](../sources/s601.md#s671) [S675](../sources/s601.md#s675) [S690](../sources/s676.md#s690) [S708](../sources/s676.md#s708) [S725](../sources/s676.md#s725) [S727](../sources/s676.md#s727) [S728](../sources/s676.md#s728) [S742](../sources/s676.md#s742) [S768](../sources/s751.md#s768) [S791](../sources/s751.md#s791) [S835](../sources/s826.md#s835) [S837](../sources/s826.md#s837)
 
 [Read the note](../../proofs/FreyWitnessFrobenius.md#retained-primes-from-large-exponent-products) · [Lean (supporting steps)](../../lean/ThreePowers.lean) · [Source record (JSON)](../records/retained-primes-from-large-exponent-products.json) · [Index](../CLAIMS.md)
 
@@ -1376,6 +1424,8 @@ Locates exactly which information from the outside powers can force divisibility
 
 A common finite-field scaling may change a specified unit w and need not preserve global primitivity. The exact integer norm keeps only the even Beal power globally. The exact sum with a genuine reciprocal pair has the square norm locally at the tested places and multiplicity gcd one globally; no quality bound is asserted on these controls.
 
+**Possible sources in related files** · [S283](../sources/s226.md#s283) [S331](../sources/s301.md#s331) [S481](../sources/s451.md#s481) [S487](../sources/s451.md#s487) [S539](../sources/s526.md#s539) [S695](../sources/s676.md#s695) [S747](../sources/s676.md#s747) [S797](../sources/s751.md#s797)
+
 [Read the note](../../proofs/ForcedFreyDivisor.md#which-coefficients-force-a-divisor) · [Computation (supporting steps)](../../scripts/verify_forced_frey_divisor.py) · [Source record (JSON)](../records/companion-power-rescalings-at-a-base-prime.json) · [Index](../CLAIMS.md)
 
 <details>
@@ -1421,6 +1471,8 @@ Eliminates this coefficient row, at all heights and for every original companion
 **What this argument left unresolved**
 
 The bare equation with C odd has dyadic depth one. Other rows and unrestricted Beal equalities are outside this calibration.
+
+**Sources cited in the record** · [S481](../sources/s451.md#s481)
 
 [Read the note](../../proofs/ForcedFreyDivisor.md#the-level-and-the-fifth-power-calibration) · [Lean (supporting steps)](../../lean/ForcedFreyDivisor.lean) · [Computation (supporting steps)](../../scripts/verify_forced_frey_divisor.py) · [Source record (JSON)](../records/fifth-power-row-at-the-forced-prime-eleven.json) · [Index](../CLAIMS.md)
 
@@ -1476,6 +1528,8 @@ Gives an all-height ordinary-trace contradiction with three varying prime labels
 
 General inputs may have different coefficient cosets or additional retained level primes. The method gives neither such a q at every prescribed p nor a contradiction for arbitrary H≤R⁵. At large p the radical size alone already prevents (3) in that quality range. Pairing-defined forbidden-set membership is not needed for the ordinary trace contradiction.
 
+**Sources cited in the record** · [S695](../sources/s676.md#s695) [S797](../sources/s751.md#s797)
+
 [Read the note](../../proofs/ForcedFreyDivisor.md#a-family-with-three-varying-prime-labels) · [Computation (supporting steps)](../../scripts/verify_forced_frey_divisor.py) · [Source record (JSON)](../records/forced-divisors-for-three-varying-prime-labels.json) · [Index](../CLAIMS.md)
 
 <details>
@@ -1529,6 +1583,8 @@ Specifies what a global argument using the companion roots must prove at the act
 
 The order of the Bézout unit at the integer specialization can acquire a p-factor. The full unit group can also contain p-torsion outside the subgroup generated by the companion roots. A forced occurrence of either kind remains open.
 
+**Sources cited in the record** · [S005](../sources/s001.md#s005)
+
 [Read the note](../../proofs/BaseDivisorOrders.md#the-order-supplied-by-the-companion-roots) · [Source record (JSON)](../records/companion-root-orders-at-a-designated-base.json) · [Index](../CLAIMS.md)
 
 <details>
@@ -1566,13 +1622,15 @@ Such a contradiction would exclude every least counterexample with H≤R⁵. A r
 
 H≤R⁵ supplies a witness. No argument forces the two actual coefficient cosets into the required relation at a prime whose trace excludes every target for the same designation when the retained level varies. Formula (1) explains why reinstating coprime companion labels in the same residue test cannot supply that step. The proved trace exclusion does not imply pairing-defined forbidden-set membership.
 
-[Catalogue entry](../../Results.md#a-forced-prime-on-the-designated-base) · [Related note](../../proofs/BaseDivisorOrders.md) · [Source record (JSON)](../records/forced-base-prime-incompatible-with-modular-comparison.json) · [Index](../CLAIMS.md)
+**Possible sources in related files** · [S005](../sources/s001.md#s005) [S015](../sources/s001.md#s015) [S283](../sources/s226.md#s283) [S331](../sources/s301.md#s331) [S481](../sources/s451.md#s481) [S487](../sources/s451.md#s487) [S539](../sources/s526.md#s539) [S603](../sources/s601.md#s603) [S609](../sources/s601.md#s609) [S614](../sources/s601.md#s614) [S645](../sources/s601.md#s645) [S695](../sources/s676.md#s695) [S747](../sources/s676.md#s747) [S769](../sources/s751.md#s769) [S797](../sources/s751.md#s797)
+
+[Catalogue entry](../../research/catalogue/part-01.md#a-forced-prime-on-the-designated-base) · [Related note](../../proofs/BaseDivisorOrders.md) · [Source record (JSON)](../records/forced-base-prime-incompatible-with-modular-comparison.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>
 
-- **Written argument · support** · [Results.md](../../Results.md#a-forced-prime-on-the-designated-base) — The initial residue and point-count observations for p=5, q=11. The exact level and all original placements are now proved in the linked calibration.
-- **Counterexample · support** · [Results.md](../../Results.md#a-witness-away-from-the-prime-label-on-a-detecting-pair) — Both witnesses and H≤R³ hold while 5 and 13 both miss the residue condition modulo 7. The third term is a square of maximal exponent two.
+- **Written argument · support** · [part-01.md](../../research/catalogue/part-01.md#a-forced-prime-on-the-designated-base) — The initial residue and point-count observations for p=5, q=11. The exact level and all original placements are now proved in the linked calibration.
+- **Counterexample · support** · [part-01.md](../../research/catalogue/part-01.md#a-witness-away-from-the-prime-label-on-a-detecting-pair) — Both witnesses and H≤R³ hold while 5 and 13 both miss the residue condition modulo 7. The third term is a square of maximal exponent two.
   - 1414³+2213459²=65⁷, with ℓ=101 on the cube and q=5 on 65.
 - **Reference** · [BaseDivisorOrders.md](../../proofs/BaseDivisorOrders.md#the-order-supplied-by-the-companion-roots) — The signed cyclotomic companion factors meet w^p only in 1 or p.
 - **Written argument · support** · [ForcedFreyDivisor.md](../../proofs/ForcedFreyDivisor.md#the-level-and-the-fifth-power-calibration) — A⁵+125B⁵=18C⁵ with pairwise coprime terms and 2|C is impossible at every height. The original power requires 2|C; nonflat 5 gives exact level 30, with a single rational form.
@@ -1615,7 +1673,9 @@ This would force the necessary residue class on a base with a retained companion
 
 At some genuine reciprocal designation, force p to divide the order of the computed scalar at a prime of the base, or force that prime to be one modulo p independently of the subgroup. The missing input must use the global coordinate powers beyond the local norm comparisons. No counterexample to the stated existential claim was obtained. Even a qualifying base divisor would need forbidden Frobenius for the same designation.
 
-[Catalogue entry](../../Results.md#an-order-condition-on-a-base-with-reciprocal-witnesses) · [Related note](../../proofs/BaseDivisorOrders.md) · [Computation (supporting steps)](../../scripts/verify_witnessed_base_orders.py) · [Source record (JSON)](../records/order-prime-on-a-reciprocally-witnessed-square-branch-base.json) · [Index](../CLAIMS.md)
+**Possible sources in related files** · [S005](../sources/s001.md#s005) [S015](../sources/s001.md#s015) [S263](../sources/s226.md#s263) [S283](../sources/s226.md#s283) [S316](../sources/s301.md#s316) [S331](../sources/s301.md#s331) [S332](../sources/s301.md#s332) [S481](../sources/s451.md#s481) [S487](../sources/s451.md#s487) [S539](../sources/s526.md#s539) [S574](../sources/s526.md#s574) [S603](../sources/s601.md#s603) [S609](../sources/s601.md#s609) [S614](../sources/s601.md#s614) [S645](../sources/s601.md#s645) [S695](../sources/s676.md#s695) [S747](../sources/s676.md#s747) [S769](../sources/s751.md#s769) [S797](../sources/s751.md#s797)
+
+[Catalogue entry](../../research/catalogue/part-01.md#an-order-condition-on-a-base-with-reciprocal-witnesses) · [Related note](../../proofs/BaseDivisorOrders.md) · [Computation (supporting steps)](../../scripts/verify_witnessed_base_orders.py) · [Source record (JSON)](../records/order-prime-on-a-reciprocally-witnessed-square-branch-base.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>
@@ -1669,6 +1729,8 @@ Even with multiplicity gcd one, the full designated summand and an arbitrarily p
 
 The even summand of the exact sum has maximal exponent one. The construction leaves the assertion for three global powers, and the additional retained-prime and Frobenius conditions, undecided.
 
+**Sources cited in the record** · [S015](../sources/s001.md#s015)
+
 [Read the note](../../proofs/BaseDivisorOrders.md#a-simultaneous-integer-control) · [Computation (supporting steps)](../../scripts/verify_base_divisor_orders.py) · [Source record (JSON)](../records/simultaneous-power-congruences-at-the-primes-of-three-bases.json) · [Index](../CLAIMS.md)
 
 <details>
@@ -1714,6 +1776,8 @@ Outside these three smallest-label pairs the common-inertia prime is guaranteed 
 **What this argument left unresolved**
 
 The finite set can contain an isolated least counterexample. Fixed-signature finiteness supplies no effective maximum height for the outstanding nonpositive-gap signatures. The (3,3), (3,4), (4,5) families with a growing third label remain subject to the signed restrictions in the proof.
+
+**Sources cited in the record** · [S769](../sources/s751.md#s769)
 
 [Read the note](../../proofs/OddCompanionWitness.md#what-remains-in-the-cubic-range) · [Computation (supporting steps)](../../scripts/verify_odd_companion_witness.py) · [Source record (JSON)](../records/finite-odd-witness-failures-outside-three-small-label-pairs.json) · [Index](../CLAIMS.md)
 
@@ -1765,6 +1829,8 @@ In these ranges an individual Beal equality supplies one place with inertia of o
 **What this argument left unresolved**
 
 Outside these ranges the exact simple-prime inequality can lack the positive reciprocal gap needed at H≤R³. Finite mixed height ranges remain unchecked. In the single-eligible-label case the odd multiplicities on a cube base away from 6p can themselves be multiples of p, with all remaining multiplicities there even. The signed equalities with these restrictions and freely varying Z have not been excluded. No forbidden base divisor is forced by the two inertia calculations.
+
+**Sources cited in the record** · [S270](../sources/s226.md#s270) [S603](../sources/s601.md#s603)
 
 [Read the note](../../proofs/OddCompanionWitness.md#bounds-from-the-three-terms) · [Lean (supporting steps)](../../lean/OddCompanionWitness.lean) · [Computation (supporting steps)](../../scripts/verify_odd_companion_witness.py) · [Source record (JSON)](../records/joint-odd-witness-in-radical-and-large-label-ranges.json) · [Index](../CLAIMS.md)
 
@@ -1824,14 +1890,16 @@ This would put an actual divisor of the witnessed base in the residue class need
 
 The missing implication is from the sparse generator bv+uθ with both of its integer coordinates in their prescribed global power classes. The ray class, the class of the full element modulo p-th powers and the coefficient-prime tests survive support replacement. Almost all replacements leave the required rational two-dimensional space. No example here has three genuine powers. Neither least height nor a change of designation is shown to force the wanted divisor. Its forbidden Frobenius condition and equalities without a shared witness remain separate.
 
-[Catalogue entry](../../Results.md#a-divisor-on-the-base-with-a-shared-witness) · [Related note](../../proofs/OddCompanionWitness.md) · [Source record (JSON)](../records/order-prime-on-a-base-with-a-shared-multiplicity-witness.json) · [Index](../CLAIMS.md)
+**Possible sources in related files** · [S005](../sources/s001.md#s005) [S015](../sources/s001.md#s015) [S089](../sources/s076.md#s089) [S099](../sources/s076.md#s099) [S157](../sources/s151.md#s157) [S211](../sources/s151.md#s211) [S325](../sources/s301.md#s325) [S331](../sources/s301.md#s331) [S453](../sources/s451.md#s453) [S456](../sources/s451.md#s456) [S457](../sources/s451.md#s457) [S459](../sources/s451.md#s459) [S466](../sources/s451.md#s466) [S503](../sources/s451.md#s503) [S509](../sources/s451.md#s509) [S590](../sources/s526.md#s590) [S597](../sources/s526.md#s597) [S603](../sources/s601.md#s603) [S610](../sources/s601.md#s610) [S618](../sources/s601.md#s618) [S645](../sources/s601.md#s645) [S725](../sources/s676.md#s725) [S727](../sources/s676.md#s727) [S728](../sources/s676.md#s728) [S768](../sources/s751.md#s768) [S769](../sources/s751.md#s769) [S837](../sources/s826.md#s837)
+
+[Catalogue entry](../../research/catalogue/part-02.md#a-divisor-on-the-base-with-a-shared-witness) · [Related note](../../proofs/OddCompanionWitness.md) · [Source record (JSON)](../records/order-prime-on-a-base-with-a-shared-multiplicity-witness.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>
 
 - **Written argument · support** · [OddCompanionWitness.md](../../proofs/OddCompanionWitness.md#bounds-from-the-three-terms) — Supplies shared pairs in the stated ranges, including repeated labels on large-prime presentations. The companion prime is disjoint from the designated base.
 - **Written argument · support** · [FreyWitnessFrobenius.md](../../proofs/FreyWitnessFrobenius.md#what-the-equality-supplies-at-two-places) — Explains the distinct roles of the retained ℓ and the base divisor q and the additional local comparison used for a contradiction.
-- **Counterexample · support** · [Results.md](../../Results.md#a-witness-away-from-the-prime-label-on-a-detecting-pair) — This primitive sum has a shared witness for p=7 and H≤R³, yet neither divisor of 65 is one modulo seven. The middle square has maximal exponent two, so this example tests only the implication after weakening the third whole-power hypothesis.
+- **Counterexample · support** · [part-01.md](../../research/catalogue/part-01.md#a-witness-away-from-the-prime-label-on-a-detecting-pair) — This primitive sum has a shared witness for p=7 and H≤R³, yet neither divisor of 65 is one modulo seven. The middle square has maximal exponent two, so this example tests only the implication after weakening the third whole-power hypothesis.
   - 1414³+2213459²=65⁷, with v101(T)=3 and 65=5·13.
 - **Written argument · support** · [BaseDivisorOrders.md](../../proofs/BaseDivisorOrders.md#the-order-supplied-by-the-companion-roots) — The full unit group of the part of w prime to p detects the desired divisor. Specializing the companion-root subgroup leaves its p-part undetermined.
 - **Written argument · support** · [FreyWitnessFrobenius.md](../../proofs/FreyWitnessFrobenius.md#can-the-two-companion-powers-force-a-forbidden-divisor) — In the earlier companion radical field, cyclotomic conjugation cancels full orbits of p-Hilbert symbols place by place when p is prime to the coprime companion labels. A new ideal argument must specify any partial ideal and the global relation on it.
@@ -1879,7 +1947,9 @@ This computes the action on every actual eligible divisor of the same base being
 
 An eligible q may be absent from the information supplied by a given placement. Even where q and a witness exist, the equality must still force incompatible action on every permissible comparison target for that same q and p.
 
-[Catalogue entry](../../Results.md#frobenius-at-the-actual-primes-of-the-height-base) · [Related note](../../proofs/HeightBaseFrobenius.md) · [Lean (supporting steps)](../../lean/HeightBaseFrobenius.lean) · [Computation (supporting steps)](../../scripts/verify_height_base_frobenius.py) · [Source record (JSON)](../records/frey-tate-digits-at-primes-of-the-height-base.json) · [Index](../CLAIMS.md)
+**Possible sources in related files** · [S089](../sources/s076.md#s089) [S099](../sources/s076.md#s099) [S157](../sources/s151.md#s157) [S211](../sources/s151.md#s211) [S331](../sources/s301.md#s331) [S453](../sources/s451.md#s453) [S457](../sources/s451.md#s457) [S459](../sources/s451.md#s459) [S464](../sources/s451.md#s464) [S466](../sources/s451.md#s466) [S590](../sources/s526.md#s590) [S618](../sources/s601.md#s618) [S725](../sources/s676.md#s725) [S727](../sources/s676.md#s727) [S728](../sources/s676.md#s728) [S768](../sources/s751.md#s768) [S837](../sources/s826.md#s837)
+
+[Catalogue entry](../../research/catalogue/part-02.md#frobenius-at-the-actual-primes-of-the-height-base) · [Related note](../../proofs/HeightBaseFrobenius.md) · [Lean (supporting steps)](../../lean/HeightBaseFrobenius.lean) · [Computation (supporting steps)](../../scripts/verify_height_base_frobenius.py) · [Source record (JSON)](../records/frey-tate-digits-at-primes-of-the-height-base.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>
@@ -1932,7 +2002,9 @@ The forced product carries a reciprocity restriction on the actual Frey digits, 
 
 The homogeneous relation controls a weighted sum of Kummer symbols. It does not force a specified comparison matrix on a divisor of C. The extra cofactor powers are also unavailable in other placements.
 
-[Catalogue entry](../../Results.md#frobenius-at-the-actual-primes-of-the-height-base) · [Related note](../../proofs/HeightBaseFrobenius.md) · [Lean (supporting steps)](../../lean/HeightBaseFrobenius.lean) · [Computation (supporting steps)](../../scripts/verify_height_base_frobenius.py) · [Source record (JSON)](../records/oriented-reciprocity-on-the-height-order-prime-product.json) · [Index](../CLAIMS.md)
+**Sources cited in the record** · [S464](../sources/s451.md#s464) [S727](../sources/s676.md#s727)
+
+[Catalogue entry](../../research/catalogue/part-02.md#frobenius-at-the-actual-primes-of-the-height-base) · [Related note](../../proofs/HeightBaseFrobenius.md) · [Lean (supporting steps)](../../lean/HeightBaseFrobenius.lean) · [Computation (supporting steps)](../../scripts/verify_height_base_frobenius.py) · [Source record (JSON)](../records/oriented-reciprocity-on-the-height-order-prime-product.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>

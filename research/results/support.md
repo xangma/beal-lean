@@ -84,6 +84,8 @@ A counterexample above the associated height cutoffs must fail the support thres
 
 No proof forces V above either threshold for an unrestricted equality. The constants and finite remainders have not been numerically evaluated. When the prime divisors are large compared with their labels, neither the divisor count nor the gap and local share estimates supply the height bound for full Beal.
 
+**Sources cited in the record** · [S165](../sources/s151.md#s165) [S195](../sources/s151.md#s195) [S675](../sources/s601.md#s675)
+
 [Read the note](../../proofs/BalancedOutsidePrimes.md#height-from-all-three-prime-supports) · [Lean (supporting steps)](../../lean/ThreePowers.lean) · [Source record (JSON)](../records/height-from-three-prime-supports.json) · [Index](../CLAIMS.md)
 
 <details>
@@ -133,6 +135,8 @@ Above the threshold, (H/N) times the small-prime part of N is at most H^ε even 
 
 The primitive equality alone gives no large lower bound here for any of the three ratios T. Even above threshold a few large prime powers per base can supply all the required size. No absolute height bound or exclusion of all primitive triples follows.
 
+**Sources cited in the record** · [S161](../sources/s151.md#s161) [S195](../sources/s151.md#s195)
+
 [Read the note](../../proofs/BalancedOutsidePrimes.md#large-prime-powers-when-the-companion-exponents-vary) · [Lean (supporting steps)](../../lean/ThreePowers.lean) · [Source record (JSON)](../records/large-prime-factors-with-varying-companion-exponents.json) · [Index](../CLAIMS.md)
 
 <details>
@@ -181,12 +185,14 @@ This would give a first bounded label for every primitive candidate at fixed D, 
 
 Above the automatically bounded labels 3 and 4, even for three distinct odd labels, no bound in D has been proved for the minimum admissible order times the normalized height cost after division by the modulus-depth gain. The exact controls lose two global labels and the three-label controls lose exact addition. A global restriction coupling the two missing powers to addition at the actual base primes, or an independent argument, remains necessary for this approach.
 
-[Catalogue entry](../../Results.md#divisibility-by-the-three-whole-bases) · [Related note](../../proofs/BalancedOutsidePrimes.md) · [Source record (JSON)](../records/one-exponent-from-divisibility-by-the-three-bases.json) · [Index](../CLAIMS.md)
+**Sources cited in the record** · [S280](../sources/s226.md#s280)
+
+[Catalogue entry](../../research/catalogue/part-02.md#divisibility-by-the-three-whole-bases) · [Related note](../../proofs/BalancedOutsidePrimes.md) · [Source record (JSON)](../records/one-exponent-from-divisibility-by-the-three-bases.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>
 
-- **Written argument · support** · [Results.md](../../Results.md#divisibility-by-the-three-whole-bases) — The two differences equal the summands. The squared difference is nonzero by primitivity and has the height as one factor. This proves the three divisibilities for nonunit bases.
+- **Written argument · support** · [part-02.md](../../research/catalogue/part-02.md#divisibility-by-the-three-whole-bases) — The two differences equal the summands. The squared difference is nonzero by primitivity and has the height as one factor. This proves the three divisibilities for nonunit bases.
 - **Reference** · [doi.org](<https://doi.org/10.1023/A:1015825809661>) — Bugeaud gives effective upper bounds for the depth of a difference of powers at several prime valuations of one modulus under explicit hypotheses. Their parameters vary with the two units and the modulus.
 - **Written argument · support** · [BalancedOutsidePrimes.md](../../proofs/BalancedOutsidePrimes.md#large-prime-powers-when-the-companion-exponents-vary) — Earlier individual-prime estimates place a large part of each term at large primes when the two companion exponents have large product relative to log H. All three prime supports can grow within those bounds.
 - **Written argument · support** · [WholeBaseLogarithms.md](../../proofs/WholeBaseLogarithms.md#the-exact-test-on-a-divisor) — The linked result proves a bound at every admissible divisor including the common-order, coefficient, dyadic and repeated-factor costs.
@@ -225,7 +231,9 @@ This gives an effective search under an explicit support and concentration condi
 
 The right support and a positive share in small left-base primes are not forced by the equality.
 
-[Catalogue entry](../../Results.md#what-small-primes-contribute-to-the-left-bases) · [Related note](../../proofs/BalancedOutsidePrimes.md) · [Source record (JSON)](../records/what-small-primes-contribute-to-the-left-bases.json) · [Index](../CLAIMS.md)
+**Possible sources in related files** · [S161](../sources/s151.md#s161) [S165](../sources/s151.md#s165) [S195](../sources/s151.md#s195) [S309](../sources/s301.md#s309) [S311](../sources/s301.md#s311) [S458](../sources/s451.md#s458) [S616](../sources/s601.md#s616) [S675](../sources/s601.md#s675) [S835](../sources/s826.md#s835)
+
+[Catalogue entry](../../research/catalogue/part-09.md#what-small-primes-contribute-to-the-left-bases) · [Related note](../../proofs/BalancedOutsidePrimes.md) · [Source record (JSON)](../records/what-small-primes-contribute-to-the-left-bases.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>
@@ -257,6 +265,8 @@ On this branch a counterexample at any height requires a divisor of the even bas
 **What this argument left unresolved**
 
 At least one real term may have nonzero unit residue. After principalization its twisted binomial is irreducible of degree its label over the intrinsic field. It remains open whether the global powers force the prime congruences in these cases. Supports and label sizes remain free even when a common prime is forced.
+
+**Sources cited in the record** · [S725](../sources/s676.md#s725)
 
 [Read the note](../../proofs/CommonEvenOrderPrimes.md) · [Lean (supporting steps)](../../lean/CommonEvenOrderPrimes.lean) · [Source record (JSON)](../records/common-cofactor-mass-on-the-even-term.json) · [Index](../CLAIMS.md)
 
@@ -318,7 +328,9 @@ A positive lower bound for the rational common divisor in every missing-root cas
 
 The norm inference at an individual prime is closed. For a genuine three-power equality, the global ordinary unit class and the two companion powers may still constrain which rational primes actually divide E. A positive signed contribution would require at least one good intrinsic cofactor divisor satisfying every missing signed congruence. The control makes no assertion on all other divisors even of its own E. The unconditional existence of a rational common prime remains open.
 
-[Catalogue entry](../../Results.md#the-common-trace-norm-after-adjoining-unit-roots) · [Related note](../../proofs/CommonEvenOrderPrimes.md) · [Source record (JSON)](../records/common-trace-norm-after-adjoining-the-unit-roots.json) · [Index](../CLAIMS.md)
+**Possible sources in related files** · [S491](../sources/s451.md#s491) [S493](../sources/s451.md#s493) [S572](../sources/s526.md#s572) [S580](../sources/s526.md#s580) [S677](../sources/s676.md#s677) [S725](../sources/s676.md#s725)
+
+[Catalogue entry](../../research/catalogue/part-03.md#the-common-trace-norm-after-adjoining-unit-roots) · [Related note](../../proofs/CommonEvenOrderPrimes.md) · [Source record (JSON)](../records/common-trace-norm-after-adjoining-the-unit-roots.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>
@@ -370,7 +382,9 @@ The earlier fourth-power witness could occur on an odd cube. This puts both type
 
 If different primes supply the two multiplicities, their simultaneous presence on c still gives no overlap. This does not exclude the whole two-cube prime-exponent tail.
 
-[Catalogue entry](../../Results.md#one-prime-in-both-power-free-parts) · [Related note](../../proofs/CommonPowerFreePrimes.md) · [Lean (supporting steps)](../../lean/ThreePowers.lean) · [Computation (supporting steps)](../../scripts/verify_common_power_free_primes.py) · [Source record (JSON)](../records/a-fourth-power-free-prime-on-the-two-cube-target.json) · [Index](../CLAIMS.md)
+**Sources cited in the record** · [S645](../sources/s601.md#s645)
+
+[Catalogue entry](../../research/catalogue/part-06.md#one-prime-in-both-power-free-parts) · [Related note](../../proofs/CommonPowerFreePrimes.md) · [Lean (supporting steps)](../../lean/ThreePowers.lean) · [Computation (supporting steps)](../../scripts/verify_common_power_free_primes.py) · [Source record (JSON)](../records/a-fourth-power-free-prime-on-the-two-cube-target.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>
@@ -422,14 +436,16 @@ A proof would exclude all exceptional primitive heights at which every term is s
 
 In the 51 surviving signed coefficient equations, exclude global primitive nonunit points with distinct genuine prime exponents on the terms divisible by 2 and 3. Each remaining height placement meets the two local depth conditions for every allowed prime pair. The earlier finiteness theorem leaves a possible isolated counterexample. Even success here would allow distinct primes on the witnessing term.
 
-[Catalogue entry](../../Results.md#both-power-tests-on-one-term-at-every-height) · [Related note](../../proofs/CommonPowerFreePrimes.md) · [Computation (supporting steps)](../../scripts/verify_mixed_power_assignments.py) · [Source record (JSON)](../records/both-power-tests-on-one-term-at-every-height.json) · [Index](../CLAIMS.md)
+**Sources cited in the record** · [S769](../sources/s751.md#s769)
+
+[Catalogue entry](../../research/catalogue/part-06.md#both-power-tests-on-one-term-at-every-height) · [Related note](../../proofs/CommonPowerFreePrimes.md) · [Computation (supporting steps)](../../scripts/verify_mixed_power_assignments.py) · [Source record (JSON)](../records/both-power-tests-on-one-term-at-every-height.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>
 
 - **Written argument · support** · [CommonPowerFreePrimes.md](../../proofs/CommonPowerFreePrimes.md#what-must-grow-on-one-term) — With S={2,3}, only finitely many heights can fail the proposed statement. The proof gives no list of these heights. The all-cube and all-fourth assignments are already impossible.
 - **Written argument · support** · [CommonPowerFreePrimes.md](../../proofs/CommonPowerFreePrimes.md#both-multiplicity-conditions-on-the-target-of-two-cubes) — For a genuine signed sum of two cubes equalling cᵖ with p≥5 prime, both kinds of prime occur on c at every height. The mixed coefficient assignments are possible descriptions of terms and do not require two genuine cube labels.
-- **Written argument · support** · [Results.md](../../Results.md#both-power-tests-on-one-term-at-every-height) — Three placements of each mixed tuple and 8 or 9 choices independently for each of 2 and 3 give 192+243 formal assignments. The coordinate variables in each equation are still unrestricted.
+- **Written argument · support** · [part-06.md](../../research/catalogue/part-06.md#both-power-tests-on-one-term-at-every-height) — Three placements of each mixed tuple and 8 or 9 choices independently for each of 2 and 3 give 192+243 formal assignments. The coordinate variables in each equation are still unrestricted.
 - **Reference** · [math.mcgill.ca](<https://www.math.mcgill.ca/darmon/pub/Articles/Research/12.Granville/pub12.pdf#page=3>) — Theorem 2 gives finite proper integral solutions for each fixed mixed coefficient equation since the three reciprocals sum to less than one.
 - **Written argument · support** · [MixedPowerAssignments.md](../../proofs/MixedPowerAssignments.md#a-cube-and-a-fourth-power) — A primitive signed fourth power plus cube equalling a nonunit pth power, p≥5 prime, forces its target prime to six and gives both tests on the target itself.
 - **Written argument · support** · [MixedPowerAssignments.md](../../proofs/MixedPowerAssignments.md#the-remaining-coefficient-equations) — At every possible failure the even term and odd multiple of three carry distinct prime labels at least five. Exactly one term is a genuine cube or fourth power. The three degree patterns and all placements are explicit.
@@ -480,7 +496,9 @@ These hypotheses force a common prime on the actual designated term. Each simple
 
 The bounds permit small radicals or two large cubes. The modular comparison still has no unconditional contradiction on these families merely from the existence of a target prime.
 
-[Catalogue entry](../../Results.md#one-prime-in-both-power-free-parts) · [Related note](../../proofs/CommonPowerFreePrimes.md) · [Lean (supporting steps)](../../lean/ThreePowers.lean) · [Computation (supporting steps)](../../scripts/verify_common_power_free_primes.py) · [Source record (JSON)](../records/common-power-free-prime-from-the-radical.json) · [Index](../CLAIMS.md)
+**Possible sources in related files** · [S125](../sources/s076.md#s125) [S152](../sources/s151.md#s152) [S211](../sources/s151.md#s211) [S218](../sources/s151.md#s218) [S226](../sources/s226.md#s226) [S270](../sources/s226.md#s270) [S316](../sources/s301.md#s316) [S325](../sources/s301.md#s325) [S336](../sources/s301.md#s336) [S339](../sources/s301.md#s339) [S341](../sources/s301.md#s341) [S597](../sources/s526.md#s597) [S603](../sources/s601.md#s603) [S613](../sources/s601.md#s613) [S645](../sources/s601.md#s645) [S769](../sources/s751.md#s769) [S789](../sources/s751.md#s789)
+
+[Catalogue entry](../../research/catalogue/part-06.md#one-prime-in-both-power-free-parts) · [Related note](../../proofs/CommonPowerFreePrimes.md) · [Lean (supporting steps)](../../lean/ThreePowers.lean) · [Computation (supporting steps)](../../scripts/verify_common_power_free_primes.py) · [Source record (JSON)](../records/common-power-free-prime-from-the-radical.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>
@@ -533,7 +551,9 @@ The two formerly separate compulsory primes must escape fixed sets together on o
 
 The finite set is ineffective and can contain a least counterexample. When both exclusive kinds grow together on one base, the coefficient support in this proof grows too.
 
-[Catalogue entry](../../Results.md#one-prime-in-both-power-free-parts) · [Related note](../../proofs/CommonPowerFreePrimes.md) · [Source record (JSON)](../records/finiteness-with-cubes-or-fourths-outside-fixed-primes.json) · [Index](../CLAIMS.md)
+**Sources cited in the record** · [S769](../sources/s751.md#s769)
+
+[Catalogue entry](../../research/catalogue/part-06.md#one-prime-in-both-power-free-parts) · [Related note](../../proofs/CommonPowerFreePrimes.md) · [Source record (JSON)](../records/finiteness-with-cubes-or-fourths-outside-fixed-primes.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>
@@ -578,7 +598,9 @@ A bound would leave finitely many exponent triples whenever the two least witnes
 
 Use the third global power to control a usable comparison at a witness, including the cases of two retained witnesses or arbitrarily large trace degrees when both are removed. The control proves a limitation of classical lowering with two global powers. No unrestricted F(Q) or counterexample to that assertion follows.
 
-[Catalogue entry](../../Results.md#the-largest-exponent-from-two-forced-primes) · [Related note](../../proofs/CommonPowerFreePrimes.md) · [Source record (JSON)](../records/largest-exponent-from-two-forced-primes.json) · [Index](../CLAIMS.md)
+**Sources cited in the record** · [S769](../sources/s751.md#s769)
+
+[Catalogue entry](../../research/catalogue/part-07.md#the-largest-exponent-from-two-forced-primes) · [Related note](../../proofs/CommonPowerFreePrimes.md) · [Source record (JSON)](../records/largest-exponent-from-two-forced-primes.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>
@@ -627,7 +649,9 @@ This produces an explicit candidate count even with moving multiplicity at 2.
 
 The candidate set depends on the support. Its size does not determine whether any surviving exponent gives a solution.
 
-[Catalogue entry](../../Results.md#possible-exponents-for-a-given-set-of-base-primes) · [Related note](../../proofs/ExponentDepths.md) · [Source record (JSON)](../records/possible-exponents-for-a-given-set-of-base-primes.json) · [Index](../CLAIMS.md)
+**Possible sources in related files** · [S206](../sources/s151.md#s206) [S214](../sources/s151.md#s214) [S730](../sources/s676.md#s730) [S731](../sources/s676.md#s731) [S827](../sources/s826.md#s827)
+
+[Catalogue entry](../../research/catalogue/part-10.md#possible-exponents-for-a-given-set-of-base-primes) · [Related note](../../proofs/ExponentDepths.md) · [Source record (JSON)](../records/possible-exponents-for-a-given-set-of-base-primes.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>
@@ -661,7 +685,9 @@ This refutes the linear product bound inferred from these necessary conditions a
 
 The third prime-power divisibility at the even base fails. No conclusion bounds exponents on exact primitive equalities of fixed squarefree part. The family has a small odd summand relative to H, although its logarithm is asymptotic to log H.
 
-[Catalogue entry](../../Results.md#the-two-smallest-exponents-at-fixed-squarefree-part) · [Related note](../../proofs/FixedSquarefreeExponentProduct.md) · [Lean (supporting steps)](../../lean/FixedSquarefreeExponentProduct.lean) · [Computation (supporting steps)](../../scripts/verify_fixed_squarefree_exponent_product.py) · [Source record (JSON)](../records/fixed-ten-family-passing-the-combined-exponent-tests.json) · [Index](../CLAIMS.md)
+**Sources cited in the record** · [S611](../sources/s601.md#s611) [S708](../sources/s676.md#s708)
+
+[Catalogue entry](../../research/catalogue/part-02.md#the-two-smallest-exponents-at-fixed-squarefree-part) · [Related note](../../proofs/FixedSquarefreeExponentProduct.md) · [Lean (supporting steps)](../../lean/FixedSquarefreeExponentProduct.lean) · [Computation (supporting steps)](../../scripts/verify_fixed_squarefree_exponent_product.py) · [Source record (JSON)](../records/fixed-ten-family-passing-the-combined-exponent-tests.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>
@@ -701,7 +727,7 @@ uv run scripts/verify_fixed_squarefree_exponent_product.py
 ### Does a rational half force a uniform radical bound below two thirds?
 
 - **Setting** · Consider any least-height primitive positive A^r+B^s=C^u=H. The labels independently range over 4 and the odd primes. Allow every placement, repetition and prime multiplicity. Set R=rad(ABC) and let P be the marked rational point attached to the three terms.
-- **Additional condition** · Assume P has a rational half, meaning P=2Q for a rational point Q. This restricts the proposed bound to one branch of the full problem. When there is no rational half the classical Frey curve has full mod-3 image. [Results.md](../../Results.md#the-four-halves-determine-the-frey-mod-3-image)
+- **Additional condition** · Assume P has a rational half, meaning P=2Q for a rational point Q. This restricts the proposed bound to one branch of the full problem. When there is no rational half the classical Frey curve has full mod-3 image. [part-08.md](../../research/catalogue/part-08.md#the-four-halves-determine-the-frey-mod-3-image)
 - **Input** · The bound R^156&lt;H^103 holds outside three explicit sets of reduced labels. Another presentation of the same terms on the complement suffices. [ReciprocalRadical.md](../../proofs/ReciprocalRadical.md#the-partition)
 
 **Conclusion under these assumptions**
@@ -719,6 +745,8 @@ Every least counterexample failing R^156&lt;H^103 must have full classical Frey 
 **What this argument left unresolved**
 
 The full mod-3 image branch still admits the exceptional signature sets of the general partition. On the half branch neither an independent height upper bound nor exclusion of the remaining distinct odd prime signatures is established.
+
+**Possible sources in related files** · [S115](../sources/s076.md#s115) [S125](../sources/s076.md#s125) [S126](../sources/s076.md#s126) [S152](../sources/s151.md#s152) [S211](../sources/s151.md#s211) [S218](../sources/s151.md#s218) [S226](../sources/s226.md#s226) [S246](../sources/s226.md#s246) [S270](../sources/s226.md#s270) [S285](../sources/s226.md#s285) [S293](../sources/s226.md#s293) [S316](../sources/s301.md#s316) [S325](../sources/s301.md#s325) [S332](../sources/s301.md#s332) [S336](../sources/s301.md#s336) [S339](../sources/s301.md#s339) [S341](../sources/s301.md#s341) [S468](../sources/s451.md#s468) [S484](../sources/s451.md#s484) [S489](../sources/s451.md#s489) [S579](../sources/s526.md#s579) [S580](../sources/s526.md#s580) [S597](../sources/s526.md#s597) [S603](../sources/s601.md#s603) [S605](../sources/s601.md#s605) [S613](../sources/s601.md#s613) [S621](../sources/s601.md#s621) [S645](../sources/s601.md#s645) [S647](../sources/s601.md#s647) [S653](../sources/s601.md#s653) [S676](../sources/s676.md#s676) [S725](../sources/s676.md#s725) [S727](../sources/s676.md#s727) [S762](../sources/s751.md#s762) [S766](../sources/s751.md#s766) [S769](../sources/s751.md#s769) [S770](../sources/s751.md#s770) [S789](../sources/s751.md#s789)
 
 [Read the note](../../proofs/HalfRadical.md) · [Lean (supporting steps)](../../lean/Beal.lean) · [Computation (supporting steps)](../../scripts/verify_cubic_halving.py) · [Source record (JSON)](../records/radical-bound-on-the-rational-half-branch.json) · [Index](../CLAIMS.md)
 
@@ -780,6 +808,8 @@ Removes all repeated cube labels from the half branch. The four-point correspond
 
 Primitive solutions with one even cube of valuation three, an odd cube and an odd third power in the surviving exponent set are still open. They must be on the branch without a rational half.
 
+**Sources cited in the record** · [S645](../sources/s601.md#s645)
+
 [Read the note](../../proofs/HalfRadical.md#two-cube-terms-at-any-height) · [Source record (JSON)](../records/two-cube-terms-exclude-a-rational-half.json) · [Index](../CLAIMS.md)
 
 <details>
@@ -824,7 +854,9 @@ A forced divisor would constrain the unbounded companion exponent in terms of ac
 
 An actual prime of prescribed order is not proved unconditionally. At gcd(k,Z)&gt;1 the canonical ratio has a valuation obstruction, and at gcd(k,Z)=1 a class or unit obstruction could still survive. Even with a root and an order prime, the direct substitution m≤2P&#42;^(k−1) into the cubic cost does not give the desired linear dependence on P&#42; when the order primes can carry nearly all the height.
 
-[Catalogue entry](../../Results.md#simultaneous-approximation-at-the-selected-base) · [Related note](../../proofs/LeastBasePrime.md) · [Source record (JSON)](../records/orders-from-binomial-factor-ratios-at-the-selected-base.json) · [Index](../CLAIMS.md)
+**Possible sources in related files** · [S207](../sources/s151.md#s207) [S506](../sources/s451.md#s506) [S508](../sources/s451.md#s508) [S510](../sources/s451.md#s510)
+
+[Catalogue entry](../../research/catalogue/part-04.md#simultaneous-approximation-at-the-selected-base) · [Related note](../../proofs/LeastBasePrime.md) · [Source record (JSON)](../records/orders-from-binomial-factor-ratios-at-the-selected-base.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>
@@ -865,7 +897,9 @@ This would recover an estimate for the third base when the other two numerical h
 
 The target remains open. The previous height estimate still costs m³ when nearly all of the log radical lies on V^k. A different fraction beating the area guarantee with sufficient precision on the same local branches, new common factors or a sharper estimate would need a further arithmetic argument.
 
-[Catalogue entry](../../Results.md#prime-growth-on-all-three-bases) · [Related note](../../proofs/LeastBasePrime.md) · [Source record (JSON)](../records/simultaneous-binomial-approximation-at-the-selected-base.json) · [Index](../CLAIMS.md)
+**Possible sources in related files** · [S207](../sources/s151.md#s207)
+
+[Catalogue entry](../../research/catalogue/part-04.md#prime-growth-on-all-three-bases) · [Related note](../../proofs/LeastBasePrime.md) · [Source record (JSON)](../records/simultaneous-binomial-approximation-at-the-selected-base.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>
@@ -906,6 +940,8 @@ Every base must have a growing prime along any sequence with ρ² log₃ H tendi
 **What this argument left unresolved**
 
 The double-log argument still pays Δ^(−3) when one companion supplies almost the entire log radical. The rates allow isolated solutions, growing primes and small radical exponents.
+
+**Sources cited in the record** · [S207](../sources/s151.md#s207)
 
 [Read the note](../../proofs/LeastBasePrime.md#what-holds-at-all-heights) · [Lean (supporting steps)](../../lean/LeastBasePrime.lean) · [Source record (JSON)](../records/triple-log-height-from-the-least-largest-base-prime.json) · [Index](../CLAIMS.md)
 
@@ -964,6 +1000,8 @@ Gives an effective linear double-logarithmic rate for the median largest prime b
 
 No fixed positive lower bound for log R/log H is supplied by an unrestricted equality. The effective constants for fixed γ do not settle uniformity as γ tends to zero.
 
+**Sources cited in the record** · [S208](../sources/s151.md#s208)
+
 [Read the note](../../proofs/MedianBasePrime.md#a-linear-bound-at-positive-radical-exponent) · [Source record (JSON)](../records/median-base-prime-at-positive-radical-exponent.json) · [Index](../CLAIMS.md)
 
 <details>
@@ -1006,7 +1044,9 @@ The claim would prove the double-logarithmic rate for two different bases whenev
 
 For a possible violation the label m on N is an unbounded prime ≥5. Both exclusive products on the same base must grow, with liminf log(E₂/J)/(log log H)≥2 and liminf log(E₃/J)/(log log H)≥1/2 along a sequence with (log log H)/(Q+log J) tending to infinity. A uniform bound on the smaller exclusive product in terms of exp(Q)J, or a direct height bound when both grow, is missing. No counterexample to the gcd estimate or to Beal is exhibited.
 
-[Catalogue entry](../../Results.md#large-primes-of-multiplicity-coprime-to-six) · [Related note](../../proofs/MedianBasePrime.md) · [Source record (JSON)](../records/median-height-from-primes-of-multiplicity-coprime-to-six.json) · [Index](../CLAIMS.md)
+**Sources cited in the record** · [S443](../sources/s376.md#s443)
+
+[Catalogue entry](../../research/catalogue/part-01.md#large-primes-of-multiplicity-coprime-to-six) · [Related note](../../proofs/MedianBasePrime.md) · [Source record (JSON)](../records/median-height-from-primes-of-multiplicity-coprime-to-six.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>
@@ -1055,6 +1095,8 @@ This rules out unbounded three-power heights at slower simultaneous growth of th
 
 The exponent estimate still allows exp((1/2+o(1))Q log₂Q/log Q) growth. The height estimate depends quadratically on m. An effective absolute linear bound for log₂H including the low-radical regime remains open.
 
+**Sources cited in the record** · [S344](../sources/s301.md#s344) [S443](../sources/s376.md#s443)
+
 [Read the note](../../proofs/MedianBasePrime.md) · [Computation (supporting steps)](../../scripts/verify_median_base_prime.py) · [Source record (JSON)](../records/triple-logarithmic-height-from-two-smooth-terms.json) · [Index](../CLAIMS.md)
 
 <details>
@@ -1099,7 +1141,9 @@ This rules out all outside bases for these middle bases even when the earlier lo
 
 A general even base, including one divisible by all three exponents, need not lie in the constructed family.
 
-[Catalogue entry](../../Results.md#an-infinite-family-excluded-by-the-class-group-test) · [Related note](../../proofs/MiddleBaseLocalization.md) · [Source record (JSON)](../records/an-infinite-family-excluded-by-the-class-group-test.json) · [Index](../CLAIMS.md)
+**Possible sources in related files** · [S281](../sources/s226.md#s281) [S727](../sources/s676.md#s727) [S819](../sources/s751.md#s819)
+
+[Catalogue entry](../../research/catalogue/part-09.md#an-infinite-family-excluded-by-the-class-group-test) · [Related note](../../proofs/MiddleBaseLocalization.md) · [Source record (JSON)](../records/an-infinite-family-excluded-by-the-class-group-test.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>
@@ -1116,7 +1160,7 @@ A general even base, including one divisible by all three exponents, need not li
 - **Additional condition** · Consider the case in which one term is a fourth power and a second, distinct term is a square. The equality itself requires that second term to be a whole power with exponent above two as well.
 - **Input** · Two actual fourth powers are excluded at all heights. [OddMultiplicityHeight.md](../../proofs/OddMultiplicityHeight.md#the-three-squarefree-parts)
 - **Input** · A least counterexample cannot have all three terms square. [SquareProductDescent.md](../../proofs/SquareProductDescent.md#the-split-descent)
-- **Input** · The two positive summands cannot be a fourth power and another square. The still-relevant orderings place those two terms on opposite sides of the equality. [Results.md](../../Results.md#a-fourth-power-and-a-square-on-distinct-terms)
+- **Input** · The two positive summands cannot be a fourth power and another square. The still-relevant orderings place those two terms on opposite sides of the equality. [part-02.md](../../research/catalogue/part-02.md#a-fourth-power-and-a-square-on-distinct-terms)
 
 **Unproved target**
 
@@ -1134,12 +1178,14 @@ This would remove the overlap between a genuine fourth power and any second whol
 
 Exclude coprime signed v,2u with |u|,|v|&gt;1 and 3|uv for which v³+2u³=a² and |v³−2u³|=b^m with a,b&gt;1 and prime m≥11. If u is even it must be divisible by four and m must be 2 modulo three. Both choices of the height remain. The explicit control has only a square on the second odd term. At least height a descent would in particular suffice if 2|u|³ were forced to be a third or higher power.
 
-[Catalogue entry](../../Results.md#a-fourth-power-and-a-square-on-distinct-terms) · [Related note](../../proofs/OddMultiplicityHeight.md) · [Source record (JSON)](../records/a-fourth-power-and-a-square-on-different-terms.json) · [Index](../CLAIMS.md)
+**Possible sources in related files** · [S125](../sources/s076.md#s125) [S200](../sources/s151.md#s200) [S226](../sources/s226.md#s226) [S279](../sources/s226.md#s279) [S292](../sources/s226.md#s292) [S293](../sources/s226.md#s293) [S316](../sources/s301.md#s316) [S325](../sources/s301.md#s325) [S332](../sources/s301.md#s332) [S358](../sources/s301.md#s358) [S596](../sources/s526.md#s596) [S597](../sources/s526.md#s597) [S609](../sources/s601.md#s609) [S610](../sources/s601.md#s610) [S613](../sources/s601.md#s613) [S614](../sources/s601.md#s614) [S703](../sources/s676.md#s703) [S769](../sources/s751.md#s769) [S789](../sources/s751.md#s789)
+
+[Catalogue entry](../../research/catalogue/part-02.md#a-fourth-power-and-a-square-on-distinct-terms) · [Related note](../../proofs/OddMultiplicityHeight.md) · [Source record (JSON)](../records/a-fourth-power-and-a-square-on-different-terms.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>
 
-- **Written argument · support** · [Results.md](../../Results.md#a-fourth-power-and-a-square-on-distinct-terms) — The square root of a square term is itself a proper power. The two-summand placement is completely excluded. The signed factorization covers the two remaining choices of the largest term.
+- **Written argument · support** · [part-02.md](../../research/catalogue/part-02.md#a-fourth-power-and-a-square-on-distinct-terms) — The square root of a square term is itself a proper power. The two-summand placement is completely excluded. The signed factorization covers the two remaining choices of the largest term.
 - **Written argument · support** · [OddMultiplicityHeight.md](../../proofs/OddMultiplicityHeight.md#the-three-squarefree-parts) — The earlier result excludes two actual fourth powers in any position.
 - **Written argument · support** · [SquareProductDescent.md](../../proofs/SquareProductDescent.md#the-split-descent) — Eliminates three squares in a least counterexample and, at any height, three squares when one is a fourth power.
 - **Written argument · support** · [SquareBranchRationalPoints.md](../../proofs/SquareBranchRationalPoints.md#companion-and-scope) — Excludes a fourth power when all prime factors above three in the product of the three terms have even multiplicity. The new question permits arbitrary such multiplicities.
@@ -1180,6 +1226,8 @@ Known equations exclude every hypothetical Beal counterexample containing two ac
 
 Equalities with exactly one fourth power and equalities with no fourth power remain outside this exclusion.
 
+**Sources cited in the record** · [S325](../sources/s301.md#s325) [S597](../sources/s526.md#s597) [S613](../sources/s601.md#s613)
+
 [Read the note](../../proofs/OddMultiplicityHeight.md#the-three-squarefree-parts) · [Source record (JSON)](../records/at-most-one-whole-fourth-power.json) · [Index](../CLAIMS.md)
 
 <details>
@@ -1218,6 +1266,8 @@ These cutoffs hold with no a priori bound on the labels or any even-multiplicity
 **What this argument left unresolved**
 
 The reciprocal comparison does not give a computable cutoff when all actual presentations have reciprocal sum above 2/3. Finiteness for each bounded P on that complement is proved in the linked record.
+
+**Possible sources in related files** · [S325](../sources/s301.md#s325) [S597](../sources/s526.md#s597) [S613](../sources/s601.md#s613) [S769](../sources/s751.md#s769)
 
 [Read the note](../../proofs/OddMultiplicityHeight.md#explicit-subranges) · [Lean (supporting steps)](../../lean/OddMultiplicityHeight.lean) · [Computation (supporting steps)](../../scripts/verify_odd_multiplicity_height.py) · [Source record (JSON)](../records/effective-height-below-two-thirds-for-square-root-indices.json) · [Index](../CLAIMS.md)
 
@@ -1266,6 +1316,8 @@ Any unbounded sequence of increasing counterexample heights with H≤R³ must in
 **What this argument left unresolved**
 
 The finitely many eligible heights at fixed L can include isolated points. Computing a bound in L alone still requires an effective height argument on the residual equations. H&gt;R³ and sequences with P growing lie outside this finiteness conclusion.
+
+**Sources cited in the record** · [S325](../sources/s301.md#s325) [S597](../sources/s526.md#s597) [S613](../sources/s601.md#s613) [S769](../sources/s751.md#s769)
 
 [Read the note](../../proofs/OddMultiplicityHeight.md#a-finite-list-for-every-prime-cutoff) · [Lean (supporting steps)](../../lean/OddMultiplicityHeight.lean) · [Source record (JSON)](../records/finite-heights-with-bounded-odd-multiplicity-primes.json) · [Index](../CLAIMS.md)
 
@@ -1320,14 +1372,16 @@ An effective bound would allow a finite search for every fixed L, across all red
 
 The full effective question stays open. The proper-point finiteness theorem supplies no stopping height for the computable list. An effective bound for the eligible points, or another argument using their original powers, would suffice. Odd-multiplicity support controls the twists but leaves even-multiplicity denominator primes above L free.
 
-[Catalogue entry](../../Results.md#height-from-the-largest-prime-of-odd-multiplicity) · [Related note](../../proofs/OddMultiplicityHeight.md) · [Source record (JSON)](../records/height-from-the-largest-odd-multiplicity-prime.json) · [Index](../CLAIMS.md)
+**Possible sources in related files** · [S206](../sources/s151.md#s206) [S211](../sources/s151.md#s211) [S309](../sources/s301.md#s309) [S325](../sources/s301.md#s325) [S326](../sources/s301.md#s326) [S443](../sources/s376.md#s443) [S530](../sources/s526.md#s530) [S597](../sources/s526.md#s597) [S610](../sources/s601.md#s610) [S613](../sources/s601.md#s613) [S623](../sources/s601.md#s623) [S626](../sources/s601.md#s626) [S645](../sources/s601.md#s645) [S739](../sources/s676.md#s739) [S769](../sources/s751.md#s769)
+
+[Catalogue entry](../../research/catalogue/part-01.md#height-from-the-largest-prime-of-odd-multiplicity) · [Related note](../../proofs/OddMultiplicityHeight.md) · [Source record (JSON)](../records/height-from-the-largest-odd-multiplicity-prime.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>
 
 - **Written argument · support** · [OddMultiplicityHeight.md](../../proofs/OddMultiplicityHeight.md) — At fixed L all eligible heights form a finite set. On the subrange where a presentation has reciprocal root-index sum below 2/3 the proof gives an explicit height cutoff. In the residual two-cube chart the reduced denominators show where effectiveness is lost.
 - **Written argument · support** · [SquareBranchCubeRadical.md](../../proofs/SquareBranchCubeRadical.md) — Excludes the case of an empty odd-multiplicity support above three under H≤R³, at arbitrary height and across all original labels.
-- **Written argument · support** · [Results.md](../../Results.md#finite-heights-on-the-square-branch-below-radical-quality-six) — Gives a finite hyperbolic cover with only primes two and three in the squarefree parts, for fixed radical quality below six. Recovering the heights requires more than finiteness.
+- **Written argument · support** · [part-01.md](../../research/catalogue/part-01.md#finite-heights-on-the-square-branch-below-radical-quality-six) — Gives a finite hyperbolic cover with only primes two and three in the squarefree parts, for fixed radical quality below six. Recovering the heights requires more than finiteness.
 - **Written argument · support** · [MedianPowerRemainders.md](../../proofs/MedianPowerRemainders.md) — Bounds use the median largest base prime as well as a power remainder. The median can depend on primes of even multiplicity above L.
 
 </details>
@@ -1367,7 +1421,9 @@ For each fixed D this would give finitely many primitive Beal equalities at ever
 
 The unrestricted claim remains open. With no shared prime label ≥5, the total-failure branch of the retained-prime test has an explicit two-label bound at every height. Outside the proved branches and radical ranges, the support in the conic denominators, the moving poles and the unit exponents remain uncontrolled.
 
-[Catalogue entry](../../Results.md#two-exponents-from-the-squarefree-part-of-the-product) · [Related note](../../proofs/OddMultiplicityHeight.md) · [Lean (supporting steps)](../../lean/ConicPowerFactors.lean) · [Computation (supporting steps)](../../scripts/verify_conic_power_factors.py) · [Source record (JSON)](../records/two-exponents-from-the-squarefree-part-of-the-product.json) · [Index](../CLAIMS.md)
+**Sources cited in the record** · [S769](../sources/s751.md#s769)
+
+[Catalogue entry](../../research/catalogue/part-02.md#two-exponents-from-the-squarefree-part-of-the-product) · [Related note](../../proofs/OddMultiplicityHeight.md) · [Lean (supporting steps)](../../lean/ConicPowerFactors.lean) · [Computation (supporting steps)](../../scripts/verify_conic_power_factors.py) · [Source record (JSON)](../records/two-exponents-from-the-squarefree-part-of-the-product.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>
@@ -1431,6 +1487,8 @@ For large prime labels at odd height, each summand whose opposite summand is pri
 
 For a large corrected p on Y with C having no further power of exponent at least three, a global use of both exact cofactor powers or a different estimate is needed. Sparse heights, even heights and cases outside the principal prime-height range remain under the broader question, beyond earlier split or smooth-term results.
 
+**Sources cited in the record** · [S206](../sources/s151.md#s206) [S313](../sources/s301.md#s313) [S342](../sources/s301.md#s342)
+
 [Read the note](../../proofs/OnePrimeOnASummand.md#an-effective-bound-at-odd-height) · [Lean (supporting steps)](../../lean/OnePrimeOnASummand.lean) · [Computation (supporting steps)](../../scripts/verify_complementary_lehmer.py) · [Source record (JSON)](../records/height-from-a-sparse-summand-at-odd-prime-power-height.json) · [Index](../CLAIMS.md)
 
 <details>
@@ -1487,6 +1545,8 @@ This extends the forced-prime step to more than one exceptional prime on a summa
 
 For a single large prime height label this count leaves the one-prime case possible. It neither bounds first valuations nor supplies an extra divisor of the actual height index.
 
+**Sources cited in the record** · [S313](../sources/s301.md#s313)
+
 [Read the note](../../proofs/OnePrimeOnASummand.md#several-divisors-of-the-height-index) · [Lean (supporting steps)](../../lean/OnePrimeOnASummand.lean) · [Source record (JSON)](../records/large-primes-on-each-summand-from-divisors-of-an-odd-height-index.json) · [Index](../CLAIMS.md)
 
 <details>
@@ -1537,7 +1597,9 @@ Success would reduce unrestricted inputs to finitely many heights per D on this 
 
 The stronger disjoint-label case with total failure at every retained odd prime has a bound at every height. Divisibility of the companion alone leaves its other odd multiplicities free. The fixed-element Wieferich congruence has no effective prime bound, a free norm-one unit occurs in a real field, and the fixed-D local controls leave the two global summand powers unproved. A bound on the remaining genuine equalities beyond the known ranges is open.
 
-[Catalogue entry](../../Results.md#when-every-large-exponent-divides-another-term) · [Related note](../../proofs/OnePrimeOnASummand.md) · [Source record (JSON)](../records/two-exponents-when-every-large-label-divides-a-companion.json) · [Index](../CLAIMS.md)
+**Possible sources in related files** · [S137](../sources/s076.md#s137) [S206](../sources/s151.md#s206) [S263](../sources/s226.md#s263) [S313](../sources/s301.md#s313) [S316](../sources/s301.md#s316) [S317](../sources/s301.md#s317) [S325](../sources/s301.md#s325) [S332](../sources/s301.md#s332) [S574](../sources/s526.md#s574) [S597](../sources/s526.md#s597) [S613](../sources/s601.md#s613) [S626](../sources/s601.md#s626) [S688](../sources/s676.md#s688) [S725](../sources/s676.md#s725) [S767](../sources/s751.md#s767) [S769](../sources/s751.md#s769)
+
+[Catalogue entry](../../research/catalogue/part-02.md#when-every-large-exponent-divides-another-term) · [Related note](../../proofs/OnePrimeOnASummand.md) · [Source record (JSON)](../records/two-exponents-when-every-large-label-divides-a-companion.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>
@@ -1581,7 +1643,9 @@ For the stated multiplicities this gives an effective cutoff whenever either out
 
 The middle exponent need not be forced into B by this theorem. The branch where all three divide B and the bounded p still require work.
 
-[Catalogue entry](../../Results.md#both-outside-exponents-must-divide-the-even-base) · [Related note](../../proofs/OutsidePowerPrimes.md) · [Source record (JSON)](../records/both-outside-exponents-must-divide-the-even-base.json) · [Index](../CLAIMS.md)
+**Possible sources in related files** · [S004](../sources/s001.md#s004) [S043](../sources/s001.md#s043) [S103](../sources/s076.md#s103) [S146](../sources/s076.md#s146) [S249](../sources/s226.md#s249) [S282](../sources/s226.md#s282) [S733](../sources/s676.md#s733) [S769](../sources/s751.md#s769) [S771](../sources/s751.md#s771) [S798](../sources/s751.md#s798) [S830](../sources/s826.md#s830)
+
+[Catalogue entry](../../research/catalogue/part-10.md#both-outside-exponents-must-divide-the-even-base) · [Related note](../../proofs/OutsidePowerPrimes.md) · [Source record (JSON)](../records/both-outside-exponents-must-divide-the-even-base.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>
@@ -1612,7 +1676,9 @@ The original equation eventually supplies the two divisors needed by more specia
 
 Neither a uniform cutoff over d,e nor an exclusion when both divide B is obtained.
 
-[Catalogue entry](../../Results.md#both-outside-primes-divide-the-even-base-at-large-exponents) · [Related note](../../proofs/OutsidePowerPrimes.md) · [Source record (JSON)](../records/both-outside-primes-divide-the-even-base-at-large-exponents.json) · [Index](../CLAIMS.md)
+**Possible sources in related files** · [S004](../sources/s001.md#s004) [S043](../sources/s001.md#s043) [S103](../sources/s076.md#s103) [S146](../sources/s076.md#s146) [S249](../sources/s226.md#s249) [S282](../sources/s226.md#s282) [S733](../sources/s676.md#s733) [S769](../sources/s751.md#s769) [S771](../sources/s751.md#s771) [S798](../sources/s751.md#s798) [S830](../sources/s826.md#s830)
+
+[Catalogue entry](../../research/catalogue/part-08.md#both-outside-primes-divide-the-even-base-at-large-exponents) · [Related note](../../proofs/OutsidePowerPrimes.md) · [Source record (JSON)](../records/both-outside-primes-divide-the-even-base-at-large-exponents.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>
@@ -1644,7 +1710,9 @@ An exclusion of dep dividing B in this family would exclude those exponents unde
 
 The three divisibilities remain compatible with several necessary tests. Other progressions, the density-zero exceptions, other multiplicities and other signatures still require control.
 
-[Catalogue entry](../../Results.md#both-outside-exponents-must-divide-the-even-base) · [Related note](../../proofs/OutsidePowerPrimes.md) · [Source record (JSON)](../records/three-exponents-divide-even-base-in-density-one-progressions.json) · [Index](../CLAIMS.md)
+**Possible sources in related files** · [S004](../sources/s001.md#s004) [S043](../sources/s001.md#s043) [S103](../sources/s076.md#s103) [S146](../sources/s076.md#s146) [S249](../sources/s226.md#s249) [S282](../sources/s226.md#s282) [S733](../sources/s676.md#s733) [S769](../sources/s751.md#s769) [S771](../sources/s751.md#s771) [S798](../sources/s751.md#s798) [S830](../sources/s826.md#s830)
+
+[Catalogue entry](../../research/catalogue/part-10.md#both-outside-exponents-must-divide-the-even-base) · [Related note](../../proofs/OutsidePowerPrimes.md) · [Source record (JSON)](../records/three-exponents-divide-even-base-in-density-one-progressions.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>
@@ -1679,6 +1747,8 @@ On the proved complement this would bound H by K^104. Any finite range beyond th
 **What this argument left unresolved**
 
 The tested comparison supplies no uniform slope. Its full regulator is already too large in the balanced squarefree test, and the coauthor's statement leaves the field-dependent prefactor symbolic. Bounded Q was already effectively covered by the two-support theorem. An independent effective upper bound for unrestricted Q remains open. No new equality was excluded.
+
+**Sources cited in the record** · [S329](../sources/s301.md#s329) [S564](../sources/s526.md#s564)
 
 [Read the note](../../proofs/PowerSUnitHeight.md#comparison-with-the-height-estimates) · [Source record (JSON)](../records/height-from-a-power-s-unit-equation.json) · [Index](../CLAIMS.md)
 
@@ -1722,6 +1792,8 @@ All signed orderings miss the strict small-support criterion. On balanced square
 **What this argument left unresolved**
 
 The independent uniform upper bound for H and the resulting finite checks remain open. The argument about the full regulator does not bound all possible smaller multiplicative subgroups.
+
+**Sources cited in the record** · [S342](../sources/s301.md#s342)
 
 [Read the note](../../proofs/PowerSUnitHeight.md) · [Lean (supporting steps)](../../lean/ThreePowers.lean) · [Computation (supporting steps)](../../scripts/verify_power_s_unit.gp) · [Source record (JSON)](../records/power-s-unit-place-and-regulator-bounds.json) · [Index](../CLAIMS.md)
 
@@ -1770,7 +1842,9 @@ Every such base pattern is excluded at all heights for any base-two non-Wieferic
 
 The exceptional support is prescribed. At Wieferich primes local lifts can survive, while the global cofactor condition remains.
 
-[Catalogue entry](../../Results.md#several-exceptional-primes-in-the-first-base) · [Related note](../../proofs/RetainedPrimeAllocations.md) · [Source record (JSON)](../records/several-exceptional-primes-in-the-first-base.json) · [Index](../CLAIMS.md)
+**Possible sources in related files** · [S719](../sources/s676.md#s719) [S725](../sources/s676.md#s725) [S728](../sources/s676.md#s728) [S776](../sources/s751.md#s776) [S818](../sources/s751.md#s818)
+
+[Catalogue entry](../../research/catalogue/part-09.md#several-exceptional-primes-in-the-first-base) · [Related note](../../proofs/RetainedPrimeAllocations.md) · [Source record (JSON)](../records/several-exceptional-primes-in-the-first-base.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>
@@ -1803,7 +1877,9 @@ The equation supplies a second bounded exponent in terms of p and the largest re
 
 A designation with no retained prime gives no trace here. Neither p nor the maximum retained prime is bounded absolutely. Even fixing both does not turn the known finiteness of heights into an effective height bound by this argument. A forbidden divisor on the designated base and Beal remain open.
 
-[Catalogue entry](../../Results.md#companion-exponent-from-a-retained-prime) · [Related note](../../proofs/RetainedPrimeHeight.md) · [Lean (supporting steps)](../../lean/CompanionExponent.lean) · [Source record (JSON)](../records/companion-exponent-from-a-retained-prime.json) · [Index](../CLAIMS.md)
+**Sources cited in the record** · [S138](../sources/s076.md#s138) [S183](../sources/s151.md#s183) [S194](../sources/s151.md#s194)
+
+[Catalogue entry](../../research/catalogue/part-03.md#companion-exponent-from-a-retained-prime) · [Related note](../../proofs/RetainedPrimeHeight.md) · [Lean (supporting steps)](../../lean/CompanionExponent.lean) · [Source record (JSON)](../records/companion-exponent-from-a-retained-prime.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>
@@ -1864,12 +1940,14 @@ For each bounded range of actual prime labels and each witness threshold, height
 
 For arbitrary primitive exact equalities, no computable upper bound for Q in terms of p,L has been obtained. Large p-divisible depths can occur in every denominator under the tested local conditions. To finish this route one must use exact global addition on those same three whole powers to bound the outside support of at least one term. General failure at the single label (L=2) also remains open.
 
-[Catalogue entry](../../Results.md#effective-height-with-bounded-retained-primes) · [Related note](../../proofs/RetainedPrimeHeight.md) · [Source record (JSON)](../records/effective-height-with-bounded-retained-primes.json) · [Index](../CLAIMS.md)
+**Sources cited in the record** · [S769](../sources/s751.md#s769)
+
+[Catalogue entry](../../research/catalogue/part-03.md#effective-height-with-bounded-retained-primes) · [Related note](../../proofs/RetainedPrimeHeight.md) · [Source record (JSON)](../records/effective-height-with-bounded-retained-primes.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>
 
-- **Written argument · support** · [Results.md](../../Results.md#effective-height-with-bounded-retained-primes) — The pth-power-free coefficients are supported on 2, p and the primes at most L. For fixed p,L their exponents are less than p, and pairwise coprimality of the original terms gives proper triples. This yields qualitative finiteness.
+- **Written argument · support** · [part-03.md](../../research/catalogue/part-03.md#effective-height-with-bounded-retained-primes) — The pth-power-free coefficients are supported on 2, p and the primes at most L. For fixed p,L their exponents are less than p, and pairwise coprimality of the original terms gives proper triples. This yields qualitative finiteness.
 - **Reference** · [math.mcgill.ca](<https://www.math.mcgill.ca/darmon/pub/Articles/Research/12.Granville/pub12.pdf#page=3>) — Theorem 2 establishes finiteness of proper solutions for fixed nonzero coefficients and hyperbolic signature. It supplies no algorithm for the largest height.
 - **Written argument · support** · [RetainedPrimeHeight.md](../../proofs/RetainedPrimeHeight.md#the-primitive-coordinates) — For S consisting of p and the primes at most L, every affine chart has denominator equal to its omitted pth-root coordinate. A change of S-unit coefficients and common scaling preserves all outside denominator depths. The number of coefficient assignments is at most (2p−1)^|S| for a given designation.
 - **Written argument · support** · [RetainedPrimeHeight.md](../../proofs/RetainedPrimeHeight.md#an-effective-bound-in-terms-of-one-denominator) — Writing Q for the least of the three largest outside primes (one for empty support), the effective upper bound log log H &lt; Cp max{Q,p(L+log p)} forces large primes of high multiplicity on each term. A companion lacking label p whose maximal root is pth-power-free gives Q=1. The unrestricted height cutoff is equivalent in effectivity to bounding Q at genuine points.
@@ -1908,7 +1986,9 @@ At any height above the stated threshold a candidate with these bounded retained
 
 The primes forced by this estimate have p-divisible multiplicity. The full question needs an upper bound depending on p,L for the largest outside prime on at least one term. It would still leave p,L free and isolated candidates possible.
 
-[Catalogue entry](../../Results.md#effective-height-with-bounded-retained-primes) · [Related note](../../proofs/RetainedPrimeHeight.md) · [Lean (supporting steps)](../../lean/RetainedPrimeHeight.lean) · [Source record (JSON)](../records/prime-size-in-each-term-with-bounded-retained-primes.json) · [Index](../CLAIMS.md)
+**Sources cited in the record** · [S309](../sources/s301.md#s309) [S443](../sources/s376.md#s443)
+
+[Catalogue entry](../../research/catalogue/part-03.md#effective-height-with-bounded-retained-primes) · [Related note](../../proofs/RetainedPrimeHeight.md) · [Lean (supporting steps)](../../lean/RetainedPrimeHeight.lean) · [Source record (JSON)](../records/prime-size-in-each-term-with-bounded-retained-primes.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>
@@ -1956,7 +2036,9 @@ At fixed p and L=3 these triples retain all three genuine powers, coefficient bo
 
 No triple produced here has exact global addition. The full height statement for primitive equalities, including the separate L=2 case, remains open.
 
-[Catalogue entry](../../Results.md#effective-height-with-bounded-retained-primes) · [Related note](../../proofs/RetainedPrimeHeight.md) · [Computation (supporting steps)](../../scripts/verify_retained_prime_charts.py) · [Source record (JSON)](../records/three-large-denominators-with-bounded-retained-primes.json) · [Index](../CLAIMS.md)
+**Possible sources in related files** · [S309](../sources/s301.md#s309) [S443](../sources/s376.md#s443) [S769](../sources/s751.md#s769)
+
+[Catalogue entry](../../research/catalogue/part-03.md#effective-height-with-bounded-retained-primes) · [Related note](../../proofs/RetainedPrimeHeight.md) · [Computation (supporting steps)](../../scripts/verify_retained_prime_charts.py) · [Source record (JSON)](../records/three-large-denominators-with-bounded-retained-primes.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>
@@ -1999,7 +2081,9 @@ This restricts the unmatched exponent using the factorization of the actual righ
 
 Repeated p is an additional signature condition. With arbitrary right support the lcm and the surviving exponents vary.
 
-[Catalogue entry](../../Results.md#which-exponents-can-occur-when-the-right-term-is-a-matching-power) · [Related note](../../proofs/SharedPowerCofactor.md) · [Source record (JSON)](../records/which-exponents-can-occur-when-the-right-term-is-a-matching-power.json) · [Index](../CLAIMS.md)
+**Possible sources in related files** · [S005](../sources/s001.md#s005) [S006](../sources/s001.md#s006) [S072](../sources/s001.md#s072) [S092](../sources/s076.md#s092) [S095](../sources/s076.md#s095) [S098](../sources/s076.md#s098) [S196](../sources/s151.md#s196) [S247](../sources/s226.md#s247) [S539](../sources/s526.md#s539) [S770](../sources/s751.md#s770)
+
+[Catalogue entry](../../research/catalogue/part-09.md#which-exponents-can-occur-when-the-right-term-is-a-matching-power) · [Related note](../../proofs/SharedPowerCofactor.md) · [Source record (JSON)](../records/which-exponents-can-occur-when-the-right-term-is-a-matching-power.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>
@@ -2031,6 +2115,8 @@ On any sequence in this branch with heights tending to infinity, the median of t
 **What this argument left unresolved**
 
 The argument supplies no computable maximum, excludes no isolated height by itself, and does not prevent the auxiliary divisors from growing together.
+
+**Sources cited in the record** · [S769](../sources/s751.md#s769)
 
 [Read the note](../../proofs/SharedWholeTerms.md#two-fixed-divisors) · [Source record (JSON)](../records/bounded-divisors-on-two-shared-exponent-pairs.json) · [Index](../CLAIMS.md)
 
@@ -2071,12 +2157,14 @@ This would give a detecting pair whenever two terms are square outside six, on t
 
 Decide (2) in ShallowSquarePairs.md with its genuine label and exact edge conditions, or force a smaller primitive three-power equality. The reduced norm has 3-depth β/s and the factor powers away from three do not supply a whole height exponent. The value β=s would leave depth one. The calculation does not exclude a point in this one split depth-five placement. A detecting pair still needs a further contradiction for Beal.
 
-[Catalogue entry](../../Results.md#two-terms-that-are-squares-outside-two-and-three) · [Related note](../../proofs/SharedWholeTerms.md) · [Source record (JSON)](../records/detecting-pair-when-two-terms-are-squares-outside-six.json) · [Index](../CLAIMS.md)
+**Possible sources in related files** · [S137](../sources/s076.md#s137) [S155](../sources/s151.md#s155) [S206](../sources/s151.md#s206) [S211](../sources/s151.md#s211) [S231](../sources/s226.md#s231) [S293](../sources/s226.md#s293) [S332](../sources/s301.md#s332) [S473](../sources/s451.md#s473) [S484](../sources/s451.md#s484) [S545](../sources/s526.md#s545) [S597](../sources/s526.md#s597) [S599](../sources/s526.md#s599) [S603](../sources/s601.md#s603) [S609](../sources/s601.md#s609) [S645](../sources/s601.md#s645) [S695](../sources/s676.md#s695) [S744](../sources/s676.md#s744) [S745](../sources/s676.md#s745) [S748](../sources/s676.md#s748) [S769](../sources/s751.md#s769)
+
+[Catalogue entry](../../research/catalogue/part-05.md#two-terms-that-are-squares-outside-two-and-three) · [Related note](../../proofs/SharedWholeTerms.md) · [Source record (JSON)](../records/detecting-pair-when-two-terms-are-squares-outside-six.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>
 
-- **Written argument · support** · [Results.md](../../Results.md#two-terms-that-are-squares-outside-two-and-three) — Quantified branch selection and the conditional implication from odd pair gcds to the threshold H≤R^6. The disputed even-gcd branch is not excluded here.
+- **Written argument · support** · [part-05.md](../../research/catalogue/part-05.md#two-terms-that-are-squares-outside-two-and-three) — Quantified branch selection and the conditional implication from odd pair gcds to the threshold H≤R^6. The disputed even-gcd branch is not excluded here.
 - **Reference** · [SharedWholeTerms.md](../../proofs/SharedWholeTerms.md#an-exclusion-at-every-height) — When 2 and 3 are on different terms, the odd-term pair gcd is odd, and if the odd multiple of three has even m&#95;N, another pair gcd must be a power of five. This covers specified placements.
 - **Reference** · [PairedMultiplicities.md](../../proofs/PairedMultiplicities.md#what-the-two-halves-detect) — The earlier pair proof treats both odd terms square and identifies the exception at dyadic depth five with three on the even term.
 - **Written argument · support** · [SquarePairDetection.md](../../proofs/SquarePairDetection.md) — The direct radical theorem and the remaining even-edge equations. In the deep split case the small level forces reducibility at five; the shallow odd-square comparison can require the unique level-24 form. Whole-label and sign conditions are retained.
@@ -2108,7 +2196,7 @@ Decide (2) in ShallowSquarePairs.md with its genuine label and exact edge condit
 
 - **Setting** · Let X+Y=H be a primitive positive equality in three nonunit powers with independently chosen reduced exponents, each 4 or an odd prime. Put R=rad(XYH) and m&#95;N=gcd of the valuations of N at its prime factors above 3, with empty gcd zero.
 - **Additional condition** · Each of the three pair gcds gcd(m&#95;I,m&#95;J) is greater than two. For a given rational K≥5 require H≤R^K. The equation itself supplies neither restriction.
-- **Input** · The three pair gcds a,b,c are pairwise coprime and R&lt;6H^(1/(ab)+1/(ac)+1/(bc)). [Results.md](../../Results.md#the-radical-when-all-three-pairs-fail)
+- **Input** · The three pair gcds a,b,c are pairwise coprime and R&lt;6H^(1/(ab)+1/(ac)+1/(bc)). [part-01.md](../../research/catalogue/part-01.md#the-radical-when-all-three-pairs-fail)
 
 **Proposed statement left undecided**
 
@@ -2126,18 +2214,20 @@ A computable F(K) would permit an exhaustive search on this height-to-radical ra
 
 For arbitrary K≥385/23 in the range σ≥1/K, hence ab&lt;3K, it suffices and is necessary to bound effectively in K the largest prime of the common denominator root on eligible points of the finite menu. The primitive numerators retain their genuine powers, but no such upper bound is established. In particular the fixed-signature finiteness theorem gives no search cutoff.
 
-[Catalogue entry](../../Results.md#effective-height-when-all-three-pairs-fail) · [Related note](../../proofs/SharedWholeTerms.md) · [Source record (JSON)](../records/effective-height-for-bounded-radical-quality.json) · [Index](../CLAIMS.md)
+**Sources cited in the record** · [S206](../sources/s151.md#s206) [S769](../sources/s751.md#s769)
+
+[Catalogue entry](../../research/catalogue/part-01.md#effective-height-when-all-three-pairs-fail) · [Related note](../../proofs/SharedWholeTerms.md) · [Source record (JSON)](../records/effective-height-for-bounded-radical-quality.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>
 
-- **Written argument · support** · [Results.md](../../Results.md#the-radical-when-all-three-pairs-fail) — Exact reciprocal radical estimate at all heights; for K=4 the published height search already excludes every equality in this branch.
+- **Written argument · support** · [part-01.md](../../research/catalogue/part-01.md#the-radical-when-all-three-pairs-fail) — Exact reciprocal radical estimate at all heights; for K=4 the published height search already excludes every equality in this branch.
 - **Written argument · support** · [SharedWholeTerms.md](../../proofs/SharedWholeTerms.md#two-fixed-divisors) — For two bounded reduced pair divisors in the split placement, coefficient reduction gives finitely many fixed-signature proper equations. The cited finiteness theorem gives no effective maximum.
 - **Reference** · [math.mcgill.ca](<https://www.math.mcgill.ca/darmon/pub/Articles/Research/12.Granville/pub12.pdf#page=3>) — Darmon–Granville, Theorem 2 proves finiteness of the proper solutions of a fixed hyperbolic generalized Fermat equation.
 - **Written argument · support** · [BoundedRadicalQuality.md](../../proofs/BoundedRadicalQuality.md) — H&gt;R^5, an effective cutoff for 5≤K&lt;6 and for σ&lt;1/K at any K, and finiteness for every rational K≥5. All original label and small-prime placements are allowed. The two outside numerator parts are c-th powers and the common denominator still has an unbounded input to the proposed height estimate.
 - **Reference** · [arxiv.org](<https://arxiv.org/pdf/2310.09704#page=19>) — Bérczes et al., Proposition 4.3. Its explicit bound for the rational S-integral point depends on rad(6z), even with fixed coefficients and exponents.
-- **Written argument · support** · [Results.md](../../Results.md#effective-height-when-all-three-pairs-fail) — Combining the seventh-root estimate with H≤R^K gives H&lt;6^(7K/(7-K)) for 5≤K&lt;7. The support bound excludes failures through K=6.
-- **Written argument · support** · [Results.md](../../Results.md#effective-height-when-all-three-pairs-fail) — For 5≤K&lt;385/23 the exclusion of two stripped cubes gives H&lt;6^(385K/(385-23K)) by substitution into R&lt;6H^(23/385). The complete support bound excludes failures through K=14.
+- **Written argument · support** · [part-01.md](../../research/catalogue/part-01.md#effective-height-when-all-three-pairs-fail) — Combining the seventh-root estimate with H≤R^K gives H&lt;6^(7K/(7-K)) for 5≤K&lt;7. The support bound excludes failures through K=6.
+- **Written argument · support** · [part-01.md](../../research/catalogue/part-01.md#effective-height-when-all-three-pairs-fail) — For 5≤K&lt;385/23 the exclusion of two stripped cubes gives H&lt;6^(385K/(385-23K)) by substitution into R&lt;6H^(23/385). The complete support bound excludes failures through K=14.
 
 </details>
 
@@ -2177,6 +2267,8 @@ The two genuine companion powers, a compatible root of W, full summand congruenc
 **What this argument left unresolved**
 
 These controls cannot refute transfer for an exact equality. With X,Y&lt;H, testing the actual defect modulo the largest term itself already forces equality. A rational point with global primitivity, the exact numerator powers and the prescribed valuations is still required.
+
+**Possible sources in related files** · [S332](../sources/s301.md#s332) [S473](../sources/s451.md#s473) [S769](../sources/s751.md#s769)
 
 [Read the note](../../proofs/SharedWholeTerms.md#what-simultaneous-congruences-allow) · [Lean (supporting steps)](../../lean/PairedMultiplicities.lean) · [Computation (supporting steps)](../../scripts/verify_shared_whole_terms.py) · [Source record (JSON)](../records/full-summand-congruences-with-no-shared-exponent.json) · [Index](../CLAIMS.md)
 
@@ -2229,6 +2321,8 @@ Excludes a square away from three on V whenever b has a prime factor other than 
 
 The split case can have m&#95;V odd, and the power-of-five possibility for b when m&#95;V is even is not eliminated.
 
+**Sources cited in the record** · [S332](../sources/s301.md#s332)
+
 [Read the note](../../proofs/SharedWholeTerms.md#an-exclusion-at-every-height) · [Lean (supporting steps)](../../lean/PairedMultiplicities.lean) · [Source record (JSON)](../records/whole-pair-restrictions-in-the-split-placement.json) · [Index](../CLAIMS.md)
 
 <details>
@@ -2280,7 +2374,9 @@ This gives an effective bound on a genuine exponent across signatures when one r
 
 The original equality has not been shown to bound the order and divisor cost in terms of D at any one placement. The theorem alone excludes no full fixed-D branch.
 
-[Catalogue entry](../../Results.md#divisibility-by-the-three-whole-bases) · [Related note](../../proofs/WholeBaseLogarithms.md) · [Lean (supporting steps)](../../lean/WholeBaseLogarithms.lean) · [Source record (JSON)](../records/exponent-bound-at-an-admissible-base-divisor.json) · [Index](../CLAIMS.md)
+**Sources cited in the record** · [S161](../sources/s151.md#s161) [S280](../sources/s226.md#s280)
+
+[Catalogue entry](../../research/catalogue/part-02.md#divisibility-by-the-three-whole-bases) · [Related note](../../proofs/WholeBaseLogarithms.md) · [Lean (supporting steps)](../../lean/WholeBaseLogarithms.lean) · [Source record (JSON)](../records/exponent-bound-at-an-admissible-base-divisor.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>
@@ -2329,7 +2425,9 @@ It exhibits where the composite-modulus approach requires global information fro
 
 The control with exact addition lacks two global Beal powers. The globally three-power control lacks exact addition. A true sum could satisfy a further order or generator-height relation absent from these tests.
 
-[Catalogue entry](../../Results.md#divisibility-by-the-three-whole-bases) · [Related note](../../proofs/WholeBaseLogarithms.md) · [Lean (supporting steps)](../../lean/DyadicQuadraticMoves.lean) · [Computation (supporting steps)](../../scripts/verify_whole_base_logarithms.py) · [Source record (JSON)](../records/three-whole-base-order-obstructions-at-fixed-squarefree-part.json) · [Index](../CLAIMS.md)
+**Possible sources in related files** · [S161](../sources/s151.md#s161) [S280](../sources/s226.md#s280)
+
+[Catalogue entry](../../research/catalogue/part-02.md#divisibility-by-the-three-whole-bases) · [Related note](../../proofs/WholeBaseLogarithms.md) · [Lean (supporting steps)](../../lean/DyadicQuadraticMoves.lean) · [Computation (supporting steps)](../../scripts/verify_whole_base_logarithms.py) · [Source record (JSON)](../records/three-whole-base-order-obstructions-at-fixed-squarefree-part.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>

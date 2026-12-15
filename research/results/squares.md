@@ -69,7 +69,7 @@ These are historical results. An open question or a remaining gap describes that
 
 - **Setting** · Take any positive primitive sum of three nonunit integer powers of exponents at least three. Allow all supports, height placements, multiplicities and independent reduced labels.
 - **Additional condition** · Two distinct whole terms admit a fourth power and a square. The actual whole power on the squared term requires its integer square root to be a proper power.
-- **Input** · Two fourth powers are impossible in any placement. A fourth power and a second square cannot both be summands. [Results.md](../../Results.md#a-fourth-power-and-a-square-on-distinct-terms)
+- **Input** · Two fourth powers are impossible in any placement. A fourth power and a second square cannot both be summands. [part-02.md](../../research/catalogue/part-02.md#a-fourth-power-and-a-square-on-distinct-terms)
 
 **Conclusion under these assumptions**
 
@@ -86,6 +86,8 @@ Excludes an even fourth power or an even second square, every third term admitti
 **What this argument left unresolved**
 
 No impossibility of simultaneous nonunit powers in the two complementary cubic forms has been shown. At minimum height a power of exponent at least three on 2|u|³ would give a strict primitive descent. The control 383⁴+25800³=4146689² realizes both nonunit halves, while 761 divides the second root just once. It satisfies only two of the three required whole powers.
+
+**Sources cited in the record** · [S293](../sources/s226.md#s293) [S609](../sources/s601.md#s609) [S703](../sources/s676.md#s703) [S789](../sources/s751.md#s789)
 
 [Read the note](../../proofs/FourthPowerAndSquare.md) · [Lean (supporting steps)](../../lean/FourthPowerAndSquare.lean) · [Computation (supporting steps)](../../scripts/verify_fourth_power_and_square.py) · [Source record (JSON)](../records/even-cubic-reduction-for-a-fourth-power-and-a-square.json) · [Index](../CLAIMS.md)
 
@@ -150,7 +152,9 @@ This would leave only finitely many fixed signatures (4,2m,3) in the whole fourt
 
 For odd u one must bound prime exponents in J(r,s)=±g⁶b^m at coprime moving parameters. For 4|u the two coprime nonunit sextics must simultaneously be mth powers and obey the prime-by-prime CM conditions. Here m can divide rs, and the computable trace-zero condition for m∤rs gives no cutoff. Univariate exponent bounds still depend on the denominator primes.
 
-[Catalogue entry](../../Results.md#bounding-the-exponent-on-the-complementary-cubic-power) · [Related note](../../proofs/FourthPowerAndSquare.md) · [Source record (JSON)](../records/uniform-exponent-bound-for-the-complementary-cubic-power.json) · [Index](../CLAIMS.md)
+**Sources cited in the record** · [S769](../sources/s751.md#s769)
+
+[Catalogue entry](../../research/catalogue/part-02.md#bounding-the-exponent-on-the-complementary-cubic-power) · [Related note](../../proofs/FourthPowerAndSquare.md) · [Source record (JSON)](../records/uniform-exponent-bound-for-the-complementary-cubic-power.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>
@@ -199,7 +203,9 @@ Every candidate supplies these two tests. A bound would constrain the even expon
 
 These two square-class tests cannot give a finite bound at every fixed coefficient tuple, even with three distinct odd prime labels. The absolute even term in the controls has an odd prime of valuation one. A genuine equality must also recover its even root and all five exact coefficients globally. The fixed-coefficient (3,6,6) finiteness theorem gives no effective height here.
 
-[Catalogue entry](../../Results.md#the-two-odd-targets-and-the-multiplicity-at-2) · [Related note](../../proofs/FourthPowerCovers.md) · [Computation (supporting steps)](../../scripts/verify_odd_target_depth.gp) · [Source record (JSON)](../records/dyadic-depth-from-both-odd-targets.json) · [Index](../CLAIMS.md)
+**Possible sources in related files** · [S017](../sources/s001.md#s017) [S096](../sources/s076.md#s096) [S103](../sources/s076.md#s103) [S157](../sources/s151.md#s157) [S325](../sources/s301.md#s325) [S455](../sources/s451.md#s455) [S477](../sources/s451.md#s477) [S530](../sources/s526.md#s530) [S539](../sources/s526.md#s539) [S566](../sources/s526.md#s566) [S584](../sources/s526.md#s584) [S585](../sources/s526.md#s585) [S587](../sources/s526.md#s587) [S613](../sources/s601.md#s613) [S681](../sources/s676.md#s681) [S686](../sources/s676.md#s686) [S689](../sources/s676.md#s689) [S694](../sources/s676.md#s694) [S721](../sources/s676.md#s721) [S764](../sources/s751.md#s764) [S769](../sources/s751.md#s769) [S788](../sources/s751.md#s788) [S789](../sources/s751.md#s789) [S825](../sources/s751.md#s825) [S837](../sources/s826.md#s837)
+
+[Catalogue entry](../../research/catalogue/part-06.md#the-two-odd-targets-and-the-multiplicity-at-2) · [Related note](../../proofs/FourthPowerCovers.md) · [Computation (supporting steps)](../../scripts/verify_odd_target_depth.gp) · [Source record (JSON)](../records/dyadic-depth-from-both-odd-targets.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>
@@ -253,7 +259,9 @@ Specifies the coefficient-dependent arithmetic needed to transfer the forced dep
 
 Infinitely many prime b≡7 mod 9 with odd class number and the stated unit-coset avoidance would give an infinite family of forced labels. This infinitude and an exclusion of all remaining power labels are unproved.
 
-[Catalogue entry](../../Results.md#the-remaining-label-and-the-rank-at-588) · [Related note](../../proofs/FourthPowerCovers.md) · [Computation (supporting steps)](../../scripts/verify_genus_two_rank_588.gp) · [Source record (JSON)](../records/dyadic-square-class-for-a-variable-cubic-coefficient.json) · [Index](../CLAIMS.md)
+**Possible sources in related files** · [S017](../sources/s001.md#s017) [S325](../sources/s301.md#s325) [S584](../sources/s526.md#s584) [S585](../sources/s526.md#s585) [S587](../sources/s526.md#s587) [S613](../sources/s601.md#s613) [S681](../sources/s676.md#s681) [S721](../sources/s676.md#s721) [S769](../sources/s751.md#s769) [S788](../sources/s751.md#s788)
+
+[Catalogue entry](../../research/catalogue/part-06.md#the-remaining-label-and-the-rank-at-588) · [Related note](../../proofs/FourthPowerCovers.md) · [Computation (supporting steps)](../../scripts/verify_genus_two_rank_588.gp) · [Source record (JSON)](../records/dyadic-square-class-for-a-variable-cubic-coefficient.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>
@@ -302,7 +310,9 @@ This converts any fourth-power branch, in any position and at any height or inde
 
 The list is effective in the two chosen coefficients. Determining its rational points with the integer power filters is separate. The primitive equation need not supply a fourth power, and the pair a,b can vary.
 
-[Catalogue entry](../../Results.md#genus-two-curves-for-a-forced-fourth-power) · [Related note](../../proofs/FourthPowerCovers.md) · [Computation (supporting steps)](../../scripts/fourth_power_covers.py) · [Source record (JSON)](../records/explicit-genus-two-covers-for-two-cubic-coefficients.json) · [Index](../CLAIMS.md)
+**Sources cited in the record** · [S681](../sources/s676.md#s681) [S788](../sources/s751.md#s788)
+
+[Catalogue entry](../../research/catalogue/part-06.md#genus-two-curves-for-a-forced-fourth-power) · [Related note](../../proofs/FourthPowerCovers.md) · [Computation (supporting steps)](../../scripts/fourth_power_covers.py) · [Source record (JSON)](../records/explicit-genus-two-covers-for-two-cubic-coefficients.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>
@@ -352,7 +362,9 @@ This excludes an entire twist and every label other than 5 on the even companion
 
 Decide whether Y²=N has an eligible rational point. The known point (A,B)=(1,0) has 49|v|³=49 and fails. At 7 the independent local point passes even with labels (5,5,4). Neither implies a global decision, and other partitions at this n and all other coefficient pairs need their own arithmetic.
 
-[Catalogue entry](../../Results.md#genus-two-curves-for-a-forced-fourth-power) · [Related note](../../proofs/FourthPowerCovers.md) · [Computation (supporting steps)](../../scripts/verify_fourth_power_covers.py) · [Source record (JSON)](../records/forced-fifth-power-on-the-588-partition.json) · [Index](../CLAIMS.md)
+**Possible sources in related files** · [S017](../sources/s001.md#s017) [S325](../sources/s301.md#s325) [S583](../sources/s526.md#s583) [S584](../sources/s526.md#s584) [S585](../sources/s526.md#s585) [S587](../sources/s526.md#s587) [S613](../sources/s601.md#s613) [S681](../sources/s676.md#s681) [S721](../sources/s676.md#s721) [S766](../sources/s751.md#s766) [S769](../sources/s751.md#s769) [S788](../sources/s751.md#s788)
+
+[Catalogue entry](../../research/catalogue/part-06.md#genus-two-curves-for-a-forced-fourth-power) · [Related note](../../proofs/FourthPowerCovers.md) · [Computation (supporting steps)](../../scripts/verify_fourth_power_covers.py) · [Source record (JSON)](../records/forced-fifth-power-on-the-588-partition.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>
@@ -404,7 +416,9 @@ Ruling out all eligible rational points would exclude this entire partition at a
 
 The rank-one premise is false. Rank two equals the genus. No eligible rational point has been exhibited or ruled out, and the two known infinities fail the power test at 49. The elliptic rank-one input remains valid. A full point determination or a global exclusion with the reconstruction and all three powers would reopen this fixed-curve branch.
 
-[Catalogue entry](../../Results.md#the-remaining-label-and-the-rank-at-588) · [Related note](../../proofs/FourthPowerCovers.md) · [Computation (supporting steps)](../../proofs/FourthPowerCovers.md#a-rank-lower-bound-on-the-remaining-curve) · [Source record (JSON)](../records/rank-and-eligible-points-on-the-588-genus-two-curve.json) · [Index](../CLAIMS.md)
+**Sources cited in the record** · [S017](../sources/s001.md#s017)
+
+[Catalogue entry](../../research/catalogue/part-06.md#the-remaining-label-and-the-rank-at-588) · [Related note](../../proofs/FourthPowerCovers.md) · [Computation (supporting steps)](../../proofs/FourthPowerCovers.md#a-rank-lower-bound-on-the-remaining-curve) · [Source record (JSON)](../records/rank-and-eligible-points-on-the-588-genus-two-curve.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>
@@ -459,7 +473,9 @@ The rank-one Chabauty test cannot decide whether the partition occurs. The separ
 
 The exact odd index and the eligible rational points are undetermined. Separate local points on the zero 2-Kummer class exist at 2,3,7 for every prime label at least seven. No higher-rank Chabauty or global sieve exclusion is asserted.
 
-[Catalogue entry](../../Results.md#the-remaining-label-and-the-rank-at-588) · [Related note](../../proofs/FourthPowerCovers.md) · [Computation (supporting steps)](../../scripts/verify_genus_two_rank_588.gp) · [Source record (JSON)](../records/rank-two-on-the-588-genus-two-curve.json) · [Index](../CLAIMS.md)
+**Sources cited in the record** · [S721](../sources/s676.md#s721)
+
+[Catalogue entry](../../research/catalogue/part-06.md#the-remaining-label-and-the-rank-at-588) · [Related note](../../proofs/FourthPowerCovers.md) · [Computation (supporting steps)](../../scripts/verify_genus_two_rank_588.gp) · [Source record (JSON)](../records/rank-two-on-the-588-genus-two-curve.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>
@@ -505,7 +521,9 @@ The independent labels 3, 4 and 5 are excluded from the remaining term at every 
 
 Candidates with prime exponent at least seven still require exclusion. The hypothesis on the two coefficients and on the fourth power does not reach arbitrary Beal equalities.
 
-[Catalogue entry](../../Results.md#the-remaining-label-and-the-rank-at-588) · [Related note](../../proofs/FourthPowerCovers.md) · [Source record (JSON)](../records/remaining-prime-label-with-cubic-coefficients-4-and-49.json) · [Index](../CLAIMS.md)
+**Sources cited in the record** · [S325](../sources/s301.md#s325) [S613](../sources/s601.md#s613)
+
+[Catalogue entry](../../research/catalogue/part-06.md#the-remaining-label-and-the-rank-at-588) · [Related note](../../proofs/FourthPowerCovers.md) · [Source record (JSON)](../records/remaining-prime-label-with-cubic-coefficients-4-and-49.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>
@@ -547,6 +565,8 @@ Eliminates every fourth-power placement on the even term or height, every e=5 pl
 **What this argument left unresolved**
 
 The linked complete rational-point list settles the residual companion condition. Every point gives companion 29, so there is no whole fourth power on the gcd-two branch. The gcd-one branch and gcd two without a whole fourth power remain.
+
+**Sources cited in the record** · [S200](../sources/s151.md#s200) [S703](../sources/s676.md#s703)
 
 [Read the note](../../proofs/FourthPowerSquareBranch.md) · [Lean (supporting steps)](../../lean/FourthPowerSquareBranch.lean) · [Computation (supporting steps)](../../scripts/verify_fourth_power_square_branch.py) · [Source record (JSON)](../records/genus-two-reduction-for-a-square-branch-fourth-power.json) · [Index](../CLAIMS.md)
 
@@ -608,7 +628,9 @@ The four points all give companion 29. This excludes a whole fourth power in eve
 
 The rational-point and fourth-power questions on this branch are settled. Primitive equalities with collective gcd one or with gcd two and no fourth power remain outside this exclusion.
 
-[Catalogue entry](../../Results.md#rational-points-on-the-fourth-power-curve) · [Related note](../../proofs/FourthPowerSquareBranch.md) · [Computation (supporting steps)](../../scripts/verify_fourth_power_square_branch.py) · [Source record (JSON)](../records/rational-points-on-the-square-branch-fourth-power-curve.json) · [Index](../CLAIMS.md)
+**Sources cited in the record** · [S200](../sources/s151.md#s200) [S292](../sources/s226.md#s292) [S358](../sources/s301.md#s358)
+
+[Catalogue entry](../../research/catalogue/part-01.md#rational-points-on-the-fourth-power-curve) · [Related note](../../proofs/FourthPowerSquareBranch.md) · [Computation (supporting steps)](../../scripts/verify_fourth_power_square_branch.py) · [Source record (JSON)](../records/rational-points-on-the-square-branch-fourth-power-curve.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>
@@ -616,7 +638,7 @@ The rational-point and fourth-power questions on this branch are settled. Primit
 - **Written argument · support** · [FourthPowerSquareBranch.md](../../proofs/FourthPowerSquareBranch.md) — Establishes the bijective correspondence up to the two signs, all normalization conditions, the lack of rational points at infinity and at zero, and the rank of the Jacobian. Each point still needs the companion power.
 - **Computation · support** · [verify_fourth_power_square_branch.py](../../scripts/verify_fourth_power_square_branch.py) — Only (1,1) occurs in the finite box, giving z=5 and c=29. Equal algebraic rank bounds for the two quotient curves give rank two on the Jacobian.
   - All coprime positive m,n≤200 and four elliptic curves over Q with respective constants 4,16,108,−2.
-- **Written argument · support** · [Results.md](../../Results.md#rational-points-on-the-fourth-power-curve) — At seven the twelve residue classes all have nonzero finite x. Enumeration on the two elliptic quotients gives good ordinary reduction.
+- **Written argument · support** · [part-01.md](../../research/catalogue/part-01.md#rational-points-on-the-fourth-power-curve) — At seven the twelve residue classes all have nonzero finite x. Enumeration on the two elliptic quotients gives good ordinary reduction.
 - **Reference** · [arxiv.org](<https://arxiv.org/pdf/2212.11635#page=8>) — Bianchi–Padurariu, Theorem 2.3 supplies a finite set of admissible p-adic height values. Sections 3–4 give precision analysis and a possible Mordell–Weil sieve. Their database results do not determine D(Q).
 - **Written argument · claim** · [SquareBranchRationalPoints.md](../../proofs/SquareBranchRationalPoints.md) — Computes the local heights for all rational points, including arbitrary denominators at three. Proves completeness of the list from the analytic precision, simple roots, rank-one indices and finite reductions. Tests the actual integer companion at every point.
 - **Computation · support** · [verify_square_branch_rational_points.py](../../scripts/verify_square_branch_rational_points.py) — Certifies the three reduced height polynomials and their sign translates. All 24 zeros are simple. Computes both formal-group depths, the six pairs of quotient indices modulo 49 and the simultaneous image at 31. Only the known sign orbit passes.
@@ -668,6 +690,8 @@ At every height this excludes simultaneous failure of all three pairs in the sta
 
 The subsequent single-split-fifth-power-for-a-failed-square-pair theorem leaves one split placement at depth five. Fewer than two stripped squares remain outside this argument. The reciprocal witnesses from a detecting pair still do not contradict a Beal equality.
 
+**Sources cited in the record** · [S231](../sources/s226.md#s231)
+
 [Read the note](../../proofs/MarkedTenSquare.md) · [Source record (JSON)](../records/detecting-pair-at-high-dyadic-depth-with-two-stripped-squares.json) · [Index](../CLAIMS.md)
 
 <details>
@@ -711,6 +735,8 @@ The separate placements on the failed-pair branch give exactly these two alterna
 **What this argument left unresolved**
 
 Other dyadic or square-class placements need separate inputs. In a general primitive equality a detecting pair still leaves the conjecture open.
+
+**Sources cited in the record** · [S231](../sources/s226.md#s231) [S332](../sources/s301.md#s332) [S597](../sources/s526.md#s597)
 
 [Read the note](../../proofs/MarkedTenSquare.md#the-two-integer-exclusions) · [Lean (supporting steps)](../../lean/MarkedTenSquare.lean) · [Computation (supporting steps)](../../scripts/verify_marked_ten_square.py) · [Source record (JSON)](../records/marked-ten-isogeny-obstruction-for-a-signed-square-target.json) · [Index](../CLAIMS.md)
 
@@ -769,7 +795,9 @@ This tests whether the quartic level can lose its dependence on primes outside 2
 
 A single order works exactly when one companion has no odd prime of depth two modulo four other than possibly r. A fourth-power companion suffices. For two non-fourth companions with one such prime away from r on each, all presentations fail. It remains to exclude that simultaneous pattern by the actual integer powers or exhibit it on a genuine equality. The trace cost on a square target and weight at r are separate issues.
 
-[Catalogue entry](../../Results.md#projective-conductor-of-the-quartic-comparison) · [Related note](../../proofs/OddQuarticExponents.md) · [Computation (supporting steps)](../../scripts/verify_quartic_inertia.py) · [Source record (JSON)](../records/projective-conductor-of-the-quartic-comparison.json) · [Index](../CLAIMS.md)
+**Possible sources in related files** · [S001](../sources/s001.md#s001) [S167](../sources/s151.md#s167) [S183](../sources/s151.md#s183) [S187](../sources/s151.md#s187) [S220](../sources/s151.md#s220) [S222](../sources/s151.md#s222) [S261](../sources/s226.md#s261) [S538](../sources/s526.md#s538) [S672](../sources/s601.md#s672) [S700](../sources/s676.md#s700) [S766](../sources/s751.md#s766) [S785](../sources/s751.md#s785) [S798](../sources/s751.md#s798)
+
+[Catalogue entry](../../research/catalogue/part-03.md#projective-conductor-of-the-quartic-comparison) · [Related note](../../proofs/OddQuarticExponents.md) · [Computation (supporting steps)](../../scripts/verify_quartic_inertia.py) · [Source record (JSON)](../records/projective-conductor-of-the-quartic-comparison.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>
@@ -818,7 +846,9 @@ Gives a uniform least-height exclusion even with distinct exponents on the odd r
 
 A general equality supplies no qualifying exponent on 2D, and a fourth-power-labelled odd term may supply just a square at its root. The smaller equality need not again have two odd squares.
 
-[Catalogue entry](../../Results.md#odd-multiplicity-on-an-odd-term) · [Related note](../../proofs/OddSquareNeighbors.md) · [Lean (supporting steps)](../../lean/ThreePowers.lean) · [Source record (JSON)](../records/descent-from-twice-the-even-half.json) · [Index](../CLAIMS.md)
+**Possible sources in related files** · [S002](../sources/s001.md#s002) [S005](../sources/s001.md#s005) [S128](../sources/s076.md#s128) [S147](../sources/s076.md#s147) [S153](../sources/s151.md#s153) [S165](../sources/s151.md#s165) [S166](../sources/s151.md#s166) [S178](../sources/s151.md#s178) [S184](../sources/s151.md#s184) [S233](../sources/s226.md#s233) [S272](../sources/s226.md#s272) [S291](../sources/s226.md#s291) [S307](../sources/s301.md#s307) [S316](../sources/s301.md#s316) [S331](../sources/s301.md#s331) [S484](../sources/s451.md#s484) [S485](../sources/s451.md#s485) [S487](../sources/s451.md#s487) [S538](../sources/s526.md#s538) [S595](../sources/s526.md#s595) [S613](../sources/s601.md#s613) [S651](../sources/s601.md#s651) [S715](../sources/s676.md#s715) [S734](../sources/s676.md#s734) [S769](../sources/s751.md#s769) [S770](../sources/s751.md#s770) [S838](../sources/s826.md#s838)
+
+[Catalogue entry](../../research/catalogue/part-07.md#odd-multiplicity-on-an-odd-term) · [Related note](../../proofs/OddSquareNeighbors.md) · [Lean (supporting steps)](../../lean/ThreePowers.lean) · [Source record (JSON)](../records/descent-from-twice-the-even-half.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>
@@ -862,12 +892,14 @@ Any primitive three-power equality with a whole fourth power must have a prime a
 
 The collective gcd-one branch remains, including fourth powers there. On the gcd-two branch an equality with no whole fourth power remains possible under this test.
 
-[Catalogue entry](../../Results.md#fourth-powers-on-the-square-branch-at-every-height) · [Related note](../../proofs/OddSquareNeighbors.md) · [Computation (supporting steps)](../../scripts/verify_fourth_power_square_branch.py) · [Source record (JSON)](../records/fourth-power-on-the-square-branch-at-any-height.json) · [Index](../CLAIMS.md)
+**Sources cited in the record** · [S703](../sources/s676.md#s703) [S737](../sources/s676.md#s737) [S738](../sources/s676.md#s738)
+
+[Catalogue entry](../../research/catalogue/part-01.md#fourth-powers-on-the-square-branch-at-every-height) · [Related note](../../proofs/OddSquareNeighbors.md) · [Computation (supporting steps)](../../scripts/verify_fourth_power_square_branch.py) · [Source record (JSON)](../records/fourth-power-on-the-square-branch-at-any-height.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>
 
-- **Written argument · support** · [Results.md](../../Results.md#finite-heights-on-the-square-branch-below-radical-quality-six) — The full fourth-power part of the square branch has only finitely many possible heights. The proof supplies no maximum height.
+- **Written argument · support** · [part-01.md](../../research/catalogue/part-01.md#finite-heights-on-the-square-branch-below-radical-quality-six) — The full fourth-power part of the square branch has only finitely many possible heights. The proof supplies no maximum height.
 - **Written argument · support** · [OddSquareNeighbors.md](../../proofs/OddSquareNeighbors.md#descent-and-the-exceptional-even-halves) — At e=3 the two halves are v³ and 2u³, with B=2uv, gcd(2u,v)=1 and 3 dividing uv.
 - **Reference** · [cecm.sfu.ca](<https://www.cecm.sfu.ca/~nbruin/bruin_crelle.pdf#page=2>) — Bruin, Theorem 1.2 lists all signed primitive solutions of x²−y⁴=t⁵, including t=−2 and t=3 for nonzero inputs.
 - **Reference** · [lmfdb.org](<https://www.lmfdb.org/EllipticCurve/Q/108/a/2>) — The rank-zero curve y²=x³+4 has rational group of order three generated by (0,2).
@@ -919,13 +951,15 @@ When the odd half of the two odd roots is 1, this forces the even term to be 104
 
 The one-odd-prime hypothesis is essential to the cofactor and upper-square arguments given here. No classification for arbitrary support is claimed.
 
-[Catalogue entry](../../Results.md#odd-multiplicity-on-an-odd-term) · [Related note](../../proofs/OddSquareNeighbors.md) · [Lean (supporting steps)](../../lean/ThreePowers.lean) · [Computation (supporting steps)](../../Results.md#odd-multiplicity-on-an-odd-term) · [Source record (JSON)](../records/perfect-powers-neighboring-an-even-integer-with-one-odd-prime.json) · [Index](../CLAIMS.md)
+**Sources cited in the record** · [S233](../sources/s226.md#s233)
+
+[Catalogue entry](../../research/catalogue/part-07.md#odd-multiplicity-on-an-odd-term) · [Related note](../../proofs/OddSquareNeighbors.md) · [Lean (supporting steps)](../../lean/ThreePowers.lean) · [Computation (supporting steps)](../../research/catalogue/part-07.md#odd-multiplicity-on-an-odd-term) · [Source record (JSON)](../records/perfect-powers-neighboring-an-even-integer-with-one-odd-prime.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>
 
 - **Written argument · claim** · [OddSquareNeighbors.md](../../proofs/OddSquareNeighbors.md#perfect-powers-on-either-side-of-an-even-integer) — All even heights, moving support, different exponents, both nonsquares and either square. Proves the supported Pell-coordinate obstruction and checks the converse.
-- **Computation · support** · [Results.md](../../Results.md#odd-multiplicity-on-an-odd-term) — The only even center found is 26. The written classification at unrestricted height assumes at most one odd prime divisor of N.
+- **Computation · support** · [part-07.md](../../research/catalogue/part-07.md#odd-multiplicity-on-an-odd-term) — The only even center found is 26. The written classification at unrestricted height assumes at most one odd prime divisor of N.
   - All positive even N≤1,000,000, regardless of prime support, and all nonunit perfect powers of any exponent ≥2 through 1,000,001.
 - **Reference** · [azjm.org](<https://azjm.org/volumes/1002/pdf/1002-5.pdf#page=1>) — R. R. and N. Andruszkiewicz prove Nagell's theorem on x²+2=yⁿ, giving the only lower-square case.
 - **Lean · support** · [ThreePowers.lean](../../lean/ThreePowers.lean) `Beal.odd_neighbors_pell_factor` — Verifies the polynomial factorization of the second coordinate at index 2i+1.
@@ -973,7 +1007,9 @@ With at most one odd prime in the even base, a least counterexample must have no
 
 With one odd prime L≥5 and an even term neither square nor cube, a putative equality yields a smaller primitive equality, whose odd terms need not both be squares. With two or more odd primes the descent may fail even at least height.
 
-[Catalogue entry](../../Results.md#odd-multiplicity-on-an-odd-term) · [Related note](../../proofs/OddSquareNeighbors.md) · [Lean (supporting steps)](../../lean/ThreePowers.lean) · [Source record (JSON)](../records/two-odd-primes-in-the-even-base-of-an-odd-square-equality.json) · [Index](../CLAIMS.md)
+**Sources cited in the record** · [S153](../sources/s151.md#s153) [S613](../sources/s601.md#s613)
+
+[Catalogue entry](../../research/catalogue/part-07.md#odd-multiplicity-on-an-odd-term) · [Related note](../../proofs/OddSquareNeighbors.md) · [Lean (supporting steps)](../../lean/ThreePowers.lean) · [Source record (JSON)](../records/two-odd-primes-in-the-even-base-of-an-odd-square-equality.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>
@@ -1025,7 +1061,9 @@ Discharges the retained-prime and reverse-witness hypotheses on the same pair fo
 
 The reciprocal witnesses supply the modular input. The equation still has to place a divisor of the designated base w in its forbidden set. At unrestricted height the case with a nonsquare odd term remains open outside earlier proved ranges. This theorem alone excludes no primitive three-power equality.
 
-[Catalogue entry](../../Results.md#reciprocal-witnesses-when-both-odd-terms-are-squares) · [Related note](../../proofs/OddSquareWitnesses.md) · [Lean (supporting steps)](../../lean/OddSquareWitnesses.lean) · [Source record (JSON)](../records/reciprocal-witnesses-with-two-odd-square-terms.json) · [Index](../CLAIMS.md)
+**Possible sources in related files** · [S137](../sources/s076.md#s137) [S293](../sources/s226.md#s293) [S332](../sources/s301.md#s332) [S484](../sources/s451.md#s484) [S539](../sources/s526.md#s539) [S545](../sources/s526.md#s545) [S597](../sources/s526.md#s597) [S603](../sources/s601.md#s603) [S609](../sources/s601.md#s609) [S610](../sources/s601.md#s610) [S614](../sources/s601.md#s614) [S645](../sources/s601.md#s645) [S695](../sources/s676.md#s695) [S745](../sources/s676.md#s745) [S748](../sources/s676.md#s748) [S769](../sources/s751.md#s769) [S770](../sources/s751.md#s770)
+
+[Catalogue entry](../../research/catalogue/part-03.md#reciprocal-witnesses-when-both-odd-terms-are-squares) · [Related note](../../proofs/OddSquareWitnesses.md) · [Lean (supporting steps)](../../lean/OddSquareWitnesses.lean) · [Source record (JSON)](../records/reciprocal-witnesses-with-two-odd-square-terms.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>
@@ -1091,6 +1129,8 @@ At d=2 the two orders cannot furnish a common projective predecessor, even at 2.
 
 The mixed roots cannot be identified. The two real unit classes, the exceptional primes dividing the opposite coordinates, and an independent upper bound on c remain uncontrolled. Even when both orders are rational, a third nonunit power in one smaller additive triple is still needed for descent. The other square classes and a fourth-power-only odd root retain their earlier status. The G=1 branch of Beal remains open.
 
+**Possible sources in related files** · [S313](../sources/s301.md#s313) [S316](../sources/s301.md#s316)
+
 [Read the note](../../proofs/OrderedSquareRoots.md) · [Computation (supporting steps)](../../scripts/verify_ordered_square_roots.py) · [Source record (JSON)](../records/ordered-quadratic-roots-on-the-square-branch.json) · [Index](../CLAIMS.md)
 
 <details>
@@ -1140,7 +1180,9 @@ A large least label on a term carrying the compulsory small divisor forces prime
 
 There is no upper estimate in D here for the smaller product or trace-field degree. When one obstructing prime is p, that factor can itself account for growth on its own companion.
 
-[Catalogue entry](../../Results.md#a-small-prime-on-a-term-with-two-growing-comparison-levels) · [Related note](../../proofs/PairedSquareTargetCurves.md) · [Source record (JSON)](../records/both-companion-prime-products-at-a-removed-prime.json) · [Index](../CLAIMS.md)
+**Sources cited in the record** · [S828](../sources/s826.md#s828)
+
+[Catalogue entry](../../research/catalogue/part-02.md#a-small-prime-on-a-term-with-two-growing-comparison-levels) · [Related note](../../proofs/PairedSquareTargetCurves.md) · [Source record (JSON)](../records/both-companion-prime-products-at-a-removed-prime.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>
@@ -1181,7 +1223,9 @@ A bound would exclude an unbounded height exponent on this branch even when no p
 
 Open even with the two singleton supports. The order-prime divisor, the signed whole-base residues and the two modulo-p² sums admit moving primes. At a bounded smaller level a further nonzero comparison on all eligible genuine points is missing. Without an additional higher power of C the smaller sum gives no least-height contradiction, and a corrected prefactor also loses its assigned label. Other placements for the eligible term and unrestricted blocking supports remain in the full problem.
 
-[Catalogue entry](../../Results.md#quadratic-descent-with-one-obstructing-prime-per-summand) · [Related note](../../proofs/PairedSquareTargetCurves.md) · [Computation (supporting steps)](../../scripts/verify_descended_lehmer_obstructions.py) · [Source record (JSON)](../records/exponent-bound-after-quadratic-descent-with-one-obstruction-per-summand.json) · [Index](../CLAIMS.md)
+**Possible sources in related files** · [S137](../sources/s076.md#s137) [S145](../sources/s076.md#s145) [S206](../sources/s151.md#s206) [S263](../sources/s226.md#s263) [S291](../sources/s226.md#s291) [S313](../sources/s301.md#s313) [S316](../sources/s301.md#s316) [S332](../sources/s301.md#s332) [S538](../sources/s526.md#s538) [S574](../sources/s526.md#s574) [S595](../sources/s526.md#s595) [S626](../sources/s601.md#s626) [S686](../sources/s676.md#s686) [S692](../sources/s676.md#s692) [S764](../sources/s751.md#s764) [S828](../sources/s826.md#s828)
+
+[Catalogue entry](../../research/catalogue/part-02.md#quadratic-descent-with-one-obstructing-prime-per-summand) · [Related note](../../proofs/PairedSquareTargetCurves.md) · [Computation (supporting steps)](../../scripts/verify_descended_lehmer_obstructions.py) · [Source record (JSON)](../records/exponent-bound-after-quadratic-descent-with-one-obstruction-per-summand.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>
@@ -1241,7 +1285,9 @@ The two curves and the integer parameter relating them are supplied by the same 
 
 The intersection does not impose an upper bound on either comparison degree or on the exponent of an eligible term. Local traces at actual divisors can still be related by the original integer equation.
 
-[Catalogue entry](../../Results.md#a-small-prime-on-a-term-with-two-growing-comparison-levels) · [Related note](../../proofs/PairedSquareTargetCurves.md) · [Lean (supporting steps)](../../lean/PairedSquareTargets.lean) · [Source record (JSON)](../records/joint-image-of-two-square-target-curves.json) · [Index](../CLAIMS.md)
+**Sources cited in the record** · [S332](../sources/s301.md#s332)
+
+[Catalogue entry](../../research/catalogue/part-02.md#a-small-prime-on-a-term-with-two-growing-comparison-levels) · [Related note](../../proofs/PairedSquareTargetCurves.md) · [Lean (supporting steps)](../../lean/PairedSquareTargets.lean) · [Source record (JSON)](../records/joint-image-of-two-square-target-curves.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>
@@ -1292,7 +1338,9 @@ Two whole-newspace trace tests alone can pass with arbitrarily large p, even whe
 
 These controls give neither a three-power equality nor a global irreducible Frey match to the two exact singleton-level forms. They leave open an independent restriction from the two missing whole powers.
 
-[Catalogue entry](../../Results.md#a-small-prime-on-a-term-with-two-growing-comparison-levels) · [Related note](../../proofs/PairedSquareTargetCurves.md) · [Computation (supporting steps)](../../scripts/verify_paired_square_targets.py) · [Source record (JSON)](../records/paired-trace-tests-at-moving-prime-levels.json) · [Index](../CLAIMS.md)
+**Sources cited in the record** · [S145](../sources/s076.md#s145)
+
+[Catalogue entry](../../research/catalogue/part-02.md#a-small-prime-on-a-term-with-two-growing-comparison-levels) · [Related note](../../proofs/PairedSquareTargetCurves.md) · [Computation (supporting steps)](../../scripts/verify_paired_square_targets.py) · [Source record (JSON)](../records/paired-trace-tests-at-moving-prime-levels.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>
@@ -1344,7 +1392,9 @@ A bound would exclude all larger target exponents at each fixed pair of squarefr
 
 Above the class number the remaining obligation is to rule out both entire p-adjusted Lehmer factors being powers of the required exponents on the same generator with both corrected prefactors powers. Selected first valuations can meet the tests, and no positive share outside the allowed primes is forced here. An unrestricted odd C need not furnish a third power in the smaller sum. Even C has a different dyadic ideal, and F,G may grow in a counterexample.
 
-[Catalogue entry](../../Results.md#an-exponent-bound-from-the-two-squarefree-parts) · [Related note](../../proofs/QuadraticPowerDescent.md) · [Computation (supporting steps)](../../scripts/verify_complementary_lehmer.py) · [Source record (JSON)](../records/right-exponent-from-two-squarefree-summand-parts.json) · [Index](../CLAIMS.md)
+**Sources cited in the record** · [S467](../sources/s451.md#s467) [S574](../sources/s526.md#s574)
+
+[Catalogue entry](../../research/catalogue/part-07.md#an-exponent-bound-from-the-two-squarefree-parts) · [Related note](../../proofs/QuadraticPowerDescent.md) · [Computation (supporting steps)](../../scripts/verify_complementary_lehmer.py) · [Source record (JSON)](../records/right-exponent-from-two-squarefree-summand-parts.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>
@@ -1395,6 +1445,8 @@ A detecting pair is forced in all the other two-stripped-square placements, incl
 **What this argument left unresolved**
 
 A solution of the positive norm with s≥7 would still have to realize both corrected coordinate powers on the same generator and all the original edge gcds. The factorization does not bound its height or force the smaller norm to be a whole power. The control 32+49=81 checks the level-24 reference only. Local points with β=s at two, three and five illustrate the loss of the height exponent without supplying global edge multiplicities. Fewer than two stripped squares and a contradiction from a detecting pair remain outside the result.
+
+**Sources cited in the record** · [S293](../sources/s226.md#s293) [S545](../sources/s526.md#s545) [S609](../sources/s601.md#s609)
 
 [Read the note](../../proofs/ShallowSquarePairs.md) · [Lean (supporting steps)](../../lean/ShallowSquarePairs.lean) · [Source record (JSON)](../records/single-split-fifth-power-for-a-failed-square-pair.json) · [Index](../CLAIMS.md)
 
@@ -1453,12 +1505,14 @@ This supplies both comparison primes and both cubic targets for an all-height in
 
 Prime selection alone leaves both primes unbounded. The subsequent all-height exclusion uses the level of the whole cubic target opposite the deep three-input.
 
-[Catalogue entry](../../Results.md#two-cubic-targets-in-the-same-equality) · [Related note](../../proofs/ShallowSquarePairs.md) · [Source record (JSON)](../records/two-cubic-targets-from-distinct-shared-primes.json) · [Index](../CLAIMS.md)
+**Possible sources in related files** · [S137](../sources/s076.md#s137) [S293](../sources/s226.md#s293) [S545](../sources/s526.md#s545) [S597](../sources/s526.md#s597) [S609](../sources/s601.md#s609) [S695](../sources/s676.md#s695) [S745](../sources/s676.md#s745) [S748](../sources/s676.md#s748)
+
+[Catalogue entry](../../research/catalogue/part-05.md#two-cubic-targets-in-the-same-equality) · [Related note](../../proofs/ShallowSquarePairs.md) · [Source record (JSON)](../records/two-cubic-targets-from-distinct-shared-primes.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>
 
-- **Written argument · claim** · [Results.md](../../Results.md#two-cubic-targets-in-the-same-equality) — The prime selection for both odd and even pair gcds, both signed equations from the same triple, and the coefficient-support argument.
+- **Written argument · claim** · [part-05.md](../../research/catalogue/part-05.md#two-cubic-targets-in-the-same-equality) — The prime selection for both odd and even pair gcds, both signed equations from the same triple, and the coefficient-support argument.
 - **Reference** · [ShallowSquarePairs.md](../../proofs/ShallowSquarePairs.md#the-one-remaining-norm) — Every even pair gcd in a failure has the indicated form. Without this input an even gcd might be a pure power of two.
 
 </details>
@@ -1493,7 +1547,9 @@ One place would give nontrivial inertia on the Frey curve's 4-torsion and p-tors
 
 For an uncovered equality at H≤R³, every presentation has a cube or fourth power and the product of eligible prime labels other than ℓ divides each odd vℓ(V) above three. With two distinct large labels the positive-gap cases have a finite unchecked range, and the nonpositive-gap cases remain subject to the exact simple-prime bound. If p is the sole eligible prime, every cube companion root must be d u² v^p with squarefree d|6p and gcd(v,6pu)=1. A fourth power contributes no odd multiplicity and the designated p-power can carry one itself. The coupled signed equations and these exact power conditions have not been excluded. A joint witness still leaves the forbidden divisor on the designated base to be forced.
 
-[Catalogue entry](../../Results.md#an-odd-multiplicity-indivisible-by-a-companion-exponent) · [Related note](../../proofs/SquareBranchCubeRadical.md) · [Source record (JSON)](../records/odd-multiplicity-witness-away-from-a-companion-exponent.json) · [Index](../CLAIMS.md)
+**Possible sources in related files** · [S137](../sources/s076.md#s137) [S151](../sources/s151.md#s151) [S164](../sources/s151.md#s164) [S184](../sources/s151.md#s184) [S211](../sources/s151.md#s211) [S291](../sources/s226.md#s291) [S293](../sources/s226.md#s293) [S325](../sources/s301.md#s325) [S332](../sources/s301.md#s332) [S442](../sources/s376.md#s442) [S465](../sources/s451.md#s465) [S484](../sources/s451.md#s484) [S530](../sources/s526.md#s530) [S539](../sources/s526.md#s539) [S595](../sources/s526.md#s595) [S597](../sources/s526.md#s597) [S603](../sources/s601.md#s603) [S609](../sources/s601.md#s609) [S610](../sources/s601.md#s610) [S613](../sources/s601.md#s613) [S614](../sources/s601.md#s614) [S645](../sources/s601.md#s645) [S739](../sources/s676.md#s739) [S766](../sources/s751.md#s766) [S769](../sources/s751.md#s769) [S803](../sources/s751.md#s803)
+
+[Catalogue entry](../../research/catalogue/part-02.md#an-odd-multiplicity-indivisible-by-a-companion-exponent) · [Related note](../../proofs/SquareBranchCubeRadical.md) · [Source record (JSON)](../records/odd-multiplicity-witness-away-from-a-companion-exponent.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>
@@ -1542,6 +1598,8 @@ This excludes all six label placements for {3,5,7} on the square branch at every
 
 Distinct odd prime labels with maximum at least eleven can pass this test. If a cube occurs it must be on the even nonsquare term. For a term of odd multiplicity above three the square-branch restrictions need not apply.
 
+**Sources cited in the record** · [S530](../sources/s526.md#s530) [S610](../sources/s601.md#s610) [S645](../sources/s601.md#s645)
+
 [Read the note](../../proofs/SquareBranchCubeRadical.md#the-signed-power-classifications) · [Lean (supporting steps)](../../lean/SquareBranchCubeRadical.lean) · [Computation (supporting steps)](../../scripts/verify_square_branch_cube_radical.py) · [Source record (JSON)](../records/possible-prime-labels-on-the-square-branch.json) · [Index](../CLAIMS.md)
 
 <details>
@@ -1582,8 +1640,8 @@ uv run --python 3.13 --with cypari==2.5.7 python -B scripts/verify_square_branch
 
 - **Setting** · Let X+Y=H be a positive primitive equality of three nonunit integer powers. Each reduced exponent can independently be 4 or an odd prime. Write R for the product of the distinct prime divisors of XYH. Heights, prime supports and all placements of the even term are unrestricted at the outset.
 - **Additional condition** · Assume that every prime at least five dividing XYH has even valuation in XYH. Test whether H≤R³ is impossible, including equality at the boundary.
-- **Input** · The square branch excludes fourth powers at every height. Its remaining equalities have the form A^(2r)+(d v²)^e=C^(2s)=H with r,e,s odd primes and d in {1,2,3,6}. [Results.md](../../Results.md#fourth-powers-on-the-square-branch-at-every-height)
-- **Input** · The inequality R²&lt;d H^(1/r+1/e+1/s) and finiteness of square-branch heights under H≤R^K apply for rational 1≤K&lt;6. [Results.md](../../Results.md#finite-heights-on-the-square-branch-below-radical-quality-six)
+- **Input** · The square branch excludes fourth powers at every height. Its remaining equalities have the form A^(2r)+(d v²)^e=C^(2s)=H with r,e,s odd primes and d in {1,2,3,6}. [part-01.md](../../research/catalogue/part-01.md#fourth-powers-on-the-square-branch-at-every-height)
+- **Input** · The inequality R²&lt;d H^(1/r+1/e+1/s) and finiteness of square-branch heights under H≤R^K apply for rational 1≤K&lt;6. [part-01.md](../../research/catalogue/part-01.md#finite-heights-on-the-square-branch-below-radical-quality-six)
 
 **Conclusion under these assumptions**
 
@@ -1601,7 +1659,9 @@ Every counterexample of height at most the cube of its radical must have a prime
 
 The square branch above R³ and the branch with odd multiplicity at some prime above three remain open. The result provides no absolute height cutoff.
 
-[Catalogue entry](../../Results.md#the-cube-of-the-radical-on-the-square-branch) · [Related note](../../proofs/SquareBranchCubeRadical.md) · [Lean (supporting steps)](../../lean/SquareBranchCubeRadical.lean) · [Source record (JSON)](../records/square-branch-height-exceeds-the-cube-of-the-radical.json) · [Index](../CLAIMS.md)
+**Sources cited in the record** · [S211](../sources/s151.md#s211)
+
+[Catalogue entry](../../research/catalogue/part-01.md#the-cube-of-the-radical-on-the-square-branch) · [Related note](../../proofs/SquareBranchCubeRadical.md) · [Lean (supporting steps)](../../lean/SquareBranchCubeRadical.lean) · [Source record (JSON)](../records/square-branch-height-exceeds-the-cube-of-the-radical.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>
@@ -1610,7 +1670,7 @@ The square branch above R³ and the branch with odd multiplicity at some prime a
 - **Lean · support** · [SquareBranchCubeRadical.lean](../../lean/SquareBranchCubeRadical.lean) `Beal.SquareBranchCubeRadical.reciprocal_tail` — Clears the reciprocal sum symbolically for all ordered labels with lower bounds 3,5,11. In the same file Beal.SquareBranchCubeRadical.radical&#95;cube&#95;lt derives R³&lt;H from the cleared strict bound, d≤6 and H≥2^80.
 - **Reference** · [arxiv.org](<https://arxiv.org/pdf/2410.21552#page=2>) — Sikora §2 verifies the relevant height ranges by minimum label. Below 2^80 nonunit labels are below 80 and the listed Fermat–Catalan solutions contain no eligible equality.
 - **Written argument · support** · [SquareBranchRationalPoints.md](../../proofs/SquareBranchRationalPoints.md) — The complete rational-point list excludes a fourth power at every height on the square branch. It leaves all-odd prime labels open.
-- **Written argument · support** · [Results.md](../../Results.md#finite-heights-on-the-square-branch-below-radical-quality-six) — Provides the radical inequality and finiteness at K=3. It gives no evaluated list of the eligible heights.
+- **Written argument · support** · [part-01.md](../../research/catalogue/part-01.md#finite-heights-on-the-square-branch-below-radical-quality-six) — Provides the radical inequality and finiteness at K=3. It gives no evaluated list of the eligible heights.
 - **Written argument · support** · [SquareProductDescent.md](../../proofs/SquareProductDescent.md#which-labels-remain) — At arbitrary height no prime label at least five can be shared by two square-branch terms.
 
 Recorded checks from the repository root
@@ -1655,6 +1715,8 @@ Excludes the specified configurations even when c₀ has no proper power, the or
 **What this argument left unresolved**
 
 The equality need not give a high power on D₀. A correction at s|aO can remove a prefactor exponent. When a has no exponent above two, |f| may remain only a square. When c has no odd prime exponent, the odd-index argument does not start. Thus d=2,3,6 still have surviving cases at minimum height.
+
+**Sources cited in the record** · [S316](../sources/s301.md#s316)
 
 [Read the note](../../proofs/SquareNormHalves.md#the-strict-descent) · [Computation (supporting steps)](../../scripts/verify_square_norm_halves.py) · [Source record (JSON)](../records/descent-from-the-even-half-of-a-square-norm-root.json) · [Index](../CLAIMS.md)
 
@@ -1711,6 +1773,8 @@ Excludes any actual half or odd leg lacking its required first divisor, even wit
 
 The theorem supplies first primes with the required multiplicities if a genuine equality exists. Reindexing shows that depths at specified primes can grow even with square norm. It does not make the whole coordinates powers. Indices at most 30 receive no general existence assertion here, and c with no odd prime root label is outside this orientation.
 
+**Sources cited in the record** · [S313](../sources/s301.md#s313)
+
 [Read the note](../../proofs/SquareNormHalves.md#three-orders-on-the-actual-coordinates) · [Computation (supporting steps)](../../scripts/verify_square_norm_halves.py) · [Source record (JSON)](../records/three-orders-in-a-square-norm-lehmer-pair.json) · [Index](../CLAIMS.md)
 
 <details>
@@ -1762,6 +1826,8 @@ Extends the all-height guarantee of two reciprocal multiplicity witnesses to H�
 **What this argument left unresolved**
 
 Heights above R^6 can still fail the pair test subject to R&lt;6H^(1/7). Even where guaranteed, the pair's witnesses alone do not exclude an equality or force a forbidden prime divisor of a designated base.
+
+**Possible sources in related files** · [S125](../sources/s076.md#s125) [S137](../sources/s076.md#s137) [S155](../sources/s151.md#s155) [S206](../sources/s151.md#s206) [S211](../sources/s151.md#s211) [S332](../sources/s301.md#s332) [S530](../sources/s526.md#s530) [S539](../sources/s526.md#s539) [S597](../sources/s526.md#s597) [S603](../sources/s601.md#s603) [S613](../sources/s601.md#s613) [S636](../sources/s601.md#s636) [S744](../sources/s676.md#s744) [S769](../sources/s751.md#s769) [S789](../sources/s751.md#s789)
 
 [Read the note](../../proofs/SquarePairDetection.md#the-sixth-power-height-exclusion) · [Lean (supporting steps)](../../lean/SquarePairDetection.lean) · [Computation (supporting steps)](../../scripts/verify_full_support.py) · [Source record (JSON)](../records/sixth-power-height-exclusion-when-all-three-pairs-fail.json) · [Index](../CLAIMS.md)
 
@@ -1817,6 +1883,8 @@ Rules out families of even-edge failures without bounding labels, prime supports
 **What this argument left unresolved**
 
 The marked-isogeny theorem has since excluded both placements at dyadic depth at least six. The subsequent single-split-fifth-power-for-a-failed-square-pair result excludes all depth-four and co-owned placements. Its equation (2) retains one level-24 comparison.
+
+**Sources cited in the record** · [S137](../sources/s076.md#s137) [S332](../sources/s301.md#s332) [S597](../sources/s526.md#s597)
 
 [Read the note](../../proofs/SquarePairDetection.md#the-signed-equations-in-the-even-edge-case) · [Lean (supporting steps)](../../lean/SquarePairDetection.lean) · [Source record (JSON)](../records/square-pair-restrictions-at-the-two-small-primes.json) · [Index](../CLAIMS.md)
 
@@ -1875,12 +1943,14 @@ This would reduce the large labels on the covered terms to comparisons with fini
 
 On disjoint whole labels it is open whether at least two terms count. For two non-small terms to fail, every prime label on each must encounter a nondivisible valuation outside 2D on each of its two companions. Local powers at these primes, fixed D and exact addition allow this pattern. The construction lacks the two global powers on the odd terms. A finite target list alone gives no general exponent or height bound.
 
-[Catalogue entry](../../Results.md#modular-levels-at-the-squarefree-part-on-two-terms) · [Related note](../../proofs/SquarePairDetection.md) · [Source record (JSON)](../records/two-term-level-lowering-at-the-squarefree-part.json) · [Index](../CLAIMS.md)
+**Sources cited in the record** · [S332](../sources/s301.md#s332)
+
+[Catalogue entry](../../research/catalogue/part-02.md#modular-levels-at-the-squarefree-part-on-two-terms) · [Related note](../../proofs/SquarePairDetection.md) · [Source record (JSON)](../records/two-term-level-lowering-at-the-squarefree-part.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>
 
-- **Written argument · support** · [Results.md](../../Results.md#modular-levels-at-the-squarefree-part-on-two-terms) — Canonical signed weighted presentation on any actual large prime label, with the complete residual coefficient and either possible square companion. The two-term coverage is proposed.
+- **Written argument · support** · [part-02.md](../../research/catalogue/part-02.md#modular-levels-at-the-squarefree-part-on-two-terms) — Canonical signed weighted presentation on any actual large prime label, with the complete residual coefficient and either possible square companion. The two-term coverage is proposed.
 - **Reference** · [doi.org](<https://doi.org/10.4153/CJM-2004-002-2>) — Bennett–Skinner, sections 2 and 3, including Lemmas 2.1, 3.2 and 3.3, give the Frey models, tame levels, and hypotheses for a weight-two comparison. They do not assert the two-term coverage for independently labelled powers.
 - **Written argument · support** · [SquarePairDetection.md](../../proofs/SquarePairDetection.md#the-modular-comparison-and-its-stopping-point) — A previous signed comparison fixes the coefficient primes at 2 and 3 using extra pair-multiplicity conditions.
 - **Written argument · support** · [SharedPrimeGauss.md](../../proofs/SharedPrimeGauss.md#what-remains-with-or-without-the-shared-root) — On a disjoint pair the two cyclotomic norms after adjoining the missing root duplicate the original third power. The signed weighted equation keeps the unabsorbed integer coefficient.
@@ -1920,6 +1990,8 @@ Removes the square even term at minimum height whenever both odd terms are squar
 **What this argument left unresolved**
 
 The smaller equality need not have square product. An equality of nonminimal height with all three terms squares and no fourth power, or a least equality with nonsquare product, is still open.
+
+**Sources cited in the record** · [S279](../sources/s226.md#s279) [S332](../sources/s301.md#s332)
 
 [Read the note](../../proofs/SquareProductDescent.md#the-split-descent) · [Computation (supporting steps)](../../scripts/verify_square_product_descent.py) · [Source record (JSON)](../records/descent-from-a-primitive-equality-in-three-squares.json) · [Index](../CLAIMS.md)
 
@@ -1970,12 +2042,14 @@ This constrains actual equalities with independently varying labels and support.
 
 Determine the eligible rational points or bound their heights effectively. Without a fourth power the argument supplies no conclusion at K≥6 or with no height-to-radical restriction. The G=1 case is outside this proof.
 
-[Catalogue entry](../../Results.md#finite-heights-on-the-square-branch-below-radical-quality-six) · [Related note](../../proofs/SquareProductDescent.md) · [Source record (JSON)](../records/finite-square-norm-heights-below-radical-quality-six.json) · [Index](../CLAIMS.md)
+**Sources cited in the record** · [S769](../sources/s751.md#s769)
+
+[Catalogue entry](../../research/catalogue/part-01.md#finite-heights-on-the-square-branch-below-radical-quality-six) · [Related note](../../proofs/SquareProductDescent.md) · [Source record (JSON)](../records/finite-square-norm-heights-below-radical-quality-six.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>
 
-- **Written argument · claim** · [Results.md](../../Results.md#finite-heights-on-the-square-branch-below-radical-quality-six) — Gives the strict radical inequality, median bound, fourth-power argument, the two possible coefficient formulas, properness and both hyperbolic bounds. At K=5 the median is less than 45 when there is no fourth power.
+- **Written argument · claim** · [part-01.md](../../research/catalogue/part-01.md#finite-heights-on-the-square-branch-below-radical-quality-six) — Gives the strict radical inequality, median bound, fourth-power argument, the two possible coefficient formulas, properness and both hyperbolic bounds. At K=5 the median is less than 45 when there is no fourth power.
 - **Reference** · [math.mcgill.ca](<https://www.math.mcgill.ca/darmon/pub/Articles/Research/12.Granville/pub12.pdf#page=3>) — Darmon–Granville, Theorem 2 gives finiteness of the proper integer solutions for fixed nonzero coefficients and 1/p+1/q+1/r&lt;1.
 
 </details>
@@ -2012,6 +2086,8 @@ For either indicated disallowed placement the even-multiplicity branch is exclud
 **What this argument left unresolved**
 
 Different odd labels, a repeated label three, or one odd fourth power when the even term has small exponent can escape these two comparisons. No coprime-base equality is constructed.
+
+**Sources cited in the record** · [S332](../sources/s301.md#s332) [S596](../sources/s526.md#s596)
 
 [Read the note](../../proofs/SquareProductDescent.md#which-labels-remain) · [Source record (JSON)](../records/label-restrictions-with-even-multiplicities-above-three.json) · [Index](../CLAIMS.md)
 
@@ -2055,12 +2131,14 @@ This would eliminate the case where every pair of terms shares an exponent great
 
 Only G=1 can still have all three pair gcds above two. Both tests on the even term must fail. At least one odd term must be nonsquare unless the even term E satisfies 2⁵∥E and 3|E. No general obstruction to the remaining weighted equation or smaller primitive three-power equality is proved. A successful pair supplies two companion witnesses and no prescribed forbidden base divisor.
 
-[Catalogue entry](../../Results.md#common-exponents-on-pairs-of-terms-outside-two-and-three) · [Related note](../../proofs/SquareProductDescent.md) · [Lean (supporting steps)](../../lean/PairedMultiplicities.lean) · [Source record (JSON)](../records/two-terms-detect-common-exponents-outside-two-and-three.json) · [Index](../CLAIMS.md)
+**Possible sources in related files** · [S137](../sources/s076.md#s137) [S151](../sources/s151.md#s151) [S164](../sources/s151.md#s164) [S184](../sources/s151.md#s184) [S279](../sources/s226.md#s279) [S291](../sources/s226.md#s291) [S293](../sources/s226.md#s293) [S316](../sources/s301.md#s316) [S332](../sources/s301.md#s332) [S442](../sources/s376.md#s442) [S465](../sources/s451.md#s465) [S484](../sources/s451.md#s484) [S539](../sources/s526.md#s539) [S595](../sources/s526.md#s595) [S596](../sources/s526.md#s596) [S613](../sources/s601.md#s613) [S614](../sources/s601.md#s614) [S645](../sources/s601.md#s645) [S766](../sources/s751.md#s766) [S769](../sources/s751.md#s769) [S803](../sources/s751.md#s803)
+
+[Catalogue entry](../../research/catalogue/part-01.md#common-exponents-on-pairs-of-terms-outside-two-and-three) · [Related note](../../proofs/SquareProductDescent.md) · [Lean (supporting steps)](../../lean/PairedMultiplicities.lean) · [Source record (JSON)](../records/two-terms-detect-common-exponents-outside-two-and-three.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>
 
-- **Written argument · support** · [Results.md](../../Results.md#common-exponents-on-pairs-of-terms-outside-two-and-three) — The gcd identities give the selected pair when one mᵢ is zero. In any remaining failure the part of term i supported on primes above 3 is a (G dᵢⱼ dᵢₖ)th power with pairwise coprime dᵢⱼ. The example 15,21,35 is a pattern of multiplicities and makes no assertion of an additive equality.
+- **Written argument · support** · [part-01.md](../../research/catalogue/part-01.md#common-exponents-on-pairs-of-terms-outside-two-and-three) — The gcd identities give the selected pair when one mᵢ is zero. In any remaining failure the part of term i supported on primes above 3 is a (G dᵢⱼ dᵢₖ)th power with pairwise coprime dᵢⱼ. The example 15,21,35 is a pattern of multiplicities and makes no assertion of an additive equality.
 - **Written argument · support** · [SquareProductDescent.md](../../proofs/SquareProductDescent.md#which-labels-remain) — On the branch G=2, genuine prime exponents at least five cannot be shared by two whole terms. Exponents shared after removing 2 and 3 need not apply to whole terms.
 - **Written argument · support** · [PairedMultiplicities.md](../../proofs/PairedMultiplicities.md#proof-for-the-two-values-of-the-total-gcd) — Proves the desired pair at all heights on the entire G=2 branch, and on G=1 with two odd squares except possibly when the even term has valuation five at two and is divisible by three. Neither proof fixes a signature, support, or prime in advance.
 - **Written argument · support** · [PairedMultiplicities.md](../../proofs/PairedMultiplicities.md#when-the-two-odd-terms-suffice) — At every height the odd pair works if the even term has cube-free part 1,2,3,4 or 9, or satisfies the stated squarefree criterion with neither odd term divisible by three. The full triadic valuation from the original power avoids the possible exception (α,C)=(1,2) in Bennett–Vatsal–Yazdani.
@@ -2109,7 +2187,9 @@ Every input on the stated branch supplies an odd place to test. On explicit allo
 
 The forced gap prime 3 mod 4 need not be 7 mod 16 by this argument. Primes passing the congruence filter still require exact traces. A discrepancy for one explicit tuple leaves other rational-eigenvalue Hilbert forms, including classes permuted nontrivially by Galois. The original whole powers supply no proved uniform exclusion of every such tuple. Fixed-N height finiteness in the remaining range and isolated counterexamples remain open.
 
-[Catalogue entry](../../Results.md#a-forced-odd-prime-in-the-global-gap-curve-comparison) · [Related note](../../proofs/SquareSummandThree.md) · [Computation (supporting steps)](../../scripts/verify_gap_prime_traces.gp) · [Source record (JSON)](../records/a-forced-odd-prime-in-the-global-gap-curve-comparison.json) · [Index](../CLAIMS.md)
+**Possible sources in related files** · [S004](../sources/s001.md#s004) [S057](../sources/s001.md#s057) [S085](../sources/s076.md#s085) [S130](../sources/s076.md#s130) [S137](../sources/s076.md#s137) [S141](../sources/s076.md#s141) [S160](../sources/s151.md#s160) [S229](../sources/s226.md#s229) [S291](../sources/s226.md#s291) [S295](../sources/s226.md#s295) [S301](../sources/s301.md#s301) [S304](../sources/s301.md#s304) [S351](../sources/s301.md#s351) [S452](../sources/s451.md#s452) [S603](../sources/s601.md#s603) [S631](../sources/s601.md#s631)
+
+[Catalogue entry](../../research/catalogue/part-03.md#a-forced-odd-prime-in-the-global-gap-curve-comparison) · [Related note](../../proofs/SquareSummandThree.md) · [Computation (supporting steps)](../../scripts/verify_gap_prime_traces.gp) · [Source record (JSON)](../records/a-forced-odd-prime-in-the-global-gap-curve-comparison.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>
@@ -2173,7 +2253,9 @@ The two local tests taken together permit a specific target supplied by the inte
 
 No global isomorphism on s-torsion is asserted. The exact match requires one placement and a dyadic depth. At 3|gH or at an even height the specific d need not yield the same local match. For even Y a mixed place excludes the potentially good reference. All three genuine powers still have to coexist globally.
 
-[Catalogue entry](../../Results.md#the-trace-at-three-on-the-remaining-smaller-summands) · [Related note](../../proofs/SquareSummandThree.md) · [Lean (supporting steps)](../../lean/SquareSummandThree.lean) · [Computation (supporting steps)](../../scripts/verify_square_summand_three.gp) · [Source record (JSON)](../records/a-matching-twist-for-the-even-larger-summand.json) · [Index](../CLAIMS.md)
+**Possible sources in related files** · [S004](../sources/s001.md#s004) [S057](../sources/s001.md#s057) [S137](../sources/s076.md#s137) [S141](../sources/s076.md#s141) [S291](../sources/s226.md#s291) [S295](../sources/s226.md#s295) [S301](../sources/s301.md#s301) [S452](../sources/s451.md#s452) [S631](../sources/s601.md#s631)
+
+[Catalogue entry](../../research/catalogue/part-03.md#the-trace-at-three-on-the-remaining-smaller-summands) · [Related note](../../proofs/SquareSummandThree.md) · [Lean (supporting steps)](../../lean/SquareSummandThree.lean) · [Computation (supporting steps)](../../scripts/verify_square_summand_three.gp) · [Source record (JSON)](../records/a-matching-twist-for-the-even-larger-summand.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>
@@ -2231,7 +2313,9 @@ The equation supplies the fixed trace, even common odd valuations and a finite l
 
 A rational-coefficient comparison is a necessary condition. The general modularity exception bound lacks an effective list of exceptional j-values. An independent obstruction to all surviving rational eigensystems is still needed.
 
-[Catalogue entry](../../Results.md#the-trace-at-three-on-the-remaining-smaller-summands) · [Related note](../../proofs/SquareSummandThree.md) · [Lean (supporting steps)](../../lean/SquareSummandThree.lean) · [Computation (supporting steps)](../../scripts/verify_square_summand_three.gp) · [Source record (JSON)](../records/dyadic-level-and-marked-trace-at-three.json) · [Index](../CLAIMS.md)
+**Sources cited in the record** · [S057](../sources/s001.md#s057) [S301](../sources/s301.md#s301)
+
+[Catalogue entry](../../research/catalogue/part-03.md#the-trace-at-three-on-the-remaining-smaller-summands) · [Related note](../../proofs/SquareSummandThree.md) · [Lean (supporting steps)](../../lean/SquareSummandThree.lean) · [Computation (supporting steps)](../../scripts/verify_square_summand_three.gp) · [Source record (JSON)](../records/dyadic-level-and-marked-trace-at-three.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>
@@ -2289,7 +2373,9 @@ This removes rational base changes even with potentially good rational reduction
 
 The conclusions leave non-CM targets over L. At odd Y, rational Hecke eigenvalues alone do not establish an elliptic realization. None of these exclusions implies a height bound when an allowed target survives.
 
-[Catalogue entry](../../Results.md#the-trace-at-three-on-the-remaining-smaller-summands) · [Related note](../../proofs/SquareSummandThree.md) · [Computation (supporting steps)](../../scripts/verify_square_summand_three.gp) · [Source record (JSON)](../records/elliptic-targets-for-the-marked-trace-at-three.json) · [Index](../CLAIMS.md)
+**Sources cited in the record** · [S137](../sources/s076.md#s137)
+
+[Catalogue entry](../../research/catalogue/part-03.md#the-trace-at-three-on-the-remaining-smaller-summands) · [Related note](../../proofs/SquareSummandThree.md) · [Computation (supporting steps)](../../scripts/verify_square_summand_three.gp) · [Source record (JSON)](../records/elliptic-targets-for-the-marked-trace-at-three.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>
@@ -2339,7 +2425,9 @@ Exact addition at fixed D, one genuine whole power and simultaneous local tests 
 
 The examples cannot refute the two-term claim on genuine three-power equalities. They lack both odd global powers, and they impose local power tests only at the named places.
 
-[Catalogue entry](../../Results.md#modular-levels-at-the-squarefree-part-on-two-terms) · [Related note](../../proofs/SquareTargetLevels.md) · [Lean (supporting steps)](../../lean/SquareTargetLevels.lean) · [Computation (supporting steps)](../../scripts/verify_square_target_levels.py) · [Source record (JSON)](../records/blocked-square-target-orderings-on-fixed-square-class-sums.json) · [Index](../CLAIMS.md)
+**Possible sources in related files** · [S137](../sources/s076.md#s137) [S291](../sources/s226.md#s291) [S316](../sources/s301.md#s316) [S332](../sources/s301.md#s332) [S538](../sources/s526.md#s538) [S595](../sources/s526.md#s595) [S764](../sources/s751.md#s764) [S828](../sources/s826.md#s828)
+
+[Catalogue entry](../../research/catalogue/part-02.md#modular-levels-at-the-squarefree-part-on-two-terms) · [Related note](../../proofs/SquareTargetLevels.md) · [Lean (supporting steps)](../../lean/SquareTargetLevels.lean) · [Computation (supporting steps)](../../scripts/verify_square_target_levels.py) · [Source record (JSON)](../records/blocked-square-target-orderings-on-fixed-square-class-sums.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>
@@ -2389,7 +2477,9 @@ This bounds two genuine labels in a shared-pair subfamily without imposing any r
 
 There is no uniform supply here of two successful orderings or of a bounded removed prime on each one. Odd primes of D can all be on the square side, and a successful coefficient on an even input can be supported at two. The height finiteness assertion is qualitative and leaves isolated equalities possible.
 
-[Catalogue entry](../../Results.md#modular-levels-at-the-squarefree-part-on-two-terms) · [Related note](../../proofs/SquareTargetLevels.md) · [Source record (JSON)](../records/bounded-label-from-an-omitted-square-target-input-prime.json) · [Index](../CLAIMS.md)
+**Sources cited in the record** · [S332](../sources/s301.md#s332) [S828](../sources/s826.md#s828)
+
+[Catalogue entry](../../research/catalogue/part-02.md#modular-levels-at-the-squarefree-part-on-two-terms) · [Related note](../../proofs/SquareTargetLevels.md) · [Source record (JSON)](../records/bounded-label-from-an-omitted-square-target-input-prime.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>
@@ -2438,7 +2528,9 @@ This identifies the exact extra divisibility an uncounted term requires of eithe
 
 The original powers on a differently labelled companion imply even multiples of its own odd label outside 2D, or multiples of four for a fourth power. They do not supply the additional divisibility in this argument. Whether two distinct terms must always count remains open.
 
-[Catalogue entry](../../Results.md#modular-levels-at-the-squarefree-part-on-two-terms) · [Related note](../../proofs/SquareTargetLevels.md) · [Lean (supporting steps)](../../lean/SquareTargetLevels.lean) · [Computation (supporting steps)](../../scripts/verify_square_target_levels.py) · [Source record (JSON)](../records/exact-square-target-level-at-the-squarefree-part.json) · [Index](../CLAIMS.md)
+**Sources cited in the record** · [S137](../sources/s076.md#s137) [S332](../sources/s301.md#s332)
+
+[Catalogue entry](../../research/catalogue/part-02.md#modular-levels-at-the-squarefree-part-on-two-terms) · [Related note](../../proofs/SquareTargetLevels.md) · [Lean (supporting steps)](../../lean/SquareTargetLevels.lean) · [Computation (supporting steps)](../../scripts/verify_square_target_levels.py) · [Source record (JSON)](../records/exact-square-target-level-at-the-squarefree-part.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>
@@ -2489,7 +2581,9 @@ Every hypothetical counterexample supplies such a prime and hence at least one e
 
 Even when each companion has just one obstructing prime, no upper bound on either trace degree or on the lesser prime in terms of D follows from this comparison. The odd and fourth-power companion roots enforce exact depth divisibilities and the two signed square-root residues on the same triple. An additional global implication from those roots is needed to prevent simultaneous growth for every eligible term. The effective exponent and a second bounded term for fixed-D finiteness remain open.
 
-[Catalogue entry](../../Results.md#a-small-prime-on-a-term-with-two-growing-comparison-levels) · [Related note](../../proofs/SquareTargetLevels.md) · [Source record (JSON)](../records/one-bounded-exponent-when-both-square-target-levels-grow.json) · [Index](../CLAIMS.md)
+**Possible sources in related files** · [S011](../sources/s001.md#s011) [S137](../sources/s076.md#s137) [S145](../sources/s076.md#s145) [S157](../sources/s151.md#s157) [S178](../sources/s151.md#s178) [S291](../sources/s226.md#s291) [S316](../sources/s301.md#s316) [S331](../sources/s301.md#s331) [S332](../sources/s301.md#s332) [S473](../sources/s451.md#s473) [S538](../sources/s526.md#s538) [S595](../sources/s526.md#s595) [S692](../sources/s676.md#s692) [S725](../sources/s676.md#s725) [S729](../sources/s676.md#s729) [S764](../sources/s751.md#s764) [S818](../sources/s751.md#s818) [S828](../sources/s826.md#s828)
+
+[Catalogue entry](../../research/catalogue/part-02.md#a-small-prime-on-a-term-with-two-growing-comparison-levels) · [Related note](../../proofs/SquareTargetLevels.md) · [Source record (JSON)](../records/one-bounded-exponent-when-both-square-target-levels-grow.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>
@@ -2538,7 +2632,9 @@ This rules out three simultaneously large successful comparisons in every signat
 
 Existence of two successfully counted terms on disjoint labels remains open. Two odd successes above K(D) with 3|D are not excluded in general. This does not eliminate a three-power equality, force a height bound, or show which term has a successful large label.
 
-[Catalogue entry](../../Results.md#modular-levels-at-the-squarefree-part-on-two-terms) · [Related note](../../proofs/SquareTargetLevels.md) · [Lean (supporting steps)](../../lean/SquareTargetLevels.lean) · [Source record (JSON)](../records/three-square-target-comparisons-force-a-bounded-label.json) · [Index](../CLAIMS.md)
+**Possible sources in related files** · [S137](../sources/s076.md#s137) [S291](../sources/s226.md#s291) [S316](../sources/s301.md#s316) [S332](../sources/s301.md#s332) [S538](../sources/s526.md#s538) [S595](../sources/s526.md#s595) [S764](../sources/s751.md#s764) [S828](../sources/s826.md#s828)
+
+[Catalogue entry](../../research/catalogue/part-02.md#modular-levels-at-the-squarefree-part-on-two-terms) · [Related note](../../proofs/SquareTargetLevels.md) · [Lean (supporting steps)](../../lean/SquareTargetLevels.lean) · [Source record (JSON)](../records/three-square-target-comparisons-force-a-bounded-label.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>
@@ -2588,7 +2684,9 @@ A smaller primitive equality with all three terms genuine nonunit higher powers 
 
 Write u=2^h u₀, k=e(2h+1)−2 and j=(k+1)/2. A least equality still requires C^s=O+K and ±A^r=O−K with u₀,v&gt;1 and gcd(ν(u₀),kj)=1. This gcd is automatically one for k=1, where the powers are v⁶+2u⁶ and |v⁶−2u⁶| with odd coprime u,v and 3|uv. The real fundamental-unit exponent is fixed modulo r on an actual global norm power. A uniform contradiction or a different smaller primitive equality under these simultaneous global conditions remains open. Other squarefree parts are outside this checkpoint.
 
-[Catalogue entry](../../Results.md#descent-from-the-two-odd-powers-at-squarefree-part-two) · [Related note](../../proofs/TwiceSquareHalfPowers.md) · [Lean (supporting steps)](../../lean/TwiceSquareHalfPowers.lean) · [Computation (supporting steps)](../../scripts/verify_twice_square_half_powers.gp) · [Source record (JSON)](../records/descent-from-the-two-odd-powers-at-squarefree-part-two.json) · [Index](../CLAIMS.md)
+**Possible sources in related files** · [S015](../sources/s001.md#s015) [S153](../sources/s151.md#s153) [S211](../sources/s151.md#s211) [S233](../sources/s226.md#s233) [S279](../sources/s226.md#s279) [S316](../sources/s301.md#s316) [S332](../sources/s301.md#s332) [S530](../sources/s526.md#s530) [S596](../sources/s526.md#s596) [S609](../sources/s601.md#s609) [S610](../sources/s601.md#s610) [S613](../sources/s601.md#s613) [S614](../sources/s601.md#s614) [S645](../sources/s601.md#s645) [S739](../sources/s676.md#s739)
+
+[Catalogue entry](../../research/catalogue/part-03.md#descent-from-the-two-odd-powers-at-squarefree-part-two) · [Related note](../../proofs/TwiceSquareHalfPowers.md) · [Lean (supporting steps)](../../lean/TwiceSquareHalfPowers.lean) · [Computation (supporting steps)](../../scripts/verify_twice_square_half_powers.gp) · [Source record (JSON)](../records/descent-from-the-two-odd-powers-at-squarefree-part-two.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>
@@ -2650,7 +2748,9 @@ This excludes a unit odd half and a purely dyadic even half at all heights. When
 
 The inequalities for the odd labels are compatible with ν(u₀)=1. When k=1 the primitive linear relations cannot descend for any ν(u₀). A different argument would have to exclude the two global odd powers simultaneously or produce another smaller primitive three-power equality. The theorem makes no claim on D other than two.
 
-[Catalogue entry](../../Results.md#descent-from-the-two-odd-powers-at-squarefree-part-two) · [Related note](../../proofs/TwiceSquareHalfPowers.md) · [Lean (supporting steps)](../../lean/TwiceSquareHalfPowers.lean) · [Source record (JSON)](../records/odd-prime-multiplicities-on-both-twice-square-halves.json) · [Index](../CLAIMS.md)
+**Sources cited in the record** · [S233](../sources/s226.md#s233) [S609](../sources/s601.md#s609) [S614](../sources/s601.md#s614)
+
+[Catalogue entry](../../research/catalogue/part-03.md#descent-from-the-two-odd-powers-at-squarefree-part-two) · [Related note](../../proofs/TwiceSquareHalfPowers.md) · [Lean (supporting steps)](../../lean/TwiceSquareHalfPowers.lean) · [Source record (JSON)](../records/odd-prime-multiplicities-on-both-twice-square-halves.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>
@@ -2701,7 +2801,9 @@ The simultaneous local roots at every prime of the actual even base and every la
 
 The controls satisfy exact addition and the original even power. A genuine equality requires both a and c to be global nonunit powers. Whether those global conditions imply a strict descent when the two half exponents are one and two remains open.
 
-[Catalogue entry](../../Results.md#descent-from-the-two-odd-powers-at-squarefree-part-two) · [Related note](../../proofs/TwiceSquareHalfPowers.md) · [Computation (supporting steps)](../../scripts/verify_twice_square_half_powers.gp) · [Source record (JSON)](../records/simultaneous-local-norm-roots-without-a-higher-even-half.json) · [Index](../CLAIMS.md)
+**Sources cited in the record** · [S015](../sources/s001.md#s015)
+
+[Catalogue entry](../../research/catalogue/part-03.md#descent-from-the-two-odd-powers-at-squarefree-part-two) · [Related note](../../proofs/TwiceSquareHalfPowers.md) · [Computation (supporting steps)](../../scripts/verify_twice_square_half_powers.gp) · [Source record (JSON)](../records/simultaneous-local-norm-roots-without-a-higher-even-half.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>
@@ -2751,12 +2853,14 @@ This published-theorem corollary excludes this placement for an individual count
 
 The signed difference of a fourth power and another squared term, where one of the two is the height, is outside this sum-of-powers corollary.
 
-[Catalogue entry](../../Results.md#a-fourth-power-and-a-square-on-distinct-terms) · [Source record (JSON)](../records/a-fourth-power-and-a-square-as-summands.json) · [Index](../CLAIMS.md)
+**Sources cited in the record** · [S597](../sources/s526.md#s597) [S610](../sources/s601.md#s610)
+
+[Catalogue entry](../../research/catalogue/part-02.md#a-fourth-power-and-a-square-on-distinct-terms) · [Source record (JSON)](../records/a-fourth-power-and-a-square-as-summands.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>
 
-- **Written argument · claim** · [Results.md](../../Results.md#a-fourth-power-and-a-square-on-distinct-terms) — Derives the even exponent at least four from the two original power conditions on the squared term, checks coprimality and nonzero bases, and exhausts the possibilities for the height exponent using the two published results.
+- **Written argument · claim** · [part-02.md](../../research/catalogue/part-02.md#a-fourth-power-and-a-square-on-distinct-terms) — Derives the even exponent at least four from the two original power conditions on the squared term, checks coprimality and nonzero bases, and exhausts the possibilities for the height exponent using the two published results.
 - **Reference** · [personal.math.ubc.ca](<https://personal.math.ubc.ca/~bennett/BeChDaYa-IJNT-2015.pdf#page=17>) — Bennett–Chen–Dahmen–Yazdani, Proposition 23 in §4.4.1, excludes a^(2n)+b⁴=c³ in nonzero coprime integers for every integer n≥2.
 - **Reference** · [people.math.wisc.edu](<https://people.math.wisc.edu/~ellenberg/BeElNgdraftFINAL.pdf#page=1>) — Bennett–Ellenberg–Ng Theorem 1 excludes A⁴+B²=C^n for coprime nonzero A,B and n≥4. The exceptional solution for the coefficient-two equation falls outside this application.
 

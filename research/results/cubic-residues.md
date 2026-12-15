@@ -41,6 +41,8 @@ Excludes extra short monomial relations and insufficient global or local order p
 
 No global contradiction or signature exclusion. The split examples do not decide whether the full integer third power forces stronger single-prime detection. A forbidden relation or insufficient order still needs to be forced.
 
+**Possible sources in related files** · [S005](../sources/s001.md#s005) [S115](../sources/s076.md#s115) [S124](../sources/s076.md#s124) [S647](../sources/s601.md#s647)
+
 [Read the note](../../proofs/CubicCollisions.md#the-only-short-pair) · [Lean (supporting steps)](../../lean/CubicCollisions.lean) · [Computation (supporting steps)](../../scripts/verify_cubic_collisions.py) · [Source record (JSON)](../records/short-ratios-at-the-cubic-denominator.json) · [Index](../CLAIMS.md)
 
 <details>
@@ -98,6 +100,8 @@ The numerical tests allow arbitrarily large profiles even with independently unb
 **What this argument left unresolved**
 
 Park order-size comparisons alone. The controls neither restore the integer third power nor settle the positive modular fourth root for all controls. A new arithmetic implication must use information lost by the relaxation.
+
+**Possible sources in related files** · [S015](../sources/s001.md#s015) [S593](../sources/s526.md#s593) [S594](../sources/s526.md#s594)
 
 [Read the note](../../proofs/CubicProfiles.md#scope-and-conclusion) · [Computation (supporting steps)](../../scripts/verify_cubic_profiles.py) · [Source record (JSON)](../records/unbounded-orders-with-a-formal-third-base.json) · [Index](../CLAIMS.md)
 
@@ -264,6 +268,8 @@ Gives a conditional index three independent of the Jacobi character and determin
 **What this argument left unresolved**
 
 No universal forcing of a forbidden order profile, no assurance of descent and triviality on cube bases from the modular relations alone, and no unrestricted Beal contradiction.
+
+**Sources cited in the record** · [S593](../sources/s526.md#s593) [S594](../sources/s526.md#s594)
 
 [Read the note](../../proofs/CubicReciprocity.md#orientation-and-descent) · [Computation (supporting steps)](../../scripts/verify_cubic_reciprocity.py) · [Source record (JSON)](../records/oriented-cubic-reciprocity-at-the-cubic-denominator.json) · [Index](../CLAIMS.md)
 

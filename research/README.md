@@ -8,7 +8,7 @@ The [results catalogue](../Results.md) and [theorem index](../THEOREMS.md) link 
 
 ## Editing the reader guides
 
-The [question index](CLAIMS.md), [topic pages](results/abc.md) and [proof guide](../proofs/README.md) are generated. Edit the underlying record to correct a statement, assumption or evidence description. Put editorial comparisons with prior work in `research/contributions.json` under the stable record ID. The topic introductions and assignment of proof families live in `tools/result_guide.py`. Keep existing topic paths and record anchors stable.
+Edit detailed arguments in the [catalogue chapters](catalogue/). Each section links to its records. The [catalogue index](../Results.md), [question index](CLAIMS.md), [topic pages](results/abc.md), [source index](SOURCES.md), [Lean guide](../lean/README.md) and [proof guide](../proofs/README.md) are generated. Edit the underlying record to correct a statement, assumption or evidence description. Put editorial comparisons with prior work in `research/contributions.json` under the stable record ID. The topic introductions and assignment of proof families live in `tools/result_guide.py`. Keep existing topic paths and record anchors stable.
 
 Link readers to `research/results/TOPIC.md#record-id`. Each entry links back to its JSON source. Run `python3 -B tools/generate_manifest.py` and `python3 -B tools/build_research_index.py` when changing the records. Both accept `--check`.
 

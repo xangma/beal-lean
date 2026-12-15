@@ -4,6 +4,8 @@ from pathlib import Path
 import json
 from collections import defaultdict
 from urllib.parse import urlsplit
+from functools import lru_cache
+from html import unescape
 import re
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -156,7 +158,33 @@ def plain(value):
     return text
 
 
+@lru_cache(maxsize=1)
+def catalogue():
+    """Preserve old Results.md anchors while linking directly to the complete discussion."""
+    locations = {}
+    index = ["# Results and verification", "",
+             "The detailed catalogue follows the original order of the notes. "
+             "Use [results by question](research/CLAIMS.md) to browse by topic, "
+             "[the notation guide](research/NOTATION.md) for conventions or "
+             "[verification commands](research/catalogue/reproduce.md) to replay a calculation. "
+             "[OpenAI proved Beal’s conjecture](proofs/BealComparison.md).", ""]
+    for page in sorted((ROOT / "research/catalogue").glob("*.md")):
+        text = page.read_text()
+        index += ["## " + text.splitlines()[0].removeprefix("# "), ""]
+        for depth, title in re.findall(r"^(##+) (.+)$", text, re.M):
+            anchor = re.sub(r"[^\w -]", "", unescape(title.strip()).lower()).replace(" ", "-")
+            if anchor in locations:
+                raise ValueError(f"Duplicate catalogue heading {title}")
+            location = f"research/catalogue/{page.name}#{anchor}"
+            locations[f"Results.md#{anchor}"] = location
+            indent = "  " * (len(depth) - 2)
+            index.append(f'{indent}- <a name="{anchor}"></a>[{title}]({location})')
+        index.append("")
+    return locations, index
+
+
 def cite(path, title=None):
+    path = catalogue()[0].get(path, path)
     url = urlsplit(path)
     if url.scheme:
         label = title or url.netloc.removeprefix("www.")
@@ -164,7 +192,7 @@ def cite(path, title=None):
     return f"[{title or Path(url.path).name}](../../{path})"
 
 
-def detail(row, records, discussion, methods):
+def detail(row, records, discussion, methods, citations):
     key = row["id"]
     outcome = row["outcome"]
     heading = {
@@ -192,6 +220,8 @@ def detail(row, records, discussion, methods):
         parts += [f"[Precedents and comparison](../{methods[key]})", ""]
     parts += ["**Why it mattered in the search**", "", plain(row["connection"]), "",
               "**What this argument left unresolved**", "", plain(row["remaining"]), ""]
+    if citations[key]:
+        parts += [citations[key], ""]
     proof = files_for(row)["proofs"]
     main = row["source"]
     links = [cite(main, "Read the note" if main.startswith("proofs/") else "Catalogue entry")]
@@ -236,7 +266,7 @@ def detail(row, records, discussion, methods):
     return parts
 
 
-def build_guides(rows, methods):
+def build_guides(rows, methods, citations):
     records = {r["id"]: r for r in rows}
     discussion = json.loads((ROOT / "research/contributions.json").read_text())
     if unknown := set(discussion) - set(records):
@@ -244,7 +274,7 @@ def build_guides(rows, methods):
     groups = defaultdict(list)
     for row in rows:
         groups[chapter(row)].append(row)
-    guides = {}
+    guides = {"../Results.md": catalogue()[1]}
     for slug, entries in groups.items():
         title, intro, stems = TOPICS[slug]
         order = stems.split() + [None]
@@ -259,7 +289,7 @@ def build_guides(rows, methods):
             doc.append(f"- [{plain(row['question'])}](#{row['id']}) · {row['outcome']}")
         doc += ["", "## Statements and arguments", ""]
         for row in entries:
-            doc.extend(detail(row, records, discussion, methods))
+            doc.extend(detail(row, records, discussion, methods, citations))
         guides[f"results/{slug}.md"] = doc
     guides["../proofs/README.md"] = proof_index(rows)
     formal = [r for r in rows if any(e["kind"] == "lean_proof" and e["covers"] == "claim" for e in r["evidence"])]

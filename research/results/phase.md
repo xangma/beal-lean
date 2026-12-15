@@ -101,6 +101,8 @@ This rules out exclusion based solely on the specified compensation tests. The j
 
 The controls fail rational cubic reconstruction. The shrinking archimedean distance condition is untested. The existence of a genuine primitive equality in the surviving branch remains open.
 
+**Sources cited in the record** · [S475](../sources/s451.md#s475) [S679](../sources/s676.md#s679)
+
 [Read the note](../../proofs/CubicRayCompensation.md) · [Computation (supporting steps)](../../scripts/verify_cubic_ray_compensation.py) · [Source record (JSON)](../records/compensation-in-the-signed-cubic-ideal.json) · [Index](../CLAIMS.md)
 
 <details>
@@ -205,6 +207,8 @@ The restriction applies to surviving nonzero offsets even though the separate tw
 **What this argument left unresolved**
 
 No independent upper bound on the completely split part of R. The local controls do not enforce the archimedean phase and size on one global element. No exclusion of the surviving class follows.
+
+**Possible sources in related files** · [S539](../sources/s526.md#s539) [S770](../sources/s751.md#s770)
 
 [Read the note](../../proofs/CubicReferenceDifference.md) · [Computation (supporting steps)](../../scripts/verify_cubic_reference_difference.py) · [Source record (JSON)](../records/prime-powers-in-the-cubic-reference-difference.json) · [Index](../CLAIMS.md)
 
@@ -311,6 +315,8 @@ An individual nine-orbit trace can fail these arithmetic tests even without comp
 
 No proof that a shared denominator at the required precision must contain a forbidden prime or fail either numerator congruence. The surviving primitive branch remains open.
 
+**Sources cited in the record** · [S679](../sources/s676.md#s679)
+
 [Read the note](../../proofs/CubicTraceDenominator.md) · [Computation (claim)](../../scripts/verify_cubic_trace_denominator.py) · [Source record (JSON)](../records/the-recovered-trace-as-a-simultaneous-denominator.json) · [Index](../CLAIMS.md)
 
 <details>
@@ -361,6 +367,8 @@ This rules out a finite size range on the specified surviving branch. It leaves 
 
 The determinant certificates terminate at a finite denominator. No upper bound closes the larger range and the polynomial congruences there remain open.
 
+**Possible sources in related files** · [S679](../sources/s676.md#s679)
+
 [Read the note](../../proofs/CubicDenominatorCutoff.md) · [Computation (claim)](../../scripts/verify_cubic_denominator_cutoff.py) · [Source record (JSON)](../records/finite-exclusion-for-the-simultaneous-trace-denominator.json) · [Index](../CLAIMS.md)
 
 <details>
@@ -409,6 +417,8 @@ Excludes the N-largest placement for these shapes, including N=(P^s t³)^r with 
 **What this argument left unresolved**
 
 Larger cubes are still possible under this bound. Separate phase and residue tests give further restrictions for special multipliers.
+
+**Sources cited in the record** · [S588](../sources/s526.md#s588)
 
 [Read the note](../../proofs/CubicPade23Sharp.md) · [Computation (supporting steps)](../../scripts/verify_cubic_pade_23.gp) · [Source record (JSON)](../records/cubic-pade-exclusion-at-23.json) · [Index](../CLAIMS.md)
 
@@ -470,6 +480,8 @@ Provides an archimedean upper bound on the simultaneous branch of a special cubi
 **What this argument left unresolved**
 
 The large-V range with nontrivial class and nonzero offset remains open. Exact phase corrections do not test further cancellation, shared denominators or other auxiliary forms. No claim that a specific offset occurs in a primitive equality.
+
+**Possible sources in related files** · [S093](../sources/s076.md#s093) [S191](../sources/s151.md#s191) [S508](../sources/s451.md#s508) [S588](../sources/s526.md#s588)
 
 [Read the note](../../proofs/CubicPadeInfinity.md) · [Computation (supporting steps)](../../scripts/verify_cubic_pade_infinity.py) · [Source record (JSON)](../records/infinite-places-of-the-cubic-comparison-at-23.json) · [Index](../CLAIMS.md)
 
@@ -572,6 +584,8 @@ This explicit count for unbounded heights needs no supplied prime profile. It ca
 **What this argument left unresolved**
 
 The count is explicit but gives no upper bound for the first denominator in a phase. The direct diagonal estimate does not rule out an isolated solution. No unrestricted Beal conclusion.
+
+**Possible sources in related files** · [S679](../sources/s676.md#s679)
 
 [Read the note](../../proofs/CubicPhaseUniqueness.md) · [Computation (supporting steps)](../../scripts/verify_cubic_phase_uniqueness.py) · [Source record (JSON)](../records/one-simultaneous-denominator-per-cubic-phase.json) · [Index](../CLAIMS.md)
 

@@ -88,6 +88,8 @@ Excludes the 4|u, 3|v, m≡23 mod 24 fourth-power and second-square configuratio
 
 The implication for m∤rs bounds a density, not the greatest possible exponent. When m|rs the fixed-j conclusion is unavailable. The CRT controls pass both product congruences at m while failing the global mth power at five. Odd u has a different comparison and its degree-twelve equation stays open.
 
+**Sources cited in the record** · [S695](../sources/s676.md#s695) [S789](../sources/s751.md#s789)
+
 [Read the note](../../proofs/ComplementaryCubicPowers.md#an-exponent-restriction-from-the-two-factors) · [Lean (supporting steps)](../../lean/ComplementaryCubicPowers.lean) · [Computation (supporting steps)](../../scripts/verify_complementary_cubic_powers.py) · [Source record (JSON)](../records/cm-restriction-on-the-complementary-sextic-powers.json) · [Index](../CLAIMS.md)
 
 <details>
@@ -141,6 +143,8 @@ Rules out an entire family of fourth-power and second-square equalities at every
 
 The irreducible value for odd u, or both nonunit sextic values for 4|u, must still be powers on the same parameters. The field descent by itself imposes no uniform upper bound on m.
 
+**Sources cited in the record** · [S586](../sources/s526.md#s586)
+
 [Read the note](../../proofs/ComplementaryCubicPowers.md#the-integral-square-parametrization) · [Lean (supporting steps)](../../lean/ComplementaryCubicPowers.lean) · [Computation (supporting steps)](../../scripts/verify_complementary_cubic_powers.py) · [Source record (JSON)](../records/primitive-binary-forms-for-the-complementary-cubic-power.json) · [Index](../CLAIMS.md)
 
 <details>
@@ -193,6 +197,8 @@ For ℓ&gt;3 with 3 not dividing its multiplicity, the two primes above ℓ have
 
 The norm identity holds before using the power labels. Improving the uniform rational inequality would require an independent restriction on the valuations or prime support of the three terms. The finite controls do not give a Beal counterexample.
 
+**Possible sources in related files** · [S115](../sources/s076.md#s115) [S126](../sources/s076.md#s126) [S211](../sources/s151.md#s211) [S246](../sources/s226.md#s246) [S293](../sources/s226.md#s293) [S332](../sources/s301.md#s332) [S468](../sources/s451.md#s468) [S484](../sources/s451.md#s484) [S489](../sources/s451.md#s489) [S579](../sources/s526.md#s579) [S580](../sources/s526.md#s580) [S605](../sources/s601.md#s605) [S621](../sources/s601.md#s621) [S647](../sources/s601.md#s647) [S653](../sources/s601.md#s653) [S676](../sources/s676.md#s676) [S725](../sources/s676.md#s725) [S727](../sources/s676.md#s727) [S762](../sources/s751.md#s762) [S766](../sources/s751.md#s766) [S769](../sources/s751.md#s769) [S770](../sources/s751.md#s770) [S781](../sources/s751.md#s781)
+
 [Read the note](../../proofs/ConjugateHalfNorms.md) · [Lean (supporting steps)](../../lean/Beal.lean) · [Computation (supporting steps)](../../scripts/verify_conjugate_half_norms.gp) · [Source record (JSON)](../records/quartic-half-norms-and-ramification.json) · [Index](../CLAIMS.md)
 
 <details>
@@ -229,7 +235,7 @@ gp -q -f scripts/verify_conjugate_half_norms.gp
 
 - **Setting** · Take a least-height positive primitive A^r+B^s=C^u=H with R=rad(ABC). Independently allow 4 or an odd prime at each term, all placements and arbitrary base-prime multiplicities.
 - **Additional condition** · Consider the branch on which the marked point P has no rational half. Then the classical Frey mod-3 image is full. The equation supplies the four conjugate halves, and the coordinates of any one generate a degree-four field K. [ModularDegree.md](../../proofs/ModularDegree.md#the-four-frey-lines-and-the-four-marked-halves)
-- **Input** · A rational half already implies R^35&lt;H^22 at least height. Independently, R^156&lt;H^103 holds outside the three exceptional sets of reduced labels. [Results.md](../../Results.md#the-radical-on-the-rational-half-branch)
+- **Input** · A rational half already implies R^35&lt;H^22 at least height. Independently, R^156&lt;H^103 holds outside the three exceptional sets of reduced labels. [part-06.md](../../research/catalogue/part-06.md#the-radical-on-the-rational-half-branch)
 
 **Proposed statement left undecided**
 
@@ -246,6 +252,8 @@ Combined with the rational-half theorem this would give R^156&lt;H^103 for every
 **What this argument left unresolved**
 
 At a good prime of multiplicity equal to its label p coprime to three, the p-th power of the ideal radical exhausts the squared norm. At a cube label the three conjugates of smaller valuation can lose the factor three. An independent constraint on the actual multiplicities or prime support is needed. The target remains open on (3,5,7), (3,4,11) and the surviving two-cube family with unbounded third exponent. The independent upper height estimate is also open.
+
+**Possible sources in related files** · [S002](../sources/s001.md#s002) [S005](../sources/s001.md#s005) [S115](../sources/s076.md#s115) [S126](../sources/s076.md#s126) [S128](../sources/s076.md#s128) [S147](../sources/s076.md#s147) [S165](../sources/s151.md#s165) [S166](../sources/s151.md#s166) [S178](../sources/s151.md#s178) [S184](../sources/s151.md#s184) [S211](../sources/s151.md#s211) [S246](../sources/s226.md#s246) [S272](../sources/s226.md#s272) [S285](../sources/s226.md#s285) [S291](../sources/s226.md#s291) [S293](../sources/s226.md#s293) [S307](../sources/s301.md#s307) [S316](../sources/s301.md#s316) [S331](../sources/s301.md#s331) [S332](../sources/s301.md#s332) [S468](../sources/s451.md#s468) [S484](../sources/s451.md#s484) [S485](../sources/s451.md#s485) [S487](../sources/s451.md#s487) [S489](../sources/s451.md#s489) [S538](../sources/s526.md#s538) [S579](../sources/s526.md#s579) [S580](../sources/s526.md#s580) [S595](../sources/s526.md#s595) [S605](../sources/s601.md#s605) [S621](../sources/s601.md#s621) [S645](../sources/s601.md#s645) [S647](../sources/s601.md#s647) [S651](../sources/s601.md#s651) [S653](../sources/s601.md#s653) [S676](../sources/s676.md#s676) [S715](../sources/s676.md#s715) [S725](../sources/s676.md#s725) [S727](../sources/s676.md#s727) [S734](../sources/s676.md#s734) [S762](../sources/s751.md#s762) [S766](../sources/s751.md#s766) [S769](../sources/s751.md#s769) [S770](../sources/s751.md#s770) [S781](../sources/s751.md#s781) [S838](../sources/s826.md#s838)
 
 [Read the note](../../proofs/ConjugateHalfNorms.md#the-radical-loss) · [Computation (supporting steps)](../../scripts/verify_conjugate_half_norms.gp) · [Source record (JSON)](../records/radical-bound-from-the-four-conjugate-halves.json) · [Index](../CLAIMS.md)
 
@@ -307,7 +315,9 @@ A complete list of eligible rational points for one pair decides that fourth-pow
 
 The finite-list question is proved. The open all-height decision at 588 is whether the displayed genus-two curve Y²=N(A,B) has a primitive point with |Y|=h³, 3∤h, L(A,B) a signed fifth power, and 49|M(A,B)|³ a nonunit reduced power under the stated gcd conditions. No complete list of such points is certified. Other coefficient pairs and equalities with no fourth power remain for full Beal.
 
-[Catalogue entry](../../Results.md#genus-two-curves-for-a-forced-fourth-power) · [Related note](../../proofs/CubePartitionDepths.md) · [Computation (supporting steps)](../../scripts/verify_fourth_power_covers.py) · [Source record (JSON)](../records/genus-two-covers-for-a-forced-fourth-power.json) · [Index](../CLAIMS.md)
+**Sources cited in the record** · [S681](../sources/s676.md#s681) [S788](../sources/s751.md#s788)
+
+[Catalogue entry](../../research/catalogue/part-06.md#genus-two-curves-for-a-forced-fourth-power) · [Related note](../../proofs/CubePartitionDepths.md) · [Computation (supporting steps)](../../scripts/verify_fourth_power_covers.py) · [Source record (JSON)](../records/genus-two-covers-for-a-forced-fourth-power.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>
@@ -365,7 +375,9 @@ Once a nonconstant assignment has a rational representative, every multiplicity 
 
 Where 3|n and the seed fails at 3, ruling out the whole partition requires the rational class calculation described in the linked proof. A passing representative still needs the original integer exponents at primes outside n. Local unit power conditions, including those at a prime equal to the label, are separate from the attained valuations.
 
-[Catalogue entry](../../Results.md#power-multiplicities-in-a-rational-cube-partition) · [Related note](../../proofs/CubePartitionDepths.md) · [Computation (supporting steps)](../../scripts/verify_cube_partition_depths.py) · [Source record (JSON)](../records/power-multiplicities-in-a-rational-cube-partition.json) · [Index](../CLAIMS.md)
+**Sources cited in the record** · [S766](../sources/s751.md#s766)
+
+[Catalogue entry](../../research/catalogue/part-06.md#power-multiplicities-in-a-rational-cube-partition) · [Related note](../../proofs/CubePartitionDepths.md) · [Computation (supporting steps)](../../scripts/verify_cube_partition_depths.py) · [Source record (JSON)](../records/power-multiplicities-in-a-rational-cube-partition.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>
@@ -422,6 +434,8 @@ The dichotomy distinguishes a failed test on one cyclic orbit from an obstructio
 
 At arbitrary rank computing d requires enough information on the rational descent kernel. A fixed admissible depth such as 1 at n=588 leaves the compatible label and the other two term powers unresolved. If 3 does not divide n, this particular coefficient test is absent.
 
+**Sources cited in the record** · [S583](../sources/s526.md#s583)
+
 [Read the note](../../proofs/CubePartitionDepths.md#what-3-detects-on-the-whole-partition) · [Computation (supporting steps)](../../scripts/verify_cube_partition_depths.py) · [Source record (JSON)](../records/three-adic-depths-in-a-rational-cube-partition.json) · [Index](../CLAIMS.md)
 
 <details>
@@ -472,6 +486,8 @@ At T=1 this excludes 45 of 46 residue classes not divisible by three with no hei
 
 The class a≡1 mod 69 with nonzero phase remains. The local tests include the comparison residue itself.
 
+**Sources cited in the record** · [S539](../sources/s526.md#s539) [S770](../sources/s751.md#s770)
+
 [Read the note](../../proofs/CubicClassSieve.md) · [Computation (supporting steps)](../../scripts/verify_cubic_class_sieve.py) · [Source record (JSON)](../records/surviving-cubic-class-at-23.json) · [Index](../CLAIMS.md)
 
 <details>
@@ -519,6 +535,8 @@ Excludes all placements and all V in a moving family including N=(P^s t³)^r for
 **What this argument left unresolved**
 
 Prime factors of the class number, larger multipliers and unrelated radicands remain. The unit of small height depends on the family.
+
+**Sources cited in the record** · [S445](../sources/s376.md#s445) [S814](../sources/s751.md#s814)
 
 [Read the note](../../proofs/CubicNormExclusion.md) · [Computation (supporting steps)](../../scripts/verify_cubic_norm_exclusion.py) · [Source record (JSON)](../records/all-large-primes-in-the-moving-cubic-family.json) · [Index](../CLAIMS.md)
 
@@ -571,6 +589,8 @@ This identifies the class that must vanish to express the particular binomial α
 
 A nonzero unit exponent is possible on a true norm equation with one Beal companion. For all genuine three-power equalities at fixed a,b, ruling out the valuation obstruction and forcing the unit exponent to vanish at all large p remain open.
 
+**Possible sources in related files** · [S456](../sources/s451.md#s456) [S508](../sources/s451.md#s508) [S509](../sources/s451.md#s509) [S588](../sources/s526.md#s588)
+
 [Read the note](../../proofs/CubicNormFactor.md#the-complete-obstruction) · [Lean (supporting steps)](../../lean/ThreePowers.lean) · [Computation (supporting steps)](../../scripts/verify_norm_one_cubic_factor.gp) · [Source record (JSON)](../records/ideal-and-unit-criterion-for-the-cubic-factor.json) · [Index](../CLAIMS.md)
 
 <details>
@@ -619,6 +639,8 @@ The required test at the moving prime divisors of both actual companion powers, 
 **What this argument left unresolved**
 
 The designated value in these controls is not a global p-th power. They establish the limit of the companion-place tests and do not refute the effective vanishing question for actual primitive Beal equalities.
+
+**Possible sources in related files** · [S456](../sources/s451.md#s456) [S508](../sources/s451.md#s508) [S509](../sources/s451.md#s509) [S588](../sources/s526.md#s588)
 
 [Read the note](../../proofs/CubicNormFactor.md#a-nonzero-unit-compatible-at-all-companion-primes) · [Computation (supporting steps)](../../scripts/verify_norm_one_cubic_factor.gp) · [Source record (JSON)](../records/nonzero-unit-compatible-at-the-companion-primes.json) · [Index](../CLAIMS.md)
 
@@ -669,7 +691,9 @@ An exponent bound followed by fixed-coefficient hyperbolic finiteness would give
 
 The effective bound still depends on the logarithmic deficit log(H/min(a|x|³,b|y|³,Zᵖ))/log H. The only general additive lower bound log(2)/log H allows it to tend to zero. In particular the estimate permits all large p in the middle third. No proof here forces enough separation using all three global powers or bounds p on that surviving range.
 
-[Catalogue entry](../../Results.md#the-target-exponent-with-a-cubic-unit-factor) · [Related note](../../proofs/CubicNormFactor.md) · [Source record (JSON)](../records/target-exponent-with-a-cubic-unit-factor.json) · [Index](../CLAIMS.md)
+**Possible sources in related files** · [S003](../sources/s001.md#s003) [S004](../sources/s001.md#s004) [S009](../sources/s001.md#s009) [S144](../sources/s076.md#s144) [S152](../sources/s151.md#s152) [S195](../sources/s151.md#s195) [S303](../sources/s301.md#s303) [S313](../sources/s301.md#s313) [S446](../sources/s376.md#s446) [S456](../sources/s451.md#s456) [S508](../sources/s451.md#s508) [S509](../sources/s451.md#s509) [S588](../sources/s526.md#s588) [S645](../sources/s601.md#s645) [S766](../sources/s751.md#s766) [S769](../sources/s751.md#s769) [S791](../sources/s751.md#s791) [S813](../sources/s751.md#s813)
+
+[Catalogue entry](../../research/catalogue/part-07.md#the-target-exponent-with-a-cubic-unit-factor) · [Related note](../../proofs/CubicNormFactor.md) · [Source record (JSON)](../records/target-exponent-with-a-cubic-unit-factor.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>
@@ -700,7 +724,7 @@ The effective bound still depends on the logarithmic deficit log(H/min(a|x|³,b|
 
 - **Setting** · A primitive positive equality X+Y=H of three nonunit powers with independently varying reduced labels, each 4 or an odd prime. For each term N let m&#95;N be the gcd of its valuations at its prime divisors above three, with empty gcd zero. A pair fails the test if its two m-values have gcd greater than two.
 - **Additional condition** · All three pair tests fail. Two specified terms L and M are cubes after stripping 2 and 3. Write N for the third term. There is no height bound or restriction on the original exponents or outside prime supports.
-- **Input** · Each of the two remaining pair gcds, on L,N and M,N, has a prime divisor at least five. The selected divisors p,q are distinct, and each gives a signed equation with its own cubic target on the same original triple. [Results.md](../../Results.md#two-cubic-targets-in-the-same-equality)
+- **Input** · Each of the two remaining pair gcds, on L,N and M,N, has a prime divisor at least five. The selected divisors p,q are distinct, and each gives a signed equation with its own cubic target on the same original triple. [part-05.md](../../research/catalogue/part-05.md#two-cubic-targets-in-the-same-equality)
 
 **Conclusion under these assumptions**
 
@@ -718,13 +742,15 @@ A bound alone would give finitely many heights by the proper fixed signatures (3
 
 The argument leaves equality possible with a detecting pair. All-pair failure with fewer than two cubes outside six remains open above the improved radical range.
 
-[Catalogue entry](../../Results.md#two-cubic-targets-in-the-same-equality) · [Related note](../../proofs/CubicPairDetection.md) · [Source record (JSON)](../records/bounded-prime-on-a-second-pair-when-two-terms-are-cubes.json) · [Index](../CLAIMS.md)
+**Sources cited in the record** · [S614](../sources/s601.md#s614)
+
+[Catalogue entry](../../research/catalogue/part-05.md#two-cubic-targets-in-the-same-equality) · [Related note](../../proofs/CubicPairDetection.md) · [Source record (JSON)](../records/bounded-prime-on-a-second-pair-when-two-terms-are-cubes.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>
 
 - **Written argument · claim** · [CubicPairDetection.md](../../proofs/CubicPairDetection.md) — All ownership and sign placements. The required level has no cusp forms, so the explicit conditional bound B=5 holds for an empty branch.
-- **Written argument · support** · [Results.md](../../Results.md#two-cubic-targets-in-the-same-equality) — Selection of the two distinct primes and the implication of bounding one prime at unrestricted height.
+- **Written argument · support** · [part-05.md](../../research/catalogue/part-05.md#two-cubic-targets-in-the-same-equality) — Selection of the two distinct primes and the implication of bounding one prime at unrestricted height.
 - **Reference** · [personal.math.ubc.ca](<https://personal.math.ubc.ca/~bennett/paper33.pdf#page=3>) — Bennett–Vatsal–Yazdani, §2 gives the elliptic curve for a primitive signature-(p,p,3) equation and its rational point of order three under the stated hypotheses.
 - **Reference** · [BoundedRadicalQuality.md](../../proofs/BoundedRadicalQuality.md#proper-solutions-on-fixed-curves) — Restoring the small-prime coefficients at two fixed divisors gives a finite list covering every sign and ownership placement. Darmon–Granville yields finiteness of the proper solutions.
 
@@ -747,7 +773,7 @@ The argument leaves equality possible with a detecting pair. All-pair failure wi
 
 - **Setting** · X+Y=H is a primitive positive equality of three nonunit powers. The three reduced labels are independently 4 or any odd prime. For a term T let m&#95;T be the gcd of its valuations above three, zero for empty support.
 - **Additional condition** · Two terms are cubes after removing 2 and 3. Coefficient depths, signs after rearrangement, original labels and prime divisors are unrestricted.
-- **Input** · If all pairs fail, every outside support is nonempty, the other two pair gcds have distinct prime divisors at least five, and they give two signed cubic comparisons on these same terms. [Results.md](../../Results.md#two-cubic-targets-in-the-same-equality)
+- **Input** · If all pairs fail, every outside support is nonempty, the other two pair gcds have distinct prime divisors at least five, and they give two signed cubic comparisons on these same terms. [part-05.md](../../research/catalogue/part-05.md#two-cubic-targets-in-the-same-equality)
 - **Input** · An even term of cube-free part 1,2,3,4 or 9 forces the odd pair to detect. Two signed odd whole cubes cannot sum to an even nonunit whole power of reduced exponent. [PairedMultiplicities.md](../../proofs/PairedMultiplicities.md#when-the-two-odd-terms-suffice)
 
 **Conclusion under these assumptions**
@@ -765,6 +791,8 @@ Excludes the entire simultaneous-failure branch, including isolated heights. It 
 **What this argument left unresolved**
 
 With fewer than two stripped cubes the whole cubic target is unforced. A detecting pair gives reciprocal multiplicity witnesses, and turning them into a contradiction remains open.
+
+**Sources cited in the record** · [S293](../sources/s226.md#s293) [S645](../sources/s601.md#s645)
 
 [Read the note](../../proofs/CubicPairDetection.md) · [Lean (supporting steps)](../../lean/CubicPairDetection.lean) · [Source record (JSON)](../records/detecting-pair-when-two-terms-are-cubes-outside-six.json) · [Index](../CLAIMS.md)
 
@@ -802,7 +830,7 @@ lean lean/SquarePairDetection.lean
 
 - **Setting** · A primitive positive equality X+Y=H with three nonunit powers, all reduced labels independently 4 or odd primes, at any height. Put R=rad(XYH).
 - **Additional condition** · Every pair of terms has gcd greater than two of its combined prime multiplicities above three.
-- **Input** · In a failure the edges are pairwise coprime and any even edge is twice an odd integer greater than one and prime to three. [Results.md](../../Results.md#two-cubic-targets-in-the-same-equality)
+- **Input** · In a failure the edges are pairwise coprime and any even edge is twice an odd integer greater than one and prime to three. [part-05.md](../../research/catalogue/part-05.md#two-cubic-targets-in-the-same-equality)
 - **Input** · R&gt;10^7 for a primitive equality of three nonunit powers. [FullConjecture.md](../../proofs/FullConjecture.md#what-the-complete-support-tables-decide)
 
 **Conclusion under these assumptions**
@@ -820,6 +848,8 @@ Extends the range H≤R^6 for the reciprocal multiplicity witnesses. The change 
 **What this argument left unresolved**
 
 All-pair failure remains open for H&gt;R^14 with at most one cube outside six. An equality can also satisfy the detecting-pair conclusion.
+
+**Possible sources in related files** · [S020](../sources/s001.md#s020) [S101](../sources/s076.md#s101) [S103](../sources/s076.md#s103) [S155](../sources/s151.md#s155) [S208](../sources/s151.md#s208) [S211](../sources/s151.md#s211) [S226](../sources/s226.md#s226) [S235](../sources/s226.md#s235) [S293](../sources/s226.md#s293) [S302](../sources/s301.md#s302) [S325](../sources/s301.md#s325) [S348](../sources/s301.md#s348) [S597](../sources/s526.md#s597) [S613](../sources/s601.md#s613) [S614](../sources/s601.md#s614) [S620](../sources/s601.md#s620) [S621](../sources/s601.md#s621) [S645](../sources/s601.md#s645) [S661](../sources/s601.md#s661) [S722](../sources/s676.md#s722)
 
 [Read the note](../../proofs/CubicPairDetection.md#the-radical-in-every-remaining-failure) · [Lean (supporting steps)](../../lean/CubicPairDetection.lean) · [Source record (JSON)](../records/fourteenth-power-height-exclusion-when-all-three-pairs-fail.json) · [Index](../CLAIMS.md)
 
@@ -873,13 +903,15 @@ All three pair tests can fail only when at least one term has two genuine prime 
 
 A witness different from the characteristic and above three has yet to be forced on a companion at every height. Even when a modular witness is available, the designated base still needs a divisor in its forbidden set or an independent contradiction.
 
-[Catalogue entry](../../Results.md#two-whole-prime-exponents-on-a-term-prime-to-six) · [Related note](../../proofs/CubicPairDetection.md) · [Source record (JSON)](../records/two-whole-prime-labels-in-every-three-pair-failure.json) · [Index](../CLAIMS.md)
+**Possible sources in related files** · [S293](../sources/s226.md#s293) [S614](../sources/s601.md#s614) [S645](../sources/s601.md#s645)
+
+[Catalogue entry](../../research/catalogue/part-05.md#two-whole-prime-exponents-on-a-term-prime-to-six) · [Related note](../../proofs/CubicPairDetection.md) · [Source record (JSON)](../records/two-whole-prime-labels-in-every-three-pair-failure.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>
 
-- **Written argument · claim** · [Results.md](../../Results.md#two-whole-prime-exponents-on-a-term-prime-to-six) — All choices of W, p, q and r in the branch, with the exact valuation factorization in the double exception. The conclusion allows each witness to equal the residue characteristic.
-- **Counterexample · support** · [Results.md](../../Results.md#two-whole-prime-exponents-on-a-term-prime-to-six) — With the addition hypothesis omitted, three coprime whole powers and the exact three pair gcds 5,7,11 can have only diagonal witnesses above three at both labels on W. The prime 3 remains a witness at five.
+- **Written argument · claim** · [part-05.md](../../research/catalogue/part-05.md#two-whole-prime-exponents-on-a-term-prime-to-six) — All choices of W, p, q and r in the branch, with the exact valuation factorization in the double exception. The conclusion allows each witness to equal the residue characteristic.
+- **Counterexample · support** · [part-05.md](../../research/catalogue/part-05.md#two-whole-prime-exponents-on-a-term-prime-to-six) — With the addition hypothesis omitted, three coprime whole powers and the exact three pair gcds 5,7,11 can have only diagonal witnesses above three at both labels on W. The prime 3 remains a witness at five.
   - W=13^35, U=14^55, V=15^77, with W+U&lt;V.
 
 </details>
@@ -915,7 +947,9 @@ A certified rank zero eliminates every candidate in the specified cube class, in
 
 Positive rank can already occur on two-power examples. A point with the original three integral powers remains to be forced or ruled out.
 
-[Catalogue entry](../../Results.md#cubic-descent) · [Related note](../../proofs/CubicSupport.md) · [Source record (JSON)](../records/cubic-descent.json) · [Index](../CLAIMS.md)
+**Possible sources in related files** · [S009](../sources/s001.md#s009) [S115](../sources/s076.md#s115) [S198](../sources/s151.md#s198) [S201](../sources/s151.md#s201) [S216](../sources/s151.md#s216) [S447](../sources/s376.md#s447) [S580](../sources/s526.md#s580) [S598](../sources/s526.md#s598) [S634](../sources/s601.md#s634) [S645](../sources/s601.md#s645) [S647](../sources/s601.md#s647) [S651](../sources/s601.md#s651) [S661](../sources/s601.md#s661) [S762](../sources/s751.md#s762) [S769](../sources/s751.md#s769) [S773](../sources/s751.md#s773) [S832](../sources/s826.md#s832)
+
+[Catalogue entry](../../research/catalogue/part-11.md#cubic-descent) · [Related note](../../proofs/CubicSupport.md) · [Source record (JSON)](../records/cubic-descent.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>
@@ -948,7 +982,9 @@ A proof would decide by a finite search whether a particular cube class contains
 
 For the remaining cube-free inputs no effective bound for the smallest absolute cube coordinate follows. A cube label imposes no power on its cube root. Fixed higher-power denominators give ineffective finiteness, and the primitive power hypotheses do not supply a proved single-prime support bound. The two-power controls leave the third global power open. Even an effective K for each n would leave infinitely many n.
 
-[Catalogue entry](../../Results.md#effective-height-at-a-fixed-cube-free-product) · [Related note](../../proofs/CubicSupport.md) · [Lean (supporting steps)](../../lean/ThreePowers.lean) · [Source record (JSON)](../records/effective-height-at-fixed-cube-free-product.json) · [Index](../CLAIMS.md)
+**Sources cited in the record** · [S267](../sources/s226.md#s267) [S304](../sources/s301.md#s304)
+
+[Catalogue entry](../../research/catalogue/part-07.md#effective-height-at-a-fixed-cube-free-product) · [Related note](../../proofs/CubicSupport.md) · [Lean (supporting steps)](../../lean/ThreePowers.lean) · [Source record (JSON)](../records/effective-height-at-fixed-cube-free-product.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>
@@ -1004,6 +1040,8 @@ The largest prime in the cube-free part of XYH must tend to infinity along every
 **What this argument left unresolved**
 
 The effective exponent bound depends on n. The final fixed-coefficient theorem uses Faltings, so there is no effective general height cutoff from this proof. Finite exceptional sets can contain individual heights, and unrestricted cube-free n are unbounded.
+
+**Sources cited in the record** · [S009](../sources/s001.md#s009) [S645](../sources/s601.md#s645) [S769](../sources/s751.md#s769)
 
 [Read the note](../../proofs/CubicSupport.md#finiteness-at-fixed-cube-free-product) · [Lean (supporting steps)](../../lean/ThreePowers.lean) · [Computation (supporting steps)](../../scripts/verify_fixed_cube_product.py) · [Source record (JSON)](../records/finiteness-at-fixed-cube-free-product.json) · [Index](../CLAIMS.md)
 
@@ -1065,12 +1103,14 @@ For any fixed prime cutoff this would leave only finitely many triples in which 
 
 A genuine designated power Zᵖ must give a global torsion isomorphism to a rational specialization after (41). Even prescribed depths at all coefficient primes and both exact companion powers can match a non-CM rational target at the exact candidate level. No bound for p follows from these places. With two unit coefficients the published two-cube tail remains, and large heights with growing cube-free primes on multiple terms also remain open.
 
-[Catalogue entry](../../Results.md#finiteness-with-two-fixed-cube-free-parts) · [Related note](../../proofs/CubicSupport.md) · [Source record (JSON)](../records/finiteness-at-two-fixed-cube-free-parts.json) · [Index](../CLAIMS.md)
+**Sources cited in the record** · [S009](../sources/s001.md#s009)
+
+[Catalogue entry](../../research/catalogue/part-06.md#finiteness-with-two-fixed-cube-free-parts) · [Related note](../../proofs/CubicSupport.md) · [Source record (JSON)](../records/finiteness-at-two-fixed-cube-free-parts.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>
 
-- **Written argument · support** · [Results.md](../../Results.md#finiteness-with-two-fixed-cube-free-parts) — The fixed-product theorem handles e=3 and Darmon–Granville handles each fixed e≥4. A divisor q≥5 of Z in any prescribed finite set gives a uniform bound for e at fixed a,b and hence finite heights. The earlier universal prime in abc can lie on either companion or grow with c.
+- **Written argument · support** · [part-06.md](../../research/catalogue/part-06.md#finiteness-with-two-fixed-cube-free-parts) — The fixed-product theorem handles e=3 and Darmon–Granville handles each fixed e≥4. A divisor q≥5 of Z in any prescribed finite set gives a uniform bound for e at fixed a,b and hence finite heights. The earlier universal prime in abc can lie on either companion or grow with c.
 - **Reference** · [annals.math.princeton.edu](<https://annals.math.princeton.edu/wp-content/uploads/annals-v177-n1-p04-p.pdf#page=26>) — Proposition 8.3 bounds the exponent for nonrational newforms in terms of the primes dividing 6ab. For irreducible cubics Theorem 8.4 gives residual-isomorphism alternatives at the specified twist and conductor.
 - **Written argument · support** · [CubicSupport.md](../../proofs/CubicSupport.md#a-prime-beyond-three-in-the-cube-free-product) — A q≥5 divides some cube-free coefficient in every individual equality. The proof does not fix q or designate its term in advance.
 - **Written argument · support** · [FixedCompanionCubes.md](../../proofs/FixedCompanionCubes.md) — At every rational prime ℓ≥5 dividing ab the depth disappears from the good reduction with descent. For infinitely many fixed pairs a nonaxis non-CM comparison of the correct conductor passes both exact companion powers at every retained place, and for infinitely many target primes also at the residual place. If a genuine designated base is divisible by 2 or 3, its mod-p inertia there excludes comparisons with integral j there. The construction has a global defect and its value is prime to 6. One unit coefficient and the signed two-cube boundary are treated separately.
@@ -1110,6 +1150,8 @@ These five implications supply a prime removed by level lowering in every positi
 **What this argument left unresolved**
 
 The table concerns divisibility in the named cube classes. The good primes impose upper bounds on exponents through a separate modular comparison. A remaining fixed exponent still calls for its own integral-point analysis to exclude individual equalities.
+
+**Sources cited in the record** · [S447](../sources/s376.md#s447) [S634](../sources/s601.md#s634) [S832](../sources/s826.md#s832)
 
 [Read the note](../../proofs/CubicSupport.md#the-nine-cube-classes-supported-on-two-and-three) · [Computation (supporting steps)](../../scripts/verify_fixed_cube_product.py) · [Source record (JSON)](../records/forced-denominator-primes-at-small-cube-classes.json) · [Index](../CLAIMS.md)
 
@@ -1162,6 +1204,8 @@ This rules out a rational formula for isogeny descent of the original generic cu
 
 At a special integer point and an isogeny over the arithmetic field, a rational lift requires vanishing of the specialized kernel torsor. A Beal descent further requires a smaller positive primitive equality with all three power conditions. The generic obstruction decides neither step at a least counterexample.
 
+**Sources cited in the record** · [S651](../sources/s601.md#s651)
+
 [Read the note](../../proofs/CubicSupport.md#isogeny-lifts-from-the-three-power-roots) · [Lean (supporting steps)](../../lean/ThreePowers.lean) · [Source record (JSON)](../records/isogeny-lift-after-adjoining-the-three-power-roots.json) · [Index](../CLAIMS.md)
 
 <details>
@@ -1210,6 +1254,8 @@ An equality in either split assignment would force both depths to be positive fr
 **What this argument left unresolved**
 
 The exact depth table concerns these two groups. The prime-witness implication for general n uses the independently established classification of 2,3-supported cube-free coefficients.
+
+**Sources cited in the record** · [S115](../sources/s076.md#s115) [S762](../sources/s751.md#s762)
 
 [Read the note](../../proofs/CubicSupport.md#the-two-denominators-on-the-same-marked-curve) · [Lean (supporting steps)](../../lean/ThreePowers.lean) · [Computation (supporting steps)](../../scripts/verify_fixed_cube_product.py) · [Source record (JSON)](../records/joint-denominator-depths-at-six-and-twelve.json) · [Index](../CLAIMS.md)
 
@@ -1264,7 +1310,9 @@ This would rule out least counterexamples whose cube-free and fourth-power-free 
 
 It remains to force overlap when one high-labelled base carries distinct primes of the two kinds, or to exclude every isolated disjoint equality in the finite sets. With at most one cube, disjointness needs R^11&lt;H^7. On the old radical exceptions only the two-cube tail with both cubes exceeding H^(49/50) can still be disjoint. The common-prime conclusion would supply a target divisor, possibly its own residual prime, and would still leave the comparison level and Beal open.
 
-[Catalogue entry](../../Results.md#one-prime-in-both-power-free-parts) · [Related note](../../proofs/CubicSupport.md) · [Source record (JSON)](../records/one-prime-in-the-cube-free-and-fourth-power-free-parts.json) · [Index](../CLAIMS.md)
+**Possible sources in related files** · [S009](../sources/s001.md#s009) [S115](../sources/s076.md#s115) [S137](../sources/s076.md#s137) [S151](../sources/s151.md#s151) [S164](../sources/s151.md#s164) [S184](../sources/s151.md#s184) [S198](../sources/s151.md#s198) [S201](../sources/s151.md#s201) [S216](../sources/s151.md#s216) [S291](../sources/s226.md#s291) [S293](../sources/s226.md#s293) [S332](../sources/s301.md#s332) [S442](../sources/s376.md#s442) [S447](../sources/s376.md#s447) [S465](../sources/s451.md#s465) [S484](../sources/s451.md#s484) [S539](../sources/s526.md#s539) [S580](../sources/s526.md#s580) [S595](../sources/s526.md#s595) [S598](../sources/s526.md#s598) [S613](../sources/s601.md#s613) [S634](../sources/s601.md#s634) [S645](../sources/s601.md#s645) [S647](../sources/s601.md#s647) [S651](../sources/s601.md#s651) [S661](../sources/s601.md#s661) [S762](../sources/s751.md#s762) [S766](../sources/s751.md#s766) [S769](../sources/s751.md#s769) [S773](../sources/s751.md#s773) [S803](../sources/s751.md#s803) [S832](../sources/s826.md#s832)
+
+[Catalogue entry](../../research/catalogue/part-06.md#one-prime-in-both-power-free-parts) · [Related note](../../proofs/CubicSupport.md) · [Source record (JSON)](../records/one-prime-in-the-cube-free-and-fourth-power-free-parts.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>
@@ -1311,6 +1359,8 @@ Excludes every primitive Beal equality for which removing cubes leaves only fact
 **What this argument left unresolved**
 
 All cube-free n supported on 2 and 3 are excluded. With q≥5 dividing n, both q and the companion coefficients can vary. The label bound then depends on them; no contradiction or absolute height cutoff follows for this remaining domain.
+
+**Possible sources in related files** · [S009](../sources/s001.md#s009) [S115](../sources/s076.md#s115) [S126](../sources/s076.md#s126) [S198](../sources/s151.md#s198) [S201](../sources/s151.md#s201) [S211](../sources/s151.md#s211) [S216](../sources/s151.md#s216) [S246](../sources/s226.md#s246) [S293](../sources/s226.md#s293) [S332](../sources/s301.md#s332) [S447](../sources/s376.md#s447) [S468](../sources/s451.md#s468) [S484](../sources/s451.md#s484) [S489](../sources/s451.md#s489) [S579](../sources/s526.md#s579) [S580](../sources/s526.md#s580) [S598](../sources/s526.md#s598) [S605](../sources/s601.md#s605) [S621](../sources/s601.md#s621) [S634](../sources/s601.md#s634) [S645](../sources/s601.md#s645) [S647](../sources/s601.md#s647) [S651](../sources/s601.md#s651) [S653](../sources/s601.md#s653) [S661](../sources/s601.md#s661) [S676](../sources/s676.md#s676) [S725](../sources/s676.md#s725) [S727](../sources/s676.md#s727) [S762](../sources/s751.md#s762) [S766](../sources/s751.md#s766) [S769](../sources/s751.md#s769) [S770](../sources/s751.md#s770) [S773](../sources/s751.md#s773) [S832](../sources/s826.md#s832)
 
 [Read the note](../../proofs/CubicSupport.md#a-prime-beyond-three-in-the-cube-free-product) · [Lean (supporting steps)](../../lean/ThreePowers.lean) · [Source record (JSON)](../records/prime-beyond-three-in-the-cube-free-product.json) · [Index](../CLAIMS.md)
 
@@ -1365,6 +1415,8 @@ An unbounded sequence at fixed a,b forces unbounded primes of the actual compani
 
 The growing product R can include p. This bound alone leaves that case and unrestricted moving companion primes open. Fixed-signature finiteness does not compute the remaining heights.
 
+**Sources cited in the record** · [S178](../sources/s151.md#s178) [S615](../sources/s601.md#s615)
+
 [Read the note](../../proofs/CubicTargetAtThree.md#an-effective-bound-from-the-retained-companion-primes) · [Lean (supporting steps)](../../lean/ThreePowers.lean) · [Source record (JSON)](../records/classical-level-bound-at-a-target-divisible-by-three.json) · [Index](../CLAIMS.md)
 
 <details>
@@ -1413,6 +1465,8 @@ The residual characteristic can account for the entire growth in the classical l
 **What this argument left unresolved**
 
 Density zero does not give finiteness of the moving-prime matches or the existence of any equality. For exponents outside the set the non-p retained primes can still grow. The branch 3 prime to Z does not give the same forced non-CM comparison.
+
+**Possible sources in related files** · [S004](../sources/s001.md#s004) [S009](../sources/s001.md#s009) [S178](../sources/s151.md#s178) [S303](../sources/s301.md#s303) [S592](../sources/s526.md#s592) [S615](../sources/s601.md#s615) [S686](../sources/s676.md#s686) [S695](../sources/s676.md#s695) [S798](../sources/s751.md#s798)
 
 [Read the note](../../proofs/CubicTargetAtThree.md#when-the-residual-prime-divides-a-companion) · [Lean (supporting steps)](../../lean/ThreePowers.lean) · [Computation (supporting steps)](../../scripts/verify_cubic_target_conductors.gp) · [Source record (JSON)](../records/moving-target-prime-dividing-a-cubic-companion.json) · [Index](../CLAIMS.md)
 
@@ -1469,6 +1523,8 @@ A least counterexample must admit this single multiplier class at all places on 
 
 The required class can occur at all coefficient places, at 3 and at p. The criterion does not force a finite range of p for every pair or transfer its multiplier to the classical Frey curve.
 
+**Sources cited in the record** · [S009](../sources/s001.md#s009) [S318](../sources/s301.md#s318) [S595](../sources/s526.md#s595)
+
 [Read the note](../../proofs/EvenCubicPairing.md#normalization-and-the-exact-dyadic-test) · [Source record (JSON)](../records/dyadic-multiplier-of-a-cubic-comparison.json) · [Index](../CLAIMS.md)
 
 <details>
@@ -1510,6 +1566,8 @@ Even a fixed allowed reference can realize one global multiplier value in every 
 **What this argument left unresolved**
 
 These controls fail the third global integer power. They do not produce a global p-torsion match or settle any genuine equality on this coefficient family. The uniform exponent bound for genuine even powers prime to their exponent needs an additional global implication.
+
+**Possible sources in related files** · [S009](../sources/s001.md#s009) [S144](../sources/s076.md#s144) [S157](../sources/s151.md#s157) [S318](../sources/s301.md#s318) [S446](../sources/s376.md#s446) [S595](../sources/s526.md#s595)
 
 [Read the note](../../proofs/EvenCubicPairing.md#a-reference-passing-at-every-tested-place) · [Computation (supporting steps)](../../scripts/verify_even_cubic_pairing.py) · [Source record (JSON)](../records/symplectic-cubic-reference-at-full-even-depth.json) · [Index](../CLAIMS.md)
 
@@ -1564,12 +1622,14 @@ This would supply a necessary residue condition on a divisor of the designated b
 
 Outside the cases already covered, a global condition must still force p-torsion at an actual base prime on both multiplicity branches. The control supplies arbitrarily deep base congruences and two global powers. A retained companion prime distinct from p and forbidden Frobenius at the same base divisor remain separate requirements.
 
-[Catalogue entry](../../Results.md#a-prime-divisor-congruent-to-one-modulo-the-exponent-on-its-base) · [Related note](../../proofs/FermatCubicDenominator.md) · [Source record (JSON)](../records/base-divisor-congruent-to-one-modulo-its-exponent.json) · [Index](../CLAIMS.md)
+**Sources cited in the record** · [S645](../sources/s601.md#s645)
+
+[Catalogue entry](../../research/catalogue/part-01.md#a-prime-divisor-congruent-to-one-modulo-the-exponent-on-its-base) · [Related note](../../proofs/FermatCubicDenominator.md) · [Source record (JSON)](../records/base-divisor-congruent-to-one-modulo-its-exponent.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>
 
-- **Written argument · support** · [Results.md](../../Results.md#a-prime-divisor-congruent-to-one-modulo-the-exponent-on-its-base) — The maximal-power and Euler-totient identities test all exponents actually available on each term. A factor q=p cannot supply the required congruence.
+- **Written argument · support** · [part-01.md](../../research/catalogue/part-01.md#a-prime-divisor-congruent-to-one-modulo-the-exponent-on-its-base) — The maximal-power and Euler-totient identities test all exponents actually available on each term. A factor q=p cannot supply the required congruence.
 - **Written argument · support** · [FermatCubicDenominator.md](../../proofs/FermatCubicDenominator.md#simultaneous-roots-at-the-cubic-denominator) — A repeated prime exponent supplies an element of that order at a prime dividing the cubic denominator, which is coprime to all three terms.
 - **Counterexample · support** · [samirsiksek.github.io](<https://samirsiksek.github.io/siksek.github.io/papers/qr8.pdf#page=1>) — With a square allowed on one term, the gcd outside six is one and the prime 101 is retained at seven, yet neither divisor of the actual seventh-power base is one modulo seven. This example fails the stipulated exponent threshold on the middle term.
   - 1414³+2213459²=65⁷. The factorizations are 1414=2·7·101, 2213459=479·4621 and 65=5·13.
@@ -1615,6 +1675,8 @@ This determines which powers can survive on these actual points and which reduct
 **What this argument left unresolved**
 
 For an unrestricted equality the maps supply neither a suitable even index nor an inherited perfect power of the whole forward denominator. Extra powers at the lift can occur at index one. No new primitive Beal equality is excluded.
+
+**Sources cited in the record** · [S345](../sources/s301.md#s345)
 
 [Read the note](../../proofs/FermatCubicDenominator.md) · [Lean (supporting steps)](../../lean/ThreePowers.lean) · [Computation (supporting steps)](../../scripts/verify_fermat_cubic_denominator.py) · [Source record (JSON)](../records/fermat-cubic-denominator-and-lift.json) · [Index](../CLAIMS.md)
 
@@ -1670,6 +1732,8 @@ Such a transfer for every reduced presentation would contradict the theorem on t
 
 The universal transfer is unproved. A restriction on an equality would require the same target to carry every prime multiplicity of a proper power and to have a suitable even index. The natural forward image acquires a new coprime factor, and a rational dual lift supplies only the odd index three. The proved restrictions eliminate uses of the denominator theorem, without excluding a primitive Beal equality.
 
+**Sources cited in the record** · [S124](../sources/s076.md#s124)
+
 [Read the note](../../proofs/FermatCubicDenominator.md) · [Source record (JSON)](../records/perfect-power-denominator-on-the-fermat-cubic.json) · [Index](../CLAIMS.md)
 
 <details>
@@ -1708,6 +1772,8 @@ The equality supplies actual nontrivial p-torsion when two terms are p-th powers
 **What this argument left unresolved**
 
 With three distinct labels an additional p-th root on a different term has yet to be forced. Detecting order p modulo this prime of G also gives no p-th root of the third term.
+
+**Possible sources in related files** · [S005](../sources/s001.md#s005) [S115](../sources/s076.md#s115) [S124](../sources/s076.md#s124) [S647](../sources/s601.md#s647)
 
 [Read the note](../../proofs/FermatCubicDenominator.md#simultaneous-roots-at-the-cubic-denominator) · [Lean (supporting steps)](../../lean/ThreePowers.lean) · [Source record (JSON)](../records/repeated-power-torsion-at-the-cubic-denominator.json) · [Index](../CLAIMS.md)
 
@@ -1756,7 +1822,9 @@ The canonical class cannot transfer a global exponent to a different term by cho
 
 At distinct labels only one positive integer root per label is supplied. To choose a different short root one must independently prove the extra powers on Z. With a repeated power one sees torsion at a divisor of G, while the third term's exponent stays free. No primitive Beal equality is excluded. Labels 3 and 4 may be unselected.
 
-[Catalogue entry](../../Results.md#transferring-integer-roots-at-the-cubic-denominator) · [Related note](../../proofs/FermatCubicDenominator.md) · [Lean (supporting steps)](../../lean/ThreePowers.lean) · [Source record (JSON)](../records/short-common-root-at-the-cubic-denominator.json) · [Index](../CLAIMS.md)
+**Possible sources in related files** · [S005](../sources/s001.md#s005) [S115](../sources/s076.md#s115) [S124](../sources/s076.md#s124) [S647](../sources/s601.md#s647)
+
+[Catalogue entry](../../research/catalogue/part-06.md#transferring-integer-roots-at-the-cubic-denominator) · [Related note](../../proofs/FermatCubicDenominator.md) · [Lean (supporting steps)](../../lean/ThreePowers.lean) · [Source record (JSON)](../records/short-common-root-at-the-cubic-denominator.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>
@@ -1805,6 +1873,8 @@ Even after excluding the unscaled axes, the forced coefficient depths, primitivi
 **What this argument left unresolved**
 
 The third global p-th power would remove the simple divisor used in the controls. A bound for the target exponent, a contradiction to the global isomorphism, or a distinct arithmetic argument is still needed to prove finiteness for each a,b.
+
+**Possible sources in related files** · [S003](../sources/s001.md#s003) [S004](../sources/s001.md#s004) [S009](../sources/s001.md#s009) [S144](../sources/s076.md#s144) [S152](../sources/s151.md#s152) [S303](../sources/s301.md#s303) [S446](../sources/s376.md#s446) [S645](../sources/s601.md#s645) [S766](../sources/s751.md#s766) [S813](../sources/s751.md#s813)
 
 [Read the note](../../proofs/FixedCompanionCubes.md#a-nonaxis-rational-comparison) · [Lean (supporting steps)](../../lean/ThreePowers.lean) · [Computation (supporting steps)](../../scripts/verify_fixed_companion_comparison.gp) · [Source record (JSON)](../records/nonaxis-comparison-at-two-fixed-cube-free-parts.json) · [Index](../CLAIMS.md)
 
@@ -1855,12 +1925,14 @@ This would give a rational d and β in K with α=dβᵖ. Its three conjugates wo
 
 An effective P(a,b) would require excluding every sufficiently large-p genuine equality with 3 dividing Z, and proving that the ordinary unit exponent is zero modulo p for all other genuine equalities above the class-number bound. The local and global controls each omit a specified Beal power condition. A common scalar, even if forced, leaves the relation among its particular conjugates to solve.
 
-[Catalogue entry](../../Results.md#the-normalized-factor-of-a-cubic-norm) · [Related note](../../proofs/FixedCompanionCubes.md) · [Source record (JSON)](../records/norm-one-class-of-the-designated-power.json) · [Index](../CLAIMS.md)
+**Sources cited in the record** · [S509](../sources/s451.md#s509)
+
+[Catalogue entry](../../research/catalogue/part-06.md#the-normalized-factor-of-a-cubic-norm) · [Related note](../../proofs/FixedCompanionCubes.md) · [Source record (JSON)](../records/norm-one-class-of-the-designated-power.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>
 
-- **Written argument · support** · [Results.md](../../Results.md#the-normalized-factor-of-a-cubic-norm) — The norm identity, the degree-one ideal above each divisor of Z away from 6ab, and principalization away from the localized class number give a localized unit representative. Bézout identifies the stronger global vanishing with a common rational multiplier of a p-th power.
+- **Written argument · support** · [part-06.md](../../research/catalogue/part-06.md#the-normalized-factor-of-a-cubic-norm) — The norm identity, the degree-one ideal above each divisor of Z away from 6ab, and principalization away from the localized class number give a localized unit representative. Bézout identifies the stronger global vanishing with a common rational multiplier of a p-th power.
 - **Reference** · [math.mit.edu](<https://math.mit.edu/classes/18.785/2025/LectureNotes6.pdf#page=9>) — Theorem 6.14 identifies the residue-degree-one factor from θ≡−ax/y at a prime outside the index and discriminant.
 - **Written argument · support** · [FixedCompanionCubes.md](../../proofs/FixedCompanionCubes.md#a-nonaxis-rational-comparison) — Both companion powers and all retained local comparisons can occur with the designated value having a prime divisor of multiplicity one. Those controls fail the global norm-power hypothesis here.
 - **Written argument · support** · [CubicNormFactor.md](../../proofs/CubicNormFactor.md) — If 3 divides Z, valuations at the two primes over 3 rule out a p-th root. Otherwise an explicitly computed ordinary class and one norm-one unit exponent give a necessary and sufficient test. At infinitely many fixed pairs one nonzero global unit class passes the local tests of both exact companion powers, including every moving companion prime and the residual prime. Separate exact norm-power examples retain one admitted companion.
@@ -1897,7 +1969,9 @@ Each fixed p gives finitely many primitive solutions to the signed equation of s
 
 A uniform P₃(a,b) still requires controlling the classical trace degree as companion primes away from p with multiplicities indivisible by p grow, or another exponent bound. If these other retained primes stay bounded and p grows, it must itself divide a companion to multiplicity indivisible by p and pass a fixed-curve trace test at p. Density zero gives no upper cutoff on the primes passing that test.
 
-[Catalogue entry](../../Results.md#the-target-exponent-when-three-divides-the-base) · [Related note](../../proofs/FixedCompanionCubes.md) · [Source record (JSON)](../records/target-exponent-at-a-base-divisible-by-three.json) · [Index](../CLAIMS.md)
+**Possible sources in related files** · [S002](../sources/s001.md#s002) [S003](../sources/s001.md#s003) [S004](../sources/s001.md#s004) [S005](../sources/s001.md#s005) [S009](../sources/s001.md#s009) [S115](../sources/s076.md#s115) [S128](../sources/s076.md#s128) [S144](../sources/s076.md#s144) [S147](../sources/s076.md#s147) [S152](../sources/s151.md#s152) [S165](../sources/s151.md#s165) [S166](../sources/s151.md#s166) [S178](../sources/s151.md#s178) [S184](../sources/s151.md#s184) [S198](../sources/s151.md#s198) [S201](../sources/s151.md#s201) [S216](../sources/s151.md#s216) [S272](../sources/s226.md#s272) [S291](../sources/s226.md#s291) [S303](../sources/s301.md#s303) [S307](../sources/s301.md#s307) [S316](../sources/s301.md#s316) [S331](../sources/s301.md#s331) [S446](../sources/s376.md#s446) [S447](../sources/s376.md#s447) [S456](../sources/s451.md#s456) [S484](../sources/s451.md#s484) [S485](../sources/s451.md#s485) [S487](../sources/s451.md#s487) [S508](../sources/s451.md#s508) [S509](../sources/s451.md#s509) [S538](../sources/s526.md#s538) [S580](../sources/s526.md#s580) [S588](../sources/s526.md#s588) [S592](../sources/s526.md#s592) [S595](../sources/s526.md#s595) [S598](../sources/s526.md#s598) [S615](../sources/s601.md#s615) [S634](../sources/s601.md#s634) [S645](../sources/s601.md#s645) [S647](../sources/s601.md#s647) [S651](../sources/s601.md#s651) [S661](../sources/s601.md#s661) [S686](../sources/s676.md#s686) [S695](../sources/s676.md#s695) [S715](../sources/s676.md#s715) [S734](../sources/s676.md#s734) [S762](../sources/s751.md#s762) [S766](../sources/s751.md#s766) [S769](../sources/s751.md#s769) [S770](../sources/s751.md#s770) [S773](../sources/s751.md#s773) [S798](../sources/s751.md#s798) [S813](../sources/s751.md#s813) [S832](../sources/s826.md#s832) [S838](../sources/s826.md#s838)
+
+[Catalogue entry](../../research/catalogue/part-06.md#the-target-exponent-when-three-divides-the-base) · [Related note](../../proofs/FixedCompanionCubes.md) · [Source record (JSON)](../records/target-exponent-at-a-base-divisible-by-three.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>
@@ -1945,7 +2019,9 @@ A bound removes that reference at all larger target exponents while the third cu
 
 Above the effective pair cutoff, a match with the proposed integral-j reference requires gcd(Z,6abp)=1. Every prime of that same Z must satisfy the point-order, signed Frobenius and pairing conditions for that reference. No actual divisor failing those conditions, or incompatibility across all divisors for a genuine target power, has been forced. Local controls do not decide whether the full global match occurs. Other reference types and varying coefficients remain.
 
-[Catalogue entry](../../Results.md#two-frey-curves-at-the-primes-of-the-cubic-target) · [Related note](../../proofs/FixedCompanionCubes.md) · [Computation (supporting steps)](../../scripts/verify_two_frey_target_primes.py) · [Source record (JSON)](../records/two-frey-curves-at-primes-of-the-cubic-target.json) · [Index](../CLAIMS.md)
+**Sources cited in the record** · [S009](../sources/s001.md#s009)
+
+[Catalogue entry](../../research/catalogue/part-06.md#two-frey-curves-at-the-primes-of-the-cubic-target) · [Related note](../../proofs/FixedCompanionCubes.md) · [Computation (supporting steps)](../../scripts/verify_two_frey_target_primes.py) · [Source record (JSON)](../records/two-frey-curves-at-primes-of-the-cubic-target.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>
@@ -2001,6 +2077,8 @@ This excludes all primitive Beal equalities on a computable class of cube-free p
 
 A nonconstant kernel vector need not come from any integer terms. Odd n with only constant assignments still allow the odd two-cube target, subject to its independently proved restrictions. The general effective bound is open.
 
+**Sources cited in the record** · [S645](../sources/s601.md#s645) [S679](../sources/s676.md#s679)
+
 [Read the note](../../proofs/FixedCubeHeight.md#the-coefficient-assignment-as-a-linear-equation) · [Lean (supporting steps)](../../lean/ThreePowers.lean) · [Computation (supporting steps)](../../scripts/verify_cube_product_partition.py) · [Source record (JSON)](../records/even-cube-free-products-with-only-constant-assignments.json) · [Index](../CLAIMS.md)
 
 <details>
@@ -2055,6 +2133,8 @@ Even where the actual dual isogeny lift exists, the two global cubes and any pre
 
 The controls are two-power equalities. Prescribing the extra global power on nw³ imposes conditions at all its prime factors and is the missing step in the unresolved two-cube branch.
 
+**Sources cited in the record** · [S647](../sources/s601.md#s647) [S766](../sources/s751.md#s766)
+
 [Read the note](../../proofs/FixedCubeHeight.md#what-finite-denominator-data-can-preserve) · [Source record (JSON)](../records/simultaneous-denominator-growth-with-two-genuine-cubes.json) · [Index](../CLAIMS.md)
 
 <details>
@@ -2098,7 +2178,9 @@ The full unramified class, and hence even class number in this range, is forced 
 
 The cubic field varies with the bases. Even class number alone does not exclude it.
 
-[Catalogue entry](../../Results.md#a-nonzero-cubic-two-descent-class-at-large-exponents) · [Related note](../../proofs/PrimitiveCubicPoint.md) · [Source record (JSON)](../records/a-nonzero-cubic-two-descent-class-at-large-exponents.json) · [Index](../CLAIMS.md)
+**Possible sources in related files** · [S004](../sources/s001.md#s004) [S043](../sources/s001.md#s043) [S103](../sources/s076.md#s103) [S115](../sources/s076.md#s115) [S126](../sources/s076.md#s126) [S146](../sources/s076.md#s146) [S211](../sources/s151.md#s211) [S246](../sources/s226.md#s246) [S249](../sources/s226.md#s249) [S282](../sources/s226.md#s282) [S293](../sources/s226.md#s293) [S332](../sources/s301.md#s332) [S468](../sources/s451.md#s468) [S484](../sources/s451.md#s484) [S489](../sources/s451.md#s489) [S579](../sources/s526.md#s579) [S580](../sources/s526.md#s580) [S605](../sources/s601.md#s605) [S621](../sources/s601.md#s621) [S647](../sources/s601.md#s647) [S653](../sources/s601.md#s653) [S676](../sources/s676.md#s676) [S725](../sources/s676.md#s725) [S727](../sources/s676.md#s727) [S733](../sources/s676.md#s733) [S762](../sources/s751.md#s762) [S766](../sources/s751.md#s766) [S769](../sources/s751.md#s769) [S770](../sources/s751.md#s770) [S771](../sources/s751.md#s771) [S798](../sources/s751.md#s798) [S830](../sources/s826.md#s830)
+
+[Catalogue entry](../../research/catalogue/part-08.md#a-nonzero-cubic-two-descent-class-at-large-exponents) · [Related note](../../proofs/PrimitiveCubicPoint.md) · [Source record (JSON)](../records/a-nonzero-cubic-two-descent-class-at-large-exponents.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>
@@ -2130,7 +2212,9 @@ These conditions remove the rational-half branch regardless of the odd prime fac
 
 The no-half branch still needs a contradiction. Unrestricted distinct odd exponents need additional input.
 
-[Catalogue entry](../../Results.md#fourth-powers-and-repeated-exponents-rule-out-rational-halves) · [Related note](../../proofs/PrimitiveCubicPoint.md) · [Source record (JSON)](../records/fourth-powers-and-repeated-exponents-rule-out-rational-halves.json) · [Index](../CLAIMS.md)
+**Possible sources in related files** · [S115](../sources/s076.md#s115) [S126](../sources/s076.md#s126) [S211](../sources/s151.md#s211) [S246](../sources/s226.md#s246) [S293](../sources/s226.md#s293) [S332](../sources/s301.md#s332) [S468](../sources/s451.md#s468) [S484](../sources/s451.md#s484) [S489](../sources/s451.md#s489) [S579](../sources/s526.md#s579) [S580](../sources/s526.md#s580) [S605](../sources/s601.md#s605) [S621](../sources/s601.md#s621) [S647](../sources/s601.md#s647) [S653](../sources/s601.md#s653) [S676](../sources/s676.md#s676) [S725](../sources/s676.md#s725) [S727](../sources/s676.md#s727) [S762](../sources/s751.md#s762) [S766](../sources/s751.md#s766) [S769](../sources/s751.md#s769) [S770](../sources/s751.md#s770)
+
+[Catalogue entry](../../research/catalogue/part-08.md#fourth-powers-and-repeated-exponents-rule-out-rational-halves) · [Related note](../../proofs/PrimitiveCubicPoint.md) · [Source record (JSON)](../records/fourth-powers-and-repeated-exponents-rule-out-rational-halves.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>
@@ -2162,7 +2246,9 @@ The rank-one branch imposes a uniqueness condition for each cube class.
 
 The cube class varies, and the restriction alone allows one triple in each such class.
 
-[Catalogue entry](../../Results.md#cubic-descent) · [Related note](../../proofs/PrimitiveCubicPoint.md) · [Source record (JSON)](../records/indivisible-cubic-point-from-two-squarefree-bases.json) · [Index](../CLAIMS.md)
+**Possible sources in related files** · [S115](../sources/s076.md#s115) [S126](../sources/s076.md#s126) [S211](../sources/s151.md#s211) [S246](../sources/s226.md#s246) [S293](../sources/s226.md#s293) [S332](../sources/s301.md#s332) [S468](../sources/s451.md#s468) [S484](../sources/s451.md#s484) [S489](../sources/s451.md#s489) [S579](../sources/s526.md#s579) [S580](../sources/s526.md#s580) [S605](../sources/s601.md#s605) [S621](../sources/s601.md#s621) [S647](../sources/s601.md#s647) [S653](../sources/s601.md#s653) [S676](../sources/s676.md#s676) [S725](../sources/s676.md#s725) [S727](../sources/s676.md#s727) [S762](../sources/s751.md#s762) [S766](../sources/s751.md#s766) [S769](../sources/s751.md#s769) [S770](../sources/s751.md#s770)
+
+[Catalogue entry](../../research/catalogue/part-11.md#cubic-descent) · [Related note](../../proofs/PrimitiveCubicPoint.md) · [Source record (JSON)](../records/indivisible-cubic-point-from-two-squarefree-bases.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>
@@ -2194,7 +2280,9 @@ The proposed third power removes ramification at all these primes irrespective o
 
 Ramification at the exceptional primes and global nontriviality of the factor classes remain to be controlled.
 
-[Catalogue entry](../../Results.md#ramification-at-the-proposed-third-exponent) · [Related note](../../proofs/PrimitiveCubicPoint.md) · [Source record (JSON)](../records/ramification-at-the-proposed-third-exponent.json) · [Index](../CLAIMS.md)
+**Possible sources in related files** · [S115](../sources/s076.md#s115) [S126](../sources/s076.md#s126) [S211](../sources/s151.md#s211) [S246](../sources/s226.md#s246) [S293](../sources/s226.md#s293) [S332](../sources/s301.md#s332) [S468](../sources/s451.md#s468) [S484](../sources/s451.md#s484) [S489](../sources/s451.md#s489) [S579](../sources/s526.md#s579) [S580](../sources/s526.md#s580) [S605](../sources/s601.md#s605) [S621](../sources/s601.md#s621) [S647](../sources/s601.md#s647) [S653](../sources/s601.md#s653) [S676](../sources/s676.md#s676) [S725](../sources/s676.md#s725) [S727](../sources/s676.md#s727) [S762](../sources/s751.md#s762) [S766](../sources/s751.md#s766) [S769](../sources/s751.md#s769) [S770](../sources/s751.md#s770)
+
+[Catalogue entry](../../research/catalogue/part-07.md#ramification-at-the-proposed-third-exponent) · [Related note](../../proofs/PrimitiveCubicPoint.md) · [Source record (JSON)](../records/ramification-at-the-proposed-third-exponent.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>
@@ -2226,7 +2314,9 @@ For Beal this excludes the stated even-cube configurations with arbitrary odd ex
 
 Other cube classes and larger dyadic valuations can satisfy the available conditions.
 
-[Catalogue entry](../../Results.md#the-marked-conductor-and-an-infinite-family-of-excluded-cube-classes) · [Related note](../../proofs/PrimitiveCubicPoint.md) · [Source record (JSON)](../records/the-marked-conductor-and-an-infinite-family-of-excluded-cube-classes.json) · [Index](../CLAIMS.md)
+**Possible sources in related files** · [S115](../sources/s076.md#s115) [S126](../sources/s076.md#s126) [S211](../sources/s151.md#s211) [S246](../sources/s226.md#s246) [S293](../sources/s226.md#s293) [S332](../sources/s301.md#s332) [S468](../sources/s451.md#s468) [S484](../sources/s451.md#s484) [S489](../sources/s451.md#s489) [S579](../sources/s526.md#s579) [S580](../sources/s526.md#s580) [S605](../sources/s601.md#s605) [S621](../sources/s601.md#s621) [S647](../sources/s601.md#s647) [S653](../sources/s601.md#s653) [S676](../sources/s676.md#s676) [S725](../sources/s676.md#s725) [S727](../sources/s676.md#s727) [S762](../sources/s751.md#s762) [S766](../sources/s751.md#s766) [S769](../sources/s751.md#s769) [S770](../sources/s751.md#s770)
+
+[Catalogue entry](../../research/catalogue/part-07.md#the-marked-conductor-and-an-infinite-family-of-excluded-cube-classes) · [Related note](../../proofs/PrimitiveCubicPoint.md) · [Source record (JSON)](../records/the-marked-conductor-and-an-infinite-family-of-excluded-cube-classes.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>
@@ -2258,7 +2348,9 @@ A detector uniform in p would already yield the sought fixed-pair finiteness res
 
 No such list follows from the local splitting tests. A base globally failing to be a power can still pass them.
 
-[Catalogue entry](../../Results.md#what-a-finite-list-of-splitting-primes-can-detect) · [Related note](../../proofs/PrimitiveCubicPoint.md) · [Source record (JSON)](../records/what-a-finite-list-of-splitting-primes-can-detect.json) · [Index](../CLAIMS.md)
+**Possible sources in related files** · [S115](../sources/s076.md#s115) [S126](../sources/s076.md#s126) [S211](../sources/s151.md#s211) [S246](../sources/s226.md#s246) [S293](../sources/s226.md#s293) [S332](../sources/s301.md#s332) [S468](../sources/s451.md#s468) [S484](../sources/s451.md#s484) [S489](../sources/s451.md#s489) [S579](../sources/s526.md#s579) [S580](../sources/s526.md#s580) [S605](../sources/s601.md#s605) [S621](../sources/s601.md#s621) [S647](../sources/s601.md#s647) [S653](../sources/s601.md#s653) [S676](../sources/s676.md#s676) [S725](../sources/s676.md#s725) [S727](../sources/s676.md#s727) [S762](../sources/s751.md#s762) [S766](../sources/s751.md#s766) [S769](../sources/s751.md#s769) [S770](../sources/s751.md#s770)
+
+[Catalogue entry](../../research/catalogue/part-08.md#what-a-finite-list-of-splitting-primes-can-detect) · [Related note](../../proofs/PrimitiveCubicPoint.md) · [Source record (JSON)](../records/what-a-finite-list-of-splitting-primes-can-detect.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>
@@ -2290,7 +2382,9 @@ This both imposes a global divisibility and removes a branch for those even term
 
 For a general even B^p the smaller sum can lose the power on its even coordinate.
 
-[Catalogue entry](../../Results.md#what-rational-halving-forces-at-least-height) · [Related note](../../proofs/PrimitiveCubicPoint.md) · [Source record (JSON)](../records/what-rational-halving-forces-at-least-height.json) · [Index](../CLAIMS.md)
+**Possible sources in related files** · [S115](../sources/s076.md#s115) [S126](../sources/s076.md#s126) [S211](../sources/s151.md#s211) [S246](../sources/s226.md#s246) [S293](../sources/s226.md#s293) [S332](../sources/s301.md#s332) [S468](../sources/s451.md#s468) [S484](../sources/s451.md#s484) [S489](../sources/s451.md#s489) [S579](../sources/s526.md#s579) [S580](../sources/s526.md#s580) [S605](../sources/s601.md#s605) [S621](../sources/s601.md#s621) [S647](../sources/s601.md#s647) [S653](../sources/s601.md#s653) [S676](../sources/s676.md#s676) [S725](../sources/s676.md#s725) [S727](../sources/s676.md#s727) [S762](../sources/s751.md#s762) [S766](../sources/s751.md#s766) [S769](../sources/s751.md#s769) [S770](../sources/s751.md#s770)
+
+[Catalogue entry](../../research/catalogue/part-08.md#what-rational-halving-forces-at-least-height) · [Related note](../../proofs/PrimitiveCubicPoint.md) · [Source record (JSON)](../records/what-rational-halving-forces-at-least-height.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>
@@ -2322,7 +2416,9 @@ This explains why inserting the three rational roots into this class-group calcu
 
 The known two-power controls can retain the same character. Another global class tied to the third power would be needed.
 
-[Catalogue entry](../../Results.md#why-the-three-ideal-roots-do-not-distinguish-the-third-power) · [Related note](../../proofs/PrimitiveCubicPoint.md) · [Source record (JSON)](../records/why-the-three-ideal-roots-do-not-distinguish-the-third-power.json) · [Index](../CLAIMS.md)
+**Possible sources in related files** · [S115](../sources/s076.md#s115) [S126](../sources/s076.md#s126) [S211](../sources/s151.md#s211) [S246](../sources/s226.md#s246) [S293](../sources/s226.md#s293) [S332](../sources/s301.md#s332) [S468](../sources/s451.md#s468) [S484](../sources/s451.md#s484) [S489](../sources/s451.md#s489) [S579](../sources/s526.md#s579) [S580](../sources/s526.md#s580) [S605](../sources/s601.md#s605) [S621](../sources/s601.md#s621) [S647](../sources/s601.md#s647) [S653](../sources/s601.md#s653) [S676](../sources/s676.md#s676) [S725](../sources/s676.md#s725) [S727](../sources/s676.md#s727) [S762](../sources/s751.md#s762) [S766](../sources/s751.md#s766) [S769](../sources/s751.md#s769) [S770](../sources/s751.md#s770)
+
+[Catalogue entry](../../research/catalogue/part-07.md#why-the-three-ideal-roots-do-not-distinguish-the-third-power) · [Related note](../../proofs/PrimitiveCubicPoint.md) · [Source record (JSON)](../records/why-the-three-ideal-roots-do-not-distinguish-the-third-power.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>
@@ -2356,7 +2452,9 @@ If the first multiplicity persists to k, this witness excludes the candidate. A 
 
 One still needs a first valuation indivisible by its assigned noncubic exponent on at least one required chart for every sufficiently large m on the primitive direction, with computable threshold. The isogeny assigns each good primitive prime to just one chart. Its local order permits label-divisible depth, and reindexing cannot settle the largest-index test on that same primitive direction. The previously proved fixed-product finiteness gives no effective general height maximum. Odd constant assignments and unbounded directions or n remain.
 
-[Catalogue entry](../../Results.md#new-denominator-primes-at-the-largest-prime-power-in-the-index) · [Related note](../../proofs/RationalCubePartitions.md) · [Computation (supporting steps)](../../scripts/verify_marked_primitive_divisors.py) · [Source record (JSON)](../records/primitive-denominator-primes-at-the-largest-index-prime-power.json) · [Index](../CLAIMS.md)
+**Sources cited in the record** · [S054](../sources/s001.md#s054)
+
+[Catalogue entry](../../research/catalogue/part-06.md#new-denominator-primes-at-the-largest-prime-power-in-the-index) · [Related note](../../proofs/RationalCubePartitions.md) · [Computation (supporting steps)](../../scripts/verify_marked_primitive_divisors.py) · [Source record (JSON)](../records/primitive-denominator-primes-at-the-largest-index-prime-power.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>
@@ -2413,6 +2511,8 @@ The criterion supplies an upper bound on the actual partition image at positive 
 
 Each application needs its own rank upper bound and a point meeting the reduction condition. The even-target contradiction does not dispose of all odd n. A nonconstant image leaves the integer power conditions on its rational representatives.
 
+**Possible sources in related files** · [S115](../sources/s076.md#s115) [S583](../sources/s526.md#s583) [S645](../sources/s601.md#s645)
+
 [Read the note](../../proofs/RationalCubePartitions.md#a-rank-one-criterion-from-a-sum-of-two-cubes) · [Computation (supporting steps)](../../scripts/verify_rational_cube_partitions.py) · [Source record (JSON)](../records/rank-one-cube-sums-with-constant-rational-assignments.json) · [Index](../CLAIMS.md)
 
 <details>
@@ -2467,7 +2567,9 @@ The new exclusion applies at every height with n=2540, all three placements, ind
 
 For odd n&gt;1 a constant assignment can still give an odd target in a signed sum of two cubes. At any n a nonconstant rational assignment still needs a point satisfying all three original power conditions. No assertion of an infinite family of strict positive-rank examples follows from the single certificate.
 
-[Catalogue entry](../../Results.md#rational-descent-on-the-primes-of-the-cube-free-product) · [Related note](../../proofs/RationalCubePartitions.md) · [Computation (supporting steps)](../../scripts/verify_rational_cube_partitions.py) · [Source record (JSON)](../records/rational-descent-for-locally-soluble-cube-partitions.json) · [Index](../CLAIMS.md)
+**Sources cited in the record** · [S045](../sources/s001.md#s045) [S115](../sources/s076.md#s115) [S583](../sources/s526.md#s583)
+
+[Catalogue entry](../../research/catalogue/part-06.md#rational-descent-on-the-primes-of-the-cube-free-product) · [Related note](../../proofs/RationalCubePartitions.md) · [Computation (supporting steps)](../../scripts/verify_rational_cube_partitions.py) · [Source record (JSON)](../records/rational-descent-for-locally-soluble-cube-partitions.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>
@@ -2524,7 +2626,9 @@ On this entire square branch the actual inertias exclude one residual target sha
 
 The separate minimal levels and trace degrees can depend on the actual primes and their depths. The theorem supplies no absolute upper bound on e in terms of D and leaves the joint integer power conditions to be used beyond this comparison. Neither this obstruction nor a bound on a single label would eliminate all counterexamples.
 
-[Catalogue entry](../../Results.md#the-even-exponent-from-the-two-signed-half-curves) · [Related note](../../proofs/SignedHalfCurves.md) · [Lean (supporting steps)](../../lean/SignedHalfCurves.lean) · [Computation (supporting steps)](../../scripts/verify_signed_half_curves.gp) · [Source record (JSON)](../records/joint-image-of-the-two-signed-half-curves.json) · [Index](../CLAIMS.md)
+**Sources cited in the record** · [S481](../sources/s451.md#s481)
+
+[Catalogue entry](../../research/catalogue/part-03.md#the-even-exponent-from-the-two-signed-half-curves) · [Related note](../../proofs/SignedHalfCurves.md) · [Lean (supporting steps)](../../lean/SignedHalfCurves.lean) · [Computation (supporting steps)](../../scripts/verify_signed_half_curves.gp) · [Source record (JSON)](../records/joint-image-of-the-two-signed-half-curves.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>

@@ -60,6 +60,8 @@ For pairwise distinct labels even access to the actual bases gives no strict lea
 
 For two equal labels this test leaves maps outside Q(t) unclassified. All-equal labels have no positive primitive input by Fermat's Last Theorem. For arbitrary signatures, special-value identities, further covers and operations lacking the divisor hypothesis require separate arguments. No Beal equality is excluded here.
 
+**Sources cited in the record** · [S661](../sources/s601.md#s661)
+
 [Read the note](../../proofs/BaseRatioDescent.md#statement) · [Lean (supporting steps)](../../lean/BaseRatioDescent.lean) · [Source record (JSON)](../records/rational-descent-maps-using-the-three-bases.json) · [Index](../CLAIMS.md)
 
 <details>
@@ -113,6 +115,8 @@ Constrains the remaining split. General simultaneous failure need not come from 
 
 No proof excludes all persistent splits for genuine inputs or forces bounded order unconditionally for t≥2.
 
+**Possible sources in related files** · [S015](../sources/s001.md#s015)
+
 [Read the note](../../proofs/BoundedCovers.md#a-bounded-order-or-split-alternative) · [Lean (supporting steps)](../../lean/BoundedCovers.lean) · [Source record (JSON)](../records/bounded-prime-covers-of-lattice-neighbors.json) · [Index](../CLAIMS.md)
 
 <details>
@@ -163,6 +167,8 @@ The carry and partial divisibility hypotheses even with prescribed finite precis
 **What this argument left unresolved**
 
 The relaxed examples do not settle the cover problem for three integer powers. The height in each fails to be any nontrivial power.
+
+**Possible sources in related files** · [S015](../sources/s001.md#s015)
 
 [Read the note](../../proofs/BoundedCovers.md#persistent-split-with-a-missing-whole-power) · [Computation (supporting steps)](../../scripts/verify_bounded_covers.py) · [Source record (JSON)](../records/persistent-split-witnesses-on-relaxed-grids.json) · [Index](../CLAIMS.md)
 
@@ -359,6 +365,8 @@ With all labels free, any unbounded sequence would have a prime outside every fi
 
 Neither the size of the centered residues alone nor the power equation currently controls the extra squarefree factor. The analytic estimates, their specialization and the fixed-label application are written proofs.
 
+**Sources cited in the record** · [S206](../sources/s151.md#s206)
+
 [Read the note](../../proofs/InverseHeight.md) · [Lean (supporting steps)](../../lean/InverseHeight.lean) · [Source record (JSON)](../records/height-from-the-three-inverse-residues.json) · [Index](../CLAIMS.md)
 
 <details>
@@ -417,6 +425,8 @@ Tests whether the joint conditions exclude one prospective smaller primitive sum
 
 The small-span count need not supply crossings. No actual whole-height forcing or contradiction follows. Simultaneous integer cofactor powers remain open.
 
+**Possible sources in related files** · [S015](../sources/s001.md#s015)
+
 [Read the note](../../proofs/JointCarryClasses.md) · [Computation (supporting steps)](../../scripts/verify_joint_classes.py) · [Source record (JSON)](../records/joint-power-classes-at-a-shared-carry.json) · [Index](../CLAIMS.md)
 
 <details>
@@ -464,6 +474,8 @@ Shows that these simultaneous filters alone with two whole powers and a designat
 **What this argument left unresolved**
 
 The small-span count need not supply crossings. No actual whole-height forcing or contradiction follows. Simultaneous integer cofactor powers remain open.
+
+**Possible sources in related files** · [S015](../sources/s001.md#s015)
 
 [Read the note](../../proofs/JointCarryClasses.md) · [Computation (supporting steps)](../../scripts/verify_joint_classes.py) · [Source record (JSON)](../records/shared-carry-filters-with-a-height-divisor.json) · [Index](../CLAIMS.md)
 
@@ -612,6 +624,8 @@ Would supply the cover hypothesis in the order or split alternative for large la
 
 Both exclusion of empty witness sets and a uniform bound conditional on nonemptiness remain open. No descent follows.
 
+**Possible sources in related files** · [S015](../sources/s001.md#s015)
+
 [Read the note](../../proofs/MinimumCovers.md) · [Source record (JSON)](../records/minimum-prime-covers-of-lattice-neighbors.json) · [Index](../CLAIMS.md)
 
 <details>
@@ -653,6 +667,8 @@ Rules out deducing a uniform finite cover solely from the relaxed grid relations
 **What this argument left unresolved**
 
 The height has valuation one at 2. No conclusion on unbounded minima for actual three powers.
+
+**Possible sources in related files** · [S015](../sources/s001.md#s015)
 
 [Read the note](../../proofs/MinimumCovers.md) · [Computation (supporting steps)](../../scripts/verify_minimum_covers.py) · [Source record (JSON)](../records/unbounded-minimum-covers-on-two-power-grids.json) · [Index](../CLAIMS.md)
 
@@ -709,6 +725,8 @@ Reduces the global search to distinct rows and excludes a uniform failure patter
 
 There is no proof that one positive row passes all three power tests. The restrictions do not exhaust simultaneous failure.
 
+**Possible sources in related files** · [S015](../sources/s001.md#s015)
+
 [Read the note](../../proofs/NeighborCarries.md#exact-carry-and-content) · [Lean (supporting steps)](../../lean/NeighborCarries.lean) · [Computation (supporting steps)](../../scripts/verify_neighbor_carries.py) · [Source record (JSON)](../records/carries-across-complementary-lattice-neighbors.json) · [Index](../CLAIMS.md)
 
 <details>
@@ -761,6 +779,8 @@ Refutes the inference from carries and the three partial divisibilities alone. T
 **What this argument left unresolved**
 
 This is not a control with the genuine integer third root. No refutation of forcing for actual primitive three-power inputs follows.
+
+**Possible sources in related files** · [S015](../sources/s001.md#s015)
 
 [Read the note](../../proofs/NeighborCarries.md#an-unbounded-relaxed-grid-with-failure-everywhere) · [Computation (supporting steps)](../../scripts/verify_neighbor_carries.py) · [Source record (JSON)](../records/two-power-grids-with-simultaneous-neighbor-failure.json) · [Index](../CLAIMS.md)
 
@@ -915,6 +935,8 @@ A single candidate must supply distinct prime witnesses. Multiplying the six shi
 
 The height threshold uses the earlier analytic results. The incidence bound alone does not bound the sizes or number of available primes.
 
+**Possible sources in related files** · [S206](../sources/s151.md#s206) [S238](../sources/s226.md#s238) [S490](../sources/s451.md#s490)
+
 [Read the note](../../proofs/SixShifts.md) · [Lean (supporting steps)](../../lean/SixShifts.lean) · [Source record (JSON)](../records/prime-sharing-among-six-shifts.json) · [Index](../CLAIMS.md)
 
 <details>
@@ -962,6 +984,8 @@ The six witness requirements remain compatible at all fixed depths on the moving
 **What this argument left unresolved**
 
 The choices of primes by reciprocity and CRT, refinement and real approximation are written arguments. The construction gives no equality or precision proportional to the height.
+
+**Sources cited in the record** · [S490](../sources/s451.md#s490)
 
 [Read the note](../../proofs/SixShifts.md) · [Lean (supporting steps)](../../lean/SixShifts.lean) · [Source record (JSON)](../records/six-shifts-at-arbitrary-local-depth.json) · [Index](../CLAIMS.md)
 
@@ -1014,6 +1038,8 @@ Even an optimal nonzero-Wronskian derivative cannot directly yield a smaller pos
 **What this argument left unresolved**
 
 A normalized output need not remain in the original affine tangent plane. The proof gives no independent exclusion of normalization after a larger step, a radial equality or nonlinear descent. It does not settle the derivative ratio or Beal.
+
+**Possible sources in related files** · [S020](../sources/s001.md#s020) [S101](../sources/s076.md#s101) [S103](../sources/s076.md#s103) [S155](../sources/s151.md#s155) [S208](../sources/s151.md#s208) [S211](../sources/s151.md#s211) [S226](../sources/s226.md#s226) [S235](../sources/s226.md#s235) [S302](../sources/s301.md#s302) [S325](../sources/s301.md#s325) [S348](../sources/s301.md#s348) [S597](../sources/s526.md#s597) [S613](../sources/s601.md#s613) [S620](../sources/s601.md#s620) [S621](../sources/s601.md#s621) [S636](../sources/s601.md#s636) [S645](../sources/s601.md#s645) [S661](../sources/s601.md#s661) [S722](../sources/s676.md#s722)
 
 [Read the note](../../proofs/TangentBox.md#the-box-and-a-quantitative-margin) · [Lean (supporting steps)](../../lean/TangentBox.lean) · [Computation (supporting steps)](../../scripts/verify_full_support.py) · [Source record (JSON)](../records/positive-integer-endpoints-in-the-affine-tangent-plane.json) · [Index](../CLAIMS.md)
 
@@ -1329,6 +1355,8 @@ This prevents a transverse exact tangent from this rounding construction at a le
 **What this argument left unresolved**
 
 No argument requires a transverse tangent inside the rounding error or obtains a smaller primitive equality from any tangent. No reduced signature is excluded by the rounding obstruction.
+
+**Possible sources in related files** · [S007](../sources/s001.md#s007) [S303](../sources/s301.md#s303) [S316](../sources/s301.md#s316) [S340](../sources/s301.md#s340) [S440](../sources/s376.md#s440) [S451](../sources/s451.md#s451) [S769](../sources/s751.md#s769)
 
 [Read the note](../../proofs/TangentSpread.md#the-minimum) · [Lean (supporting steps)](../../lean/TangentSpread.lean) · [Computation (supporting steps)](../../scripts/verify_tangent_spread.py) · [Source record (JSON)](../records/exact-spread-of-integer-tangents.json) · [Index](../CLAIMS.md)
 

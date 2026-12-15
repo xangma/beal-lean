@@ -61,6 +61,8 @@ Saves a factor m/4 in the earlier estimate for m&gt;4. The penalty for a radical
 
 The cost m g still grows too quickly to absorb via the estimate on log m. Neither the uniform target nor exclusion of a new signature follows.
 
+**Sources cited in the record** · [S150](../sources/s076.md#s150) [S623](../sources/s601.md#s623) [S626](../sources/s601.md#s626)
+
 [Read the note](../../proofs/TraceUnitHeight.md) · [Computation (supporting steps)](../../scripts/verify_trace_unit_height.py) · [Source record (JSON)](../records/linear-companion-cost-from-conjugate-trace-units.json) · [Index](../CLAIMS.md)
 
 <details>
@@ -118,6 +120,8 @@ The new estimate cannot reach logarithmic cost in m merely by choosing a better 
 
 Other estimates or a smaller group without stability under Gal(L/M) are still possible. The heights of its generators would need independent control.
 
+**Sources cited in the record** · [S150](../sources/s076.md#s150) [S623](../sources/s601.md#s623) [S626](../sources/s601.md#s626)
+
 [Read the note](../../proofs/TraceUnitHeight.md#why-the-full-group-still-costs-a-factor-of-m) · [Source record (JSON)](../records/rank-cost-of-the-trace-unit-quotient.json) · [Index](../CLAIMS.md)
 
 <details>
@@ -156,6 +160,8 @@ Refutes the proposed regulator comparison on relaxed units. It leaves the genuin
 **What this argument left unresolved**
 
 The units need not be binomial trace units. Bound the orbit covolume using the genuine inverse trace or another condition lost on this family.
+
+**Possible sources in related files** · [S508](../sources/s451.md#s508)
 
 [Read the note](../../proofs/TraceOrbit.md#fixed-ambient-regulator-and-growing-orbit-covolumes) · [Computation (supporting steps)](../../scripts/verify_binomial_difference_units.py) · [Source record (JSON)](../records/fixed-field-controls-for-the-orbit-regulator.json) · [Index](../CLAIMS.md)
 
@@ -203,6 +209,8 @@ Controls all directions in the rational span, not just the original quotient or 
 **What this argument left unresolved**
 
 An independent upper bound for the normalized covolume or for any nonzero element of this span is missing. The full ambient unit regulator can have higher rank.
+
+**Possible sources in related files** · [S508](../sources/s451.md#s508)
 
 [Read the note](../../proofs/TraceOrbit.md) · [Computation (supporting steps)](../../scripts/verify_small_trace_groups.py) · [Source record (JSON)](../records/heights-in-the-saturated-trace-orbit.json) · [Index](../CLAIMS.md)
 
@@ -254,6 +262,8 @@ This determines exactly what the norm carries from the two odd powers to the eve
 **What this argument left unresolved**
 
 To transfer the prior overlap to a missing-root case one still needs a good rational prime of the actual even base in the intrinsic cofactor support (if present) and with the rational sign of every missing slot, or a different way to force a common prime. A large total norm may include only wrong-sign contributions at the primes under consideration.
+
+**Sources cited in the record** · [S491](../sources/s451.md#s491)
 
 [Read the note](../../proofs/CommonTraceNorm.md) · [Lean (supporting steps)](../../lean/CommonTraceNorm.lean) · [Computation (supporting steps)](../../scripts/verify_common_trace_norm.py) · [Source record (JSON)](../records/residue-degree-weights-in-the-common-trace-norm.json) · [Index](../CLAIMS.md)
 
@@ -311,6 +321,8 @@ Proves the desired type of double logarithm for (k,k,m), primes 5≤k&lt;m, incl
 
 An upper bound with growing P&#42; permits isolated solutions. Distinct smaller labels and the k=3 missing-root case are outside this theorem.
 
+**Possible sources in related files** · [S207](../sources/s151.md#s207) [S624](../sources/s601.md#s624)
+
 [Read the note](../../proofs/EqualExponentPhases.md) · [Computation (supporting steps)](../../scripts/verify_projected_phases.py) · [Source record (JSON)](../records/equal-prime-labels-without-global-extraction.json) · [Index](../CLAIMS.md)
 
 <details>
@@ -366,6 +378,8 @@ This supplies enough distinct prime factors on both bases to absorb the exponent
 
 The threshold is large. This projection requires at least two independent relations and the argument gives none in the irrational odd prime missing-root case.
 
+**Sources cited in the record** · [S624](../sources/s601.md#s624)
+
 [Read the note](../../proofs/EqualExponentPhases.md#relations-from-conjugate-factors) · [Computation (supporting steps)](../../scripts/verify_projected_phases.py) · [Source record (JSON)](../records/projected-phases-on-equal-prime-bases.json) · [Index](../CLAIMS.md)
 
 <details>
@@ -413,6 +427,8 @@ Every such equality now supplies the distinct witness needed for the forbidden-d
 
 The equality must still force one divisor of B into the forbidden set determined by its actual witness and outside coefficients. Exponents below the ineffective pair-dependent cutoff and other reduced signatures remain outside the theorem.
 
+**Sources cited in the record** · [S818](../sources/s751.md#s818)
+
 [Read the note](../../proofs/ExactTracePrimes.md#a-distinct-witness-at-the-even-exponent) · [Source record (JSON)](../records/distinct-witness-at-the-even-exponent.json) · [Index](../CLAIMS.md)
 
 <details>
@@ -459,6 +475,8 @@ This eliminates both outside-base placements of q for unbounded eligible exponen
 **What this argument left unresolved**
 
 A smooth fibre in the required isogeny class with nonzero unit evaluation is the surviving possibility. No unbounded supply of eligible q passing either sufficient divisor test has been shown. A forced divisor still needs the classical forbidden Frobenius for the actual coefficients.
+
+**Possible sources in related files** · [S096](../sources/s076.md#s096) [S103](../sources/s076.md#s103) [S104](../sources/s076.md#s104) [S138](../sources/s076.md#s138) [S249](../sources/s226.md#s249) [S256](../sources/s226.md#s256) [S297](../sources/s226.md#s297) [S298](../sources/s226.md#s298) [S542](../sources/s526.md#s542) [S782](../sources/s751.md#s782) [S798](../sources/s751.md#s798) [S810](../sources/s751.md#s810) [S818](../sources/s751.md#s818)
 
 [Read the note](../../proofs/ExactTracePrimes.md) · [Lean (supporting steps)](../../lean/ThreePowers.lean) · [Source record (JSON)](../records/exact-trace-excludes-outside-cusps.json) · [Index](../CLAIMS.md)
 
@@ -508,6 +526,8 @@ This would force a divisor in the residue class used by the classical Frey obstr
 **What this argument left unresolved**
 
 There are unbounded eligible pairs for every fixed d,e. It remains to prove that in an unbounded family the actual smooth curve misses the required isogeny class for every parameter, or that qualifying short primes kill the forward unit space. The distinct witness at the even exponent is now guaranteed for large p, including Wieferich p. The same forced q would still have to belong to the coefficient- and witness-dependent classical forbidden set. The unrestricted-multiplicity cutoff is ineffective.
+
+**Possible sources in related files** · [S033](../sources/s001.md#s033) [S089](../sources/s076.md#s089) [S099](../sources/s076.md#s099) [S103](../sources/s076.md#s103) [S111](../sources/s076.md#s111) [S116](../sources/s076.md#s116) [S138](../sources/s076.md#s138) [S157](../sources/s151.md#s157) [S171](../sources/s151.md#s171) [S177](../sources/s151.md#s177) [S206](../sources/s151.md#s206) [S211](../sources/s151.md#s211) [S268](../sources/s226.md#s268) [S297](../sources/s226.md#s297) [S298](../sources/s226.md#s298) [S331](../sources/s301.md#s331) [S453](../sources/s451.md#s453) [S457](../sources/s451.md#s457) [S459](../sources/s451.md#s459) [S466](../sources/s451.md#s466) [S590](../sources/s526.md#s590) [S591](../sources/s526.md#s591) [S604](../sources/s601.md#s604) [S618](../sources/s601.md#s618) [S696](../sources/s676.md#s696) [S725](../sources/s676.md#s725) [S727](../sources/s676.md#s727) [S728](../sources/s676.md#s728) [S768](../sources/s751.md#s768) [S769](../sources/s751.md#s769) [S772](../sources/s751.md#s772) [S779](../sources/s751.md#s779) [S810](../sources/s751.md#s810) [S818](../sources/s751.md#s818) [S837](../sources/s826.md#s837)
 
 [Read the note](../../proofs/ExactTracePrimes.md) · [Computation (supporting steps)](../../scripts/verify_exact_trace_prime.py) · [Source record (JSON)](../records/exact-trace-forced-base-prime.json) · [Index](../CLAIMS.md)
 
@@ -561,6 +581,8 @@ Rules out an infinite fixed-field family preserving the exact inverse trace even
 
 The bound is per field and counts candidates without bounding their heights.
 
+**Sources cited in the record** · [S225](../sources/s151.md#s225)
+
 [Read the note](../../proofs/InverseTraceCount.md) · [Source record (JSON)](../records/inverse-trace-on-the-relative-unit-group.json) · [Index](../CLAIMS.md)
 
 <details>
@@ -601,6 +623,8 @@ Norm and finite valuations persist on the entire line and any finite congruences
 **What this argument left unresolved**
 
 The count gives no exponent size or height bound and does not count the full relative unit group. No Beal case is excluded.
+
+**Possible sources in related files** · [S296](../sources/s226.md#s296) [S673](../sources/s601.md#s673)
 
 [Read the note](../../proofs/InverseTraceLine.md) · [Computation (supporting steps)](../../scripts/verify_inverse_trace_line.py) · [Source record (JSON)](../records/inverse-trace-count-on-one-unit-line.json) · [Index](../CLAIMS.md)
 
@@ -652,6 +676,8 @@ This reduces the proposed large-p contradiction to a short-prime assertion about
 **What this argument left unresolved**
 
 Qualitative compatibility supplies no upper bound within the Euler range for a genuine primitive three-power equality. The control proves a limitation for its larger class, not nonexistence of a small prime for a counterexample. The other signatures and all exponents below the ineffective pair cutoff remain open in this comparison.
+
+**Possible sources in related files** · [S103](../sources/s076.md#s103) [S109](../sources/s076.md#s109) [S290](../sources/s226.md#s290) [S297](../sources/s226.md#s297) [S298](../sources/s226.md#s298) [S429](../sources/s376.md#s429) [S725](../sources/s676.md#s725) [S728](../sources/s676.md#s728) [S810](../sources/s751.md#s810) [S818](../sources/s751.md#s818)
 
 [Read the note](../../proofs/JointTracePrime.md) · [Lean (supporting steps)](../../lean/ThreePowers.lean) · [Computation (supporting steps)](../../scripts/verify_joint_trace_control.py) · [Source record (JSON)](../records/joint-trace-class-and-size-barrier.json) · [Index](../CLAIMS.md)
 
@@ -708,6 +734,8 @@ A proof would exclude all sufficiently large p for each such outside pair. Other
 
 For a genuine equality, obtain a unit-splitting prime with the required trace on its actual E&#91;p&#93; and dist(q+1,p²Z)&gt;2√q. Even in the optimal residue this needs q&lt;(p²−p+4)²/16. No estimate here forces one that small. The control lacks the simultaneous global power and primitivity that distinguish the Beal case. The arbitrary-multiplicity threshold remains ineffective and depends on d,e.
 
+**Possible sources in related files** · [S023](../sources/s001.md#s023) [S089](../sources/s076.md#s089) [S099](../sources/s076.md#s099) [S103](../sources/s076.md#s103) [S109](../sources/s076.md#s109) [S138](../sources/s076.md#s138) [S157](../sources/s151.md#s157) [S182](../sources/s151.md#s182) [S206](../sources/s151.md#s206) [S211](../sources/s151.md#s211) [S290](../sources/s226.md#s290) [S297](../sources/s226.md#s297) [S298](../sources/s226.md#s298) [S331](../sources/s301.md#s331) [S429](../sources/s376.md#s429) [S453](../sources/s451.md#s453) [S457](../sources/s451.md#s457) [S459](../sources/s451.md#s459) [S466](../sources/s451.md#s466) [S542](../sources/s526.md#s542) [S590](../sources/s526.md#s590) [S618](../sources/s601.md#s618) [S658](../sources/s601.md#s658) [S659](../sources/s601.md#s659) [S725](../sources/s676.md#s725) [S727](../sources/s676.md#s727) [S728](../sources/s676.md#s728) [S731](../sources/s676.md#s731) [S768](../sources/s751.md#s768) [S772](../sources/s751.md#s772) [S786](../sources/s751.md#s786) [S793](../sources/s751.md#s793) [S798](../sources/s751.md#s798) [S810](../sources/s751.md#s810) [S818](../sources/s751.md#s818) [S822](../sources/s751.md#s822) [S837](../sources/s826.md#s837)
+
 [Read the note](../../proofs/JointTracePrime.md) · [Source record (JSON)](../records/one-prime-for-both-frobenius-traces.json) · [Index](../CLAIMS.md)
 
 <details>
@@ -755,6 +783,8 @@ Complements the double-logarithm bounds for higher equal odd prime exponents bel
 **What this argument left unresolved**
 
 The cube supports can grow. The estimate does not supply an absolute height bound or a proof of Beal.
+
+**Possible sources in related files** · [S014](../sources/s001.md#s014) [S150](../sources/s076.md#s150) [S206](../sources/s151.md#s206) [S560](../sources/s526.md#s560) [S626](../sources/s601.md#s626) [S627](../sources/s601.md#s627)
 
 [Read the note](../../proofs/QuadraticPhases.md#two-cubes-including-a-target-divisible-by-three) · [Computation (supporting steps)](../../scripts/verify_quadratic_phases.py) · [Source record (JSON)](../records/double-log-height-for-both-cube-bases.json) · [Index](../CLAIMS.md)
 
@@ -808,6 +838,8 @@ The rank-two case has no pair of matching classes. This gives the desired height
 
 At r=3 the quadratic ratio is a nonpower. No bound linear in d is obtained here throughout that case.
 
+**Possible sources in related files** · [S014](../sources/s001.md#s014) [S150](../sources/s076.md#s150) [S206](../sources/s151.md#s206) [S560](../sources/s526.md#s560) [S626](../sources/s601.md#s626) [S627](../sources/s601.md#s627)
+
 [Read the note](../../proofs/QuadraticPhases.md#the-quartic-cases-through-dimension-two) · [Computation (supporting steps)](../../scripts/verify_quadratic_phases.py) · [Source record (JSON)](../records/double-log-height-through-quartic-rank-two.json) · [Index](../CLAIMS.md)
 
 <details>
@@ -857,6 +889,8 @@ Provides a double logarithm of the required form when the power equation supplie
 
 The root is assumed to lie in the quadratic field. There is no uniform estimate here for an arbitrary degree-m extension containing it.
 
+**Sources cited in the record** · [S206](../sources/s151.md#s206) [S626](../sources/s601.md#s626) [S627](../sources/s601.md#s627)
+
 [Read the note](../../proofs/QuadraticPhases.md#a-bound-for-one-quadratic-root) · [Computation (supporting steps)](../../scripts/verify_quadratic_phases.py) · [Source record (JSON)](../records/two-stage-height-for-quadratic-norm-one-powers.json) · [Index](../CLAIMS.md)
 
 <details>
@@ -904,7 +938,9 @@ This excludes base divisibility patterns at all heights with the stated square-f
 
 The divisors depend on F and p. A general counterexample may avoid them or have a different right base.
 
-[Catalogue entry](../../Results.md#a-divisor-test-for-simultaneous-powers) · [Related note](../../proofs/RealQuadraticTraces.md) · [Source record (JSON)](../records/a-divisor-test-for-simultaneous-powers.json) · [Index](../CLAIMS.md)
+**Possible sources in related files** · [S463](../sources/s451.md#s463) [S725](../sources/s676.md#s725) [S727](../sources/s676.md#s727)
+
+[Catalogue entry](../../research/catalogue/part-09.md#a-divisor-test-for-simultaneous-powers) · [Related note](../../proofs/RealQuadraticTraces.md) · [Source record (JSON)](../records/a-divisor-test-for-simultaneous-powers.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>
@@ -936,6 +972,8 @@ When W=1 the new bound reduces the large-label cost to m log(km) inside a linear
 **What this argument left unresolved**
 
 The term m log W persists when most of the radical survives in the field. No general bound for m log m in terms of d follows here.
+
+**Possible sources in related files** · [S150](../sources/s076.md#s150) [S623](../sources/s601.md#s623) [S626](../sources/s601.md#s626)
 
 [Read the note](../../proofs/RestrictedTraceSupport.md) · [Computation (supporting steps)](../../scripts/verify_projected_phases.py) · [Source record (JSON)](../records/trace-quotient-with-restricted-prime-support.json) · [Index](../CLAIMS.md)
 
@@ -986,12 +1024,14 @@ This would yield a unit equation solution beyond the six rearrangements of the o
 
 For a base equal to 2 or for consecutive bases with the same label there is an extra orbit. With three distinct large labels and no base 2, all tested rational powers give exactly the seed six. A point-specific consecutive-unit relation or a second all-nonunit equality with three changed exponent ratios would still be needed in the unrestricted group. A seventh pair alone would leave any exponent cutoff open.
 
-[Catalogue entry](../../Results.md#unit-solutions-in-the-group-generated-by-the-three-bases) · [Related note](../../proofs/RootUnitPairs.md) · [Source record (JSON)](../records/seventh-unit-solution-from-the-three-integer-roots.json) · [Index](../CLAIMS.md)
+**Sources cited in the record** · [S682](../sources/s676.md#s682)
+
+[Catalogue entry](../../research/catalogue/part-02.md#unit-solutions-in-the-group-generated-by-the-three-bases) · [Related note](../../proofs/RootUnitPairs.md) · [Source record (JSON)](../records/seventh-unit-solution-from-the-three-integer-roots.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>
 
-- **Written argument · support** · [Results.md](../../Results.md#unit-solutions-in-the-group-generated-by-the-three-bases) — The six rearrangements give distinct ordered pairs, and disjoint prime support gives rank three for the individual group, six for pairs. Applying the cited theorem gives a uniform upper bound of 2^56.
+- **Written argument · support** · [part-02.md](../../research/catalogue/part-02.md#unit-solutions-in-the-group-generated-by-the-three-bases) — The six rearrangements give distinct ordered pairs, and disjoint prime support gives rank three for the individual group, six for pairs. Applying the cited theorem gives a uniform upper bound of 2^56.
 - **Reference** · [webspace.science.uu.nl](<https://webspace.science.uu.nl/~beuke106/s-units.pdf#page=1>) — Theorem 1.1 provides the rank-dependent upper bound for solutions in a subgroup of a two-dimensional multiplicative torus. It supplies no lower bound from an individual point.
 - **Written argument · support** · [RootUnitPairs.md](../../proofs/RootUnitPairs.md#all-signed-laurent-identities) — Only the six rearrangements are monomial identities in all three roots. The linked generic theorem covers all positive exponent triples.
 - **Written argument · support** · [RootUnitPairs.md](../../proofs/RootUnitPairs.md#all-signed-rational-powers-of-a-seed-ratio) — On the three signed ratio lines in Γ, the only extra orbits after rearrangement come from consecutive equally labelled bases or an actual base 2. The count is at most fifteen. The linked theorem separates the torsion count, root multiplicities and all dyadic exceptions.
@@ -1028,7 +1068,9 @@ Rules out a universal seventh ordered pair from two fixed Laurent monomials on t
 
 The ring identity classification does not classify the extra additive relations at an individual primitive integer point.
 
-[Catalogue entry](../../Results.md#unit-solutions-in-the-group-generated-by-the-three-bases) · [Related note](../../proofs/RootUnitPairs.md) · [Source record (JSON)](../records/six-laurent-identities-on-the-three-power-surface.json) · [Index](../CLAIMS.md)
+**Possible sources in related files** · [S005](../sources/s001.md#s005) [S006](../sources/s001.md#s006) [S234](../sources/s226.md#s234) [S255](../sources/s226.md#s255) [S316](../sources/s301.md#s316) [S682](../sources/s676.md#s682)
+
+[Catalogue entry](../../research/catalogue/part-02.md#unit-solutions-in-the-group-generated-by-the-three-bases) · [Related note](../../proofs/RootUnitPairs.md) · [Source record (JSON)](../records/six-laurent-identities-on-the-three-power-surface.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>
@@ -1070,7 +1112,9 @@ This supplies an actual extra orbit under the stated consecutive-root or base-2 
 
 For a general counterexample, no second all-nonunit power triple on these bases and no unit-plus-product equality in these generators has been forced. Individual primes dividing a binomial cannot substitute for the required whole-base multiplicities.
 
-[Catalogue entry](../../Results.md#unit-solutions-in-the-group-generated-by-the-three-bases) · [Related note](../../proofs/RootUnitPairs.md) · [Lean (supporting steps)](../../lean/RootUnitPairs.lean) · [Computation (supporting steps)](../../scripts/verify_root_unit_pairs.py) · [Source record (JSON)](../records/unit-pairs-on-rational-powers-of-the-seed-ratios.json) · [Index](../CLAIMS.md)
+**Sources cited in the record** · [S255](../sources/s226.md#s255) [S316](../sources/s301.md#s316)
+
+[Catalogue entry](../../research/catalogue/part-02.md#unit-solutions-in-the-group-generated-by-the-three-bases) · [Related note](../../proofs/RootUnitPairs.md) · [Lean (supporting steps)](../../lean/RootUnitPairs.lean) · [Computation (supporting steps)](../../scripts/verify_root_unit_pairs.py) · [Source record (JSON)](../records/unit-pairs-on-rational-powers-of-the-seed-ratios.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>

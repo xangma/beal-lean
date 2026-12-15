@@ -69,7 +69,9 @@ For the stated family this excludes any small complementary perfect power indepe
 
 Arbitrary C and comparable summands fall outside this gap argument.
 
-[Catalogue entry](../../Results.md#the-gap-below-a-right-hand-power) · [Related note](../../proofs/BinomialPowerGap.md) · [Source record (JSON)](../records/the-gap-below-a-right-hand-power.json) · [Index](../CLAIMS.md)
+**Possible sources in related files** · [S093](../sources/s076.md#s093) [S191](../sources/s151.md#s191)
+
+[Catalogue entry](../../research/catalogue/part-09.md#the-gap-below-a-right-hand-power) · [Related note](../../proofs/BinomialPowerGap.md) · [Source record (JSON)](../records/the-gap-below-a-right-hand-power.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>
@@ -99,6 +101,8 @@ These are two genuine inputs above the cutoff against which proposed height ineq
 **What this argument left unresolved**
 
 Every later doubling and every other primitive family still requires an argument.
+
+**Possible sources in related files** · [S025](../sources/s001.md#s025) [S266](../sources/s226.md#s266) [S302](../sources/s301.md#s302) [S562](../sources/s526.md#s562) [S565](../sources/s526.md#s565) [S621](../sources/s601.md#s621)
 
 [Read the note](../../proofs/CohnHeight.md#exact-checks-and-scope) · [Computation (claim)](../../scripts/verify_cohn_height.py) · [Source record (JSON)](../records/cohn-first-two-doublings.json) · [Index](../CLAIMS.md)
 
@@ -144,7 +148,9 @@ Any proof of the wider estimate already needs a growing product of qualifying pr
 
 Show enough such primes occur. A bound on this orbit would still cover only one family.
 
-[Catalogue entry](../../Results.md#prime-divisors-required-by-the-wider-height-estimate) · [Related note](../../proofs/CohnHeight.md) · [Lean (supporting steps)](../../lean/Beal.lean) · [Source record (JSON)](../records/cohn-necessary-prime-product.json) · [Index](../CLAIMS.md)
+**Possible sources in related files** · [S025](../sources/s001.md#s025) [S266](../sources/s226.md#s266) [S302](../sources/s301.md#s302) [S562](../sources/s526.md#s562) [S565](../sources/s526.md#s565) [S621](../sources/s601.md#s621)
+
+[Catalogue entry](../../research/catalogue/part-07.md#prime-divisors-required-by-the-wider-height-estimate) · [Related note](../../proofs/CohnHeight.md) · [Lean (supporting steps)](../../lean/Beal.lean) · [Source record (JSON)](../records/cohn-necessary-prime-product.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>
@@ -186,7 +192,9 @@ This excludes some close-base configurations uniformly in all exponents.
 
 A general equality can have well-separated bases. Passing congruences on balanced candidates is still insufficient.
 
-[Catalogue entry](../../Results.md#base-sizes-and-balanced-powers) · [Related note](../../proofs/ExponentGap.md) · [Source record (JSON)](../records/base-sizes-and-balanced-powers.json) · [Index](../CLAIMS.md)
+**Possible sources in related files** · [S010](../sources/s001.md#s010) [S161](../sources/s151.md#s161) [S206](../sources/s151.md#s206) [S211](../sources/s151.md#s211) [S320](../sources/s301.md#s320) [S321](../sources/s301.md#s321) [S397](../sources/s376.md#s397) [S444](../sources/s376.md#s444) [S612](../sources/s601.md#s612)
+
+[Catalogue entry](../../research/catalogue/part-11.md#base-sizes-and-balanced-powers) · [Related note](../../proofs/ExponentGap.md) · [Source record (JSON)](../records/base-sizes-and-balanced-powers.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>
@@ -217,7 +225,9 @@ The count is uniform in C and covers every smaller summand that is an sth power 
 
 The positions of the exceptional exponents are not located, and the bound does not address two comparable summands.
 
-[Catalogue entry](../../Results.md#how-many-right-exponents-can-leave-a-small-gap) · [Related note](../../proofs/ExponentGap.md) · [Source record (JSON)](../records/how-many-right-exponents-can-leave-a-small-gap.json) · [Index](../CLAIMS.md)
+**Possible sources in related files** · [S010](../sources/s001.md#s010) [S161](../sources/s151.md#s161) [S206](../sources/s151.md#s206) [S211](../sources/s151.md#s211) [S320](../sources/s301.md#s320) [S321](../sources/s301.md#s321) [S397](../sources/s376.md#s397) [S444](../sources/s376.md#s444) [S612](../sources/s601.md#s612)
+
+[Catalogue entry](../../research/catalogue/part-09.md#how-many-right-exponents-can-leave-a-small-gap) · [Related note](../../proofs/ExponentGap.md) · [Source record (JSON)](../records/how-many-right-exponents-can-leave-a-small-gap.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>
@@ -250,7 +260,9 @@ Every primitive counterexample, including a least-height one, supplies Q itself.
 
 A single absolute K for arbitrary equalities remains open. With m growing on the base carrying the largest prime, the signed height comparison retains m² log P&#95;j and the coefficient cost m log A&#95;i. Independent labels on the other bases allow arbitrary multiplicity remainders when coprime to m. A further implication from exact addition and all the powers is needed in the surviving radical range. No equality contradicting the claim is known here.
 
-[Catalogue entry](../../Results.md#the-middle-of-the-three-largest-base-primes) · [Related note](../../proofs/ExponentGap.md) · [Source record (JSON)](../records/median-largest-base-prime-and-height.json) · [Index](../CLAIMS.md)
+**Sources cited in the record** · [S217](../sources/s151.md#s217)
+
+[Catalogue entry](../../research/catalogue/part-01.md#the-middle-of-the-three-largest-base-primes) · [Related note](../../proofs/ExponentGap.md) · [Source record (JSON)](../records/median-largest-base-prime-and-height.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>
@@ -293,7 +305,9 @@ The theorem excludes the entire small-prime support range on that other summand 
 
 An outside prime greater than 11 is compatible with many bases.
 
-[Catalogue entry](../../Results.md#base-sizes-and-balanced-powers) · [Related note](../../proofs/ExponentGap.md) · [Source record (JSON)](../records/square-summand-forces-prime-above-eleven.json) · [Index](../CLAIMS.md)
+**Possible sources in related files** · [S010](../sources/s001.md#s010) [S161](../sources/s151.md#s161) [S206](../sources/s151.md#s206) [S211](../sources/s151.md#s211) [S320](../sources/s301.md#s320) [S321](../sources/s301.md#s321) [S397](../sources/s376.md#s397) [S444](../sources/s376.md#s444) [S612](../sources/s601.md#s612)
+
+[Catalogue entry](../../research/catalogue/part-11.md#base-sizes-and-balanced-powers) · [Related note](../../proofs/ExponentGap.md) · [Source record (JSON)](../records/square-summand-forces-prime-above-eleven.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>
@@ -325,7 +339,9 @@ Along any unbounded fixed-N sequence on the unindexed principal branch, every on
 
 A fixed support on any of the four descended coordinates has yet to follow from the three powers. The unindexed case with all four supports growing, the general indexed case, the separate even-height correction, varying N and isolated equalities remain.
 
-[Catalogue entry](../../Results.md#the-gap-invariant-after-extracting-the-height-power) · [Related note](../../proofs/ExtractedHeightGap.md) · [Computation (supporting steps)](../../scripts/verify_extracted_height_gap.gp) · [Source record (JSON)](../records/effective-height-from-a-smooth-descended-gap-coordinate.json) · [Index](../CLAIMS.md)
+**Sources cited in the record** · [S206](../sources/s151.md#s206)
+
+[Catalogue entry](../../research/catalogue/part-03.md#the-gap-invariant-after-extracting-the-height-power) · [Related note](../../proofs/ExtractedHeightGap.md) · [Computation (supporting steps)](../../scripts/verify_extracted_height_gap.gp) · [Source record (JSON)](../records/effective-height-from-a-smooth-descended-gap-coordinate.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>
@@ -375,7 +391,9 @@ Excludes indexed odd-height configurations with p=3 or 5 mod 8 above the cutoff,
 
 The candidate rows are necessary. When N'=N the smaller side inherits primes from the already smaller Y. When the old larger term supplies the new smaller prime and exponent, the field ramifies at p and its bound uses Np. A further original power on C, smoothness of a descended coordinate, or another uniform height argument remains unforced.
 
-[Catalogue entry](../../Results.md#the-gap-invariant-after-extracting-the-height-power) · [Related note](../../proofs/ExtractedHeightGap.md) · [Lean (supporting steps)](../../lean/ExtractedHeightGap.lean) · [Computation (supporting steps)](../../scripts/verify_extracted_height_gap.gp) · [Source record (JSON)](../records/signed-gap-quotient-and-ordering-after-height-extraction.json) · [Index](../CLAIMS.md)
+**Sources cited in the record** · [S313](../sources/s301.md#s313)
+
+[Catalogue entry](../../research/catalogue/part-03.md#the-gap-invariant-after-extracting-the-height-power) · [Related note](../../proofs/ExtractedHeightGap.md) · [Lean (supporting steps)](../../lean/ExtractedHeightGap.lean) · [Computation (supporting steps)](../../scripts/verify_extracted_height_gap.gp) · [Source record (JSON)](../records/signed-gap-quotient-and-ordering-after-height-extraction.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>
@@ -432,7 +450,9 @@ A transfer at bounded invariant and bounded divisor would bound the surviving or
 
 For unbounded p, extracting the odd height cannot transfer a given bounded divisor on X to the smaller prefactor at bounded N'. At N'=N an independent bounded divisor of the smaller M already divides Y, and p|M can lose its original exponent. When L is smaller the available estimate uses Np. The true powers have yet to exclude these regimes, supply smoothness, or control a different corrected sum for even C. Uniform fixed-N finiteness and Beal remain open.
 
-[Catalogue entry](../../Results.md#the-gap-invariant-after-extracting-the-height-power) · [Related note](../../proofs/ExtractedHeightGap.md) · [Source record (JSON)](../records/the-gap-invariant-after-extracting-the-height-power.json) · [Index](../CLAIMS.md)
+**Sources cited in the record** · [S575](../sources/s526.md#s575)
+
+[Catalogue entry](../../research/catalogue/part-03.md#the-gap-invariant-after-extracting-the-height-power) · [Related note](../../proofs/ExtractedHeightGap.md) · [Source record (JSON)](../records/the-gap-invariant-after-extracting-the-height-power.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>
@@ -487,7 +507,9 @@ A single qualifying divisor on a least input on the matched placement excludes a
 
 An eligible prime 7 mod 16 is an extra hypothesis. On a surviving input the local calculations allow independent noninvariant Hilbert twist classes. They give no contradiction with the existence of a global three-power equality.
 
-[Catalogue entry](../../Results.md#a-forced-odd-prime-in-the-global-gap-curve-comparison) · [Related note](../../proofs/GapPrimeTraces.md) · [Lean (supporting steps)](../../lean/GapPrimeTraces.lean) · [Computation (supporting steps)](../../scripts/verify_gap_prime_traces.gp) · [Source record (JSON)](../records/different-trace-magnitudes-at-conjugate-gap-primes.json) · [Index](../CLAIMS.md)
+**Possible sources in related files** · [S004](../sources/s001.md#s004) [S057](../sources/s001.md#s057) [S085](../sources/s076.md#s085) [S137](../sources/s076.md#s137) [S141](../sources/s076.md#s141) [S160](../sources/s151.md#s160) [S279](../sources/s226.md#s279) [S291](../sources/s226.md#s291) [S295](../sources/s226.md#s295) [S301](../sources/s301.md#s301) [S316](../sources/s301.md#s316) [S332](../sources/s301.md#s332) [S452](../sources/s451.md#s452) [S596](../sources/s526.md#s596) [S613](../sources/s601.md#s613) [S614](../sources/s601.md#s614) [S631](../sources/s601.md#s631)
+
+[Catalogue entry](../../research/catalogue/part-03.md#a-forced-odd-prime-in-the-global-gap-curve-comparison) · [Related note](../../proofs/GapPrimeTraces.md) · [Lean (supporting steps)](../../lean/GapPrimeTraces.lean) · [Computation (supporting steps)](../../scripts/verify_gap_prime_traces.gp) · [Source record (JSON)](../records/different-trace-magnitudes-at-conjugate-gap-primes.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>
@@ -544,7 +566,9 @@ The equality gives an actual good prime among the divisors of fixed N for the si
 
 The least prime of a particular finer residue class is not supplied. Whether the trace at an actual forced prime distinguishes a particular target requires its marked point count.
 
-[Catalogue entry](../../Results.md#a-forced-odd-prime-in-the-global-gap-curve-comparison) · [Related note](../../proofs/GapPrimeTraces.md) · [Lean (supporting steps)](../../lean/GapPrimeTraces.lean) · [Source record (JSON)](../records/odd-primes-of-the-gap-invariant-in-every-placement.json) · [Index](../CLAIMS.md)
+**Possible sources in related files** · [S057](../sources/s001.md#s057) [S085](../sources/s076.md#s085) [S160](../sources/s151.md#s160)
+
+[Catalogue entry](../../research/catalogue/part-03.md#a-forced-odd-prime-in-the-global-gap-curve-comparison) · [Related note](../../proofs/GapPrimeTraces.md) · [Lean (supporting steps)](../../lean/GapPrimeTraces.lean) · [Source record (JSON)](../records/odd-primes-of-the-gap-invariant-in-every-placement.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>
@@ -592,7 +616,9 @@ This removes an explicit modular comparison tuple on a range of genuine three-po
 
 Passing the mod-16 and fourth-power filter does not establish trace equality. Passing all the exact finite tests does not establish a global residual isomorphism. The owner arithmetic and the higher powers have not forced every possible comparison to fail.
 
-[Catalogue entry](../../Results.md#a-forced-odd-prime-in-the-global-gap-curve-comparison) · [Related note](../../proofs/GapPrimeTraces.md) · [Lean (supporting steps)](../../lean/GapPrimeTraces.lean) · [Computation (supporting steps)](../../scripts/verify_gap_prime_traces.gp) · [Source record (JSON)](../records/the-endpoint-trace-test-for-the-dyadic-twist.json) · [Index](../CLAIMS.md)
+**Sources cited in the record** · [S160](../sources/s151.md#s160)
+
+[Catalogue entry](../../research/catalogue/part-03.md#a-forced-odd-prime-in-the-global-gap-curve-comparison) · [Related note](../../proofs/GapPrimeTraces.md) · [Lean (supporting steps)](../../lean/GapPrimeTraces.lean) · [Computation (supporting steps)](../../scripts/verify_gap_prime_traces.gp) · [Source record (JSON)](../records/the-endpoint-trace-test-for-the-dyadic-twist.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>
@@ -649,6 +675,8 @@ The fixed-right-base height theorem extends to a smooth summand even when the bo
 
 Neither K nor the least largest base prime has a known absolute bound for all Beal equalities. The indicated finite searches have not been performed.
 
+**Sources cited in the record** · [S206](../sources/s151.md#s206)
+
 [Read the note](../../proofs/PerfectPowerGap.md#a-height-cutoff-from-any-one-base) · [Lean (supporting steps)](../../lean/ThreePowers.lean) · [Source record (JSON)](../records/height-from-any-base-with-bounded-median.json) · [Index](../CLAIMS.md)
 
 <details>
@@ -699,6 +727,8 @@ This gives a finite search on a family beyond the bounded-median hypothesis. For
 
 The finite range has not been evaluated or discharged. No bound for the joint degree in terms of B₀ alone is supplied in the distinct-prime case. All three base supports may grow in the full conjecture.
 
+**Sources cited in the record** · [S091](../sources/s076.md#s091)
+
 [Read the note](../../proofs/PerfectPowerGap.md#a-catalan-cutoff-when-both-companion-exponents-vary) · [Lean (supporting steps)](../../lean/ThreePowers.lean) · [Source record (JSON)](../records/height-from-one-base-at-bounded-catalan-degree.json) · [Index](../CLAIMS.md)
 
 <details>
@@ -730,7 +760,7 @@ lake env lean lean/ThreePowers.lean
 
 - **Setting** · Consider any primitive positive A^r+B^s=C^u=H with integer labels r,s,u≥3 and R=rad(ABC). Allow all placements, heights and base multiplicities. Each base exceeds one. Write P(D) for the largest prime divisor of D and put P&#42;=min(P(A),P(B),P(C)).
 - **Additional condition** · Test the implication on candidates that fail R^156&lt;H^103. There is no a priori upper bound on P&#42;. For a chosen threshold B₀, the additional hypothesis P&#42;≤B₀ means at least one base uses only primes ≤B₀.
-- **Input** · For the original application to least-height candidates with reduced labels, failure requires one of three exceptional sets of sorted labels and rules out a rational half. The height proof also applies directly before exponent reduction and at any height. [Results.md](../../Results.md#the-radical-on-the-rational-half-branch)
+- **Input** · For the original application to least-height candidates with reduced labels, failure requires one of three exceptional sets of sorted labels and rules out a rational half. The height proof also applies directly before exponent reduction and at any height. [part-06.md](../../research/catalogue/part-06.md#the-radical-on-the-rational-half-branch)
 
 **Conclusion under these assumptions**
 
@@ -747,6 +777,8 @@ For each cutoff on P&#42; there are only effectively finitely many radical excep
 **What this argument left unresolved**
 
 No absolute bound on P&#42; is known. Growing primes in all three bases, the unsearched finite ranges for a fixed P&#42;, and the complementary radical regime remain unresolved.
+
+**Sources cited in the record** · [S206](../sources/s151.md#s206)
 
 [Read the note](../../proofs/PerfectPowerGap.md#a-height-cutoff-from-any-one-base) · [Lean (supporting steps)](../../lean/ThreePowers.lean) · [Source record (JSON)](../records/height-from-one-base-on-the-radical-exceptions.json) · [Index](../CLAIMS.md)
 
@@ -800,6 +832,8 @@ On this family the equation supplies the bound on the common exponent needed for
 
 The finite search has not been carried out. The other two labels may be distinct, and the largest prime of U has no absolute upper bound.
 
+**Sources cited in the record** · [S842](../sources/s826.md#s842)
+
 [Read the note](../../proofs/PerfectPowerGap.md#a-catalan-cutoff-when-both-companion-exponents-vary) · [Source record (JSON)](../records/height-from-one-base-opposite-equal-exponents.json) · [Index](../CLAIMS.md)
 
 <details>
@@ -842,6 +876,8 @@ This would give an effective finite search from the primes of a single base with
 **What this argument left unresolved**
 
 For distinct unbounded companions the equality supplies the common denominator N, but there is no bound here on the uncancelled degree at that same smooth base. A uniform estimate for these special Catalan points, or independent control of the degree or labels, would be needed. The rational case has an effective cutoff even for unbounded companion labels. If all three bases acquire larger primes that cutoff also varies.
+
+**Sources cited in the record** · [S158](../sources/s151.md#s158)
 
 [Read the note](../../proofs/PerfectPowerGap.md#a-catalan-cutoff-when-both-companion-exponents-vary) · [Source record (JSON)](../records/height-from-one-base-with-varying-companion-exponents.json) · [Index](../CLAIMS.md)
 
@@ -886,6 +922,8 @@ Even one base growing below the stated rate prevents unbounded radical-exception
 **What this argument left unresolved**
 
 The inequalities permit all three largest primes to grow together. Existence of any such equality remains open. No absolute height cutoff or exclusion of an entire Beal signature follows. The effective constants have not been evaluated numerically. The statement about every base requires the radical hypothesis. The binary form estimate on a chosen base opposite two cubes holds independently of it.
+
+**Sources cited in the record** · [S309](../sources/s301.md#s309) [S442](../sources/s376.md#s442)
 
 [Read the note](../../proofs/PerfectPowerGap.md#prime-growth-in-each-base-on-the-radical-exceptions) · [Lean (supporting steps)](../../lean/ThreePowers.lean) · [Source record (JSON)](../records/prime-divisor-growth-on-the-radical-exceptions.json) · [Index](../CLAIMS.md)
 
@@ -940,12 +978,14 @@ Bounding any one shared prime proves the two-label conclusion for that input. Th
 
 Above both cutoffs every odd prime on the shared inputs exceeds max(163,P(D)). The earlier cofactor restrictions also hold. If the third term is even, the shared p≥5 must divide it. For an odd third term it must avoid that term and its even shared root is divisible by 8. The signed squarefree residue tests must hold for p≡3 mod 4. Independent odd third labels s≥5 distinct from p remain. Even after principalization, there is no bound here uniform in p,s for the same integral Gauss generator with p^ε(a−b)=u^s and the fixed square classes. The universal two-label question stays open, as does the branch with no shared odd exponent.
 
-[Catalogue entry](../../Results.md#two-exponents-when-a-prime-label-is-shared) · [Related note](../../proofs/PerfectPowerGap.md) · [Source record (JSON)](../records/two-bounded-exponents-when-a-prime-label-is-shared.json) · [Index](../CLAIMS.md)
+**Sources cited in the record** · [S547](../sources/s526.md#s547)
+
+[Catalogue entry](../../research/catalogue/part-02.md#two-exponents-when-a-prime-label-is-shared) · [Related note](../../proofs/PerfectPowerGap.md) · [Source record (JSON)](../records/two-bounded-exponents-when-a-prime-label-is-shared.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>
 
-- **Written argument · support** · [Results.md](../../Results.md#two-exponents-when-a-prime-label-is-shared) — For every signed placement with a shared odd prime p&gt;2D, gives the simultaneous exact powers with prime correction epsilon determined by p dividing a−b. The proof uses both global powers, the third whole-power exponent, and even valuation away from D.
+- **Written argument · support** · [part-02.md](../../research/catalogue/part-02.md#two-exponents-when-a-prime-label-is-shared) — For every signed placement with a shared odd prime p&gt;2D, gives the simultaneous exact powers with prime correction epsilon determined by p dividing a−b. The proof uses both global powers, the third whole-power exponent, and even valuation away from D.
 - **Reference** · [maths-people.anu.edu.au](<https://maths-people.anu.edu.au/~brent/pd/rpb135.pdf#page=1>) — Gauss's polynomial identity, homogenized in the two integer bases, gives the two conjugate quadratic factors. The identity by itself gives no upper bound for p or s.
 - **Written argument · support** · [PerfectPowerGap.md](../../proofs/PerfectPowerGap.md#a-catalan-cutoff-when-both-companion-exponents-vary) — The previous height cutoff opposite two equal exponents assumes a bound on all primes of the remaining base. The present question leaves those primes unrestricted.
 - **Written argument · support** · [SharedPrimeGauss.md](../../proofs/SharedPrimeGauss.md#an-odd-multiplicity-prime-on-the-third-term) — An odd-multiplicity prime on the third term gives p≤(P(D)−1)/2 on the proved parity, depth, common-index and coefficient-residue ranges. This bounds two genuine labels at all heights on this union.
@@ -986,7 +1026,9 @@ These conditions reduce the problem to an effective finite search for the specif
 
 The right radical is free in the full conjecture, and summands of comparable size need not meet a fixed gap condition.
 
-[Catalogue entry](../../Results.md#when-the-right-hand-primes-give-a-finite-search) · [Related note](../../proofs/PerfectPowerGap.md) · [Source record (JSON)](../records/when-the-right-hand-primes-give-a-finite-search.json) · [Index](../CLAIMS.md)
+**Possible sources in related files** · [S091](../sources/s076.md#s091) [S206](../sources/s151.md#s206) [S269](../sources/s226.md#s269) [S316](../sources/s301.md#s316) [S442](../sources/s376.md#s442) [S456](../sources/s451.md#s456) [S618](../sources/s601.md#s618) [S725](../sources/s676.md#s725) [S791](../sources/s751.md#s791)
+
+[Catalogue entry](../../research/catalogue/part-09.md#when-the-right-hand-primes-give-a-finite-search) · [Related note](../../proofs/PerfectPowerGap.md) · [Source record (JSON)](../records/when-the-right-hand-primes-give-a-finite-search.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>
@@ -1019,7 +1061,9 @@ This bounds s independently of H for every fixed N of rank one and every first-d
 
 The larger summand 49 in the control is only a square. The coset construction preserves the four squarefree parts but supplies no new global roots. It leaves open a bound on the actual even depth for three genuine powers in nonzero kernel classes.
 
-[Catalogue entry](../../Results.md#rational-doubling-and-the-even-exponent-on-the-gap-curve) · [Related note](../../proofs/SummandGapDoubling.md) · [Lean (supporting steps)](../../lean/SummandGapDoubling.lean) · [Computation (supporting steps)](../../scripts/verify_summand_gap_doubling.gp) · [Source record (JSON)](../records/first-dyadic-digit-on-the-summand-gap-curve.json) · [Index](../CLAIMS.md)
+**Sources cited in the record** · [S130](../sources/s076.md#s130)
+
+[Catalogue entry](../../research/catalogue/part-03.md#rational-doubling-and-the-even-exponent-on-the-gap-curve) · [Related note](../../proofs/SummandGapDoubling.md) · [Lean (supporting steps)](../../lean/SummandGapDoubling.lean) · [Computation (supporting steps)](../../scripts/verify_summand_gap_doubling.gp) · [Source record (JSON)](../records/first-dyadic-digit-on-the-summand-gap-curve.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>
@@ -1070,7 +1114,9 @@ Every primitive counterexample supplies this indivisibility at its own N. At ran
 
 In higher rank nondivisibility also holds for whole nonzero classes of arbitrarily deep ordinary points. Bounding depth there requires further information from the three integer powers.
 
-[Catalogue entry](../../Results.md#rational-doubling-and-the-even-exponent-on-the-gap-curve) · [Related note](../../proofs/SummandGapDoubling.md) · [Lean (supporting steps)](../../lean/SummandGapDoubling.lean) · [Source record (JSON)](../records/no-rational-half-on-the-summand-gap-curve.json) · [Index](../CLAIMS.md)
+**Sources cited in the record** · [S160](../sources/s151.md#s160)
+
+[Catalogue entry](../../research/catalogue/part-03.md#rational-doubling-and-the-even-exponent-on-the-gap-curve) · [Related note](../../proofs/SummandGapDoubling.md) · [Lean (supporting steps)](../../lean/SummandGapDoubling.lean) · [Source record (JSON)](../records/no-rational-half-on-the-summand-gap-curve.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>
@@ -1118,7 +1164,9 @@ A sequence with H tending to infinity at fixed N needs all three least labels te
 
 The fixed-power theorem invokes Faltings and supplies no computable height cutoff here. In higher-rank nonzero first-digit-zero classes the three actual labels can still be unbounded as far as this argument shows.
 
-[Catalogue entry](../../Results.md#rational-doubling-and-the-even-exponent-on-the-gap-curve) · [Related note](../../proofs/SummandGapDoubling.md) · [Lean (supporting steps)](../../lean/SummandGapDoubling.lean) · [Computation (supporting steps)](../../scripts/verify_summand_gap_doubling.gp) · [Source record (JSON)](../records/one-bounded-label-gives-finite-heights-on-the-summand-gap-curve.json) · [Index](../CLAIMS.md)
+**Sources cited in the record** · [S229](../sources/s226.md#s229)
+
+[Catalogue entry](../../research/catalogue/part-03.md#rational-doubling-and-the-even-exponent-on-the-gap-curve) · [Related note](../../proofs/SummandGapDoubling.md) · [Lean (supporting steps)](../../lean/SummandGapDoubling.lean) · [Computation (supporting steps)](../../scripts/verify_summand_gap_doubling.gp) · [Source record (JSON)](../records/one-bounded-label-gives-finite-heights-on-the-summand-gap-curve.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>
@@ -1170,7 +1218,9 @@ At fixed N every odd prime on Y gives a height-independent exponent bound in ter
 
 For sf(Y)=1 or 2, all odd divisors of Y have even multiplicity and are prime to N. The pure dyadic and other smooth-term cases already have height bounds. In the remaining higher-rank cases the three powers have yet to bound an odd divisor of Y or independently bound a label. Every mixed dyadic pole at large s retains residual inertia. A computable exponent cutoff on all fields also needs effective control of exceptional nonmodular j-invariants or independent modularity. Fixed-N finiteness does not eliminate isolated counterexamples or varying N.
 
-[Catalogue entry](../../Results.md#the-smaller-summands-exponent-from-three-square-roots) · [Related note](../../proofs/SummandGapDoubling.md) · [Source record (JSON)](../records/the-smaller-summand-exponent-from-three-square-roots.json) · [Index](../CLAIMS.md)
+**Sources cited in the record** · [S209](../sources/s151.md#s209)
+
+[Catalogue entry](../../research/catalogue/part-03.md#the-smaller-summands-exponent-from-three-square-roots) · [Related note](../../proofs/SummandGapDoubling.md) · [Source record (JSON)](../records/the-smaller-summand-exponent-from-three-square-roots.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>
@@ -1224,7 +1274,9 @@ At every even height at least two actual labels obey this rate, since two odd sq
 
 Every square odd term is coprime to N by primitivity. Bounding its label this way would need a separately supplied prime on that same term. A divisor confined to X−Y gives no term label. Height-free bounds and control of the squarefree part of the gap remain open.
 
-[Catalogue entry](../../Results.md#the-even-exponent-on-the-curve-from-the-summand-difference) · [Related note](../../proofs/SummandGapValuation.md) · [Source record (JSON)](../records/nonsquare-odd-term-exponents-on-the-summand-gap-curve.json) · [Index](../CLAIMS.md)
+**Sources cited in the record** · [S130](../sources/s076.md#s130)
+
+[Catalogue entry](../../research/catalogue/part-03.md#the-even-exponent-on-the-curve-from-the-summand-difference) · [Related note](../../proofs/SummandGapValuation.md) · [Source record (JSON)](../records/nonsquare-odd-term-exponents-on-the-summand-gap-curve.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>
@@ -1261,7 +1313,9 @@ The even power unconditionally rules out a rational half, including for all rati
 
 For rank ρ≥2, an unbounded even depth would have to occur in one of the 2^(ρ−1)−1 nonzero classes with first digit zero. All these classes pass the rational nondivisibility tests and have ordinary representatives at every deeper logarithm valuation, preserving the chart and squarefree allocation. A uniform height-independent bound or exclusion still needs the three global roots on those representatives. The two-power control makes no claim of a Beal counterexample. Fixed-label denominator finiteness is ineffective, and N includes the squarefree contribution of X−Y.
 
-[Catalogue entry](../../Results.md#rational-doubling-and-the-even-exponent-on-the-gap-curve) · [Related note](../../proofs/SummandGapValuation.md) · [Computation (supporting steps)](../../scripts/verify_summand_gap_doubling.gp) · [Source record (JSON)](../records/rational-doubling-and-the-even-exponent-on-the-gap-curve.json) · [Index](../CLAIMS.md)
+**Sources cited in the record** · [S229](../sources/s226.md#s229) [S603](../sources/s601.md#s603)
+
+[Catalogue entry](../../research/catalogue/part-03.md#rational-doubling-and-the-even-exponent-on-the-gap-curve) · [Related note](../../proofs/SummandGapValuation.md) · [Computation (supporting steps)](../../scripts/verify_summand_gap_doubling.gp) · [Source record (JSON)](../records/rational-doubling-and-the-even-exponent-on-the-gap-curve.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>
@@ -1315,6 +1369,8 @@ At bounded q this gives a finite effective range for every fixed exponent on any
 
 F depends on the available exponent k as well as q. No finite remainder was enumerated. For unbounded q and k the theorem gives a growth constraint and no absolute height bound.
 
+**Sources cited in the record** · [S625](../sources/s601.md#s625)
+
 [Read the note](../../proofs/ThreePowers.md#height-from-the-least-inverse-denominator) · [Lean (supporting steps)](../../lean/ThreePowers.lean) · [Source record (JSON)](../records/bounded-power-at-a-bounded-inverse-denominator.json) · [Index](../CLAIMS.md)
 
 <details>
@@ -1358,6 +1414,8 @@ The equal-exponent binomial Thue theorem, applied to a pair actually supplied by
 **What this argument left unresolved**
 
 At fixed q this leaves a finite unsearched range for pairs with a common power. If the three maximal power exponents are pairwise coprime and their least prime factors are unbounded, the common-exponent hypothesis is unavailable.
+
+**Sources cited in the record** · [S438](../sources/s376.md#s438) [S441](../sources/s376.md#s441)
 
 [Read the note](../../proofs/ThreePowers.md#when-two-terms-share-a-power-exponent) · [Lean (supporting steps)](../../lean/ThreePowers.lean) · [Source record (JSON)](../records/common-powers-at-a-bounded-inverse-denominator.json) · [Index](../CLAIMS.md)
 
@@ -1409,7 +1467,9 @@ At fixed N the height is at least exp(exp(s v₂(w)/C(N)−1))/3. A rank-zero ga
 
 No unconditional algorithm producing this constant from N alone is obtained. Proposition 4.3 uses basis heights and the conversion to H uses a positive lower bound for the least height-pairing eigenvalue. The equation gives a nontorsion point, without certifying a basis. Neither H nor sf(X−Y) is bounded here in terms of sf(XYH).
 
-[Catalogue entry](../../Results.md#the-even-exponent-on-the-curve-from-the-summand-difference) · [Related note](../../proofs/ThreePowers.md) · [Lean (supporting steps)](../../lean/SummandGapValuation.lean) · [Computation (supporting steps)](../../scripts/verify_summand_gap_valuation.gp) · [Source record (JSON)](../records/even-term-valuation-on-the-summand-gap-curve.json) · [Index](../CLAIMS.md)
+**Sources cited in the record** · [S130](../sources/s076.md#s130)
+
+[Catalogue entry](../../research/catalogue/part-03.md#the-even-exponent-on-the-curve-from-the-summand-difference) · [Related note](../../proofs/ThreePowers.md) · [Lean (supporting steps)](../../lean/SummandGapValuation.lean) · [Computation (supporting steps)](../../scripts/verify_summand_gap_valuation.gp) · [Source record (JSON)](../records/even-term-valuation-on-the-summand-gap-curve.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>
@@ -1459,6 +1519,8 @@ A prospective primitive counterexample with a larger exponent product than the c
 
 When the pair involving H has an unbounded remainder and u/min(r,s) grows, the general estimate still contains a logarithm. The actual equality would need a further restriction to yield the unrestricted linear cutoff. This argument supplies no absolute height bound.
 
+**Sources cited in the record** · [S192](../sources/s151.md#s192) [S195](../sources/s151.md#s195) [S441](../sources/s376.md#s441)
+
 [Read the note](../../proofs/ThreePowers.md#the-two-largest-exponents-near-equal-summands) · [Lean (supporting steps)](../../lean/ThreePowers.lean) · [Source record (JSON)](../records/exponent-remainders-for-near-equal-summands.json) · [Index](../CLAIMS.md)
 
 <details>
@@ -1507,6 +1569,8 @@ A proof would give a finite computable search for every fixed Q₀. In an unboun
 
 At fixed q≥3, any sequence with H→∞ would eventually require pairwise coprime maximal power exponents with all their prime divisors tending to infinity. Bounded q leaves unknown whether the two further integer powers can occur at such heights on the original affine progression, before imposing the control’s valuation-one conditions. The exact field-degree calculation obstructs the fixed-field Catalan application. The local examples test fewer conditions than a counterexample. Unbounded q is outside the proposed implication.
 
+**Sources cited in the record** · [S625](../sources/s601.md#s625)
+
 [Read the note](../../proofs/ThreePowers.md#what-the-three-unit-differences-leave-open) · [Source record (JSON)](../records/height-from-the-least-inverse-denominator.json) · [Index](../CLAIMS.md)
 
 <details>
@@ -1549,6 +1613,8 @@ This would exclude any equality with both D≤H^(1−ε) and e₂e₃&gt;C(ε) l
 
 For distinct labels, no pure dyadic base and a largest pair involving H, its exponent remainder and u/min(r,s) can both grow in these inequalities. The bound for integer equalities with no residual logarithm still needs an independent restriction or a stronger estimate. Equalities with D&gt;H^(1−ε) are outside the question.
 
+**Sources cited in the record** · [S791](../sources/s751.md#s791)
+
 [Read the note](../../proofs/ThreePowers.md#the-two-largest-exponents-near-equal-summands) · [Source record (JSON)](../records/largest-exponent-pair-near-equal-summands.json) · [Index](../CLAIMS.md)
 
 <details>
@@ -1588,6 +1654,8 @@ A proof excludes the entire range T&#42;&gt;K across varying signatures and heig
 **What this argument left unresolved**
 
 A large T&#42; can still have both odd bases at the same shallow dyadic depth, log(w)/v₂(w) large, and large prime factors carrying nearly all three terms. No single-solution estimate tested here excludes that configuration uniformly. A second exponent vector on the same bases is not supplied. The unrestricted claim is neither proved nor refuted.
+
+**Possible sources in related files** · [S013](../sources/s001.md#s013) [S015](../sources/s001.md#s015) [S119](../sources/s076.md#s119) [S158](../sources/s151.md#s158) [S161](../sources/s151.md#s161) [S165](../sources/s151.md#s165) [S192](../sources/s151.md#s192) [S195](../sources/s151.md#s195) [S309](../sources/s301.md#s309) [S311](../sources/s301.md#s311) [S316](../sources/s301.md#s316) [S331](../sources/s301.md#s331) [S437](../sources/s376.md#s437) [S438](../sources/s376.md#s438) [S441](../sources/s376.md#s441) [S458](../sources/s451.md#s458) [S539](../sources/s526.md#s539) [S568](../sources/s526.md#s568) [S569](../sources/s526.md#s569) [S572](../sources/s526.md#s572) [S607](../sources/s601.md#s607) [S611](../sources/s601.md#s611) [S616](../sources/s601.md#s616) [S617](../sources/s601.md#s617) [S625](../sources/s601.md#s625) [S671](../sources/s601.md#s671) [S675](../sources/s601.md#s675) [S690](../sources/s676.md#s690) [S708](../sources/s676.md#s708) [S742](../sources/s676.md#s742) [S791](../sources/s751.md#s791) [S835](../sources/s826.md#s835)
 
 [Read the note](../../proofs/ThreePowers.md#what-the-estimates-allow-at-equal-depths) · [Source record (JSON)](../records/least-exponent-product-against-height.json) · [Index](../CLAIMS.md)
 
@@ -1633,6 +1701,8 @@ This excludes actual equality throughout a range of exponent products with all l
 
 The ratio G can grow when the odd parts of the even base grow and the two odd bases have equal shallow depth. Even the linear subrange permits arbitrarily large heights below its exponent-product cutoff. No individual primitive equality or full signature has been resolved by this comparison.
 
+**Sources cited in the record** · [S617](../sources/s601.md#s617)
+
 [Read the note](../../proofs/ThreePowers.md#the-two-smallest-exponents-and-the-height) · [Lean (supporting steps)](../../lean/ThreePowers.lean) · [Source record (JSON)](../records/least-exponent-product-at-common-dyadic-depth.json) · [Index](../CLAIMS.md)
 
 <details>
@@ -1677,6 +1747,8 @@ A positive result would transfer to actual equalities. The refutation proves tha
 **What this argument left unresolved**
 
 The examples have nonzero defect, Z/H→0 for the smaller summand, and r/k→∞. A linear bound for genuine equalities, or for the stricter relaxation with comparable labels and both summands in the middle third, remains open here. When min(X,Y)&lt;2^(kβ+2), size and divisibility force exact equality and give no independent contradiction.
+
+**Sources cited in the record** · [S611](../sources/s601.md#s611) [S708](../sources/s676.md#s708)
 
 [Read the note](../../proofs/ThreePowers.md#the-full-congruence-at-two-and-the-real-sizes) · [Lean (supporting steps)](../../lean/ThreePowers.lean) · [Source record (JSON)](../records/least-exponent-product-at-full-dyadic-precision.json) · [Index](../CLAIMS.md)
 

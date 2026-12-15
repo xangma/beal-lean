@@ -58,6 +58,8 @@ The two units have no support over Z away from k, even on the branch without a g
 
 Estimate h(t) independently with at most polynomial dependence on m for fixed k and d. The norms at rank two are independent of the bases. The square control lacks a third reduced power and the inequalities provide no new Beal exclusion.
 
+**Sources cited in the record** · [S728](../sources/s676.md#s728)
+
 [Read the note](../../proofs/BinomialDifferenceUnits.md#degree-and-recovery-under-a-missing-root) · [Computation (supporting steps)](../../scripts/verify_binomial_difference_units.py) · [Source record (JSON)](../records/height-of-the-binomial-difference-ratio.json) · [Index](../CLAIMS.md)
 
 <details>
@@ -111,6 +113,8 @@ This separates the case of independent rectangle classes from one in which their
 
 Larger p beyond the counting inequality and deep divisibility of either outside base remain. This test is necessary only.
 
+**Possible sources in related files** · [S653](../sources/s601.md#s653)
+
 [Read the note](../../proofs/BinomialFactorGrid.md#a-local-test-independent-of-irreducibility) · [Computation (claim)](../../scripts/verify_binomial_grid.py) · [Source record (JSON)](../records/finite-logarithm-test-for-rectangles.json) · [Index](../CLAIMS.md)
 
 <details>
@@ -159,6 +163,8 @@ Counting the two ordinary reductions together with their common refinement canno
 **What this argument left unresolved**
 
 The equality does not yet force a relation in this grid. The list calculation gives no height bound when every summand has full dimension.
+
+**Possible sources in related files** · [S653](../sources/s601.md#s653)
 
 [Read the note](../../proofs/BinomialFactorGrid.md#independence-when-both-radicals-are-irrational) · [Computation (supporting steps)](../../scripts/verify_binomial_grid.py) · [Source record (JSON)](../records/independence-in-a-binomial-factor-grid.json) · [Index](../CLAIMS.md)
 
@@ -210,6 +216,8 @@ The condition m&gt;4k² now forces an order prime on the selected base in the gl
 **What this argument left unresolved**
 
 The equation supplies the ideal valuations but has not been shown to force the global root. The residue order alone bounds m by 2P&#42;^(k−1), which still allows a nonlinear power of P&#42; in the signed height estimate. The proof gives no contradiction for all heights.
+
+**Sources cited in the record** · [S506](../sources/s451.md#s506) [S508](../sources/s451.md#s508) [S510](../sources/s451.md#s510)
 
 [Read the note](../../proofs/BinomialFactorOrders.md#statement-at-every-height) · [Lean (supporting steps)](../../lean/BinomialFactorOrders.lean) · [Source record (JSON)](../records/mass-of-order-primes-from-a-binomial-factor-root.json) · [Index](../CLAIMS.md)
 
@@ -273,7 +281,9 @@ A forced nonzero kernel would give a class-group constraint in the missing-root 
 
 The kernel is now computable at the point. For example full translations with gcd(k,Z)&gt;1 force zero kernel, whereas gcd(k,Z)=1 with a v&#95;m(U)&gt;k or m² dividing V leaves the whole nonzero span. No proof forces a nonzero kernel in general, or exhibits a primitive three-power equality with zero kernel. In the smaller modules the global activity of the locally surviving constituents still matters.
 
-[Catalogue entry](../../Results.md#order-primes-from-a-binomial-factor-root) · [Related note](../../proofs/BinomialFactorOrders.md) · [Source record (JSON)](../records/unramified-combinations-of-binomial-factor-ratios.json) · [Index](../CLAIMS.md)
+**Possible sources in related files** · [S506](../sources/s451.md#s506) [S508](../sources/s451.md#s508) [S510](../sources/s451.md#s510) [S603](../sources/s601.md#s603) [S727](../sources/s676.md#s727)
+
+[Catalogue entry](../../research/catalogue/part-04.md#order-primes-from-a-binomial-factor-root) · [Related note](../../proofs/BinomialFactorOrders.md) · [Source record (JSON)](../records/unramified-combinations-of-binomial-factor-ratios.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>
@@ -317,6 +327,8 @@ The cost of the largest exponent is absorbed under a relation involving both fac
 **What this argument left unresolved**
 
 No uniform bound in the least of the largest base primes follows here. Extraction is not guaranteed and is obstructed in a large range.
+
+**Sources cited in the record** · [S626](../sources/s601.md#s626)
 
 [Read the note](../../proofs/BinomialGridHeight.md#four-points-suffice-for-the-height) · [Computation (supporting steps)](../../scripts/verify_binomial_grid.py) · [Source record (JSON)](../records/height-from-binomial-rectangle-roots.json) · [Index](../CLAIMS.md)
 
@@ -373,6 +385,8 @@ Any large primitive equality satisfying the rectangle hypothesis has large suppo
 
 Neither an upper bound for the available primes nor an unconditional rectangle relation has been proved.
 
+**Possible sources in related files** · [S626](../sources/s601.md#s626)
+
 [Read the note](../../proofs/BinomialGridHeight.md#projecting-away-both-margins) · [Computation (supporting steps)](../../scripts/verify_binomial_grid.py) · [Source record (JSON)](../records/prime-divisors-from-binomial-rectangle-roots.json) · [Index](../CLAIMS.md)
 
 <details>
@@ -426,6 +440,8 @@ Controls the number of possible three-power equalities with one prescribed prime
 **What this argument left unresolved**
 
 A first or isolated point has no comparator. The sharper uniform height estimate and the case of unrestricted supports remain open.
+
+**Sources cited in the record** · [S207](../sources/s151.md#s207)
 
 [Read the note](../../proofs/BinomialHeightGap.md) · [Computation (supporting steps)](../../scripts/verify_binomial_height_gap.py) · [Source record (JSON)](../records/height-gap-for-two-binomial-ratios.json) · [Index](../CLAIMS.md)
 
@@ -580,6 +596,8 @@ With gcd(k,Z)=1 and either a v&#95;m(U)&gt;k or m² dividing V the missing root 
 
 A nonzero kernel on every actual input would require excluding the zero-kernel patterns or forcing an active passing component in the reducible cases. This gives neither the realization of any such pattern by a counterexample nor a class number bound, an order prime on U or an exclusion of Beal equalities.
 
+**Sources cited in the record** · [S603](../sources/s601.md#s603) [S727](../sources/s676.md#s727)
+
 [Read the note](../../proofs/BinomialRatioInertia.md#exact-test-at-every-height) · [Lean (supporting steps)](../../lean/BinomialRatioInertia.lean) · [Source record (JSON)](../records/global-rank-and-inertia-of-the-binomial-ratio-span.json) · [Index](../CLAIMS.md)
 
 <details>
@@ -643,6 +661,8 @@ The explicit dependence on m in the double logarithm improves from cubic to m² 
 **What this argument left unresolved**
 
 Relative degree m² is possible on the relaxed square control. The proof uses the support of the selected power but needs no lower bound on a. A uniform estimate avoiding positive powers of m in the double logarithm and an argument when all supports grow are missing.
+
+**Sources cited in the record** · [S207](../sources/s151.md#s207) [S497](../sources/s451.md#s497) [S626](../sources/s601.md#s626)
 
 [Read the note](../../proofs/BinomialUnitHeight.md) · [Computation (supporting steps)](../../scripts/verify_binomial_difference_units.py) · [Source record (JSON)](../records/quadratic-companion-cost-for-three-powers.json) · [Index](../CLAIMS.md)
 
@@ -751,6 +771,8 @@ Proves the requested double logarithm throughout the specified global-root branc
 
 The equality has not supplied a common class for three factors. In particular the double logarithm without any global class hypothesis at the minimizing base remains open.
 
+**Sources cited in the record** · [S206](../sources/s151.md#s206) [S623](../sources/s601.md#s623) [S626](../sources/s601.md#s626)
+
 [Read the note](../../proofs/GlobalRootHeight.md) · [Computation (supporting steps)](../../scripts/verify_global_root_height.py) · [Source record (JSON)](../records/double-log-height-from-three-binomial-factors.json) · [Index](../CLAIMS.md)
 
 <details>
@@ -810,6 +832,8 @@ Improves the quadratic dependence on the smaller companion degree for the triple
 
 The factor m in the double logarithm estimate remains. At fixed radical share the new result still permits P&#95;&#42; to grow without bound.
 
+**Possible sources in related files** · [S014](../sources/s001.md#s014) [S150](../sources/s076.md#s150) [S206](../sources/s151.md#s206) [S560](../sources/s526.md#s560) [S623](../sources/s601.md#s623) [S626](../sources/s601.md#s626)
+
 [Read the note](../../proofs/PrimeDegreeLattice.md#consequence-for-the-triple-logarithm) · [Computation (supporting steps)](../../scripts/verify_prime_degree_lattice.py) · [Source record (JSON)](../records/linear-degree-cost-for-the-triple-logarithm.json) · [Index](../CLAIMS.md)
 
 <details>
@@ -860,6 +884,8 @@ Controls the larger companion exponent using one term’s support and the smalle
 **What this argument left unresolved**
 
 The bound grows with k and with the prime support. It does not give an absolute exponent cutoff or exclude any whole reduced signature by itself.
+
+**Sources cited in the record** · [S014](../sources/s001.md#s014) [S150](../sources/s076.md#s150) [S206](../sources/s151.md#s206) [S560](../sources/s526.md#s560)
 
 [Read the note](../../proofs/PrimeDegreeLattice.md) · [Computation (supporting steps)](../../scripts/verify_prime_degree_lattice.py) · [Source record (JSON)](../records/prime-exponent-cutoff-in-reduced-degrees.json) · [Index](../CLAIMS.md)
 
@@ -915,6 +941,8 @@ Excludes N=m^e in all placements for the 57 pairs under the exponent assumptions
 
 The table does not establish the rank or class hypotheses for arbitrary primes. Multipliers with enough prime powers passing the factor test remain possible. This does not treat general selected bases.
 
+**Possible sources in related files** · [S550](../sources/s526.md#s550) [S588](../sources/s526.md#s588)
+
 [Read the note](../../proofs/RamifiedBinomialClasses.md) · [Computation (supporting steps)](../../scripts/verify_ramified_classes.gp) · [Source record (JSON)](../records/ramified-binomial-classes-and-distinct-reductions.json) · [Index](../CLAIMS.md)
 
 <details>
@@ -962,6 +990,8 @@ Forces partial coincidences beyond the split case at explicit large height, so t
 **What this argument left unresolved**
 
 Requires extraction in the original field and a large height. No bound is obtained on the available number of primes of the prescribed types.
+
+**Possible sources in related files** · [S550](../sources/s526.md#s550) [S588](../sources/s526.md#s588)
 
 [Read the note](../../proofs/RequiredBinomialReductions.md) · [Computation (supporting steps)](../../scripts/verify_binomial_chords.py) · [Source record (JSON)](../records/required-binomial-reductions-on-both-terms.json) · [Index](../CLAIMS.md)
 
@@ -1015,6 +1045,8 @@ The full selected-base divisibilities give an explicit separation bound for of d
 **What this argument left unresolved**
 
 The area estimate allows individual lattice points of smaller size. A better second approximation, unexpected common factors or a different construction may still yield a height estimate. The unrestricted double-log rate and Beal remain open.
+
+**Possible sources in related files** · [S093](../sources/s076.md#s093) [S191](../sources/s151.md#s191)
 
 [Read the note](../../proofs/SimultaneousBinomial.md#decision) · [Lean (supporting steps)](../../lean/SimultaneousBinomial.lean) · [Computation (supporting steps)](../../scripts/verify_binomial_gap.py) · [Source record (JSON)](../records/determinant-cost-of-the-simultaneous-binomial-approximations.json) · [Index](../CLAIMS.md)
 
@@ -1077,6 +1109,8 @@ For Beal, an effective upper bound L≤(m−1)h(y)+exp(C k^c log rad N+C log m) 
 
 The direct comparison gives coefficient m on h(y). An effective saving with the required error is open.
 
+**Sources cited in the record** · [S507](../sources/s451.md#s507)
+
 [Read the note](../../proofs/SingleBinomialApproximation.md) · [Source record (JSON)](../records/small-targets-for-one-binomial-ratio.json) · [Index](../CLAIMS.md)
 
 <details>
@@ -1117,6 +1151,8 @@ Gives an all-height necessary condition on two equal labels. For two cubes with 
 **What this argument left unresolved**
 
 No upper bound on the forced primes. Extraction is not automatic for general k. The cubic application here assumes 3∤Z.
+
+**Possible sources in related files** · [S479](../sources/s451.md#s479) [S546](../sources/s526.md#s546)
 
 [Read the note](../../proofs/SplitBinomialChords.md) · [Computation (supporting steps)](../../scripts/verify_binomial_chords.py) · [Source record (JSON)](../records/asymmetric-coincidences-at-equal-exponents.json) · [Index](../CLAIMS.md)
 
@@ -1167,6 +1203,8 @@ On the root branch this forces prime powers with prescribed Frobenius types on b
 **What this argument left unresolved**
 
 The root condition can fail. The inequalities alone do not force partial coincidences or prohibit large products of primes with permitted splitting.
+
+**Possible sources in related files** · [S206](../sources/s151.md#s206) [S326](../sources/s301.md#s326) [S623](../sources/s601.md#s623) [S626](../sources/s601.md#s626)
 
 [Read the note](../../proofs/TwoBinomialDiscriminants.md) · [Computation (supporting steps)](../../scripts/verify_binomial_chords.py) · [Source record (JSON)](../records/two-discriminants-and-partial-coincidences.json) · [Index](../CLAIMS.md)
 
@@ -1223,7 +1261,7 @@ This restricts primitive Beal equalities in the shallow integral-root case to on
 
 Whether a primitive nonunit three-power equality can realize the surviving residue class remains open. This gives no general unramified class.
 
-[Catalogue entry](../../Results.md#shallow-congruence-for-an-integral-binomial-root) · [Lean (claim)](../../lean/ShallowRatio.lean) · [Source record (JSON)](../records/shallow-congruence-for-an-integral-binomial-root.json) · [Index](../CLAIMS.md)
+[Catalogue entry](../../research/catalogue/part-11.md#shallow-congruence-for-an-integral-binomial-root) · [Lean (claim)](../../lean/ShallowRatio.lean) · [Source record (JSON)](../records/shallow-congruence-for-an-integral-binomial-root.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>

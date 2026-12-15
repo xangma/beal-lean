@@ -59,7 +59,9 @@ The necessary test bounds the number of triples for each specified set of bases.
 
 The bases can vary, and some congruence survivors need not satisfy equality.
 
-[Catalogue entry](../../Results.md#base-sizes-and-balanced-powers) · [Related note](../../proofs/BalancedCharacters.md) · [Source record (JSON)](../records/four-balanced-exponent-triples-for-fixed-bases.json) · [Index](../CLAIMS.md)
+**Possible sources in related files** · [S161](../sources/s151.md#s161) [S320](../sources/s301.md#s320) [S321](../sources/s301.md#s321) [S458](../sources/s451.md#s458) [S493](../sources/s451.md#s493) [S773](../sources/s751.md#s773)
+
+[Catalogue entry](../../research/catalogue/part-11.md#base-sizes-and-balanced-powers) · [Related note](../../proofs/BalancedCharacters.md) · [Source record (JSON)](../records/four-balanced-exponent-triples-for-fixed-bases.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>
@@ -91,7 +93,9 @@ Insufficient class-group quotients at even one eligible depth exclude all corres
 
 At some bases the depth range is empty. A general upper bound on the relevant quotients is still needed.
 
-[Catalogue entry](../../Results.md#a-class-group-test-at-every-large-prime-dividing-the-even-base) · [Related note](../../proofs/CofactorReciprocity.md) · [Source record (JSON)](../records/a-class-group-test-at-every-large-prime-dividing-the-even-base.json) · [Index](../CLAIMS.md)
+**Possible sources in related files** · [S004](../sources/s001.md#s004) [S727](../sources/s676.md#s727) [S731](../sources/s676.md#s731) [S824](../sources/s751.md#s824)
+
+[Catalogue entry](../../research/catalogue/part-10.md#a-class-group-test-at-every-large-prime-dividing-the-even-base) · [Related note](../../proofs/CofactorReciprocity.md) · [Source record (JSON)](../records/a-class-group-test-at-every-large-prime-dividing-the-even-base.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>
@@ -123,7 +127,9 @@ This can exclude candidate fields even when individual local parameters exist.
 
 Surviving fields still need a global point with three integral powers. Sufficiently large good primes individually allow the local conditions.
 
-[Catalogue entry](../../Results.md#what-one-rational-parameter-forces) · [Related note](../../proofs/ConjugateFrobenius.md) · [Source record (JSON)](../records/what-one-rational-parameter-forces.json) · [Index](../CLAIMS.md)
+**Possible sources in related files** · [S021](../sources/s001.md#s021) [S149](../sources/s076.md#s149) [S223](../sources/s151.md#s223) [S232](../sources/s226.md#s232) [S469](../sources/s451.md#s469) [S663](../sources/s601.md#s663) [S678](../sources/s676.md#s678) [S706](../sources/s676.md#s706)
+
+[Catalogue entry](../../research/catalogue/part-09.md#what-one-rational-parameter-forces) · [Related note](../../proofs/ConjugateFrobenius.md) · [Source record (JSON)](../records/what-one-rational-parameter-forces.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>
@@ -154,7 +160,9 @@ This eliminates composite indices without restricting relative summand size and 
 
 Index one, and the prime-index cases where the smaller pair loses a power, remain. A general right base need not be dyadic.
 
-[Catalogue entry](../../Results.md#the-dyadic-index-is-one-or-a-single-large-prime) · [Related note](../../proofs/DyadicCoordinateIndex.md) · [Source record (JSON)](../records/the-dyadic-index-is-one-or-a-single-large-prime.json) · [Index](../CLAIMS.md)
+**Possible sources in related files** · [S206](../sources/s151.md#s206) [S574](../sources/s526.md#s574) [S644](../sources/s601.md#s644)
+
+[Catalogue entry](../../research/catalogue/part-09.md#the-dyadic-index-is-one-or-a-single-large-prime) · [Related note](../../proofs/DyadicCoordinateIndex.md) · [Source record (JSON)](../records/the-dyadic-index-is-one-or-a-single-large-prime.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>
@@ -186,6 +194,8 @@ Every hypothetical counterexample belongs to some fixed finite prime family in t
 **What this argument left unresolved**
 
 The bound need not be attained. It neither produces a first move from a given equality nor excludes an equality by itself. The existence or absence of primitive three-power equalities and the effect of other arithmetic operations remain open.
+
+**Sources cited in the record** · [S332](../sources/s301.md#s332) [S484](../sources/s451.md#s484) [S603](../sources/s601.md#s603) [S610](../sources/s601.md#s610)
 
 [Read the note](../../proofs/DyadicQuadraticMoves.md) · [Lean (supporting steps)](../../lean/DyadicQuadraticMoves.lean) · [Computation (supporting steps)](../../scripts/verify_dyadic_quadratic_moves.py) · [Source record (JSON)](../records/at-most-four-dyadic-moves-between-three-power-equalities.json) · [Index](../CLAIMS.md)
 
@@ -246,7 +256,9 @@ The same divisors must occur at any height and for every prime p in this fixed o
 
 These divisibilities alone allow infinitely many bases C.
 
-[Catalogue entry](../../Results.md#varying-the-right-exponent) · [Related note](../../proofs/EvenRightBase.md) · [Source record (JSON)](../records/forced-right-divisors-in-three-five-p.json) · [Index](../CLAIMS.md)
+**Possible sources in related files** · [S070](../sources/s001.md#s070) [S096](../sources/s076.md#s096) [S103](../sources/s076.md#s103) [S142](../sources/s076.md#s142) [S193](../sources/s151.md#s193) [S249](../sources/s226.md#s249) [S256](../sources/s226.md#s256) [S258](../sources/s226.md#s258) [S260](../sources/s226.md#s260) [S299](../sources/s226.md#s299) [S304](../sources/s301.md#s304) [S328](../sources/s301.md#s328) [S333](../sources/s301.md#s333) [S338](../sources/s301.md#s338) [S352](../sources/s301.md#s352) [S428](../sources/s376.md#s428) [S486](../sources/s451.md#s486) [S557](../sources/s526.md#s557) [S641](../sources/s601.md#s641) [S643](../sources/s601.md#s643) [S651](../sources/s601.md#s651) [S652](../sources/s601.md#s652) [S749](../sources/s676.md#s749) [S750](../sources/s676.md#s750) [S751](../sources/s751.md#s751) [S752](../sources/s751.md#s752) [S753](../sources/s751.md#s753) [S755](../sources/s751.md#s755) [S757](../sources/s751.md#s757) [S780](../sources/s751.md#s780) [S808](../sources/s751.md#s808)
+
+[Catalogue entry](../../research/catalogue/part-11.md#varying-the-right-exponent) · [Related note](../../proofs/EvenRightBase.md) · [Source record (JSON)](../records/forced-right-divisors-in-three-five-p.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>
@@ -279,7 +291,9 @@ The two lines impose a global restriction which every finite set of local parame
 
 Finding all such rational points, and dealing with varying p, requires more.
 
-[Catalogue entry](../../Results.md#varying-the-right-exponent) · [Related note](../../proofs/EvenRightBase.md) · [Source record (JSON)](../records/global-parameters-for-two-cyclotomic-lines.json) · [Index](../CLAIMS.md)
+**Possible sources in related files** · [S008](../sources/s001.md#s008) [S070](../sources/s001.md#s070) [S096](../sources/s076.md#s096) [S103](../sources/s076.md#s103) [S142](../sources/s076.md#s142) [S193](../sources/s151.md#s193) [S243](../sources/s226.md#s243) [S249](../sources/s226.md#s249) [S256](../sources/s226.md#s256) [S258](../sources/s226.md#s258) [S260](../sources/s226.md#s260) [S299](../sources/s226.md#s299) [S304](../sources/s301.md#s304) [S328](../sources/s301.md#s328) [S333](../sources/s301.md#s333) [S338](../sources/s301.md#s338) [S352](../sources/s301.md#s352) [S428](../sources/s376.md#s428) [S486](../sources/s451.md#s486) [S556](../sources/s526.md#s556) [S557](../sources/s526.md#s557) [S641](../sources/s601.md#s641) [S643](../sources/s601.md#s643) [S651](../sources/s601.md#s651) [S652](../sources/s601.md#s652) [S749](../sources/s676.md#s749) [S752](../sources/s751.md#s752) [S753](../sources/s751.md#s753) [S755](../sources/s751.md#s755) [S757](../sources/s751.md#s757) [S775](../sources/s751.md#s775) [S780](../sources/s751.md#s780) [S808](../sources/s751.md#s808) [S817](../sources/s751.md#s817)
+
+[Catalogue entry](../../research/catalogue/part-11.md#varying-the-right-exponent) · [Related note](../../proofs/EvenRightBase.md) · [Source record (JSON)](../records/global-parameters-for-two-cyclotomic-lines.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>
@@ -312,7 +326,9 @@ This answers the common-lift test on a family that already permits the boundary 
 
 The lift need not be the representation of the equality’s actual Jacobian. Higher local data or a global realization criterion is still required.
 
-[Catalogue entry](../../Results.md#a-common-lift-of-the-two-residual-extensions) · [Related note](../../proofs/EulerPeriodTest.md) · [Source record (JSON)](../records/a-common-lift-of-the-two-residual-extensions.json) · [Index](../CLAIMS.md)
+**Possible sources in related files** · [S023](../sources/s001.md#s023) [S103](../sources/s076.md#s103) [S138](../sources/s076.md#s138) [S182](../sources/s151.md#s182) [S206](../sources/s151.md#s206) [S542](../sources/s526.md#s542) [S658](../sources/s601.md#s658) [S659](../sources/s601.md#s659) [S727](../sources/s676.md#s727) [S731](../sources/s676.md#s731) [S772](../sources/s751.md#s772) [S786](../sources/s751.md#s786) [S793](../sources/s751.md#s793) [S798](../sources/s751.md#s798) [S822](../sources/s751.md#s822)
+
+[Catalogue entry](../../research/catalogue/part-10.md#a-common-lift-of-the-two-residual-extensions) · [Related note](../../proofs/EulerPeriodTest.md) · [Source record (JSON)](../records/a-common-lift-of-the-two-residual-extensions.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>
@@ -348,7 +364,9 @@ This goes beyond requiring a divisor in a residue class by testing its local ext
 
 The equality can have other eligible divisors. The independently needed upper bound on marked rank remains open.
 
-[Catalogue entry](../../Results.md#euler-periods-and-a-rank-condition-at-2) · [Related note](../../proofs/EulerPeriodTest.md) · [Source record (JSON)](../records/euler-periods-and-a-rank-condition-at-2.json) · [Index](../CLAIMS.md)
+**Possible sources in related files** · [S023](../sources/s001.md#s023) [S103](../sources/s076.md#s103) [S138](../sources/s076.md#s138) [S182](../sources/s151.md#s182) [S206](../sources/s151.md#s206) [S542](../sources/s526.md#s542) [S658](../sources/s601.md#s658) [S659](../sources/s601.md#s659) [S727](../sources/s676.md#s727) [S731](../sources/s676.md#s731) [S772](../sources/s751.md#s772) [S786](../sources/s751.md#s786) [S793](../sources/s751.md#s793) [S798](../sources/s751.md#s798) [S822](../sources/s751.md#s822)
+
+[Catalogue entry](../../research/catalogue/part-10.md#euler-periods-and-a-rank-condition-at-2) · [Related note](../../proofs/EulerPeriodTest.md) · [Source record (JSON)](../records/euler-periods-and-a-rank-condition-at-2.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>
@@ -380,7 +398,9 @@ This excludes all exponent choices on the displayed family.
 
 The sign need not conflict on other bases. Excluding every choice of bases needs an independent implication.
 
-[Catalogue entry](../../Results.md#prime-factors-and-ideal-classes) · [Related note](../../proofs/JointOrientations.md) · [Source record (JSON)](../records/joint-sign-excludes-all-exponents.json) · [Index](../CLAIMS.md)
+**Possible sources in related files** · [S172](../sources/s151.md#s172) [S727](../sources/s676.md#s727)
+
+[Catalogue entry](../../research/catalogue/part-11.md#prime-factors-and-ideal-classes) · [Related note](../../proofs/JointOrientations.md) · [Source record (JSON)](../records/joint-sign-excludes-all-exponents.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>
@@ -412,7 +432,9 @@ This exhibits compatibility of the two ray-rank tests, including an example in w
 
 Those kernel classes need not come from integral solutions. The three global powers or a new exclusion must distinguish the surviving data.
 
-[Catalogue entry](../../Results.md#both-local-kernels-can-survive-on-the-same-even-base) · [Related note](../../proofs/JointPureKernels.md) · [Source record (JSON)](../records/both-local-kernels-can-survive-on-the-same-even-base.json) · [Index](../CLAIMS.md)
+**Possible sources in related files** · [S080](../sources/s076.md#s080) [S249](../sources/s226.md#s249) [S533](../sources/s526.md#s533) [S709](../sources/s676.md#s709) [S727](../sources/s676.md#s727) [S728](../sources/s676.md#s728)
+
+[Catalogue entry](../../research/catalogue/part-10.md#both-local-kernels-can-survive-on-the-same-even-base) · [Related note](../../proofs/JointPureKernels.md) · [Source record (JSON)](../records/both-local-kernels-can-survive-on-the-same-even-base.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>
@@ -443,7 +465,9 @@ This records an explicit obstacle to excluding the three divisibilities by combi
 
 The example tests candidate base data. Existence of signed outside powers giving an integer equality remains a separate question.
 
-[Catalogue entry](../../Results.md#both-local-kernels-can-survive-on-the-same-even-base) · [Related note](../../proofs/JointPureKernels.md) · [Computation (claim)](../../scripts/verify_joint_pure_kernels.gp) · [Source record (JSON)](../records/squarefree-base-with-both-local-kernels.json) · [Index](../CLAIMS.md)
+**Possible sources in related files** · [S080](../sources/s076.md#s080) [S249](../sources/s226.md#s249) [S533](../sources/s526.md#s533) [S709](../sources/s676.md#s709) [S727](../sources/s676.md#s727) [S728](../sources/s676.md#s728)
+
+[Catalogue entry](../../research/catalogue/part-10.md#both-local-kernels-can-survive-on-the-same-even-base) · [Related note](../../proofs/JointPureKernels.md) · [Computation (claim)](../../scripts/verify_joint_pure_kernels.gp) · [Source record (JSON)](../records/squarefree-base-with-both-local-kernels.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>
@@ -483,7 +507,9 @@ Failure of either rank condition excludes all outside bases at the specified B i
 
 Both ranks can meet their lower bounds. The cutoff and the large-base class groups alone do not settle the conjecture.
 
-[Catalogue entry](../../Results.md#two-ray-class-rank-tests-for-the-same-even-base) · [Related note](../../proofs/MiddleRayRanks.md) · [Source record (JSON)](../records/two-ray-class-rank-tests-for-the-same-even-base.json) · [Index](../CLAIMS.md)
+**Possible sources in related files** · [S114](../sources/s076.md#s114) [S169](../sources/s151.md#s169) [S727](../sources/s676.md#s727)
+
+[Catalogue entry](../../research/catalogue/part-10.md#two-ray-class-rank-tests-for-the-same-even-base) · [Related note](../../proofs/MiddleRayRanks.md) · [Source record (JSON)](../records/two-ray-class-rank-tests-for-the-same-even-base.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>
@@ -514,7 +540,9 @@ Every pair, including one containing the even target, must meet the same necessa
 
 Both companions can have large coefficient primes, or the two large terms can lack small trace primes. The proof leaves these possibilities open for genuine three-power additions and gives no median bound from D alone. D itself may vary.
 
-[Catalogue entry](../../Results.md#two-large-exponents-in-any-placement) · [Related note](../../proofs/MixedOddTarget.md) · [Lean (supporting steps)](../../lean/MedianTarget.lean) · [Computation (supporting steps)](../../scripts/verify_median_target.py) · [Source record (JSON)](../records/median-exponent-from-mixed-and-quartic-comparisons.json) · [Index](../CLAIMS.md)
+**Possible sources in related files** · [S137](../sources/s076.md#s137) [S316](../sources/s301.md#s316) [S500](../sources/s451.md#s500) [S571](../sources/s526.md#s571) [S685](../sources/s676.md#s685) [S698](../sources/s676.md#s698) [S700](../sources/s676.md#s700) [S764](../sources/s751.md#s764)
+
+[Catalogue entry](../../research/catalogue/part-04.md#two-large-exponents-in-any-placement) · [Related note](../../proofs/MixedOddTarget.md) · [Lean (supporting steps)](../../lean/MedianTarget.lean) · [Computation (supporting steps)](../../scripts/verify_median_target.py) · [Source record (JSON)](../records/median-exponent-from-mixed-and-quartic-comparisons.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>
@@ -573,6 +601,8 @@ Compared with the quartic condition alone, sufficiently large odd labels now req
 
 Large trace primes, both odd squares, simultaneous large coefficients and varying D remain possible in the estimates. No single prime has been forced to detect both losses. The weakened controls do not realize three global higher powers.
 
+**Possible sources in related files** · [S137](../sources/s076.md#s137) [S316](../sources/s301.md#s316) [S571](../sources/s526.md#s571) [S685](../sources/s676.md#s685) [S698](../sources/s676.md#s698) [S700](../sources/s676.md#s700) [S764](../sources/s751.md#s764)
+
 [Read the note](../../proofs/MixedOddTarget.md#simultaneous-growth-on-the-two-odd-terms) · [Lean (supporting steps)](../../lean/MixedOddTarget.lean) · [Computation (supporting steps)](../../scripts/verify_mixed_odd_target.py) · [Source record (JSON)](../records/simultaneous-large-odd-labels-and-companion-prime-depths.json) · [Index](../CLAIMS.md)
 
 <details>
@@ -626,7 +656,9 @@ Together with the quadratic ideal and sign tests in the catalogue, the count exc
 
 After absorbing powers already in the bases the left exponents can still be coprime. In that case the prime count can be vacuous.
 
-[Catalogue entry](../../Results.md#prime-factors-and-ideal-classes) · [Related note](../../proofs/OddOrderDescent.md) · [Source record (JSON)](../records/prime-factors-and-ideal-classes.json) · [Index](../CLAIMS.md)
+**Possible sources in related files** · [S274](../sources/s226.md#s274) [S727](../sources/s676.md#s727) [S728](../sources/s676.md#s728) [S842](../sources/s826.md#s842)
+
+[Catalogue entry](../../research/catalogue/part-11.md#prime-factors-and-ideal-classes) · [Related note](../../proofs/OddOrderDescent.md) · [Source record (JSON)](../records/prime-factors-and-ideal-classes.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>
@@ -658,7 +690,9 @@ Failure of the joint conditions above six excludes that depth for a genuine equa
 
 The identified large-depth local classes can have the necessary ideal parities globally. Excluding a genuine equality in this branch needs information from the integer roots or prime factors outside these dyadic tests. No effective cutoff for the genuine integer problem is asserted.
 
-[Catalogue entry](../../Results.md#the-two-odd-targets-and-the-multiplicity-at-2) · [Related note](../../proofs/OddTargetDepth.md) · [Computation (supporting steps)](../../scripts/verify_odd_target_depth.gp) · [Source record (JSON)](../records/deep-dyadic-classes-for-both-odd-targets.json) · [Index](../CLAIMS.md)
+**Possible sources in related files** · [S584](../sources/s526.md#s584) [S769](../sources/s751.md#s769)
+
+[Catalogue entry](../../research/catalogue/part-06.md#the-two-odd-targets-and-the-multiplicity-at-2) · [Related note](../../proofs/OddTargetDepth.md) · [Computation (supporting steps)](../../scripts/verify_odd_target_depth.gp) · [Source record (JSON)](../records/deep-dyadic-classes-for-both-odd-targets.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>
@@ -706,7 +740,9 @@ A repeated rational elliptic factor would supply two independent maps. A rank st
 
 The relaxed structural guarantee fails. The seed lacks the global even power, so an implication using all three genuine powers is still open. Any height argument on a tuple with a repeated target also needs its rational Mordell–Weil rank strictly below the number of independent maps and effective height comparisons.
 
-[Catalogue entry](../../Results.md#elliptic-maps-from-the-diagonal-sextic) · [Related note](../../proofs/OddTargetDepth.md) · [Computation (supporting steps)](../../scripts/verify_diagonal_sextic.py) · [Source record (JSON)](../records/repeated-elliptic-factor-of-the-diagonal-sextic.json) · [Index](../CLAIMS.md)
+**Sources cited in the record** · [S602](../sources/s601.md#s602) [S769](../sources/s751.md#s769)
+
+[Catalogue entry](../../research/catalogue/part-07.md#elliptic-maps-from-the-diagonal-sextic) · [Related note](../../proofs/OddTargetDepth.md) · [Computation (supporting steps)](../../scripts/verify_diagonal_sextic.py) · [Source record (JSON)](../records/repeated-elliptic-factor-of-the-diagonal-sextic.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>
@@ -756,7 +792,9 @@ The result uses both outside terms on the same equality and excludes data violat
 
 The tests can pass for some outside bases at every prescribed middle base of the control family. They do not force an integral equality or an excluded divisor.
 
-[Catalogue entry](../../Results.md#joint-reciprocity-on-the-two-outside-bases) · [Related note](../../proofs/OutsideHeisenberg.md) · [Source record (JSON)](../records/joint-reciprocity-on-the-two-outside-bases.json) · [Index](../CLAIMS.md)
+**Possible sources in related files** · [S180](../sources/s151.md#s180) [S543](../sources/s526.md#s543) [S723](../sources/s676.md#s723) [S727](../sources/s676.md#s727) [S836](../sources/s826.md#s836)
+
+[Catalogue entry](../../research/catalogue/part-09.md#joint-reciprocity-on-the-two-outside-bases) · [Related note](../../proofs/OutsideHeisenberg.md) · [Source record (JSON)](../records/joint-reciprocity-on-the-two-outside-bases.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>
@@ -788,7 +826,9 @@ These conditions cannot oblige a base divisor to erase the required first-level 
 
 The assertion allows spaces of maps of dimension zero. General nonvanishing, higher levels and a forced excluded outside divisor remain open.
 
-[Catalogue entry](../../Results.md#outside-ray-classes-can-preserve-every-first-level-quotient) · [Related note](../../proofs/OutsideRayCompatibility.md) · [Source record (JSON)](../records/outside-ray-classes-can-preserve-every-first-level-quotient.json) · [Index](../CLAIMS.md)
+**Possible sources in related files** · [S727](../sources/s676.md#s727) [S728](../sources/s676.md#s728)
+
+[Catalogue entry](../../research/catalogue/part-09.md#outside-ray-classes-can-preserve-every-first-level-quotient) · [Related note](../../proofs/OutsideRayCompatibility.md) · [Source record (JSON)](../records/outside-ray-classes-can-preserve-every-first-level-quotient.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>
@@ -820,6 +860,8 @@ Comparing the actual element square at p and 2 bounds two labels in additional s
 **What this argument left unresolved**
 
 The higher ideal root can have s-torsion class. A principal root in a real field still leaves a unit from a field depending on p. Even if both parameters are resolved, controlling the same integral Gauss value and its linear power uniformly in p,s remains open. The norm identity for disjoint labels supplies no rational separation of the cofactors.
+
+**Sources cited in the record** · [S120](../sources/s076.md#s120)
 
 [Read the note](../../proofs/SharedPrimeGauss.md#the-two-quadratic-factors) · [Lean (supporting steps)](../../lean/SharedPrimeGauss.lean) · [Computation (supporting steps)](../../scripts/verify_shared_prime_gauss.py) · [Source record (JSON)](../records/exact-gauss-factors-at-a-shared-prime-exponent.json) · [Index](../CLAIMS.md)
 
@@ -872,6 +914,8 @@ Taking any eligible pair among all whole labels, or a shared 3 directly, gives t
 **What this argument left unresolved**
 
 In the surviving parity placements all listed coefficient residues may pass. A bound on two actual labels for every genuine equality there is open. An odd-multiplicity prime on the third term supplies an exponent bound for its fixed square class, without excluding finite heights or any disjoint-label equality.
+
+**Sources cited in the record** · [S720](../sources/s676.md#s720)
 
 [Read the note](../../proofs/SharedPrimeGauss.md#an-odd-multiplicity-prime-on-the-third-term) · [Lean (supporting steps)](../../lean/SharedPrimeGauss.lean) · [Computation (supporting steps)](../../scripts/verify_shared_prime_gauss.py) · [Source record (JSON)](../records/odd-multiplicity-divisor-at-a-shared-prime-exponent.json) · [Index](../CLAIMS.md)
 
@@ -928,6 +972,8 @@ Failure on an actual prime power of either shared base excludes that designation
 
 Passing the two whole-modulus tests still leaves the global power of the corrected cofactor. The equality does not furnish a failing prime of a prescribed unit group by this calculation. A uniform two-label bound on all shared inputs remains open.
 
+**Possible sources in related files** · [S120](../sources/s076.md#s120) [S172](../sources/s151.md#s172) [S539](../sources/s526.md#s539) [S603](../sources/s601.md#s603) [S720](../sources/s676.md#s720) [S725](../sources/s676.md#s725)
+
 [Read the note](../../proofs/SharedPrimeGauss.md#residues-from-both-integer-factors) · [Computation (supporting steps)](../../scripts/verify_shared_prime_gauss.py) · [Source record (JSON)](../records/whole-base-residues-from-both-shared-exponent-factors.json) · [Index](../CLAIMS.md)
 
 <details>
@@ -976,7 +1022,9 @@ It restricts all relative sizes and produces infinitely many square-free pairs t
 
 The complementary factorization is an extra input. For a varying even right base the analogous index can be one.
 
-[Catalogue entry](../../Results.md#squarefree-parts-of-the-two-summands-at-a-dyadic-target) · [Related note](../../proofs/UnmatchedDyadicPowers.md) · [Source record (JSON)](../records/squarefree-parts-of-the-two-summands-at-a-dyadic-target.json) · [Index](../CLAIMS.md)
+**Possible sources in related files** · [S090](../sources/s076.md#s090) [S102](../sources/s076.md#s102) [S196](../sources/s151.md#s196) [S434](../sources/s376.md#s434) [S492](../sources/s451.md#s492)
+
+[Catalogue entry](../../research/catalogue/part-09.md#squarefree-parts-of-the-two-summands-at-a-dyadic-target) · [Related note](../../proofs/UnmatchedDyadicPowers.md) · [Source record (JSON)](../records/squarefree-parts-of-the-two-summands-at-a-dyadic-target.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>
@@ -1013,7 +1061,9 @@ An auxiliary-field test using only the power equation discards no such parameter
 
 Primitivity and the original positive integer bases require additional arithmetic information.
 
-[Catalogue entry](../../Results.md#varying-the-right-exponent) · [Lean (claim)](../../lean/Beal.lean) · [Source record (JSON)](../records/all-noncuspidal-field-parameters.json) · [Index](../CLAIMS.md)
+**Sources cited in the record** · [S357](../sources/s301.md#s357)
+
+[Catalogue entry](../../research/catalogue/part-11.md#varying-the-right-exponent) · [Lean (claim)](../../lean/Beal.lean) · [Source record (JSON)](../records/all-noncuspidal-field-parameters.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>

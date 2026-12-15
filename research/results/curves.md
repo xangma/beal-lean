@@ -42,7 +42,9 @@ This excludes an entire specified branch at all heights for exponent 11.
 
 The argument addresses these divisibilities and this fixed signature.
 
-[Catalogue entry](../../Results.md#exponent-11) · [Related note](../../proofs/CuspExclusion.md) · [Source record (JSON)](../records/three-five-eleven-divisibility-branch.json) · [Index](../CLAIMS.md)
+**Possible sources in related files** · [S018](../sources/s001.md#s018) [S250](../sources/s226.md#s250) [S699](../sources/s676.md#s699)
+
+[Catalogue entry](../../research/catalogue/part-11.md#exponent-11) · [Related note](../../proofs/CuspExclusion.md) · [Source record (JSON)](../records/three-five-eleven-divisibility-branch.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>
@@ -73,7 +75,9 @@ It gives an independent rank criterion for the branch also excluded by the class
 
 This argument still needs an upper bound of two to exclude the branch on its own.
 
-[Catalogue entry](../../Results.md#exponent-19) · [Related note](../../proofs/CuspLog19.md) · [Source record (JSON)](../records/rank-required-at-exponent-nineteen.json) · [Index](../CLAIMS.md)
+**Possible sources in related files** · [S018](../sources/s001.md#s018) [S082](../sources/s076.md#s082) [S188](../sources/s151.md#s188) [S580](../sources/s526.md#s580) [S724](../sources/s676.md#s724) [S727](../sources/s676.md#s727)
+
+[Catalogue entry](../../research/catalogue/part-11.md#exponent-19) · [Related note](../../proofs/CuspLog19.md) · [Source record (JSON)](../records/rank-required-at-exponent-nineteen.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>
@@ -105,7 +109,9 @@ An independent rank upper bound of three would exclude this branch.
 
 The necessary fourth class has not been contradicted by an upper bound.
 
-[Catalogue entry](../../Results.md#exponent-31) · [Related note](../../proofs/CuspLog31.md) · [Source record (JSON)](../records/rank-required-at-exponent-thirty-one.json) · [Index](../CLAIMS.md)
+**Possible sources in related files** · [S027](../sources/s001.md#s027) [S082](../sources/s076.md#s082) [S248](../sources/s226.md#s248) [S305](../sources/s301.md#s305) [S347](../sources/s301.md#s347) [S436](../sources/s376.md#s436) [S531](../sources/s526.md#s531) [S554](../sources/s526.md#s554) [S580](../sources/s526.md#s580) [S582](../sources/s526.md#s582) [S630](../sources/s601.md#s630) [S697](../sources/s676.md#s697) [S727](../sources/s676.md#s727) [S731](../sources/s676.md#s731) [S784](../sources/s751.md#s784) [S833](../sources/s826.md#s833)
+
+[Catalogue entry](../../research/catalogue/part-11.md#exponent-31) · [Related note](../../proofs/CuspLog31.md) · [Source record (JSON)](../records/rank-required-at-exponent-thirty-one.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>
@@ -139,7 +145,9 @@ This gives a second all-heights exclusion within the (3,5,p) programme.
 
 The class-number calculation is specific to exponent 19 and the stated divisibilities.
 
-[Catalogue entry](../../Results.md#exponent-19) · [Related note](../../proofs/TorusClass19.md) · [Source record (JSON)](../records/three-five-nineteen-divisibility-branch.json) · [Index](../CLAIMS.md)
+**Possible sources in related files** · [S051](../sources/s001.md#s051) [S108](../sources/s076.md#s108) [S159](../sources/s151.md#s159)
+
+[Catalogue entry](../../research/catalogue/part-11.md#exponent-19) · [Related note](../../proofs/TorusClass19.md) · [Source record (JSON)](../records/three-five-nineteen-divisibility-branch.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>
@@ -174,7 +182,9 @@ This removes the p coprime to C branch for those p at arbitrary height.
 
 Solutions with p dividing C and primes outside the detected set are unresolved by the test.
 
-[Catalogue entry](../../Results.md#varying-the-right-exponent) · [Related note](../../proofs/VaryingPrime.md) · [Source record (JSON)](../records/density-of-the-forced-right-divisibility.json) · [Index](../CLAIMS.md)
+**Possible sources in related files** · [S052](../sources/s001.md#s052) [S277](../sources/s226.md#s277) [S428](../sources/s376.md#s428) [S480](../sources/s451.md#s480) [S727](../sources/s676.md#s727) [S790](../sources/s751.md#s790) [S808](../sources/s751.md#s808) [S822](../sources/s751.md#s822)
+
+[Catalogue entry](../../research/catalogue/part-11.md#varying-the-right-exponent) · [Related note](../../proofs/VaryingPrime.md) · [Source record (JSON)](../records/density-of-the-forced-right-divisibility.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>
@@ -205,7 +215,9 @@ The test gives explicit restrictions at exponent 31 and permits disjoint choices
 
 The comparisons leave candidates. A global field or point obstruction is still required.
 
-[Catalogue entry](../../Results.md#exponent-31) · [Related note](../../proofs/VaryingPrime.md) · [Source record (JSON)](../records/division-fields-at-exponent-thirty-one.json) · [Index](../CLAIMS.md)
+**Possible sources in related files** · [S052](../sources/s001.md#s052) [S277](../sources/s226.md#s277) [S428](../sources/s376.md#s428) [S480](../sources/s451.md#s480) [S727](../sources/s676.md#s727) [S790](../sources/s751.md#s790) [S808](../sources/s751.md#s808) [S822](../sources/s751.md#s822)
+
+[Catalogue entry](../../research/catalogue/part-11.md#exponent-31) · [Related note](../../proofs/VaryingPrime.md) · [Source record (JSON)](../records/division-fields-at-exponent-thirty-one.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>
@@ -241,7 +253,9 @@ This handles a moving odd divisor throughout the fixed outside-pair family.
 
 The bound has not been evaluated. Several odd divisors and other outside signatures require additional arguments.
 
-[Catalogue entry](../../Results.md#joint-covers-for-an-even-base-with-one-odd-prime-divisor) · [Related note](../../proofs/JointCuspRunge.md) · [Source record (JSON)](../records/joint-covers-for-an-even-base-with-one-odd-prime-divisor.json) · [Index](../CLAIMS.md)
+**Possible sources in related files** · [S023](../sources/s001.md#s023) [S096](../sources/s076.md#s096) [S097](../sources/s076.md#s097) [S103](../sources/s076.md#s103) [S105](../sources/s076.md#s105) [S134](../sources/s076.md#s134) [S146](../sources/s076.md#s146) [S168](../sources/s151.md#s168) [S212](../sources/s151.md#s212) [S769](../sources/s751.md#s769) [S802](../sources/s751.md#s802) [S816](../sources/s751.md#s816)
+
+[Catalogue entry](../../research/catalogue/part-10.md#joint-covers-for-an-even-base-with-one-odd-prime-divisor) · [Related note](../../proofs/JointCuspRunge.md) · [Source record (JSON)](../records/joint-covers-for-an-even-base-with-one-odd-prime-divisor.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>
@@ -275,7 +289,9 @@ Closes every failure mode below exponent 3511 unconditionally at arbitrary heigh
 
 Eliminating the three surviving configurations involving exponent 3511 below 6.7×10^{15}—specifically Case 1 on X&#95;{288a1}(3511) (non-split Cartan at 3511≡3 mod 4) and Cases 2–3 of signatures (3,1093,3511) and (4,1093,3511) with 1093,3511∤v&#95;2(E)—remains open, as do witness existence beyond 3510, bounding D, and forcing a forbidden divisor on the retained-prime branch.
 
-[Catalogue entry](../../Results.md#retained-witnesses-through-exponent-3510) · [Related note](../../proofs/WitnessThrough3510.md) · [Lean (supporting steps)](../../lean/WitnessThrough3510.lean) · [Computation (supporting steps)](../../scripts/verify_witness_through_3510.py) · [Source record (JSON)](../records/retained-witness-through-exponent-3510.json) · [Index](../CLAIMS.md)
+**Sources cited in the record** · [S252](../sources/s226.md#s252) [S789](../sources/s751.md#s789)
+
+[Catalogue entry](../../research/catalogue/part-05.md#retained-witnesses-through-exponent-3510) · [Related note](../../proofs/WitnessThrough3510.md) · [Lean (supporting steps)](../../lean/WitnessThrough3510.lean) · [Computation (supporting steps)](../../scripts/verify_witness_through_3510.py) · [Source record (JSON)](../records/retained-witness-through-exponent-3510.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>

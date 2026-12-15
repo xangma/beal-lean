@@ -44,6 +44,8 @@ Effective exponent cutoff as the base varies, even for comparable terms, arbitra
 
 The numerical cutoff is large and depends on support. It gives no absolute height bound. The case of a cubic selected term is outside this calculation.
 
+**Sources cited in the record** · [S014](../sources/s001.md#s014) [S206](../sources/s151.md#s206) [S560](../sources/s526.md#s560)
+
 [Read the note](../../proofs/CubicRadicalCutoff.md) · [Computation (supporting steps)](../../scripts/verify_cubic_unit_lattice.py) · [Source record (JSON)](../records/cubic-exponent-from-the-base-radical.json) · [Index](../CLAIMS.md)
 
 <details>
@@ -100,6 +102,8 @@ In each certified family all three placements are impossible, including N=P^r fo
 
 Requires the ramified exponent, the class test and the restriction on d.
 
+**Possible sources in related files** · [S588](../sources/s526.md#s588)
+
 [Read the note](../../proofs/CubicRamifiedExclusion.md) · [Computation (supporting steps)](../../scripts/verify_cubic_family.py) · [Source record (JSON)](../records/ramified-cubic-unit-exclusions.json) · [Index](../CLAIMS.md)
 
 <details>
@@ -151,6 +155,8 @@ This requires no size deficit. It controls a cubic subfamily of the missing-root
 **What this argument left unresolved**
 
 Unit heights need not stay small. The weight can shrink for unrestricted N. This leaves 3|Z and class number obstructions, and does not control every exponent or height as the base varies.
+
+**Sources cited in the record** · [S445](../sources/s376.md#s445) [S814](../sources/s751.md#s814)
 
 [Read the note](../../proofs/CubicRamifiedPrimeBound.md) · [Computation (supporting steps)](../../scripts/verify_cubic_norm_exclusion.py) · [Source record (JSON)](../records/cubic-exponent-from-one-ramified-prime.json) · [Index](../CLAIMS.md)
 
@@ -304,6 +310,8 @@ If d≤P^(a(m−9)/27) the cube must exceed P^(am/9) and the placement N=V³+Z^m
 
 The six possible exceptions vary with b. The argument does not give an upper bound for a very large cube.
 
+**Sources cited in the record** · [S507](../sources/s451.md#s507)
+
 [Read the note](../../proofs/CubicUnitFamily.md) · [Computation (supporting steps)](../../scripts/verify_cubic_family.py) · [Source record (JSON)](../records/cubic-unit-family-with-moving-exponent.json) · [Index](../CLAIMS.md)
 
 <details>
@@ -349,6 +357,8 @@ This bounds p for all placements whenever one term loses a fixed positive fracti
 **What this argument left unresolved**
 
 Comparable terms, including the middle third, can have vanishing logarithmic deficit. There is no all-size P(a,b) here and the finite heights supplied by Darmon–Granville are ineffective. The pair (1,1), the branch with 3 dividing Z and freely varying coefficients require other input.
+
+**Sources cited in the record** · [S195](../sources/s151.md#s195) [S769](../sources/s751.md#s769) [S791](../sources/s751.md#s791)
 
 [Read the note](../../proofs/CubicUnitHeights.md#three-archimedean-distances) · [Lean (supporting steps)](../../lean/ThreePowers.lean) · [Computation (supporting steps)](../../scripts/verify_cubic_unit_heights.py) · [Source record (JSON)](../records/logarithmic-sizes-with-two-fixed-cube-free-parts.json) · [Index](../CLAIMS.md)
 
@@ -409,6 +419,8 @@ This replaces the previous quadratic cost in the unit height by a linear depende
 **What this argument left unresolved**
 
 A large regulator may still permit large exponents. This estimate alone leaves the class number exceptions and 3|Z.
+
+**Sources cited in the record** · [S206](../sources/s151.md#s206) [S445](../sources/s376.md#s445) [S814](../sources/s751.md#s814)
 
 [Read the note](../../proofs/CubicUnitLattice.md) · [Computation (supporting steps)](../../scripts/verify_cubic_unit_lattice.py) · [Source record (JSON)](../records/linear-unit-cost-for-the-cubic-exponent.json) · [Index](../CLAIMS.md)
 

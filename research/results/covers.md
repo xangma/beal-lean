@@ -68,6 +68,8 @@ This excludes all-CM quartic pairs, including the j=1728 boundary references tha
 
 A lone real quadratic odd-summand comparison could still have nonsplit image. Non-CM comparisons and the mixed degree remain. No bound for every height or arbitrary D follows.
 
+**Sources cited in the record** · [S133](../sources/s076.md#s133) [S173](../sources/s151.md#s173) [S665](../sources/s601.md#s665)
+
 [Read the note](../../proofs/BoundaryImages.md#the-quartic-comparison) · [Lean (supporting steps)](../../lean/BoundaryImages.lean) · [Source record (JSON)](../records/large-projective-image-at-a-quartic-height-target.json) · [Index](../CLAIMS.md)
 
 <details>
@@ -122,6 +124,8 @@ Restricts every mixed pair with CM on both targets. At least height one ordering
 **What this argument left unresolved**
 
 Neither full nonsplit image at the two inert labels nor the shared 2-division field identifies the global representations. The coefficient-12 example retains the local obstruction’s required field. A global exclusion for the remaining mixed pair, other reference pairs, varying D and arbitrary isolated heights is missing.
+
+**Sources cited in the record** · [S173](../sources/s151.md#s173) [S204](../sources/s151.md#s204) [S227](../sources/s226.md#s227) [S665](../sources/s601.md#s665)
 
 [Read the note](../../proofs/BoundaryImages.md#the-mixed-comparison) · [Lean (supporting steps)](../../lean/BoundaryImages.lean) · [Source record (JSON)](../records/nonsplit-image-required-for-mixed-cm-comparisons.json) · [Index](../CLAIMS.md)
 
@@ -179,7 +183,9 @@ A common field constraint on both reference curves could restrict non-CM pairs a
 
 The same full field is necessary on both fixed isogeny classes, with cyclic cubic action for δAB=−3 and S₃ otherwise. It does not identify the two forms or their actions at the large characteristics. Common-field pairs, unbounded support and isolated heights remain.
 
-[Catalogue entry](../../Results.md#common-division-fields-in-the-mixed-comparison) · [Related note](../../proofs/BoundaryImages.md) · [Lean (supporting steps)](../../lean/MixedTwoDivision.lean) · [Source record (JSON)](../records/shared-two-division-field-in-the-mixed-comparison.json) · [Index](../CLAIMS.md)
+**Possible sources in related files** · [S009](../sources/s001.md#s009) [S133](../sources/s076.md#s133) [S137](../sources/s076.md#s137) [S173](../sources/s151.md#s173) [S204](../sources/s151.md#s204) [S227](../sources/s226.md#s227) [S498](../sources/s451.md#s498) [S499](../sources/s451.md#s499) [S665](../sources/s601.md#s665) [S761](../sources/s751.md#s761) [S769](../sources/s751.md#s769) [S795](../sources/s751.md#s795)
+
+[Catalogue entry](../../research/catalogue/part-04.md#common-division-fields-in-the-mixed-comparison) · [Related note](../../proofs/BoundaryImages.md) · [Lean (supporting steps)](../../lean/MixedTwoDivision.lean) · [Source record (JSON)](../records/shared-two-division-field-in-the-mixed-comparison.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>
@@ -230,7 +236,9 @@ The divisibility applies to every abelian quotient and to the Jacobian of every 
 
 The calculation supplies a lower bound on target dimension. It neither constructs a target nor determines geometric factors requiring other fields. The independent whole-power restriction at the marked point and the existence of primitive Beal equalities remain open.
 
-[Catalogue entry](../../Results.md#abelian-quotients-at-the-smaller-conic-exponent) · [Related note](../../proofs/ConicClusterInertia.md) · [Lean (supporting steps)](../../lean/ConicClusterInertia.lean) · [Computation (supporting steps)](../../scripts/verify_conic_cluster_inertia.py) · [Source record (JSON)](../records/cyclotomic-inertia-on-the-two-conic-clusters.json) · [Index](../CLAIMS.md)
+**Sources cited in the record** · [S132](../sources/s076.md#s132)
+
+[Catalogue entry](../../research/catalogue/part-02.md#abelian-quotients-at-the-smaller-conic-exponent) · [Related note](../../proofs/ConicClusterInertia.md) · [Lean (supporting steps)](../../lean/ConicClusterInertia.lean) · [Computation (supporting steps)](../../scripts/verify_conic_cluster_inertia.py) · [Source record (JSON)](../records/cyclotomic-inertia-on-the-two-conic-clusters.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>
@@ -284,7 +292,9 @@ If the four factors give a point on a twist of this curve, bounded positive genu
 
 The symmetry-quotient question is settled. The third whole-power condition, the arithmetic of these twist points, maps beyond automorphism quotients, and Jacobian factors remain available for separate arguments. No exponent or primitive equality is excluded here.
 
-[Catalogue entry](../../Results.md#quotients-of-the-curve-from-four-conic-factors) · [Related note](../../proofs/ConicPowerFactors.md) · [Source record (JSON)](../records/bounded-genus-quotients-of-the-four-conic-factors.json) · [Index](../CLAIMS.md)
+**Sources cited in the record** · [S661](../sources/s601.md#s661)
+
+[Catalogue entry](../../research/catalogue/part-02.md#quotients-of-the-curve-from-four-conic-factors) · [Related note](../../proofs/ConicPowerFactors.md) · [Source record (JSON)](../records/bounded-genus-quotients-of-the-four-conic-factors.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>
@@ -330,7 +340,9 @@ A proof would give a fixed finite choice of multiplier pairs for the height and 
 
 When both real fields are nonsplit and both chosen summand labels grow, the two genuine companion powers must still bound the smaller centered ordinary-unit residue on their common primitive integer point. The local equations allow the fundamental unit to be a pth power on both companion supports, or a moving residue at an even summand. Neither control is a three-power integer counterexample. No Beal equality has been excluded.
 
-[Catalogue entry](../../Results.md#fixed-multipliers-for-the-height-and-one-summand) · [Related note](../../proofs/ConicPowerFactors.md) · [Source record (JSON)](../records/fixed-multipliers-for-two-quadratic-factor-ratios.json) · [Index](../CLAIMS.md)
+**Possible sources in related files** · [S099](../sources/s076.md#s099) [S132](../sources/s076.md#s132) [S206](../sources/s151.md#s206) [S316](../sources/s301.md#s316) [S317](../sources/s301.md#s317) [S463](../sources/s451.md#s463) [S464](../sources/s451.md#s464) [S572](../sources/s526.md#s572) [S580](../sources/s526.md#s580) [S648](../sources/s601.md#s648) [S661](../sources/s601.md#s661) [S677](../sources/s676.md#s677) [S725](../sources/s676.md#s725) [S727](../sources/s676.md#s727) [S767](../sources/s751.md#s767) [S769](../sources/s751.md#s769)
+
+[Catalogue entry](../../research/catalogue/part-02.md#fixed-multipliers-for-the-height-and-one-summand) · [Related note](../../proofs/ConicPowerFactors.md) · [Source record (JSON)](../records/fixed-multipliers-for-two-quadratic-factor-ratios.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>
@@ -379,6 +391,8 @@ This supplies an effective all-height bound for a subfamily with unrestricted ex
 **What this argument left unresolved**
 
 One cannot drop the support restriction by passing from a quadratic chart to its conjugate. The primitive three-power hypothesis has yet to bound one actual denominator support, or two labels by another argument, using only D.
+
+**Sources cited in the record** · [S206](../sources/s151.md#s206)
 
 [Read the note](../../proofs/ConicPowerFactors.md#effective-height-in-a-chart-with-bounded-denominator-primes) · [Lean (supporting steps)](../../lean/ConicPowerFactors.lean) · [Computation (supporting steps)](../../scripts/verify_conic_power_factors.py) · [Source record (JSON)](../records/height-from-one-conic-denominator-at-fixed-squarefree-product.json) · [Index](../CLAIMS.md)
 
@@ -437,12 +451,14 @@ Every unbounded sequence of primitive Beal equalities at fixed D would then need
 
 The general bound still needs placements such as a sparse height or an even height beyond the split theorem, small height labels outside the proved range, and the large-p branch with p on the nonsparse summand and C having no further power of exponent at least three. The fixed-S norm argument leaves the two simultaneous powers on the corrected Lehmer factors there.
 
-[Catalogue entry](../../Results.md#one-prime-of-unrestricted-size-on-a-term) · [Related note](../../proofs/ConicPowerFactors.md) · [Source record (JSON)](../records/height-with-one-unrestricted-prime-on-a-term.json) · [Index](../CLAIMS.md)
+**Possible sources in related files** · [S206](../sources/s151.md#s206) [S313](../sources/s301.md#s313) [S316](../sources/s301.md#s316) [S317](../sources/s301.md#s317) [S626](../sources/s601.md#s626) [S767](../sources/s751.md#s767) [S769](../sources/s751.md#s769)
+
+[Catalogue entry](../../research/catalogue/part-02.md#one-prime-of-unrestricted-size-on-a-term) · [Related note](../../proofs/ConicPowerFactors.md) · [Source record (JSON)](../records/height-with-one-unrestricted-prime-on-a-term.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>
 
-- **Written argument · support** · [Results.md](../../Results.md#one-prime-of-unrestricted-size-on-a-term) — For the designated difference of a square height and a square summand, partition of the odd primes of the two signed factors proves the claimed bound at any B, uniformly in the one exceptional prime. No radical-quality restriction is used.
+- **Written argument · support** · [part-02.md](../../research/catalogue/part-02.md#one-prime-of-unrestricted-size-on-a-term) — For the designated difference of a square height and a square summand, partition of the odd primes of the two signed factors proves the claimed bound at any B, uniformly in the one exceptional prime. No radical-quality restriction is used.
 - **Written argument · support** · [ConicPowerFactors.md](../../proofs/ConicPowerFactors.md#the-exact-reduced-denominators) — In a nonsplit quadratic chart, the absolute norm of either denominator ideal away from 2D is the entire part of the square coordinate prime to 2D. Both signs retain a prime over the same varying rational q.
 - **Written argument · support** · [OnePrimeOnASummand.md](../../proofs/OnePrimeOnASummand.md#an-effective-bound-at-odd-height) — Gives an effective bound uniform in q and every label on the stated principal branch, automatically principal at large p. Includes p dividing C and bounded p with p dividing either summand.
 - **Written argument · support** · [OnePrimeOnASummand.md](../../proofs/OnePrimeOnASummand.md#the-remaining-correction) — When large p divides the opposite summand, the fixed-S quadratic value has valuation −2 modulo its label. When q is on C, the two conjugate valuations have opposite signs and both Lehmer cofactors are units at q.
@@ -484,6 +500,8 @@ Identifies the obstruction to a common-exponent transfer by an identity among th
 **What this argument left unresolved**
 
 An integer solution would carry additional global arithmetic. The argument does not rule out such solutions or bound their labels. A transfer using higher-degree functions or an arithmetic bound on the coupled mixed equations is outside the proved claim.
+
+**Possible sources in related files** · [S206](../sources/s151.md#s206) [S316](../sources/s301.md#s316) [S317](../sources/s301.md#s317) [S767](../sources/s751.md#s767) [S769](../sources/s751.md#s769)
 
 [Read the note](../../proofs/ConicPowerFactors.md#which-exponents-the-linear-relations-transfer) · [Lean (supporting steps)](../../lean/ConicPowerFactors.lean) · [Source record (JSON)](../records/power-ratios-of-lines-on-the-six-factor-conic-cover.json) · [Index](../CLAIMS.md)
 
@@ -535,6 +553,8 @@ This bounds two labels with no support restriction for every K&lt;4, and every K
 **What this argument left unresolved**
 
 The bounded-median alternative gives qualitative height finiteness. At K≥2a₀ the reciprocal comparison has no uniformly positive gap from this lower bound on a. The unrestricted two-label bound at fixed D remains open.
+
+**Sources cited in the record** · [S769](../sources/s751.md#s769)
 
 [Read the note](../../proofs/ConicPowerFactors.md#the-radical-range-for-two-bounded-labels) · [Lean (supporting steps)](../../lean/ConicPowerFactors.lean) · [Computation (supporting steps)](../../scripts/verify_conic_power_factors.py) · [Source record (JSON)](../records/two-bounded-labels-below-the-square-class-radical-threshold.json) · [Index](../CLAIMS.md)
 
@@ -595,7 +615,9 @@ A proof would rule out growth of the least exponent product faster than log H al
 
 The relaxation fails even at one fixed D. For an exact equality a linear bound at fixed D remains open. In the control the full moving prime power Q^(4k) would have to divide H−Y, and combining that with the fixed digits contradicts the positive defect window. No exact equality is excluded by this construction.
 
-[Catalogue entry](../../Results.md#the-two-smallest-exponents-at-fixed-squarefree-part) · [Related note](../../proofs/ConicPowerFactors.md) · [Source record (JSON)](../records/two-smallest-exponents-from-combined-tests-at-fixed-squarefree-part.json) · [Index](../CLAIMS.md)
+**Possible sources in related files** · [S013](../sources/s001.md#s013) [S015](../sources/s001.md#s015) [S119](../sources/s076.md#s119) [S158](../sources/s151.md#s158) [S161](../sources/s151.md#s161) [S165](../sources/s151.md#s165) [S192](../sources/s151.md#s192) [S195](../sources/s151.md#s195) [S206](../sources/s151.md#s206) [S309](../sources/s301.md#s309) [S311](../sources/s301.md#s311) [S316](../sources/s301.md#s316) [S317](../sources/s301.md#s317) [S331](../sources/s301.md#s331) [S437](../sources/s376.md#s437) [S438](../sources/s376.md#s438) [S441](../sources/s376.md#s441) [S458](../sources/s451.md#s458) [S539](../sources/s526.md#s539) [S568](../sources/s526.md#s568) [S569](../sources/s526.md#s569) [S572](../sources/s526.md#s572) [S607](../sources/s601.md#s607) [S611](../sources/s601.md#s611) [S616](../sources/s601.md#s616) [S617](../sources/s601.md#s617) [S625](../sources/s601.md#s625) [S671](../sources/s601.md#s671) [S675](../sources/s601.md#s675) [S690](../sources/s676.md#s690) [S708](../sources/s676.md#s708) [S742](../sources/s676.md#s742) [S767](../sources/s751.md#s767) [S769](../sources/s751.md#s769) [S791](../sources/s751.md#s791) [S835](../sources/s826.md#s835)
+
+[Catalogue entry](../../research/catalogue/part-02.md#the-two-smallest-exponents-at-fixed-squarefree-part) · [Related note](../../proofs/ConicPowerFactors.md) · [Source record (JSON)](../records/two-smallest-exponents-from-combined-tests-at-fixed-squarefree-part.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>
@@ -644,7 +666,9 @@ This construction removes the prime divisors of all three bases from the bad-red
 
 Complex conjugation obstructs the two tested effective height theorems on non-CM fibres of these factors. The CM property and a uniform exponent cutoff remain open.
 
-[Catalogue entry](../../Results.md#good-reduction-from-three-exact-powers) · [Related note](../../proofs/CyclicCoverReduction.md) · [Source record (JSON)](../records/good-reduction-from-three-exact-powers.json) · [Index](../CLAIMS.md)
+**Possible sources in related files** · [S113](../sources/s076.md#s113) [S118](../sources/s076.md#s118) [S121](../sources/s076.md#s121) [S132](../sources/s076.md#s132) [S190](../sources/s151.md#s190) [S205](../sources/s151.md#s205) [S210](../sources/s151.md#s210) [S732](../sources/s676.md#s732) [S812](../sources/s751.md#s812)
+
+[Catalogue entry](../../research/catalogue/part-09.md#good-reduction-from-three-exact-powers) · [Related note](../../proofs/CyclicCoverReduction.md) · [Source record (JSON)](../records/good-reduction-from-three-exact-powers.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>
@@ -676,6 +700,8 @@ This closes the proposed recovery of the rational Beal parameter from a varying 
 **What this argument left unresolved**
 
 No primitive equality is excluded. The equality alone supplies no family action from endomorphisms occurring only on a special fibre, no restriction of the base prime support at an infinite-inertia cusp, and no recovery of parameters from an arithmetic twist of a constant moduli point.
+
+**Sources cited in the record** · [S113](../sources/s076.md#s113) [S732](../sources/s676.md#s732)
 
 [Read the note](../../proofs/CyclicCoverReduction.md#rank-two-with-coefficient-endomorphisms-over-the-rational-base) · [Lean (supporting steps)](../../lean/ThreePowers.lean) · [Source record (JSON)](../records/rank-two-rational-cusp-inertia.json) · [Index](../CLAIMS.md)
 
@@ -717,7 +743,9 @@ This restricts the possible point field on a prime-power right base, including a
 
 An unrestricted base can have several prime divisors. The proportions give no upper height bound for a full-image field.
 
-[Catalogue entry](../../Results.md#how-a-prime-dividing-the-right-base-splits) · [Related note](../../proofs/DeckOrbitHeights.md) · [Source record (JSON)](../records/how-a-prime-dividing-the-right-base-splits.json) · [Index](../CLAIMS.md)
+**Possible sources in related files** · [S232](../sources/s226.md#s232) [S245](../sources/s226.md#s245) [S264](../sources/s226.md#s264) [S664](../sources/s601.md#s664)
+
+[Catalogue entry](../../research/catalogue/part-09.md#how-a-prime-dividing-the-right-base-splits) · [Related note](../../proofs/DeckOrbitHeights.md) · [Source record (JSON)](../records/how-a-prime-dividing-the-right-base-splits.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>
@@ -750,7 +778,9 @@ This excludes a repeated rational elliptic factor throughout a testable coeffici
 
 Matching inertia orders alone do not prove isogeny. Equal summand coefficients give a sufficient symmetry in a different range. The global even power, the rational ranks of possible targets and effective bounds for eligible primitive points remain separate inputs.
 
-[Catalogue entry](../../Results.md#elliptic-maps-from-the-diagonal-sextic) · [Related note](../../proofs/DiagonalSextic.md) · [Computation (supporting steps)](../../scripts/verify_diagonal_sextic.py) · [Source record (JSON)](../records/rational-elliptic-factors-and-inertia-of-a-diagonal-sextic.json) · [Index](../CLAIMS.md)
+**Sources cited in the record** · [S004](../sources/s001.md#s004) [S330](../sources/s301.md#s330)
+
+[Catalogue entry](../../research/catalogue/part-07.md#elliptic-maps-from-the-diagonal-sextic) · [Related note](../../proofs/DiagonalSextic.md) · [Computation (supporting steps)](../../scripts/verify_diagonal_sextic.py) · [Source record (JSON)](../records/rational-elliptic-factors-and-inertia-of-a-diagonal-sextic.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>
@@ -798,7 +828,9 @@ A rational elliptic isogeny factor of rank zero at specified coefficients exclud
 
 Rank at least ten already occurs for 2+3=5. The rank restriction alone places no effective bound on heights or test of the three original powers on positive-rank tuples. Repeated targets still need a separate rank comparison.
 
-[Catalogue entry](../../Results.md#torsion-images-of-the-primitive-sextic-point) · [Related note](../../proofs/DiagonalSextic.md) · [Computation (supporting steps)](../../scripts/verify_sextic_projections.py) · [Source record (JSON)](../records/torsion-projections-of-the-primitive-sextic-point.json) · [Index](../CLAIMS.md)
+**Sources cited in the record** · [S829](../sources/s826.md#s829)
+
+[Catalogue entry](../../research/catalogue/part-07.md#torsion-images-of-the-primitive-sextic-point) · [Related note](../../proofs/DiagonalSextic.md) · [Computation (supporting steps)](../../scripts/verify_sextic_projections.py) · [Source record (JSON)](../records/torsion-projections-of-the-primitive-sextic-point.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>
@@ -849,7 +881,9 @@ This shows that finite Brauer tests of the stated kind cannot exclude every prim
 
 The local coordinates vary with the place. A global primitive integral point still needs all three powers at once.
 
-[Catalogue entry](../../Results.md#what-a-finite-list-of-brauer-conditions-can-detect) · [Related note](../../proofs/FiniteBrauerTests.md) · [Source record (JSON)](../records/what-a-finite-list-of-brauer-conditions-can-detect.json) · [Index](../CLAIMS.md)
+**Possible sources in related files** · [S064](../sources/s001.md#s064) [S143](../sources/s076.md#s143) [S316](../sources/s301.md#s316) [S323](../sources/s301.md#s323) [S526](../sources/s526.md#s526) [S716](../sources/s676.md#s716)
+
+[Catalogue entry](../../research/catalogue/part-08.md#what-a-finite-list-of-brauer-conditions-can-detect) · [Related note](../../proofs/FiniteBrauerTests.md) · [Source record (JSON)](../records/what-a-finite-list-of-brauer-conditions-can-detect.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>
@@ -883,7 +917,9 @@ At fixed D, after the finite exceptions for p, the dimensions of all such positi
 
 A bound on a label would need an independent construction of a target of bounded positive dimension over an eligible field, or a new restriction on the primitive twist point using the third whole power. Primes below S, other label choices and quotient fields outside the proved ramification condition remain outside the uniform conclusion. There is no exclusion of a Beal equality.
 
-[Catalogue entry](../../Results.md#abelian-quotients-at-the-smaller-conic-exponent) · [Related note](../../proofs/FourConicFactorQuotients.md) · [Source record (JSON)](../records/dimension-of-abelian-quotients-at-the-smaller-conic-exponent.json) · [Index](../CLAIMS.md)
+**Sources cited in the record** · [S026](../sources/s001.md#s026)
+
+[Catalogue entry](../../research/catalogue/part-02.md#abelian-quotients-at-the-smaller-conic-exponent) · [Related note](../../proofs/FourConicFactorQuotients.md) · [Source record (JSON)](../records/dimension-of-abelian-quotients-at-the-smaller-conic-exponent.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>
@@ -931,7 +967,9 @@ Even after passage from the arithmetic coefficient field to the algebraic closur
 
 This classification covers quotients by geometric automorphisms. General maps, Jacobian factors, and the arithmetic conditions on positive primitive twist points require separate input.
 
-[Catalogue entry](../../Results.md#quotients-of-the-curve-from-four-conic-factors) · [Related note](../../proofs/FourConicFactorQuotients.md) · [Lean (supporting steps)](../../lean/FourConicFactorQuotients.lean) · [Computation (supporting steps)](../../scripts/verify_four_conic_factor_quotients.py) · [Source record (JSON)](../records/minimum-positive-genus-of-the-four-factor-quotients.json) · [Index](../CLAIMS.md)
+**Sources cited in the record** · [S439](../sources/s376.md#s439) [S661](../sources/s601.md#s661)
+
+[Catalogue entry](../../research/catalogue/part-02.md#quotients-of-the-curve-from-four-conic-factors) · [Related note](../../proofs/FourConicFactorQuotients.md) · [Lean (supporting steps)](../../lean/FourConicFactorQuotients.lean) · [Computation (supporting steps)](../../scripts/verify_four_conic_factor_quotients.py) · [Source record (JSON)](../records/minimum-positive-genus-of-the-four-factor-quotients.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>
@@ -983,7 +1021,9 @@ This retains the full depths at the actual moving primes, including primes equal
 
 A converse would require the third whole power and the original rational, primitive and positive normalization. The two chosen unit classes can vary with the point and the exponents.
 
-[Catalogue entry](../../Results.md#quotients-of-the-curve-from-four-conic-factors) · [Related note](../../proofs/FourConicFactorQuotients.md) · [Lean (supporting steps)](../../lean/FourConicFactorQuotients.lean) · [Computation (supporting steps)](../../scripts/verify_four_conic_factor_quotients.py) · [Source record (JSON)](../records/twist-from-four-marked-conic-factors.json) · [Index](../CLAIMS.md)
+**Possible sources in related files** · [S439](../sources/s376.md#s439) [S661](../sources/s601.md#s661) [S687](../sources/s676.md#s687)
+
+[Catalogue entry](../../research/catalogue/part-02.md#quotients-of-the-curve-from-four-conic-factors) · [Related note](../../proofs/FourConicFactorQuotients.md) · [Lean (supporting steps)](../../lean/FourConicFactorQuotients.lean) · [Computation (supporting steps)](../../scripts/verify_four_conic_factor_quotients.py) · [Source record (JSON)](../records/twist-from-four-marked-conic-factors.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>
@@ -1032,7 +1072,9 @@ A proof would eliminate every even base with no such common divisor when the two
 
 Without a common prime there must be a nonsplit odd summand whose ordinary unit residue is nonzero while its fundamental unit is a local power over every companion prime. At odd height this concerns the unique odd summand, at even height at least one of the two. The three whole powers have yet to rule out this alternative or to force the simultaneous congruences there by another argument. Such a unit blocks the trace factorization, and does not imply failure of the congruences.
 
-[Catalogue entry](../../Results.md#the-two-odd-exponents-at-one-prime-of-the-even-term) · [Related note](../../proofs/IntrinsicFactorMultipliers.md) · [Source record (JSON)](../records/a-common-order-prime-on-the-even-term.json) · [Index](../CLAIMS.md)
+**Possible sources in related files** · [S263](../sources/s226.md#s263) [S316](../sources/s301.md#s316) [S463](../sources/s451.md#s463) [S572](../sources/s526.md#s572) [S574](../sources/s526.md#s574) [S580](../sources/s526.md#s580) [S648](../sources/s601.md#s648) [S661](../sources/s601.md#s661) [S677](../sources/s676.md#s677) [S725](../sources/s676.md#s725) [S767](../sources/s751.md#s767) [S769](../sources/s751.md#s769)
+
+[Catalogue entry](../../research/catalogue/part-03.md#the-two-odd-exponents-at-one-prime-of-the-even-term) · [Related note](../../proofs/IntrinsicFactorMultipliers.md) · [Source record (JSON)](../records/a-common-order-prime-on-the-even-term.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>
@@ -1080,7 +1122,9 @@ The control realizes exact addition, one genuine unbounded exponent, fixed disti
 
 Both companions fail their prescribed global powers at explicit primes. The unrestricted disjunction allows either summand and assumes all three terms are powers, so the control cannot refute it.
 
-[Catalogue entry](../../Results.md#fixed-multipliers-for-the-height-and-one-summand) · [Related note](../../proofs/IntrinsicFactorMultipliers.md) · [Lean (supporting steps)](../../lean/IntrinsicFactorMultipliers.lean) · [Computation (supporting steps)](../../scripts/verify_intrinsic_factor_multipliers.py) · [Source record (JSON)](../records/free-real-unit-residue-on-a-primitive-pell-sum.json) · [Index](../CLAIMS.md)
+**Possible sources in related files** · [S572](../sources/s526.md#s572) [S580](../sources/s526.md#s580) [S677](../sources/s676.md#s677)
+
+[Catalogue entry](../../research/catalogue/part-02.md#fixed-multipliers-for-the-height-and-one-summand) · [Related note](../../proofs/IntrinsicFactorMultipliers.md) · [Lean (supporting steps)](../../lean/IntrinsicFactorMultipliers.lean) · [Computation (supporting steps)](../../scripts/verify_intrinsic_factor_multipliers.py) · [Source record (JSON)](../records/free-real-unit-residue-on-a-primitive-pell-sum.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>
@@ -1131,7 +1175,9 @@ This supplies the two required multipliers on split, bounded-chosen-summand-labe
 
 A bound for the centered residue of at least one real summand still needs the two global trace powers in cases where the local unit tests leave a free or varying exponent. The equality does not supply an independently proved local detection in every presentation.
 
-[Catalogue entry](../../Results.md#fixed-multipliers-for-the-height-and-one-summand) · [Related note](../../proofs/IntrinsicFactorMultipliers.md) · [Lean (supporting steps)](../../lean/IntrinsicFactorMultipliers.lean) · [Computation (supporting steps)](../../scripts/verify_intrinsic_factor_multipliers.py) · [Source record (JSON)](../records/ordinary-unit-criterion-for-the-intrinsic-factor-ratios.json) · [Index](../CLAIMS.md)
+**Sources cited in the record** · [S677](../sources/s676.md#s677)
+
+[Catalogue entry](../../research/catalogue/part-02.md#fixed-multipliers-for-the-height-and-one-summand) · [Related note](../../proofs/IntrinsicFactorMultipliers.md) · [Lean (supporting steps)](../../lean/IntrinsicFactorMultipliers.lean) · [Computation (supporting steps)](../../scripts/verify_intrinsic_factor_multipliers.py) · [Source record (JSON)](../records/ordinary-unit-criterion-for-the-intrinsic-factor-ratios.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>
@@ -1184,7 +1230,9 @@ The testing field is independent of k,p,a,c for the fixed r,s,ℓ, and excluded 
 
 A general equality need not violate the class-group condition, and an even base can have more odd prime divisors.
 
-[Catalogue entry](../../Results.md#a-moving-odd-prime-in-the-even-base) · [Related note](../../proofs/JointFactorSelmer.md) · [Source record (JSON)](../records/a-moving-odd-prime-in-the-even-base.json) · [Index](../CLAIMS.md)
+**Possible sources in related files** · [S004](../sources/s001.md#s004) [S206](../sources/s151.md#s206) [S476](../sources/s451.md#s476) [S555](../sources/s526.md#s555) [S727](../sources/s676.md#s727) [S730](../sources/s676.md#s730) [S787](../sources/s751.md#s787) [S802](../sources/s751.md#s802) [S819](../sources/s751.md#s819) [S823](../sources/s751.md#s823)
+
+[Catalogue entry](../../research/catalogue/part-10.md#a-moving-odd-prime-in-the-even-base) · [Related note](../../proofs/JointFactorSelmer.md) · [Source record (JSON)](../records/a-moving-odd-prime-in-the-even-base.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>
@@ -1216,6 +1264,8 @@ This proves the same-term witness at every height in particular when two terms a
 **What this argument left unresolved**
 
 Whether any retained equation admits a global primitive nonunit integer point with both specified large powers is undecided by these tests. The earlier fixed-coefficient finiteness theorem gives no list of the possible exceptional heights.
+
+**Possible sources in related files** · [S125](../sources/s076.md#s125) [S530](../sources/s526.md#s530) [S539](../sources/s526.md#s539) [S597](../sources/s526.md#s597) [S603](../sources/s601.md#s603) [S613](../sources/s601.md#s613) [S789](../sources/s751.md#s789)
 
 [Read the note](../../proofs/MixedPowerAssignments.md#the-remaining-coefficient-equations) · [Lean (supporting steps)](../../lean/ThreePowers.lean) · [Computation (supporting steps)](../../scripts/verify_mixed_power_assignments.py) · [Source record (JSON)](../records/mixed-power-assignments-on-three-primitive-terms.json) · [Index](../CLAIMS.md)
 
@@ -1272,7 +1322,9 @@ This removes three possible failures of the same-term prime tests at every heigh
 
 For the same-term question, exclude the prescribed nonunit powers on 9, 18 and 24 signed equations of the three respective types. For the 21 rational-only rows this would require control of points with forced common factors or another global argument. The remaining 30 need a different transfer or point theorem. No surviving coefficient pattern asserts that an integer point exists.
 
-[Catalogue entry](../../Results.md#primitive-reductions-of-the-mixed-coefficient-equations) · [Related note](../../proofs/MixedPowerAssignments.md) · [Computation (supporting steps)](../../scripts/verify_mixed_power_assignments.py) · [Source record (JSON)](../records/primitive-reductions-of-the-mixed-coefficient-equations.json) · [Index](../CLAIMS.md)
+**Sources cited in the record** · [S335](../sources/s301.md#s335) [S478](../sources/s451.md#s478)
+
+[Catalogue entry](../../research/catalogue/part-06.md#primitive-reductions-of-the-mixed-coefficient-equations) · [Related note](../../proofs/MixedPowerAssignments.md) · [Computation (supporting steps)](../../scripts/verify_mixed_power_assignments.py) · [Source record (JSON)](../records/primitive-reductions-of-the-mixed-coefficient-equations.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>
@@ -1327,6 +1379,8 @@ This excludes actual primitive equalities in every (3,4,p) placement for which t
 
 When gcd(c,6)=1 and p≥11 this comparison leaves possible equalities. The two witnessing primes on c need not coincide.
 
+**Sources cited in the record** · [S789](../sources/s751.md#s789)
+
 [Read the note](../../proofs/MixedPowerAssignments.md#a-cube-and-a-fourth-power) · [Lean (supporting steps)](../../lean/ThreePowers.lean) · [Computation (supporting steps)](../../scripts/verify_mixed_power_assignments.py) · [Source record (JSON)](../records/target-coprime-to-six-for-a-cube-and-a-fourth.json) · [Index](../CLAIMS.md)
 
 <details>
@@ -1374,6 +1428,8 @@ At 2 and 3 these hypotheses follow from the original depths for each proposed pr
 
 The lemma supplies valuation conditions for this class of rescalings. Arithmetic information on nonprimitive points or the original global powers is still needed on the other 51 signed equations.
 
+**Possible sources in related files** · [S335](../sources/s301.md#s335) [S478](../sources/s451.md#s478)
+
 [Read the note](../../proofs/MixedPrimitiveLists.md#primitive-rescaling-at-a-prime-of-one-term) · [Computation (supporting steps)](../../scripts/verify_mixed_list_transfers.py) · [Source record (JSON)](../records/primitive-rescaling-at-a-prime-of-one-term.json) · [Index](../CLAIMS.md)
 
 <details>
@@ -1418,7 +1474,9 @@ This supplies the arithmetic input for the joint-cover bound and also covers spe
 
 The original method alone leaves the listed modularity and congruence alternatives. It gives no unrestricted bound as the outside pair varies.
 
-[Catalogue entry](../../Results.md#a-bound-independent-of-the-moving-odd-prime) · [Related note](../../proofs/MovingPrimePlus.md) · [Source record (JSON)](../records/a-bound-independent-of-the-moving-odd-prime.json) · [Index](../CLAIMS.md)
+**Possible sources in related files** · [S097](../sources/s076.md#s097) [S100](../sources/s076.md#s100) [S103](../sources/s076.md#s103) [S134](../sources/s076.md#s134) [S146](../sources/s076.md#s146) [S206](../sources/s151.md#s206) [S212](../sources/s151.md#s212) [S523](../sources/s451.md#s523) [S769](../sources/s751.md#s769) [S820](../sources/s751.md#s820)
+
+[Catalogue entry](../../research/catalogue/part-10.md#a-bound-independent-of-the-moving-odd-prime) · [Related note](../../proofs/MovingPrimePlus.md) · [Source record (JSON)](../records/a-bound-independent-of-the-moving-odd-prime.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>
@@ -1450,7 +1508,9 @@ Above the fixed-pair cutoff this removes the rational-root alternative in the sm
 
 A general equality need not give a rational root. The finite set has no effective enumeration here.
 
-[Catalogue entry](../../Results.md#finitely-many-equalities-with-the-even-term-exponent-free) · [Related note](../../proofs/MovingPrimePlus.md) · [Source record (JSON)](../records/finitely-many-equalities-with-the-even-term-exponent-free.json) · [Index](../CLAIMS.md)
+**Possible sources in related files** · [S097](../sources/s076.md#s097) [S100](../sources/s076.md#s100) [S103](../sources/s076.md#s103) [S134](../sources/s076.md#s134) [S146](../sources/s076.md#s146) [S206](../sources/s151.md#s206) [S212](../sources/s151.md#s212) [S523](../sources/s451.md#s523) [S769](../sources/s751.md#s769) [S820](../sources/s751.md#s820)
+
+[Catalogue entry](../../research/catalogue/part-08.md#finitely-many-equalities-with-the-even-term-exponent-free) · [Related note](../../proofs/MovingPrimePlus.md) · [Source record (JSON)](../records/finitely-many-equalities-with-the-even-term-exponent-free.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>
@@ -1482,7 +1542,9 @@ This controls both height and the moving odd prime for these factorizations of t
 
 The hypothesis that the even base is an outside power need not hold. The bound does not settle the remaining finite searches.
 
-[Catalogue entry](../../Results.md#a-moving-odd-prime-in-the-even-base) · [Related note](../../proofs/MovingPrimeRunge.md) · [Source record (JSON)](../records/two-prime-middle-base-that-is-an-outside-power.json) · [Index](../CLAIMS.md)
+**Possible sources in related files** · [S206](../sources/s151.md#s206) [S624](../sources/s601.md#s624) [S802](../sources/s751.md#s802)
+
+[Catalogue entry](../../research/catalogue/part-10.md#a-moving-odd-prime-in-the-even-base) · [Related note](../../proofs/MovingPrimeRunge.md) · [Source record (JSON)](../records/two-prime-middle-base-that-is-an-outside-power.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>
@@ -1514,7 +1576,9 @@ A large-exponent equality of this shape must contain every eligible small prime.
 
 The set of divisors can grow with p. The cutoff is unevaluated and does not determine the remaining primitive solutions.
 
-[Catalogue entry](../../Results.md#several-moving-odd-prime-divisors-of-the-even-base) · [Related note](../../proofs/MovingSupportRunge.md) · [Source record (JSON)](../records/several-moving-odd-prime-divisors-of-the-even-base.json) · [Index](../CLAIMS.md)
+**Possible sources in related files** · [S097](../sources/s076.md#s097) [S103](../sources/s076.md#s103) [S206](../sources/s151.md#s206) [S769](../sources/s751.md#s769) [S799](../sources/s751.md#s799) [S802](../sources/s751.md#s802) [S822](../sources/s751.md#s822)
+
+[Catalogue entry](../../research/catalogue/part-10.md#several-moving-odd-prime-divisors-of-the-even-base) · [Related note](../../proofs/MovingSupportRunge.md) · [Source record (JSON)](../records/several-moving-odd-prime-divisors-of-the-even-base.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>
@@ -1546,7 +1610,9 @@ The lower bound applies before imposing any of the three global powers. It rules
 
 This lower bound gives neither an upper rank bound nor an effective height on positive-rank tuples. With a repeated target the rank of that common elliptic curve relative to its multiplicity is a separate input. A general primitive sum need not satisfy any of the three original power conditions.
 
-[Catalogue entry](../../Results.md#torsion-images-of-the-primitive-sextic-point) · [Related note](../../proofs/SexticPointProjections.md) · [Computation (supporting steps)](../../scripts/verify_sextic_projections.py) · [Source record (JSON)](../records/rank-ten-from-a-primitive-point-on-the-diagonal-sextic.json) · [Index](../CLAIMS.md)
+**Sources cited in the record** · [S278](../sources/s226.md#s278)
+
+[Catalogue entry](../../research/catalogue/part-07.md#torsion-images-of-the-primitive-sextic-point) · [Related note](../../proofs/SexticPointProjections.md) · [Computation (supporting steps)](../../scripts/verify_sextic_projections.py) · [Source record (JSON)](../records/rank-ten-from-a-primitive-point-on-the-diagonal-sextic.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>

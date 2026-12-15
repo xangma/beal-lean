@@ -55,6 +55,8 @@ Provides the desired linear rate for r=3 when m log(2mW)≤d and removes the mul
 
 The coefficient of m log(2mW) remains. The argument does not rule out alternative functions with additional support or a different method at rank three.
 
+**Sources cited in the record** · [S206](../sources/s151.md#s206) [S626](../sources/s601.md#s626) [S627](../sources/s601.md#s627)
+
 [Read the note](../../proofs/QuarticTraceField.md) · [Computation (supporting steps)](../../scripts/verify_quadratic_phases.py) · [Source record (JSON)](../records/quartic-height-from-the-squarefree-part.json) · [Index](../CLAIMS.md)
 
 <details>
@@ -111,6 +113,8 @@ Supplies an explicit necessary condition for the remaining square case for unbou
 
 All tested primes may divide Z. This does not rule out the square alternative or a whole signature.
 
+**Possible sources in related files** · [S150](../sources/s076.md#s150) [S495](../sources/s451.md#s495) [S626](../sources/s601.md#s626) [S627](../sources/s601.md#s627) [S728](../sources/s676.md#s728)
+
 [Read the note](../../proofs/QuarticTraceSquares.md#local-tests-for-the-square-alternative) · [Computation (claim)](../../scripts/verify_quartic_trace_squares.py) · [Source record (JSON)](../records/local-tests-for-a-square-dickson-trace.json) · [Index](../CLAIMS.md)
 
 <details>
@@ -160,6 +164,8 @@ Uses the fourth-power coordinate in the missing quadratic root case and narrows 
 **What this argument left unresolved**
 
 If ε=+1, 8|Z and m∤V the rank is undecided by these three tests. The rank dichotomy alone gives no uniform height ceiling.
+
+**Possible sources in related files** · [S150](../sources/s076.md#s150) [S495](../sources/s451.md#s495) [S626](../sources/s601.md#s626) [S627](../sources/s601.md#s627) [S728](../sources/s676.md#s728)
 
 [Read the note](../../proofs/QuarticTraceSquares.md) · [Computation (supporting steps)](../../scripts/verify_quartic_trace_squares.py) · [Source record (JSON)](../records/square-classes-of-the-quartic-dickson-traces.json) · [Index](../CLAIMS.md)
 
@@ -216,6 +222,8 @@ An obstruction in the varying trace fields even when all dyadic square tests pas
 
 The fields vary with the hypothetical equality. No contradictory upper bound for these quotient ranks is known here.
 
+**Sources cited in the record** · [S495](../sources/s451.md#s495) [S728](../sources/s676.md#s728)
+
 [Read the note](../../proofs/QuarticTraceSquares.md#a-class-group-consequence-at-deep-even-targets) · [Computation (supporting steps)](../../scripts/verify_quartic_trace_squares.py) · [Source record (JSON)](../records/unramified-squares-at-deep-even-targets.json) · [Index](../CLAIMS.md)
 
 <details>
@@ -265,6 +273,8 @@ Excludes these primitive quartic sums for all exponents on the other summand and
 **What this argument left unresolved**
 
 No uniform exclusion as W and m vary, no treatment here of odd Z or m dividing the quadratic class number, and no sufficiency claim for surviving residues. The positive-sign quadratic field and the general height question remain open.
+
+**Sources cited in the record** · [S504](../sources/s451.md#s504) [S511](../sources/s451.md#s511) [S541](../sources/s526.md#s541)
 
 [Read the note](../../proofs/QuarticTraceUnits.md) · [Computation (supporting steps)](../../scripts/verify_quartic_trace_units.py) · [Source record (JSON)](../records/unit-obstruction-in-even-quartic-sums.json) · [Index](../CLAIMS.md)
 
@@ -316,6 +326,8 @@ Taking W to be the squarefree part of U^a excludes eight more primitive quartic 
 
 Fourteen pairs in the ranges remain compatible with the stated tests. The conditions do not decide arbitrary W and m or odd Z.
 
+**Possible sources in related files** · [S504](../sources/s451.md#s504) [S511](../sources/s451.md#s511) [S541](../sources/s526.md#s541) [S584](../sources/s526.md#s584)
+
 [Read the note](../../proofs/QuarticTraceSupport.md#new-exclusions-and-checks) · [Computation (supporting steps)](../../scripts/verify_quartic_trace_support.py) · [Source record (JSON)](../records/prime-classes-in-even-quartic-sums.json) · [Index](../CLAIMS.md)
 
 <details>
@@ -364,6 +376,8 @@ Restricts the simultaneous possibilities in every fixed class, including when m 
 
 Signature ranks vary with the field and a shift can contain more than one candidate. Neither a universal exclusion nor a height bound follows.
 
+**Sources cited in the record** · [S541](../sources/s526.md#s541)
+
 [Read the note](../../proofs/QuarticTraceSupport.md#the-rank-of-the-unit-test) · [Computation (supporting steps)](../../scripts/verify_quartic_trace_support.py) · [Source record (JSON)](../records/shift-restrictions-for-quartic-traces.json) · [Index](../CLAIMS.md)
 
 <details>
@@ -409,6 +423,8 @@ Covers the specified squarefree parts of the other summand at all heights, inclu
 **What this argument left unresolved**
 
 All prime factors of a could exceed 499. No general guarantee that enough split primes give empty intersections, no treatment of odd Z here and no uniform extension in m,W.
+
+**Sources cited in the record** · [S125](../sources/s076.md#s125) [S226](../sources/s226.md#s226) [S584](../sources/s526.md#s584) [S603](../sources/s601.md#s603)
 
 [Read the note](../../proofs/QuarticTracePower.md) · [Computation (supporting steps)](../../scripts/verify_quartic_power.py) · [Source record (JSON)](../records/perfect-powers-in-nine-quartic-trace-fields.json) · [Index](../CLAIMS.md)
 
@@ -468,6 +484,8 @@ Five previously surviving pairs are excluded at arbitrary height by W|Y. The pre
 
 The test alone leaves m not dividing W or m dividing d, and does not apply to odd targets.
 
+**Possible sources in related files** · [S125](../sources/s076.md#s125) [S226](../sources/s226.md#s226) [S584](../sources/s526.md#s584) [S603](../sources/s601.md#s603)
+
 [Read the note](../../proofs/QuarticTracePower.md#a-prime-dividing-the-squarefree-part) · [Computation (supporting steps)](../../scripts/verify_quartic_power.py) · [Source record (JSON)](../records/ramified-exponent-in-quartic-sums.json) · [Index](../CLAIMS.md)
 
 <details>
@@ -512,6 +530,8 @@ Explains the sparsity of useful local sets and limits the search for each fixed 
 **What this argument left unresolved**
 
 No guarantee of a conflicting set of small primes uniformly in p. Small fractions can overlap.
+
+**Sources cited in the record** · [S494](../sources/s451.md#s494) [S503](../sources/s451.md#s503) [S709](../sources/s676.md#s709)
 
 [Read the note](../../proofs/QuarticProjectionBounds.md) · [Computation (supporting steps)](../../scripts/verify_quartic_range.py) · [Source record (JSON)](../records/size-of-the-split-prime-trace-test.json) · [Index](../CLAIMS.md)
 
@@ -560,6 +580,8 @@ The tested character data and local square-part matching cannot exclude all outs
 **What this argument left unresolved**
 
 The directions, V and Z are local. The ramified test only uses the digit. The conjugate power symbols at the moving prime itself and the existence of a single global direction are not established. No exponent cutoff has been removed for arbitrary support.
+
+**Sources cited in the record** · [S501](../sources/s451.md#s501) [S503](../sources/s451.md#s503)
 
 [Read the note](../../proofs/QuarticRay.md) · [Lean (supporting steps)](../../lean/QuarticRay.lean) · [Computation (supporting steps)](../../scripts/verify_quartic_local.py) · [Source record (JSON)](../records/one-outside-prime-for-quartic-characters.json) · [Index](../CLAIMS.md)
 
@@ -620,6 +642,8 @@ Removes the exponent cutoff for U supported on the primes through 17 and the pri
 **What this argument left unresolved**
 
 An outside prime of the required type may occur. No contradiction for unrestricted support when every prime divisor of a exceeds 499. The concrete trace-field construction, local identifications, derivation of the matrix entries and rejection of the candidate sets remain external to Lean.
+
+**Possible sources in related files** · [S125](../sources/s076.md#s125) [S226](../sources/s226.md#s226) [S584](../sources/s526.md#s584) [S603](../sources/s601.md#s603)
 
 [Read the note](../../proofs/QuarticSupport.md) · [Lean (supporting steps)](../../lean/QuarticMatrices.lean) · [Computation (supporting steps)](../../scripts/verify_quartic_support.py) · [Source record (JSON)](../records/forced-outside-prime-in-nine-quartic-fields.json) · [Index](../CLAIMS.md)
 
@@ -684,7 +708,9 @@ An all-height bound from the better comparison allows large primes of depth six 
 
 No simultaneous ceiling in the squarefree part alone follows. The target may lack a bounded trace prime and every companion order may have a growing coefficient prime. Two bounded labels at fixed squarefree part would still leave an ineffective finiteness step and isolated candidates.
 
-[Catalogue entry](../../Results.md#cube-and-square-comparison-for-an-odd-target) · [Related note](../../proofs/QuarticInertia.md) · [Lean (supporting steps)](../../lean/MixedOddTarget.lean) · [Source record (JSON)](../records/odd-target-bound-from-a-cube-and-a-square.json) · [Index](../CLAIMS.md)
+**Sources cited in the record** · [S137](../sources/s076.md#s137) [S571](../sources/s526.md#s571) [S698](../sources/s676.md#s698) [S700](../sources/s676.md#s700) [S764](../sources/s751.md#s764)
+
+[Catalogue entry](../../research/catalogue/part-04.md#cube-and-square-comparison-for-an-odd-target) · [Related note](../../proofs/QuarticInertia.md) · [Lean (supporting steps)](../../lean/MixedOddTarget.lean) · [Source record (JSON)](../records/odd-target-bound-from-a-cube-and-a-square.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>
@@ -741,6 +767,8 @@ This replaces a restriction on both fourth-power-free companion supports by one 
 
 In general neither the smaller companion maximum nor the least divisor of a square target is bounded here in terms of D. A successful ordering away from r may still leave r in the first coefficient. The unrestricted two-label bound, effective height and Beal remain open.
 
+**Possible sources in related files** · [S001](../sources/s001.md#s001) [S167](../sources/s151.md#s167) [S183](../sources/s151.md#s183) [S187](../sources/s151.md#s187) [S220](../sources/s151.md#s220) [S222](../sources/s151.md#s222) [S261](../sources/s226.md#s261) [S325](../sources/s301.md#s325) [S538](../sources/s526.md#s538) [S597](../sources/s526.md#s597) [S613](../sources/s601.md#s613) [S672](../sources/s601.md#s672) [S700](../sources/s676.md#s700) [S766](../sources/s751.md#s766) [S769](../sources/s751.md#s769) [S785](../sources/s751.md#s785) [S798](../sources/s751.md#s798)
+
 [Read the note](../../proofs/QuarticInertia.md#a-bound-using-only-one-set-of-depth-two-primes) · [Source record (JSON)](../records/odd-target-bound-from-one-quartic-coefficient.json) · [Index](../CLAIMS.md)
 
 <details>
@@ -787,6 +815,8 @@ Each ordering fails if both companions have an odd prime away from r of depth tw
 **What this argument left unresolved**
 
 No three-power example with both sets nonempty is asserted. It remains open whether every genuine input has an empty set on at least one companion. The weight at r when the first coefficient has depth two there is a separate question.
+
+**Sources cited in the record** · [S187](../sources/s151.md#s187) [S672](../sources/s601.md#s672)
 
 [Read the note](../../proofs/QuarticInertia.md) · [Lean (supporting steps)](../../lean/QuarticInertia.lean) · [Computation (supporting steps)](../../scripts/verify_quartic_inertia.py) · [Source record (JSON)](../records/quartic-inertia-and-the-common-ordering.json) · [Index](../CLAIMS.md)
 
@@ -845,6 +875,8 @@ The congruence paired with a single suitable split prime excludes every one of t
 
 Rank is checked only in the stated range. There is no proof of a conflicting small split prime for every larger p, with or without the rank hypothesis.
 
+**Possible sources in related files** · [S125](../sources/s076.md#s125) [S226](../sources/s226.md#s226) [S584](../sources/s526.md#s584) [S603](../sources/s601.md#s603)
+
 [Read the note](../../proofs/QuarticExponentPlace.md) · [Computation (supporting steps)](../../scripts/verify_quartic_exponent_place.py) · [Source record (JSON)](../records/unit-vectors-at-the-quartic-exponent-prime.json) · [Index](../CLAIMS.md)
 
 <details>
@@ -890,6 +922,8 @@ A rank-independent bound on the number of possible triples in the even-target qu
 **What this argument left unresolved**
 
 The criterion alone does not exclude the first triple. The number field construction, formal group and analytic convergence arguments, Kummer theory and their assembly are outside Lean.
+
+**Possible sources in related files** · [S622](../sources/s601.md#s622) [S668](../sources/s601.md#s668) [S714](../sources/s676.md#s714) [S766](../sources/s751.md#s766)
 
 [Read the note](../../proofs/QuarticUniform.md) · [Lean (supporting steps)](../../lean/QuarticUniform.lean) · [Source record (JSON)](../records/dyadic-divided-differences-for-septic-traces.json) · [Index](../CLAIMS.md)
 
@@ -950,6 +984,8 @@ This extends the exclusion interval without limiting a or the height and bounds 
 
 Existence in the eight rows, W≥512, odd Z and the general conjecture remain open here. Matrix input construction, the rank interpretation and application to triples are outside Lean.
 
+**Possible sources in related files** · [S035](../sources/s001.md#s035) [S766](../sources/s751.md#s766)
+
 [Read the note](../../proofs/QuarticUniform.md) · [Lean (supporting steps)](../../lean/QuarticUniform.lean) · [Computation (supporting steps)](../../scripts/verify_quartic_uniform.py) · [Source record (JSON)](../records/nine-septic-triples-below-512.json) · [Index](../CLAIMS.md)
 
 <details>
@@ -1008,6 +1044,8 @@ Gives the double logarithm in the disjoint-pair quartic case, where three equal 
 
 For class span two or three the opposite pair roots need not lie in K. The unrestricted double logarithm and Beal remain open.
 
+**Sources cited in the record** · [S206](../sources/s151.md#s206) [S626](../sources/s601.md#s626) [S627](../sources/s601.md#s627)
+
 [Read the note](../../proofs/QuarticPairs.md) · [Computation (supporting steps)](../../scripts/verify_quartic_pairs.py) · [Source record (JSON)](../records/double-log-height-from-opposite-quartic-factors.json) · [Index](../CLAIMS.md)
 
 <details>
@@ -1064,6 +1102,8 @@ Excludes this two-class case on fourth-power-free U for every m≥53, and restri
 **What this argument left unresolved**
 
 The equation does not force this class pattern. The prime test permits support growing with m.
+
+**Possible sources in related files** · [S506](../sources/s451.md#s506) [S508](../sources/s451.md#s508) [S510](../sources/s451.md#s510) [S626](../sources/s601.md#s626) [S627](../sources/s601.md#s627)
 
 [Read the note](../../proofs/QuarticPairs.md#the-quadratic-unit-and-its-support) · [Computation (supporting steps)](../../scripts/verify_quartic_pairs.py) · [Source record (JSON)](../records/quadratic-unit-from-opposite-quartic-factors.json) · [Index](../CLAIMS.md)
 

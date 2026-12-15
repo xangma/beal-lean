@@ -12,34 +12,8 @@ ROOT = Path(__file__).resolve().parent.parent
 RECORDS_DIR = ROOT / "research" / "records"
 MANIFEST_PATH = ROOT / "research" / "manifest.json"
 THEOREMS_PATH = ROOT / "THEOREMS.md"
-RESULTS_PATH = ROOT / "Results.md"
 
 PROGRAMME_ORDER = [title for title, _, _ in TOPICS.values()]
-
-
-def _results_section_map() -> dict[str, list[str]]:
-    """Map record_id -> list of Results.md section anchors."""
-    if not RESULTS_PATH.is_file():
-        return {}
-    mapping: dict[str, list[str]] = {}
-    current_slug = None
-    for line in RESULTS_PATH.read_text(encoding="utf-8").splitlines():
-        m = re.match(r"^##[ \t]+(.+)$", line)
-        if m:
-            title = re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", m.group(1)).strip()
-            current_slug = re.sub(r"[^\w -]", "", title.lower()).replace(" ", "-")
-            continue
-        if current_slug:
-            for rid in re.findall(r"research/(?:records/|results/[\w-]+\.md#)([\w-]+)", line):
-                mapping.setdefault(rid, [])
-                if current_slug not in mapping[rid]:
-                    mapping[rid].append(current_slug)
-    return mapping
-
-
-def _escape_table_cell(text: str) -> str:
-    flat = " ".join(text.split())
-    return plain(flat).replace("|", "&#124;")
 
 
 def build_outputs() -> tuple[str, str]:
@@ -119,7 +93,6 @@ def build_outputs() -> tuple[str, str]:
     manifest_text = json.dumps(manifest, indent=2, ensure_ascii=False) + "\n"
 
     # Build THEOREMS.md
-    sec_map = _results_section_map()
     proved_recs = [records_by_id[rid] for rid in sorted(records_by_id) if records_by_id[rid]["outcome"] == "proved"]
     open_recs = [records_by_id[rid] for rid in sorted(records_by_id) if records_by_id[rid]["outcome"] == "open"]
     archive_recs = [
@@ -169,62 +142,27 @@ def build_outputs() -> tuple[str, str]:
         "",
     ]
 
-    def format_links(rec: dict) -> str:
-        rid = rec["id"]
-        files = files_for(rec)
-        parts = [f"[statement and scope](research/{reading_path(rec)})"]
-        for p in files["proofs"][:2]:
-            parts.append(f"[{Path(p).name}]({p})")
-        for l in files["lean"][:2]:
-            parts.append(f"[{Path(l).name}]({l})")
-        for s in files["scripts"][:2]:
-            parts.append(f"[{Path(s).name}]({s})")
-        if rid in sec_map:
-            parts.append(f"[catalogue](Results.md#{sec_map[rid][0]})")
-        return " · ".join(parts)
+    def add_entry(rec):
+        key = rec["id"]
+        body = rec["claim"] if rec["outcome"] == "proved" else rec["question"]
+        lines.append(f"- [`{key}`](research/{reading_path(rec)}) · {plain(body)}")
 
     for prog in PROGRAMME_ORDER:
         recs = grouped[prog]
-        if not recs:
-            continue
-        lines.append(f"### {prog} ({len(recs)})")
-        lines.append("")
-        lines.append("| Record | Claim | Artifacts |")
-        lines.append("| --- | --- | --- |")
-        for rec in recs:
-            rid = rec["id"]
-            claim = _escape_table_cell(rec["claim"])
-            artifacts = format_links(rec)
-            lines.append(f"| `{rid}` | {claim} | {artifacts} |")
-        lines.append("")
+        if recs:
+            lines.extend([f"### {prog} ({len(recs)})", ""])
+            for rec in recs:
+                add_entry(rec)
+            lines.append("")
 
-    lines.extend([
-        f"## Questions left by these methods ({len(open_recs)})",
-        "",
-        "| Record | Question / Target | Remaining gap | Links |",
-        "| --- | --- | --- | --- |",
-    ])
-    for rec in open_recs:
-        rid = rec["id"]
-        q = _escape_table_cell(rec["question"])
-        rem = _escape_table_cell(rec["remaining"])
-        lines.append(f"| `{rid}` | {q} | {rem} | {format_links(rec)} |")
-    lines.append("")
-
-    lines.extend([
-        f"## Finite checks, inconclusive tests and refutations ({len(archive_recs)})",
-        "",
-        "<details>",
-        f"<summary>Show {len(archive_recs)} non-proved records (dead ends, refuted guesses, and finite bounds)</summary>",
-        "",
-        "| Record | Outcome | Question | Links |",
-        "| --- | --- | --- | --- |",
-    ])
-    for rec in archive_recs:
-        rid = rec["id"]
-        claim = _escape_table_cell(rec["question"])
-        lines.append(f"| `{rid}` | `{rec['outcome']}` | {claim} | {format_links(rec)} |")
-    lines.extend(["", "</details>", ""])
+    for outcome, title in (("open", "Questions left by these methods"),
+                           ("bounded", "Finite checks"), ("inconclusive", "Inconclusive tests"),
+                           ("refuted", "Refuted proposals")):
+        entries = [r for r in open_recs + archive_recs if r["outcome"] == outcome]
+        lines.extend([f"## {title} ({len(entries)})", ""])
+        for rec in entries:
+            add_entry(rec)
+        lines.append("")
 
     theorems_text = "\n".join(lines)
     return manifest_text, theorems_text

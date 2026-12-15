@@ -65,6 +65,8 @@ Under failure at a single p, the characteristic prime cannot replace a retained 
 
 This decides the single-place comparison. The matching curves need only agree at the place over p and lie in the coarse level allowance. The global residual comparison, exact dyadic constraints and effective upper bound for r remain unresolved.
 
+**Sources cited in the record** · [S138](../sources/s076.md#s138) [S194](../sources/s151.md#s194)
+
 [Read the note](../../proofs/CharacteristicCompanion.md) · [Lean (supporting steps)](../../lean/CharacteristicCompanion.lean) · [Source record (JSON)](../records/characteristic-prime-inertia-and-local-match.json) · [Index](../CLAIMS.md)
 
 <details>
@@ -176,6 +178,8 @@ These conditions exclude specified assignments of actual large exponents to comp
 
 Passing the tests permits a global unit and powered generator still to be determined. The exact local class condition need not bound an exponent, and the odd-height implication requires its specified placement. A computable second-label bound from D alone on the full divisibility branch remains open.
 
+**Sources cited in the record** · [S725](../sources/s676.md#s725)
+
 [Read the note](../../proofs/CompanionExponentDivisors.md#the-dyadic-condition-at-the-even-terms-own-exponents) · [Lean (supporting steps)](../../lean/CompanionExponentDivisors.lean) · [Computation (supporting steps)](../../scripts/verify_companion_exponent_divisors.py) · [Source record (JSON)](../records/coefficient-tests-at-large-exponents-dividing-companions.json) · [Index](../CLAIMS.md)
 
 <details>
@@ -230,7 +234,9 @@ Together with the smaller-summand theorem, both bounds would give finitely many 
 
 The required q is removable on two real models. To bound e for all designated companions, it remains to control e-indivisible depths on Y or g outside a fixed set, or their mixed signs in a rational row, using the third whole power. The controls omit that power and vary N. Without this step an unbounded level or a failed weight condition at e remains possible in the comparison.
 
-[Catalogue entry](../../Results.md#a-companion-exponent-from-the-gap-curve-denominators) · [Related note](../../proofs/CompanionGapDenominators.md) · [Source record (JSON)](../records/a-companion-exponent-from-the-gap-curve-denominators.json) · [Index](../CLAIMS.md)
+**Sources cited in the record** · [S209](../sources/s151.md#s209)
+
+[Catalogue entry](../../research/catalogue/part-03.md#a-companion-exponent-from-the-gap-curve-denominators) · [Related note](../../proofs/CompanionGapDenominators.md) · [Source record (JSON)](../records/a-companion-exponent-from-the-gap-curve-denominators.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>
@@ -285,7 +291,9 @@ Discharges the companion exponent implication when one second pole can be contro
 
 No sign criterion is yet forced in either row by the remaining global power. The fixed-N conclusion when only q is known, product class sf(XYH)=2, variation of N and isolated Beal candidates remain open.
 
-[Catalogue entry](../../Results.md#a-companion-exponent-from-the-gap-curve-denominators) · [Related note](../../proofs/CompanionGapDenominators.md) · [Source record (JSON)](../records/a-companion-label-bound-with-a-controlled-second-pole.json) · [Index](../CLAIMS.md)
+**Sources cited in the record** · [S122](../sources/s076.md#s122) [S141](../sources/s076.md#s141) [S209](../sources/s151.md#s209)
+
+[Catalogue entry](../../research/catalogue/part-03.md#a-companion-exponent-from-the-gap-curve-denominators) · [Related note](../../proofs/CompanionGapDenominators.md) · [Source record (JSON)](../records/a-companion-label-bound-with-a-controlled-second-pole.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>
@@ -334,7 +342,9 @@ The real models recover the full designated depth at q even though the reduced a
 
 The two-power control retains exact addition, both designated and smaller powers, all three parities, independent local roots of the third term at the tested primes and a fixed q, but loses the other original power and does not fix N. It does not decide the uniform exponent question. Fields without a real embedding do not fall under the totally real lowering argument.
 
-[Catalogue entry](../../Results.md#a-companion-exponent-from-the-gap-curve-denominators) · [Related note](../../proofs/CompanionGapDenominators.md) · [Lean (supporting steps)](../../lean/CompanionGapDenominators.lean) · [Computation (supporting steps)](../../scripts/verify_companion_gap_denominators.gp) · [Source record (JSON)](../records/signed-two-isogeny-levels-on-the-companion-charts.json) · [Index](../CLAIMS.md)
+**Possible sources in related files** · [S122](../sources/s076.md#s122) [S141](../sources/s076.md#s141) [S209](../sources/s151.md#s209)
+
+[Catalogue entry](../../research/catalogue/part-03.md#a-companion-exponent-from-the-gap-curve-denominators) · [Related note](../../proofs/CompanionGapDenominators.md) · [Lean (supporting steps)](../../lean/CompanionGapDenominators.lean) · [Computation (supporting steps)](../../scripts/verify_companion_gap_denominators.gp) · [Source record (JSON)](../records/signed-two-isogeny-levels-on-the-companion-charts.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>
@@ -388,7 +398,9 @@ This reduces each eligible fixed p to a finite search, even in the case dep divi
 
 There is no uniform cutoff on p for every such base. Diffuse prime support and other multiplicities remain.
 
-[Catalogue entry](../../Results.md#a-finite-search-when-a-few-primes-carry-a-fixed-share-of-the-even-base) · [Related note](../../proofs/ConcentratedMiddlePrime.md) · [Source record (JSON)](../records/a-finite-search-when-a-few-primes-carry-a-fixed-share-of-the-even-base.json) · [Index](../CLAIMS.md)
+**Possible sources in related files** · [S096](../sources/s076.md#s096) [S097](../sources/s076.md#s097) [S103](../sources/s076.md#s103) [S132](../sources/s076.md#s132) [S448](../sources/s376.md#s448) [S680](../sources/s676.md#s680) [S727](../sources/s676.md#s727) [S802](../sources/s751.md#s802)
+
+[Catalogue entry](../../research/catalogue/part-10.md#a-finite-search-when-a-few-primes-carry-a-fixed-share-of-the-even-base) · [Related note](../../proofs/ConcentratedMiddlePrime.md) · [Source record (JSON)](../records/a-finite-search-when-a-few-primes-carry-a-fixed-share-of-the-even-base.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>
@@ -419,6 +431,8 @@ The common trace test admits a fixed pair even though the scaled traces for U an
 **What this argument left unresolved**
 
 No positive specialization here has either required global companion power. Additional global information on their roots or on the global residual matches is needed. This test does not refute finiteness or produce an equality for Beal.
+
+**Possible sources in related files** · [S536](../sources/s526.md#s536) [S570](../sources/s526.md#s570) [S763](../sources/s751.md#s763)
 
 [Read the note](../../proofs/JointRemainderTraces.md#a-pair-that-survives-in-each-degree) · [Lean (supporting steps)](../../lean/JointRemainderTraces.lean) · [Computation (supporting steps)](../../scripts/verify_joint_remainder_traces.py) · [Source record (JSON)](../records/boundary-comparisons-for-the-two-companions.json) · [Index](../CLAIMS.md)
 
@@ -477,6 +491,8 @@ The fixed-L comparison now requires exact joint values at every fixed good prime
 
 These conditions impose no bound on heights in the full branch. Every fixed finite set may miss the moving primes of the two targets.
 
+**Sources cited in the record** · [S536](../sources/s526.md#s536) [S570](../sources/s526.md#s570) [S763](../sources/s751.md#s763)
+
 [Read the note](../../proofs/JointRemainderTraces.md#from-residual-congruences-to-exact-traces) · [Lean (supporting steps)](../../lean/JointRemainderTraces.lean) · [Source record (JSON)](../records/exact-joint-projective-traces-at-one-controlled-remainder.json) · [Index](../CLAIMS.md)
 
 <details>
@@ -533,7 +549,9 @@ Exclusion would remove specific reference pairs that survive every finite local 
 
 The specific mixed comparison might still occur on the three global powers with I the even difference of odd squares, cube-free part 12 or 36, and both images full nonsplit normalizers at inert labels. At global least height the factor of three must be on the even half. Neither a uniform exclusion nor an actual equality realizing the matches is proved. Other reference pairs, growing supports and isolated solutions remain.
 
-[Catalogue entry](../../Results.md#global-images-and-boundary-comparisons) · [Related note](../../proofs/JointRemainderTraces.md) · [Source record (JSON)](../records/global-images-against-the-boundary-comparisons.json) · [Index](../CLAIMS.md)
+**Possible sources in related files** · [S133](../sources/s076.md#s133) [S137](../sources/s076.md#s137) [S173](../sources/s151.md#s173) [S204](../sources/s151.md#s204) [S227](../sources/s226.md#s227) [S536](../sources/s526.md#s536) [S570](../sources/s526.md#s570) [S665](../sources/s601.md#s665) [S763](../sources/s751.md#s763)
+
+[Catalogue entry](../../research/catalogue/part-04.md#global-images-and-boundary-comparisons) · [Related note](../../proofs/JointRemainderTraces.md) · [Source record (JSON)](../records/global-images-against-the-boundary-comparisons.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>
@@ -573,6 +591,8 @@ The actual rational roots of the smooth powers and the third global power do not
 **What this argument left unresolved**
 
 The field obstruction neither lower-bounds the actual regulator nor precludes a different use of simultaneous global powers. The quantitative gcd height inequality is open.
+
+**Possible sources in related files** · [S206](../sources/s151.md#s206) [S309](../sources/s301.md#s309) [S326](../sources/s301.md#s326) [S443](../sources/s376.md#s443) [S623](../sources/s601.md#s623) [S626](../sources/s601.md#s626)
 
 [Read the note](../../proofs/MedianPowerRemainders.md#what-the-three-actual-roots-change) · [Computation (supporting steps)](../../scripts/verify_median_power_remainders.py) · [Source record (JSON)](../records/exclusive-inertia-in-the-two-remainder-fields.json) · [Index](../CLAIMS.md)
 
@@ -619,6 +639,8 @@ Supplies explicit necessary sizes of both large-prime products on the same term 
 **What this argument left unresolved**
 
 A bound by Q+log J with no restriction on the two exclusive products would need further global information. The individual estimates hold even for ordinary primitive sums.
+
+**Sources cited in the record** · [S206](../sources/s151.md#s206) [S443](../sources/s376.md#s443) [S623](../sources/s601.md#s623) [S626](../sources/s601.md#s626)
 
 [Read the note](../../proofs/MedianPowerRemainders.md) · [Computation (supporting steps)](../../scripts/verify_median_power_remainders.py) · [Source record (JSON)](../records/median-height-from-either-power-remainder.json) · [Index](../CLAIMS.md)
 
@@ -667,6 +689,8 @@ Exact addition and independently prescribed powers on both smooth terms permit b
 
 The other prime divisors of the actual difference are unrestricted. The control provides neither a bound on J nor a counterexample with all three genuine global powers.
 
+**Possible sources in related files** · [S206](../sources/s151.md#s206) [S309](../sources/s301.md#s309) [S326](../sources/s301.md#s326) [S443](../sources/s376.md#s443) [S623](../sources/s601.md#s623) [S626](../sources/s601.md#s626)
+
 [Read the note](../../proofs/MedianPowerRemainders.md#an-additive-control-for-the-exclusive-primes) · [Computation (supporting steps)](../../scripts/verify_median_power_remainders.py) · [Source record (JSON)](../records/two-smooth-powers-with-prescribed-exclusive-depths.json) · [Index](../CLAIMS.md)
 
 <details>
@@ -712,6 +736,8 @@ This permits the same two coefficient orderings for the even target as for the o
 **What this argument left unresolved**
 
 If E has no odd divisor these comparisons supply no trace bound. A divisor at 3 is usable for the quartic comparison alone. Neither the size of other divisors nor the two costs are bounded uniformly by this argument.
+
+**Possible sources in related files** · [S137](../sources/s076.md#s137) [S316](../sources/s301.md#s316) [S500](../sources/s451.md#s500) [S571](../sources/s526.md#s571) [S685](../sources/s676.md#s685) [S698](../sources/s676.md#s698) [S700](../sources/s676.md#s700) [S764](../sources/s751.md#s764)
 
 [Read the note](../../proofs/MedianTarget.md#the-even-target) · [Lean (supporting steps)](../../lean/MedianTarget.lean) · [Computation (supporting steps)](../../scripts/verify_median_target.py) · [Source record (JSON)](../records/even-target-bound-from-mixed-and-quartic-comparisons.json) · [Index](../CLAIMS.md)
 
@@ -766,7 +792,9 @@ This drops the bound on the median least prime divisor above three for qualitati
 
 The finite list gives no effective maximum height. It may contain isolated equalities. When the two remainders grow together on two terms, or P(D) grows, finiteness does not follow from this cutoff. A computable bound on two labels from D alone is still open.
 
-[Catalogue entry](../../Results.md#finiteness-with-two-controlled-power-remainders) · [Related note](../../proofs/MedianTarget.md) · [Lean (supporting steps)](../../lean/RemainderMedian.lean) · [Source record (JSON)](../records/finiteness-from-the-median-of-cube-and-fourth-power-remainders.json) · [Index](../CLAIMS.md)
+**Sources cited in the record** · [S769](../sources/s751.md#s769)
+
+[Catalogue entry](../../research/catalogue/part-04.md#finiteness-with-two-controlled-power-remainders) · [Related note](../../proofs/MedianTarget.md) · [Lean (supporting steps)](../../lean/RemainderMedian.lean) · [Source record (JSON)](../records/finiteness-from-the-median-of-cube-and-fourth-power-remainders.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>
@@ -823,6 +851,8 @@ This gives an unconditional effective median label bound in parameters supplied 
 
 The two medians of primes are not controlled here by D. Finiteness at bounded Λ supplies no effective height and does not exclude isolated equalities. With D varying, growth of P(D) is another possibility.
 
+**Possible sources in related files** · [S137](../sources/s076.md#s137) [S151](../sources/s151.md#s151) [S164](../sources/s151.md#s164) [S184](../sources/s151.md#s184) [S291](../sources/s226.md#s291) [S293](../sources/s226.md#s293) [S316](../sources/s301.md#s316) [S332](../sources/s301.md#s332) [S442](../sources/s376.md#s442) [S465](../sources/s451.md#s465) [S484](../sources/s451.md#s484) [S500](../sources/s451.md#s500) [S539](../sources/s526.md#s539) [S595](../sources/s526.md#s595) [S613](../sources/s601.md#s613) [S766](../sources/s751.md#s766) [S769](../sources/s751.md#s769) [S803](../sources/s751.md#s803)
+
 [Read the note](../../proofs/MedianTarget.md#two-prime-medians) · [Lean (supporting steps)](../../lean/MedianTarget.lean) · [Computation (supporting steps)](../../scripts/verify_median_target.py) · [Source record (JSON)](../records/median-label-from-two-prime-medians.json) · [Index](../CLAIMS.md)
 
 <details>
@@ -874,6 +904,8 @@ This prevents forcing either bounded trace divisor from just the indicated local
 
 No control here retains the two genuine global companion powers. Whether those simultaneous conditions force finiteness is open.
 
+**Possible sources in related files** · [S009](../sources/s001.md#s009) [S498](../sources/s451.md#s498) [S499](../sources/s451.md#s499) [S769](../sources/s751.md#s769)
+
 [Read the note](../../proofs/OneRemainder.md#a-control-for-missing-target-primes) · [Lean (supporting steps)](../../lean/OneRemainder.lean) · [Source record (JSON)](../records/missing-trace-primes-with-one-controlled-remainder.json) · [Index](../CLAIMS.md)
 
 <details>
@@ -919,6 +951,8 @@ Either companion suffices, with all sign and parity placements and no bound on t
 **What this argument left unresolved**
 
 No height algorithm or exclusion of single solutions follows. Both companion labels may still escape when they both lack a bounded eligible trace prime. Growth of P(D) or m(I) also escapes.
+
+**Sources cited in the record** · [S769](../sources/s751.md#s769)
 
 [Read the note](../../proofs/OneRemainder.md#when-a-companion-supplies-a-bound) · [Lean (supporting steps)](../../lean/OneRemainder.lean) · [Source record (JSON)](../records/one-controlled-remainder-and-a-bounded-companion.json) · [Index](../CLAIMS.md)
 
@@ -973,6 +1007,8 @@ The list covers every remaining height and sign placement, with no chosen auxili
 **What this argument left unresolved**
 
 Finiteness of the parameter set under both varying global power conditions and the power on C R^d remains open. The transvectant test only excludes a direct Klein-form argument on an individual Fᵢ.
+
+**Sources cited in the record** · [S009](../sources/s001.md#s009) [S498](../sources/s451.md#s498) [S499](../sources/s451.md#s499)
 
 [Read the note](../../proofs/OneRemainder.md#a-finite-list-of-pairs-of-binary-forms) · [Lean (supporting steps)](../../lean/OneRemainder.lean) · [Computation (supporting steps)](../../scripts/verify_one_remainder.py) · [Source record (JSON)](../records/paired-binary-forms-for-one-controlled-remainder.json) · [Index](../CLAIMS.md)
 
@@ -1029,7 +1065,9 @@ An exclusion covering all templates and both comparisons would preclude the rema
 
 The reference pairs are not asserted to come from actual Beal equalities. Global higher powers on both companions, the global residual matches for positive specializations, and finiteness with one controlled remainder remain open. Varying D and isolated equalities remain unrestricted.
 
-[Catalogue entry](../../Results.md#simultaneous-comparisons-on-the-paired-forms) · [Related note](../../proofs/OneRemainder.md) · [Source record (JSON)](../records/simultaneous-traces-for-one-controlled-remainder.json) · [Index](../CLAIMS.md)
+**Possible sources in related files** · [S009](../sources/s001.md#s009) [S498](../sources/s451.md#s498) [S499](../sources/s451.md#s499) [S536](../sources/s526.md#s536) [S570](../sources/s526.md#s570) [S763](../sources/s751.md#s763) [S769](../sources/s751.md#s769)
+
+[Catalogue entry](../../research/catalogue/part-04.md#simultaneous-comparisons-on-the-paired-forms) · [Related note](../../proofs/OneRemainder.md) · [Source record (JSON)](../records/simultaneous-traces-for-one-controlled-remainder.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>
@@ -1069,6 +1107,8 @@ This specifies the actual pair without requiring either odd term to be a square.
 **What this argument left unresolved**
 
 The cube-free and squarefree conditions need not hold for an arbitrary even term. Detecting the partner's exponent at a prime does not itself contradict an equality.
+
+**Sources cited in the record** · [S293](../sources/s226.md#s293) [S332](../sources/s301.md#s332) [S645](../sources/s601.md#s645)
 
 [Read the note](../../proofs/PairedMultiplicities.md#when-the-two-odd-terms-suffice) · [Source record (JSON)](../records/odd-pair-detection-from-the-even-term.json) · [Index](../CLAIMS.md)
 
@@ -1114,6 +1154,8 @@ Eliminates simultaneous failure for all even total gcds and for the stated odd-s
 **What this argument left unresolved**
 
 For G=1 with two odd squares the possible failure requires 2⁵∥E and 3|E. The even term must be a fifth power and the two odd terms must be whole (2t)th powers for some prime t at least seven. The question also remains when an odd term is nonsquare and both odd-pair criteria fail.
+
+**Sources cited in the record** · [S484](../sources/s451.md#s484)
 
 [Read the note](../../proofs/PairedMultiplicities.md#proof-for-the-two-values-of-the-total-gcd) · [Lean (supporting steps)](../../lean/PairedMultiplicities.lean) · [Source record (JSON)](../records/pair-detection-from-the-two-odd-squares.json) · [Index](../CLAIMS.md)
 
@@ -1167,12 +1209,14 @@ An independently proved H≤R^4 restricted to this branch would therefore exclud
 
 The power structure bounds R from above. An independent upper bound for H strong enough to contradict it remains open. This observation alone excludes no additional equality in this branch.
 
-[Catalogue entry](../../Results.md#the-radical-when-all-three-pairs-fail) · [Related note](../../proofs/PairedMultiplicities.md) · [Source record (JSON)](../records/radical-when-all-three-pairs-fail.json) · [Index](../CLAIMS.md)
+**Sources cited in the record** · [S211](../sources/s151.md#s211)
+
+[Catalogue entry](../../research/catalogue/part-01.md#the-radical-when-all-three-pairs-fail) · [Related note](../../proofs/PairedMultiplicities.md) · [Source record (JSON)](../records/radical-when-all-three-pairs-fail.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>
 
-- **Written argument · claim** · [Results.md](../../Results.md#the-radical-when-all-three-pairs-fail) — The argument uses all three powers after stripping 2 and 3. The sum of the three reciprocal orders is at most 1/5 for every pairwise coprime a,b,c≥3. Assuming H≤R^4 then forces H&lt;6^20&lt;2^80.
+- **Written argument · claim** · [part-01.md](../../research/catalogue/part-01.md#the-radical-when-all-three-pairs-fail) — The argument uses all three powers after stripping 2 and 3. The sum of the three reciprocal orders is at most 1/5 for every pairwise coprime a,b,c≥3. Assuming H≤R^4 then forces H&lt;6^20&lt;2^80.
 - **Reference** · [arxiv.org](<https://arxiv.org/pdf/2410.21552#page=2>) — Sikora’s Section 2 reports the search excluding primitive Beal counterexamples below 2^80.
 
 </details>
@@ -1209,12 +1253,14 @@ This would give every least counterexample either primes on two terms detecting 
 
 For a split primitive rational point with the prescribed depths, numerator powers and all three genuine labels, it is still open whether a whole pair must share a reduced exponent. The congruence controls miss exact addition. At least one odd term must be nonsquare. No descent from a least counterexample is supplied here. The repeated-exponent and two-witness alternatives would each require another argument for Beal.
 
-[Catalogue entry](../../Results.md#a-shared-exponent-on-two-whole-terms) · [Related note](../../proofs/PairedMultiplicities.md) · [Source record (JSON)](../records/shared-exponent-on-two-whole-terms.json) · [Index](../CLAIMS.md)
+**Possible sources in related files** · [S293](../sources/s226.md#s293) [S332](../sources/s301.md#s332) [S473](../sources/s451.md#s473) [S484](../sources/s451.md#s484) [S645](../sources/s601.md#s645) [S769](../sources/s751.md#s769)
+
+[Catalogue entry](../../research/catalogue/part-05.md#a-shared-exponent-on-two-whole-terms) · [Related note](../../proofs/PairedMultiplicities.md) · [Source record (JSON)](../records/shared-exponent-on-two-whole-terms.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>
 
-- **Written argument · support** · [Results.md](../../Results.md#a-shared-exponent-on-two-whole-terms) — If three is absent or lies on the even term, both odd terms retain their shared exponent. For separate owners the three gcd formulas follow from restoring the full valuations. The example 165,21,35 with depths 11,3 tests these formulas alone.
+- **Written argument · support** · [part-05.md](../../research/catalogue/part-05.md#a-shared-exponent-on-two-whole-terms) — If three is absent or lies on the even term, both odd terms retain their shared exponent. For separate owners the three gcd formulas follow from restoring the full valuations. The example 165,21,35 with depths 11,3 tests these formulas alone.
 - **Written argument · support** · [PairedMultiplicities.md](../../proofs/PairedMultiplicities.md#the-remaining-global-equation) — A single rational scale cannot absorb a missing prime valuation in the three weighted powers. A primitive sum with two whole powers tests the local conditions at two and three while lacking the third global power.
 - **Written argument · support** · [SharedWholeTerms.md](../../proofs/SharedWholeTerms.md#an-exclusion-at-every-height) — In the split placement c is odd, 3 does not divide m&#95;U, and even m&#95;V forces b to be a power of five. The previous illustrative multiplicity pattern has 3 dividing m&#95;U and is impossible for a genuine equality.
 - **Written argument · support** · [SharedWholeTerms.md](../../proofs/SharedWholeTerms.md#the-two-roots-of-the-same-term) — A single reduced denominator root gives both roots of W. The rational a-th power of S^b/T^c encodes both numerator powers. The stated valuation checks restore every original label and extra multiplicity.
@@ -1255,7 +1301,9 @@ This would force both kinds of large multiplicity witnesses on all three terms a
 
 When both companion labels, their eligible trace primes and their two remainders grow, finiteness on the paired forms with all the global conditions (3) is open. The local controls do not settle it. There is no bound here when P(D) grows, and qualitative finiteness would leave isolated solutions.
 
-[Catalogue entry](../../Results.md#one-controlled-power-remainder) · [Related note](../../proofs/RemainderMedian.md) · [Source record (JSON)](../records/finiteness-from-one-cube-or-fourth-power-remainder.json) · [Index](../CLAIMS.md)
+**Possible sources in related files** · [S009](../sources/s001.md#s009) [S498](../sources/s451.md#s498) [S499](../sources/s451.md#s499) [S769](../sources/s751.md#s769)
+
+[Catalogue entry](../../research/catalogue/part-04.md#one-controlled-power-remainder) · [Related note](../../proofs/RemainderMedian.md) · [Source record (JSON)](../records/finiteness-from-one-cube-or-fourth-power-remainder.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>
@@ -1297,6 +1345,8 @@ This gives a computable two-label bound from D on an all-height subfamily of the
 **What this argument left unresolved**
 
 Neither the bounded-label theorem nor the finite-equation reduction gives an effective height. The no-fourth case of the unrestricted two-label problem and the exclusion of isolated points remain open.
+
+**Sources cited in the record** · [S769](../sources/s751.md#s769)
 
 [Read the note](../../proofs/RemainderMedian.md#a-whole-fourth-power-gives-two-bounded-labels) · [Lean (supporting steps)](../../lean/RemainderMedian.lean) · [Source record (JSON)](../records/two-bounded-labels-with-a-whole-fourth-power.json) · [Index](../CLAIMS.md)
 
@@ -1352,7 +1402,9 @@ This bounds the actual exponent and gives all-rank height finiteness on every al
 
 For general biquadratic fields containing √5, the exceptional-j pole bound from Faltings is ineffective here. Even in the effective exponent ranges, the fixed-denominator proof of finite heights is ineffective. Odd prime factors of a smaller summand of squarefree part one or two can leave every bounded set as far as the comparison shows. Varying N and isolated equalities remain.
 
-[Catalogue entry](../../Results.md#the-smaller-summands-exponent-from-three-square-roots) · [Related note](../../proofs/SmallerSummandRoots.md) · [Lean (supporting steps)](../../lean/SmallerSummandRoots.lean) · [Computation (supporting steps)](../../scripts/verify_smaller_summand_roots.gp) · [Source record (JSON)](../records/an-odd-prime-bounds-the-smaller-summand-exponent.json) · [Index](../CLAIMS.md)
+**Sources cited in the record** · [S057](../sources/s001.md#s057) [S141](../sources/s076.md#s141) [S301](../sources/s301.md#s301)
+
+[Catalogue entry](../../research/catalogue/part-03.md#the-smaller-summands-exponent-from-three-square-roots) · [Related note](../../proofs/SmallerSummandRoots.md) · [Lean (supporting steps)](../../lean/SmallerSummandRoots.lean) · [Computation (supporting steps)](../../scripts/verify_smaller_summand_roots.gp) · [Source record (JSON)](../records/an-odd-prime-bounds-the-smaller-summand-exponent.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>
@@ -1410,7 +1462,9 @@ This closes the attempted replacement of a bounded odd divisor by 2 for these cu
 
 These local calculations do not decide whether individual comparison forms can be excluded by another property. When all odd divisors of Y grow, there is no bounded removed multiplicative place furnished by this computation.
 
-[Catalogue entry](../../Results.md#the-smaller-summands-exponent-from-three-square-roots) · [Related note](../../proofs/SmallerSummandRoots.md) · [Lean (supporting steps)](../../lean/SmallerSummandRoots.lean) · [Computation (supporting steps)](../../scripts/verify_smaller_summand_roots.gp) · [Source record (JSON)](../records/dyadic-conductor-of-the-three-root-differences.json) · [Index](../CLAIMS.md)
+**Sources cited in the record** · [S137](../sources/s076.md#s137)
+
+[Catalogue entry](../../research/catalogue/part-03.md#the-smaller-summands-exponent-from-three-square-roots) · [Related note](../../proofs/SmallerSummandRoots.md) · [Lean (supporting steps)](../../lean/SmallerSummandRoots.lean) · [Computation (supporting steps)](../../scripts/verify_smaller_summand_roots.gp) · [Source record (JSON)](../records/dyadic-conductor-of-the-three-root-differences.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>
@@ -1462,7 +1516,9 @@ A uniform exclusion of the comparisons would bound s and yield finitely many hei
 
 For any genuine input with 6|X and v₂(X)≥8 each sign admits a dyadic-level modular twist with the same local torsion at 2 and 3. Its global residual congruence is undecided. In general rational eigensystems native to L remain; even Y supplies elliptic realizations at mixed dyadic places. The independent companion powers have not eliminated all such targets or given fixed-N height finiteness throughout. Fixed-N finiteness would still allow isolated points and varying N.
 
-[Catalogue entry](../../Results.md#the-trace-at-three-on-the-remaining-smaller-summands) · [Related note](../../proofs/SmallerSummandRoots.md) · [Computation (supporting steps)](../../scripts/verify_square_summand_three.gp) · [Source record (JSON)](../records/the-trace-at-three-for-square-or-twice-square-smaller-summands.json) · [Index](../CLAIMS.md)
+**Sources cited in the record** · [S209](../sources/s151.md#s209) [S452](../sources/s451.md#s452)
+
+[Catalogue entry](../../research/catalogue/part-03.md#the-trace-at-three-on-the-remaining-smaller-summands) · [Related note](../../proofs/SmallerSummandRoots.md) · [Computation (supporting steps)](../../scripts/verify_square_summand_three.gp) · [Source record (JSON)](../records/the-trace-at-three-for-square-or-twice-square-smaller-summands.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>

@@ -60,6 +60,8 @@ The external proof settles the target. Our own methods did not prove the spectra
 
 The external project was not replayed locally. The paper takes a different route from Lean.
 
+**Sources cited in the record** · [S392](../sources/s376.md#s392) [S522](../sources/s451.md#s522)
+
 [Read the note](../../proofs/BealComparison.md) · [Lean (supporting steps)](../../lean/BealComparison.lean) · [Source record (JSON)](../records/beal-statement-and-height-comparison.json) · [Index](../CLAIMS.md)
 
 <details>
@@ -108,7 +110,9 @@ These restrictions place every hypothetical counterexample in the specified heig
 
 A uniform upper bound such as H^6≤2^96 R^7 on the remaining three-power domain would bridge to the certified search. The present bounds allow much larger heights.
 
-[Catalogue entry](../../Results.md#height-and-radical) · [Related note](../../proofs/FullConjecture.md) · [Source record (JSON)](../records/height-and-radical.json) · [Index](../CLAIMS.md)
+**Possible sources in related files** · [S020](../sources/s001.md#s020) [S101](../sources/s076.md#s101) [S103](../sources/s076.md#s103) [S155](../sources/s151.md#s155) [S208](../sources/s151.md#s208) [S211](../sources/s151.md#s211) [S226](../sources/s226.md#s226) [S235](../sources/s226.md#s235) [S302](../sources/s301.md#s302) [S325](../sources/s301.md#s325) [S348](../sources/s301.md#s348) [S597](../sources/s526.md#s597) [S613](../sources/s601.md#s613) [S620](../sources/s601.md#s620) [S621](../sources/s601.md#s621) [S645](../sources/s601.md#s645) [S661](../sources/s601.md#s661) [S722](../sources/s676.md#s722)
+
+[Catalogue entry](../../research/catalogue/part-10.md#height-and-radical) · [Related note](../../proofs/FullConjecture.md) · [Source record (JSON)](../records/height-and-radical.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>
@@ -145,6 +149,8 @@ The estimate and R^105&lt;H^71 would give H^19&lt;2^1440, contradicting H≥2^80
 **What this argument left unresolved**
 
 No primitive examples exist by the external theorem. A direct height argument and a broader hypothesis on the factors are separate questions.
+
+**Sources cited in the record** · [S392](../sources/s376.md#s392)
 
 [Read the note](../../proofs/FullConjecture.md#a-height-estimate-that-would-suffice) · [Source record (JSON)](../records/height-bound-for-three-exact-powers.json) · [Index](../CLAIMS.md)
 
@@ -215,6 +221,8 @@ This tests whether a proof of the height estimate could dispense with the power 
 
 The first summand has valuation one at 79. The proposed estimate on cube-full sums with two perfect powers remains open.
 
+**Possible sources in related files** · [S020](../sources/s001.md#s020) [S101](../sources/s076.md#s101) [S103](../sources/s076.md#s103) [S155](../sources/s151.md#s155) [S208](../sources/s151.md#s208) [S211](../sources/s151.md#s211) [S226](../sources/s226.md#s226) [S235](../sources/s226.md#s235) [S302](../sources/s301.md#s302) [S325](../sources/s301.md#s325) [S348](../sources/s301.md#s348) [S597](../sources/s526.md#s597) [S613](../sources/s601.md#s613) [S620](../sources/s601.md#s620) [S621](../sources/s601.md#s621) [S636](../sources/s601.md#s636) [S645](../sources/s601.md#s645) [S661](../sources/s601.md#s661) [S722](../sources/s676.md#s722)
+
 [Read the note](../../proofs/FullConjecture.md#a-height-estimate-that-would-suffice) · [Computation (supporting steps)](../../scripts/verify_full_support.py) · [Source record (JSON)](../records/height-bound-without-power-hypotheses.json) · [Index](../CLAIMS.md)
 
 <details>
@@ -255,7 +263,9 @@ The transfer alone cannot turn the fixed-family results into a general Beal proo
 
 A global approach with a different invariant or additional arithmetic input is required for other signatures.
 
-[Catalogue entry](../../Results.md#fixed-exponent-families) · [Related note](../../proofs/FullConjecture.md) · [Source record (JSON)](../records/rational-cover-transfer-from-three-five-p.json) · [Index](../CLAIMS.md)
+**Possible sources in related files** · [S020](../sources/s001.md#s020) [S101](../sources/s076.md#s101) [S103](../sources/s076.md#s103) [S155](../sources/s151.md#s155) [S208](../sources/s151.md#s208) [S211](../sources/s151.md#s211) [S226](../sources/s226.md#s226) [S235](../sources/s226.md#s235) [S302](../sources/s301.md#s302) [S325](../sources/s301.md#s325) [S348](../sources/s301.md#s348) [S597](../sources/s526.md#s597) [S613](../sources/s601.md#s613) [S620](../sources/s601.md#s620) [S621](../sources/s601.md#s621) [S645](../sources/s601.md#s645) [S661](../sources/s601.md#s661) [S722](../sources/s676.md#s722)
+
+[Catalogue entry](../../research/catalogue/part-11.md#fixed-exponent-families) · [Related note](../../proofs/FullConjecture.md) · [Source record (JSON)](../records/rational-cover-transfer-from-three-five-p.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>
@@ -286,6 +296,8 @@ Combining this estimate with the strict height–radical inequality for a Beal c
 **What this argument left unresolved**
 
 Prove the inequality on the entire stated domain or exhibit an admissible counterexample. The bound on the doubling orbit itself remains open.
+
+**Possible sources in related files** · [S020](../sources/s001.md#s020) [S025](../sources/s001.md#s025) [S101](../sources/s076.md#s101) [S103](../sources/s076.md#s103) [S155](../sources/s151.md#s155) [S208](../sources/s151.md#s208) [S211](../sources/s151.md#s211) [S226](../sources/s226.md#s226) [S235](../sources/s226.md#s235) [S266](../sources/s226.md#s266) [S302](../sources/s301.md#s302) [S325](../sources/s301.md#s325) [S348](../sources/s301.md#s348) [S562](../sources/s526.md#s562) [S565](../sources/s526.md#s565) [S597](../sources/s526.md#s597) [S613](../sources/s601.md#s613) [S620](../sources/s601.md#s620) [S621](../sources/s601.md#s621) [S645](../sources/s601.md#s645) [S661](../sources/s601.md#s661) [S722](../sources/s676.md#s722)
 
 [Read the note](../../proofs/FullConjecture.md#a-height-estimate-that-would-suffice) · [Lean (supporting steps)](../../lean/Beal.lean) · [Source record (JSON)](../records/two-power-height-bound.json) · [Index](../CLAIMS.md)
 
@@ -330,7 +342,9 @@ A nonzero class supplies a degree-p Kummer extension attached to those actual ba
 
 Ramification and the class group must still exclude the resulting extension. Outside the stated ranges the factors can pass the tests.
 
-[Catalogue entry](../../Results.md#specified-radicals-at-the-largest-exponent) · [Related note](../../proofs/PowerRadicals.md) · [Source record (JSON)](../records/specified-radicals-at-the-largest-exponent.json) · [Index](../CLAIMS.md)
+**Possible sources in related files** · [S005](../sources/s001.md#s005) [S175](../sources/s151.md#s175) [S316](../sources/s301.md#s316) [S653](../sources/s601.md#s653) [S725](../sources/s676.md#s725)
+
+[Catalogue entry](../../research/catalogue/part-07.md#specified-radicals-at-the-largest-exponent) · [Related note](../../proofs/PowerRadicals.md) · [Source record (JSON)](../records/specified-radicals-at-the-largest-exponent.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>
@@ -364,6 +378,8 @@ This excludes the whole H≤R^5 range of a hypothetical least counterexample fai
 **What this argument left unresolved**
 
 Above the excluded quality threshold and below K=6 the effective interval can still contain unchecked heights. A computable cutoff for arbitrary fixed K≥6 remains open. Equalities passing a pair test are outside the claim.
+
+**Sources cited in the record** · [S211](../sources/s151.md#s211) [S603](../sources/s601.md#s603)
 
 [Read the note](../../proofs/BoundedRadicalQuality.md#the-fifth-power-exclusion) · [Lean (supporting steps)](../../lean/BoundedRadicalQuality.lean) · [Computation (supporting steps)](../../scripts/verify_full_support.py) · [Source record (JSON)](../records/fifth-power-height-exclusion-when-all-three-pairs-fail.json) · [Index](../CLAIMS.md)
 
@@ -406,7 +422,7 @@ python3 -B scripts/verify_full_support.py
 
 - **Setting** · Start from any primitive positive X+Y=H in three nonunit powers with independently reduced labels, and put R=rad(XYH). The pair gcds are taken on the three within-term gcds of valuations at primes above three, with empty gcd zero.
 - **Additional condition** · All three pair gcds exceed two. Fix a rational K=u/v≥5 in lowest terms and impose H≤R^K. Supports, depths and placement of the small primes remain free.
-- **Input** · The ordered pair gcds a&lt;b&lt;c are pairwise coprime and R&lt;6H^σ with σ=(a+b+c)/(abc). [Results.md](../../Results.md#the-radical-when-all-three-pairs-fail)
+- **Input** · The ordered pair gcds a&lt;b&lt;c are pairwise coprime and R&lt;6H^σ with σ=(a+b+c)/(abc). [part-01.md](../../research/catalogue/part-01.md#the-radical-when-all-three-pairs-fail)
 
 **Conclusion under these assumptions**
 
@@ -423,6 +439,8 @@ Arbitrarily large counterexamples from this branch cannot keep R≥H^η for any 
 **What this argument left unresolved**
 
 For σ≥1/K with ab&lt;3K the fixed curves have no computable eligible-point height bound from this proof. The actual denominator support and the two numerator powers are retained. The proof also permits both H and its radical quality to grow without bound.
+
+**Sources cited in the record** · [S769](../sources/s751.md#s769)
 
 [Read the note](../../proofs/BoundedRadicalQuality.md#proper-solutions-on-fixed-curves) · [Lean (supporting steps)](../../lean/BoundedRadicalQuality.lean) · [Source record (JSON)](../records/finiteness-at-bounded-radical-quality.json) · [Index](../CLAIMS.md)
 
@@ -478,6 +496,8 @@ Every primitive three-power equality with two given labels supplies such a pair 
 
 The exponent and prefactor depend on r,s. The estimate bounds a count and does not decide whether even one of the isolated terms is the third required perfect power.
 
+**Sources cited in the record** · [S440](../sources/s376.md#s440)
+
 [Read the note](../../proofs/PrimitiveEqualityCount.md#counting-the-other-two-powers-on-a-prescribed-support) · [Lean (supporting steps)](../../lean/ThreePowers.lean) · [Source record (JSON)](../records/counting-diagonal-sums-on-prime-support.json) · [Index](../CLAIMS.md)
 
 <details>
@@ -517,6 +537,8 @@ This rules out growth of the counterexample count as a fixed positive power of t
 **What this argument left unresolved**
 
 The bound gives neither emptiness nor finiteness across all signatures. It gives no largest possible height and excludes no individual equality beyond the unit and three-cube cases already known. The effective constant has not been evaluated.
+
+**Sources cited in the record** · [S007](../sources/s001.md#s007) [S303](../sources/s301.md#s303) [S340](../sources/s301.md#s340) [S440](../sources/s376.md#s440)
 
 [Read the note](../../proofs/PrimitiveEqualityCount.md) · [Lean (supporting steps)](../../lean/ThreePowers.lean) · [Source record (JSON)](../records/counting-primitive-equalities-by-height.json) · [Index](../CLAIMS.md)
 
@@ -570,6 +592,8 @@ Taking epsilon smaller than delta contradicts the counting theorem. Proving this
 
 No second primitive global power follows from the tested identities. The lower bound for unrestricted integer pairs, other arithmetic operations on a seed, and Beal itself remain open. The conditional amplification claim is not refuted.
 
+**Sources cited in the record** · [S303](../sources/s301.md#s303)
+
 [Read the note](../../proofs/PrimitivePowerAmplification.md) · [Source record (JSON)](../records/primitive-counterexample-amplification.json) · [Index](../CLAIMS.md)
 
 <details>
@@ -609,6 +633,8 @@ This rules out a class of operations that would start an amplification of a hypo
 **What this argument left unresolved**
 
 A power occurring only at a special integer point, a formula with a common curve of zeros, a formula with a pole, or an operation on a further cover need not satisfy the hypotheses. There is no general lower bound exceeding the original seed.
+
+**Sources cited in the record** · [S661](../sources/s601.md#s661)
 
 [Read the note](../../proofs/PrimitivePowerAmplification.md#polynomial-substitutions-using-the-third-root) · [Lean (supporting steps)](../../lean/ThreePowers.lean) · [Source record (JSON)](../records/primitive-multiplier-substitutions.json) · [Index](../CLAIMS.md)
 
@@ -657,12 +683,14 @@ Given a counterexample, take S to include 2 and every prime factor of its three 
 
 The universal successor claim requires the absence of every terminal counterexample, which here is equivalent to the absence of all counterexamples. The chain bound closes this iteration as an amplification mechanism. It leaves single moves possible and supplies no proof that the finite families are empty.
 
-[Catalogue entry](../../Results.md#a-larger-equality-in-the-same-finite-prime-family) · [Related note](../../proofs/LeastHeightDescent.md) · [Source record (JSON)](../records/larger-primitive-equality-in-the-same-finite-prime-family.json) · [Index](../CLAIMS.md)
+**Possible sources in related files** · [S206](../sources/s151.md#s206) [S293](../sources/s226.md#s293) [S316](../sources/s301.md#s316) [S317](../sources/s301.md#s317) [S332](../sources/s301.md#s332) [S463](../sources/s451.md#s463) [S484](../sources/s451.md#s484) [S603](../sources/s601.md#s603) [S610](../sources/s601.md#s610) [S648](../sources/s601.md#s648) [S661](../sources/s601.md#s661) [S767](../sources/s751.md#s767) [S769](../sources/s751.md#s769)
+
+[Catalogue entry](../../research/catalogue/part-05.md#a-larger-equality-in-the-same-finite-prime-family) · [Related note](../../proofs/LeastHeightDescent.md) · [Source record (JSON)](../records/larger-primitive-equality-in-the-same-finite-prime-family.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>
 
-- **Written argument · support** · [Results.md](../../Results.md#a-larger-equality-in-the-same-finite-prime-family) — Derives the finite height ceiling for each S and the implication for Beal. The quadratic identity automatically preserves the restriction on primes of odd multiplicity outside 2 after primitive normalization.
+- **Written argument · support** · [part-05.md](../../research/catalogue/part-05.md#a-larger-equality-in-the-same-finite-prime-family) — Derives the finite height ceiling for each S and the implication for Beal. The quadratic identity automatically preserves the restriction on primes of odd multiplicity outside 2 after primitive normalization.
 - **Written argument · support** · [LeastHeightDescent.md](../../proofs/LeastHeightDescent.md#rational-changes-of-parameter) — Classifies rational changes transferring all three powers from the marked multiplicities on the parameter line. Arithmetic at the particular integer point is an additional input in the proposed test.
 - **Written argument · support** · [DyadicQuadraticMoves.md](../../proofs/DyadicQuadraticMoves.md) — Necessary and sufficient single-step conditions, allowing any original S-supported term to change. At most four successive moves can preserve the three whole powers even without growth or fixed support. Any nonempty fixed family therefore contains a terminal member for the proposed growing moves.
 
@@ -701,7 +729,9 @@ This constructs smaller sums for every counterexample and shows exactly why the 
 
 A smaller three-power point strictly above the conic minimum is still possible and has not been forced.
 
-[Catalogue entry](../../Results.md#the-smallest-sum-in-the-three-square-classes) · [Related note](../../proofs/LeastHeightDescent.md) · [Lean (supporting steps)](../../lean/ThreePowers.lean) · [Source record (JSON)](../records/the-smallest-sum-in-the-three-square-classes.json) · [Index](../CLAIMS.md)
+**Possible sources in related files** · [S316](../sources/s301.md#s316) [S463](../sources/s451.md#s463) [S648](../sources/s601.md#s648) [S661](../sources/s601.md#s661) [S767](../sources/s751.md#s767) [S769](../sources/s751.md#s769)
+
+[Catalogue entry](../../research/catalogue/part-08.md#the-smallest-sum-in-the-three-square-classes) · [Related note](../../proofs/LeastHeightDescent.md) · [Lean (supporting steps)](../../lean/ThreePowers.lean) · [Source record (JSON)](../records/the-smallest-sum-in-the-three-square-classes.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>
@@ -740,7 +770,9 @@ This removes the proposed height descent by a rational change of parameter for m
 
 The separate real quadratic descent requires an actual root in the relevant number field. The multiplicities do not supply that root.
 
-[Catalogue entry](../../Results.md#when-changing-the-isolated-term-can-lower-height) · [Related note](../../proofs/LeastHeightDescent.md) · [Source record (JSON)](../records/when-changing-the-isolated-term-can-lower-height.json) · [Index](../CLAIMS.md)
+**Possible sources in related files** · [S316](../sources/s301.md#s316) [S463](../sources/s451.md#s463) [S648](../sources/s601.md#s648) [S661](../sources/s601.md#s661) [S767](../sources/s751.md#s767) [S769](../sources/s751.md#s769)
+
+[Catalogue entry](../../research/catalogue/part-09.md#when-changing-the-isolated-term-can-lower-height) · [Related note](../../proofs/LeastHeightDescent.md) · [Source record (JSON)](../records/when-changing-the-isolated-term-can-lower-height.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>
@@ -772,7 +804,9 @@ A successful selection would supply an unramified class to the proposed descent 
 
 Distinguish actual primitive equalities using information beyond the six identities and avoidance of finitely many chosen primes.
 
-[Catalogue entry](../../Results.md#testing-all-three-choices-of-exponent) · [Related note](../../proofs/RadicalOrientations.md) · [Source record (JSON)](../records/three-designated-exponents.json) · [Index](../CLAIMS.md)
+**Possible sources in related files** · [S653](../sources/s601.md#s653) [S725](../sources/s676.md#s725)
+
+[Catalogue entry](../../research/catalogue/part-07.md#testing-all-three-choices-of-exponent) · [Related note](../../proofs/RadicalOrientations.md) · [Source record (JSON)](../records/three-designated-exponents.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>
@@ -805,7 +839,9 @@ When both tests pass, the ordinary class group has a quotient of order p in whic
 
 The field depends on the bases. An independent obstruction to that quotient or a proof for the cases failing a test is still required.
 
-[Catalogue entry](../../Results.md#an-unramified-extension-at-a-repeated-largest-exponent) · [Related note](../../proofs/RadicalInertia.md) · [Source record (JSON)](../records/an-unramified-extension-at-a-repeated-largest-exponent.json) · [Index](../CLAIMS.md)
+**Possible sources in related files** · [S005](../sources/s001.md#s005) [S486](../sources/s451.md#s486) [S653](../sources/s601.md#s653) [S727](../sources/s676.md#s727) [S804](../sources/s751.md#s804)
+
+[Catalogue entry](../../research/catalogue/part-07.md#an-unramified-extension-at-a-repeated-largest-exponent) · [Related note](../../proofs/RadicalInertia.md) · [Source record (JSON)](../records/an-unramified-extension-at-a-repeated-largest-exponent.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>
@@ -837,7 +873,9 @@ This rules out obtaining the desired unramified extension by cancellation of the
 
 Reducible or unramified orderings and the other signatures require their own tests. A local splitting decision alone does not give a nontrivial global class.
 
-[Catalogue entry](../../Results.md#ramification-for-three-distinct-exponents) · [Related note](../../proofs/RadicalInertia.md) · [Source record (JSON)](../records/ramification-for-three-distinct-exponents.json) · [Index](../CLAIMS.md)
+**Possible sources in related files** · [S005](../sources/s001.md#s005) [S486](../sources/s451.md#s486) [S653](../sources/s601.md#s653) [S727](../sources/s676.md#s727) [S804](../sources/s751.md#s804)
+
+[Catalogue entry](../../research/catalogue/part-07.md#ramification-for-three-distinct-exponents) · [Related note](../../proofs/RadicalInertia.md) · [Source record (JSON)](../records/ramification-for-three-distinct-exponents.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>
@@ -874,7 +912,9 @@ This proves Beal for the entire six-base range, including exponents beyond the n
 
 The base bound is essential to this proof.
 
-[Catalogue entry](../../Results.md#bounded-verification) · [Lean (claim)](../../lean/Beal.lean) · [Source record (JSON)](../records/all-exponents-through-base-six.json) · [Index](../CLAIMS.md)
+**Sources cited in the record** · [S038](../sources/s001.md#s038)
+
+[Catalogue entry](../../research/catalogue/part-11.md#bounded-verification) · [Lean (claim)](../../lean/Beal.lean) · [Source record (JSON)](../records/all-exponents-through-base-six.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>
@@ -918,7 +958,7 @@ This exhausts the stated finite box. It is independent of the formal result cove
 
 Larger bases and exponents outside the box are outside this computation.
 
-[Catalogue entry](../../Results.md#bounded-verification) · [Computation (claim)](../../data/search.log) · [Source record (JSON)](../records/finite-search-through-base-256.json) · [Index](../CLAIMS.md)
+[Catalogue entry](../../research/catalogue/part-11.md#bounded-verification) · [Computation (claim)](../../data/search.log) · [Source record (JSON)](../records/finite-search-through-base-256.json) · [Index](../CLAIMS.md)
 
 <details>
 <summary>Evidence, sources and exact scope</summary>

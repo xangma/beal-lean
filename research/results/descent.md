@@ -55,6 +55,8 @@ A simultaneous bound on the number of possible triples across all exponents incl
 
 The actual rational points and exact ranks remain undetermined. The five remaining degree-seven fields are outside this count.
 
+**Sources cited in the record** · [S228](../sources/s226.md#s228) [S240](../sources/s226.md#s240)
+
 [Read the note](../../proofs/QuarticDescent.md) · [Lean (supporting steps)](../../lean/QuarticDescent.lean) · [Computation (supporting steps)](../../scripts/verify_quartic_descent.py) · [Source record (JSON)](../records/chabauty-on-quintic-trace-curves.json) · [Index](../CLAIMS.md)
 
 <details>
@@ -116,6 +118,8 @@ At most twelve local neighbourhoods across the four fields remain to test with t
 
 Membership in the residue class gives no contradiction by itself. The logarithms of global points still need to be compared with these neighbourhoods.
 
+**Possible sources in related files** · [S125](../sources/s076.md#s125) [S226](../sources/s226.md#s226) [S228](../sources/s226.md#s228) [S240](../sources/s226.md#s240) [S584](../sources/s526.md#s584) [S603](../sources/s601.md#s603)
+
 [Read the note](../../proofs/QuarticDescent.md) · [Lean (supporting steps)](../../lean/QuarticDescent.lean) · [Computation (supporting steps)](../../scripts/verify_quartic_descent.py) · [Source record (JSON)](../records/deep-directions-in-four-quintic-fields.json) · [Index](../CLAIMS.md)
 
 <details>
@@ -168,6 +172,8 @@ This tangent test in the extension cannot distinguish solutions on the same trac
 
 The ambiguity by 5 over F remains. This argument gives no obstruction to other descents.
 
+**Possible sources in related files** · [S228](../sources/s226.md#s228) [S240](../sources/s226.md#s240) [S584](../sources/s526.md#s584)
+
 [Read the note](../../proofs/QuarticDescent.md) · [Lean (supporting steps)](../../lean/QuarticDescent.lean) · [Computation (supporting steps)](../../scripts/verify_quartic_descent.py) · [Source record (JSON)](../records/tangent-classes-on-quintic-trace-curves.json) · [Index](../CLAIMS.md)
 
 <details>
@@ -214,6 +220,8 @@ Rank one forces proportionality of the formal logarithms of global points. No Mo
 **What this argument left unresolved**
 
 This does not determine a saturated Mordell–Weil generator or the exact ranks at W=31 and 71.
+
+**Sources cited in the record** · [S240](../sources/s226.md#s240) [S766](../sources/s751.md#s766)
 
 [Read the note](../../proofs/QuarticChabauty.md) · [Lean (supporting steps)](../../lean/QuarticChabauty.lean) · [Computation (supporting steps)](../../scripts/verify_quartic_chabauty.py) · [Source record (JSON)](../records/rank-one-in-two-quintic-trace-fields.json) · [Index](../CLAIMS.md)
 
@@ -281,6 +289,8 @@ Removes two of the nine previously open (m,W) pairs for Beal at m=5,7 and W&lt;1
 **What this argument left unresolved**
 
 For m=5 the W=31 and 71 cases remain open for unrestricted a. This calculation does not treat the five remaining m=7 fields, odd Z or general W. The formal logarithm, local field and global descent inputs are not fully formalised in Lean.
+
+**Sources cited in the record** · [S766](../sources/s751.md#s766)
 
 [Read the note](../../proofs/QuarticChabauty.md) · [Lean (supporting steps)](../../lean/QuarticChabauty.lean) · [Computation (supporting steps)](../../scripts/verify_quartic_chabauty.py) · [Source record (JSON)](../records/two-quintic-exclusions-by-elliptic-chabauty.json) · [Index](../CLAIMS.md)
 
@@ -352,6 +362,8 @@ Removes the last two quintic cases in the stated range without an upper bound on
 **What this argument left unresolved**
 
 This classification does not cover unbounded W or odd Z. The trace-field construction, descent theory and analytic estimates have not been formalized end to end. The separate exponent-seven question for W&lt;128 was resolved later in the series of notes ending at W=127.
+
+**Sources cited in the record** · [S766](../sources/s751.md#s766)
 
 [Read the note](../../proofs/QuarticRankThree.md) · [Lean (supporting steps)](../../lean/QuarticRankThree.lean) · [Computation (supporting steps)](../../scripts/verify_quartic_rank_three.py) · [Source record (JSON)](../records/primitive-quintic-sums-at-31-and-71.json) · [Index](../CLAIMS.md)
 
@@ -428,6 +440,8 @@ These images explain why the previous companion obstruction does not reduce the 
 
 No saturation or index of the subgroup of the three points is asserted. The descent theorem, number field calculations and analytic interpretation of the logarithms remain outside Lean.
 
+**Sources cited in the record** · [S240](../sources/s226.md#s240)
+
 [Read the note](../../proofs/QuarticRankThree.md) · [Lean (supporting steps)](../../lean/QuarticRankThree.lean) · [Computation (supporting steps)](../../scripts/verify_quartic_rank_three.py) · [Source record (JSON)](../records/rank-three-in-the-last-two-quintic-fields.json) · [Index](../CLAIMS.md)
 
 <details>
@@ -491,6 +505,8 @@ Supplies the series estimates used to compare elliptic logarithms on the quintic
 
 Identification of each geometric differential and its coefficients with these abstract series still requires a written argument.
 
+**Possible sources in related files** · [S622](../sources/s601.md#s622) [S668](../sources/s601.md#s668) [S714](../sources/s676.md#s714) [S766](../sources/s751.md#s766)
+
 [Read the note](../../proofs/QuarticSeptic.md) · [Lean (claim)](../../lean/QuarticLogSeries.lean) · [Source record (JSON)](../records/integration-of-ramified-logarithm-series.json) · [Index](../CLAIMS.md)
 
 <details>
@@ -539,6 +555,8 @@ A primitive solution yields points on both elliptic quotients. Rank one makes th
 **What this argument left unresolved**
 
 The seven curves with dimensions two or three have rank bounds only. No rank for the full genus-49 Jacobian is deduced. The field and local image arguments remain outside Lean.
+
+**Sources cited in the record** · [S622](../sources/s601.md#s622) [S714](../sources/s676.md#s714)
 
 [Read the note](../../proofs/QuarticSeptic.md) · [Lean (supporting steps)](../../lean/QuarticSeptic.lean) · [Computation (supporting steps)](../../scripts/verify_quartic_septic.py) · [Source record (JSON)](../records/two-descent-in-five-septic-trace-fields.json) · [Index](../CLAIMS.md)
 
@@ -615,6 +633,8 @@ The Beal power condition forces each prime of W to divide Y. This eliminates two
 
 The remaining W=15,95,127 cases require more than the present rank-one comparison. The global-to-local logarithm argument and the descent inputs are not formalised end to end.
 
+**Sources cited in the record** · [S766](../sources/s751.md#s766)
+
 [Read the note](../../proofs/QuarticSeptic.md) · [Lean (supporting steps)](../../lean/QuarticSeptic.lean) · [Computation (supporting steps)](../../scripts/verify_quartic_septic.py) · [Source record (JSON)](../records/two-places-on-septic-trace-curves.json) · [Index](../CLAIMS.md)
 
 <details>
@@ -677,6 +697,8 @@ Additional independent global points can enable a rank-three comparison at 127. 
 
 No exhaustive height search or rank conclusion follows. New directions, higher descent or other global restrictions are needed at 127.
 
+**Possible sources in related files** · [S622](../sources/s601.md#s622) [S668](../sources/s601.md#s668) [S711](../sources/s676.md#s711) [S714](../sources/s676.md#s714) [S766](../sources/s751.md#s766)
+
 [Read the note](../../proofs/QuarticSecond.md) · [Computation (claim)](../../scripts/verify_quartic_second.py) · [Source record (JSON)](../records/eight-septic-cover-searches.json) · [Index](../CLAIMS.md)
 
 <details>
@@ -722,6 +744,8 @@ The power condition forces W|Y. Both exclusions hold for every height and expone
 **What this argument left unresolved**
 
 At 127 the reference alone does not fill the three ramified coordinates. The number-field descent, local maps and comparison with elliptic logarithms are not formalised end to end.
+
+**Possible sources in related files** · [S622](../sources/s601.md#s622) [S668](../sources/s601.md#s668) [S711](../sources/s676.md#s711) [S714](../sources/s676.md#s714) [S766](../sources/s751.md#s766)
 
 [Read the note](../../proofs/QuarticSecond.md) · [Lean (supporting steps)](../../lean/QuarticSecond.lean) · [Computation (supporting steps)](../../scripts/verify_quartic_second.py) · [Source record (JSON)](../records/four-coordinates-on-septic-trace-curves.json) · [Index](../CLAIMS.md)
 
@@ -792,6 +816,8 @@ The reverse rank at 95 is exact. At 127 neither second descent lowers the upper 
 
 Both ranks at 127 lie between one and three. The reverse rank at 15 lies between one and two. The local symbol computations and the general pairing theorem remain outside Lean.
 
+**Sources cited in the record** · [S711](../sources/s676.md#s711)
+
 [Read the note](../../proofs/QuarticSecond.md) · [Lean (supporting steps)](../../lean/QuarticSecond.lean) · [Computation (supporting steps)](../../scripts/verify_quartic_second.py) · [Source record (JSON)](../records/second-descent-at-95-and-127.json) · [Index](../CLAIMS.md)
 
 <details>
@@ -847,6 +873,8 @@ Every prime of W must divide Y in the Beal equation. At 127 the only possible Y 
 **What this argument left unresolved**
 
 The case W≥128 and the general conjecture are outside the statement. The trace construction, Selmer theory, input computations and the final assembly of the Beal corollary remain outside Lean.
+
+**Possible sources in related files** · [S035](../sources/s001.md#s035) [S622](../sources/s601.md#s622) [S668](../sources/s601.md#s668) [S711](../sources/s676.md#s711) [S714](../sources/s676.md#s714) [S766](../sources/s751.md#s766)
 
 [Read the note](../../proofs/QuarticDyadic.md) · [Lean (supporting steps)](../../lean/QuarticDyadic.lean) · [Computation (supporting steps)](../../scripts/verify_quartic_dyadic.py) · [Source record (JSON)](../records/dyadic-descent-at-127.json) · [Index](../CLAIMS.md)
 
@@ -904,6 +932,8 @@ This supplies a substitute for a rank computation at 127. Both previous pairings
 **What this argument left unresolved**
 
 Exact Mordell–Weil ranks remain open. The general Selmer upper bound, passage to Kummer representatives, number-field arithmetic and identification of curve operations are external inputs to Lean.
+
+**Possible sources in related files** · [S035](../sources/s001.md#s035) [S622](../sources/s601.md#s622) [S668](../sources/s601.md#s668) [S711](../sources/s676.md#s711) [S714](../sources/s676.md#s714) [S766](../sources/s751.md#s766)
 
 [Read the note](../../proofs/QuarticDyadic.md) · [Lean (supporting steps)](../../lean/QuarticDyadic.lean) · [Computation (supporting steps)](../../scripts/verify_quartic_dyadic.py) · [Source record (JSON)](../records/dyadic-detection-in-the-septic-field.json) · [Index](../CLAIMS.md)
 
@@ -965,6 +995,8 @@ This identifies why first descent alone admits a candidate in this branch for ar
 **What this argument left unresolved**
 
 The forced class might fail to lift through 4-descent or fail to come from one rational direction. No global point, rank or existence follows. Local field theory, Galois identifications and the Selmer argument remain written proofs.
+
+**Possible sources in related files** · [S622](../sources/s601.md#s622) [S668](../sources/s601.md#s668) [S714](../sources/s676.md#s714) [S766](../sources/s751.md#s766)
 
 [Read the note](../../proofs/QuarticKummer.md) · [Lean (supporting steps)](../../lean/QuarticKummer.lean) · [Source record (JSON)](../records/one-forced-class-on-both-septic-curves.json) · [Index](../CLAIMS.md)
 
@@ -1030,6 +1062,8 @@ This gives a sufficient second-descent obstruction to a first trace for arbitrar
 
 No companion with negative sign is guaranteed. Positive products on the intersection do not establish both lifts. The arithmetic of the local fields and the pairing theorem are used outside Lean.
 
+**Sources cited in the record** · [S202](../sources/s151.md#s202) [S712](../sources/s676.md#s712)
+
 [Read the note](../../proofs/QuarticJointLift.md) · [Lean (supporting steps)](../../lean/QuarticJointLift.lean) · [Source record (JSON)](../records/paired-cassels-test-for-septic-traces.json) · [Index](../CLAIMS.md)
 
 <details>
@@ -1090,6 +1124,8 @@ This bounds the space of tests available to obstruct a first septic trace for ar
 **What this argument left unresolved**
 
 No nontrivial sign is guaranteed. The bound at two for 0 and 4 need not be sharp. Ramification, valuation reductions and the Selmer interpretation are written arguments.
+
+**Sources cited in the record** · [S712](../sources/s676.md#s712) [S714](../sources/s676.md#s714)
 
 [Read the note](../../proofs/QuarticLocalPair.md) · [Lean (supporting steps)](../../lean/QuarticLocalPair.lean) · [Source record (JSON)](../records/common-local-images-for-the-paired-descent.json) · [Index](../CLAIMS.md)
 
@@ -1154,6 +1190,8 @@ A nontrivial paired form may admit the precise class needed for a first point. A
 
 This gives no detecting companion on an arbitrary twist without a known direction. Selmer membership, local arithmetic and global Kummer interpretation are written or computed inputs.
 
+**Possible sources in related files** · [S127](../sources/s076.md#s127) [S622](../sources/s601.md#s622) [S668](../sources/s601.md#s668) [S711](../sources/s676.md#s711) [S714](../sources/s676.md#s714) [S766](../sources/s751.md#s766)
+
 [Read the note](../../proofs/QuarticCompanions.md) · [Lean (supporting steps)](../../lean/QuarticCompanions.lean) · [Computation (supporting steps)](../../scripts/verify_quartic_companions.py) · [Source record (JSON)](../records/detecting-companions-on-the-septic-quotients.json) · [Index](../CLAIMS.md)
 
 <details>
@@ -1210,6 +1248,8 @@ This gives a lower bound on the space of possible companions for every eligible 
 **What this argument left unresolved**
 
 No sign is forced by dimension alone. The field computations and application of global duality and the parity theorem remain outside Lean.
+
+**Sources cited in the record** · [S127](../sources/s076.md#s127) [S714](../sources/s676.md#s714)
 
 [Read the note](../../proofs/QuarticCompanions.md) · [Lean (supporting steps)](../../lean/QuarticCompanions.lean) · [Computation (supporting steps)](../../scripts/verify_quartic_companions.py) · [Source record (JSON)](../records/shared-loss-for-septic-selmer-groups.json) · [Index](../CLAIMS.md)
 
