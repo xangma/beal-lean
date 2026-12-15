@@ -10,5 +10,5 @@ trap 'rm -f "$stage/index.html"; rmdir "$stage"' EXIT
 
 pandoc "$root/README.md" -f gfm+tex_math_dollars -t html5 --mathml --standalone \
   --lua-filter="$tools_dir/pathway-map.lua" --template="$tools_dir/pathway.template.html" \
-  --metadata "revision=$(git -C "$root" rev-parse HEAD)" -o "$stage/index.html"
+  --metadata "title=Beal proof pathway" --metadata "revision=$(git -C "$root" rev-parse HEAD)" -o "$stage/index.html"
 mv -f -- "$stage/index.html" "$output"

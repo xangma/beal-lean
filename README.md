@@ -1,24 +1,34 @@
-# Partial results on Beal’s conjecture
+# Beal’s conjecture and related power sums
 
-**OpenAI has released a [Lean proof of Beal’s conjecture](proofs/BealComparison.md).** [MIT reports all checks passed](https://math.mit.edu/~drew/beal/index.html). The original investigations below document our independent work before that result. If positive integers satisfy $A^r+B^s=C^u$ with $r,s,u>2$, the conjecture says that a prime divides all three bases. A primitive equality, with $\gcd(A,B,C)=1$, would be a counterexample. It suffices to consider exponents that are each 4 or an odd prime. [Exponent reduction](lean/Beal.lean)
+**OpenAI proved Beal’s conjecture.** If $A^r+B^s=C^u$ in positive integers with $r,s,u>2$, a prime divides all three bases. [MIT reports successful checks](https://math.mit.edu/~drew/beal/index.html) of [OpenAI’s Lean proof](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/lean/docs/385.md). This archive records how far our independent investigation got and which questions survive that theorem.
 
-[Current question](#current-direction) · [Active theorems](THEOREMS.md) · [Proof map](#pathways-to-resolving-the-conjecture) · [Route status](#route-status) · [Full results catalogue](Results.md) · [Reproduce](#reproduce)
+**How close were we?** We identified a sufficient height target and could have used existing finite results once inside it. We were still missing the decisive global inequality. The comparison below uses [OpenAI’s written argument](proofs/BealComparison.md). Its formal proof has a different final case split.
+
+| Case | Where our approach stopped | What closed the gap in the paper |
+|---|---|---|
+| At most one cube | [Sikora’s search](https://arxiv.org/abs/2410.21552) reached $2^{80}$. Our [vanishing estimate](proofs/AbcVanishing.md) on the covered signatures still allowed a tower $2^{2^{2^{74}}}$. | Spectral estimates on covers of degrees 6 and 12 put the largest term below $2^{57}$. |
+| Two cubes | [Chen and Siksek](proofs/SecondCase33pDensity.md) covered exponents through $10^9$. Our trace arguments did not reduce all larger exponents. | Eisenstein factorization and a spectral height bound reduce the nonclassical branch to exponents at most 38. |
+
+The [three simultaneous tests](proofs/ThreeContact.md) exposed an obstruction to ordinary polynomial methods. OpenAI’s spectral comparison controls local gains across a whole fibre. We had no replacement for that step. The most promising work to assess separately includes the [small twists with unrestricted auxiliary variable](research/DESCENT-SOURCES.md), [weighted test minimum](proofs/OrdinaryTest.md) and [shared Bézout relation](proofs/AbcVanishing.md). **Priority remains unestablished.**
+
+[All claims and failed routes](research/CLAIMS.md) · [Candidate contributions and credits](research/CONTEXT.md) · [Prior work](research/PRIOR-ART.md) · [Sources](research/SOURCES.md) · [Reading list](research/READING.md) · [Active theorems](THEOREMS.md) · [Results](Results.md) · [Reproduce](#reproduce)
 
 ## Current direction
 
-[Strategy review and trace result](proofs/BealStrategyReview.md) · [What would suffice for Beal](proofs/FullConjecture.md#a-height-estimate-that-would-suffice)
+### How much does low-order prime support cost on the degree-twelve cover for a sum with three power factors?
 
-### What height bound follows for three power factors of small total cost?
+[Research record](research/records/spectral-loss-for-three-power-factors.json)
 
-[Research record](research/records/height-for-three-power-factors.json)
+For coprime $X+Y=H$ with each term $W_i U_i^{d_i}$, the [post-solution analysis](proofs/SpectralFactors.md) extends the paper’s local estimates to prime orders one and two. If $d_i\ge4$ and $\operatorname{rad}(W_1W_2W_3)^{33}\le H$, it gives $\log H<110$. Scaling preserves the orders of the active tests, so combining the estimates gives no extra spectral saving. The [Lean arithmetic](lean/SpectralFactors.lean) and [small-prime constants](lean/SpectralSmallPrimes.lean) assume the written local estimates.
 
-[OpenAI’s verified Lean statement](proofs/BealComparison.md) agrees with the local goal. The separate paper uses spectral estimates on two covers to reduce the case with at most one exponent three below $2^{57}$. [Comparison record](research/records/beal-statement-and-height-comparison.json) · [Lean](lean/BealComparison.lean)
+The [Witt transport](proofs/WittTransport.md) now has a [Lean proof](lean/WittTransport.lean) for polynomial clearance and scaling. Applying it to the full vanishing argument still needs a support bound and the two-stage induction. See the [earlier factor bound](research/records/height-for-three-power-factors.json) and [standalone note](https://github.com/xangma/power-sum-vanishing).
 
-For [three power factors](proofs/OrdinaryTest.md), the same transfer works with $(\prod W_iU_i)^{105}\le H^{71}$ and $L_i=W_iU_i^{d_i}$, $1\le d_i\le512$. The exact minimum weight for ordinary test ideals explains why the Witt step matters. [Factor record](research/records/height-for-three-power-factors.json) · [Minimum record](research/records/ordinary-test-minimum.json) · [Lean](lean/OrdinaryTest.lean)
+## Historical investigations
 
-In the earlier Siegel approach, [jointly charging local costs](proofs/JointSiegel.md) improves the scalar exponent estimate. [Local cost record](research/records/shared-local-siegel-cost.json) · [Lean](lean/JointSiegel.lean)
+The [proof map](#pathways-to-resolving-the-conjecture) and [route status](#route-status) preserve the pre-solution questions, including failed tests. References below to open Beal cases describe those methods at the time.
 
-The [original objective](research/records/height-bound-for-three-exact-powers.json) is now vacuous on primitive Beal solutions. The following route descriptions are historical.
+[Strategy review and trace result](proofs/BealStrategyReview.md) · [Original height target](proofs/FullConjecture.md#a-height-estimate-that-would-suffice) · [Comparison record](research/records/beal-statement-and-height-comparison.json) · [Statement check](lean/BealComparison.lean) · [Local Siegel cost](research/records/shared-local-siegel-cost.json)
+
 
 For a single primitive equality $X+Y=H$ with $R=\operatorname{rad}(XYH)$, the [three simultaneous divisibility conditions](proofs/ThreeContact.md) have an exact coefficient cost in every degree. Each step in the specified Taylor coefficient norm costs a factor $H/R$. For pairwise coprime labels, evaluating the residual powers of the bases changes only the first diagonal entry. The same minimum is sharp from auxiliary degree eight onward on the remaining inputs. This leaves the height estimate open. [Divisibility record](research/records/three-divisibilities-in-every-degree.json) · [Lean](lean/ThreeContact.lean)
 

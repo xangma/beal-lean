@@ -1,0 +1,49 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "two-power-controls-for-euclidean-splits",
+  "question": "Can exact primitive two-power sums avoid a smaller Euclidean split at every depth of both powers, even without unit parts?",
+  "source": "proofs/EuclideanSplits.md#exact-controls-with-a-missing-height-or-larger-summand",
+  "based_on": "c1261abce921ef3b191d4b437a2b28bed379ef5e",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "For arbitrary integers p,q≥3 construct primitive positive X+Y=H with X<Y. Relax the three-power premise by requiring one term to have maximal exponent one. No least-height assumption."
+    },
+    {
+      "role": "setting",
+      "statement": "For each retained term T=b^m at its exact maximal exponent m test every b^j, 1≤j≤m, below H. This includes the depths from all reduced relabellings. Use the opposite summand residue for a summand and either summand residue for H."
+    }
+  ],
+  "claim": "There are arbitrarily large exact controls with maximal exponent triples (p,q,1), (p,1,q) and (1,pq,q) on X,Y,H respectively. Every tested split has two parts exceeding one and at least one part of maximal exponent one. For the first two triples the other part is always a power of exponent at least three.",
+  "connection": "Even simultaneous Euclidean identities at the moving base powers, exact addition and two global powers cannot force this descent. In two placements even a guaranteed power on one side everywhere is insufficient.",
+  "method": "For separated powers prescribe a small power residue on the first tower and a fixed valuation-one obstruction on each tower. For a missing smaller summand take H=(t^p+c)^q and Y=t^(pq). Truncate both binomial expansions, choose fresh primes giving simple roots of each nonconstant truncation and lift to valuation one. Combine with CRT, preserving coprimality and the exact maximal exponents.",
+  "outcome": "proved",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "proofs/EuclideanSplits.md",
+      "scope": "Uniform constructions for the three stated triples and every depth below H on the two retained powers. The missing smaller summand construction allows the specified shared exponent."
+    },
+    {
+      "kind": "computation",
+      "covers": "support",
+      "source": "scripts/verify_euclidean_splits.py",
+      "command": "python3 -B scripts/verify_euclidean_splits.py",
+      "domain": "All 49 ordered pairs 3≤p,q≤9, one instance for each of the three placements per pair. Every depth from one through the maximal exponent on each powered term, omitting H itself.",
+      "scope": "147 primitive sums. Verified order, exact exponent witnesses, residue identities, nonunit parts and valuation-one obstructions on 1127 separated and 2009 close-power splits. Checked the guaranteed power part for the separated controls."
+    }
+  ],
+  "remaining": "Each control has an explicit prime of valuation one on the missing term. None refutes the three-power implication or tests minimality of a counterexample.",
+  "related": [
+    {
+      "relation": "consults",
+      "id": "forcing-a-smaller-euclidean-split"
+    },
+    {
+      "relation": "consults",
+      "id": "three-whole-base-order-obstructions-at-fixed-squarefree-part"
+    }
+  ]
+}

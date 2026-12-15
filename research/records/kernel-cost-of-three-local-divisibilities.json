@@ -1,0 +1,53 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "kernel-cost-of-three-local-divisibilities",
+  "question": "Can volume or successive minima force a nonzero evaluation below the product of the three whole terms by imposing divisibility only at the given roots?",
+  "source": "proofs/AuxiliaryDivisibility.md",
+  "based_on": "9fb4faa02d892f0a05b3b3b0a44c756062e49c45",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Hypothetical least-height primitive positive A^r+B^s=C^u=H with nonunit roots, labels independently 4 or odd primes. T=A^r B^s C^u. Use all reduced monomials of c-degree below u and weight at most d for any d≥0, including the constant."
+    },
+    {
+      "role": "extra",
+      "statement": "Use one integer coefficient vector whose evaluation vanishes modulo each of the three whole terms. Test the strict absolute evaluation budget T."
+    }
+  ],
+  "claim": "The congruence lattice splits into the rank n−1 exact-zero kernel and the constant direction T. The projected spacing is T divided by the dual evaluation length after diagonal scaling. The actual weighted l1 successive minima are T and v+dist(v,T Z) for each nonconstant monomial value v, sorted with multiplicities. At degree one and H≥2^80 even the T/2 volume surplus gives only exact zeros.",
+  "connection": "Rules out the proposed inference from a nonzero class or volume surplus to a strict nonzero saving. No three-power equality or height range is excluded.",
+  "method": "Use CRT with the constant monomial, split the lattice by evaluation, compute orthogonal spacing and count coordinate ranks in the weighted balls.",
+  "outcome": "proved",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "proofs/AuxiliaryDivisibility.md",
+      "scope": "All degree budgets, exact kernel, scaled covolume, support bound and successive minima. Volume example uses the recorded height floor."
+    },
+    {
+      "kind": "computation",
+      "covers": "support",
+      "source": "scripts/verify_auxiliary_divisibility.py",
+      "command": "python3 -B scripts/verify_auxiliary_divisibility.py",
+      "domain": "Five synthetic weight vectors in minima(), T from 1 through 15, all integer radii through the predicted last minimum. Four relaxed sums with square labels in sums(), half-integer budgets 0 through 5.",
+      "scope": "923 ball rank checks by enumeration and 44 relaxed sum spaces testing parent relations, divisibility and the degree-three lift."
+    }
+  ],
+  "remaining": "A useful nonvanishing or height input would require information beyond this single evaluation lattice. No independent upper bound on height follows.",
+  "related": [
+    {
+      "relation": "consults",
+      "id": "height-bound-for-three-exact-powers"
+    },
+    {
+      "relation": "consults",
+      "id": "determinant-cost-of-the-simultaneous-binomial-approximations"
+    },
+    {
+      "relation": "extends",
+      "id": "degree-cost-of-three-coordinate-divisibilities"
+    }
+  ]
+}

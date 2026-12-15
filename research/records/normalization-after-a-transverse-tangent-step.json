@@ -1,0 +1,41 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "normalization-after-a-transverse-tangent-step",
+  "question": "Do tangency and addition alone rule out a height drop after dividing by the whole-term gcd?",
+  "source": "proofs/TangentNormalization.md#exact-remaining-test-at-a-fixed-input",
+  "based_on": "e3def972ed1215d6929886a2d6332162edd8a80a",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Any primitive positive X=A^r, Y=B^s, H=C^u=X+Y with independent reduced labels 4 or odd primes. Includes a hypothetical least-height input without using minimality."
+    },
+    {
+      "role": "extra",
+      "statement": "At a positive integral endpoint P with transverse tangent displacement also require A′^r+B′^s=C′^u=h. Put D=gcd(A′^r,B′^s,C′^u). Do not assume the quotient is tangent or retains any power labels."
+    }
+  ],
+  "claim": "Every such endpoint satisfies D≤h/H, independently of minimality of the original input.",
+  "connection": "This would exclude any height decrease by normalizing a transverse integral tangent endpoint satisfying addition. Losing the power property could also prevent descent when the inequality fails.",
+  "method": "Test the weighted gcd ceilings and signed index classes from the affine tangent lattice. Seek a uniform exclusion of integer roots of the remaining line polynomials with normalized height below H.",
+  "outcome": "open",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "proofs/TangentNormalization.md",
+      "scope": "Quantitative restrictions and a finite test at each specified primitive input. Does not establish the proposed universal height comparison."
+    }
+  ],
+  "remaining": "A global argument excluding the surviving patterns or a genuine counterexample is missing. Neither the unnormalized box obstruction nor least-height minimality establishes this inequality.",
+  "related": [
+    {
+      "relation": "depends_on",
+      "id": "common-factors-on-an-integer-tangent-line"
+    },
+    {
+      "relation": "consults",
+      "id": "positive-integer-endpoints-in-the-affine-tangent-plane"
+    }
+  ]
+}

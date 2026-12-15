@@ -1,0 +1,85 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "carries-across-complementary-lattice-neighbors",
+  "question": "How do carries constrain simultaneous failure across both signs and every reduced presentation of the three integer terms?",
+  "source": "proofs/NeighborCarries.md#exact-carry-and-content",
+  "based_on": "59a7681058a3f99e745e60bbc79a520ed43a7b82",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Take a hypothetical least-height primitive positive X=A^r, Y=B^s, H=C^u=X+Y over all nonunit powers with independent reduced labels 4 or odd primes. The arithmetic criteria work at every such input without minimality."
+    },
+    {
+      "role": "extra",
+      "statement": "At each 1≤i<r, 1≤j<s, 1≤k<u restrict to A^i dividing x, B^j dividing y, C^k dividing x+y, x,y positive and x+y<H. Test nearest fractions on each side after dividing by gcd(x,y)."
+    },
+    {
+      "role": "extra",
+      "statement": "For the single-prime restriction test whether the same prime has depth one or two somewhere in every positive normalized row. This is only one possible pattern of simultaneous failure."
+    }
+  ],
+  "claim": "The carry rule holds with complementary carries summing to d−1. Every distinct normalized output has a unique least node and all its occurrences arise by zero carries. The cross determinant determines the shared depth at each position. An outside prime cannot witness failure on both signs in fixed positions everywhere. With all labels at least 17 a common witness must be off the seed and if above 7 must divide X²+XY+Y² with all bases sixth roots of unity modulo it.",
+  "connection": "Reduces the global search to distinct rows and excludes a uniform failure pattern using the genuine third root. It does not eliminate covers by varying primes, units or incompatible exponents.",
+  "method": "Express every candidate by signed floor division in one unimodular frame. Compare normalized minors at arbitrary nodes. Constrain products modulo a proposed common prime on boxes with both signs positive.",
+  "outcome": "proved",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "proofs/NeighborCarries.md",
+      "scope": "All presentations, exact shift and normalized gcd identities, minimal nodes and stated conditional restrictions on single-prime witnesses."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/NeighborCarries.lean",
+      "declaration": "Beal.NeighborCarries.complement",
+      "command": "(cat lean/NeighborCarries.lean; printf '#print axioms Beal.NeighborCarries.%s\\n' complement compose cross fixed_positions) | lake env lean --stdin",
+      "scope": "Complementary division identity and strict bounds on the remainder."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/NeighborCarries.lean",
+      "declaration": "Beal.NeighborCarries.compose",
+      "command": "(cat lean/NeighborCarries.lean; printf '#print axioms Beal.NeighborCarries.%s\\n' complement compose cross fixed_positions) | lake env lean --stdin",
+      "scope": "Composition of two carry equations."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/NeighborCarries.lean",
+      "declaration": "Beal.NeighborCarries.cross",
+      "command": "(cat lean/NeighborCarries.lean; printf '#print axioms Beal.NeighborCarries.%s\\n' complement compose cross fixed_positions) | lake env lean --stdin",
+      "scope": "Determinant identity in a unimodular frame."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/NeighborCarries.lean",
+      "declaration": "Beal.NeighborCarries.fixed_positions",
+      "command": "(cat lean/NeighborCarries.lean; printf '#print axioms Beal.NeighborCarries.%s\\n' complement compose cross fixed_positions) | lake env lean --stdin",
+      "scope": "Field contradiction given the three invariant products and the genuine power sum."
+    },
+    {
+      "kind": "computation",
+      "covers": "support",
+      "source": "scripts/verify_neighbor_carries.py",
+      "command": "python3 -B scripts/verify_neighbor_carries.py",
+      "domain": "All ordered coprime sums through height 2000 with three powerful nonunit terms, taking all nonunit divisors leaving full prime support in each residual. All t,t+1 sixth roots at primes 11 through 500. Uses verify_cubic_jacobi.py for factorization.",
+      "scope": "912 nodes, 41696 pairs, 1366 zero and 4930 nonzero directed signed carries. Checked 88 sixth-root pairs. The generalized grids allow lower multiplicities."
+    }
+  ],
+  "remaining": "There is no proof that one positive row passes all three power tests. The restrictions do not exhaust simultaneous failure.",
+  "related": [
+    {
+      "relation": "extends",
+      "id": "nearest-fractions-with-three-base-divisibilities"
+    },
+    {
+      "relation": "consults",
+      "id": "forcing-a-three-power-lattice-neighbor"
+    }
+  ]
+}

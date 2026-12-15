@@ -24,3 +24,4 @@ jobs:
           "$RUNNER_TEMP/record-check/bin/pip" install -r research/requirements.txt
           "$RUNNER_TEMP/record-check/bin/python" -B tools/verify_research_records.py --base "$RECORD_BASE"
           "$RUNNER_TEMP/record-check/bin/python" -B tools/generate_manifest.py --check
+          "$RUNNER_TEMP/record-check/bin/python" -B tools/build_research_index.py --check

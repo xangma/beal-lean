@@ -19,9 +19,9 @@ moduli and of sieving the Frey parameter over a residue field.
 The last section checks the ramification count for rational changes of parameter
 and the height implication used in the reduction to large radical quality.
 
-Check on len with Lean 4.36.0 and mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842.
+Check with Lean 4.36.0 and mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842.
 
-    ssh len 'cd /opt/lean/physlib && /opt/lean/bin/lake env /opt/lean/bin/lean -j1 --stdin' < Beal.lean
+    lake build Beal
 -/
 
 namespace Beal

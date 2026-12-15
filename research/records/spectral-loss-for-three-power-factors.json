@@ -1,0 +1,158 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "spectral-loss-for-three-power-factors",
+  "source": "proofs/SpectralFactors.md",
+  "based_on": "74d356ec45aa14659f9493638b7decfa3a2dfefe",
+  "question": "How much does low-order prime support cost on the degree-twelve cover for a sum with three power factors?",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Positive coprime X≤Y, X+Y=H. Write the three terms as W_i U_i^{d_i} with arbitrary positive integers W_i,U_i,d_i. Define r(n)=log rad(n) and e(1,2,3)=(3/8,1/4,1/8), zero otherwise."
+    },
+    {
+      "role": "reported",
+      "source": "https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Beals-conjecture-and-primes-of-order-three-December-14-2026/paper.pdf",
+      "statement": "Use the written spectral height comparison (4.6), first-order rules, local gain formulas and archimedean bound as specified in the note."
+    },
+    {
+      "role": "extra",
+      "statement": "Only the intersection with the vanishing estimate requires d_i≤512, (∏W_iU_i)^105≤H^71, the external project 11 inputs and the written specialization and transfer."
+    }
+  ],
+  "claim": "(0.10729−1/12) log H < C + Σ_{p≥5} e(v_p(XYH)) log p ≤ C + (3/8)r(∏W_i) + Σ_i e(d_i)r(U_i). Use C=1.384, or 0.679 if neither order at 2 or 3 is one or two. For all d_i≥4 and 33 r(∏W_i)≤log H this gives log H<110 or <54 respectively.",
+  "connection": "This applies to general factors outside the Beal statement. It uses OpenAI’s estimates after the solution of Beal.",
+  "method": "Measure H, extend the local analysis to orders one and two, sum the losses and preserve active prime orders under the shared scaling. On the common domain take the smaller of the two bounds.",
+  "outcome": "proved",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "proofs/SpectralFactors.md",
+      "scope": "All local estimates, factor pricing, small remainder consequence and the conditional comparison."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Beals-conjecture-and-primes-of-order-three-December-14-2026/paper.pdf",
+      "scope": "OpenAI, Beal’s conjecture and primes of order three, ``3–7."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Absolute-spectral-height-inequalities-on-the-projective-line-December-14-2026/paper.pdf",
+      "scope": "OpenAI, Absolute spectral height inequalities on the projective line, Theorem 3.3."
+    },
+    {
+      "kind": "lean_proof",
+      "source": "lean/SpectralFactors.lean",
+      "covers": "support",
+      "declaration": "Beal.SpectralFactors.scaled",
+      "command": "lake build SpectralFactors",
+      "scope": "Prime orders under division by powers of a local unit."
+    },
+    {
+      "kind": "lean_proof",
+      "source": "lean/SpectralFactors.lean",
+      "covers": "support",
+      "declaration": "Beal.SpectralFactors.measured",
+      "command": "lake build SpectralFactors",
+      "scope": "Orders one and two at the measured term after the local gain estimates."
+    },
+    {
+      "kind": "lean_proof",
+      "source": "lean/SpectralFactors.lean",
+      "covers": "support",
+      "declaration": "Beal.SpectralFactors.measuredThree",
+      "command": "lake build SpectralFactors",
+      "scope": "Order three at the measured term."
+    },
+    {
+      "kind": "lean_proof",
+      "source": "lean/SpectralFactors.lean",
+      "covers": "support",
+      "declaration": "Beal.SpectralFactors.other",
+      "command": "lake build SpectralFactors",
+      "scope": "Unmeasured loss arithmetic."
+    },
+    {
+      "kind": "lean_proof",
+      "source": "lean/SpectralFactors.lean",
+      "covers": "support",
+      "declaration": "Beal.SpectralFactors.localCharge",
+      "command": "lake build SpectralFactors",
+      "scope": "Primewise charge for the two factors."
+    },
+    {
+      "kind": "lean_proof",
+      "source": "lean/SpectralFactors.lean",
+      "covers": "support",
+      "declaration": "Beal.SpectralFactors.totalCharge",
+      "command": "lake build SpectralFactors",
+      "scope": "Sum of the local charges with nonnegative weights."
+    },
+    {
+      "kind": "lean_proof",
+      "source": "lean/SpectralFactors.lean",
+      "covers": "support",
+      "declaration": "Beal.SpectralFactors.combine",
+      "command": "lake build SpectralFactors",
+      "scope": "Minimum of the two supplied bounds."
+    },
+    {
+      "kind": "lean_proof",
+      "source": "lean/SpectralFactors.lean",
+      "covers": "support",
+      "declaration": "Beal.SpectralFactors.smallRemainder",
+      "command": "lake build SpectralFactors",
+      "scope": "Numerical log-height bounds after the remainder inequality."
+    },
+    {
+      "kind": "lean_proof",
+      "source": "lean/SpectralSmallPrimes.lean",
+      "covers": "support",
+      "declaration": "Beal.SpectralSmallPrimes.atTwo",
+      "command": "lake build SpectralSmallPrimes",
+      "scope": "Arithmetic of the two branches at 2."
+    },
+    {
+      "kind": "lean_proof",
+      "source": "lean/SpectralSmallPrimes.lean",
+      "covers": "support",
+      "declaration": "Beal.SpectralSmallPrimes.atThree",
+      "command": "lake build SpectralSmallPrimes",
+      "scope": "Arithmetic of the two branches at 3."
+    },
+    {
+      "kind": "lean_proof",
+      "source": "lean/SpectralSmallPrimes.lean",
+      "covers": "support",
+      "declaration": "Beal.SpectralSmallPrimes.general",
+      "command": "lake build SpectralSmallPrimes",
+      "scope": "Universal constant using the local loss bounds and log estimates."
+    },
+    {
+      "kind": "lean_proof",
+      "source": "lean/SpectralSmallPrimes.lean",
+      "covers": "support",
+      "declaration": "Beal.SpectralSmallPrimes.highOrder",
+      "command": "lake build SpectralSmallPrimes",
+      "scope": "Smaller constant when valuations one and two at 2 and 3 are absent."
+    },
+    {
+      "kind": "lean_proof",
+      "source": "lean/SpectralFactors.lean",
+      "covers": "support",
+      "declaration": "Beal.SpectralFactors.fourthOrHigher",
+      "command": "lake build SpectralFactors",
+      "scope": "From the spectral sum inequality and the remainder support sum to both height cutoffs for d_i≥4."
+    }
+  ],
+  "remaining": "Written local analysis depends on external spectral results. Lean checks components only. Rescaling alone gives no extra spectral saving or sharp rational abc exponent.",
+  "related": [
+    {
+      "id": "height-for-three-power-factors",
+      "relation": "extends"
+    }
+  ]
+}

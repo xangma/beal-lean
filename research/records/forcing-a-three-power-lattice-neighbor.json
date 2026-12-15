@@ -1,0 +1,41 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "forcing-a-three-power-lattice-neighbor",
+  "question": "Must a hypothetical least-height primitive three-power equality have a nearest lattice neighbor that normalizes to three nonunit powers?",
+  "source": "proofs/LatticeNeighbors.md#exact-descent-criterion-and-inverse-test",
+  "based_on": "27606999037cb2b0062dbc1df50ad014c77577df",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Take a hypothetical least-height primitive positive X=A^r, Y=B^s, H=C^u=X+Y over all nonunit powers with independent reduced labels 4 or odd primes. The arithmetic criteria work at every such input without minimality."
+    },
+    {
+      "role": "extra",
+      "statement": "At each 1≤i<r, 1≤j<s, 1≤k<u restrict to A^i dividing x, B^j dividing y, C^k dividing x+y, x,y positive and x+y<H. Test nearest fractions on each side after dividing by gcd(x,y)."
+    }
+  ],
+  "claim": "For some reduced presentation, some three strict depths and some positive determinant-one row, all three normalized terms have gcd of positive prime multiplicities at least three, rejecting units.",
+  "connection": "Forcing this on every hypothetical least-height input would prove Beal by strict descent over all signatures.",
+  "method": "Test common exponents within each retained divisor and its cofactor, or test the determinant and minimum lift for a proposed smaller primitive three-power target.",
+  "outcome": "open",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "proofs/LatticeNeighbors.md",
+      "scope": "Exact criteria and a class of restrictions on squarefree bases. These do not force success."
+    }
+  ],
+  "remaining": "No simultaneous power argument eliminates failure of the three multiplicity conditions at every eligible row. Positivity and the determinant do not supply that proof.",
+  "related": [
+    {
+      "relation": "depends_on",
+      "id": "nearest-fractions-with-three-base-divisibilities"
+    },
+    {
+      "relation": "consults",
+      "id": "forcing-a-smaller-euclidean-split"
+    }
+  ]
+}

@@ -192,7 +192,7 @@ def check_markdown_links(root):
         root / "Results.md",
         root / "THEOREMS.md",
         root / "AGENTS.md",
-        root / "research" / "README.md",
+        *sorted((root / "research").glob("*.md")),
         *sorted((root / "proofs").glob("*.md")),
     ]
     for md_path in md_files:
@@ -213,7 +213,7 @@ def check_markdown_links(root):
             if in_display_math:
                 continue
             for target in _extract_links_from_line(line):
-                url = urlsplit(target)
+                url = urlsplit(target.removeprefix("<").removesuffix(">"))
                 if url.scheme in {"http", "https", "mailto"}:
                     continue
                 if url.scheme or url.netloc:

@@ -23,6 +23,12 @@
       "scope": "The stated common-prime conclusion holds for all the quantified exponents.",
       "declaration": "Beal.commonPrime_of_bases_le_six",
       "command": "lake env lean lean/Beal.lean"
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://arxiv.org/abs/1605.06079",
+      "scope": "Earlier unit-equation enumeration by von Känel and Matschke for support in {2,3,5}. See the method review for its implication for this range. The Lean argument uses a separate modular calculation."
     }
   ],
   "remaining": "The base bound is essential to this proof."

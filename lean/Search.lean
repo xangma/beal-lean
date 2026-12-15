@@ -2,9 +2,9 @@ import Std
 
 /-!
 Exact finite search in positive bases up to B, exponents from L through H inclusive.
-Example on len:
+Example:
 
-    ssh len '/opt/lean/bin/lean -j1 --stdin --run /dev/stdin 256 3 1024' < Search.lean
+    lake env lean --run lean/Search.lean 256 3 1024
 -/
 
 namespace BealSearch

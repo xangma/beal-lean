@@ -23,6 +23,12 @@
       "scope": "The theorem constructs the three nonzero field elements for each admissible t.",
       "declaration": "Beal.exists_solution_with_parameter",
       "command": "lake env lean lean/Beal.lean"
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://github.com/Th0rgal/beal-conjecture-lean/blob/main/Research/BEAL_FRONTIER_AUDIT_2026-07-24.md",
+      "scope": "Th0rgal’s frontier audit, section 6, covers finite fields. Compare the arbitrary field quantifier here."
     }
   ],
   "remaining": "Primitivity and the original positive integer bases require additional arithmetic information."

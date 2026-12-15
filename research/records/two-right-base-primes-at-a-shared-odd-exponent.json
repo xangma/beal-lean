@@ -27,6 +27,12 @@
       "declaration": "Beal.two_prime_divisors_of_common_exponent",
       "command": "lake env lean lean/Beal.lean",
       "scope": "Returns distinct primes of C and proves divisibility of one prime minus one by 2q."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://github.com/Th0rgal/beal-conjecture-lean/blob/main/Research/BEAL_FRONTIER_AUDIT_2026-07-24.md",
+      "scope": "Prior statement in Th0rgal’s frontier audit, sections 4–5, for the shared odd prime branch. The local argument is checked separately."
     }
   ],
   "remaining": "Coprime left exponents carry no shared odd prime. Right bases with the required factors survive this test.",

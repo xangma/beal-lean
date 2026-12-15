@@ -1,0 +1,87 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "cube-factors-on-the-first-wronskian-layer",
+  "question": "Which denominators survive the cube substitutions on the first Wronskian layer, and when do the cube cofactors suffice to bound compatible lifts?",
+  "source": "proofs/CubeWronskian.md#scope-and-signs",
+  "based_on": "8a0f2f0b436b3ff538624e9450902aaed2c896cb",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Any primitive positive X+Y=H in nonunit powers of independently reduced labels 4 or odd primes, with actual prime multiplicities and any placement. Work at the least positive Wronskian Δ, using R, ν, σ, M_* and T₁ of the large prime reduction."
+    },
+    {
+      "role": "extra",
+      "statement": "Test the retained range P>H^(8/25), retaining also the second largest prime Q if Q>H^(3/10). Write x=pa for each retained cube base, allowing signs."
+    },
+    {
+      "role": "reported",
+      "statement": "Retained primes occur once on distinct cube bases. The earlier layer theorem gives the forced residue, exact lift compatibility, ceiling PD/2 and effective reduction to T₁≤(1+o(1))M_*.",
+      "source": "proofs/WronskianLifts.md"
+    },
+    {
+      "role": "reported",
+      "statement": "For two cubes, signs give x³+y³=c^q with q>10^9, c odd and nonsquare, c=c₁c₂ with coprime factors, 3|c₁, x+y=c₁^q/3 and x²−xy+y²=3c₂^q.",
+      "source": "proofs/CommonPowerFreePrimes.md#both-multiplicity-conditions-on-the-target-of-two-cubes"
+    }
+  ],
+  "claim": "Set U=rad(|a|). After cancelling rad(|y|) the two raw fractions obtained from (x+y)² and x²−xy+y² are integers exactly for U rad(c₂)|ν and U rad(c₁)|ν respectively. The quadratic fraction has absolute size greater than p. With only one cube direct integral division by either opposite radical implies P/M_*≤(log₂ H)H^(−1/12). In both settings T₁≤max_p(p b_p)/2≤PD/2 with the stated cofactor periods, including a possible singleton. In the two-cube case σ b_p rad(c)≤2ν |a| d_x d_y at each retained prime suffices for T₁≤M_* where d_x,d_y are the base-to-radical ratios.",
+  "connection": "The bound reduces the required derivative estimate on an explicit additional size range. There is no claim that a primitive equality realizes that range or that the estimate implies Beal.",
+  "method": "Use exact signed addition in the forced congruence and divide by only those radical factors justified over the integers. Track the remaining denominator and the necessary integer correction. Compute the period attainable solely inside a retained cube block. Center a singleton first using the other full blocks, then center each remaining coordinate using its own cofactor. Compare the new ceiling to the real minimum.",
+  "outcome": "proved",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "proofs/CubeWronskian.md",
+      "scope": "One- and two-cube substitutions, direct divisibility and size obstructions, local and singleton periods, simultaneous centering, and sufficient bounds with radical deficits. No bound on every modular correction is asserted."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/CubeWronskian.lean",
+      "declaration": "Beal.CubeWronskian.replacements",
+      "command": "lake env lean lean/CubeWronskian.lean",
+      "scope": "Both quadratic representatives agree with y² modulo p when x=pa."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/CubeWronskian.lean",
+      "declaration": "Beal.CubeWronskian.direct_test",
+      "command": "lake env lean lean/CubeWronskian.lean",
+      "scope": "Generic integer cancellation given a nonzero common factor and the remaining coprimality."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/CubeWronskian.lean",
+      "declaration": "Beal.CubeWronskian.correction",
+      "command": "lake env lean lean/CubeWronskian.lean",
+      "scope": "Cleared lower bound on the absolute lift when the denominator fails to divide the numerator."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/CubeWronskian.lean",
+      "declaration": "Beal.CubeWronskian.local_change",
+      "command": "lake env lean lean/CubeWronskian.lean",
+      "scope": "Compensation inside the retained cube block reduces to F dividing U k."
+    }
+  ],
+  "remaining": "Outside the sufficient ranges in (3,5,7), (3,4,11) and the signed two-cube tail, the compatible first-layer integer representatives still need an effective size estimate. The two substitutions are the same class modulo p. The uniform derivative ratio remains open.",
+  "related": [
+    {
+      "relation": "extends",
+      "id": "large-prime-lifts-on-wronskian-layers"
+    },
+    {
+      "relation": "consults",
+      "id": "uniform-integer-derivative-ratio"
+    },
+    {
+      "relation": "depends_on",
+      "id": "a-fourth-power-free-prime-on-the-two-cube-target"
+    }
+  ]
+}

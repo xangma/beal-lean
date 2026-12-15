@@ -1,0 +1,57 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "unbounded-minimum-covers-on-two-power-grids",
+  "question": "Can the minimum finite prime cover grow without bound on relaxed two-power grids with independent labels?",
+  "source": "proofs/MinimumCovers.md",
+  "based_on": "75d5b46f8a684c15eab3208a23a1c337982c1be3",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Primitive positive X=A^r,Y=B^s,H=X+Y, nonunit bases, independent labels 4 or odd primes, all distinct positive primitive neighbors over both signs and all strict depths in every reduced presentation of X,Y,C^u. A prime hits a row at depth one or two on any entry. Only C^u divides H. The entire height need not be a power."
+    }
+  ],
+  "claim": "For every ordered reduced triple there are arbitrarily large bases with H congruent to 2 modulo 4, every row positive and nonunit throughout, and minimum cover 1 for s=3, 3 for s=4 and 2 plus the number of primes below s otherwise.",
+  "connection": "Rules out deducing a uniform finite cover solely from the relaxed grid relations, even conditional on nonempty witness sets.",
+  "method": "Force common geometric factors deep, separate remaining polynomial pairs by resultants, and impose simple prime divisors by CRT for a matching cover.",
+  "outcome": "proved",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "proofs/MinimumCovers.md",
+      "scope": "All triples including repetitions. Disjoint full sets and matching upper bound on the designated divisor grid. No genuine height power."
+    },
+    {
+      "kind": "computation",
+      "covers": "support",
+      "source": "scripts/verify_minimum_covers.py",
+      "command": "python3 -B scripts/verify_minimum_covers.py",
+      "domain": "Deterministic CRT variants (3,3,3),(4,4,4),(3,5,4),(5,7,3),(4,11,5),(7,13,7), using verify_neighbor_carries.py.",
+      "scope": "659 nodes, 696 distinct rows summed over grids. Exact minima 1,3,4,5,6,7 by cover verification and disjointness after removing deep supports."
+    }
+  ],
+  "remaining": "The height has valuation one at 2. No conclusion on unbounded minima for actual three powers.",
+  "related": [
+    {
+      "relation": "consults",
+      "id": "bounded-prime-covers-of-lattice-neighbors"
+    },
+    {
+      "relation": "consults",
+      "id": "persistent-split-witnesses-on-relaxed-grids"
+    },
+    {
+      "relation": "consults",
+      "id": "forcing-a-three-power-lattice-neighbor"
+    },
+    {
+      "relation": "depends_on",
+      "id": "carries-across-complementary-lattice-neighbors"
+    },
+    {
+      "relation": "extends",
+      "id": "two-power-grids-with-simultaneous-neighbor-failure"
+    }
+  ]
+}

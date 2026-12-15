@@ -1,0 +1,109 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "large-prime-lifts-on-wronskian-layers",
+  "question": "Can the integral derivative minimum on each nonzero Wronskian layer be reduced, up to effective vanishing relative error, to at most two compatible large prime coordinates?",
+  "source": "proofs/WronskianLifts.md#setting-and-result",
+  "based_on": "21b9c59501f71b188176ded8219a5a0118fb652d",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Any primitive positive A^r+B^s=C^u=H with independent labels 4 or odd primes, including a hypothetical least counterexample. Put X=A^r, Y=B^s, R=rad(XYH), L=log₂ H, and P>Q the largest two support primes. Use every prime coordinate with its actual multiplicity."
+    },
+    {
+      "role": "reported",
+      "statement": "The full additive lattice gives the positive generator Δ of W=XY(z₂−z₁), integer ν=RΔ/(XYH), real minimum M_* at Δ and the earlier upper ratio 1+RPL³/H.",
+      "source": "proofs/PowerWronskian.md#the-full-lattice-and-its-zero-wronskian-sublattice"
+    },
+    {
+      "role": "reported",
+      "statement": "H≥2^80 and R<H^(71/105) hold across all reduced signatures.",
+      "source": "proofs/FullConjecture.md#a-height-estimate-that-would-suffice"
+    },
+    {
+      "role": "reported",
+      "statement": "Off (3,5,7), (3,4,11) and the two-cube tail with prime label above 10^9 one has R<H^(103/156).",
+      "source": "proofs/ReciprocalRadical.md#the-partition"
+    },
+    {
+      "role": "reported",
+      "statement": "In the signed two-cube tail one cube base is even.",
+      "source": "proofs/CommonPowerFreePrimes.md#both-multiplicity-conditions-on-the-target-of-two-cubes"
+    }
+  ],
+  "claim": "For P≤H^(8/25), M/M_*−1 < H^(−2/525)L³. Otherwise retain P and also Q if Q>H^(3/10). For each integer j≥1 the least integral norm M_j at W=jΔ satisfies K_j≤M_j≤(1+4H^(−1/50)+L⁴H^(−1/42))K_j, where K_j=max(jM_*,T_j) and T_j is the least maximum lift size in the stated one- or two-coordinate congruence test. Effective M/M_*=1+o(1) is equivalent to effective (T₁/M_*−1)₊=o(1) in the retained range.",
+  "connection": "This isolates the additional arithmetic size estimate required for this derivative approximation. It gives no height bound or contradiction for a Beal equality.",
+  "method": "Use the radical and signature bounds to locate every retained prime on a separate cube at multiplicity three. Clear the three relative rows by R. Subtract to get the forced residues and use the remaining block contents for exact lift compatibility. Translate the rows or use an exhausted block to control their common shift, restore them with small pivots and round in the small block kernels. Compare all layers with the real lower bounds.",
+  "outcome": "proved",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "proofs/WronskianLifts.md",
+      "scope": "Uniform placement and support bounds, forced nonzero residues in every ordering at Δ, compatible lift test, effective rounding error, layer competition and equivalence to the outstanding first-layer condition."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/WronskianLifts.lean",
+      "declaration": "Beal.WronskianLifts.row_offsets",
+      "command": "lake env lean lean/WronskianLifts.lean",
+      "scope": "Two signed offsets from cleared additivity and the first row difference."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/WronskianLifts.lean",
+      "declaration": "Beal.WronskianLifts.forced_coordinate",
+      "command": "lake env lean lean/WronskianLifts.lean",
+      "scope": "Modular extraction given the cleared block contributions and their difference."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/WronskianLifts.lean",
+      "declaration": "Beal.WronskianLifts.one_lift",
+      "command": "lake env lean lean/WronskianLifts.lean",
+      "scope": "Eliminating the common translation for one retained prime including an empty remaining block."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/WronskianLifts.lean",
+      "declaration": "Beal.WronskianLifts.lift_period",
+      "command": "lake env lean lean/WronskianLifts.lean",
+      "scope": "Bézout criterion for an arbitrary single coordinate change given the cleared row equation."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/WronskianLifts.lean",
+      "declaration": "Beal.WronskianLifts.competing_layer",
+      "command": "lake env lean lean/WronskianLifts.lean",
+      "scope": "Rational index bound from a layer lower bound and competing upper bound."
+    }
+  ],
+  "remaining": "The compatibility equations do not bound the first-layer lift size by (1+o(1))M_* uniformly. Larger layers may compete if the first layer costs at least twice the real minimum.",
+  "related": [
+    {
+      "relation": "extends",
+      "id": "why-the-derivative-product-does-not-bound-the-height"
+    },
+    {
+      "relation": "depends_on",
+      "id": "height-and-radical"
+    },
+    {
+      "relation": "depends_on",
+      "id": "reciprocal-radical-partition"
+    },
+    {
+      "relation": "depends_on",
+      "id": "a-fourth-power-free-prime-on-the-two-cube-target"
+    },
+    {
+      "relation": "consults",
+      "id": "exact-spread-of-integer-tangents"
+    }
+  ]
+}

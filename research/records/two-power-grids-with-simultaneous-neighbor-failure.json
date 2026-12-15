@@ -1,0 +1,49 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "two-power-grids-with-simultaneous-neighbor-failure",
+  "question": "Can all complementary rows fail across every strict depth when the third power only divides the height?",
+  "source": "proofs/NeighborCarries.md#an-unbounded-relaxed-grid-with-failure-everywhere",
+  "based_on": "59a7681058a3f99e745e60bbc79a520ed43a7b82",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Every independently chosen triple r,s,u of 4 or odd primes. Use two genuine nonunit summand powers X=A^r,Y=B^s with coprime prime bases, H=X+Y and a third prime C."
+    },
+    {
+      "role": "extra",
+      "statement": "Replace the third integer power by C^u dividing H and test A^i,B^j,C^k for all respective strict positive depths and both signs. No least-height hypothesis."
+    }
+  ],
+  "claim": "There are arbitrarily large such inputs with H of maximal exponent one, every row positive with nonunit normalized terms, every upper first term a cube and one fixed outside prime at depth one in the upper second and lower first terms throughout.",
+  "connection": "Refutes the inference from carries and the three partial divisibilities alone. The genuine equality excludes the fixed positions in this example.",
+  "method": "Prescribe inverse classes for B modulo A^r, a root of −1 modulo C^u and first-order residues at an auxiliary prime. Compute both rows and contents explicitly.",
+  "outcome": "proved",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "proofs/NeighborCarries.md#an-unbounded-relaxed-grid-with-failure-everywhere",
+      "scope": "Uniform prime construction including label 4 and repeats. The third whole power is explicitly lost."
+    },
+    {
+      "kind": "computation",
+      "covers": "support",
+      "source": "scripts/verify_neighbor_carries.py",
+      "command": "python3 -B scripts/verify_neighbor_carries.py",
+      "domain": "All 27 ordered triples from 3,4,5 using p=7 and every displayed strict depth. Finite CRT variants allow composite A,B with explicit coprimality in place of primality.",
+      "scope": "729 nodes, 48049 pairs and 4860 carries. Checked both signs, content, nonunit entries, upper cube and the fixed prime depths."
+    }
+  ],
+  "remaining": "This is not a control with the genuine integer third root. No refutation of forcing for actual primitive three-power inputs follows.",
+  "related": [
+    {
+      "relation": "depends_on",
+      "id": "carries-across-complementary-lattice-neighbors"
+    },
+    {
+      "relation": "consults",
+      "id": "forcing-a-three-power-lattice-neighbor"
+    }
+  ]
+}

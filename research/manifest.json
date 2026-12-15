@@ -1,17 +1,17 @@
 {
   "summary": {
-    "total_records": 561,
+    "total_records": 599,
     "outcomes": {
       "bounded": 5,
       "inconclusive": 42,
-      "open": 39,
-      "proved": 464,
+      "open": 45,
+      "proved": 496,
       "refuted": 11
     },
     "active_cone_counts": {
-      "proofs": 278,
-      "lean": 115,
-      "scripts": 156,
+      "proofs": 305,
+      "lean": 131,
+      "scripts": 176,
       "data": 7
     }
   },
@@ -23,9 +23,11 @@
       "proofs/AbcVanishing.md",
       "proofs/AdaptedFrey.md",
       "proofs/AllThreeTotalFailure.md",
+      "proofs/AuxiliaryDivisibility.md",
       "proofs/BalancedCharacters.md",
       "proofs/BalancedOutsidePrimes.md",
       "proofs/BaseDivisorOrders.md",
+      "proofs/BaseRatioDescent.md",
       "proofs/BealComparison.md",
       "proofs/BinomialDifferenceUnits.md",
       "proofs/BinomialFactorGrid.md",
@@ -34,8 +36,10 @@
       "proofs/BinomialHeightGap.md",
       "proofs/BinomialPadeSeparation.md",
       "proofs/BinomialPowerGap.md",
+      "proofs/BinomialRatioInertia.md",
       "proofs/BinomialUnitHeight.md",
       "proofs/BoundaryImages.md",
+      "proofs/BoundedCovers.md",
       "proofs/BoundedRadicalQuality.md",
       "proofs/CharacteristicCompanion.md",
       "proofs/CofactorReciprocity.md",
@@ -57,9 +61,12 @@
       "proofs/ConjugateHalfNorms.md",
       "proofs/CoupledSiegel.md",
       "proofs/CubePartitionDepths.md",
+      "proofs/CubeWronskian.md",
       "proofs/CubicClassSieve.md",
+      "proofs/CubicCollisions.md",
       "proofs/CubicCrossPhase.md",
       "proofs/CubicDenominatorCutoff.md",
+      "proofs/CubicJacobi.md",
       "proofs/CubicMixedContact.md",
       "proofs/CubicNormExclusion.md",
       "proofs/CubicNormFactor.md",
@@ -72,11 +79,14 @@
       "proofs/CubicPhaseContact.md",
       "proofs/CubicPhaseSets.md",
       "proofs/CubicPhaseUniqueness.md",
+      "proofs/CubicProfiles.md",
       "proofs/CubicRadicalCutoff.md",
       "proofs/CubicRamifiedExclusion.md",
       "proofs/CubicRamifiedPrimeBound.md",
       "proofs/CubicRayCompensation.md",
+      "proofs/CubicReciprocity.md",
       "proofs/CubicReferenceDifference.md",
+      "proofs/CubicSigned.md",
       "proofs/CubicSplitMass.md",
       "proofs/CubicSupport.md",
       "proofs/CubicTargetAtThree.md",
@@ -104,6 +114,7 @@
       "proofs/ElevenElevenPCMAndSecondCase.md",
       "proofs/ElevenElevenPTwist.md",
       "proofs/EqualExponentPhases.md",
+      "proofs/EuclideanSplits.md",
       "proofs/EulerPeriodTest.md",
       "proofs/EvenCubicPairing.md",
       "proofs/EvenRightBase.md",
@@ -126,6 +137,7 @@
       "proofs/FreyConductorCoverage.md",
       "proofs/FreyDivisionFields.md",
       "proofs/FreyIsogenyUnitPairs.md",
+      "proofs/FreyQuotientSize.md",
       "proofs/FreyWitnessFrobenius.md",
       "proofs/FullConjecture.md",
       "proofs/FullLevelFreyCongruences.md",
@@ -136,10 +148,12 @@
       "proofs/HeightBaseFrobenius.md",
       "proofs/HigherYaoQuotients.md",
       "proofs/HilbertSources.md",
+      "proofs/IncomingCarries.md",
       "proofs/IntrinsicFactorMultipliers.md",
       "proofs/InverseHeight.md",
       "proofs/InverseTraceCount.md",
       "proofs/InverseTraceLine.md",
+      "proofs/JointCarryClasses.md",
       "proofs/JointCuspRunge.md",
       "proofs/JointFactorSelmer.md",
       "proofs/JointFreyComparisons.md",
@@ -149,6 +163,7 @@
       "proofs/JointRemainderTraces.md",
       "proofs/JointSiegel.md",
       "proofs/JointTracePrime.md",
+      "proofs/LatticeNeighbors.md",
       "proofs/LeastBasePrime.md",
       "proofs/LeastHeightDescent.md",
       "proofs/LehmerBaseResidues.md",
@@ -164,6 +179,7 @@
       "proofs/MiddleBaseLocalization.md",
       "proofs/MiddleRayRanks.md",
       "proofs/MiddleReciprocity19.md",
+      "proofs/MinimumCovers.md",
       "proofs/MixedContact.md",
       "proofs/MixedOddTarget.md",
       "proofs/MixedPowerAssignments.md",
@@ -175,6 +191,8 @@
       "proofs/MovingPrimePlus.md",
       "proofs/MovingPrimeRunge.md",
       "proofs/MovingSupportRunge.md",
+      "proofs/NeighborCarries.md",
+      "proofs/NeighborDispersion.md",
       "proofs/NineteenNineteenNTwoAdic.md",
       "proofs/OddCompanionWitness.md",
       "proofs/OddMultiplicityHeight.md",
@@ -246,6 +264,7 @@
       "proofs/SevenSevenPUpgrade.md",
       "proofs/SexticPointProjections.md",
       "proofs/ShallowSquarePairs.md",
+      "proofs/ShallowTransfer.md",
       "proofs/SharedPowerCofactor.md",
       "proofs/SharedPrimeGauss.md",
       "proofs/SharedWholeTerms.md",
@@ -256,6 +275,7 @@
       "proofs/SixShifts.md",
       "proofs/SmallTraceGroups.md",
       "proofs/SmallerSummandRoots.md",
+      "proofs/SpectralFactors.md",
       "proofs/SplitBinomialChords.md",
       "proofs/SplitYaoSupport.md",
       "proofs/SquareBranchCubeRadical.md",
@@ -267,6 +287,11 @@
       "proofs/SquareTargetLevels.md",
       "proofs/SummandGapDoubling.md",
       "proofs/SummandGapValuation.md",
+      "proofs/TangentBox.md",
+      "proofs/TangentDepths.md",
+      "proofs/TangentNormalization.md",
+      "proofs/TangentRows.md",
+      "proofs/TangentSpread.md",
       "proofs/ThirteenThirteenP.md",
       "proofs/ThreeContact.md",
       "proofs/ThreeFivePExtended.md",
@@ -293,6 +318,8 @@
       "proofs/WitnessThrough3510.md",
       "proofs/WitnessedBaseOrders.md",
       "proofs/WitnessedNormIdeals.md",
+      "proofs/WittTransport.md",
+      "proofs/WronskianLifts.md",
       "proofs/YaoDivision.md",
       "proofs/YaoNormDescent.md"
     ],
@@ -302,10 +329,13 @@
       "lean/AbcProbeBudget.lean",
       "lean/AbcVanishing.lean",
       "lean/AllThreeTotalFailure.lean",
+      "lean/BaseRatioDescent.lean",
       "lean/Beal.lean",
       "lean/BealComparison.lean",
       "lean/BinomialFactorOrders.lean",
+      "lean/BinomialRatioInertia.lean",
       "lean/BoundaryImages.lean",
+      "lean/BoundedCovers.lean",
       "lean/BoundedRadicalQuality.lean",
       "lean/CharacteristicCompanion.lean",
       "lean/CommonEvenOrderPrimes.lean",
@@ -317,7 +347,10 @@
       "lean/ConicClusterInertia.lean",
       "lean/ConicPowerFactors.lean",
       "lean/CoupledSiegel.lean",
+      "lean/CubeWronskian.lean",
+      "lean/CubicCollisions.lean",
       "lean/CubicPairDetection.lean",
+      "lean/CubicSigned.lean",
       "lean/DescendedLehmerObstructions.lean",
       "lean/DirectCompanionIsogeny.lean",
       "lean/DisjointWitnessFailure.lean",
@@ -339,6 +372,7 @@
       "lean/InverseHeight.lean",
       "lean/JointRemainderTraces.lean",
       "lean/JointSiegel.lean",
+      "lean/LatticeNeighbors.lean",
       "lean/LeastBasePrime.lean",
       "lean/MarkedTenSquare.lean",
       "lean/MedianTarget.lean",
@@ -346,6 +380,7 @@
       "lean/MixedOddTarget.lean",
       "lean/MixedTwoDivision.lean",
       "lean/MordellUnits.lean",
+      "lean/NeighborCarries.lean",
       "lean/NineteenNineteenNTwoAdic.lean",
       "lean/OddCompanionWitness.lean",
       "lean/OddMultiplicityHeight.lean",
@@ -383,12 +418,15 @@
       "lean/SecondCaseCDensity.lean",
       "lean/SevenSevenPAllPrimes.lean",
       "lean/SevenSevenPSecondCase.lean",
+      "lean/ShallowRatio.lean",
       "lean/ShallowSquarePairs.lean",
       "lean/SharedPrimeGauss.lean",
       "lean/SignedHalfCurves.lean",
       "lean/SimultaneousBinomial.lean",
       "lean/SixShifts.lean",
       "lean/SmallerSummandRoots.lean",
+      "lean/SpectralFactors.lean",
+      "lean/SpectralSmallPrimes.lean",
       "lean/SplitYaoSupport.lean",
       "lean/SquareBranchCubeRadical.lean",
       "lean/SquareBranchWitnesses.lean",
@@ -397,6 +435,9 @@
       "lean/SquareTargetLevels.lean",
       "lean/SummandGapDoubling.lean",
       "lean/SummandGapValuation.lean",
+      "lean/TangentBox.lean",
+      "lean/TangentNormalization.lean",
+      "lean/TangentSpread.lean",
       "lean/ThirteenThirteenP.lean",
       "lean/ThreeContact.lean",
       "lean/ThreeFivePExtended.lean",
@@ -410,12 +451,15 @@
       "lean/WieferichTotalFailure.lean",
       "lean/WitnessThrough3510.lean",
       "lean/WitnessedBaseOrders.lean",
+      "lean/WittTransport.lean",
+      "lean/WronskianLifts.lean",
       "lean/YaoDivision.lean",
       "lean/YaoNormDescent.lean"
     ],
     "scripts": [
       "scripts/check_quartic_projection.py",
       "scripts/fourth_power_covers.py",
+      "scripts/verify_auxiliary_divisibility.py",
       "scripts/verify_base_divisor_orders.py",
       "scripts/verify_binomial_chords.py",
       "scripts/verify_binomial_difference_units.py",
@@ -423,6 +467,7 @@
       "scripts/verify_binomial_grid.py",
       "scripts/verify_binomial_height_gap.py",
       "scripts/verify_binomial_pade.py",
+      "scripts/verify_bounded_covers.py",
       "scripts/verify_common_multiplicity.py",
       "scripts/verify_common_power_free_primes.py",
       "scripts/verify_common_trace_norm.py",
@@ -436,10 +481,12 @@
       "scripts/verify_cube_partition_depths.py",
       "scripts/verify_cube_product_partition.py",
       "scripts/verify_cubic_class_sieve.py",
+      "scripts/verify_cubic_collisions.py",
       "scripts/verify_cubic_cross_phase.py",
       "scripts/verify_cubic_denominator_cutoff.py",
       "scripts/verify_cubic_family.py",
       "scripts/verify_cubic_halving.py",
+      "scripts/verify_cubic_jacobi.py",
       "scripts/verify_cubic_mixed_contact.py",
       "scripts/verify_cubic_norm_exclusion.py",
       "scripts/verify_cubic_orbit_arithmetic.py",
@@ -449,9 +496,12 @@
       "scripts/verify_cubic_phase_contact.py",
       "scripts/verify_cubic_phase_sets.py",
       "scripts/verify_cubic_phase_uniqueness.py",
+      "scripts/verify_cubic_profiles.py",
       "scripts/verify_cubic_ramified.gp",
       "scripts/verify_cubic_ray_compensation.py",
+      "scripts/verify_cubic_reciprocity.py",
       "scripts/verify_cubic_reference_difference.py",
+      "scripts/verify_cubic_signed.py",
       "scripts/verify_cubic_split_mass.py",
       "scripts/verify_cubic_target_conductors.gp",
       "scripts/verify_cubic_trace_denominator.py",
@@ -466,6 +516,7 @@
       "scripts/verify_dyadic_quadratic_moves.py",
       "scripts/verify_eleven_eleven_p_cm_second_case.py",
       "scripts/verify_eleven_eleven_p_twist.py",
+      "scripts/verify_euclidean_splits.py",
       "scripts/verify_even_cubic_pairing.py",
       "scripts/verify_exact_trace_prime.py",
       "scripts/verify_extracted_height_gap.gp",
@@ -481,25 +532,33 @@
       "scripts/verify_fourth_power_covers.py",
       "scripts/verify_fourth_power_square_branch.py",
       "scripts/verify_frey_isogeny_unit_pairs.py",
+      "scripts/verify_frey_quotient_bounds.py",
+      "scripts/verify_frey_quotients.gp",
       "scripts/verify_full_level_congruence.gp",
       "scripts/verify_full_support.py",
       "scripts/verify_gap_prime_traces.gp",
       "scripts/verify_genus_two_rank_588.gp",
       "scripts/verify_global_root_height.py",
       "scripts/verify_height_base_frobenius.py",
+      "scripts/verify_incoming_carries.py",
       "scripts/verify_intrinsic_factor_multipliers.py",
       "scripts/verify_inverse_trace_line.py",
+      "scripts/verify_joint_classes.py",
       "scripts/verify_joint_remainder_traces.py",
       "scripts/verify_joint_trace_control.py",
+      "scripts/verify_lattice_neighbors.py",
       "scripts/verify_lehmer_base_residues.py",
       "scripts/verify_marked_primitive_divisors.py",
       "scripts/verify_marked_ten_square.py",
       "scripts/verify_median_base_prime.py",
       "scripts/verify_median_power_remainders.py",
       "scripts/verify_median_target.py",
+      "scripts/verify_minimum_covers.py",
       "scripts/verify_mixed_list_transfers.py",
       "scripts/verify_mixed_odd_target.py",
       "scripts/verify_mixed_power_assignments.py",
+      "scripts/verify_neighbor_carries.py",
+      "scripts/verify_neighbor_dispersion.py",
       "scripts/verify_nineteen_nineteen_n_two_adic.py",
       "scripts/verify_norm_one_cubic_factor.gp",
       "scripts/verify_odd_companion_witness.py",
@@ -543,6 +602,7 @@
       "scripts/verify_seven_seven_p.py",
       "scripts/verify_seven_seven_p_all_primes.py",
       "scripts/verify_sextic_projections.py",
+      "scripts/verify_shallow_transfer.py",
       "scripts/verify_shared_prime_gauss.py",
       "scripts/verify_shared_whole_terms.py",
       "scripts/verify_signed_half_curves.gp",
@@ -556,6 +616,9 @@
       "scripts/verify_square_target_levels.py",
       "scripts/verify_summand_gap_doubling.gp",
       "scripts/verify_summand_gap_valuation.gp",
+      "scripts/verify_tangent_depths.py",
+      "scripts/verify_tangent_rows.py",
+      "scripts/verify_tangent_spread.py",
       "scripts/verify_thirteen_thirteen_p.py",
       "scripts/verify_three_five_p_extended.py",
       "scripts/verify_three_five_p_second_case.py",
@@ -1687,6 +1750,34 @@
       "remaining": "F depends on the available exponent k as well as q. No finite remainder was enumerated. For unbounded q and k the theorem gives a growth constraint and no absolute height bound."
     },
     {
+      "id": "bounded-prime-covers-of-lattice-neighbors",
+      "outcome": "proved",
+      "claim": "Either some covering prime outside XYH has all three base orders at most n−1 or a fixed ordered split of witnesses returns along all three axes from one node within n−1 steps, with the stated carry divisibilities. For t=2 this gives 66 at minimum label 138.",
+      "proofs": [
+        "proofs/BoundedCovers.md"
+      ],
+      "lean": [
+        "lean/BoundedCovers.lean"
+      ],
+      "scripts": [],
+      "data": [],
+      "related": [
+        {
+          "relation": "extends",
+          "id": "carries-across-complementary-lattice-neighbors"
+        },
+        {
+          "relation": "depends_on",
+          "id": "nearest-fractions-with-three-base-divisibilities"
+        },
+        {
+          "relation": "consults",
+          "id": "forcing-a-three-power-lattice-neighbor"
+        }
+      ],
+      "remaining": "No proof excludes all persistent splits for genuine inputs or forces bounded order unconditionally for t≥2."
+    },
+    {
       "id": "bounded-prime-on-a-second-pair-when-two-terms-are-cubes",
       "outcome": "proved",
       "claim": "There is an explicitly computable absolute integer B such that, for every equality in the stated branch, at least one of gcd(m_L,m_N) and gcd(m_M,m_N) has a prime divisor t with 5≤t≤B. The bound is independent of all roots, labels, small-prime depths and heights.",
@@ -1776,6 +1867,32 @@
         }
       ],
       "remaining": "The ceiling of 22 stays unchanged. No height upper bound, exclusion of single candidates or unrestricted Beal conclusion follows."
+    },
+    {
+      "id": "carries-across-complementary-lattice-neighbors",
+      "outcome": "proved",
+      "claim": "The carry rule holds with complementary carries summing to d−1. Every distinct normalized output has a unique least node and all its occurrences arise by zero carries. The cross determinant determines the shared depth at each position. An outside prime cannot witness failure on both signs in fixed positions everywhere. With all labels at least 17 a common witness must be off the seed and if above 7 must divide X²+XY+Y² with all bases sixth roots of unity modulo it.",
+      "proofs": [
+        "proofs/NeighborCarries.md"
+      ],
+      "lean": [
+        "lean/NeighborCarries.lean"
+      ],
+      "scripts": [
+        "scripts/verify_neighbor_carries.py"
+      ],
+      "data": [],
+      "related": [
+        {
+          "relation": "extends",
+          "id": "nearest-fractions-with-three-base-divisibilities"
+        },
+        {
+          "relation": "consults",
+          "id": "forcing-a-three-power-lattice-neighbor"
+        }
+      ],
+      "remaining": "There is no proof that one positive row passes all three power tests. The restrictions do not exhaust simultaneous failure."
     },
     {
       "id": "chabauty-on-quintic-trace-curves",
@@ -2035,6 +2152,68 @@
         }
       ],
       "remaining": "A prime witness may equal the designated prime label and may change with the label. Its valuation is divisible by the label on its own term. Equalities with G=1 or 2 and arbitrary height remain open for Beal."
+    },
+    {
+      "id": "common-factors-on-an-integer-tangent-line",
+      "outcome": "proved",
+      "claim": "K=0 has no transverse endpoint. Otherwise for K₀=K/g and a the stated dual coordinate of E₀×(A,B,C), the cross-product content at index n is B_n=gcd(|K₀|,|a+n|). The base gcd is gcd(|t|,B_n) on the integer line with coordinate t. Every normalized height drop satisfies (|n|Θ)^e < D, with D dividing the paired valuation ceiling U(B_n) and the weighted powers of the three affine minors. Retaining the labels replaces the ceiling by U_L(B_n). The finite index, divisibility, interval and polynomial tests characterize the possible drops at each fixed input.",
+      "proofs": [
+        "proofs/TangentBox.md",
+        "proofs/TangentNormalization.md",
+        "proofs/TangentSpread.md"
+      ],
+      "lean": [
+        "lean/TangentNormalization.lean"
+      ],
+      "scripts": [],
+      "data": [],
+      "related": [
+        {
+          "relation": "extends",
+          "id": "positive-integer-endpoints-in-the-affine-tangent-plane"
+        },
+        {
+          "relation": "depends_on",
+          "id": "exact-spread-of-integer-tangents"
+        },
+        {
+          "relation": "depends_on",
+          "id": "height-and-radical"
+        }
+      ],
+      "remaining": "For the surviving indices and valuation patterns no proof excludes all positive integer roots with the required gcd and normalized height. A power-preserving descent further needs the residual multiplicity conditions."
+    },
+    {
+      "id": "common-incoming-carries-at-a-new-neighbor",
+      "outcome": "proved",
+      "claim": "All three carries are q=floor(d h0/H) between one and the smallest last multiplier minus one. For initial content g0 the new content is gcd(d g0,q) times the specified extra divisor of the old primitive determinant supported at ties. Every position retains a nonunit divisor. Proposed independent labels require the joint carry cost and unit power classes on the other supports. Exact retained depths and remaining cofactor powers decide success.",
+      "proofs": [
+        "proofs/IncomingCarries.md"
+      ],
+      "lean": [],
+      "scripts": [
+        "scripts/verify_incoming_carries.py"
+      ],
+      "data": [],
+      "related": [
+        {
+          "relation": "extends",
+          "id": "dispersion-of-normalized-lattice-neighbors"
+        },
+        {
+          "relation": "depends_on",
+          "id": "carries-across-complementary-lattice-neighbors"
+        },
+        {
+          "relation": "depends_on",
+          "id": "nearest-fractions-with-three-base-divisibilities"
+        },
+        {
+          "relation": "consults",
+          "id": "forcing-a-three-power-lattice-neighbor"
+        }
+      ],
+      "remaining": "The small-span count does not guarantee these transitions. No proof forces simultaneous cofactor powers on one crossing or contradicts the genuine input equality."
     },
     {
       "id": "common-local-images-for-the-paired-descent",
@@ -2603,6 +2782,36 @@
       "remaining": "The comparison leaves open multiple candidates above the interval, and cannot exclude a lone candidate. The contact obstruction concerns termwise estimates only. No unrestricted Beal exclusion."
     },
     {
+      "id": "cube-factors-on-the-first-wronskian-layer",
+      "outcome": "proved",
+      "claim": "Set U=rad(|a|). After cancelling rad(|y|) the two raw fractions obtained from (x+y)² and x²−xy+y² are integers exactly for U rad(c₂)|ν and U rad(c₁)|ν respectively. The quadratic fraction has absolute size greater than p. With only one cube direct integral division by either opposite radical implies P/M_*≤(log₂ H)H^(−1/12). In both settings T₁≤max_p(p b_p)/2≤PD/2 with the stated cofactor periods, including a possible singleton. In the two-cube case σ b_p rad(c)≤2ν |a| d_x d_y at each retained prime suffices for T₁≤M_* where d_x,d_y are the base-to-radical ratios.",
+      "proofs": [
+        "proofs/CommonPowerFreePrimes.md",
+        "proofs/CubeWronskian.md",
+        "proofs/WronskianLifts.md"
+      ],
+      "lean": [
+        "lean/CubeWronskian.lean"
+      ],
+      "scripts": [],
+      "data": [],
+      "related": [
+        {
+          "relation": "extends",
+          "id": "large-prime-lifts-on-wronskian-layers"
+        },
+        {
+          "relation": "consults",
+          "id": "uniform-integer-derivative-ratio"
+        },
+        {
+          "relation": "depends_on",
+          "id": "a-fourth-power-free-prime-on-the-two-cube-target"
+        }
+      ],
+      "remaining": "Outside the sufficient ranges in (3,5,7), (3,4,11) and the signed two-cube tail, the compatible first-layer integer representatives still need an effective size estimate. The two substitutions are the same class modulo p. The uniform derivative ratio remains open."
+    },
+    {
       "id": "cubic-descent",
       "outcome": "proved",
       "claim": "The number n is a sum of two rational cubes and the elliptic curve y²=x³−432n² has positive rational rank. The proof gives rank-zero obstructions for specified exponent residues.",
@@ -2879,6 +3088,30 @@
         }
       ],
       "remaining": "The identified large-depth local classes can have the necessary ideal parities globally. Excluding a genuine equality in this branch needs information from the integer roots or prime factors outside these dyadic tests. No effective cutoff for the genuine integer problem is asserted."
+    },
+    {
+      "id": "degree-cost-of-three-coordinate-divisibilities",
+      "outcome": "proved",
+      "claim": "The intersection is generated by a^i b^j c^k. Its filtered pieces are the corresponding shifted pieces of S. The least degree for a nonzero class is i/r+j/s+k/u, with equality exactly for nonzero integer multiples of that monomial as classes.",
+      "proofs": [
+        "proofs/AuxiliaryDivisibility.md"
+      ],
+      "lean": [],
+      "scripts": [
+        "scripts/verify_auxiliary_divisibility.py"
+      ],
+      "data": [],
+      "related": [
+        {
+          "relation": "consults",
+          "id": "height-bound-for-three-exact-powers"
+        },
+        {
+          "relation": "consults",
+          "id": "determinant-cost-of-the-simultaneous-binomial-approximations"
+        }
+      ],
+      "remaining": "Universal ideal membership does not exhaust pointwise divisibility. No independent radical estimate."
     },
     {
       "id": "density-of-the-forced-right-divisibility",
@@ -3261,6 +3494,69 @@
         }
       ],
       "remaining": "A bound on a label would need an independent construction of a target of bounded positive dimension over an eligible field, or a new restriction on the primitive twist point using the third whole power. Primes below S, other label choices and quotient fields outside the proved ramification condition remain outside the uniform conclusion. There is no exclusion of a Beal equality."
+    },
+    {
+      "id": "dispersion-of-normalized-lattice-neighbors",
+      "outcome": "proved",
+      "claim": "The product cutoff above the least admissible node counts every occurrence. With m=min(r,s,u), on each sign in the half-depth box the proportion of any one ordered output is at most 1−(4/3)max(0,1/2−7/(2m))³ and there are at least (m/1344)² distinct outputs.",
+      "proofs": [
+        "proofs/NeighborDispersion.md"
+      ],
+      "lean": [],
+      "scripts": [
+        "scripts/verify_neighbor_dispersion.py"
+      ],
+      "data": [],
+      "related": [
+        {
+          "relation": "depends_on",
+          "id": "nearest-fractions-with-three-base-divisibilities"
+        },
+        {
+          "relation": "extends",
+          "id": "carries-across-complementary-lattice-neighbors"
+        },
+        {
+          "relation": "consults",
+          "id": "minimum-prime-covers-of-lattice-neighbors"
+        },
+        {
+          "relation": "consults",
+          "id": "forcing-a-three-power-lattice-neighbor"
+        }
+      ],
+      "remaining": "No implication from dispersion to simultaneous compatible prime multiplicities in one output. Forcing a smaller primitive three-power equality remains open."
+    },
+    {
+      "id": "distinct-label-tangent-ceiling",
+      "outcome": "open",
+      "claim": "Test U(|K₀|)≤Θ^min(r,s) uniformly, and separately the weaker U_L(|K₀|)≤Θ^min(r,s) for original label retention.",
+      "proofs": [
+        "proofs/TangentDepths.md",
+        "proofs/TangentNormalization.md"
+      ],
+      "lean": [],
+      "scripts": [],
+      "data": [],
+      "related": [
+        {
+          "relation": "depends_on",
+          "id": "prime-depths-of-the-tangent-constant"
+        },
+        {
+          "relation": "extends",
+          "id": "common-factors-on-an-integer-tangent-line"
+        },
+        {
+          "relation": "consults",
+          "id": "normalization-after-a-transverse-tangent-step"
+        },
+        {
+          "relation": "depends_on",
+          "id": "positive-integer-endpoints-in-the-affine-tangent-plane"
+        }
+      ],
+      "remaining": "Neither global ceiling bound follows here. A height-sensitive restriction or a separate argument using the endpoint is missing."
     },
     {
       "id": "distinct-witness-at-the-even-exponent",
@@ -4337,6 +4633,37 @@
         }
       ],
       "remaining": "These conditions impose no bound on heights in the full branch. Every fixed finite set may miss the moving primes of the two targets."
+    },
+    {
+      "id": "exact-spread-of-integer-tangents",
+      "outcome": "proved",
+      "claim": "The signed difference rx/A−sy/B ranges over Δ times the integers, Δ=rsu dH/(LgABC). The exact minimum of the range of rx/A,sy/B,uz/C outside the rational Euler line is Δ>1. In fact Δ>r/A+s/B on every admissible input. Every exact tangent from the stated rounding rule is an integer multiple of E/d.",
+      "proofs": [
+        "proofs/PrimitiveEqualityCount.md",
+        "proofs/TangentSpread.md"
+      ],
+      "lean": [
+        "lean/TangentSpread.lean"
+      ],
+      "scripts": [
+        "scripts/verify_tangent_spread.py"
+      ],
+      "data": [],
+      "related": [
+        {
+          "relation": "consults",
+          "id": "why-the-derivative-product-does-not-bound-the-height"
+        },
+        {
+          "relation": "consults",
+          "id": "rational-descent-maps-using-the-three-bases"
+        },
+        {
+          "relation": "consults",
+          "id": "forcing-a-smaller-euclidean-split"
+        }
+      ],
+      "remaining": "No argument requires a transverse tangent inside the rounding error or obtains a smaller primitive equality from any tangent. No reduced signature is excluded by the rounding obstruction."
     },
     {
       "id": "exact-square-target-level-at-the-squarefree-part",
@@ -5506,6 +5833,54 @@
       "remaining": "These divisibilities alone allow infinitely many bases C."
     },
     {
+      "id": "forcing-a-smaller-euclidean-split",
+      "outcome": "open",
+      "claim": "Some such D has D, R and D−R all nonunit powers with exponents at least three, independently chosen.",
+      "proofs": [
+        "proofs/EuclideanSplits.md"
+      ],
+      "lean": [],
+      "scripts": [],
+      "data": [],
+      "related": [
+        {
+          "relation": "consults",
+          "id": "rational-descent-maps-using-the-three-bases"
+        },
+        {
+          "relation": "consults",
+          "id": "one-exponent-from-divisibility-by-the-three-bases"
+        },
+        {
+          "relation": "consults",
+          "id": "three-whole-base-order-obstructions-at-fixed-squarefree-part"
+        }
+      ],
+      "remaining": "No proof uses the third whole power to force simultaneous nonunit powers for both neighbouring errors at the same eligible modulus. Neither the floor identities nor the two-power controls settle the claim."
+    },
+    {
+      "id": "forcing-a-three-power-lattice-neighbor",
+      "outcome": "open",
+      "claim": "For some reduced presentation, some three strict depths and some positive determinant-one row, all three normalized terms have gcd of positive prime multiplicities at least three, rejecting units.",
+      "proofs": [
+        "proofs/LatticeNeighbors.md"
+      ],
+      "lean": [],
+      "scripts": [],
+      "data": [],
+      "related": [
+        {
+          "relation": "depends_on",
+          "id": "nearest-fractions-with-three-base-divisibilities"
+        },
+        {
+          "relation": "consults",
+          "id": "forcing-a-smaller-euclidean-split"
+        }
+      ],
+      "remaining": "No simultaneous power argument eliminates failure of the three multiplicity conditions at every eligible row. Positivity and the determinant do not supply that proof."
+    },
+    {
       "id": "four-balanced-exponent-triples-for-fixed-bases",
       "outcome": "proved",
       "claim": "At most four triples pass A^r+B^s≡H modulo N^ceil(e/2).",
@@ -6112,6 +6487,46 @@
       "data": [],
       "related": [],
       "remaining": "Finding all such rational points, and dealing with varying p, requires more."
+    },
+    {
+      "id": "global-rank-and-inertia-of-the-binomial-ratio-span",
+      "outcome": "proved",
+      "claim": "W equals the span of all factors. For odd k with irrational α its dimension is k−1, and the unramified kernel is all of W exactly if k∤Z and all characteristic tests pass, zero otherwise. At k=4 use the opposite plane and alternating line separately. At rational α use the squarefree cyclic polynomial P_G for global activity, removing lcm(P_k,P_m) for the local losses. These give exact ranks in all cases. Every surviving class splits above kmUV and the dual of the kernel is a quotient of the class group with those primes inverted.",
+      "proofs": [
+        "proofs/BinomialFactorOrders.md",
+        "proofs/BinomialRatioInertia.md",
+        "proofs/PowerRadicals.md",
+        "proofs/RadicalInertia.md"
+      ],
+      "lean": [
+        "lean/BinomialRatioInertia.lean",
+        "lean/ThreePowers.lean"
+      ],
+      "scripts": [],
+      "data": [],
+      "related": [
+        {
+          "relation": "consults",
+          "id": "unramified-combinations-of-binomial-factor-ratios"
+        },
+        {
+          "relation": "depends_on",
+          "id": "mass-of-order-primes-from-a-binomial-factor-root"
+        },
+        {
+          "relation": "depends_on",
+          "id": "even-cubic-reduction-for-a-fourth-power-and-a-square"
+        },
+        {
+          "relation": "depends_on",
+          "id": "specified-radicals-at-the-largest-exponent"
+        },
+        {
+          "relation": "depends_on",
+          "id": "ramification-for-three-distinct-exponents"
+        }
+      ],
+      "remaining": "A nonzero kernel on every actual input would require excluding the zero-kernel patterns or forcing an active passing component in the reducible cases. This gives neither the realization of any such pattern by a counterexample nor a class number bound, an order prime on U or an exclusion of Beal equalities."
     },
     {
       "id": "good-reduction-from-three-exact-powers",
@@ -7105,6 +7520,40 @@
       "remaining": "At a special integer point and an isogeny over the arithmetic field, a rational lift requires vanishing of the specialized kernel torsor. A Beal descent further requires a smaller positive primitive equality with all three power conditions. The generic obstruction decides neither step at a least counterexample."
     },
     {
+      "id": "jacobi-kernel-at-the-cubic-denominator",
+      "outcome": "proved",
+      "claim": "G≡1 mod 8 and the Jacobi character kills the bases and μ. Its kernel in the quotient has two-depths P−ε for order and Q−δ for exponent, with ε indicating nonsquare G. For nonsquare G the exponent drops by one depth exactly for one factor, a unique maximal v₂(q−1) with that factor alone of odd multiplicity, or two tied factors both of odd multiplicity. The stated projection and combined D tests follow, with new exclusions in the modular controls.",
+      "proofs": [
+        "proofs/CubicCollisions.md",
+        "proofs/CubicJacobi.md",
+        "proofs/CubicSigned.md"
+      ],
+      "lean": [],
+      "scripts": [
+        "scripts/verify_cubic_jacobi.py"
+      ],
+      "data": [],
+      "related": [
+        {
+          "relation": "extends",
+          "id": "signed-products-at-the-cubic-denominator"
+        },
+        {
+          "relation": "depends_on",
+          "id": "short-ratios-at-the-cubic-denominator"
+        },
+        {
+          "relation": "consults",
+          "id": "repeated-power-torsion-at-the-cubic-denominator"
+        },
+        {
+          "relation": "consults",
+          "id": "fermat-cubic-denominator-and-lift"
+        }
+      ],
+      "remaining": "No argument forces a prohibited order profile or too small a capacity at an unrestricted integer three-power equality. The controls supply no integer third power."
+    },
+    {
       "id": "joint-covers-for-an-even-base-with-one-odd-prime-divisor",
       "outcome": "proved",
       "claim": "The prime exponent p is bounded by a computable P(d,e) independent of ℓ,k,m and both outside bases.",
@@ -7244,6 +7693,34 @@
       "remaining": "Outside these ranges the exact simple-prime inequality can lack the positive reciprocal gap needed at H≤R³. Finite mixed height ranges remain unchecked. In the single-eligible-label case the odd multiplicities on a cube base away from 6p can themselves be multiples of p, with all remaining multiplicities there even. The signed equalities with these restrictions and freely varying Z have not been excluded. No forbidden base divisor is forced by the two inertia calculations."
     },
     {
+      "id": "joint-power-classes-at-a-shared-carry",
+      "outcome": "proved",
+      "claim": "The actual classes at each prime power are equal on a summand support and opposite on the height support. Their permitted intersection is the stated signed lcm power subgroup or empty. Two fourth-power summands require 4 not dividing M3 and all its odd prime divisors 1 modulo 8. The global surviving label triples form the product of the three consistently filtered lists. Exact retained depths already imply the joint carry cost.",
+      "proofs": [
+        "proofs/JointCarryClasses.md"
+      ],
+      "lean": [],
+      "scripts": [
+        "scripts/verify_joint_classes.py"
+      ],
+      "data": [],
+      "related": [
+        {
+          "relation": "extends",
+          "id": "common-incoming-carries-at-a-new-neighbor"
+        },
+        {
+          "relation": "consults",
+          "id": "dispersion-of-normalized-lattice-neighbors"
+        },
+        {
+          "relation": "consults",
+          "id": "forcing-a-three-power-lattice-neighbor"
+        }
+      ],
+      "remaining": "The small-span count need not supply crossings. No actual whole-height forcing or contradiction follows. Simultaneous integer cofactor powers remain open."
+    },
+    {
       "id": "joint-reciprocity-on-the-two-outside-bases",
       "outcome": "proved",
       "claim": "The equality supplies an everywhere-unramified degree-p extension of Q(ζ_p, a^(1/p), c^(1/p)) in which every prime over pacB splits.",
@@ -7301,6 +7778,34 @@
       "remaining": "Qualitative compatibility supplies no upper bound within the Euler range for a genuine primitive three-power equality. The control proves a limitation for its larger class, not nonexistence of a small prime for a counterexample. The other signatures and all exponents below the ineffective pair cutoff remain open in this comparison."
     },
     {
+      "id": "kernel-cost-of-three-local-divisibilities",
+      "outcome": "proved",
+      "claim": "The congruence lattice splits into the rank n−1 exact-zero kernel and the constant direction T. The projected spacing is T divided by the dual evaluation length after diagonal scaling. The actual weighted l1 successive minima are T and v+dist(v,T Z) for each nonconstant monomial value v, sorted with multiplicities. At degree one and H≥2^80 even the T/2 volume surplus gives only exact zeros.",
+      "proofs": [
+        "proofs/AuxiliaryDivisibility.md"
+      ],
+      "lean": [],
+      "scripts": [
+        "scripts/verify_auxiliary_divisibility.py"
+      ],
+      "data": [],
+      "related": [
+        {
+          "relation": "consults",
+          "id": "height-bound-for-three-exact-powers"
+        },
+        {
+          "relation": "consults",
+          "id": "determinant-cost-of-the-simultaneous-binomial-approximations"
+        },
+        {
+          "relation": "extends",
+          "id": "degree-cost-of-three-coordinate-divisibilities"
+        }
+      ],
+      "remaining": "A useful nonvanishing or height input would require information beyond this single evaluation lattice. No independent upper bound on height follows."
+    },
+    {
       "id": "label-restrictions-with-even-multiplicities-above-three",
       "outcome": "proved",
       "claim": "Under the first hypothesis no two terms can both admit the same prime exponent p≥5. Under the second, neither odd term can be a fourth power.",
@@ -7349,6 +7854,46 @@
         }
       ],
       "remaining": "The primitive equality alone gives no large lower bound here for any of the three ratios T. Even above threshold a few large prime powers per base can supply all the required size. No absolute height bound or exclusion of all primitive triples follows."
+    },
+    {
+      "id": "large-prime-lifts-on-wronskian-layers",
+      "outcome": "proved",
+      "claim": "For P≤H^(8/25), M/M_*−1 < H^(−2/525)L³. Otherwise retain P and also Q if Q>H^(3/10). For each integer j≥1 the least integral norm M_j at W=jΔ satisfies K_j≤M_j≤(1+4H^(−1/50)+L⁴H^(−1/42))K_j, where K_j=max(jM_*,T_j) and T_j is the least maximum lift size in the stated one- or two-coordinate congruence test. Effective M/M_*=1+o(1) is equivalent to effective (T₁/M_*−1)₊=o(1) in the retained range.",
+      "proofs": [
+        "proofs/CommonPowerFreePrimes.md",
+        "proofs/FullConjecture.md",
+        "proofs/PowerWronskian.md",
+        "proofs/ReciprocalRadical.md",
+        "proofs/WronskianLifts.md"
+      ],
+      "lean": [
+        "lean/WronskianLifts.lean"
+      ],
+      "scripts": [],
+      "data": [],
+      "related": [
+        {
+          "relation": "extends",
+          "id": "why-the-derivative-product-does-not-bound-the-height"
+        },
+        {
+          "relation": "depends_on",
+          "id": "height-and-radical"
+        },
+        {
+          "relation": "depends_on",
+          "id": "reciprocal-radical-partition"
+        },
+        {
+          "relation": "depends_on",
+          "id": "a-fourth-power-free-prime-on-the-two-cube-target"
+        },
+        {
+          "relation": "consults",
+          "id": "exact-spread-of-integer-tangents"
+        }
+      ],
+      "remaining": "The compatibility equations do not bound the first-layer lift size by (1+o(1))M_* uniformly. Larger layers may compete if the first layer costs at least twice the real minimum."
     },
     {
       "id": "large-primes-on-each-summand-from-divisors-of-an-odd-height-index",
@@ -7444,6 +7989,45 @@
         }
       ],
       "remaining": "The universal successor claim requires the absence of every terminal counterexample, which here is equivalent to the absence of all counterexamples. The chain bound closes this iteration as an amplification mechanism. It leaves single moves possible and supplies no proof that the finite families are empty."
+    },
+    {
+      "id": "largest-discriminant-of-the-three-frey-quotients",
+      "outcome": "proved",
+      "claim": "The three absolute minimal discriminants have product equal to the cube of the source minimal discriminant and maximum D=b T L^3 with L the largest odd term and b=256 at v2(T)=3, 1/16 otherwise. At the common conductor N one has D>N^K/4 and D>2^(220/3) N^7 for K=17q0/(2(q0+1)), q0=1000000009.",
+      "proofs": [
+        "proofs/CommonPowerFreePrimes.md",
+        "proofs/FreyQuotientSize.md",
+        "proofs/FullConjecture.md"
+      ],
+      "lean": [],
+      "scripts": [
+        "scripts/verify_frey_quotient_bounds.py",
+        "scripts/verify_frey_quotients.gp"
+      ],
+      "data": [],
+      "related": [
+        {
+          "relation": "extends",
+          "id": "height-bound-for-three-exact-powers"
+        },
+        {
+          "relation": "depends_on",
+          "id": "reciprocal-radical-partition"
+        },
+        {
+          "relation": "consults",
+          "id": "a-fourth-power-free-prime-on-the-two-cube-target"
+        },
+        {
+          "relation": "consults",
+          "id": "full-level-frey-congruence-primes"
+        },
+        {
+          "relation": "consults",
+          "id": "prime-to-six-valuation-product-in-the-modular-degree"
+        }
+      ],
+      "remaining": "No independent polynomial upper estimate at the required slope and constants. The Stewart–Yu consequence recovers the original radical scale and the tested conductor bounds do not shrink the unrestricted range."
     },
     {
       "id": "largest-exponent-from-two-forced-primes",
@@ -8179,6 +8763,40 @@
       "remaining": "This classification covers quotients by geometric automorphisms. General maps, Jacobian factors, and the arithmetic conditions on positive primitive twist points require separate input."
     },
     {
+      "id": "minimum-prime-covers-of-lattice-neighbors",
+      "outcome": "open",
+      "claim": "Some absolute t hits every such grid with at most t primes, independently of height, bases and labels.",
+      "proofs": [
+        "proofs/MinimumCovers.md"
+      ],
+      "lean": [],
+      "scripts": [],
+      "data": [],
+      "related": [
+        {
+          "relation": "consults",
+          "id": "bounded-prime-covers-of-lattice-neighbors"
+        },
+        {
+          "relation": "consults",
+          "id": "persistent-split-witnesses-on-relaxed-grids"
+        },
+        {
+          "relation": "consults",
+          "id": "forcing-a-three-power-lattice-neighbor"
+        },
+        {
+          "relation": "depends_on",
+          "id": "carries-across-complementary-lattice-neighbors"
+        },
+        {
+          "relation": "consults",
+          "id": "unbounded-minimum-covers-on-two-power-grids"
+        }
+      ],
+      "remaining": "Both exclusion of empty witness sets and a uniform bound conditional on nonemptiness remain open. No descent follows."
+    },
+    {
       "id": "minimum-size-for-the-one-target-abc-probes",
       "outcome": "proved",
       "claim": "The specified necessary probe and comparison conditions imply H>2^5376 without any of the outer tower floors. With the separation reduced to at least 3s and only total helper prime log at least T log H, the remaining conditions still imply H>2^108.",
@@ -8425,6 +9043,40 @@
         }
       ],
       "remaining": "No universal exclusion of the simultaneous exceptional congruences and signed equality is established. The retained-witness question is parked."
+    },
+    {
+      "id": "nearest-fractions-with-three-base-divisibilities",
+      "outcome": "proved",
+      "claim": "The signed determinant-one rows are complementary and give exactly the nearest fractions wherever positive. Both are positive precisely when c is not a positive combination of P and Q. The diagonal gcds determine every retained factor. Equality of the reduced determinant with their product and the minimal lift condition characterize reachability of any specified primitive target. The multiplicity test decides power preservation.",
+      "proofs": [
+        "proofs/LatticeNeighbors.md"
+      ],
+      "lean": [
+        "lean/LatticeNeighbors.lean"
+      ],
+      "scripts": [
+        "scripts/verify_lattice_neighbors.py"
+      ],
+      "data": [],
+      "related": [
+        {
+          "relation": "extends",
+          "id": "forcing-a-smaller-euclidean-split"
+        },
+        {
+          "relation": "consults",
+          "id": "unbounded-orders-with-a-formal-third-base"
+        },
+        {
+          "relation": "consults",
+          "id": "six-laurent-identities-on-the-three-power-surface"
+        },
+        {
+          "relation": "consults",
+          "id": "determinant-cost-of-the-simultaneous-binomial-approximations"
+        }
+      ],
+      "remaining": "The original three-power equality has not been shown to force the compatible multiplicities at any depth. The finite tests check lattice arithmetic only."
     },
     {
       "id": "nine-septic-triples-below-512",
@@ -8683,6 +9335,28 @@
         }
       ],
       "remaining": "An effective P(a,b) would require excluding every sufficiently large-p genuine equality with 3 dividing Z, and proving that the ordinary unit exponent is zero modulo p for all other genuine equalities above the class-number bound. The local and global controls each omit a specified Beal power condition. A common scalar, even if forced, leaves the relation among its particular conjugates to solve."
+    },
+    {
+      "id": "normalization-after-a-transverse-tangent-step",
+      "outcome": "open",
+      "claim": "Every such endpoint satisfies D≤h/H, independently of minimality of the original input.",
+      "proofs": [
+        "proofs/TangentNormalization.md"
+      ],
+      "lean": [],
+      "scripts": [],
+      "data": [],
+      "related": [
+        {
+          "relation": "depends_on",
+          "id": "common-factors-on-an-integer-tangent-line"
+        },
+        {
+          "relation": "consults",
+          "id": "positive-integer-endpoints-in-the-affine-tangent-plane"
+        }
+      ],
+      "remaining": "A global argument excluding the surviving patterns or a genuine counterexample is missing. Neither the unnormalized box obstruction nor least-height minimality establishes this inequality."
     },
     {
       "id": "odd-multiplicity-above-three-at-least-height",
@@ -9570,6 +10244,40 @@
       "remaining": "A bound for the centered residue of at least one real summand still needs the two global trace powers in cases where the local unit tests leave a free or varying exponent. The equality does not supply an independently proved local detection in every presentation."
     },
     {
+      "id": "oriented-cubic-reciprocity-at-the-cubic-denominator",
+      "outcome": "proved",
+      "claim": "For g=G/3^v₃(G), χ(t)=ω^((g−1)/3). A nontrivial descended character killing S occurs exactly if g≡1 modulo 9, g is not a cube and each label-3 base outside the unique zero-coefficient position is ±1 modulo 9. The stated Eisenstein formulas, modular cube-root ambiguity and exact three-primary kernel order and exponent tests hold.",
+      "proofs": [
+        "proofs/CubicCollisions.md",
+        "proofs/CubicReciprocity.md",
+        "proofs/CubicSigned.md"
+      ],
+      "lean": [],
+      "scripts": [
+        "scripts/verify_cubic_reciprocity.py"
+      ],
+      "data": [],
+      "related": [
+        {
+          "relation": "extends",
+          "id": "jacobi-kernel-at-the-cubic-denominator"
+        },
+        {
+          "relation": "depends_on",
+          "id": "signed-products-at-the-cubic-denominator"
+        },
+        {
+          "relation": "depends_on",
+          "id": "short-ratios-at-the-cubic-denominator"
+        },
+        {
+          "relation": "depends_on",
+          "id": "fermat-cubic-denominator-and-lift"
+        }
+      ],
+      "remaining": "No universal forcing of a forbidden order profile, no assurance of descent and triviality on cube bases from the modular relations alone, and no unrestricted Beal contradiction."
+    },
+    {
       "id": "oriented-reciprocity-on-the-height-order-prime-product",
       "outcome": "proved",
       "claim": "At each order prime reduce ζ_p to h/j. The sum of v_q(C)L_q(2) on every prime of C_ord equals the negative sum of v_q(S_k)L_q(2) over the order primes of S_k in F_p. All complementary order primes are outside XYH. Both the dyadic and wild local symbols of (h−ζ_p j)/(1−ζ_p) are trivial, also in the Wieferich case. If the complementary sum vanishes and only one height order prime has depth prime to p, the actual Frey Frobenius there is scalar.",
@@ -9871,6 +10579,74 @@
       "remaining": "The one-odd-prime hypothesis is essential to the cofactor and upper-square arguments given here. No classification for arbitrary support is claimed."
     },
     {
+      "id": "persistent-split-witnesses-on-relaxed-grids",
+      "outcome": "proved",
+      "claim": "Arbitrarily large such controls exist with all three base orders above K at both primes. All normalized entries are nonunits. The first upper and lower entries have respective depths one at p and q with no opposite witnessing by either prime. Both carries are positive on every strict axis increase.",
+      "proofs": [
+        "proofs/BoundedCovers.md"
+      ],
+      "lean": [],
+      "scripts": [
+        "scripts/verify_bounded_covers.py"
+      ],
+      "data": [],
+      "related": [
+        {
+          "relation": "extends",
+          "id": "two-power-grids-with-simultaneous-neighbor-failure"
+        },
+        {
+          "relation": "consults",
+          "id": "bounded-prime-covers-of-lattice-neighbors"
+        },
+        {
+          "relation": "consults",
+          "id": "forcing-a-three-power-lattice-neighbor"
+        }
+      ],
+      "remaining": "The relaxed examples do not settle the cover problem for three integer powers. The height in each fails to be any nontrivial power."
+    },
+    {
+      "id": "positive-integer-endpoints-in-the-affine-tangent-plane",
+      "outcome": "proved",
+      "claim": "Every positive transverse integer endpoint has maximum powered term h satisfying h/H>(κ H^(1−σ)/n)^e>2^54, with e the label of the summand having larger relative tangent change. This includes every nonzero rational step along an additive integer prime derivative with W≠0 and integral endpoint. The radial box intersection is given by the integral Euler line and the stated positivity bounds. For an endpoint satisfying addition, primitive normalization drops height exactly for term gcd D≥floor(h/H)+1, retaining the original exponents exactly for D an Lth power. New labels are decided by the residual prime multiplicities.",
+      "proofs": [
+        "proofs/FullConjecture.md",
+        "proofs/TangentBox.md",
+        "proofs/TangentSpread.md"
+      ],
+      "lean": [
+        "lean/TangentBox.lean"
+      ],
+      "scripts": [
+        "scripts/verify_full_support.py"
+      ],
+      "data": [],
+      "related": [
+        {
+          "relation": "extends",
+          "id": "exact-spread-of-integer-tangents"
+        },
+        {
+          "relation": "depends_on",
+          "id": "height-and-radical"
+        },
+        {
+          "relation": "consults",
+          "id": "uniform-integer-derivative-ratio"
+        },
+        {
+          "relation": "consults",
+          "id": "why-the-derivative-product-does-not-bound-the-height"
+        },
+        {
+          "relation": "consults",
+          "id": "cube-factors-on-the-first-wronskian-layer"
+        }
+      ],
+      "remaining": "A normalized output need not remain in the original affine tangent plane. The proof gives no independent exclusion of normalization after a larger step, a radial equality or nonlinear descent. It does not settle the derivative ratio or Beal."
+    },
+    {
       "id": "possible-exponents-for-a-given-set-of-base-primes",
       "outcome": "proved",
       "claim": "The possible p lie in an effectively computable set of size O_{r,s}(log ℓ), uniform over k, the bases and all four signs. The source extends the count to larger supports.",
@@ -10121,6 +10897,39 @@
         }
       ],
       "remaining": "Fourteen pairs in the ranges remain compatible with the stated tests. The conditions do not decide arbitrary W and m or odd Z."
+    },
+    {
+      "id": "prime-depths-of-the-tangent-constant",
+      "outcome": "proved",
+      "claim": "With labels k,k,l and l≠k every primitive input satisfies U≥U_L>Θ^k in all placements. With distinct labels the signed valuation rules hold and every tuple of finite depths d_p>c at the selected primes occurs simultaneously for K₀ on one exact positive integer equality primitive at those primes.",
+      "proofs": [
+        "proofs/TangentDepths.md",
+        "proofs/TangentNormalization.md"
+      ],
+      "lean": [],
+      "scripts": [
+        "scripts/verify_tangent_depths.py"
+      ],
+      "data": [],
+      "related": [
+        {
+          "relation": "extends",
+          "id": "common-factors-on-an-integer-tangent-line"
+        },
+        {
+          "relation": "consults",
+          "id": "normalization-after-a-transverse-tangent-step"
+        },
+        {
+          "relation": "depends_on",
+          "id": "positive-integer-endpoints-in-the-affine-tangent-plane"
+        },
+        {
+          "relation": "consults",
+          "id": "rational-descent-maps-using-the-three-bases"
+        }
+      ],
+      "remaining": "No primitive global realization of the prescribed depths, no comparison with primitive height for distinct labels and no transverse endpoint follow."
     },
     {
       "id": "prime-divisor-growth-on-the-radical-exceptions",
@@ -11520,6 +12329,31 @@
       "remaining": "For odd n>1 a constant assignment can still give an odd target in a signed sum of two cubes. At any n a nonconstant rational assignment still needs a point satisfying all three original power conditions. No assertion of an infinite family of strict positive-rank examples follows from the single certificate."
     },
     {
+      "id": "rational-descent-maps-using-the-three-bases",
+      "outcome": "proved",
+      "claim": "For any source labels the divisor condition forces scaling invariance. For pairwise distinct labels the invariant field is Q(t) and the maps are exactly the six marked permutations with target labels permuted accordingly. Specialization at a primitive positive input preserves height after primitive normalization. For two equal labels n,n,h the invariant field is Q(P/Q) for the two equal-label bases P,Q, of degree n over Q(t), with n marked points of multiplier h. For all labels equal the quotient is the projective Fermat curve.",
+      "proofs": [
+        "proofs/BaseRatioDescent.md"
+      ],
+      "lean": [
+        "lean/BaseRatioDescent.lean",
+        "lean/ThreePowers.lean"
+      ],
+      "scripts": [],
+      "data": [],
+      "related": [
+        {
+          "relation": "extends",
+          "id": "when-changing-the-isolated-term-can-lower-height"
+        },
+        {
+          "relation": "consults",
+          "id": "primitive-multiplier-substitutions"
+        }
+      ],
+      "remaining": "For two equal labels this test leaves maps outside Q(t) unclassified. All-equal labels have no positive primitive input by Fermat's Last Theorem. For arbitrary signatures, special-value identities, further covers and operations lacking the divisor hypothesis require separate arguments. No Beal equality is excluded here."
+    },
+    {
       "id": "rational-doubling-and-the-even-exponent-on-the-gap-curve",
       "outcome": "open",
       "claim": "For each squarefree N, is v₂(E) bounded independently of height for every such three-power equality, and can nondivisibility of its detecting point establish the bound?",
@@ -12360,6 +13194,28 @@
       "remaining": "Good reduction of the full curve and recovery from unmarked models have not been established."
     },
     {
+      "id": "shallow-congruence-for-an-integral-binomial-root",
+      "outcome": "proved",
+      "claim": "For every such input k divides Z and some integer A satisfies k(V−α)=A^m. Modulo m² one has A^m ≡ k(V−α), (−α)^m ≡ −α and V ≡ α(1−k^(m−1)).",
+      "proofs": [],
+      "lean": [
+        "lean/ShallowRatio.lean"
+      ],
+      "scripts": [],
+      "data": [],
+      "related": [
+        {
+          "relation": "consults",
+          "id": "global-rank-and-inertia-of-the-binomial-ratio-span"
+        },
+        {
+          "relation": "consults",
+          "id": "unramified-combinations-of-binomial-factor-ratios"
+        }
+      ],
+      "remaining": "Whether a primitive nonunit three-power equality can realize the surviving residue class remains open. This gives no general unramified class."
+    },
+    {
       "id": "shared-bezout-for-rational-vanishing",
       "outcome": "proved",
       "claim": "With the intermediate project 11 inputs, log H < 2^10603537275271177900005 and H < 2^(2^(2^74)).",
@@ -12379,6 +13235,38 @@
         }
       ],
       "remaining": "The Witt substitution and external inputs are outside the local Lean proof. The finite interval above the existing search remains open."
+    },
+    {
+      "id": "shared-carry-filters-with-a-height-divisor",
+      "outcome": "proved",
+      "claim": "For every such choice infinitely many primes s at least 2l give an actual crossing with M=30, H congruent to 2^u modulo M, and all eligible reduced labels passing all carry, retained and unit filters. A depth-one cofactor prime defeats every labelling. The height has depth one at 23.",
+      "proofs": [
+        "proofs/JointCarryClasses.md"
+      ],
+      "lean": [],
+      "scripts": [
+        "scripts/verify_joint_classes.py"
+      ],
+      "data": [],
+      "related": [
+        {
+          "relation": "depends_on",
+          "id": "common-incoming-carries-at-a-new-neighbor"
+        },
+        {
+          "relation": "consults",
+          "id": "dispersion-of-normalized-lattice-neighbors"
+        },
+        {
+          "relation": "consults",
+          "id": "forcing-a-three-power-lattice-neighbor"
+        },
+        {
+          "relation": "depends_on",
+          "id": "joint-power-classes-at-a-shared-carry"
+        }
+      ],
+      "remaining": "The small-span count need not supply crossings. No actual whole-height forcing or contradiction follows. Simultaneous integer cofactor powers remain open."
     },
     {
       "id": "shared-exponent-on-two-whole-terms",
@@ -12543,6 +13431,37 @@
       "remaining": "At distinct labels only one positive integer root per label is supplied. To choose a different short root one must independently prove the extra powers on Z. With a repeated power one sees torsion at a divisor of G, while the third term's exponent stays free. No primitive Beal equality is excluded. Labels 3 and 4 may be unselected."
     },
     {
+      "id": "short-ratios-at-the-cubic-denominator",
+      "outcome": "proved",
+      "claim": "The sole distinct unordered short pair with ratio in μ is {X,Y}. The generated quotient subgroup has size M at least the number of short nonnegative base monomials minus one, hence at least the closed weighted simplex count minus two. Its exponent E satisfies M | (rsu/lcm(r,s,u)) E. The stated CRT and repeated-label bounds hold. The full lower bound need not occur on one local projection in the relaxed controls.",
+      "proofs": [
+        "proofs/CubicCollisions.md",
+        "proofs/FermatCubicDenominator.md"
+      ],
+      "lean": [
+        "lean/CubicCollisions.lean"
+      ],
+      "scripts": [
+        "scripts/verify_cubic_collisions.py"
+      ],
+      "data": [],
+      "related": [
+        {
+          "relation": "extends",
+          "id": "short-common-root-at-the-cubic-denominator"
+        },
+        {
+          "relation": "depends_on",
+          "id": "repeated-power-torsion-at-the-cubic-denominator"
+        },
+        {
+          "relation": "consults",
+          "id": "fermat-cubic-denominator-and-lift"
+        }
+      ],
+      "remaining": "No global contradiction or signature exclusion. The split examples do not decide whether the full integer third power forces stronger single-prime detection. A forbidden relation or insufficient order still needs to be forced."
+    },
+    {
       "id": "signed-gap-quotient-and-ordering-after-height-extraction",
       "outcome": "proved",
       "claim": "Put h=L−M, g=hW, δ=[p|h]=[p|g]. The exact squarefree part of |W| is p^δ J with J the product of odd-multiplicity primes of g outside ph, and N'=sf(N p^δ J). Above P₀(N), W≡1 mod 8 and J=1. If δ=0 then W=w², L>M and N'=N. If δ=1 then N'=Np and only (p=1 mod 8,W=pw²,L>M) or (p=7 mod 8,W=−pw²,L<M) can occur. Each ordinary prime of W has exact order 4p for α/β, even depth at least two in the large-index range, and at least one such prime exists there. Primes of h in the unindexed row, and all primes of LMC in the indexed rows, are squares modulo p. A bounded odd divisor on X transfers with full depth to L once p>q+1. Above the cutoff the sign reversal and an unchanged invariant cannot coincide. At even C the oriented ratio has opposite dyadic depths indivisible by p, precluding the same extraction.",
@@ -12597,6 +13516,37 @@
         }
       ],
       "remaining": "A fixed obstructing prime need not divide a given C. Whole-base passage leaves both global integer power requirements to be tested. The cutoff in terms of F,G and the restrictions for even C retain their earlier scope."
+    },
+    {
+      "id": "signed-products-at-the-cubic-denominator",
+      "outcome": "proved",
+      "claim": "With R=rsu, L=lcm(r,s,u), T=R/L and β=max ceil(e/2)/e over the labels, M≥ceil(5R/12) and more strongly M=TD where the integer D>Lβ divides the group exponent. This covers the closed simplex count minus two. The actual logarithmic and CRT bounds stated in the proof also hold.",
+      "proofs": [
+        "proofs/CubicCollisions.md",
+        "proofs/CubicSigned.md"
+      ],
+      "lean": [
+        "lean/CubicSigned.lean"
+      ],
+      "scripts": [
+        "scripts/verify_cubic_signed.py"
+      ],
+      "data": [],
+      "related": [
+        {
+          "relation": "extends",
+          "id": "short-ratios-at-the-cubic-denominator"
+        },
+        {
+          "relation": "consults",
+          "id": "short-common-root-at-the-cubic-denominator"
+        },
+        {
+          "relation": "consults",
+          "id": "repeated-power-torsion-at-the-cubic-denominator"
+        }
+      ],
+      "remaining": "The integer equality has not forced a forbidden order profile. The relaxed controls cannot decide stronger localization from three integer powers. No unrestricted Beal contradiction follows."
     },
     {
       "id": "signed-two-isogeny-levels-on-the-companion-charts",
@@ -13140,6 +14090,27 @@
       "data": [],
       "related": [],
       "remaining": "Ramification and the class group must still exclude the resulting extension. Outside the stated ranges the factors can pass the tests."
+    },
+    {
+      "id": "spectral-loss-for-three-power-factors",
+      "outcome": "proved",
+      "claim": "(0.10729−1/12) log H < C + Σ_{p≥5} e(v_p(XYH)) log p ≤ C + (3/8)r(∏W_i) + Σ_i e(d_i)r(U_i). Use C=1.384, or 0.679 if neither order at 2 or 3 is one or two. For all d_i≥4 and 33 r(∏W_i)≤log H this gives log H<110 or <54 respectively.",
+      "proofs": [
+        "proofs/SpectralFactors.md"
+      ],
+      "lean": [
+        "lean/SpectralFactors.lean",
+        "lean/SpectralSmallPrimes.lean"
+      ],
+      "scripts": [],
+      "data": [],
+      "related": [
+        {
+          "id": "height-for-three-power-factors",
+          "relation": "extends"
+        }
+      ],
+      "remaining": "Written local analysis depends on external spectral results. Lean checks components only. Rescaling alone gives no extra spectral saving or sharp rational abc exponent."
     },
     {
       "id": "square-branch-height-exceeds-the-cube-of-the-radical",
@@ -13801,6 +14772,38 @@
       "remaining": "At arbitrary rank computing d requires enough information on the rational descent kernel. A fixed admissible depth such as 1 at n=588 leaves the compatible label and the other two term powers unresolved. If 3 does not divide n, this particular coefficient test is absent."
     },
     {
+      "id": "three-auxiliary-rows-on-the-tangent-plane",
+      "outcome": "proved",
+      "claim": "With h the label gcd and g the gradient gcd, the image has Smith factors 1, D=T h/(ABCg), T. Its sharp three-row determinant spacing TD is attained at the exact minimum common norm budget T for three independent images, for every d≥1. Even crediting the full zero-row kernel minima, the Minkowski product allowance accommodates the determinant lower cost.",
+      "proofs": [
+        "proofs/TangentRows.md"
+      ],
+      "lean": [],
+      "scripts": [
+        "scripts/verify_tangent_rows.py"
+      ],
+      "data": [],
+      "related": [
+        {
+          "relation": "extends",
+          "id": "kernel-cost-of-three-local-divisibilities"
+        },
+        {
+          "relation": "depends_on",
+          "id": "degree-cost-of-three-coordinate-divisibilities"
+        },
+        {
+          "relation": "consults",
+          "id": "why-the-derivative-product-does-not-bound-the-height"
+        },
+        {
+          "relation": "consults",
+          "id": "height-bound-for-three-exact-powers"
+        }
+      ],
+      "remaining": "No independent nonvanishing or smallness estimate contradicts the explicit third threshold. The height target and unrestricted Beal remain open."
+    },
+    {
       "id": "three-designated-exponents",
       "outcome": "inconclusive",
       "claim": "For every such primitive equality, at least one designation yields a nontrivial product of the indicated classes unramified above the designated exponent.",
@@ -14098,6 +15101,42 @@
         }
       ],
       "remaining": "The term m log W persists when most of the radical survives in the field. No general bound for m log m in terms of d follows here."
+    },
+    {
+      "id": "transfer-to-the-shallow-integral-root-congruence",
+      "outcome": "proved",
+      "claim": "A shallow presentation exists exactly when some permutation i,j,h and odd primes k<m have Mᵢ=k, k dividing Mⱼ, m dividing Mₕ and v_m(Tᵢ)=k. For every prescribed N,D,p,q,r there are controls with C^r>A^p+B^q, C^r ≡ A^p+B^q mod N, exact maximal exponents p,q,r and no label prime at depth one on any base. Thus every ordering misses the criterion, even for repeated labels.",
+      "proofs": [
+        "proofs/ShallowTransfer.md"
+      ],
+      "lean": [],
+      "scripts": [
+        "scripts/verify_shallow_transfer.py"
+      ],
+      "data": [],
+      "related": [
+        {
+          "relation": "consults",
+          "id": "shallow-congruence-for-an-integral-binomial-root"
+        },
+        {
+          "relation": "consults",
+          "id": "one-exponent-from-divisibility-by-the-three-bases"
+        },
+        {
+          "relation": "consults",
+          "id": "shared-exponent-on-two-whole-terms"
+        },
+        {
+          "relation": "consults",
+          "id": "full-summand-congruences-with-no-shared-exponent"
+        },
+        {
+          "relation": "consults",
+          "id": "three-whole-base-order-obstructions-at-fixed-squarefree-part"
+        }
+      ],
+      "remaining": "No actual equality or least-height counterexample is constructed. A universal application would require exact addition or minimality to force the simultaneous shared odd prime, larger third label and exact depth. The shallow residue itself gives no exclusion."
     },
     {
       "id": "triple-log-height-from-the-least-largest-base-prime",
@@ -14766,6 +15805,54 @@
       "remaining": "The remaining W=15,95,127 cases require more than the present rank-one comparison. The global-to-local logarithm argument and the descent inputs are not formalised end to end."
     },
     {
+      "id": "two-power-controls-for-euclidean-splits",
+      "outcome": "proved",
+      "claim": "There are arbitrarily large exact controls with maximal exponent triples (p,q,1), (p,1,q) and (1,pq,q) on X,Y,H respectively. Every tested split has two parts exceeding one and at least one part of maximal exponent one. For the first two triples the other part is always a power of exponent at least three.",
+      "proofs": [
+        "proofs/EuclideanSplits.md"
+      ],
+      "lean": [],
+      "scripts": [
+        "scripts/verify_euclidean_splits.py"
+      ],
+      "data": [],
+      "related": [
+        {
+          "relation": "consults",
+          "id": "forcing-a-smaller-euclidean-split"
+        },
+        {
+          "relation": "consults",
+          "id": "three-whole-base-order-obstructions-at-fixed-squarefree-part"
+        }
+      ],
+      "remaining": "Each control has an explicit prime of valuation one on the missing term. None refutes the three-power implication or tests minimality of a counterexample."
+    },
+    {
+      "id": "two-power-grids-with-simultaneous-neighbor-failure",
+      "outcome": "proved",
+      "claim": "There are arbitrarily large such inputs with H of maximal exponent one, every row positive with nonunit normalized terms, every upper first term a cube and one fixed outside prime at depth one in the upper second and lower first terms throughout.",
+      "proofs": [
+        "proofs/NeighborCarries.md"
+      ],
+      "lean": [],
+      "scripts": [
+        "scripts/verify_neighbor_carries.py"
+      ],
+      "data": [],
+      "related": [
+        {
+          "relation": "depends_on",
+          "id": "carries-across-complementary-lattice-neighbors"
+        },
+        {
+          "relation": "consults",
+          "id": "forcing-a-three-power-lattice-neighbor"
+        }
+      ],
+      "remaining": "This is not a control with the genuine integer third root. No refutation of forcing for actual primitive three-power inputs follows."
+    },
+    {
       "id": "two-power-height-bound",
       "outcome": "open",
       "claim": "Every sum in this domain satisfies H^6 ≤ 2^96 R^7.",
@@ -15031,6 +16118,78 @@
       "remaining": "A witness different from the characteristic and above three has yet to be forced on a companion at every height. Even when a modular witness is available, the designated base still needs a divisor in its forbidden set or an independent contradiction."
     },
     {
+      "id": "unbounded-minimum-covers-on-two-power-grids",
+      "outcome": "proved",
+      "claim": "For every ordered reduced triple there are arbitrarily large bases with H congruent to 2 modulo 4, every row positive and nonunit throughout, and minimum cover 1 for s=3, 3 for s=4 and 2 plus the number of primes below s otherwise.",
+      "proofs": [
+        "proofs/MinimumCovers.md"
+      ],
+      "lean": [],
+      "scripts": [
+        "scripts/verify_minimum_covers.py"
+      ],
+      "data": [],
+      "related": [
+        {
+          "relation": "consults",
+          "id": "bounded-prime-covers-of-lattice-neighbors"
+        },
+        {
+          "relation": "consults",
+          "id": "persistent-split-witnesses-on-relaxed-grids"
+        },
+        {
+          "relation": "consults",
+          "id": "forcing-a-three-power-lattice-neighbor"
+        },
+        {
+          "relation": "depends_on",
+          "id": "carries-across-complementary-lattice-neighbors"
+        },
+        {
+          "relation": "extends",
+          "id": "two-power-grids-with-simultaneous-neighbor-failure"
+        }
+      ],
+      "remaining": "The height has valuation one at 2. No conclusion on unbounded minima for actual three powers."
+    },
+    {
+      "id": "unbounded-orders-with-a-formal-third-base",
+      "outcome": "proved",
+      "claim": "For each triple and K there are such inputs with H,D>K, M=TD, D dividing the actual exponent E, D₀≤4L<D, exactly six nonzero closed signed relations, and both global characters nontrivial and trivial on the generated subgroup. The combined capacities hold for full and actual local projections. A prime divides H exactly once.",
+      "proofs": [
+        "proofs/CubicCollisions.md",
+        "proofs/CubicJacobi.md",
+        "proofs/CubicProfiles.md",
+        "proofs/CubicReciprocity.md",
+        "proofs/CubicSigned.md"
+      ],
+      "lean": [],
+      "scripts": [
+        "scripts/verify_cubic_profiles.py"
+      ],
+      "data": [],
+      "related": [
+        {
+          "relation": "extends",
+          "id": "oriented-cubic-reciprocity-at-the-cubic-denominator"
+        },
+        {
+          "relation": "depends_on",
+          "id": "short-ratios-at-the-cubic-denominator"
+        },
+        {
+          "relation": "depends_on",
+          "id": "signed-products-at-the-cubic-denominator"
+        },
+        {
+          "relation": "depends_on",
+          "id": "jacobi-kernel-at-the-cubic-denominator"
+        }
+      ],
+      "remaining": "Park order-size comparisons alone. The controls neither restore the integer third power nor settle the positive modular fourth root for all controls. A new arithmetic implication must use information lost by the relaxation."
+    },
+    {
       "id": "unbounded-trace-degrees-at-two-fixed-witnesses",
       "outcome": "proved",
       "claim": "There are such positive primitive sums with q and ℓ exactly the least witnesses of the stated types, both on the P-labelled term, P tending to infinity, and m retained. Every matching minimal-level form for the same curve and coefficient prime has trace degree at each t in {q,ℓ} at least log(P)/log((1+√t)²). The P-th power can be the height with both summands in its middle third. The third term is an h-th power at m with valuation h, but has valuation one at s.",
@@ -15235,6 +16394,29 @@
       "remaining": "The external theorem and number field steps have not been replayed locally. This estimate allows growth of all three prime supports."
     },
     {
+      "id": "uniform-integer-derivative-ratio",
+      "outcome": "open",
+      "claim": "For every positive rational ε an effective height threshold suffices for M≤(1+ε)M_* for every such primitive equality, including RPL³≥H.",
+      "proofs": [
+        "proofs/PowerWronskian.md",
+        "proofs/WronskianLifts.md"
+      ],
+      "lean": [],
+      "scripts": [],
+      "data": [],
+      "related": [
+        {
+          "relation": "depends_on",
+          "id": "large-prime-lifts-on-wronskian-layers"
+        },
+        {
+          "relation": "consults",
+          "id": "why-the-derivative-product-does-not-bound-the-height"
+        }
+      ],
+      "remaining": "Control the compatible first-layer residues relative to Hν/(Rσ) for the surviving large cube primes, including possible simultaneous constraints on two primes. A lift exists on every layer, with no demonstrated uniform size bound of the required strength."
+    },
+    {
       "id": "uniqueness-of-large-binomial-ratios",
       "outcome": "proved",
       "claim": "Each original part contains at most eight such triples and at most one for m≥6. For m=5 the refined parts also contain at most one.",
@@ -15340,7 +16522,8 @@
       "outcome": "open",
       "claim": "In the span of the conjugates of R modulo mth powers over K(μ_m), must some nonzero class give an everywhere unramified extension on adjoining its mth root? Determine the global rank and the kernel after imposing local unramifiedness.",
       "proofs": [
-        "proofs/BinomialFactorOrders.md"
+        "proofs/BinomialFactorOrders.md",
+        "proofs/BinomialRatioInertia.md"
       ],
       "lean": [],
       "scripts": [],
@@ -15363,7 +16546,7 @@
           "id": "ramification-for-three-distinct-exponents"
         }
       ],
-      "remaining": "Decide what exact addition forces, distinguishing a conditional local test from a contradiction. A class-group upper bound is not assumed."
+      "remaining": "The kernel is now computable at the point. For example full translations with gcd(k,Z)>1 force zero kernel, whereas gcd(k,Z)=1 with a v_m(U)>k or m² dividing V leaves the whole nonzero span. No proof forces a nonzero kernel in general, or exhibits a primitive three-power equality with zero kernel. In the smaller modules the global activity of the locally surviving constituents still matters."
     },
     {
       "id": "unramified-squares-at-deep-even-targets",
@@ -15696,6 +16879,26 @@
         }
       ],
       "remaining": "Unshared odd-term labels p∈{1093,3511} with p∤v_2(E) and even label 3 or 4 remain open under total witness failure even at small D (e.g. D∈{3,6}). Making the fixed-D Darmon–Granville height ceiling effective, allowing D to vary, and forcing a forbidden prime divisor on the complementary retained-prime branch also remain open."
+    },
+    {
+      "id": "witt-ratio-polynomial-clearance",
+      "outcome": "proved",
+      "claim": "Some b in R evaluates under every f:R→S to f(Z₀)^L times the polynomial at any ratios satisfying f(Z)^w_i Y_i=f(X_i) at length m+1. For S of characteristic p this b scales by t^L under simultaneous Teichmüller rescaling when the maps agree on coefficients and f(Z₀) is a unit.",
+      "proofs": [
+        "proofs/WittTransport.md"
+      ],
+      "lean": [
+        "lean/WittTransport.lean"
+      ],
+      "scripts": [],
+      "data": [],
+      "related": [
+        {
+          "id": "shared-bezout-for-rational-vanishing",
+          "relation": "extends"
+        }
+      ],
+      "remaining": "Identifying homogeneous support in the application and transporting the source relation subspace through the two vanishing stages remain written arguments."
     }
   ]
 }

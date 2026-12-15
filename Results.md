@@ -4,6 +4,14 @@ The proof notes below give the hypotheses, deductions and certificates for each 
 
 Each research section links to a structured account of its claim, assumptions, evidence and remaining gap. [Research record guide](research/README.md)
 
+## Spectral losses for three power factors
+
+The [degree-twelve estimate](proofs/SpectralFactors.md) prices orders one, two and three at $3/8,1/4,1/8$ times $\log p$ for $p\ge5$. For $d_i\ge4$ and $\operatorname{rad}(\prod W_i)^{33}\le H$, it gives $\log H<110$, improved to $54$ when neither 2 nor 3 has order one or two in $XYH$. This uses the external spectral comparison. The [Lean arithmetic](lean/SpectralFactors.lean) checks scaling, local charges and the final implications. [Research record](research/records/spectral-loss-for-three-power-factors.json)
+
+## Clearing a polynomial in Witt ratios
+
+The [transport lemma](proofs/WittTransport.md) constructs a single numerator before specialization, with denominator $Z_0^L$ under the stated monomial bound. [Lean](lean/WittTransport.lean) also checks the Teichmüller scaling law. The support bound in the application and the two-stage induction still require written arguments. [Research record](research/records/witt-ratio-polynomial-clearance.json)
+
 ## Class E, Class S, and Class Z exclusions for 3-5-p
 
 For $X^5+Y^3=Z^p$ ($XYZ\ne0$, $\gcd(X,Y,Z)=1$, arbitrary sign), unconditionally on GRH, $abc$, and Darmon's Large Image Conjecture:
@@ -748,7 +756,7 @@ Here [the same function](proofs/OddQuarticExponents.md) works. The maxima includ
 
 The [two controls](proofs/QuarticInertia.md#what-can-survive-without-the-three-global-powers) retain both obstructions with one global higher power at $D=17$, or with both odd higher powers and varying $D$. Neither supplies three higher powers. Whether a genuine equality forces a successful order remains [open](research/records/projective-conductor-of-the-quartic-comparison.json). A square target also supplies no prime of $D$ for the trace.
 
-At `c4ebc60` replayed `lake env lean lean/QuarticInertia.lean` and `lake env lean OddQuarticExponents.lean` (13 declarations with standard axioms) and `python3 -B scripts/verify_quartic_inertia.py` (both CRT controls). The [five new declarations](lean/QuarticInertia.lean) check algebra and congruences. The inertia and modular deductions are written proofs.
+At `c4ebc60` replayed `lake env lean lean/QuarticInertia.lean` and `lake env lean lean/OddQuarticExponents.lean` (13 declarations with standard axioms) and `python3 -B scripts/verify_quartic_inertia.py` (both CRT controls). The [five new declarations](lean/QuarticInertia.lean) check algebra and congruences. The inertia and modular deductions are written proofs.
 
 ## Cube and square comparison for an odd target
 
@@ -932,7 +940,7 @@ uv run --with-requirements research/requirements.txt python -B tools/verify_rese
 
 For any primitive three-power equality write $N=U^a$ and $V^k-\varepsilon N=\pm Z^m$ with independently reduced labels and $m>k$ prime. For the specified orientation, put $\alpha^k=\varepsilon N$, $K=\mathbb Q(\zeta_k,\alpha)$ and $R=(V-\alpha)/(V-\zeta_k\alpha)$. The ideal of $R$ is an $m$th power exactly when $\gcd(k,Z)=1$. Extracting an element root also requires a trivial ideal class and vanishing unit residues.
 
-If $R=t^m$ in $K$, the product of the full prime powers of $N$ where $t$ has residue order $m$ at some place is at least $H^{1-4k^2/m}$. Thus $m>4k^2$ forces a prime $\ell\mid U$ with $\ell\nmid km$, $m\mid\ell^{f_\ell}-1$, $f_\ell\le k$ and $\operatorname{rad}(k)\mid v_\ell(N)$. No placement or size restriction on $N$ is needed. Adjoining a missing root loses a factor $m$ in the finite contribution. [Proof and height consequences](proofs/BinomialFactorOrders.md) · [Conditional bound](research/records/mass-of-order-primes-from-a-binomial-factor-root.json) · [Open divisor question](research/records/orders-from-binomial-factor-ratios-at-the-selected-base.json) · [Missing-root test](research/records/unramified-combinations-of-binomial-factor-ratios.json)
+If $R=t^m$ in $K$, the product of the full prime powers of $N$ where $t$ has residue order $m$ at some place is at least $H^{1-4k^2/m}$. Thus $m>4k^2$ forces a prime $\ell\mid U$ with $\ell\nmid km$, $m\mid\ell^{f_\ell}-1$, $f_\ell\le k$ and $\operatorname{rad}(k)\mid v_\ell(N)$. No placement or size restriction on $N$ is needed. Adjoining a missing root loses a factor $m$ in the finite contribution. [Proof and height consequences](proofs/BinomialFactorOrders.md) · [Conditional bound](research/records/mass-of-order-primes-from-a-binomial-factor-root.json) · [Open divisor question](research/records/orders-from-binomial-factor-ratios-at-the-selected-base.json) · [Missing-root test](research/records/unramified-combinations-of-binomial-factor-ratios.json) The [rank and inertia test](proofs/BinomialRatioInertia.md) treats the span of the conjugates at arbitrary height. [Inertia record](research/records/global-rank-and-inertia-of-the-binomial-ratio-span.json)
 
 At `8820c6d` six new and four earlier Lean declarations passed. The field, ideal, unit and product formula arguments are written proofs.
 
@@ -2932,6 +2940,110 @@ At $p=31$, a primitive solution with $3\mid BC$ and $5\mid AC$ would give a four
 
 [Finite search through 256](research/records/finite-search-through-base-256.json) · [All exponents through base six](research/records/all-exponents-through-base-six.json) · [Common odd divisor of the left exponents](research/records/two-right-base-primes-at-a-shared-odd-exponent.json)
 
+## Three auxiliary rows on the tangent plane
+
+Under the imposed value and partial derivative congruences, three independent rows first occur at common coefficient budget $T=XYH$ in the actual monomial weights. The sharp determinant spacing $T^2 h/(ABCg)$, with label gcd $h$ and gradient gcd $g$, is attained there for every mixed degree budget at least one. The volume comparison accounts for the entire zero-row kernel and yields no height saving. [Proof and optimal constants](proofs/TangentRows.md) · [Research record](research/records/three-auxiliary-rows-on-the-tangent-plane.json)
+
+## One auxiliary polynomial with three divisibilities
+
+Universal coordinate divisibility on the integral surface costs exactly $i/r+j/s+k/u$ in weighted degree. At a given primitive equality the three whole-term congruences leave an exact-zero kernel of codimension one. The first nonzero absolute evaluation is $A^rB^sC^u$, even when a smaller coefficient body exceeds the volume threshold. This yields no height saving. [Proof and exact minima](proofs/AuxiliaryDivisibility.md) · [Degree record](research/records/degree-cost-of-three-coordinate-divisibilities.json) · [Lattice record](research/records/kernel-cost-of-three-local-divisibilities.json)
+
+## The largest discriminant of the three Frey quotients
+
+The three rational degree-two quotients of the normalized classical Frey curve have common conductor $N$. Their largest absolute minimal discriminant is $D=bXYHL^3$, where $L$ is the largest odd term and $b=256$ at dyadic depth three, $1/16$ otherwise. At the established height floor $D>2^{220/3}N^7$ and $D>N^{17q_0/(2(q_0+1))}/4$ for $q_0=1000000009$. The tested unconditional upper comparisons exclude no further case. [Proof and cutoff](proofs/FreyQuotientSize.md) · [Research record](research/records/largest-discriminant-of-the-three-frey-quotients.json)
+
+## Shallow congruence for an integral binomial root
+
+Let $V^k-\alpha^k=\delta Z^m$ and $\alpha^k=\varepsilon U^a$ with $\gcd(V,U)=1$, integral $\alpha$, either sign for each of $\varepsilon,\delta$, and odd primes $k<m$. If $m\parallel V$, then $k\mid Z$ and $k(V-\alpha)=A^m$ for some integer $A$. Moreover $(-\alpha)^m\equiv-\alpha\pmod{m^2}$ and
+$$
+V\equiv\alpha(1-k^{m-1})\pmod{m^2}.
+$$
+The proof allows every natural $a$ and uses no hypothesis on the factor ratio. Whether a primitive three-power equality realizes the surviving residue class remains open. [Lean proof](lean/ShallowRatio.lean) · [Research record](research/records/shallow-congruence-for-an-integral-binomial-root.json)
+
+## Transfer to the shallow integral-root congruence
+
+For a primitive equality in three nonunit powers let $M_i$ be the gcd of **all** prime multiplicities of term $T_i$. The shallow theorem applies under some relabelling exactly when, in some order, $M_i=k$, $k\mid M_j$, $m\mid M_h$ and $v_m(T_i)=k$ for odd primes $k<m$. For every prescribed modulus and every triple of distinct odd prime maximal exponents, arbitrarily large pairwise coprime bases pass addition modulo that modulus while all label primes avoid depth one. These controls have a nonzero defect. Transfer at a genuine least-height equality remains open. [Criterion and construction](proofs/ShallowTransfer.md) · [Research record](research/records/transfer-to-the-shallow-integral-root-congruence.json)
+
+## Short ratios at the cubic denominator
+
+For coprime distinct positive $X,Y$ with $X+Y=H$, the only distinct positive units below $H$ whose ratio belongs to $\mu=\langle-1,X/Y\rangle$ modulo $G=X^2+XY+Y^2$ are $X,Y$. For three nonunit powers the generated subgroup modulo $\mu$ therefore has order at least the number of nonnegative lattice points in $i/r+j/s+k/u\le1$ minus two. Its exponent is at least this bound divided by $rsu/\operatorname{lcm}(r,s,u)$. The subgroup is cyclic for distinct reduced labels. Prime-power projections can lose order through the choice of local signs and cube roots. Exact two-power controls demonstrate splitting with only a modular third power. [Proof and local bounds](proofs/CubicCollisions.md) · [Lean lattice proof](lean/CubicCollisions.lean) · [Finite checks](scripts/verify_cubic_collisions.py) · [Research record](research/records/short-ratios-at-the-cubic-denominator.json)
+
+## Signed products at the cubic denominator
+
+For the three bases modulo the single global $\mu$, the signed difference body gives $M\ge\lceil5rsu/12\rceil$. Its six nonzero boundary relations give more. Put $L=\operatorname{lcm}(r,s,u)$, $T=rsu/L$ and $\beta=\max_{e\in\{r,s,u\}}\lceil e/2\rceil/e$. Then $M=TD$ with $D>L\beta$ an integer dividing the group exponent. This covers the earlier label simplex count and forces $M>2rsu/3$ when a cube occurs. Actual logarithmic weights give further restrictions. The order can split across factors in controls with only a modular third power. [Proof and localization](proofs/CubicSigned.md) · [Lean inequalities](lean/CubicSigned.lean) · [Finite checks](scripts/verify_cubic_signed.py) · [Research record](research/records/signed-products-at-the-cubic-denominator.json)
+
+## The Jacobi kernel at the cubic denominator
+
+For every primitive three-power input $G=X^2+XY+Y^2\equiv1\pmod8$. The global Jacobi character is trivial on the three bases and on $\mu$. For nonsquare $G$ this halves the ambient order. The exponent halves only for a single prime power, a unique deepest two-part carrying the only odd multiplicity, or two tied factors both of odd multiplicity. The exact comparison with the signed-product bound accounts for losses already present in the CRT exponent. A modular fourth-root control realizes a newly excluded order profile even after halving the order alone. [Proof and cases](proofs/CubicJacobi.md) · [Checks](scripts/verify_cubic_jacobi.py) · [Research record](research/records/jacobi-kernel-at-the-cubic-denominator.json)
+
+## Oriented cubic reciprocity at the cubic denominator
+
+Write $g=G/3^{v_3(G)}$. The oriented cubic character descends through the single global $\mu$ exactly for $g\equiv1\pmod9$ and then is nontrivial unless $g$ is a cube. Under descent it kills all bases with labels prime to three. A cube base outside the unique zero-coefficient position must be $\pm1\pmod9$ for its character to be trivial. The proof determines the primary unit, the supplement at 3, the modular root ambiguity and the exact loss in the order and exponent bounds. Two-power controls separate these conditions. [Proof and sources](proofs/CubicReciprocity.md) · [Checks](scripts/verify_cubic_reciprocity.py) · [Research record](research/records/oriented-cubic-reciprocity-at-the-cubic-denominator.json)
+
+## Unbounded orders with a formal third base
+
+For every independently chosen reduced label triple, exact coprime summand powers can have unbounded height and unbounded generated order while satisfying the signed relation, CRT, Jacobi and cubic numerical tests with formal third size $H^{1/u}$. A forced prime power divides $D$ beyond any prescribed bound while $D_0\le4L$. For odd $u$ the third unit actually satisfies $C^u\equiv H\pmod G$. For $u=4$ the construction gives $-H$ and only the quotient relation. Both summands are $L$th powers and a prime divides $H$ exactly once. This limits the order-size argument and supplies no three-power solution. [Construction](proofs/CubicProfiles.md) · [Checks](scripts/verify_cubic_profiles.py) · [Research record](research/records/unbounded-orders-with-a-formal-third-base.json)
+
+## Nearest fractions with three base divisibilities
+
+At strict depths $a=A^i,b=B^j,c=C^k$, the complementary determinant $\pm abc$ rows give the unique nearest fractions on the sides where they are positive. Both exist exactly when $c$ has no representation as a positive combination of $X/a,Y/b$, in particular at the root depths. A primitive target $U+V=W<H$ requires $|UY-VX|=\gcd(U,X)\gcd(V,Y)\gcd(W,H)$. Together with the minimum lift test this characterizes reachability across all depths. The surviving factors and their coprime cofactors must still have compatible prime multiplicities. [Proof](proofs/LatticeNeighbors.md) · [Lean inequalities](lean/LatticeNeighbors.lean) · [Exact checks](scripts/verify_lattice_neighbors.py) · [Proved criterion](research/records/nearest-fractions-with-three-base-divisibilities.json) · [Open forcing question](research/records/forcing-a-three-power-lattice-neighbor.json)
+
+## Carries across complementary lattice neighbors
+
+Increasing the selected divisor product by a factor $d$ sends each row $V$ of height $h$ to $dV-\lfloor dh/H\rfloor(X,Y,H)$. The carries sum to $d-1$. Zero carries account for all repeated primitive outputs across presentations. A prime off the seed cannot spoil both signs in fixed positions throughout the grid. When all labels are at least 17, any single prime above 7 witnessing depth one or two in every positive row must divide $X^2+XY+Y^2$ and all bases must be sixth roots of unity there. With only $C^u\mid H$, an unbounded family has a fixed prime obstructing every row. Forcing success with $H=C^u$ remains open. [Proof and controls](proofs/NeighborCarries.md) · [Lean](lean/NeighborCarries.lean) · [Checks](scripts/verify_neighbor_carries.py) · [Grid theorem](research/records/carries-across-complementary-lattice-neighbors.json) · [Relaxed grids](research/records/two-power-grids-with-simultaneous-neighbor-failure.json) · [Open question](research/records/forcing-a-three-power-lattice-neighbor.json)
+
+## Bounded prime covers of complementary neighbors
+
+If two primes witness depth one or two in every positive normalized row and the minimum label is at least 138, either one prime off the seed has all three base orders at most 66, or a split between signs repeats from one node along all three axes with the stated carry congruences. The proof gives thresholds for every fixed cover size. With only $C^u\mid H$, a persistent split with arbitrarily large orders survives even $H\equiv C^u$ to any fixed precision at both witnesses. Exclusion of this split for the genuine equality remains open. [Proof](proofs/BoundedCovers.md) · [Lean counting lemma](lean/BoundedCovers.lean) · [Checks](scripts/verify_bounded_covers.py) · [Alternative](research/records/bounded-prime-covers-of-lattice-neighbors.json) · [Relaxed controls](research/records/persistent-split-witnesses-on-relaxed-grids.json)
+
+## Joint power classes at a shared carry
+
+Addition gives equal unit classes on the two summand supports and opposite classes on the height support. The exact local intersections still require one consistent label per position. With just a height divisor, infinitely many two-power crossings pass every eligible choice while a cofactor always fails. The genuine third equality remains essential to the open question. [Proof and certificates](proofs/JointCarryClasses.md) · [Intersection record](research/records/joint-power-classes-at-a-shared-carry.json) · [Relaxed family](research/records/shared-carry-filters-with-a-height-divisor.json)
+
+## Three equal predecessors at a new neighbor
+
+When all three immediate predecessors on a depth subgrid give the same primitive row and the next row changes, the three incoming carries coincide. Their common value is smaller than each step multiplier. Every position retains a nonunit factor, with exact content determined even at tied prime depths. A carry divisibility condition and power residues on the other two supports restrict possible output labels. The large-span dispersion construction supplies these transitions conditionally. Simultaneous power preservation remains open. [Proof and arithmetic controls](proofs/IncomingCarries.md) · [Research record](research/records/common-incoming-carries-at-a-new-neighbor.json)
+
+## Dispersion of primitive lattice neighbors
+
+On each sign in the half-depth box, one ordered normalized output occupies at most $5/6+O(1/m)$ of the nodes for $m=\min(r,s,u)$. At least $(m/1344)^2$ distinct outputs occur on each sign without a balance assumption. The argument counts first occurrences at the boundary of the exact height cutoff. It leaves power preservation open. [Proof and explicit bounds](proofs/NeighborDispersion.md) · [Research record](research/records/dispersion-of-normalized-lattice-neighbors.json)
+
+## Minimum prime covers across normalized neighbors
+
+An aligned determinant and depth test characterizes the minimum cover across all presentations. For genuine three powers even nonemptiness of each witness set remains open. With only $C^u\mid H$ there are grids for every independent reduced triple with exact finite minimum $2+\pi(s-1)$ for odd primes $s\ge5$, 3 for $s=4$ and 1 for $s=3$. Pairwise disjoint full witness sets give the lower bound. [Proof](proofs/MinimumCovers.md) · [Three-power question](research/records/minimum-prime-covers-of-lattice-neighbors.json) · [Relaxed theorem](research/records/unbounded-minimum-covers-on-two-power-grids.json)
+
+## Large prime coordinates on Wronskian layers
+
+Let $P>Q$ be the largest support primes, $L=\log_2 H$ and $\Delta$ the least positive attained Wronskian. For $P\le H^{8/25}$ the earlier bound gives $M/M_*-1<H^{-2/525}L^3$. Otherwise retain $P$ and also $Q$ if $Q>H^{3/10}$. These primes each occur exactly three times in the product of the terms. At $W=j\Delta$, $j\ge1$, let $T_j$ be the least maximum absolute value of their compatible integer lifts. The integer minimum on that layer is between $K_j=\max(jM_*,T_j)$ and $(1+4H^{-1/50}+L^4H^{-1/42})K_j$. Thus the effective uniform ratio $1+o(1)$ still requires $T_1\le(1+o(1))M_*$. The forced residues alone do not supply this size bound. [Proof and lift test](proofs/WronskianLifts.md) · [Lean checks](lean/WronskianLifts.lean) · [Proved reduction](research/records/large-prime-lifts-on-wronskian-layers.json) · [Open estimate](research/records/uniform-integer-derivative-ratio.json)
+
+## Cube factors and the first Wronskian layer
+
+For a retained prime $p$ write its cube base as $x=pa$. In the signed two-cube case $x^3+y^3=c^q$, factor $c=c_1c_2$ as in the cube theorem. After cancelling $\operatorname{rad}(|y|)$, the substitutions $(x+y)^2$ and $x^2-xy+y^2$ for $y^2$ give integers exactly when $\operatorname{rad}(|a|c_2)\mid\nu$ and $\operatorname{rad}(|a|c_1)\mid\nu$, respectively. The two values represent the same residue. With one or two cubes the compatible first-layer lifts satisfy $T_1\le\max_p(p b_p)/2\le PD/2$ using the cofactor periods below. In particular $b_p=1$ for nonunit cofactors that are not proper powers. The uniform size condition remains open. [Proof and sufficient bounds](proofs/CubeWronskian.md) · [Lean checks](lean/CubeWronskian.lean) · [Research record](research/records/cube-factors-on-the-first-wronskian-layer.json) · [Open ratio](research/records/uniform-integer-derivative-ratio.json)
+
+## Exact spread of integer tangents
+
+For a primitive $A^r+B^s=C^u=H$ with independent reduced labels let $L=\operatorname{lcm}(r,s,u)$, $E=(LA/r,LB/s,LC/u)$ and $G=(rA^{r-1},sB^{s-1},-uC^{u-1})$. Write $d,g$ for their respective coordinate gcds. Among integer $v=(x,y,z)$ perpendicular to $G$ and outside $\mathbb Q E$, the minimum range of $rx/A,sy/B,uz/C$ is exactly $rsu\,dH/(LgABC)>1$. It exceeds the error allowed by choosing either neighbouring integer in each coordinate of any multiple of $E$. Thus every tangent obtained that way is radial. This rules out only the rounding construction. [Proof and gcd cases](proofs/TangentSpread.md) · [Lean checks](lean/TangentSpread.lean) · [Small heights](scripts/verify_tangent_spread.py) · [Research record](research/records/exact-spread-of-integer-tangents.json)
+
+## Positive integer endpoints in the affine tangent plane
+
+At a primitive $A^r+B^s=C^u=H$ with independent reduced labels, every positive integer endpoint $(A',B',C')$ in the affine tangent plane with displacement outside the Euler line has $h=\max(A'^r,B'^s,C'^u)>2^{54}H$. This includes every nonzero rational step giving an integral endpoint along an additive derivative with nonzero Wronskian, regardless of its norm. If the new terms satisfy addition, primitive normalization needs a common divisor greater than $h/H$ to lower the height. The normalized point need not remain tangent. [Proof, radial cases and normalization](proofs/TangentBox.md) · [Lean checks](lean/TangentBox.lean) · [Research record](research/records/positive-integer-endpoints-in-the-affine-tangent-plane.json)
+
+## Common factors on an integer tangent line
+
+For a transverse tangent endpoint satisfying addition, the base gcd divides $K_0=((r-u)X+(s-u)Y)/g$ with $g$ the gradient content. At signed index $n$ the exact cross-product content is $B_n=\gcd(|K_0|,|a+n|)$ for a fixed dual coordinate $a$. At each prime the powered gcd depth must be divisible by a pairwise label lcm and at most $\max(r,s,u)$ times the depth in $B_n$. Together with the spread bound this leaves a finite set of indices and a polynomial test at each fixed input. For distinct labels, squarefree $|K_0|$ precludes a height drop retaining the original labels. The unrestricted comparison remains open. [Proof and normalization tests](proofs/TangentNormalization.md) · [Lean checks](lean/TangentNormalization.lean) · [Proved restrictions](research/records/common-factors-on-an-integer-tangent-line.json) · [Open comparison](research/records/normalization-after-a-transverse-tangent-step.json)
+
+## Prime depths of the tangent constant
+
+With labels $k,k,l$ in any placement and $k\ne l$, every hypothetical primitive input has $U_L(|K_0|)>\Theta^k$. Even the ceiling for retaining the original labels is too large to rule out a normalized drop. With distinct labels, arbitrary positive finite depths of $K_0$ at finitely many primes away from the label differences occur simultaneously on exact locally primitive unit solutions. The constructed integers share a global factor. Control relative to primitive height remains open. [Proof](proofs/TangentDepths.md) · [Finite checks](scripts/verify_tangent_depths.py) · [Depth results](research/records/prime-depths-of-the-tangent-constant.json) · [Open ceiling test](research/records/distinct-label-tangent-ceiling.json)
+
+## Rational descent maps using the three bases
+
+On $A^r+B^s=C^u$ with pairwise distinct reduced labels, every nonconstant rational function of the bases whose zero, one and pole components have orders divisible by their respective fixed reduced target labels is a marked permutation of $A^r/C^u$. The condition includes the coordinate divisors. It forces scaling invariance even without assuming homogeneity. The six permutations preserve primitive height. With repeated labels scaling invariance still follows, but the invariant field is larger. A single integral equality supplies no universal divisor hypothesis. [Proof and limits](proofs/BaseRatioDescent.md) · [Lean arithmetic checks](lean/BaseRatioDescent.lean) · [Research record](research/records/rational-descent-maps-using-the-three-bases.json)
+
+## Euclidean splits at the actual base powers
+
+At any base power $D<H$ the two positive errors to consecutive multiples of $D$ are coprime and sum to $D$. If both errors and $D$ have maximal exponents at least three, the split contradicts least height. Whether the three whole powers force such a depth is open. For every $p,q\ge3$ there are arbitrarily large exact primitive sums $X+Y=H$, $X<Y$, with maximal exponents $(p,q,1)$, $(p,1,q)$ or $(1,pq,q)$. At every depth below $H$ on the two powered terms both parts exceed one and one has maximal exponent one. In the first two families the other part is always a genuine power. [Proof and depth criterion](proofs/EuclideanSplits.md) · [Open forcing question](research/records/forcing-a-smaller-euclidean-split.json) · [Proved controls](research/records/two-power-controls-for-euclidean-splits.json) · [Replay](scripts/verify_euclidean_splits.py)
+
 ## Reproduce
 
 ### Lean and PARI/GP
@@ -3035,7 +3147,7 @@ For the bound at a fixed share, the same command checks `concentrated_place_heig
 
 For the two ray ranks, `lake env lean lean/ThreePowers.lean` checks `runge_dominant_sup_bound`, `pure_root_height_cutoff`, `pure_dominant_positive` and `pure_power_residue_root`. The four supporting lemmas passed with only standard Lean axioms. They check the inequalities and the residue-root identity. The geometric and class-group deductions are written proofs. [Lean declarations](lean/ThreePowers.lean) · [Proof and scope](proofs/MiddleRayRanks.md)
 
-Run `gp -fq scripts/verify_pure_middle_ray.gp` for seven certified small-degree controls. At the GP prompt, `read("verify_pure_middle_ray.gp")` loads `pure_middle_ray(B,R,S)`. Its three entries are the ray rank, the kernel dimension on virtual units and the kernel dimension on ordinary units. For example, `pure_middle_ray(115,3,5)` gives `[3,1,1]` and `pure_middle_ray(3045,3,5)` gives `[3,1,0]`. The first example obtains its extra rank from a unit, the second from an ideal class. These examples test the computation in one field at a time. [Certified PARI/GP checker](scripts/verify_pure_middle_ray.gp) · [Interpretation](proofs/MiddleRayRanks.md#reading-the-obstruction-in-the-degree-r-field)
+Run `gp -fq scripts/verify_pure_middle_ray.gp` for seven certified small-degree controls. At the GP prompt, `read("scripts/verify_pure_middle_ray.gp")` loads `pure_middle_ray(B,R,S)`. Its three entries are the ray rank, the kernel dimension on virtual units and the kernel dimension on ordinary units. For example, `pure_middle_ray(115,3,5)` gives `[3,1,1]` and `pure_middle_ray(3045,3,5)` gives `[3,1,0]`. The first example obtains its extra rank from a unit, the second from an ideal class. These examples test the computation in one field at a time. [Certified PARI/GP checker](scripts/verify_pure_middle_ray.gp) · [Interpretation](proofs/MiddleRayRanks.md#reading-the-obstruction-in-the-degree-r-field)
 
 Run `gp -fq scripts/verify_joint_pure_kernels.gp` to reconstruct the squarefree example. PARI/GP generates and verifies an elliptic-curve primality certificate for the 1,753-digit factor, checks the two residue witnesses, and verifies the trace list, logarithmic share and period symmetry. The run takes a few minutes. In `lake env lean lean/ThreePowers.lean` the three declarations `pure_specified_ideal_twist`, `pure_diagonal_cofactor` and `pure_cofactor_power` check the cofactor and residue identities with only standard Lean axioms. The class-field and local lifting results are written proofs. [PARI/GP certificate](scripts/verify_joint_pure_kernels.gp) · [Lean declarations](lean/ThreePowers.lean) · [Proof and hypotheses](proofs/JointPureKernels.md)
 

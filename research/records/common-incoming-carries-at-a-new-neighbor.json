@@ -1,0 +1,57 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "common-incoming-carries-at-a-new-neighbor",
+  "question": "What content, retained depths and power restrictions follow when three immediate predecessors repeat one primitive neighbor and the next output changes?",
+  "source": "proofs/IncomingCarries.md",
+  "based_on": "108c89638bff041c05b1de6c534d8f238a0e6f54",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Hypothetical least-height primitive positive X=A^r,Y=B^s,H=C^u=X+Y with nonunit bases and independent reduced labels 4 or odd primes. The proof needs no minimality. Choose either sign and a product of increasing depth subchains in the half-depth box."
+    },
+    {
+      "role": "extra",
+      "statement": "All three immediate predecessors have the same primitive output, while the current node has a different one. This holds at the crossings constructed for marked outputs of large log span in the dispersion proof."
+    }
+  ],
+  "claim": "All three carries are q=floor(d h0/H) between one and the smallest last multiplier minus one. For initial content g0 the new content is gcd(d g0,q) times the specified extra divisor of the old primitive determinant supported at ties. Every position retains a nonunit divisor. Proposed independent labels require the joint carry cost and unit power classes on the other supports. Exact retained depths and remaining cofactor powers decide success.",
+  "connection": "Excludes unit failures on these crossings and restricts which smaller primitive power sums they could yield. No smaller equality is forced.",
+  "method": "Scale the three predecessor rows from their common least subgrid occurrence. Remove the common scalar of the two primitive rows in the carry formula, take determinants, and compare valuations and modular power classes. Separate the two branches of the dispersion count.",
+  "outcome": "proved",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "proofs/IncomingCarries.md",
+      "scope": "Uniform conditional identities, exact tie test, bounds, label filters, simultaneous criterion, and the precise applicability to the dispersion construction."
+    },
+    {
+      "kind": "computation",
+      "covers": "support",
+      "source": "scripts/verify_incoming_carries.py",
+      "command": "python3 -B scripts/verify_incoming_carries.py",
+      "domain": "Relaxed controls using verify_neighbor_carries.py. Four pairs of start divisors and strides listed in main. For end divisors a,b,c take X=a²t and Y=b²((-X/b² mod c²)+zc²), 1≤t≤100, 0≤z<100, gcd(X,Y)=1, both signs. Only squared divisors of the terms are imposed.",
+      "scope": "8783 seed cases, 215 transitions, 50 with extra content. Of 33 transitions with cube retained divisors, 27 fail the cube unit test. No genuine three-power inputs claimed."
+    }
+  ],
+  "remaining": "The small-span count does not guarantee these transitions. No proof forces simultaneous cofactor powers on one crossing or contradicts the genuine input equality.",
+  "related": [
+    {
+      "relation": "extends",
+      "id": "dispersion-of-normalized-lattice-neighbors"
+    },
+    {
+      "relation": "depends_on",
+      "id": "carries-across-complementary-lattice-neighbors"
+    },
+    {
+      "relation": "depends_on",
+      "id": "nearest-fractions-with-three-base-divisibilities"
+    },
+    {
+      "relation": "consults",
+      "id": "forcing-a-three-power-lattice-neighbor"
+    }
+  ]
+}

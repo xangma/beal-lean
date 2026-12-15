@@ -1,0 +1,61 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "transfer-to-the-shallow-integral-root-congruence",
+  "question": "Which whole terms admit a shallow integral-root presentation, and can primitive powers passing any prescribed finite set of addition congruences avoid all such presentations?",
+  "source": "proofs/ShallowTransfer.md#exact-criterion",
+  "based_on": "80021a87b6c12cc5574ad8738c80701966dd9660",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "For the criterion take any primitive positive equality T₁+T₂=T₃ in nonunit powers with independent labels 4 or odd primes, including a possible unrestricted least-height counterexample. Let Mᵢ be the gcd of all prime multiplicities of Tᵢ."
+    },
+    {
+      "role": "setting",
+      "statement": "For the separate modular test prescribe N≥2, D≥1 and any ordered triple of odd primes p,q,r. Require pairwise coprime positive bases above D and addition modulo N, allowing nonzero defect. No least-height condition is imposed on these controls."
+    }
+  ],
+  "claim": "A shallow presentation exists exactly when some permutation i,j,h and odd primes k<m have Mᵢ=k, k dividing Mⱼ, m dividing Mₕ and v_m(Tᵢ)=k. For every prescribed N,D,p,q,r there are controls with C^r>A^p+B^q, C^r ≡ A^p+B^q mod N, exact maximal exponents p,q,r and no label prime at depth one on any base. Thus every ordering misses the criterion, even for repeated labels.",
+  "connection": "Finite addition tests fixed in advance cannot force entry to the shallow theorem even with all three genuine powers. A least counterexample with three distinct prime maximal exponents would require another argument or an exclusion of that signature.",
+  "method": "Unique factorization determines the admissible labels and the depth on the kth root. Place all label primes squared and the prescribed modulus on the first base. Choose each following base congruent to one modulo the earlier product, and force a fresh prime of valuation one on each base. Choose the final base large enough to certify strict inequality.",
+  "outcome": "proved",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "proofs/ShallowTransfer.md",
+      "scope": "Both directions of the criterion including signs and hidden powers, and the uniform CRT construction for every prescribed modulus, bound and ordered triple of odd primes. The construction concerns congruences only."
+    },
+    {
+      "kind": "computation",
+      "covers": "support",
+      "source": "scripts/verify_shallow_transfer.py",
+      "command": "python3 -B scripts/verify_shallow_transfer.py",
+      "domain": "All 2≤N≤210, D=1000, six permutations of (3,5,7) and (3,3,5).",
+      "scope": "1463 controls verified for size, strict inequality, addition modulo N, pairwise coprimality, a valuation-one prime certifying each maximal exponent, and avoidance of label depth one."
+    }
+  ],
+  "remaining": "No actual equality or least-height counterexample is constructed. A universal application would require exact addition or minimality to force the simultaneous shared odd prime, larger third label and exact depth. The shallow residue itself gives no exclusion.",
+  "related": [
+    {
+      "relation": "consults",
+      "id": "shallow-congruence-for-an-integral-binomial-root"
+    },
+    {
+      "relation": "consults",
+      "id": "one-exponent-from-divisibility-by-the-three-bases"
+    },
+    {
+      "relation": "consults",
+      "id": "shared-exponent-on-two-whole-terms"
+    },
+    {
+      "relation": "consults",
+      "id": "full-summand-congruences-with-no-shared-exponent"
+    },
+    {
+      "relation": "consults",
+      "id": "three-whole-base-order-obstructions-at-fixed-squarefree-part"
+    }
+  ]
+}

@@ -1,0 +1,81 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "witt-ratio-polynomial-clearance",
+  "source": "proofs/WittTransport.md",
+  "based_on": "74d356ec45aa14659f9493638b7decfa3a2dfefe",
+  "question": "Can a single numerator over the original ring clear a polynomial of Witt ratios with the predicted weighted denominator?",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Prime p, characteristic-p commutative ring R, length m+1, Witt vectors Z and X_i over R and weights w_i≥0. The polynomial has coefficients mapping to R and every support exponent d satisfies Σ(w_i+m)p^j d_ij≤L. Fix a commutative target S."
+    }
+  ],
+  "claim": "Some b in R evaluates under every f:R→S to f(Z₀)^L times the polynomial at any ratios satisfying f(Z)^w_i Y_i=f(X_i) at length m+1. For S of characteristic p this b scales by t^L under simultaneous Teichmüller rescaling when the maps agree on coefficients and f(Z₀) is a unit.",
+  "connection": "Provides the clearance bound used in the two-stage vanishing argument for three power factors, independently of the external certificate.",
+  "method": "Use nilpotence of the first-coordinate error in the binomial expansion of the Teichmüller power. Multiply the coordinate numerators and pad monomials to a common exponent.",
+  "outcome": "proved",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "scope": "Direct binomial divisibility in the truncated Witt ring, polynomial clearance and scaling for the same numerator.",
+      "source": "proofs/WittTransport.md"
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/WittTransport.lean",
+      "command": "lake build WittTransport",
+      "declaration": "Beal.WittTransport.scaleCoeff",
+      "scope": "The jth coordinate of a Teichmüller product over a commutative ring."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/WittTransport.lean",
+      "command": "lake build WittTransport",
+      "declaration": "Beal.WittTransport.nilpotentTail",
+      "scope": "An element of zero constant coordinate has (m+1)st power zero at length m+1."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/WittTransport.lean",
+      "command": "lake build WittTransport",
+      "declaration": "Beal.WittTransport.scaleDivides",
+      "scope": "Divisibility of the Teichmüller power by the vector power in the original truncated Witt ring."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/WittTransport.lean",
+      "command": "lake build WittTransport",
+      "declaration": "Beal.WittTransport.clearRatio",
+      "scope": "One numerator for all coordinates of a ratio under base change."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "claim",
+      "source": "lean/WittTransport.lean",
+      "command": "lake build WittTransport",
+      "declaration": "Beal.WittTransport.transport",
+      "scope": "Polynomial clearance over arbitrary target rings."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "claim",
+      "source": "lean/WittTransport.lean",
+      "command": "lake build WittTransport",
+      "declaration": "Beal.WittTransport.homogeneousTransport",
+      "scope": "Clearance and scaling under two base changes in characteristic p with the first constant coefficient invertible."
+    }
+  ],
+  "remaining": "Identifying homogeneous support in the application and transporting the source relation subspace through the two vanishing stages remain written arguments.",
+  "related": [
+    {
+      "id": "shared-bezout-for-rational-vanishing",
+      "relation": "extends"
+    }
+  ]
+}

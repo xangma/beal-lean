@@ -1,0 +1,103 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "positive-integer-endpoints-in-the-affine-tangent-plane",
+  "question": "Can an additive derivative with nonzero Wronskian reach a smaller positive integral endpoint by a direct tangent step?",
+  "source": "proofs/TangentBox.md#the-box-and-a-quantitative-margin",
+  "based_on": "bd890ec6a049f5e37680793069b6e979d400e091",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Any primitive positive A^r+B^s=C^u=H with independently reduced labels 4 or odd primes, including a hypothetical least-height counterexample. Put n=floor(log₂ H), σ=1/r+1/s+1/u."
+    },
+    {
+      "role": "extra",
+      "statement": "Test positive integer endpoints on the affine tangent plane at the given point. For the quantitative bound the displacement lies outside the rational Euler line. No equation or primitivity is assumed for the endpoint. For normalization require addition of its three powered terms."
+    },
+    {
+      "role": "reported",
+      "statement": "The height floor H≥2^80 and the established signed exclusions yielding σ≤71/105 across all placements.",
+      "source": "proofs/FullConjecture.md#a-height-estimate-that-would-suffice"
+    },
+    {
+      "role": "reported",
+      "statement": "Every transverse integral displacement has relative spread at least κH/(ABC), where κ=rsu d/(Lg) is a positive integer for Euler and gradient contents d,g and L=lcm(r,s,u).",
+      "source": "proofs/TangentSpread.md#the-minimum"
+    }
+  ],
+  "claim": "Every positive transverse integer endpoint has maximum powered term h satisfying h/H>(κ H^(1−σ)/n)^e>2^54, with e the label of the summand having larger relative tangent change. This includes every nonzero rational step along an additive integer prime derivative with W≠0 and integral endpoint. The radial box intersection is given by the integral Euler line and the stated positivity bounds. For an endpoint satisfying addition, primitive normalization drops height exactly for term gcd D≥floor(h/H)+1, retaining the original exponents exactly for D an Lth power. New labels are decided by the residual prime multiplicities.",
+  "connection": "Even an optimal nonzero-Wronskian derivative cannot directly yield a smaller positive primitive equality. The obstruction to this step is independent of the uniform derivative estimate.",
+  "method": "Clear ABC in the spread lower bound. Order the two relative summand changes and bound the larger endpoint coordinate using h. Apply the reciprocal signature sum and prove a uniform exponential margin above the height floor. Transfer integer prime derivatives to base displacements, analyze the radial line separately, and check primitive normalization prime by prime.",
+  "outcome": "proved",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "proofs/TangentBox.md",
+      "scope": "All positive integral endpoints on the affine tangent plane. Quantitative transverse exclusion, radial intersection, rational steps, integer derivative passage, and normalization criteria including independent relabelling."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/TangentBox.lean",
+      "declaration": "Beal.TangentBox.margin",
+      "command": "lake env lean lean/TangentBox.lean",
+      "scope": "The inequality (2^18 n)^16 < 2^(5n) for every integer n≥80."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/TangentBox.lean",
+      "declaration": "Beal.TangentBox.ordered_cap",
+      "command": "lake env lean lean/TangentBox.lean",
+      "scope": "Real upper bound on the cleared ordered endpoint difference given the size and positivity bounds."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/TangentBox.lean",
+      "declaration": "Beal.TangentBox.step_wronskian",
+      "command": "lake env lean lean/TangentBox.lean",
+      "scope": "A nonzero rational step preserves unequal relative changes given W=XY(β−α)≠0."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/TangentBox.lean",
+      "declaration": "Beal.TangentBox.normalization_cutoff",
+      "command": "lake env lean lean/TangentBox.lean",
+      "scope": "Equivalent integer threshold for a strict height drop on division by a positive common divisor."
+    },
+    {
+      "kind": "computation",
+      "covers": "support",
+      "source": "scripts/verify_full_support.py",
+      "command": "python3 -B -c 'from verify_full_support import verify_height_inputs; verify_height_inputs()'",
+      "domain": "Reduced labels below 105, the ten listed square-term witnesses and the height comparisons in verify_height_inputs.",
+      "scope": "Checks the list of 33 small signatures and multiplicity witnesses used with the earlier external exclusions and search. Does not rerun the published search."
+    }
+  ],
+  "remaining": "A normalized output need not remain in the original affine tangent plane. The proof gives no independent exclusion of normalization after a larger step, a radial equality or nonlinear descent. It does not settle the derivative ratio or Beal.",
+  "related": [
+    {
+      "relation": "extends",
+      "id": "exact-spread-of-integer-tangents"
+    },
+    {
+      "relation": "depends_on",
+      "id": "height-and-radical"
+    },
+    {
+      "relation": "consults",
+      "id": "uniform-integer-derivative-ratio"
+    },
+    {
+      "relation": "consults",
+      "id": "why-the-derivative-product-does-not-bound-the-height"
+    },
+    {
+      "relation": "consults",
+      "id": "cube-factors-on-the-first-wronskian-layer"
+    }
+  ]
+}

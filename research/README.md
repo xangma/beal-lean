@@ -1,5 +1,9 @@
 # Research records
 
+[All claims](CLAIMS.md) · [Credits and candidates](CONTEXT.md) · [Prior work](PRIOR-ART.md) · [Descent](DESCENT-SOURCES.md) · [Sources](SOURCES.md) · [Reading](READING.md)
+
+After editing a record or changing citations, run `python3 -B tools/generate_manifest.py` and `python3 -B tools/build_research_index.py` from the repository root. Both accept `--check`. The second script generates the claim and URL indexes offline. Edit the underlying records or cited files to correct an entry. Keep the manually curated reading list separate from proof citations.
+
 The [active question](../README.md#current-direction) and [results catalogue](../Results.md) link to versioned JSON records. Each record describes one mathematical claim or question at its stated scope. The detailed mathematics stays in the existing proof notes and certificates.
 
 ## Write a record

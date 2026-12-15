@@ -1,0 +1,50 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "distinct-label-tangent-ceiling",
+  "question": "For distinct labels does the primitive input bound the tangent ceiling by the spread cutoff?",
+  "source": "proofs/TangentDepths.md#distinct-labels-and-exceptional-support",
+  "based_on": "bbc045cc71d9fcd8d8b9884341393c2f2aab8309",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Any primitive positive A^r+B^s=C^u=H with pairwise distinct reduced labels, including a hypothetical least-height input. K₀=(r−u)A^r+(s−u)B^s."
+    },
+    {
+      "role": "reported",
+      "statement": "Any transverse endpoint satisfying powered addition and dropping height after normalization requires U_*(|K₀|)>Θ^min(r,s). U_L requires retention and U allows arbitrary relabelling. The input supplies no such endpoint.",
+      "source": "proofs/TangentNormalization.md#local-ceilings-and-surviving-indices"
+    }
+  ],
+  "claim": "Test U(|K₀|)≤Θ^min(r,s) uniformly, and separately the weaker U_L(|K₀|)≤Θ^min(r,s) for original label retention.",
+  "connection": "Each bound would exclude a normalized drop from a transverse integer tangent endpoint in its respective scope.",
+  "method": "Split the weighted depth sum by support and test cancellation at ordinary primes using exact locally primitive solutions.",
+  "outcome": "open",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "proofs/TangentDepths.md",
+      "scope": "Exact depth comparison and local realizations. The explicit common factor prevents using the controls as primitive global witnesses."
+    }
+  ],
+  "remaining": "Neither global ceiling bound follows here. A height-sensitive restriction or a separate argument using the endpoint is missing.",
+  "related": [
+    {
+      "relation": "depends_on",
+      "id": "prime-depths-of-the-tangent-constant"
+    },
+    {
+      "relation": "extends",
+      "id": "common-factors-on-an-integer-tangent-line"
+    },
+    {
+      "relation": "consults",
+      "id": "normalization-after-a-transverse-tangent-step"
+    },
+    {
+      "relation": "depends_on",
+      "id": "positive-integer-endpoints-in-the-affine-tangent-plane"
+    }
+  ]
+}

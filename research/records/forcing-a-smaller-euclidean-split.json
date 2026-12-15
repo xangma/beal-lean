@@ -1,0 +1,51 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "forcing-a-smaller-euclidean-split",
+  "question": "Must a least-height primitive equality have a smaller three-power split at some actual base power?",
+  "source": "proofs/EuclideanSplits.md#exact-test",
+  "based_on": "c1261abce921ef3b191d4b437a2b28bed379ef5e",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Take a hypothetical least-height primitive positive counterexample X+Y=H in nonunit powers over all signatures. Each exponent independently reduces to 4 or an odd prime. Addition gives pairwise coprimality and the residue relations."
+    },
+    {
+      "role": "setting",
+      "statement": "Allow any reduced presentation T=B^e of each term and every D=B^j below H for 1≤j≤e. Let W be the opposite summand on a summand, or either summand on H. Set R=W mod D in 1,…,D−1."
+    }
+  ],
+  "claim": "Some such D has D, R and D−R all nonunit powers with exponents at least three, independently chosen.",
+  "connection": "A successful split is primitive with strictly smaller height. Forcing it on every putative least counterexample would prove Beal.",
+  "method": "Use the gcd of all prime multiplicities to detect hidden powers and enumerate the allowed depths. Write both parts as positive errors to consecutive multiples of D. Compare both representatives at every term, the automatic smaller summand when D exceeds it, the whole-summand gap and neighbouring levels. Test the weaker inference with one missing global power.",
+  "outcome": "open",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "proofs/EuclideanSplits.md#exact-test",
+      "scope": "Exact depth and multiplicity criterion, orientation, primitivity, unit and tautological cases. Minimality forbids any success but does not supply the desired contradiction."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "proofs/EuclideanSplits.md#scope",
+      "scope": "Limits of the two-power controls. They satisfy exact addition but lose one required power."
+    }
+  ],
+  "remaining": "No proof uses the third whole power to force simultaneous nonunit powers for both neighbouring errors at the same eligible modulus. Neither the floor identities nor the two-power controls settle the claim.",
+  "related": [
+    {
+      "relation": "consults",
+      "id": "rational-descent-maps-using-the-three-bases"
+    },
+    {
+      "relation": "consults",
+      "id": "one-exponent-from-divisibility-by-the-three-bases"
+    },
+    {
+      "relation": "consults",
+      "id": "three-whole-base-order-obstructions-at-fixed-squarefree-part"
+    }
+  ]
+}
