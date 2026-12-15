@@ -936,6 +936,8 @@ For pairwise coprime labels, [mixing weighted degrees](proofs/MixedContact.md) p
 
 Each [inverse residue gives a height estimate](proofs/InverseHeight.md) with all exponents free. For a term $T=x^k$ and an inverse $v$ modulo the radical of another term, the estimate uses the primes occurring to orders indivisible by $k$ in $|v|$ or to odd orders in $|vT-1|$. Controlling this second set remains open. [Inverse height record](research/records/height-from-the-three-inverse-residues.json) · [Lean](lean/InverseHeight.lean)
 
+For [the six shifts](proofs/SixShifts.md), a prime away from the displayed coefficient factors divides at most two entries. Yet all six can have separate large primes of odd order at arbitrary fixed congruence depth on the moving support, with the two shares arbitrarily close to any prescribed split. These examples have $X+Y<H$. [Incidence record](research/records/prime-sharing-among-six-shifts.json) · [Compatibility record](research/records/six-shifts-at-arbitrary-local-depth.json) · [Lean](lean/SixShifts.lean)
+
 [Open height question](research/records/height-bound-for-three-exact-powers.json)
 
 ## Smaller groups containing one trace quotient
@@ -1019,6 +1021,8 @@ For a single septic trace, [both elliptic quotients force the same nonzero Kumme
 The [paired Cassels test](proofs/QuarticJointLift.md) compares the two lifts on common companions using a single norm of $+7W$. A negative product excludes a trace in this unit branch. Finding a detecting companion remains open. [Paired test record](research/records/paired-cassels-test-for-septic-traces.json) · [Lean](lean/QuarticJointLift.lean)
 
 The [common Selmer space](proofs/QuarticLocalPair.md) has codimension at most $2t+d$ in each group, where $t$ counts prime divisors of $W$ congruent to $\pm1$ modulo seven and $d$ is zero or two according to the dyadic class. At common dimension one the paired product is always positive. [Local comparison record](research/records/common-local-images-for-the-paired-descent.json) · [Lean](lean/QuarticLocalPair.lean)
+
+The [sum of the two codimensions](proofs/QuarticCompanions.md) is at most $2t+1$, with exact parity determined by the dyadic class. The common dimensions at the unit rows of 15, 95 and 127 are 2, 3 and 2. At 95 two explicit companions pair negatively, yet every companion misses the forced class. [Global comparison record](research/records/shared-loss-for-septic-selmer-groups.json) · [Companion record](research/records/detecting-companions-on-the-septic-quotients.json) · [Lean](lean/QuarticCompanions.lean)
 
 At $m=181$ the square alternative forces $5,7,19,29,31$ all to divide $UZ$, and all to divide $Z$ when $U$ is squarefree. [Finite checks](scripts/verify_quartic_trace_squares.py)
 

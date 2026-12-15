@@ -1,0 +1,102 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "six-shifts-at-arbitrary-local-depth",
+  "question": "Can all six shifts acquire separate odd-order primes at arbitrary fixed support depth and real accuracy?",
+  "source": "proofs/SixShifts.md",
+  "based_on": "91d33de3d595e9b67c1275ad6983e78a4888bc89",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Take odd r,s,u≥3 with 29∤rs, a share λ strictly between zero and one, positive tolerance, depth n≥3, prime threshold B and requested witness count m≥1."
+    },
+    {
+      "role": "extra",
+      "statement": "Replace the exact equality by positive defect H−X−Y divisible by rad(XYH)ⁿ. Both summand shares are required to approach λ and 1−λ strictly from below."
+    },
+    {
+      "role": "reported",
+      "statement": "Primes in every reduced arithmetic progression.",
+      "source": "https://math.mit.edu/classes/18.785/2017fa/LectureNotes18.pdf#page=1"
+    }
+  ],
+  "claim": "There are arbitrarily large pairwise coprime powers of the prescribed labels and shares with a prime above B in each base, centered inverses (1,1,−29), and m primes above B off the support for each of the six shifts. Each selected prime occurs to odd order in its own shift and divides no other shift.",
+  "connection": "The six witness requirements remain compatible at all fixed depths on the moving base support, even when M=29. The construction has strictly positive defect, so it supplies no Beal solution.",
+  "method": "Use a gap between two multiples of squares to find new primes in shifted geometric sequences. Select the three extra support primes by congruences, lift at two, refine the exponent progressions to protect each witness, and approximate the two shares by irrational rotations.",
+  "outcome": "proved",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "proofs/SixShifts.md",
+      "scope": "Construction for arbitrary precision, accuracy and witness count. The support, labels, signs, and remaining defect are explicit."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/SixShifts.lean",
+      "declaration": "Beal.SixShifts.squareGap",
+      "command": "lake build SixShifts",
+      "scope": "Distance between two multiples of squares with the same factor."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/SixShifts.lean",
+      "declaration": "Beal.SixShifts.oddWitness",
+      "command": "lake build SixShifts",
+      "scope": "Finite-window extraction of a prime outside an arbitrary finite set."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/SixShifts.lean",
+      "declaration": "Beal.SixShifts.geometric",
+      "command": "lake build SixShifts",
+      "scope": "Specialization to both unit shifts of a geometric progression."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/SixShifts.lean",
+      "declaration": "Beal.SixShifts.seeds",
+      "command": "lake build SixShifts",
+      "scope": "Small modular constants."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/SixShifts.lean",
+      "declaration": "Beal.SixShifts.matchTwo",
+      "command": "lake build SixShifts",
+      "scope": "Lift between two odd units agreeing modulo eight with an odd power of nine."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/SixShifts.lean",
+      "declaration": "Beal.SixShifts.rightPrime",
+      "command": "lake build SixShifts",
+      "scope": "The signed power identity at the additional right prime."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/SixShifts.lean",
+      "declaration": "Beal.SixShifts.transfer",
+      "command": "lake build SixShifts",
+      "scope": "Sign transfer at a modulus of the third term."
+    }
+  ],
+  "remaining": "The choices of primes by reciprocity and CRT, refinement and real approximation are written arguments. The construction gives no equality or precision proportional to the height.",
+  "related": [
+    {
+      "relation": "consults",
+      "id": "prime-sharing-among-six-shifts"
+    },
+    {
+      "relation": "consults",
+      "id": "height-from-the-three-inverse-residues"
+    }
+  ]
+}

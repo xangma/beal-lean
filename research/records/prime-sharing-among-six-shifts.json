@@ -1,0 +1,82 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "prime-sharing-among-six-shifts",
+  "question": "How many of the six inverse shifts can one prime divide?",
+  "source": "proofs/SixShifts.md",
+  "based_on": "91d33de3d595e9b67c1275ad6983e78a4888bc89",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Let X+Y=H be a primitive sum of nonunit powers with exponents ≥3. Take representatives a,b,c of H⁻¹ modulo rad X, −X⁻¹ modulo rad Y and X⁻¹ modulo rad H. Put Δ=(a+b)(b+c)(c+a)(ab+bc+ca)."
+    },
+    {
+      "role": "extra",
+      "statement": "The height consequence fixes a bound on the three absolute coefficients and any finite list of primes. For the product identity take simultaneous full lifts with aY−bX=1 and c=−a−b."
+    },
+    {
+      "role": "reported",
+      "statement": "For each choice a fixed finite support of all exceptional primes effectively bounds height.",
+      "source": "proofs/InverseHeight.md"
+    }
+  ],
+  "claim": "Any prime not dividing Δ divides at most two of the six shifts. With bounded coefficients above an effective height at least three distinct outside primes occur to odd order if Δ≠0 and at least two if Δ=0. At full simultaneous precision the signed product is −(abcXYH)².",
+  "connection": "A single candidate must supply distinct prime witnesses. Multiplying the six shifts together at full precision erases all their square classes up to sign.",
+  "method": "Reduce the three columns over a residue field. Separate a repeated row from a cycle, then count hits over a finite witness set. Substitute the full Bézout identities for the product.",
+  "outcome": "proved",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "proofs/SixShifts.md",
+      "scope": "Incidence argument for both cases, the six height tests on a common finite support and the full-precision identity."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/SixShifts.lean",
+      "declaration": "Beal.SixShifts.cycle",
+      "command": "lake build SixShifts",
+      "scope": "A cycle of three hits gives the reciprocal relation."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/SixShifts.lean",
+      "declaration": "Beal.SixShifts.threeColumns",
+      "command": "lake build SixShifts",
+      "scope": "All choices of hits from three columns."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/SixShifts.lean",
+      "declaration": "Beal.SixShifts.sixHits",
+      "command": "lake build SixShifts",
+      "scope": "At most two hits for nonzero Δ over a field."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/SixShifts.lean",
+      "declaration": "Beal.SixShifts.threePrimes",
+      "command": "lake build SixShifts",
+      "scope": "Cardinality bound from six covered entries and the incidence cap."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/SixShifts.lean",
+      "declaration": "Beal.SixShifts.full",
+      "command": "lake build SixShifts",
+      "scope": "Signed product of the six shifts under the Bézout conditions."
+    }
+  ],
+  "remaining": "The height threshold uses the earlier analytic results. The incidence bound alone does not bound the sizes or number of available primes.",
+  "related": [
+    {
+      "relation": "extends",
+      "id": "height-from-the-three-inverse-residues"
+    }
+  ]
+}

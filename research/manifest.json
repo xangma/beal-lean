@@ -1,17 +1,17 @@
 {
   "summary": {
-    "total_records": 547,
+    "total_records": 551,
     "outcomes": {
       "bounded": 5,
       "inconclusive": 41,
       "open": 42,
-      "proved": 448,
+      "proved": 452,
       "refuted": 11
     },
     "active_cone_counts": {
-      "proofs": 268,
-      "lean": 105,
-      "scripts": 155,
+      "proofs": 270,
+      "lean": 107,
+      "scripts": 156,
       "data": 7
     }
   },
@@ -195,6 +195,7 @@
       "proofs/QuadraticPhases.md",
       "proofs/QuadraticPowerDescent.md",
       "proofs/QuarticChabauty.md",
+      "proofs/QuarticCompanions.md",
       "proofs/QuarticDescent.md",
       "proofs/QuarticDyadic.md",
       "proofs/QuarticExponentPlace.md",
@@ -244,6 +245,7 @@
       "proofs/SimultaneousBinomial.md",
       "proofs/SingleBinomialApproximation.md",
       "proofs/SingleFreyPrime.md",
+      "proofs/SixShifts.md",
       "proofs/SmallTraceGroups.md",
       "proofs/SmallerSummandRoots.md",
       "proofs/SplitBinomialChords.md",
@@ -339,6 +341,7 @@
       "lean/PairedMultiplicities.lean",
       "lean/PairedSquareTargets.lean",
       "lean/QuarticChabauty.lean",
+      "lean/QuarticCompanions.lean",
       "lean/QuarticDescent.lean",
       "lean/QuarticDyadic.lean",
       "lean/QuarticInertia.lean",
@@ -368,6 +371,7 @@
       "lean/SharedPrimeGauss.lean",
       "lean/SignedHalfCurves.lean",
       "lean/SimultaneousBinomial.lean",
+      "lean/SixShifts.lean",
       "lean/SmallerSummandRoots.lean",
       "lean/SplitYaoSupport.lean",
       "lean/SquareBranchCubeRadical.lean",
@@ -493,6 +497,7 @@
       "scripts/verify_projected_phases.py",
       "scripts/verify_quadratic_phases.py",
       "scripts/verify_quartic_chabauty.py",
+      "scripts/verify_quartic_companions.py",
       "scripts/verify_quartic_descent.py",
       "scripts/verify_quartic_dyadic.py",
       "scripts/verify_quartic_exponent_place.py",
@@ -2951,6 +2956,42 @@
         }
       ],
       "remaining": "A general equality supplies no qualifying exponent on 2D, and a fourth-power-labelled odd term may supply just a square at its root. The smaller equality need not again have two odd squares."
+    },
+    {
+      "id": "detecting-companions-on-the-septic-quotients",
+      "outcome": "proved",
+      "claim": "The common dimensions are 2,3,2 respectively. At 95 the two bases agree, masks 1 and 2 pair negatively, and the product radical consists precisely of 0 and 4. At 15 and 127 the product is trivial. The forced input is global on both quotients in every row, so no companion detects it.",
+      "proofs": [
+        "proofs/QuarticCompanions.md",
+        "proofs/QuarticSecond.md",
+        "proofs/QuarticSeptic.md"
+      ],
+      "lean": [
+        "lean/QuarticCompanions.lean"
+      ],
+      "scripts": [
+        "scripts/verify_quartic_companions.py"
+      ],
+      "data": [],
+      "related": [
+        {
+          "relation": "depends_on",
+          "id": "shared-loss-for-septic-selmer-groups"
+        },
+        {
+          "relation": "depends_on",
+          "id": "second-descent-at-95-and-127"
+        },
+        {
+          "relation": "depends_on",
+          "id": "two-descent-in-five-septic-trace-fields"
+        },
+        {
+          "relation": "depends_on",
+          "id": "four-coordinates-on-septic-trace-curves"
+        }
+      ],
+      "remaining": "This gives no detecting companion on an arbitrary twist without a known direction. Selmer membership, local arithmetic and global Kummer interpretation are written or computed inputs."
     },
     {
       "id": "detecting-pair-at-high-dyadic-depth-with-two-stripped-squares",
@@ -6136,6 +6177,14 @@
         {
           "relation": "consults",
           "id": "height-from-the-three-inverse-residues"
+        },
+        {
+          "relation": "consults",
+          "id": "prime-sharing-among-six-shifts"
+        },
+        {
+          "relation": "consults",
+          "id": "six-shifts-at-arbitrary-local-depth"
         }
       ],
       "remaining": "Large base primes can keep the product of (exponent+1) below both support thresholds. In the middle third the smaller summand supplies no fixed power-saving gap. The missing step is a uniform upper bound on log H linear in log rad(ABC) at the required slope on those actual equalities, including treatment of any finite remainder."
@@ -10034,6 +10083,27 @@
       "remaining": "No independent upper bound on the completely split part of R. The local controls do not enforce the archimedean phase and size on one global element. No exclusion of the surviving class follows."
     },
     {
+      "id": "prime-sharing-among-six-shifts",
+      "outcome": "proved",
+      "claim": "Any prime not dividing Δ divides at most two of the six shifts. With bounded coefficients above an effective height at least three distinct outside primes occur to odd order if Δ≠0 and at least two if Δ=0. At full simultaneous precision the signed product is −(abcXYH)².",
+      "proofs": [
+        "proofs/InverseHeight.md",
+        "proofs/SixShifts.md"
+      ],
+      "lean": [
+        "lean/SixShifts.lean"
+      ],
+      "scripts": [],
+      "data": [],
+      "related": [
+        {
+          "relation": "extends",
+          "id": "height-from-the-three-inverse-residues"
+        }
+      ],
+      "remaining": "The height threshold uses the earlier analytic results. The incidence bound alone does not bound the sizes or number of available primes."
+    },
+    {
       "id": "prime-size-in-each-term-with-bounded-retained-primes",
       "outcome": "proved",
       "claim": "There is an effective absolute C with log log H < Cp max{Q,p(L+log p)}. If log log H ≥ Cp²(L+log p), each of the three terms has its own prime outside S greater than (log log H)/(Cp), with depth divisible by lcm(p,r) for each actual label r there. An effective height ceiling depending only on p,L follows, in particular, when a companion with label r≠p has a pth-power-free base outside S.",
@@ -12105,6 +12175,33 @@
       "remaining": "For a split primitive rational point with the prescribed depths, numerator powers and all three genuine labels, it is still open whether a whole pair must share a reduced exponent. The congruence controls miss exact addition. At least one odd term must be nonsquare. No descent from a least counterexample is supplied here. The repeated-exponent and two-witness alternatives would each require another argument for Beal."
     },
     {
+      "id": "shared-loss-for-septic-selmer-groups",
+      "outcome": "proved",
+      "claim": "The local codimension at two equals one for z=0,4 and zero for z=2,6. Globally a+b≤δ and a+b≡δ mod 2. In particular for δ=1 the smaller group is contained in the larger with codimension one.",
+      "proofs": [
+        "proofs/QuarticCompanions.md",
+        "proofs/QuarticLocalPair.md"
+      ],
+      "lean": [
+        "lean/QuarticCompanions.lean"
+      ],
+      "scripts": [
+        "scripts/verify_quartic_companions.py"
+      ],
+      "data": [],
+      "related": [
+        {
+          "relation": "extends",
+          "id": "common-local-images-for-the-paired-descent"
+        },
+        {
+          "relation": "depends_on",
+          "id": "paired-cassels-test-for-septic-traces"
+        }
+      ],
+      "remaining": "No sign is forced by dimension alone. The field computations and application of global duality and the parity theorem remain outside Lean."
+    },
+    {
       "id": "shared-two-division-field-in-the-mixed-comparison",
       "outcome": "proved",
       "claim": "The two actual mixed curves have isomorphic mod-two actions and a common 2-division field from a finite list at fixed L, with one field per paired template. Along the stated sequence a subsequence gives two fixed rational linear newforms. Every representative of either corresponding elliptic isogeny class then has exactly this same irreducible mod-two action and field.",
@@ -12594,6 +12691,30 @@
         }
       ],
       "remaining": "The ring identity classification does not classify the extra additive relations at an individual primitive integer point."
+    },
+    {
+      "id": "six-shifts-at-arbitrary-local-depth",
+      "outcome": "proved",
+      "claim": "There are arbitrarily large pairwise coprime powers of the prescribed labels and shares with a prime above B in each base, centered inverses (1,1,−29), and m primes above B off the support for each of the six shifts. Each selected prime occurs to odd order in its own shift and divides no other shift.",
+      "proofs": [
+        "proofs/SixShifts.md"
+      ],
+      "lean": [
+        "lean/SixShifts.lean"
+      ],
+      "scripts": [],
+      "data": [],
+      "related": [
+        {
+          "relation": "consults",
+          "id": "prime-sharing-among-six-shifts"
+        },
+        {
+          "relation": "consults",
+          "id": "height-from-the-three-inverse-residues"
+        }
+      ],
+      "remaining": "The choices of primes by reciprocity and CRT, refinement and real approximation are written arguments. The construction gives no equality or precision proportional to the height."
     },
     {
       "id": "sixth-power-height-exclusion-when-all-three-pairs-fail",

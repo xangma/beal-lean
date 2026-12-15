@@ -61,7 +61,7 @@ theorem centered {X Y H a b : ℤ} (hx : 2 < X) (hy : 2 < Y)
     have := abs_sub (b*H+1) 1
     simpa using this
 
-def Outside (S : Finset ℕ) (k x : ℕ) : Prop :=
+@[expose] def Outside (S : Finset ℕ) (k x : ℕ) : Prop :=
   ∀ p : ℕ, p.Prime → p ∉ S → k ∣ x.factorization p
 
 theorem absorb {S : Finset ℕ} {k v x : ℕ} (hv : v ≠ 0) (hx : x ≠ 0)

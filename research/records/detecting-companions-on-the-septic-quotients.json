@@ -1,0 +1,103 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "detecting-companions-on-the-septic-quotients",
+  "question": "Which companions detect the forced input in the higher-dimensional common septic Selmer spaces?",
+  "source": "proofs/QuarticCompanions.md",
+  "based_on": "91d33de3d595e9b67c1275ad6983e78a4888bc89",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Take the existing unit-branch rows at (W,index)=(15,0),(95,3),(127,0). At 95 and 127 masks 1,2 are the first two cover classes and mask 4 is the reference."
+    },
+    {
+      "role": "reported",
+      "statement": "Dimensions, global reference directions and the check that N(T)T/u is square.",
+      "source": "proofs/QuarticSeptic.md#descent-results"
+    },
+    {
+      "role": "reported",
+      "statement": "Individual Cassels signs and ranks on the corresponding curves.",
+      "source": "proofs/QuarticSecond.md#pairing-calculation"
+    }
+  ],
+  "claim": "The common dimensions are 2,3,2 respectively. At 95 the two bases agree, masks 1 and 2 pair negatively, and the product radical consists precisely of 0 and 4. At 15 and 127 the product is trivial. The forced input is global on both quotients in every row, so no companion detects it.",
+  "connection": "A nontrivial paired form may admit the precise class needed for a first point. At 95 the reference comes from 23⁴+95=6⁷ and lacks the required divisibility of Y.",
+  "method": "Compare the two bases by square tests after identifying the cubic roots. Compute the product pairing in the matched basis using the earlier signs. Scale a projective reference by N(T)/2 to identify its forced Kummer class.",
+  "outcome": "proved",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "proofs/QuarticCompanions.md",
+      "scope": "Three common dimensions, explicit higher-dimensional companion masks, projective lift criterion and all-level implication for the global class."
+    },
+    {
+      "kind": "computation",
+      "covers": "support",
+      "source": "scripts/verify_quartic_companions.py",
+      "command": "PYTHONDONTWRITEBYTECODE=1 uv run scripts/verify_quartic_companions.py",
+      "domain": "All 64 mask pairs per twist at (95,3),(127,0) from data/quartic_second.json and the prior unit setup. Two Fisher evaluations at (95,3). PARI seed 1, cypari2 2.2.4, python-flint 0.9.0, NumPy 2.5.5.",
+      "scope": "Checks reference classes, exact matches in both cubic algebras and the signs +1 and −1 on masks 1,2 at 95."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/QuarticCompanions.lean",
+      "declaration": "Beal.QuarticCompanions.projective",
+      "command": "lake build QuarticCompanions",
+      "scope": "Normalization factor for the trace direction."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/QuarticCompanions.lean",
+      "declaration": "Beal.QuarticCompanions.direction95",
+      "command": "lake build QuarticCompanions",
+      "scope": "Seventh-power identity for the reference at 95."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/QuarticCompanions.lean",
+      "declaration": "Beal.QuarticCompanions.relaxed95",
+      "command": "lake build QuarticCompanions",
+      "scope": "Exact relaxed equality and missing divisibility."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/QuarticCompanions.lean",
+      "declaration": "Beal.QuarticCompanions.detection95",
+      "command": "lake build QuarticCompanions",
+      "scope": "Radical of the matched sign formula on all eight masks."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/QuarticCompanions.lean",
+      "declaration": "Beal.QuarticCompanions.pair95",
+      "command": "lake build QuarticCompanions",
+      "scope": "Negative product on the first two masks and triviality on mask 4."
+    }
+  ],
+  "remaining": "This gives no detecting companion on an arbitrary twist without a known direction. Selmer membership, local arithmetic and global Kummer interpretation are written or computed inputs.",
+  "related": [
+    {
+      "relation": "depends_on",
+      "id": "shared-loss-for-septic-selmer-groups"
+    },
+    {
+      "relation": "depends_on",
+      "id": "second-descent-at-95-and-127"
+    },
+    {
+      "relation": "depends_on",
+      "id": "two-descent-in-five-septic-trace-fields"
+    },
+    {
+      "relation": "depends_on",
+      "id": "four-coordinates-on-septic-trace-curves"
+    }
+  ]
+}
