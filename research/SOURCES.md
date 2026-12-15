@@ -2230,7 +2230,7 @@ In the files · [ReciprocalRadical.md](../proofs/ReciprocalRadical.md)
 
 In the records · [counting-primitive-equalities-by-height](records/counting-primitive-equalities-by-height.json)
 
-In the files · [README.md](../README.md), [Results.md](../Results.md), [PrimitiveEqualityCount.md](../proofs/PrimitiveEqualityCount.md), [PRIOR-ART.md](../research/PRIOR-ART.md)
+In the files · [Results.md](../Results.md), [PrimitiveEqualityCount.md](../proofs/PrimitiveEqualityCount.md), [PRIOR-ART.md](../research/PRIOR-ART.md), [ROUTES.md](../research/ROUTES.md)
 
 ### S336
 
@@ -2614,7 +2614,7 @@ In the files · [ExponentGap.md](../proofs/ExponentGap.md)
 
 [github.com/xangma/beal-lean/actions/workflows/pathway.yml](<https://github.com/xangma/beal-lean/actions/workflows/pathway.yml>)
 
-In the files · [README.md](../README.md)
+In the files · [README.md](../research/README.md)
 
 ### S394
 
@@ -2782,7 +2782,7 @@ In the files · [Results.md](../Results.md)
 
 [github.com/xangma/power-sum-vanishing](<https://github.com/xangma/power-sum-vanishing>)
 
-In the files · [README.md](../README.md)
+In the files · [CONTEXT.md](../research/CONTEXT.md)
 
 ### S422
 
@@ -3414,7 +3414,7 @@ In the files · [CoupledSiegel.md](../proofs/CoupledSiegel.md), [MordellUnits.md
 
 In the records · [rational-abc-cutoff-for-beal](records/rational-abc-cutoff-for-beal.json)
 
-In the files · [README.md](../README.md), [Results.md](../Results.md), [AbcExplicit.md](../proofs/AbcExplicit.md), [AbcPowerSlots.md](../proofs/AbcPowerSlots.md), [AbcVanishing.md](../proofs/AbcVanishing.md), [CONTEXT.md](../research/CONTEXT.md)
+In the files · [Results.md](../Results.md), [AbcExplicit.md](../proofs/AbcExplicit.md), [AbcPowerSlots.md](../proofs/AbcPowerSlots.md), [AbcVanishing.md](../proofs/AbcVanishing.md), [CONTEXT.md](../research/CONTEXT.md), [HISTORY.md](../research/HISTORY.md)
 
 ### S514
 

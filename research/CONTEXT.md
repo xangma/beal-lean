@@ -1,6 +1,22 @@
-# Contributions, dependencies and open checks
+# Related results and credits
 
 This is xangma’s research archive. Astra and ChatGPT/Codex were used in the research, computations, Lean development and editing. The historical notes include exploratory arguments. For the scope of a claim, start with its [record](CLAIMS.md), check the hypotheses and read the evidence marked as covering the claim. An entry labelled “proved” may rely on reported inputs or on a written argument. Source comparison and priority are separate questions.
+
+## Sums with large power factors
+
+A number can contain a large power even when it is not a power itself. In [Reyssat’s example](../proofs/OrdinaryTest.md#the-application),
+
+$$
+2+109\cdot 3^{10}=23^5,
+$$
+
+the second term contains a tenth power but also a single factor of 109. Beal’s theorem does not decide how large sums of this kind can get. They fit a broader question in the study of rational $abc$. How does the size of a sum relate to the distinct primes dividing its terms?
+
+**During the Beal search**, we adapted [Alpöge, Anonymous and Claude’s project 11](https://math.mit.edu/~drew/alpoge-anon-claude/source/index.html). A [shared Bézout relation](../proofs/AbcVanishing.md) lets five tests use one equation to control denominators. The [resulting bound](../proofs/OrdinaryTest.md#the-application) applies under a restriction on the combined size of the factors. It is still extremely large. The [standalone manuscript](https://github.com/xangma/power-sum-vanishing) gives the argument.
+
+**After OpenAI’s proof**, we used its estimates to study a different restriction. Suppose each of the three terms in a coprime positive sum is a power of exponent at least four times a leftover factor. Let $H$ be the largest term and $R$ the product of the distinct primes in the three leftover factors. Under $R^{33}\le H$, the [written argument](../proofs/SpectralFactors.md) gives $\log H<110$. The earlier change of denominators preserves the prime orders that enter this calculation. Combining the arguments gave no further saving.
+
+**What Lean checks.** The [Witt transport lemma](../proofs/WittTransport.md) handles polynomial denominators. The [spectral arithmetic](../lean/SpectralFactors.lean) and [constants at 2 and 3](../lean/SpectralSmallPrimes.lean) check implications of the local estimates. The full arguments still rely on written steps and external theorems.
 
 ## Candidates worth independent review
 

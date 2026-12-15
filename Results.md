@@ -1,8 +1,8 @@
 # Results and verification
 
-The proof notes below give the hypotheses, deductions and certificates for each route. The README records which question is being pursued. [Current direction](README.md#current-direction) · [Proof pathway](README.md#pathways-to-resolving-the-conjecture)
+This is the detailed catalogue of our Beal investigation. [OpenAI proved the conjecture](proofs/BealComparison.md). Questions left unanswered by a particular method are preserved here so readers can see its limits.
 
-Each research section links to a structured account of its claim, assumptions, evidence and remaining gap. [Research record guide](research/README.md)
+For a shorter introduction, start with [the overview](README.md). To look up a specific argument, use the [claims index](research/CLAIMS.md) or the [map of the search](research/ROUTES.md). Each section links to the assumptions, evidence and scope of the claim. [Verification commands](#reproduce)
 
 ## Spectral losses for three power factors
 

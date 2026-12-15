@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="source-revision" content="$if(revision)$$revision$$else$main$endif$">
-<title>Beal proof pathway</title>
+<title>Map of the Beal search</title>
 <style>
   :root { color-scheme: light; --ink:#192720; --muted:#58625d; --rule:#cfd6d1; --accent:#086455; --wash:#e9f3ee; --serif:"STIX Two Text","Iowan Old Style",Georgia,serif; --sans:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif }
   *,*::before,*::after { box-sizing:border-box }
@@ -40,7 +40,7 @@
   summary { display:flex; align-items:center; gap:9px; list-style:none; padding:12px 1px; font-size:.88rem; font-weight:680 }
   summary::-webkit-details-marker { display:none }
   .dot { display:inline-block; width:.58rem; height:.58rem; border-radius:50%; background:var(--tone); flex:none }
-  [data-group="active"] { --tone:#087461 }
+  [data-group="overview"] { --tone:#087461 }
   [data-group="established"] { --tone:#416680 }
   [data-group="parked"] { --tone:#986715 }
   [data-group="retired"] { --tone:#836d63 }
@@ -88,11 +88,11 @@
 <body>
 <main class="sheet">
   <header>
-    <div class="top"><h1>Beal proof pathway</h1><a id="guide" href="https://github.com/xangma/beal-lean#pathways-to-resolving-the-conjecture">Proof guide ↗</a></div>
+    <div class="top"><h1>Map of the Beal search</h1><a id="guide" href="https://github.com/xangma/beal-lean/blob/main/research/ROUTES.md">Route tables ↗</a></div>
     <div id="introduction"></div>
   </header>
   <details id="map-panel" hidden>
-    <summary>Proof map <span class="chevron" aria-hidden="true"></span></summary>
+    <summary>Diagram <span class="chevron" aria-hidden="true"></span></summary>
     <p id="map-caption"></p><div id="map-figure"></div>
   </details>
   <div class="layout">
@@ -109,7 +109,7 @@
       <section id="evidence" aria-labelledby="evidence-heading" hidden><h3 id="evidence-heading">Proof references</h3><ul id="links"></ul></section>
     </article>
   </div>
-  <noscript>Open the proof guide above for the current question and all route details.</noscript>
+  <noscript>Open the archived tables above to read the routes.</noscript>
 </main>
 <template id="proof-source">$body$</template>
 <script>
@@ -117,8 +117,8 @@
   const byId = id => document.getElementById(id);
   const source = byId("proof-source").content;
   const revision = document.querySelector('meta[name="source-revision"]').content;
-  const guide = "https://github.com/xangma/beal-lean/blob/" + encodeURIComponent(revision) + "/README.md";
-  byId("guide").href = guide + "#pathways-to-resolving-the-conjecture";
+  const guide = "https://github.com/xangma/beal-lean/blob/" + encodeURIComponent(revision) + "/research/ROUTES.md";
+  byId("guide").href = guide + "#route-status";
   const introduction = source.querySelector("h1 + p").cloneNode(true);
   introduction.className = "intro";
   for (const link of introduction.querySelectorAll("a[href]")) {
@@ -178,14 +178,14 @@
       if (paragraph.textContent.trim()) content.append(paragraph);
     }
     const anchor = heading.querySelector("a[name], a[id]");
-    const id = group === "Active" ? "current-direction" : (anchor?.name || anchor?.id || slug(title));
+    const id = heading.id || anchor?.name || anchor?.id || slug(title);
     return { group, title, label, content, references, id, searchable:(group + " " + title + " " + textOf(content)).toLowerCase() };
   }
   const routes = [];
-  const activeTitle = source.querySelector("#current-direction + h3");
-  const activeBlocks = [];
-  for (let part = activeTitle.nextElementSibling; part && part.tagName === "P"; part = part.nextElementSibling) activeBlocks.push(part);
-  routes.push(makeRoute("Active", activeTitle, activeBlocks));
+  const overviewTitle = source.querySelector("#how-to-read-the-map");
+  const overviewBlocks = [];
+  for (let part = overviewTitle.nextElementSibling; part && part.tagName === "P"; part = part.nextElementSibling) overviewBlocks.push(part);
+  routes.push(makeRoute("Overview", overviewTitle, overviewBlocks));
   for (const group of source.querySelectorAll("details")) {
     const label = group.querySelector("summary strong");
     const table = group.querySelector("table");
@@ -198,7 +198,7 @@
   const graph = source.querySelector("svg#proof-map-svg");
   if (graph) {
     const panel = byId("map-panel");
-    const caption = source.querySelector("#pathways-to-resolving-the-conjecture + p");
+    const caption = source.querySelector("#searchable-diagram + p");
     byId("map-caption").textContent = textOf(caption);
     for (const link of graph.querySelectorAll("a")) {
       const href = link.getAttribute("href") || link.getAttributeNS("http://www.w3.org/1999/xlink", "href");
@@ -283,7 +283,7 @@
       byId("links").append(li);
     }
     byId("evidence").hidden = !selected.references.size;
-    document.title = selected.title + " | Beal proof pathway";
+    document.title = selected.title + " | Map of the Beal search";
   }
   function browse(open) {
     byId("routes").classList.toggle("browsing", open);

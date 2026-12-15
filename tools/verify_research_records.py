@@ -17,9 +17,6 @@ from generate_manifest import build_outputs
 
 ROOT = Path(__file__).resolve().parent.parent
 RECORD_LINK = re.compile(r"\[[^\]\n]+\]\((?:\./)?research/records/([^/)]+)\.json\)")
-ACTIVE_LINK = re.compile(
-    r"\[Research record\]\((?:\./)?research/records/([^/)]+)\.json\)"
-)
 HEADING = re.compile(r"^ {0,3}(#{1,6})[ \t]+(.*)")
 ROOT_ALLOWLIST = {
     "README.md",
@@ -271,6 +268,17 @@ def check(root, base=None):
     check_lean_registration(root)
     check_manifest_freshness(root)
     check_markdown_links(root)
+    # The diagram resolves links relative to the route tables in the offline guide.
+    routes = root / "research" / "ROUTES.md"
+    graph = (root / "tools" / "pathway.mmd").read_text(encoding="utf-8")
+    for target in re.findall(r'^click \w+ "([^"]+)"', graph, re.M):
+        if target.startswith("#"):
+            if target[1:] not in anchors(routes):
+                raise ValueError(f"diagram links to missing route {target}")
+        else:
+            dest = urlsplit(target)
+            path = (routes.parent / dest.path).resolve().relative_to(root)
+            check_source(root, str(path) + ("#" + dest.fragment if dest.fragment else ""))
 
     directory = root / "research"
     schema = json.loads((directory / "record.schema.json").read_text())
@@ -299,15 +307,13 @@ def check(root, base=None):
             if link["id"] == key or link["id"] not in records:
                 raise ValueError(f"{key}: invalid related record {link['id']}")
 
-    active = sections(root / "README.md").get("Current direction", "")
-    question = re.search(r"^###\s+(.+)$", active, re.M)
-    active_ids = ACTIVE_LINK.findall(active)
-    if not question or len(active_ids) != 1 or active_ids[0] not in records:
-        raise ValueError(
-            "README Current direction needs a question and one [Research record] link"
-        )
-    if records[active_ids[0]]["question"] != question[1].strip():
-        raise ValueError(f"active question differs from record {active_ids[0]}")
+    # The public archive points readers to the outcome of the search.
+    comparison = "beal-statement-and-height-comparison"
+    if comparison not in records:
+        raise ValueError(f"missing comparison record {comparison}")
+    source = records[comparison]["source"]
+    if f"]({source})" not in (root / "README.md").read_text(encoding="utf-8"):
+        raise ValueError(f"README needs a link to the comparison at {source}")
 
     legacy_path = "research/legacy-sections.txt"
     legacy = inventory((root / legacy_path).read_text())
@@ -344,7 +350,7 @@ def check(root, base=None):
     stale = legacy - catalog.keys()
     if stale:
         raise ValueError(f"legacy inventory contains missing sections: {sorted(stale)}")
-    return records, active_ids[0], catalog
+    return records, catalog
 
 
 if __name__ == "__main__":
@@ -360,7 +366,7 @@ if __name__ == "__main__":
     )
     args = parser.parse_args()
     try:
-        records, active, catalog = check(ROOT, args.base)
+        records, catalog = check(ROOT, args.base)
     except (OSError, ValueError, subprocess.CalledProcessError) as error:
         sys.exit(str(error))
     if args.list:
@@ -368,5 +374,5 @@ if __name__ == "__main__":
             print(f"{title}\t{', '.join(ids) if ids else 'legacy'}")
     linked = sum(bool(ids) for ids in catalog.values())
     print(
-        f"{len(records)} records, {linked} catalogue sections with records, {len(catalog) - linked} legacy. Active record: {active}"
+        f"{len(records)} records, {linked} catalogue sections with records, {len(catalog) - linked} legacy."
     )

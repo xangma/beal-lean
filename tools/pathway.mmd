@@ -1,0 +1,766 @@
+---
+config:
+  flowchart:
+    nodeSpacing: 24
+    rankSpacing: 32
+    padding: 10
+    wrappingWidth: 240
+---
+flowchart TD
+    accTitle: Which arguments reach a primitive Beal equality
+    accDescr: Every primitive equality supplies a retained prime or two bounded exponents at fixed squarefree part D.
+    B["A hypothetical primitive equality"]
+    B -->|Squarefree parts of all three terms| SC["A smaller positive primitive sum exists<br/>in the same three square classes"]
+    SC --> SM["Retired · Use a minimum-height conic point<br/>to descend with all three powers"]
+    B -->|All reduced signatures| BM["Retired · Exclude locally primitive solutions<br/>with finitely many Brauer–Manin conditions"]
+    B -->|All reduced signatures| U["The three terms give a rational<br/>point on a cubic curve"]
+    U -->|Inverse doubling formula| D["Any rational half preserves both odd powers<br/>and forces 480 to divide XYH"]
+    D -->|Fixed outside exponents prime to three| L["For sufficiently large p the cubic point<br/>gives a nontrivial quadratic extension"]
+    D -->|Shared gap and Ribet's theorem| Q["No half for any fourth power at least height<br/>or a repeated prime exponent ≥ 5"]
+    B -->|All reduced signatures| M["The Frey discriminant records every<br/>odd prime's multiplicity in the even term"]
+    M -->|Four order-three subgroups| EQ["The four subgroups and the four halves<br/>correspond over their fields of definition"]
+    U -->|Four geometric halves| EQ
+    EQ -->|No rational half| FI["The Frey curve has full mod-3 image"]
+    Q --> FI
+    FI -->|Quadratic extension from the marked point| CF["Exact conductor at 2 and 3<br/>and quartic field discriminant"]
+    B -->|Exactly three factors of 2 in the even term| CU["Infinitely many cube classes are<br/>impossible for any primitive sum"]
+    CF -->|Everywhere unramified| TR["Retired · Extract a new obstruction from<br/>the three ideal roots and the marked character"]
+    B -->|Choose a term of largest exponent| KI["The multiplicity of each prime away from rp<br/>determines its inertia in the radical extension"]
+    KI -->|Exponent and base conditions| KN["A specified factor gives a nontrivial<br/>degree-p extension in these ranges"]
+    KI -->|A deep outside base and a height condition| KH["Trivial factors leave a finite range<br/>for each fixed outside exponent r"]
+    KN -->|Repeated largest exponent| KT["Two arithmetic tests on a weighted product<br/>give class group or base restrictions"]
+    KN -->|Three distinct odd primes and irreducible binomials| KC["Retired · Cancel ramification by combining<br/>two orderings that both ramify at p"]
+    KI -->|Three distinct odd primes and base conditions| KO["An unramified product requires a<br/>large enough designated exponent"]
+    KI -->|Compare all choices on exact three-power sums| RS["Retired · Select an exponent using the<br/>six norm identities and finite prime tests"]
+    M -->|Even cube or power of two at least height| RI["The Frey curve has irreducible 3-torsion"]
+    M -->|Three rational subgroups of order two| SQ["Another triple requires the sum<br/>and a summand to be squares"]
+    SQ -->|Exact height and power test| IS["Retired · Isogeny descent for an even cube<br/>or power of two at least height"]
+    RI --> IS
+    M -->|Degree-three quotient and subgroup count| IT["The rational isogeny class has at most one<br/>smaller triple, with an exact power test"]
+    SQ --> IT
+    M -->|Compare parametrization degrees| K["Each odd divisor of the even base forces<br/>a factor p in the modular degree for p ≥ 5"]
+    K --> JMD["All prime labels at least five force<br/>a joint divisor of the optimal modular degree"]
+    JMD --> JMS["Retired · Exclude large conductors from<br/>the size of this divisor alone"]
+    K --> W["For fixed outside primes d,e ≥ 7 every fixed<br/>power p^m divides the degree at sufficiently large p"]
+    M -->|Level lowering and the trace at 3| I["For fixed d,e ≥ 7 and any fixed trace-degree cap<br/>only finitely many equalities admit such a target"]
+    I -.-> Y["Parked · Bound the trace degree<br/>of at least one target from above"]
+    K -->|Controls on actual Frey curves| Z["Retired · Read one deep lower-level<br/>congruence from the total modular degree"]
+    K -->|Two exact powers already suffice| O["Retired · Bound the degree ratio<br/>from a fixed set of base primes"]
+    B -->|Three distinct odd primes| T["At the even base, each boundary match<br/>requires p to divide an explicit integer"]
+    B -->|Even middle base and an outside cube| C["For prime q ≥ 11, p above P(q)<br/>forces 3q to divide the even base"]
+    B -->|Crossed divisibilities and prime criterion| X["Two varying outside primes<br/>imply a pair-dependent bound for p"]
+    B -->|Distinct outside primes at least 7| R["For sufficiently large p, every even base<br/>gives a modular reference in one ordering"]
+    R -->|Fixed line cover and modular comparison| G["For large p the full system is residually<br/>reducible and both outside primes divide B"]
+    G -->|Every prescribed prime eventually divides B| CS["For fixed outside primes d,e ≥ 7 and fixed primes<br/>in the cube-free and squarefree parts, only finitely<br/>many primitive equalities remain"]
+    G -->|Large p forces many base primes| W
+    G -->|Forced primes persist after rescaling| EB["Retired · Bound the even base by rescaling<br/>the superelliptic equation"]
+    G -->|Large p forces 3 into the even base| I
+    L -->|Fixed outside primes at least 7| V["At large p the cubic field has even class number<br/>and every prescribed prime eventually splits in the extension"]
+    G -->|Every fixed prime eventually divides B| V
+    V -->|Controls with two global powers| N["Retired · Detect the cubic class<br/>by a fixed list of local power tests"]
+    G -->|Torsion and Merel’s theorem| E["At sufficiently large p the full plus<br/>factor has no elliptic quotient"]
+    E -.-> J["Parked · Force an elliptic quotient<br/>from the original equality"]
+    B -->|Selected even bases in the reducible case| P["Parked · The boundary class admits<br/>a common lift modulo p²"]
+    B -->|All reduced signatures| H["Known height and radical inequalities"]
+    H -->|Lattice of arithmetic derivatives| WR["Retired · Bound the height from the<br/>product of derivative sizes"]
+    H -->|Use each exponent at every prime of its base| HC["Height is bounded when the exponents are large<br/>relative to the product of the base primes"]
+    HC -.-> A["Unresolved here · Bound the height on the remaining equalities<br/>with all exponents and base primes free"]
+    H --> RP["Radical exponent at most 103/156<br/>outside three exceptional sets of labels"]
+    RP -.-> RD["Parked · Exclude the remaining signatures<br/>using their classifications"]
+    B --> SU["Retired · Every power S-unit normalization<br/>misses the strict place-count bound"]
+    B --> CT["Across all exponents the count grows more slowly<br/>than every positive power of height"]
+    CT -.-> CA["Parked · Would one counterexample force<br/>polynomially many others?"]
+    B --> PS["Retired · Polynomial substitutions on the multiplier<br/>surface return only the original primitive pair"]
+    M --> FS["Opposite signs at a multiplicative prime<br/>restrict the congruence prime"]
+    FS -.-> FC["Parked · Control full-level congruences<br/>when all multiplicative signs agree"]
+    H -->|Assuming OpenAI effective abc| F["Fallback · A finite range for all exponents<br/>remains to be checked"]
+    F --> ABCUT["Retired · Tune the existing abc probes<br/>to reach the search threshold"]
+    K4OT --> QNEW["Odd exponent bound needs only one<br/>companion’s depth-two primes"]
+    QNEW --> MIXOT["Use the smaller of two bounds<br/>on either odd exponent"]
+    MIXOT --> MPAIR["Median exponent bound<br/>in every placement"]
+    MPAIR --> FINMED["At fixed D, two controlled terms<br/>give finitely many heights"]
+    MPAIR --> FINFOUR["At fixed D, any whole fourth power<br/>gives two bounded labels"]
+    FINMED --> FINONE["One controlled term and one bounded<br/>companion exponent give finiteness"]
+    FINONE --> FORMSI["If both labels grow, two forms<br/>share one parameter pair"]
+    FORMSI --> TRPAIR["Retired · Finite joint trace tests<br/>admit boundary pairs"]
+    TRPAIR --> GLOBIMG["Large quartic labels exclude<br/>two simultaneous CM matches"]
+    FORMSI --> MIXCMPAIR["Two mixed CM matches require<br/>odd squares and a common 2-division field"]
+    FORMSI -->|Large mixed labels at fixed support| MIXDIV["Both forms share an irreducible<br/>2-division field even without CM"]
+    B -->|Six marked curves| YAODIV["Primes missing either map contribute<br/>at most logarithmically in log H"]
+    YAODIV --> YAOLIFT["Both curves force higher quotients<br/>up to the depth left by rational division"]
+    YAOLIFT --> YAONORM["Retired · The quartic map cannot descend<br/>by norm to the untwisted field"]
+    YAOLIFT --> YAOSPLIT["Large split quotients suffice<br/>at the same cost for discarded primes"]
+    YAOSPLIT --> YAORAD["Retired · Discarding primes alone cannot cover<br/>a fixed positive radical exponent at large heights"]
+    B --> YAOMEDIAN["Two bases have a large prime<br/>in terms of the radical exponent"]
+    B --> YAOMIN["Every base satisfies a triple-log bound<br/>and a stronger rate for spread radicals"]
+    YAOMIN --> BASELOCAL["Retired · The supplied approximation and<br/>lattice area bound fall short"]
+    YAOMIN -->|With a global factor root and m above 4k²| BASEORDER["A base prime has the required order<br/>and qualifying powers carry most of the height as m grows at fixed k"]
+    YAOMIN -->|Three factors in one power class| BASETHREE["A double logarithm even when the<br/>radical concentrates on one term"]
+    YAOMIN -->|Without the specified root| BASEDIFF["Two units over the selected support<br/>in relative degree m or m²"]
+    B --> BASECOST["A bound for log log H with cost<br/>m² times the log of k m rad U"]
+    BASEDIFF --> BASETRACE["Two conjugates of one unit give a bound<br/>with cost m times the log of k m rad U"]
+    BASECOST --> BASETRACE
+    BASETRACE --> BASEQUOT["A comparison for arbitrary generators<br/>and height bounds throughout the orbit"]
+    BASEQUOT --> BASECOUNT["Exact inverse trace bounds the number<br/>of units in each field"]
+    YAOMIN --> BASEGAP["At fixed companion label and prime support<br/>a height gap bounds the number of triples"]
+    BASEDIFF --> BASEAPPROX["One candidate approximates conjugates<br/>of a target of bounded height"]
+    BASEGAP --> BASEPADE["Matching local data force uniqueness<br/>above a threshold for m at least five"]
+    BASEPADE --> BASEC23["A separate norm identity excludes a range<br/>for a cubic family at exponent 23"]
+    BASEC23 --> CUBSIEVE["Split primes and infinite places leave<br/>one exponent class for the pure powers"]
+    BASEPADE --> CUBUNIT["A cubic unit works for varying bases<br/>and all but six primes in an interval"]
+    CUBUNIT --> CUBRAM["A ramified exponent forces a trivial class<br/>and excludes every cube size in eight families"]
+    BASEAPPROX --> BASEPHASE["Retired · Clear both cubic phases and<br/>use polynomial contact alone"]
+    BASEAPPROX -.-> BASERAM["Unresolved here · Can we save one in the coefficient<br/>of the approximant height?"]
+    YAOSPLIT -.->|Need a weighted upper bound on retained primes| YAOCUT["An effective height cutoff<br/>would leave a finite search"]
+    H -->|Test the wider estimate on Nitaj’s cubic| CP["On the Cohn family the estimate forces<br/>a large product of new primes of multiplicity one"]
+    CP -.-> CH["Parked · Prove the wider height estimate<br/>along the Cohn family"]
+    M -->|Odd prime of multiplicity indivisible by p| FI5["Full mod-p image for every prime p ≥ 5<br/>excludes classical CM comparison forms"]
+    FI5 -->|Compare the actual torsion fields| FO["Fields at distinct odd primes are independent<br/>and the possible quadratic overlap is explicit"]
+    FO --> FT["Retired · Exclude additional bases from<br/>the division-field intersection"]
+    FI5 -->|Use the original powers when p is the sole witness| DA["An odd prime away from p is forced<br/>under explicit conditions on p and the even term"]
+    DA --> SW["Simultaneous witness failure requires<br/>a base-two Wieferich exponent"]
+    DA -->|Compare inertia and Frobenius| WF["A positive-density set of primes<br/>cannot divide the chosen base"]
+    SW -->|A distinct witness in the covered cases| WF
+    WF -.-> PF["Parked · Force an actual divisor of a base<br/>into its forbidden set"]
+    G --> EW["At a sufficiently large even-term exponent<br/>a distinct odd witness is forced"]
+    EW --> WF
+    G --> FX["Exact trace excludes both outside bases<br/>and gives a test for a divisor of the even base"]
+    FX --> FJ["The two Frobenius actions are compatible<br/>at a positive-density set of primes"]
+    FI5 --> FJ
+    FJ -.-> JB["Parked · Put a prime with both actions<br/>below the required bound"]
+    U --> FD["The three translates have one denominator<br/>with a factor coprime to every term"]
+    FD --> CDR["Retired · Lift the supplied roots between<br/>distinct terms using their size"]
+    FD --> CDT["Two terms with the same prime exponent p ≥ 5<br/>force a prime congruent to 1 modulo 3p in G"]
+    FD --> FR["Retired · Obtain a contradiction from the<br/>index three supplied by the natural lift"]
+    D -->|At least height| HR["A rational half gives R^35 &lt; H^22<br/>for every reduced signature"]
+    HR -->|If the radical target fails| FI
+    B -->|Two actual cubes at any height| TC["The even term has 2-adic valuation three<br/>and the marked point has no rational half"]
+    TC --> FI
+    FI --> QR["The three quartic ideal norms are the<br/>squares of the original terms"]
+    CF --> QR
+    QR --> QN["Retired · Carry the rational radical saving<br/>through all four norms"]
+    B -->|If the radical estimate fails| HB["The primes of any one base give<br/>an explicit height cutoff"]
+    HB --> PG["The largest prime in each base grows<br/>at an effective rate with the height"]
+    B -->|Order the largest prime factors of the three bases| BPM["Fixing the middle prime gives<br/>an effective height cutoff"]
+    BPM --> BPR["Two different bases contain growing primes<br/>at an effective iterated-logarithm rate"]
+    BPR -->|The radical is at least a fixed power of H| BPG["The middle prime is at least a constant<br/>times log log H"]
+    BPR -.-> BPQ["Parked · The same double-logarithmic rate<br/>for every primitive equality"]
+    B -->|Separate square and cube remainders| BPE["Either prime product gives an explicit<br/>bound for log log H"]
+    BPE -.-> BPK["Parked · Bound the height using only primes<br/>in both remainder products"]
+    BPE -->|Both products contain exclusive primes| BPI["Retired · Remove both kinds of ramification<br/>in a subfield of the sixth roots"]
+    RP -->|If the radical estimate fails| RW["Each cube base supplies primes that survive<br/>level lowering at the largest exponent"]
+    PG -->|Size relative to the exponent| RW
+    RW -->|Supplies the retained prime| WF
+    RW --> MF["Retired · Extract a further restriction<br/>from 3-torsion at a forced cube-base prime"]
+    FI --> MF
+    B -->|Primes of one base bounded| CAT["Height is bounded for a bounded root degree<br/>or equal companion exponents"]
+    CAT -.-> CDG["Parked · Remove the degree condition<br/>for distinct companion exponents"]
+    B -->|Large companion exponent product relative to log height| LPM["Large prime powers account for almost<br/>all of the logarithmic height in a term"]
+    LPM --> LWR["Large designated exponent products supply<br/>an odd retained prime in a companion"]
+    LWR -->|Supplies the retained prime| WF
+    B -->|Valuation of the even term| LPH["A bound for the two smallest exponents<br/>at every height and every dyadic depth"]
+    B -->|Nearly equal summands| LCG["The two largest exponents have a product<br/>bounded by log H times a logarithmic factor"]
+    LCG -.-> LCL["Parked · Remove the logarithmic factor<br/>when the exponent remainder grows"]
+    B -->|Bounded least signed inverse modulo H| FINV["A bounded or shared power exponent<br/>gives an effective height cutoff"]
+    FINV -.-> FINQ["Parked · Bound the height when all three<br/>power exponents grow independently"]
+    B -->|Adjoin the three roots on the diagonal cubic| CIN["The three coordinate inertia groups<br/>generate the full root extension"]
+    CIN --> GKL["Retired · Lift the generic cubic point<br/>through an isogeny using these roots"]
+    B -->|Remove fourth powers from all three terms| KFW["A prime at least five survives<br/>in a term with an odd reduced exponent"]
+    KFW --> KFI["At that prime inertia on the Frey<br/>8-torsion has order two or four"]
+    KFW -->|Bound the largest surviving prime| KHC["The least fourth-power factor above the cutoff<br/>gives a computable height bound"]
+    KHC -.-> KFH["Parked · Bound the height from<br/>the largest surviving prime alone"]
+    KFW -->|Use the power on the even term| KFO["A prime at least five with multiplicity<br/>indivisible by four lies on an odd term"]
+    KFO --> K4OT["Both odd terms admit exponents<br/>bounded in terms of P₄"]
+    KFO --> KQC["The odd terms give a real quadratic field<br/>ramified at one of these primes"]
+    KFI -->|Locate the quadratic field in the 8-division field| KQC
+    KQC -->|Apply the radical and height criteria| KRC["A ramified prime survives level lowering<br/>in the proved ranges"]
+    KRC -->|A retained prime in the covered placements| WF
+    KRC -.-> KRJ["Parked · Force a common prime<br/>for every least counterexample"]
+    B -->|Extract cubes from all three terms| CBF["Fixing the cube-free part gives finitely many<br/>heights across all exponents"]
+    B -->|Assign each cube-free prime to its term| CBM["Even cube-free products require a matrix<br/>kernel of dimension at least two"]
+    B -->|Use the rational cubic descent| CBR["Cube-free product 2540 is excluded<br/>although all its partitions pass locally"]
+    B -->|Use a nonconstant rational partition| CBD["All coefficient primes away from 3 can meet<br/>their required multiplicities simultaneously"]
+    B -->|Nonconstant partition and a large prime power in the index| CDF["Each term gains a distinct new prime<br/>whose first multiplicity persists"]
+    CDF -.-> CDI["Parked · Force a wrong multiplicity<br/>beyond a computable index"]
+    B -->|When one term is a fourth power| C4G["Each fixed pair of cube-free companions<br/>gives explicit genus-two curves"]
+    C4G -->|Coefficients 4 and 49 with 3 dividing the fourth-power root| C4F["The term carrying 2<br/>must be a fifth power"]
+    CBD -->|The 588 partition forces a fourth power| C4F
+    C4F -->|Exact descent on the remaining curve at 588| C4J["Retired · Rank-one Chabauty<br/>the Jacobian has rank two"]
+    C4G -->|For coefficients 4 and b squared| C4V["A square-class test at 2<br/>can force the fifth exponent"]
+    B -->|Use the squarefree part of each odd term| C2D["At depths seven and above both cubic factors<br/>have their targets' square classes at 2"]
+    C2D -->|A passing pair persists at unbounded depths| C2O["Retired · Bound every even depth<br/>using the two local square classes"]
+    B -->|Keep all three sixth-power-free coefficients| S6D["The diagonal sextic has ten elliptic<br/>factors over the rationals"]
+    S6D -->|A primitive two-power sum separates all ten factors| S6M["Retired · Force two rational maps to one<br/>elliptic curve from the coefficients alone"]
+    S6D -->|Use the point from any primitive sum with nonunit summands| S6T["Ten independent points give rank at least ten<br/>on the genus-ten Jacobian"]
+    S6T --> S6R["Retired · Apply classical Chabauty<br/>to this realized sextic"]
+    B -->|Odd right base and a large prime exponent| LQD["A class of order p or two distinct primes<br/>in the summand square roots"]
+    B -->|Odd right base, principal class and prime p at least five| LQM["Both summand powers split exactly<br/>with at most one correction by p"]
+    LQM -->|p divides neither summand base and C is itself a higher power| LQL["A smaller primitive Beal equality<br/>excludes this case at least height"]
+    LQM -.-> LQP["Parked · Bound the right exponent<br/>from the two squarefree parts"]
+    LQM --> LQS["The odd right base gives an exact<br/>signed test on each power"]
+    LQS --> LQR["Retired · Force a failed power test<br/>somewhere on every odd right base"]
+    CBF -.-> CBH["Parked · Compute a height cutoff<br/>for every cube-free product"]
+    B -->|Test cube-free parts supported on two and three| CBS["The rank and denominator tests reduce<br/>nine cube classes to two assignments"]
+    CBS -->|Modulo nine excludes both| CBQ["Every counterexample has a prime at least five<br/>left after removing cubes"]
+    C2L["Two genuine companion powers can pass<br/>all comparisons at the fixed coefficient primes"]
+    C2L --> C2F["Parked · Bound heights from<br/>those local comparisons alone"]
+    C2L -.-> C2G["Parked · Exclude a fixed global comparison<br/>when the target is prime to 6abp"]
+    M -.-> C2G
+    B -->|Two fixed cube-free parts and p divides its target base| C2P["The target exponent has<br/>a computable upper bound"]
+    B -->|Choose the unique even term| C2E["The pairing at 2 fixes one square class<br/>independently of the target depth"]
+    C2E --> C2S["Parked · Two powers can pass the tests<br/>at the fixed primes at every depth"]
+    B -->|Factor the signed cubic norm| C2I["Two valuations or one ideal class and one unit<br/>decide whether the cubic factor has a root"]
+    C2I --> C2H["One small term bounds the target exponent<br/>at two fixed cube-free parts"]
+    C2H -.-> C2U["Parked · Bound the target exponent when<br/>all three logarithmic sizes are close"]
+    C2I --> C2N["Parked · Force a root for every<br/>sufficiently large target exponent"]
+    M -->|Classical level and the trace at a removed three| C3R["The retained companion primes<br/>bound the target exponent"]
+    C3R -.-> C3P["Parked · Bound the exponent<br/>using only the two cube-free coefficients"]
+    B -->|At most one cube and a radical bound| C34R["A single prime survives<br/>both power removals"]
+    CBQ -->|Factor the signed sum of two cubes| C34T["Both kinds of prime divide<br/>the target of two cubes"]
+    B -->|Extract a cube or fourth power from each term| C34H["Both kinds occur on one term<br/>except at finitely many heights"]
+    C34H -.-> C34A["Parked · Exclude all remaining primitive<br/>three-power points on the mixed equations"]
+    B -->|Test all mixed coefficient assignments| C34M["Every failure puts distinct prime exponents<br/>on the even term and the odd multiple of three"]
+    C34T --> C34M
+    C34M -.-> C34A
+    C34M --> C34J["Three signed equations are excluded<br/>at every height"]
+    C34J -.-> C34A
+    CBQ -.-> PQL["Parked · Bound the largest exponent<br/>from the two forced primes"]
+    KFO -.-> PQL
+    CBQ -->|Both companions are cubes outside 2 and 3| PQB["The least cube witness gives<br/>an effective exponent bound"]
+    M -->|Two global powers and fixed witnesses| PQD["Both trace degrees can grow<br/>on every matching form"]
+    B -->|Two odd squares at least height| OSB["The even base has at least<br/>two distinct odd prime divisors"]
+    OSB -.-> OSQ["Parked · Exclude two odd squares<br/>for the remaining even bases"]
+    B -->|Product twice a square| BGD2["An odd prime divides each half at every height"]
+    BGD2 --> BGDESC["The half identities descend exactly when<br/>their multiplicities satisfy the gcd test"]
+    BGDESC -.-> BGDLOC["Parked · Force descent in the coprime case"]
+    C34R -.-> C34["Parked · Force one prime to survive<br/>both power removals at every height"]
+    LPH --> LDC["Retired · Full precision at 2 and the real sizes<br/>allow near sums with unbounded exponent ratio"]
+    LPM -->|The same examples pass the size estimates| LDC
+    FX -.-> FA["Parked · Force a divisor by excluding<br/>every smooth trace-two fibre at a short prime"]
+    WF --> RC["Retired · Force this divisor by<br/>companion-power reciprocity"]
+    B --> CG["The four-point factor has good reduction<br/>away from the signature primes and 2"]
+    CG --> RG["Retired · Recover the parameter from varying<br/>rank-two polarized moduli over Q"]
+    DA -.-> DP["Parked · Exclude the remaining cases<br/>where p is the only odd witness"]
+    CBQ --> GCDV["The prime multiplicities outside 2 and 3<br/>have gcd one or two"]
+    KFW --> GCDV
+    B --> SQD["At least height the whole product<br/>is nonsquare"]
+    GCDV --> SQM["If the gcd is two at least height, the even term<br/>is 2, 3 or 6 times a square"]
+    SQD --> SQM
+    SQM --> SNH["A power on the smaller even half<br/>can give a strict descent"]
+    SQM --> SNO["Three distinct orders place primes<br/>on the two halves and the odd leg"]
+    SNH -.-> GD1["Parked · Force a smaller three-power sum<br/>from a nonsplit square norm"]
+    SNO -.-> GD1
+    SQM --> ORT["The two orders give distinct roots at 2<br/>and a height bound when both are rational"]
+    ORT --> OCR["Retired · Identify the two roots<br/>to descend to a common point"]
+    B --> COF["Each signed companion factor meets<br/>the designated power only in 1 or p"]
+    COF -.-> BSD["Parked · Force a base divisor congruent<br/>to one modulo its own exponent"]
+    B -->|Two true powers pass every tested precision| COT["Retired · Detect the third power using<br/>only the primes of the candidate bases"]
+    BSD -.->|Need a retained witness and forbidden class| PF
+    B -->|Large common exponent beyond a chosen prime bound| FRC["The Frey curve matches a rational curve<br/>on an explicitly bounded list"]
+    FRC --> OPR["The exponent divides none of the terms<br/>and omitted odd primes have a lower bound"]
+    FRC -.-> FRG["Parked · Exclude nonisogenous curves<br/>with matching p-torsion"]
+    GCDV -->|Even depths above 3| TPW["At every height one pair has<br/>multiplicity gcd two"]
+    TPW -.-> PNS["Parked · Prove a pair gcd of one or two<br/>in all remaining nonsquare cases"]
+    B -->|Specified cube-free or squarefree part of the even term| ODP["The two odd terms give<br/>the two companion primes"]
+    GCDV -.->|If every pair has gcd greater than two| HSP["Parked · Prove a shared exponent survives<br/>on two whole terms"]
+    B -->|Unequal triples pass both tests| WCT["Retired · Force a shared exponent by congruences<br/>on the two complete summands"]
+    classDef question fill:#d9f4e9,stroke:#24624c,color:#123c2f,stroke-width:3px
+    GCDV -->|Every pair gcd exceeds two| RPF["The radical is less than six times<br/>the height to the power 23/385"]
+    RPF -->|Fixed curves| BFQ["Each radical quality bound leaves<br/>finitely many failure heights"]
+    BFQ -.-> RQH["Parked · Compute the height ceiling<br/>for every quality bound"]
+    RPF -->|Support bound| PQF["For H ≤ R¹⁴ a pair<br/>detects both labels"]
+    PQF -->|H ≤ R⁵| OWR["A companion prime survives<br/>away from the chosen prime label"]
+    OWR -->|H ≤ R³| RWP["The same pair supplies a reverse<br/>witness on the designated base"]
+    TPW --> MWP["The square branch supplies reciprocal<br/>prime witnesses at every height"]
+    BGD2 -->|Used at depth five| MWP
+    MWP --> SHCMP["At e ≥ 7 the division fields share<br/>only the cyclotomic field"]
+    SHCMP -.-> SHDEG["Parked · Bound one trace degree at 3"]
+    MWP --> ORSQ["Two odd squares give reciprocal<br/>primes at every height"]
+    EPG -->|Signed halves| ORSQ
+    ORSQ --> DSB
+    B -->|No shared label ≥ 5| DSB["A retained prime or two<br/>bounded exponents at fixed D"]
+    DSB --> WBA["A retained prime or two bounded<br/>exponents for every equality"]
+    GQB --> WBA
+    BSO --> WBA
+    WBA -->|Fix p and a bound L on retained primes| WHL["Above a computable height each term<br/>has a large prime of depth divisible by p"]
+    WHL -.-> WHP["Parked · Bound the largest outside prime<br/>on at least one whole term"]
+    WBA -->|A retained prime divides a companion| WCE["Every exponent on that companion<br/>is bounded in terms of p and L"]
+    WBA -->|No retained prime at this p| WCPX["Retired · Matching local curves prevent<br/>the same trace argument at p"]
+    WBA --> B3T["All three terms have bounded<br/>labels on total failure"]
+    B3T --> WTF["Even prime labels and shared primes<br/>force P(D) > 1.34 × 10¹⁶ on total failure"]
+    SW --> WTF
+    WTF --> W35["Every equality with prime labels ≤ 3510<br/>has a retained witness; ≤ 6.7 × 10¹⁵ leaves 3 cases"]
+    W35 -.-> SFB
+    B --> SC23["Second case p|ab of a²+b³=c^p excluded<br/>on density 1/2 (p|a or p|b), 3/4 (4|a, p|b), 1/4 (both)"]
+    W35 --> SC23
+    SC23 --> SC33["Second case p|ab of a³+b³=c^p<br/>excluded on density 1 of all primes"]
+    B --> SC33
+    SC33 --> FSC["p|c excluded for all p≥17 on a³+b³=c^p (full p|abc density 1)<br/>and density 1 on a²+b³=c^p (full p|abc density 1/4)"]
+    SC23 --> FSC
+    B --> F55["Unconditional 4|ab and level-400 elimination<br/>for a⁵+b⁵=c^n across all n≥2 via W^(-1) at level 100"]
+    FSC --> S77["For a⁷+b⁷=c^p: 7∤c ⇔ 4|ab (all n≥2), p∤H₇(a,b) (all p),<br/>and cross-branch second cases excluded on density 1"]
+    B --> S77
+    S77 --> U77["With BCDF Vol. II: unconditional 4|ab (all n≥2)<br/>and full density-1 p∤c exclusion for a⁷+b⁷=c^n"]
+    U77 --> T13["For a¹³+b¹³=c^n over Q(√13): unconditional 4|ab, 2∤c,<br/>E_{1,0} only, p∤φ₁₃, and density-1 p∤c (split + inert)"]
+    F55 --> T13
+    U77 --> A77["For a⁷+b⁷=c^p: ALL-PRIME p∤c (zero exceptions, p≥2)<br/>via J_7(a,b) vs CM J_7(0,1) (Hasse–Witt + Stickelberger)"]
+    F55 --> E11["Unconditional 4|ab for a¹¹+b¹¹=c^n (all n≥2)<br/>via twisted Type-2 curve & 2-dim Brandt space on (-1,-1)_K"]
+    T13 --> S35["For X⁵+Y³=Z^p (30∤Z, p∉P): all-prime p∤Z in (Z) & density 3/8,<br/>density-1 p∤Z overall & p∤XYZ for ghosts, all-prime p∤Y (7/8) in (Z)"]
+    A77 --> S35
+    E11 --> S35
+    OWR -.-> BPF["Parked · Force an incompatible base prime<br/>with unrestricted coefficients and level"]
+    RWP -.-> BPF
+    MWP --> WOS["One coordinate determines the p-part<br/>of the companion-root orders"]
+    WOS -.-> SWB["Parked · Force a prime one modulo the exponent<br/>on a base with reciprocal witnesses"]
+    SWB -.->|Need an incompatible Frobenius on that divisor| BPF
+    GCDV -->|Gcd two and fixed radical quality below six| SNF["Only finitely many heights occur<br/>on fixed hyperbolic equations"]
+    GCDV -->|Gcd two and a term is a fourth power| SNQ["Only finitely many heights occur<br/>even without a radical bound"]
+    SNQ --> S4R["The fourth power is the odd summand<br/>and the even summand is a cube"]
+    S4R --> S4E["No term is an eighth or twelfth power"]
+    S4R --> S4P["Every rational point gives 29<br/>so no fourth power occurs on this branch"]
+    S4P --> S4W["A fourth power forces an odd multiplicity<br/>above three on a companion term"]
+    S4P --> SQL["Square-branch labels are distinct odd primes<br/>and the largest is at least eleven"]
+    SQL --> SQ3["Every square-branch height exceeds<br/>the cube of its radical"]
+    SNF -->|Use the radical inequality| SQ3
+    SQ3 --> ODC["For H ≤ R³ some prime above three<br/>has odd multiplicity"]
+    ODC --> OPF["Each cutoff on the primes of odd multiplicity<br/>leaves only finitely many heights"]
+    B --> SFR["At fixed D and K below four,<br/>H ≤ Rᴷ bounds two exponents"]
+    SFR -->|H ≤ R³| OPF
+    SFR -.-> SFB["Parked · Bound two exponents at fixed<br/>squarefree part and unrestricted height"]
+    B --> SFH["At fixed squarefree part, bounded primes<br/>on one term give a height ceiling"]
+    B --> SFL["Retired · At most four quadratic moves<br/>can retain all three higher powers"]
+    B --> SFS["One prime on a summand may vary at odd<br/>prime-power heights in the proved range"]
+    B --> LPD["Qualifying divisors of an odd height index<br/>force distinct large primes on each summand"]
+    SFS -.-> SFP["Parked · Allow one large prime on any<br/>term at every height and exponent"]
+    B --> CDW["A large exponent on the even term must pass<br/>a quadratic or base-two test in the proved placements"]
+    CDW -.-> XDV["Parked · Bound two exponents when<br/>every large label divides a companion"]
+    B -->|Shared prime exponent in the proved placements| GQB["A prime of D is at least twice<br/>the shared exponent plus one"]
+    GQB -.-> GQP["Parked · Bound the shared exponent<br/>in the remaining placements"]
+    B --> BSL["A companion gives a level supported on 2D<br/>exactly when its outside depths are multiples of p"]
+    BSL --> BSO["A removed small prime bounds the label<br/>on its term in a successful comparison"]
+    BSL -.-> BSG["Parked · Force two successes<br/>when no two terms share a label"]
+    BSL -->|Both comparisons fail on a term with a small odd divisor| BTGP["As its exponent grows at fixed D,<br/>a prime on each companion must grow"]
+    BTGP -.-> BSM["Parked · Bound the exponent from<br/>the two modular traces"]
+    BTGP -.-> BQD["Parked · Bound the odd height exponent<br/>after factoring both summands"]
+    B -->|Two uncorrected pth-power factors at odd height| BQORD["An actual prime of the height base<br/>is one modulo 2p"]
+    B -->|One obstruction per summand in the mixed placement at p| BQCHAR["The prime on the Lehmer factor<br/>is at least twice p² minus one"]
+    B -->|At eligible divisors of an even or odd height base| BHFR["The height norm determines<br/>the Frey action at that divisor"]
+    BQORD --> BHOR["The sum of residue digits on the height base<br/>cancels a sum outside all three terms"]
+    BHFR -.-> BHTF["Parked · Force incompatible actions<br/>at the same height-base divisor"]
+    BHOR -.-> BHTF
+    B -->|At an admissible base divisor| BWLG["An exponent is bounded in terms of<br/>the residue order and divisor size"]
+    BWLG -.-> BWAD["Parked · Bound the order and divisor cost<br/>from the squarefree part alone"]
+    B --> BURAT["Powers and roots of the six ratios give<br/>at most fifteen pairs after rearrangement"]
+    BURAT -.-> BUNIT["Parked · Force another unit pair<br/>on the original three bases"]
+    B -->|Every prime p at least five| BISOR["The p+1 marked quotient pairs have rank p+1<br/>and their two norms sum to less than one"]
+    BISOR --> BISCT["Retired · Count marked quotient pairs<br/>to bound an exponent"]
+    LPH --> BFDT["Retired · Bound the two smallest labels from<br/>size estimates and the primes of 2D alone"]
+    B -->|Two distinct odd prime exponents| BHQC["The four factors give a point on a twist<br/>over a field of degree at most four"]
+    BHQC --> BHCQG["Retired · The least positive genus of<br/>a symmetry quotient grows with both labels"]
+    BHQC -->|Smaller prime p outside the fixed set| BHAIQ["Over the point's field every positive target genus<br/>is divisible by (q − 1)/2 for the larger prime q"]
+    B --> BIFM["The height has a finite multiplier list<br/>and each nonsplit summand leaves one real unit exponent"]
+    BIFM -.-> BQFM["Parked · Bound the smaller of the two<br/>remaining summand unit residues"]
+    BIFM -->|Both intrinsic roots exist for large distinct odd exponents| BEOC["Common primes obey both order conditions<br/>and their full powers multiply to at least E^(1/10)"]
+    BIFM --> BTNW["Each missing rth root contributes a fraction<br/>(r−1)/r to the unsigned norm"]
+    BTNW --> BUNRM["Retired · Taking the norm after adjoining a root<br/>counts primes with the wrong rational order"]
+    B --> BEGAP["At fixed N the even exponent grows at most<br/>as a constant times log log H"]
+    B --> BGDUB["The even term rules out a rational half<br/>for all four translates of the point"]
+    B --> BGLAB["At fixed N, bounding one actual exponent<br/>leaves finitely many heights at any rank"]
+    BGDUB -->|Rank one| BGRONE["At fixed N of rank one, finitely many heights<br/>remain with all three exponents free"]
+    BGLAB --> BGRONE
+    BGDUB --> BGKER["Retired · Bound depth at higher rank<br/>using rational nondivisibility alone"]
+    B --> BGSRT["Each odd prime q on the smaller summand<br/>bounds its exponent in terms of N and q"]
+    BGSRT --> BGSQS["At fixed N, unbounded heights require a square<br/>or twice a square with growing least odd prime"]
+    BGLAB --> BGSQS
+    BGSRT --> BGS2["Retired · Remove the prime 2 by changing<br/>the signs of the three roots"]
+    BGSQS -->|Smaller summand prime to 3| BGS3["All four signs have trace +2 at 3<br/>Untwisted rational elliptic targets are excluded"]
+    BGS3 -->|Larger summand divisible by 3 and 256| BG23T["The terms supply a twist matching the conductor<br/>and the local s-torsion at 2 and 3"]
+    BG23T --> BG23R["Retired · Exclude every target<br/>using only 2 and 3"]
+    BGS3 --> BGODP["An odd prime of N at least five divides<br/>the gap, the larger summand or the height"]
+    BGODP --> BGEND["At gap and height primes, the explicit twists<br/>can pass only at ±1 modulo 16 with a fourth root of 2"]
+    BG23T --> BGEND
+    BGODP -->|Endpoint prime 7 modulo 16 and irrational root ratio| BGCONJ["Different trace magnitudes at conjugate places<br/>exclude every invariant twist class"]
+    BGCONJ -.-> BGNATIVE["Parked · Exclude every comparison over the root field<br/>at a prime the equality actually forces"]
+    B -->|Odd prime in the squarefree part of X or H| BGCOMP["Controlling multiplicities on Y or the gap<br/>effectively bounds the companion exponent"]
+    BGCOMP --> BG3PR["Large exponents force three distinct large primes<br/>on the gap and the two other original terms"]
+    BG3PR -.-> BG2PO["Parked · Bound the exponent when<br/>both extra denominators retain primes"]
+    B -->|Odd height and large prime exponent p| BGGEXT["Reversing the summands after extraction<br/>changes the gap invariant from N to Np"]
+    BGGEXT --> BGXFER["Retired · Transfer the larger summand's prime<br/>to the smaller side at the original invariant"]
+    B -->|Odd principal height and prescribed support| BGSINT["A smooth descended coordinate can give<br/>a computable bound on the original height"]
+    B --> BGNOREAL["At a divisor of the designated term, only one<br/>conjugate curve has potentially good reduction"]
+    BGNOREAL --> BGISOD["Retired · Give the direct companion curve<br/>an isogenous model over a totally real field"]
+    ODC -->|Reciprocal sum below two thirds| OPE["The cutoff gives an explicit<br/>upper bound for the height"]
+    OPF -.-> OPH["Parked · Compute a height ceiling<br/>on the remaining equations"]
+    B -->|Within the proved height ranges| OPW["One companion prime has odd multiplicity<br/>indivisible by the designated exponent"]
+    OPW -->|Radical bounds and fixed-signature finiteness| OWF["In the cubic range only three smallest-label pairs<br/>can support unbounded failure heights"]
+    ODC -.-> OWU["Parked · Force a shared prime in<br/>the remaining cubic-range cases"]
+    RWP -.-> OWU
+    OPW --> NWR["Retired · The norm and ray classes alone<br/>allow base primes outside one modulo p"]
+    NWR -.-> OWD["Parked · Force a divisor one modulo p<br/>on the actual witnessed base"]
+    OWD -.->|Need incompatible Frobenius at that divisor| BPF
+    B --> FSS["A fourth power and another square<br/>cannot be the two summands"]
+    FSS -->|Factor both signs and use the power on the square root| FSO["The two odd terms lie on opposite sides<br/>and the cube base is divisible by six"]
+    FSO --> FCF["When eight divides the cube root<br/>two distinct primes divide the other square"]
+    FCF -.-> FCB["Parked · Bound the exponent of the<br/>complementary cubic power"]
+    BSD -.->|A divisor on the same base| BPF
+    B -->|Specified companion coefficients and exponent classes| FBT["The same prime is forced onto the base<br/>and excluded by the level-30 trace"]
+    B -->|Coprime companion labels| SCP["Scaling restores the two roots locally<br/>and any prime forced this way is below p⁴"]
+    GCDV -->|All pairs fail, two stripped squares, even term divisible by 64| ESG["The square-target curve has a rational<br/>5-isogeny and a point of order two"]
+    ESG -->|Exclude both marked placements| XTI["A detecting pair exists with two stripped<br/>squares and an even term divisible by 64"]
+    XTI -->|Use both shallow comparisons| EPG["With two stripped squares, failure forces<br/>an even fifth-power summand and an odd power height"]
+    EPG -.-> SLN["Parked · Exclude the remaining<br/>positive fifth-power equation"]
+    GCDV -->|All pairs fail and two stripped terms are cubes| CTP["Two distinct shared primes give two<br/>cubic targets on the same equality"]
+    CTP -->|One required level divides six| BCP["Two cubes outside six force<br/>a detecting pair at every height"]
+    BCP -->|No pair gcd in a failure is divisible by three| RPF
+    BCP -->|Three distinct primes in every remaining failure| WDP["Each term prime to six has two<br/>distinct whole prime exponents"]
+    WDP -->|Each label is its only odd witness| WQG["Both primes satisfy mutual congruences<br/>modulo their squares"]
+    WDP -.-> WRP["Parked · Force a different odd witness<br/>at one of the two whole prime exponents"]
+    class BASERAM question
+click B "../lean/Beal.lean"
+click SC "#a-smaller-sum-in-the-same-square-classes"
+click SM "#minimum-height-conic-descent"
+click CS "#fixed-primes-in-the-cube-free-and-squarefree-parts"
+click BM "#finite-brauer-conditions"
+click U "#the-cubic-point-from-the-three-terms"
+click D "#rational-halving-at-least-height"
+click Q "#fourth-powers-and-repeated-exponents"
+click M "#the-frey-discriminant-at-odd-base-primes"
+click EQ "#frey-subgroups-and-marked-halves"
+click FI "#full-mod-3-image"
+click CF "#conductor-of-the-marked-extension"
+click TR "#the-three-roots-in-the-marked-class-group"
+click KI "#ramification-at-the-third-exponent"
+click KN "#nontrivial-radicals-at-the-largest-exponent"
+click KT "#weighted-product-at-a-repeated-exponent"
+click KC "#combining-two-ramified-orderings"
+click KO "#exponent-bound-for-an-unramified-product"
+click RS "#selecting-an-exponent-by-finite-prime-tests"
+click KH "#a-height-bound-for-trivial-radicals"
+click CU "#excluded-cube-free-products"
+click RI "#irreducible-three-torsion-at-least-height"
+click SQ "#rational-two-isogeny-endpoints"
+click IS "#isogeny-descent-for-an-even-cube-or-power-of-two"
+click IT "#complete-rational-isogeny-test"
+click WR "#height-from-the-product-of-derivative-sizes"
+click K "#the-even-exponent-in-the-modular-degree"
+click W "#modular-degree-for-fixed-outside-exponents"
+click I "#bounded-trace-degree"
+click Y "#a-uniform-upper-bound-on-trace-degree"
+click Z "#one-deep-congruence-from-the-modular-degree"
+click O "#a-degree-bound-from-a-fixed-set-of-primes"
+click L "#finiteness-for-rational-halves"
+click V "#even-class-number-at-large-exponents"
+click N "#finite-prime-detection"
+click T "#the-two-boundary-forms-at-the-forced-prime-2"
+click C "#an-even-exponent-bound-with-an-outside-cube"
+click X "#a-bound-with-crossed-outside-primes"
+click R "#modular-reference-for-every-even-base"
+click G "#both-outside-primes-divide-the-even-base"
+click EB "#superelliptic-estimate-for-the-even-base"
+click E "#finiteness-with-an-elliptic-quotient"
+click J "#forcing-an-elliptic-quotient"
+click A "records/height-bound-for-three-exact-powers.json"
+click RP "#radical-margin-by-signature"
+click RD "#uniform-radical-margin"
+click SU "#power-s-unit-height-comparison"
+click CT "#counting-primitive-equalities-by-height"
+click CA "#forcing-many-primitive-equalities"
+click PS "#polynomial-substitutions-from-one-equality"
+click FS "#opposite-signs-at-the-full-level"
+click FC "#same-sign-full-level-congruences"
+click SW "#witnesses-for-all-three-exponents"
+click EW "#the-witness-at-the-even-exponent"
+click FX "#exact-traces-at-possible-base-divisors"
+click FA "#forcing-by-smooth-fibre-exclusion"
+click FJ "#two-frobenius-traces-at-one-prime"
+click JB "#small-prime-for-the-two-traces"
+click FD "#the-marked-fermat-cubic-denominator"
+click FR "#the-natural-index-three-on-the-fermat-cubic"
+click HR "#the-radical-at-a-rational-half"
+click TC "#two-cubes-and-rational-halving"
+click QR "#the-norms-of-the-four-halves"
+click QN "#the-radical-bound-from-four-norms"
+click HB "#height-from-the-primes-of-any-one-base"
+click PG "#prime-growth-in-each-base"
+click BPM "#height-from-the-primes-of-two-bases"
+click BPR "#prime-growth-in-two-different-bases"
+click BPG "#the-middle-prime-at-positive-radical-exponent"
+click BPQ "#a-linear-bound-for-the-middle-base-prime"
+click BPE "#height-from-either-prime-product"
+click BPK "#height-from-the-common-primes"
+click BPI "#removing-both-kinds-of-ramification"
+click GCDV "#the-common-exponent-outside-two-and-three"
+click SQD "#descent-from-three-square-terms"
+click SQM "#squarefree-parts-of-the-even-term-at-least-height"
+click SNH "#descent-through-the-smaller-even-half"
+click SNO "#three-prime-orders-on-a-square-norm"
+click GD1 "#odd-multiplicity-above-three-at-least-height"
+click ORT "#two-orders-of-quadratic-root-extraction"
+click OCR "#identifying-the-two-quadratic-roots"
+click COF "#companion-factors-at-the-designated-base"
+click COT "#power-tests-at-the-candidate-bases"
+click BSD "#a-divisor-congruent-to-one-on-its-own-base"
+click FRC "#finite-rational-comparison-curves"
+click OPR "#primes-omitted-from-the-comparison"
+click FRG "#excluding-the-rational-comparisons"
+click TPW "#two-terms-on-the-square-branch"
+click PNS "#two-terms-on-every-nonsquare-product"
+click ODP "#when-the-two-odd-terms-detect-the-exponents"
+click HSP "#a-shared-exponent-on-two-whole-terms"
+click WCT "#congruences-on-both-complete-summands"
+click RPF "#radical-when-all-three-pairs-fail"
+click RQH "#computing-the-height-at-bounded-radical-quality"
+click BFQ "#finite-heights-at-bounded-radical-quality"
+click PQF "#radical-when-all-three-pairs-fail"
+click OWR "#reciprocal-primes-on-two-terms"
+click RWP "#reciprocal-primes-on-two-terms"
+click MWP "#reciprocal-primes-on-the-square-branch"
+click SHCMP "#separate-division-fields-on-the-signed-halves"
+click SHDEG "#bounded-trace-degree-on-the-signed-halves"
+click ORSQ "#reciprocal-primes-from-two-odd-squares"
+click DSB "#two-bounded-exponents-on-disjoint-witness-failure"
+click WBA "#two-bounded-exponents-on-total-witness-failure"
+click WHL "#large-primes-on-each-whole-term"
+click WHP "#height-from-bounded-retained-primes"
+click WCE "#companion-exponent-from-a-retained-prime"
+click WCPX "#matching-curves-at-the-characteristic-prime"
+click K4OT "#odd-term-exponent-bounds"
+click ABCUT "#abc-probe-budget"
+click QNEW "#quartic-ordering"
+click MIXOT "#mixed-odd-bound"
+click MPAIR "#median-exponent-bound"
+click FINMED "#remainder-finiteness"
+click FINFOUR "#whole-fourth-bound"
+click FINONE "#one-remainder-bound"
+click FORMSI "#paired-remainder-forms"
+click TRPAIR "#joint-trace-boundary"
+click GLOBIMG "#quartic-global-images"
+click MIXCMPAIR "#mixed-global-images"
+click MIXDIV "#mixed-field-transfer"
+click YAODIV "#yao-division"
+click YAOLIFT "#yao-higher"
+click YAONORM "#yao-norm"
+click YAOSPLIT "#yao-split"
+click YAORAD "#yao-radical"
+click YAOMEDIAN "#a-linear-bound-for-the-middle-base-prime"
+click YAOMIN "#least-base-prime"
+click BASELOCAL "#base-local"
+click BASEORDER "#base-order"
+click BASETHREE "#base-three"
+click BASEDIFF "#base-diff"
+click BASECOST "#base-cost"
+click BASETRACE "#base-trace"
+click BASEQUOT "#base-quotient"
+click BASECOUNT "#base-count"
+click BASEGAP "#base-gap"
+click BASEAPPROX "#base-approx"
+click BASEPADE "#base-pade"
+click BASEC23 "#base-c23"
+click CUBSIEVE "#cubic-sieve"
+click CUBUNIT "#cubic-unit"
+click CUBRAM "#cubic-ramified"
+click BASEPHASE "#base-phase"
+click BASERAM "#approximation-question"
+click YAOCUT "#yao-split"
+click B3T "#all-three-exponents-on-total-witness-failure"
+click WTF "#wieferich-restrictions-on-total-witness-failure"
+click W35 "#retained-witnesses-through-exponent-3510"
+click SC23 "#second-case-density-for-2-3-p-and-3-4-p"
+click SC33 "#density-one-exclusion-for-the-second-case-of-two-cubes"
+click FSC "#full-second-case-exclusions-for-two-cubes-and-2-3-p"
+click F55 "#unconditional-4-divides-ab-and-level-400-elimination-for-5-5-p"
+click S77 "#local-dichotomy-and-second-case-exclusions-for-7-7-p"
+click U77 "#unconditional-4-divides-ab-and-full-second-case-exclusion-for-7-7-n"
+click T13 "#unconditional-4-divides-ab-2-nmid-c-and-second-case-exclusion-for-13-13-n"
+click A77 "#all-prime-exclusion-of-p-dividing-c-for-7-7-p"
+click E11 "#unconditional-4-divides-ab-for-11-11-n"
+click S35 "#second-case-exclusions-for-3-5-p-away-from-30-dividing-z"
+click BPF "#forcing-a-prime-at-unrestricted-level"
+click WOS "#orders-on-the-witnessed-square-base"
+click SWB "#order-on-a-reciprocally-witnessed-base"
+click SNF "#finite-heights-on-the-square-branch"
+click SNQ "#finite-heights-on-the-square-branch"
+click S4R "#fourth-powers-on-the-square-branch"
+click S4E "#fourth-powers-on-the-square-branch"
+click S4P "#fourth-powers-on-the-square-branch"
+click S4W "#fourth-powers-on-the-square-branch"
+click SQL "#the-square-branch-above-the-cube-of-the-radical"
+click SQ3 "#the-square-branch-above-the-cube-of-the-radical"
+click ODC "#the-square-branch-above-the-cube-of-the-radical"
+click OPF "#bounding-the-primes-of-odd-multiplicity"
+click SFR "#two-exponents-below-a-fixed-radical-quality"
+click SFB "#two-exponents-at-unrestricted-height"
+click SFH "#height-from-the-primes-on-one-term"
+click SFL "#iteration-by-dyadic-quadratic-moves"
+click SFS "#one-large-prime-on-a-summand-at-odd-height"
+click LPD "#height-index-divisors-force-distinct-primes"
+click SFP "#one-unrestricted-prime-in-all-placements"
+click CDW "#congruences-at-exponents-dividing-the-other-terms"
+click XDV "#bounding-labels-that-divide-other-terms"
+click GQB "#bounding-a-shared-exponent"
+click GQP "#the-remaining-shared-exponent-placements"
+click BSL "#when-a-companion-gives-a-bounded-level"
+click BSO "#a-small-prime-in-a-square-target-comparison"
+click BSG "#two-bounded-levels-on-disjoint-exponents"
+click BTGP "#prime-growth-on-both-companions"
+click BSM "#two-traces-at-growing-levels"
+click BQD "#a-bounded-level-on-the-smaller-sum"
+click BQORD "#order-primes-on-the-height-base"
+click BQCHAR "#a-constraint-modulo-the-square-of-the-height-exponent"
+click BHFR "#the-frey-action-at-a-height-base-divisor"
+click BHOR "#reciprocity-on-the-height-base"
+click BHTF "#a-conflict-at-a-height-base-divisor"
+click BWLG "#the-exponent-at-an-admissible-base-divisor"
+click BWAD "#controlling-the-whole-base-order"
+click BURAT "#the-six-ratios-and-their-roots"
+click BUNIT "#another-unit-pair-on-the-original-bases"
+click BISOR "#the-rank-of-the-marked-frey-quotients"
+click BISCT "#counting-the-marked-frey-quotients"
+click BFDT "#the-combined-height-and-prime-factor-tests"
+click BHQC "#the-point-on-the-four-factor-curve"
+click BHCQG "#bounded-genus-from-four-factor-symmetries"
+click BHAIQ "#target-genera-at-the-smaller-exponent"
+click BIFM "#multipliers-of-the-three-factor-ratios"
+click BQFM "#a-fixed-multiplier-on-one-summand"
+click BEOC "#common-primes-on-the-even-term"
+click BTNW "#the-rational-part-of-the-trace-norm"
+click BUNRM "#taking-the-norm-after-adjoining-a-root"
+click BEGAP "#the-even-exponent-on-the-summand-gap-curve"
+click BGDUB "#rational-halves-on-the-summand-gap-curve"
+click BGLAB "#one-bounded-exponent-on-the-summand-gap-curve"
+click BGRONE "#rank-one-on-the-summand-gap-curve"
+click BGKER "#rational-nondivisibility-at-higher-rank"
+click BGSRT "#an-odd-prime-on-the-smaller-summand"
+click BGSQS "#the-remaining-smaller-summands-at-fixed-n"
+click BGS2 "#removing-two-with-the-three-root-differences"
+click BGS3 "#the-marked-trace-at-three"
+click BG23T "#the-local-twist-on-the-even-larger-summand"
+click BG23R "#the-two-place-test-for-a-global-comparison"
+click BGODP "#an-odd-prime-on-the-gap-or-a-companion"
+click BGEND "#the-signed-traces-at-an-endpoint"
+click BGCONJ "#the-signed-traces-at-an-endpoint"
+click BGNATIVE "#a-comparison-over-the-root-field"
+click BGCOMP "#a-companion-bound-from-either-second-denominator"
+click BG3PR "#three-large-primes-including-one-on-the-gap"
+click BG2PO "#two-uncontrolled-companion-denominators"
+click BGGEXT "#ordering-after-height-extraction"
+click BGXFER "#transferring-the-larger-summands-prime"
+click BGSINT "#height-from-a-descended-coordinate"
+click BGNOREAL "#conjugate-reductions-on-the-direct-companion-curves"
+click BGISOD "#a-real-isogenous-companion-curve"
+click BGD2 "#odd-primes-on-both-twice-square-halves"
+click BGDESC "#exact-descent-from-the-twice-square-halves"
+click BGDLOC "#descent-in-the-coprime-half-case"
+click OPE "#bounding-the-primes-of-odd-multiplicity"
+click OPH "#computing-height-from-odd-multiplicity-primes"
+click OPW "#one-prime-for-both-multiplicity-tests"
+click OWF "#one-prime-for-both-multiplicity-tests"
+click OWU "#a-shared-prime-throughout-the-cubic-range"
+click NWR "#replacing-the-primes-of-the-norm-ideal"
+click OWD "#a-prime-divisor-on-the-actual-witnessed-base"
+click FSS "#a-fourth-power-and-a-square-as-summands"
+click FSO "#fourth-power-square-and-even-cube"
+click FCF "#the-two-complementary-sextic-powers"
+click FCB "#the-exponent-of-the-complementary-cubic-power"
+click FBT "#a-forced-divisor-at-level-thirty"
+click SCP "#which-primes-can-be-forced-locally"
+click EPG "#pair-detection-with-two-stripped-squares"
+click ESG "#the-required-rational-isogeny"
+click XTI "#pair-detection-with-two-stripped-squares"
+click SLN "#the-remaining-split-fifth-power"
+click CTP "#the-two-cubic-targets"
+click BCP "#the-two-cubic-targets"
+click WDP "#two-whole-prime-exponents"
+click WQG "#two-whole-prime-exponents"
+click WRP "#two-whole-prime-exponents"
+click RW "#retained-primes-from-the-cube-bases"
+click MF "#mod-three-at-a-forced-cube-base-prime"
+click CAT "#the-joint-root-degree-and-height"
+click CDG "#unrestricted-height-from-one-base"
+click LPM "#large-prime-powers-in-each-term"
+click LWR "#retained-primes-from-large-exponent-products"
+click LPH "#height-and-the-two-smallest-exponents"
+click LDC "#full-precision-at-two-and-the-real-sizes"
+click JMD "#joint-divisor-of-the-modular-degree"
+click JMS "#size-of-the-modular-degree-divisor"
+click CDR "#short-root-transfer-at-the-cubic-denominator"
+click CDT "#a-detecting-prime-for-a-repeated-exponent"
+click LCG "#largest-exponents-at-near-equal-summands"
+click LCL "#linear-bound-with-growing-exponent-remainder"
+click FINV "#height-at-a-bounded-inverse-denominator"
+click FINQ "#bounded-inverse-with-independent-exponents"
+click CIN "#ramification-after-adjoining-the-three-power-roots"
+click GKL "#generic-isogeny-descent-on-the-cubic"
+click KFW "#a-prime-survives-fourth-powers"
+click KFI "#ramification-on-the-frey-eight-torsion"
+click KHC "#height-from-the-fourth-power-factors"
+click KFH "#effective-height-from-the-surviving-primes-alone"
+click KFO "#a-fourth-power-witness-on-an-odd-term"
+click KQC "#the-real-quadratic-field-from-the-odd-terms"
+click KRC "#where-a-ramified-prime-survives-level-lowering"
+click KRJ "#a-common-prime-in-every-least-counterexample"
+click CBF "#finiteness-at-a-fixed-cube-free-product"
+click CBR "#cube-free-product-2540"
+click CBD "#coefficient-prime-multiplicities-in-a-rational-partition"
+click CDF "#three-distinct-new-primes-on-the-marked-cubic"
+click CDI "#an-index-bound-from-first-prime-multiplicities"
+click C4G "#genus-two-covers-with-a-fourth-power"
+click C4F "#a-fifth-power-for-coefficients-4-and-49"
+click C4J "#rank-one-chabauty-at-588"
+click C4V "#the-square-class-at-two-for-varying-coefficients"
+click C2D "#the-two-square-classes-above-depth-six"
+click C2O "#a-depth-ceiling-from-the-two-odd-targets"
+click S6D "#the-ten-elliptic-factors-of-the-diagonal-sextic"
+click S6M "#two-maps-from-the-sextic-coefficients"
+click S6T "#ten-independent-points-on-the-diagonal-sextic"
+click S6R "#classical-chabauty-on-the-primitive-sextic"
+click LQD "#the-two-primes-at-an-odd-right-base"
+click LQM "#two-complementary-powers-at-an-odd-right-base"
+click LQL "#a-smaller-equality-with-both-summand-exponents"
+click LQP "#a-cutoff-from-two-squarefree-parts"
+click LQS "#signed-power-tests-at-an-odd-right-base"
+click LQR "#universal-failure-at-an-odd-right-base"
+click CBS "#cube-free-parts-supported-on-two-and-three"
+click CBQ "#a-prime-beyond-three-in-every-cube-free-product"
+click C2L "#local-comparisons-at-two-fixed-cube-free-parts"
+click C2G "#global-match-on-a-target-prime-to-six-and-its-exponent"
+click C2P "#a-target-exponent-dividing-its-own-base"
+click C2E "#the-weil-pairing-at-the-unique-even-term"
+click C2S "#an-exponent-bound-from-the-even-term-pairing"
+click C2F "#finiteness-from-the-coefficient-primes-alone"
+click C2I "#the-root-criterion-for-the-cubic-factor"
+click C2N "#a-root-for-every-large-target-exponent"
+click C3R "#retained-companion-primes-at-a-target-divisible-by-three"
+click C3P "#an-exponent-bound-from-the-two-coefficients-alone"
+click C34R "#a-common-prime-from-the-radical"
+click C34T "#both-kinds-of-prime-on-a-two-cube-target"
+click C34H "#cubes-and-fourth-powers-outside-a-finite-prime-set"
+click C34M "#mixed-power-assignments"
+click C34 "#one-prime-for-both-power-tests-at-every-height"
+click C34A "#same-term-exceptions"
+click C34J "#three-mixed-equations-excluded-at-every-height"
+click PQL "#two-witness-exponent-bound"
+click PQB "#exponent-bounds-at-the-least-witnesses"
+click PQD "#trace-degrees-at-fixed-witnesses"
+click C2H "#a-small-term-bounds-the-cubic-target-exponent"
+click C2U "#the-cubic-unit-bound-for-terms-of-similar-size"
+click CBM "#even-cube-free-products-excluded-by-the-matrix"
+click CBH "#an-effective-height-for-every-cube-free-product"
+click OSB "#two-odd-primes-in-the-even-base"
+click OSQ "#excluding-two-odd-squares"
+click P "#the-common-lift-modulo-p-squared"
+click H "../proofs/FullConjecture.md#a-height-estimate-that-would-suffice"
+click HC "#height-from-three-prime-supports"
+click F "#height-and-radical"
+click CP "#new-primes-in-cohns-doubling-factors"
+click FI5 "#full-residual-image-at-every-prime-at-least-five"
+click DA "#an-odd-prime-away-from-the-largest-exponent"
+click WF "#prime-divisors-excluded-from-the-designated-base"
+click PF "#forcing-a-forbidden-base-divisor"
+click RC "#companion-reciprocity-for-forbidden-divisors"
+click CG "#signature-only-good-reduction"
+click RG "#rank-two-inertia-at-rational-cusps"
+click DP "#the-exponent-as-sole-odd-witness"
+click FO "#the-frey-division-field-intersection"
+click FT "#a-base-exclusion-from-the-intersection"
+click CH "#the-height-bound-on-nitajs-cubic"

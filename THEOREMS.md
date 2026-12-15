@@ -1,9 +1,11 @@
-# Active Theorem Index
+# Theorem index and historical questions
 
-Generated from [research/records](research/records/) by `tools/generate_manifest.py`. Structured dependency and file-cone data is stored in [research/manifest.json](research/manifest.json).
+Generated from [research/records](research/records/) by `tools/generate_manifest.py`. See the [archive overview](README.md) and [file index](research/manifest.json).
 
-- **Records:** 599 total — 496 `proved`, 45 `open`, 5 `bounded`, 42 `inconclusive`, 11 `refuted`
-- **Active proved dependency cone:** 305 proof notes (`proofs/`), 131 Lean files (`lean/`), 176 verification scripts (`scripts/`), 7 data files (`data/`)
+OpenAI proved Beal’s conjecture. Here `proved` means a result under the recorded assumptions. An `open` entry identifies an argument left incomplete in this archive. Follow the record for the full claim and the scope of any Lean proof.
+
+- **Records** · 599 total — 496 `proved`, 45 `open`, 5 `bounded`, 42 `inconclusive`, 11 `refuted`
+- **Files used by proved records** · 305 proof notes (`proofs/`), 131 Lean files (`lean/`), 176 verification scripts (`scripts/`), 7 data files (`data/`)
 
 ## Quick verification
 
@@ -13,7 +15,7 @@ uv run --with-requirements research/requirements.txt python -B tools/verify_rese
 python3 -B tools/generate_manifest.py --check
 ```
 
-## Active Proved Results
+## Results under the recorded assumptions
 
 ### Signature (3, 5, p) (3)
 
@@ -546,7 +548,7 @@ python3 -B tools/generate_manifest.py --check
 | `why-the-three-ideal-roots-do-not-distinguish-the-third-power` | The rational ideal roots from exact powers are principal, and the three marked ideals from the signed differences yield the same class under the existing relations. | [record](research/records/why-the-three-ideal-roots-do-not-distinguish-the-third-power.json) · [PrimitiveCubicPoint.md](proofs/PrimitiveCubicPoint.md) · [catalogue](Results.md#why-the-three-ideal-roots-do-not-distinguish-the-third-power) |
 | `witt-ratio-polynomial-clearance` | Some b in R evaluates under every f:R→S to f(Z₀)^L times the polynomial at any ratios satisfying f(Z)^w_i Y_i=f(X_i) at length m+1. For S of characteristic p this b scales by t^L… | [record](research/records/witt-ratio-polynomial-clearance.json) · [WittTransport.md](proofs/WittTransport.md) · [WittTransport.lean](lean/WittTransport.lean) · [catalogue](Results.md#clearing-a-polynomial-in-witt-ratios) |
 
-## Open Frontier Targets (45)
+## Questions left by these methods (45)
 
 | Record | Question / Target | Remaining gap | Links |
 | --- | --- | --- | --- |
@@ -596,7 +598,7 @@ python3 -B tools/generate_manifest.py --check
 | `uniform-integer-derivative-ratio` | Does M/M_* tend effectively to one uniformly over primitive three-power equalities? | Control the compatible first-layer residues relative to Hν/(Rσ) for the surviving large cube primes, including possible simultaneous constr… | [record](research/records/uniform-integer-derivative-ratio.json) · [PowerWronskian.md](proofs/PowerWronskian.md) · [WronskianLifts.md](proofs/WronskianLifts.md) · [catalogue](Results.md#large-prime-coordinates-on-wronskian-layers) |
 | `unramified-combinations-of-binomial-factor-ratios` | If the factor ratio has no root, can its conjugates give an unramified extension? | The kernel is now computable at the point. For example full translations with gcd(k,Z)>1 force zero kernel, whereas gcd(k,Z)=1 with a v_m(U… | [record](research/records/unramified-combinations-of-binomial-factor-ratios.json) · [BinomialFactorOrders.md](proofs/BinomialFactorOrders.md) · [BinomialRatioInertia.md](proofs/BinomialRatioInertia.md) · [catalogue](Results.md#order-primes-from-a-binomial-factor-root) |
 
-## Bounded, Inconclusive, and Refuted Archive (58)
+## Finite checks, inconclusive tests and refutations (58)
 
 <details>
 <summary>Show 58 non-proved records (dead ends, refuted guesses, and finite bounds)</summary>

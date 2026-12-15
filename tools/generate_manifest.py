@@ -209,18 +209,22 @@ def build_outputs() -> tuple[str, str]:
         grouped[_classify_programme(rec)].append(rec)
 
     lines = [
-        "# Active Theorem Index",
+        "# Theorem index and historical questions",
         "",
         "Generated from [research/records](research/records/) by `tools/generate_manifest.py`. "
-        "Structured dependency and file-cone data is stored in [research/manifest.json](research/manifest.json).",
+        "See the [archive overview](README.md) and [file index](research/manifest.json).",
         "",
-        f"- **Records:** {len(records_by_id)} total — "
+        "OpenAI proved Beal’s conjecture. Here `proved` means a result under the recorded assumptions. "
+        "An `open` entry identifies an argument left incomplete in this archive. "
+        "Follow the record for the full claim and the scope of any Lean proof.",
+        "",
+        f"- **Records** · {len(records_by_id)} total — "
         f"{outcome_counts.get('proved', 0)} `proved`, "
         f"{outcome_counts.get('open', 0)} `open`, "
         f"{outcome_counts.get('bounded', 0)} `bounded`, "
         f"{outcome_counts.get('inconclusive', 0)} `inconclusive`, "
         f"{outcome_counts.get('refuted', 0)} `refuted`",
-        f"- **Active proved dependency cone:** "
+        f"- **Files used by proved records** · "
         f"{len(active_cone['proofs'])} proof notes (`proofs/`), "
         f"{len(active_cone['lean'])} Lean files (`lean/`), "
         f"{len(active_cone['scripts'])} verification scripts (`scripts/`), "
@@ -234,7 +238,7 @@ def build_outputs() -> tuple[str, str]:
         "python3 -B tools/generate_manifest.py --check",
         "```",
         "",
-        "## Active Proved Results",
+        "## Results under the recorded assumptions",
         "",
     ]
 
@@ -268,7 +272,7 @@ def build_outputs() -> tuple[str, str]:
         lines.append("")
 
     lines.extend([
-        f"## Open Frontier Targets ({len(open_recs)})",
+        f"## Questions left by these methods ({len(open_recs)})",
         "",
         "| Record | Question / Target | Remaining gap | Links |",
         "| --- | --- | --- | --- |",
@@ -281,7 +285,7 @@ def build_outputs() -> tuple[str, str]:
     lines.append("")
 
     lines.extend([
-        f"## Bounded, Inconclusive, and Refuted Archive ({len(archive_recs)})",
+        f"## Finite checks, inconclusive tests and refutations ({len(archive_recs)})",
         "",
         "<details>",
         f"<summary>Show {len(archive_recs)} non-proved records (dead ends, refuted guesses, and finite bounds)</summary>",

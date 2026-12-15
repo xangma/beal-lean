@@ -4,7 +4,7 @@
 
 Source coverage includes 289 records with direct web links, 274 with file leads only and 36 without either. See the [method review](METHODS.md) for the original gaps. None of these counts measures originality.
 
-Each question opens the full claim with its assumptions, evidence and remaining gap. Read the outcome under those assumptions. A proof of a conditional statement, a failed test and a verified identity have different implications. The topic grouping is heuristic. No outcome establishes novelty. See [the priority review](PRIOR-ART.md) and [the list of candidates](CONTEXT.md).
+[OpenAI proved Beal’s conjecture](../proofs/BealComparison.md). An open entry marks a question left by a particular approach. Each question opens the full claim with its assumptions, evidence and remaining gap. Read the outcome under those assumptions. A proof of a conditional statement, a failed test and a verified identity have different implications. The topic grouping is heuristic. No outcome establishes novelty. See [the priority review](PRIOR-ART.md) and [the list of candidates](CONTEXT.md).
 
 The evidence column reflects each record’s own scope. “Part” means that kind of evidence only supports a step. The source column gives direct web references first. Where none are recorded, “file” gives leads from associated proof notes or code, which may discuss other claims. “Method” links to a separately researched comparison. A dash marks an outstanding gap. Follow related records for inherited dependencies.
 

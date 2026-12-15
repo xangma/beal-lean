@@ -66,7 +66,8 @@ def outputs():
             direct[url].add(key)
     for pattern in ("README.md", "Results.md", "proofs/*.md", "lean/*.lean", "scripts/*",
                     "research/PRIOR-ART.md", "research/DESCENT-SOURCES.md", "research/CONTEXT.md",
-                    "research/README.md", "research/METHODS.md", "lakefile.toml"):
+                    "research/README.md", "research/METHODS.md", "research/HISTORY.md",
+                    "research/ROUTES.md", "research/REPRODUCE.md", "lakefile.toml"):
         for path in sorted(ROOT.glob(pattern)):
             if path.is_file():
                 for url in urls(path.read_text()):
@@ -107,7 +108,8 @@ def outputs():
     counts = Counter(r["outcome"] for r in rows)
     counts_text = " · ".join(f"{n} {status}" for status, n in counts.most_common())
     index = ["# Claims and investigations", "", f"**{len(rows)} records** · {counts_text}", "",
-             "Each question opens the full claim with its assumptions, evidence and remaining gap. "
+             "[OpenAI proved Beal’s conjecture](../proofs/BealComparison.md). An open entry marks a question "
+             "left by a particular approach. Each question opens the full claim with its assumptions, evidence and remaining gap. "
              "Read the outcome under those assumptions. A proof of a conditional statement, a failed "
              "test and a verified identity have different implications. The topic grouping is heuristic. "
              "No outcome establishes novelty. See [the priority review](PRIOR-ART.md) and "
