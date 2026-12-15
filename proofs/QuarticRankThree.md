@@ -9,18 +9,22 @@
 | 31 | 1 | 1 | 2 |
 | 71 | 44059 | 1107503003 | 9810 |
 
-Neither permits $WY^2=U^a$ for integer $U$ and $a\ge3$, since $W\nmid Y$. Together with the [earlier prime exclusions](QuarticTracePower.md#scope) and [rank-one cases](QuarticChabauty.md), this excludes every primitive Beal sum $V^4+U^a=Z^5$ with $Z$ even and $\operatorname{sf}(U^a)<128$, for all $a\ge3$ at any height. The classification of arbitrary $Y$ here concerns just the two rows.
+Here $W$ is a coefficient. If $WY^2=U^a$ with $a\ge3$, every prime dividing the squarefree part $W=\operatorname{sf}(U^a)$ must divide $Y$. Neither row passes that test. Together with the [earlier prime exclusions](QuarticTracePower.md#scope) and [rank-one cases](QuarticChabauty.md), this excludes every primitive Beal sum $V^4+U^a=Z^5$ with $Z$ even and $\operatorname{sf}(U^a)<128$, for all $a\ge3$ at any height. The classification of arbitrary $Y$ here concerns just the two rows.
+
+**Why the list is complete.** The [elliptic Chabauty method](https://doi.org/10.1515/crll.2003.076) tests a rational slope against the logarithms of global points on an elliptic curve over a number field. Here the field has degree five and the curve has rank three. The three completions above $W$ give five scalar coordinates. Three independent global points give two linear constraints on these coordinates, even without knowing generators of the full group. The [local calculation](#from-a-finite-calculation-to-all-slopes) leaves just $-1$ at 31 and $-373/409$ at 71. [Recovering the triples](#recovering-the-triples) then uses coprimality.
+
+The [precision check](#exact-arithmetic-and-precision) explains how the finite residue tables and lifting obstruction checked in Lean combine with the field computations and the written logarithm argument.
 
 ## The elliptic curves and their ranks
 
-Write $p=W$. Use the [trace construction](QuarticDescent.md#the-curve-of-global-directions) with $s^2=-p$, $\lambda=(a+s)/(a-s)$, $\beta^5=\lambda$, $k=j^{-1}\bmod 5$ in $[1,4]$, $\xi=2^c(\beta+\beta^{-1})$, $F=\mathbb Q(\xi)$, $L=\beta^k+\beta^{-k}$ and $M=s(\beta^k-\beta^{-k})$. Here $a$ in the definition of $\lambda$ is a field parameter.
+Write $p=W$ and let $j$ be the class number of $\mathbb Q(\sqrt{-p})$. Use the [trace construction](QuarticDescent.md#the-curve-of-global-directions) with $s^2=-p$, $\lambda=(a+s)/(a-s)$, $\beta^5=\lambda$, $k=j^{-1}\bmod 5$ in $[1,4]$, $\xi=2^c(\beta+\beta^{-1})$, $F=\mathbb Q(\xi)$, $L=\beta^k+\beta^{-k}$ and $M=s(\beta^k-\beta^{-k})$. Here $a$ in the definition of $\lambda$ is a field parameter.
 
 | $p$ | $j$ | $c$ | $a$ | polynomial of $\xi$ |
 |---|---|---|---|---|
 | 31 | 3 | 1 | 1 | $x^5-20x^3+80x+60$ |
 | 71 | 7 | 2 | 21 | $x^5-80x^3+1280x-1480$ |
 
-The trace unit $u$ is the unique surviving choice at both primes. At 71 the first of the two initial choices fails the [local square test](QuarticDescent.md#chabauty-at-a-prime-dividing-w). The same local chart gives $A_1\ne0$ and $z=B_1/A_1\in\mathbb Q\cap\mathbb Z_p$ with
+In each field a single unit $u$ survives as a representative of the trace modulo squares, so $2(LA_1+MB_1)/u$ must be a square in $F$. At 71 the first of the two initial choices fails the [local square test](QuarticDescent.md#chabauty-at-a-prime-dividing-w). The same local chart gives $A_1\ne0$ and $z=B_1/A_1\in\mathbb Q\cap\mathbb Z_p$ with
 $$
  V^2\pm Ys=\lambda^k(A_1+sB_1)^5 .
 $$

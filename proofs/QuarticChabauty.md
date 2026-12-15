@@ -2,22 +2,28 @@
 
 [Rank record](../research/records/rank-one-in-two-quintic-trace-fields.json) · [Exclusion record](../research/records/two-quintic-exclusions-by-elliptic-chabauty.json) · [Lean](../lean/QuarticChabauty.lean) · [Replay](../scripts/verify_quartic_chabauty.py)
 
-**Subsequent result.** The [rank-three argument](QuarticRankThree.md) settles the remaining quintic cases $W=31,71$.
-
 **Theorem.** For $W=7$ or $111$, there are no positive integers $V,Y,Z$ satisfying
 $$
              V^4+WY^2=Z^5,\qquad Z\text{ even},\quad \gcd(V,WY)=1 .
 $$
-This includes every exponent $a\ge3$ in $WY^2=U^a$. We will allow arbitrary $Y$ throughout. We use the trace curve and the first descent in [Global directions](QuarticDescent.md). The previous exponent sieve and its deep congruences are unnecessary here.
+There is no power condition on $WY^2$. For comparison, [Pacetti and Villagra Torcomian, Theorem 7.3](https://arxiv.org/pdf/2007.11486#page=33) treat $x^4+7y^2=z^p$ for primes $p>349$. The exponent here is five.
+
+**Why rank one helps.** The [trace construction](QuarticDescent.md) maps a putative triple to a point on an elliptic curve over a quintic field. Its abscissa depends on one rational slope $z$. We use [elliptic Chabauty](https://doi.org/10.1515/crll.2003.076) to test which slopes can give global points. A second descent gives rank one in each field. Hence the logarithms of global points are rational multiples of a single logarithm. At a place above 7 or 37 this forces one slope, and [primitivity rules it out](#returning-to-primitive-integers).
+
+The [verification notes](#verification-scope) separate the Lean checks of the finite tables and identities from the number-field computations and the written descent and logarithm arguments. The [cases 31 and 71](QuarticRankThree.md) require a rank-three comparison.
 
 ## From the equation to an elliptic point
 
-Use the same $s^2=-W$, $\lambda=\omega/\bar\omega$, $k$, quintic $F$, forms $L,M$ and unit $u$ as in [the construction](QuarticDescent.md#the-curve-of-global-directions). The generator $\xi$ of $F$ used in all tables has polynomial
+Put $s^2=-W$ and let $j$ be the class number of $\mathbb Q(s)$. For the [chosen prime](QuarticTraceUnits.md#fixing-the-field) $\mathfrak p$ above two, take $(\omega)=\mathfrak p^j$, $\lambda=\omega/\bar\omega$, $\beta^5=\lambda$ and $1\le k\le4$ with $kj\equiv1\bmod5$. The [trace construction](QuarticDescent.md#the-curve-of-global-directions) uses
+$$
+ F=\mathbb Q(\beta+\beta^{-1}),\qquad L=\beta^k+\beta^{-k},\qquad M=s(\beta^k-\beta^{-k}).
+$$
+The generator $\xi$ of $F$ used in all tables has polynomial
 $$
  g_7(T)=T^5-20T^3+80T+48,\qquad
  g_{111}(T)=T^5-80T^3+1280T+1948
 $$
-respectively. Each field has a single candidate unit. Set $D_0=Wu$. A solution supplies a rational direction $(A_1:B_1)$ with
+respectively. In each field one unit $u$ survives as a representative of the trace modulo squares. Set $D_0=Wu$. A solution supplies a rational direction $(A_1:B_1)$ with
 $$
  V^2\pm Ys=\lambda^k(A_1+sB_1)^5,\qquad 2(LA_1+MB_1)=u r^2,\quad r\in F.
 $$

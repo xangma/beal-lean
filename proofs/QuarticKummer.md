@@ -2,11 +2,15 @@
 
 [Record](../research/records/one-forced-class-on-both-septic-curves.json) · [Lean](../lean/QuarticKummer.lean) · [The two maps](QuarticSeptic.md#trace-classes-and-elliptic-maps) · [Counting triples](QuarticUniform.md)
 
-The first application of the dyadic comparison required at least two global triples. Can the Kummer class of **one** hypothetical triple already contradict a local condition? For the following general set of twists, both first descents automatically admit the same nonzero class. This is a statement about Selmer groups, with no assertion that either curve has positive rank.
+Start with the relaxed equation $V^4+WY^2=Z^7$ in positive integers, with $Z$ even and $\gcd(V,WY)=1$. The [trace construction](QuarticSeptic.md#trace-classes-and-elliptic-maps) sends a solution to points on two elliptic curves. Can either first descent alone exclude a solution before we know any global point?
+
+For an elliptic curve $y^2=f(x)$ with irreducible cubic $f$ and root $e$, the [Kummer map](https://sweet.ua.pt/apacetti/papers/2selmer.pdf#page=4) records a point modulo doubling by the square class of $x-e$. The 2-Selmer group consists of the admissible classes that pass this test in every completion. Here the two cubics share a splitting field. Under the four assumptions below we exhibit the **same nonzero class** in both groups, and any trace point must give this class on both curves.
+
+Thus the first descents leave this possibility open. Local membership gives no positive rank conclusion. The [paired Cassels test](QuarticJointLift.md) asks whether the class survives a further descent. Lean checks the [algebraic identities](#verification) used here, while local solubility and the Selmer interpretation are proved in writing.
 
 ## Statement
 
-Take any squarefree $W\equiv7\bmod 8$, $7\nmid Wj$ with $j=h(\mathbb Q(\sqrt{-W}))$. Use the [oriented field](QuarticTraceUnits.md#fixing-the-field) with $s^2=-W$, $\lambda=\omega/\bar\omega$, $(\omega)=\mathfrak p^j$ for $\mathfrak p$ above two, $\beta^7=\lambda$, $jk\equiv1\bmod7$ and $1\le k\le6$. Put
+Take any positive squarefree $W\equiv7\bmod 8$, $7\nmid Wj$ with $j=h(\mathbb Q(\sqrt{-W}))$. Use the [oriented field](QuarticTraceUnits.md#fixing-the-field) with $s^2=-W$, $\lambda=\omega/\bar\omega$, $(\omega)=\mathfrak p^j$ for $\mathfrak p$ above two, $\beta^7=\lambda$, $jk\equiv1\bmod7$ and $1\le k\le6$. Put
 $$
  F=\mathbb Q(\beta+\beta^{-1}),\quad L=\beta^k+\beta^{-k},\quad
  M=s(\beta^k-\beta^{-k}),\quad K=F(\zeta+\zeta^{-1})
@@ -51,7 +55,7 @@ $$
  WuZ/H-e'&=u_0u_1u_{-1}\left(\frac{JS}{2gH}\right)^2 .
  \end{aligned}
 $$
-These square roots are defined in the cubic algebra, including at split places. Indeed products over each unordered pair descend by equivariance of the seven components. The [elliptic maps](QuarticSeptic.md#trace-classes-and-elliptic-maps) apply to these directions since $N(2T)=N(u)N(r)^2$ is square. Equivalently one applies the maps with doubled $A,B$ and $Z_0=4Z$. This proves the Kummer identities using the [cubic description of 2-descent, `1](https://www.famaf.unc.edu.ar/~apacetti/papers/2selmer.pdf#page=4).
+These square roots are defined in the cubic algebra, including at split places. Indeed products over each unordered pair descend by equivariance of the seven components. The [elliptic maps](QuarticSeptic.md#trace-classes-and-elliptic-maps) apply to these directions since $N(2T)=N(u)N(r)^2$ is square. Equivalently one applies the maps with doubled $A,B$ and $Z_0=4Z$. This proves the Kummer identities using the [cubic description of 2-descent, §1](https://www.famaf.unc.edu.ar/~apacetti/papers/2selmer.pdf#page=4).
 
 ## Local membership without a global point
 

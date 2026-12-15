@@ -2,12 +2,20 @@
 
 [Global comparison record](../research/records/shared-loss-for-septic-selmer-groups.json) · [Companion record](../research/records/detecting-companions-on-the-septic-quotients.json) · [Lean](../lean/QuarticCompanions.lean) · [Replay](../scripts/verify_quartic_companions.py)
 
-In the [unit branch](QuarticKummer.md#statement), let $S_e,S_f$ be the two 2-Selmer groups in the common cubic algebra and $I=S_e\cap S_f$. Write $\mathcal C$ for the forced nonzero class. The [paired test](QuarticJointLift.md) asks for $\eta\in I$ with
+Can a nontrivial product of Cassels pairings exclude the trace that gave rise to the curves? At $W=95$ the distinction is visible in the integer identity
 $$
-              P(\mathcal C,\eta)=-1,\qquad
- P(\xi,\eta)=\langle\xi,\eta\rangle_e\langle\xi,\eta\rangle_f.
+ 23^4+95\cdot 1^2=6^7.
 $$
-We sharpen the bound on the dimension of $I$ and find an explicit pair with negative product at $W=95$. At this same twist every test against $\mathcal C$ is positive.
+This solves the relaxed equation with even target. The coefficient $95$ is squarefree, so $95\cdot 1^2$ cannot be a power of exponent at least three.
+
+Under the [four unit-branch hypotheses](QuarticKummer.md#statement), let $S_e,S_f$ be the direct and reverse 2-Selmer groups in the common cubic algebra and $I=S_e\cap S_f$. A companion is a class $\eta\in I$. The [paired test](QuarticJointLift.md) needs
+$$
+ P(\mathcal C,\eta)=-1,\qquad
+ P(\xi,\eta)=\langle\xi,\eta\rangle_e\langle\xi,\eta\rangle_f,
+$$
+where $\mathcal C$ is the class forced by a trace. At 95, index 3, [two companions detect one another](#the-actual-companions) with product $-1$. The displayed integer solution places $\mathcal C$ in the radical, so $P(\mathcal C,\eta)=+1$ for every companion.
+
+We first sharpen the [local bound](QuarticLocalPair.md) by checking the common quadratic structure required by [Klagsbrun–Mazur–Rubin](https://arxiv.org/pdf/1111.2321#page=12). The [verification notes](#verification) separate the global duality argument, replayed pairing signs and Lean calculations.
 
 ## One bound for both codimensions
 

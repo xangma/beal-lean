@@ -2,15 +2,17 @@
 
 [Descent record](../research/records/two-descent-in-five-septic-trace-fields.json) · [Exclusion record](../research/records/two-places-on-septic-trace-curves.json) · [Series record](../research/records/integration-of-ramified-logarithm-series.json) · [Replay](../scripts/verify_quartic_septic.py) · [Lean descent](../lean/QuarticSeptic.lean) · [Lean series](../lean/QuarticLogSeries.lean)
 
-**Subsequent result.** [Four local coordinates](QuarticSecond.md) also exclude 15 and 95 for Beal. [Dyadic descent](QuarticDyadic.md) then settles 127.
-
 **Theorem.** Suppose $V,Y,Z$ are positive integers with
 $$
  V^4+WY^2=Z^7,\qquad Z\ \text{even},\qquad \gcd(V,WY)=1.
 $$
 For $W=47,79$ one has $W\nmid Y$. For $W=95$ with $19\mid Y$ one must have $7\nmid V$ and $Z\equiv6\bmod8$.
 
-In particular, in the primitive Beal equation $V^4+U^a=Z^7$ with $a\ge3$, $Z$ even and $W=\operatorname{sf}(U^a)<128$, only **15, 95 and 127** remain after the [earlier sieve](QuarticTracePower.md#scope) and this result. Indeed $U^a=WY^2$ forces $W\mid Y$. There is no exponent or height cutoff here. For example $(V,Y,Z)=(3,1,2)$ at 47 satisfies the displayed equation, so the condition on $Y$ matters.
+The triple $(V,Y,Z)=(3,1,2)$ works at 47. The divisibility restriction matters because if $WY^2=U^a$ with $a\ge3$ and $W$ squarefree, then $W\mid Y$. The [earlier sieve](QuarticTracePower.md#scope) reduced this three-power problem with even $Z$ and $W<128$ to $W=15,47,79,95,127$. After this note, [four local coordinates](QuarticSecond.md) handle 15 and 95 and [dyadic descent](QuarticDyadic.md) handles 127.
+
+**How to read the rank table.** Each trace square class gives two elliptic curves over the same degree-seven field. The five values of $W$ give six rows because two classes survive at 95. The [2-descent](#descent-results) uses the [square-class description of Barrera Salazar, Pacetti and Tornaría](https://sweet.ua.pt/apacetti/papers/2selmer.pdf#page=4). Its dimensions bound the ranks from above. A point of infinite order on each curve makes every entry of one an exact rank.
+
+The [two-place comparison](#a-comparison-at-two-places) uses the three rank-one **direct** curves. A single rational multiplier must relate the logarithms of a candidate and a reference point at both places, up to sign. For $p\mid Y$ one place forces the multiplier to have $p$-adic valuation at most zero and the other at least one. [Lean checks](#what-lean-verifies) include the two maps and series estimates. The local fields, Selmer computations and interpretation of the logarithms also require the replay and written proof.
 
 ## Trace classes and elliptic maps
 

@@ -2,15 +2,17 @@
 
 [Rank and exclusion record](../research/records/four-coordinates-on-septic-trace-curves.json) · [Pairing record](../research/records/second-descent-at-95-and-127.json) · [Search record](../research/records/eight-septic-cover-searches.json) · [Replay](../scripts/verify_quartic_second.py) · [Input](../data/quartic_second.json) · [Lean](../lean/QuarticSecond.lean)
 
-**Subsequent result.** [Dyadic descent](QuarticDyadic.md) settles 127 independently of the exact ranks.
-
-**Theorem.** Suppose $V,Y,Z$ are positive integers,
+**Theorem.** Let $V,Y,Z$ be positive integers with
 $$
  V^4+WY^2=Z^7,\qquad \gcd(V,WY)=1,\qquad 2\mid Z.
 $$
 Then $5\nmid Y$ at $W=15$ and $19\nmid Y$ at $W=95$.
 
-Consequently **only $W=127$ remains below 128** for the primitive Beal equation $V^4+U^a=Z^7$ with $Z$ even, $a\ge3$ and $W=\operatorname{sf}(U^a)$. In fact $U^a=WY^2$ forces $W\mid Y$ by prime valuations. Combine the theorem with the [preceding exclusions](QuarticSeptic.md). No height or exponent bound enters. At 127 the triple $(V,Y,Z)=(1,1,2)$ solves the displayed equation but fails the divisibility required for Beal.
+Both conclusions obstruct $WY^2=U^a$ with $a\ge3$, since each prime dividing the squarefree part $W$ must then divide $Y$. Combined with the [preceding exclusions](QuarticSeptic.md), they leave only $W=127$ below 128 in the three-power problem. The [dyadic argument](QuarticDyadic.md) treats that case separately.
+
+**Why four coordinates?** The [trace map](QuarticSeptic.md#trace-classes-and-elliptic-maps) gives two elliptic curves over a field $F$ of degree seven for each surviving square class $u$. For the two direct curves needed here, 2-descent bounds the rank over $F$ by three. At $p=5$ or $19$ we extract three coordinates of the elliptic logarithm at a ramified place and one at the degree-one place. If $p\mid Y$, the trace point and three known points would have independent images modulo $p$. That would force rank at least four.
+
+The [second descent](#second-descent) is a separate calculation using [Fisher's pairing formula](https://www.dpmms.cam.ac.uk/~taf1000/papers/bq-ctp.pdf#page=3). It gives rank one for the reverse curve of index 3 at 95. The [bounded search at 127](#bounded-search) leaves the exact ranks there undetermined. Lean checks the determinant and series steps under the local inputs [specified below](#verification-boundary).
 
 ## Two direct curves of rank three
 

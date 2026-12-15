@@ -8,9 +8,11 @@ $$
 $$
 are $(V,Y,Z)=(1,1,2)$.
 
-**Corollary.** For positive pairwise coprime bases $V,U,Z>1$, even $Z$, $a\ge3$ and $W=\operatorname{sf}(U^a)<128$, there is no solution of $V^4+U^a=Z^7$. The [previous comparison](QuarticSecond.md) left only 127. Writing $U^a=WY^2$ forces $W\mid Y$ by prime valuations. At 127 this contradicts $Y=1$. There is no height or exponent cutoff.
+**Corollary.** For pairwise coprime integers $V,U,Z>1$, even $Z$, $a\ge3$ and squarefree part $W=\operatorname{sf}(U^a)<128$, there is no solution of $V^4+U^a=Z^7$. The [previous comparison](QuarticSecond.md) left only 127. Writing $U^a=WY^2$ forces $W\mid Y$ by prime valuations. At 127 this contradicts $Y=1$.
 
-The key step is that any global point sufficiently close to infinity at two has a **global half**. Three local orders distinguish every nonzero class of the 2-Selmer group. For a hypothetical new trace direction the order of the difference from a known point then forces repeated halving until an impossible integral point occurs. We do not need generators or the exact rank.
+**How halving replaces a rank calculation.** On the direct elliptic curve over the degree-seven trace field $F$, a global half of $P$ means a point $Q$ defined over $F$ with $2Q=P$. The general strategy of combining Selmer classes and division appears in [Stoll's work](https://arxiv.org/abs/1506.04286). Here the three nonzero basis classes can be distinguished at the unique place above two, using orders 5, 7 and 9. This forces a global half whenever the scaled abscissa $X$ satisfies $v(X)\le-10$, with $v(2)=7$.
+
+A second trace direction would give a point with $v(X)=-10-14n$ for some $n\ge0$. Each halving either reduces $n$ by one or leads to the [impossible integral case](#descent-to-the-last-possible-half). Lean verifies the valuation argument given the field and Selmer inputs detailed in the [verification boundary](#verification-boundary).
 
 ## The curve and the local field
 

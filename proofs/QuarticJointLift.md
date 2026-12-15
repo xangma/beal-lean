@@ -2,9 +2,15 @@
 
 [Record](../research/records/paired-cassels-test-for-septic-traces.json) · [Lean](../lean/QuarticJointLift.lean) · [Forced class](QuarticKummer.md)
 
-Take the [unit branch and all four local hypotheses](QuarticKummer.md#statement) for arbitrary positive squarefree $W\equiv7\bmod8$, $7\nmid W h(\mathbb Q(\sqrt{-W}))$. Keep the septic field $F$, the cyclic cubic extension $K/F$, the unit $u$ and the representative $z=u_0u_1u_{-1}$ of the common nonzero 2-Selmer class. No rank assumption or list of twists is needed.
+A solution of $V^4+WY^2=Z^7$ in the [unit branch](QuarticKummer.md#statement) would give points on the [direct and reverse elliptic curves](QuarticSeptic.md#trace-classes-and-elliptic-maps). Their images modulo doubling are the same class $\mathcal C$. A **companion** means a second class $\eta$ in the intersection of the two 2-Selmer groups. On global point classes the [Cassels pairing](https://www.dpmms.cam.ac.uk/~taf1000/papers/casselspairing.pdf#page=3) is trivial, written $+1$ here. Thus a single companion with
+$$
+ \langle\mathcal C,\eta\rangle_e\langle\mathcal C,\eta\rangle_f=-1
+$$
+would exclude a trace in this branch. The subscripts refer to the two curves.
 
-**Result.** On the intersection of the two 2-Selmer groups, the product of the two Cassels pairings with $[z]$ can be computed using one norm of **positive** $7W$ and a common conic. A negative product at any common companion excludes a trace in this branch. The formula below includes the contribution at good primes where a common local point has not been assumed.
+Assume $W>0$ squarefree, $W\equiv7\bmod8$, $7\nmid W h(\mathbb Q(\sqrt{-W}))$ and [all four conditions on the unit $u$](QuarticKummer.md#statement). Here $h$ is the class number, $F$ the degree-seven trace field and $K=F(\zeta+\zeta^{-1})$ for a primitive seventh root $\zeta$. Write $\mathcal C=[z]$ with $z=u_0u_1u_{-1}$ in the indexing of the forced-class proof.
+
+**Result.** We combine the two evaluations on one conic, using a single element of norm **$+7W$** in the quadratic algebra over $K$ defined below. The [local rule](#local-rule-and-proof) allows separate local points at good primes. Lean checks the [formula identities](#verification). Proving that the product is negative for some companion is a separate question, illustrated by the [case at 95](QuarticCompanions.md#why-the-forced-input-escapes).
 
 ## A common conic
 
@@ -46,7 +52,7 @@ $$
  n=z_jv_j+\theta v_k,\quad n'=z_jv_j/a_j+\theta v_k/a_k,\qquad
  N(n)=cs^2,\quad N(n')=c't^2.
 $$
-For separate points use their respective conic coordinates. Each norm conic has a global point over $K$ by local solubility of the corresponding covering and Hasse–Minkowski, as in [Shukla–Stoll `3.2](https://arxiv.org/pdf/2302.01640#page=6). A point with nonzero homogenizing coordinate can be chosen by parametrizing the smooth conic. Thus there exist $m,m'\in\mathcal A^\times$ with norms $c,c'$.
+For separate points use their respective conic coordinates. Each norm conic has a global point over $K$ by local solubility of the corresponding covering and Hasse–Minkowski, as in [Shukla–Stoll §3.2](https://arxiv.org/pdf/2302.01640#page=6). A point with nonzero homogenizing coordinate can be chosen by parametrizing the smooth conic. Thus there exist $m,m'\in\mathcal A^\times$ with norms $c,c'$.
 
 By the two identities for $a_i$,
 $$
@@ -82,7 +88,7 @@ $$
 $$
 and its primed analogue. Thus $LL'$ has the valuation parity of $(m m')_1$, equal to that of $(m_0)_1$ and independent of the component since $7W$ is a unit. The odd Hilbert symbol against an element of even valuation depends only on that parity. This proves the last rule and gives finite support.
 
-The product is exactly $\langle[z],[\eta]\rangle_e\langle[z],[\eta]\rangle_f$. A class lifts to the 4-Selmer group precisely when its Cassels pairing against every 2-Selmer class is trivial, by [Fisher–Schaefer–Stoll `3](https://www.dpmms.cam.ac.uk/~taf1000/papers/casselspairing.pdf#page=3). A global point gives a lift, so a negative product excludes simultaneous realization. An all-positive result on the intersection could still hide two negative signs or an obstruction on a complementary subspace. Pairing only against $[z]$ always gives positive signs by alternation. The open task is to produce a detecting companion or a further restriction on the global direction.
+The product is exactly $\langle[z],[\eta]\rangle_e\langle[z],[\eta]\rangle_f$. A class lifts to the 4-Selmer group precisely when its Cassels pairing against every 2-Selmer class is trivial, by [Fisher–Schaefer–Stoll §3](https://www.dpmms.cam.ac.uk/~taf1000/papers/casselspairing.pdf#page=3). A global point gives a lift, so a negative product excludes simultaneous realization. An all-positive result on the intersection could still hide two negative signs or an obstruction on a complementary subspace. Pairing only against $[z]$ always gives positive signs by alternation. The open task is to produce a detecting companion or a further restriction on the global direction.
 
 ## Verification
 

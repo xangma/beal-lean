@@ -2,7 +2,11 @@
 
 [Record](../research/records/common-local-images-for-the-paired-descent.json) · [Lean](../lean/QuarticLocalPair.lean) · [Paired test](QuarticJointLift.md)
 
-Use the [unit branch](QuarticKummer.md#statement) with all its hypotheses. In particular $W>0$ is squarefree, $W\equiv7\bmod8$, $7\nmid W h(\mathbb Q(\sqrt{-W}))$. Identify the direct and reverse 2-Selmer groups $S_e,S_f$ inside the same square-norm kernel for $K/F$ by the corresponding roots $e_i,f_i$. Write $I=S_e\cap S_f$. Let $z$ here denote the **dyadic residue** in $\{0,2,4,6\}$ specifying the class $[1+z/\pi^2]$, $\pi^7=2$. Denote the forced nonzero common class by $\mathcal C$.
+The [paired Cassels test](QuarticJointLift.md) needs a class that passes the local tests for **both** elliptic curves. How many independent conditions must we impose on the first 2-Selmer group to reach their intersection? We locate the places where the local images can differ and bound the dimension lost at each one.
+
+Keep [all four unit-branch hypotheses](QuarticKummer.md#statement). In particular $W>0$ is squarefree, $W\equiv7\bmod8$ and $7\nmid W h(\mathbb Q(\sqrt{-W}))$, where $h$ is the class number. Let $F$ be the degree-seven trace field and $K=F(\zeta+\zeta^{-1})$ for a primitive seventh root $\zeta$. Via the [corresponding roots](QuarticJointLift.md#a-common-conic) $e_i,f_i$, both 2-Selmer groups $S_e,S_f$ lie in the space of square classes in $K$ whose norm to $F$ is a square. Put $I=S_e\cap S_f$ and let $\mathcal C$ be the forced nonzero common class.
+
+Here $z\in\{0,2,4,6\}$ denotes the **dyadic residue** specifying the local class of $u$ as $[1+z/\pi^2]$, $\pi^7=2$. The paired test uses the letter $z$ for a representative of $\mathcal C$.
 
 **Theorem.** Put
 $$
@@ -11,7 +15,9 @@ $$
 $$
 For either Selmer group the codimension of $I$ is at most $2t+d$. More precisely, impose zero localization at the single unramified degree-one place over each of those $t$ primes and membership in the other dyadic image. These are all the extra conditions. In particular $S_e=S_f$ if $t=0$ and $z=2,6$.
 
-The dimension of $I$ is therefore at least $\max(1,\dim S_e-2t-d,\dim S_f-2t-d)$. The [product of Cassels signs](QuarticJointLift.md#local-rule-and-proof) against $\mathcal C$ factors through $I/\langle\mathcal C\rangle$ by bilinearity and alternation. When $\dim I=1$ the product is always positive. When $\dim I=2$ one independent companion suffices to test this product on all of $I$. A larger common space alone does not force detection. See [Fisher–Schaefer–Stoll `3](https://www.dpmms.cam.ac.uk/~taf1000/papers/casselspairing.pdf#page=3).
+The dimension of $I$ is therefore at least $\max(1,\dim S_e-2t-d,\dim S_f-2t-d)$. The [product of Cassels signs](QuarticJointLift.md#local-rule-and-proof) against $\mathcal C$ factors through $I/\langle\mathcal C\rangle$ by bilinearity and alternation. When $\dim I=1$ the product is always positive. When $\dim I=2$ one independent companion suffices to test this product on all of $I$. A larger common space alone does not force detection. See [Fisher–Schaefer–Stoll §3](https://www.dpmms.cam.ac.uk/~taf1000/papers/casselspairing.pdf#page=3).
+
+The [subsequent comparison](QuarticCompanions.md#one-bound-for-both-codimensions) sharpens this bound by controlling both codimensions together. Here [Lean checks](#verification-and-scope) the coordinate identities and the final dimension implications. The place-by-place identification of local images uses the written argument.
 
 ## Places away from two
 
