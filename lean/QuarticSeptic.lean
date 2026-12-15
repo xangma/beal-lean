@@ -9,7 +9,7 @@ namespace Beal.QuarticSeptic
 section Algebra
 variable {F : Type*} [Field F]
 
-def direct (d x : F) := x^3+14*d*x^2+49*d^2*x+49*d^3
+@[expose] def direct (d x : F) := x^3+14*d*x^2+49*d^2*x+49*d^3
 def reverse (d x : F) := x^3-6*d*x^2+5*d^2*x-d^3
 
 /-- A common cubic splitting field for both models. -/
@@ -160,6 +160,11 @@ def orderTest (p n v : ℕ) (bits : List Bool) : Bool :=
     if bit then step m S true else S) (Point.mk (m-7) 7 1)
   bits.foldl (fun a bit => 2*a+bit.toNat) 1 == n &&
     P.x%p != 0 && P.y%p != 0 && P.z%p^v == 0 && P.z%p^(v+1) != 0
+
+theorem order_five : orderTest 5 7 1 [true,true] = true := by decide +kernel
+
+theorem order_127 : orderTest 127 120 1 [true,true,true,false,false,false] = true := by
+  decide +kernel
 
 theorem central_orders :
     orderTest 47 43 1 [false,true,false,true,true] = true ∧

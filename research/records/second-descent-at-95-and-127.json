@@ -1,0 +1,77 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "second-descent-at-95-and-127",
+  "question": "Which septic rank bounds at 95 and 127 drop under the Cassels–Tate pairing?",
+  "source": "proofs/QuarticSecond.md",
+  "based_on": "33ebc6ad3ea950e75e641ac5a292c2f1bbd9743f",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Use the direct and reverse elliptic curves over the septic trace fields at index 0 of W=15,127 and index 3 of W=95.",
+      "source": "proofs/QuarticSeptic.md#descent-results"
+    },
+    {
+      "role": "reported",
+      "statement": "The direct 2-Selmer dimensions are three. The reverse dimensions are two at 15 and three at 95 and 127. The reference classes are nonzero and global. Neither curve has rational 2-torsion over its trace field.",
+      "source": "proofs/QuarticSeptic.md#descent-results"
+    }
+  ],
+  "claim": "At 95 the reverse pairing has rank two and the reverse curve has rank one. The direct pairing there and both pairings at 127 are identically trivial. The reverse pairing at 15 is also trivial by alternation.",
+  "connection": "The reverse rank at 95 is exact. At 127 neither second descent lowers the upper bound of three, so this test alone cannot prove the rank-one hypothesis.",
+  "method": "Construct binary quartics from explicit representatives linear in a cubic root. Check the local images and basis, compute Fisher’s exact covariants and evaluate all potentially negative Hilbert symbols. The correction to the exploratory formula includes all three class factors before coefficient extraction.",
+  "outcome": "proved",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "proofs/QuarticSecond.md",
+      "scope": "The conic parametrisation, local solubility, pairing support, signs and rank conclusions."
+    },
+    {
+      "kind": "computation",
+      "covers": "support",
+      "source": "scripts/verify_quartic_second.py",
+      "command": "uv run scripts/verify_quartic_second.py",
+      "domain": "data/quartic_second.json with three representatives for each quotient at 95 and 127 and two at 15 reverse. PARI seed 1 with cypari2 2.2.4, NumPy 2.5.5 and python-flint 0.9.0.",
+      "scope": "Checks square classes and local conditions, invariants, covariant and square root identities. The four products in direct/reverse order at 95 then 127 are +1, −1, +1, +1."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/QuarticSecond.lean",
+      "declaration": "Beal.QuarticSecond.conic",
+      "command": "lake build QuarticSecond",
+      "scope": "Quadratic identity for the parametrisation by lines through the supplied point."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/QuarticSecond.lean",
+      "declaration": "Beal.QuarticSecond.fisher",
+      "command": "lake build QuarticSecond",
+      "scope": "Universal covariant square identity after clearing denominators, assuming the resolvent cubic equation."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/QuarticSecond.lean",
+      "declaration": "Beal.QuarticSecond.radical",
+      "command": "lake build QuarticSecond",
+      "scope": "Radical criterion for the alternating form in the indicated basis."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://www.dpmms.cam.ac.uk/~taf1000/papers/bq-ctp.pdf#page=3",
+      "scope": "Fisher, sections 2 and 3, especially Theorem 3.1 and Remarks 3.2–3.3 on normalization and excluded places."
+    }
+  ],
+  "remaining": "Both ranks at 127 lie between one and three. The reverse rank at 15 lies between one and two. The local symbol computations and the general pairing theorem remain outside Lean.",
+  "related": [
+    {
+      "relation": "depends_on",
+      "id": "two-descent-in-five-septic-trace-fields"
+    }
+  ]
+}

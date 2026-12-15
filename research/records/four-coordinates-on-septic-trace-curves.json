@@ -1,0 +1,236 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "four-coordinates-on-septic-trace-curves",
+  "question": "Can three ramified residues and one simple residue rule out the surviving septic classes at 15 and 95?",
+  "source": "proofs/QuarticSecond.md",
+  "based_on": "33ebc6ad3ea950e75e641ac5a292c2f1bbd9743f",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Positive integers V,Y,Z satisfy V⁴+WY²=Z⁷ and gcd(V,WY)=1."
+    },
+    {
+      "role": "extra",
+      "statement": "Take Z even and W=15,95,127. For the corollary impose Uᵃ=WY² with a≥3 and squarefree W<128."
+    },
+    {
+      "role": "setting",
+      "statement": "Use the direct and reverse elliptic curves over the septic trace fields at index 0 of W=15,127 and index 3 of W=95.",
+      "source": "proofs/QuarticSeptic.md#descent-results"
+    },
+    {
+      "role": "reported",
+      "statement": "The direct 2-Selmer dimensions are three. The reverse dimensions are two at 15 and three at 95 and 127. The reference classes are nonzero and global. Neither curve has rational 2-torsion over its trace field.",
+      "source": "proofs/QuarticSeptic.md#descent-results"
+    },
+    {
+      "role": "reported",
+      "statement": "The preceding two-place comparison excludes index 0 at 95 for 19|Y. The earlier trace tests exclude indices 1 and 2.",
+      "source": "proofs/QuarticSeptic.md"
+    }
+  ],
+  "claim": "The indicated direct ranks at 15 and 95 are three. At 15 one has 5∤Y and at 95 one has 19∤Y. Only W=127 remains below 128 for the stated Beal family. At 127, divisibility 127|Y would force direct rank at least two.",
+  "connection": "The power condition forces W|Y. Both exclusions hold for every height and exponent in this family.",
+  "method": "Project the untwisted logarithm of a point minus its inertia conjugate to the first residue. Three known points give invertible matrices. A hypothetical solution maps to zero there and has nonzero simple logarithm residue, which would exceed the rank bound. At 127 use three separate ramified places and the single known reference.",
+  "outcome": "proved",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "proofs/QuarticSecond.md",
+      "scope": "The two local maps, independence modulo torsion, both rank-three contradictions and the conditional rank lower bound at 127."
+    },
+    {
+      "kind": "computation",
+      "covers": "support",
+      "source": "scripts/verify_quartic_second.py",
+      "command": "uv run scripts/verify_quartic_second.py",
+      "domain": "Seven points at W=15,95,127, power basis indices, residue factors and three central multiples. PARI seed 1 with cypari2 2.2.4, NumPy 2.5.5 and python-flint 0.9.0.",
+      "scope": "Matches the Lean polynomials, checks unit ordinates and derivatives, determinants 3 and 9 modulo 5 and 19, split residues (62,17,32) at 127, reduction counts and exact formal parameter orders."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/QuarticSecond.lean",
+      "declaration": "Beal.QuarticSecond.first_residue",
+      "command": "lake build QuarticSecond",
+      "scope": "Convergence and remainder bound for an integral even invariant differential under the stated integer norm hypothesis, p≥5."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/QuarticSeptic.lean",
+      "declaration": "Beal.QuarticSeptic.order_five",
+      "command": "lake build QuarticSeptic",
+      "scope": "Jacobian multiplication at the centre modulo 5³."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/QuarticSeptic.lean",
+      "declaration": "Beal.QuarticSeptic.central_orders",
+      "command": "lake build QuarticSeptic",
+      "scope": "Includes the centre at 19 with parameter of order two."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/QuarticSeptic.lean",
+      "declaration": "Beal.QuarticSeptic.order_127",
+      "command": "lake build QuarticSeptic",
+      "scope": "Multiplication by 120 at the centre modulo 127³."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/QuarticSecond.lean",
+      "declaration": "Beal.QuarticSecond.independence",
+      "command": "lake build QuarticSecond",
+      "scope": "Linear independence criterion for three ramified coordinates and one simple coordinate."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/QuarticSecond.lean",
+      "declaration": "Beal.QuarticSecond.determinants",
+      "command": "lake build QuarticSecond",
+      "scope": "Both numerical determinant tests."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/QuarticSecond.lean",
+      "declaration": "Beal.QuarticSecond.split_values",
+      "command": "lake build QuarticSecond",
+      "scope": "First variation polynomial evaluated at the three ramified roots at 127."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/QuarticSecond.lean",
+      "declaration": "Beal.QuarticSecond.point15_0",
+      "command": "lake build QuarticSecond",
+      "scope": "Point 0 at 15 after clearing denominators."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/QuarticSecond.lean",
+      "declaration": "Beal.QuarticSecond.point15_1",
+      "command": "lake build QuarticSecond",
+      "scope": "Point 1 at 15 after clearing denominators."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/QuarticSecond.lean",
+      "declaration": "Beal.QuarticSecond.point15_2",
+      "command": "lake build QuarticSecond",
+      "scope": "Point 2 at 15 after clearing denominators."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/QuarticSecond.lean",
+      "declaration": "Beal.QuarticSecond.point95_0",
+      "command": "lake build QuarticSecond",
+      "scope": "Point 0 at 95 after clearing denominators."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/QuarticSecond.lean",
+      "declaration": "Beal.QuarticSecond.point95_1",
+      "command": "lake build QuarticSecond",
+      "scope": "Point 1 at 95 after clearing denominators."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/QuarticSecond.lean",
+      "declaration": "Beal.QuarticSecond.point95_2",
+      "command": "lake build QuarticSecond",
+      "scope": "Point 2 at 95 after clearing denominators."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/QuarticSecond.lean",
+      "declaration": "Beal.QuarticSecond.point127_0",
+      "command": "lake build QuarticSecond",
+      "scope": "Point 0 at 127 after clearing denominators."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/QuarticSecond.lean",
+      "declaration": "Beal.QuarticSecond.jet15_0",
+      "command": "lake build QuarticSecond",
+      "scope": "Square-zero first variation for point 0 at 15, conditional on the residue polynomial and characteristic."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/QuarticSecond.lean",
+      "declaration": "Beal.QuarticSecond.jet15_1",
+      "command": "lake build QuarticSecond",
+      "scope": "Square-zero first variation for point 1 at 15, conditional on the residue polynomial and characteristic."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/QuarticSecond.lean",
+      "declaration": "Beal.QuarticSecond.jet15_2",
+      "command": "lake build QuarticSecond",
+      "scope": "Square-zero first variation for point 2 at 15, conditional on the residue polynomial and characteristic."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/QuarticSecond.lean",
+      "declaration": "Beal.QuarticSecond.jet95_0",
+      "command": "lake build QuarticSecond",
+      "scope": "Square-zero first variation for point 0 at 95, conditional on the residue polynomial and characteristic."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/QuarticSecond.lean",
+      "declaration": "Beal.QuarticSecond.jet95_1",
+      "command": "lake build QuarticSecond",
+      "scope": "Square-zero first variation for point 1 at 95, conditional on the residue polynomial and characteristic."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/QuarticSecond.lean",
+      "declaration": "Beal.QuarticSecond.jet95_2",
+      "command": "lake build QuarticSecond",
+      "scope": "Square-zero first variation for point 2 at 95, conditional on the residue polynomial and characteristic."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/QuarticSecond.lean",
+      "declaration": "Beal.QuarticSecond.jet127_0",
+      "command": "lake build QuarticSecond",
+      "scope": "Square-zero first variation for point 0 at 127, conditional on the residue polynomial and characteristic."
+    }
+  ],
+  "remaining": "At 127 the reference alone does not fill the three ramified coordinates. The number-field descent, local maps and comparison with elliptic logarithms are not formalised end to end.",
+  "related": [
+    {
+      "relation": "depends_on",
+      "id": "two-descent-in-five-septic-trace-fields"
+    },
+    {
+      "relation": "depends_on",
+      "id": "two-places-on-septic-trace-curves"
+    },
+    {
+      "relation": "depends_on",
+      "id": "integration-of-ramified-logarithm-series"
+    }
+  ]
+}

@@ -1,18 +1,18 @@
 {
   "summary": {
-    "total_records": 533,
+    "total_records": 536,
     "outcomes": {
-      "bounded": 4,
+      "bounded": 5,
       "inconclusive": 41,
       "open": 42,
-      "proved": 435,
+      "proved": 437,
       "refuted": 11
     },
     "active_cone_counts": {
-      "proofs": 259,
-      "lean": 96,
-      "scripts": 152,
-      "data": 5
+      "proofs": 260,
+      "lean": 97,
+      "scripts": 153,
+      "data": 7
     }
   },
   "active_file_cone": {
@@ -200,6 +200,7 @@
       "proofs/QuarticProjectionBounds.md",
       "proofs/QuarticRankThree.md",
       "proofs/QuarticRay.md",
+      "proofs/QuarticSecond.md",
       "proofs/QuarticSeptic.md",
       "proofs/QuarticSupport.md",
       "proofs/QuarticTraceField.md",
@@ -335,6 +336,7 @@
       "lean/QuarticMatrices.lean",
       "lean/QuarticRankThree.lean",
       "lean/QuarticRay.lean",
+      "lean/QuarticSecond.lean",
       "lean/QuarticSeptic.lean",
       "lean/QuarticSupport.lean",
       "lean/ReciprocalWitnesses.lean",
@@ -483,6 +485,7 @@
       "scripts/verify_quartic_power.py",
       "scripts/verify_quartic_range.py",
       "scripts/verify_quartic_rank_three.py",
+      "scripts/verify_quartic_second.py",
       "scripts/verify_quartic_septic.py",
       "scripts/verify_quartic_support.py",
       "scripts/verify_quartic_trace_squares.py",
@@ -533,7 +536,9 @@
       "data/Canonical31Adjoints.json.xz",
       "data/DescentField31.json.xz",
       "data/TorusUnits19.json",
+      "data/quartic_directions.json",
       "data/quartic_power_211_499.json",
+      "data/quartic_second.json",
       "data/quartic_trace_units.json"
     ]
   },
@@ -3686,6 +3691,27 @@
       "remaining": "Two forms with the required irreducible field can still be distinct. The comparison does not yield a bound on both labels for all templates, an effective cutoff on the finite-height part, or an exclusion of arbitrary primitive sums."
     },
     {
+      "id": "eight-septic-cover-searches",
+      "outcome": "bounded",
+      "claim": "No tested combination gives a square quartic value on the two reverse covers at 15 or the three covers per quotient at 127.",
+      "proofs": [
+        "proofs/QuarticSecond.md",
+        "proofs/QuarticSeptic.md"
+      ],
+      "lean": [],
+      "scripts": [
+        "scripts/verify_quartic_second.py"
+      ],
+      "data": [],
+      "related": [
+        {
+          "relation": "depends_on",
+          "id": "second-descent-at-95-and-127"
+        }
+      ],
+      "remaining": "No exhaustive height search or rank conclusion follows. New directions, higher descent or other global restrictions are needed at 127."
+    },
+    {
       "id": "eleven-eleven-p-cm-reduction-and-all-prime-second-case",
       "outcome": "proved",
       "claim": "Unconditionally on Darmon's Cartan Conjecture, GRH, and abc: (Theorem 1) for every prime p∉{2,3,11}, any nontrivial primitive integer solution (a,b,c) to a¹¹+b¹¹=c^p satisfies ρ̄_{J₁₁(a,b),𝔭} ≃ ρ̄_{J₀,𝔓} ⊗ χ over 𝔽̄_p for some prime 𝔓|p of K=ℚ(ζ₁₁)^+ and χ∈{1, χ_{-1}|_{G_K}} (with χ=1 when normalized to a≡0 mod 2, b≡1 mod 4); (Theorem 2) for every prime p≥2 (zero exceptions), a¹¹+b¹¹=c^p has no nontrivial primitive integer solution satisfying p|c (hence for composite n≥2, gcd(n,c)=1, and combined with four-divides-ab-for-11-11-n, every remaining primitive solution to a¹¹+b¹¹=c^n satisfies 4|ab and gcd(22n,c)=1).",
@@ -5232,6 +5258,38 @@
       "data": [],
       "related": [],
       "remaining": "The bases can vary, and some congruence survivors need not satisfy equality."
+    },
+    {
+      "id": "four-coordinates-on-septic-trace-curves",
+      "outcome": "proved",
+      "claim": "The indicated direct ranks at 15 and 95 are three. At 15 one has 5∤Y and at 95 one has 19∤Y. Only W=127 remains below 128 for the stated Beal family. At 127, divisibility 127|Y would force direct rank at least two.",
+      "proofs": [
+        "proofs/QuarticSecond.md",
+        "proofs/QuarticSeptic.md"
+      ],
+      "lean": [
+        "lean/QuarticSecond.lean",
+        "lean/QuarticSeptic.lean"
+      ],
+      "scripts": [
+        "scripts/verify_quartic_second.py"
+      ],
+      "data": [],
+      "related": [
+        {
+          "relation": "depends_on",
+          "id": "two-descent-in-five-septic-trace-fields"
+        },
+        {
+          "relation": "depends_on",
+          "id": "two-places-on-septic-trace-curves"
+        },
+        {
+          "relation": "depends_on",
+          "id": "integration-of-ramified-logarithm-series"
+        }
+      ],
+      "remaining": "At 127 the reference alone does not fill the three ramified coordinates. The number-field descent, local maps and comparison with elliptic logarithms are not formalised end to end."
     },
     {
       "id": "four-divides-ab-and-second-case-for-13-13-p",
@@ -11644,6 +11702,29 @@
         }
       ],
       "remaining": "The reducible branch 30|Z (Class (E)), the 16 exceptional primes in P, the first case p∤XYZ, the trivial-axis second cases (p|X in Class (Z) and p|Y in Class (T)), the cross-axis class p≡-1 mod 15 (p|Y in Class (Z) and p|X in Class (T)), and the natural-density-0 set of ghost collision primes remain open."
+    },
+    {
+      "id": "second-descent-at-95-and-127",
+      "outcome": "proved",
+      "claim": "At 95 the reverse pairing has rank two and the reverse curve has rank one. The direct pairing there and both pairings at 127 are identically trivial. The reverse pairing at 15 is also trivial by alternation.",
+      "proofs": [
+        "proofs/QuarticSecond.md",
+        "proofs/QuarticSeptic.md"
+      ],
+      "lean": [
+        "lean/QuarticSecond.lean"
+      ],
+      "scripts": [
+        "scripts/verify_quartic_second.py"
+      ],
+      "data": [],
+      "related": [
+        {
+          "relation": "depends_on",
+          "id": "two-descent-in-five-septic-trace-fields"
+        }
+      ],
+      "remaining": "Both ranks at 127 lie between one and three. The reverse rank at 15 lies between one and two. The local symbol computations and the general pairing theorem remain outside Lean."
     },
     {
       "id": "seventh-unit-solution-from-the-three-integer-roots",

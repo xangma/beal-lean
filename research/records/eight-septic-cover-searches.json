@@ -1,0 +1,41 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "eight-septic-cover-searches",
+  "question": "Do the selected short directions produce a second reverse point at 15 or extra points at 127?",
+  "source": "proofs/QuarticSecond.md",
+  "based_on": "33ebc6ad3ea950e75e641ac5a292c2f1bbd9743f",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Use the direct and reverse elliptic curves over the septic trace fields at index 0 of W=15,127 and index 3 of W=95.",
+      "source": "proofs/QuarticSeptic.md#descent-results"
+    },
+    {
+      "role": "extra",
+      "statement": "Use the eight specified covers and just the ternary combinations of the fourteen saved vectors on each cover, up to simultaneous sign.",
+      "source": "proofs/QuarticSecond.md#bounded-search"
+    }
+  ],
+  "claim": "No tested combination gives a square quartic value on the two reverse covers at 15 or the three covers per quotient at 127.",
+  "connection": "Additional independent global points can enable a rank-three comparison at 127. The reverse point at 15 is no longer needed for exclusion.",
+  "method": "Sieve by square residues at degree-one primes of integrality, retaining zero reductions. Test remaining candidates by exact number-field squareness.",
+  "outcome": "bounded",
+  "evidence": [
+    {
+      "kind": "computation",
+      "covers": "claim",
+      "source": "scripts/verify_quartic_second.py",
+      "command": "uv run scripts/verify_quartic_second.py",
+      "domain": "The eight lists in data/quartic_directions.json and corresponding entries in data/quartic_second.json. Each list uses (3^14−1)/2=2,391,484 nonzero signed ternary combinations up to negation. PARI seed 1 with cypari2 2.2.4, NumPy 2.5.5 and python-flint 0.9.0.",
+      "scope": "Checks independence of the fourteen direction vectors over the rationals and absence of square values throughout the finite domain."
+    }
+  ],
+  "remaining": "No exhaustive height search or rank conclusion follows. New directions, higher descent or other global restrictions are needed at 127.",
+  "related": [
+    {
+      "relation": "depends_on",
+      "id": "second-descent-at-95-and-127"
+    }
+  ]
+}
