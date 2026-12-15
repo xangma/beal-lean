@@ -1,0 +1,134 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "dyadic-divided-differences-for-septic-traces",
+  "question": "Can dyadic localization bound the number of primitive septic triples in a trace class without a known reference solution?",
+  "source": "proofs/QuarticUniform.md",
+  "based_on": "5a22a2ea147d3518d129b403de32a628aea888c8",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Positive V,Y,Z satisfy V⁴+WY²=Z⁷ and gcd(V,WY)=1, with W squarefree and Z even. Then W≡7 modulo 8."
+    },
+    {
+      "role": "extra",
+      "statement": "Assume 7∤h(ℚ(√−W)). Fix the trace class [2t]=[u] with dyadic unit representative, and z=Z mod 8. Let B contain the global Kummer image of the direct curve, with local image L₂ and localization kernel of dimension d₀."
+    },
+    {
+      "role": "reported",
+      "statement": "The fixed trace gives a point of the direct curve with normalized abscissa −7Z/t² in the unscaled convention.",
+      "source": "proofs/QuarticSeptic.md#trace-classes-and-elliptic-maps"
+    }
+  ],
+  "claim": "With T₁,T₂,C_* as defined in the proof, d₀=0 and Tᵢ outside L₂ imply at most i distinct triples in the fixed class and residue for i=1,2. For z=0 and d₀=1, independence of C_* and T₁ modulo L₂ implies at most one triple.",
+  "connection": "A rank-independent bound on the number of possible triples in the even-target quartic and seventh-power family applies also when WY² is a perfect power.",
+  "method": "Parameterize the trace over ℚ₂(π), π⁷=2, using q in z+8ℤ₂. The first two scaled divided differences of formal logarithms force reciprocal abscissas π¹⁰ and π⁶(1+z/π²) modulo π¹⁵. Saturation transfers each local class to the global image. For the exceptional kernel adjoin a local half of a hypothetical point.",
+  "outcome": "proved",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "proofs/QuarticUniform.md",
+      "scope": "Trace parameter, formal logarithm and error estimates on the entire disk, passage to Kummer classes, saturation and all three conditional bounds."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/QuarticUniform.lean",
+      "declaration": "Beal.QuarticUniform.substitution",
+      "command": "lake build QuarticUniform",
+      "scope": "The cubic substitution at the trace abscissa."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/QuarticUniform.lean",
+      "declaration": "Beal.QuarticUniform.differential",
+      "command": "lake build QuarticUniform",
+      "scope": "Cleared square of the invariant derivative from the ordinate equation."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/QuarticUniform.lean",
+      "declaration": "Beal.QuarticUniform.cubicEstimate",
+      "command": "lake build QuarticUniform",
+      "scope": "The third coefficient gains seven valuation orders by pairing the cross terms."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/QuarticUniform.lean",
+      "declaration": "Beal.QuarticUniform.precision",
+      "command": "lake build QuarticUniform",
+      "scope": "Both relative integration loss inequalities given the coefficient bounds."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/QuarticUniform.lean",
+      "declaration": "Beal.QuarticUniform.secant",
+      "command": "lake build QuarticUniform",
+      "scope": "The monomial divided difference has full order even when offsets are close."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/QuarticUniform.lean",
+      "declaration": "Beal.QuarticUniform.parameter",
+      "command": "lake build QuarticUniform",
+      "scope": "From formal logarithm error and the parameter equation to reciprocal precision fifteen."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/QuarticUniform.lean",
+      "declaration": "Beal.QuarticUniform.firstTarget",
+      "command": "lake build QuarticUniform",
+      "scope": "The first reciprocal target from the scaled leading term, relative and conversion errors."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/QuarticUniform.lean",
+      "declaration": "Beal.QuarticUniform.secondTarget",
+      "command": "lake build QuarticUniform",
+      "scope": "The second reciprocal target with the derivative factor and disk congruence supplied."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/QuarticUniform.lean",
+      "declaration": "Beal.QuarticUniform.obstruction",
+      "command": "lake build QuarticUniform",
+      "scope": "Finite cancellation of doubles under saturation and a missed local class."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/QuarticUniform.lean",
+      "declaration": "Beal.QuarticUniform.repair",
+      "command": "lake build QuarticUniform",
+      "scope": "Adjoining a half restores saturation under the kernel and local class hypotheses."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/QuarticUniform.lean",
+      "declaration": "Beal.QuarticUniform.repairedObstruction",
+      "command": "lake build QuarticUniform",
+      "scope": "Cancellation with the two cosets of the enlarged group."
+    }
+  ],
+  "remaining": "The criterion alone does not exclude the first triple. The number field construction, formal group and analytic convergence arguments, Kummer theory and their assembly are outside Lean.",
+  "related": [
+    {
+      "relation": "depends_on",
+      "id": "two-descent-in-five-septic-trace-fields"
+    },
+    {
+      "relation": "extends",
+      "id": "dyadic-descent-at-127"
+    }
+  ]
+}

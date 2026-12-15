@@ -28,6 +28,16 @@ def class_number(w):
     return count
 
 
+def trace_polynomial(m, j, a):
+    c = (j + m - 1) // m
+    x, z = p("x"), 2 ** (2 * c)
+    f, g = p(2), x
+    for _ in range(1, m):
+        f, g = g, x * g - z * f
+    g -= (a * a - 2 ** (j + 1)) * 2 ** (m * c - j)
+    return c, g
+
+
 def fields():
     for m in (5, 7, 11, 13, 17):
         for w in range(7, 64 if m == 17 else 128, 8):
@@ -42,12 +52,7 @@ def fields():
                     break
             else:
                 raise AssertionError(w)
-            c = (j + m - 1) // m
-            x, z = p("x"), 2 ** (2 * c)
-            f, g = p(2), x
-            for _ in range(1, m):
-                f, g = g, x * g - z * f
-            g -= (a * a - 2 ** (j + 1)) * 2 ** (m * c - j)
+            c, g = trace_polynomial(m, j, a)
             yield m, w, j, c, g
 
 

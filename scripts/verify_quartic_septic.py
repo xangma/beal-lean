@@ -92,13 +92,16 @@ def signs(z, xs):
     return bits(a < 0 for a in v)
 
 
-def certify(K, F, B, h, g, cubic, xs, bid):
+def certify(K, F, B, h, g, cubic, xs, bid, class_no=1):
     # K.bnf_get_fu supplies candidates only. Prove their index odd, then
     # compare a rigorously enclosed regulator with the smaller fields.
     D = int(p.nfdisc(h))
     assert D == int(p.nfdisc(g)) ** 3 * int(p.nfdisc(cubic))
     assert (
-        F.bnfcertify() == B.bnfcertify() == 1 and F.bnf_get_no() == B.bnf_get_no() == 1
+        F.bnfcertify() == B.bnfcertify() == 1
+        and B.bnf_get_no() == 1
+        and F.bnf_get_no() == class_no
+        and class_no % 2 == 1
     )
     units = list(K.bnf_get_fu())
     assert all(
@@ -119,7 +122,8 @@ def certify(K, F, B, h, g, cubic, xs, bid):
         regulator(list(B.bnf_get_fu()), roots(cubic))
         * regulator(list(F.bnf_get_fu()), roots(g)) ** 3
     )
-    assert abs(ratio - 1) * D * 2**21 < 1
+    # The exact ratio is I h_F^3 / h_K. This proves h_K = I h_F.
+    assert abs(ratio - class_no**2) * D * 2**21 < 1
     return units
 
 
@@ -184,7 +188,7 @@ def real_rows(xs, A, e, cols, g):
     return rows
 
 
-def run(w, g, F, qs, L, M, us, cubic, B):
+def unit_columns(g, F, cubic, B, pi, class_no=1):
     h, A, b, k = p.polcompositum(g, cubic, 1)[0]
     assert h.poldegree() == 21 and h.polisirreducible() and g(A) == cubic(b) == 0
     assert b + k * A == p.Mod(p("x"), h)
@@ -202,14 +206,12 @@ def run(w, g, F, qs, L, M, us, cubic, B):
     assert conj(A) == A and conj(b) == b * b - 2 and conj(conj(conj(b))) == b
     K = p.bnfinit(h, 1)
     (Q2,) = K.idealprimedec(2)
-    (T,) = F.idealprimedec(2)
-    pi = generator(F, T)
     ipi = embed(pi)
     assert (Q2[2], Q2[3]) == (7, 3)
     bid = K.idealstar(8, 1, 2)
     assert list(bid.bid_get_cyc()) == [2] * 22
     xs = roots(h)
-    units = certify(K, F, B, h, g, cubic, xs, bid)
+    units = certify(K, F, B, h, g, cubic, xs, bid, class_no)
 
     def dy(z):
         r = int(K.nfeltval(z, Q2))
@@ -228,6 +230,13 @@ def run(w, g, F, qs, L, M, us, cubic, B):
             ]
     cols0 = [candidates[i] for i, _ in eliminate(masks)]
     assert len(cols0) == 14
+    return K, A, b, embed, conj, proj, xs, dy, cols0
+
+
+def run(w, g, F, qs, L, M, us, cubic, B):
+    (T,) = F.idealprimedec(2)
+    pi = generator(F, T)
+    K, A, b, embed, conj, proj, xs, dy, cols0 = unit_columns(g, F, cubic, B, pi)
     assert len(us) == (4 if w == 95 else 1)
     for ix, u in enumerate(us):
         assert u.norm() == (49 if w == 95 and ix < 2 else 1)

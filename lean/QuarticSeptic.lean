@@ -46,11 +46,11 @@ end Algebra
 
 /-- Cancel successive leading bits. Each retained row vanishes at all
 previous pivot positions. -/
-def insertRow (pivots : List ℕ) (x : ℕ) : List ℕ :=
+@[expose] def insertRow (pivots : List ℕ) (x : ℕ) : List ℕ :=
   let y := pivots.foldl (fun a b => min a (a ^^^ b)) x
   if y = 0 then pivots else pivots ++ [y]
 
-def dimension (n : ℕ) (rows : List ℕ) := n - (rows.foldl insertRow []).length
+@[expose] def dimension (n : ℕ) (rows : List ℕ) := n - (rows.foldl insertRow []).length
 
 theorem descent15_0_0 : dimension 14
     [5987, 6601, 11969, 10055, 11055, 11893, 15221, 0, 4528, 15200, 10200, 1868, 7156, 6587, 4528, 4347, 9436, 8124, 667, 10756, 0, 13351, 0, 13163, 0, 0, 0, 0, 0] = 3 := by decide +kernel

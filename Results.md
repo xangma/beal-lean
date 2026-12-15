@@ -1002,6 +1002,8 @@ The next comparison left only $W=127$ in this septic family below 128. [Four loc
 
 **No primitive sum $V^4+U^a=Z^7$ exists for even $Z$, $a\ge3$ and $\operatorname{sf}(U^a)<128$.** [Dyadic descent at 127](proofs/QuarticDyadic.md) completes the septic case. For arbitrary positive $Y$, the only positive triple $(V,Y,Z)$ satisfying $V^4+127Y^2=Z^7$, $2\mid Z$ and $\gcd(V,127Y)=1$ is $(1,1,2)$. Three distinct local orders detect the entire 2-Selmer group, forcing repeated global halving for any other direction. [Selmer record](research/records/dyadic-detection-in-the-septic-field.json) · [Classification record](research/records/dyadic-descent-at-127.json) · [Lean proof and certificates](lean/QuarticDyadic.lean)
 
+**The exclusion now reaches $W<183$.** For the same even-target septic equation with $W<512$, [divided differences of dyadic logarithms](proofs/QuarticUniform.md) bound the total number of distinct triples $(V,Y,Z)$ with $U^a=WY^2$ by nine. Seven pairs $(W,Z\bmod8)$ allow at most one triple each. At $(479,2)$ a second divided difference bounds the count by two. Existence in every row remains undecided. [General criterion](research/records/dyadic-divided-differences-for-septic-traces.json) · [Count record](research/records/nine-septic-triples-below-512.json) · [Lean](lean/QuarticUniform.lean) · [Replay](scripts/verify_quartic_uniform.py)
+
 At $m=181$ the square alternative forces $5,7,19,29,31$ all to divide $UZ$, and all to divide $Z$ when $U$ is squarefree. [Finite checks](scripts/verify_quartic_trace_squares.py)
 
 ## A double logarithm for opposite quartic pairs

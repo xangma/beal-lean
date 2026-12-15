@@ -134,7 +134,7 @@ theorem separate {a b c r t : K} (h₂ : At v 2 7)
   · exact noSquare h₂ hbc hx (by decide) (by decide) (by decide) (by decide) he
   · exact noSquare h₂ habc hx (by decide) (by decide) (by decide) (by decide) he
 
-def cubic (x : K) := x^3+14*x^2+49*x+49
+@[expose] def cubic (x : K) := x^3+14*x^2+49*x+49
 def num (x : K) := (x^2-49)^2 - 4*(49*(14+2*x))
 
 theorem doubling (x : K) :

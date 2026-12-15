@@ -1,0 +1,135 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "nine-septic-triples-below-512",
+  "question": "How many triples can arise in primitive even-target sums V⁴+Uᵃ=Z⁷ with squarefree part below 512?",
+  "source": "proofs/QuarticUniform.md",
+  "based_on": "5a22a2ea147d3518d129b403de32a628aea888c8",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "The bases V,U,Z>1 are pairwise coprime integers, a≥3 and V⁴+Uᵃ=Z⁷. Write Uᵃ=WY² with W squarefree and Y positive. The power condition gives W∣Y."
+    },
+    {
+      "role": "extra",
+      "statement": "Assume Z even and W<512. Then W≡7 modulo 8."
+    },
+    {
+      "role": "reported",
+      "statement": "All W<128 are excluded in this setting.",
+      "source": "proofs/QuarticDyadic.md"
+    },
+    {
+      "role": "reported",
+      "statement": "The trace class comparison bounds counts using localization kernel dimension and independence of local targets.",
+      "source": "proofs/QuarticUniform.md#a-criterion-independent-of-the-size-of-w"
+    }
+  ],
+  "claim": "No W<183 occurs. Below 512 there are at most nine distinct triples (V,Y,Z). The pairs (W,Z mod 8)=(183,2),(199,0),(311,4),(367,2),(367,6),(383,6),(439,4) allow at most one each and (479,2) at most two.",
+  "connection": "This extends the exclusion interval without limiting a or the height and bounds the number of triples for the rest of the stated range. Multiple power labels for one triple are counted once.",
+  "method": "Apply ideal class, ramification, Hilbert symbol and local unit tests to 39 squarefree candidates in [128,512). Certify odd class numbers in the seven cubic extensions of septic fields and test real and dyadic constraints on fourteen unit columns against the divided difference targets.",
+  "outcome": "proved",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "proofs/QuarticUniform.md",
+      "scope": "Combines the earlier exclusion, the four finite filters, the odd-index regulator proof including h_F=7, and the three divided difference criteria."
+    },
+    {
+      "kind": "computation",
+      "covers": "support",
+      "source": "scripts/verify_quartic_uniform.py",
+      "command": "uv run scripts/verify_quartic_uniform.py",
+      "domain": "W squarefree, 128≤W<512, W≡7 mod 8. All permitted shifts, residues, signs and unit classes in the successive filters. PARI seed 1, cypari2 2.2.4, NumPy 2.5.5 and python-flint 0.9.0.",
+      "scope": "Eliminates 11, 3, 12 and 6 candidates in sequence. Verifies one class per surviving pair, the class number certificates, all eight matrices and their ranks using PARI and binary elimination."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/QuarticUniform.lean",
+      "declaration": "Beal.QuarticUniform.row183_2",
+      "command": "lake build QuarticUniform",
+      "scope": "Evaluates the nullities at W=183, z=2 before and after adjoining T₁ on the supplied matrix."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/QuarticUniform.lean",
+      "declaration": "Beal.QuarticUniform.row199_0",
+      "command": "lake build QuarticUniform",
+      "scope": "Evaluates the nullities at W=199, z=0 before and after adjoining T₁ then C_* on the supplied matrix."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/QuarticUniform.lean",
+      "declaration": "Beal.QuarticUniform.row311_4",
+      "command": "lake build QuarticUniform",
+      "scope": "Evaluates the nullities at W=311, z=4 before and after adjoining T₁ on the supplied matrix."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/QuarticUniform.lean",
+      "declaration": "Beal.QuarticUniform.row367_2",
+      "command": "lake build QuarticUniform",
+      "scope": "Evaluates the nullities at W=367, z=2 before and after adjoining T₁ on the supplied matrix."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/QuarticUniform.lean",
+      "declaration": "Beal.QuarticUniform.row367_6",
+      "command": "lake build QuarticUniform",
+      "scope": "Evaluates the nullities at W=367, z=6 before and after adjoining T₁ on the supplied matrix."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/QuarticUniform.lean",
+      "declaration": "Beal.QuarticUniform.row383_6",
+      "command": "lake build QuarticUniform",
+      "scope": "Evaluates the nullities at W=383, z=6 before and after adjoining T₁ on the supplied matrix."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/QuarticUniform.lean",
+      "declaration": "Beal.QuarticUniform.row439_4",
+      "command": "lake build QuarticUniform",
+      "scope": "Evaluates the nullities at W=439, z=4 before and after adjoining T₁ on the supplied matrix."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/QuarticUniform.lean",
+      "declaration": "Beal.QuarticUniform.row479_2",
+      "command": "lake build QuarticUniform",
+      "scope": "Evaluates the nullities at W=479, z=2 before and after adjoining T₁ then T₂ on the supplied matrix."
+    }
+  ],
+  "remaining": "Existence in the eight rows, W≥512, odd Z and the general conjecture remain open here. Matrix input construction, the rank interpretation and application to triples are outside Lean.",
+  "related": [
+    {
+      "relation": "depends_on",
+      "id": "dyadic-divided-differences-for-septic-traces"
+    },
+    {
+      "relation": "depends_on",
+      "id": "dyadic-descent-at-127"
+    },
+    {
+      "relation": "depends_on",
+      "id": "shift-restrictions-for-quartic-traces"
+    },
+    {
+      "relation": "depends_on",
+      "id": "unit-obstruction-in-even-quartic-sums"
+    },
+    {
+      "relation": "depends_on",
+      "id": "perfect-powers-in-nine-quartic-trace-fields"
+    }
+  ]
+}

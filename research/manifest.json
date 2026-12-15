@@ -1,17 +1,17 @@
 {
   "summary": {
-    "total_records": 538,
+    "total_records": 540,
     "outcomes": {
       "bounded": 5,
       "inconclusive": 41,
       "open": 42,
-      "proved": 439,
+      "proved": 441,
       "refuted": 11
     },
     "active_cone_counts": {
-      "proofs": 261,
-      "lean": 98,
-      "scripts": 154,
+      "proofs": 262,
+      "lean": 99,
+      "scripts": 155,
       "data": 7
     }
   },
@@ -209,6 +209,7 @@
       "proofs/QuarticTraceSquares.md",
       "proofs/QuarticTraceSupport.md",
       "proofs/QuarticTraceUnits.md",
+      "proofs/QuarticUniform.md",
       "proofs/RadicalInertia.md",
       "proofs/RamifiedBinomialClasses.md",
       "proofs/RankOneCubicRatio.md",
@@ -341,6 +342,7 @@
       "lean/QuarticSecond.lean",
       "lean/QuarticSeptic.lean",
       "lean/QuarticSupport.lean",
+      "lean/QuarticUniform.lean",
       "lean/ReciprocalWitnesses.lean",
       "lean/ReciprocalWitnessesV2.lean",
       "lean/RemainderMedian.lean",
@@ -494,6 +496,7 @@
       "scripts/verify_quartic_trace_squares.py",
       "scripts/verify_quartic_trace_support.py",
       "scripts/verify_quartic_trace_units.py",
+      "scripts/verify_quartic_uniform.py",
       "scripts/verify_ramified_classes.gp",
       "scripts/verify_rank_one_cubic_ratio.py",
       "scripts/verify_rational_cube_partitions.py",
@@ -3434,6 +3437,31 @@
         }
       ],
       "remaining": "Exact Mordell–Weil ranks remain open. The general Selmer upper bound, passage to Kummer representatives, number-field arithmetic and identification of curve operations are external inputs to Lean."
+    },
+    {
+      "id": "dyadic-divided-differences-for-septic-traces",
+      "outcome": "proved",
+      "claim": "With T₁,T₂,C_* as defined in the proof, d₀=0 and Tᵢ outside L₂ imply at most i distinct triples in the fixed class and residue for i=1,2. For z=0 and d₀=1, independence of C_* and T₁ modulo L₂ implies at most one triple.",
+      "proofs": [
+        "proofs/QuarticSeptic.md",
+        "proofs/QuarticUniform.md"
+      ],
+      "lean": [
+        "lean/QuarticUniform.lean"
+      ],
+      "scripts": [],
+      "data": [],
+      "related": [
+        {
+          "relation": "depends_on",
+          "id": "two-descent-in-five-septic-trace-fields"
+        },
+        {
+          "relation": "extends",
+          "id": "dyadic-descent-at-127"
+        }
+      ],
+      "remaining": "The criterion alone does not exclude the first triple. The number field construction, formal group and analytic convergence arguments, Kummer theory and their assembly are outside Lean."
     },
     {
       "id": "dyadic-level-and-marked-trace-at-three",
@@ -8097,6 +8125,45 @@
         }
       ],
       "remaining": "No universal exclusion of the simultaneous exceptional congruences and signed equality is established. The retained-witness question is parked."
+    },
+    {
+      "id": "nine-septic-triples-below-512",
+      "outcome": "proved",
+      "claim": "No W<183 occurs. Below 512 there are at most nine distinct triples (V,Y,Z). The pairs (W,Z mod 8)=(183,2),(199,0),(311,4),(367,2),(367,6),(383,6),(439,4) allow at most one each and (479,2) at most two.",
+      "proofs": [
+        "proofs/QuarticDyadic.md",
+        "proofs/QuarticUniform.md"
+      ],
+      "lean": [
+        "lean/QuarticUniform.lean"
+      ],
+      "scripts": [
+        "scripts/verify_quartic_uniform.py"
+      ],
+      "data": [],
+      "related": [
+        {
+          "relation": "depends_on",
+          "id": "dyadic-divided-differences-for-septic-traces"
+        },
+        {
+          "relation": "depends_on",
+          "id": "dyadic-descent-at-127"
+        },
+        {
+          "relation": "depends_on",
+          "id": "shift-restrictions-for-quartic-traces"
+        },
+        {
+          "relation": "depends_on",
+          "id": "unit-obstruction-in-even-quartic-sums"
+        },
+        {
+          "relation": "depends_on",
+          "id": "perfect-powers-in-nine-quartic-trace-fields"
+        }
+      ],
+      "remaining": "Existence in the eight rows, W≥512, odd Z and the general conjecture remain open here. Matrix input construction, the rank interpretation and application to triples are outside Lean."
     },
     {
       "id": "nineteen-nineteen-n-two-adic-exclusion",
