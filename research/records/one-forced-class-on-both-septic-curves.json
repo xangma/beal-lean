@@ -1,0 +1,127 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "one-forced-class-on-both-septic-curves",
+  "question": "Can the first local Kummer tests on both septic quotients exclude a single candidate trace class?",
+  "source": "proofs/QuarticKummer.md",
+  "based_on": "1c501347c35dc3504d73b5d668ea1507acdeb148",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Take squarefree W≡7 mod 8, with 7∤W h(ℚ(√−W)). Use the oriented septic field F, real cyclic cubic extension K/F, and the direct and reverse curves of parameters u and Wu."
+    },
+    {
+      "role": "extra",
+      "statement": "Assume a global unit u with the trace sign pattern, prescribed dyadic class [1+z/π²] for z=0,2,4,6 and 2L/u square everywhere over W. At seven require no split place or u square at every place over seven. No global triple or class number one assumption is imposed."
+    },
+    {
+      "role": "reported",
+      "statement": "A trace direction with 2T=u r² and square norm of 2T supplies points on both elliptic quotients via the doubled coordinates.",
+      "source": "proofs/QuarticSeptic.md#trace-classes-and-elliptic-maps"
+    },
+    {
+      "role": "reported",
+      "statement": "Use the square-norm description of 2-descent and the odd local images over nonsplit and good split places.",
+      "source": "proofs/QuarticSeptic.md#global-columns-and-local-conditions"
+    }
+  ],
+  "claim": "The common nonzero class [u₀u₁u₋₁] belongs to both 2-Selmer groups and must be the image of any global trace point in this twist, with the specified identification of cubic algebras.",
+  "connection": "This identifies why first descent alone admits a candidate in this branch for arbitrary W, and singles out a class whose failure to lift would exclude a first global solution.",
+  "method": "Factor both root differences by the same paired trace product. Use one common direction at each of infinity, two and the primes dividing W. Test the remaining places by the norm and valuation conditions. Separate the power-class test on a free variable from the shared trace requirement.",
+  "outcome": "proved",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "proofs/QuarticKummer.md",
+      "scope": "Paired products over the cubic algebra, nonvanishing at a real embedding, common local models, Selmer membership, and compatibility of the two power classes on a free variable."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/QuarticKummer.lean",
+      "declaration": "Beal.QuarticKummer.pair",
+      "command": "lake build QuarticKummer",
+      "scope": "Product of two oppositely indexed traces."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/QuarticKummer.lean",
+      "declaration": "Beal.QuarticKummer.constants",
+      "command": "lake build QuarticKummer",
+      "scope": "The two square factors from the real cubic equation."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/QuarticKummer.lean",
+      "declaration": "Beal.QuarticKummer.both",
+      "command": "lake build QuarticKummer",
+      "scope": "Explicit squares relating both root factors to the same class representative."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/QuarticKummer.lean",
+      "declaration": "Beal.QuarticKummer.splitModel",
+      "command": "lake build QuarticKummer",
+      "scope": "Solution of the split local linear system."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/QuarticKummer.lean",
+      "declaration": "Beal.QuarticKummer.dyadic",
+      "command": "lake build QuarticKummer",
+      "scope": "Dyadic representative at the local model."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/QuarticKummer.lean",
+      "declaration": "Beal.QuarticKummer.realize",
+      "command": "lake build QuarticKummer",
+      "scope": "The two points and their root-factor classes from the unscaled local equations, given the paired product and norm identity."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/QuarticKummer.lean",
+      "declaration": "Beal.QuarticKummer.norm",
+      "command": "lake build QuarticKummer",
+      "scope": "Product over the three index pairs."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/QuarticKummer.lean",
+      "declaration": "Beal.QuarticKummer.negative",
+      "command": "lake build QuarticKummer",
+      "scope": "Three negative factors cannot have square product in an ordered field."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/QuarticKummer.lean",
+      "declaration": "Beal.QuarticKummer.combine",
+      "command": "lake build QuarticKummer",
+      "scope": "Simultaneous square and odd-power conditions with fixed representatives on one nonzero variable."
+    }
+  ],
+  "remaining": "The forced class might fail to lift through 4-descent or fail to come from one rational direction. No global point, rank or existence follows. Local field theory, Galois identifications and the Selmer argument remain written proofs.",
+  "related": [
+    {
+      "relation": "depends_on",
+      "id": "two-descent-in-five-septic-trace-fields"
+    },
+    {
+      "relation": "consults",
+      "id": "perfect-powers-in-nine-quartic-trace-fields"
+    },
+    {
+      "relation": "consults",
+      "id": "dyadic-divided-differences-for-septic-traces"
+    }
+  ]
+}

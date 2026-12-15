@@ -1,16 +1,16 @@
 {
   "summary": {
-    "total_records": 540,
+    "total_records": 542,
     "outcomes": {
       "bounded": 5,
       "inconclusive": 41,
       "open": 42,
-      "proved": 441,
+      "proved": 443,
       "refuted": 11
     },
     "active_cone_counts": {
-      "proofs": 262,
-      "lean": 99,
+      "proofs": 264,
+      "lean": 101,
       "scripts": 155,
       "data": 7
     }
@@ -197,6 +197,7 @@
       "proofs/QuarticDyadic.md",
       "proofs/QuarticExponentPlace.md",
       "proofs/QuarticInertia.md",
+      "proofs/QuarticKummer.md",
       "proofs/QuarticPairs.md",
       "proofs/QuarticProjectionBounds.md",
       "proofs/QuarticRankThree.md",
@@ -253,6 +254,7 @@
       "proofs/SummandGapDoubling.md",
       "proofs/SummandGapValuation.md",
       "proofs/ThirteenThirteenP.md",
+      "proofs/ThreeContact.md",
       "proofs/ThreeFivePExtended.md",
       "proofs/ThreeFivePSecondCase.md",
       "proofs/ThreeFourPSymplecticSecondCase.md",
@@ -334,6 +336,7 @@
       "lean/QuarticDescent.lean",
       "lean/QuarticDyadic.lean",
       "lean/QuarticInertia.lean",
+      "lean/QuarticKummer.lean",
       "lean/QuarticLocal.lean",
       "lean/QuarticLogSeries.lean",
       "lean/QuarticMatrices.lean",
@@ -367,6 +370,7 @@
       "lean/SummandGapDoubling.lean",
       "lean/SummandGapValuation.lean",
       "lean/ThirteenThirteenP.lean",
+      "lean/ThreeContact.lean",
       "lean/ThreeFivePExtended.lean",
       "lean/ThreeFivePSecondCase.lean",
       "lean/ThreeFourPSymplecticSecondCase.lean",
@@ -6057,7 +6061,8 @@
         "proofs/FullConjecture.md",
         "proofs/PerfectPowerGap.md",
         "proofs/PowerSUnitHeight.md",
-        "proofs/ReciprocalRadical.md"
+        "proofs/ReciprocalRadical.md",
+        "proofs/ThreeContact.md"
       ],
       "lean": [],
       "scripts": [],
@@ -6078,6 +6083,10 @@
         {
           "relation": "consults",
           "id": "what-small-primes-contribute-to-the-left-bases"
+        },
+        {
+          "relation": "consults",
+          "id": "three-divisibilities-in-every-degree"
         }
       ],
       "remaining": "Large base primes can keep the product of (exponent+1) below both support thresholds. In the middle third the smaller summand supplies no fixed power-saving gap. The missing step is a uniform upper bound on log H linear in log rad(ABC) at the required slope on those actual equalities, including treatment of any finite remainder."
@@ -8892,6 +8901,35 @@
         }
       ],
       "remaining": "Above the automatically bounded labels 3 and 4, even for three distinct odd labels, no bound in D has been proved for the minimum admissible order times the normalized height cost after division by the modulus-depth gain. The exact controls lose two global labels and the three-label controls lose exact addition. A global restriction coupling the two missing powers to addition at the actual base primes, or an independent argument, remains necessary for this approach."
+    },
+    {
+      "id": "one-forced-class-on-both-septic-curves",
+      "outcome": "proved",
+      "claim": "The common nonzero class [u₀u₁u₋₁] belongs to both 2-Selmer groups and must be the image of any global trace point in this twist, with the specified identification of cubic algebras.",
+      "proofs": [
+        "proofs/QuarticKummer.md",
+        "proofs/QuarticSeptic.md"
+      ],
+      "lean": [
+        "lean/QuarticKummer.lean"
+      ],
+      "scripts": [],
+      "data": [],
+      "related": [
+        {
+          "relation": "depends_on",
+          "id": "two-descent-in-five-septic-trace-fields"
+        },
+        {
+          "relation": "consults",
+          "id": "perfect-powers-in-nine-quartic-trace-fields"
+        },
+        {
+          "relation": "consults",
+          "id": "dyadic-divided-differences-for-septic-traces"
+        }
+      ],
+      "remaining": "The forced class might fail to lift through 4-descent or fail to come from one rational direction. No global point, rank or existence follows. Local field theory, Galois identifications and the Selmer argument remain written proofs."
     },
     {
       "id": "one-outside-prime-for-quartic-characters",
@@ -13276,6 +13314,27 @@
       "data": [],
       "related": [],
       "remaining": "Distinguish actual primitive equalities using information beyond the six identities and avoidance of finitely many chosen primes."
+    },
+    {
+      "id": "three-divisibilities-in-every-degree",
+      "outcome": "proved",
+      "claim": "For each chart degree k from 0 through n the minimum is P^(n−k)D^k. This also gives the threshold for k+1 independent rows. For root blocks the positive-degree lower bound stays sharp whenever S P^k ≤ D^k, in particular k≥8 on remaining inputs. Pairwise coprime labels force a single block at any one weighted degree.",
+      "proofs": [
+        "proofs/FullConjecture.md",
+        "proofs/ThreeContact.md"
+      ],
+      "lean": [
+        "lean/ThreeContact.lean"
+      ],
+      "scripts": [],
+      "data": [],
+      "related": [
+        {
+          "relation": "consults",
+          "id": "why-the-derivative-product-does-not-bound-the-height"
+        }
+      ],
+      "remaining": "The argument gives no upper bound for H/R. Mixed weights, other norms and cancellation between blocks are outside the minimum calculation. The polynomial ideal identification and interpretation of independent rows are outside Lean."
     },
     {
       "id": "three-exponents-divide-even-base-in-density-one-progressions",

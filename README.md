@@ -8,6 +8,14 @@
 
 [Strategy review and trace result](proofs/BealStrategyReview.md) · [What would suffice for Beal](proofs/FullConjecture.md#a-height-estimate-that-would-suffice)
 
+### Can the three exact powers bound the height uniformly as the exponents and primes vary?
+
+[Research record](research/records/height-bound-for-three-exact-powers.json)
+
+The aim is to rule out even one isolated equality $X+Y=H$ in three coprime powers. The [sufficient estimate](proofs/FullConjecture.md#a-height-estimate-that-would-suffice) $H^6\le 2^{96}R^7$ remains open. Comparing two hypothetical solutions or extending a finite table cannot settle this question alone.
+
+For a single primitive equality $X+Y=H$ with $R=\operatorname{rad}(XYH)$, the [three simultaneous divisibility conditions](proofs/ThreeContact.md) have an exact coefficient cost in every degree. Each step in the specified Taylor coefficient norm costs a factor $H/R$. For pairwise coprime labels, evaluating the residual powers of the bases changes only the first diagonal entry. The same minimum is sharp from auxiliary degree eight onward on the remaining inputs. This leaves the height estimate open. [Divisibility record](research/records/three-divisibilities-in-every-degree.json) · [Lean](lean/ThreeContact.lean)
+
 ### Can we bound the difference ratio when the binomial root is missing?
 
 For each base take its largest prime divisor. Choose $U$ where this is smallest and denote that prime by $P_*$. Write $V^k-\varepsilon U^a=\pm Z^m$ with $k\le m$, let $H$ be the largest term, $\rho=\log\operatorname{rad}(UVZ)/\log H$ and $d=\log\operatorname{rad}U$.
@@ -47,6 +55,8 @@ The next comparison left only $W=127$ in this septic family below 128. [Four loc
 **No primitive sum $V^4+U^a=Z^7$ exists for even $Z$, $a\ge3$ and $\operatorname{sf}(U^a)<128$.** [Dyadic descent at 127](proofs/QuarticDyadic.md) completes the septic case. For arbitrary positive $Y$, the only positive triple $(V,Y,Z)$ satisfying $V^4+127Y^2=Z^7$, $2\mid Z$ and $\gcd(V,127Y)=1$ is $(1,1,2)$. Three distinct local orders detect the entire 2-Selmer group, forcing repeated global halving for any other direction. [Selmer record](research/records/dyadic-detection-in-the-septic-field.json) · [Classification record](research/records/dyadic-descent-at-127.json) · [Lean proof and certificates](lean/QuarticDyadic.lean)
 
 **The exclusion now reaches $W<183$.** For the same even-target septic equation with $W<512$, [divided differences of dyadic logarithms](proofs/QuarticUniform.md) bound the total number of distinct triples $(V,Y,Z)$ with $U^a=WY^2$ by nine. Seven pairs $(W,Z\bmod8)$ allow at most one triple each. At $(479,2)$ a second divided difference bounds the count by two. Existence in every row remains undecided. [General criterion](research/records/dyadic-divided-differences-for-septic-traces.json) · [Count record](research/records/nine-septic-triples-below-512.json) · [Lean](lean/QuarticUniform.lean) · [Replay](scripts/verify_quartic_uniform.py)
+
+For a single septic trace, [both elliptic quotients force the same nonzero Kummer class](proofs/QuarticKummer.md). Under the unit, sign and local hypotheses there, this class automatically lies in both 2-Selmer groups for arbitrary eligible $W$. Whether it lifts to both 4-Selmer groups is a separate test for a first global point. [Common class record](research/records/one-forced-class-on-both-septic-curves.json) · [Lean](lean/QuarticKummer.lean)
 
 For $V^3-U^3=Z^m$ with signed nonunit bases and $m\ge5$ prime, [both cube bases](proofs/QuadraticPhases.md#two-cubes-including-a-target-divisible-by-three) satisfy $\log\log H\le2^{25}\min(\log\operatorname{rad}|U|,\log\operatorname{rad}|V|)$, including $3\mid Z$. [Two-cube record](research/records/double-log-height-for-both-cube-bases.json)
 
@@ -92,7 +102,7 @@ After the same exception, [four phases](proofs/CubicPhaseSets.md) can add a rest
 
 For **all reduced degrees** the [norm and lattice argument](proofs/PrimeDegreeLattice.md) gives $\log m\le300 k(d+\log k)$ and $\log_3 H\le512 k(d+\log k)$, where $\log_3$ means three iterated natural logarithms. In particular $\log_3 H\le4096\rho^{-1}(P_*+\log(4/\rho))$. The trace bound still costs a factor $m$ at the double logarithm. [Exponent record](research/records/prime-exponent-cutoff-in-reduced-degrees.json) · [Height record](research/records/linear-degree-cost-for-the-triple-logarithm.json)
 
-**Current test.** For the missing binomial root, [one point](proofs/SingleBinomialApproximation.md) yields $y\in K$ approximating local conjugates of a degree-$m$ target of height at most $4(d+\log k)$. Can a separate norm identity supply a representative close to one at enough of the same places when the complex phases differ? More generally, can we lower the coefficient of $h(y)$ in the proximity bound from $m$ to $m-1$ with error at most $\exp(C k^b d+C\log m)$? This would give $\log(1+h(t))\le C' k^{b'} d+C'\log m$ for effective absolute constants. [Research record](research/records/uniform-height-for-binomial-difference-units.json)
+**Binomial test.** For the missing binomial root, [one point](proofs/SingleBinomialApproximation.md) yields $y\in K$ approximating local conjugates of a degree-$m$ target of height at most $4(d+\log k)$. Can a separate norm identity supply a representative close to one at enough of the same places when the complex phases differ? More generally, can we lower the coefficient of $h(y)$ in the proximity bound from $m$ to $m-1$ with error at most $\exp(C k^b d+C\log m)$? This would give $\log(1+h(t))\le C' k^{b'} d+C'\log m$ for effective absolute constants. [Binomial record](research/records/uniform-height-for-binomial-difference-units.json)
 
 **Scope.** An unrestricted estimate would give a [double logarithm](research/records/least-largest-base-prime-at-positive-radical-exponent.json) at every base. It would still allow all three largest prime factors to grow. A [uniform bound for Beal](proofs/FullConjecture.md#a-height-estimate-that-would-suffice) needs a further argument.
 

@@ -1,0 +1,118 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "three-divisibilities-in-every-degree",
+  "question": "What is the least coefficient size at each order of vanishing under simultaneous divisibility at all three terms?",
+  "source": "proofs/ThreeContact.md",
+  "based_on": "1c501347c35dc3504d73b5d668ea1507acdeb148",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "X,Y are positive coprime integers with H=X+Y. A,B,C are positive divisors of X,Y,H respectively. Set D=ABC and P=XY."
+    },
+    {
+      "role": "extra",
+      "statement": "D≥P. For n≥0 impose (A,U)ⁿ, (B,V)ⁿ and (C,U+V)ⁿ membership on a degree-n homogeneous integer form. Measure the maximum absolute coefficient after U=X(T+1), V=YT."
+    },
+    {
+      "role": "extra",
+      "statement": "For root blocks use X=xʳ,Y=yˢ,H=zᵘ with exponents ≥3 and A=X/rad X, B=Y/rad Y, C=H/rad H. Impose the same tests and norm after multiplying by the residual monomial S=xⁱyʲz^ℓ, 0≤i<r, 0≤j<s, 0≤ℓ<u."
+    },
+    {
+      "role": "reported",
+      "statement": "For the degree-eight consequence use R^105<H^71 on remaining Beal inputs, where R=rad(XYH).",
+      "source": "proofs/FullConjecture.md#a-height-estimate-that-would-suffice"
+    }
+  ],
+  "claim": "For each chart degree k from 0 through n the minimum is P^(n−k)D^k. This also gives the threshold for k+1 independent rows. For root blocks the positive-degree lower bound stays sharp whenever S P^k ≤ D^k, in particular k≥8 on remaining inputs. Pairwise coprime labels force a single block at any one weighted degree.",
+  "connection": "The exact ratio H/R measures what increased degree costs in this approach to a uniform height bound on an isolated primitive sum.",
+  "method": "Change to unimodular coordinates E=YU−XV and G=aU+bV. Combine the three divisibilities on each coefficient and reduce lower chart coefficients by Euclidean division. Separate the three root residues by reducing the common weight modulo each label.",
+  "outcome": "proved",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "proofs/ThreeContact.md",
+      "scope": "Identification of the ideal intersection, coefficient minima, determinant, weighted root blocks and application of the radical inequality."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/ThreeContact.lean",
+      "declaration": "Beal.ThreeContact.coordinates",
+      "command": "lake build ThreeContact",
+      "scope": "Inverse unimodular coordinates and third linear form."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/ThreeContact.lean",
+      "declaration": "Beal.ThreeContact.chart",
+      "command": "lake build ThreeContact",
+      "scope": "Values of both basis forms on the chosen chart."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/ThreeContact.lean",
+      "declaration": "Beal.ThreeContact.contacts",
+      "command": "lake build ThreeContact",
+      "scope": "Combination of the three divisibility conditions for pairwise coprime factors."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/ThreeContact.lean",
+      "declaration": "Beal.ThreeContact.fixedResidue",
+      "command": "lake build ThreeContact",
+      "scope": "Congruence of root exponents at equal weighted degree for one label coprime to the other two."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/ThreeContact.lean",
+      "declaration": "Beal.ThreeContact.blockContent",
+      "command": "lake build ThreeContact",
+      "scope": "Only the first diagonal changes when S divides D."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/ThreeContact.lean",
+      "declaration": "Beal.ThreeContact.optimal",
+      "command": "lake build ThreeContact",
+      "scope": "Arbitrary triangular tables with a positive diagonal dominated up to the chosen index by its last entry."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/ThreeContact.lean",
+      "declaration": "Beal.ThreeContact.sharp",
+      "command": "lake build ThreeContact",
+      "scope": "Lower bound and attainment at each degree for the stated integer coefficient table."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/ThreeContact.lean",
+      "declaration": "Beal.ThreeContact.rootSharp",
+      "command": "lake build ThreeContact",
+      "scope": "Sharp minimum for the modified table once the stated crossing inequality holds."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/ThreeContact.lean",
+      "declaration": "Beal.ThreeContact.crossing",
+      "command": "lake build ThreeContact",
+      "scope": "From the radical restriction and product bounds to S P^8 ≤ D^8."
+    }
+  ],
+  "remaining": "The argument gives no upper bound for H/R. Mixed weights, other norms and cancellation between blocks are outside the minimum calculation. The polynomial ideal identification and interpretation of independent rows are outside Lean.",
+  "related": [
+    {
+      "relation": "consults",
+      "id": "why-the-derivative-product-does-not-bound-the-height"
+    }
+  ]
+}

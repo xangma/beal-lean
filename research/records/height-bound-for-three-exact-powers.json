@@ -68,6 +68,12 @@
       "covers": "support",
       "source": "proofs/PowerSUnitHeight.md",
       "scope": "Every signed power S-unit normalization misses the strict place-count test. In the balanced squarefree range the full S-regulator alone exceeds the normalized height when the second-largest prime is sufficiently large."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "support",
+      "source": "proofs/ThreeContact.md",
+      "scope": "For the specified three simultaneous divisibilities, the successive coefficient minima have exact ratio H/R in every degree. Positive-degree sharpness also holds for the stated root blocks above the crossing. This identifies a limitation of a single weighted degree."
     }
   ],
   "remaining": "Large base primes can keep the product of (exponent+1) below both support thresholds. In the middle third the smaller summand supplies no fixed power-saving gap. The missing step is a uniform upper bound on log H linear in log rad(ABC) at the required slope on those actual equalities, including treatment of any finite remainder.",
@@ -87,6 +93,10 @@
     {
       "relation": "consults",
       "id": "what-small-primes-contribute-to-the-left-bases"
+    },
+    {
+      "relation": "consults",
+      "id": "three-divisibilities-in-every-degree"
     }
   ]
 }
