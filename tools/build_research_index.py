@@ -94,6 +94,13 @@ def outputs():
         for item in direct[url] | files[url]:
             refs[item].add(anchor)
 
+    methods = {}
+    for line in (ROOT / "research/METHODS.md").read_text().splitlines():
+        if line.startswith("## "):
+            section = re.sub(r"[^\w -]", "", line[3:].strip().lower()).replace(" ", "-")
+        for key in re.findall(r"\]\(records/([\w-]+)\.json\)", line):
+            methods[key] = f"[method](METHODS.md#{section})"
+
     groups = defaultdict(list)
     for row in rows:
         groups[topic(row)].append(row)
@@ -108,7 +115,7 @@ def outputs():
              "The evidence column reflects each record’s own scope. “Part” means that kind of evidence "
              "only supports a step. The source column gives direct web references first. Where none are "
              "recorded, “file” gives leads from associated proof notes or code, which may discuss other "
-             "claims. A dash flags a record with neither type of link. Follow the proof and related records "
+             "claims. “Method” links to a separately researched comparison. A dash marks an outstanding gap. Follow related records "
              "for inherited dependencies.", "", "[Source index](SOURCES.md) · [Theorem index](../THEOREMS.md) "
              "· [Results](../Results.md) · [Record guide](README.md)", ""]
     for label, entries in sorted(groups.items()):
@@ -130,12 +137,14 @@ def outputs():
                 prefix = "file " if related else ""
             stats["file" if prefix else "direct" if related else "gap"] += 1
             cites = prefix + " ".join(f"[{a}](SOURCES.md#{a.lower()})" for a in sorted(related))
+            if key in methods:
+                cites = (cites + " " + methods[key]).strip()
             index.append(f"| [{question}](records/{key}.json) | {row['outcome']} | "
                          f"[{evidence(row)}](../{path}) | {cites or '—'} |")
         index.append("")
     index[4:4] = [f"Source coverage includes {stats['direct']} records with direct web links, "
                   f"{stats['file']} with file leads only and {stats['gap']} without either. "
-                  "These are review aids. They do not measure originality.", ""]
+                  "See the [method review](METHODS.md) for the original gaps. None of these counts measures originality.", ""]
     return {"CLAIMS.md": index, "SOURCES.md": sources}
 
 

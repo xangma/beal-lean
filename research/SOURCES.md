@@ -1,6 +1,6 @@
 # Sources by location
 
-815 web addresses in the research records, notes, code and guides. The original files retain version and page locators. File links show where a URL occurs. Record links identify direct mentions, which can include comparisons or counterexamples.
+837 web addresses in the research records, notes, code and guides. The original files retain version and page locators. File links show where a URL occurs. Record links identify direct mentions, which can include comparisons or counterexamples.
 
 See [prior work](PRIOR-ART.md), [descent](DESCENT-SOURCES.md), [supplementary context](CONTEXT.md) and the separate [reading list](READING.md). The reading list is excluded from the counts. A URL inventory cannot capture every named theorem, implicit dependency or source read. Identifiers here are local to this revision.
 
@@ -254,7 +254,7 @@ In the files · [IsogenyCover.md](../proofs/IsogenyCover.md)
 
 In the records · [all-exponents-through-base-six](records/all-exponents-through-base-six.json)
 
-In the files · [PRIOR-ART.md](../research/PRIOR-ART.md)
+In the files · [METHODS.md](../research/METHODS.md), [PRIOR-ART.md](../research/PRIOR-ART.md)
 
 ### S039
 
@@ -388,43 +388,49 @@ In the files · [PRIOR-ART.md](../research/PRIOR-ART.md)
 
 ### S059
 
+[arxiv.org/abs/2111.01044](<https://arxiv.org/abs/2111.01044>)
+
+In the files · [METHODS.md](../research/METHODS.md)
+
+### S060
+
 [arxiv.org/abs/2205.15861](<https://arxiv.org/abs/2205.15861>)
 
 In the records · [all-prime-p-nmid-c-for-7-7-p](records/all-prime-p-nmid-c-for-7-7-p.json), [eleven-eleven-p-cm-reduction-and-all-prime-second-case](records/eleven-eleven-p-cm-reduction-and-all-prime-second-case.json), [four-divides-ab-for-11-11-n](records/four-divides-ab-for-11-11-n.json)
 
 In the files · [Results.md](../Results.md), [ElevenElevenPCMAndSecondCase.md](../proofs/ElevenElevenPCMAndSecondCase.md), [PRIOR-ART.md](../research/PRIOR-ART.md)
 
-### S060
+### S061
 
 [arxiv.org/abs/2206.12557](<https://arxiv.org/abs/2206.12557>)
 
 In the files · [GeneratorPrimeDivisors.md](../proofs/GeneratorPrimeDivisors.md)
 
-### S061
+### S062
 
 [arxiv.org/abs/2207.14492](<https://arxiv.org/abs/2207.14492>)
 
 In the records · [pairing-at-two-for-the-even-target](records/pairing-at-two-for-the-even-target.json)
 
-### S062
+### S063
 
 [arxiv.org/abs/2210.17184](<https://arxiv.org/abs/2210.17184>)
 
 In the files · [FiniteBrauerTests.md](../proofs/FiniteBrauerTests.md)
 
-### S063
+### S064
 
 [arxiv.org/abs/2211.16334](<https://arxiv.org/abs/2211.16334>)
 
 In the files · [PRIOR-ART.md](../research/PRIOR-ART.md)
 
-### S064
+### S065
 
 [arxiv.org/abs/2302.01640](<https://arxiv.org/abs/2302.01640>)
 
 In the files · [DESCENT-SOURCES.md](../research/DESCENT-SOURCES.md), [PRIOR-ART.md](../research/PRIOR-ART.md)
 
-### S065
+### S066
 
 [arxiv.org/abs/2308.07062](<https://arxiv.org/abs/2308.07062>)
 
@@ -432,13 +438,13 @@ In the records · [all-prime-p-nmid-c-for-7-7-p](records/all-prime-p-nmid-c-for-
 
 In the files · [Results.md](../Results.md), [PRIOR-ART.md](../research/PRIOR-ART.md)
 
-### S066
+### S067
 
 [arxiv.org/abs/2410.21552](<https://arxiv.org/abs/2410.21552>)
 
 In the files · [README.md](../README.md), [PRIOR-ART.md](../research/PRIOR-ART.md)
 
-### S067
+### S068
 
 [arxiv.org/abs/2412.08804](<https://arxiv.org/abs/2412.08804>)
 
@@ -446,25 +452,25 @@ In the records · [second-case-exclusions-for-3-5-p](records/second-case-exclusi
 
 In the files · [EvenRightBase.md](../proofs/EvenRightBase.md)
 
-### S068
+### S069
 
 [arxiv.org/abs/2509.18275](<https://arxiv.org/abs/2509.18275>)
 
 In the files · [SharedPowerCofactor.md](../proofs/SharedPowerCofactor.md)
 
-### S069
+### S070
 
 [arxiv.org/abs/2509.19938](<https://arxiv.org/abs/2509.19938>)
 
 In the files · [PRIOR-ART.md](../research/PRIOR-ART.md)
 
-### S070
+### S071
 
 [arxiv.org/abs/2510.04156](<https://arxiv.org/abs/2510.04156>)
 
 In the files · [CONTEXT.md](../research/CONTEXT.md)
 
-### S071
+### S072
 
 [arxiv.org/abs/2510.12092](<https://arxiv.org/abs/2510.12092>)
 
@@ -472,13 +478,13 @@ In the records · [four-divides-ab-and-second-case-for-13-13-p](records/four-div
 
 In the files · [Results.md](../Results.md)
 
-### S072
+### S073
 
 [arxiv.org/abs/2512.10781](<https://arxiv.org/abs/2512.10781>)
 
 In the records · [three-four-p-symplectic-and-second-case-exclusions](records/three-four-p-symplectic-and-second-case-exclusions.json)
 
-### S073
+### S074
 
 [arxiv.org/abs/2512.17845](<https://arxiv.org/abs/2512.17845>)
 
@@ -486,55 +492,61 @@ In the records · [second-case-exclusions-for-3-5-p](records/second-case-exclusi
 
 In the files · [Results.md](../Results.md), [PRIOR-ART.md](../research/PRIOR-ART.md)
 
-### S074
+### S075
 
 [arxiv.org/abs/2608.10335](<https://arxiv.org/abs/2608.10335>)
 
 In the files · [JointPureKernels.md](../proofs/JointPureKernels.md)
 
-### S075
+### S076
 
 [arxiv.org/abs/2609.26996](<https://arxiv.org/abs/2609.26996>)
 
 In the files · [PRIOR-ART.md](../research/PRIOR-ART.md)
 
-### S076
+### S077
 
 [arxiv.org/abs/math/0105182](<https://arxiv.org/abs/math/0105182>)
 
 In the files · [CuspLog19.md](../proofs/CuspLog19.md), [CuspLog31.md](../proofs/CuspLog31.md), [Level31.md](../proofs/Level31.md), [DESCENT-SOURCES.md](../research/DESCENT-SOURCES.md)
 
-### S077
+### S078
 
 [arxiv.org/abs/math/0311002](<https://arxiv.org/abs/math/0311002>)
 
 In the files · [PRIOR-ART.md](../research/PRIOR-ART.md)
 
-### S078
+### S079
 
 [arxiv.org/abs/math/0508174](<https://arxiv.org/abs/math/0508174>)
 
 In the files · [PRIOR-ART.md](../research/PRIOR-ART.md)
 
-### S079
+### S080
 
 [arxiv.org/abs/math/0511007](<https://arxiv.org/abs/math/0511007>)
 
 In the files · [Results.md](../Results.md), [CompanionExponent.md](../proofs/CompanionExponent.md), [GapPrimeTraces.md](../proofs/GapPrimeTraces.md), [HilbertSources.md](../proofs/HilbertSources.md)
 
-### S080
+### S081
+
+[arxiv.org/abs/math/0511358](<https://arxiv.org/abs/math/0511358>)
+
+In the files · [METHODS.md](../research/METHODS.md)
+
+### S082
 
 [arxiv.org/abs/math/0611663](<https://arxiv.org/abs/math/0611663>)
 
 In the files · [PRIOR-ART.md](../research/PRIOR-ART.md)
 
-### S081
+### S083
 
 [arxiv.org/abs/math/9911267](<https://arxiv.org/abs/math/9911267>)
 
 In the files · [SelmerLift19.md](../proofs/SelmerLift19.md)
 
-### S082
+### S084
 
 [arxiv.org/html/1503.06449v1](<https://arxiv.org/html/1503.06449v1>)
 
@@ -542,13 +554,13 @@ In the records · [mod-three-frobenius-at-the-forced-cube-primes](records/mod-th
 
 In the files · [FreyWitnessFrobenius.md](../proofs/FreyWitnessFrobenius.md)
 
-### S083
+### S085
 
 [arxiv.org/html/1603.07922](<https://arxiv.org/html/1603.07922>)
 
 In the files · [UnmatchedDyadicPowers.md](../proofs/UnmatchedDyadicPowers.md)
 
-### S084
+### S086
 
 [arxiv.org/html/1610.06440v1](<https://arxiv.org/html/1610.06440v1>)
 
@@ -556,97 +568,97 @@ In the records · [height-from-one-base-at-bounded-catalan-degree](records/heigh
 
 In the files · [PerfectPowerGap.md](../proofs/PerfectPowerGap.md)
 
-### S085
+### S087
 
 [arxiv.org/html/2108.08572v4](<https://arxiv.org/html/2108.08572v4>)
 
 In the files · [SharedPowerCofactor.md](../proofs/SharedPowerCofactor.md)
 
-### S086
+### S088
 
 [arxiv.org/html/2111.01044](<https://arxiv.org/html/2111.01044>)
 
 In the files · [Results.md](../Results.md), [BinomialPowerGap.md](../proofs/BinomialPowerGap.md)
 
-### S087
+### S089
 
 [arxiv.org/html/2312.13263v2](<https://arxiv.org/html/2312.13263v2>)
 
 In the files · [JointPoints19.md](../proofs/JointPoints19.md)
 
-### S088
+### S090
 
 [arxiv.org/html/2402.13829](<https://arxiv.org/html/2402.13829>)
 
 In the files · [SharedPowerCofactor.md](../proofs/SharedPowerCofactor.md)
 
-### S089
+### S091
 
 [arxiv.org/html/2412.08804v2](<https://arxiv.org/html/2412.08804v2>)
 
 In the files · [Results.md](../Results.md), [AdaptedFrey.md](../proofs/AdaptedFrey.md), [CompanionPrym.md](../proofs/CompanionPrym.md), [ConcentratedMiddlePrime.md](../proofs/ConcentratedMiddlePrime.md), [EisensteinSupport.md](../proofs/EisensteinSupport.md), [EvenRightBase.md](../proofs/EvenRightBase.md), [FreyConductorCoverage.md](../proofs/FreyConductorCoverage.md), [HilbertSources.md](../proofs/HilbertSources.md), [JointCuspRunge.md](../proofs/JointCuspRunge.md), [ModularityBridge.md](../proofs/ModularityBridge.md)
 
-### S090
+### S092
 
 [arxiv.org/html/2504.01967v1](<https://arxiv.org/html/2504.01967v1>)
 
 In the files · [ConcentratedMiddlePrime.md](../proofs/ConcentratedMiddlePrime.md), [JointCuspRunge.md](../proofs/JointCuspRunge.md), [MovingPrimePlus.md](../proofs/MovingPrimePlus.md), [MovingSupportRunge.md](../proofs/MovingSupportRunge.md)
 
-### S091
+### S093
 
 [arxiv.org/html/2509.18275v1](<https://arxiv.org/html/2509.18275v1>)
 
 In the files · [SharedPowerCofactor.md](../proofs/SharedPowerCofactor.md)
 
-### S092
+### S094
 
 [arxiv.org/html/2509.19938v2](<https://arxiv.org/html/2509.19938v2>)
 
 In the files · [Results.md](../Results.md), [FreyWitnessFrobenius.md](../proofs/FreyWitnessFrobenius.md), [HeightBaseFrobenius.md](../proofs/HeightBaseFrobenius.md)
 
-### S093
+### S095
 
 [arxiv.org/html/2509.23540v1](<https://arxiv.org/html/2509.23540v1>)
 
 In the files · [MovingPrimePlus.md](../proofs/MovingPrimePlus.md)
 
-### S094
+### S096
 
 [arxiv.org/html/2510.05448v1](<https://arxiv.org/html/2510.05448v1>)
 
 In the files · [FullConjecture.md](../proofs/FullConjecture.md)
 
-### S095
+### S097
 
 [arxiv.org/html/2510.12092v1](<https://arxiv.org/html/2510.12092v1>)
 
 In the files · [UnmatchedDyadicPowers.md](../proofs/UnmatchedDyadicPowers.md)
 
-### S096
+### S098
 
 [arxiv.org/html/2512.17845v1](<https://arxiv.org/html/2512.17845v1>)
 
 In the files · [Results.md](../Results.md), [AdaptedFrey.md](../proofs/AdaptedFrey.md), [CompanionPrym.md](../proofs/CompanionPrym.md), [ConcentratedMiddlePrime.md](../proofs/ConcentratedMiddlePrime.md), [Descent31.md](../proofs/Descent31.md), [EisensteinSupport.md](../proofs/EisensteinSupport.md), [EulerPeriodTest.md](../proofs/EulerPeriodTest.md), [EvenRightBase.md](../proofs/EvenRightBase.md), [ExactTracePrimes.md](../proofs/ExactTracePrimes.md), [FreyConductorCoverage.md](../proofs/FreyConductorCoverage.md), [FullConjecture.md](../proofs/FullConjecture.md), [HilbertSources.md](../proofs/HilbertSources.md), [IsogenyCover.md](../proofs/IsogenyCover.md), [JointCuspRunge.md](../proofs/JointCuspRunge.md), [Level135.md](../proofs/Level135.md), [Level19.md](../proofs/Level19.md), [MarkedVectorQuotients.md](../proofs/MarkedVectorQuotients.md), [ModularityBridge.md](../proofs/ModularityBridge.md), [MovingPrimePlus.md](../proofs/MovingPrimePlus.md), [MovingSupportRunge.md](../proofs/MovingSupportRunge.md), [OutsidePowerPrimes.md](../proofs/OutsidePowerPrimes.md), [Signature3511.md](../proofs/Signature3511.md), [ToricIsogenyHeight.md](../proofs/ToricIsogenyHeight.md), [UniformParity.md](../proofs/UniformParity.md), [DESCENT-SOURCES.md](../research/DESCENT-SOURCES.md)
 
-### S097
+### S099
 
 [arxiv.org/html/2603.17978](<https://arxiv.org/html/2603.17978>)
 
 In the files · [EisensteinSupport.md](../proofs/EisensteinSupport.md)
 
-### S098
+### S100
 
 [arxiv.org/html/2603.17978v1](<https://arxiv.org/html/2603.17978v1>)
 
 In the files · [FreyConductorCoverage.md](../proofs/FreyConductorCoverage.md), [JointCuspRunge.md](../proofs/JointCuspRunge.md), [ModularityBridge.md](../proofs/ModularityBridge.md)
 
-### S099
+### S101
 
 [arxiv.org/html/2608.22285v2](<https://arxiv.org/html/2608.22285v2>)
 
 In the files · [Results.md](../Results.md), [MarkedComponentHeight.md](../proofs/MarkedComponentHeight.md)
 
-### S100
+### S102
 
 [arxiv.org/html/2609.17390v1](<https://arxiv.org/html/2609.17390v1>)
 
@@ -654,37 +666,37 @@ In the records · [full-level-frey-congruence-primes](records/full-level-frey-co
 
 In the files · [FreyQuotientSize.md](../proofs/FreyQuotientSize.md), [FullLevelFreyCongruences.md](../proofs/FullLevelFreyCongruences.md)
 
-### S101
+### S103
 
 [arxiv.org/html/2609.38231v2](<https://arxiv.org/html/2609.38231v2>)
 
 In the files · [TorusClass19.md](../proofs/TorusClass19.md)
 
-### S102
+### S104
 
 [arxiv.org/html/2610.18491v2](<https://arxiv.org/html/2610.18491v2>)
 
 In the files · [JointFreyComparisons.md](../proofs/JointFreyComparisons.md), [JointTracePrime.md](../proofs/JointTracePrime.md)
 
-### S103
+### S105
 
 [arxiv.org/html/2610.26490v1](<https://arxiv.org/html/2610.26490v1>)
 
 In the files · [PowerWronskian.md](../proofs/PowerWronskian.md)
 
-### S104
+### S106
 
 [arxiv.org/html/2611.10667v2](<https://arxiv.org/html/2611.10667v2>)
 
 In the files · [Results.md](../Results.md), [HilbertSources.md](../proofs/HilbertSources.md), [ModularityBridge.md](../proofs/ModularityBridge.md), [ToricIsogenyHeight.md](../proofs/ToricIsogenyHeight.md)
 
-### S105
+### S107
 
 [arxiv.org/pdf/0709.1560](<https://arxiv.org/pdf/0709.1560>)
 
 In the files · [Results.md](../Results.md)
 
-### S106
+### S108
 
 [arxiv.org/pdf/0809.0017](<https://arxiv.org/pdf/0809.0017>)
 
@@ -692,13 +704,13 @@ In the records · [rank-two-rational-cusp-inertia](records/rank-two-rational-cus
 
 In the files · [CyclicCoverReduction.md](../proofs/CyclicCoverReduction.md)
 
-### S107
+### S109
 
 [arxiv.org/pdf/0809.0345](<https://arxiv.org/pdf/0809.0345>)
 
 In the files · [LiftedPointHeight.md](../proofs/LiftedPointHeight.md), [MiddleRayRanks.md](../proofs/MiddleRayRanks.md)
 
-### S108
+### S110
 
 [arxiv.org/pdf/0903.4963](<https://arxiv.org/pdf/0903.4963>)
 
@@ -706,31 +718,31 @@ In the records · [joint-denominator-depths-at-six-and-twelve](records/joint-den
 
 In the files · [Results.md](../Results.md), [CubicSupport.md](../proofs/CubicSupport.md), [FermatCubicDenominator.md](../proofs/FermatCubicDenominator.md), [MarkedPrimitiveDivisors.md](../proofs/MarkedPrimitiveDivisors.md), [PrimitiveCubicPoint.md](../proofs/PrimitiveCubicPoint.md), [RationalCubePartitions.md](../proofs/RationalCubePartitions.md), [DESCENT-SOURCES.md](../research/DESCENT-SOURCES.md)
 
-### S109
+### S111
 
 [arxiv.org/pdf/0907.1458](<https://arxiv.org/pdf/0907.1458>)
 
 In the files · [ToricIsogenyHeight.md](../proofs/ToricIsogenyHeight.md)
 
-### S110
+### S112
 
 [arxiv.org/pdf/0908.1233](<https://arxiv.org/pdf/0908.1233>)
 
 In the files · [LiftedPointHeight.md](../proofs/LiftedPointHeight.md)
 
-### S111
+### S113
 
 [arxiv.org/pdf/0909.3942](<https://arxiv.org/pdf/0909.3942>)
 
 In the files · [CyclicCoverReduction.md](../proofs/CyclicCoverReduction.md)
 
-### S112
+### S114
 
 [arxiv.org/pdf/1002.0442](<https://arxiv.org/pdf/1002.0442>)
 
 In the files · [ThreePowers.md](../proofs/ThreePowers.md)
 
-### S113
+### S115
 
 [arxiv.org/pdf/1004.5466](<https://arxiv.org/pdf/1004.5466>)
 
@@ -738,13 +750,13 @@ In the records · [exact-gauss-factors-at-a-shared-prime-exponent](records/exact
 
 In the files · [SharedPrimeGauss.md](../proofs/SharedPrimeGauss.md)
 
-### S114
+### S116
 
 [arxiv.org/pdf/1006.3400](<https://arxiv.org/pdf/1006.3400>)
 
 In the files · [CyclicCoverReduction.md](../proofs/CyclicCoverReduction.md)
 
-### S115
+### S117
 
 [arxiv.org/pdf/1010.5727](<https://arxiv.org/pdf/1010.5727>)
 
@@ -752,13 +764,13 @@ In the records · [a-companion-label-bound-with-a-controlled-second-pole](record
 
 In the files · [CompanionExponent.md](../proofs/CompanionExponent.md), [CompanionGapDenominators.md](../proofs/CompanionGapDenominators.md)
 
-### S116
+### S118
 
 [arxiv.org/pdf/1101.2949](<https://arxiv.org/pdf/1101.2949>)
 
 In the files · [MarkedPrimitiveDivisors.md](../proofs/MarkedPrimitiveDivisors.md)
 
-### S117
+### S119
 
 [arxiv.org/pdf/1102.2793](<https://arxiv.org/pdf/1102.2793>)
 
@@ -766,7 +778,7 @@ In the records · [perfect-power-denominator-on-the-fermat-cubic](records/perfec
 
 In the files · [FermatCubicDenominator.md](../proofs/FermatCubicDenominator.md)
 
-### S118
+### S120
 
 [arxiv.org/pdf/1103.1979](<https://arxiv.org/pdf/1103.1979>)
 
@@ -774,13 +786,13 @@ In the records · [perfect-powers-in-nine-quartic-trace-fields](records/perfect-
 
 In the files · [FourthPowerAndSquare.md](../proofs/FourthPowerAndSquare.md), [FourthPowerSquareBranch.md](../proofs/FourthPowerSquareBranch.md), [MixedPowerAssignments.md](../proofs/MixedPowerAssignments.md), [QuarticTracePower.md](../proofs/QuarticTracePower.md), [ReciprocalRadical.md](../proofs/ReciprocalRadical.md), [DESCENT-SOURCES.md](../research/DESCENT-SOURCES.md)
 
-### S119
+### S121
 
 [arxiv.org/pdf/1108.6218](<https://arxiv.org/pdf/1108.6218>)
 
 In the files · [PrimitiveCubicPoint.md](../proofs/PrimitiveCubicPoint.md)
 
-### S120
+### S122
 
 [arxiv.org/pdf/1111.2321](<https://arxiv.org/pdf/1111.2321>)
 
@@ -788,19 +800,19 @@ In the records · [shared-loss-for-septic-selmer-groups](records/shared-loss-for
 
 In the files · [QuarticCompanions.md](../proofs/QuarticCompanions.md), [DESCENT-SOURCES.md](../research/DESCENT-SOURCES.md)
 
-### S121
+### S123
 
 [arxiv.org/pdf/1111.5592](<https://arxiv.org/pdf/1111.5592>)
 
 In the files · [Results.md](../Results.md), [ModularDegree.md](../proofs/ModularDegree.md)
 
-### S122
+### S124
 
 [arxiv.org/pdf/1112.1999](<https://arxiv.org/pdf/1112.1999>)
 
 In the files · [HilbertSources.md](../proofs/HilbertSources.md)
 
-### S123
+### S125
 
 [arxiv.org/pdf/1208.2693](<https://arxiv.org/pdf/1208.2693>)
 
@@ -808,13 +820,13 @@ In the records · [even-term-valuation-on-the-summand-gap-curve](records/even-te
 
 In the files · [Results.md](../Results.md), [SummandGapDoubling.md](../proofs/SummandGapDoubling.md), [SummandGapValuation.md](../proofs/SummandGapValuation.md)
 
-### S124
+### S126
 
 [arxiv.org/pdf/1208.5367](<https://arxiv.org/pdf/1208.5367>)
 
 In the files · [HilbertSources.md](../proofs/HilbertSources.md)
 
-### S125
+### S127
 
 [arxiv.org/pdf/1211.4459](<https://arxiv.org/pdf/1211.4459>)
 
@@ -822,7 +834,7 @@ In the records · [cyclotomic-inertia-on-the-two-conic-clusters](records/cycloto
 
 In the files · [Results.md](../Results.md), [ConcentratedMiddlePrime.md](../proofs/ConcentratedMiddlePrime.md), [ConicClusterInertia.md](../proofs/ConicClusterInertia.md), [CyclicCoverReduction.md](../proofs/CyclicCoverReduction.md)
 
-### S126
+### S128
 
 [arxiv.org/pdf/1212.4713](<https://arxiv.org/pdf/1212.4713>)
 
@@ -830,25 +842,25 @@ In the records · [large-projective-image-at-a-quartic-height-target](records/la
 
 In the files · [Results.md](../Results.md), [BoundaryImages.md](../proofs/BoundaryImages.md)
 
-### S127
+### S129
 
 [arxiv.org/pdf/1301.1113](<https://arxiv.org/pdf/1301.1113>)
 
 In the files · [Results.md](../Results.md), [JointCuspRunge.md](../proofs/JointCuspRunge.md), [MovingPrimePlus.md](../proofs/MovingPrimePlus.md)
 
-### S128
+### S130
 
 [arxiv.org/pdf/1301.4724](<https://arxiv.org/pdf/1301.4724>)
 
 In the files · [JointPoints19.md](../proofs/JointPoints19.md)
 
-### S129
+### S131
 
 [arxiv.org/pdf/1302.5728](<https://arxiv.org/pdf/1302.5728>)
 
 In the files · [Results.md](../Results.md)
 
-### S130
+### S132
 
 [arxiv.org/pdf/1307.3162](<https://arxiv.org/pdf/1307.3162>)
 
@@ -856,7 +868,7 @@ In the records · [common-exponent-of-multiplicities-outside-two-and-three](reco
 
 In the files · [Results.md](../Results.md), [BoundaryImages.md](../proofs/BoundaryImages.md), [DescendedLehmerObstructions.md](../proofs/DescendedLehmerObstructions.md), [DirectCompanionIsogeny.md](../proofs/DirectCompanionIsogeny.md), [DisjointWitnessFailure.md](../proofs/DisjointWitnessFailure.md), [FixedFreyTargets.md](../proofs/FixedFreyTargets.md), [FreyDivisionFields.md](../proofs/FreyDivisionFields.md), [MedianTarget.md](../proofs/MedianTarget.md), [MixedOddTarget.md](../proofs/MixedOddTarget.md), [MixedTwoDivision.md](../proofs/MixedTwoDivision.md), [ShallowSquarePairs.md](../proofs/ShallowSquarePairs.md), [SquarePairDetection.md](../proofs/SquarePairDetection.md), [SquareSummandThree.md](../proofs/SquareSummandThree.md), [SquareTargetLevels.md](../proofs/SquareTargetLevels.md)
 
-### S131
+### S133
 
 [arxiv.org/pdf/1308.3864](<https://arxiv.org/pdf/1308.3864>)
 
@@ -864,7 +876,7 @@ In the records · [characteristic-prime-inertia-and-local-match](records/charact
 
 In the files · [CharacteristicCompanion.md](../proofs/CharacteristicCompanion.md), [CompanionExponent.md](../proofs/CompanionExponent.md), [EisensteinSupport.md](../proofs/EisensteinSupport.md), [EulerPeriodTest.md](../proofs/EulerPeriodTest.md), [HilbertSources.md](../proofs/HilbertSources.md), [ModularityBridge.md](../proofs/ModularityBridge.md), [ToricIsogenyHeight.md](../proofs/ToricIsogenyHeight.md)
 
-### S132
+### S134
 
 [arxiv.org/pdf/1309.4030](<https://arxiv.org/pdf/1309.4030>)
 
@@ -872,13 +884,13 @@ In the records · [four-divides-ab-for-five-five-p](records/four-divides-ab-for-
 
 In the files · [Results.md](../Results.md), [FiveFivePTwist.md](../proofs/FiveFivePTwist.md), [SevenSevenPSecondCase.md](../proofs/SevenSevenPSecondCase.md)
 
-### S133
+### S135
 
 [arxiv.org/pdf/1309.4748](<https://arxiv.org/pdf/1309.4748>)
 
 In the files · [CompanionExponent.md](../proofs/CompanionExponent.md)
 
-### S134
+### S136
 
 [arxiv.org/pdf/1310.7088](<https://arxiv.org/pdf/1310.7088>)
 
@@ -886,25 +898,25 @@ In the records · [a-companion-label-bound-with-a-controlled-second-pole](record
 
 In the files · [CompanionExponent.md](../proofs/CompanionExponent.md), [CompanionGapDenominators.md](../proofs/CompanionGapDenominators.md), [SmallerSummandRoots.md](../proofs/SmallerSummandRoots.md), [SquareSummandThree.md](../proofs/SquareSummandThree.md)
 
-### S135
+### S137
 
 [arxiv.org/pdf/1404.0279](<https://arxiv.org/pdf/1404.0279>)
 
 In the files · [EvenRightBase.md](../proofs/EvenRightBase.md)
 
-### S136
+### S138
 
 [arxiv.org/pdf/1405.1988](<https://arxiv.org/pdf/1405.1988>)
 
 In the files · [Results.md](../Results.md), [FiniteBrauerTests.md](../proofs/FiniteBrauerTests.md)
 
-### S137
+### S139
 
 [arxiv.org/pdf/1405.2009](<https://arxiv.org/pdf/1405.2009>)
 
 In the files · [EvenCubicPairing.md](../proofs/EvenCubicPairing.md), [FixedCompanionCubes.md](../proofs/FixedCompanionCubes.md)
 
-### S138
+### S140
 
 [arxiv.org/pdf/1409.8342](<https://arxiv.org/pdf/1409.8342>)
 
@@ -912,19 +924,19 @@ In the records · [paired-trace-tests-at-moving-prime-levels](records/paired-tra
 
 In the files · [Results.md](../Results.md), [PairedSquareTargetCurves.md](../proofs/PairedSquareTargetCurves.md)
 
-### S139
+### S141
 
 [arxiv.org/pdf/1503.03796](<https://arxiv.org/pdf/1503.03796>)
 
 In the files · [Results.md](../Results.md), [CompanionExponent.md](../proofs/CompanionExponent.md), [HilbertSources.md](../proofs/HilbertSources.md), [JointCuspRunge.md](../proofs/JointCuspRunge.md), [ModularityBridge.md](../proofs/ModularityBridge.md), [MovingPrimePlus.md](../proofs/MovingPrimePlus.md), [OutsidePowerPrimes.md](../proofs/OutsidePowerPrimes.md)
 
-### S140
+### S142
 
 [arxiv.org/pdf/1503.06449](<https://arxiv.org/pdf/1503.06449>)
 
 In the files · [Results.md](../Results.md), [ModularDegree.md](../proofs/ModularDegree.md)
 
-### S141
+### S143
 
 [arxiv.org/pdf/1505.07883](<https://arxiv.org/pdf/1505.07883>)
 
@@ -932,13 +944,13 @@ In the records · [opposite-signs-at-full-frey-level](records/opposite-signs-at-
 
 In the files · [FullLevelFreyCongruences.md](../proofs/FullLevelFreyCongruences.md)
 
-### S142
+### S144
 
 [arxiv.org/pdf/1506.01371](<https://arxiv.org/pdf/1506.01371>)
 
 In the files · [Results.md](../Results.md), [ConjugateFrobenius.md](../proofs/ConjugateFrobenius.md)
 
-### S143
+### S145
 
 [arxiv.org/pdf/1511.00607](<https://arxiv.org/pdf/1511.00607>)
 
@@ -946,13 +958,13 @@ In the records · [linear-companion-cost-from-conjugate-trace-units](records/lin
 
 In the files · [PrimeDegreeLattice.md](../proofs/PrimeDegreeLattice.md), [QuarticTraceField.md](../proofs/QuarticTraceField.md), [SmallTraceGroups.md](../proofs/SmallTraceGroups.md), [TraceUnitHeight.md](../proofs/TraceUnitHeight.md)
 
-### S144
+### S146
 
 [arxiv.org/pdf/1511.08578](<https://arxiv.org/pdf/1511.08578>)
 
 In the files · [FreyDivisionFields.md](../proofs/FreyDivisionFields.md)
 
-### S145
+### S147
 
 [arxiv.org/pdf/1601.06361](<https://arxiv.org/pdf/1601.06361>)
 
@@ -960,7 +972,7 @@ In the records · [second-case-density-one-for-two-cubes](records/second-case-de
 
 In the files · [Results.md](../Results.md), [FixedCompanionCubes.md](../proofs/FixedCompanionCubes.md), [ReciprocalRadical.md](../proofs/ReciprocalRadical.md), [SecondCase33pDensity.md](../proofs/SecondCase33pDensity.md)
 
-### S146
+### S148
 
 [arxiv.org/pdf/1603.07922](<https://arxiv.org/pdf/1603.07922>)
 
@@ -968,31 +980,31 @@ In the records · [two-odd-primes-in-the-even-base-of-an-odd-square-equality](re
 
 In the files · [OddSquareNeighbors.md](../proofs/OddSquareNeighbors.md)
 
-### S147
+### S149
 
 [arxiv.org/pdf/1605.02198](<https://arxiv.org/pdf/1605.02198>)
 
 In the files · [HilbertSources.md](../proofs/HilbertSources.md), [ModularityBridge.md](../proofs/ModularityBridge.md)
 
-### S148
+### S150
 
 [arxiv.org/pdf/1605.06079](<https://arxiv.org/pdf/1605.06079>)
 
 In the files · [BoundedRadicalQuality.md](../proofs/BoundedRadicalQuality.md), [FullConjecture.md](../proofs/FullConjecture.md)
 
-### S149
+### S151
 
 [arxiv.org/pdf/1606.06597](<https://arxiv.org/pdf/1606.06597>)
 
 In the files · [CompanionExponent.md](../proofs/CompanionExponent.md)
 
-### S150
+### S152
 
 [arxiv.org/pdf/1607.01218](<https://arxiv.org/pdf/1607.01218>)
 
 In the files · [AdaptedFrey.md](../proofs/AdaptedFrey.md), [EvenCubicPairing.md](../proofs/EvenCubicPairing.md), [FreyWitnessFrobenius.md](../proofs/FreyWitnessFrobenius.md), [JointMultiplicities.md](../proofs/JointMultiplicities.md), [SingleFreyPrime.md](../proofs/SingleFreyPrime.md)
 
-### S151
+### S153
 
 [arxiv.org/pdf/1610.06440](<https://arxiv.org/pdf/1610.06440>)
 
@@ -1000,13 +1012,13 @@ In the records · [height-from-one-base-with-varying-companion-exponents](record
 
 In the files · [ThreePowers.md](../proofs/ThreePowers.md)
 
-### S152
+### S154
 
 [arxiv.org/pdf/1611.01720](<https://arxiv.org/pdf/1611.01720>)
 
 In the files · [TorusClass19.md](../proofs/TorusClass19.md)
 
-### S153
+### S155
 
 [arxiv.org/pdf/1702.02255](<https://arxiv.org/pdf/1702.02255>)
 
@@ -1014,7 +1026,7 @@ In the records · [no-rational-half-on-the-summand-gap-curve](records/no-rationa
 
 In the files · [GapPrimeTraces.md](../proofs/GapPrimeTraces.md), [SummandGapDoubling.md](../proofs/SummandGapDoubling.md)
 
-### S154
+### S156
 
 [arxiv.org/pdf/1702.03424](<https://arxiv.org/pdf/1702.03424>)
 
@@ -1022,7 +1034,7 @@ In the records · [exponent-bound-at-an-admissible-base-divisor](records/exponen
 
 In the files · [BalancedCharacters.md](../proofs/BalancedCharacters.md), [BalancedOutsidePrimes.md](../proofs/BalancedOutsidePrimes.md), [ExponentGap.md](../proofs/ExponentGap.md), [ThreePowers.md](../proofs/ThreePowers.md), [WholeBaseLogarithms.md](../proofs/WholeBaseLogarithms.md)
 
-### S155
+### S157
 
 [arxiv.org/pdf/1703.06530](<https://arxiv.org/pdf/1703.06530>)
 
@@ -1030,13 +1042,13 @@ In the records · [four-divides-ab-for-five-five-p](records/four-divides-ab-for-
 
 In the files · [Results.md](../Results.md), [FiveFivePTwist.md](../proofs/FiveFivePTwist.md), [SecondCaseCDensity.md](../proofs/SecondCaseCDensity.md)
 
-### S156
+### S158
 
 [arxiv.org/pdf/1704.04072](<https://arxiv.org/pdf/1704.04072>)
 
 In the files · [QuarticIdeals19.md](../proofs/QuarticIdeals19.md), [QuarticNorm19.md](../proofs/QuarticNorm19.md)
 
-### S157
+### S159
 
 [arxiv.org/pdf/1704.06190](<https://arxiv.org/pdf/1704.06190>)
 
@@ -1044,7 +1056,7 @@ In the records · [quadratic-ramification-at-a-forced-fourth-power-prime](record
 
 In the files · [FreyDivisionFields.md](../proofs/FreyDivisionFields.md)
 
-### S158
+### S160
 
 [arxiv.org/pdf/1705.09251](<https://arxiv.org/pdf/1705.09251>)
 
@@ -1052,7 +1064,7 @@ In the records · [height-from-three-prime-supports](records/height-from-three-p
 
 In the files · [Results.md](../Results.md), [BalancedOutsidePrimes.md](../proofs/BalancedOutsidePrimes.md), [JointMultiplicities.md](../proofs/JointMultiplicities.md), [ModularDegree.md](../proofs/ModularDegree.md)
 
-### S159
+### S161
 
 [arxiv.org/pdf/1705.09251v4](<https://arxiv.org/pdf/1705.09251v4>)
 
@@ -1060,7 +1072,7 @@ In the records · [prime-to-six-valuation-product-in-the-modular-degree](records
 
 In the files · [ModularDegree.md](../proofs/ModularDegree.md)
 
-### S160
+### S162
 
 [arxiv.org/pdf/1707.00364](<https://arxiv.org/pdf/1707.00364>)
 
@@ -1068,37 +1080,37 @@ In the records · [two-odd-term-exponents-from-the-fourth-power-free-part](recor
 
 In the files · [OddQuarticExponents.md](../proofs/OddQuarticExponents.md)
 
-### S161
+### S163
 
 [arxiv.org/pdf/1707.08825](<https://arxiv.org/pdf/1707.08825>)
 
 In the files · [JointCuspRunge.md](../proofs/JointCuspRunge.md)
 
-### S162
+### S164
 
 [arxiv.org/pdf/1709.06388](<https://arxiv.org/pdf/1709.06388>)
 
 In the files · [MiddleRayRanks.md](../proofs/MiddleRayRanks.md)
 
-### S163
+### S165
 
 [arxiv.org/pdf/1710.04577](<https://arxiv.org/pdf/1710.04577>)
 
 In the files · [TwistedPicardPeriod.md](../proofs/TwistedPicardPeriod.md)
 
-### S164
+### S166
 
 [arxiv.org/pdf/1802.00085](<https://arxiv.org/pdf/1802.00085>)
 
 In the files · [ToricIsogenyHeight.md](../proofs/ToricIsogenyHeight.md)
 
-### S165
+### S167
 
 [arxiv.org/pdf/1806.06250](<https://arxiv.org/pdf/1806.06250>)
 
 In the files · [GeneratorPrimeDivisors.md](../proofs/GeneratorPrimeDivisors.md), [JointOrientations.md](../proofs/JointOrientations.md), [SharedPrimeGauss.md](../proofs/SharedPrimeGauss.md)
 
-### S166
+### S168
 
 [arxiv.org/pdf/1808.03110](<https://arxiv.org/pdf/1808.03110>)
 
@@ -1106,19 +1118,19 @@ In the records · [effective-transfer-and-irreducibility-of-the-mixed-two-torsio
 
 In the files · [BoundaryImages.md](../proofs/BoundaryImages.md), [MixedTwoDivision.md](../proofs/MixedTwoDivision.md)
 
-### S167
+### S169
 
 [arxiv.org/pdf/1808.07881](<https://arxiv.org/pdf/1808.07881>)
 
 In the files · [PrymTwist19.md](../proofs/PrymTwist19.md)
 
-### S168
+### S170
 
 [arxiv.org/pdf/1809.01237](<https://arxiv.org/pdf/1809.01237>)
 
 In the files · [PowerRadicals.md](../proofs/PowerRadicals.md)
 
-### S169
+### S171
 
 [arxiv.org/pdf/1809.02584v3](<https://arxiv.org/pdf/1809.02584v3>)
 
@@ -1126,13 +1138,13 @@ In the records · [higher-class-group-quotients-on-yao-curves](records/higher-cl
 
 In the files · [HigherYaoQuotients.md](../proofs/HigherYaoQuotients.md)
 
-### S170
+### S172
 
 [arxiv.org/pdf/1810.02637](<https://arxiv.org/pdf/1810.02637>)
 
 In the files · [Results.md](../Results.md), [ToricIsogenyHeight.md](../proofs/ToricIsogenyHeight.md)
 
-### S171
+### S173
 
 [arxiv.org/pdf/1811.05957](<https://arxiv.org/pdf/1811.05957>)
 
@@ -1140,31 +1152,31 @@ In the records · [classical-level-bound-at-a-target-divisible-by-three](records
 
 In the files · [Results.md](../Results.md), [CubicTargetAtThree.md](../proofs/CubicTargetAtThree.md), [JointFreyComparisons.md](../proofs/JointFreyComparisons.md), [ModularDegree.md](../proofs/ModularDegree.md), [SingleFreyPrime.md](../proofs/SingleFreyPrime.md), [TwoFreyTargetPrimes.md](../proofs/TwoFreyTargetPrimes.md), [TwoWitnessExponents.md](../proofs/TwoWitnessExponents.md)
 
-### S172
+### S174
 
 [arxiv.org/pdf/1901.03436](<https://arxiv.org/pdf/1901.03436>)
 
 In the files · [CompanionExponent.md](../proofs/CompanionExponent.md)
 
-### S173
+### S175
 
 [arxiv.org/pdf/1906.00627](<https://arxiv.org/pdf/1906.00627>)
 
 In the files · [OutsideHeisenberg.md](../proofs/OutsideHeisenberg.md)
 
-### S174
+### S176
 
 [arxiv.org/pdf/1907.05002](<https://arxiv.org/pdf/1907.05002>)
 
 In the files · [Results.md](../Results.md), [LiftedPointHeight.md](../proofs/LiftedPointHeight.md)
 
-### S175
+### S177
 
 [arxiv.org/pdf/1909.10149](<https://arxiv.org/pdf/1909.10149>)
 
 In the files · [EulerPeriodTest.md](../proofs/EulerPeriodTest.md)
 
-### S176
+### S178
 
 [arxiv.org/pdf/1910.12303v2](<https://arxiv.org/pdf/1910.12303v2>)
 
@@ -1172,25 +1184,25 @@ In the records · [companion-exponent-from-a-retained-prime](records/companion-e
 
 In the files · [CompanionExponent.md](../proofs/CompanionExponent.md), [OddQuarticExponents.md](../proofs/OddQuarticExponents.md)
 
-### S177
+### S179
 
 [arxiv.org/pdf/2001.05616](<https://arxiv.org/pdf/2001.05616>)
 
 In the files · [Results.md](../Results.md), [CompanionExponent.md](../proofs/CompanionExponent.md), [FreyDivisionFields.md](../proofs/FreyDivisionFields.md), [ModularDegree.md](../proofs/ModularDegree.md), [SignedHalfCurves.md](../proofs/SignedHalfCurves.md)
 
-### S178
+### S180
 
 [arxiv.org/pdf/2001.11413](<https://arxiv.org/pdf/2001.11413>)
 
 In the files · [NormUnits19.md](../proofs/NormUnits19.md), [QuarticIdeals19.md](../proofs/QuarticIdeals19.md)
 
-### S179
+### S181
 
 [arxiv.org/pdf/2007.11486](<https://arxiv.org/pdf/2007.11486>)
 
 In the files · [DESCENT-SOURCES.md](../research/DESCENT-SOURCES.md)
 
-### S180
+### S182
 
 [arxiv.org/pdf/2007.11486v3](<https://arxiv.org/pdf/2007.11486v3>)
 
@@ -1198,31 +1210,31 @@ In the records · [quartic-inertia-and-the-common-ordering](records/quartic-iner
 
 In the files · [OddQuarticExponents.md](../proofs/OddQuarticExponents.md), [QuarticInertia.md](../proofs/QuarticInertia.md)
 
-### S181
+### S183
 
 [arxiv.org/pdf/2103.08530](<https://arxiv.org/pdf/2103.08530>)
 
 In the files · [MiddleReciprocity19.md](../proofs/MiddleReciprocity19.md), [SelmerLift19.md](../proofs/SelmerLift19.md)
 
-### S182
+### S184
 
 [arxiv.org/pdf/2106.16165](<https://arxiv.org/pdf/2106.16165>)
 
 In the files · [Results.md](../Results.md), [PowerWronskian.md](../proofs/PowerWronskian.md)
 
-### S183
+### S185
 
 [arxiv.org/pdf/2109.07917](<https://arxiv.org/pdf/2109.07917>)
 
 In the files · [CyclicCoverReduction.md](../proofs/CyclicCoverReduction.md)
 
-### S184
+### S186
 
 [arxiv.org/pdf/2111.01044](<https://arxiv.org/pdf/2111.01044>)
 
 In the files · [BinomialPowerGap.md](../proofs/BinomialPowerGap.md)
 
-### S185
+### S187
 
 [arxiv.org/pdf/2205.08899](<https://arxiv.org/pdf/2205.08899>)
 
@@ -1230,13 +1242,13 @@ In the records · [exponent-remainders-for-near-equal-summands](records/exponent
 
 In the files · [ThreePowers.md](../proofs/ThreePowers.md)
 
-### S186
+### S188
 
 [arxiv.org/pdf/2205.15861](<https://arxiv.org/pdf/2205.15861>)
 
 In the files · [EvenRightBase.md](../proofs/EvenRightBase.md), [HilbertSources.md](../proofs/HilbertSources.md)
 
-### S187
+### S189
 
 [arxiv.org/pdf/2205.15861v5](<https://arxiv.org/pdf/2205.15861v5>)
 
@@ -1244,7 +1256,7 @@ In the records · [characteristic-prime-inertia-and-local-match](records/charact
 
 In the files · [CharacteristicCompanion.md](../proofs/CharacteristicCompanion.md), [CompanionExponent.md](../proofs/CompanionExponent.md)
 
-### S188
+### S190
 
 [arxiv.org/pdf/2209.00275](<https://arxiv.org/pdf/2209.00275>)
 
@@ -1252,31 +1264,31 @@ In the records · [exponent-remainders-for-near-equal-summands](records/exponent
 
 In the files · [Results.md](../Results.md), [BalancedOutsidePrimes.md](../proofs/BalancedOutsidePrimes.md), [CubicUnitHeights.md](../proofs/CubicUnitHeights.md), [ThreePowers.md](../proofs/ThreePowers.md)
 
-### S189
+### S191
 
 [arxiv.org/pdf/2210.02316](<https://arxiv.org/pdf/2210.02316>)
 
 In the files · [Results.md](../Results.md), [SharedPowerCofactor.md](../proofs/SharedPowerCofactor.md), [UnmatchedDyadicPowers.md](../proofs/UnmatchedDyadicPowers.md)
 
-### S190
+### S192
 
 [arxiv.org/pdf/2210.06992](<https://arxiv.org/pdf/2210.06992>)
 
 In the files · [QuarticNorm19.md](../proofs/QuarticNorm19.md)
 
-### S191
+### S193
 
 [arxiv.org/pdf/2210.10730](<https://arxiv.org/pdf/2210.10730>)
 
 In the files · [CubicSupport.md](../proofs/CubicSupport.md)
 
-### S192
+### S194
 
 [arxiv.org/pdf/2212.10627](<https://arxiv.org/pdf/2212.10627>)
 
 In the files · [CompanionExponent.md](../proofs/CompanionExponent.md)
 
-### S193
+### S195
 
 [arxiv.org/pdf/2212.11635](<https://arxiv.org/pdf/2212.11635>)
 
@@ -1284,13 +1296,13 @@ In the records · [genus-two-reduction-for-a-square-branch-fourth-power](records
 
 In the files · [Results.md](../Results.md), [FourthPowerSquareBranch.md](../proofs/FourthPowerSquareBranch.md), [SquareBranchRationalPoints.md](../proofs/SquareBranchRationalPoints.md), [DESCENT-SOURCES.md](../research/DESCENT-SOURCES.md)
 
-### S194
+### S196
 
 [arxiv.org/pdf/2301.06970](<https://arxiv.org/pdf/2301.06970>)
 
 In the files · [CubicSupport.md](../proofs/CubicSupport.md), [DESCENT-SOURCES.md](../research/DESCENT-SOURCES.md)
 
-### S195
+### S197
 
 [arxiv.org/pdf/2302.01640](<https://arxiv.org/pdf/2302.01640>)
 
@@ -1298,13 +1310,13 @@ In the records · [paired-cassels-test-for-septic-traces](records/paired-cassels
 
 In the files · [QuarticJointLift.md](../proofs/QuarticJointLift.md)
 
-### S196
+### S198
 
 [arxiv.org/pdf/2304.05035](<https://arxiv.org/pdf/2304.05035>)
 
 In the files · [HigherYaoQuotients.md](../proofs/HigherYaoQuotients.md)
 
-### S197
+### S199
 
 [arxiv.org/pdf/2305.17780](<https://arxiv.org/pdf/2305.17780>)
 
@@ -1312,13 +1324,13 @@ In the records · [nonsplit-image-required-for-mixed-cm-comparisons](records/non
 
 In the files · [BoundaryImages.md](../proofs/BoundaryImages.md)
 
-### S198
+### S200
 
 [arxiv.org/pdf/2307.06944](<https://arxiv.org/pdf/2307.06944>)
 
 In the files · [CyclicCoverReduction.md](../proofs/CyclicCoverReduction.md)
 
-### S199
+### S201
 
 [arxiv.org/pdf/2310.09704](<https://arxiv.org/pdf/2310.09704>)
 
@@ -1326,7 +1338,7 @@ In the records · [cubic-exponent-from-the-base-radical](records/cubic-exponent-
 
 In the files · [Results.md](../Results.md), [BoundedRadicalQuality.md](../proofs/BoundedRadicalQuality.md), [ComplementaryCubicPowers.md](../proofs/ComplementaryCubicPowers.md), [ConicPowerFactors.md](../proofs/ConicPowerFactors.md), [CubicRadicalCutoff.md](../proofs/CubicRadicalCutoff.md), [CubicUnitLattice.md](../proofs/CubicUnitLattice.md), [DyadicCoordinateIndex.md](../proofs/DyadicCoordinateIndex.md), [EulerPeriodTest.md](../proofs/EulerPeriodTest.md), [ExponentDepths.md](../proofs/ExponentDepths.md), [ExponentGap.md](../proofs/ExponentGap.md), [ExtractedHeightGap.md](../proofs/ExtractedHeightGap.md), [GlobalRootHeight.md](../proofs/GlobalRootHeight.md), [InverseHeight.md](../proofs/InverseHeight.md), [JointFactorSelmer.md](../proofs/JointFactorSelmer.md), [MedianBasePrime.md](../proofs/MedianBasePrime.md), [MedianPowerRemainders.md](../proofs/MedianPowerRemainders.md), [ModularityBridge.md](../proofs/ModularityBridge.md), [MovingPrimePlus.md](../proofs/MovingPrimePlus.md), [MovingPrimeRunge.md](../proofs/MovingPrimeRunge.md), [MovingSupportRunge.md](../proofs/MovingSupportRunge.md), [OnePrimeOnASummand.md](../proofs/OnePrimeOnASummand.md), [PerfectPowerGap.md](../proofs/PerfectPowerGap.md), [PrimeDegreeLattice.md](../proofs/PrimeDegreeLattice.md), [ToricIsogenyHeight.md](../proofs/ToricIsogenyHeight.md)
 
-### S200
+### S202
 
 [arxiv.org/pdf/2310.09704v1](<https://arxiv.org/pdf/2310.09704v1>)
 
@@ -1334,7 +1346,7 @@ In the records · [height-gap-for-two-binomial-ratios](records/height-gap-for-tw
 
 In the files · [BinomialUnitHeight.md](../proofs/BinomialUnitHeight.md), [LeastBasePrime.md](../proofs/LeastBasePrime.md)
 
-### S201
+### S203
 
 [arxiv.org/pdf/2312.03566](<https://arxiv.org/pdf/2312.03566>)
 
@@ -1342,7 +1354,7 @@ In the records · [median-base-prime-at-positive-radical-exponent](records/media
 
 In the files · [FullConjecture.md](../proofs/FullConjecture.md), [MedianBasePrime.md](../proofs/MedianBasePrime.md)
 
-### S202
+### S204
 
 [arxiv.org/pdf/2312.08997](<https://arxiv.org/pdf/2312.08997>)
 
@@ -1350,13 +1362,13 @@ In the records · [a-companion-exponent-from-the-gap-curve-denominators](records
 
 In the files · [CompanionGapDenominators.md](../proofs/CompanionGapDenominators.md), [SmallerSummandRoots.md](../proofs/SmallerSummandRoots.md)
 
-### S203
+### S205
 
 [arxiv.org/pdf/2408.11653](<https://arxiv.org/pdf/2408.11653>)
 
 In the files · [CyclicCoverReduction.md](../proofs/CyclicCoverReduction.md)
 
-### S204
+### S206
 
 [arxiv.org/pdf/2410.21552](<https://arxiv.org/pdf/2410.21552>)
 
@@ -1364,37 +1376,37 @@ In the records · [cubic-primes-retained-on-the-radical-exceptions](records/cubi
 
 In the files · [Results.md](../Results.md), [BoundedRadicalQuality.md](../proofs/BoundedRadicalQuality.md), [DirectCompanionIsogeny.md](../proofs/DirectCompanionIsogeny.md), [ExponentGap.md](../proofs/ExponentGap.md), [FreyWitnessFrobenius.md](../proofs/FreyWitnessFrobenius.md), [FullConjecture.md](../proofs/FullConjecture.md), [HalfRadical.md](../proofs/HalfRadical.md), [OddCompanionWitness.md](../proofs/OddCompanionWitness.md), [PrimitiveCubicPoint.md](../proofs/PrimitiveCubicPoint.md), [ReciprocalRadical.md](../proofs/ReciprocalRadical.md), [SquareBranchCubeRadical.md](../proofs/SquareBranchCubeRadical.md)
 
-### S205
+### S207
 
 [arxiv.org/pdf/2504.01967](<https://arxiv.org/pdf/2504.01967>)
 
 In the files · [Results.md](../Results.md), [HilbertSources.md](../proofs/HilbertSources.md), [JointCuspRunge.md](../proofs/JointCuspRunge.md), [ModularityBridge.md](../proofs/ModularityBridge.md), [MovingPrimePlus.md](../proofs/MovingPrimePlus.md)
 
-### S206
+### S208
 
 [arxiv.org/pdf/2504.01967v2](<https://arxiv.org/pdf/2504.01967v2>)
 
 In the files · [CompanionExponent.md](../proofs/CompanionExponent.md)
 
-### S207
+### S209
 
 [arxiv.org/pdf/2504.21274](<https://arxiv.org/pdf/2504.21274>)
 
 In the files · [ExponentDepths.md](../proofs/ExponentDepths.md)
 
-### S208
+### S210
 
 [arxiv.org/pdf/2505.08363](<https://arxiv.org/pdf/2505.08363>)
 
 In the files · [JointMultiplicities.md](../proofs/JointMultiplicities.md)
 
-### S209
+### S211
 
 [arxiv.org/pdf/2508.05361](<https://arxiv.org/pdf/2508.05361>)
 
 In the files · [CubicSupport.md](../proofs/CubicSupport.md), [DESCENT-SOURCES.md](../research/DESCENT-SOURCES.md)
 
-### S210
+### S212
 
 [arxiv.org/pdf/2604.27490](<https://arxiv.org/pdf/2604.27490>)
 
@@ -1402,19 +1414,19 @@ In the records · [median-largest-base-prime-and-height](records/median-largest-
 
 In the files · [MedianBasePrime.md](../proofs/MedianBasePrime.md)
 
-### S211
+### S213
 
 [arxiv.org/pdf/2609.26996v1](<https://arxiv.org/pdf/2609.26996v1>)
 
 In the files · [ReciprocalRadical.md](../proofs/ReciprocalRadical.md)
 
-### S212
+### S214
 
 [arxiv.org/pdf/2610.26490](<https://arxiv.org/pdf/2610.26490>)
 
 In the files · [PRIOR-ART.md](../research/PRIOR-ART.md)
 
-### S213
+### S215
 
 [arxiv.org/pdf/alg-geom/9208002](<https://arxiv.org/pdf/alg-geom/9208002>)
 
@@ -1422,13 +1434,13 @@ In the records · [two-odd-term-exponents-from-the-fourth-power-free-part](recor
 
 In the files · [OddQuarticExponents.md](../proofs/OddQuarticExponents.md)
 
-### S214
+### S216
 
 [arxiv.org/pdf/alg-geom/9602014](<https://arxiv.org/pdf/alg-geom/9602014>)
 
 In the files · [CompanionExponent.md](../proofs/CompanionExponent.md), [ModularityBridge.md](../proofs/ModularityBridge.md)
 
-### S215
+### S217
 
 [arxiv.org/pdf/alg-geom/9602014v2](<https://arxiv.org/pdf/alg-geom/9602014v2>)
 
@@ -1436,19 +1448,19 @@ In the records · [two-odd-term-exponents-from-the-fourth-power-free-part](recor
 
 In the files · [OddQuarticExponents.md](../proofs/OddQuarticExponents.md)
 
-### S216
+### S218
 
 [arxiv.org/pdf/math/0206203](<https://arxiv.org/pdf/math/0206203>)
 
 In the files · [ConjugateFrobenius.md](../proofs/ConjugateFrobenius.md)
 
-### S217
+### S219
 
 [arxiv.org/pdf/math/0407036](<https://arxiv.org/pdf/math/0407036>)
 
 In the files · [TwistedPicardPeriod.md](../proofs/TwistedPicardPeriod.md)
 
-### S218
+### S220
 
 [arxiv.org/pdf/math/0409604](<https://arxiv.org/pdf/math/0409604>)
 
@@ -1456,7 +1468,7 @@ In the records · [inverse-trace-on-the-relative-unit-group](records/inverse-tra
 
 In the files · [InverseTraceCount.md](../proofs/InverseTraceCount.md)
 
-### S219
+### S221
 
 [arxiv.org/pdf/math/0508174](<https://arxiv.org/pdf/math/0508174>)
 
@@ -1464,7 +1476,7 @@ In the records · [perfect-powers-in-nine-quartic-trace-fields](records/perfect-
 
 In the files · [FourthPowerAndSquare.md](../proofs/FourthPowerAndSquare.md), [FourthPowerSquareBranch.md](../proofs/FourthPowerSquareBranch.md), [FullConjecture.md](../proofs/FullConjecture.md), [QuarticTracePower.md](../proofs/QuarticTracePower.md), [ReciprocalRadical.md](../proofs/ReciprocalRadical.md), [DESCENT-SOURCES.md](../research/DESCENT-SOURCES.md)
 
-### S220
+### S222
 
 [arxiv.org/pdf/math/0511228](<https://arxiv.org/pdf/math/0511228>)
 
@@ -1472,7 +1484,7 @@ In the records · [nonsplit-image-required-for-mixed-cm-comparisons](records/non
 
 In the files · [BoundaryImages.md](../proofs/BoundaryImages.md)
 
-### S221
+### S223
 
 [arxiv.org/pdf/math/0603557](<https://arxiv.org/pdf/math/0603557>)
 
@@ -1480,7 +1492,7 @@ In the records · [chabauty-on-quintic-trace-curves](records/chabauty-on-quintic
 
 In the files · [QuarticDescent.md](../proofs/QuarticDescent.md), [DESCENT-SOURCES.md](../research/DESCENT-SOURCES.md)
 
-### S222
+### S224
 
 [arxiv.org/pdf/math/0606003](<https://arxiv.org/pdf/math/0606003>)
 
@@ -1488,13 +1500,13 @@ In the records · [one-bounded-label-gives-finite-heights-on-the-summand-gap-cur
 
 In the files · [Results.md](../Results.md), [SummandGapDoubling.md](../proofs/SummandGapDoubling.md)
 
-### S223
+### S225
 
 [arxiv.org/pdf/math/0609066](<https://arxiv.org/pdf/math/0609066>)
 
 In the files · [TwistedPicardPeriod.md](../proofs/TwistedPicardPeriod.md)
 
-### S224
+### S226
 
 [arxiv.org/pdf/math/0611041](<https://arxiv.org/pdf/math/0611041>)
 
@@ -1502,13 +1514,13 @@ In the records · [detecting-pair-at-high-dyadic-depth-with-two-stripped-squares
 
 In the files · [MarkedTenSquare.md](../proofs/MarkedTenSquare.md)
 
-### S225
+### S227
 
 [arxiv.org/pdf/math/0703685](<https://arxiv.org/pdf/math/0703685>)
 
 In the files · [ConjugateFrobenius.md](../proofs/ConjugateFrobenius.md), [DeckOrbitHeights.md](../proofs/DeckOrbitHeights.md)
 
-### S226
+### S228
 
 [azjm.org/volumes/1002/pdf/1002-5.pdf](<https://azjm.org/volumes/1002/pdf/1002-5.pdf>)
 
@@ -1516,37 +1528,43 @@ In the records · [odd-prime-multiplicities-on-both-twice-square-halves](records
 
 In the files · [OddSquareNeighbors.md](../proofs/OddSquareNeighbors.md), [TwiceSquareHalfPowers.md](../proofs/TwiceSquareHalfPowers.md)
 
-### S227
+### S229
 
 [bartmichels.github.io/files/zsigmondy_en.pdf](<https://bartmichels.github.io/files/zsigmondy_en.pdf>)
 
 In the files · [RootUnitPairs.md](../proofs/RootUnitPairs.md)
 
-### S228
+### S230
 
 [bmatschke.github.io/solving-classical-diophantine-equations](<https://bmatschke.github.io/solving-classical-diophantine-equations/>)
 
 In the files · [FullConjecture.md](../proofs/FullConjecture.md)
 
-### S229
+### S231
+
+[bmatschke.github.io/…/s-unit-equation/solutions_2_3_5.txt](<https://bmatschke.github.io/solving-classical-diophantine-equations/s-unit-equation/solutions_2_3_5.txt>)
+
+In the files · [METHODS.md](../research/METHODS.md)
+
+### S232
 
 [brauer.maths.qmul.ac.uk/Atlas/v3/lin/L52](<https://brauer.maths.qmul.ac.uk/Atlas/v3/lin/L52/>)
 
 In the files · [Descent31.md](../proofs/Descent31.md)
 
-### S230
+### S233
 
 [courses.mai.liu.se/GU/TATA54/Lectures/lecture6.pdf](<https://courses.mai.liu.se/GU/TATA54/Lectures/lecture6.pdf>)
 
 In the files · [SixShifts.md](../proofs/SixShifts.md)
 
-### S231
+### S234
 
 [cs.au.dk/~gudmund/Documents/cubicres.pdf](<https://cs.au.dk/~gudmund/Documents/cubicres.pdf>)
 
 In the files · [CONTEXT.md](../research/CONTEXT.md)
 
-### S232
+### S235
 
 [davidzywina.github.io/papers/Rank1WithStability.pdf](<https://davidzywina.github.io/papers/Rank1WithStability.pdf>)
 
@@ -1554,67 +1572,67 @@ In the records · [chabauty-on-quintic-trace-curves](records/chabauty-on-quintic
 
 In the files · [QuarticChabauty.md](../proofs/QuarticChabauty.md), [QuarticDescent.md](../proofs/QuarticDescent.md), [DESCENT-SOURCES.md](../research/DESCENT-SOURCES.md)
 
-### S233
+### S236
 
 [dinolorenzini.franklinresearch.uga.edu/…/papers/LorenziniNeronModels1.pdf](<https://dinolorenzini.franklinresearch.uga.edu/sites/default/files/inline-files/papers/LorenziniNeronModels1.pdf>)
 
 In the files · [JointPoints19.md](../proofs/JointPoints19.md)
 
-### S234
+### S237
 
 [discovery.ucl.ac.uk/id/eprint/10094210/1/skew.pdf](<https://discovery.ucl.ac.uk/id/eprint/10094210/1/skew.pdf>)
 
 In the files · [Signature3511.md](../proofs/Signature3511.md)
 
-### S235
+### S238
 
 [doc.sagemath.org/…/hyperelliptic_curves/invariants.html](<https://doc.sagemath.org/html/en/reference/arithmetic_curves/sage/schemes/hyperelliptic_curves/invariants.html>)
 
 In the files · [CompanionPrym.md](../proofs/CompanionPrym.md)
 
-### S236
+### S239
 
 [doi.org/10.1006/jnth.1995.1044](<https://doi.org/10.1006/jnth.1995.1044>)
 
 In the files · [JacobianDescent.md](../proofs/JacobianDescent.md), [DESCENT-SOURCES.md](../research/DESCENT-SOURCES.md)
 
-### S237
+### S240
 
 [doi.org/10.1006/jsco.2001.0513](<https://doi.org/10.1006/jsco.2001.0513>)
 
 In the files · [DeckOrbitHeights.md](../proofs/DeckOrbitHeights.md)
 
-### S238
+### S241
 
 [doi.org/10.1007/10722028_9](<https://doi.org/10.1007/10722028_9>)
 
 In the files · [PrimitiveCubicPoint.md](../proofs/PrimitiveCubicPoint.md)
 
-### S239
+### S242
 
 [doi.org/10.1007/978-0-387-09494-6](<https://doi.org/10.1007/978-0-387-09494-6>)
 
 In the files · [SharedPowerCofactor.md](../proofs/SharedPowerCofactor.md)
 
-### S240
+### S243
 
 [doi.org/10.1007/978-1-4757-5673-9](<https://doi.org/10.1007/978-1-4757-5673-9>)
 
 In the files · [Dyadic31.md](../proofs/Dyadic31.md), [RelativeClasses19.md](../proofs/RelativeClasses19.md)
 
-### S241
+### S244
 
 [doi.org/10.1007/BF01388432](<https://doi.org/10.1007/BF01388432>)
 
 In the files · [EisensteinSupport.md](../proofs/EisensteinSupport.md), [EvenRightBase.md](../proofs/EvenRightBase.md), [JointPureKernels.md](../proofs/JointPureKernels.md), [OutsidePowerPrimes.md](../proofs/OutsidePowerPrimes.md)
 
-### S242
+### S245
 
 [doi.org/10.1007/BF01394256](<https://doi.org/10.1007/BF01394256>)
 
 In the files · [CuspExclusion.md](../proofs/CuspExclusion.md), [IsogenyCover.md](../proofs/IsogenyCover.md), [Level31.md](../proofs/Level31.md)
 
-### S243
+### S246
 
 [doi.org/10.1007/BF01404549](<https://doi.org/10.1007/BF01404549>)
 
@@ -1622,7 +1640,7 @@ In the records · [second-case-exclusions-for-3-5-p](records/second-case-exclusi
 
 In the files · [Descent19.md](../proofs/Descent19.md), [Level135.md](../proofs/Level135.md)
 
-### S244
+### S247
 
 [doi.org/10.1007/BF01405086](<https://doi.org/10.1007/BF01405086>)
 
@@ -1630,19 +1648,19 @@ In the records · [four-divides-ab-and-second-case-for-13-13-p](records/four-div
 
 In the files · [Results.md](../Results.md), [SecondCase23pDensity.md](../proofs/SecondCase23pDensity.md), [SecondCase33pDensity.md](../proofs/SecondCase33pDensity.md), [SecondCaseCDensity.md](../proofs/SecondCaseCDensity.md), [SevenSevenPSecondCase.md](../proofs/SevenSevenPSecondCase.md), [WitnessThrough3510.md](../proofs/WitnessThrough3510.md)
 
-### S245
+### S248
 
 [doi.org/10.1007/BF01428197](<https://doi.org/10.1007/BF01428197>)
 
 In the files · [Level135.md](../proofs/Level135.md)
 
-### S246
+### S249
 
 [doi.org/10.1007/BF01444643](<https://doi.org/10.1007/BF01444643>)
 
 In the records · [reciprocal-witnesses-v2-ge-5](records/reciprocal-witnesses-v2-ge-5.json)
 
-### S247
+### S250
 
 [doi.org/10.1007/BF01692444](<https://doi.org/10.1007/BF01692444>)
 
@@ -1650,31 +1668,37 @@ In the records · [unit-pairs-on-rational-powers-of-the-seed-ratios](records/uni
 
 In the files · [RootUnitPairs.md](../proofs/RootUnitPairs.md)
 
-### S248
+### S251
 
 [doi.org/10.1007/BF01721360](<https://doi.org/10.1007/BF01721360>)
 
 In the files · [EisensteinSupport.md](../proofs/EisensteinSupport.md), [EvenRightBase.md](../proofs/EvenRightBase.md)
 
-### S249
+### S252
+
+[doi.org/10.1007/BF02404697](<https://doi.org/10.1007/BF02404697>)
+
+In the files · [METHODS.md](../research/METHODS.md)
+
+### S253
 
 [doi.org/10.1007/BF02698855](<https://doi.org/10.1007/BF02698855>)
 
 In the files · [EvenRightBase.md](../proofs/EvenRightBase.md)
 
-### S250
+### S254
 
 [doi.org/10.1007/BFb0072985](<https://doi.org/10.1007/BFb0072985>)
 
 In the files · [FullLevelFreyCongruences.md](../proofs/FullLevelFreyCongruences.md), [WholeFreySpaces.md](../proofs/WholeFreySpaces.md)
 
-### S251
+### S255
 
 [doi.org/10.1007/s00208-021-02319-y](<https://doi.org/10.1007/s00208-021-02319-y>)
 
 In the files · [EvenRightBase.md](../proofs/EvenRightBase.md), [JointPoints19.md](../proofs/JointPoints19.md)
 
-### S252
+### S256
 
 [doi.org/10.1007/s00222-009-0207-5](<https://doi.org/10.1007/s00222-009-0207-5>)
 
@@ -1682,37 +1706,37 @@ In the records · [two-odd-term-exponents-from-the-fourth-power-free-part](recor
 
 In the files · [OddQuarticExponents.md](../proofs/OddQuarticExponents.md)
 
-### S253
+### S257
 
 [doi.org/10.1007/s11139-012-9440-4](<https://doi.org/10.1007/s11139-012-9440-4>)
 
 In the files · [SummandGapValuation.md](../proofs/SummandGapValuation.md)
 
-### S254
+### S258
 
 [doi.org/10.1007/s11139-021-00408-9](<https://doi.org/10.1007/s11139-021-00408-9>)
 
 In the files · [ComplementaryLehmerPowers.md](../proofs/ComplementaryLehmerPowers.md), [QuadraticPowerDescent.md](../proofs/QuadraticPowerDescent.md)
 
-### S255
+### S259
 
 [doi.org/10.1007/s40993-016-0057-3](<https://doi.org/10.1007/s40993-016-0057-3>)
 
 In the files · [DeckOrbitHeights.md](../proofs/DeckOrbitHeights.md)
 
-### S256
+### S260
 
 [doi.org/10.1007/s40993-022-00398-7](<https://doi.org/10.1007/s40993-022-00398-7>)
 
 In the files · [Level31.md](../proofs/Level31.md)
 
-### S257
+### S261
 
 [doi.org/10.1016/0022-314X(88)90019-4](<https://doi.org/10.1016/0022-314X(88)90019-4>)
 
 In the files · [CohnHeight.md](../proofs/CohnHeight.md)
 
-### S258
+### S262
 
 [doi.org/10.1016/0022-314X(89)90014-0](<https://doi.org/10.1016/0022-314X(89)90014-0>)
 
@@ -1720,19 +1744,19 @@ In the records · [effective-height-at-fixed-cube-free-product](records/effectiv
 
 In the files · [FixedCubeHeight.md](../proofs/FixedCubeHeight.md)
 
-### S259
+### S263
 
 [doi.org/10.1016/0022-4049(92)90141-2](<https://doi.org/10.1016/0022-4049(92)90141-2>)
 
 In the files · [Results.md](../Results.md), [ToricIsogenyHeight.md](../proofs/ToricIsogenyHeight.md)
 
-### S260
+### S264
 
 [doi.org/10.1016/j.indag.2016.08.001](<https://doi.org/10.1016/j.indag.2016.08.001>)
 
 In the files · [PerfectPowerGap.md](../proofs/PerfectPowerGap.md)
 
-### S261
+### S265
 
 [doi.org/10.1016/j.jalgebra.2009.03.010](<https://doi.org/10.1016/j.jalgebra.2009.03.010>)
 
@@ -1740,19 +1764,19 @@ In the records · [joint-odd-witness-in-radical-and-large-label-ranges](records/
 
 In the files · [Results.md](../Results.md), [ReciprocalRadical.md](../proofs/ReciprocalRadical.md), [WieferichTotalFailure.md](../proofs/WieferichTotalFailure.md)
 
-### S262
+### S266
 
 [doi.org/10.1017/S0004972718000448](<https://doi.org/10.1017/S0004972718000448>)
 
 In the files · [JointFreyComparisons.md](../proofs/JointFreyComparisons.md)
 
-### S263
+### S267
 
 [doi.org/10.1017/S0004972720000441](<https://doi.org/10.1017/S0004972720000441>)
 
 In the files · [Results.md](../Results.md), [ModularDegree.md](../proofs/ModularDegree.md)
 
-### S264
+### S268
 
 [doi.org/10.1017/S0010437X06002181](<https://doi.org/10.1017/S0010437X06002181>)
 
@@ -1760,31 +1784,31 @@ In the records · [wieferich-restrictions-on-total-witness-failure](records/wief
 
 In the files · [Results.md](../Results.md), [DiagonalFreyPrime.md](../proofs/DiagonalFreyPrime.md), [WieferichTotalFailure.md](../proofs/WieferichTotalFailure.md)
 
-### S265
+### S269
 
 [doi.org/10.1017/S0305004100070912](<https://doi.org/10.1017/S0305004100070912>)
 
 In the files · [OddOrderDescent.md](../proofs/OddOrderDescent.md)
 
-### S266
+### S270
 
 [doi.org/10.1017/S0305004121000268](<https://doi.org/10.1017/S0305004121000268>)
 
 In the files · [RelativeClasses19.md](../proofs/RelativeClasses19.md)
 
-### S267
+### S271
 
 [doi.org/10.1017/S1446788700038349](<https://doi.org/10.1017/S1446788700038349>)
 
 In the files · [DESCENT-SOURCES.md](../research/DESCENT-SOURCES.md)
 
-### S268
+### S272
 
 [doi.org/10.1017/nmj.2016.56](<https://doi.org/10.1017/nmj.2016.56>)
 
 In the files · [VaryingPrime.md](../proofs/VaryingPrime.md)
 
-### S269
+### S273
 
 [doi.org/10.1023/A:1000281602647](<https://doi.org/10.1023/A:1000281602647>)
 
@@ -1792,7 +1816,7 @@ In the records · [rank-ten-from-a-primitive-point-on-the-diagonal-sextic](recor
 
 In the files · [SexticPointProjections.md](../proofs/SexticPointProjections.md)
 
-### S270
+### S274
 
 [doi.org/10.1023/A:1001529706709](<https://doi.org/10.1023/A:1001529706709>)
 
@@ -1800,7 +1824,7 @@ In the records · [descent-from-a-primitive-equality-in-three-squares](records/d
 
 In the files · [SquareProductDescent.md](../proofs/SquareProductDescent.md)
 
-### S271
+### S275
 
 [doi.org/10.1023/A:1015825809661](<https://doi.org/10.1023/A:1015825809661>)
 
@@ -1808,73 +1832,73 @@ In the records · [exponent-bound-at-an-admissible-base-divisor](records/exponen
 
 In the files · [WholeBaseLogarithms.md](../proofs/WholeBaseLogarithms.md)
 
-### S272
+### S276
 
 [doi.org/10.1070/IM1971v005n05ABEH001130](<https://doi.org/10.1070/IM1971v005n05ABEH001130>)
 
 In the files · [MiddleBaseLocalization.md](../proofs/MiddleBaseLocalization.md)
 
-### S273
+### S277
 
 [doi.org/10.1070/IM1981v017n01ABEH001329](<https://doi.org/10.1070/IM1981v017n01ABEH001329>)
 
 In the files · [OutsidePowerPrimes.md](../proofs/OutsidePowerPrimes.md)
 
-### S274
+### S278
 
 [doi.org/10.1073/pnas.27.7.345](<https://doi.org/10.1073/pnas.27.7.345>)
 
 In the files · [ForcedFreyDivisor.md](../proofs/ForcedFreyDivisor.md)
 
-### S275
+### S279
 
 [doi.org/10.1080/00927878308822884](<https://doi.org/10.1080/00927878308822884>)
 
 In the files · [DegreeEleven.md](../proofs/DegreeEleven.md)
 
-### S276
+### S280
 
 [doi.org/10.1080/10586458.1998.10504355](<https://doi.org/10.1080/10586458.1998.10504355>)
 
 In the files · [HalfRadical.md](../proofs/HalfRadical.md)
 
-### S277
+### S281
 
 [doi.org/10.1090/S0002-9904-1949-09219-4](<https://doi.org/10.1090/S0002-9904-1949-09219-4>)
 
 In the files · [HilbertSources.md](../proofs/HilbertSources.md)
 
-### S278
+### S282
 
 [doi.org/10.1090/S0002-9939-1988-0958035-0](<https://doi.org/10.1090/S0002-9939-1988-0958035-0>)
 
 In the files · [GeneratorPrimeDivisors.md](../proofs/GeneratorPrimeDivisors.md)
 
-### S279
+### S283
 
 [doi.org/10.1090/S0002-9947-1914-1500976-6](<https://doi.org/10.1090/S0002-9947-1914-1500976-6>)
 
 In the files · [StrictClasses19.md](../proofs/StrictClasses19.md)
 
-### S280
+### S284
 
 [doi.org/10.1090/S0025-5718-1987-0866101-0](<https://doi.org/10.1090/S0025-5718-1987-0866101-0>)
 
 In the files · [Descent31.md](../proofs/Descent31.md)
 
-### S281
+### S285
 
 [doi.org/10.1090/S0025-5718-96-00763-6](<https://doi.org/10.1090/S0025-5718-96-00763-6>)
 
 In the files · [Results.md](../Results.md), [JointTracePrime.md](../proofs/JointTracePrime.md)
 
-### S282
+### S286
 
 [doi.org/10.1090/S0894-0347-01-00370-8](<https://doi.org/10.1090/S0894-0347-01-00370-8>)
 
 In the files · [FreyDivisionFields.md](../proofs/FreyDivisionFields.md), [ModularDegree.md](../proofs/ModularDegree.md), [SquareSummandThree.md](../proofs/SquareSummandThree.md), [SquareTargetLevels.md](../proofs/SquareTargetLevels.md)
 
-### S283
+### S287
 
 [doi.org/10.1090/conm/796/16003](<https://doi.org/10.1090/conm/796/16003>)
 
@@ -1882,7 +1906,7 @@ In the records · [rational-points-on-the-square-branch-fourth-power-curve](reco
 
 In the files · [SquareBranchRationalPoints.md](../proofs/SquareBranchRationalPoints.md), [DESCENT-SOURCES.md](../research/DESCENT-SOURCES.md)
 
-### S284
+### S288
 
 [doi.org/10.1112/S0010437X04000983](<https://doi.org/10.1112/S0010437X04000983>)
 
@@ -1890,49 +1914,49 @@ In the records · [common-exponent-of-multiplicities-outside-two-and-three](reco
 
 In the files · [Results.md](../Results.md), [CubicPairDetection.md](../proofs/CubicPairDetection.md), [DyadicQuadraticMoves.md](../proofs/DyadicQuadraticMoves.md), [FourthPowerAndSquare.md](../proofs/FourthPowerAndSquare.md), [FreyDivisionFields.md](../proofs/FreyDivisionFields.md), [OddSquareWitnesses.md](../proofs/OddSquareWitnesses.md), [PairedMultiplicities.md](../proofs/PairedMultiplicities.md), [PrimitiveCubicPoint.md](../proofs/PrimitiveCubicPoint.md), [ShallowSquarePairs.md](../proofs/ShallowSquarePairs.md)
 
-### S285
+### S289
 
 [doi.org/10.1112/S0010437X14007957](<https://doi.org/10.1112/S0010437X14007957>)
 
 In the files · [SmallerSummandRoots.md](../proofs/SmallerSummandRoots.md)
 
-### S286
+### S290
 
 [doi.org/10.1112/S0010437X16007624](<https://doi.org/10.1112/S0010437X16007624>)
 
 In the files · [SquareSummandThree.md](../proofs/SquareSummandThree.md)
 
-### S287
+### S291
 
 [doi.org/10.1112/S0025579300003703](<https://doi.org/10.1112/S0025579300003703>)
 
 In the files · [InverseTraceLine.md](../proofs/InverseTraceLine.md)
 
-### S288
+### S292
 
 [doi.org/10.1112/S0025579300004708](<https://doi.org/10.1112/S0025579300004708>)
 
 In the files · [ExactTracePrimes.md](../proofs/ExactTracePrimes.md), [ToricIsogenyHeight.md](../proofs/ToricIsogenyHeight.md)
 
-### S289
+### S293
 
 [doi.org/10.1112/S0025579300005313](<https://doi.org/10.1112/S0025579300005313>)
 
 In the files · [ExactTracePrimes.md](../proofs/ExactTracePrimes.md)
 
-### S290
+### S294
 
 [doi.org/10.1112/S1461157000000929](<https://doi.org/10.1112/S1461157000000929>)
 
 In the files · [EvenRightBase.md](../proofs/EvenRightBase.md)
 
-### S291
+### S295
 
 [doi.org/10.1112/S1461157009000187](<https://doi.org/10.1112/S1461157009000187>)
 
 In the files · [DESCENT-SOURCES.md](../research/DESCENT-SOURCES.md)
 
-### S292
+### S296
 
 [doi.org/10.1112/blms.13135](<https://doi.org/10.1112/blms.13135>)
 
@@ -1940,13 +1964,13 @@ In the records · [an-odd-prime-bounds-the-smaller-summand-exponent](records/an-
 
 In the files · [Results.md](../Results.md), [SmallerSummandRoots.md](../proofs/SmallerSummandRoots.md), [SquareSummandThree.md](../proofs/SquareSummandThree.md)
 
-### S293
+### S297
 
 [doi.org/10.1112/blms/27.4.317](<https://doi.org/10.1112/blms/27.4.317>)
 
 In the files · [CohnHeight.md](../proofs/CohnHeight.md), [FullConjecture.md](../proofs/FullConjecture.md)
 
-### S294
+### S298
 
 [doi.org/10.1112/blms/27.6.513](<https://doi.org/10.1112/blms/27.6.513>)
 
@@ -1954,7 +1978,7 @@ In the records · [counting-primitive-equalities-by-height](records/counting-pri
 
 In the files · [CubicTargetAtThree.md](../proofs/CubicTargetAtThree.md), [FixedCompanionCubes.md](../proofs/FixedCompanionCubes.md), [PrimitiveEqualityCount.md](../proofs/PrimitiveEqualityCount.md)
 
-### S295
+### S299
 
 [doi.org/10.1112/blms/bdm061](<https://doi.org/10.1112/blms/bdm061>)
 
@@ -1962,19 +1986,25 @@ In the records · [effective-height-at-fixed-cube-free-product](records/effectiv
 
 In the files · [Results.md](../Results.md), [EvenRightBase.md](../proofs/EvenRightBase.md), [FixedCubeHeight.md](../proofs/FixedCubeHeight.md), [MarkedPrimitiveDivisors.md](../proofs/MarkedPrimitiveDivisors.md), [SummandGapDoubling.md](../proofs/SummandGapDoubling.md)
 
-### S296
+### S300
 
 [doi.org/10.1112/jlms/jdq074](<https://doi.org/10.1112/jlms/jdq074>)
 
 In the files · [Dyadic31.md](../proofs/Dyadic31.md)
 
-### S297
+### S301
+
+[doi.org/10.1112/plms/s3-14.3.385](<https://doi.org/10.1112/plms/s3-14.3.385>)
+
+In the files · [METHODS.md](../research/METHODS.md)
+
+### S302
 
 [doi.org/10.1112/tlm3.12024](<https://doi.org/10.1112/tlm3.12024>)
 
 In the files · [Results.md](../Results.md), [ModularDegree.md](../proofs/ModularDegree.md), [ReciprocalWitnessesV2.md](../proofs/ReciprocalWitnessesV2.md)
 
-### S298
+### S303
 
 [doi.org/10.1112/tlms/tlu003](<https://doi.org/10.1112/tlms/tlu003>)
 
@@ -1982,7 +2012,7 @@ In the records · [fixed-rational-curves-for-a-common-prime-exponent](records/fi
 
 In the files · [Results.md](../Results.md), [FixedFreyTargets.md](../proofs/FixedFreyTargets.md), [JointMultiplicities.md](../proofs/JointMultiplicities.md)
 
-### S299
+### S304
 
 [doi.org/10.1215/ijm/1255631807](<https://doi.org/10.1215/ijm/1255631807>)
 
@@ -1990,25 +2020,25 @@ In the records · [cubic-primes-retained-on-the-radical-exceptions](records/cubi
 
 In the files · [BalancedOutsidePrimes.md](../proofs/BalancedOutsidePrimes.md), [MedianBasePrime.md](../proofs/MedianBasePrime.md), [MedianPowerRemainders.md](../proofs/MedianPowerRemainders.md), [RetainedPrimeHeight.md](../proofs/RetainedPrimeHeight.md)
 
-### S300
+### S305
 
 [doi.org/10.1515/CRLL.1998.001](<https://doi.org/10.1515/CRLL.1998.001>)
 
 In the files · [DESCENT-SOURCES.md](../research/DESCENT-SOURCES.md)
 
-### S301
+### S306
 
 [doi.org/10.1515/FORUM.2007.009](<https://doi.org/10.1515/FORUM.2007.009>)
 
 In the files · [BalancedOutsidePrimes.md](../proofs/BalancedOutsidePrimes.md)
 
-### S302
+### S307
 
 [doi.org/10.1515/crelle-2025-0014](<https://doi.org/10.1515/crelle-2025-0014>)
 
 In the files · [CompanionExponent.md](../proofs/CompanionExponent.md)
 
-### S303
+### S308
 
 [doi.org/10.1515/crll.2001.080](<https://doi.org/10.1515/crll.2001.080>)
 
@@ -2016,19 +2046,19 @@ In the records · [height-from-a-sparse-summand-at-odd-prime-power-height](recor
 
 In the files · [Results.md](../Results.md), [CubicUnitHeights.md](../proofs/CubicUnitHeights.md), [ExtractedHeightGap.md](../proofs/ExtractedHeightGap.md), [GeneratorPrimeDivisors.md](../proofs/GeneratorPrimeDivisors.md), [OnePrimeOnASummand.md](../proofs/OnePrimeOnASummand.md), [SquareNormHalves.md](../proofs/SquareNormHalves.md)
 
-### S304
+### S309
 
 [doi.org/10.1515/crll.2002.058](<https://doi.org/10.1515/crll.2002.058>)
 
 In the files · [JointMultiplicities.md](../proofs/JointMultiplicities.md)
 
-### S305
+### S310
 
 [doi.org/10.1515/crll.2003.076](<https://doi.org/10.1515/crll.2003.076>)
 
 In the files · [DESCENT-SOURCES.md](../research/DESCENT-SOURCES.md), [PRIOR-ART.md](../research/PRIOR-ART.md)
 
-### S306
+### S311
 
 [doi.org/10.1515/crll.2004.048](<https://doi.org/10.1515/crll.2004.048>)
 
@@ -2036,13 +2066,13 @@ In the records · [complementary-lehmer-power-factors-of-a-primitive-sum](record
 
 In the files · [Results.md](../Results.md), [ComplementaryLehmerPowers.md](../proofs/ComplementaryLehmerPowers.md), [ConicPowerFactors.md](../proofs/ConicPowerFactors.md), [FiniteBrauerTests.md](../proofs/FiniteBrauerTests.md), [LeastHeightDescent.md](../proofs/LeastHeightDescent.md), [MedianTarget.md](../proofs/MedianTarget.md), [MixedOddTarget.md](../proofs/MixedOddTarget.md), [ModularDegree.md](../proofs/ModularDegree.md), [OddSquareNeighbors.md](../proofs/OddSquareNeighbors.md), [PairedSquareTargetCurves.md](../proofs/PairedSquareTargetCurves.md), [PerfectPowerGap.md](../proofs/PerfectPowerGap.md), [PowerRadicals.md](../proofs/PowerRadicals.md), [PowerSUnitHeight.md](../proofs/PowerSUnitHeight.md), [PrimitiveEqualityCount.md](../proofs/PrimitiveEqualityCount.md), [ReciprocalRadical.md](../proofs/ReciprocalRadical.md), [RootUnitPairs.md](../proofs/RootUnitPairs.md), [SignedHalfCurves.md](../proofs/SignedHalfCurves.md), [SquareNormHalves.md](../proofs/SquareNormHalves.md), [SquareProductDescent.md](../proofs/SquareProductDescent.md), [SquareTargetLevels.md](../proofs/SquareTargetLevels.md), [ThreePowers.md](../proofs/ThreePowers.md), [PRIOR-ART.md](../research/PRIOR-ART.md)
 
-### S307
+### S312
 
 [doi.org/10.1515/forum-2023-0381](<https://doi.org/10.1515/forum-2023-0381>)
 
 In the files · [ConicPowerFactors.md](../proofs/ConicPowerFactors.md)
 
-### S308
+### S313
 
 [doi.org/10.2140/ant.2025.19.667](<https://doi.org/10.2140/ant.2025.19.667>)
 
@@ -2050,25 +2080,25 @@ In the records · [dyadic-multiplier-of-a-cubic-comparison](records/dyadic-multi
 
 In the files · [EvenCubicPairing.md](../proofs/EvenCubicPairing.md)
 
-### S309
+### S314
 
 [doi.org/10.2307/1970722](<https://doi.org/10.2307/1970722>)
 
 In the files · [IsogenyCover.md](../proofs/IsogenyCover.md)
 
-### S310
+### S315
 
 [doi.org/10.2307/2118559](<https://doi.org/10.2307/2118559>)
 
 In the files · [BalancedCharacters.md](../proofs/BalancedCharacters.md), [ExponentGap.md](../proofs/ExponentGap.md), [TotalWitnessFailure.md](../proofs/TotalWitnessFailure.md)
 
-### S311
+### S316
 
 [doi.org/10.2307/2118560](<https://doi.org/10.2307/2118560>)
 
 In the files · [BalancedCharacters.md](../proofs/BalancedCharacters.md), [ExponentGap.md](../proofs/ExponentGap.md)
 
-### S312
+### S317
 
 [doi.org/10.2307/2153086](<https://doi.org/10.2307/2153086>)
 
@@ -2076,13 +2106,13 @@ In the records · [wieferich-restrictions-on-total-witness-failure](records/wief
 
 In the files · [Results.md](../Results.md), [WieferichTotalFailure.md](../proofs/WieferichTotalFailure.md)
 
-### S313
+### S318
 
 [doi.org/10.2307/2372655](<https://doi.org/10.2307/2372655>)
 
 In the files · [FiniteBrauerTests.md](../proofs/FiniteBrauerTests.md)
 
-### S314
+### S319
 
 [doi.org/10.24033/bsmf.1779](<https://doi.org/10.24033/bsmf.1779>)
 
@@ -2090,7 +2120,7 @@ In the records · [all-prime-p-nmid-c-for-7-7-p](records/all-prime-p-nmid-c-for-
 
 In the files · [Results.md](../Results.md)
 
-### S315
+### S320
 
 [doi.org/10.4064/aa-86-3-193-205](<https://doi.org/10.4064/aa-86-3-193-205>)
 
@@ -2098,25 +2128,25 @@ In the records · [at-most-one-whole-fourth-power](records/at-most-one-whole-fou
 
 In the files · [FourthPowerCovers.md](../proofs/FourthPowerCovers.md), [FullConjecture.md](../proofs/FullConjecture.md), [OddCompanionWitness.md](../proofs/OddCompanionWitness.md), [OddMultiplicityHeight.md](../proofs/OddMultiplicityHeight.md), [ReciprocalRadical.md](../proofs/ReciprocalRadical.md)
 
-### S316
+### S321
 
 [doi.org/10.4064/aa123-1-2](<https://doi.org/10.4064/aa123-1-2>)
 
 In the files · [GlobalRootHeight.md](../proofs/GlobalRootHeight.md), [MedianPowerRemainders.md](../proofs/MedianPowerRemainders.md)
 
-### S317
+### S322
 
 [doi.org/10.4064/aa150-1-4](<https://doi.org/10.4064/aa150-1-4>)
 
 In the files · [LiftedPointHeight.md](../proofs/LiftedPointHeight.md)
 
-### S318
+### S323
 
 [doi.org/10.4064/aa152-3-5](<https://doi.org/10.4064/aa152-3-5>)
 
 In the files · [EvenRightBase.md](../proofs/EvenRightBase.md)
 
-### S319
+### S324
 
 [doi.org/10.4064/aa230530-24-8](<https://doi.org/10.4064/aa230530-24-8>)
 
@@ -2124,7 +2154,7 @@ In the records · [height-from-a-power-s-unit-equation](records/height-from-a-po
 
 In the files · [PowerSUnitHeight.md](../proofs/PowerSUnitHeight.md)
 
-### S320
+### S325
 
 [doi.org/10.4153/CJM-1978-099-6](<https://doi.org/10.4153/CJM-1978-099-6>)
 
@@ -2132,7 +2162,7 @@ In the records · [rational-elliptic-factors-and-inertia-of-a-diagonal-sextic](r
 
 In the files · [DiagonalSextic.md](../proofs/DiagonalSextic.md)
 
-### S321
+### S326
 
 [doi.org/10.4153/CJM-1997-056-2](<https://doi.org/10.4153/CJM-1997-056-2>)
 
@@ -2140,7 +2170,7 @@ In the records · [fixed-rational-curves-for-a-common-prime-exponent](records/fi
 
 In the files · [Results.md](../Results.md), [FixedFreyTargets.md](../proofs/FixedFreyTargets.md), [ForcedFreyDivisor.md](../proofs/ForcedFreyDivisor.md), [FreyWitnessFrobenius.md](../proofs/FreyWitnessFrobenius.md), [FullLevelFreyCongruences.md](../proofs/FullLevelFreyCongruences.md), [JointFreyComparisons.md](../proofs/JointFreyComparisons.md), [JointMultiplicities.md](../proofs/JointMultiplicities.md), [ModularDegree.md](../proofs/ModularDegree.md), [SingleFreyPrime.md](../proofs/SingleFreyPrime.md), [ThreePowers.md](../proofs/ThreePowers.md), [WholeFreySpaces.md](../proofs/WholeFreySpaces.md)
 
-### S322
+### S327
 
 [doi.org/10.4153/CJM-2004-002-2](<https://doi.org/10.4153/CJM-2004-002-2>)
 
@@ -2148,19 +2178,19 @@ In the records · [at-most-four-dyadic-moves-between-three-power-equalities](rec
 
 In the files · [Results.md](../Results.md), [DescendedLehmerObstructions.md](../proofs/DescendedLehmerObstructions.md), [DisjointWitnessFailure.md](../proofs/DisjointWitnessFailure.md), [DyadicQuadraticMoves.md](../proofs/DyadicQuadraticMoves.md), [FreyDivisionFields.md](../proofs/FreyDivisionFields.md), [MarkedTenSquare.md](../proofs/MarkedTenSquare.md), [PairedMultiplicities.md](../proofs/PairedMultiplicities.md), [PairedSquareTargetCurves.md](../proofs/PairedSquareTargetCurves.md), [PrimitiveCubicPoint.md](../proofs/PrimitiveCubicPoint.md), [SharedWholeTerms.md](../proofs/SharedWholeTerms.md), [SquarePairDetection.md](../proofs/SquarePairDetection.md), [SquareProductDescent.md](../proofs/SquareProductDescent.md), [SquareTargetLevels.md](../proofs/SquareTargetLevels.md), [WitnessedBaseOrders.md](../proofs/WitnessedBaseOrders.md)
 
-### S323
+### S328
 
 [doi.org/10.4153/S0008439520000569](<https://doi.org/10.4153/S0008439520000569>)
 
 In the files · [EvenRightBase.md](../proofs/EvenRightBase.md)
 
-### S324
+### S329
 
 [doi.org/10.4310/MRL.2021.v28.n6.a1](<https://doi.org/10.4310/MRL.2021.v28.n6.a1>)
 
 In the files · [CONTEXT.md](../research/CONTEXT.md)
 
-### S325
+### S330
 
 [doi.org/10.5281/zenodo.23055562](<https://doi.org/10.5281/zenodo.23055562>)
 
@@ -2168,13 +2198,13 @@ In the records · [primitive-reductions-of-the-mixed-coefficient-equations](reco
 
 In the files · [MixedPrimitiveLists.md](../proofs/MixedPrimitiveLists.md)
 
-### S326
+### S331
 
 [doi.org/10.5281/zenodo.23088579](<https://doi.org/10.5281/zenodo.23088579>)
 
 In the files · [ReciprocalRadical.md](../proofs/ReciprocalRadical.md)
 
-### S327
+### S332
 
 [doi.org/10.5281/zenodo.23149237](<https://doi.org/10.5281/zenodo.23149237>)
 
@@ -2182,19 +2212,19 @@ In the records · [second-case-exclusions-for-3-5-p](records/second-case-exclusi
 
 In the files · [Results.md](../Results.md), [PRIOR-ART.md](../research/PRIOR-ART.md)
 
-### S328
+### S333
 
 [doi.org/10.5281/zenodo.23149238](<https://doi.org/10.5281/zenodo.23149238>)
 
 In the files · [EvenRightBase.md](../proofs/EvenRightBase.md), [Level135.md](../proofs/Level135.md), [Signature3511.md](../proofs/Signature3511.md), [UniformParity.md](../proofs/UniformParity.md)
 
-### S329
+### S334
 
 [doi.org/10.5281/zenodo.23197889](<https://doi.org/10.5281/zenodo.23197889>)
 
 In the files · [ReciprocalRadical.md](../proofs/ReciprocalRadical.md)
 
-### S330
+### S335
 
 [doi.org/10.5281/zenodo.24700489](<https://doi.org/10.5281/zenodo.24700489>)
 
@@ -2202,97 +2232,111 @@ In the records · [counting-primitive-equalities-by-height](records/counting-pri
 
 In the files · [README.md](../README.md), [Results.md](../Results.md), [PrimitiveEqualityCount.md](../proofs/PrimitiveEqualityCount.md), [PRIOR-ART.md](../research/PRIOR-ART.md)
 
-### S331
+### S336
 
 [doi.org/10.5463/thesis.832](<https://doi.org/10.5463/thesis.832>)
 
 In the files · [ReciprocalRadical.md](../proofs/ReciprocalRadical.md), [PRIOR-ART.md](../research/PRIOR-ART.md)
 
-### S332
+### S337
 
 [doi.org/10.5486/PMD.2019.8557](<https://doi.org/10.5486/PMD.2019.8557>)
 
 In the records · [height-from-a-sparse-summand-at-odd-prime-power-height](records/height-from-a-sparse-summand-at-odd-prime-power-height.json), [power-s-unit-place-and-regulator-bounds](records/power-s-unit-place-and-regulator-bounds.json)
 
-### S333
+### S338
 
 [doi.org/10.5486/PMD.2020.9043](<https://doi.org/10.5486/PMD.2020.9043>)
 
 In the files · [CONTEXT.md](../research/CONTEXT.md)
 
-### S334
+### S339
 
 [doi.org/10.5486/pmd.2004.3312](<https://doi.org/10.5486/pmd.2004.3312>)
 
 In the records · [triple-logarithmic-height-from-two-smooth-terms](records/triple-logarithmic-height-from-two-smooth-terms.json)
 
-### S335
+### S340
 
 [doi.org/10.7169/facm/2012.46.1.10](<https://doi.org/10.7169/facm/2012.46.1.10>)
 
 In the records · [fermat-cubic-denominator-and-lift](records/fermat-cubic-denominator-and-lift.json)
 
-### S336
+### S341
 
 [ems.press/content/serial-article-files/38689](<https://ems.press/content/serial-article-files/38689>)
 
 In the files · [JointFreyComparisons.md](../proofs/JointFreyComparisons.md)
 
-### S337
+### S342
 
 [eprints.gla.ac.uk/179911/7/179911.pdf](<https://eprints.gla.ac.uk/179911/7/179911.pdf>)
 
 In the files · [CuspLog31.md](../proofs/CuspLog31.md)
 
-### S338
+### S343
 
 [eprints.whiterose.ac.uk/132166/1/FLT_version6.pdf](<https://eprints.whiterose.ac.uk/132166/1/FLT_version6.pdf>)
 
 In the files · [FullConjecture.md](../proofs/FullConjecture.md)
 
-### S339
+### S344
 
 [eudml.org/doc/153939](<https://eudml.org/doc/153939>)
 
 In the files · [ElevenElevenPCMAndSecondCase.md](../proofs/ElevenElevenPCMAndSecondCase.md)
 
-### S340
+### S345
+
+[faculty.gardner.wwu.edu/gorizia12.pdf](<https://faculty.gardner.wwu.edu/gorizia12.pdf>)
+
+In the files · [METHODS.md](../research/METHODS.md)
+
+### S346
 
 [fr.wikisource.org/wiki/Page:%C5%92uvres_de_Fermat,_Tannery,_tome_1,_1891.djvu/389](<https://fr.wikisource.org/wiki/Page:%C5%92uvres_de_Fermat,_Tannery,_tome_1,_1891.djvu/389>)
 
 In the files · [SummandGapDoubling.md](../proofs/SummandGapDoubling.md)
 
-### S341
+### S347
 
 [geodesic.mathdoc.fr/item/IM_1983__73_143051](<https://geodesic.mathdoc.fr/item/IM_1983__73_143051/>)
 
 In the files · [EvenRightBase.md](../proofs/EvenRightBase.md)
 
-### S342
+### S348
 
 [george-mitchell.github.io/documents/Weil_Conjectures_For_Curves.pdf](<https://george-mitchell.github.io/documents/Weil_Conjectures_For_Curves.pdf>)
 
 In the files · [QuarticJointLift.md](../proofs/QuarticJointLift.md)
 
-### S343
+### S349
 
 [github.com/…/alldegphi/alldegphi.00000-09999](<https://github.com/JohnCremona/ecdata/blob/6fedd3ab463a70e52061ebc0b04832ad19fd2e01/alldegphi/alldegphi.00000-09999>)
 
 In the files · [FullLevelFreyCongruences.md](../proofs/FullLevelFreyCongruences.md)
 
-### S344
+### S350
 
 [github.com/NicolasBillerey/xhyper](<https://github.com/NicolasBillerey/xhyper>)
 
 In the files · [CONTEXT.md](../research/CONTEXT.md), [PRIOR-ART.md](../research/PRIOR-ART.md)
 
-### S345
+### S351
+
+[github.com/Th0rgal/beal-conjecture-lean/blob/main/README.md](<https://github.com/Th0rgal/beal-conjecture-lean/blob/main/README.md>)
+
+In the files · [METHODS.md](../research/METHODS.md)
+
+### S352
 
 [github.com/…/Research/BEAL_FRONTIER_AUDIT_2026-07-24.md](<https://github.com/Th0rgal/beal-conjecture-lean/blob/main/Research/BEAL_FRONTIER_AUDIT_2026-07-24.md>)
 
 In the records · [all-noncuspidal-field-parameters](records/all-noncuspidal-field-parameters.json), [two-right-base-primes-at-a-shared-odd-exponent](records/two-right-base-primes-at-a-shared-odd-exponent.json)
 
-### S346
+In the files · [METHODS.md](../research/METHODS.md)
+
+### S353
 
 [github.com/…/209117b1647f1114e10abb99c720bf911eb10e6f/qc_g2_bielliptic.sage](<https://github.com/bianchifrancesca/QC_bielliptic/blob/209117b1647f1114e10abb99c720bf911eb10e6f/qc_g2_bielliptic.sage>)
 
@@ -2300,43 +2344,43 @@ In the records · [rational-points-on-the-square-branch-fourth-power-curve](reco
 
 In the files · [SquareBranchRationalPoints.md](../proofs/SquareBranchRationalPoints.md), [DESCENT-SOURCES.md](../research/DESCENT-SOURCES.md)
 
-### S347
+### S354
 
 [github.com/leanprover-community/mathlib4](<https://github.com/leanprover-community/mathlib4>)
 
 In the files · [CONTEXT.md](../research/CONTEXT.md)
 
-### S348
+### S355
 
 [github.com/leanprover-community/mathlib4.git](<https://github.com/leanprover-community/mathlib4.git>)
 
 In the files · [lakefile.toml](../lakefile.toml)
 
-### S349
+### S356
 
 [github.com/…/WittVector/Identities.lean](<https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/RingTheory/WittVector/Identities.lean>)
 
 In the files · [WittTransport.md](../proofs/WittTransport.md)
 
-### S350
+### S357
 
 [github.com/…/WittVector/Teichmuller.lean](<https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/RingTheory/WittVector/Teichmuller.lean>)
 
 In the files · [WittTransport.md](../proofs/WittTransport.md)
 
-### S351
+### S358
 
 [github.com/…/WittVector/Truncated.lean](<https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/RingTheory/WittVector/Truncated.lean>)
 
 In the files · [WittTransport.md](../proofs/WittTransport.md)
 
-### S352
+### S359
 
 [github.com/…/Outputs/Data.txt](<https://github.com/lucasvillagra/GFE-5p3/blob/e88f914c577ab6cf9a45e5cdd82c1993477fb423/Outputs/Data.txt>)
 
 In the files · [Signature3511.lean](../lean/Signature3511.lean), [Signature3511.md](../proofs/Signature3511.md)
 
-### S353
+### S360
 
 [github.com/…/Line/Nonvanishing.lean](<https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/ABC/Effective/Line/Nonvanishing.lean>)
 
@@ -2344,7 +2388,7 @@ In the records · [smaller-conditional-abc-cutoff-for-three-powers](records/smal
 
 In the files · [AbcProbeBudget.md](../proofs/AbcProbeBudget.md)
 
-### S354
+### S361
 
 [github.com/…/Effective/Main.lean](<https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/ABC/Effective/Main.lean>)
 
@@ -2352,7 +2396,7 @@ In the records · [effective-abc-at-the-beal-search-threshold](records/effective
 
 In the files · [Results.md](../Results.md), [AbcProbeBudget.md](../proofs/AbcProbeBudget.md)
 
-### S355
+### S362
 
 [github.com/…/Effective/OneTarget.lean](<https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/ABC/Effective/OneTarget.lean>)
 
@@ -2360,7 +2404,7 @@ In the records · [smaller-conditional-abc-cutoff-for-three-powers](records/smal
 
 In the files · [AbcProbeBudget.md](../proofs/AbcProbeBudget.md)
 
-### S356
+### S363
 
 [github.com/…/Effective/Params.lean](<https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/ABC/Effective/Params.lean>)
 
@@ -2368,7 +2412,7 @@ In the records · [smaller-conditional-abc-cutoff-for-three-powers](records/smal
 
 In the files · [AbcProbeBudget.md](../proofs/AbcProbeBudget.md)
 
-### S357
+### S364
 
 [github.com/…/Price/Budget.lean](<https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/ABC/Effective/Price/Budget.lean>)
 
@@ -2376,7 +2420,7 @@ In the records · [minimum-size-for-the-one-target-abc-probes](records/minimum-s
 
 In the files · [AbcProbeBudget.md](../proofs/AbcProbeBudget.md)
 
-### S358
+### S365
 
 [github.com/…/Price/RepeatedTarget.lean](<https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/ABC/Effective/Price/RepeatedTarget.lean>)
 
@@ -2384,13 +2428,13 @@ In the records · [minimum-size-for-the-one-target-abc-probes](records/minimum-s
 
 In the files · [AbcProbeBudget.md](../proofs/AbcProbeBudget.md)
 
-### S359
+### S366
 
 [github.com/…/Price/Transfer.lean](<https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/ABC/Effective/Price/Transfer.lean>)
 
 In the files · [AbcProbeBudget.md](../proofs/AbcProbeBudget.md)
 
-### S360
+### S367
 
 [github.com/…/Rational/Case.lean](<https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/ABC/Effective/Rational/Case.lean>)
 
@@ -2398,13 +2442,13 @@ In the records · [smaller-conditional-abc-cutoff-for-three-powers](records/smal
 
 In the files · [AbcProbeBudget.md](../proofs/AbcProbeBudget.md)
 
-### S361
+### S368
 
 [github.com/…/Rational/Certificates.lean](<https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/ABC/Effective/Rational/Certificates.lean>)
 
 In the files · [AbcProbeBudget.md](../proofs/AbcProbeBudget.md)
 
-### S362
+### S369
 
 [github.com/…/Rational/Deduction.lean](<https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/ABC/Effective/Rational/Deduction.lean>)
 
@@ -2412,7 +2456,7 @@ In the records · [smaller-conditional-abc-cutoff-for-three-powers](records/smal
 
 In the files · [AbcProbeBudget.md](../proofs/AbcProbeBudget.md)
 
-### S363
+### S370
 
 [github.com/…/Rational/Estimates.lean](<https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/ABC/Effective/Rational/Estimates.lean>)
 
@@ -2420,31 +2464,31 @@ In the records · [minimum-size-for-the-one-target-abc-probes](records/minimum-s
 
 In the files · [AbcProbeBudget.md](../proofs/AbcProbeBudget.md)
 
-### S364
+### S371
 
 [github.com/…/Rational/ParameterChoice.lean](<https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/ABC/Effective/Rational/ParameterChoice.lean>)
 
 In the files · [AbcProbeBudget.md](../proofs/AbcProbeBudget.md)
 
-### S365
+### S372
 
 [github.com/…/Rational/Replacement.lean](<https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/ABC/Effective/Rational/Replacement.lean>)
 
 In the files · [AbcProbeBudget.md](../proofs/AbcProbeBudget.md)
 
-### S366
+### S373
 
 [github.com/…/Effective/Statement.lean](<https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/ABC/Effective/Statement.lean>)
 
 In the files · [Results.md](../Results.md), [AbcProbeBudget.md](../proofs/AbcProbeBudget.md)
 
-### S367
+### S374
 
 [github.com/…/Rational/Base.lean](<https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/ABC/Rational/Base.lean>)
 
 In the files · [AbcProbeBudget.md](../proofs/AbcProbeBudget.md)
 
-### S368
+### S375
 
 [github.com/…/Rational/Form.lean](<https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/ABC/Rational/Form.lean>)
 
@@ -2452,37 +2496,37 @@ In the records · [minimum-size-for-the-one-target-abc-probes](records/minimum-s
 
 In the files · [AbcProbeBudget.md](../proofs/AbcProbeBudget.md)
 
-### S369
+### S376
 
 [github.com/…/Rational/ProbesCodes.lean](<https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/ABC/Rational/ProbesCodes.lean>)
 
 In the files · [AbcProbeBudget.md](../proofs/AbcProbeBudget.md)
 
-### S370
+### S377
 
 [github.com/…/Rational/ProbesDigits.lean](<https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/ABC/Rational/ProbesDigits.lean>)
 
 In the files · [AbcProbeBudget.md](../proofs/AbcProbeBudget.md)
 
-### S371
+### S378
 
 [github.com/…/Rational/ProbesGrouping.lean](<https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/ABC/Rational/ProbesGrouping.lean>)
 
 In the files · [AbcProbeBudget.md](../proofs/AbcProbeBudget.md)
 
-### S372
+### S379
 
 [github.com/…/Rational/ProbesMain.lean](<https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/ABC/Rational/ProbesMain.lean>)
 
 In the files · [AbcProbeBudget.md](../proofs/AbcProbeBudget.md)
 
-### S373
+### S380
 
 [github.com/…/Rational/ProbesRecord.lean](<https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/ABC/Rational/ProbesRecord.lean>)
 
 In the files · [AbcProbeBudget.md](../proofs/AbcProbeBudget.md)
 
-### S374
+### S381
 
 [github.com/…/Rational/Saving.lean](<https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/ABC/Rational/Saving.lean>)
 
@@ -2490,19 +2534,19 @@ In the records · [minimum-size-for-the-one-target-abc-probes](records/minimum-s
 
 In the files · [AbcProbeBudget.md](../proofs/AbcProbeBudget.md)
 
-### S375
+### S382
 
 [github.com/…/ABC/Scale.lean](<https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/ABC/Scale.lean>)
 
 In the files · [AbcProbeBudget.md](../proofs/AbcProbeBudget.md)
 
-### S376
+### S383
 
 [github.com/…/PolyAction/Defs.lean](<https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/Transcendence/Shared/PolyAction/Defs.lean>)
 
 In the files · [AbcProbeBudget.md](../proofs/AbcProbeBudget.md)
 
-### S377
+### S384
 
 [github.com/…/build/main.tex](<https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/The-abc-conjecture-December-11-2026/build/main.tex>)
 
@@ -2510,7 +2554,7 @@ In the records · [effective-abc-at-the-beal-search-threshold](records/effective
 
 In the files · [Results.md](../Results.md), [AbcProbeBudget.md](../proofs/AbcProbeBudget.md)
 
-### S378
+### S385
 
 [github.com/…/build/main.tex](<https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/build/main.tex>)
 
@@ -2518,13 +2562,13 @@ In the records · [minimum-size-for-the-one-target-abc-probes](records/minimum-s
 
 In the files · [AbcProbeBudget.md](../proofs/AbcProbeBudget.md)
 
-### S379
+### S386
 
 [github.com/…/Beal/GCD.lean](<https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/lean/OAI/NumberTheory/Beal/GCD.lean>)
 
 In the files · [BealComparison.md](../proofs/BealComparison.md)
 
-### S380
+### S387
 
 [github.com/…/Beal/Main.lean](<https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/lean/OAI/NumberTheory/Beal/Main.lean>)
 
@@ -2532,13 +2576,13 @@ In the records · [beal-statement-and-height-comparison](records/beal-statement-
 
 In the files · [BealComparison.md](../proofs/BealComparison.md), [DESCENT-SOURCES.md](../research/DESCENT-SOURCES.md), [PRIOR-ART.md](../research/PRIOR-ART.md)
 
-### S381
+### S388
 
 [github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/lean/docs/385.md](<https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/lean/docs/385.md>)
 
 In the files · [README.md](../README.md), [BealComparison.md](../proofs/BealComparison.md)
 
-### S382
+### S389
 
 [github.com/…/Absolute-spectral-height-inequalities-on-the-projective-line-December-14-2026/paper.pdf](<https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Absolute-spectral-height-inequalities-on-the-projective-line-December-14-2026/paper.pdf>)
 
@@ -2546,7 +2590,7 @@ In the records · [spectral-loss-for-three-power-factors](records/spectral-loss-
 
 In the files · [SpectralFactors.md](../proofs/SpectralFactors.md)
 
-### S383
+### S390
 
 [github.com/…/Beals-conjecture-and-primes-of-order-three-December-14-2026/paper.pdf](<https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Beals-conjecture-and-primes-of-order-three-December-14-2026/paper.pdf>)
 
@@ -2554,223 +2598,223 @@ In the records · [spectral-loss-for-three-power-factors](records/spectral-loss-
 
 In the files · [BealComparison.md](../proofs/BealComparison.md), [SpectralFactors.md](../proofs/SpectralFactors.md), [PRIOR-ART.md](../research/PRIOR-ART.md)
 
-### S384
+### S391
 
 [github.com/openai/math/tree/0a7d702ba75db81ba09de7600adeefcd637588c1](<https://github.com/openai/math/tree/0a7d702ba75db81ba09de7600adeefcd637588c1>)
 
 In the files · [AbcProbeBudget.md](../proofs/AbcProbeBudget.md)
 
-### S385
+### S392
 
 [github.com/…/e8b1dab1f30487b0c38eee94b297bd88c821924f/lebesgue_nagell_solutions.txt](<https://github.com/samirsiksek/lebnag/blob/e8b1dab1f30487b0c38eee94b297bd88c821924f/lebesgue_nagell_solutions.txt>)
 
 In the files · [ExponentGap.md](../proofs/ExponentGap.md)
 
-### S386
+### S393
 
 [github.com/xangma/beal-lean/actions/workflows/pathway.yml](<https://github.com/xangma/beal-lean/actions/workflows/pathway.yml>)
 
 In the files · [README.md](../README.md)
 
-### S387
+### S394
 
 [github.com/…/15718f4bb40db0b8b3703e31abff182d748c49f9/DisjointWitnessFailure.md](<https://github.com/xangma/beal-lean/blob/15718f4bb40db0b8b3703e31abff182d748c49f9/DisjointWitnessFailure.md>)
 
 In the files · [Results.md](../Results.md)
 
-### S388
+### S395
 
 [github.com/…/1f1679bb8b6d3ef6a62f23b8b7944cf0503ca1c1/OrderedSquareRoots.md](<https://github.com/xangma/beal-lean/blob/1f1679bb8b6d3ef6a62f23b8b7944cf0503ca1c1/OrderedSquareRoots.md>)
 
 In the files · [Results.md](../Results.md)
 
-### S389
+### S396
 
 [github.com/…/420760e2a6d20384631553da1de9fbcb33c34f9c/PairedSquareTargetCurves.md](<https://github.com/xangma/beal-lean/blob/420760e2a6d20384631553da1de9fbcb33c34f9c/PairedSquareTargetCurves.md>)
 
 In the files · [Results.md](../Results.md)
 
-### S390
+### S397
 
 [github.com/…/4ce61534b7821144fb1a2bc71dcccb7aeec88ad2/CubicPairDetection.md](<https://github.com/xangma/beal-lean/blob/4ce61534b7821144fb1a2bc71dcccb7aeec88ad2/CubicPairDetection.md>)
 
 In the files · [Results.md](../Results.md)
 
-### S391
+### S398
 
 [github.com/…/658bb200df5a10ff0268ff49de54d4665eac1310/ReciprocalWitnesses.md](<https://github.com/xangma/beal-lean/blob/658bb200df5a10ff0268ff49de54d4665eac1310/ReciprocalWitnesses.md>)
 
 In the files · [Results.md](../Results.md)
 
-### S392
+### S399
 
 [github.com/…/6a07a9c4cb5c1a90d484a6489ae85ad2a362e644/SquarePairDetection.md](<https://github.com/xangma/beal-lean/blob/6a07a9c4cb5c1a90d484a6489ae85ad2a362e644/SquarePairDetection.md>)
 
 In the files · [Results.md](../Results.md)
 
-### S393
+### S400
 
 [github.com/…/83dd372c58deaa83a5cf3eceed7696af6f760e84/FixedFreyTargets.md](<https://github.com/xangma/beal-lean/blob/83dd372c58deaa83a5cf3eceed7696af6f760e84/FixedFreyTargets.md>)
 
 In the files · [Results.md](../Results.md)
 
-### S394
+### S401
 
 [github.com/…/8aab5a8f3a3794ab6af75485b8d8b8e378b3fa0c/SharedPrimeGauss.md](<https://github.com/xangma/beal-lean/blob/8aab5a8f3a3794ab6af75485b8d8b8e378b3fa0c/SharedPrimeGauss.md>)
 
 In the files · [Results.md](../Results.md)
 
-### S395
+### S402
 
 [github.com/…/97f0b8a68bf4e2f1fc45a50e73e993855f6d9c90/DiagonalFreyPrime.md](<https://github.com/xangma/beal-lean/blob/97f0b8a68bf4e2f1fc45a50e73e993855f6d9c90/DiagonalFreyPrime.md>)
 
 In the files · [Results.md](../Results.md)
 
-### S396
+### S403
 
 [github.com/…/97f0b8a68bf4e2f1fc45a50e73e993855f6d9c90/WitnessedBaseOrders.md](<https://github.com/xangma/beal-lean/blob/97f0b8a68bf4e2f1fc45a50e73e993855f6d9c90/WitnessedBaseOrders.md>)
 
 In the files · [Results.md](../Results.md)
 
-### S397
+### S404
 
 [github.com/…/9b97cdc36979bee53bb7b8e4dbf71679f5e09cd2/MedianBasePrime.md](<https://github.com/xangma/beal-lean/blob/9b97cdc36979bee53bb7b8e4dbf71679f5e09cd2/MedianBasePrime.md>)
 
 In the files · [Results.md](../Results.md)
 
-### S398
+### S405
 
 [github.com/…/a21249c0d904bb3fe8abee362149077dcb96353a/SquareTargetLevels.md](<https://github.com/xangma/beal-lean/blob/a21249c0d904bb3fe8abee362149077dcb96353a/SquareTargetLevels.md>)
 
 In the files · [Results.md](../Results.md)
 
-### S399
+### S406
 
 [github.com/…/a7e06afa0534ef648d30d7cbee62559d27f72f91/BaseDivisorOrders.md](<https://github.com/xangma/beal-lean/blob/a7e06afa0534ef648d30d7cbee62559d27f72f91/BaseDivisorOrders.md>)
 
 In the files · [Results.md](../Results.md)
 
-### S400
+### S407
 
 [github.com/…/b5cbd3ae2e68b1ef2eada6dc6ffd22f21fbf9673/SquareBranchCubeRadical.md](<https://github.com/xangma/beal-lean/blob/b5cbd3ae2e68b1ef2eada6dc6ffd22f21fbf9673/SquareBranchCubeRadical.md>)
 
 In the files · [Results.md](../Results.md)
 
-### S401
+### S408
 
 [github.com/…/b8cb0cc3158da45d84d9ce6d0bfdc855df530e4e/ForcedFreyDivisor.md](<https://github.com/xangma/beal-lean/blob/b8cb0cc3158da45d84d9ce6d0bfdc855df530e4e/ForcedFreyDivisor.md>)
 
 In the files · [Results.md](../Results.md)
 
-### S402
+### S409
 
 [github.com/…/b9d8933313159c1d954a658197be490313c22ef5/PairedMultiplicities.md](<https://github.com/xangma/beal-lean/blob/b9d8933313159c1d954a658197be490313c22ef5/PairedMultiplicities.md>)
 
 In the files · [Results.md](../Results.md)
 
-### S403
+### S410
 
 [github.com/…/baa4a10b3241175fc3a084185ed6fb0c93cfabfb/SquareProductDescent.md](<https://github.com/xangma/beal-lean/blob/baa4a10b3241175fc3a084185ed6fb0c93cfabfb/SquareProductDescent.md>)
 
 In the files · [Results.md](../Results.md)
 
-### S404
+### S411
 
 [github.com/…/cba431eda3327853501bc53e461f255bc2c8af46/SquareBranchRationalPoints.md](<https://github.com/xangma/beal-lean/blob/cba431eda3327853501bc53e461f255bc2c8af46/SquareBranchRationalPoints.md>)
 
 In the files · [Results.md](../Results.md)
 
-### S405
+### S412
 
 [github.com/…/d06735b88108716b15b6bd0ba41755bd97711373/FreyDivisionFields.md](<https://github.com/xangma/beal-lean/blob/d06735b88108716b15b6bd0ba41755bd97711373/FreyDivisionFields.md>)
 
 In the files · [Results.md](../Results.md)
 
-### S406
+### S413
 
 [github.com/…/d1f926d3fd7a827016d45796a8e120ab583a799c/SignedHalfCurves.md](<https://github.com/xangma/beal-lean/blob/d1f926d3fd7a827016d45796a8e120ab583a799c/SignedHalfCurves.md>)
 
 In the files · [Results.md](../Results.md)
 
-### S407
+### S414
 
 [github.com/…/dd1aa0a4df79e53fa4d908f648fe4af6ab432a7b/OddSquareWitnesses.md](<https://github.com/xangma/beal-lean/blob/dd1aa0a4df79e53fa4d908f648fe4af6ab432a7b/OddSquareWitnesses.md>)
 
 In the files · [Results.md](../Results.md)
 
-### S408
+### S415
 
 [github.com/…/defabe061ac1838100ba7668d33c74d0cc346201/SquareNormHalves.md](<https://github.com/xangma/beal-lean/blob/defabe061ac1838100ba7668d33c74d0cc346201/SquareNormHalves.md>)
 
 In the files · [Results.md](../Results.md)
 
-### S409
+### S416
 
 [github.com/…/ee16ab2134e01054975dba0b9087c434134455c6/BoundedRadicalQuality.md](<https://github.com/xangma/beal-lean/blob/ee16ab2134e01054975dba0b9087c434134455c6/BoundedRadicalQuality.md>)
 
 In the files · [Results.md](../Results.md)
 
-### S410
+### S417
 
 [github.com/…/f0ea8a2192b05d563c8dff943d4b7a418f016e72/ShallowSquarePairs.md](<https://github.com/xangma/beal-lean/blob/f0ea8a2192b05d563c8dff943d4b7a418f016e72/ShallowSquarePairs.md>)
 
 In the files · [Results.md](../Results.md)
 
-### S411
+### S418
 
 [github.com/…/f3ab42ce7ef2c1942c80f9326928b70baa9825b4/FourthPowerSquareBranch.md](<https://github.com/xangma/beal-lean/blob/f3ab42ce7ef2c1942c80f9326928b70baa9825b4/FourthPowerSquareBranch.md>)
 
 In the files · [Results.md](../Results.md)
 
-### S412
+### S419
 
 [github.com/…/f7f697c8f17feba38e267e07324d49e857a11a60/MarkedTenSquare.md](<https://github.com/xangma/beal-lean/blob/f7f697c8f17feba38e267e07324d49e857a11a60/MarkedTenSquare.md>)
 
 In the files · [Results.md](../Results.md)
 
-### S413
+### S420
 
 [github.com/…/fe7df5714412de89df2fd0bce5b312735cfb6d89/DescendedLehmerObstructions.md](<https://github.com/xangma/beal-lean/blob/fe7df5714412de89df2fd0bce5b312735cfb6d89/DescendedLehmerObstructions.md>)
 
 In the files · [Results.md](../Results.md)
 
-### S414
+### S421
 
 [github.com/xangma/power-sum-vanishing](<https://github.com/xangma/power-sum-vanishing>)
 
 In the files · [README.md](../README.md)
 
-### S415
+### S422
 
 [github.com/xangma/power-sum-vanishing/blob/main/main.tex](<https://github.com/xangma/power-sum-vanishing/blob/main/main.tex>)
 
 In the files · [OrdinaryTest.md](../proofs/OrdinaryTest.md), [PRIOR-ART.md](../research/PRIOR-ART.md)
 
-### S416
+### S423
 
 [grothendiecksga.com/read/sga7/en/9-12.html](<https://grothendiecksga.com/read/sga7/en/9-12.html>)
 
 In the files · [CompanionPrym.md](../proofs/CompanionPrym.md), [EvenRightBase.md](../proofs/EvenRightBase.md), [VaryingPrime.md](../proofs/VaryingPrime.md)
 
-### S417
+### S424
 
 [hexagonmath.org/2610.00200v2](<https://hexagonmath.org/2610.00200v2>)
 
 In the files · [JointFreyComparisons.md](../proofs/JointFreyComparisons.md), [JointTracePrime.md](../proofs/JointTracePrime.md)
 
-### S418
+### S425
 
 [hexagonmath.org/2612.01748v1](<https://hexagonmath.org/2612.01748v1>)
 
 In the files · [CONTEXT.md](../research/CONTEXT.md), [PRIOR-ART.md](../research/PRIOR-ART.md)
 
-### S419
+### S426
 
 [hexagonmath.org/2612.02109v1](<https://hexagonmath.org/2612.02109v1>)
 
 In the files · [CONTEXT.md](../research/CONTEXT.md), [PRIOR-ART.md](../research/PRIOR-ART.md)
 
-### S420
+### S427
 
 [hexagonmath.org/pdf/2612.00786v1](<https://hexagonmath.org/pdf/2612.00786v1>)
 
@@ -2778,37 +2822,37 @@ In the records · [companion-multiplicities-in-yao-rational-division](records/co
 
 In the files · [Results.md](../Results.md), [HigherYaoQuotients.md](../proofs/HigherYaoQuotients.md), [SplitYaoSupport.md](../proofs/SplitYaoSupport.md), [YaoDivision.md](../proofs/YaoDivision.md), [YaoNormDescent.md](../proofs/YaoNormDescent.md), [PRIOR-ART.md](../research/PRIOR-ART.md)
 
-### S421
+### S428
 
 [hobbes.la.asu.edu/Groups/group-data/degree11.html](<https://hobbes.la.asu.edu/Groups/group-data/degree11.html>)
 
 In the files · [DegreeEleven.md](../proofs/DegreeEleven.md)
 
-### S422
+### S429
 
 [homepage.villanova.edu/robert.styer/ReeseScott/Reese1993Paper.pdf](<https://homepage.villanova.edu/robert.styer/ReeseScott/Reese1993Paper.pdf>)
 
 In the files · [UnmatchedDyadicPowers.md](../proofs/UnmatchedDyadicPowers.md)
 
-### S423
+### S430
 
 [homepages.uni-regensburg.de/~nan25776/tate_oort_group_schemes_of_prime_order.pdf](<https://homepages.uni-regensburg.de/~nan25776/tate_oort_group_schemes_of_prime_order.pdf>)
 
 In the files · [Signature3511.md](../proofs/Signature3511.md)
 
-### S424
+### S431
 
 [homes.esat.kuleuven.be/~wcastryc/preface.pdf](<https://homes.esat.kuleuven.be/~wcastryc/preface.pdf>)
 
 In the files · [CuspLog31.md](../proofs/CuspLog31.md)
 
-### S425
+### S432
 
 [hrcak.srce.hr/file/470066](<https://hrcak.srce.hr/file/470066>)
 
 In the files · [ThreePowers.md](../proofs/ThreePowers.md)
 
-### S426
+### S433
 
 [hrj.episciences.org/6458/pdf](<https://hrj.episciences.org/6458/pdf>)
 
@@ -2816,7 +2860,7 @@ In the records · [common-powers-at-a-bounded-inverse-denominator](records/commo
 
 In the files · [ThreePowers.md](../proofs/ThreePowers.md)
 
-### S427
+### S434
 
 [intlpress.com/…/0004/MRL-2007-0014-0004-a014.pdf](<https://intlpress.com/site/pub/files/_fulltext/journals/mrl/2007/0014/0004/MRL-2007-0014-0004-a014.pdf>)
 
@@ -2824,7 +2868,7 @@ In the records · [minimum-positive-genus-of-the-four-factor-quotients](records/
 
 In the files · [FourConicFactorQuotients.md](../proofs/FourConicFactorQuotients.md)
 
-### S428
+### S435
 
 [ir.cwi.nl/pub/1788/1788D.pdf](<https://ir.cwi.nl/pub/1788/1788D.pdf>)
 
@@ -2832,7 +2876,7 @@ In the records · [counting-diagonal-sums-on-prime-support](records/counting-dia
 
 In the files · [PrimitiveEqualityCount.md](../proofs/PrimitiveEqualityCount.md), [PRIOR-ART.md](../research/PRIOR-ART.md)
 
-### S429
+### S436
 
 [irma.math.unistra.fr/~bugeaud/travaux/BBM-Cambridge.pdf](<https://irma.math.unistra.fr/~bugeaud/travaux/BBM-Cambridge.pdf>)
 
@@ -2840,7 +2884,7 @@ In the records · [common-powers-at-a-bounded-inverse-denominator](records/commo
 
 In the files · [ThreePowers.md](../proofs/ThreePowers.md)
 
-### S430
+### S437
 
 [irma.math.unistra.fr/~bugeaud/travaux/BuEvGy-AAdef.pdf](<https://irma.math.unistra.fr/~bugeaud/travaux/BuEvGy-AAdef.pdf>)
 
@@ -2848,7 +2892,7 @@ In the records · [effective-height-from-the-fourth-power-free-part](records/eff
 
 In the files · [Results.md](../Results.md), [FreyDivisionFields.md](../proofs/FreyDivisionFields.md), [PerfectPowerGap.md](../proofs/PerfectPowerGap.md)
 
-### S431
+### S438
 
 [irma.math.unistra.fr/~bugeaud/travaux/BuKa1.pdf](<https://irma.math.unistra.fr/~bugeaud/travaux/BuKa1.pdf>)
 
@@ -2856,13 +2900,13 @@ In the records · [median-height-from-either-power-remainder](records/median-hei
 
 In the files · [MedianBasePrime.md](../proofs/MedianBasePrime.md), [MedianPowerRemainders.md](../proofs/MedianPowerRemainders.md), [RetainedPrimeHeight.md](../proofs/RetainedPrimeHeight.md)
 
-### S432
+### S439
 
 [irma.math.unistra.fr/~bugeaud/travaux/CugiEv1.pdf](<https://irma.math.unistra.fr/~bugeaud/travaux/CugiEv1.pdf>)
 
 In the files · [ExponentGap.md](../proofs/ExponentGap.md)
 
-### S433
+### S440
 
 [irma.math.unistra.fr/~bugeaud/travaux/logpadicdef.pdf](<https://irma.math.unistra.fr/~bugeaud/travaux/logpadicdef.pdf>)
 
@@ -2870,13 +2914,13 @@ In the records · [all-large-primes-in-the-moving-cubic-family](records/all-larg
 
 In the files · [CubicNormExclusion.md](../proofs/CubicNormExclusion.md), [CubicRamifiedPrimeBound.md](../proofs/CubicRamifiedPrimeBound.md), [CubicUnitLattice.md](../proofs/CubicUnitLattice.md)
 
-### S434
+### S441
 
 [johncremona.github.io/book/fulltext/chapter3.pdf](<https://johncremona.github.io/book/fulltext/chapter3.pdf>)
 
 In the files · [EvenCubicPairing.md](../proofs/EvenCubicPairing.md), [FixedCompanionCubes.md](../proofs/FixedCompanionCubes.md)
 
-### S435
+### S442
 
 [johncremona.github.io/ecdata](<https://johncremona.github.io/ecdata/>)
 
@@ -2884,31 +2928,31 @@ In the records · [forced-denominator-primes-at-small-cube-classes](records/forc
 
 In the files · [CubicSupport.md](../proofs/CubicSupport.md)
 
-### S436
+### S443
 
 [johncremona.github.io/papers/egros.pdf](<https://johncremona.github.io/papers/egros.pdf>)
 
 In the files · [ConcentratedMiddlePrime.md](../proofs/ConcentratedMiddlePrime.md)
 
-### S437
+### S444
 
 [jtnb.centre-mersenne.org/item/10.5802/jtnb.1133.pdf](<https://jtnb.centre-mersenne.org/item/10.5802/jtnb.1133.pdf>)
 
 In the files · [RelativeClasses19.md](../proofs/RelativeClasses19.md)
 
-### S438
+### S445
 
 [jvoight.github.io/…/articles/Dummit_Voight__2-Selmer_Group_and_Signatures_of_Units__PLMS_accepted_5_19_2018.pdf](<https://jvoight.github.io/articles/Dummit_Voight__2-Selmer_Group_and_Signatures_of_Units__PLMS_accepted_5_19_2018.pdf>)
 
 In the files · [StrictClasses19.md](../proofs/StrictClasses19.md)
 
-### S439
+### S446
 
 [jvoight.github.io/articles/belyidegree-14102018.pdf](<https://jvoight.github.io/articles/belyidegree-14102018.pdf>)
 
 In the files · [PrimitiveEqualityCount.md](../proofs/PrimitiveEqualityCount.md)
 
-### S440
+### S447
 
 [jvoight.github.io/articles/hmf-crm-bcn-053024.pdf](<https://jvoight.github.io/articles/hmf-crm-bcn-053024.pdf>)
 
@@ -2916,7 +2960,7 @@ In the records · [the-trace-at-three-for-square-or-twice-square-smaller-summand
 
 In the files · [SquareSummandThree.md](../proofs/SquareSummandThree.md)
 
-### S441
+### S448
 
 [kclpure.kcl.ac.uk/portal/files/100287607/2018_Bisatt_Matthew_David_1681190_ethesis.pdf](<https://kclpure.kcl.ac.uk/portal/files/100287607/2018_Bisatt_Matthew_David_1681190_ethesis.pdf>)
 
@@ -2924,25 +2968,31 @@ In the records · [mod-three-frobenius-at-the-forced-cube-primes](records/mod-th
 
 In the files · [FreyWitnessFrobenius.md](../proofs/FreyWitnessFrobenius.md)
 
-### S442
+### S449
+
+[kconrad.math.uconn.edu/blurbs/gradnumthy/Gauss-Jacobi-sums.pdf](<https://kconrad.math.uconn.edu/blurbs/gradnumthy/Gauss-Jacobi-sums.pdf>)
+
+In the files · [METHODS.md](../research/METHODS.md)
+
+### S450
 
 [kconrad.math.uconn.edu/blurbs/gradnumthy/different.pdf](<https://kconrad.math.uconn.edu/blurbs/gradnumthy/different.pdf>)
 
 In the files · [AdaptedFrey.md](../proofs/AdaptedFrey.md)
 
-### S443
+### S451
 
 [kconrad.math.uconn.edu/blurbs/gradnumthy/hensel.pdf](<https://kconrad.math.uconn.edu/blurbs/gradnumthy/hensel.pdf>)
 
 In the files · [CubicNormFactor.md](../proofs/CubicNormFactor.md), [PerfectPowerGap.md](../proofs/PerfectPowerGap.md), [WitnessedNormIdeals.md](../proofs/WitnessedNormIdeals.md)
 
-### S444
+### S452
 
 [kconrad.math.uconn.edu/blurbs/gradnumthy/multivarhensel.pdf](<https://kconrad.math.uconn.edu/blurbs/gradnumthy/multivarhensel.pdf>)
 
 In the files · [FreyWitnessFrobenius.md](../proofs/FreyWitnessFrobenius.md)
 
-### S445
+### S453
 
 [kconrad.math.uconn.edu/blurbs/gradnumthy/primepowerunitsandGLnQ.pdf](<https://kconrad.math.uconn.edu/blurbs/gradnumthy/primepowerunitsandGLnQ.pdf>)
 
@@ -2950,19 +3000,25 @@ In the records · [signed-lehmer-power-classes-modulo-the-right-base](records/si
 
 In the files · [BalancedCharacters.md](../proofs/BalancedCharacters.md), [BalancedOutsidePrimes.md](../proofs/BalancedOutsidePrimes.md), [LehmerBaseResidues.md](../proofs/LehmerBaseResidues.md)
 
-### S446
+### S454
 
 [kconrad.math.uconn.edu/blurbs/grouptheory/PSLnsimple.pdf](<https://kconrad.math.uconn.edu/blurbs/grouptheory/PSLnsimple.pdf>)
 
 In the files · [FreyWitnessFrobenius.md](../proofs/FreyWitnessFrobenius.md)
 
-### S447
+### S455
+
+[kconrad.math.uconn.edu/blurbs/grouptheory/charthyshort.pdf](<https://kconrad.math.uconn.edu/blurbs/grouptheory/charthyshort.pdf>)
+
+In the files · [METHODS.md](../research/METHODS.md)
+
+### S456
 
 [kimballmartin.github.io/papers/refined-dim.pdf](<https://kimballmartin.github.io/papers/refined-dim.pdf>)
 
 In the files · [WholeFreySpaces.md](../proofs/WholeFreySpaces.md)
 
-### S448
+### S457
 
 [kskedlaya.org/18.785/dirichlet.pdf](<https://kskedlaya.org/18.785/dirichlet.pdf>)
 
@@ -2970,13 +3026,13 @@ In the records · [signed-lehmer-power-classes-modulo-the-right-base](records/si
 
 In the files · [LehmerBaseResidues.md](../proofs/LehmerBaseResidues.md)
 
-### S449
+### S458
 
 [kskedlaya.org/cft/root-1-2.html](<https://kskedlaya.org/cft/root-1-2.html>)
 
 In the files · [GeneratorPrimeDivisors.md](../proofs/GeneratorPrimeDivisors.md), [LeastHeightDescent.md](../proofs/LeastHeightDescent.md), [QuadraticPowerDescent.md](../proofs/QuadraticPowerDescent.md), [RealQuadraticTraces.md](../proofs/RealQuadraticTraces.md)
 
-### S450
+### S459
 
 [kskedlaya.org/cft/sec_filtration.html](<https://kskedlaya.org/cft/sec_filtration.html>)
 
@@ -2984,67 +3040,67 @@ In the records · [oriented-reciprocity-on-the-height-order-prime-product](recor
 
 In the files · [HeightBaseFrobenius.md](../proofs/HeightBaseFrobenius.md)
 
-### S451
+### S460
 
 [leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/FLT/Three.html](<https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/FLT/Three.html>)
 
 In the files · [FreyDivisionFields.md](../proofs/FreyDivisionFields.md)
 
-### S452
+### S461
 
 [leanprover-community.github.io/…/LSeries/PrimesInAP.html](<https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/LSeries/PrimesInAP.html>)
 
 In the files · [FreyWitnessFrobenius.md](../proofs/FreyWitnessFrobenius.md)
 
-### S453
+### S462
 
 [link.springer.com/article/10.1007/s11139-021-00408-9](<https://link.springer.com/article/10.1007/s11139-021-00408-9>)
 
 In the records · [right-exponent-from-two-squarefree-summand-parts](records/right-exponent-from-two-squarefree-summand-parts.json)
 
-### S454
+### S463
 
 [link.springer.com/article/10.1007/s40993-015-0001-y](<https://link.springer.com/article/10.1007/s40993-015-0001-y>)
 
 In the files · [ConjugateHalfNorms.md](../proofs/ConjugateHalfNorms.md), [PrimitiveCubicPoint.md](../proofs/PrimitiveCubicPoint.md), [StrictClasses19.md](../proofs/StrictClasses19.md)
 
-### S455
+### S464
 
 [link.springer.com/article/10.1007/s40993-016-0057-3](<https://link.springer.com/article/10.1007/s40993-016-0057-3>)
 
 In the files · [ConjugateFrobenius.md](../proofs/ConjugateFrobenius.md)
 
-### S456
+### S465
 
 [link.springer.com/book/10.1007/978-1-4612-1934-7](<https://link.springer.com/book/10.1007/978-1-4612-1934-7>)
 
 In the files · [JointFreyComparisons.md](../proofs/JointFreyComparisons.md)
 
-### S457
+### S466
 
 [link.springer.com/book/10.1007/978-1-4757-5673-9](<https://link.springer.com/book/10.1007/978-1-4757-5673-9>)
 
 In the files · [DyadicMiddle19.md](../proofs/DyadicMiddle19.md)
 
-### S458
+### S467
 
 [link.springer.com/book/10.1007/978-3-540-76878-4](<https://link.springer.com/book/10.1007/978-3-540-76878-4>)
 
 In the files · [MarkedSectionLattice.md](../proofs/MarkedSectionLattice.md)
 
-### S459
+### S468
 
 [link.springer.com/book/9780387950976](<https://link.springer.com/book/9780387950976>)
 
 In the files · [SharedWholeTerms.md](../proofs/SharedWholeTerms.md), [SingleFreyPrime.md](../proofs/SingleFreyPrime.md)
 
-### S460
+### S469
 
 [link.springer.com/chapter/10.1007/BFb0068694](<https://link.springer.com/chapter/10.1007/BFb0068694>)
 
 In the files · [ModularityBridge.md](../proofs/ModularityBridge.md)
 
-### S461
+### S470
 
 [live.ocw.mit.edu/courses/18-785-number-theory-i-fall-2021/mit18_785f21_lec28.pdf](<https://live.ocw.mit.edu/courses/18-785-number-theory-i-fall-2021/mit18_785f21_lec28.pdf>)
 
@@ -3052,19 +3108,19 @@ In the records · [compensation-in-the-signed-cubic-ideal](records/compensation-
 
 In the files · [CubicRayCompensation.md](../proofs/CubicRayCompensation.md)
 
-### S462
+### S471
 
 [lmbp.uca.fr/~gaudron/art13.pdf](<https://lmbp.uca.fr/~gaudron/art13.pdf>)
 
 In the files · [JointFactorSelmer.md](../proofs/JointFactorSelmer.md)
 
-### S463
+### S472
 
 [londmathsoc.onlinelibrary.wiley.com/doi/full/10.1112/tlms/tlu003](<https://londmathsoc.onlinelibrary.wiley.com/doi/full/10.1112/tlms/tlu003>)
 
 In the files · [AdaptedFrey.md](../proofs/AdaptedFrey.md)
 
-### S464
+### S473
 
 [manvirjaswal.github.io/…/seven-equations/jaswal-seven-generalized-fermat-equations.pdf](<https://manvirjaswal.github.io/papers/seven-equations/jaswal-seven-generalized-fermat-equations.pdf>)
 
@@ -3072,19 +3128,19 @@ In the records · [primitive-reductions-of-the-mixed-coefficient-equations](reco
 
 In the files · [Results.md](../Results.md), [MixedPrimitiveLists.md](../proofs/MixedPrimitiveLists.md)
 
-### S465
+### S474
 
 [manvirjaswal.github.io/papers/x3-y3-zn/jaswal-x3y3zn.pdf](<https://manvirjaswal.github.io/papers/x3-y3-zn/jaswal-x3y3zn.pdf>)
 
 In the files · [SplitBinomialChords.md](../proofs/SplitBinomialChords.md), [PRIOR-ART.md](../research/PRIOR-ART.md)
 
-### S466
+### S475
 
 [manvirjaswal.github.io/papers/x5-y3-zp/jaswal-x5y3zp.pdf](<https://manvirjaswal.github.io/papers/x5-y3-zp/jaswal-x5y3zp.pdf>)
 
 In the files · [Level135.md](../proofs/Level135.md), [VaryingPrime.md](../proofs/VaryingPrime.md)
 
-### S467
+### S476
 
 [mat.puc-rio.br/~nicolau/olimp/Wiles.pdf](<https://mat.puc-rio.br/~nicolau/olimp/Wiles.pdf>)
 
@@ -3092,19 +3148,19 @@ In the records · [fifth-power-row-at-the-forced-prime-eleven](records/fifth-pow
 
 In the files · [ForcedFreyDivisor.md](../proofs/ForcedFreyDivisor.md), [SignedHalfCurves.md](../proofs/SignedHalfCurves.md)
 
-### S468
+### S477
 
 [mat.uab.cat/~xarles/xenemodular2.pdf](<https://mat.uab.cat/~xarles/xenemodular2.pdf>)
 
 In the files · [JointFreyComparisons.md](../proofs/JointFreyComparisons.md)
 
-### S469
+### S478
 
 [math.berkeley.edu/~apaulin/NumberTheoryNotes.pdf](<https://math.berkeley.edu/~apaulin/NumberTheoryNotes.pdf>)
 
 In the files · [BinomialHeightGap.md](../proofs/BinomialHeightGap.md)
 
-### S470
+### S479
 
 [math.berkeley.edu/~ribet/Articles/acta.pdf](<https://math.berkeley.edu/~ribet/Articles/acta.pdf>)
 
@@ -3112,37 +3168,37 @@ In the records · [at-most-four-dyadic-moves-between-three-power-equalities](rec
 
 In the files · [Results.md](../Results.md), [DyadicQuadraticMoves.md](../proofs/DyadicQuadraticMoves.md), [FreyDivisionFields.md](../proofs/FreyDivisionFields.md), [ModularDegree.md](../proofs/ModularDegree.md), [OddSquareWitnesses.md](../proofs/OddSquareWitnesses.md), [PairedMultiplicities.md](../proofs/PairedMultiplicities.md), [PrimitiveCubicPoint.md](../proofs/PrimitiveCubicPoint.md)
 
-### S471
+### S480
 
 [math.berkeley.edu/~ribet/Articles/annalen_253.pdf](<https://math.berkeley.edu/~ribet/Articles/annalen_253.pdf>)
 
 In the files · [ModularDegree.md](../proofs/ModularDegree.md)
 
-### S472
+### S481
 
 [math.berkeley.edu/~ribet/Articles/invent_34.pdf](<https://math.berkeley.edu/~ribet/Articles/invent_34.pdf>)
 
 In the files · [EvenRightBase.md](../proofs/EvenRightBase.md), [RadicalInertia.md](../proofs/RadicalInertia.md)
 
-### S473
+### S482
 
 [math.berkeley.edu/~ribet/Articles/toulousela.pdf](<https://math.berkeley.edu/~ribet/Articles/toulousela.pdf>)
 
 In the files · [ForcedFreyDivisor.md](../proofs/ForcedFreyDivisor.md), [ModularDegree.md](../proofs/ModularDegree.md)
 
-### S474
+### S483
 
 [math.dartmouth.edu/~jvoight/quat.html](<https://math.dartmouth.edu/~jvoight/quat.html>)
 
 In the files · [NormConic19.md](../proofs/NormConic19.md)
 
-### S475
+### S484
 
 [math.hawaii.edu/~rharron/research/Harron-PureCubicShapes.pdf](<https://math.hawaii.edu/~rharron/research/Harron-PureCubicShapes.pdf>)
 
 In the files · [ConjugateHalfNorms.md](../proofs/ConjugateHalfNorms.md), [PrimitiveCubicPoint.md](../proofs/PrimitiveCubicPoint.md)
 
-### S476
+### S485
 
 [math.mit.edu/classes/18.785/2017fa/LectureNotes18.pdf](<https://math.mit.edu/classes/18.785/2017fa/LectureNotes18.pdf>)
 
@@ -3150,7 +3206,7 @@ In the records · [six-shifts-at-arbitrary-local-depth](records/six-shifts-at-ar
 
 In the files · [SixShifts.md](../proofs/SixShifts.md)
 
-### S477
+### S486
 
 [math.mit.edu/classes/18.785/2018fa/LectureNotes10.pdf](<https://math.mit.edu/classes/18.785/2018fa/LectureNotes10.pdf>)
 
@@ -3158,19 +3214,19 @@ In the records · [residue-degree-weights-in-the-common-trace-norm](records/resi
 
 In the files · [Results.md](../Results.md), [CommonTraceNorm.md](../proofs/CommonTraceNorm.md)
 
-### S478
+### S487
 
 [math.mit.edu/classes/18.785/2018fa/LectureNotes16.pdf](<https://math.mit.edu/classes/18.785/2018fa/LectureNotes16.pdf>)
 
 In the files · [UnmatchedDyadicPowers.md](../proofs/UnmatchedDyadicPowers.md)
 
-### S479
+### S488
 
 [math.mit.edu/classes/18.785/2018fa/LectureNotes18.pdf](<https://math.mit.edu/classes/18.785/2018fa/LectureNotes18.pdf>)
 
 In the files · [BalancedCharacters.md](../proofs/BalancedCharacters.md), [CommonTraceNorm.md](../proofs/CommonTraceNorm.md)
 
-### S480
+### S489
 
 [math.mit.edu/classes/18.785/2018fa/LectureNotes20.pdf](<https://math.mit.edu/classes/18.785/2018fa/LectureNotes20.pdf>)
 
@@ -3178,7 +3234,7 @@ In the records · [size-of-the-split-prime-trace-test](records/size-of-the-split
 
 In the files · [QuarticProjectionBounds.md](../proofs/QuarticProjectionBounds.md)
 
-### S481
+### S490
 
 [math.mit.edu/classes/18.785/2018fa/LectureNotes24.pdf](<https://math.mit.edu/classes/18.785/2018fa/LectureNotes24.pdf>)
 
@@ -3186,7 +3242,13 @@ In the records · [unramified-squares-at-deep-even-targets](records/unramified-s
 
 In the files · [QuarticTraceSquares.md](../proofs/QuarticTraceSquares.md)
 
-### S482
+### S491
+
+[math.mit.edu/classes/18.785/2018fa/LectureNotes9.pdf](<https://math.mit.edu/classes/18.785/2018fa/LectureNotes9.pdf>)
+
+In the files · [METHODS.md](../research/METHODS.md)
+
+### S492
 
 [math.mit.edu/classes/18.785/2019fa/LectureNotes12.pdf](<https://math.mit.edu/classes/18.785/2019fa/LectureNotes12.pdf>)
 
@@ -3194,7 +3256,7 @@ In the records · [quadratic-companion-cost-for-three-powers](records/quadratic-
 
 In the files · [BinomialUnitHeight.md](../proofs/BinomialUnitHeight.md)
 
-### S483
+### S493
 
 [math.mit.edu/classes/18.785/2019fa/LectureNotes15.pdf](<https://math.mit.edu/classes/18.785/2019fa/LectureNotes15.pdf>)
 
@@ -3202,21 +3264,21 @@ In the records · [paired-binary-forms-for-one-controlled-remainder](records/pai
 
 In the files · [MixedTwoDivision.md](../proofs/MixedTwoDivision.md), [OneRemainder.md](../proofs/OneRemainder.md)
 
-### S484
+### S494
 
 [math.mit.edu/classes/18.785/2021fa/LectureNotes14.pdf](<https://math.mit.edu/classes/18.785/2021fa/LectureNotes14.pdf>)
 
 In the records · [paired-binary-forms-for-one-controlled-remainder](records/paired-binary-forms-for-one-controlled-remainder.json)
 
-In the files · [MixedTwoDivision.md](../proofs/MixedTwoDivision.md), [OneRemainder.md](../proofs/OneRemainder.md)
+In the files · [MixedTwoDivision.md](../proofs/MixedTwoDivision.md), [OneRemainder.md](../proofs/OneRemainder.md), [METHODS.md](../research/METHODS.md)
 
-### S485
+### S495
 
 [math.mit.edu/classes/18.785/2021fa/LectureNotes20.pdf](<https://math.mit.edu/classes/18.785/2021fa/LectureNotes20.pdf>)
 
 In the files · [MedianTarget.md](../proofs/MedianTarget.md)
 
-### S486
+### S496
 
 [math.mit.edu/classes/18.785/2021fa/LectureNotes21.pdf](<https://math.mit.edu/classes/18.785/2021fa/LectureNotes21.pdf>)
 
@@ -3224,21 +3286,21 @@ In the records · [one-outside-prime-for-quartic-characters](records/one-outside
 
 In the files · [QuarticRay.md](../proofs/QuarticRay.md)
 
-### S487
+### S497
 
 [math.mit.edu/classes/18.785/2021fa/LectureNotes22.pdf](<https://math.mit.edu/classes/18.785/2021fa/LectureNotes22.pdf>)
 
 In the files · [CONTEXT.md](../research/CONTEXT.md)
 
-### S488
+### S498
 
 [math.mit.edu/classes/18.785/2021fa/LectureNotes28.pdf](<https://math.mit.edu/classes/18.785/2021fa/LectureNotes28.pdf>)
 
 In the records · [one-outside-prime-for-quartic-characters](records/one-outside-prime-for-quartic-characters.json), [ray-replacement-for-the-witnessed-norm-generator](records/ray-replacement-for-the-witnessed-norm-generator.json), [size-of-the-split-prime-trace-test](records/size-of-the-split-prime-trace-test.json)
 
-In the files · [QuarticProjectionBounds.md](../proofs/QuarticProjectionBounds.md), [QuarticRay.md](../proofs/QuarticRay.md), [WitnessedNormIdeals.md](../proofs/WitnessedNormIdeals.md)
+In the files · [QuarticProjectionBounds.md](../proofs/QuarticProjectionBounds.md), [QuarticRay.md](../proofs/QuarticRay.md), [WitnessedNormIdeals.md](../proofs/WitnessedNormIdeals.md), [METHODS.md](../research/METHODS.md)
 
-### S489
+### S499
 
 [math.mit.edu/classes/18.785/2021fa/ProblemSet9.pdf](<https://math.mit.edu/classes/18.785/2021fa/ProblemSet9.pdf>)
 
@@ -3246,13 +3308,13 @@ In the records · [unit-obstruction-in-even-quartic-sums](records/unit-obstructi
 
 In the files · [QuarticTraceUnits.md](../proofs/QuarticTraceUnits.md)
 
-### S490
+### S500
 
 [math.mit.edu/classes/18.785/2025/LectureNotes10.pdf](<https://math.mit.edu/classes/18.785/2025/LectureNotes10.pdf>)
 
 In the files · [BinomialUnitHeight.md](../proofs/BinomialUnitHeight.md)
 
-### S491
+### S501
 
 [math.mit.edu/classes/18.785/2025/LectureNotes13.pdf](<https://math.mit.edu/classes/18.785/2025/LectureNotes13.pdf>)
 
@@ -3260,7 +3322,7 @@ In the records · [mass-of-order-primes-from-a-binomial-factor-root](records/mas
 
 In the files · [BinomialFactorOrders.md](../proofs/BinomialFactorOrders.md)
 
-### S492
+### S502
 
 [math.mit.edu/classes/18.785/2025/LectureNotes14.pdf](<https://math.mit.edu/classes/18.785/2025/LectureNotes14.pdf>)
 
@@ -3268,7 +3330,7 @@ In the records · [cubic-unit-family-with-moving-exponent](records/cubic-unit-fa
 
 In the files · [CubicUnitFamily.md](../proofs/CubicUnitFamily.md), [SingleBinomialApproximation.md](../proofs/SingleBinomialApproximation.md)
 
-### S493
+### S503
 
 [math.mit.edu/classes/18.785/2025/LectureNotes15.pdf](<https://math.mit.edu/classes/18.785/2025/LectureNotes15.pdf>)
 
@@ -3276,7 +3338,7 @@ In the records · [mass-of-order-primes-from-a-binomial-factor-root](records/mas
 
 In the files · [BinomialFactorOrders.md](../proofs/BinomialFactorOrders.md), [CubicNormFactor.md](../proofs/CubicNormFactor.md), [CubicPade23.md](../proofs/CubicPade23.md), [CubicUnitFamily.md](../proofs/CubicUnitFamily.md), [TraceOrbit.md](../proofs/TraceOrbit.md)
 
-### S494
+### S504
 
 [math.mit.edu/classes/18.785/2025/LectureNotes6.pdf](<https://math.mit.edu/classes/18.785/2025/LectureNotes6.pdf>)
 
@@ -3284,7 +3346,7 @@ In the records · [norm-one-class-of-the-designated-power](records/norm-one-clas
 
 In the files · [CubicNormFactor.md](../proofs/CubicNormFactor.md), [WitnessedNormIdeals.md](../proofs/WitnessedNormIdeals.md)
 
-### S495
+### S505
 
 [math.mit.edu/classes/18.785/2025/LectureNotes7.pdf](<https://math.mit.edu/classes/18.785/2025/LectureNotes7.pdf>)
 
@@ -3292,7 +3354,7 @@ In the records · [mass-of-order-primes-from-a-binomial-factor-root](records/mas
 
 In the files · [BinomialFactorOrders.md](../proofs/BinomialFactorOrders.md)
 
-### S496
+### S506
 
 [math.mit.edu/classes/18.786/2018/LectureNotes31.pdf](<https://math.mit.edu/classes/18.786/2018/LectureNotes31.pdf>)
 
@@ -3300,7 +3362,7 @@ In the records · [unit-obstruction-in-even-quartic-sums](records/unit-obstructi
 
 In the files · [QuarticTraceUnits.md](../proofs/QuarticTraceUnits.md)
 
-### S497
+### S507
 
 [math.mit.edu/~drew/alpoge-anon-claude/project-02/index.html](<https://math.mit.edu/~drew/alpoge-anon-claude/project-02/index.html>)
 
@@ -3308,7 +3370,7 @@ In the records · [shafarevich-for-the-cyclic-curve](records/shafarevich-for-the
 
 In the files · [MordellUnits.md](../proofs/MordellUnits.md)
 
-### S498
+### S508
 
 [math.mit.edu/~drew/alpoge-anon-claude/project-02/logs/EffectiveShafarevich.lean](<https://math.mit.edu/~drew/alpoge-anon-claude/project-02/logs/EffectiveShafarevich.lean>)
 
@@ -3316,7 +3378,7 @@ In the records · [shafarevich-for-the-cyclic-curve](records/shafarevich-for-the
 
 In the files · [MordellUnits.md](../proofs/MordellUnits.md)
 
-### S499
+### S509
 
 [math.mit.edu/~drew/alpoge-anon-claude/project-03/index.html](<https://math.mit.edu/~drew/alpoge-anon-claude/project-03/index.html>)
 
@@ -3324,13 +3386,13 @@ In the records · [mordell-for-quartic-traces](records/mordell-for-quartic-trace
 
 In the files · [MordellUnits.md](../proofs/MordellUnits.md), [DESCENT-SOURCES.md](../research/DESCENT-SOURCES.md)
 
-### S500
+### S510
 
 [math.mit.edu/~drew/alpoge-anon-claude/project-03/logs/EffectiveMordellSharp.lean](<https://math.mit.edu/~drew/alpoge-anon-claude/project-03/logs/EffectiveMordellSharp.lean>)
 
 In the files · [MordellUnits.md](../proofs/MordellUnits.md)
 
-### S501
+### S511
 
 [math.mit.edu/~drew/alpoge-anon-claude/project-06/index.html](<https://math.mit.edu/~drew/alpoge-anon-claude/project-06/index.html>)
 
@@ -3338,7 +3400,7 @@ In the records · [coupled-siegel-exponent-bounds](records/coupled-siegel-expone
 
 In the files · [CoupledSiegel.md](../proofs/CoupledSiegel.md), [MordellUnits.md](../proofs/MordellUnits.md), [PRIOR-ART.md](../research/PRIOR-ART.md)
 
-### S502
+### S512
 
 [math.mit.edu/~drew/alpoge-anon-claude/project-06/logs/EffectiveMordellSharp.lean](<https://math.mit.edu/~drew/alpoge-anon-claude/project-06/logs/EffectiveMordellSharp.lean>)
 
@@ -3346,7 +3408,7 @@ In the records · [uniform-height-for-binomial-difference-units](records/uniform
 
 In the files · [CoupledSiegel.md](../proofs/CoupledSiegel.md), [MordellUnits.md](../proofs/MordellUnits.md)
 
-### S503
+### S513
 
 [math.mit.edu/~drew/alpoge-anon-claude/project-11/index.html](<https://math.mit.edu/~drew/alpoge-anon-claude/project-11/index.html>)
 
@@ -3354,7 +3416,7 @@ In the records · [rational-abc-cutoff-for-beal](records/rational-abc-cutoff-for
 
 In the files · [README.md](../README.md), [Results.md](../Results.md), [AbcExplicit.md](../proofs/AbcExplicit.md), [AbcPowerSlots.md](../proofs/AbcPowerSlots.md), [AbcVanishing.md](../proofs/AbcVanishing.md), [CONTEXT.md](../research/CONTEXT.md)
 
-### S504
+### S514
 
 [math.mit.edu/~drew/alpoge-anon-claude/project-11/logs/AbcInequalityRationals.lean](<https://math.mit.edu/~drew/alpoge-anon-claude/project-11/logs/AbcInequalityRationals.lean>)
 
@@ -3362,7 +3424,7 @@ In the records · [rational-abc-cutoff-for-beal](records/rational-abc-cutoff-for
 
 In the files · [AbcExplicit.md](../proofs/AbcExplicit.md)
 
-### S505
+### S515
 
 [math.mit.edu/~drew/alpoge-anon-claude/source/index.html](<https://math.mit.edu/~drew/alpoge-anon-claude/source/index.html>)
 
@@ -3370,7 +3432,7 @@ In the records · [eight-variables-for-three-powers](records/eight-variables-for
 
 In the files · [AbcPowerSlots.md](../proofs/AbcPowerSlots.md), [AbcVanishing.md](../proofs/AbcVanishing.md), [WittTransport.md](../proofs/WittTransport.md), [CONTEXT.md](../research/CONTEXT.md), [PRIOR-ART.md](../research/PRIOR-ART.md)
 
-### S506
+### S516
 
 [math.mit.edu/~drew/alpoge-anon-claude/source/tarballs.sha256](<https://math.mit.edu/~drew/alpoge-anon-claude/source/tarballs.sha256>)
 
@@ -3378,7 +3440,7 @@ In the records · [eight-variables-for-three-powers](records/eight-variables-for
 
 In the files · [AbcPowerSlots.md](../proofs/AbcPowerSlots.md)
 
-### S507
+### S517
 
 [math.mit.edu/~drew/beal/index.html](<https://math.mit.edu/~drew/beal/index.html>)
 
@@ -3386,49 +3448,49 @@ In the records · [beal-statement-and-height-comparison](records/beal-statement-
 
 In the files · [README.md](../README.md), [BealComparison.md](../proofs/BealComparison.md), [CONTEXT.md](../research/CONTEXT.md), [PRIOR-ART.md](../research/PRIOR-ART.md)
 
-### S508
+### S518
 
 [math.mit.edu/~drew/conm13352.pdf](<https://math.mit.edu/~drew/conm13352.pdf>)
 
 In the files · [Descent31.md](../proofs/Descent31.md), [HilbertSources.md](../proofs/HilbertSources.md), [Level135.md](../proofs/Level135.md), [MovingPrimePlus.md](../proofs/MovingPrimePlus.md)
 
-### S509
+### S519
 
 [math.mit.edu/~drew/genus2curves.html](<https://math.mit.edu/~drew/genus2curves.html>)
 
 In the files · [FourthPowerSquareBranch.md](../proofs/FourthPowerSquareBranch.md)
 
-### S510
+### S520
 
 [math.mit.edu/~poonen/f01/weakmw.pdf](<https://math.mit.edu/~poonen/f01/weakmw.pdf>)
 
 In the files · [SummandGapValuation.md](../proofs/SummandGapValuation.md)
 
-### S511
+### S521
 
 [math.mit.edu/~poonen/papers/Qpoints.pdf](<https://math.mit.edu/~poonen/papers/Qpoints.pdf>)
 
 In the files · [FiniteBrauerTests.md](../proofs/FiniteBrauerTests.md)
 
-### S512
+### S522
 
 [math.mit.edu/~poonen/papers/descent.pdf](<https://math.mit.edu/~poonen/papers/descent.pdf>)
 
 In the files · [JacobianDescent.md](../proofs/JacobianDescent.md), [DESCENT-SOURCES.md](../research/DESCENT-SOURCES.md)
 
-### S513
+### S523
 
 [math.mit.edu/~poonen/papers/genus3.pdf](<https://math.mit.edu/~poonen/papers/genus3.pdf>)
 
 In the files · [CubicTower19.md](../proofs/CubicTower19.md), [Descent19.md](../proofs/Descent19.md), [Descent31.md](../proofs/Descent31.md), [MiddleIncidence19.md](../proofs/MiddleIncidence19.md), [Prym19.md](../proofs/Prym19.md), [PrymTwist19.md](../proofs/PrymTwist19.md), [ScalarTransfer19.md](../proofs/ScalarTransfer19.md), [TwistedPicardPeriod.md](../proofs/TwistedPicardPeriod.md), [DESCENT-SOURCES.md](../research/DESCENT-SOURCES.md)
 
-### S514
+### S524
 
 [math.mit.edu/~poonen/papers/gonality.pdf](<https://math.mit.edu/~poonen/papers/gonality.pdf>)
 
 In the files · [Results.md](../Results.md)
 
-### S515
+### S525
 
 [math.mit.edu/~poonen/papers/pss.pdf](<https://math.mit.edu/~poonen/papers/pss.pdf>)
 
@@ -3436,25 +3498,37 @@ In the records · [possible-prime-labels-on-the-square-branch](records/possible-
 
 In the files · [Results.md](../Results.md), [AdaptedFrey.md](../proofs/AdaptedFrey.md), [MixedPowerAssignments.md](../proofs/MixedPowerAssignments.md), [SquareBranchCubeRadical.md](../proofs/SquareBranchCubeRadical.md)
 
-### S516
+### S526
 
 [math.mit.edu/~poonen/papers/selmer.pdf](<https://math.mit.edu/~poonen/papers/selmer.pdf>)
 
 In the files · [Descent19.md](../proofs/Descent19.md), [Descent31.md](../proofs/Descent31.md), [Dyadic31.md](../proofs/Dyadic31.md), [JacobianDescent.md](../proofs/JacobianDescent.md), [TwistedPicardPeriod.md](../proofs/TwistedPicardPeriod.md), [DESCENT-SOURCES.md](../research/DESCENT-SOURCES.md)
 
-### S517
+### S527
 
 [math.mit.edu/~poonen/papers/sha.pdf](<https://math.mit.edu/~poonen/papers/sha.pdf>)
 
 In the files · [JointPoints19.md](../proofs/JointPoints19.md), [SelmerLift19.md](../proofs/SelmerLift19.md)
 
-### S518
+### S528
 
 [math.mit.edu/~poonen/papers/sqfree.pdf](<https://math.mit.edu/~poonen/papers/sqfree.pdf>)
 
 In the files · [JointPureKernels.md](../proofs/JointPureKernels.md)
 
-### S519
+### S529
+
+[math.mit.edu/~rstan/algcomb/algcomb.pdf](<https://math.mit.edu/~rstan/algcomb/algcomb.pdf>)
+
+In the files · [METHODS.md](../research/METHODS.md)
+
+### S530
+
+[math.mit.edu/~rstan/papers/snf_survey.pdf](<https://math.mit.edu/~rstan/papers/snf_survey.pdf>)
+
+In the files · [METHODS.md](../research/METHODS.md)
+
+### S531
 
 [math.mit.edu/~setia/7370sp20.pdf](<https://math.mit.edu/~setia/7370sp20.pdf>)
 
@@ -3462,19 +3536,19 @@ In the records · [exact-joint-projective-traces-at-one-controlled-remainder](re
 
 In the files · [JointRemainderTraces.md](../proofs/JointRemainderTraces.md)
 
-### S520
+### S532
 
 [math.stanford.edu/~conrad/BSDseminar/refs/MilneADT.pdf](<https://math.stanford.edu/~conrad/BSDseminar/refs/MilneADT.pdf>)
 
 In the files · [SelmerLift19.md](../proofs/SelmerLift19.md)
 
-### S521
+### S533
 
 [math.stanford.edu/~conrad/papers/gpscheme.pdf](<https://math.stanford.edu/~conrad/papers/gpscheme.pdf>)
 
 In the files · [Results.md](../Results.md), [CompanionExponent.md](../proofs/CompanionExponent.md), [DyadicMiddle19.md](../proofs/DyadicMiddle19.md), [ModularDegree.md](../proofs/ModularDegree.md), [OddQuarticExponents.md](../proofs/OddQuarticExponents.md), [SquareTargetLevels.md](../proofs/SquareTargetLevels.md)
 
-### S522
+### S534
 
 [math.stanford.edu/~conrad/papers/tswfinal.pdf](<https://math.stanford.edu/~conrad/papers/tswfinal.pdf>)
 
@@ -3482,13 +3556,13 @@ In the records · [reciprocal-witnesses-at-bounded-radical-quality](records/reci
 
 In the files · [AdaptedFrey.md](../proofs/AdaptedFrey.md), [CubicClassSieve.md](../proofs/CubicClassSieve.md), [DiagonalFreyPrime.md](../proofs/DiagonalFreyPrime.md), [ForcedFreyDivisor.md](../proofs/ForcedFreyDivisor.md), [FreyDivisionFields.md](../proofs/FreyDivisionFields.md), [JointFreyComparisons.md](../proofs/JointFreyComparisons.md), [JointMultiplicities.md](../proofs/JointMultiplicities.md), [MixedPowerAssignments.md](../proofs/MixedPowerAssignments.md), [ReciprocalWitnesses.md](../proofs/ReciprocalWitnesses.md), [SharedPowerCofactor.md](../proofs/SharedPowerCofactor.md), [SharedPrimeGauss.md](../proofs/SharedPrimeGauss.md), [ThreePowers.md](../proofs/ThreePowers.md)
 
-### S523
+### S535
 
 [math.stanford.edu/~ksound/Math155W10/Bertrand.pdf](<https://math.stanford.edu/~ksound/Math155W10/Bertrand.pdf>)
 
 In the files · [CubicUnitFamily.md](../proofs/CubicUnitFamily.md)
 
-### S524
+### S536
 
 [math.uchicago.edu/~may/REU2016/REUPapers/Kirsche.pdf](<https://math.uchicago.edu/~may/REU2016/REUPapers/Kirsche.pdf>)
 
@@ -3496,25 +3570,25 @@ In the records · [shift-restrictions-for-quartic-traces](records/shift-restrict
 
 In the files · [QuarticTraceSupport.md](../proofs/QuarticTraceSupport.md), [QuarticTraceUnits.md](../proofs/QuarticTraceUnits.md)
 
-### S525
+### S537
 
 [math.ucla.edu/~sharifi/notes/iwasawa-ch04.html](<https://math.ucla.edu/~sharifi/notes/iwasawa-ch04.html>)
 
 In the files · [EisensteinSupport.md](../proofs/EisensteinSupport.md), [EulerPeriodTest.md](../proofs/EulerPeriodTest.md)
 
-### S526
+### S538
 
 [math.ucla.edu/~sharifi/thesis.pdf](<https://math.ucla.edu/~sharifi/thesis.pdf>)
 
 In the files · [OutsideHeisenberg.md](../proofs/OutsideHeisenberg.md)
 
-### S527
+### S539
 
 [math.uni.lu/~wiese/notes/GalRep.pdf](<https://math.uni.lu/~wiese/notes/GalRep.pdf>)
 
 In the files · [FreyConductorCoverage.md](../proofs/FreyConductorCoverage.md)
 
-### S528
+### S540
 
 [math.unideb.hu/sites/default/files/inline-files/lhszt.pdf](<https://math.unideb.hu/sites/default/files/inline-files/lhszt.pdf>)
 
@@ -3522,85 +3596,91 @@ In the records · [single-split-fifth-power-for-a-failed-square-pair](records/si
 
 In the files · [Results.md](../Results.md), [ShallowSquarePairs.md](../proofs/ShallowSquarePairs.md)
 
-### S529
+### S541
 
 [mathcs.clarku.edu/~djoyce/ma225/algebra.pdf](<https://mathcs.clarku.edu/~djoyce/ma225/algebra.pdf>)
 
 In the files · [SplitBinomialChords.md](../proofs/SplitBinomialChords.md)
 
-### S530
+### S542
 
 [maths-people.anu.edu.au/~brent/pd/rpb135.pdf](<https://maths-people.anu.edu.au/~brent/pd/rpb135.pdf>)
 
 In the records · [two-bounded-exponents-when-a-prime-label-is-shared](records/two-bounded-exponents-when-a-prime-label-is-shared.json)
 
-### S531
+### S543
 
 [mathweb.tifr.res.in/~eghate/hilbertCM.pdf](<https://mathweb.tifr.res.in/~eghate/hilbertCM.pdf>)
 
 In the files · [Signature3511.md](../proofs/Signature3511.md)
 
-### S532
+### S544
+
+[mathweb.ucsd.edu/~jverstra/minkowski.pdf](<https://mathweb.ucsd.edu/~jverstra/minkowski.pdf>)
+
+In the files · [METHODS.md](../research/METHODS.md)
+
+### S545
 
 [mathworld.wolfram.com/HadamardsInequality.html](<https://mathworld.wolfram.com/HadamardsInequality.html>)
 
 In the files · [RamifiedBinomialClasses.md](../proofs/RamifiedBinomialClasses.md)
 
-### S533
+### S546
 
 [matwbn.icm.edu.pl/ksiazki/aa/aa80/aa8032.pdf](<https://matwbn.icm.edu.pl/ksiazki/aa/aa80/aa8032.pdf>)
 
 In the files · [CONTEXT.md](../research/CONTEXT.md)
 
-### S534
+### S547
 
 [members.loria.fr/EMilio/files/PolQ5Gundlach-11.tar.gz](<https://members.loria.fr/EMilio/files/PolQ5Gundlach-11.tar.gz>)
 
 In the files · [IsogenyCover.md](../proofs/IsogenyCover.md)
 
-### S535
+### S548
 
 [members.loria.fr/EMilio/files/PolQ5Gundlach-19.tar.gz](<https://members.loria.fr/EMilio/files/PolQ5Gundlach-19.tar.gz>)
 
 In the files · [JointPoints19.md](../proofs/JointPoints19.md), [Level19.md](../proofs/Level19.md)
 
-### S536
+### S549
 
 [members.loria.fr/EMilio/modular-polynomials](<https://members.loria.fr/EMilio/modular-polynomials/>)
 
 In the files · [Dyadic31.md](../proofs/Dyadic31.md), [Level19.md](../proofs/Level19.md), [Level31.md](../proofs/Level31.md)
 
-### S537
+### S550
 
 [msp.org/ant/2014/8-1/ant-v8-n1-p04-s.pdf](<https://msp.org/ant/2014/8-1/ant-v8-n1-p04-s.pdf>)
 
 In the files · [JointFactorSelmer.md](../proofs/JointFactorSelmer.md)
 
-### S538
+### S551
 
 [msp.org/ant/2014/8-10/ant-v8-n10-s.pdf](<https://msp.org/ant/2014/8-10/ant-v8-n10-s.pdf>)
 
 In the files · [CompanionPrym.md](../proofs/CompanionPrym.md), [IsogenyCover.md](../proofs/IsogenyCover.md)
 
-### S539
+### S552
 
 [msp.org/ant/2016/10-6/ant-v10-n6-p01-s.pdf](<https://msp.org/ant/2016/10-6/ant-v10-n6-p01-s.pdf>)
 
 In the files · [EvenRightBase.md](../proofs/EvenRightBase.md)
 
-### S540
+### S553
 
 [msp.org/ant/2017/11-5/ant-v11-n5-p04-p.pdf](<https://msp.org/ant/2017/11-5/ant-v11-n5-p04-p.pdf>)
 
 In the files · [StrictZeros19.md](../proofs/StrictZeros19.md)
 
-### S541
+### S554
 
 [msp.org/ant/2024/18-3/ant-v18-n3-p05-p.pdf](<https://msp.org/ant/2024/18-3/ant-v18-n3-p05-p.pdf>)
 
 In the files · [RelativeClasses19.md](../proofs/RelativeClasses19.md)
 
-### S542
+### S555
 
 [msp.org/ant/2025/19-4/ant-v19-n4-s.pdf](<https://msp.org/ant/2025/19-4/ant-v19-n4-s.pdf>)
 
@@ -3608,13 +3688,13 @@ In the records · [cubic-exponent-from-the-base-radical](records/cubic-exponent-
 
 In the files · [CubicRadicalCutoff.md](../proofs/CubicRadicalCutoff.md), [PrimeDegreeLattice.md](../proofs/PrimeDegreeLattice.md)
 
-### S543
+### S556
 
 [msp.org/ent/2023/2-1/ent-v2-n1-p05-p.pdf](<https://msp.org/ent/2023/2-1/ent-v2-n1-p05-p.pdf>)
 
 In the files · [CONTEXT.md](../research/CONTEXT.md)
 
-### S544
+### S557
 
 [msp.org/pjm/2023/325-2/pjm-v325-n2-p07-s.pdf](<https://msp.org/pjm/2023/325-2/pjm-v325-n2-p07-s.pdf>)
 
@@ -3622,7 +3702,13 @@ In the records · [first-valuations-on-the-three-marked-denominators](records/fi
 
 In the files · [CohnHeight.md](../proofs/CohnHeight.md), [MarkedPrimitiveDivisors.md](../proofs/MarkedPrimitiveDivisors.md), [PRIOR-ART.md](../research/PRIOR-ART.md)
 
-### S545
+### S558
+
+[notabs.org/beal-conjecture/index.htm](<https://notabs.org/beal-conjecture/index.htm>)
+
+In the files · [METHODS.md](../research/METHODS.md)
+
+### S559
 
 [ntrg.math.unideb.hu/SLF2022Talk.pdf](<https://ntrg.math.unideb.hu/SLF2022Talk.pdf>)
 
@@ -3630,37 +3716,37 @@ In the records · [height-from-a-power-s-unit-equation](records/height-from-a-po
 
 In the files · [PowerSUnitHeight.md](../proofs/PowerSUnitHeight.md)
 
-### S546
+### S560
 
 [numberdb.org/files/T62/abc-quality.html](<https://numberdb.org/files/T62/abc-quality.html>)
 
 In the files · [Results.md](../Results.md), [CohnHeight.md](../proofs/CohnHeight.md)
 
-### S547
+### S561
 
 [numdam.org/item/10.1007/BF02684373.pdf](<https://numdam.org/item/10.1007/BF02684373.pdf>)
 
 In the files · [AdaptedFrey.md](../proofs/AdaptedFrey.md)
 
-### S548
+### S562
 
 [numdam.org/item/PMIHES_1969__36__75_0](<https://numdam.org/item/PMIHES_1969__36__75_0/>)
 
 In the files · [ModularityBridge.md](../proofs/ModularityBridge.md)
 
-### S549
+### S563
 
 [numdam.org/item/SDPP_1974-1975__16_2_A3_0.pdf](<https://numdam.org/item/SDPP_1974-1975__16_2_A3_0.pdf>)
 
 In the files · [ThreePowers.md](../proofs/ThreePowers.md)
 
-### S550
+### S564
 
 [nyjm.albany.edu/j/2006/12-12.pdf](<https://nyjm.albany.edu/j/2006/12-12.pdf>)
 
 In the files · [ThreePowers.md](../proofs/ThreePowers.md)
 
-### S551
+### S565
 
 [ocw.mit.edu/…/18-783-elliptic-curves-spring-2021/0299e2fef94d866b78e3c3fcd036fb40_MIT18_783S21_notes6.pdf](<https://ocw.mit.edu/courses/18-783-elliptic-curves-spring-2021/0299e2fef94d866b78e3c3fcd036fb40_MIT18_783S21_notes6.pdf>)
 
@@ -3668,7 +3754,7 @@ In the records · [exact-joint-projective-traces-at-one-controlled-remainder](re
 
 In the files · [JointRemainderTraces.md](../proofs/JointRemainderTraces.md)
 
-### S552
+### S566
 
 [ocw.mit.edu/…/18-783-elliptic-curves-spring-2021/17d693389d2ad0a5e0627da111a08428_MIT18_783S21_Slides24.pdf](<https://ocw.mit.edu/courses/18-783-elliptic-curves-spring-2021/17d693389d2ad0a5e0627da111a08428_MIT18_783S21_Slides24.pdf>)
 
@@ -3676,13 +3762,19 @@ In the records · [odd-target-bound-from-a-cube-and-a-square](records/odd-target
 
 In the files · [MixedOddTarget.md](../proofs/MixedOddTarget.md)
 
-### S553
+### S567
 
 [ocw.mit.edu/courses/18-785-number-theory-i-fall-2021/mit18_785f21_lec18.pdf](<https://ocw.mit.edu/courses/18-785-number-theory-i-fall-2021/mit18_785f21_lec18.pdf>)
 
 In the files · [IntrinsicFactorMultipliers.md](../proofs/IntrinsicFactorMultipliers.md), [ThreePowers.md](../proofs/ThreePowers.md)
 
-### S554
+### S568
+
+[ocw.mit.edu/courses/18-785-number-theory-i-fall-2021/mit18_785f21_pset10.pdf](<https://ocw.mit.edu/courses/18-785-number-theory-i-fall-2021/mit18_785f21_pset10.pdf>)
+
+In the files · [METHODS.md](../research/METHODS.md)
+
+### S569
 
 [oskar-bordeaux.fr/handle/20.500.12278/166397](<https://oskar-bordeaux.fr/handle/20.500.12278/166397>)
 
@@ -3690,49 +3782,55 @@ In the records · [complementary-lehmer-power-factors-of-a-primitive-sum](record
 
 In the files · [ComplementaryLehmerPowers.md](../proofs/ComplementaryLehmerPowers.md), [DescendedLehmerObstructions.md](../proofs/DescendedLehmerObstructions.md), [DyadicCoordinateIndex.md](../proofs/DyadicCoordinateIndex.md), [PRIOR-ART.md](../research/PRIOR-ART.md)
 
-### S555
+### S570
 
 [oskar-bordeaux.fr/handle/20.500.12278/166397?show=full](<https://oskar-bordeaux.fr/handle/20.500.12278/166397?show=full>)
 
 In the records · [the-gap-invariant-after-extracting-the-height-power](records/the-gap-invariant-after-extracting-the-height-power.json)
 
-### S556
+### S571
 
 [page.math.tu-berlin.de/…/preprints/henk%20hernandez%26successive%20minima%20and%20radii.pdf](<https://page.math.tu-berlin.de/~henk/preprints/henk%20hernandez%26successive%20minima%20and%20radii.pdf>)
 
 In the files · [PowerWronskian.md](../proofs/PowerWronskian.md)
 
-### S557
+### S572
+
+[pages.cs.wisc.edu/~deboor/sat/papers/2/2.pdf](<https://pages.cs.wisc.edu/~deboor/sat/papers/2/2.pdf>)
+
+In the files · [METHODS.md](../research/METHODS.md)
+
+### S573
 
 [pari.math.u-bordeaux.fr](<https://pari.math.u-bordeaux.fr/>)
 
 In the files · [CONTEXT.md](../research/CONTEXT.md)
 
-### S558
+### S574
 
 [pari.math.u-bordeaux.fr/dochtml/html-stable/Elliptic_curves.html](<https://pari.math.u-bordeaux.fr/dochtml/html-stable/Elliptic_curves.html>)
 
 In the files · [PrimitiveCubicPoint.md](../proofs/PrimitiveCubicPoint.md)
 
-### S559
+### S575
 
 [pari.math.u-bordeaux.fr/dochtml/html-stable/General_number_fields.html](<https://pari.math.u-bordeaux.fr/dochtml/html-stable/General_number_fields.html>)
 
 In the files · [Connecting19.md](../proofs/Connecting19.md), [CubicSupport.md](../proofs/CubicSupport.md), [Dyadic31.md](../proofs/Dyadic31.md), [IntrinsicFactorMultipliers.md](../proofs/IntrinsicFactorMultipliers.md), [Middle19Minus.md](../proofs/Middle19Minus.md), [MiddleReciprocity19.md](../proofs/MiddleReciprocity19.md), [PrimitiveCubicPoint.md](../proofs/PrimitiveCubicPoint.md)
 
-### S560
+### S576
 
 [pari.math.u-bordeaux.fr/dochtml/html-stable/Hyperelliptic_curves.html](<https://pari.math.u-bordeaux.fr/dochtml/html-stable/Hyperelliptic_curves.html>)
 
 In the files · [Descent31.md](../proofs/Descent31.md)
 
-### S561
+### S577
 
 [pari.math.u-bordeaux.fr/dochtml/html-stable/Polynomials_and_power_series.html](<https://pari.math.u-bordeaux.fr/dochtml/html-stable/Polynomials_and_power_series.html>)
 
 In the files · [Dyadic31.md](../proofs/Dyadic31.md)
 
-### S562
+### S578
 
 [pari.math.u-bordeaux.fr/dochtml/html/Elliptic_curves.html](<https://pari.math.u-bordeaux.fr/dochtml/html/Elliptic_curves.html>)
 
@@ -3740,7 +3838,7 @@ In the records · [rational-descent-for-locally-soluble-cube-partitions](records
 
 In the files · [Results.md](../Results.md), [CubePartitionDepths.md](../proofs/CubePartitionDepths.md), [FourthPowerSquareBranch.md](../proofs/FourthPowerSquareBranch.md), [RationalCubePartitions.md](../proofs/RationalCubePartitions.md)
 
-### S563
+### S579
 
 [pari.math.u-bordeaux.fr/dochtml/html/General_number_fields.html](<https://pari.math.u-bordeaux.fr/dochtml/html/General_number_fields.html>)
 
@@ -3748,13 +3846,13 @@ In the records · [perfect-powers-in-nine-quartic-trace-fields](records/perfect-
 
 In the files · [CubicTower19.md](../proofs/CubicTower19.md), [FourthPowerCovers.md](../proofs/FourthPowerCovers.md), [NormConic19.md](../proofs/NormConic19.md), [OddTargetDepth.md](../proofs/OddTargetDepth.md), [QuarticDescent.md](../proofs/QuarticDescent.md), [QuarticNorm19.md](../proofs/QuarticNorm19.md), [QuarticTracePower.md](../proofs/QuarticTracePower.md), [QuarticTraceUnits.md](../proofs/QuarticTraceUnits.md), [DESCENT-SOURCES.md](../research/DESCENT-SOURCES.md)
 
-### S564
+### S580
 
 [pari.math.u-bordeaux.fr/dochtml/html/Hyperelliptic_curves.html](<https://pari.math.u-bordeaux.fr/dochtml/html/Hyperelliptic_curves.html>)
 
 In the files · [FourthPowerCovers.md](../proofs/FourthPowerCovers.md)
 
-### S565
+### S581
 
 [pari.math.u-bordeaux.fr/dochtml/html/Polynomials_and_power_series.html](<https://pari.math.u-bordeaux.fr/dochtml/html/Polynomials_and_power_series.html>)
 
@@ -3762,13 +3860,13 @@ In the records · [primitive-binary-forms-for-the-complementary-cubic-power](rec
 
 In the files · [ComplementaryCubicPowers.md](../proofs/ComplementaryCubicPowers.md), [CubicTower19.md](../proofs/CubicTower19.md)
 
-### S566
+### S582
 
 [pari.math.u-bordeaux.fr/dochtml/html/Vectors__matrices__linear_algebra_and_sets.html](<https://pari.math.u-bordeaux.fr/dochtml/html/Vectors__matrices__linear_algebra_and_sets.html>)
 
 In the files · [FourthPowerCovers.md](../proofs/FourthPowerCovers.md)
 
-### S567
+### S583
 
 [pari.math.u-bordeaux.fr/dochtml/ref/General_number_fields.html](<https://pari.math.u-bordeaux.fr/dochtml/ref/General_number_fields.html>)
 
@@ -3776,31 +3874,31 @@ In the records · [cubic-pade-exclusion-at-23](records/cubic-pade-exclusion-at-2
 
 In the files · [CubicNormFactor.md](../proofs/CubicNormFactor.md), [CubicPade23.md](../proofs/CubicPade23.md), [CubicRamifiedExclusion.md](../proofs/CubicRamifiedExclusion.md), [RamifiedBinomialClasses.md](../proofs/RamifiedBinomialClasses.md)
 
-### S568
+### S584
 
 [pari.math.u-bordeaux.fr/pub/pari/manuals/2.15.4/tutorial-mf.pdf](<https://pari.math.u-bordeaux.fr/pub/pari/manuals/2.15.4/tutorial-mf.pdf>)
 
 In the files · [WholeFreySpaces.md](../proofs/WholeFreySpaces.md)
 
-### S569
+### S585
 
 [pari.math.u-bordeaux1.fr/dochtml/html/Elliptic_curves.html](<https://pari.math.u-bordeaux1.fr/dochtml/html/Elliptic_curves.html>)
 
 In the files · [FreyWitnessFrobenius.md](../proofs/FreyWitnessFrobenius.md)
 
-### S570
+### S586
 
 [pazuki.perso.math.cnrs.fr/index_fichiers/Mumford66.pdf](<https://pazuki.perso.math.cnrs.fr/index_fichiers/Mumford66.pdf>)
 
 In the files · [ToricIsogenyHeight.md](../proofs/ToricIsogenyHeight.md)
 
-### S571
+### S587
 
 [pazuki.perso.math.cnrs.fr/index_fichiers/Tate66.pdf](<https://pazuki.perso.math.cnrs.fr/index_fichiers/Tate66.pdf>)
 
 In the files · [CubicTargetAtThree.md](../proofs/CubicTargetAtThree.md), [PrymTwist19.md](../proofs/PrymTwist19.md)
 
-### S572
+### S588
 
 [people.math.carleton.ca/~williams/papers/pdf/067.pdf](<https://people.math.carleton.ca/~williams/papers/pdf/067.pdf>)
 
@@ -3808,7 +3906,7 @@ In the records · [oriented-cubic-reciprocity-at-the-cubic-denominator](records/
 
 In the files · [CubicReciprocity.md](../proofs/CubicReciprocity.md)
 
-### S573
+### S589
 
 [people.math.carleton.ca/~williams/papers/pdf/141.pdf](<https://people.math.carleton.ca/~williams/papers/pdf/141.pdf>)
 
@@ -3816,7 +3914,7 @@ In the records · [oriented-cubic-reciprocity-at-the-cubic-denominator](records/
 
 In the files · [CubicReciprocity.md](../proofs/CubicReciprocity.md)
 
-### S574
+### S590
 
 [people.math.harvard.edu/~ctm/home/text/others/tate/tate-unif/tate-unif.pdf](<https://people.math.harvard.edu/~ctm/home/text/others/tate/tate-unif/tate-unif.pdf>)
 
@@ -3824,7 +3922,7 @@ In the records · [dyadic-multiplier-of-a-cubic-comparison](records/dyadic-multi
 
 In the files · [EvenCubicPairing.md](../proofs/EvenCubicPairing.md), [FreyDivisionFields.md](../proofs/FreyDivisionFields.md), [FreyIsogenyUnitPairs.md](../proofs/FreyIsogenyUnitPairs.md), [ModularDegree.md](../proofs/ModularDegree.md), [PairedSquareTargetCurves.md](../proofs/PairedSquareTargetCurves.md), [SquareTargetLevels.md](../proofs/SquareTargetLevels.md), [TwoFreyTargetPrimes.md](../proofs/TwoFreyTargetPrimes.md)
 
-### S575
+### S591
 
 [people.math.harvard.edu/~elkies/nature.html](<https://people.math.harvard.edu/~elkies/nature.html>)
 
@@ -3832,7 +3930,7 @@ In the records · [label-restrictions-with-even-multiplicities-above-three](reco
 
 In the files · [FourthPowerAndSquare.md](../proofs/FourthPowerAndSquare.md), [SquareProductDescent.md](../proofs/SquareProductDescent.md)
 
-### S576
+### S592
 
 [people.math.wisc.edu/~ellenberg/BeElNgdraftFINAL.pdf](<https://people.math.wisc.edu/~ellenberg/BeElNgdraftFINAL.pdf>)
 
@@ -3840,31 +3938,31 @@ In the records · [a-fourth-power-and-a-square-as-summands](records/a-fourth-pow
 
 In the files · [Results.md](../Results.md), [FourthPowerAndSquare.md](../proofs/FourthPowerAndSquare.md), [FullConjecture.md](../proofs/FullConjecture.md), [MarkedTenSquare.md](../proofs/MarkedTenSquare.md), [MixedPowerAssignments.md](../proofs/MixedPowerAssignments.md), [OddCompanionWitness.md](../proofs/OddCompanionWitness.md), [OddMultiplicityHeight.md](../proofs/OddMultiplicityHeight.md), [ReciprocalRadical.md](../proofs/ReciprocalRadical.md), [ShallowSquarePairs.md](../proofs/ShallowSquarePairs.md), [SquarePairDetection.md](../proofs/SquarePairDetection.md)
 
-### S577
+### S593
 
 [people.math.wisc.edu/~ellenberg/CongruenceABC.pdf](<https://people.math.wisc.edu/~ellenberg/CongruenceABC.pdf>)
 
 In the files · [CubicSupport.md](../proofs/CubicSupport.md)
 
-### S578
+### S594
 
 [people.math.wisc.edu/~ellenberg/papers.html](<https://people.math.wisc.edu/~ellenberg/papers.html>)
 
 In the files · [MarkedTenSquare.md](../proofs/MarkedTenSquare.md)
 
-### S579
+### S595
 
 [people.maths.bris.ac.uk/~malhw/twists.pdf](<https://people.maths.bris.ac.uk/~malhw/twists.pdf>)
 
 In the files · [Signature3511.md](../proofs/Signature3511.md)
 
-### S580
+### S596
 
 [people.maths.ox.ac.uk/flynn/arts/art14.pdf](<https://people.maths.ox.ac.uk/flynn/arts/art14.pdf>)
 
 In the files · [DESCENT-SOURCES.md](../research/DESCENT-SOURCES.md)
 
-### S581
+### S597
 
 [people.maths.ox.ac.uk/flynn/arts/art17.pdf](<https://people.maths.ox.ac.uk/flynn/arts/art17.pdf>)
 
@@ -3872,7 +3970,7 @@ In the records · [repeated-elliptic-factor-of-the-diagonal-sextic](records/repe
 
 In the files · [DiagonalSextic.md](../proofs/DiagonalSextic.md), [SexticPointProjections.md](../proofs/SexticPointProjections.md)
 
-### S582
+### S598
 
 [perso.imj-prg.fr/loic-merel/wp-content/uploads/merel-pub/winding.pdf](<https://perso.imj-prg.fr/loic-merel/wp-content/uploads/merel-pub/winding.pdf>)
 
@@ -3880,31 +3978,37 @@ In the records · [at-most-four-dyadic-moves-between-three-power-equalities](rec
 
 In the files · [BinomialRatioInertia.md](../proofs/BinomialRatioInertia.md), [BoundedRadicalQuality.md](../proofs/BoundedRadicalQuality.md), [DyadicQuadraticMoves.md](../proofs/DyadicQuadraticMoves.md), [MixedPowerAssignments.md](../proofs/MixedPowerAssignments.md), [OddCompanionWitness.md](../proofs/OddCompanionWitness.md), [QuarticTracePower.md](../proofs/QuarticTracePower.md), [ReciprocalRadical.md](../proofs/ReciprocalRadical.md), [ReciprocalWitnesses.md](../proofs/ReciprocalWitnesses.md), [SharedPrimeGauss.md](../proofs/SharedPrimeGauss.md), [SquarePairDetection.md](../proofs/SquarePairDetection.md), [SummandGapDoubling.md](../proofs/SummandGapDoubling.md), [DESCENT-SOURCES.md](../research/DESCENT-SOURCES.md)
 
-### S583
+### S599
 
 [perso.imj-prg.fr/wp-content/uploads/merel-pub/torsion.pdf](<https://perso.imj-prg.fr/wp-content/uploads/merel-pub/torsion.pdf>)
 
 In the files · [Results.md](../Results.md), [ToricIsogenyHeight.md](../proofs/ToricIsogenyHeight.md)
 
-### S584
+### S600
 
 [personal.math.ubc.ca/~andrewr/pubs/EBPAP.pdf](<https://personal.math.ubc.ca/~andrewr/pubs/EBPAP.pdf>)
 
 In the files · [Results.md](../Results.md), [PrimitiveCubicPoint.md](../proofs/PrimitiveCubicPoint.md)
 
-### S585
+### S601
+
+[personal.math.ubc.ca/~bennett/B-Binom.pdf](<https://personal.math.ubc.ca/~bennett/B-Binom.pdf>)
+
+In the files · [METHODS.md](../research/METHODS.md)
+
+### S602
 
 [personal.math.ubc.ca/~bennett/B-CJM-Pillai.pdf](<https://personal.math.ubc.ca/~bennett/B-CJM-Pillai.pdf>)
 
 In the files · [ThreePowers.md](../proofs/ThreePowers.md)
 
-### S586
+### S603
 
 [personal.math.ubc.ca/~bennett/BGMP.pdf](<https://personal.math.ubc.ca/~bennett/BGMP.pdf>)
 
 In the files · [Results.md](../Results.md), [DiagonalFreyPrime.md](../proofs/DiagonalFreyPrime.md)
 
-### S587
+### S604
 
 [personal.math.ubc.ca/~bennett/BS.pdf](<https://personal.math.ubc.ca/~bennett/BS.pdf>)
 
@@ -3912,7 +4016,7 @@ In the records · [even-cubic-reduction-for-a-fourth-power-and-a-square](records
 
 In the files · [FourthPowerAndSquare.md](../proofs/FourthPowerAndSquare.md), [ReciprocalWitnesses.md](../proofs/ReciprocalWitnesses.md), [ShallowSquarePairs.md](../proofs/ShallowSquarePairs.md), [TwiceSquareHalfPowers.md](../proofs/TwiceSquareHalfPowers.md)
 
-### S588
+### S605
 
 [personal.math.ubc.ca/~bennett/BeChDaYa-IJNT-2015.pdf](<https://personal.math.ubc.ca/~bennett/BeChDaYa-IJNT-2015.pdf>)
 
@@ -3920,7 +4024,7 @@ In the records · [a-fourth-power-and-a-square-as-summands](records/a-fourth-pow
 
 In the files · [Results.md](../Results.md), [DyadicQuadraticMoves.md](../proofs/DyadicQuadraticMoves.md), [FourthPowerAndSquare.md](../proofs/FourthPowerAndSquare.md), [OddCompanionWitness.md](../proofs/OddCompanionWitness.md), [OddSquareWitnesses.md](../proofs/OddSquareWitnesses.md), [SquareBranchCubeRadical.md](../proofs/SquareBranchCubeRadical.md)
 
-### S589
+### S606
 
 [personal.math.ubc.ca/~bennett/BeMaObRe-IJM-2018.pdf](<https://personal.math.ubc.ca/~bennett/BeMaObRe-IJM-2018.pdf>)
 
@@ -3928,13 +4032,13 @@ In the records · [fixed-ten-family-passing-the-combined-exponent-tests](records
 
 In the files · [FixedSquarefreeExponentProduct.md](../proofs/FixedSquarefreeExponentProduct.md), [ThreePowers.md](../proofs/ThreePowers.md)
 
-### S590
+### S607
 
 [personal.math.ubc.ca/~bennett/BeSi-TAMS-2023.pdf](<https://personal.math.ubc.ca/~bennett/BeSi-TAMS-2023.pdf>)
 
 In the files · [ExponentGap.md](../proofs/ExponentGap.md), [QuadraticPowerDescent.md](../proofs/QuadraticPowerDescent.md)
 
-### S591
+### S608
 
 [personal.math.ubc.ca/~bennett/Bennett-BullAusMS-2021.pdf](<https://personal.math.ubc.ca/~bennett/Bennett-BullAusMS-2021.pdf>)
 
@@ -3942,7 +4046,7 @@ In the records · [at-most-one-whole-fourth-power](records/at-most-one-whole-fou
 
 In the files · [FourthPowerCovers.md](../proofs/FourthPowerCovers.md), [FreyDivisionFields.md](../proofs/FreyDivisionFields.md), [FullConjecture.md](../proofs/FullConjecture.md), [MixedPowerAssignments.md](../proofs/MixedPowerAssignments.md), [OddMultiplicityHeight.md](../proofs/OddMultiplicityHeight.md), [OddSquareNeighbors.md](../proofs/OddSquareNeighbors.md), [ReciprocalRadical.md](../proofs/ReciprocalRadical.md), [SquareProductDescent.md](../proofs/SquareProductDescent.md)
 
-### S592
+### S609
 
 [personal.math.ubc.ca/~bennett/paper33.pdf](<https://personal.math.ubc.ca/~bennett/paper33.pdf>)
 
@@ -3950,7 +4054,7 @@ In the records · [bounded-prime-on-a-second-pair-when-two-terms-are-cubes](reco
 
 In the files · [Results.md](../Results.md), [CubicPairDetection.md](../proofs/CubicPairDetection.md), [ReciprocalWitnesses.md](../proofs/ReciprocalWitnesses.md), [SquareProductDescent.md](../proofs/SquareProductDescent.md)
 
-### S593
+### S610
 
 [personal.math.ubc.ca/~gerg/papers/downloads/DSCFN.pdf](<https://personal.math.ubc.ca/~gerg/papers/downloads/DSCFN.pdf>)
 
@@ -3958,13 +4062,13 @@ In the records · [classical-level-bound-at-a-target-divisible-by-three](records
 
 In the files · [CubicTargetAtThree.md](../proofs/CubicTargetAtThree.md)
 
-### S594
+### S611
 
 [personal.math.ubc.ca/~gerg/papers/downloads/EBPAP.pdf](<https://personal.math.ubc.ca/~gerg/papers/downloads/EBPAP.pdf>)
 
 In the files · [BalancedOutsidePrimes.md](../proofs/BalancedOutsidePrimes.md), [ThreePowers.md](../proofs/ThreePowers.md)
 
-### S595
+### S612
 
 [preprint.press.jhu.edu/ajm/sites/default/files/AJM-miyazaki-pink-FINAL.pdf](<https://preprint.press.jhu.edu/ajm/sites/default/files/AJM-miyazaki-pink-FINAL.pdf>)
 
@@ -3972,31 +4076,31 @@ In the records · [least-exponent-product-at-common-dyadic-depth](records/least-
 
 In the files · [ThreePowers.md](../proofs/ThreePowers.md)
 
-### S596
+### S613
 
 [projecteuclid.org/…/ijm/1255631807.pdf](<https://projecteuclid.org/journals/illinois-journal-of-mathematics/volume-6/issue-1/Approximate-formulas-for-some-functions-of-prime-numbers/10.1215/ijm/1255631807.pdf>)
 
 In the files · [FreyWitnessFrobenius.md](../proofs/FreyWitnessFrobenius.md), [PerfectPowerGap.md](../proofs/PerfectPowerGap.md)
 
-### S597
+### S614
 
 [pub.math.leidenuniv.nl/~edixhovensj/public_html_rennes/publications/weight.html](<https://pub.math.leidenuniv.nl/~edixhovensj/public_html_rennes/publications/weight.html>)
 
 In the files · [WholeFreySpaces.md](../proofs/WholeFreySpaces.md)
 
-### S598
+### S615
 
 [pub.math.leidenuniv.nl/~smitbde/abc/?set=4](<https://pub.math.leidenuniv.nl/~smitbde/abc/?set=4>)
 
 In the files · [FullConjecture.md](../proofs/FullConjecture.md)
 
-### S599
+### S616
 
 [pub.math.leidenuniv.nl/~smitbde/edu/bachsem/3-powerful_abc-triple.pdf](<https://pub.math.leidenuniv.nl/~smitbde/edu/bachsem/3-powerful_abc-triple.pdf>)
 
 In the files · [Results.md](../Results.md), [CohnHeight.md](../proofs/CohnHeight.md), [FullConjecture.md](../proofs/FullConjecture.md), [PrimitiveCubicPoint.md](../proofs/PrimitiveCubicPoint.md)
 
-### S600
+### S617
 
 [pub.math.leidenuniv.nl/~smitbde/papers/2001-desmit-brauerkuroda.pdf](<https://pub.math.leidenuniv.nl/~smitbde/papers/2001-desmit-brauerkuroda.pdf>)
 
@@ -4004,7 +4108,7 @@ In the records · [two-descent-in-five-septic-trace-fields](records/two-descent-
 
 In the files · [QuarticSeptic.md](../proofs/QuarticSeptic.md)
 
-### S601
+### S618
 
 [publi.math.unideb.hu/load_doc.php?p=2418&t=abs](<https://publi.math.unideb.hu/load_doc.php?p=2418&t=abs>)
 
@@ -4012,7 +4116,7 @@ In the records · [double-log-height-from-three-binomial-factors](records/double
 
 In the files · [GlobalRootHeight.md](../proofs/GlobalRootHeight.md), [MedianPowerRemainders.md](../proofs/MedianPowerRemainders.md), [PowerSUnitHeight.md](../proofs/PowerSUnitHeight.md), [SmallTraceGroups.md](../proofs/SmallTraceGroups.md), [SplitYaoSupport.md](../proofs/SplitYaoSupport.md), [TraceUnitHeight.md](../proofs/TraceUnitHeight.md)
 
-### S602
+### S619
 
 [publi.math.unideb.hu/paper/1570/download/10_5486_PMD_2011_4882.pdf](<https://publi.math.unideb.hu/paper/1570/download/10_5486_PMD_2011_4882.pdf>)
 
@@ -4020,7 +4124,7 @@ In the records · [projected-phases-on-equal-prime-bases](records/projected-phas
 
 In the files · [Results.md](../Results.md), [EqualExponentPhases.md](../proofs/EqualExponentPhases.md), [MovingPrimeRunge.md](../proofs/MovingPrimeRunge.md)
 
-### S603
+### S620
 
 [publi.math.unideb.hu/paper/1797/download/10_5486_PMD_2013_5748.pdf](<https://publi.math.unideb.hu/paper/1797/download/10_5486_PMD_2013_5748.pdf>)
 
@@ -4028,7 +4132,7 @@ In the records · [bounded-power-at-a-bounded-inverse-denominator](records/bound
 
 In the files · [ThreePowers.md](../proofs/ThreePowers.md)
 
-### S604
+### S621
 
 [publi.math.unideb.hu/paper/2308/download/10_5486_PMD_2019_8557.pdf](<https://publi.math.unideb.hu/paper/2308/download/10_5486_PMD_2019_8557.pdf>)
 
@@ -4036,7 +4140,7 @@ In the records · [double-log-height-from-opposite-quartic-factors](records/doub
 
 In the files · [BinomialGridHeight.md](../proofs/BinomialGridHeight.md), [BinomialUnitHeight.md](../proofs/BinomialUnitHeight.md), [GlobalRootHeight.md](../proofs/GlobalRootHeight.md), [InverseTraceCount.md](../proofs/InverseTraceCount.md), [MedianPowerRemainders.md](../proofs/MedianPowerRemainders.md), [OnePrimeOnASummand.md](../proofs/OnePrimeOnASummand.md), [PowerSUnitHeight.md](../proofs/PowerSUnitHeight.md), [QuadraticPhases.md](../proofs/QuadraticPhases.md), [QuarticPairs.md](../proofs/QuarticPairs.md), [QuarticTraceField.md](../proofs/QuarticTraceField.md), [SmallTraceGroups.md](../proofs/SmallTraceGroups.md), [SplitYaoSupport.md](../proofs/SplitYaoSupport.md), [TraceUnitHeight.md](../proofs/TraceUnitHeight.md), [TwoBinomialDiscriminants.md](../proofs/TwoBinomialDiscriminants.md), [DESCENT-SOURCES.md](../research/DESCENT-SOURCES.md)
 
-### S605
+### S622
 
 [publi.math.unideb.hu/paper/2418](<https://publi.math.unideb.hu/paper/2418/>)
 
@@ -4044,43 +4148,43 @@ In the records · [double-log-height-from-opposite-quartic-factors](records/doub
 
 In the files · [QuadraticPhases.md](../proofs/QuadraticPhases.md), [QuarticPairs.md](../proofs/QuarticPairs.md), [QuarticTraceField.md](../proofs/QuarticTraceField.md), [DESCENT-SOURCES.md](../research/DESCENT-SOURCES.md)
 
-### S606
+### S623
 
 [publi.math.unideb.hu/paper/980/download/10_5486_PMD_2004_3312.pdf](<https://publi.math.unideb.hu/paper/980/download/10_5486_PMD_2004_3312.pdf>)
 
 In the files · [MedianBasePrime.md](../proofs/MedianBasePrime.md)
 
-### S607
+### S624
 
 [publications.ias.edu/node/367](<https://publications.ias.edu/node/367>)
 
 In the files · [JointFreyComparisons.md](../proofs/JointFreyComparisons.md)
 
-### S608
+### S625
 
 [publications.ias.edu/sites/default/files/Number6.pdf](<https://publications.ias.edu/sites/default/files/Number6.pdf>)
 
 In the files · [Dyadic31.md](../proofs/Dyadic31.md)
 
-### S609
+### S626
 
 [publications.ias.edu/sites/default/files/base-change-for-gl2_rpl_2.pdf](<https://publications.ias.edu/sites/default/files/base-change-for-gl2_rpl_2.pdf>)
 
 In the files · [SquareSummandThree.md](../proofs/SquareSummandThree.md)
 
-### S610
+### S627
 
 [publications.mfo.de/bitstream/handle/mfo/3916/OWP2022_02.pdf?sequence=1](<https://publications.mfo.de/bitstream/handle/mfo/3916/OWP2022_02.pdf?sequence=1>)
 
 In the files · [TwistedPicardPeriod.md](../proofs/TwistedPicardPeriod.md)
 
-### S611
+### S628
 
 [python-flint.readthedocs.io/en/latest/acb_poly.html](<https://python-flint.readthedocs.io/en/latest/acb_poly.html>)
 
 In the files · [IsogenyCover.md](../proofs/IsogenyCover.md)
 
-### S612
+### S629
 
 [raw.githubusercontent.com/…/allgens/allgens.00000-09999](<https://raw.githubusercontent.com/JohnCremona/ecdata/6fedd3ab463a70e52061ebc0b04832ad19fd2e01/allgens/allgens.00000-09999>)
 
@@ -4088,61 +4192,67 @@ In the records · [forced-denominator-primes-at-small-cube-classes](records/forc
 
 In the files · [CubicSupport.md](../proofs/CubicSupport.md)
 
-### S613
+### S630
 
 [raw.githubusercontent.com/bianchifrancesca/QC_bielliptic](<https://raw.githubusercontent.com/bianchifrancesca/QC_bielliptic/>)
 
 In the files · [verify_square_branch_rational_points.py](../scripts/verify_square_branch_rational_points.py)
 
-### S614
+### S631
 
 [raw.githubusercontent.com/bmatschke/solving-classical-diophantine-equations](<https://raw.githubusercontent.com/bmatschke/solving-classical-diophantine-equations/>)
 
 In the files · [verify_full_support.py](../scripts/verify_full_support.py)
 
-### S615
+### S632
 
 [raw.githubusercontent.com/…/ShimDB-v1/Shim-X%2810%2C19%29-g2-%5B1%2C190%5D.m](<https://raw.githubusercontent.com/ciaran-schembri/Shimura/7dc3ca59dc8286992497043d6c88c02ffb85eec2/ShimDB-v1/Shim-X%2810%2C19%29-g2-%5B1%2C190%5D.m>)
 
 In the files · [FourthPowerSquareBranch.md](../proofs/FourthPowerSquareBranch.md)
 
-### S616
+### S633
 
 [raw.githubusercontent.com/sagemath/sage/develop/src/sage/ext_data/pari/simon/ell.gp](<https://raw.githubusercontent.com/sagemath/sage/develop/src/sage/ext_data/pari/simon/ell.gp>)
 
 In the files · [CONTEXT.md](../research/CONTEXT.md)
 
-### S617
+### S634
 
 [raw.githubusercontent.com/samirsiksek/lebnag](<https://raw.githubusercontent.com/samirsiksek/lebnag/>)
 
 In the files · [verify_exponent_gap.py](../scripts/verify_exponent_gap.py)
 
-### S618
+### S635
+
+[rcin.org.pl/Content/108941/PDF/WA35_87635_cz294-1892-t21_Art6.pdf](<https://rcin.org.pl/Content/108941/PDF/WA35_87635_cz294-1892-t21_Art6.pdf>)
+
+In the files · [METHODS.md](../research/METHODS.md)
+
+### S636
 
 [research-information.bris.ac.uk/ws/files/198735914/explicit_root_numbers.pdf](<https://research-information.bris.ac.uk/ws/files/198735914/explicit_root_numbers.pdf>)
 
 In the files · [EvenRightBase.md](../proofs/EvenRightBase.md)
 
-### S619
+### S637
 
 [research.vu.nl/files/367784086/Thesis_CasperPutz.pdf](<https://research.vu.nl/files/367784086/Thesis_CasperPutz.pdf>)
 
 In the files · [DegreeEleven.md](../proofs/DegreeEleven.md)
 
-### S620
+### S638
 
 [samirsiksek.github.io/siksek.github.io/modcurves2.pdf](<https://samirsiksek.github.io/siksek.github.io/modcurves2.pdf>)
 
 In the files · [EvenRightBase.md](../proofs/EvenRightBase.md)
 
-### S621
+### S639
 
 [samirsiksek.github.io/siksek.github.io/papers/blmsfinal4.pdf](<https://samirsiksek.github.io/siksek.github.io/papers/blmsfinal4.pdf>)
 
 In the files · [DyadicCoordinateIndex.md](../proofs/DyadicCoordinateIndex.md)
 
-### S622
+### S640
 
 [samirsiksek.github.io/siksek.github.io/papers/qr8.pdf](<https://samirsiksek.github.io/siksek.github.io/papers/qr8.pdf>)
 
@@ -4150,13 +4260,13 @@ In the records · [a-fourth-power-free-prime-on-the-two-cube-target](records/a-f
 
 In the files · [Results.md](../Results.md), [AllThreeTotalFailure.md](../proofs/AllThreeTotalFailure.md), [BaseDivisorOrders.md](../proofs/BaseDivisorOrders.md), [CommonPowerFreePrimes.md](../proofs/CommonPowerFreePrimes.md), [CubicPairDetection.md](../proofs/CubicPairDetection.md), [CubicSupport.md](../proofs/CubicSupport.md), [FixedCompanionCubes.md](../proofs/FixedCompanionCubes.md), [FixedCubeHeight.md](../proofs/FixedCubeHeight.md), [FullConjecture.md](../proofs/FullConjecture.md), [HalfRadical.md](../proofs/HalfRadical.md), [OddCompanionWitness.md](../proofs/OddCompanionWitness.md), [PairedMultiplicities.md](../proofs/PairedMultiplicities.md), [RationalCubePartitions.md](../proofs/RationalCubePartitions.md), [ReciprocalRadical.md](../proofs/ReciprocalRadical.md), [ReciprocalWitnesses.md](../proofs/ReciprocalWitnesses.md), [SquareBranchCubeRadical.md](../proofs/SquareBranchCubeRadical.md), [TwoWitnessExponents.md](../proofs/TwoWitnessExponents.md), [YaoNormDescent.md](../proofs/YaoNormDescent.md), [PRIOR-ART.md](../research/PRIOR-ART.md)
 
-### S623
+### S641
 
 [sanathdevalapurkar.github.io/files/frobenius-de-rham.pdf](<https://sanathdevalapurkar.github.io/files/frobenius-de-rham.pdf>)
 
 In the files · [HilbertSources.md](../proofs/HilbertSources.md)
 
-### S624
+### S642
 
 [sites.math.duke.edu/~dasgupta/papers/clay.pdf](<https://sites.math.duke.edu/~dasgupta/papers/clay.pdf>)
 
@@ -4164,25 +4274,25 @@ In the records · [simultaneous-denominator-growth-with-two-genuine-cubes](recor
 
 In the files · [CubicSupport.md](../proofs/CubicSupport.md), [FermatCubicDenominator.md](../proofs/FermatCubicDenominator.md), [FixedCubeHeight.md](../proofs/FixedCubeHeight.md), [PrimitiveCubicPoint.md](../proofs/PrimitiveCubicPoint.md)
 
-### S625
+### S643
 
 [sites.math.rutgers.edu/~zeilberg/EM22/AW1995.pdf](<https://sites.math.rutgers.edu/~zeilberg/EM22/AW1995.pdf>)
 
 In the files · [LeastHeightDescent.md](../proofs/LeastHeightDescent.md)
 
-### S626
+### S644
 
 [stacks.math.columbia.edu/tag/00R4](<https://stacks.math.columbia.edu/tag/00R4>)
 
 In the files · [LiftedPointHeight.md](../proofs/LiftedPointHeight.md), [MarkedSectionLattice.md](../proofs/MarkedSectionLattice.md)
 
-### S627
+### S645
 
 [stacks.math.columbia.edu/tag/031O](<https://stacks.math.columbia.edu/tag/031O>)
 
 In the files · [PrimitivePowerAmplification.md](../proofs/PrimitivePowerAmplification.md)
 
-### S628
+### S646
 
 [stacks.math.columbia.edu/tag/03PK](<https://stacks.math.columbia.edu/tag/03PK>)
 
@@ -4190,31 +4300,31 @@ In the records · [isogeny-lift-after-adjoining-the-three-power-roots](records/i
 
 In the files · [CubicSupport.md](../proofs/CubicSupport.md), [EvenRightBase.md](../proofs/EvenRightBase.md), [ModularDegree.md](../proofs/ModularDegree.md)
 
-### S629
+### S647
 
 [stacks.math.columbia.edu/tag/074P](<https://stacks.math.columbia.edu/tag/074P>)
 
 In the files · [EvenRightBase.md](../proofs/EvenRightBase.md)
 
-### S630
+### S648
 
 [stacks.math.columbia.edu/tag/09I6](<https://stacks.math.columbia.edu/tag/09I6>)
 
 In the files · [Results.md](../Results.md), [BinomialFactorGrid.md](../proofs/BinomialFactorGrid.md), [PowerRadicals.md](../proofs/PowerRadicals.md), [PrimitiveCubicPoint.md](../proofs/PrimitiveCubicPoint.md), [RadicalInertia.md](../proofs/RadicalInertia.md), [RadicalOrientations.md](../proofs/RadicalOrientations.md)
 
-### S631
+### S649
 
 [stacks.math.columbia.edu/tag/0ADX](<https://stacks.math.columbia.edu/tag/0ADX>)
 
 In the files · [LiftedPointHeight.md](../proofs/LiftedPointHeight.md)
 
-### S632
+### S650
 
 [stacks.math.columbia.edu/tag/0BDM](<https://stacks.math.columbia.edu/tag/0BDM>)
 
 In the files · [MarkedComponentHeight.md](../proofs/MarkedComponentHeight.md)
 
-### S633
+### S651
 
 [stacks.math.columbia.edu/tag/0BF9](<https://stacks.math.columbia.edu/tag/0BF9>)
 
@@ -4222,31 +4332,31 @@ In the records · [companion-multiplicities-in-yao-rational-division](records/co
 
 In the files · [YaoDivision.md](../proofs/YaoDivision.md)
 
-### S634
+### S652
 
 [stacks.math.columbia.edu/tag/0BJF](<https://stacks.math.columbia.edu/tag/0BJF>)
 
 In the files · [MarkedSectionLattice.md](../proofs/MarkedSectionLattice.md)
 
-### S635
+### S653
 
 [stacks.math.columbia.edu/tag/0BMB](<https://stacks.math.columbia.edu/tag/0BMB>)
 
 In the files · [EulerPeriodTest.md](../proofs/EulerPeriodTest.md), [MarkedVectorQuotients.md](../proofs/MarkedVectorQuotients.md)
 
-### S636
+### S654
 
 [stacks.math.columbia.edu/tag/0BRM](<https://stacks.math.columbia.edu/tag/0BRM>)
 
 In the files · [EulerPeriodTest.md](../proofs/EulerPeriodTest.md)
 
-### S637
+### S655
 
 [stacks.math.columbia.edu/tag/0BVH](<https://stacks.math.columbia.edu/tag/0BVH>)
 
 In the files · [LiftedPointHeight.md](../proofs/LiftedPointHeight.md)
 
-### S638
+### S656
 
 [stacks.math.columbia.edu/tag/0C1B](<https://stacks.math.columbia.edu/tag/0C1B>)
 
@@ -4254,25 +4364,25 @@ In the records · [bounded-genus-quotients-of-the-four-conic-factors](records/bo
 
 In the files · [Results.md](../Results.md), [BaseRatioDescent.md](../proofs/BaseRatioDescent.md), [CubicSupport.md](../proofs/CubicSupport.md), [FourConicFactorQuotients.md](../proofs/FourConicFactorQuotients.md), [FullConjecture.md](../proofs/FullConjecture.md), [LeastHeightDescent.md](../proofs/LeastHeightDescent.md), [LiftedPointHeight.md](../proofs/LiftedPointHeight.md), [MarkedComponentHeight.md](../proofs/MarkedComponentHeight.md), [PrimitivePowerAmplification.md](../proofs/PrimitivePowerAmplification.md)
 
-### S639
+### S657
 
 [stacks.math.columbia.edu/tag/0CBX](<https://stacks.math.columbia.edu/tag/0CBX>)
 
 In the files · [Middle3Reduction19.md](../proofs/Middle3Reduction19.md)
 
-### S640
+### S658
 
 [stacks.math.columbia.edu/tag/0EYG](<https://stacks.math.columbia.edu/tag/0EYG>)
 
 In the files · [ConjugateFrobenius.md](../proofs/ConjugateFrobenius.md), [Descent31.md](../proofs/Descent31.md), [JointPoints19.md](../proofs/JointPoints19.md)
 
-### S641
+### S659
 
 [stacks.math.columbia.edu/tag/0H2V](<https://stacks.math.columbia.edu/tag/0H2V>)
 
 In the files · [DeckOrbitHeights.md](../proofs/DeckOrbitHeights.md)
 
-### S642
+### S660
 
 [static1.squarespace.com/…/1611511026377/serre_1972_translation.pdf](<https://static1.squarespace.com/static/57bf2a6de3df281593b7f57d/t/600db4f1676f6519410f71e9/1611511026377/serre_1972_translation.pdf>)
 
@@ -4280,43 +4390,43 @@ In the records · [effective-transfer-and-irreducibility-of-the-mixed-two-torsio
 
 In the files · [BoundaryImages.md](../proofs/BoundaryImages.md), [MixedTwoDivision.md](../proofs/MixedTwoDivision.md)
 
-### S643
+### S661
 
 [swc-math.github.io/aws/2024/2024SilvermanNotes.pdf](<https://swc-math.github.io/aws/2024/2024SilvermanNotes.pdf>)
 
 In the files · [BinomialDifferenceUnits.md](../proofs/BinomialDifferenceUnits.md)
 
-### S644
+### S662
 
 [swc-math.github.io/notes/files/DLSSw-Dyer2.pdf](<https://swc-math.github.io/notes/files/DLSSw-Dyer2.pdf>)
 
 In the files · [CONTEXT.md](../research/CONTEXT.md)
 
-### S645
+### S663
 
 [sweet.ua.pt/apacetti/papers/2selmer.pdf](<https://sweet.ua.pt/apacetti/papers/2selmer.pdf>)
 
 In the files · [DESCENT-SOURCES.md](../research/DESCENT-SOURCES.md)
 
-### S646
+### S664
 
 [sweet.ua.pt/apacetti/papers/3rp.pdf](<https://sweet.ua.pt/apacetti/papers/3rp.pdf>)
 
 In the files · [Signature3511.lean](../lean/Signature3511.lean)
 
-### S647
+### S665
 
 [sweet.ua.pt/apacetti/papers/Fermat.pdf](<https://sweet.ua.pt/apacetti/papers/Fermat.pdf>)
 
 In the files · [Signature3511.md](../proofs/Signature3511.md)
 
-### S648
+### S666
 
 [tugraz.elsevierpure.com/ws/portalfiles/portal/92346766/1-s2.0-S0022314X24001793-main.pdf](<https://tugraz.elsevierpure.com/ws/portalfiles/portal/92346766/1-s2.0-S0022314X24001793-main.pdf>)
 
 In the files · [ThreePowers.md](../proofs/ThreePowers.md)
 
-### S649
+### S667
 
 [tylergenao.com/…/07/notes-on-the-arithmetic-of-elliptic-curves-july-6-2025.pdf](<https://tylergenao.com/wp-content/uploads/2025/07/notes-on-the-arithmetic-of-elliptic-curves-july-6-2025.pdf>)
 
@@ -4324,19 +4434,19 @@ In the records · [quartic-inertia-and-the-common-ordering](records/quartic-iner
 
 In the files · [QuarticInertia.md](../proofs/QuarticInertia.md)
 
-### S650
+### S668
 
 [univerlag.uni-goettingen.de/…/isbn-978-3-940344-96-0/SANT.pdf?sequence=1](<https://univerlag.uni-goettingen.de/bitstream/handle/3/isbn-978-3-940344-96-0/SANT.pdf?sequence=1>)
 
 In the files · [InverseTraceLine.md](../proofs/InverseTraceLine.md)
 
-### S651
+### S669
 
 [uva.theopenscholar.com/files/andrei-rapinchuk/files/agnt_english.pdf](<https://uva.theopenscholar.com/files/andrei-rapinchuk/files/agnt_english.pdf>)
 
 In the files · [RelativeClasses19.md](../proofs/RelativeClasses19.md)
 
-### S652
+### S670
 
 [uwaterloo.ca/…/documents/s0012-7094-01-10815-6.pdf](<https://uwaterloo.ca/pure-mathematics/sites/default/files/uploads/documents/s0012-7094-01-10815-6.pdf>)
 
@@ -4344,13 +4454,13 @@ In the records · [height-from-three-prime-supports](records/height-from-three-p
 
 In the files · [BalancedOutsidePrimes.md](../proofs/BalancedOutsidePrimes.md)
 
-### S653
+### S671
 
 [verso.mat.uam.es/…/papers/09_Gonzalez-Jimenez-Steuding%20-%20Arithmetic%20progressions%20of%20four%20squares%20over%20quadratic%20fields.pdf](<https://verso.mat.uam.es/~enrique.gonzalez.jimenez/research/papers/09_Gonzalez-Jimenez-Steuding%20-%20Arithmetic%20progressions%20of%20four%20squares%20over%20quadratic%20fields.pdf>)
 
 In the files · [PrimitiveCubicPoint.md](../proofs/PrimitiveCubicPoint.md)
 
-### S654
+### S672
 
 [warwick.ac.uk/fac/sci/maths/people/staff/cwilliams/lecturenotes/lecturenotes.pdf](<https://warwick.ac.uk/fac/sci/maths/people/staff/cwilliams/lecturenotes/lecturenotes.pdf>)
 
@@ -4358,13 +4468,13 @@ In the records · [ordinary-unit-criterion-for-the-intrinsic-factor-ratios](reco
 
 In the files · [Results.md](../Results.md), [IntrinsicFactorMultipliers.md](../proofs/IntrinsicFactorMultipliers.md)
 
-### S655
+### S673
 
 [webapps.math.uci.edu/~mfried/deflist-cov/Branch-Cycle-Lem.html](<https://webapps.math.uci.edu/~mfried/deflist-cov/Branch-Cycle-Lem.html>)
 
 In the files · [ConjugateFrobenius.md](../proofs/ConjugateFrobenius.md)
 
-### S656
+### S674
 
 [websites.math.leidenuniv.nl/algebra/Lenstra-Chebotarev.pdf](<https://websites.math.leidenuniv.nl/algebra/Lenstra-Chebotarev.pdf>)
 
@@ -4372,13 +4482,13 @@ In the records · [compensation-in-the-signed-cubic-ideal](records/compensation-
 
 In the files · [CubicRayCompensation.md](../proofs/CubicRayCompensation.md), [CubicTraceDenominator.md](../proofs/CubicTraceDenominator.md), [FixedCubeHeight.md](../proofs/FixedCubeHeight.md)
 
-### S657
+### S675
 
 [websites.umich.edu/~zieve/papers/gz.pdf](<https://websites.umich.edu/~zieve/papers/gz.pdf>)
 
 In the files · [ConcentratedMiddlePrime.md](../proofs/ConcentratedMiddlePrime.md)
 
-### S658
+### S676
 
 [webspace.science.uu.nl/~beuke106/Fermatlectures.pdf](<https://webspace.science.uu.nl/~beuke106/Fermatlectures.pdf>)
 
@@ -4386,7 +4496,7 @@ In the records · [explicit-genus-two-covers-for-two-cubic-coefficients](records
 
 In the files · [ComplementaryCubicPowers.md](../proofs/ComplementaryCubicPowers.md), [FourthPowerCovers.md](../proofs/FourthPowerCovers.md), [DESCENT-SOURCES.md](../research/DESCENT-SOURCES.md)
 
-### S659
+### S677
 
 [webspace.science.uu.nl/~beuke106/s-units.pdf](<https://webspace.science.uu.nl/~beuke106/s-units.pdf>)
 
@@ -4394,79 +4504,79 @@ In the records · [rank-of-unit-pairs-from-cyclic-frey-isogenies](records/rank-o
 
 In the files · [Results.md](../Results.md), [FreyIsogenyUnitPairs.md](../proofs/FreyIsogenyUnitPairs.md), [RootUnitPairs.md](../proofs/RootUnitPairs.md)
 
-### S660
+### S678
 
 [webusers.imj-prg.fr/~laurent.fargues/ICBS.pdf](<https://webusers.imj-prg.fr/~laurent.fargues/ICBS.pdf>)
 
 In the files · [JointPoints19.md](../proofs/JointPoints19.md)
 
-### S661
+### S679
 
 [webusers.imj-prg.fr/~michel.waldschmidt/articles/pdf/abcEnVI.pdf](<https://webusers.imj-prg.fr/~michel.waldschmidt/articles/pdf/abcEnVI.pdf>)
 
 In the files · [OrdinaryTest.md](../proofs/OrdinaryTest.md)
 
-### S662
+### S680
 
 [williamstein.org/msri06/refs/stein-book-on-modular-forms.pdf](<https://williamstein.org/msri06/refs/stein-book-on-modular-forms.pdf>)
 
 In the files · [MixedOddTarget.md](../proofs/MixedOddTarget.md)
 
-### S663
+### S681
 
 [wstein.org/Tables/antwerp/tate/tate.pdf](<https://wstein.org/Tables/antwerp/tate/tate.pdf>)
 
 In the files · [AdaptedFrey.md](../proofs/AdaptedFrey.md), [CubicTargetAtThree.md](../proofs/CubicTargetAtThree.md), [DescendedLehmerObstructions.md](../proofs/DescendedLehmerObstructions.md)
 
-### S664
+### S682
 
 [wstein.org/books/ant/ant/ch_classgroup.html](<https://wstein.org/books/ant/ant/ch_classgroup.html>)
 
 In the files · [FourConicFactorQuotients.md](../proofs/FourConicFactorQuotients.md)
 
-### S665
+### S683
 
 [wstein.org/books/modform/modform/dimension_formulas.html](<https://wstein.org/books/modform/modform/dimension_formulas.html>)
 
 In the files · [DisjointWitnessFailure.md](../proofs/DisjointWitnessFailure.md)
 
-### S666
+### S684
 
 [wstein.org/books/modform/modform/weight_two.html](<https://wstein.org/books/modform/modform/weight_two.html>)
 
 In the files · [AdaptedFrey.md](../proofs/AdaptedFrey.md)
 
-### S667
+### S685
 
 [wstein.org/…/cremona-algs/Cremona-Algorithms_for_modular_elliptic_curves.pdf](<https://wstein.org/edu/Fall2003/252/references/cremona-algs/Cremona-Algorithms_for_modular_elliptic_curves.pdf>)
 
 In the files · [ThreePowers.md](../proofs/ThreePowers.md)
 
-### S668
+### S686
 
 [wstein.org/msri06/lassina/MSRI_Notes.pdf](<https://wstein.org/msri06/lassina/MSRI_Notes.pdf>)
 
 In the files · [Level135.md](../proofs/Level135.md)
 
-### S669
+### S687
 
 [wstein.org/msri06/stein/main.pdf](<https://wstein.org/msri06/stein/main.pdf>)
 
 In the files · [PairedSquareTargetCurves.md](../proofs/PairedSquareTargetCurves.md)
 
-### S670
+### S688
 
 [wstein.org/papers/bib/Serre-Tate-Good_Reduction_of_Abelian_Varieties.pdf](<https://wstein.org/papers/bib/Serre-Tate-Good_Reduction_of_Abelian_Varieties.pdf>)
 
 In the files · [Signature3511.md](../proofs/Signature3511.md), [TwistedPicardPeriod.md](../proofs/TwistedPicardPeriod.md)
 
-### S671
+### S689
 
 [wstein.org/papers/serre/ribet-stein.pdf](<https://wstein.org/papers/serre/ribet-stein.pdf>)
 
 In the files · [AdaptedFrey.md](../proofs/AdaptedFrey.md)
 
-### S672
+### S690
 
 [wstein.org/…/bsd_comp/Serre-properties_galoisiennes_des_points_dordre_fini_des_courbes_elliptiques.pdf](<https://wstein.org/sage_summer/bsd_comp/Serre-properties_galoisiennes_des_points_dordre_fini_des_courbes_elliptiques.pdf>)
 
@@ -4474,19 +4584,19 @@ In the records · [cm-restriction-on-the-complementary-sextic-powers](records/cm
 
 In the files · [ComplementaryCubicPowers.md](../proofs/ComplementaryCubicPowers.md), [CubicTargetAtThree.md](../proofs/CubicTargetAtThree.md), [ForcedFreyDivisor.md](../proofs/ForcedFreyDivisor.md), [ShallowSquarePairs.md](../proofs/ShallowSquarePairs.md), [YaoNormDescent.md](../proofs/YaoNormDescent.md)
 
-### S673
+### S691
 
 [www-fourier.univ-grenoble-alpes.fr/~remond/2476.pdf](<https://www-fourier.univ-grenoble-alpes.fr/~remond/2476.pdf>)
 
 In the files · [MarkedComponentHeight.md](../proofs/MarkedComponentHeight.md), [ToricIsogenyHeight.md](../proofs/ToricIsogenyHeight.md)
 
-### S674
+### S692
 
 [www-users.cse.umn.edu/~odlyzko/doc/arch/discriminant.survey.pdf](<https://www-users.cse.umn.edu/~odlyzko/doc/arch/discriminant.survey.pdf>)
 
 In the files · [Dyadic31.md](../proofs/Dyadic31.md)
 
-### S675
+### S693
 
 [www.ams.org/jams/2001-14-04/S0894-0347-01-00370-8/S0894-0347-01-00370-8.pdf](<https://www.ams.org/jams/2001-14-04/S0894-0347-01-00370-8/S0894-0347-01-00370-8.pdf>)
 
@@ -4494,13 +4604,13 @@ In the records · [odd-target-bound-from-a-cube-and-a-square](records/odd-target
 
 In the files · [MixedOddTarget.md](../proofs/MixedOddTarget.md)
 
-### S676
+### S694
 
 [www.ams.org/mcom/1987-48-177/S0025-5718-1987-0866101-0/S0025-5718-1987-0866101-0.pdf](<https://www.ams.org/mcom/1987-48-177/S0025-5718-1987-0866101-0/S0025-5718-1987-0866101-0.pdf>)
 
 In the files · [CuspExclusion.md](../proofs/CuspExclusion.md)
 
-### S677
+### S695
 
 [www.bprim.org/sites/default/files/kt.pdf](<https://www.bprim.org/sites/default/files/kt.pdf>)
 
@@ -4508,19 +4618,19 @@ In the records · [odd-target-bound-from-a-cube-and-a-square](records/odd-target
 
 In the files · [MixedOddTarget.md](../proofs/MixedOddTarget.md), [OddQuarticExponents.md](../proofs/OddQuarticExponents.md)
 
-### S678
+### S696
 
 [www.cambridge.org/…/finite-descent-obstruction-for-hilbert-modular-varieties/B21E7CDF8F5A95AEBE13A457A2A8C199](<https://www.cambridge.org/core/journals/canadian-mathematical-bulletin/article/finite-descent-obstruction-for-hilbert-modular-varieties/B21E7CDF8F5A95AEBE13A457A2A8C199>)
 
 In the files · [HilbertSources.md](../proofs/HilbertSources.md)
 
-### S679
+### S697
 
 [www.cecm.sfu.ca/organics/papers/granville/paper/binomial/html/node2.html](<https://www.cecm.sfu.ca/organics/papers/granville/paper/binomial/html/node2.html>)
 
 In the files · [MarkedComponentHeight.md](../proofs/MarkedComponentHeight.md)
 
-### S680
+### S698
 
 [www.cecm.sfu.ca/~nbruin/bruin_crelle.pdf](<https://www.cecm.sfu.ca/~nbruin/bruin_crelle.pdf>)
 
@@ -4528,25 +4638,31 @@ In the records · [even-cubic-reduction-for-a-fourth-power-and-a-square](records
 
 In the files · [Results.md](../Results.md), [FourthPowerAndSquare.md](../proofs/FourthPowerAndSquare.md), [FourthPowerSquareBranch.md](../proofs/FourthPowerSquareBranch.md)
 
-### S681
+### S699
+
+[www.cecm.sfu.ca/~pborwein/PAPERS/P98.pdf](<https://www.cecm.sfu.ca/~pborwein/PAPERS/P98.pdf>)
+
+In the files · [METHODS.md](../research/METHODS.md)
+
+### S700
 
 [www.cip.ifi.lmu.de/~grinberg/algebra/umn2019.pdf](<https://www.cip.ifi.lmu.de/~grinberg/algebra/umn2019.pdf>)
 
 In the files · [PRIOR-ART.md](../research/PRIOR-ART.md)
 
-### S682
+### S701
 
 [www.college-de-france.fr/…/jean-pierre-serre/UPL7902704499476033975_UPL61373_Serre_Chebotarev.pdf](<https://www.college-de-france.fr/media/jean-pierre-serre/UPL7902704499476033975_UPL61373_Serre_Chebotarev.pdf>)
 
 In the files · [ConjugateFrobenius.md](../proofs/ConjugateFrobenius.md)
 
-### S683
+### S702
 
 [www.cs.mcgill.ca/~chang/pub/WenCW19.pdf](<https://www.cs.mcgill.ca/~chang/pub/WenCW19.pdf>)
 
 In the files · [StrictClasses19.md](../proofs/StrictClasses19.md)
 
-### S684
+### S703
 
 [www.cs.umd.edu/~gasarch/BLOGPAPERS/BakerHarmanPintz.pdf](<https://www.cs.umd.edu/~gasarch/BLOGPAPERS/BakerHarmanPintz.pdf>)
 
@@ -4554,7 +4670,7 @@ In the records · [fixed-ten-family-passing-the-combined-exponent-tests](records
 
 In the files · [FixedSquarefreeExponentProduct.md](../proofs/FixedSquarefreeExponentProduct.md), [ThreePowers.md](../proofs/ThreePowers.md)
 
-### S685
+### S704
 
 [www.ctnt-summer.math.uconn.edu/…/06/Notes__Curves_over_Finite_Fields_Final.pdf](<https://www.ctnt-summer.math.uconn.edu/wp-content/uploads/sites/1632/2020/06/Notes__Curves_over_Finite_Fields_Final.pdf>)
 
@@ -4562,13 +4678,13 @@ In the records · [size-of-the-split-prime-trace-test](records/size-of-the-split
 
 In the files · [JointPureKernels.md](../proofs/JointPureKernels.md), [QuarticProjectionBounds.md](../proofs/QuarticProjectionBounds.md)
 
-### S686
+### S705
 
 [www.dam.brown.edu/people/mumford/alg_geom/papers/1974a--PrymVar-I-NC.pdf](<https://www.dam.brown.edu/people/mumford/alg_geom/papers/1974a--PrymVar-I-NC.pdf>)
 
 In the files · [Descent31.md](../proofs/Descent31.md), [JointPoints19.md](../proofs/JointPoints19.md), [Prym19.md](../proofs/Prym19.md), [PrymTwist19.md](../proofs/PrymTwist19.md)
 
-### S687
+### S706
 
 [www.dpmms.cam.ac.uk/~taf1000/papers/bq-ctp.pdf](<https://www.dpmms.cam.ac.uk/~taf1000/papers/bq-ctp.pdf>)
 
@@ -4576,7 +4692,7 @@ In the records · [second-descent-at-95-and-127](records/second-descent-at-95-an
 
 In the files · [QuarticSecond.md](../proofs/QuarticSecond.md), [DESCENT-SOURCES.md](../research/DESCENT-SOURCES.md), [PRIOR-ART.md](../research/PRIOR-ART.md)
 
-### S688
+### S707
 
 [www.dpmms.cam.ac.uk/~taf1000/papers/casselspairing.pdf](<https://www.dpmms.cam.ac.uk/~taf1000/papers/casselspairing.pdf>)
 
@@ -4584,13 +4700,13 @@ In the records · [common-local-images-for-the-paired-descent](records/common-lo
 
 In the files · [QuarticJointLift.md](../proofs/QuarticJointLift.md), [QuarticLocalPair.md](../proofs/QuarticLocalPair.md), [DESCENT-SOURCES.md](../research/DESCENT-SOURCES.md), [PRIOR-ART.md](../research/PRIOR-ART.md)
 
-### S689
+### S708
 
 [www.dpmms.cam.ac.uk/~taf1000/papers/higherdesc.pdf](<https://www.dpmms.cam.ac.uk/~taf1000/papers/higherdesc.pdf>)
 
 In the files · [CONTEXT.md](../research/CONTEXT.md)
 
-### S690
+### S709
 
 [www.famaf.unc.edu.ar/~apacetti/papers/2selmer.pdf](<https://www.famaf.unc.edu.ar/~apacetti/papers/2selmer.pdf>)
 
@@ -4598,37 +4714,37 @@ In the records · [common-local-images-for-the-paired-descent](records/common-lo
 
 In the files · [QuarticCompanions.md](../proofs/QuarticCompanions.md), [QuarticKummer.md](../proofs/QuarticKummer.md), [QuarticLocalPair.md](../proofs/QuarticLocalPair.md), [QuarticSeptic.md](../proofs/QuarticSeptic.md)
 
-### S691
+### S710
 
 [www.i2m.univ-amu.fr/perso/david.kohel/pub/thesis.pdf](<https://www.i2m.univ-amu.fr/perso/david.kohel/pub/thesis.pdf>)
 
 In the files · [ModularDegree.md](../proofs/ModularDegree.md)
 
-### S692
+### S711
 
 [www.imo.universite-paris-saclay.fr/~jean-louis.colliot-thelene/BGgroup_book.pdf](<https://www.imo.universite-paris-saclay.fr/~jean-louis.colliot-thelene/BGgroup_book.pdf>)
 
 In the files · [FiniteBrauerTests.md](../proofs/FiniteBrauerTests.md)
 
-### S693
+### S712
 
 [www.imo.universite-paris-saclay.fr/~vincent.pilloni/abeliansurfacesmodular.pdf](<https://www.imo.universite-paris-saclay.fr/~vincent.pilloni/abeliansurfacesmodular.pdf>)
 
 In the files · [FreyConductorCoverage.md](../proofs/FreyConductorCoverage.md)
 
-### S694
+### S713
 
 [www.impan.pl/…/97703/algebraic-integers-near-the-unit-circle](<https://www.impan.pl/pl/wydawnictwa/czasopisma-i-serie-wydawnicze/acta-arithmetica/all/18/0/97703/algebraic-integers-near-the-unit-circle>)
 
 In the files · [DESCENT-SOURCES.md](../research/DESCENT-SOURCES.md)
 
-### S695
+### S714
 
 [www.impan.pl/shop/en/publication/transaction/download/product/82037](<https://www.impan.pl/shop/en/publication/transaction/download/product/82037>)
 
 In the files · [RetainedPrimeAllocations.md](../proofs/RetainedPrimeAllocations.md)
 
-### S696
+### S715
 
 [www.impan.pl/shop/en/publication/transaction/download/product/82794](<https://www.impan.pl/shop/en/publication/transaction/download/product/82794>)
 
@@ -4636,7 +4752,7 @@ In the records · [odd-multiplicity-divisor-at-a-shared-prime-exponent](records/
 
 In the files · [Results.md](../Results.md), [SharedPrimeGauss.md](../proofs/SharedPrimeGauss.md)
 
-### S697
+### S716
 
 [www.impan.pl/shop/publication/transaction/download/product/83397](<https://www.impan.pl/shop/publication/transaction/download/product/83397>)
 
@@ -4644,25 +4760,25 @@ In the records · [rank-two-on-the-588-genus-two-curve](records/rank-two-on-the-
 
 In the files · [FourthPowerCovers.md](../proofs/FourthPowerCovers.md)
 
-### S698
+### S717
 
 [www.isid.ac.in/~shanta/PAPERS/ABCExplicitI.pdf](<https://www.isid.ac.in/~shanta/PAPERS/ABCExplicitI.pdf>)
 
 In the files · [FullConjecture.md](../proofs/FullConjecture.md)
 
-### S699
+### S718
 
 [www.jmilne.org/math/Books/ADTbook.pdf](<https://www.jmilne.org/math/Books/ADTbook.pdf>)
 
 In the files · [OutsideHeisenberg.md](../proofs/OutsideHeisenberg.md)
 
-### S700
+### S719
 
 [www.jmilne.org/math/Books/ADTnot.pdf](<https://www.jmilne.org/math/Books/ADTnot.pdf>)
 
 In the files · [Descent31.md](../proofs/Descent31.md), [MiddleReciprocity19.md](../proofs/MiddleReciprocity19.md), [ScalarTransfer19.md](../proofs/ScalarTransfer19.md), [TwistedPicardPeriod.md](../proofs/TwistedPicardPeriod.md)
 
-### S701
+### S720
 
 [www.jmilne.org/math/CourseNotes/ANT.pdf](<https://www.jmilne.org/math/CourseNotes/ANT.pdf>)
 
@@ -4670,13 +4786,13 @@ In the records · [coefficient-tests-at-large-exponents-dividing-companions](rec
 
 In the files · [Results.md](../Results.md), [CommonEvenOrderPrimes.md](../proofs/CommonEvenOrderPrimes.md), [CompanionExponentDivisors.md](../proofs/CompanionExponentDivisors.md), [FreyWitnessFrobenius.md](../proofs/FreyWitnessFrobenius.md), [HeightBaseFrobenius.md](../proofs/HeightBaseFrobenius.md), [JointPoints19.md](../proofs/JointPoints19.md), [JointTracePrime.md](../proofs/JointTracePrime.md), [MarkedSectionLattice.md](../proofs/MarkedSectionLattice.md), [PerfectPowerGap.md](../proofs/PerfectPowerGap.md), [PowerRadicals.md](../proofs/PowerRadicals.md), [PrimitiveCubicPoint.md](../proofs/PrimitiveCubicPoint.md), [RadicalOrientations.md](../proofs/RadicalOrientations.md), [RealQuadraticTraces.md](../proofs/RealQuadraticTraces.md), [RetainedPrimeAllocations.md](../proofs/RetainedPrimeAllocations.md), [SharedPrimeGauss.md](../proofs/SharedPrimeGauss.md), [SingleFreyPrime.md](../proofs/SingleFreyPrime.md)
 
-### S702
+### S721
 
 [www.jmilne.org/math/CourseNotes/AV110.pdf](<https://www.jmilne.org/math/CourseNotes/AV110.pdf>)
 
 In the files · [IsogenyCover.md](../proofs/IsogenyCover.md), [JointPoints19.md](../proofs/JointPoints19.md)
 
-### S703
+### S722
 
 [www.jmilne.org/math/CourseNotes/CFT.pdf](<https://www.jmilne.org/math/CourseNotes/CFT.pdf>)
 
@@ -4684,33 +4800,33 @@ In the records · [global-rank-and-inertia-of-the-binomial-ratio-span](records/g
 
 In the files · [BinomialRatioInertia.md](../proofs/BinomialRatioInertia.md), [CofactorReciprocity.md](../proofs/CofactorReciprocity.md), [ConcentratedMiddlePrime.md](../proofs/ConcentratedMiddlePrime.md), [CubicTower19.md](../proofs/CubicTower19.md), [DegreeEleven.md](../proofs/DegreeEleven.md), [Dyadic31.md](../proofs/Dyadic31.md), [EulerPeriodTest.md](../proofs/EulerPeriodTest.md), [FreyConductorCoverage.md](../proofs/FreyConductorCoverage.md), [FreyWitnessFrobenius.md](../proofs/FreyWitnessFrobenius.md), [GeneratorPrimeDivisors.md](../proofs/GeneratorPrimeDivisors.md), [HeightBaseFrobenius.md](../proofs/HeightBaseFrobenius.md), [HigherYaoQuotients.md](../proofs/HigherYaoQuotients.md), [JointFactorSelmer.md](../proofs/JointFactorSelmer.md), [JointOrientations.md](../proofs/JointOrientations.md), [JointPureKernels.md](../proofs/JointPureKernels.md), [MarkedComponentHeight.md](../proofs/MarkedComponentHeight.md), [MiddleBaseLocalization.md](../proofs/MiddleBaseLocalization.md), [MiddleRayRanks.md](../proofs/MiddleRayRanks.md), [MiddleReciprocity19.md](../proofs/MiddleReciprocity19.md), [MiddleValuations19.md](../proofs/MiddleValuations19.md), [NormConic19.md](../proofs/NormConic19.md), [OddOrderDescent.md](../proofs/OddOrderDescent.md), [OutsideHeisenberg.md](../proofs/OutsideHeisenberg.md), [OutsideRayCompatibility.md](../proofs/OutsideRayCompatibility.md), [PrimitiveCubicPoint.md](../proofs/PrimitiveCubicPoint.md), [QuadraticPowerDescent.md](../proofs/QuadraticPowerDescent.md), [QuarticIdeals19.md](../proofs/QuarticIdeals19.md), [QuarticNorm19.md](../proofs/QuarticNorm19.md), [RadicalInertia.md](../proofs/RadicalInertia.md), [RealQuadraticTraces.md](../proofs/RealQuadraticTraces.md), [ScalarTransfer19.md](../proofs/ScalarTransfer19.md), [StrictClasses19.md](../proofs/StrictClasses19.md), [VaryingPrime.md](../proofs/VaryingPrime.md), [DESCENT-SOURCES.md](../research/DESCENT-SOURCES.md)
 
-### S704
+### S723
 
 [www.jmilne.org/math/CourseNotes/FT.pdf](<https://www.jmilne.org/math/CourseNotes/FT.pdf>)
 
 In the records · [height-of-the-binomial-difference-ratio](records/height-of-the-binomial-difference-ratio.json), [unramified-squares-at-deep-even-targets](records/unramified-squares-at-deep-even-targets.json)
 
-In the files · [BinomialDifferenceUnits.md](../proofs/BinomialDifferenceUnits.md), [FreyWitnessFrobenius.md](../proofs/FreyWitnessFrobenius.md), [JointPureKernels.md](../proofs/JointPureKernels.md), [JointTracePrime.md](../proofs/JointTracePrime.md), [OddOrderDescent.md](../proofs/OddOrderDescent.md), [OutsideRayCompatibility.md](../proofs/OutsideRayCompatibility.md), [QuarticTraceSquares.md](../proofs/QuarticTraceSquares.md), [RetainedPrimeAllocations.md](../proofs/RetainedPrimeAllocations.md), [PRIOR-ART.md](../research/PRIOR-ART.md)
+In the files · [BinomialDifferenceUnits.md](../proofs/BinomialDifferenceUnits.md), [FreyWitnessFrobenius.md](../proofs/FreyWitnessFrobenius.md), [JointPureKernels.md](../proofs/JointPureKernels.md), [JointTracePrime.md](../proofs/JointTracePrime.md), [OddOrderDescent.md](../proofs/OddOrderDescent.md), [OutsideRayCompatibility.md](../proofs/OutsideRayCompatibility.md), [QuarticTraceSquares.md](../proofs/QuarticTraceSquares.md), [RetainedPrimeAllocations.md](../proofs/RetainedPrimeAllocations.md), [METHODS.md](../research/METHODS.md), [PRIOR-ART.md](../research/PRIOR-ART.md)
 
-### S705
+### S724
 
 [www.jmilne.org/math/CourseNotes/FT461.pdf](<https://www.jmilne.org/math/CourseNotes/FT461.pdf>)
 
 In the files · [SingleFreyPrime.md](../proofs/SingleFreyPrime.md)
 
-### S706
+### S725
 
 [www.jmilne.org/math/xnotes/AVs.pdf](<https://www.jmilne.org/math/xnotes/AVs.pdf>)
 
 In the files · [ExponentDepths.md](../proofs/ExponentDepths.md), [JointFactorSelmer.md](../proofs/JointFactorSelmer.md)
 
-### S707
+### S726
 
 [www.jmilne.org/math/xnotes/JVs.pdf](<https://www.jmilne.org/math/xnotes/JVs.pdf>)
 
 In the files · [CofactorReciprocity.md](../proofs/CofactorReciprocity.md), [CuspLog31.md](../proofs/CuspLog31.md), [EulerPeriodTest.md](../proofs/EulerPeriodTest.md), [ExponentDepths.md](../proofs/ExponentDepths.md), [MarkedVectorQuotients.md](../proofs/MarkedVectorQuotients.md)
 
-### S708
+### S727
 
 [www.jmilne.org/math/xnotes/svh.pdf](<https://www.jmilne.org/math/xnotes/svh.pdf>)
 
@@ -4718,25 +4834,31 @@ In the records · [rank-two-rational-cusp-inertia](records/rank-two-rational-cus
 
 In the files · [CyclicCoverReduction.md](../proofs/CyclicCoverReduction.md)
 
-### S709
+### S728
 
 [www.jstage.jst.go.jp/article/tmj1949/31/1/31_1_97/_pdf/-char/en](<https://www.jstage.jst.go.jp/article/tmj1949/31/1/31_1_97/_pdf/-char/en>)
 
 In the files · [HilbertSources.md](../proofs/HilbertSources.md), [OutsidePowerPrimes.md](../proofs/OutsidePowerPrimes.md)
 
-### S710
+### S729
 
 [www.kurims.kyoto-u.ac.jp/~kyodo/kokyuroku/contents/pdf/0884-03.pdf](<https://www.kurims.kyoto-u.ac.jp/~kyodo/kokyuroku/contents/pdf/0884-03.pdf>)
 
 In the files · [ModularDegree.md](../proofs/ModularDegree.md)
 
-### S711
+### S730
+
+[www.lehigh.edu/~shw2/q-recip/jacobi_symbol-eisenstein.pdf](<https://www.lehigh.edu/~shw2/q-recip/jacobi_symbol-eisenstein.pdf>)
+
+In the files · [METHODS.md](../research/METHODS.md)
+
+### S731
 
 [www.lmfdb.org](<https://www.lmfdb.org/>)
 
 In the files · [CONTEXT.md](../research/CONTEXT.md)
 
-### S712
+### S732
 
 [www.lmfdb.org/EllipticCurve/Q/108/a/2](<https://www.lmfdb.org/EllipticCurve/Q/108/a/2>)
 
@@ -4744,7 +4866,7 @@ In the records · [fourth-power-on-the-square-branch-at-any-height](records/four
 
 In the files · [FourthPowerSquareBranch.md](../proofs/FourthPowerSquareBranch.md)
 
-### S713
+### S733
 
 [www.lmfdb.org/EllipticCurve/Q/27/a/4](<https://www.lmfdb.org/EllipticCurve/Q/27/a/4>)
 
@@ -4752,145 +4874,145 @@ In the records · [fourth-power-on-the-square-branch-at-any-height](records/four
 
 In the files · [FourthPowerSquareBranch.md](../proofs/FourthPowerSquareBranch.md)
 
-### S714
+### S734
 
 [www.lmfdb.org/EllipticCurve/Q/36/a/4](<https://www.lmfdb.org/EllipticCurve/Q/36/a/4>)
 
 In the files · [SquareBranchCubeRadical.md](../proofs/SquareBranchCubeRadical.md), [YaoNormDescent.md](../proofs/YaoNormDescent.md)
 
-### S715
+### S735
 
 [www.lmfdb.org/ModularForm/GL2/Q/holomorphic/120/2/a](<https://www.lmfdb.org/ModularForm/GL2/Q/holomorphic/120/2/a/>)
 
 In the files · [JointMultiplicities.md](../proofs/JointMultiplicities.md)
 
-### S716
+### S736
 
 [www.lmfdb.org/ModularForm/GL2/Q/holomorphic/129/2/a/d](<https://www.lmfdb.org/ModularForm/GL2/Q/holomorphic/129/2/a/d/>)
 
 In the files · [FullLevelFreyCongruences.md](../proofs/FullLevelFreyCongruences.md)
 
-### S717
+### S737
 
 [www.lmfdb.org/ModularForm/GL2/Q/holomorphic/14/2/a/a](<https://www.lmfdb.org/ModularForm/GL2/Q/holomorphic/14/2/a/a/>)
 
 In the files · [ThreePowers.md](../proofs/ThreePowers.md)
 
-### S718
+### S738
 
 [www.lmfdb.org/ModularForm/GL2/Q/holomorphic/15/2/a](<https://www.lmfdb.org/ModularForm/GL2/Q/holomorphic/15/2/a/>)
 
 In the files · [JointMultiplicities.md](../proofs/JointMultiplicities.md)
 
-### S719
+### S739
 
 [www.lmfdb.org/ModularForm/GL2/Q/holomorphic/24/2/a](<https://www.lmfdb.org/ModularForm/GL2/Q/holomorphic/24/2/a/>)
 
 In the files · [SquarePairDetection.md](../proofs/SquarePairDetection.md)
 
-### S720
+### S740
 
 [www.lmfdb.org/ModularForm/GL2/Q/holomorphic/24/2/a/a](<https://www.lmfdb.org/ModularForm/GL2/Q/holomorphic/24/2/a/a/>)
 
 In the files · [ShallowSquarePairs.md](../proofs/ShallowSquarePairs.md)
 
-### S721
+### S741
 
 [www.lmfdb.org/ModularForm/GL2/Q/holomorphic/30/2/a](<https://www.lmfdb.org/ModularForm/GL2/Q/holomorphic/30/2/a/>)
 
 In the files · [JointMultiplicities.md](../proofs/JointMultiplicities.md)
 
-### S722
+### S742
 
 [www.lmfdb.org/ModularForm/GL2/Q/holomorphic/30/2/a/a](<https://www.lmfdb.org/ModularForm/GL2/Q/holomorphic/30/2/a/a/>)
 
 In the files · [ForcedFreyDivisor.md](../proofs/ForcedFreyDivisor.md)
 
-### S723
+### S743
 
 [www.lmfdb.org/ModularForm/GL2/Q/holomorphic/72/2/a/a](<https://www.lmfdb.org/ModularForm/GL2/Q/holomorphic/72/2/a/a/>)
 
 In the files · [ShallowSquarePairs.md](../proofs/ShallowSquarePairs.md)
 
-### S724
+### S744
 
 [www.lmfdb.org/ModularForm/GL2/TotallyReal/2.2.5.1/holomorphic/2.2.5.1-180.1-a](<https://www.lmfdb.org/ModularForm/GL2/TotallyReal/2.2.5.1/holomorphic/2.2.5.1-180.1-a>)
 
 In the files · [EvenRightBase.md](../proofs/EvenRightBase.md)
 
-### S725
+### S745
 
 [www.lmfdb.org/ModularForm/GL2/TotallyReal/2.2.5.1/holomorphic/2.2.5.1-2025.1-a](<https://www.lmfdb.org/ModularForm/GL2/TotallyReal/2.2.5.1/holomorphic/2.2.5.1-2025.1-a>)
 
 In the files · [UniformParity.md](../proofs/UniformParity.md)
 
-### S726
+### S746
 
 [www.lmfdb.org/ModularForm/GL2/TotallyReal/2.2.5.1/holomorphic/2.2.5.1-2025.1-f](<https://www.lmfdb.org/ModularForm/GL2/TotallyReal/2.2.5.1/holomorphic/2.2.5.1-2025.1-f>)
 
 In the files · [UniformParity.md](../proofs/UniformParity.md)
 
-### S727
+### S747
 
 [www.lmfdb.org/ModularForm/GL2/TotallyReal/2.2.5.1/holomorphic/2.2.5.1-36.1-a](<https://www.lmfdb.org/ModularForm/GL2/TotallyReal/2.2.5.1/holomorphic/2.2.5.1-36.1-a>)
 
 In the files · [EvenRightBase.md](../proofs/EvenRightBase.md)
 
-### S728
+### S748
 
 [www.lmfdb.org/ModularForm/GL2/TotallyReal/2.2.5.1/holomorphic/2.2.5.1-45.1-a](<https://www.lmfdb.org/ModularForm/GL2/TotallyReal/2.2.5.1/holomorphic/2.2.5.1-45.1-a>)
 
 In the files · [EvenRightBase.md](../proofs/EvenRightBase.md)
 
-### S729
+### S749
 
 [www.lmfdb.org/ModularForm/GL2/TotallyReal/?field_label=2.2.5.1&level_norm=2025](<https://www.lmfdb.org/ModularForm/GL2/TotallyReal/?field_label=2.2.5.1&level_norm=2025>)
 
 In the files · [Signature3511.lean](../lean/Signature3511.lean), [Signature3511.md](../proofs/Signature3511.md)
 
-### S730
+### S750
 
 [www.lmfdb.org/ModularForm/GL2/TotallyReal/Completeness](<https://www.lmfdb.org/ModularForm/GL2/TotallyReal/Completeness>)
 
 In the files · [EvenRightBase.md](../proofs/EvenRightBase.md), [Signature3511.md](../proofs/Signature3511.md)
 
-### S731
+### S751
 
 [www.lmfdb.org/ModularForm/GL2/TotallyReal/Reliability](<https://www.lmfdb.org/ModularForm/GL2/TotallyReal/Reliability>)
 
 In the files · [Signature3511.md](../proofs/Signature3511.md)
 
-### S732
+### S752
 
 [www.lmfdb.org/ModularForm/GL2/TotallyReal/browse/2](<https://www.lmfdb.org/ModularForm/GL2/TotallyReal/browse/2/>)
 
 In the files · [EvenRightBase.md](../proofs/EvenRightBase.md), [Signature3511.md](../proofs/Signature3511.md)
 
-### S733
+### S753
 
 [www.lmfdb.org/NumberField/2.2.5.1](<https://www.lmfdb.org/NumberField/2.2.5.1>)
 
 In the files · [CuspClasses.md](../proofs/CuspClasses.md), [Signature3511.md](../proofs/Signature3511.md)
 
-### S734
+### S754
 
 [www.lmfdb.org/NumberField/4.0.125.1](<https://www.lmfdb.org/NumberField/4.0.125.1>)
 
 In the files · [Results.md](../Results.md), [Signature3511.md](../proofs/Signature3511.md)
 
-### S735
+### S755
 
 [www.lmfdb.org/api/options](<https://www.lmfdb.org/api/options>)
 
 In the files · [Signature3511.md](../proofs/Signature3511.md), [verify_signature3511.py](../scripts/verify_signature3511.py)
 
-### S736
+### S756
 
 [www.lmfdb.org/knowledge/show/cmf.sturm_bound](<https://www.lmfdb.org/knowledge/show/cmf.sturm_bound>)
 
 In the files · [MixedTwoDivision.md](../proofs/MixedTwoDivision.md)
 
-### S737
+### S757
 
 [www.math.brown.edu/johsilve/AECHome.html](<https://www.math.brown.edu/johsilve/AECHome.html>)
 
@@ -4898,7 +5020,7 @@ In the records · [joint-denominator-depths-at-six-and-twelve](records/joint-den
 
 In the files · [CubicSupport.md](../proofs/CubicSupport.md), [MarkedPrimitiveDivisors.md](../proofs/MarkedPrimitiveDivisors.md), [PrimitiveCubicPoint.md](../proofs/PrimitiveCubicPoint.md), [DESCENT-SOURCES.md](../research/DESCENT-SOURCES.md)
 
-### S738
+### S758
 
 [www.math.columbia.edu/~chaoli/docs/AbelianVarieties.html](<https://www.math.columbia.edu/~chaoli/docs/AbelianVarieties.html>)
 
@@ -4906,7 +5028,7 @@ In the records · [exact-joint-projective-traces-at-one-controlled-remainder](re
 
 In the files · [JointRemainderTraces.md](../proofs/JointRemainderTraces.md)
 
-### S739
+### S759
 
 [www.math.columbia.edu/~goldfeld/Mazur-Goldfeld1978.pdf](<https://www.math.columbia.edu/~goldfeld/Mazur-Goldfeld1978.pdf>)
 
@@ -4914,13 +5036,13 @@ In the records · [odd-target-bound-from-a-cube-and-a-square](records/odd-target
 
 In the files · [Results.md](../Results.md), [AdaptedFrey.md](../proofs/AdaptedFrey.md), [MixedOddTarget.md](../proofs/MixedOddTarget.md), [PairedSquareTargetCurves.md](../proofs/PairedSquareTargetCurves.md), [SquareTargetLevels.md](../proofs/SquareTargetLevels.md)
 
-### S740
+### S760
 
 [www.math.ens.psl.eu/~amini/Publications/hmmcI.pdf](<https://www.math.ens.psl.eu/~amini/Publications/hmmcI.pdf>)
 
 In the files · [Middle3Reduction19.md](../proofs/Middle3Reduction19.md)
 
-### S741
+### S761
 
 [www.math.ens.psl.eu/~obenoist/refs/Silverman.pdf](<https://www.math.ens.psl.eu/~obenoist/refs/Silverman.pdf>)
 
@@ -4928,19 +5050,19 @@ In the records · [power-multiplicities-in-a-rational-cube-partition](records/po
 
 In the files · [CubePartitionDepths.md](../proofs/CubePartitionDepths.md), [DirectCompanionIsogeny.md](../proofs/DirectCompanionIsogeny.md), [FixedCompanionCubes.md](../proofs/FixedCompanionCubes.md), [FixedCubeHeight.md](../proofs/FixedCubeHeight.md), [FreyDivisionFields.md](../proofs/FreyDivisionFields.md), [MarkedPrimitiveDivisors.md](../proofs/MarkedPrimitiveDivisors.md), [OddQuarticExponents.md](../proofs/OddQuarticExponents.md), [PrimitiveCubicPoint.md](../proofs/PrimitiveCubicPoint.md), [QuarticChabauty.md](../proofs/QuarticChabauty.md), [QuarticRankThree.md](../proofs/QuarticRankThree.md), [QuarticSecond.md](../proofs/QuarticSecond.md), [QuarticSeptic.md](../proofs/QuarticSeptic.md), [QuarticUniform.md](../proofs/QuarticUniform.md), [SplitYaoSupport.md](../proofs/SplitYaoSupport.md)
 
-### S742
+### S762
 
 [www.math.ksu.edu/~cochrane/research/legendre.pdf](<https://www.math.ksu.edu/~cochrane/research/legendre.pdf>)
 
 In the files · [Results.md](../Results.md), [ConicPowerFactors.md](../proofs/ConicPowerFactors.md), [LeastHeightDescent.md](../proofs/LeastHeightDescent.md)
 
-### S743
+### S763
 
 [www.math.mcgill.ca/darmon/pub/Articles/Expository/05.DDT/paper.pdf](<https://www.math.mcgill.ca/darmon/pub/Articles/Expository/05.DDT/paper.pdf>)
 
 In the files · [FreyWitnessFrobenius.md](../proofs/FreyWitnessFrobenius.md)
 
-### S744
+### S764
 
 [www.math.mcgill.ca/darmon/pub/Articles/Research/12.Granville/pub12.pdf](<https://www.math.mcgill.ca/darmon/pub/Articles/Research/12.Granville/pub12.pdf>)
 
@@ -4948,7 +5070,7 @@ In the records · [both-power-tests-on-one-term-at-every-height](records/both-po
 
 In the files · [Results.md](../Results.md), [AdaptedFrey.md](../proofs/AdaptedFrey.md), [AllThreeTotalFailure.md](../proofs/AllThreeTotalFailure.md), [BoundedRadicalQuality.md](../proofs/BoundedRadicalQuality.md), [CommonPowerFreePrimes.md](../proofs/CommonPowerFreePrimes.md), [ComplementaryCubicPowers.md](../proofs/ComplementaryCubicPowers.md), [ConicPowerFactors.md](../proofs/ConicPowerFactors.md), [CubicSupport.md](../proofs/CubicSupport.md), [CubicUnitHeights.md](../proofs/CubicUnitHeights.md), [DisjointWitnessFailure.md](../proofs/DisjointWitnessFailure.md), [FourthPowerCovers.md](../proofs/FourthPowerCovers.md), [FreyDivisionFields.md](../proofs/FreyDivisionFields.md), [JointCuspRunge.md](../proofs/JointCuspRunge.md), [LeastHeightDescent.md](../proofs/LeastHeightDescent.md), [LiftedPointHeight.md](../proofs/LiftedPointHeight.md), [ModularDegree.md](../proofs/ModularDegree.md), [MovingPrimePlus.md](../proofs/MovingPrimePlus.md), [MovingSupportRunge.md](../proofs/MovingSupportRunge.md), [OddCompanionWitness.md](../proofs/OddCompanionWitness.md), [OddMultiplicityHeight.md](../proofs/OddMultiplicityHeight.md), [OddTargetDepth.md](../proofs/OddTargetDepth.md), [OneRemainder.md](../proofs/OneRemainder.md), [OutsidePowerPrimes.md](../proofs/OutsidePowerPrimes.md), [PrimitiveCubicPoint.md](../proofs/PrimitiveCubicPoint.md), [PrimitiveEqualityCount.md](../proofs/PrimitiveEqualityCount.md), [PrimitivePowerAmplification.md](../proofs/PrimitivePowerAmplification.md), [ReciprocalWitnesses.md](../proofs/ReciprocalWitnesses.md), [RemainderMedian.md](../proofs/RemainderMedian.md), [RetainedPrimeHeight.md](../proofs/RetainedPrimeHeight.md), [SharedWholeTerms.md](../proofs/SharedWholeTerms.md), [ToricIsogenyHeight.md](../proofs/ToricIsogenyHeight.md), [TotalWitnessFailure.md](../proofs/TotalWitnessFailure.md), [TwoFreyTargetPrimes.md](../proofs/TwoFreyTargetPrimes.md), [WitnessedNormIdeals.md](../proofs/WitnessedNormIdeals.md), [PRIOR-ART.md](../research/PRIOR-ART.md)
 
-### S745
+### S765
 
 [www.math.mcgill.ca/darmon/pub/Articles/Research/18.Merel/paper.pdf](<https://www.math.mcgill.ca/darmon/pub/Articles/Research/18.Merel/paper.pdf>)
 
@@ -4956,91 +5078,91 @@ In the records · [surviving-cubic-class-at-23](records/surviving-cubic-class-at
 
 In the files · [CubicClassSieve.md](../proofs/CubicClassSieve.md), [DiagonalFreyPrime.md](../proofs/DiagonalFreyPrime.md), [ModularDegree.md](../proofs/ModularDegree.md), [OddSquareWitnesses.md](../proofs/OddSquareWitnesses.md), [PrimitiveCubicPoint.md](../proofs/PrimitiveCubicPoint.md), [SharedPowerCofactor.md](../proofs/SharedPowerCofactor.md), [DESCENT-SOURCES.md](../research/DESCENT-SOURCES.md)
 
-### S746
+### S766
 
 [www.math.mcgill.ca/darmon/pub/Articles/Research/24.Rigid-local/pub24.pdf](<https://www.math.mcgill.ca/darmon/pub/Articles/Research/24.Rigid-local/pub24.pdf>)
 
 In the files · [Results.md](../Results.md), [OutsidePowerPrimes.md](../proofs/OutsidePowerPrimes.md)
 
-### S747
+### S767
 
 [www.math.stonybrook.edu/~xuntaohu/docs/GenVarFor.pdf](<https://www.math.stonybrook.edu/~xuntaohu/docs/GenVarFor.pdf>)
 
 In the files · [EulerPeriodTest.md](../proofs/EulerPeriodTest.md), [ToricIsogenyHeight.md](../proofs/ToricIsogenyHeight.md)
 
-### S748
+### S768
 
 [www.math.tau.ac.il/~rudnick/courses/sieves2015/fixed%20progressions.pdf](<https://www.math.tau.ac.il/~rudnick/courses/sieves2015/fixed%20progressions.pdf>)
 
 In the files · [BalancedCharacters.md](../proofs/BalancedCharacters.md), [CubicSupport.md](../proofs/CubicSupport.md)
 
-### S749
+### S769
 
 [www.math.toronto.edu/~ila/BV.pdf](<https://www.math.toronto.edu/~ila/BV.pdf>)
 
 In the files · [GeneratorPrimeDivisors.md](../proofs/GeneratorPrimeDivisors.md), [QuadraticPowerDescent.md](../proofs/QuadraticPowerDescent.md)
 
-### S750
+### S770
 
 [www.math.u-bordeaux.fr/~damienrobert/pro/publications/articles/modular_hilbert.pdf](<https://www.math.u-bordeaux.fr/~damienrobert/pro/publications/articles/modular_hilbert.pdf>)
 
 In the files · [CompanionPrym.md](../proofs/CompanionPrym.md), [IsogenyCover.md](../proofs/IsogenyCover.md), [Level19.md](../proofs/Level19.md)
 
-### S751
+### S771
 
 [www.math.u-bordeaux.fr/~dbenoua/Documents/vostokov-volume.pdf](<https://www.math.u-bordeaux.fr/~dbenoua/Documents/vostokov-volume.pdf>)
 
 In the files · [RetainedPrimeAllocations.md](../proofs/RetainedPrimeAllocations.md)
 
-### S752
+### S772
 
 [www.math.u-bordeaux.fr/~kbelabas/pub/OnBach.pdf](<https://www.math.u-bordeaux.fr/~kbelabas/pub/OnBach.pdf>)
 
 In the files · [StrictZeros19.md](../proofs/StrictZeros19.md)
 
-### S753
+### S773
 
 [www.math.u-bordeaux.fr/~kbelabas/research/OnBach.pdf](<https://www.math.u-bordeaux.fr/~kbelabas/research/OnBach.pdf>)
 
 In the files · [ClassAverage19.md](../proofs/ClassAverage19.md), [ClassGenerators19.md](../proofs/ClassGenerators19.md), [RelativeClasses19.md](../proofs/RelativeClasses19.md), [StrictZeros19.md](../proofs/StrictZeros19.md)
 
-### S754
+### S774
 
 [www.math.u-bordeaux.fr/~pautissi/Matrix2.pdf](<https://www.math.u-bordeaux.fr/~pautissi/Matrix2.pdf>)
 
 In the files · [ToricIsogenyHeight.md](../proofs/ToricIsogenyHeight.md)
 
-### S755
+### S775
 
 [www.math.u-bordeaux.fr/~qliu/articles/rational-neron.pdf](<https://www.math.u-bordeaux.fr/~qliu/articles/rational-neron.pdf>)
 
 In the files · [EvenRightBase.md](../proofs/EvenRightBase.md)
 
-### S756
+### S776
 
 [www.math.ubc.ca/~cass/research/pdf/Newton.pdf](<https://www.math.ubc.ca/~cass/research/pdf/Newton.pdf>)
 
 In the files · [ConjugateHalfNorms.md](../proofs/ConjugateHalfNorms.md)
 
-### S757
+### S777
 
 [www.math.uchicago.edu/~fcale/papers/CaVeFinal.pdf](<https://www.math.uchicago.edu/~fcale/papers/CaVeFinal.pdf>)
 
 In the files · [EisensteinSupport.md](../proofs/EisensteinSupport.md)
 
-### S758
+### S778
 
 [www.math.uci.edu/~lxiao/files/notes/Conductors.pdf](<https://www.math.uci.edu/~lxiao/files/notes/Conductors.pdf>)
 
 In the files · [FreyConductorCoverage.md](../proofs/FreyConductorCoverage.md)
 
-### S759
+### S779
 
 [www.math.ucla.edu/~sharifi/notes/algnum.pdf](<https://www.math.ucla.edu/~sharifi/notes/algnum.pdf>)
 
 In the files · [Dyadic31.md](../proofs/Dyadic31.md)
 
-### S760
+### S780
 
 [www.math.ucla.edu/~shekhar/papers/results.pdf](<https://www.math.ucla.edu/~shekhar/papers/results.pdf>)
 
@@ -5048,19 +5170,19 @@ In the records · [two-odd-term-exponents-from-the-fourth-power-free-part](recor
 
 In the files · [OddQuarticExponents.md](../proofs/OddQuarticExponents.md)
 
-### S761
+### S781
 
 [www.math.uni-bielefeld.de/lag/man/097.pdf](<https://www.math.uni-bielefeld.de/lag/man/097.pdf>)
 
 In the files · [EulerPeriodTest.md](../proofs/EulerPeriodTest.md)
 
-### S762
+### S782
 
 [www.math.univ-toulouse.fr/~perret/Fichiers/Scan-Weil.Singulier.pdf](<https://www.math.univ-toulouse.fr/~perret/Fichiers/Scan-Weil.Singulier.pdf>)
 
 In the files · [JointFactorSelmer.md](../proofs/JointFactorSelmer.md)
 
-### S763
+### S783
 
 [www.mathe2.uni-bayreuth.de/stoll/papers/2_3_15-2014-04-17.pdf](<https://www.mathe2.uni-bayreuth.de/stoll/papers/2_3_15-2014-04-17.pdf>)
 
@@ -5068,7 +5190,7 @@ In the records · [explicit-genus-two-covers-for-two-cubic-coefficients](records
 
 In the files · [ComplementaryCubicPowers.md](../proofs/ComplementaryCubicPowers.md), [FourthPowerCovers.md](../proofs/FourthPowerCovers.md), [DESCENT-SOURCES.md](../research/DESCENT-SOURCES.md)
 
-### S764
+### S784
 
 [www.mathe2.uni-bayreuth.de/stoll/papers/genfermat-final.pdf](<https://www.mathe2.uni-bayreuth.de/stoll/papers/genfermat-final.pdf>)
 
@@ -5076,13 +5198,13 @@ In the records · [cm-restriction-on-the-complementary-sextic-powers](records/cm
 
 In the files · [Results.md](../Results.md), [AdaptedFrey.md](../proofs/AdaptedFrey.md), [ComplementaryCubicPowers.md](../proofs/ComplementaryCubicPowers.md), [FourthPowerAndSquare.md](../proofs/FourthPowerAndSquare.md), [MixedPowerAssignments.md](../proofs/MixedPowerAssignments.md), [ReciprocalRadical.md](../proofs/ReciprocalRadical.md), [SecondCase23pDensity.md](../proofs/SecondCase23pDensity.md), [TwoWitnessExponents.md](../proofs/TwoWitnessExponents.md), [WitnessThrough3510.md](../proofs/WitnessThrough3510.md)
 
-### S765
+### S785
 
 [www.mathnet.ru/eng/im1843](<https://www.mathnet.ru/eng/im1843>)
 
 In the files · [VaryingPrime.md](../proofs/VaryingPrime.md)
 
-### S766
+### S786
 
 [www.mathnet.ru/eng/im314](<https://www.mathnet.ru/eng/im314>)
 
@@ -5090,19 +5212,25 @@ In the records · [largest-exponent-pair-near-equal-summands](records/largest-ex
 
 In the files · [Results.md](../Results.md), [CubicUnitHeights.md](../proofs/CubicUnitHeights.md), [PerfectPowerGap.md](../proofs/PerfectPowerGap.md), [ThreePowers.md](../proofs/ThreePowers.md)
 
-### S767
+### S787
 
 [www.maths.tcd.ie/EMIS/journals/DMJDMV/vol-19/37.pdf](<https://www.maths.tcd.ie/EMIS/journals/DMJDMV/vol-19/37.pdf>)
 
 In the files · [LiftedPointHeight.md](../proofs/LiftedPointHeight.md)
 
-### S768
+### S788
 
 [www.ms.uky.edu/~sohum/ma561/affgeom/CurveBook.pdf](<https://www.ms.uky.edu/~sohum/ma561/affgeom/CurveBook.pdf>)
 
 In the files · [Results.md](../Results.md), [EulerPeriodTest.md](../proofs/EulerPeriodTest.md)
 
-### S769
+### S789
+
+[www.norvig.com/beal.html](<https://www.norvig.com/beal.html>)
+
+In the files · [METHODS.md](../research/METHODS.md)
+
+### S790
 
 [www.numdam.org/article/AIF_2019__69_3_1411_0.pdf](<https://www.numdam.org/article/AIF_2019__69_3_1411_0.pdf>)
 
@@ -5110,13 +5238,13 @@ In the records · [effective-transfer-and-irreducibility-of-the-mixed-two-torsio
 
 In the files · [MixedTwoDivision.md](../proofs/MixedTwoDivision.md)
 
-### S770
+### S791
 
 [www.numdam.org/article/ASENS_1984_4_17_1_45_0.pdf](<https://www.numdam.org/article/ASENS_1984_4_17_1_45_0.pdf>)
 
 In the files · [MarkedComponentHeight.md](../proofs/MarkedComponentHeight.md)
 
-### S771
+### S792
 
 [www.numdam.org/article/AST_1987__147-148__79_0.pdf](<https://www.numdam.org/article/AST_1987__147-148__79_0.pdf>)
 
@@ -5124,7 +5252,7 @@ In the records · [forced-divisors-for-three-varying-prime-labels](records/force
 
 In the files · [Results.md](../Results.md), [ForcedFreyDivisor.md](../proofs/ForcedFreyDivisor.md)
 
-### S772
+### S793
 
 [www.numdam.org/article/BSMF_1974__102__241_0.pdf](<https://www.numdam.org/article/BSMF_1974__102__241_0.pdf>)
 
@@ -5132,31 +5260,31 @@ In the records · [bounded-exponent-dividing-the-cubic-target](records/bounded-e
 
 In the files · [Results.md](../Results.md), [CompanionExponent.md](../proofs/CompanionExponent.md), [CubicTargetAtThree.md](../proofs/CubicTargetAtThree.md), [EisensteinSupport.md](../proofs/EisensteinSupport.md), [EulerPeriodTest.md](../proofs/EulerPeriodTest.md), [HilbertSources.md](../proofs/HilbertSources.md), [ModularityBridge.md](../proofs/ModularityBridge.md), [OddQuarticExponents.md](../proofs/OddQuarticExponents.md), [OutsidePowerPrimes.md](../proofs/OutsidePowerPrimes.md), [TwoFreyTargetPrimes.md](../proofs/TwoFreyTargetPrimes.md)
 
-### S773
+### S794
 
 [www.numdam.org/article/CM_1972__24_2_129_0.pdf](<https://www.numdam.org/article/CM_1972__24_2_129_0.pdf>)
 
 In the files · [MovingSupportRunge.md](../proofs/MovingSupportRunge.md)
 
-### S774
+### S795
 
 [www.numdam.org/article/CM_1990__73_2_145_0.pdf](<https://www.numdam.org/article/CM_1990__73_2_145_0.pdf>)
 
 In the files · [JointPoints19.md](../proofs/JointPoints19.md), [Middle19Plus.md](../proofs/Middle19Plus.md)
 
-### S775
+### S796
 
 [www.numdam.org/article/JTNB_2005__17_1_405_0.pdf](<https://www.numdam.org/article/JTNB_2005__17_1_405_0.pdf>)
 
 In the files · [Level31.md](../proofs/Level31.md)
 
-### S776
+### S797
 
 [www.numdam.org/article/JTNB_2008__20_2_385_0.pdf](<https://www.numdam.org/article/JTNB_2008__20_2_385_0.pdf>)
 
 In the files · [Results.md](../Results.md), [ConcentratedMiddlePrime.md](../proofs/ConcentratedMiddlePrime.md), [JointCuspRunge.md](../proofs/JointCuspRunge.md), [JointFactorSelmer.md](../proofs/JointFactorSelmer.md), [MovingPrimeRunge.md](../proofs/MovingPrimeRunge.md), [MovingSupportRunge.md](../proofs/MovingSupportRunge.md)
 
-### S777
+### S798
 
 [www.numdam.org/article/NAM_1877_2_16__409_1.pdf](<https://www.numdam.org/article/NAM_1877_2_16__409_1.pdf>)
 
@@ -5164,67 +5292,67 @@ In the records · [fourth-power-witness-on-an-odd-term](records/fourth-power-wit
 
 In the files · [FreyDivisionFields.md](../proofs/FreyDivisionFields.md)
 
-### S778
+### S799
 
 [www.numdam.org/article/PMB_2010____85_0.pdf](<https://www.numdam.org/article/PMB_2010____85_0.pdf>)
 
 In the files · [Results.md](../Results.md), [RadicalInertia.md](../proofs/RadicalInertia.md)
 
-### S779
+### S800
 
 [www.numdam.org/article/PMIHES_1977__47__33_0.pdf](<https://www.numdam.org/article/PMIHES_1977__47__33_0.pdf>)
 
 In the files · [WholeFreySpaces.md](../proofs/WholeFreySpaces.md)
 
-### S780
+### S801
 
 [www.numdam.org/articles/10.1007/BF02684373](<https://www.numdam.org/articles/10.1007/BF02684373/>)
 
 In the files · [WholeFreySpaces.md](../proofs/WholeFreySpaces.md)
 
-### S781
+### S802
 
 [www.numdam.org/articles/10.24033/asens.1209](<https://www.numdam.org/articles/10.24033/asens.1209/>)
 
 In the files · [Descent19.md](../proofs/Descent19.md)
 
-### S782
+### S803
 
 [www.numdam.org/articles/10.24033/bsmf.1779](<https://www.numdam.org/articles/10.24033/bsmf.1779/>)
 
 In the files · [EvenRightBase.md](../proofs/EvenRightBase.md), [Level135.md](../proofs/Level135.md), [VaryingPrime.md](../proofs/VaryingPrime.md)
 
-### S783
+### S804
 
 [www.numdam.org/book-part/SB_2002-2003__45__1_0](<https://www.numdam.org/book-part/SB_2002-2003__45__1_0/>)
 
 In the files · [PRIOR-ART.md](../research/PRIOR-ART.md)
 
-### S784
+### S805
 
 [www.numdam.org/item/10.24033/asens.1183](<https://www.numdam.org/item/10.24033/asens.1183/>)
 
 In the files · [ExactTracePrimes.md](../proofs/ExactTracePrimes.md)
 
-### S785
+### S806
 
 [www.numdam.org/item/10.24033/asens.1401.pdf](<https://www.numdam.org/item/10.24033/asens.1401.pdf>)
 
 In the files · [Descent31.md](../proofs/Descent31.md), [Prym19.md](../proofs/Prym19.md)
 
-### S786
+### S807
 
 [www.numdam.org/item/10.24033/bsmf.2623.pdf](<https://www.numdam.org/item/10.24033/bsmf.2623.pdf>)
 
 In the files · [CyclicCoverReduction.md](../proofs/CyclicCoverReduction.md)
 
-### S787
+### S808
 
 [www.numdam.org/item/10.5802/aif.2781.pdf](<https://www.numdam.org/item/10.5802/aif.2781.pdf>)
 
 In the files · [FixedCompanionCubes.md](../proofs/FixedCompanionCubes.md)
 
-### S788
+### S809
 
 [www.numdam.org/item/10.5802/jtnb.1055.pdf](<https://www.numdam.org/item/10.5802/jtnb.1055.pdf>)
 
@@ -5232,25 +5360,25 @@ In the records · [all-large-primes-in-the-moving-cubic-family](records/all-larg
 
 In the files · [CubicNormExclusion.md](../proofs/CubicNormExclusion.md), [CubicRamifiedPrimeBound.md](../proofs/CubicRamifiedPrimeBound.md), [CubicUnitLattice.md](../proofs/CubicUnitLattice.md)
 
-### S789
+### S810
 
 [www.numdam.org/item/10.5802/jtnb.498.pdf](<https://www.numdam.org/item/10.5802/jtnb.498.pdf>)
 
 In the files · [Descent19.md](../proofs/Descent19.md)
 
-### S790
+### S811
 
 [www.numdam.org/item/10.5802/jtnb.598.pdf](<https://www.numdam.org/item/10.5802/jtnb.598.pdf>)
 
 In the files · [Results.md](../Results.md), [JointCuspRunge.md](../proofs/JointCuspRunge.md)
 
-### S791
+### S812
 
 [www.numdam.org/item/10.5802/jtnb.818.pdf](<https://www.numdam.org/item/10.5802/jtnb.818.pdf>)
 
 In the files · [CompanionPrym.md](../proofs/CompanionPrym.md)
 
-### S792
+### S813
 
 [www.numdam.org/item/10.5802/pmb.a-146.pdf](<https://www.numdam.org/item/10.5802/pmb.a-146.pdf>)
 
@@ -5258,61 +5386,61 @@ In the records · [distinct-witness-at-the-even-exponent](records/distinct-witne
 
 In the files · [Results.md](../Results.md), [DiagonalFreyPrime.md](../proofs/DiagonalFreyPrime.md), [ExactTracePrimes.md](../proofs/ExactTracePrimes.md), [RetainedPrimeAllocations.md](../proofs/RetainedPrimeAllocations.md), [SingleFreyPrime.md](../proofs/SingleFreyPrime.md)
 
-### S793
+### S814
 
 [www.numdam.org/item/AIF_2019__69_3_1411_0](<https://www.numdam.org/item/AIF_2019__69_3_1411_0/>)
 
 In the files · [Results.md](../Results.md), [JointFactorSelmer.md](../proofs/JointFactorSelmer.md), [MiddleBaseLocalization.md](../proofs/MiddleBaseLocalization.md)
 
-### S794
+### S815
 
 [www.numdam.org/item/ASENS_1970_4_3_1_1_0](<https://www.numdam.org/item/ASENS_1970_4_3_1_1_0/>)
 
 In the files · [MovingPrimePlus.md](../proofs/MovingPrimePlus.md), [SelmerLift19.md](../proofs/SelmerLift19.md)
 
-### S795
+### S816
 
 [www.numdam.org/item/BSMF_1974__102__241_0](<https://www.numdam.org/item/BSMF_1974__102__241_0/>)
 
 In the files · [ElevenElevenPCMAndSecondCase.md](../proofs/ElevenElevenPCMAndSecondCase.md)
 
-### S796
+### S817
 
 [www.numdam.org/item/CM_1993__85_1_1_0.pdf](<https://www.numdam.org/item/CM_1993__85_1_1_0.pdf>)
 
 In the files · [EulerPeriodTest.md](../proofs/EulerPeriodTest.md), [MovingSupportRunge.md](../proofs/MovingSupportRunge.md), [VaryingPrime.md](../proofs/VaryingPrime.md)
 
-### S797
+### S818
 
 [www.numdam.org/item/CM_1993__89_2_163_0.pdf](<https://www.numdam.org/item/CM_1993__89_2_163_0.pdf>)
 
 In the files · [JointFactorSelmer.md](../proofs/JointFactorSelmer.md)
 
-### S798
+### S819
 
 [www.numdam.org/item/CM_1993__89_2_163_0](<https://www.numdam.org/item/CM_1993__89_2_163_0/>)
 
 In the files · [CofactorReciprocity.md](../proofs/CofactorReciprocity.md)
 
-### S799
+### S820
 
 [www.numdam.org/item/CM_1994__92_2_227_0.pdf](<https://www.numdam.org/item/CM_1994__92_2_227_0.pdf>)
 
 In the files · [AdaptedFrey.md](../proofs/AdaptedFrey.md)
 
-### S800
+### S821
 
 [www.numdam.org/item/GAU_1983-1984__11__A12_0.pdf](<https://www.numdam.org/item/GAU_1983-1984__11__A12_0.pdf>)
 
 In the files · [HilbertSources.md](../proofs/HilbertSources.md)
 
-### S801
+### S822
 
 [www.numdam.org/item/JTNB_1998__10_2_399_0](<https://www.numdam.org/item/JTNB_1998__10_2_399_0/>)
 
 In the files · [ExponentDepths.md](../proofs/ExponentDepths.md)
 
-### S802
+### S823
 
 [www.numdam.org/item/PMIHES_1974__43__273_0.pdf](<https://www.numdam.org/item/PMIHES_1974__43__273_0.pdf>)
 
@@ -5320,25 +5448,25 @@ In the records · [both-companion-prime-products-at-a-removed-prime](records/bot
 
 In the files · [PairedSquareTargetCurves.md](../proofs/PairedSquareTargetCurves.md), [SignedHalfCurves.md](../proofs/SignedHalfCurves.md), [SquareTargetLevels.md](../proofs/SquareTargetLevels.md)
 
-### S803
+### S824
 
 [www.numdam.org/item/PMIHES_1977__47__33_0](<https://www.numdam.org/item/PMIHES_1977__47__33_0/>)
 
 In the records · [torsion-projections-of-the-primitive-sextic-point](records/torsion-projections-of-the-primitive-sextic-point.json)
 
-### S804
+### S825
 
 [www.numdam.org/item/PMIHES_1993__78__5_0](<https://www.numdam.org/item/PMIHES_1993__78__5_0/>)
 
 In the files · [OutsidePowerPrimes.md](../proofs/OutsidePowerPrimes.md)
 
-### S805
+### S826
 
 [www.sagemath.org](<https://www.sagemath.org/>)
 
 In the files · [CONTEXT.md](../research/CONTEXT.md)
 
-### S806
+### S827
 
 [www.sas.rochester.edu/mth/sites/doug-ravenel/otherpapers/Husemoller.pdf](<https://www.sas.rochester.edu/mth/sites/doug-ravenel/otherpapers/Husemoller.pdf>)
 
@@ -5346,55 +5474,61 @@ In the records · [forced-denominator-primes-at-small-cube-classes](records/forc
 
 In the files · [CubicSupport.md](../proofs/CubicSupport.md)
 
-### S807
+### S828
 
 [www.sciencedirect.com/science/article/pii/0022404992901412](<https://www.sciencedirect.com/science/article/pii/0022404992901412>)
 
 In the files · [Dyadic31.md](../proofs/Dyadic31.md)
 
-### S808
+### S829
+
+[www.sciencedirect.com/science/article/pii/S0022314X99924514](<https://www.sciencedirect.com/science/article/pii/S0022314X99924514>)
+
+In the files · [METHODS.md](../research/METHODS.md)
+
+### S830
 
 [www.sciencedirect.com/science/article/pii/S0764444298800268](<https://www.sciencedirect.com/science/article/pii/S0764444298800268>)
 
 In the files · [BalancedOutsidePrimes.md](../proofs/BalancedOutsidePrimes.md)
 
-### S809
+### S831
 
 [www.unibw.de/…/cobbe/cobbe-steinitz-classes-of-tamely-ramified-galois-extensions-of-algebraic-number-fields.pdf](<https://www.unibw.de/timor/mitarbeiter/cobbe/cobbe-steinitz-classes-of-tamely-ramified-galois-extensions-of-algebraic-number-fields.pdf>)
 
 In the files · [OutsideHeisenberg.md](../proofs/OutsideHeisenberg.md)
 
-### S810
+### S832
 
 [www.wstein.org/…/papers/Wiles%2CModular_Elliptic_Curves_and_Fermats_Last_Theorem.pdf](<https://www.wstein.org/edu/Spring2003/21n/papers/Wiles%2CModular_Elliptic_Curves_and_Fermats_Last_Theorem.pdf>)
 
 In the files · [Results.md](../Results.md), [AdaptedFrey.md](../proofs/AdaptedFrey.md), [FreyWitnessFrobenius.md](../proofs/FreyWitnessFrobenius.md), [JointFreyComparisons.md](../proofs/JointFreyComparisons.md), [WholeFreySpaces.md](../proofs/WholeFreySpaces.md)
 
-### S811
+### S833
 
 [www.wstein.org/papers/ars-congruence/current.pdf](<https://www.wstein.org/papers/ars-congruence/current.pdf>)
 
 In the files · [Results.md](../Results.md), [ModularDegree.md](../proofs/ModularDegree.md)
 
-### S812
+### S834
 
 [www2.math.upenn.edu/~harbater/RETppr.pdf](<https://www2.math.upenn.edu/~harbater/RETppr.pdf>)
 
 In the files · [Level31.md](../proofs/Level31.md)
 
-### S813
+### S835
 
 [www2.math.upenn.edu/~harbater/patch35a.pdf](<https://www2.math.upenn.edu/~harbater/patch35a.pdf>)
 
 In the files · [IsogenyCover.md](../proofs/IsogenyCover.md), [Level19.md](../proofs/Level19.md)
 
-### S814
+### S836
 
 [youngp.people.charleston.edu/mod_Dickson.pdf](<https://youngp.people.charleston.edu/mod_Dickson.pdf>)
 
 In the files · [PRIOR-ART.md](../research/PRIOR-ART.md)
 
-### S815
+### S837
 
 [zenodo.org/records/2131326](<https://zenodo.org/records/2131326>)
 
