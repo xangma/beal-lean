@@ -1,17 +1,17 @@
 {
   "summary": {
-    "total_records": 536,
+    "total_records": 538,
     "outcomes": {
       "bounded": 5,
       "inconclusive": 41,
       "open": 42,
-      "proved": 437,
+      "proved": 439,
       "refuted": 11
     },
     "active_cone_counts": {
-      "proofs": 260,
-      "lean": 97,
-      "scripts": 153,
+      "proofs": 261,
+      "lean": 98,
+      "scripts": 154,
       "data": 7
     }
   },
@@ -194,6 +194,7 @@
       "proofs/QuadraticPowerDescent.md",
       "proofs/QuarticChabauty.md",
       "proofs/QuarticDescent.md",
+      "proofs/QuarticDyadic.md",
       "proofs/QuarticExponentPlace.md",
       "proofs/QuarticInertia.md",
       "proofs/QuarticPairs.md",
@@ -330,6 +331,7 @@
       "lean/PairedSquareTargets.lean",
       "lean/QuarticChabauty.lean",
       "lean/QuarticDescent.lean",
+      "lean/QuarticDyadic.lean",
       "lean/QuarticInertia.lean",
       "lean/QuarticLocal.lean",
       "lean/QuarticLogSeries.lean",
@@ -478,6 +480,7 @@
       "scripts/verify_quadratic_phases.py",
       "scripts/verify_quartic_chabauty.py",
       "scripts/verify_quartic_descent.py",
+      "scripts/verify_quartic_dyadic.py",
       "scripts/verify_quartic_exponent_place.py",
       "scripts/verify_quartic_inertia.py",
       "scripts/verify_quartic_local.py",
@@ -3363,6 +3366,74 @@
         }
       ],
       "remaining": "These two square-class tests cannot give a finite bound at every fixed coefficient tuple, even with three distinct odd prime labels. The absolute even term in the controls has an odd prime of valuation one. A genuine equality must also recover its even root and all five exact coefficients globally. The fixed-coefficient (3,6,6) finiteness theorem gives no effective height here."
+    },
+    {
+      "id": "dyadic-descent-at-127",
+      "outcome": "proved",
+      "claim": "The unique positive triple is (1,1,2). Therefore no primitive positive Beal sum V⁴+Uᵃ=Z⁷ with even Z, a≥3 and sf(Uᵃ)<128 exists at any height.",
+      "proofs": [
+        "proofs/QuarticDyadic.md",
+        "proofs/QuarticSecond.md",
+        "proofs/QuarticSeptic.md"
+      ],
+      "lean": [
+        "lean/QuarticDyadic.lean"
+      ],
+      "scripts": [
+        "scripts/verify_quartic_dyadic.py"
+      ],
+      "data": [],
+      "related": [
+        {
+          "relation": "depends_on",
+          "id": "dyadic-detection-in-the-septic-field"
+        },
+        {
+          "relation": "depends_on",
+          "id": "four-coordinates-on-septic-trace-curves"
+        },
+        {
+          "relation": "depends_on",
+          "id": "unit-obstruction-in-even-quartic-sums"
+        },
+        {
+          "relation": "depends_on",
+          "id": "perfect-powers-in-nine-quartic-trace-fields"
+        }
+      ],
+      "remaining": "The case W≥128 and the general conjecture are outside the statement. The trace construction, Selmer theory, input computations and the final assembly of the Beal corollary remain outside Lean."
+    },
+    {
+      "id": "dyadic-detection-in-the-septic-field",
+      "outcome": "proved",
+      "claim": "All seven nonzero 2-Selmer classes remain nonzero modulo squares and units congruent to 1 modulo π¹⁰. Every affine global point with v(X)≤−10 has a global half. No affine global point has v(X)=−10−14n for any integer n≥0.",
+      "proofs": [
+        "proofs/QuarticDyadic.md",
+        "proofs/QuarticSecond.md",
+        "proofs/QuarticSeptic.md"
+      ],
+      "lean": [
+        "lean/QuarticDyadic.lean"
+      ],
+      "scripts": [
+        "scripts/verify_quartic_dyadic.py"
+      ],
+      "data": [],
+      "related": [
+        {
+          "relation": "depends_on",
+          "id": "two-descent-in-five-septic-trace-fields"
+        },
+        {
+          "relation": "depends_on",
+          "id": "second-descent-at-95-and-127"
+        },
+        {
+          "relation": "consults",
+          "id": "eight-septic-cover-searches"
+        }
+      ],
+      "remaining": "Exact Mordell–Weil ranks remain open. The general Selmer upper bound, passage to Kummer representatives, number-field arithmetic and identification of curve operations are external inputs to Lean."
     },
     {
       "id": "dyadic-level-and-marked-trace-at-three",

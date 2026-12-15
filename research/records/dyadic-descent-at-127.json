@@ -1,0 +1,136 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "dyadic-descent-at-127",
+  "question": "Which primitive positive triples satisfy V⁴+127Y²=Z⁷ with Z even?",
+  "source": "proofs/QuarticDyadic.md",
+  "based_on": "3dde1c41ee763fac4ed26d895d0f7fce91747d4d",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Positive integers V,Y,Z satisfy V⁴+127Y²=Z⁷ with gcd(V,127Y)=1."
+    },
+    {
+      "role": "extra",
+      "statement": "Require even Z. For the Beal corollary take positive pairwise coprime bases V,U,Z>1, a≥3, Uᵃ=WY² with W squarefree below 128."
+    },
+    {
+      "role": "reported",
+      "statement": "Only index 0 occurs at 127. The trace has dyadic order one and gives a global point on the direct curve.",
+      "source": "proofs/QuarticSeptic.md#trace-classes-and-elliptic-maps"
+    },
+    {
+      "role": "reported",
+      "statement": "All other W below 128 in the septic Beal family have been excluded.",
+      "source": "proofs/QuarticSecond.md"
+    },
+    {
+      "role": "reported",
+      "statement": "No direct point has normalized abscissa order −10−14n for n≥0.",
+      "source": "proofs/QuarticDyadic.md#descent-to-the-last-possible-half"
+    }
+  ],
+  "claim": "The unique positive triple is (1,1,2). Therefore no primitive positive Beal sum V⁴+Uᵃ=Z⁷ with even Z, a≥3 and sf(Uᵃ)<128 exists at any height.",
+  "connection": "Every prime of W must divide Y in the Beal equation. At 127 the only possible Y is one, completing this entire bounded-squarefree-part family for exponent seven.",
+  "method": "From the unscaled trace obtain v₂((A₁+B₁)/B₁)≥6 away from the reference. The trace square excludes 6 and 7. For any larger finite order one chord with the reference gives a forbidden abscissa. The exact reference forces V²=Y.",
+  "outcome": "proved",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "proofs/QuarticDyadic.md",
+      "scope": "The dyadic trace comparison, exclusion of every other direction, evaluation at the surviving direction, and combination with earlier results."
+    },
+    {
+      "kind": "computation",
+      "covers": "support",
+      "source": "scripts/verify_quartic_dyadic.py",
+      "command": "uv run scripts/verify_quartic_dyadic.py",
+      "domain": "W=127, m=7, index 0 direct, reference 1:−1 and the first two direct entries of data/quartic_second.json under 127. PARI seed 1, cypari2 2.2.4, NumPy 2.5.5 and python-flint 0.9.0.",
+      "scope": "Checks the trace and reference, including the square −T/u, twist precision five, offset precision thirteen and the orders required for both chords."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/QuarticDyadic.lean",
+      "declaration": "Beal.QuarticDyadic.traceOrders",
+      "command": "lake build QuarticDyadic",
+      "scope": "Orders of the unscaled rational trace coefficients."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/QuarticDyadic.lean",
+      "declaration": "Beal.QuarticDyadic.traceDepth",
+      "command": "lake build QuarticDyadic",
+      "scope": "Exclusion of depths six and seven from the normalized trace square."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/QuarticDyadic.lean",
+      "declaration": "Beal.QuarticDyadic.variation",
+      "command": "lake build QuarticDyadic",
+      "scope": "Exact order of the abscissa difference in every remaining disk."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/QuarticDyadic.lean",
+      "declaration": "Beal.QuarticDyadic.chooseChord",
+      "command": "lake build QuarticDyadic",
+      "scope": "One choice of ordinate sign gives order seven."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/QuarticDyadic.lean",
+      "declaration": "Beal.QuarticDyadic.disk",
+      "command": "lake build QuarticDyadic",
+      "scope": "A different slope of finite depth at least eight contradicts noDeep using the two possible chords."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/QuarticDyadic.lean",
+      "declaration": "Beal.QuarticDyadic.onlyDirection",
+      "command": "lake build QuarticDyadic",
+      "scope": "The valuation descent and trace comparison imply A₁+B₁=0 under the stated trace and Kummer hypotheses."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/QuarticDyadic.lean",
+      "declaration": "Beal.QuarticDyadic.reference",
+      "command": "lake build QuarticDyadic",
+      "scope": "The seventh-power identity for the direction 1:−1, with denominators cleared."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/QuarticDyadic.lean",
+      "declaration": "Beal.QuarticDyadic.primitive",
+      "command": "lake build QuarticDyadic",
+      "scope": "Natural-number conclusion from the equation, coprimality and V²=Y."
+    }
+  ],
+  "remaining": "The case W≥128 and the general conjecture are outside the statement. The trace construction, Selmer theory, input computations and the final assembly of the Beal corollary remain outside Lean.",
+  "related": [
+    {
+      "relation": "depends_on",
+      "id": "dyadic-detection-in-the-septic-field"
+    },
+    {
+      "relation": "depends_on",
+      "id": "four-coordinates-on-septic-trace-curves"
+    },
+    {
+      "relation": "depends_on",
+      "id": "unit-obstruction-in-even-quartic-sums"
+    },
+    {
+      "relation": "depends_on",
+      "id": "perfect-powers-in-nine-quartic-trace-fields"
+    }
+  ]
+}

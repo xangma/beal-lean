@@ -1,0 +1,132 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "dyadic-detection-in-the-septic-field",
+  "question": "Can the dyadic place detect every nonzero Selmer class and exclude a progression of abscissa orders?",
+  "source": "proofs/QuarticDyadic.md",
+  "based_on": "3dde1c41ee763fac4ed26d895d0f7fce91747d4d",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Take the direct elliptic curve at W=127, trace index 0, with normalized abscissa X=x/u. Use the integral valuation v(2)=7 on the trace field and its unramified cubic extension at two.",
+      "source": "proofs/QuarticDyadic.md#the-curve-and-the-local-field"
+    },
+    {
+      "role": "reported",
+      "statement": "The direct 2-Selmer group has dimension three over the binary field.",
+      "source": "proofs/QuarticSeptic.md#descent-results"
+    },
+    {
+      "role": "reported",
+      "statement": "Explicit representatives for the reference class and two further direct classes are available.",
+      "source": "proofs/QuarticSecond.md#constructing-the-covers"
+    }
+  ],
+  "claim": "All seven nonzero 2-Selmer classes remain nonzero modulo squares and units congruent to 1 modulo π¹⁰. Every affine global point with v(X)≤−10 has a global half. No affine global point has v(X)=−10−14n for any integer n≥0.",
+  "connection": "This supplies a substitute for a rank computation at 127. Both previous pairings vanished and a finite search had not produced the points needed for a rank-three comparison.",
+  "method": "Divide the representatives by explicit squares so their differences from 1 have distinct odd orders 5,7,9. Project the Kummer class of a deep point to the pair of conjugates. Apply duplication repeatedly and rule out the last integral half by a nonsquare of order three relative to a square.",
+  "outcome": "proved",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "proofs/QuarticDyadic.md",
+      "scope": "Selmer basis, local detection, global halving and induction through the final integral case."
+    },
+    {
+      "kind": "computation",
+      "covers": "support",
+      "source": "scripts/verify_quartic_dyadic.py",
+      "command": "uv run scripts/verify_quartic_dyadic.py",
+      "domain": "W=127, m=7, index 0 direct, reference 1:−1 and the first two direct entries of data/quartic_second.json under 127. PARI seed 1, cypari2 2.2.4, NumPy 2.5.5 and python-flint 0.9.0.",
+      "scope": "Checks local membership again, computes the three normalized differences by valuations, norms and basis coefficients, matches the Lean table and tests all seven products for local nonsquareness."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/QuarticDyadic.lean",
+      "declaration": "Beal.QuarticDyadic.orders",
+      "command": "lake build QuarticDyadic",
+      "scope": "The twelve order evaluations on the reduced coefficient arrays supplied by the replay."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/QuarticDyadic.lean",
+      "declaration": "Beal.QuarticDyadic.oddDefect",
+      "command": "lake build QuarticDyadic",
+      "scope": "An odd order below 14 cannot occur for a square minus one when v(2)=7."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/QuarticDyadic.lean",
+      "declaration": "Beal.QuarticDyadic.separate",
+      "command": "lake build QuarticDyadic",
+      "scope": "The seven products cannot become squares after multiplication by units equal to one modulo π¹⁰."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/QuarticDyadic.lean",
+      "declaration": "Beal.QuarticDyadic.conjugates",
+      "command": "lake build QuarticDyadic",
+      "scope": "The pair of conjugate factors represents the same class, with the normalizing factor removed."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/QuarticDyadic.lean",
+      "declaration": "Beal.QuarticDyadic.tangent",
+      "command": "lake build QuarticDyadic",
+      "scope": "Cubic identity constructing a tangent from square roots of the three factors."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/QuarticDyadic.lean",
+      "declaration": "Beal.QuarticDyadic.halve",
+      "command": "lake build QuarticDyadic",
+      "scope": "Halving from the explicit Kummer alternative, order data and v(X)≤−10."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/QuarticDyadic.lean",
+      "declaration": "Beal.QuarticDyadic.doubling",
+      "command": "lake build QuarticDyadic",
+      "scope": "Normalized numerator of the duplication formula."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/QuarticDyadic.lean",
+      "declaration": "Beal.QuarticDyadic.terminal",
+      "command": "lake build QuarticDyadic",
+      "scope": "Integral obstruction at v(X−7)=1 using the ordinate equation."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/QuarticDyadic.lean",
+      "declaration": "Beal.QuarticDyadic.noDeep",
+      "command": "lake build QuarticDyadic",
+      "scope": "Exclusion of all orders −10−14n by induction under the explicit Inputs hypotheses."
+    }
+  ],
+  "remaining": "Exact Mordell–Weil ranks remain open. The general Selmer upper bound, passage to Kummer representatives, number-field arithmetic and identification of curve operations are external inputs to Lean.",
+  "related": [
+    {
+      "relation": "depends_on",
+      "id": "two-descent-in-five-septic-trace-fields"
+    },
+    {
+      "relation": "depends_on",
+      "id": "second-descent-at-95-and-127"
+    },
+    {
+      "relation": "consults",
+      "id": "eight-septic-cover-searches"
+    }
+  ]
+}

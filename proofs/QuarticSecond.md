@@ -2,6 +2,8 @@
 
 [Rank and exclusion record](../research/records/four-coordinates-on-septic-trace-curves.json) · [Pairing record](../research/records/second-descent-at-95-and-127.json) · [Search record](../research/records/eight-septic-cover-searches.json) · [Replay](../scripts/verify_quartic_second.py) · [Input](../data/quartic_second.json) · [Lean](../lean/QuarticSecond.lean)
 
+**Subsequent result.** [Dyadic descent](QuarticDyadic.md) settles 127 independently of the exact ranks.
+
 **Theorem.** Suppose $V,Y,Z$ are positive integers,
 $$
  V^4+WY^2=Z^7,\qquad \gcd(V,WY)=1,\qquad 2\mid Z.

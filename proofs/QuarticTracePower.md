@@ -2,7 +2,7 @@
 
 [Ramified prime record](../research/records/ramified-exponent-in-quartic-sums.json) · [Power test record](../research/records/perfect-powers-in-nine-quartic-trace-fields.json) · [Replay](../scripts/verify_quartic_power.py) · [Second finite-field calculation](../scripts/check_quartic_projection.py)
 
-**Subsequent result.** [Elliptic Chabauty](QuarticChabauty.md) excludes $W=7,111$ for $m=5$ with arbitrary positive $Y$. The [rank-three argument](QuarticRankThree.md) classifies $W=31,71$ and completes the quintic Beal exclusions for $W<128$ with even target. The [septic descent](QuarticSeptic.md) and [rank-three comparison](QuarticSecond.md) leave only $W=127$ for $m=7$ in that range.
+**Subsequent result.** [Elliptic Chabauty](QuarticChabauty.md) excludes $W=7,111$ for $m=5$ with arbitrary positive $Y$. The [rank-three argument](QuarticRankThree.md) classifies $W=31,71$ and completes the quintic Beal exclusions for $W<128$ with even target. The [septic descent](QuarticSeptic.md), [rank-three comparison](QuarticSecond.md) and [dyadic descent](QuarticDyadic.md) now exclude every $W<128$ for $m=7$ in the same setting.
 
 ## Scope
 

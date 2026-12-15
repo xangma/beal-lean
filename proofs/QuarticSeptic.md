@@ -2,7 +2,7 @@
 
 [Descent record](../research/records/two-descent-in-five-septic-trace-fields.json) · [Exclusion record](../research/records/two-places-on-septic-trace-curves.json) · [Series record](../research/records/integration-of-ramified-logarithm-series.json) · [Replay](../scripts/verify_quartic_septic.py) · [Lean descent](../lean/QuarticSeptic.lean) · [Lean series](../lean/QuarticLogSeries.lean)
 
-**Subsequent result.** [Four local coordinates](QuarticSecond.md) also exclude 15 and 95 for Beal, leaving only 127 in this range.
+**Subsequent result.** [Four local coordinates](QuarticSecond.md) also exclude 15 and 95 for Beal. [Dyadic descent](QuarticDyadic.md) then settles 127.
 
 **Theorem.** Suppose $V,Y,Z$ are positive integers with
 $$
