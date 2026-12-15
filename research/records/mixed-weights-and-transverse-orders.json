@@ -1,0 +1,105 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "mixed-weights-and-transverse-orders",
+  "question": "Can distinct weighted degrees reduce the minimum cost at a prescribed order of vanishing?",
+  "source": "proofs/MixedContact.md",
+  "based_on": "f993a294376197652c54f3580e35e2f9ad34cc7d",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Let X=xʳ,Y=yˢ,H=zᵘ=X+Y with pairwise coprime positive nonunit bases and labels ≥3. Put R=rad(XYH), P=XY, D=PH/R."
+    },
+    {
+      "role": "extra",
+      "statement": "Take pairwise coprime labels and n≥1. Allow arbitrary sums of residual monomials times homogeneous forms in U,V of degrees d≤n. On each form multiplied by its residual value impose depth n at all three divisibilities. Sum the block coefficient maxima in the chart U=X(T+1), V=YT."
+    },
+    {
+      "role": "setting",
+      "statement": "Scale the three variables by the given bases to a,b,c, normalize the polynomial by Dⁿ and take its order at (1,1,1) on Xaʳ+Ybˢ=Hcᵘ. Write τ=(aʳ−bˢ)/H."
+    }
+  ],
+  "claim": "For 0≤k≤n the minimum at order k is Δₖ=PᵏD^(n−k). If the smallest power i of YU−XV in the blocks is k−m with m>0, the cost is at least 2m(H/R)^m Δₖ. A pure leading term Jτᵏ has Rⁱ dividing J. The value J=Rⁱ is attainable when k−i<min(r,s,u).",
+  "connection": "This tests cancellation at a single possible equality without bounding any exponent or base prime. A unit pure leading coefficient costs at least 2kDⁿ for k>0.",
+  "method": "Separate residual weights by CRT. Normalize in an integral transverse coordinate and use a transverse arc. Read the first surviving transverse power as a sum of distinct radial powers and use Newton identities on its positive and negative moments.",
+  "outcome": "proved",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "proofs/MixedContact.md",
+      "scope": "Mixed block model, integral arc lift, power series change of parameters, lower bounds and explicit witnesses."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/MixedContact.lean",
+      "declaration": "Beal.MixedContact.transverse",
+      "command": "lake build MixedContact",
+      "scope": "Integral coordinate identities from the equation and a Bézout pair."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/MixedContact.lean",
+      "declaration": "Beal.MixedContact.direction",
+      "command": "lake build MixedContact",
+      "scope": "Transverse tangent under two Bézout identities."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/MixedContact.lean",
+      "declaration": "Beal.MixedContact.normalize",
+      "command": "lake build MixedContact",
+      "scope": "Scaling of a single basis term."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/MixedContact.lean",
+      "declaration": "Beal.MixedContact.tradeoff",
+      "command": "lake build MixedContact",
+      "scope": "Divisibility and initial cancellation cost for finite polynomial representatives."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/MixedContact.lean",
+      "declaration": "Beal.MixedContact.attain",
+      "command": "lake build MixedContact",
+      "scope": "Leading coefficient on a product of two normalized arc factors."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/MixedContact.lean",
+      "declaration": "Beal.MixedContact.newton",
+      "command": "lake build MixedContact",
+      "scope": "Newton identities for integer lists in signed coefficient form."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/MixedContact.lean",
+      "declaration": "Beal.MixedContact.momentPrice",
+      "command": "lake build MixedContact",
+      "scope": "Length bound on equal-length lists with matching moments and zero on only one side."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/MixedContact.lean",
+      "declaration": "Beal.MixedContact.momentExchange",
+      "command": "lake build MixedContact",
+      "scope": "Cost inequality from the list hypotheses and diagonal bound."
+    }
+  ],
+  "remaining": "No upper bound on H/R follows. CRT, passage from the surface to the coefficient data and construction of integral arcs remain written arguments. Other norms and repeated labels are outside this result.",
+  "related": [
+    {
+      "relation": "depends_on",
+      "id": "three-divisibilities-in-every-degree"
+    }
+  ]
+}

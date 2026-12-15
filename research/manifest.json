@@ -1,16 +1,16 @@
 {
   "summary": {
-    "total_records": 542,
+    "total_records": 545,
     "outcomes": {
       "bounded": 5,
       "inconclusive": 41,
       "open": 42,
-      "proved": 443,
+      "proved": 446,
       "refuted": 11
     },
     "active_cone_counts": {
-      "proofs": 264,
-      "lean": 101,
+      "proofs": 266,
+      "lean": 103,
       "scripts": 155,
       "data": 7
     }
@@ -157,6 +157,7 @@
       "proofs/MiddleBaseLocalization.md",
       "proofs/MiddleRayRanks.md",
       "proofs/MiddleReciprocity19.md",
+      "proofs/MixedContact.md",
       "proofs/MixedOddTarget.md",
       "proofs/MixedPowerAssignments.md",
       "proofs/MixedPrimitiveLists.md",
@@ -197,6 +198,7 @@
       "proofs/QuarticDyadic.md",
       "proofs/QuarticExponentPlace.md",
       "proofs/QuarticInertia.md",
+      "proofs/QuarticJointLift.md",
       "proofs/QuarticKummer.md",
       "proofs/QuarticPairs.md",
       "proofs/QuarticProjectionBounds.md",
@@ -321,6 +323,7 @@
       "lean/LeastBasePrime.lean",
       "lean/MarkedTenSquare.lean",
       "lean/MedianTarget.lean",
+      "lean/MixedContact.lean",
       "lean/MixedOddTarget.lean",
       "lean/MixedTwoDivision.lean",
       "lean/NineteenNineteenNTwoAdic.lean",
@@ -336,6 +339,7 @@
       "lean/QuarticDescent.lean",
       "lean/QuarticDyadic.lean",
       "lean/QuarticInertia.lean",
+      "lean/QuarticJointLift.lean",
       "lean/QuarticKummer.lean",
       "lean/QuarticLocal.lean",
       "lean/QuarticLogSeries.lean",
@@ -6087,6 +6091,14 @@
         {
           "relation": "consults",
           "id": "three-divisibilities-in-every-degree"
+        },
+        {
+          "relation": "consults",
+          "id": "mixed-weights-and-transverse-orders"
+        },
+        {
+          "relation": "consults",
+          "id": "three-inverses-for-a-unit-transverse-derivative"
         }
       ],
       "remaining": "Large base primes can keep the product of (exponent+1) below both support thresholds. In the middle third the smaller summand supplies no fixed power-saving gap. The missing step is a uniform upper bound on log H linear in log rad(ABC) at the required slope on those actual equalities, including treatment of any finite remainder."
@@ -8037,6 +8049,26 @@
       "remaining": "Whether any retained equation admits a global primitive nonunit integer point with both specified large powers is undecided by these tests. The earlier fixed-coefficient finiteness theorem gives no list of the possible exceptional heights."
     },
     {
+      "id": "mixed-weights-and-transverse-orders",
+      "outcome": "proved",
+      "claim": "For 0≤k≤n the minimum at order k is Δₖ=PᵏD^(n−k). If the smallest power i of YU−XV in the blocks is k−m with m>0, the cost is at least 2m(H/R)^m Δₖ. A pure leading term Jτᵏ has Rⁱ dividing J. The value J=Rⁱ is attainable when k−i<min(r,s,u).",
+      "proofs": [
+        "proofs/MixedContact.md"
+      ],
+      "lean": [
+        "lean/MixedContact.lean"
+      ],
+      "scripts": [],
+      "data": [],
+      "related": [
+        {
+          "relation": "depends_on",
+          "id": "three-divisibilities-in-every-degree"
+        }
+      ],
+      "remaining": "No upper bound on H/R follows. CRT, passage from the surface to the coefficient data and construction of integral arcs remain written arguments. Other norms and repeated labels are outside this result."
+    },
+    {
       "id": "mod-three-frobenius-at-the-forced-cube-primes",
       "outcome": "proved",
       "claim": "For every supplied ℓ, the oriented mod-three Frobenius comparison imposes no independent restriction after projective splitting, the multiplicative sign and the elementary cubic residues. In a x³+b y³=U³ the common field of Q(E[3]) and K(∛2,∛a,∛b) is K(∛(4ab)), K=Q(ζ₃). At ℓ≡1 mod 3 the signed transvection digit is −Lℓ(4ab), including zero, with Lℓ the cubic residue character at the same place. At ℓ≡2 mod 3 there is a single symplectic conjugacy class with eigenvalues 1,−1.",
@@ -9393,6 +9425,35 @@
         }
       ],
       "remaining": "Finiteness of the parameter set under both varying global power conditions and the power on C R^d remains open. The transvectant test only excludes a direct Klein-form argument on an individual Fᵢ."
+    },
+    {
+      "id": "paired-cassels-test-for-septic-traces",
+      "outcome": "proved",
+      "claim": "The two coverings share a conic. The product of the two Cassels signs with [z] is given by the local rule of QuarticJointLift using one quadratic étale norm of +7W. A negative product excludes any global trace in this branch.",
+      "proofs": [
+        "proofs/QuarticJointLift.md",
+        "proofs/QuarticKummer.md"
+      ],
+      "lean": [
+        "lean/QuarticJointLift.lean"
+      ],
+      "scripts": [],
+      "data": [],
+      "related": [
+        {
+          "relation": "depends_on",
+          "id": "one-forced-class-on-both-septic-curves"
+        },
+        {
+          "relation": "consults",
+          "id": "second-descent-at-95-and-127"
+        },
+        {
+          "relation": "consults",
+          "id": "perfect-powers-in-nine-quartic-trace-fields"
+        }
+      ],
+      "remaining": "No companion with negative sign is guaranteed. Positive products on the intersection do not establish both lifts. The arithmetic of the local fields and the pairing theorem are used outside Lean."
     },
     {
       "id": "paired-trace-tests-at-moving-prime-levels",
@@ -13423,6 +13484,26 @@
       "data": [],
       "related": [],
       "remaining": "The first case p∤Abc away from the symplectic exclusions of Theorem A (notably the 25 non-CM cells on p≡1,5,7,11,19,23 mod 24 where X⁺_{864*}(p)(ℚ) may have rational points), the 17 surviving primes ≤10000 for p|c (and 36 primes ≤5000 for p|b), the density-0 Open-Image collision set ℰ, and p=11 CM bounds for 27a1/288a1 (without GRH) remain open."
+    },
+    {
+      "id": "three-inverses-for-a-unit-transverse-derivative",
+      "outcome": "proved",
+      "claim": "For every allowed input and depth the minimum cost lies between 2MDⁿ and 7MDⁿ inclusive.",
+      "proofs": [
+        "proofs/MixedContact.md"
+      ],
+      "lean": [
+        "lean/MixedContact.lean"
+      ],
+      "scripts": [],
+      "data": [],
+      "related": [
+        {
+          "relation": "depends_on",
+          "id": "mixed-weights-and-transverse-orders"
+        }
+      ],
+      "remaining": "The argument gives no height estimate or independent upper bound on M. The conversion of the polynomial to integral sums and the assembly using centered representatives are written."
     },
     {
       "id": "three-large-denominators-with-bounded-retained-primes",

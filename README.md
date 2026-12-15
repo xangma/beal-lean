@@ -16,6 +16,8 @@ The aim is to rule out even one isolated equality $X+Y=H$ in three coprime power
 
 For a single primitive equality $X+Y=H$ with $R=\operatorname{rad}(XYH)$, the [three simultaneous divisibility conditions](proofs/ThreeContact.md) have an exact coefficient cost in every degree. Each step in the specified Taylor coefficient norm costs a factor $H/R$. For pairwise coprime labels, evaluating the residual powers of the bases changes only the first diagonal entry. The same minimum is sharp from auxiliary degree eight onward on the remaining inputs. This leaves the height estimate open. [Divisibility record](research/records/three-divisibilities-in-every-degree.json) · [Lean](lean/ThreeContact.lean)
 
+For pairwise coprime labels, [mixing weighted degrees](proofs/MixedContact.md) preserves the minimum at each order in the sum of the block norms. Cancelling $m$ orders costs at least $2m(H/R)^m$ times that minimum. For a unit transverse derivative the minimum lies between $2MD^n$ and $7MD^n$, where $D=XYH/R$ and $M$ measures three modular inverses. [Orders record](research/records/mixed-weights-and-transverse-orders.json) · [Inverse record](research/records/three-inverses-for-a-unit-transverse-derivative.json) · [Lean](lean/MixedContact.lean)
+
 ### Can we bound the difference ratio when the binomial root is missing?
 
 For each base take its largest prime divisor. Choose $U$ where this is smallest and denote that prime by $P_*$. Write $V^k-\varepsilon U^a=\pm Z^m$ with $k\le m$, let $H$ be the largest term, $\rho=\log\operatorname{rad}(UVZ)/\log H$ and $d=\log\operatorname{rad}U$.
@@ -57,6 +59,8 @@ The next comparison left only $W=127$ in this septic family below 128. [Four loc
 **The exclusion now reaches $W<183$.** For the same even-target septic equation with $W<512$, [divided differences of dyadic logarithms](proofs/QuarticUniform.md) bound the total number of distinct triples $(V,Y,Z)$ with $U^a=WY^2$ by nine. Seven pairs $(W,Z\bmod8)$ allow at most one triple each. At $(479,2)$ a second divided difference bounds the count by two. Existence in every row remains undecided. [General criterion](research/records/dyadic-divided-differences-for-septic-traces.json) · [Count record](research/records/nine-septic-triples-below-512.json) · [Lean](lean/QuarticUniform.lean) · [Replay](scripts/verify_quartic_uniform.py)
 
 For a single septic trace, [both elliptic quotients force the same nonzero Kummer class](proofs/QuarticKummer.md). Under the unit, sign and local hypotheses there, this class automatically lies in both 2-Selmer groups for arbitrary eligible $W$. Whether it lifts to both 4-Selmer groups is a separate test for a first global point. [Common class record](research/records/one-forced-class-on-both-septic-curves.json) · [Lean](lean/QuarticKummer.lean)
+
+The [paired Cassels test](proofs/QuarticJointLift.md) compares the two lifts on common companions using a single norm of $+7W$. A negative product excludes a trace in this unit branch. Finding a detecting companion remains open. [Paired test record](research/records/paired-cassels-test-for-septic-traces.json) · [Lean](lean/QuarticJointLift.lean)
 
 For $V^3-U^3=Z^m$ with signed nonunit bases and $m\ge5$ prime, [both cube bases](proofs/QuadraticPhases.md#two-cubes-including-a-target-divisible-by-three) satisfy $\log\log H\le2^{25}\min(\log\operatorname{rad}|U|,\log\operatorname{rad}|V|)$, including $3\mid Z$. [Two-cube record](research/records/double-log-height-for-both-cube-bases.json)
 

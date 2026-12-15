@@ -74,6 +74,18 @@
       "covers": "support",
       "source": "proofs/ThreeContact.md",
       "scope": "For the specified three simultaneous divisibilities, the successive coefficient minima have exact ratio H/R in every degree. Positive-degree sharpness also holds for the stated root blocks above the crossing. This identifies a limitation of a single weighted degree."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "research/records/mixed-weights-and-transverse-orders.json",
+      "scope": "The minimum persists across weights in the stated norm, with an extra moment bound for cancellation."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "research/records/three-inverses-for-a-unit-transverse-derivative.json",
+      "scope": "The minimum for a unit transverse differential is within fixed factors of Dⁿ times the largest of three centered modular inverses."
     }
   ],
   "remaining": "Large base primes can keep the product of (exponent+1) below both support thresholds. In the middle third the smaller summand supplies no fixed power-saving gap. The missing step is a uniform upper bound on log H linear in log rad(ABC) at the required slope on those actual equalities, including treatment of any finite remainder.",
@@ -97,6 +109,14 @@
     {
       "relation": "consults",
       "id": "three-divisibilities-in-every-degree"
+    },
+    {
+      "relation": "consults",
+      "id": "mixed-weights-and-transverse-orders"
+    },
+    {
+      "relation": "consults",
+      "id": "three-inverses-for-a-unit-transverse-derivative"
     }
   ]
 }

@@ -1,0 +1,117 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "three-inverses-for-a-unit-transverse-derivative",
+  "question": "What controls the cost of prescribing one unit transverse derivative?",
+  "source": "proofs/MixedContact.md",
+  "based_on": "f993a294376197652c54f3580e35e2f9ad34cc7d",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Let X=xʳ,Y=yˢ,H=zᵘ=X+Y with pairwise coprime positive nonunit bases and labels ≥3. Put R=rad(XYH), P=XY, D=PH/R."
+    },
+    {
+      "role": "extra",
+      "statement": "Take pairwise coprime labels and n≥1. Allow arbitrary sums of residual monomials times homogeneous forms in U,V of degrees d≤n. On each form multiplied by its residual value impose depth n at all three divisibilities. Sum the block coefficient maxima in the chart U=X(T+1), V=YT."
+    },
+    {
+      "role": "setting",
+      "statement": "Scale the three variables by the given bases to a,b,c, normalize the polynomial by Dⁿ and take its order at (1,1,1) on Xaʳ+Ybˢ=Hcᵘ. Write τ=(aʳ−bˢ)/H."
+    },
+    {
+      "role": "extra",
+      "statement": "Require zero normalized value and differential dτ. Let M be the largest absolute centered residue of H⁻¹ modulo rad X, −X⁻¹ modulo rad Y and X⁻¹ modulo rad H."
+    }
+  ],
+  "claim": "For every allowed input and depth the minimum cost lies between 2MDⁿ and 7MDⁿ inclusive.",
+  "connection": "This reduces the cost up to absolute constants to three arithmetic data of one hypothetical solution under the chosen tests.",
+  "method": "Use the zero radial slope to obtain integral residual averages, reduce the other slope modulo the radicals, then group centered representatives into sign layers and correct by a single degree-one block.",
+  "outcome": "proved",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "proofs/MixedContact.md",
+      "scope": "Both bounds including the integral assembly, simultaneous residue correction and cost of the layers."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/MixedContact.lean",
+      "declaration": "Beal.MixedContact.halfMass",
+      "command": "lake build MixedContact",
+      "scope": "Bound for centered residual sums under zero total mass."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/MixedContact.lean",
+      "declaration": "Beal.MixedContact.radialSlope",
+      "command": "lake build MixedContact",
+      "scope": "Separation of radial and transverse coefficients."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/MixedContact.lean",
+      "declaration": "Beal.MixedContact.residueTest",
+      "command": "lake build MixedContact",
+      "scope": "Three equivalences of divisibility under the specified congruences."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/MixedContact.lean",
+      "declaration": "Beal.MixedContact.changeQ",
+      "command": "lake build MixedContact",
+      "scope": "Shift in the transverse coefficient when changing the linear form."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/MixedContact.lean",
+      "declaration": "Beal.MixedContact.rootPair",
+      "command": "lake build MixedContact",
+      "scope": "Sum of exponents in a pair."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/MixedContact.lean",
+      "declaration": "Beal.MixedContact.correctSlope",
+      "command": "lake build MixedContact",
+      "scope": "Derivative correction identity."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/MixedContact.lean",
+      "declaration": "Beal.MixedContact.layerSum",
+      "command": "lake build MixedContact",
+      "scope": "Two joint bounds for arbitrary finite sums of sign group costs."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/MixedContact.lean",
+      "declaration": "Beal.MixedContact.jointChart",
+      "command": "lake build MixedContact",
+      "scope": "Constant coefficient identity after clearing denominators."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/MixedContact.lean",
+      "declaration": "Beal.MixedContact.seven",
+      "command": "lake build MixedContact",
+      "scope": "Combined budget with the factor seven."
+    }
+  ],
+  "remaining": "The argument gives no height estimate or independent upper bound on M. The conversion of the polynomial to integral sums and the assembly using centered representatives are written.",
+  "related": [
+    {
+      "relation": "depends_on",
+      "id": "mixed-weights-and-transverse-orders"
+    }
+  ]
+}

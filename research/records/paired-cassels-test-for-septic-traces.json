@@ -1,0 +1,144 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "paired-cassels-test-for-septic-traces",
+  "question": "Can both 4-Selmer lifting tests for a single septic trace be compared uniformly?",
+  "source": "proofs/QuarticJointLift.md",
+  "based_on": "f993a294376197652c54f3580e35e2f9ad34cc7d",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Take squarefree W≡7 mod 8, with 7∤W h(ℚ(√−W)). Use the oriented septic field F, real cyclic cubic extension K/F, and the direct and reverse curves of parameters u and Wu."
+    },
+    {
+      "role": "extra",
+      "statement": "Assume a global unit u with the trace sign pattern, prescribed dyadic class [1+z/π²] for z=0,2,4,6 and 2L/u square everywhere over W. At seven require no split place or u square at every place over seven. No global triple or class number one assumption is imposed."
+    },
+    {
+      "role": "reported",
+      "statement": "The trace forces the same nonzero 2-Selmer class [z] on both curves, with common local directions at infinity, two and primes dividing W.",
+      "source": "proofs/QuarticKummer.md"
+    },
+    {
+      "role": "setting",
+      "statement": "Use any companion in the intersection of the two 2-Selmer groups under the cubic root identification."
+    },
+    {
+      "role": "reported",
+      "statement": "The Cassels pairing is computed by the local tangent formula.",
+      "source": "https://arxiv.org/pdf/2302.01640#page=6"
+    },
+    {
+      "role": "reported",
+      "statement": "Its kernel is the image from 4-Selmer.",
+      "source": "https://www.dpmms.cam.ac.uk/~taf1000/papers/casselspairing.pdf#page=3"
+    }
+  ],
+  "claim": "The two coverings share a conic. The product of the two Cassels signs with [z] is given by the local rule of QuarticJointLift using one quadratic étale norm of +7W. A negative product excludes any global trace in this branch.",
+  "connection": "This gives a sufficient second-descent obstruction to a first trace for arbitrary eligible W without a rank hypothesis.",
+  "method": "Compare the root differences and multiply tangent forms modulo squares. At good split places take separate local points and compute the parity of the product via the denominator norm.",
+  "outcome": "proved",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "proofs/QuarticJointLift.md",
+      "scope": "Common conic, compatible choices of norm representatives, local solubility and Hilbert factors, application of the pairing criterion and the scaling issue for supplementary power tests."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/QuarticJointLift.lean",
+      "declaration": "Beal.QuarticJointLift.scales",
+      "command": "lake build QuarticJointLift",
+      "scope": "The two identities relating corresponding roots."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/QuarticJointLift.lean",
+      "declaration": "Beal.QuarticJointLift.commonConic",
+      "command": "lake build QuarticJointLift",
+      "scope": "Transformation of a single conic coordinate."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/QuarticJointLift.lean",
+      "declaration": "Beal.QuarticJointLift.traceModel",
+      "command": "lake build QuarticJointLift",
+      "scope": "Trace values of both homogenizing factors."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/QuarticJointLift.lean",
+      "declaration": "Beal.QuarticJointLift.rootDifference",
+      "command": "lake build QuarticJointLift",
+      "scope": "Positive sign in the root difference comparison."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/QuarticJointLift.lean",
+      "declaration": "Beal.QuarticJointLift.normChange",
+      "command": "lake build QuarticJointLift",
+      "scope": "Norm identities for the denominator change."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/QuarticJointLift.lean",
+      "declaration": "Beal.QuarticJointLift.paired",
+      "command": "lake build QuarticJointLift",
+      "scope": "Product of tangents times the combined factor is square."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/QuarticJointLift.lean",
+      "declaration": "Beal.QuarticJointLift.splitProduct",
+      "command": "lake build QuarticJointLift",
+      "scope": "Product identity for a split quadratic component."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/QuarticJointLift.lean",
+      "declaration": "Beal.QuarticJointLift.exceptionalSeven",
+      "command": "lake build QuarticJointLift",
+      "scope": "Square factor at the exceptional branch."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/QuarticJointLift.lean",
+      "declaration": "Beal.QuarticJointLift.oddScale",
+      "command": "lake build QuarticJointLift",
+      "scope": "Arbitrary odd-power prescription under scaling."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/QuarticJointLift.lean",
+      "declaration": "Beal.QuarticJointLift.projectiveRatio",
+      "command": "lake build QuarticJointLift",
+      "scope": "Invariant ratio under scaling."
+    }
+  ],
+  "remaining": "No companion with negative sign is guaranteed. Positive products on the intersection do not establish both lifts. The arithmetic of the local fields and the pairing theorem are used outside Lean.",
+  "related": [
+    {
+      "relation": "depends_on",
+      "id": "one-forced-class-on-both-septic-curves"
+    },
+    {
+      "relation": "consults",
+      "id": "second-descent-at-95-and-127"
+    },
+    {
+      "relation": "consults",
+      "id": "perfect-powers-in-nine-quartic-trace-fields"
+    }
+  ]
+}
