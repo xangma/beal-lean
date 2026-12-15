@@ -1,0 +1,121 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "two-places-on-septic-trace-curves",
+  "question": "Does comparing the rank-one logarithm at two places exclude the ramified power condition at 47, 79 and one class at 95?",
+  "source": "proofs/QuarticSeptic.md",
+  "based_on": "f02bfbbbc8bfbfb84af4c34fe5b635b09e4c4def",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Positive integers satisfy V⁴+WY²=Z⁷ with gcd(V,WY)=1."
+    },
+    {
+      "role": "extra",
+      "statement": "Take Z even and W=47,79,95. For the Beal corollary impose Uᵃ=WY² with a≥3 and squarefree W<128."
+    },
+    {
+      "role": "reported",
+      "statement": "The direct elliptic curve at trace index 0 has rank one at each of these W.",
+      "source": "proofs/QuarticSeptic.md#descent-results"
+    },
+    {
+      "role": "reported",
+      "statement": "At W=95 the trace symbol survivors require either 7|V and Z≡0 mod 8 or 7∤V and Z≡6 mod 8.",
+      "source": "proofs/QuarticTraceUnits.md#the-finite-symbols"
+    }
+  ],
+  "claim": "For W=47 or 79 one has W∤Y. At W=95, 19|Y forces 7∤V and Z≡6 mod 8. In the primitive even-target Beal equation with m=7, only W=15,95,127 below 128 remain for unrestricted a≥3.",
+  "connection": "The Beal power condition forces each prime of W to divide Y. This eliminates two entire fields and one of two surviving classes at 95 without any exponent or height limit.",
+  "method": "At the simple and ramified places above the largest prime p of W, untwist the direct curve and compare the point with the global reference. The simple logarithm fixes a nonpositive order for the rational multiplier. At the ramified place its ratio with the difference has even order, forcing odd order of the point logarithm and then positive order of the same multiplier.",
+  "outcome": "proved",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "proofs/QuarticSeptic.md",
+      "scope": "Two-place contradiction for every p-divisible Y in each indicated class, including the cases where the multiplier into the formal group is divisible by p."
+    },
+    {
+      "kind": "computation",
+      "covers": "support",
+      "source": "scripts/verify_quartic_septic.py",
+      "command": "uv run scripts/verify_quartic_septic.py",
+      "domain": "The central point (−7/4,7/8) with multiples 43,79,19 at 47,79,19 and the six trace classes of the descent. PARI seed 1, cypari2 2.2.4, NumPy 2.5.5, python-flint 0.9.0.",
+      "scope": "Checks central parameter orders 1,1,2 by exact rational arithmetic, as well as the reference abscissas and trace representatives."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/QuarticSeptic.lean",
+      "declaration": "Beal.QuarticSeptic.change",
+      "command": "lake build QuarticSeptic",
+      "scope": "Factorisation of the difference of abscissas."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/QuarticSeptic.lean",
+      "declaration": "Beal.QuarticSeptic.first",
+      "command": "lake build QuarticSeptic",
+      "scope": "Power expansion over a commutative ring with a square-zero element."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/QuarticSeptic.lean",
+      "declaration": "Beal.QuarticSeptic.offsets",
+      "command": "lake build QuarticSeptic",
+      "scope": "Three nonzero first-order offsets modulo their respective primes."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/QuarticSeptic.lean",
+      "declaration": "Beal.QuarticSeptic.central_orders",
+      "command": "lake build QuarticSeptic",
+      "scope": "Jacobian multiplication on the rescaled curve modulo p³, checking unit numerators and exact denominator orders."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/QuarticSeptic.lean",
+      "declaration": "Beal.QuarticSeptic.two_places",
+      "command": "lake build QuarticSeptic",
+      "scope": "Incompatibility of the local valuation constraints given rational proportionality and the odd order from the nonzero difference."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://www.math.ens.psl.eu/~obenoist/refs/Silverman.pdf#page=145",
+      "scope": "Formal group logarithm and invariant differential, IV.5–6."
+    }
+  ],
+  "remaining": "The remaining W=15,95,127 cases require more than the present rank-one comparison. The global-to-local logarithm argument and the descent inputs are not formalised end to end.",
+  "related": [
+    {
+      "relation": "depends_on",
+      "id": "two-descent-in-five-septic-trace-fields"
+    },
+    {
+      "relation": "depends_on",
+      "id": "integration-of-ramified-logarithm-series"
+    },
+    {
+      "relation": "depends_on",
+      "id": "unit-obstruction-in-even-quartic-sums"
+    },
+    {
+      "relation": "extends",
+      "id": "perfect-powers-in-nine-quartic-trace-fields"
+    },
+    {
+      "relation": "depends_on",
+      "id": "ramified-exponent-in-quartic-sums"
+    },
+    {
+      "relation": "consults",
+      "id": "primitive-quintic-sums-at-31-and-71"
+    }
+  ]
+}

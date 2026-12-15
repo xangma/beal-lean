@@ -1,0 +1,87 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "integration-of-ramified-logarithm-series",
+  "question": "Can the integration loss, divided difference bound and formal logarithm norm estimate be proved in Lean on a ramified disk?",
+  "source": "proofs/QuarticSeptic.md",
+  "based_on": "f02bfbbbc8bfbfb84af4c34fe5b635b09e4c4def",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Use a complete normed ultrametric field, p≥7 prime, 0<ρ<1 and |n|=ρ^(4v_p(n)) for integers n≥3. For a p-adic field take ρ⁴=|p|."
+    },
+    {
+      "role": "extra",
+      "statement": "For the integrated tail assume the derivative coefficient at degree n+2 has norm at most ρ^(2(n+2)). For the formal logarithm assume an invariant differential with integral coefficients, constant term one and vanishing linear term."
+    }
+  ],
+  "claim": "The integrated coefficient at degree n+3 has norm at most ρ^(n+4). The tail converges on the closed unit disk with Lipschitz constant ρ⁴. Adding a quadratic with integral quadratic coefficient gives injectivity on a residue class with unit derivative. The integral of the indicated invariant differential preserves the norm for |t|≤ρ².",
+  "connection": "Supplies the series estimates used to compare elliptic logarithms on the quintic slope disks and in the septic formal group.",
+  "method": "Bound 4v_p(n+3) by n, majorize by a convergent geometric series and pass the ultrametric monomial estimate to the sum. Apply the same calculation to the formal logarithm divided by its parameter.",
+  "outcome": "proved",
+  "evidence": [
+    {
+      "kind": "lean_proof",
+      "covers": "claim",
+      "source": "lean/QuarticLogSeries.lean",
+      "declaration": "Beal.QuarticLogSeries.denominator",
+      "command": "lake build QuarticLogSeries",
+      "scope": "Numerical valuation inequality for every n."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "claim",
+      "source": "lean/QuarticLogSeries.lean",
+      "declaration": "Beal.QuarticLogSeries.integrated",
+      "command": "lake build QuarticLogSeries",
+      "scope": "Norm loss on division by the integer degree."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "claim",
+      "source": "lean/QuarticLogSeries.lean",
+      "declaration": "Beal.QuarticLogSeries.padic_integrated",
+      "command": "lake build QuarticLogSeries",
+      "scope": "Specialisation to the p-adic base field."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "claim",
+      "source": "lean/QuarticLogSeries.lean",
+      "declaration": "Beal.QuarticLogSeries.converges",
+      "command": "lake build QuarticLogSeries",
+      "scope": "Convergence on the closed unit disk."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "claim",
+      "source": "lean/QuarticLogSeries.lean",
+      "declaration": "Beal.QuarticLogSeries.difference",
+      "command": "lake build QuarticLogSeries",
+      "scope": "Uniform divided difference estimate including coincident inputs in Lipschitz form."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "claim",
+      "source": "lean/QuarticLogSeries.lean",
+      "declaration": "Beal.QuarticLogSeries.simple",
+      "command": "lake build QuarticLogSeries",
+      "scope": "Injectivity in the residue class of a unit derivative of the quadratic part."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "claim",
+      "source": "lean/QuarticLogSeries.lean",
+      "declaration": "Beal.QuarticLogSeries.formal_log_norm",
+      "command": "lake build QuarticLogSeries",
+      "scope": "Convergence and norm equality for the specified integrated differential."
+    }
+  ],
+  "remaining": "Identification of each geometric differential and its coefficients with these abstract series still requires a written argument.",
+  "related": [
+    {
+      "relation": "extends",
+      "id": "primitive-quintic-sums-at-31-and-71"
+    }
+  ]
+}

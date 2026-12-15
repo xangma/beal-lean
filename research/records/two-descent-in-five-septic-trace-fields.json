@@ -1,0 +1,182 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "two-descent-in-five-septic-trace-fields",
+  "question": "What are the 2-Selmer dimensions of the two elliptic quotients in the five remaining septic trace fields?",
+  "source": "proofs/QuarticSeptic.md",
+  "based_on": "f02bfbbbc8bfbfb84af4c34fe5b635b09e4c4def",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "For m=7 fix F, L, M and u as in the trace construction. The direct cubic has coefficients 14u,49u²,49u³ below its leading term. The reverse cubic has coefficients −6D,5D²,−D³ with D=Wu."
+    },
+    {
+      "role": "extra",
+      "statement": "Take W=15,47,79,95,127 and all trace classes passing the tests at primes dividing W. Indices are 0 throughout and additionally 3 at 95."
+    },
+    {
+      "role": "reported",
+      "statement": "The trace square class is among the real sign and local symbol survivors. Odd valuations of u occur only over 7 when 7 divides V.",
+      "source": "proofs/QuarticTracePower.md#two-power-conditions-in-one-field"
+    }
+  ],
+  "claim": "In order (15,0),(47,0),(79,0),(95,0),(95,3),(127,0) the direct and reverse 2-Selmer dimension pairs are (3,2),(1,1),(1,1),(1,2),(3,3),(3,3). Every Mordell–Weil rank over F is at least one and at most its corresponding dimension. Five ranks are exactly one.",
+  "connection": "A primitive solution yields points on both elliptic quotients. Rank one makes the ratio of two nonzero elliptic logarithms of global points rational, permitting a comparison across places.",
+  "method": "Factor both cubics over the compositum with the real cubic field of conductor seven. Certify odd class number by a permutation character relation, an interval regulator bound and independent unit square classes. Impose complete real, dyadic and exceptional odd local images, then exhibit a nonzero global Kummer class on every curve. Certified intervals replace a floating-point root ordering that failed at 127.",
+  "outcome": "proved",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "proofs/QuarticSeptic.md",
+      "scope": "Elliptic maps, coverage by the six trace classes, proof of oddness of the degree-21 class numbers, global columns, local images and point lower bounds."
+    },
+    {
+      "kind": "computation",
+      "covers": "support",
+      "source": "scripts/verify_quartic_septic.py",
+      "command": "uv run scripts/verify_quartic_septic.py",
+      "domain": "Five degree-seven fields and five degree-21 composita, six surviving trace representatives, twelve curves, 14 or 16 columns per curve, all real places, the place above two and all exceptional odd places. Regulator and sign enclosures at 900 bits. PARI seed 1, cypari2 2.2.4, NumPy 2.5.5, python-flint 0.9.0.",
+      "scope": "Verifies field arithmetic, unit masks and regulator inequality, local samples and image dimensions, independent PARI matrix ranks, agreement with the Lean rows and a nonsquare point class per curve."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/QuarticSeptic.lean",
+      "declaration": "Beal.QuarticSeptic.roots",
+      "command": "lake build QuarticSeptic",
+      "scope": "Both cubic roots in terms of the real cyclotomic generator."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/QuarticSeptic.lean",
+      "declaration": "Beal.QuarticSeptic.maps",
+      "command": "lake build QuarticSeptic",
+      "scope": "The two elliptic substitutions under the trace, norm and rotation identities."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/QuarticSeptic.lean",
+      "declaration": "Beal.QuarticSeptic.descent15_0_0",
+      "command": "lake build QuarticSeptic",
+      "scope": "Kernel evaluation of the binary elimination for the direct quotient at W and index 15, 0 given the local rows."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/QuarticSeptic.lean",
+      "declaration": "Beal.QuarticSeptic.descent15_0_1",
+      "command": "lake build QuarticSeptic",
+      "scope": "Kernel evaluation of the binary elimination for the reverse quotient at W and index 15, 0 given the local rows."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/QuarticSeptic.lean",
+      "declaration": "Beal.QuarticSeptic.descent47_0_0",
+      "command": "lake build QuarticSeptic",
+      "scope": "Kernel evaluation of the binary elimination for the direct quotient at W and index 47, 0 given the local rows."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/QuarticSeptic.lean",
+      "declaration": "Beal.QuarticSeptic.descent47_0_1",
+      "command": "lake build QuarticSeptic",
+      "scope": "Kernel evaluation of the binary elimination for the reverse quotient at W and index 47, 0 given the local rows."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/QuarticSeptic.lean",
+      "declaration": "Beal.QuarticSeptic.descent79_0_0",
+      "command": "lake build QuarticSeptic",
+      "scope": "Kernel evaluation of the binary elimination for the direct quotient at W and index 79, 0 given the local rows."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/QuarticSeptic.lean",
+      "declaration": "Beal.QuarticSeptic.descent79_0_1",
+      "command": "lake build QuarticSeptic",
+      "scope": "Kernel evaluation of the binary elimination for the reverse quotient at W and index 79, 0 given the local rows."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/QuarticSeptic.lean",
+      "declaration": "Beal.QuarticSeptic.descent95_0_0",
+      "command": "lake build QuarticSeptic",
+      "scope": "Kernel evaluation of the binary elimination for the direct quotient at W and index 95, 0 given the local rows."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/QuarticSeptic.lean",
+      "declaration": "Beal.QuarticSeptic.descent95_0_1",
+      "command": "lake build QuarticSeptic",
+      "scope": "Kernel evaluation of the binary elimination for the reverse quotient at W and index 95, 0 given the local rows."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/QuarticSeptic.lean",
+      "declaration": "Beal.QuarticSeptic.descent95_3_0",
+      "command": "lake build QuarticSeptic",
+      "scope": "Kernel evaluation of the binary elimination for the direct quotient at W and index 95, 3 given the local rows."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/QuarticSeptic.lean",
+      "declaration": "Beal.QuarticSeptic.descent95_3_1",
+      "command": "lake build QuarticSeptic",
+      "scope": "Kernel evaluation of the binary elimination for the reverse quotient at W and index 95, 3 given the local rows."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/QuarticSeptic.lean",
+      "declaration": "Beal.QuarticSeptic.descent127_0_0",
+      "command": "lake build QuarticSeptic",
+      "scope": "Kernel evaluation of the binary elimination for the direct quotient at W and index 127, 0 given the local rows."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/QuarticSeptic.lean",
+      "declaration": "Beal.QuarticSeptic.descent127_0_1",
+      "command": "lake build QuarticSeptic",
+      "scope": "Kernel evaluation of the binary elimination for the reverse quotient at W and index 127, 0 given the local rows."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://www.famaf.unc.edu.ar/~apacetti/papers/2selmer.pdf#page=4",
+      "scope": "Kummer description and local dimensions in section 1."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://pub.math.leidenuniv.nl/~smitbde/papers/2001-desmit-brauerkuroda.pdf#page=1",
+      "scope": "Brauer–Kuroda relations via permutation characters and the class number formula."
+    }
+  ],
+  "remaining": "The seven curves with dimensions two or three have rank bounds only. No rank for the full genus-49 Jacobian is deduced. The field and local image arguments remain outside Lean.",
+  "related": [
+    {
+      "relation": "depends_on",
+      "id": "perfect-powers-in-nine-quartic-trace-fields"
+    },
+    {
+      "relation": "extends",
+      "id": "chabauty-on-quintic-trace-curves"
+    },
+    {
+      "relation": "consults",
+      "id": "rank-three-in-the-last-two-quintic-fields"
+    }
+  ]
+}

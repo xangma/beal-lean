@@ -1,17 +1,17 @@
 {
   "summary": {
-    "total_records": 530,
+    "total_records": 533,
     "outcomes": {
       "bounded": 4,
       "inconclusive": 41,
       "open": 42,
-      "proved": 432,
+      "proved": 435,
       "refuted": 11
     },
     "active_cone_counts": {
-      "proofs": 258,
-      "lean": 94,
-      "scripts": 151,
+      "proofs": 259,
+      "lean": 96,
+      "scripts": 152,
       "data": 5
     }
   },
@@ -200,6 +200,7 @@
       "proofs/QuarticProjectionBounds.md",
       "proofs/QuarticRankThree.md",
       "proofs/QuarticRay.md",
+      "proofs/QuarticSeptic.md",
       "proofs/QuarticSupport.md",
       "proofs/QuarticTraceField.md",
       "proofs/QuarticTracePower.md",
@@ -330,9 +331,11 @@
       "lean/QuarticDescent.lean",
       "lean/QuarticInertia.lean",
       "lean/QuarticLocal.lean",
+      "lean/QuarticLogSeries.lean",
       "lean/QuarticMatrices.lean",
       "lean/QuarticRankThree.lean",
       "lean/QuarticRay.lean",
+      "lean/QuarticSeptic.lean",
       "lean/QuarticSupport.lean",
       "lean/ReciprocalWitnesses.lean",
       "lean/ReciprocalWitnessesV2.lean",
@@ -480,6 +483,7 @@
       "scripts/verify_quartic_power.py",
       "scripts/verify_quartic_range.py",
       "scripts/verify_quartic_rank_three.py",
+      "scripts/verify_quartic_septic.py",
       "scripts/verify_quartic_support.py",
       "scripts/verify_quartic_trace_squares.py",
       "scripts/verify_quartic_trace_support.py",
@@ -6595,6 +6599,26 @@
         }
       ],
       "remaining": "The large-V range with nontrivial class and nonzero offset remains open. Exact phase corrections do not test further cancellation, shared denominators or other auxiliary forms. No claim that a specific offset occurs in a primitive equality."
+    },
+    {
+      "id": "integration-of-ramified-logarithm-series",
+      "outcome": "proved",
+      "claim": "The integrated coefficient at degree n+3 has norm at most ρ^(n+4). The tail converges on the closed unit disk with Lipschitz constant ρ⁴. Adding a quadratic with integral quadratic coefficient gives injectivity on a residue class with unit derivative. The integral of the indicated invariant differential preserves the norm for |t|≤ρ².",
+      "proofs": [
+        "proofs/QuarticSeptic.md"
+      ],
+      "lean": [
+        "lean/QuarticLogSeries.lean"
+      ],
+      "scripts": [],
+      "data": [],
+      "related": [
+        {
+          "relation": "extends",
+          "id": "primitive-quintic-sums-at-31-and-71"
+        }
+      ],
+      "remaining": "Identification of each geometric differential and its coefficients with these abstract series still requires a written argument."
     },
     {
       "id": "inverse-trace-count-on-one-unit-line",
@@ -13633,6 +13657,37 @@
       "remaining": "Prime selection alone leaves both primes unbounded. The subsequent all-height exclusion uses the level of the whole cubic target opposite the deep three-input."
     },
     {
+      "id": "two-descent-in-five-septic-trace-fields",
+      "outcome": "proved",
+      "claim": "In order (15,0),(47,0),(79,0),(95,0),(95,3),(127,0) the direct and reverse 2-Selmer dimension pairs are (3,2),(1,1),(1,1),(1,2),(3,3),(3,3). Every Mordell–Weil rank over F is at least one and at most its corresponding dimension. Five ranks are exactly one.",
+      "proofs": [
+        "proofs/QuarticSeptic.md",
+        "proofs/QuarticTracePower.md"
+      ],
+      "lean": [
+        "lean/QuarticSeptic.lean"
+      ],
+      "scripts": [
+        "scripts/verify_quartic_septic.py"
+      ],
+      "data": [],
+      "related": [
+        {
+          "relation": "depends_on",
+          "id": "perfect-powers-in-nine-quartic-trace-fields"
+        },
+        {
+          "relation": "extends",
+          "id": "chabauty-on-quintic-trace-curves"
+        },
+        {
+          "relation": "consults",
+          "id": "rank-three-in-the-last-two-quintic-fields"
+        }
+      ],
+      "remaining": "The seven curves with dimensions two or three have rank bounds only. No rank for the full genus-49 Jacobian is deduced. The field and local image arguments remain outside Lean."
+    },
+    {
       "id": "two-discriminants-and-partial-coincidences",
       "outcome": "proved",
       "claim": "For each L, log(G_L)/k ≥ Y−(b+2k)T−bC−(k+2)log 2−1_{m|L}log m. Both G_L≥√H if m≥16k² log₂(k) with base two. Also log log H≤100k³d_L+log(25k)+3 log m, hence ≤128k³d_L if R_L>1.",
@@ -13870,6 +13925,49 @@
         }
       ],
       "remaining": "This bounds every reduced label on each non-fourth-power odd term and allows label 4 otherwise. It gives no effective maximum height or bound for the even label by this method. Primes of depth 2 modulo 4 need not occur in sf(XYH). The stronger squarefree-part problem, growing P₄ and exclusion of isolated equalities remain open."
+    },
+    {
+      "id": "two-places-on-septic-trace-curves",
+      "outcome": "proved",
+      "claim": "For W=47 or 79 one has W∤Y. At W=95, 19|Y forces 7∤V and Z≡6 mod 8. In the primitive even-target Beal equation with m=7, only W=15,95,127 below 128 remain for unrestricted a≥3.",
+      "proofs": [
+        "proofs/QuarticSeptic.md",
+        "proofs/QuarticTraceUnits.md"
+      ],
+      "lean": [
+        "lean/QuarticSeptic.lean"
+      ],
+      "scripts": [
+        "scripts/verify_quartic_septic.py"
+      ],
+      "data": [],
+      "related": [
+        {
+          "relation": "depends_on",
+          "id": "two-descent-in-five-septic-trace-fields"
+        },
+        {
+          "relation": "depends_on",
+          "id": "integration-of-ramified-logarithm-series"
+        },
+        {
+          "relation": "depends_on",
+          "id": "unit-obstruction-in-even-quartic-sums"
+        },
+        {
+          "relation": "extends",
+          "id": "perfect-powers-in-nine-quartic-trace-fields"
+        },
+        {
+          "relation": "depends_on",
+          "id": "ramified-exponent-in-quartic-sums"
+        },
+        {
+          "relation": "consults",
+          "id": "primitive-quintic-sums-at-31-and-71"
+        }
+      ],
+      "remaining": "The remaining W=15,95,127 cases require more than the present rank-one comparison. The global-to-local logarithm argument and the descent inputs are not formalised end to end."
     },
     {
       "id": "two-power-height-bound",
