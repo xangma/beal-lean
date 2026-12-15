@@ -3,18 +3,33 @@
   "schema_version": 2,
   "id": "least-largest-base-prime-at-positive-radical-exponent",
   "question": "How large must the largest prime of each base be in terms of the radical exponent?",
-  "source": "Results.md#limits-of-discarding-primes",
+  "source": "proofs/MordellUnits.md#the-least-of-the-largest-base-primes",
   "based_on": "57d35d8cf7a9502df9817d287923057150a2c85c",
   "hypotheses": [
     {
       "role": "setting",
       "statement": "Any least-height primitive three-power sum X+Y=H with independent reduced labels and nonunit bases. Write ρ=log rad(XYH)/log H and P* for the least of the three largest base primes. Use the actual ρ, with no positive lower bound assumed."
+    },
+    {
+      "role": "reported",
+      "statement": "Use the Siegel clause of EffectiveMordellSharp.AllDegrees, checked in MIT project 06, as an external premise.",
+      "source": "https://math.mit.edu/~drew/alpoge-anon-claude/project-06/index.html#EffectiveMordellSharpProvedB"
+    },
+    {
+      "role": "reported",
+      "statement": "The signed exponent bound gives log m≤680 k²d.",
+      "source": "proofs/LeastBasePrime.md#the-cost-of-the-other-exponent"
+    },
+    {
+      "role": "reported",
+      "statement": "For the alternative bound use log m≤300 k(d+log k).",
+      "source": "proofs/PrimeDegreeLattice.md#consequence-for-the-triple-logarithm"
     }
   ],
-  "claim": "Do effective absolute C,A>0 give log log H ≤ C ρ^(−A) P*? Test the signed polynomial estimates for an arbitrary chosen base and give the strongest explicit uniform substitute if they fall short.",
+  "claim": "Under these inputs log log H ≤ 2^429 ρ^(−2) P* for any such equation, even without minimality. Also log log H ≤ 2^423 + 2^70 ρ^(−1)(P*+log(4/ρ)).",
   "connection": "This would force large primes on every term where discarding primes fails at positive radical exponent. It would bound height for bounded P* and ρ bounded below, leaving simultaneous growth and small ρ open.",
-  "method": "Use R₀=rad U for a chosen term U^a. Either log R₀≥(ρ/2)log H or the smaller companion degree k is below 4/ρ. In the latter case the signed superelliptic estimates control log m for the other companion exponent m, and their log log H estimate costs m³. The field of two roots gives a separate cost of m² times a logarithm. Measure the fraction Δ of the log radical outside its largest contributor to identify when m can also be bounded. Compare two conjugates of a single trace unit using the smaller field for the generating group and the ramification restriction for the regulator.",
-  "outcome": "open",
+  "method": "Use R₀=rad U for a chosen term U^a. Either log R₀≥(ρ/2)log H or the smaller companion degree k is below 4/ρ. In the latter case the signed superelliptic estimates control log m for the other companion exponent m, and their log log H estimate costs m³. The field of two roots gives a separate cost of m² times a logarithm. Measure the fraction Δ of the log radical outside its largest contributor to identify when m can also be bounded. Compare two conjugates of a single trace unit using the smaller field for the generating group and the ramification restriction for the regulator. Apply the Siegel estimate to the invertible fractional linear transform of x and recover V/α. Use the earlier exponent bounds to eliminate log m.",
+  "outcome": "proved",
   "evidence": [
     {
       "kind": "written_proof",
@@ -57,9 +72,47 @@
       "covers": "support",
       "source": "proofs/TraceUnitHeight.md",
       "scope": "All reduced labels give log log H≤2^10 k²m(d+log(km)) and the cost of radical concentration is now inverse linear. The full group retains a rank cost growing with m."
+    },
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "proofs/MordellUnits.md",
+      "scope": "Height recovery and both prime bounds for all reduced signatures using the indicated inputs."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/MordellUnits.lean",
+      "command": "lake build MordellUnits",
+      "declaration": "Beal.MordellUnits.transform",
+      "scope": "Complement and inverse of the fractional linear transform."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/MordellUnits.lean",
+      "command": "lake build MordellUnits",
+      "declaration": "Beal.MordellUnits.recover",
+      "scope": "Recover the parameter from the factor ratio."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/MordellUnits.lean",
+      "command": "lake build MordellUnits",
+      "declaration": "Beal.MordellUnits.primeBound",
+      "scope": "Small companion case of the double logarithm."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/MordellUnits.lean",
+      "command": "lake build MordellUnits",
+      "declaration": "Beal.MordellUnits.linearCost",
+      "scope": "Numerical alternative from the linear exponent estimate."
     }
   ],
-  "remaining": "The unrestricted double logarithm stays open when one companion carries nearly all the log radical, the larger companion label grows, and no three factors at the minimizing base share an mth-power class. A height estimate for the difference ratio in growing fields would suffice.",
+  "remaining": "The external theorem and number field steps have not been linked in Lean. P* may grow and ρ may tend to zero.",
   "related": [
     {
       "relation": "consults",

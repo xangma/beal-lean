@@ -1,0 +1,145 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "eight-variables-for-three-powers",
+  "question": "How much can three exact powers reduce the rational abc transfer threshold?",
+  "source": "proofs/AbcPowerSlots.md",
+  "based_on": "ee2ed476a437285b938406cc3b79b5619cdbf836",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Any positive primitive X+Y=H in powers of labels pᵢ≥3 with reciprocal sum at most 71/105. No upper limit on labels, bases or prime multiplicities."
+    },
+    {
+      "role": "reported",
+      "statement": "The surviving reduced signatures have this reciprocal sum restriction.",
+      "source": "proofs/FullConjecture.md#a-height-estimate-that-would-suffice"
+    },
+    {
+      "role": "reported",
+      "statement": "Use the intermediate project 11 results w794403 in P/M51623 and the two certificate statements w834351 and w747859 of P/M41697 instantiated as in P/M51623.",
+      "source": "https://math.mit.edu/~drew/alpoge-anon-claude/source/index.html"
+    }
+  ],
+  "claim": "Given those inputs, log H < 2^566650160705141222176432 and H < 2^(2^(2^79)). At the same numerical parameters, log₂ of the sufficient transfer threshold exceeds 2^82 before variable compression and lies between 2^75 and 2^79 afterwards.",
+  "connection": "This lowers the earlier all-signature cutoff from the rational abc statement. The argument uses the exact power on each term.",
+  "method": "Factor each term as W U^d with d≤512. Specialize unused Witt variables to 1 after obtaining the certificate. Check both stages with eight live variables at depth 512 and bound the unrounded transfer formula.",
+  "outcome": "proved",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "proofs/AbcPowerSlots.md",
+      "scope": "Conditional specialization including the submodule map, height contradiction and conversion to height."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://math.mit.edu/~drew/alpoge-anon-claude/source/tarballs.sha256",
+      "scope": "Parts 10 and 11 of the 12 December 2026 release, both SHA-256 sums verified. Source inspection of project 11 without a local build."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/AbcPowerSlots.lean",
+      "command": "lake build AbcPowerSlots",
+      "declaration": "Beal.AbcPowerSlots.slot",
+      "scope": "Integer factor allocation and remainder estimate for arbitrary labels."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/AbcPowerSlots.lean",
+      "command": "lake build AbcPowerSlots",
+      "declaration": "Beal.AbcPowerSlots.split",
+      "scope": "Power identity."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/AbcPowerSlots.lean",
+      "command": "lake build AbcPowerSlots",
+      "declaration": "Beal.AbcPowerSlots.sumCost",
+      "scope": "Total cost over all patterns of long labels."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/AbcPowerSlots.lean",
+      "command": "lake build AbcPowerSlots",
+      "declaration": "Beal.AbcPowerSlots.stageZero",
+      "scope": "First normalized inequality."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/AbcPowerSlots.lean",
+      "command": "lake build AbcPowerSlots",
+      "declaration": "Beal.AbcPowerSlots.stageOne",
+      "scope": "Second normalized inequality."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/AbcPowerSlots.lean",
+      "command": "lake build AbcPowerSlots",
+      "declaration": "Beal.AbcPowerSlots.volume",
+      "scope": "Harmonic and exponential inequality for the certificate."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/AbcPowerSlots.lean",
+      "command": "lake build AbcPowerSlots",
+      "declaration": "Beal.AbcPowerSlots.budget",
+      "scope": "Integer arithmetic for the last exponent."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/AbcPowerSlots.lean",
+      "command": "lake build AbcPowerSlots",
+      "declaration": "Beal.AbcPowerSlots.auxiliaryK",
+      "scope": "Dyadic bound for k including the factorial."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/AbcPowerSlots.lean",
+      "command": "lake build AbcPowerSlots",
+      "declaration": "Beal.AbcPowerSlots.logarithms",
+      "scope": "Two small logarithm parameters."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/AbcPowerSlots.lean",
+      "command": "lake build AbcPowerSlots",
+      "declaration": "Beal.AbcPowerSlots.transferBound",
+      "scope": "Symbolic bound of the expanded transfer formula."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/AbcPowerSlots.lean",
+      "command": "lake build AbcPowerSlots",
+      "declaration": "Beal.AbcPowerSlots.height",
+      "scope": "Last logarithmic step conditional on the transfer contradiction."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/AbcPowerSlots.lean",
+      "command": "lake build AbcPowerSlots",
+      "declaration": "Beal.AbcPowerSlots.lowerCosts",
+      "scope": "Numerical lower products for the fixed transfer formula at eight and 1541 variables."
+    }
+  ],
+  "remaining": "The Witt specialization remains a written deduction. The finite interval starting at 2^80 is far beyond the published search.",
+  "related": [
+    {
+      "id": "rational-abc-cutoff-for-beal",
+      "relation": "extends"
+    }
+  ]
+}

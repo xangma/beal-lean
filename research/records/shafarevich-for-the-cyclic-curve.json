@@ -1,0 +1,50 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "shafarevich-for-the-cyclic-curve",
+  "question": "Does effective Shafarevich apply directly to the four-point construction?",
+  "source": "proofs/MordellUnits.md#what-shafarevich-controls",
+  "based_on": "ee2ed476a437285b938406cc3b79b5619cdbf836",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Use the primitive Jacobian factor of the four-point cyclic family over the rationals with the stated good reduction outside 2rsu."
+    },
+    {
+      "role": "reported",
+      "statement": "EffectiveShafarevich.Statement is a small model theorem for smooth proper curves of genus at least two.",
+      "source": "https://math.mit.edu/~drew/alpoge-anon-claude/project-02/index.html#EffectiveShafarevichProved"
+    }
+  ],
+  "claim": "Test whether the known reduction data directly yield a height bound for the marked parameter via this model theorem.",
+  "connection": "A positive result could allow a fixed-signature search without the earlier endomorphism hypotheses.",
+  "method": "Compare the exact reduction hypotheses and unmarked output with the abelian factor and parameter in the existing proof.",
+  "outcome": "inconclusive",
+  "evidence": [
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "https://math.mit.edu/~drew/alpoge-anon-claude/project-02/logs/EffectiveShafarevich.lean",
+      "scope": "Definitions of SmoothCurve, IsGoodOutside and SmallModel."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "proofs/CyclicCoverReduction.md",
+      "scope": "The abelian factor with controlled reduction."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "proofs/MordellUnits.md#what-shafarevich-controls",
+      "scope": "Hypothesis mismatch and a fixed genus-two example."
+    }
+  ],
+  "remaining": "Good reduction of the full curve and recovery from unmarked models have not been established.",
+  "related": [
+    {
+      "id": "mordell-for-quartic-traces",
+      "relation": "consults"
+    }
+  ]
+}

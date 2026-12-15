@@ -1,16 +1,16 @@
 {
   "summary": {
-    "total_records": 552,
+    "total_records": 555,
     "outcomes": {
       "bounded": 5,
-      "inconclusive": 41,
-      "open": 42,
-      "proved": 453,
+      "inconclusive": 42,
+      "open": 40,
+      "proved": 457,
       "refuted": 11
     },
     "active_cone_counts": {
-      "proofs": 271,
-      "lean": 108,
+      "proofs": 273,
+      "lean": 110,
       "scripts": 156,
       "data": 7
     }
@@ -18,6 +18,7 @@
   "active_file_cone": {
     "proofs": [
       "proofs/AbcExplicit.md",
+      "proofs/AbcPowerSlots.md",
       "proofs/AbcProbeBudget.md",
       "proofs/AdaptedFrey.md",
       "proofs/AllThreeTotalFailure.md",
@@ -166,6 +167,7 @@
       "proofs/MixedTwoDivision.md",
       "proofs/ModularDegree.md",
       "proofs/ModularityBridge.md",
+      "proofs/MordellUnits.md",
       "proofs/MovingPrimePlus.md",
       "proofs/MovingPrimeRunge.md",
       "proofs/MovingSupportRunge.md",
@@ -291,6 +293,7 @@
     ],
     "lean": [
       "lean/AbcExplicit.lean",
+      "lean/AbcPowerSlots.lean",
       "lean/AbcProbeBudget.lean",
       "lean/AllThreeTotalFailure.lean",
       "lean/Beal.lean",
@@ -333,6 +336,7 @@
       "lean/MixedContact.lean",
       "lean/MixedOddTarget.lean",
       "lean/MixedTwoDivision.lean",
+      "lean/MordellUnits.lean",
       "lean/NineteenNineteenNTwoAdic.lean",
       "lean/OddCompanionWitness.lean",
       "lean/OddMultiplicityHeight.lean",
@@ -3895,6 +3899,27 @@
       "remaining": "No exhaustive height search or rank conclusion follows. New directions, higher descent or other global restrictions are needed at 127."
     },
     {
+      "id": "eight-variables-for-three-powers",
+      "outcome": "proved",
+      "claim": "Given those inputs, log H < 2^566650160705141222176432 and H < 2^(2^(2^79)). At the same numerical parameters, log₂ of the sufficient transfer threshold exceeds 2^82 before variable compression and lies between 2^75 and 2^79 afterwards.",
+      "proofs": [
+        "proofs/AbcPowerSlots.md",
+        "proofs/FullConjecture.md"
+      ],
+      "lean": [
+        "lean/AbcPowerSlots.lean"
+      ],
+      "scripts": [],
+      "data": [],
+      "related": [
+        {
+          "id": "rational-abc-cutoff-for-beal",
+          "relation": "extends"
+        }
+      ],
+      "remaining": "The Witt specialization remains a written deduction. The finite interval starting at 2^80 is far beyond the published search."
+    },
+    {
       "id": "eleven-eleven-p-cm-reduction-and-all-prime-second-case",
       "outcome": "proved",
       "claim": "Unconditionally on Darmon's Cartan Conjecture, GRH, and abc: (Theorem 1) for every prime p∉{2,3,11}, any nontrivial primitive integer solution (a,b,c) to a¹¹+b¹¹=c^p satisfies ρ̄_{J₁₁(a,b),𝔭} ≃ ρ̄_{J₀,𝔓} ⊗ χ over 𝔽̄_p for some prime 𝔓|p of K=ℚ(ζ₁₁)^+ and χ∈{1, χ_{-1}|_{G_K}} (with χ=1 when normalized to a≡0 mod 2, b≡1 mod 4); (Theorem 2) for every prime p≥2 (zero exceptions), a¹¹+b¹¹=c^p has no nontrivial primitive integer solution satisfying p|c (hence for composite n≥2, gcd(n,c)=1, and combined with four-divides-ab-for-11-11-n, every remaining primitive solution to a¹¹+b¹¹=c^n satisfies 4|ab and gcd(22n,c)=1).",
@@ -6138,6 +6163,7 @@
       "claim": "Every such equality with H≥2^80 satisfies H^6≤2^96 R^7. All exponent labels, base prime divisors and their multiplicities are allowed to vary.",
       "proofs": [
         "proofs/AbcExplicit.md",
+        "proofs/AbcPowerSlots.md",
         "proofs/BalancedOutsidePrimes.md",
         "proofs/FullConjecture.md",
         "proofs/PerfectPowerGap.md",
@@ -6192,6 +6218,10 @@
         {
           "relation": "consults",
           "id": "rational-abc-cutoff-for-beal"
+        },
+        {
+          "id": "eight-variables-for-three-powers",
+          "relation": "consults"
         }
       ],
       "remaining": "Large base primes can keep the product of (exponent+1) below both support thresholds. In the middle third the smaller summand supplies no fixed power-saving gap. The missing step is a uniform upper bound on log H linear in log rad(ABC) at the required slope on those actual equalities, including treatment of any finite remainder."
@@ -7506,17 +7536,21 @@
     },
     {
       "id": "least-largest-base-prime-at-positive-radical-exponent",
-      "outcome": "open",
-      "claim": "Do effective absolute C,A>0 give log log H ≤ C ρ^(−A) P*? Test the signed polynomial estimates for an arbitrary chosen base and give the strongest explicit uniform substitute if they fall short.",
+      "outcome": "proved",
+      "claim": "Under these inputs log log H ≤ 2^429 ρ^(−2) P* for any such equation, even without minimality. Also log log H ≤ 2^423 + 2^70 ρ^(−1)(P*+log(4/ρ)).",
       "proofs": [
         "proofs/BinomialDifferenceUnits.md",
         "proofs/BinomialUnitHeight.md",
         "proofs/GlobalRootHeight.md",
         "proofs/LeastBasePrime.md",
         "proofs/MedianBasePrime.md",
+        "proofs/MordellUnits.md",
+        "proofs/PrimeDegreeLattice.md",
         "proofs/TraceUnitHeight.md"
       ],
-      "lean": [],
+      "lean": [
+        "lean/MordellUnits.lean"
+      ],
       "scripts": [],
       "data": [],
       "related": [
@@ -7541,7 +7575,7 @@
           "id": "height-from-one-base-with-varying-companion-exponents"
         }
       ],
-      "remaining": "The unrestricted double logarithm stays open when one companion carries nearly all the log radical, the larger companion label grows, and no three factors at the minimizing base share an mth-power class. A height estimate for the difference ratio in growing fields would suffice."
+      "remaining": "The external theorem and number field steps have not been linked in Lean. P* may grow and ρ may tend to zero."
     },
     {
       "id": "level-129-frey-congruence-index",
@@ -8226,6 +8260,30 @@
         }
       ],
       "remaining": "The product bound selects no class modulo three. Compatibility in the joint field gives no new elimination of an actual cube-base prime. At every prime label p≥5 the same ℓ is still a retained witness. A contradiction there requires a different prime divisor of the p-labelled base in the forbidden set for the actual coefficients. No absolute height bound follows."
+    },
+    {
+      "id": "mordell-for-quartic-traces",
+      "outcome": "proved",
+      "claim": "Given the stated theorem, log H is bounded by the explicit affine function of log W in the note for each m. The squarefree polynomial has degree m−1 and the field degree is at most 2m.",
+      "proofs": [
+        "proofs/MordellUnits.md"
+      ],
+      "lean": [
+        "lean/MordellUnits.lean"
+      ],
+      "scripts": [],
+      "data": [],
+      "related": [
+        {
+          "id": "detecting-companions-on-the-septic-quotients",
+          "relation": "consults"
+        },
+        {
+          "id": "unit-obstruction-in-even-quartic-sums",
+          "relation": "consults"
+        }
+      ],
+      "remaining": "Growing m or W is uncontrolled. The field and external curve height statements are written inputs."
     },
     {
       "id": "moving-target-prime-dividing-a-cubic-companion",
@@ -12180,6 +12238,25 @@
       "remaining": "The set of divisors can grow with p. The cutoff is unevaluated and does not determine the remaining primitive solutions."
     },
     {
+      "id": "shafarevich-for-the-cyclic-curve",
+      "outcome": "inconclusive",
+      "claim": "Test whether the known reduction data directly yield a height bound for the marked parameter via this model theorem.",
+      "proofs": [
+        "proofs/CyclicCoverReduction.md",
+        "proofs/MordellUnits.md"
+      ],
+      "lean": [],
+      "scripts": [],
+      "data": [],
+      "related": [
+        {
+          "id": "mordell-for-quartic-traces",
+          "relation": "consults"
+        }
+      ],
+      "remaining": "Good reduction of the full curve and recovery from unmarked models have not been established."
+    },
+    {
       "id": "shared-exponent-on-two-whole-terms",
       "outcome": "inconclusive",
       "claim": "Every least-height equality satisfying the extra hypothesis has gcd(Mᵢ,Mⱼ)>2 for some pair. Equivalently two whole terms admit a common reduced exponent, either 4 or an odd prime.",
@@ -14885,8 +14962,8 @@
     },
     {
       "id": "uniform-height-for-binomial-difference-units",
-      "outcome": "open",
-      "claim": "Are there effective absolute C₀,b>0 such that every input on the missing-root branch admits a choice of x,y with log(1+h(t)) ≤ C₀ k^b d + C₀ log m?",
+      "outcome": "proved",
+      "claim": "Under the stated inputs every choice of roots satisfies log(1+h(t))≤2^422+2^57(d+log(km)), hence the requested bound with b=1, C₀=2^425. No missing-root assumption is needed.",
       "proofs": [
         "proofs/BinomialDifferenceUnits.md",
         "proofs/BinomialHeightGap.md",
@@ -14904,13 +14981,16 @@
         "proofs/InverseTraceCount.md",
         "proofs/InverseTraceLine.md",
         "proofs/LeastBasePrime.md",
+        "proofs/MordellUnits.md",
         "proofs/RankOneCubicRatio.md",
         "proofs/SingleBinomialApproximation.md",
         "proofs/SmallTraceGroups.md",
         "proofs/TraceOrbit.md",
         "proofs/TraceUnitHeight.md"
       ],
-      "lean": [],
+      "lean": [
+        "lean/MordellUnits.lean"
+      ],
       "scripts": [],
       "data": [],
       "related": [
@@ -15007,7 +15087,7 @@
           "id": "ramified-cubic-unit-exclusions"
         }
       ],
-      "remaining": "The small target need not come with the local precision required of an auxiliary representative. The cubic unit family still needs its special radicand. Nonzero phases can survive at 23. Counts and height gaps leave a single large point possible. For the small target, an effective saving from coefficient m to m−1 on h(y) with error exp(C k^b d+C log m) would suffice. An independent upper bound on the height of one nontorsion element in the saturated orbit or on the normalized orbit covolume is missing. Optimizing generators alone leaves the original unknown height. A further argument would still be needed when all base supports grow."
+      "remaining": "The external theorem and number field steps have not been replayed locally. This estimate allows growth of all three prime supports."
     },
     {
       "id": "uniqueness-of-large-binomial-ratios",

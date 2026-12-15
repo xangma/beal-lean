@@ -1,0 +1,58 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "mordell-for-quartic-traces",
+  "question": "What height estimate does effective Mordell give for the even quartic descent?",
+  "source": "proofs/MordellUnits.md#a-smaller-field-for-the-quartic-descent",
+  "based_on": "ee2ed476a437285b938406cc3b79b5619cdbf836",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Positive V⁴+WY²=Z^m=H with Z even, W squarefree, gcd(V,WY)=1 and m≥7 an odd prime. No condition on the class number."
+    },
+    {
+      "role": "reported",
+      "statement": "Use EffectiveMordellSharp.Special, Superelliptic clause.",
+      "source": "https://math.mit.edu/~drew/alpoge-anon-claude/project-03/index.html#EffectiveMordellSharpProvedA"
+    }
+  ],
+  "claim": "Given the stated theorem, log H is bounded by the explicit affine function of log W in the note for each m. The squarefree polynomial has degree m−1 and the field degree is at most 2m.",
+  "connection": "Includes a sextic over a field of degree at most 14 for m=7. It also applies to relaxed solutions missing W∣Y.",
+  "method": "Use the real trace and a fractional linear variable. Adjoin a square root of twice the trace, bound ramification and apply the superelliptic estimate.",
+  "outcome": "proved",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "proofs/MordellUnits.md#a-smaller-field-for-the-quartic-descent",
+      "scope": "Field, discriminant, squarefree curve, and explicit height estimate for every indicated m."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/MordellUnits.lean",
+      "command": "lake build MordellUnits",
+      "declaration": "Beal.MordellUnits.sextic",
+      "scope": "Even terms of the seventh-power sum."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/MordellUnits.lean",
+      "command": "lake build MordellUnits",
+      "declaration": "Beal.MordellUnits.seventh",
+      "scope": "Point identity for the seventh-power specialization."
+    }
+  ],
+  "remaining": "Growing m or W is uncontrolled. The field and external curve height statements are written inputs.",
+  "related": [
+    {
+      "id": "detecting-companions-on-the-septic-quotients",
+      "relation": "consults"
+    },
+    {
+      "id": "unit-obstruction-in-even-quartic-sums",
+      "relation": "consults"
+    }
+  ]
+}
