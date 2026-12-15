@@ -86,6 +86,12 @@
       "covers": "support",
       "source": "research/records/three-inverses-for-a-unit-transverse-derivative.json",
       "scope": "The minimum for a unit transverse differential is within fixed factors of Dⁿ times the largest of three centered modular inverses."
+    },
+    {
+      "kind": "reference",
+      "covers": "support",
+      "source": "research/records/height-from-the-three-inverse-residues.json",
+      "scope": "Effective height in the primes left in an inverse and its shifted product, even for varying labels. The squarefree factor in the shifted product is uncontrolled."
     }
   ],
   "remaining": "Large base primes can keep the product of (exponent+1) below both support thresholds. In the middle third the smaller summand supplies no fixed power-saving gap. The missing step is a uniform upper bound on log H linear in log rad(ABC) at the required slope on those actual equalities, including treatment of any finite remainder.",
@@ -117,6 +123,10 @@
     {
       "relation": "consults",
       "id": "three-inverses-for-a-unit-transverse-derivative"
+    },
+    {
+      "relation": "consults",
+      "id": "height-from-the-three-inverse-residues"
     }
   ]
 }

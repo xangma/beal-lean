@@ -1,16 +1,16 @@
 {
   "summary": {
-    "total_records": 545,
+    "total_records": 547,
     "outcomes": {
       "bounded": 5,
       "inconclusive": 41,
       "open": 42,
-      "proved": 446,
+      "proved": 448,
       "refuted": 11
     },
     "active_cone_counts": {
-      "proofs": 266,
-      "lean": 103,
+      "proofs": 268,
+      "lean": 105,
       "scripts": 155,
       "data": 7
     }
@@ -132,6 +132,7 @@
       "proofs/HigherYaoQuotients.md",
       "proofs/HilbertSources.md",
       "proofs/IntrinsicFactorMultipliers.md",
+      "proofs/InverseHeight.md",
       "proofs/InverseTraceCount.md",
       "proofs/InverseTraceLine.md",
       "proofs/JointCuspRunge.md",
@@ -200,6 +201,7 @@
       "proofs/QuarticInertia.md",
       "proofs/QuarticJointLift.md",
       "proofs/QuarticKummer.md",
+      "proofs/QuarticLocalPair.md",
       "proofs/QuarticPairs.md",
       "proofs/QuarticProjectionBounds.md",
       "proofs/QuarticRankThree.md",
@@ -319,6 +321,7 @@
       "lean/HeightBaseFrobenius.lean",
       "lean/HigherYaoQuotients.lean",
       "lean/IntrinsicFactorMultipliers.lean",
+      "lean/InverseHeight.lean",
       "lean/JointRemainderTraces.lean",
       "lean/LeastBasePrime.lean",
       "lean/MarkedTenSquare.lean",
@@ -342,6 +345,7 @@
       "lean/QuarticJointLift.lean",
       "lean/QuarticKummer.lean",
       "lean/QuarticLocal.lean",
+      "lean/QuarticLocalPair.lean",
       "lean/QuarticLogSeries.lean",
       "lean/QuarticMatrices.lean",
       "lean/QuarticRankThree.lean",
@@ -1990,6 +1994,35 @@
         }
       ],
       "remaining": "A prime witness may equal the designated prime label and may change with the label. Its valuation is divisible by the label on its own term. Equalities with G=1 or 2 and arbitrary height remain open for Beal."
+    },
+    {
+      "id": "common-local-images-for-the-paired-descent",
+      "outcome": "proved",
+      "claim": "From either 2-Selmer space, I is cut out by zero localization at the t specified degree-one places and the other dyadic condition. Its codimension is at most 2t+d. When t=d=0 the groups coincide. At common dimension one the paired sign is always positive, and at dimension two a single independent companion decides the product test.",
+      "proofs": [
+        "proofs/QuarticKummer.md",
+        "proofs/QuarticLocalPair.md"
+      ],
+      "lean": [
+        "lean/QuarticLocalPair.lean"
+      ],
+      "scripts": [],
+      "data": [],
+      "related": [
+        {
+          "relation": "extends",
+          "id": "paired-cassels-test-for-septic-traces"
+        },
+        {
+          "relation": "depends_on",
+          "id": "one-forced-class-on-both-septic-curves"
+        },
+        {
+          "relation": "consults",
+          "id": "two-descent-in-five-septic-trace-fields"
+        }
+      ],
+      "remaining": "No nontrivial sign is guaranteed. The bound at two for 0 and 4 need not be sharp. Ramification, valuation reductions and the Selmer interpretation are written arguments."
     },
     {
       "id": "common-power-free-prime-from-the-radical",
@@ -6099,6 +6132,10 @@
         {
           "relation": "consults",
           "id": "three-inverses-for-a-unit-transverse-derivative"
+        },
+        {
+          "relation": "consults",
+          "id": "height-from-the-three-inverse-residues"
         }
       ],
       "remaining": "Large base primes can keep the product of (exponent+1) below both support thresholds. In the middle third the smaller summand supplies no fixed power-saving gap. The missing step is a uniform upper bound on log H linear in log rad(ABC) at the required slope on those actual equalities, including treatment of any finite remainder."
@@ -6428,6 +6465,31 @@
         }
       ],
       "remaining": "At fixed q≥3, any sequence with H→∞ would eventually require pairwise coprime maximal power exponents with all their prime divisors tending to infinity. Bounded q leaves unknown whether the two further integer powers can occur at such heights on the original affine progression, before imposing the control’s valuation-one conditions. The exact field-degree calculation obstructs the fixed-field Catalan application. The local examples test fewer conditions than a counterexample. Unbounded q is outside the proposed implication."
+    },
+    {
+      "id": "height-from-the-three-inverse-residues",
+      "outcome": "proved",
+      "claim": "With B(L)=L·3^(2L^(L^4513)), one has T≤B(L)+1 and rad N≤B(L) for every choice. Hence H is effectively bounded in L alone, with H≤2(B(L)+1) when 2T≥H. At full precision the three centered representatives come from one Bézout identity. For fixed k and N=wᵐ the full-lift version also bounds H using only k and the primes left after stripping kth and mth powers from the paired coefficients.",
+      "proofs": [
+        "proofs/InverseHeight.md",
+        "proofs/PerfectPowerGap.md"
+      ],
+      "lean": [
+        "lean/InverseHeight.lean"
+      ],
+      "scripts": [],
+      "data": [],
+      "related": [
+        {
+          "relation": "extends",
+          "id": "three-inverses-for-a-unit-transverse-derivative"
+        },
+        {
+          "relation": "depends_on",
+          "id": "height-from-any-base-with-bounded-median"
+        }
+      ],
+      "remaining": "Neither the size of the centered residues alone nor the power equation currently controls the extra squarefree factor. The analytic estimates, their specialization and the fixed-label application are written proofs."
     },
     {
       "id": "height-from-three-prime-supports",

@@ -1,0 +1,160 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "common-local-images-for-the-paired-descent",
+  "question": "Which local conditions cut out the common companions for the paired Cassels test?",
+  "source": "proofs/QuarticLocalPair.md",
+  "based_on": "89a43f61e84e89782867c98ac3adb3e60ed9a7cc",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Take squarefree W≡7 mod 8, with 7∤W h(ℚ(√−W)). Use the oriented septic field F, real cyclic cubic extension K/F, and the direct and reverse curves of parameters u and Wu."
+    },
+    {
+      "role": "extra",
+      "statement": "Assume a global unit u with the trace sign pattern, prescribed dyadic class [1+z/π²] for z=0,2,4,6 and 2L/u square everywhere over W. At seven require no split place or u square at every place over seven. No global triple or class number one assumption is imposed."
+    },
+    {
+      "role": "reported",
+      "statement": "The trace forces the same nonzero 2-Selmer class [z] on both curves, with common local directions at infinity, two and primes dividing W.",
+      "source": "proofs/QuarticKummer.md"
+    },
+    {
+      "role": "setting",
+      "statement": "Let I be the intersection under the three-root identification. Let t count prime divisors of W congruent to ±1 modulo 7. Set d=0 for dyadic residue 2 or 6, and d=2 for 0 or 4."
+    },
+    {
+      "role": "reported",
+      "statement": "Use the Kummer description and the local image order in Lemma 1.3.",
+      "source": "https://www.famaf.unc.edu.ar/~apacetti/papers/2selmer.pdf#page=4"
+    },
+    {
+      "role": "reported",
+      "statement": "Use bilinearity and alternation of the Cassels pairing on 2-Selmer.",
+      "source": "https://www.dpmms.cam.ac.uk/~taf1000/papers/casselspairing.pdf#page=3"
+    }
+  ],
+  "claim": "From either 2-Selmer space, I is cut out by zero localization at the t specified degree-one places and the other dyadic condition. Its codimension is at most 2t+d. When t=d=0 the groups coincide. At common dimension one the paired sign is always positive, and at dimension two a single independent companion decides the product test.",
+  "connection": "This bounds the space of tests available to obstruct a first septic trace for arbitrary eligible twists and identifies a case where the product cannot detect it.",
+  "method": "Analyze inertia on the trace indices at seven and W. Compare the split odd unit and torsion images. At two use the common conic for positive-order abscissas, the addition formula for negative orders, and bound cosets for units using two residue digits and a chord calculation.",
+  "outcome": "proved",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "proofs/QuarticLocalPair.md",
+      "scope": "All places, local intersection dimensions, passage to global common companions and the consequence of alternation."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/QuarticLocalPair.lean",
+      "declaration": "Beal.QuarticLocalPair.normalization",
+      "command": "lake build QuarticLocalPair",
+      "scope": "Change of variables in the direct cubic."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/QuarticLocalPair.lean",
+      "declaration": "Beal.QuarticLocalPair.squareRatio",
+      "command": "lake build QuarticLocalPair",
+      "scope": "Reverse denominator on the direct model."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/QuarticLocalPair.lean",
+      "declaration": "Beal.QuarticLocalPair.localSquare",
+      "command": "lake build QuarticLocalPair",
+      "scope": "Expansion at unit abscissas."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/QuarticLocalPair.lean",
+      "declaration": "Beal.QuarticLocalPair.translate",
+      "command": "lake build QuarticLocalPair",
+      "scope": "Chord identity used for negative-order points."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/QuarticLocalPair.lean",
+      "declaration": "Beal.QuarticLocalPair.abscissaDifference",
+      "command": "lake build QuarticLocalPair",
+      "scope": "Cubic divided difference."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/QuarticLocalPair.lean",
+      "declaration": "Beal.QuarticLocalPair.rootDifference",
+      "command": "lake build QuarticLocalPair",
+      "scope": "Two identities for split root valuations."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/QuarticLocalPair.lean",
+      "declaration": "Beal.QuarticLocalPair.lowOrders",
+      "command": "lake build QuarticLocalPair",
+      "scope": "Exclusion of three orders from the numerical square condition."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/QuarticLocalPair.lean",
+      "declaration": "Beal.QuarticLocalPair.oddClasses",
+      "command": "lake build QuarticLocalPair",
+      "scope": "Low-order contradiction for dyadic classes 2 and 6 after reduction."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/QuarticLocalPair.lean",
+      "declaration": "Beal.QuarticLocalPair.lastDigits",
+      "command": "lake build QuarticLocalPair",
+      "scope": "Binary digit implication for the other two classes."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/QuarticLocalPair.lean",
+      "declaration": "Beal.QuarticLocalPair.chord",
+      "command": "lake build QuarticLocalPair",
+      "scope": "Numerical incompatibility of the divided difference orders with a unit chord."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/QuarticLocalPair.lean",
+      "declaration": "Beal.QuarticLocalPair.loss",
+      "command": "lake build QuarticLocalPair",
+      "scope": "Codimension inequality for an injection of finite quotient sets of the stated sizes."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/QuarticLocalPair.lean",
+      "declaration": "Beal.QuarticLocalPair.noCompanion",
+      "command": "lake build QuarticLocalPair",
+      "scope": "Sign product on a two-element space from the zero and diagonal values."
+    }
+  ],
+  "remaining": "No nontrivial sign is guaranteed. The bound at two for 0 and 4 need not be sharp. Ramification, valuation reductions and the Selmer interpretation are written arguments.",
+  "related": [
+    {
+      "relation": "extends",
+      "id": "paired-cassels-test-for-septic-traces"
+    },
+    {
+      "relation": "depends_on",
+      "id": "one-forced-class-on-both-septic-curves"
+    },
+    {
+      "relation": "consults",
+      "id": "two-descent-in-five-septic-trace-fields"
+    }
+  ]
+}

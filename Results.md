@@ -934,6 +934,8 @@ For a single primitive equality $X+Y=H$ with $R=\operatorname{rad}(XYH)$, the [t
 
 For pairwise coprime labels, [mixing weighted degrees](proofs/MixedContact.md) preserves the minimum at each order in the sum of the block norms. Cancelling $m$ orders costs at least $2m(H/R)^m$ times that minimum. For a unit transverse derivative the minimum lies between $2MD^n$ and $7MD^n$, where $D=XYH/R$ and $M$ measures three modular inverses. [Orders record](research/records/mixed-weights-and-transverse-orders.json) · [Inverse record](research/records/three-inverses-for-a-unit-transverse-derivative.json) · [Lean](lean/MixedContact.lean)
 
+Each [inverse residue gives a height estimate](proofs/InverseHeight.md) with all exponents free. For a term $T=x^k$ and an inverse $v$ modulo the radical of another term, the estimate uses the primes occurring to orders indivisible by $k$ in $|v|$ or to odd orders in $|vT-1|$. Controlling this second set remains open. [Inverse height record](research/records/height-from-the-three-inverse-residues.json) · [Lean](lean/InverseHeight.lean)
+
 [Open height question](research/records/height-bound-for-three-exact-powers.json)
 
 ## Smaller groups containing one trace quotient
@@ -1015,6 +1017,8 @@ The next comparison left only $W=127$ in this septic family below 128. [Four loc
 For a single septic trace, [both elliptic quotients force the same nonzero Kummer class](proofs/QuarticKummer.md). Under the unit, sign and local hypotheses there, this class automatically lies in both 2-Selmer groups for arbitrary eligible $W$. Whether it lifts to both 4-Selmer groups is a separate test for a first global point. [Common class record](research/records/one-forced-class-on-both-septic-curves.json) · [Lean](lean/QuarticKummer.lean)
 
 The [paired Cassels test](proofs/QuarticJointLift.md) compares the two lifts on common companions using a single norm of $+7W$. A negative product excludes a trace in this unit branch. Finding a detecting companion remains open. [Paired test record](research/records/paired-cassels-test-for-septic-traces.json) · [Lean](lean/QuarticJointLift.lean)
+
+The [common Selmer space](proofs/QuarticLocalPair.md) has codimension at most $2t+d$ in each group, where $t$ counts prime divisors of $W$ congruent to $\pm1$ modulo seven and $d$ is zero or two according to the dyadic class. At common dimension one the paired product is always positive. [Local comparison record](research/records/common-local-images-for-the-paired-descent.json) · [Lean](lean/QuarticLocalPair.lean)
 
 At $m=181$ the square alternative forces $5,7,19,29,31$ all to divide $UZ$, and all to divide $Z$ when $U$ is squarefree. [Finite checks](scripts/verify_quartic_trace_squares.py)
 

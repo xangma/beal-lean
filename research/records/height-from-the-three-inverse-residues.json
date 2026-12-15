@@ -1,0 +1,151 @@
+{
+  "$schema": "../record.schema.json",
+  "schema_version": 2,
+  "id": "height-from-the-three-inverse-residues",
+  "question": "Can the three inverse residues give a height estimate with no bound on the exponents?",
+  "source": "proofs/InverseHeight.md",
+  "based_on": "89a43f61e84e89782867c98ac3adb3e60ed9a7cc",
+  "hypotheses": [
+    {
+      "role": "setting",
+      "statement": "Take pairwise coprime positive nonunit powers X+Y=H with all labels at least three. For each term N and either other term T=xᵏ take any integer representative v of the inverse of T modulo rad N. The six choices use the three residues with the signs in the table."
+    },
+    {
+      "role": "setting",
+      "statement": "Let K be the product of primes occurring in |v| to orders indivisible by k. Take D to be the squarefree part of |vT−1| modulo squares and L=2KD."
+    },
+    {
+      "role": "extra",
+      "statement": "For an input-independent height bound on a subfamily, require L bounded for at least one choice. Equivalently require a fixed finite set outside which k divides all orders in |v| and 2 divides all orders in |vT−1|."
+    },
+    {
+      "role": "reported",
+      "statement": "Use Bérczes et al., Theorems 2.1(ii) and 2.2 for simple-root polynomials with an S-unit multiplier.",
+      "source": "https://arxiv.org/pdf/2310.09704#page=4"
+    },
+    {
+      "role": "reported",
+      "statement": "A bounded companion label and bounded radical of the chosen term give an effective height bound in any placement.",
+      "source": "proofs/PerfectPowerGap.md#a-height-cutoff-from-any-one-base"
+    }
+  ],
+  "claim": "With B(L)=L·3^(2L^(L^4513)), one has T≤B(L)+1 and rad N≤B(L) for every choice. Hence H is effectively bounded in L alone, with H≤2(B(L)+1) when 2T≥H. At full precision the three centered representatives come from one Bézout identity. For fixed k and N=wᵐ the full-lift version also bounds H using only k and the primes left after stripping kth and mth powers from the paired coefficients.",
+  "connection": "With all labels free, any unbounded sequence would have a prime outside every fixed list in the stated exceptional positions for each choice. This isolates what a small derivative cost still leaves uncontrolled.",
+  "method": "Pass to the consecutive integers |v|T and |vT−1|. Split off the square part, choose the exponent of the first integer depending on whether it has a prime outside S, and apply the quadratic height estimate. For small T use its bounded label and the supported companion in a second signed polynomial.",
+  "outcome": "proved",
+  "evidence": [
+    {
+      "kind": "written_proof",
+      "covers": "claim",
+      "source": "proofs/InverseHeight.md",
+      "scope": "Six orientations, explicit dependence on the moving support, unit case, signed height transfer, centered lifts and the fixed-label variant."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/InverseHeight.lean",
+      "declaration": "Beal.InverseHeight.orientations",
+      "command": "lake build InverseHeight",
+      "scope": "Signs and congruences of all six choices."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/InverseHeight.lean",
+      "declaration": "Beal.InverseHeight.fromRight",
+      "command": "lake build InverseHeight",
+      "scope": "Construction of simultaneous lifts from one full inverse."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/InverseHeight.lean",
+      "declaration": "Beal.InverseHeight.centered",
+      "command": "lake build InverseHeight",
+      "scope": "Strict centering of the other two representatives given the right centering inequality."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/InverseHeight.lean",
+      "declaration": "Beal.InverseHeight.absorb",
+      "command": "lake build InverseHeight",
+      "scope": "Multiplying by a kth power preserves the outside valuation condition."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/InverseHeight.lean",
+      "declaration": "Beal.InverseHeight.splitSquare",
+      "command": "lake build InverseHeight",
+      "scope": "Extraction of a square with remaining divisor supported on the specified finite set."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/InverseHeight.lean",
+      "declaration": "Beal.InverseHeight.neighbors",
+      "command": "lake build InverseHeight",
+      "scope": "The neighbouring integers and their divisibility."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/InverseHeight.lean",
+      "declaration": "Beal.InverseHeight.chooseExponent",
+      "command": "lake build InverseHeight",
+      "scope": "Replacement by exponent three in the supported case."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/InverseHeight.lean",
+      "declaration": "Beal.InverseHeight.budget",
+      "command": "lake build InverseHeight",
+      "scope": "Numerical compression of the height estimate."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/InverseHeight.lean",
+      "declaration": "Beal.InverseHeight.quadratic",
+      "command": "lake build InverseHeight",
+      "scope": "Specialized height bound from the two stated analytic estimates and a support size inequality."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/InverseHeight.lean",
+      "declaration": "Beal.InverseHeight.height",
+      "command": "lake build InverseHeight",
+      "scope": "Transfer of the quadratic estimate to the original term and inverse modulus."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/InverseHeight.lean",
+      "declaration": "Beal.InverseHeight.escape",
+      "command": "lake build InverseHeight",
+      "scope": "Contrapositive giving a prime witness outside any proposed finite support for a large side."
+    },
+    {
+      "kind": "lean_proof",
+      "covers": "support",
+      "source": "lean/InverseHeight.lean",
+      "declaration": "Beal.InverseHeight.allSides",
+      "command": "lake build InverseHeight",
+      "scope": "Height transfer with the earlier signed bound as a hypothesis."
+    }
+  ],
+  "remaining": "Neither the size of the centered residues alone nor the power equation currently controls the extra squarefree factor. The analytic estimates, their specialization and the fixed-label application are written proofs.",
+  "related": [
+    {
+      "relation": "extends",
+      "id": "three-inverses-for-a-unit-transverse-derivative"
+    },
+    {
+      "relation": "depends_on",
+      "id": "height-from-any-base-with-bounded-median"
+    }
+  ]
+}
