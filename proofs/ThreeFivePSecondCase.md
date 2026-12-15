@@ -1,12 +1,12 @@
 # Second-Case Exclusions for Beal $(3, 5, p)$ ($X^5 + Y^3 = Z^p$) Away from $30 \mid Z$
 
-This note proves new unconditional second-case exclusions for the three-distinct-exponent Beal signature $(3, 5, p)$:
-$$X^5 + Y^3 = Z^p \qquad (X, Y, Z \in \mathbb Z,\ XYZ \ne 0,\ \gcd(X, Y, Z) = 1),$$
-for primes $p$ outside the explicit 16-prime elimination set
-$$\mathcal P := \{2, 3, 5, 7, 11, 13, 19, 29, 31, 41, 61, 71, 79, 89, 101, 109\}$$
-of Pacetti–Villagra Torcomian (`arXiv:2512.17845v1`), whenever $30 \nmid Z$ (equivalently $2 \nmid Z$, $3 \nmid Z$, or $5 \nmid Z$). Because $3, 5, p$ are all odd, sign changes are absorbed into the bases, so this equation covers every positive ordering of Beal signature $(3, 5, p)$.
+When can the prime exponent divide a base of a primitive sum $X^5+Y^3=Z^p$? This note treats $30\nmid Z$. It uses the Frey family and level lowering of [Pacetti and Villagra Torcomian](https://arxiv.org/abs/2512.17845v1) together with [Jaswal’s irreducibility and classification results](https://doi.org/10.5281/zenodo.23149237). The latter supply the case division used below. Section 1 specifies the inputs used in place of a general large-image assumption.
 
-Our results require **no** unproved conjectures (neither Darmon's Large Image Conjecture, nor GRH, nor $abc$); they build on the published 2025–2026 preprints for modularity (`arXiv:2412.08804v2`), level lowering and Magma elimination (`arXiv:2512.17845v1`), and irreducibility and CM classification (Jaswal, `doi:10.5281/zenodo.23149237`), together with our repo's `Level135.md` result for the $15 \mid Y$ branch. [Lean 4 certificate](../lean/ThreeFivePSecondCase.lean) · [Verification script](../scripts/verify_three_five_p_second_case.py) · [Research record](../research/records/second-case-exclusions-for-3-5-p.json)
+For $p\mid Z$, the two classes with complex multiplication give exclusions at every eligible prime. The remaining class involves two fixed Jacobians without complex multiplication. The trace tests there give explicit residue classes and a density-one conclusion, which can still leave exceptional primes. The [extension](ThreeFivePExtended.md) treats the branch $30\mid Z$ separately.
+
+Here $(X,Y,Z)$ are nonzero coprime integers. Since all the exponents are odd, sign changes cover every positive ordering of the three powers. Throughout we take primes $p$ outside the exceptional set of Pacetti and Villagra Torcomian,
+$$\mathcal P := \{2, 3, 5, 7, 11, 13, 19, 29, 31, 41, 61, 71, 79, 89, 101, 109\}.$$
+The proof uses the [modularity theorem of Golfieri Madriaga and Pacetti](https://arxiv.org/abs/2412.08804v2) and the [level-135 argument](Level135.md) for $15\mid Y$. [Lean arithmetic](../lean/ThreeFivePSecondCase.lean) · [Verification script](../scripts/verify_three_five_p_second_case.py) · [Research record](../research/records/second-case-exclusions-for-3-5-p.json)
 
 ---
 

@@ -1,8 +1,8 @@
 # Beal (13, 13, n): Unconditional 4 | ab, 2 ∤ c, Elimination of E_{1,1}, and Density-1 Second-Case Exclusion
 
-This note proves four unconditional results for the generalized Fermat equation
-$$a^{13} + b^{13} = c^n \qquad (a,b,c \in \mathbb Z,\ abc \ne 0,\ \gcd(a,b,c) = 1,\ n \ge 2),$$
-building on the Frey elliptic curve $E_{a,b}/\mathbb Q(\sqrt{13})$ of Dieulefait–Freitas (2013) and Billerey–Chen–Dieulefait–Freitas (2019, *Trans. Amer. Math. Soc.* 371) and the October 2025 theorem of Best–Dahmen–Freitas (`arXiv:2510.12092v2`).
+For $a^{13}+b^{13}=c^n$, which curve can match the Frey curve of Dieulefait and Freitas at a prime exponent? [Best, Dahmen and Freitas](https://arxiv.org/abs/2510.12092v2) supply the alternatives $E_{1,0}$ and $E_{1,1}$ in the setting of §1. The calculation here compares conductors at 2, using both a quadratic twist and a field extension, to remove $E_{1,1}$. We use the model in [Billerey, Chen, Dieulefait and Freitas, §7.1](https://arxiv.org/abs/1703.06530). Here the coefficient of $c^n$ is one. Compare the [equation with coefficient three](https://arxiv.org/abs/1802.04330).
+
+For nonzero coprime integers $a,b,c$, the parity conclusion applies to every $n\ge2$. For the residual comparison, take an eligible prime divisor $p$ of $n$ and replace $c$ by $c^{n/p}$ as in §2. With prime exponent $p$, the exclusion of $p\mid\phi_{13}(a,b)$ holds for every prime, while the exclusion of $p\mid c$ has density one. [Research record](../research/records/four-divides-ab-and-second-case-for-13-13-p.json)
 
 ## Main Theorem
 

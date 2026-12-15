@@ -1,5 +1,9 @@
 # Beal Signature $(3, 4, p)$: Unconditional Symplectic, Mod-2/Mod-3/Sturm, and Second-Case Sign-Pinning Exclusions
 
+Which possibilities disappear when the square in $a^2+b^3=c^p$ is itself a fourth power? Setting $a=A^2$ restricts the residues of $a$ modulo 4 and 9. We use these restrictions in the tables of [Freitas, Naskręcki and Stoll](https://arxiv.org/abs/1703.05058), then apply the [local symplectic criteria of Freitas and Kraus](https://arxiv.org/abs/1607.01218) to the remaining twists.
+
+Theorem A restricts which curves and isomorphisms can occur for any solution. Theorem B asks what else follows if $p$ divides a base. In particular it tests the sign of the trace when $p\mid c$. The exclusions depend on the indicated residue classes and divisibility hypotheses. [Research record](../research/records/three-four-p-symplectic-and-second-case-exclusions.json)
+
 *(Companion verification script in [`verify_three_four_p_symplectic_second_case.py`](../scripts/verify_three_four_p_symplectic_second_case.py) and Lean 4 formal arithmetic backbone in [`ThreeFourPSymplecticSecondCase.lean`](../lean/ThreeFourPSymplecticSecondCase.lean).)*
 
 ## 1. Exact Quantified Theorem Statement

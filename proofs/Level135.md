@@ -1,5 +1,9 @@
 # When 15 divides the cubic base
 
+What does $15\mid A$ force in a positive primitive sum $A^3+B^5=C^p$? The [level-45 test](Signature3511.md#an-exclusion-when-15-divides-the-cubic-base) handles $B\equiv\pm4\bmod9$. For the other residues, [Jaswal’s conductor calculation](https://manvirjaswal.github.io/papers/x5-y3-zp/jaswal-x5y3zp.pdf) and [Pacetti and Villagra Torcomian’s level lowering](https://arxiv.org/html/2512.17845v1#S7.Thmprop8) lead to a comparison of Hecke eigenvalues at level 135. At a split auxiliary prime, the two traces must come from the same residue pair $(A,B)$. The computation keeps that constraint.
+
+The table gives necessary conditions. The [local comparison at $p$](#the-exponent-cannot-divide-the-right-hand-base) rules out $p\mid C$ even when the comparison with $J_\infty$ survives the auxiliary primes.
+
 Let $A^3+B^5=C^p$ be a positive primitive solution with $15\mid A$ and $p\ge11$ prime. Then **$30\mid A$ and $p\nmid C$**, and the following are necessary.
 
 | Prime exponent | Possible $B\bmod9$ | Residual Hilbert form |

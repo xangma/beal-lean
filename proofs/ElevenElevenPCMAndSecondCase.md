@@ -1,5 +1,9 @@
 # Beal Signature $(11, 11, p)$: Unconditional Reduction to CM and All-Prime Exclusion of $p \mid c$
 
+Can the [argument for two seventh powers](SevenSevenPAllPrimes.md) be carried over to $a^{11}+b^{11}=c^p$? The first task is to identify the comparison Jacobian. Starting with Kraus’s genus-five curve and the level lowering of [Billerey, Chen, Dieulefait and Freitas, I](https://arxiv.org/abs/2205.15861v5), Part I fixes the local types at 2 and 11 and computes Hecke operators on an eleven-dimensional space. Theorem 1 identifies the remaining representation up to a quadratic twist for $p\notin\{2,3,11\}$.
+
+Part II compares the reductions at $p$ under the extra assumption $p\mid c$. With the small cases treated separately, Theorem 2 excludes this divisibility for every prime exponent. The remark about sufficiently large primes without the divisibility condition uses an additional conjecture. [Research record](../research/records/eleven-eleven-p-cm-reduction-and-all-prime-second-case.json)
+
 *(Companion verification script in [`verify_eleven_eleven_p_cm_second_case.py`](../scripts/verify_eleven_eleven_p_cm_second_case.py) and Lean 4 formal backbone in [`ElevenElevenPCMAndSecondCase.lean`](../lean/ElevenElevenPCMAndSecondCase.lean).)*
 
 ## 1. Theorem Statements

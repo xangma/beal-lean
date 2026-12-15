@@ -1,6 +1,8 @@
 # Beal (7, 7, p): Unconditional All-Prime Exclusion of p | c via Kraus's Hyperelliptic Jacobian
 
-This note upgrades the density-$1$ second-case exclusion of [SevenSevenPUpgrade.md](SevenSevenPUpgrade.md) to **100% of all primes $p \ge 2$ with zero exceptions**. Combining Theorem 1.2 of Billerey–Chen–Dieulefait–Freitas (BCDF Vol. II, `arXiv:2308.07062v2`, *Math. Comp.* **94** (2025), 1977–2003) with a local-at-$p$ comparison between Kraus's genus-$3$ Frey Jacobian $J_7(a,b)$ and the CM Jacobian $J_7(0,1) = \mathrm{Jac}(y^2 = x^7 + 1)$ over $K = \mathbb Q(\zeta_7)^+$, we eliminate **all** remaining trace-collision primes in the second case $p \mid c$ simultaneously — both non-ordinary primes ($p \not\equiv 1 \pmod 7$) and ordinary primes ($p \equiv 1 \pmod 7$).
+Can the prime exponent $p$ divide $c$ in a primitive solution of $a^7+b^7=c^p$? [Billerey, Chen, Dieulefait and Freitas, II, Theorem 1.2](https://arxiv.org/abs/2308.07062v2) supply the comparison of Kraus’s genus-three Frey Jacobian with the Jacobian of $y^2=x^7+1$ after normalization. The [earlier density argument](SevenSevenPUpgrade.md) left open primes where traces could agree.
+
+Here the extra information comes from reduction at $p$ itself. We treat $p=2,3,7$ separately. For other primes, $p\mid c$ gives three nodes in the reduction of the Frey curve. In the ordinary case the three nodes give the same Frobenius sign, constraining the comparisons at all three primes above $p$ simultaneously. The resulting exclusion covers every prime exponent on the branch $p\mid c$. [Research record](../research/records/all-prime-p-nmid-c-for-7-7-p.json)
 
 ## Main Theorem
 

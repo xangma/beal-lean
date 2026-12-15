@@ -1,6 +1,10 @@
 # Density-one exclusion of the second case of $a^3+b^3=c^p$
 
-Let $p\ge17$ be prime and let $(a,b,c)\in\mathbb Z^3$ be any nontrivial primitive integer solution ($abc\ne0$, $\gcd(a,b,c)=1$) to $a^3+b^3=c^p$. (Every primitive positive Beal equality with two cubes $A^3,B^3$ and a third prime power $C^p$ reduces to this form in every placement by absorbing signs into the cube bases and $c$.) Here we establish natural-density-$1$ exclusion of the **second case** $p\mid ab$. [Second-case densities for $(2,3,p)$](SecondCase23pDensity.md) · [Research record](../research/records/second-case-density-one-for-two-cubes.json)
+Can the prime exponent $p\ge17$ divide one of the two cube bases? [Freitas, Theorem 3](https://arxiv.org/abs/1601.06361) already rules out every solution for $p\equiv2\bmod3$. For $p\equiv1\bmod3$, the condition $p\mid ab$ gives a test on a single fixed curve. Writing $a_p$ for its Frobenius trace, one must have $p=(a_p/2)^2+3y^2$ for some integer $y$. The density argument below shows how rarely this can happen, while the scan through $10{,}000$ measures what the test detects in a finite range.
+
+The [companion argument](SecondCaseCDensity.md) treats $p\mid c$. For comparison, [Jaswal’s preprint](https://manvirjaswal.github.io/papers/x3-y3-zn/jaswal-x3y3zn.pdf) addresses the equation without the divisibility condition. The trace calculation here is independent of that broader claim.
+
+Let $p\ge17$ be prime and let $(a,b,c)\in\mathbb Z^3$ be any nontrivial primitive integer solution ($abc\ne0$, $\gcd(a,b,c)=1$) to $a^3+b^3=c^p$. (Every primitive positive Beal equality with two cubes $A^3,B^3$ and a third prime power $C^p$ reduces to this form in every placement by absorbing signs into the cube bases and $c$.) [Second-case densities for $(2,3,p)$](SecondCase23pDensity.md) · [Research record](../research/records/second-case-density-one-for-two-cubes.json)
 
 **Theorem.** Across primes $p\ge17$ (at every height and every prime support away from $p$):
 1. **Good-reduction trace equation on `24a4`:** Whenever $p\equiv1\pmod3$ and $p\mid ab$ ($p\nmid c$), both the $-3$-twisted Kraus Frey curve $E=E_{a,b}^{(-3)}$ and the comparison curve $W=\texttt{24a4}:Y^2=X^3-X^2+X$ have good reduction at $p$ and satisfy exact Frobenius trace equality $a_p(E)=a_p(\texttt{24a4})$. Moreover $a_p(\texttt{24a4})$ is even and satisfies
